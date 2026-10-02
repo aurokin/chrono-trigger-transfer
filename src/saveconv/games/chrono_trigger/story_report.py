@@ -6,10 +6,11 @@ story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
 and list the writes their planner added (docs/research/story-stage1-plan.md);
 story_crossing profiles report the stage of the window the hop resolves to,
-``"2b"`` or ``"2c"`` (``planners/story_crossing.report_stage``;
-docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md and
-docs/research/story-stage2c-plan.md), and also list the key, location and party
-writes. Reports of earlier versions named the 2300 A.D. window ``"2a"``.
+``"2b"`` or ``"2d"`` (``planners/story_crossing.report_stage``;
+docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
+docs/research/story-stage2c-plan.md and docs/research/story-stage2d-plan.md), and also
+list the key, location and party writes. Reports of earlier versions named the 2300 A.D.
+window ``"2a"`` and the Medina-to-Zombor window, before it reached Medina, ``"2c"``.
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
   equal events outside admitted history and pickup entries, equal roster, joined
@@ -46,7 +47,7 @@ from saveconv.games.chrono_trigger.story_state import (
     world_save_problems,
 )
 
-type StoryStage = Literal[0, "1a", "2a", "2b", "2c"]
+type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
 # Planners whose writes the report lists: story-history event bytes and crossing writes.

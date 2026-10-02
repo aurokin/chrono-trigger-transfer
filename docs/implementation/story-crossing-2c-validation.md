@@ -1,6 +1,6 @@
 # Story crossing stage 2c: gameplay gate — October 1, 2026
 
-[Evidence guide](evidence-guide.md) · [Stage 2c plan](../research/story-stage2c-plan.md#3-gameplay-gate-2c) · [Operator guide](operator-guide.md#stage-2c-window-heckran-to-zombor) · [Stage 2a gate](story-crossing-validation.md)
+[Evidence guide](evidence-guide.md) · [Stage 2c plan](../research/story-stage2c-plan.md#3-gameplay-gate-2c) · [Operator guide](operator-guide.md#stage-2d-window-medina-to-zombor) · [Stage 2a gate](story-crossing-validation.md)
 
 The gate passed for Legs A and C and for every reachable control, with two
 amendments and one blocked half-leg:

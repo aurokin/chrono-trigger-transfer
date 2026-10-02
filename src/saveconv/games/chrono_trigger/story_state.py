@@ -21,8 +21,11 @@ type StoryFormat = Literal["snes-raw", "ds-raw"]
 
 EVENT_COUNT: Final[int] = 512
 # Battle status and scratch, rewritten by every battle before any reader: 0x1EC (last battle
-# lost) and 0x1EE (battle-result scratch). Never part of a story record, stored as 0.
-EXCLUDED_EVENTS: Final[frozenset[int]] = frozenset((0x1EC, 0x1EE))
+# lost) and 0x1EE (battle-result scratch). Template-owned since change S2
+# (docs/research/story-stage2d-plan.md): 0x14C, the Proto Dome Portal touch counter, whose
+# only readers (script 0x15C object 13) give a one-time Power Tab once it reaches 0x10.
+# Never part of a story record, stored as 0; the template keeps its own byte.
+EXCLUDED_EVENTS: Final[frozenset[int]] = frozenset((0x14C, 0x1EC, 0x1EE))
 # Field-save latch, song latch and prison countdown: 0 in every census world save.
 WORLD_SAVE_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED, 0x197)
 WORLD_MAP_IDS: Final[range] = range(0x1F0, 0x200)

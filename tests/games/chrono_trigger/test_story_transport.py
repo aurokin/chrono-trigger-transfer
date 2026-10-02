@@ -84,13 +84,15 @@ def _ds_slot(
 
 
 def test_records_align_events_locations_roster_and_mapped_keys_across_platforms() -> None:
-    events = {0x000: 0x33, 0x054: 0x0D, 0x1EC: 0x01, 0x1EE: 0xC1}
+    events = {0x000: 0x33, 0x054: 0x0D, 0x14C: 0x10, 0x1EC: 0x01, 0x1EE: 0xC1}
     snes_record = extract_story_record(_snes_slot(events=events), "snes-raw")
     ds_record = extract_story_record(_ds_slot(events=events), "ds-raw")
 
     assert snes_record.events == ds_record.events
-    # Battle status and scratch are excluded: last battle lost (0x1EC) and 0x1EE.
-    assert snes_record.events[0x1EC] == snes_record.events[0x1EE] == 0
+    # Excluded: the Proto Dome Portal touch counter 0x14C (S2), and battle status and
+    # scratch, last battle lost (0x1EC) and 0x1EE.
+    assert snes_record.events[0x14C] == snes_record.events[0x1EC] == 0
+    assert snes_record.events[0x1EE] == 0
     assert snes_record.locations == ds_record.locations
     assert snes_record.locations[0].map_id == 0x1F1
     assert snes_record.roster == ds_record.roster == _ROSTER
@@ -214,14 +216,14 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (6, 6)
+    assert (document["version"], _TABLE.version) == (7, 7)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_to_2d_entries_and_s1() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -251,6 +253,10 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1(
         (0x19A, 0x01, "bitfield"),
         (0x19A, 0x06, "bitfield"),
     }
+    # Stage 2d: Melchior's hut, the cave entry, the six observed Heckran Cave ambushes and
+    # the vortex, all story entries of the 2d window.
+    story_2d = {(0x19A, 0x40, "bitfield"), (0x1A3, 0x02, "bitfield"), (0x1F0, 0x01, "bitfield")}
+    story_2d |= {(0x1AE, mask, "bitfield") for mask in (0x01, 0x02, 0x04, 0x10, 0x20, 0x80)}
 
     assert (
         admitted
@@ -259,9 +265,10 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1(
         | story_2a
         | story_2b
         | story_2c
+        | story_2d
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x51, 0x57, 0x5A}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4E, 0x51, 0x57, 0x5A}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
@@ -280,6 +287,8 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1(
         (0x05C, 0x20),
         (0x004, 0x80),
         (0x166, 0x7D),
+        (0x1AE, 0x08),
+        (0x1AE, 0x40),
     } <= nominated
 
 
@@ -289,7 +298,23 @@ def test_packaged_table_admits_the_2c_story_bits_as_one_entry_per_chain() -> Non
     assert {entry.entry_class for entry in _TABLE.covering(0x0A9, 0x1E)} == {"story"}
     assert _TABLE.change_verdict(0x0A9, 0x00, 0x1E)[0] == "admitted"
     assert _TABLE.change_verdict(0x0A9, 0x00, 0x0E)[0] == "value_not_observed"
-    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x07
+    # The Zenan Bridge bits 0x07, and since version 7 Melchior's hut 0x40, a story entry.
+    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x47
+    assert {entry.entry_class for entry in _TABLE.covering(0x19A, 0x40)} == {"story"}
+
+
+def test_packaged_table_holds_the_unseen_ambush_bits_at_00_only() -> None:
+    """Version 7: 0x1AE&08 and 0x1AE&40 are nominated with only 0x00 observed, so setting
+    either is a value never observed; the other ambush bits are admitted. All are story
+    entries, so no join treats them as history."""
+
+    assert _TABLE.change_verdict(0x1AE, 0x00, 0x08) == (
+        "value_not_observed",
+        "0x1AE&08 value 0x08 was never observed natively",
+    )
+    assert _TABLE.change_verdict(0x1AE, 0x00, 0xB7)[0] == "admitted"
+    assert not _TABLE.is_nominated_history(0x1AE, 0x01)
+    assert not _TABLE.is_nominated_history(0x19A, 0x40)
 
 
 def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:
@@ -559,11 +584,13 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
     assert [item["admission"] for item in arris["events"]] == ["admitted"]
 
 
-def test_a_lost_battle_flag_is_neither_joined_nor_part_of_the_delta() -> None:
-    """S0: 0x1EC (last battle lost) is excluded, even from a sidecar written before the
-    exclusion whose ancestor still holds the raw byte."""
+@pytest.mark.parametrize(("event", "value"), [(0x1EC, 0x01), (0x14C, 0x10)])
+def test_an_excluded_event_is_neither_joined_nor_part_of_the_delta(event: int, value: int) -> None:
+    """S0 and S2: 0x1EC (last battle lost) and 0x14C (Proto Dome Portal touches) are
+    excluded, even from a sidecar written before the exclusion whose ancestor still holds
+    the raw byte."""
 
-    lost = {0x000: 0x33, 0x1EC: 0x01}
+    lost = {0x000: 0x33, event: value}
     join = check_join(
         extract_story_record(_snes_slot(events=lost), "snes-raw"),
         extract_story_record(_ds_slot(events={0x000: 0x33}), "ds-raw"),
@@ -574,7 +601,7 @@ def test_a_lost_battle_flag_is_neither_joined_nor_part_of_the_delta() -> None:
     origin = _ds_slot()
     baseline = _story(origin, _snes_slot(events={0x000: 0x33}))
     raw_events = bytearray(baseline.ancestor["events"])
-    raw_events[0x1EC] = 0x01
+    raw_events[event] = value
     old_sidecar = replace(baseline, ancestor={**baseline.ancestor, "events": bytes(raw_events)})
     for story in (baseline, old_sidecar):
         for source_events in (lost, {0x000: 0x33}):

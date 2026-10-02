@@ -819,7 +819,7 @@
       "qualifications": [
         "One window and one boundary (the Bike Key); the Factory and later eras are outside it.",
         "The Seed world save at counter 0x35 and counters outside the crossing windows reject; a hop that mixes windows rejects.",
-        "The same profiles also implement the stage 2c window (Heckran to Zombor); see the story-crossing-2c scenario.",
+        "The same profiles also implement the stage 2d window (Medina to Zombor: the stage 2c window extended down to Medina); see the story-crossing-2c scenario.",
         "Robo's join (stage 2b) is a separate scenario; see story-crossing-2b.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
@@ -900,9 +900,10 @@
       ],
       "qualifications": [
         "Legs A and C and every reachable control passed; a DS-played Zenan-to-Zombor step (Leg B) is blocked at the Zombor battle and unplayed.",
-        "The gate's DS Heckran anchor is a native replay (amendment A0), because walking the Proto Dome Portal corridor raises the non-history counter 0x14C; saves whose 0x14C differ cannot join.",
+        "The gate's DS Heckran anchor is a native replay (amendment A0), because walking the Proto Dome Portal corridor raised the non-history counter 0x14C. Since change S2 (docs/research/story-stage2d-plan.md) 0x14C is template-owned, so saves that differ only there join; the gate ran before S2.",
         "Route bans: a skipped Gold Helm, an inn rest and Guardia Kitchen chest 31 reject, with an earlier world save or a default profile as the fallback.",
         "Music was checked through memory and save bytes only.",
+        "Since stage 2d the same window, relabelled 2d, also admits 0x4E world saves on the 1000 A.D. map (Medina, before or after Heckran Cave), with Medina, vortex and magic-access pins and its own route bans; that extension is unplayed until its gameplay gate (docs/research/story-stage2d-plan.md section 5) and is not part of this scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {

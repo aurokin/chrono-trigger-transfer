@@ -284,17 +284,18 @@ CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL = replace(
         | {"story_crossing"}
     ),
     description=(
-        "Experimental story crossing, stages 2b and 2c: story history plus two windows. "
+        "Experimental story crossing, stages 2b and 2d: story history plus two windows. "
         "2b is the 2300 A.D. window from the Bike Key through Robo's join (counter 0x33, "
         "0x34, 0x37, 0x3C on the 2300 A.D. map): a return with its story sidecar carries the "
         "counter, the admitted Arris Dome, Proto Dome and Lab 32 race bits, the Bike Key "
         "gain and the world-map location; a return from 0x37 to 0x3C also carries Robo's "
         "join (the recorded roster, the joined mask and, on DS, Robo's name-entry and Extras "
-        "bits). 2c is Heckran to Zombor (counter 0x51 on the 1000 A.D. map, 0x57 and 0x5A "
-        "on the 600 A.D. map): a return carries the counter, the Truce Canyon pillar, Jerky "
-        "chain and Zenan Bridge bits and the location, which may change the era; no key "
-        "moves. Every save of a hop must be a world save in one window; outside Robo's join "
-        "the roster and joined mask stay target-owned. Gameplay acceptance pending."
+        "bits). 2d is Medina to Zombor (counter 0x4E and 0x51 on the 1000 A.D. map, 0x57 "
+        "and 0x5A on the 600 A.D. map): a return carries the counter, the Heckran Cave, "
+        "vortex, Truce Canyon pillar, Jerky chain and Zenan Bridge bits and the location, "
+        "which may change the era; no key or magic access moves. Every save of a hop must "
+        "be a world save in one window; outside Robo's join the roster and joined mask stay "
+        "target-owned. Gameplay acceptance pending."
     ),
 )
 

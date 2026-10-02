@@ -379,7 +379,8 @@ and 2c; plans [2a](../research/story-stage2-plan.md) and
 [2a](../../data/story_stage2_admission_evidence.json) and
 [2c](../../data/story_stage2c_admission_evidence.json)) are the story-history
 profiles plus a `story_crossing` group. The 2a window is a bounded experimental
-scenario; the 2c window is unplayed until its gate. They own story steps inside
+scenario; the 2c window passed its gameplay gate with one direction of
+the Zenan-to-Zombor step unplayed ([validation](../implementation/story-crossing-2c-validation.md)). They own story steps inside
 two windows, and only on a sidecar-backed return whose ancestor,
 source and template are world saves of the same window, each with its counter on
 that counter's world map. A hop that falls outside the windows or mixes them is
@@ -426,8 +427,9 @@ Template-owned across the era change: DS mode bytes, music (SNES `0x5AE`, DS
 `0xD58`, DS world song `0x2082`), battle settings (SNES `0x589`, DS `0xD42`), DS
 locals, minimap and area registry. Route bans (a skipped Gold Helm, an inn rest,
 chest 31) are refused as `not supported in the 2c window` with the fallback to an
-earlier world save or a default profile. The stage 2c gameplay gate has not
-run.
+earlier world save or a default profile. The stage 2c gameplay gate passed for
+Legs A and C and every reachable control; a DS-played Zenan-to-Zombor step
+(Leg B) is blocked at the Zombor battle and unplayed.
 
 ## DS → SNES boundary
 

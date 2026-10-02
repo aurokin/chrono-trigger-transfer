@@ -819,7 +819,7 @@
       "qualifications": [
         "One window and one boundary (the Bike Key); Robo's join, the Factory and later eras are outside it.",
         "The Seed world save at counter 0x35 and counters outside the crossing windows reject; a hop that mixes windows rejects.",
-        "The same profiles also implement the stage 2c window (Heckran to Zombor, counters 0x51/0x57/0x5A across the 1000 A.D. to 600 A.D. era change, docs/research/story-stage2c-plan.md). It is unplayed until its gameplay gate passes and is not part of this scenario; its route bans (a skipped Gold Helm, an inn rest, Guardia Kitchen chest 31) reject, with an earlier world save or a default profile as the fallback.",
+        "The same profiles also implement the stage 2c window (Heckran to Zombor); see the story-crossing-2c scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -835,6 +835,47 @@
         "offline_manifests": [
           "data/story_crossing_transport_cases.json",
           "data/story_crossing_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "story-crossing-2c",
+      "evidence_level": "bounded experimental story crossing",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "World saves in the Heckran-Zenan-Zombor window (story counter 0x51 on world 0x1F0; 0x57 and 0x5A on world 0x1F1) returning onto the same original save, bound to a sidecar written by a story_crossing first hop.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "story counter 0x51 -> 0x57 -> 0x5A, the Truce Canyon pillar 0x0A6&01, the Jerky chain 0x0A9&1E, Zenan Bridge bits 0x19A&07 and the location across the 1000 A.D. to 600 A.D. era change with DS world copies"
+      ],
+      "template_owned": [
+        "party roster, keys, magic access, DS-only script block, world song byte, music, DS locals, minimap and registries"
+      ],
+      "known_losses": [
+        "none accepted: route bans, out-of-window, regression, fork, partial crossing, foreign or other-profile sidecar rejects output"
+      ],
+      "qualifications": [
+        "Legs A and C and every reachable control passed; a DS-played Zenan-to-Zombor step (Leg B) is blocked at the Zombor battle and unplayed.",
+        "The gate's DS Heckran anchor is a native replay (amendment A0), because walking the Proto Dome Portal corridor raises the non-history counter 0x14C; saves whose 0x14C differ cannot join.",
+        "Route bans: a skipped Gold Helm, an inn rest and Guardia Kitchen chest 31 reject, with an earlier world save or a default profile as the fallback.",
+        "Music was checked through memory and save bytes only.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-crossing-2c-validation.md",
+          "docs/research/story-stage2c-plan.md"
+        ],
+        "data": [
+          "data/story_crossing_2c_runtime_validation.json",
+          "data/story_crossing_2c_reload_validation.json",
+          "data/story_stage2c_admission_evidence.json"
+        ],
+        "offline_manifests": [
+          "data/story_crossing_2c_transport_cases.json",
+          "data/story_crossing_2c_reload_cases.json"
         ]
       }
     },

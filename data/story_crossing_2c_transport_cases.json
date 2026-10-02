@@ -1,0 +1,690 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "story-crossing-2c-legA-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned.srm",
+        "sha256": "33b13662439cc029883e51e8548e2fe4544df5768bb1fb8a264e65c76be707ae",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 299,
+          "next_tech_tp": 70
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 144,
+          "next_tech_tp": 60
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "f7bb65880146cda4af3f031279ec145279e7961be3091d92a8326d6fe3b6efb8"
+    },
+    {
+      "id": "story-crossing-2c-legA-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A2e/frozen/played.sav",
+        "sha256": "9cacd1ea1d17bae846b4b8d3e60257f187edf21a931af569f0b529a074f71f65",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+        "sha256": "9a4a1f508211cb12a6a9a83369b766c6ac8f8fe7db1e7bec9fc95e98b1ca623d"
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 301,
+          "next_tech_tp": 68
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 146,
+          "next_tech_tp": 58
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "50c65587e01e4a0302d688621320dcece28f24eb15b5bd23715db81a06a2ab36",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legA-anchor-snes-to-ds",
+        "source_kind": "DS world save at (31,56) after counter 51->57 (Telepod gate, Truce Canyon pillar, captain, castle, chef, Jerky, Jerky given, Gold Helm), game-written, frozen; the era-change hop",
+        "source_reload_case": "story-crossing-2c-ds-A2f"
+      }
+    },
+    {
+      "id": "story-crossing-2c-legA-second-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-A4c/frozen/played.srm",
+        "sha256": "80a62edce178731bd8972e2b4834b6a12bc8182dfd01cd1174f785b390d5ab5e",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A2e/frozen/played.sav",
+        "sha256": "9cacd1ea1d17bae846b4b8d3e60257f187edf21a931af569f0b529a074f71f65",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+        "sha256": "e1806f923f311c39b0fe0539da0acc611de7867e54899f597a31ca5bcccecc50"
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 315,
+          "next_tech_tp": 54
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 170,
+          "next_tech_tp": 34
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "3e76337c60d8753ef2d6d37fe790d96d61b41d8a48253c8f221008a89a8efc18",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legA-return-ds-to-snes",
+        "source_kind": "SNES world save at (31,65) after counter 57->5A (bridge battles, Zombor), game-written, frozen",
+        "source_reload_case": "story-crossing-2c-snes-A4d"
+      }
+    },
+    {
+      "id": "story-crossing-2c-legB-anchor-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "95": 2,
+        "124": 3,
+        "171": 1,
+        "189": 2,
+        "190": 24,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 3
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 198,
+          "next_tech_tp": 148
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 139,
+          "next_tech_tp": 138
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "357925bd005c9cbe81e253e14fa036ff17b1e29a8e1c34777165c86ec0890465"
+    },
+    {
+      "id": "story-crossing-2c-legB-return-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-B2d/frozen/played.srm",
+        "sha256": "48fd431f34073313e8f397bfa2de7db9e097d9ae26f8974c10978ccecb469ca2",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+        "sha256": "6a3bae0a2ef7f46ad9610ef70f42239c65234913bcc0101c686c0e4eb5020457"
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "92": 1,
+        "93": 1,
+        "95": 2,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 3,
+        "190": 22,
+        "192": 3,
+        "193": 2,
+        "198": 6,
+        "199": 3,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 203,
+          "next_tech_tp": 143
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 144,
+          "next_tech_tp": 133
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "1fb2bd6117f0dacc6be38640f5183320e490b7f4a0b80fd0e91a795272059ea8",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legB-anchor-ds-to-snes",
+        "source_kind": "SNES world save at (31,56) after counter 51->57, game-written, frozen; the era-change hop written onto DS",
+        "source_reload_case": "story-crossing-2c-snes-B2e"
+      }
+    },
+    {
+      "id": "story-crossing-2c-legC-anchor-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned.srm",
+        "sha256": "33b13662439cc029883e51e8548e2fe4544df5768bb1fb8a264e65c76be707ae",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/D-Heck2.sav",
+        "sha256": "972b2c5a3c780844ad3074956794bbb23ea2d93c764ede40ec234866c71c25c0",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "171": 1,
+        "192": 8,
+        "193": 2,
+        "198": 4,
+        "200": 3
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 299,
+          "next_tech_tp": 70
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 144,
+          "next_tech_tp": 60
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "f7bb65880146cda4af3f031279ec145279e7961be3091d92a8326d6fe3b6efb8"
+    },
+    {
+      "id": "story-crossing-2c-legC-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-LC2b/frozen/played.sav",
+        "sha256": "6289e5ec8c1b2eb6489254e0715cb40cc8592619b9033e82d4ce68e260074904",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/LC1/LC1-anchor.sav.saveconv.sidecar.json",
+        "sha256": "9a4a1f508211cb12a6a9a83369b766c6ac8f8fe7db1e7bec9fc95e98b1ca623d"
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 315,
+          "next_tech_tp": 54
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 170,
+          "next_tech_tp": 34
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "ad05f827559951f61459607e2b4c576ebf1f2aaeb49e8b74b44703d969de2620",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legC-anchor-snes-to-ds",
+        "source_kind": "DS world save at (31,65) after counter 51->57->5A (Leg A's DS 51->57 half, then a fresh branch across the bridge and Zombor); the one-conversion 51->5A era-change hop",
+        "source_reload_case": "story-crossing-2c-ds-LC2c"
+      }
+    },
+    {
+      "id": "story-crossing-2c-p1-return-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-P1b/frozen/P1-source.sav",
+        "sha256": "ec9daca3385c54e07340ed95e8344205eaf01ea2207a95ce425189aac4a66105",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/inputs/S-Heck-aligned-allslots.srm",
+        "sha256": "ce40bba727162c87ce74580acda9620854bbcc104c802b73e60f4ebbbfabe7ce",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+        "sha256": "9a4a1f508211cb12a6a9a83369b766c6ac8f8fe7db1e7bec9fc95e98b1ca623d"
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 3,
+        "192": 9,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 310,
+          "next_tech_tp": 59
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 155,
+          "next_tech_tp": 49
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "09136ec804ef1ae07b550fe478abf24c4b55df715b139b2417532c7a3e9602b8",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legA-anchor-snes-to-ds",
+        "source_kind": "DS world save at (55,27) after the Leg A 0x57 source went to the End of Time, lost Spekkio's fight (0x1EC 01) and walked out through forced Truce Canyon battles (0x1EC back to 00)",
+        "source_reload_case": "story-crossing-2c-ds-P1c"
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K1-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A7b/frozen/C1-source.sav",
+        "sha256": "00e2801e1ff9e292ee5507779680551461dd65f20c31f957df9deb78f417d017",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-A4c/frozen/played.srm",
+        "sha256": "80a62edce178731bd8972e2b4834b6a12bc8182dfd01cd1174f785b390d5ab5e",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/A6/A6-return.sav.saveconv.sidecar.json",
+        "sha256": "d0277fae754367cdf017d12a331cdf53df1e524d1617fa97dc08e2a65b92e31a"
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 2,
+        "192": 5,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 318,
+          "next_tech_tp": 51
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 176,
+          "next_tech_tp": 28
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "9c953e2343e3c089854632407dbbe2568805c593f023a75960ca3bcaf936a6b5",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legA-second-return-snes-to-ds",
+        "source_kind": "DS world save after the A6 output, the bridge check and two Truce Canyon battles; empty story delta",
+        "source_reload_case": "story-crossing-2c-ds-A7c"
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K2-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-K2a/frozen/immediate.srm",
+        "sha256": "a34817021704aca1e21eaae900411c20bed8cce7d574f3973511d7a7dfd08eb3",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-A7b/frozen/C1-source.sav",
+        "sha256": "00e2801e1ff9e292ee5507779680551461dd65f20c31f957df9deb78f417d017",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/K1/C1-return.srm.saveconv.sidecar.json",
+        "sha256": "a335bd11fab7276218b0b322a883028eae52aee5dcf156ca2fc8073d986600ad"
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 2,
+        "192": 5,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 318,
+          "next_tech_tp": 51
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 176,
+          "next_tech_tp": 28
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "99b4dac0b6a253ad90781e2b45588f83dda72c92b21001a03835bde757458a44",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-continuation-K1-ds-to-snes",
+        "source_kind": "SNES immediate world save of the K1 output, no play; empty story delta",
+        "source_reload_case": "story-crossing-2c-snes-K2b"
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K5-snes-to-ds",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-LC4c/frozen/K5-source.srm",
+        "sha256": "9608aa9051fe2b7b9c714e5d0c84f7dc7026ea6c7cc731b3cac3188453db8606",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-LC2b/frozen/played.sav",
+        "sha256": "6289e5ec8c1b2eb6489254e0715cb40cc8592619b9033e82d4ce68e260074904",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/LC3/LC3-return.srm.saveconv.sidecar.json",
+        "sha256": "dab09b067eee70cb0cc0399b6969fcca961f310c2b588e6772141354fd673943"
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 318,
+          "next_tech_tp": 51
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 173,
+          "next_tech_tp": 31
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "3004c2f9853df19ee2a321cd6dad00a7fb0b7d44dee34bac276cd384ddad8e13",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-legC-return-ds-to-snes",
+        "source_kind": "SNES world save after the LC3 output, the C4 checks and one Truce Canyon battle; empty story delta",
+        "source_reload_case": "story-crossing-2c-snes-LC4d"
+      }
+    },
+    {
+      "id": "story-crossing-2c-continuation-K6-ds-to-snes",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-K6a/frozen/immediate.sav",
+        "sha256": "d30d85b15abb01c9c43f34b4a61f6ecce5f826350577cbeee179f887fb487cb5",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-LC4c/frozen/K5-source.srm",
+        "sha256": "9608aa9051fe2b7b9c714e5d0c84f7dc7026ea6c7cc731b3cac3188453db8606",
+        "slot": 1
+      },
+      "sidecar": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/conversions/K5/K5-return.sav.saveconv.sidecar.json",
+        "sha256": "629cc4e61912639641e6e3b2cb985756fe25aeefa03d3368ba5da0bc3fe4f979"
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "2": 1,
+        "15": 1,
+        "17": 1,
+        "46": 1,
+        "91": 2,
+        "93": 1,
+        "95": 1,
+        "124": 3,
+        "128": 1,
+        "171": 1,
+        "189": 1,
+        "192": 4,
+        "193": 2,
+        "198": 4,
+        "200": 3,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 318,
+          "next_tech_tp": 51
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 173,
+          "next_tech_tp": 31
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "16c832c9f974b670f1e4e28d5d012d37e2d035ced9710f4f7cdcd904505922e9",
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-crossing-2c-continuation-K5-snes-to-ds",
+        "source_kind": "DS immediate world save of the K5 output, no play; empty story delta",
+        "source_reload_case": "story-crossing-2c-ds-K6b"
+      }
+    }
+  ]
+}

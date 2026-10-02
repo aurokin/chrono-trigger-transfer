@@ -55,6 +55,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Story crossing (stage 2a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the 2300 A.D. window (counter 33/34/37) returning onto the same original save, bound to a story sidecar | Story counter, Arris Dome and rat-password bits, the Bike Key and location across the Bike Key boundary, plus the stage 1a history | None accepted; out-of-window, regression, fork, partial crossing or foreign sidecar rejects | [Story crossing](story-crossing-validation.md) |
+| Story crossing (stage 2c) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the Heckran-Zenan-Zombor window (counter 0x51/0x57/0x5A) returning onto the same original save, bound to a story sidecar | Story counter, the Truce Canyon pillar, Jerky chain and Zenan Bridge bits, and location across the 1000 A.D. to 600 A.D. era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2c](story-crossing-2c-validation.md) |
 | Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
 
@@ -71,13 +72,10 @@ part of each claim. Examples:
 - The accessory block covers one chest-acquired accessory between two characters.
 - The KO block never saves 0 HP: ordinary battles leave a KO'd member at 1 HP.
 - A later `0x21` rescue output is not an admitted source.
-- The story-crossing profiles also implement the stage 2c window (Heckran to
-  Zombor, counters `0x51`/`0x57`/`0x5A` across the 1000 A.D. → 600 A.D. era
-  change). It is unplayed until its
-  [gameplay gate](../research/story-stage2c-plan.md#3-gameplay-gate-2c) passes
-  and is not part of the stage 2a claim. It refuses its route bans (a skipped
-  Gold Helm, an inn rest, Guardia Kitchen chest 31); the fallback is an earlier
-  world save or a default profile.
+- The stage 2c window (Heckran to Zombor) refuses its route bans (a skipped
+  Gold Helm, an inn rest, Guardia Kitchen chest 31) and any Proto Dome Portal
+  corridor count (`0x14C`) that differs between the saves; the fallback is an
+  earlier world save or a default profile.
 
 The rescue 11-case offline report under local data is the checker output of
 `repeatable_transport_cases.json`. Its IDs, inputs and expected counts match
@@ -105,7 +103,7 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossing and the unplayed stage 2c window); whole event-buffer copies;
+  crossings and the stage 2c window); whole event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
 - Later recruitment and travel; story and event transport across the prison

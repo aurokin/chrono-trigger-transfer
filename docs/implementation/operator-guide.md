@@ -837,7 +837,9 @@ return writes the counter, the Truce Canyon pillar bit `0x0A6&01`, the Jerky
 chain `0x0A9&1E`, the Zenan Bridge bits `0x19A&07` and the location, which
 moves the party between eras. No key moves. The DS world copies follow the
 written primary tile on both eras; the warning names the window and the bans
-below. Its gameplay gate has not run.
+below. Its gameplay gate passed for Legs A and C
+([validation](story-crossing-2c-validation.md)); a DS-played Zenan-to-Zombor
+step is unplayed.
 
 Not supported in this window (the conversion is refused):
 

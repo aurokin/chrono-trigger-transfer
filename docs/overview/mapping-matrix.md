@@ -24,7 +24,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 |---|---|---|---|---|
 | Save count | `0x59C` (1 byte) | `0x0D48` (u32) | Implemented | Direct numeric widening |
 | Gold | `0x5E0` (3 bytes) | `0x0D44` (u32) | Implemented | Clamp to DS-safe range if needed |
-| Party slot 1 | `0x580` | `0x0D38` | Implemented | Active IDs `00..06`; inactive IDs `80..86` retain identity. Only template active positions are reordered. |
+| Party slot 1 | `0x580` | `0x0D38` | Implemented | Active IDs `00..06`; inactive IDs `80..86` retain identity. Only template active positions are reordered; the story-crossing profiles write the whole roster on Robo's join (2b). |
 | Party slot 2 | `0x581` | `0x0D39` | Implemented | Same verified roster ordering as slot 1 |
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
 | Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
@@ -53,7 +53,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside their windows (only the primary is validated, as a window pair; the secondary and tertiary are copied unchecked); the 2c window moves the party from the 1000 A.D. map `0x1F0` to the 600 A.D. map `0x1F1`; arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`, or `0x51`/`0x57`/`0x5A`) and the admitted story bits of the hop's window (Arris Dome; or Truce Canyon pillar, Jerky chain and Zenan Bridge); no whole-buffer mapping |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`/`0x3C`, or `0x51`/`0x57`/`0x5A`) and the admitted story bits of the hop's window (Arris Dome, Proto Dome and the Lab 32 race; or Truce Canyon pillar, Jerky chain and Zenan Bridge); no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -61,7 +61,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Magic access | `0x07E3`, 1 byte | `0x0408`, 1 byte | Implemented | Own low seven character bits; preserve bit 7 |
 | Total TP | character `+0x16` (u24le) | character `+0x20` (u32le) | Implemented | Shared range 0..9,999,999 |
 | TP to next tech | character `+0x2D` (u16le) | character `+0x3C` (u16le) | Implemented | Remaining countdown |
-| Extras (Dojo) tech list | none | `0x20BB`, 15 bytes | SNES → DS only, with tech transport | Owned by every DS profile with `characters` (not `safe_v1`) when it transfers techs: template OR the bits the game's rule derives from the owned masks and joined mask `0x0D41`; never cleared ([research](../research/ds-only-state.md)) |
+| Extras (Dojo) tech list | none | `0x20BB`, 15 bytes | SNES → DS only, with tech transport | Owned by every DS profile with `characters` (not `safe_v1`) when it transfers techs: template OR the bits the game's rule derives from the owned masks and joined mask `0x0D41` (re-derived after Robo's join writes `F8`); never cleared ([research](../research/ds-only-state.md)) |
 
 ## Validation limits
 
@@ -348,6 +348,7 @@ event bits that the [admission table](../../src/saveconv/data/story_admission_ta
 | Chests 9, 24 | Prison storage room, prison stairwells | `0x002&02`, `0x004&01` |
 | Chests 28, 30 | Truce Canyon (Power Glove), Queen's chamber 600 | `0x004&10`, `0x004&40` |
 | Chests 109, 110, 111 | Lab 16 West | `0x00E&20/40/80` |
+| Chest 119 (change S1, stage 2b plan) | Lab 32 West Entrance | `0x00F&80` |
 | Chest 208 | Arris Dome food locker | `0x01B&01` |
 | Chest 235 | Queen's tower 600 | `0x01E&08` |
 | Chest 246 | Guardia prison tower | `0x01F&40` |
@@ -373,40 +374,61 @@ NPC continues its dialogue.
 ## Experimental story crossing
 
 `chrono_trigger.ds.story_crossing_experimental` and
-`chrono_trigger.snes.story_crossing_experimental` (story transport stages 2a
-and 2c; plans [2a](../research/story-stage2-plan.md) and
+`chrono_trigger.snes.story_crossing_experimental` (story transport stages 2a,
+2b and 2c; plans [2a](../research/story-stage2-plan.md),
+[2b](../research/story-stage2b-plan.md) and
 [2c](../research/story-stage2c-plan.md), evidence
-[2a](../../data/story_stage2_admission_evidence.json) and
+[2a](../../data/story_stage2_admission_evidence.json),
+[2b](../../data/story_stage2b_admission_evidence.json) with the
+[recorded rosters](../../data/story_stage2b_native_rosters.json), and
 [2c](../../data/story_stage2c_admission_evidence.json)) are the story-history
-profiles plus a `story_crossing` group. The 2a window is a bounded experimental
-scenario; the 2c window passed its gameplay gate with one direction of
-the Zenan-to-Zombor step unplayed ([validation](../implementation/story-crossing-2c-validation.md)). They own story steps inside
+profiles plus a `story_crossing` group. The Bike Key boundary (2a) is a bounded
+experimental scenario; the 2c window passed its gameplay gate with one direction
+of the Zenan-to-Zombor step unplayed ([validation](../implementation/story-crossing-2c-validation.md));
+Robo's join (2b) is unplayed until its gate. They own story steps inside
 two windows, and only on a sidecar-backed return whose ancestor,
 source and template are world saves of the same window, each with its counter on
 that counter's world map. A hop that falls outside the windows or mixes them is
 refused.
 
-The 2a window is the Bike Key boundary: 2300 A.D. world saves (map `0x1F2`) at
-counter `0x33`, `0x34` or `0x37`:
+The 2300 A.D. window, labelled 2b, runs from the Bike Key boundary (2a) through
+Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
+`0x37` or `0x3C`:
 
 | Owned field | SNES | DS | Rule |
 |---|---|---|---|
-| Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x33`, `0x34`, `0x37` only; never falls |
+| Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x33`, `0x34`, `0x37`, `0x3C` only; never falls; `0x3C` only from an ancestor at `0x37` |
 | Arris Dome bits | `0x0A4&01/20/40`, `0x0EC&01/20/40` | same events | `&01` bits set-only; console toggles `0x0A4&20/40` are values |
-| Chests in the window | stage 1a `0x00E&E0`, `0x01B&01` | same | As stage 1a |
+| Proto Dome and race | `0x148&0F`, `0x150&03` (who stayed: `01` Marle, `02` Lucca), `0x150&04/08` (battles), `0x154&0F` (race) | same events | Values, battles set-only; pinned per counter: `0x148` and the battles `0x150&0C` `00` below `0x3C` (`0x148` `0F` at it), `0x150&03` set exactly at `0x3C`, `0x154` `00` at `0x33`/`0x34`, `00` or `09` at `0x37` and `09` at `0x3C` |
+| Roster | `0x580..0x588` | `0xD38..0xD40` | Join hop only (`0x37` to `0x3C`): copied from the source, which must hold a recorded layout (any active order; reserve `82 01` or `01 82` with Marle staying, `02 81` with Lucca staying); otherwise target-owned and equal to the ancestor's |
+| Joined mask | `0x5AF` | `0xD41` | Join hop only: `F8`; `E8` before `0x3C` on every save |
+| DS join bytes | none | `0xD5A`, `0x20AE` | Join hop only: template value OR `0x08` (Robo); DS tech registry re-derived with `F8` |
+| Chests in the window | stage 1a `0x00E&E0`, `0x00F&80`, `0x01B&01` | same | As stage 1a |
 | Bike Key | `D5` at the lowest bag index the ordinary plan leaves empty | `5006` in the next empty key entry from `0x0BB4`; a full or holed key list rejects | Gain of one only; other keys stay with the template and must equal the ancestor's |
 | Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source; only the primary is validated (`0x1F2`, template equal to the ancestor); secondary and tertiary (the last field, e.g. `0x0D6`) are unchecked |
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 |
 
-The roster and joined mask are never written and must equal the ancestor's.
+Outside Robo's join the roster and joined mask are never written and must
+equal the ancestor's. A reserve or joined change between two `0x3C` saves (a
+Proto Dome swap after a carried join) is refused; a join whose source swapped
+before saving carries that recorded roster. The template's party must equal the
+ancestor's on every hop. The join's only stripped loss is the exact
+party-membership loss for Robo in and the stay-behind member out.
+Template-owned on a join: DS `0xD6F`, `0x20AC` and the item registry, and SNES
+`0x41..0x4E` of Robo's block (`FF` until his first SNES battle).
 Template-owned and guarded: the DS-only script block `0x2129..0x2178` and
 `0x43A`/`0x43B` (must hold the window value), event `0x1E0` (equal on every save
 and in the tech plan), SNES `0x803..0x815`, music, battle cursor, DS locals,
 minimap and registries. The Bike Key must be held exactly from counter `0x37`
 on, and the Seed never, on the source, template and planned output. The only
-player loss a crossing removes is the Bike Key loss its write replaces. The
+player loss a crossing removes is the Bike Key loss its write replaces, plus
+the membership loss on a join. Route bans (entering the Factory, a Proto Dome
+swap between two `0x3C` saves, meeting Johnny without racing or winning the
+race, the Bike Key and the join in one conversion) are refused as `not
+supported in the 2b window` with the fallback to an earlier world save or a default profile. The
 stage 2a gameplay gate passed in both directions
-([validation](../implementation/story-crossing-validation.md)).
+([validation](../implementation/story-crossing-validation.md)); the 2b gate has
+not run.
 
 The 2c window is Heckran to Zombor, across the era change: counter `0x51` on the
 1000 A.D. map `0x1F0`, and `0x57` and `0x5A` on the 600 A.D. map `0x1F1`.
@@ -420,8 +442,9 @@ The 2c window is Heckran to Zombor, across the era change: counter `0x51` on the
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 on both eras |
 
 No key moves in 2c; the keys must equal the ancestor's, and the Seed and the
-Jerky are never held. Each window may change only its own story bits (2a:
-`0x000`, `0x0A4`, `0x0EC`; 2c: `0x000`, `0x0A6`, `0x0A9`, `0x19A`); chest and
+Jerky are never held. Each window may change only its own story bits (2b:
+`0x000`, `0x0A4`, `0x0EC`, `0x148`, `0x150`, `0x154`; 2c: `0x000`, `0x0A6`,
+`0x0A9`, `0x19A`); chest and
 Truce Inn entries are shared. The DS-only block must hold `0x2138 = 07` in 2c.
 Template-owned across the era change: DS mode bytes, music (SNES `0x5AE`, DS
 `0xD58`, DS world song `0x2082`), battle settings (SNES `0x589`, DS `0xD42`), DS

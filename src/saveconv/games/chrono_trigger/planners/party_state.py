@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
@@ -14,6 +14,19 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME, PARTY_INACTIVE_IDS
+
+# The reasons ``guard_party_reordering`` preserves the target party for; the story crossing
+# matches the membership reason exactly when it strips the loss of Robo's join.
+UNCONFIRMED_TARGET_REASON: Final[str] = (
+    "decoded, confirmed target party is required for safe active-party reordering"
+)
+MEMBERSHIP_REASON: Final[str] = (
+    "active party membership differs or contains duplicates; preserve target "
+    "because reserve roster and joined flags are not owned"
+)
+UNKNOWN_POSITIONS_REASON: Final[str] = (
+    "confirmed native target party positions are required to preserve inactive IDs"
+)
 
 
 def _native_party_ids(raw: object) -> list[int] | None:
@@ -83,7 +96,7 @@ def guard_party_reordering(
         or target.meta["source"]["format"] != meta.target_format
         or target.confidence.get("canonical.party.active") != "confirmed"
     ):
-        reason = "decoded, confirmed target party is required for safe active-party reordering"
+        reason = UNCONFIRMED_TARGET_REASON
     else:
         target_party = target.canonical["party"]["active"]
         if (
@@ -91,12 +104,9 @@ def guard_party_reordering(
             or len(set(target_party)) != len(target_party)
             or set(source_party) != set(target_party)
         ):
-            reason = (
-                "active party membership differs or contains duplicates; preserve target "
-                "because reserve roster and joined flags are not owned"
-            )
+            reason = MEMBERSHIP_REASON
         elif target_active_party_indices(target) is None:
-            reason = "confirmed native target party positions are required to preserve inactive IDs"
+            reason = UNKNOWN_POSITIONS_REASON
     if reason is None:
         return None
     return ConversionPlan(

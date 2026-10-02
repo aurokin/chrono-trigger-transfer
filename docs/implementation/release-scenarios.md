@@ -76,6 +76,14 @@ part of each claim. Examples:
   Gold Helm, an inn rest, Guardia Kitchen chest 31) and any Proto Dome Portal
   corridor count (`0x14C`) that differs between the saves; the fallback is an
   earlier world save or a default profile.
+- The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
+  counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
+  on DS, Robo's name-entry and Extras bits. 2b is unplayed until its
+  [gameplay gate](../research/story-stage2b-plan.md#9-gameplay-gate-2b) passes
+  and is not part of the stage 2a claim. It refuses its route bans (entering the
+  Factory, a Proto Dome swap between two `0x3C` saves, meeting Johnny without
+  racing or winning the race, the Bike Key and the join in one conversion); the
+  fallback is an earlier world save or a default profile.
 
 The rescue 11-case offline report under local data is the checker output of
 `repeatable_transport_cases.json`. Its IDs, inputs and expected counts match

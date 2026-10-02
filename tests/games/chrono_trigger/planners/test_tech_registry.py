@@ -107,6 +107,52 @@ def test_a_written_joined_mask_replaces_the_template_mask() -> None:
     assert {w.offset - ds.TECH_REGISTRY_OFFSET for w in added} == {1, 2, 7}
 
 
+def _joined_write(
+    value: int, *, offset: int = ds.JOINED_MASK_OFFSET, length: int = 1
+) -> PatchWrite:
+    return PatchWrite(
+        space="slot",
+        field="canonical.party.joined_mask",
+        offset=offset,
+        length=length,
+        encoding="u8" if length == 1 else "u16le",
+        planner="story_crossing",
+        value_preview=value,
+    )
+
+
+def test_a_rerun_is_idempotent_and_takes_a_later_joined_write() -> None:
+    """The story crossing writes the joined mask after the first run and re-runs this: the
+    re-run replaces the earlier registry writes, as if the joined write had come first."""
+
+    target, plan = _target(bytes(15), 0x80)
+    once = apply_tech_registry(plan, target=target)
+    assert {w.offset - ds.TECH_REGISTRY_OFFSET for w in once.writes[len(plan.writes) :]} == {7}
+    assert apply_tech_registry(once, target=target) == once
+
+    joined = _joined_write(0xE0)
+    rerun = apply_tech_registry(replace(once, writes=(*once.writes, joined)), target=target)
+
+    assert rerun == apply_tech_registry(replace(plan, writes=(*plan.writes, joined)), target=target)
+    added = rerun.writes[len(plan.writes) + 1 :]
+    assert {w.offset - ds.TECH_REGISTRY_OFFSET for w in added} == {1, 2, 7}
+
+
+@pytest.mark.parametrize(
+    "joined",
+    [
+        (_joined_write(0xE0), _joined_write(0xF0)),
+        (_joined_write(0xE0E0, offset=ds.JOINED_MASK_OFFSET - 1, length=2),),
+    ],
+    ids=["two-writes", "multi-byte"],
+)
+def test_any_write_over_the_joined_mask_but_one_byte_raises(joined: tuple[PatchWrite, ...]) -> None:
+    target, plan = _target(bytes(15), 0xE0)
+
+    with pytest.raises(ValueError, match="at most one 1-byte write"):
+        apply_tech_registry(replace(plan, writes=(*plan.writes, *joined)), target=target)
+
+
 def test_plans_without_transported_techs_or_a_ds_target_are_unchanged() -> None:
     target, plan = _target(bytes(15), 0xE0)
     preserved = replace(plan, writes=())

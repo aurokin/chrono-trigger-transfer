@@ -594,3 +594,15 @@ Recorded natively in `local-data/runtime-probe/story-stage2b-step0-20261001/`
 - **Consequence for the design.** Because same-choice layouts are identical, the
   output can take the source's roster for a recorded layout instead of the
   target platform's own recording; J8 still rejects layouts not yet recorded.
+
+## Implementation notes (October 1)
+
+- **Swaps.** Because J3 admits both Marle-staying reserve orders, a join hop
+  whose source swapped (and swapped back) before saving is accepted and carries
+  that recorded roster. J6 rejects only a party change between two `0x3C` saves.
+- **Pins below the join.** At `0x33`/`0x34` W11 pins `0x148`, `0x150&0C` and
+  `0x154` to `00`; at `0x37` `0x154` may also be `09` (a lost race), and
+  `0x148` and `0x150&0C` stay `00`.
+- **Won race (unverified).** "A won race rejects" assumes a won race never
+  leaves `0x154&0F` at `09`. A won race's value is unobserved; if it were `09`,
+  it would pass as a lost race.

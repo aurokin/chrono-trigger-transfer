@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import CapabilityProfile
@@ -11,7 +11,8 @@ from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 
-_CHARACTER_FIELDS = (
+# The guarded fields of each character record; history transport requires a write for each.
+CHARACTER_FIELDS: Final[tuple[str, ...]] = (
     "level",
     "exp",
     "next_level_exp",
@@ -94,7 +95,7 @@ def _required_coupled_fields() -> set[str]:
     fields = {
         f"canonical.characters.{name}.{field}"
         for name in CHARACTER_NAMES
-        for field in _CHARACTER_FIELDS
+        for field in CHARACTER_FIELDS
     }
     fields.update(f"canonical.names.characters.{name}" for name in CHARACTER_NAMES)
     fields.update(("canonical.names.epoch", "canonical.techs.magic_access_mask"))

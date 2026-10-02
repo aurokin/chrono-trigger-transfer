@@ -214,20 +214,21 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (4, 4)
+    assert (document["version"], _TABLE.version) == (6, 6)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_2a_and_2c_entries() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
         if entry.admission == "admitted"
     }
-    chests = (9, 24, 28, 30, 109, 110, 111, 208, 235, 246)
+    # Stage 1a chests, and chest 119 from change S1 of the stage 2b plan.
+    chests = (9, 24, 28, 30, 109, 110, 111, 119, 208, 235, 246)
     story_2a = {
         (0x000, 0xFF, "value"),
         (0x0A4, 0x01, "bitfield"),
@@ -236,6 +237,13 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_and_2c_entries() -> None:
         (0x0EC, 0x01, "bitfield"),
         (0x0EC, 0x20, "bitfield"),
         (0x0EC, 0x40, "bitfield"),
+    }
+    story_2b = {
+        (0x148, 0x0F, "value"),
+        (0x150, 0x03, "value"),
+        (0x150, 0x04, "bitfield"),
+        (0x150, 0x08, "bitfield"),
+        (0x154, 0x0F, "value"),
     }
     story_2c = {
         (0x0A6, 0x01, "bitfield"),
@@ -249,10 +257,11 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_and_2c_entries() -> None:
         == {(1 + (chest >> 3), 1 << (chest & 7), "bitfield") for chest in chests}
         | {(0x144, mask, "bitfield") for mask in (0x04, 0x08, 0x10, 0x20)}
         | story_2a
+        | story_2b
         | story_2c
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37, 0x51, 0x57, 0x5A}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x51, 0x57, 0x5A}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
@@ -264,15 +273,11 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_and_2c_entries() -> None:
     nominated = {(e.index, e.mask) for e in _TABLE.entries if e.admission == "nominated"}
     assert {
         (0x0EC, 0x10),
-        (0x00F, 0x80),
         (0x010, 0x02),
         (0x010, 0x04),
         (0x010, 0x08),
         (0x058, 0x25),
         (0x05C, 0x20),
-        (0x148, 0x0F),
-        (0x150, 0x0F),
-        (0x154, 0x0F),
         (0x004, 0x80),
         (0x166, 0x7D),
     } <= nominated
@@ -535,17 +540,17 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
         "within_scope": False,
     }
 
-    played = _snes_slot(events={0x000: 0x33, 0x148: 0x0F})
+    played = _snes_slot(events={0x000: 0x33, 0x058: 0x04})
     changed = _return_report(played, origin, baseline)
     assert changed["verdict"] == "rejected"
     assert changed["events"] == [
         {
-            "index": "0x148",
+            "index": "0x058",
             "ancestor": "0x00",
-            "source": "0x0F",
-            "changed_bits": "0x0F",
+            "source": "0x04",
+            "changed_bits": "0x04",
             "admission": "nominated",
-            "reason": "0x148&0F is nominated only; not admitted for writing",
+            "reason": "0x058&25 is nominated only; not admitted for writing",
         }
     ]
     # Table v3 admits the Arris Dome masks; the general return rule is not stage-scoped.

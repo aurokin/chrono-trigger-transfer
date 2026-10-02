@@ -278,7 +278,7 @@
  "swap_findings": [
   "From 00 03 01 | 02 81, a swap gives 00 03 02 | 01 82 on both platforms (SNES-L -> SNES-L-swap; DS-M-swap -> DS-M-back).",
   "Swapping the Marle-stays join layout 82 01 (DS-M) gives the Lucca-stays join layout 02 81 (DS-M-swap); swapping 01 82 (SNES-L-swap) also gives 02 81 (SNES-L-back).",
-  "The Marle-stays reserve therefore depends on the path: 82 01 after the join, 01 82 after a swap. A pinned per-choice layout (J3) would not cover a post-swap roster; J6 bans swaps at 0x3C anyway. 0x150 bit 0/1 flips with each swap; bits 2/3 (battles) are kept."
+  "The Marle-stays reserve therefore depends on the path: 82 01 after the join, 01 82 after a swap. J3 therefore records both Marle-stays reserve orders (82 01 and 01 82), so a join whose source swapped before saving carries its recorded roster; J6 rejects only a swap between two 0x3C saves. 0x150 bit 0/1 flips with each swap; bits 2/3 (battles) are kept."
  ],
  "whole_slot_diffs": {
   "SNES N2-pre (0x37 world, (56,45)) -> SNES-L": [

@@ -12,11 +12,13 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import replace
-from typing import cast
+from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+
+_REGISTRY_FIELD: Final[str] = "canonical.techs.ds_tech_registry"
 
 
 def derive_tech_registry(
@@ -54,18 +56,32 @@ def derive_tech_registry(
     return bytes(registry)
 
 
+def _without_registry(writes: Sequence[PatchWrite]) -> tuple[PatchWrite, ...]:
+    """The writes without an earlier run's registry writes, once the only write over the
+    joined mask ``0x0D41`` is checked to be the 1-byte write the derivation reads."""
+
+    joined = [w for w in writes if w.offset <= ds.JOINED_MASK_OFFSET < w.offset + w.length]
+    if len(joined) > 1 or any(write.length != 1 for write in joined):
+        raise ValueError(f"the joined mask 0x0D41 takes at most one 1-byte write: {joined}")
+    return tuple(write for write in writes if not write.field.startswith(_REGISTRY_FIELD))
+
+
 def apply_tech_registry(plan: ConversionPlan, *, target: object) -> ConversionPlan:
     """Add registry writes for a DS plan that transports learned tech masks.
 
     Runs last in ``build_profiled_plan``, after the checkpoint and household
-    passes, so a checkpoint's joined mask counts. Story history and sidecar
-    restoration run later in the direction and write neither the masks nor the
-    joined mask ``0x0D41``; a later pass that ever writes either must re-run this.
-    Plans that preserve the template's techs are returned unchanged.
+    passes, so a checkpoint's joined mask counts. Sidecar restoration runs later
+    in the direction and writes neither the masks nor the joined mask ``0x0D41``.
+    The story crossing writes the joined mask on Robo's join and re-runs this: a
+    re-run drops the registry writes of an earlier run before deriving, so it is
+    idempotent. Plans that preserve the template's techs are returned unchanged.
     """
 
-    written = {write.offset: write.value_preview for write in plan.writes if write.length == 1}
-    if plan.meta.target_format != "ds-raw" or ds.TECH_SINGLE_MASKS_OFFSET not in written:
+    if plan.meta.target_format != "ds-raw":
+        return plan
+    kept = _without_registry(plan.writes)
+    written = {write.offset: write.value_preview for write in kept if write.length == 1}
+    if ds.TECH_SINGLE_MASKS_OFFSET not in written:
         return plan
     assert isinstance(target, ChronoTriggerIr)
     native = target.native["source"]["format_specific"]
@@ -83,7 +99,7 @@ def apply_tech_registry(plan: ConversionPlan, *, target: object) -> ConversionPl
     writes = tuple(
         PatchWrite(
             space="slot",
-            field=f"canonical.techs.ds_tech_registry[{index}]",
+            field=f"{_REGISTRY_FIELD}[{index}]",
             offset=ds.TECH_REGISTRY_OFFSET + index,
             length=1,
             encoding="u8",
@@ -93,4 +109,4 @@ def apply_tech_registry(plan: ConversionPlan, *, target: object) -> ConversionPl
         for index, (old, new) in enumerate(zip(template, derived, strict=True))
         if old | new != old
     )
-    return replace(plan, writes=(*plan.writes, *writes))
+    return replace(plan, writes=(*kept, *writes))

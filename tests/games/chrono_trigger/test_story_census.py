@@ -18,7 +18,7 @@ import pytest
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite
 from saveconv.core.policies.mismatch_policy import compatible_policy
-from saveconv.core.sidecars.document import SidecarStory
+from saveconv.core.sidecars.document import SidecarStory, parse_sidecar_document
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.crosswalk import snes_to_ds_item
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
@@ -32,9 +32,13 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.story_crossing import (
+    BIKE_KEY_AND_JOIN_BAN,
+    WINDOW_2B,
     WINDOW_2C,
+    Window,
     crossing_plan,
     hop_failures,
+    join_plan,
     window_of,
 )
 from saveconv.games.chrono_trigger.planners.story_history import NO_SIDECAR_WARNING
@@ -772,8 +776,8 @@ def test_stage_2a_crossing_reproduces_the_whole_slot_simulation(case_id: str) ->
         assert sum(first <= offset <= last for offset in differing) == count
 
 
-def test_stage_2a_rejects_the_robo_join_return() -> None:
-    """d05 -> d10 crosses into stage 2b: counter 0x3C and a new roster."""
+def test_the_bike_key_and_robos_join_in_one_return_reject() -> None:
+    """d05 -> d10 crosses the Bike Key and Robo's join in one hop (W12)."""
 
     _, _, export = _convert(_S03, _D05, profiles=_CROSSING_PROFILES)
     assert export is not None
@@ -787,8 +791,8 @@ def test_stage_2a_rejects_the_robo_join_return() -> None:
     )
 
     error = _story_error(plan)
-    assert "outside the story-crossing windows: source counter 0x3C on map 0x1F2" in error
-    assert "not supported in the 2a window: roster, joined mask" in error
+    assert f"not supported in the 2b window: {BIKE_KEY_AND_JOIN_BAN}" in error
+    assert "not supported in the 2b window: roster, joined mask" in error
     assert _story_writes(plan) == []
 
 
@@ -831,10 +835,10 @@ def test_native_2c_window_saves_pass_the_window_guards(name: str) -> None:
 
 
 def _proposed_events(
-    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord
+    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, window: Window = WINDOW_2C
 ) -> list[PatchWrite]:
-    """The simulation's event writes, built here rather than by the planner: the 2c story
-    masks of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
+    """The simulation's event writes, built here rather than by the planner: the window's
+    story masks of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
     unadmitted route changes are not written."""
 
     base = EVENTS_OFFSET[template.format_id]
@@ -851,7 +855,7 @@ def _proposed_events(
         for index in differing_events(ancestor, source)
         if (
             bits := (ancestor.events[index] ^ source.events[index])
-            & WINDOW_2C.story_masks.get(index, 0)
+            & window.story_masks.get(index, 0)
         )
     ]
 
@@ -951,3 +955,299 @@ def test_native_2c_heckran_saves_do_not_anchor(source: str, template: str) -> No
     error = _story_error(plan)
     assert "not a first-hop pair: primary differs" in error
     assert all(index in error for index in ("0x058", "0x0A4"))
+
+
+# Stage 2b (docs/research/story-stage2b-plan.md): Robo's join, against the native joins and
+# gate step 0's recorded rosters (data/story_stage2b_native_rosters.json).
+
+_STEP_0 = cast(
+    dict[str, dict[str, dict[str, str]]],
+    json.loads((_REPO / "data/story_stage2b_native_rosters.json").read_text(encoding="utf-8")),
+)
+_ROSTER_SAVES = _STEP_0["saves"]
+_EXTRA_FILE_SHA256.update({save["path"]: save["sha256"] for save in _ROSTER_SAVES.values()})
+_GATE_2A = "local-data/runtime-probe/story-crossing-20260930"
+_STEP_0_DIR = "local-data/runtime-probe/story-stage2b-step0-20261001"
+_C2_ORIGIN = f"{_GATE_2A}/ds-C2a/frozen/immediate.sav"
+_EXTRA_FILE_SHA256[_C2_ORIGIN] = "dfee3897b61f81e8e38e19ca8e4bad453b5877a617e18c409c8094ab40651382"
+_C2_SIDECAR = (
+    f"{_GATE_2A}/conversions/C2/C2-return.srm.saveconv.sidecar.json",
+    "39903fe0d9dbc5f22269a23eaa53e30bd53c6939520999732f801fc02dc5ec82",
+)
+_N2_PRE = f"{_STEP_0_DIR}/snes-02/frozen/N2-pre.srm"
+_N2_SOURCE = f"{_GATE_2A}/snes-N2a/frozen/N2-source.srm"
+_SNES_L = f"{_STEP_0_DIR}/snes-03/frozen/SNES-L.srm"
+_D37 = f"{_STEP_0_DIR}/inputs/D37.sav"
+_DS_LAB32 = f"{_STEP_0_DIR}/ds-02/frozen/ds-lab32.sav"
+_DS_M = f"{_STEP_0_DIR}/ds-03/frozen/DS-M.sav"
+_D09 = f"{_DENADORO}/ds-agent/d09/frozen/arris-bikekey.sav"
+_D10 = f"{_DENADORO}/ds-agent/d10/frozen/robo-joined.sav"
+_MARLE_STAYS = bytes.fromhex("00 03 02 82 01 80 80 80 80")
+_LUCCA_STAYS = bytes.fromhex("00 03 01 02 81 80 80 80 80")
+
+
+def _sidecar_story(path: str, sha256: str) -> SidecarStory:
+    file = _LOCAL_DATA / Path(path).relative_to("local-data")
+    if not file.exists():
+        pytest.skip(f"local data absent: {path}")
+    raw = file.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == sha256, path
+    story = parse_sidecar_document(json.loads(raw)).story
+    assert isinstance(story, SidecarStory)
+    return story
+
+
+@pytest.mark.parametrize("name", sorted(_ROSTER_SAVES))
+def test_every_recorded_native_roster_passes_the_2b_window_guards(name: str) -> None:
+    """J1-J3 (and W2, W3, W10, W11) hold on every save gate step 0 recorded, its swap and
+    swap-back saves included: the layout table admits every native reserve order."""
+
+    recorded = _ROSTER_SAVES[name]
+    format_id, slot = _slot(recorded["path"])
+    record = extract_story_record(slot, format_id)
+
+    assert record.roster.hex(" ").upper() == recorded["roster"]
+    assert f"{record.joined:02X}" == recorded["joined"]
+    assert window_of(record) is WINDOW_2B
+    assert hop_failures((("source", record, slot),)) == []
+
+
+def _crossing_offsets(plan: ConversionPlan) -> dict[int, object]:
+    return {
+        write.offset: write.value_preview
+        for write in plan.writes
+        if write.planner in ("story_history", "story_crossing")
+    }
+
+
+@pytest.mark.parametrize(
+    ("source", "roster", "choice"),
+    [(_N2_SOURCE, _MARLE_STAYS, 0x05), (_SNES_L, _LUCCA_STAYS, 0x06)],
+    ids=["N2-marle", "SNES-L-lucca"],
+)
+def test_p0_replays_the_played_snes_join_onto_the_c2_origin(
+    source: str, roster: bytes, choice: int
+) -> None:
+    """P0: the 2a gate's played SNES join (N2, Marle staying) and step 0's Lucca-staying
+    replay of it, each returned onto the C2 origin with the C2 sidecar, write exactly the
+    declared set and strip exactly the membership loss."""
+
+    baseline = _sidecar_story(*_C2_SIDECAR)
+
+    plan, output, _ = _convert(source, _C2_ORIGIN, baseline, profiles=_CROSSING_PROFILES)
+
+    assert not _story_error(plan)
+    assert plan.losses == ()
+    written = _crossing_offsets(plan)
+    events = {0x000: 0x3C, 0x148: 0x0F, 0x150: choice, 0x154: 0x09}
+    assert {index for index in range(512) if 0x228 + index in written} == set(events)
+    assert all(written[0x228 + index] == value for index, value in events.items())
+    assert [written[0xD38 + index] for index in range(9)] == list(roster)
+    assert (written[0xD41], written[0xD5A], written[0x20AE]) == (0xF8, 0x1F, 0x1F)
+    assert (written[0x2052], written[0x2054]) == (912, 408)
+    registry = [w.value_preview for w in plan.writes if w.offset == ds.TECH_REGISTRY_OFFSET + 3]
+    assert registry == [0x03]
+    assert output is not None
+    returned = extract_story_record(ds.extract_slots(output)[0].data, "ds-raw")
+    assert (returned.roster, returned.joined, returned.events[0x000]) == (roster, 0xF8, 0x3C)
+
+
+def test_n2a_the_native_joins_with_different_choices_do_not_anchor() -> None:
+    """N2a: s06 (SNES, Marle stayed) onto d10 (DS, Lucca stayed)."""
+
+    plan, _, _ = _convert(
+        f"{_DENADORO}/snes-agent/s06/frozen/robo-joined.srm#1",
+        _D10,
+        dry_run=True,
+        profiles=_CROSSING_PROFILES,
+    )
+
+    error = _story_error(plan)
+    assert "not a first-hop pair: roster differs; primary differs" in error
+    assert "0x150" in error
+    assert _story_writes(plan) == []
+
+
+# Robo's character block (SNES 0x50 bytes from 0x2F0, DS 0x60 bytes from 0x57C).
+_ROBO_BLOCK: dict[StoryFormat, range] = {
+    "snes-raw": range(0x200 + 3 * 0x50, 0x200 + 4 * 0x50),
+    "ds-raw": range(0x45C + 3 * 0x60, 0x45C + 4 * 0x60),
+}
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        (
+            f"{_DENADORO}/snes-agent/s05/frozen/arris-bikekey.srm#1",
+            f"{_DENADORO}/snes-agent/s06/frozen/robo-joined.srm#1",
+        ),
+        (_N2_PRE, _SNES_L),
+        (_D09, _D10),
+        (_DS_LAB32, _DS_M),
+    ],
+)
+def test_robos_record_is_unchanged_by_the_native_join(before: str, after: str) -> None:
+    """Section 6: the join writes nothing in Robo's block on either platform, so the guarded
+    character writes carry his whole record."""
+
+    format_id, pre = _slot(before)
+    _, post = _slot(after)
+
+    assert all(pre[offset] == post[offset] for offset in _ROBO_BLOCK[format_id])
+
+
+# The SNES slot ranges the native join leaves alone (data/story_stage2b_admission_evidence.json,
+# snes_join_diff): no SNES join bytes outside the roster and the joined mask.
+_SNES_UNCHANGED_BY_JOIN = (
+    range(0x45C, 0x580),
+    range(0x589, 0x59C),
+    range(0x59D, 0x5AD),
+    range(0x5EA, 0x5F3),
+    range(0x602, 0x603),
+    range(0x803, 0xA00),
+)
+
+
+def test_the_snes_join_diff_finds_no_join_bytes() -> None:
+    """N2-pre -> SNES-L, one lineage across the native join with Lucca staying."""
+
+    _, pre = _slot(_N2_PRE)
+    _, post = _slot(_SNES_L)
+
+    changed = {offset for offset, (a, b) in enumerate(zip(pre, post, strict=True)) if a != b}
+    assert changed & {0x581, 0x583, 0x584, 0x5AF}
+    assert not any(offset in span for span in _SNES_UNCHANGED_BY_JOIN for offset in changed)
+
+
+# Whole-slot simulated joins: the native pre-join save as template, the source's join from
+# the other platform, compared with the template's own native join. (s05, the SNES save
+# before s06, is a field save, so the SNES Marle case uses N2-pre -> N2-source.)
+_JOIN_SIMULATIONS = {
+    # case: source, ancestor (the source's 0x37 save), template, native counterpart
+    "snes-to-ds-marle": (_N2_SOURCE, _N2_PRE, _DS_LAB32, _DS_M),
+    "snes-to-ds-lucca": (_SNES_L, _N2_PRE, _D09, _D10),
+    "ds-to-snes-marle": (_DS_M, _D37, _N2_PRE, _N2_SOURCE),
+    "ds-to-snes-lucca": (_D10, _D09, _N2_PRE, _SNES_L),
+}
+# Slot ranges whose differences come from each lineage's own play (player state, transferred
+# by the ordinary planners or recomputed by the game) rather than from the join.
+_PLAYER_STATE: dict[StoryFormat, tuple[range, ...]] = {
+    "snes-raw": (
+        range(0x000, 0x45C),  # inventory, characters, techs
+        range(0x59C, 0x59D),  # save count
+        range(0x5AD, 0x5AE),  # RNG
+        range(0x5B0, 0x5EA),  # names, gold, time
+    ),
+    "ds-raw": (
+        range(0x000, 0x004),  # checksum
+        range(0x45C, 0xC94),  # characters, inventory, techs
+        range(0xC98, 0xD18),  # names
+        range(0xD44, 0xD50),  # gold, save count, timer
+        range(0xD57, 0xD58),  # RNG
+        range(0x21E8, 0x21EC),  # timer mirror
+    ),
+}
+# DS-only state the plan leaves with the template (risk 2), by documented region
+# (docs/research/ds-only-state.md): saved locals, the music request 0xD58, the name-entry
+# scratch 0xD6F, the area registry 0x209C..0x20AB, the movie scalar 0x20AC, the music
+# history 0x20B2..0x20BA and the registry bytes of other members.
+_DS_TEMPLATE_OWNED = (
+    range(0x028, 0x228),
+    range(0xD58, 0xD59),
+    range(0xD6F, 0xD70),
+    range(0x209C, 0x20AD),
+    range(0x20B2, 0x20BE),
+    range(0x20BF, 0x20CA),
+)
+# Known, unexplained differences, also left with the template: bytes the native play from
+# the template to its join changed. Minimap record 110 (0x12B7..0x12B9) changes across both
+# native DS joins (ds-lab32 -> DS-M, d09 -> d10); records 107-109 change with d09 -> d10's
+# Lab 32 play; 0x458/0x459 sit in the undecoded block before the character records. Which
+# maps the records bind is unverified.
+_DS_UNEXPLAINED: dict[str, frozenset[int]] = {
+    "snes-to-ds-marle": frozenset((0x459, 0x12B7, 0x12B8, 0x12B9)),
+    "snes-to-ds-lucca": frozenset(
+        (
+            0x458,
+            *range(0x1292, 0x1296),
+            *range(0x129C, 0x12A4),
+            0x12AA,
+            0x12AB,
+            0x12B7,
+            0x12B8,
+            0x12B9,
+        )
+    ),
+}
+
+
+def _simulated_join(source: str, ancestor: str, template: str) -> tuple[bytes, StoryRecord]:
+    """The join's write set, built rather than planned (the native legs are not one hop's
+    lineage): a source_inventory conversion plus the 2b event masks, ``crossing_plan`` and
+    ``join_plan``, written onto the template slot."""
+
+    plan, _, _ = _convert(source, template, dry_run=True, profiles=_SOURCE_INVENTORY_PROFILES)
+    template_format, template_slot = _slot(template)
+    records = (
+        _record(ancestor),
+        _record(source),
+        extract_story_record(template_slot, template_format),
+    )
+    events = _proposed_events(*records, window=WINDOW_2B)
+    planned = crossing_plan(
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
+    )
+    raw, index = _file(template)
+    if template_format == "snes-raw":
+        raw = _all_slots(raw, index)
+        target = snes.SnesSaveAdapter().extract_ir(snes.SnesSaveAdapter().parse(raw), index)
+        planned = join_plan(planned, records[1], records[2], template_slot, target)
+        return snes.extract_slots(SnesSlotWriter().apply_plan(raw, planned))[index].data, records[1]
+    target = ds.DsSaveAdapter().extract_ir(ds.DsSaveAdapter().parse(raw), index)
+    planned = join_plan(planned, records[1], records[2], template_slot, target)
+    assert planned.losses == ()
+    return ds.extract_slots(DsSlotWriter().apply_plan(raw, planned))[index].data, records[1]
+
+
+@pytest.mark.parametrize("case_id", sorted(_JOIN_SIMULATIONS))
+def test_a_simulated_join_matches_the_native_join_in_every_join_byte(case_id: str) -> None:
+    """Whole slot: the simulated output equals the template's native join in the roster, the
+    joined mask, the counter, 0x148, the choice, 0x154 and, on DS, 0xD5A, 0x20AE and Robo's
+    registry byte; every other difference is player state, the source's own play (event
+    bits and location) or DS-only state the plan leaves with the template."""
+
+    source, ancestor, template, native = _JOIN_SIMULATIONS[case_id]
+    output, played = _simulated_join(source, ancestor, template)
+    format_id, counterpart = _slot(native)
+    native_record = extract_story_record(counterpart, format_id)
+    events = EVENTS_OFFSET[format_id]
+
+    join_bytes = [
+        *(range(0x580, 0x589) if format_id == "snes-raw" else range(0xD38, 0xD41)),
+        0x5AF if format_id == "snes-raw" else 0xD41,
+        *(events + index for index in (0x000, 0x148, 0x154)),
+        *((0xD5A, 0x20AE, ds.TECH_REGISTRY_OFFSET + 3) if format_id == "ds-raw" else ()),
+    ]
+    assert [output[offset] for offset in join_bytes] == [counterpart[o] for o in join_bytes]
+    assert output[events + 0x150] & 0x03 == counterpart[events + 0x150] & 0x03
+    own_play = {
+        events + index
+        for index in range(512)
+        if played.events[index] != native_record.events[index] or index in EXCLUDED_EVENTS
+    }
+    location = range(0x5F3, 0x603) if format_id == "snes-raw" else range(0x428, 0x43A)
+    allowed = (
+        *_PLAYER_STATE[format_id],
+        *(_DS_TEMPLATE_OWNED if format_id == "ds-raw" else ()),
+        *((location,) if played.locations != native_record.locations else ()),
+    )
+    unexplained = [
+        f"0x{offset:X}"
+        for offset, (a, b) in enumerate(zip(output, counterpart, strict=True))
+        if a != b
+        and offset not in own_play
+        and offset not in _DS_UNEXPLAINED.get(case_id, frozenset())
+        and not any(offset in span for span in allowed)
+    ]
+    assert unexplained == []

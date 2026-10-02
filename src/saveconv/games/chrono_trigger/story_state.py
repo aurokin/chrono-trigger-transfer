@@ -83,6 +83,13 @@ EVENTS_OFFSET: Final[dict[StoryFormat, int]] = {
 LOCATION_OFFSETS: Final[dict[StoryFormat, tuple[int, int, int]]] = {
     format_id: layout.locations for format_id, layout in _LAYOUTS.items()
 }
+# Slot offsets of the nine-byte roster and of the joined mask on each platform.
+ROSTER_OFFSET: Final[dict[StoryFormat, int]] = {
+    format_id: layout.roster for format_id, layout in _LAYOUTS.items()
+}
+JOINED_OFFSET: Final[dict[StoryFormat, int]] = {
+    format_id: layout.joined for format_id, layout in _LAYOUTS.items()
+}
 _SLOT_SIZES: Final[dict[StoryFormat, int]] = {"snes-raw": snes.SLOT_SIZE, "ds-raw": ds.SLOT_SIZE}
 ROSTER_SIZE: Final[int] = 9
 _LOCATION_SIZE: Final[int] = 5

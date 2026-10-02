@@ -66,7 +66,8 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    [the design proposal](../research/story-transport-design.md); stage 1a (chest
    and NPC-flag history) and stage 2a (the Bike Key boundary) passed gameplay;
    stage 2c (Heckran to Zombor) passed with one direction of the Zombor step
-   blocked; stage 2b (Robo's join) is implemented and later windows remain.
+   blocked; stage 2b (Robo's join) is implemented and awaits its gameplay gate;
+   the Factory and later windows remain.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

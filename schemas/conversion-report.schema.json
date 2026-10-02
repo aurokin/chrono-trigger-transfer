@@ -685,7 +685,7 @@
       "additionalProperties": false
     },
     "story": {
-      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0, story_history_experimental profiles report stage 1a (docs/research/story-stage1-plan.md) and story_crossing_experimental profiles report stage 2a (docs/research/story-stage2-plan.md), each with the writes their planners added.",
+      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0, story_history_experimental profiles report stage 1a (docs/research/story-stage1-plan.md) and story_crossing_experimental profiles report the stage of the hop's window, 2b or 2c (docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md, docs/research/story-stage2c-plan.md), each with the writes their planners added.",
       "type": [
         "object",
         "null"
@@ -701,11 +701,12 @@
       ],
       "properties": {
         "stage": {
-          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2a or 2c; 2c when no single window resolves, a hop the planner rejects).",
+          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2b, the 2300 A.D. window, or 2c; 2c when no single window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a.",
           "enum": [
             0,
             "1a",
             "2a",
+            "2b",
             "2c"
           ]
         },
@@ -716,7 +717,7 @@
             },
             {
               "type": "array",
-              "description": "Stages 1a, 2a and 2c: the story_history writes (one per event byte) and, at stages 2a and 2c, the story_crossing key, location and DS world-copy writes.",
+              "description": "Stages 1a, 2b and 2c: the story_history writes (one per event byte) and, at stages 2b and 2c, the story_crossing key, location and DS world-copy writes, plus on a 2b join hop the roster, joined-mask and DS join-byte writes.",
               "items": {
                 "type": "object",
                 "required": [

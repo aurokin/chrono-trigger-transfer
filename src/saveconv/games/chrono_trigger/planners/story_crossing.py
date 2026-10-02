@@ -1,15 +1,17 @@
-"""Opt-in story crossing, stages 2a and 2c: boundary crossings inside the crossing windows.
+"""Opt-in story crossing, stages 2b and 2c: boundary crossings inside the crossing windows.
 
-Implements docs/research/story-stage2-plan.md (2a, the Bike Key boundary of the 2300 A.D.
-window) and docs/research/story-stage2c-plan.md (2c, Heckran to Zombor across the
-1000 A.D. -> 600 A.D. era change) for profiles that own ``story_crossing`` on top of
-``story_history``. Every save of a hop must be a world save that resolves, by its story
-counter and primary world map, to a window of ``WINDOWS``, and all of them to the same
-window (W2). A return also moves the counter and the window's story bits (through the
-story-history event writes), the window's key gain and the three location tuples, plus the
-DS world copies, from the source. The roster and joined mask are never written and must
-equal the ancestor's. Gameplay acceptance is pending; the story-history planner rejects the
-whole conversion on any failure listed here.
+Implements the 2300 A.D. window, labelled 2b: docs/research/story-stage2-plan.md (2a, the
+Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), and
+docs/research/story-stage2c-plan.md (2c, Heckran to Zombor across the 1000 A.D. -> 600 A.D.
+era change), for profiles that own ``story_crossing`` on top of ``story_history``. Every
+save of a hop must be a world save that resolves, by its story counter and primary world
+map, to a window of ``WINDOWS``, and all of them to the same window (W2). A return also
+moves the counter and the window's story bits (through the story-history event writes), the
+window's key gain and the three location tuples, plus the DS world copies, from the source.
+The roster and joined mask must equal the ancestor's, except on a 2b join hop (ancestor at
+0x37, source at 0x3C), which writes the source's recorded roster layout, the joined mask
+and, on DS, Robo's name-entry and Extras bits. Gameplay acceptance is pending; the
+story-history planner rejects the whole conversion on any failure listed here.
 """
 
 from __future__ import annotations
@@ -32,17 +34,24 @@ from saveconv.games.chrono_trigger.inventory_layout import (
     KEY_ITEMS_MAX,
     KEY_ITEMS_OFFSET,
 )
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.party_state import MEMBERSHIP_REASON
+from saveconv.games.chrono_trigger.planners.player_state_guard import CHARACTER_FIELDS
 from saveconv.games.chrono_trigger.planners.source_inventory import KEY_LOSS_REASON
+from saveconv.games.chrono_trigger.planners.tech_registry import apply_tech_registry
 from saveconv.games.chrono_trigger.story_admission import AdmissionTable
 from saveconv.games.chrono_trigger.story_report import StoryStage, differing_events, story_stage
 from saveconv.games.chrono_trigger.story_state import (
     DS_ENTRANCE_OFFSET,
+    JOINED_OFFSET,
     LOCATION_OFFSETS,
+    ROSTER_OFFSET,
     StoryFormat,
     StoryRecord,
     extract_story_record,
     record_from_regions,
 )
+from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME
 
 CROSSING_GROUP: Final[str] = "story_crossing"
 BIKE_KEY_COUNTER: Final[int] = 0x37
@@ -57,22 +66,32 @@ _COUNTER: Final[int] = 0x000
 _MAGIC_ACCESS: Final[int] = 0x1E0
 
 
+class Pin(NamedTuple):
+    """W11: the story bits ``mask`` of ``event`` hold one of ``values``. A mismatch is
+    the route ban ``ban`` when one is named, otherwise a counter disagreement."""
+
+    event: int
+    mask: int
+    values: tuple[int, ...]
+    ban: str | None = None
+
+
 class Window(NamedTuple):
     """One story-crossing window.
 
     ``pairs`` maps each window counter to the world map its saves stand on (W2).
     ``story_masks`` are the story-class event bits the window may change (D3'); pickup and
     history entries are global. ``ds_bytes`` are the DS-only bytes every window world save
-    holds (W3). ``pinned`` lists, per counter, the ``(event, mask, value)`` story bits W11
-    fixes. ``carried`` names the window's story bits for the warning and the plan note.
+    holds (W3). ``pinned`` lists, per counter, the story bits W11 fixes. ``carried`` names
+    the window's story bits for the warning and the plan note.
     """
 
-    stage: Literal["2a", "2c"]
+    stage: Literal["2b", "2c"]
     pairs: Mapping[int, int]
     story_masks: Mapping[int, int]
     ds_bytes: Mapping[int, int]
     bike_key_gain: bool
-    pinned: Mapping[int, tuple[tuple[int, int, int], ...]]
+    pinned: Mapping[int, tuple[Pin, ...]]
     carried: str
 
 
@@ -87,14 +106,52 @@ def _ds_bytes(script_0x2138: int) -> dict[int, int]:
     }
 
 
-WINDOW_2A: Final[Window] = Window(
-    stage="2a",
-    pairs=dict.fromkeys((0x33, 0x34, 0x37), 0x1F2),
-    story_masks={_COUNTER: 0xFF, 0x0A4: 0x61, 0x0EC: 0x61},
+# The 2b route bans W11 and the join guards name (stage 2b plan, sections 4 and 9).
+RACE_BAN: Final[str] = (
+    "Johnny's race was won or not run (0x154). Convert a world save made before meeting "
+    "Johnny, or use a default profile"
+)
+BIKE_KEY_AND_JOIN_BAN: Final[str] = (
+    "the Bike Key and Robo's join in one conversion. Convert a world save made between them "
+    "(counter 0x37) first, then the join, or use a default profile"
+)
+SWAP_BAN: Final[str] = (
+    "a party change between two saves at counter 0x3C (a Proto Dome swap after a carried "
+    "join). Convert a world save made before the swap, or use a default profile"
+)
+# Below 0x3C Proto Dome is untouched; the race is unrun before the Bike Key and may be lost
+# (09) at 0x37.
+_BEFORE_BIKE_KEY: Final[tuple[Pin, ...]] = (
+    Pin(0x148, 0x0F, (0x00,)),
+    Pin(0x150, 0x0C, (0x00,)),
+    Pin(0x154, 0x0F, (0x00,)),
+)
+_AFTER_BIKE_KEY: Final[tuple[Pin, ...]] = (
+    Pin(0x148, 0x0F, (0x00,)),
+    Pin(0x150, 0x0C, (0x00,)),
+    Pin(0x154, 0x0F, (0x00, 0x09), RACE_BAN),
+)
+# The 2300 A.D. window: the Bike Key boundary (2a) through Robo's join at 0x3C (2b). Arris
+# Dome 0x0A4/0x0EC, Proto Dome 0x148 and choice and battles 0x150, Lab 32 race 0x154.
+WINDOW_2B: Final[Window] = Window(
+    stage="2b",
+    pairs=dict.fromkeys((0x33, 0x34, 0x37, 0x3C), 0x1F2),
+    story_masks={
+        _COUNTER: 0xFF,
+        0x0A4: 0x61,
+        0x0EC: 0x61,
+        0x148: 0x0F,
+        0x150: 0x0F,
+        0x154: 0x0F,
+    },
     ds_bytes=_ds_bytes(0x06),
     bike_key_gain=True,
-    pinned={},
-    carried="Arris Dome",
+    pinned={
+        **dict.fromkeys((0x33, 0x34), _BEFORE_BIKE_KEY),
+        0x37: _AFTER_BIKE_KEY,
+        0x3C: (Pin(0x148, 0x0F, (0x0F,)), Pin(0x154, 0x0F, (0x09,), RACE_BAN)),
+    },
+    carried="Arris Dome, Proto Dome, Lab 32 race",
 )
 # Truce Canyon pillar 0x0A6&01, Jerky chain 0x0A9&1E, Gold Helm 0x19A&01 and bridge 0x19A&06.
 WINDOW_2C: Final[Window] = Window(
@@ -104,17 +161,18 @@ WINDOW_2C: Final[Window] = Window(
     ds_bytes=_ds_bytes(0x07),
     bike_key_gain=False,
     pinned={
-        0x51: ((0x0A6, 0x01, 0x00), (0x0A9, 0x1E, 0x00), (0x19A, 0x07, 0x00)),
-        0x57: ((0x0A6, 0x01, 0x01), (0x0A9, 0x1E, 0x1E), (0x19A, 0x07, 0x01)),
-        0x5A: ((0x0A6, 0x01, 0x01), (0x0A9, 0x1E, 0x1E), (0x19A, 0x07, 0x07)),
+        0x51: (Pin(0x0A6, 0x01, (0x00,)), Pin(0x0A9, 0x1E, (0x00,)), Pin(0x19A, 0x07, (0x00,))),
+        0x57: (Pin(0x0A6, 0x01, (0x01,)), Pin(0x0A9, 0x1E, (0x1E,)), Pin(0x19A, 0x07, (0x01,))),
+        0x5A: (Pin(0x0A6, 0x01, (0x01,)), Pin(0x0A9, 0x1E, (0x1E,)), Pin(0x19A, 0x07, (0x07,))),
     },
     carried="Truce Canyon pillar, Jerky chain, Zenan Bridge",
 )
-WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2A, WINDOW_2C)
+WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2C)
 
-# The route bans (stage 2c plan, section 2): reachable states a window rejects, each named
-# with its fallback. The Gold Helm ban is a W11 failure; the inn rest and chest 31 are D5
-# failures on nominated entries. Any other nominated change gets the generic text.
+# The route bans (stage 2c plan, section 2; stage 2b plan, section 4): reachable states a
+# window rejects, each named with its fallback. The Gold Helm and race bans are W11
+# failures; the inn rest, chest 31 and the Factory are D5 failures on nominated entries. Any
+# other nominated change gets the generic text.
 _GOLD_HELM: Final[tuple[int, int]] = (0x19A, 0x01)
 GOLD_HELM_BAN: Final[str] = (
     "the Gold Helm was not taken (0x19A&01). Take the helm from the Zenan Bridge captain "
@@ -124,10 +182,19 @@ _INN_TUPLE: Final[range] = range(0x166, 0x16D)
 INN_BAN: Final[str] = (
     "an inn rest (0x166). Convert a world save made before the rest, or use a default profile"
 )
-_CHEST_31: Final[tuple[int, int]] = (0x004, 0x80)
 CHEST_31_BAN: Final[str] = (
     "chest 31 (0x004&80). Convert a world save made before opening it, or use a default profile"
 )
+# Entering the Factory sets 0x058&04 at its entrance map; the Factory stays outside 2b.
+FACTORY_BAN: Final[str] = (
+    "entering the Factory (0x058). Convert a world save made before entering it, or use a "
+    "default profile"
+)
+# Nominated entries whose change is a named route ban, by (event, mask).
+_NOMINATED_BANS: Final[dict[tuple[int, int], str]] = {
+    (0x004, 0x80): CHEST_31_BAN,
+    (0x058, 0x25): FACTORY_BAN,
+}
 _KEY_FEATURE: Final[str] = "canonical.inventory.key_item"
 # The (field, message) of each ordinary-plan note that the location writes make obsolete;
 # any other note on these fields stays.
@@ -172,16 +239,22 @@ def crossing_story_note(window: Window) -> str:
 
 
 def stage_warning(event_bytes: int, window: Window) -> str:
-    """The warning a successful return carries; it names the hop's window, and for 2c the
-    route bans."""
+    """The warning a successful return carries; it names the hop's window and its route
+    bans."""
 
-    if window.stage == "2a":
+    if window.stage == "2b":
         return (
-            "Experimental story crossing, stage 2a (gameplay acceptance pending): "
-            f"{event_bytes} event byte(s) take admitted counter, Arris Dome, chest or Truce "
-            "Inn changes made on the other platform; the Bike Key gain and the world-map "
-            "location come from the source. Roster, joined mask, inn, fair and other events "
-            "stay target-owned."
+            "Experimental story crossing, stage 2b (gameplay acceptance pending): "
+            f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or "
+            "Truce Inn changes made on the other platform; the Bike Key gain and the world-map "
+            "location come from the source, and a return across Robo's join (counter 0x37 to "
+            "0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and "
+            "Extras bits). Otherwise the roster and joined mask stay target-owned, as do the "
+            "inn, fair and other events. Not supported in the 2b window: entering the Factory, "
+            "a Proto Dome swap between two 0x3C saves (a join whose source swapped to "
+            "another recorded roster before saving is supported), meeting Johnny without "
+            "racing or winning the race, or the Bike Key and Robo's join in one conversion; "
+            "convert a world save made before them, or use a default profile."
         )
     return (
         "Experimental story crossing, stage 2c (gameplay acceptance pending): "
@@ -257,16 +330,20 @@ def _pinned_failures(label: str, events: bytes, window: Window) -> list[str]:
     counter = events[_COUNTER]
     helm_index, helm = _GOLD_HELM
     reasons: list[str] = []
-    for index, mask, value in window.pinned.get(counter, ()):
-        actual = events[index] & mask
-        if actual == value:
+    for pin in window.pinned.get(counter, ()):
+        actual = events[pin.event] & pin.mask
+        if actual in pin.values:
             continue
-        if index == helm_index and value & helm and actual == value & ~helm:
+        value = pin.values[0]
+        if pin.ban is not None:
+            reasons.append(_unsupported(window, pin.ban))
+        elif pin.event == helm_index and value & helm and actual == value & ~helm:
             reasons.append(_unsupported(window, GOLD_HELM_BAN))
         else:
             reasons.append(
-                f"story bits and counter disagree: {label} 0x{index:03X}&{mask:02X} is "
-                f"0x{actual:02X} at counter 0x{counter:02X}, not 0x{value:02X}"
+                f"story bits and counter disagree: {label} 0x{pin.event:03X}&{pin.mask:02X} is "
+                f"0x{actual:02X} at counter 0x{counter:02X}, not "
+                + " or ".join(f"0x{allowed:02X}" for allowed in pin.values)
             )
     return reasons
 
@@ -295,9 +372,9 @@ def _key_ids(record: StoryRecord) -> list[int]:
 
 
 def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> list[str]:
-    """W2 on every record of the hop; W3 (DS records with a slot) and W11 against each
-    in-window record's own window; W10. Anchors pass the source and template, returns also
-    the ancestor, whose slot the sidecar does not carry."""
+    """W2 on every record of the hop; W3 (DS records with a slot), W11 and, in the 2b
+    window, J1-J3 against each in-window record's own window; W10. Anchors pass the source
+    and template, returns also the ancestor, whose slot the sidecar does not carry."""
 
     reasons = _window_failures([(label, record) for label, record, _ in labelled])
     for label, record, slot in labelled:
@@ -307,6 +384,8 @@ def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> l
         if slot is not None and record.format_id == "ds-raw":
             reasons.extend(_ds_window_failures(label, slot, window))
         reasons.extend(_pinned_failures(label, record.events, window))
+        if window is WINDOW_2B:
+            reasons.extend(party_failures(label, record))
     for label, record, _ in labelled:
         reasons.extend(_two_way_failures(label, record.events[_COUNTER], _key_ids(record)))
     return reasons
@@ -325,15 +404,16 @@ def _global_bits(table: AdmissionTable, index: int) -> int:
 def scope_failure(
     ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable, window: Window
 ) -> str | None:
-    """D3': roster and joined mask equal the ancestor's; every changed event bit lies in the
-    window's story masks or in an admitted pickup or history entry. Keys and locations are
-    checked by W6 and W2."""
+    """D3': roster and joined mask equal the ancestor's, except on a join hop, whose party
+    the join guards judge; every changed event bit lies in the window's story masks or in an
+    admitted pickup or history entry. Keys and locations are checked by W6 and W2."""
 
+    party = not is_join_hop(ancestor, source, window)
     changed = [
         label
         for label, differs in (
-            ("roster", ancestor.roster != source.roster),
-            ("joined mask", ancestor.joined != source.joined),
+            ("roster", party and ancestor.roster != source.roster),
+            ("joined mask", party and ancestor.joined != source.joined),
         )
         if differs
     ]
@@ -358,12 +438,13 @@ def nominated_failures(
     if index in _INN_TUPLE:
         return [_unsupported(window, INN_BAN)]
     return [
-        _unsupported(window, CHEST_31_BAN)
-        if (index, entry.mask) == _CHEST_31
-        else _unsupported(
+        _unsupported(
             window,
-            f"0x{index:03X}&{entry.mask:02X} (nominated only). Convert a world save made "
-            "before this change, or use a default profile",
+            _NOMINATED_BANS.get(
+                (index, entry.mask),
+                f"0x{index:03X}&{entry.mask:02X} (nominated only). Convert a world save made "
+                "before this change, or use a default profile",
+            ),
         )
         for entry in table.covering(index, changed)
         if entry.admission == "nominated"
@@ -380,7 +461,7 @@ def report_stage(
     baseline: SidecarStory | UnreadableSidecarStory | None,
 ) -> StoryStage:
     """The ``stage`` a story report names. Crossing profiles name the window the hop resolves
-    to (its ancestor, when the sidecar holds a readable one, source and template): "2a" or
+    to (its ancestor, when the sidecar holds a readable one, source and template): "2b" or
     "2c". A crossing hop without one window, which W2 rejects, names "2c", the latest window
     the profiles implement. Other profiles report ``story_stage``."""
 
@@ -547,9 +628,9 @@ def return_failures(
     key_entry: int | None,
     window: Window | None,
 ) -> list[str]:
-    """The counter regression, D7, W5, W6, W8, and W10, L1 and W11 on the planned output of
-    ``hop`` (ancestor, source, template). W2, W3, W10 and W11 on the records are
-    ``hop_failures``."""
+    """The counter regression, D7, W5, W6, W8, W10, L1 and W11 on the planned output of
+    ``hop`` (ancestor, source, template), and in the 2b window ``join_failures``. W2, W3,
+    W10, W11 and J1-J3 on the records are ``hop_failures``."""
 
     ancestor, source, template = hop
     reasons: list[str] = []
@@ -585,6 +666,7 @@ def return_failures(
     gained = [] if key_entry is None else [BIKE_KEY]
     output = _merged_events(ancestor, source, template)
     reasons.extend(_output_failures(source, output, [*_key_ids(template), *gained], window))
+    reasons.extend(join_failures(plan, hop, window))
     return reasons
 
 
@@ -677,3 +759,275 @@ def crossing_plan(
         ),
         preserved_target_features=tuple(features),
     )
+
+
+# Robo's join in the 2b window (docs/research/story-stage2b-plan.md, sections 4 to 7).
+
+JOIN_COUNTER: Final[int] = 0x3C
+_CHOICE_EVENT: Final[int] = 0x150
+_CHOICE_MASK: Final[int] = 0x03
+_JOINED: Final[dict[bool, int]] = {False: 0xE8, True: 0xF8}
+# 0x150&03 names who stays behind in Proto Dome; that member leaves the active party.
+_STAYS_BEHIND: Final[dict[int, str]] = {0x01: "Marle", 0x02: "Lucca"}
+_CHOICES: Final[dict[int, str]] = {
+    0x00: "without a Proto Dome choice",
+    0x01: "with Marle staying",
+    0x02: "with Lucca staying",
+    0x03: "with both staying",
+}
+_ROBO: Final[str] = "Robo"
+_PLATFORMS: Final[dict[StoryFormat, str]] = {"snes-raw": "SNES", "ds-raw": "DS"}
+_PARTY_FIELD: Final[str] = "canonical.party.active"
+# DS only: the name-entry mask 0xD5A and the Extras unlock byte 0x20AE gain Robo's bit 3.
+_DS_JOIN_BYTES: Final[tuple[tuple[str, int], ...]] = (
+    ("canonical.party.ds_name_entry_mask", 0xD5A),
+    ("canonical.party.ds_extras_unlock[0]", 0x20AE),
+)
+_ROBO_BIT: Final[int] = 0x08
+
+
+class Layout(NamedTuple):
+    """A natively recorded roster: positions 0-2 hold ``active`` in any order and positions
+    3-8 one of the ``reserves`` the game wrote."""
+
+    active: frozenset[int]
+    reserves: frozenset[bytes]
+
+
+_PRE_JOIN: Final[Layout] = Layout(
+    frozenset((0x00, 0x01, 0x02)), frozenset((bytes.fromhex("81 82 80 80 80 80"),))
+)
+# Marle's reserve order is 82 01 after the join and 01 82 after a Proto Dome swap; a
+# join whose source swapped before saving carries either recorded order.
+_MARLE_STAYS: Final[Layout] = Layout(
+    frozenset((0x00, 0x02, 0x03)),
+    frozenset((bytes.fromhex("82 01 80 80 80 80"), bytes.fromhex("01 82 80 80 80 80"))),
+)
+_LUCCA_STAYS: Final[Layout] = Layout(
+    frozenset((0x00, 0x01, 0x03)), frozenset((bytes.fromhex("02 81 80 80 80 80"),))
+)
+# The recorded join layouts per platform and 0x150&03 choice. Gate step 0
+# (data/story_stage2b_native_rosters.json) found same-choice layouts byte-identical on both
+# platforms; a choice missing here rejects (J3 on the record, J8 on the join's target).
+JOIN_LAYOUTS: Final[dict[StoryFormat, dict[int, Layout]]] = {
+    "snes-raw": {0x01: _MARLE_STAYS, 0x02: _LUCCA_STAYS},
+    "ds-raw": {0x01: _MARLE_STAYS, 0x02: _LUCCA_STAYS},
+}
+
+
+def _choice(record: StoryRecord) -> int:
+    return record.events[_CHOICE_EVENT] & _CHOICE_MASK
+
+
+def party_failures(label: str, record: StoryRecord) -> list[str]:
+    """J1-J3 on one 2b-window record: the joined mask is F8 exactly at counter 0x3C (E8
+    before); the Proto Dome choice is Marle or Lucca exactly at 0x3C; the roster is a
+    recorded layout, the pre-join one below 0x3C."""
+
+    counter, choice = record.events[_COUNTER], _choice(record)
+    joined = counter == JOIN_COUNTER
+    reasons: list[str] = []
+    if record.joined != _JOINED[joined]:
+        reasons.append(
+            f"joined mask and story counter disagree: {label} joined mask "
+            f"0x{record.joined:02X} at counter 0x{counter:02X}"
+        )
+    if (choice in _STAYS_BEHIND) != joined or choice == _CHOICE_MASK:
+        reasons.append(
+            f"party choice and story counter disagree: {label} 0x150&03 is 0x{choice:02X} at "
+            f"counter 0x{counter:02X}"
+        )
+    layout = JOIN_LAYOUTS[record.format_id].get(choice) if joined else _PRE_JOIN
+    roster = record.roster
+    if (
+        layout is None
+        or sorted(roster[:3]) != sorted(layout.active)
+        or bytes(roster[3:]) not in layout.reserves
+    ):
+        state = _CHOICES[choice] if joined else "before the join"
+        reasons.append(
+            f"roster is not a recorded layout for {_PLATFORMS[record.format_id]} {state}: "
+            f"{label} {roster.hex(' ').upper()}"
+        )
+    return reasons
+
+
+def is_join_hop(ancestor: StoryRecord, source: StoryRecord, window: Window | None) -> bool:
+    """A 2b return whose ancestor stands at 0x37 and whose source at 0x3C: Robo joined on
+    the source platform since the ancestor."""
+
+    return (
+        window is WINDOW_2B
+        and ancestor.events[_COUNTER] == BIKE_KEY_COUNTER
+        and source.events[_COUNTER] == JOIN_COUNTER
+    )
+
+
+def _join_target_failures(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord
+) -> list[str]:
+    """J7: the ordinary party plan preserved the target for membership only. J8: the target
+    platform has a recorded layout for the source's choice."""
+
+    reasons = [
+        f"party plan preserved the target: {feature.reason}"
+        for feature in plan.preserved_target_features
+        if feature.field == _PARTY_FIELD and feature.reason != MEMBERSHIP_REASON
+    ]
+    choice = _choice(source)
+    if choice in _STAYS_BEHIND and choice not in JOIN_LAYOUTS[template.format_id]:
+        reasons.append(
+            f"no recorded {_PLATFORMS[template.format_id]} roster {_CHOICES[choice]}; "
+            "the join cannot be written yet"
+        )
+    return reasons
+
+
+def join_failures(
+    plan: ConversionPlan,
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    window: Window | None,
+) -> list[str]:
+    """The 2b party checks of a return: W12 (a join hop starts at 0x37), J5 (the template's
+    party is the ancestor's), J6 (no reserve or joined change at 0x3C without a join; below
+    0x3C, J1 and J3 already pin both), J7 and J8 on a join hop, and J1-J3 on the planned
+    output. Other windows have none."""
+
+    if window is not WINDOW_2B:
+        return []
+    ancestor, source, template = hop
+    before, after = ancestor.events[_COUNTER], source.events[_COUNTER]
+    reasons: list[str] = []
+    if after == JOIN_COUNTER and before < BIKE_KEY_COUNTER:
+        reasons.append(_unsupported(WINDOW_2B, BIKE_KEY_AND_JOIN_BAN))
+    if (template.roster, template.joined) != (ancestor.roster, ancestor.joined):
+        reasons.append("template party differs from the ancestor")
+    if before == after == JOIN_COUNTER and (
+        (ancestor.roster[3:], ancestor.joined) != (source.roster[3:], source.joined)
+    ):
+        reasons.append(_unsupported(WINDOW_2B, SWAP_BAN))
+    join = is_join_hop(ancestor, source, window)
+    if join:
+        reasons.extend(_join_target_failures(plan, source, template))
+    party = source if join else template
+    output = replace(
+        template,
+        events=_merged_events(ancestor, source, template),
+        roster=party.roster,
+        joined=party.joined,
+    )
+    reasons.extend(party_failures("planned output", output))
+    return reasons
+
+
+def accepted_join(
+    plan: ConversionPlan,
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    window: Window | None,
+) -> bool:
+    """Whether the return is a join hop that W12 and J1-J8 accept. Returns compute this once;
+    the loss strip and the join writes use it."""
+
+    ancestor, source, template = hop
+    labelled = (("ancestor", ancestor), ("source", source), ("template", template))
+    return (
+        is_join_hop(ancestor, source, window)
+        and not join_failures(plan, hop, window)
+        and not any(party_failures(label, record) for label, record in labelled)
+    )
+
+
+def _active_names(record: StoryRecord) -> list[str]:
+    """The names of the active roster IDs, in order; J3 admits only named IDs there."""
+
+    return [PARTY_ID_TO_NAME[member] for member in record.roster[:3]]
+
+
+def without_join_loss(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord, join: bool
+) -> ConversionPlan:
+    """Drop the single party-membership loss an accepted join replaces.
+
+    Only a loss equal in every property to the one ``guard_party_reordering`` reports for
+    the source's and template's active members is removed, and only when the source's
+    members are the template's with Robo in for the member who stayed behind. Every other
+    loss stays, so the player guard still rejects it. Returns only (delta mode) call this,
+    with ``accepted_join``.
+    """
+
+    if not join:
+        return plan
+    source_names, template_names = _active_names(source), _active_names(template)
+    stays = _STAYS_BEHIND[_choice(source)]
+    if set(source_names) != (set(template_names) - {stays}) | {_ROBO}:
+        return plan
+    losses = list(plan.losses)
+    with suppress(ValueError):
+        losses.remove(
+            PlanLoss(
+                field=_PARTY_FIELD,
+                class_="lossy",
+                reason=MEMBERSHIP_REASON,
+                source_value=source_names,
+                written_value=template_names,
+                severity=None,
+            )
+        )
+    return replace(plan, losses=tuple(losses))
+
+
+def join_plan(
+    plan: ConversionPlan,
+    source: StoryRecord,
+    template: StoryRecord,
+    template_slot: bytes,
+    target: ChronoTriggerIr,
+) -> ConversionPlan:
+    """Add Robo's join to the crossing plan of an accepted join hop: strip the membership
+    loss, write the source's roster (a recorded layout on both platforms, J3 and J8) and
+    joined mask and, on DS output, Robo's name-entry and Extras bits; then re-derive the DS
+    tech registry from the written joined mask.
+
+    Call only after ``accepted_join`` and every other check passed.
+    """
+
+    fields = {write.field for write in plan.writes}
+    if any(write.planner == "party" for write in plan.writes):
+        raise ValueError("Robo's join needs a party plan that wrote nothing")
+    # R1: each newly active member's record travels with the guarded character writes.
+    if not all(
+        {f"canonical.characters.{name}.{field}" for field in CHARACTER_FIELDS} <= fields
+        for name in set(_active_names(source)) - set(_active_names(template))
+    ):
+        raise ValueError("Robo's join needs complete character writes for every new member")
+    target_format = template.format_id
+    writes = [
+        _write(
+            f"canonical.party.roster[{index}]", ROSTER_OFFSET[target_format] + index, "u8", value
+        )
+        for index, value in enumerate(source.roster)
+    ]
+    writes.append(
+        _write("canonical.party.joined_mask", JOINED_OFFSET[target_format], "u8", source.joined)
+    )
+    if target_format == "ds-raw":
+        writes.extend(
+            _write(field, offset, "u8", template_slot[offset] | _ROBO_BIT)
+            for field, offset in _DS_JOIN_BYTES
+        )
+    stripped = without_join_loss(plan, source, template, join=True)
+    joined = replace(
+        stripped,
+        writes=(*plan.writes, *writes),
+        issues=tuple(issue for issue in plan.issues if issue.field != _PARTY_FIELD),
+        preserved_target_features=(
+            *(f for f in plan.preserved_target_features if f.field != _PARTY_FIELD),
+            PreservedTargetFeature(
+                field="canonical.party.other_state",
+                class_="preserve_target",
+                reason="Party state is preserved except Robo's join (roster, joined mask and, "
+                "on DS, Robo's name-entry and Extras bits), carried by the story crossing",
+            ),
+        ),
+    )
+    return apply_tech_registry(joined, target=target)

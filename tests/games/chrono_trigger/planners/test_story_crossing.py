@@ -1,5 +1,7 @@
-"""Synthetic tests for the story crossing: the stage-2a window (docs/research/story-stage2-plan.md,
-2a) and the stage-2c window (docs/research/story-stage2c-plan.md)."""
+"""Synthetic tests for the story crossing: the 2300 A.D. window, labelled 2b (the Bike Key
+boundary, docs/research/story-stage2-plan.md, and Robo's join,
+docs/research/story-stage2b-plan.md), and the stage-2c window
+(docs/research/story-stage2c-plan.md)."""
 
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ from story_saves import (
     write_checked,
 )
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanLoss
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanIssue, PlanLoss
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
     CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
@@ -48,16 +50,28 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 )
 from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
 from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
+from saveconv.games.chrono_trigger.planners.party_state import (
+    MEMBERSHIP_REASON,
+    UNCONFIRMED_TARGET_REASON,
+    UNKNOWN_POSITIONS_REASON,
+)
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.story_crossing import (
+    BIKE_KEY_AND_JOIN_BAN,
     CHEST_31_BAN,
+    FACTORY_BAN,
     GOLD_HELM_BAN,
     INN_BAN,
-    WINDOW_2A,
+    JOIN_LAYOUTS,
+    RACE_BAN,
+    SWAP_BAN,
+    WINDOW_2B,
     WINDOW_2C,
+    join_plan,
     key_failure,
     report_stage,
     return_failures,
+    without_join_loss,
 )
 from saveconv.games.chrono_trigger.planners.story_history import (
     NO_SIDECAR_WARNING,
@@ -91,6 +105,8 @@ _BANGOR, _DOME = (0x0D0, 7, 13, 1), (0x0D6, 50, 30, 0)
 # A played 33 -> 37 crossing: Lab 16 chests, food locker, the rat and the right console.
 _PLAYED = {0x00E: 0xE0, 0x01B: 0x01, 0x0A4: 0x41, 0x0EC: 0x61}
 _BIKE_KEY_PLAYED = {_KEY: 1, _BIKE_KEY: 1}
+# The native pre-join roster of every 2300 A.D. window save before 0x3C (J3).
+_PRE_JOIN = bytes.fromhex("00 02 01 81 82 80 80 80 80")
 
 
 def _window(
@@ -104,12 +120,14 @@ def _window(
     keys: dict[int, int] | None = None,
     patch: dict[int, int] | None = None,
     map_id: int = 0x1F2,
-    roster: bytes = ROSTER,
+    roster: bytes = _PRE_JOIN,
+    joined: int = 0xE8,
 ) -> Save:
     """A 2300 A.D. world save: primary at ``at`` on ``map_id``, secondary and tertiary
-    ``last``, ``keys`` (DS IDs, default one 0x5007) and DS-only bytes at the window value."""
+    ``last``, ``keys`` (DS IDs, default one 0x5007), ``roster`` and ``joined`` and DS-only
+    bytes at the window value."""
 
-    base = save(fmt, slot, {0x000: counter, **(events or {})}, roster=roster)
+    base = save(fmt, slot, {0x000: counter, **(events or {})}, roster=roster, joined=joined)
     raw = bytearray(base.raw)
     start = slot_base(fmt, slot)
 
@@ -147,7 +165,7 @@ def _played(
     *,
     counter: int = 0x37,
     keys: dict[int, int] = _BIKE_KEY_PLAYED,
-    roster: bytes = ROSTER,
+    roster: bytes = _PRE_JOIN,
 ) -> Save:
     """The source of a 33 -> 37 crossing played on ``fmt``: a world save at the Arris exit."""
 
@@ -304,7 +322,7 @@ def test_crossing_writes_exactly_counter_events_bike_key_locations_and_ds_copies
         ] == ["story_crossing", "story_crossing"]
     assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
     assert {"story_history", "story_crossing"} <= set(plan.owned_field_groups)
-    assert any("story crossing, stage 2a" in warning for warning in plan.warnings)
+    assert any("story crossing, stage 2b" in warning for warning in plan.warnings)
     output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
     expected_events = bytearray(template.slot[EVENTS_OFFSET[fmt] : EVENTS_OFFSET[fmt] + 512])
     for index, value in events.items():
@@ -328,7 +346,7 @@ def test_a_crossing_whose_leg_lost_a_battle_passes_and_leaves_0x1ec_alone(
 
     offset = EVENTS_OFFSET[fmt] + 0x1EC
     assert not any(write.offset == offset for write in plan.writes)
-    assert any("story crossing, stage 2a" in warning for warning in plan.warnings)
+    assert any("story crossing, stage 2b" in warning for warning in plan.warnings)
     output = _output_slot(write_checked(plan, template), fmt)
     assert output[offset] == template.slot[offset] == 0
 
@@ -515,8 +533,8 @@ def test_a_bike_key_needs_a_free_snes_position() -> None:
     plan = _plan(_played("ds-raw"), _window("snes-raw", TEMPLATE_SLOT))
     no_inventory = replace(plan, writes=())
 
-    assert key_failure(plan, ancestor, source, template, b"", WINDOW_2A) is None
-    assert key_failure(no_inventory, ancestor, source, template, b"", WINDOW_2A) == _NO_POSITION
+    assert key_failure(plan, ancestor, source, template, b"", WINDOW_2B) is None
+    assert key_failure(no_inventory, ancestor, source, template, b"", WINDOW_2B) == _NO_POSITION
 
 
 def test_a_bike_key_needs_a_free_entry_in_a_full_ds_key_list() -> None:
@@ -529,8 +547,8 @@ def test_a_bike_key_needs_a_free_entry_in_a_full_ds_key_list() -> None:
         full[KEY_ITEMS_OFFSET + 4 * index + 2] |= 1
     plan = ConversionPlan(meta=_plan(_played("snes-raw"), window).meta)
 
-    assert key_failure(plan, ancestor, source, template, window.slot, WINDOW_2A) is None
-    assert key_failure(plan, ancestor, source, template, bytes(full), WINDOW_2A) == _NO_POSITION
+    assert key_failure(plan, ancestor, source, template, window.slot, WINDOW_2B) is None
+    assert key_failure(plan, ancestor, source, template, bytes(full), WINDOW_2B) == _NO_POSITION
 
 
 def test_a_hole_in_the_ds_key_list_rejects_the_bike_key() -> None:
@@ -556,7 +574,7 @@ def test_a_hole_in_the_ds_key_list_rejects_the_bike_key() -> None:
 
 @pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize("role", ["ancestor", "source", "template"])
-@pytest.mark.parametrize("counter", [0x35, 0x36, 0x3C])
+@pytest.mark.parametrize("counter", [0x35, 0x36, 0x42])
 def test_every_save_of_a_return_must_hold_a_window_counter(
     fmt: StoryFormat, role: str, counter: int
 ) -> None:
@@ -635,7 +653,7 @@ def test_ds_only_bytes_must_hold_the_window_value(fmt: StoryFormat, offset: int)
     assert_rejected(
         plan,
         template,
-        f"{label} DS-only script block differs from the 2a window value at 0x{offset:X}",
+        f"{label} DS-only script block differs from the 2b window value at 0x{offset:X}",
     )
 
 
@@ -733,8 +751,8 @@ def test_the_template_location_must_equal_the_ancestor(fmt: StoryFormat) -> None
 @pytest.mark.parametrize(
     ("change", "expected"),
     [
-        ("roster", "not supported in the 2a window: roster"),
-        ("event", "not supported in the 2a window: story events 0x0EC"),
+        ("roster", "not supported in the 2b window: roster"),
+        ("event", "not supported in the 2b window: story events 0x0EC"),
     ],
 )
 def test_crossing_scope_holds_the_roster_and_unadmitted_events(
@@ -742,7 +760,7 @@ def test_crossing_scope_holds_the_roster_and_unadmitted_events(
 ) -> None:
     template = _window(fmt, TEMPLATE_SLOT)
     source = (
-        _played(other(fmt), roster=bytes.fromhex("00 01 02 84 81 80 80 80 80"))
+        _played(other(fmt), roster=bytes.fromhex("00 01 02 81 82 80 80 80 80"))
         if change == "roster"
         else _played(other(fmt), {0x0EC: 0x71})
     )
@@ -956,9 +974,10 @@ def test_the_minimal_validator_rejects_what_the_schema_forbids() -> None:
 # A full synthetic chain through both directions.
 
 
-def test_direction_chain_reports_stage_2a_and_writes_the_crossing() -> None:
-    """Anchor SNES -> DS, play 33 -> 37 on the DS output, return DS -> SNES. A 2a hop reports
-    stage 2a, and both story sections validate against the published report schema."""
+def test_direction_chain_reports_stage_2b_and_writes_the_bike_key_crossing() -> None:
+    """Anchor SNES -> DS, play 33 -> 37 on the DS output, return DS -> SNES. A hop in the
+    2300 A.D. window reports stage 2b, and both story sections validate against the published
+    report schema."""
 
     snes_origin = _window("snes-raw", SOURCE_SLOT)
     ds_template = _window("ds-raw", TEMPLATE_SLOT)
@@ -973,7 +992,7 @@ def test_direction_chain_reports_stage_2a_and_writes_the_crossing() -> None:
         input_wrapper_hint="ds-raw",
     )
     assert anchor.output_bytes is not None and anchor.export_story is not None
-    assert cast(StoryReportPayload, anchor.report.story)["stage"] == "2a"
+    assert cast(StoryReportPayload, anchor.report.story)["stage"] == "2b"
     assert _story_schema_errors(anchor.report.story) == []
     played = bytearray(anchor.output_bytes)
     played_slot = _played("ds-raw").slot
@@ -992,7 +1011,7 @@ def test_direction_chain_reports_stage_2a_and_writes_the_crossing() -> None:
     )
 
     story = cast(StoryReportPayload, back.report.story)
-    assert story["stage"] == "2a"
+    assert story["stage"] == "2b"
     assert _story_schema_errors(story) == []
     writes = story["writes"]
     assert isinstance(writes, list)
@@ -1032,9 +1051,11 @@ _PINNED_OUTPUTS: dict[StoryFormat, str] = {
 @pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize("profile_name", ["default", "source_inventory"])
 def test_non_story_profiles_keep_their_pinned_output(fmt: StoryFormat, profile_name: str) -> None:
-    template = _window(fmt, TEMPLATE_SLOT)
-    source = _played(other(fmt))
-    baseline = story_baseline(template, _window(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    template = _window(fmt, TEMPLATE_SLOT, roster=ROSTER)
+    source = _played(other(fmt), roster=ROSTER)
+    baseline = story_baseline(
+        template, _window(other(fmt), SOURCE_SLOT, roster=ROSTER), _CROSSING_ID
+    )
     platform = "ds" if fmt == "ds-raw" else "snes"
     profile_id = f"chrono_trigger.{platform}.{profile_name}"
 
@@ -1272,7 +1293,7 @@ def test_a_hop_that_mixes_windows_rejects_with_exactly_the_cross_window_reason(
 
     plan, _ = _return(fmt, source, ancestor=ancestor, template=template)
 
-    assert story_error(plan) == "crosses story-crossing windows: ancestor 2a, source 2c"
+    assert story_error(plan) == "crosses story-crossing windows: ancestor 2b, source 2c"
     assert_rejected(plan, template)
 
 
@@ -1287,11 +1308,11 @@ def test_a_2a_source_under_a_2c_ancestor_or_a_2a_template_under_a_2c_anchor_reje
         ancestor=_window_2c(other(fmt), SOURCE_SLOT),
         template=template,
     )
-    assert_rejected(returned, template, "crosses story-crossing windows: ancestor 2c, source 2a")
+    assert_rejected(returned, template, "crosses story-crossing windows: ancestor 2c, source 2b")
 
     window_2a = _window(fmt, TEMPLATE_SLOT, counter=0x37, keys=_KEYS_2C)
     anchor = _plan(_window_2c(other(fmt), SOURCE_SLOT), window_2a)
-    assert_rejected(anchor, window_2a, "crosses story-crossing windows: source 2c, template 2a")
+    assert_rejected(anchor, window_2a, "crosses story-crossing windows: source 2c, template 2b")
 
 
 # Window scope (D3'), W3 and W6 per window.
@@ -1302,7 +1323,7 @@ def test_a_2a_source_under_a_2c_ancestor_or_a_2a_template_under_a_2c_anchor_reje
 def test_a_2a_return_may_not_change_2c_story_bits(fmt: StoryFormat, index: int, value: int) -> None:
     plan, template = _return(fmt, _played(other(fmt), {index: value}))
 
-    assert_rejected(plan, template, f"not supported in the 2a window: story events 0x{index:03X}")
+    assert_rejected(plan, template, f"not supported in the 2b window: story events 0x{index:03X}")
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -1315,9 +1336,9 @@ def test_a_2c_return_may_not_change_2a_story_bits(fmt: StoryFormat) -> None:
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-@pytest.mark.parametrize("stage", ["2a", "2c"])
+@pytest.mark.parametrize("stage", ["2b", "2c"])
 def test_ds_only_bytes_must_hold_their_window_value(fmt: StoryFormat, stage: str) -> None:
-    """Test 4: 0x2138 is 06 in 2a and 07 in 2c, on the DS source or the DS template."""
+    """Test 4: 0x2138 is 06 in 2b and 07 in 2c, on the DS source or the DS template."""
 
     make: Callable[..., Save] = _window_2c if stage == "2c" else _window
     wrong = {0x2138: 0x06 if stage == "2c" else 0x07}
@@ -1534,7 +1555,7 @@ def test_2c_route_bans_name_the_ban_and_the_fallback(
 @pytest.mark.parametrize(
     ("crossing", "expected"),
     [
-        (True, f"not supported in the 2a window: {CHEST_31_BAN}"),
+        (True, f"not supported in the 2b window: {CHEST_31_BAN}"),
         (False, "0x004&80 is nominated only; not admitted for writing"),
     ],
 )
@@ -1572,13 +1593,13 @@ def test_every_nominated_entry_a_change_touches_is_named(fmt: StoryFormat) -> No
 
 @pytest.mark.parametrize(
     ("source_counter", "template_counter", "stage"),
-    [(0x57, 0x57, "2c"), (0x51, 0x37, "2c"), (0x37, 0x37, "2a")],
+    [(0x57, 0x57, "2c"), (0x51, 0x37, "2c"), (0x37, 0x37, "2b")],
 )
 def test_crossing_reports_name_the_hop_window_and_match_the_schema(
     source_counter: int, template_counter: int, stage: str
 ) -> None:
-    """A 2c anchor reports 2c, a 2a anchor 2a; a hop that mixes windows, which the planner
-    rejects, reports 2c."""
+    """A 2c anchor reports 2c, a 2300 A.D. anchor 2b; a hop that mixes windows, which the
+    planner rejects, reports 2c."""
 
     def make(fmt: StoryFormat, slot: int, counter: int) -> Save:
         if counter == 0x37:
@@ -1629,5 +1650,627 @@ def test_report_stage_reads_the_ancestor_and_ignores_an_unusable_one(fmt: StoryF
     assert stage(_HISTORY[fmt], template_2c, two_c) == "1a"
     assert stage(_CROSSING[fmt], template_2c, None) == "2c"
     assert stage(_CROSSING[fmt], template_2c, unusable) == "2c"
-    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_a) == "2a"
+    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_a) == "2b"
     assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_c) == "2c"
+
+
+# Stage 2b (docs/research/story-stage2b-plan.md): Robo's join at counter 0x3C.
+
+_PROTO_DOME_EXIT, _PROTO_DOME = (114, 51), (0x0E2, 61, 47, 0)
+# The recorded join layouts per 0x150&03 choice (data/story_stage2b_native_rosters.json).
+_JOIN_ROSTERS = {
+    0x01: bytes.fromhex("00 03 02 82 01 80 80 80 80"),
+    0x02: bytes.fromhex("00 03 01 02 81 80 80 80 80"),
+}
+# Marle staying after a swap and a swap back: the other recorded reserve order.
+_SWAPPED_BACK = bytes.fromhex("00 03 02 01 82 80 80 80 80")
+_FROG_SLIP = bytes.fromhex("00 03 02 82 01 04 80 80 80")
+# Proto Dome scene state, both battles and the lost race; each save adds its choice.
+_JOIN_EVENTS = {0x148: 0x0F, 0x150: 0x0C, 0x154: 0x09}
+_PLATFORM = {"ds-raw": "DS", "snes-raw": "SNES"}
+_J1 = "joined mask and story counter disagree: "
+_J2 = "party choice and story counter disagree: "
+_J3 = "roster is not a recorded layout for "
+
+
+def _before_join(
+    fmt: StoryFormat,
+    slot: int,
+    events: dict[int, int] | None = None,
+    *,
+    roster: bytes = _PRE_JOIN,
+    joined: int = 0xE8,
+    patch: dict[int, int] | None = None,
+) -> Save:
+    """A 0x37 world save at the Arris exit with the Bike Key: a join hop's ancestor and
+    template."""
+
+    return _window(
+        fmt,
+        slot,
+        events,
+        counter=0x37,
+        at=_ARRIS,
+        last=_DOME,
+        keys=_BIKE_KEY_PLAYED,
+        roster=roster,
+        joined=joined,
+        patch=patch,
+    )
+
+
+def _joined(
+    fmt: StoryFormat,
+    choice: int = 0x01,
+    events: dict[int, int] | None = None,
+    *,
+    slot: int = SOURCE_SLOT,
+    counter: int = 0x3C,
+    roster: bytes | None = None,
+    joined: int = 0xF8,
+    patch: dict[int, int] | None = None,
+) -> Save:
+    """A world save at the Proto Dome exit after Robo joined, ``choice`` staying behind,
+    with that choice's recorded roster unless ``roster`` is given."""
+
+    return _window(
+        fmt,
+        slot,
+        _JOIN_EVENTS | {0x150: 0x0C | choice} | (events or {}),
+        counter=counter,
+        at=_PROTO_DOME_EXIT,
+        last=_PROTO_DOME,
+        keys=_BIKE_KEY_PLAYED,
+        roster=_JOIN_ROSTERS[choice] if roster is None else roster,
+        joined=joined,
+        patch=patch,
+    )
+
+
+def _join(
+    fmt: StoryFormat,
+    source: Save,
+    *,
+    ancestor: Save | None = None,
+    template: Save | None = None,
+) -> tuple[ConversionPlan, Save]:
+    """Return a join played on the other platform into ``fmt``; by default the ancestor and
+    the template are 0x37 saves."""
+
+    return _return(
+        fmt,
+        source,
+        ancestor=ancestor or _before_join(other(fmt), SOURCE_SLOT),
+        template=template or _before_join(fmt, TEMPLATE_SLOT),
+    )
+
+
+def _party_writes(fmt: StoryFormat, roster: bytes) -> list[tuple[str, int, object]]:
+    roster_offset, joined_offset = (0xD38, 0xD41) if fmt == "ds-raw" else (0x580, 0x5AF)
+    return [
+        *(
+            (f"canonical.party.roster[{index}]", roster_offset + index, value)
+            for index, value in enumerate(roster)
+        ),
+        ("canonical.party.joined_mask", joined_offset, 0xF8),
+    ]
+
+
+def _membership_loss(plan: ConversionPlan) -> PlanLoss:
+    (loss,) = (loss for loss in plan.losses if loss.field == "canonical.party.active")
+    return loss
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("choice", [0x01, 0x02])
+def test_a_join_return_writes_the_events_roster_joined_mask_and_ds_join_bytes(
+    fmt: StoryFormat, choice: int
+) -> None:
+    """The join writes: the four event bytes, the source's recorded roster, joined F8, the
+    Proto Dome exit and, on DS output only, Robo's name-entry and Extras bits."""
+
+    source = _joined(other(fmt), choice)
+    plan, template = _join(fmt, source)
+
+    events = {0x000: 0x3C, 0x148: 0x0F, 0x150: 0x0C | choice, 0x154: 0x09}
+    expected = (
+        _event_writes(fmt, events)
+        + _location_writes(fmt, (0x1F2, *_PROTO_DOME_EXIT, 0), _PROTO_DOME)
+        + _party_writes(fmt, _JOIN_ROSTERS[choice])
+    )
+    if fmt == "ds-raw":
+        expected += [
+            ("canonical.progress.ds_world.entrance_x8", 0x2052, 912),
+            ("canonical.progress.ds_world.entrance_y8", 0x2054, 408),
+            ("canonical.party.ds_name_entry_mask", 0xD5A, template.slot[0xD5A] | 0x08),
+            ("canonical.party.ds_extras_unlock[0]", 0x20AE, template.slot[0x20AE] | 0x08),
+        ]
+    assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
+    assert plan.losses == ()
+    assert not any(issue.field == "canonical.party.active" for issue in plan.issues)
+    features = {feature.field for feature in plan.preserved_target_features}
+    assert "canonical.party.other_state" in features
+    assert "canonical.party.active" not in features
+    (warning,) = [w for w in plan.warnings if "story crossing" in w]
+    assert "stage 2b" in warning and "Robo's join" in warning
+    output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
+    assert (output.roster, output.joined) == (_JOIN_ROSTERS[choice], 0xF8)
+    assert output.events[0x000] == 0x3C
+
+
+def test_a_ds_join_ors_robos_bit_into_checkpoint_style_bytes_and_registers_his_techs() -> None:
+    """A template whose 0xD5A and 0x20AE miss Frog's bit (07) gets 0F; Robo's two learned
+    techs enter registry byte 3 once the joined mask is F8."""
+
+    techs = {0x433: 2, 0x43A: 0xC0}  # Robo: two techs, single mask C0
+    source = _joined("snes-raw", patch=techs)
+    registry = ds.TECH_REGISTRY_OFFSET + 3
+    template = _before_join(
+        "ds-raw", TEMPLATE_SLOT, patch={0xD5A: 0x07, 0x20AE: 0x07, registry: 0x00}
+    )
+
+    plan, _ = _join(
+        "ds-raw",
+        source,
+        ancestor=_before_join("snes-raw", SOURCE_SLOT, patch=techs),
+        template=template,
+    )
+
+    written = {write.offset: write.value_preview for write in plan.writes}
+    assert (written[0xD5A], written[0x20AE], written[registry]) == (0x0F, 0x0F, 0x03)
+    assert [w.offset for w in plan.writes].count(registry) == 1
+    output = _output_slot(write_checked(plan, template), "ds-raw")
+    assert (output[0xD5A], output[0x20AE], output[registry]) == (0x0F, 0x0F, 0x03)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_join_carries_a_recorded_swap_variant_and_a_battle_skipped(fmt: StoryFormat) -> None:
+    """The output takes the source's roster when it is a recorded layout: Marle staying after
+    a swap and a swap back (01 82). 0x150 = 05 (one battle, as N2) is admitted."""
+
+    source = _joined(other(fmt), roster=_SWAPPED_BACK, events={0x150: 0x05})
+    plan, template = _join(fmt, source)
+
+    writes = _story_writes(plan)
+    assert set(_party_writes(fmt, _SWAPPED_BACK)) <= set(writes)
+    assert _event_writes(fmt, {0x150: 0x05})[0] in writes
+    write_checked(plan, template)
+
+
+# W12, J1-J3 and W11 at 0x3C.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("start", [0x33, 0x34])
+def test_the_bike_key_and_the_join_in_one_return_reject(fmt: StoryFormat, start: int) -> None:
+    template = _window(fmt, TEMPLATE_SLOT, counter=start)
+
+    plan, _ = _return(
+        fmt,
+        _joined(other(fmt)),
+        ancestor=_window(other(fmt), SOURCE_SLOT, counter=start),
+        template=template,
+    )
+
+    assert_rejected(plan, template, f"not supported in the 2b window: {BIKE_KEY_AND_JOIN_BAN}")
+
+
+_PARTIAL_JOINS: dict[str, tuple[Callable[[StoryFormat], Save], list[str]]] = {
+    "F8 at 0x37": (
+        lambda fmt: _before_join(fmt, SOURCE_SLOT, joined=0xF8),
+        [_J1 + "source joined mask 0xF8 at counter 0x37"],
+    ),
+    "E8 at 0x3C": (
+        lambda fmt: _joined(fmt, joined=0xE8),
+        [_J1 + "source joined mask 0xE8 at counter 0x3C"],
+    ),
+    "no choice at 0x3C": (
+        lambda fmt: _joined(fmt, events={0x150: 0x0C}),
+        [_J2 + "source 0x150&03 is 0x00 at counter 0x3C"],
+    ),
+    "both stayed": (
+        lambda fmt: _joined(fmt, events={0x150: 0x0F}),
+        [_J2 + "source 0x150&03 is 0x03 at counter 0x3C"],
+    ),
+    "a choice at 0x37": (
+        lambda fmt: _before_join(fmt, SOURCE_SLOT, {0x150: 0x01}),
+        [_J2 + "source 0x150&03 is 0x01 at counter 0x37"],
+    ),
+    "Marle active while staying": (
+        lambda fmt: _joined(fmt, 0x01, roster=_JOIN_ROSTERS[0x02]),
+        [_J3 + "{} with Marle staying: source 00 03 01 02 81 80 80 80 80"],
+    ),
+    "Robo not active": (
+        lambda fmt: _joined(fmt, roster=_PRE_JOIN),
+        [_J3 + "{} with Marle staying: source 00 02 01 81 82 80 80 80 80"],
+    ),
+    "counter only": (
+        lambda fmt: _before_join(fmt, SOURCE_SLOT, {0x000: 0x3C}),
+        [
+            _J1 + "source joined mask 0xE8 at counter 0x3C",
+            _J3 + "{} without a Proto Dome choice: source 00 02 01 81 82 80 80 80 80",
+            "story bits and counter disagree: source 0x148&0F is 0x00 at counter 0x3C, not 0x0F",
+            f"not supported in the 2b window: {RACE_BAN}",
+        ],
+    ),
+    "Frog slip": (
+        lambda fmt: _joined(fmt, roster=_FROG_SLIP),
+        [_J3 + "{} with Marle staying: source 00 03 02 82 01 04 80 80 80"],
+    ),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("case", sorted(_PARTIAL_JOINS))
+def test_partial_joins_and_the_frog_slip_reject(fmt: StoryFormat, case: str) -> None:
+    make, expected = _PARTIAL_JOINS[case]
+    template = _before_join(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _join(fmt, make(other(fmt)), template=template)
+
+    assert_rejected(plan, template, *(text.format(_PLATFORM[other(fmt)]) for text in expected))
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_the_party_guards_bind_the_ancestor_the_template_and_an_anchor(fmt: StoryFormat) -> None:
+    template = _before_join(fmt, TEMPLATE_SLOT)
+    ancestor = _before_join(other(fmt), SOURCE_SLOT, joined=0xF8)
+    plan, _ = _join(fmt, _joined(other(fmt)), ancestor=ancestor)
+    assert_rejected(plan, template, _J1 + "ancestor joined mask 0xF8 at counter 0x37")
+
+    slipped = _before_join(fmt, TEMPLATE_SLOT, roster=bytes.fromhex("00 02 01 81 82 04 80 80 80"))
+    anchor = _plan(_before_join(other(fmt), SOURCE_SLOT), slipped)
+    assert_rejected(
+        anchor,
+        slipped,
+        f"{_J3}{_PLATFORM[fmt]} before the join: template 00 02 01 81 82 04 80 80 80",
+    )
+
+
+# J5, J6 and W11 merges.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_template_party_that_differs_from_the_ancestor_rejects(fmt: StoryFormat) -> None:
+    """J5: the template reordered its active members since the recorded hop."""
+
+    template = _before_join(fmt, TEMPLATE_SLOT, roster=bytes.fromhex("00 01 02 81 82 80 80 80 80"))
+
+    plan, _ = _join(fmt, _joined(other(fmt)), template=template)
+
+    assert_rejected(plan, template, "template party differs from the ancestor")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("change", ["swap", "reorder", "none"])
+def test_party_changes_at_0x3c_without_a_join(fmt: StoryFormat, change: str) -> None:
+    """J6: a Proto Dome swap after the join rejects; an active reorder falls to D3'; a 3C ->
+    3C return without a party change passes and writes no party byte."""
+
+    template = _joined(fmt, slot=TEMPLATE_SLOT)
+    source = {
+        "swap": _joined(other(fmt), 0x02),
+        "reorder": _joined(other(fmt), roster=bytes.fromhex("00 02 03 82 01 80 80 80 80")),
+        "none": _joined(other(fmt), events={0x00E: 0x20}),
+    }[change]
+
+    plan, _ = _join(fmt, source, ancestor=_joined(other(fmt)), template=template)
+
+    if change == "none":
+        assert not any(w.field.startswith("canonical.party.roster") for w in plan.writes)
+        assert not any(w.field == "canonical.party.joined_mask" for w in plan.writes)
+        write_checked(plan, template)
+        return
+    assert_rejected(plan, template, "not supported in the 2b window: roster")
+    assert (f"not supported in the 2b window: {SWAP_BAN}" in story_error(plan)) == (
+        change == "swap"
+    )
+
+
+_ROUTE_BANS: dict[str, tuple[Callable[[StoryFormat], Save], int, str]] = {
+    # Johnny met without racing, on a 37 -> 37 return.
+    "Johnny met": (lambda fmt: _before_join(fmt, SOURCE_SLOT, {0x154: 0x01}), 0x37, RACE_BAN),
+    # A race outcome never observed natively, on the join hop.
+    "race won": (lambda fmt: _joined(fmt, events={0x154: 0x0B}), 0x37, RACE_BAN),
+    # Entering the Factory after the join, on a 3C -> 3C return.
+    "Factory": (lambda fmt: _joined(fmt, events={0x058: 0x04}), 0x3C, FACTORY_BAN),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("case", sorted(_ROUTE_BANS))
+def test_route_bans_name_the_race_and_the_factory(fmt: StoryFormat, case: str) -> None:
+    make, start, expected = _ROUTE_BANS[case]
+    joined = start == 0x3C
+    template = _joined(fmt, slot=TEMPLATE_SLOT) if joined else _before_join(fmt, TEMPLATE_SLOT)
+    ancestor = _joined(other(fmt)) if joined else _before_join(other(fmt), SOURCE_SLOT)
+
+    plan, _ = _join(fmt, make(other(fmt)), ancestor=ancestor, template=template)
+
+    message = f"not supported in the 2b window: {expected}"
+    assert_rejected(plan, template, message)
+    assert story_error(plan).count(message) == 1
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_race_lost_before_the_join_travels_at_0x37(fmt: StoryFormat) -> None:
+    """Leg A step 3: the race on one platform, returned at 0x37 before the join."""
+
+    plan, template = _join(fmt, _before_join(other(fmt), SOURCE_SLOT, {0x154: 0x09}))
+
+    assert _event_writes(fmt, {0x154: 0x09})[0] in _story_writes(plan)
+    assert not any(w.field.startswith("canonical.party.roster") for w in plan.writes)
+    write_checked(plan, template)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("crossing", [False, True])
+def test_s1_carries_chest_119_on_a_return_at_0x37(fmt: StoryFormat, crossing: bool) -> None:
+    """Change S1 and control P2: chest 119 (Lab 32) opened on the other platform travels on a
+    stage 1a return and on a crossing return alike."""
+
+    template = _before_join(fmt, TEMPLATE_SLOT)
+    profile = _CROSSING[fmt] if crossing else _HISTORY[fmt]
+
+    plan, _ = _return(
+        fmt,
+        _before_join(other(fmt), SOURCE_SLOT, {0x00F: 0x80}),
+        ancestor=_before_join(other(fmt), SOURCE_SLOT),
+        template=template,
+        profile=profile,
+    )
+
+    assert _event_writes(fmt, {0x00F: 0x80})[0] in _story_writes(plan)
+    write_checked(plan, template)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("counter", "events", "expected"),
+    [
+        (0x34, {0x154: 0x09}, "source 0x154&0F is 0x09 at counter 0x34, not 0x00"),
+        (0x33, {0x154: 0x09}, "source 0x154&0F is 0x09 at counter 0x33, not 0x00"),
+        (0x37, {0x150: 0x04}, "source 0x150&0C is 0x04 at counter 0x37, not 0x00"),
+    ],
+)
+def test_proto_dome_and_the_race_are_pinned_below_the_join(
+    fmt: StoryFormat, counter: int, events: dict[int, int], expected: str
+) -> None:
+    """W11 below 0x3C: no race before the Bike Key, and no Proto Dome battle before the join."""
+
+    keys = _BIKE_KEY_PLAYED if counter == 0x37 else None
+    template = _window(fmt, TEMPLATE_SLOT, counter=counter, keys=keys)
+    source = _window(other(fmt), SOURCE_SLOT, events, counter=counter, keys=keys)
+    ancestor = _window(other(fmt), SOURCE_SLOT, counter=counter, keys=keys)
+
+    plan, _ = _return(fmt, source, ancestor=ancestor, template=template)
+
+    assert_rejected(plan, template, f"story bits and counter disagree: {expected}")
+
+
+# J7 and J8.
+
+_SOURCE_PRESERVES = {
+    "unconfirmed": "source party ordering is not confirmed; preserve target/template values",
+    "four": "source party contains more than three active members; preserve target/template values",
+    "unmapped": "source party contains an unmapped roster name; preserve target/template values",
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("damage", sorted(_SOURCE_PRESERVES))
+def test_a_party_plan_that_preserved_the_target_otherwise_rejects_the_join(
+    fmt: StoryFormat, damage: str
+) -> None:
+    """J7 for party.py (SNES -> DS), whose preserve paths carry no loss; the reverse planner
+    blocks instead, and the player guard rejects that."""
+
+    source = _joined(other(fmt))
+    party = source.ir.canonical["party"]
+    if damage == "unconfirmed":
+        source.ir.confidence["canonical.party.active"] = "provisional"
+    elif damage == "four":
+        party["active"] = [*party["active"], "Frog"]
+    else:
+        party["active"] = [*party["active"][:2], "Nobody"]
+
+    plan, template = _join(fmt, source)
+
+    if fmt == "ds-raw":
+        assert_rejected(
+            plan, template, f"party plan preserved the target: {_SOURCE_PRESERVES[damage]}"
+        )
+    else:
+        assert_rejected(plan, template, "Story history requires a successful ordinary player-state")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_join_onto_a_platform_without_the_recorded_layout_rejects(
+    fmt: StoryFormat, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """J8, before gate step 0 recorded the second platform's layout for Marle staying."""
+
+    monkeypatch.setitem(JOIN_LAYOUTS, fmt, {0x02: JOIN_LAYOUTS[fmt][0x02]})
+    template = _before_join(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _join(fmt, _joined(other(fmt), 0x01), template=template)
+
+    platform = _PLATFORM[fmt]
+    assert_rejected(
+        plan,
+        template,
+        f"no recorded {platform} roster with Marle staying; the join cannot be written yet",
+        f"{_J3}{platform} with Marle staying: planned output 00 03 02 82 01 80 80 80 80",
+        _PLAYER,
+    )
+
+
+# Exact party-loss stripping (section 5).
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_valid_join_strips_exactly_the_membership_loss(fmt: StoryFormat) -> None:
+    source = _joined(other(fmt))
+    template = _before_join(fmt, TEMPLATE_SLOT)
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    baseline = story_baseline(template, _before_join(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+
+    plan = _apply(ordinary, source, template, baseline, _CROSSING[fmt])
+
+    assert ordinary.losses == (
+        PlanLoss(
+            field="canonical.party.active",
+            class_="lossy",
+            reason=MEMBERSHIP_REASON,
+            source_value=["Crono", "Robo", "Lucca"],
+            written_value=["Crono", "Lucca", "Marle"],
+        ),
+    )
+    assert plan.losses == ()
+    # A second copy of the same loss is not stripped: exactly one loss goes.
+    twice = replace(ordinary, losses=ordinary.losses * 2)
+    assert_rejected(_apply(twice, source, template, baseline, _CROSSING[fmt]), template, _PLAYER)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("damage", ["positions", "values", "gold"])
+def test_a_differing_or_unrelated_party_loss_still_rejects(fmt: StoryFormat, damage: str) -> None:
+    """Unknown target positions, a membership loss whose values are not the records', and a
+    valid join plus a gold loss."""
+
+    source = _joined(other(fmt))
+    template = _before_join(fmt, TEMPLATE_SLOT)
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    loss = _membership_loss(ordinary)
+    losses = {
+        "positions": (replace(loss, reason=UNKNOWN_POSITIONS_REASON),),
+        "values": (replace(loss, written_value=["Crono", "Marle", "Lucca"]),),
+        "gold": (
+            loss,
+            PlanLoss(field="canonical.resources.gold", class_="lossy", reason="clamped"),
+        ),
+    }[damage]
+    baseline = story_baseline(template, _before_join(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+
+    plan = _apply(replace(ordinary, losses=losses), source, template, baseline, _CROSSING[fmt])
+
+    assert_rejected(plan, template, _PLAYER)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_an_unconfirmed_target_party_with_a_robo_gain_still_rejects(fmt: StoryFormat) -> None:
+    template = _before_join(fmt, TEMPLATE_SLOT)
+    template.ir.confidence["canonical.party.active"] = "provisional"
+
+    plan, _ = _join(fmt, _joined(other(fmt)), template=template)
+
+    assert_rejected(plan, template, _PLAYER)
+    loss = _membership_loss(plan)
+    assert (loss.reason, loss.written_value) == (UNCONFIRMED_TARGET_REASON, None)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_robo_gain_on_an_anchor_rejects(fmt: StoryFormat) -> None:
+    template = _before_join(fmt, TEMPLATE_SLOT)
+
+    plan = _plan(_joined(other(fmt)), template)
+
+    assert_rejected(plan, template, _PLAYER, "not a first-hop pair: roster differs; joined differs")
+    assert _membership_loss(plan).reason == MEMBERSHIP_REASON
+
+
+def test_join_plan_refuses_a_party_write_or_missing_character_writes() -> None:
+    """The join's invariants raise, even under ``python -O``: the party planner wrote nothing,
+    and every newly active member has a full set of guarded character writes (R1)."""
+
+    template = _before_join("ds-raw", TEMPLATE_SLOT)
+    source = _joined("snes-raw")
+    ordinary = _ordinary(source, template, _CROSSING["ds-raw"])
+    joined = extract_story_record(source.slot, source.fmt)
+    before = extract_story_record(template.slot, template.fmt)
+    party = PatchWrite("slot", "canonical.party.active[0]", 0xD38, 1, "u8", "party", 0)
+    no_robo = tuple(
+        w for w in ordinary.writes if not w.field.startswith("canonical.characters.Robo")
+    )
+
+    with pytest.raises(ValueError, match="party plan that wrote nothing"):
+        join_plan(
+            replace(ordinary, writes=(*ordinary.writes, party)),
+            joined,
+            before,
+            template.slot,
+            template.ir,
+        )
+    with pytest.raises(ValueError, match="complete character writes"):
+        join_plan(replace(ordinary, writes=no_robo), joined, before, template.slot, template.ir)
+
+
+def test_the_strip_needs_robo_in_for_the_member_who_stayed_behind() -> None:
+    """Called directly: with Lucca recorded as staying, Robo did not replace her, so the
+    Marle-staying membership loss stays; without an accepted join nothing is stripped."""
+
+    template = _before_join("ds-raw", TEMPLATE_SLOT)
+    source = _joined("snes-raw")
+    ordinary = _ordinary(source, template, _CROSSING["ds-raw"])
+    records = [extract_story_record(s.slot, s.fmt) for s in (source, template)]
+    lucca = replace(records[0], events=_joined("snes-raw", 0x02).slot[0x603 : 0x603 + 512])
+
+    assert without_join_loss(ordinary, *records, join=True).losses == ()
+    assert without_join_loss(ordinary, lucca, records[1], join=True) is ordinary
+    assert without_join_loss(ordinary, *records, join=False) is ordinary
+
+
+# The report of a join hop.
+
+
+def test_direction_chain_reports_stage_2b_for_a_join_and_writes_the_party() -> None:
+    """Anchor SNES -> DS at 0x37, play Robo's join on the DS output, return DS -> SNES: the
+    report names 2b, lists the party writes and validates against the published schema."""
+
+    snes_origin = _before_join("snes-raw", SOURCE_SLOT)
+    ds_template = _before_join("ds-raw", TEMPLATE_SLOT)
+    anchor = SnesToDsDirection().execute_conversion(
+        source_bytes=snes_origin.raw,
+        source_slot=SOURCE_SLOT,
+        target_bytes=ds_template.raw,
+        target_slot=TEMPLATE_SLOT,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+    )
+    assert anchor.output_bytes is not None and anchor.export_story is not None
+    played = bytearray(anchor.output_bytes)
+    played_slot = _joined("ds-raw").slot
+    base = slot_base("ds-raw", TEMPLATE_SLOT)
+    for start, end in ((0x228, 0x428), (0x428, 0x43A), (0xD38, 0xD42), (0x2052, 0x2056)):
+        played[base + start : base + end] = played_slot[start:end]
+
+    back = DsToSnesDirection().execute_conversion(
+        source_bytes=Save(bytes(played), "ds-raw", TEMPLATE_SLOT).raw,
+        source_slot=TEMPLATE_SLOT,
+        target_bytes=snes_origin.raw,
+        target_slot=SOURCE_SLOT,
+        profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
+        policy=compatible_policy(),
+        sidecar_story=anchor.export_story,
+    )
+
+    story = cast(StoryReportPayload, back.report.story)
+    assert story["stage"] == "2b"
+    assert _story_schema_errors(story) == []
+    writes = story["writes"]
+    assert isinstance(writes, list)
+    assert {
+        "field": "canonical.party.joined_mask",
+        "offset": "0x5AF",
+        "index": None,
+        "template": "0xE8",
+        "written": "0xF8",
+    } in writes
+    assert back.output_bytes is not None
+    returned = extract_story_record(
+        snes.extract_slots(back.output_bytes)[SOURCE_SLOT].data, "snes-raw"
+    )
+    assert (returned.roster, returned.joined) == (_JOIN_ROSTERS[0x01], 0xF8)
+    assert returned.locations[0] == Location(0x1F2, *_PROTO_DOME_EXIT, 0)

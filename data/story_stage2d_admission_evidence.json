@@ -1040,9 +1040,10 @@
     "ds_only": "no DS-only byte changes at Spekkio; the DS tech registry follows the masks through apply_tech_registry",
     "corpus": "DS corpus 0x4E save with Crono/Lucca/Robo active holds 0x4D (fits the script); corpus 0x4D save holds 0x57 (Frog bit unexplained; a later visit is a guess)",
     "converter_today": {
-      "tech_plan": "planners/techs.py emit_tech_state writes (source & 0x7F) | (template & 0x80) to 0x1E0 in every profile and both directions, in the same unit as counts, masks and TP; _preservation_reason keeps the template only on unsafe loadouts or unconfirmed/invalid tech data; nothing compares 0x1E0 with the counter, 0x0E1, 0x1E2 or the masks",
-      "crossing": "W5 (story_crossing.return_failures) requires 0x1E0 equal in ancestor, source and template and the planned write equal to the template byte, so no crossing window moves magic",
-      "default_profile_finding": "inferred, not played: a pre-Spekkio source onto a post-Spekkio template clears the template's grant bits, and no later script grants Crono's bit (fn (8,3) skips him); the reverse gives magic before Spekkio, and whether the first grant still sets 0x4D was not traced"
+      "tech_plan": "since de1e3d1, techs._preservation_reason keeps the template's whole tech unit when source and template 0x1E0 & 0x7F differ ('Tech state retained because magic access differs from the target's story'), reporting each skipped field; when equal, emit_tech_state writes (source & 0x7F) | (template & 0x80) with the unit",
+      "probe": "b0122dd (docs/research/magic-access-default-risk.md): magic before Spekkio seen in the Tech menu, ceremony still runs; magic removed after Spekkio was restored on DS by a Spekkio revisit, Crono's bit included (the earlier inference that nothing re-grants it was wrong on DS; SNES unplayed)",
+      "crossing": "W5 requires 0x1E0 equal in ancestor, source and template and the planned write equal to the template byte; with de1e3d1 a difference also makes the tech unit preserved, so the crossing reports the opaque player-guard text",
+      "named_reason_W5a": "crossing profiles, anchors and returns: when source and template 0x1E0 & 0x7F differ, add 'magic access differs: source 0x.. (members), template 0x.. (members); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs'; added to, not replacing, the other reasons"
     },
     "proposed_guards": {
       "M1": "on the planned output: below 0x4D, 0x1E0 & 0x7F = 0, 0x0E1&02 = 0, 0x1E2&07 = 0; at 0x4D or above, 0x1E0&41 = 41 and 0x0E1&02 set; for Crono, Marle, Lucca and Frog a count of 3 or more requires the character's bit",
@@ -1053,7 +1054,8 @@
         "0x1E0",
         "0x1E2&07",
         "tech counts, single masks, next-tech TP (tech plan)"
-      ]
+      ],
+      "override": "a Spekkio-crossing hop must also override the tech plan's de1e3d1 preservation (re-plan the unit from the source) only when W5' and M1 pass"
     }
   },
   "window_2d": {
@@ -1116,15 +1118,17 @@
       "SetStoryline 0x4E": "0x1A1 Medina Portal (0x024) map init, identical",
       "0x1F0&01": "0x1AC obj3 fn1: the vortex Yes prompt after Heckran, then ChangeLocation 0x1F0 (55,50); declining is possible (inferred); a DS-only site writes 0x1F0&10 in 0x007 obj11 fn0 (Arris Dome), outside the window and not admitted",
       "0x1A3&02": "0x1AD (0x030 Heckran Cave Entrance) obj0 fn0 on first entry after an ambush battle (mandatory); set again in 0x1AC; readers 0x1AD fn0/fn8/fn9",
-      "0x1AE": "one-time ambush battles: &01 0x030 obj10; &02/&04 river regions in 0x031; &08/&10 regions in 0x02F; &20/&40/&80 objects 1, 2, 21 in 0x02F; route-dependent; native B7 lacks &08 and &40",
+      "0x1AE": "one-time ambush battles, each bit with its own test and set (none mutually exclusive, static): &01 0x030 obj10; &02/&04 river regions in 0x031 map init; &08 0x02F main loop at x = 0x17; &10 main loop at x >= 0x32, y >= 0x34; &80 main loop at x >= 0x10, y = 0x2C; &20/&40 touching objects 1 (0x29,0x32) and 2 (0x0C,0x10); native B7 lacks &08 and &40",
       "0x19A&40": "position trigger in 0x1A5 (map 0x028, mcred Melchior's Kitchen, world (87,65)) while the counter is below 0x51; optional (inferred)",
       "0x199&80, 0x19C&20, 0x1A2&01": "0x1A1 Medina Portal obj0 fn0: 0x199&80 on the gate-arrival branch; 0x1A2&01 and 0x19C&20 by a position trigger covering the Imps' house exit (mandatory to leave); 0x19C&20 also by an imp talk",
-      "0x197": "prison only: 0x19A obj7 fn3 writes 03, 0x1BC obj1 fn3..6 counts down; 03 is a settled early-escape value, so the world-save pin of 0x197 = 0 is a campaign artifact"
+      "0x197": "prison only: 0x19A obj7 fn3 writes 03, 0x1BC obj1 fn3..6 counts down; 03 is a settled early-escape value, so the world-save pin of 0x197 = 0 is a campaign artifact",
+      "0x0A6&02": "Truce-side detour (inferred): Bangor Dome gate at >= 0x48 sets it (decoded on DS only, 0x001 obj11 fn1; SNES decoder finds it only in 0x072 Guardia Forest Dead End); every native save through 0x5A holds 0; pinned 00 on every 2d counter with a named ban"
     },
     "global_history_added": [
       "0x1AE&01/02/04/10/20/80 per bit",
       "0x19A&40"
-    ]
+    ],
+    "prerequisite": "change S2 (0x14C template-owned)"
   },
   "admission_table_v7": {
     "status": "proposal; the packaged table stays version 6 until the code lands",
@@ -1179,14 +1183,28 @@
           "0x00",
           "0x40"
         ],
-        "evidence": "position trigger in 0x1A5, identical; matched 4D->4E on both"
+        "evidence": "position trigger in 0x1A5, identical; matched 4D->4E on both; converted for the first time in Leg A (step 0 R2 skips the hut)"
       }
     ],
     "not_admitted": [
-      "0x1AE&08, 0x1AE&40 (stay nominated until step 0 observes them)",
       "0x199&80, 0x19C&20, 0x1A2&01 (constant in the window; pinned by W11)",
       "0x1E0, 0x0E1, 0x1E2 (constant; W5 and W13)",
-      "Factory, End of Time and Spekkio bits (outside 2d)"
+      "Factory, End of Time and Spekkio bits (outside 2d)",
+      "0x14C (template-owned by S2)",
+      "0x0A6&02 (pinned 00, Bangor ban)",
+      "0x14A&01 (Power Tab award flag; unlisted, ban)"
+    ],
+    "nominated": [
+      {
+        "index": "0x1AE",
+        "mask": "0x08, 0x40",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00"
+        ],
+        "evidence": "ambush sites identical; admitted after step 0 run R1 observes them on both platforms"
+      }
     ]
   },
   "guards_2d": {
@@ -1195,14 +1213,43 @@
     ],
     "changed_or_new": {
       "W2": "the window gains (0x4E, 0x1F0)",
-      "W11": "4E: 0x199&80, 0x19C&20, 0x1A2&01 set; 0x1F0&01 = 00; 0x1A3&02 in {00, 02}; 2c bits 0. 51/57/5A: Medina bits set, 0x1A3&02 = 02, plus the 2c pins; 0x1F0&01 free from 51 on (declined vortex)",
+      "W11": "4E: 0x199&80, 0x19C&20, 0x1A2&01 set; 0x1F0&01 = 00; 0x1A3&02 in {00, 02}; 2c bits 0. 51/57/5A: Medina bits set, 0x1A3&02 = 02, 0x1F0&01 = 01, plus the 2c pins. Every 2d counter: 0x0A6&02 = 00",
       "W13": "0x1E0&41 = 41 and 0x0E1&02 set on every 2d save",
-      "D3_prime": "the 2d story masks"
+      "D3_prime": "the 2d story masks",
+      "W5a": "named magic difference on anchors and returns"
     },
     "route_bans": [
-      "an ambush bit not yet observed (0x1AE&08, 0x1AE&40), until step 0",
-      "a new Spekkio grant during the leg (W5)",
-      "the 2c bans: Gold Helm skipped, inn rest, chest 31"
+      {
+        "ban": "a new Spekkio grant during the leg",
+        "guard": "W5a, W5"
+      },
+      {
+        "ban": "1000 A.D. reached through the Bangor Dome gate",
+        "guard": "W11 0x0A6&02",
+        "message": "not supported in the 2d window: 1000 A.D. was reached through the Bangor Dome gate (0x0A6&02). Convert a world save made before it, or use a default profile"
+      },
+      {
+        "ban": "Medina entered by door, not the pillar",
+        "guard": "W11 0x199&80"
+      },
+      {
+        "ban": "a declined vortex",
+        "guard": "W11 0x1F0&01",
+        "note": "until step 0 R3 records one"
+      },
+      {
+        "ban": "an ambush bit not yet observed (0x1AE&08/&40)",
+        "guard": "D5",
+        "note": "until R1"
+      },
+      {
+        "ban": "the Proto Dome Power Tab (0x14A&01)",
+        "guard": "D5"
+      },
+      {
+        "ban": "the 2c bans: Gold Helm, inn rest, chest 31",
+        "guard": "as 2c"
+      }
     ]
   },
   "gameplay_gate_2d": {
@@ -1225,72 +1272,194 @@
       }
     },
     "step_0": [
-      "post-cave pair: walk out of the cave from S-Cave2/D-Cave2 (2c R1 route) and world-save on one tile; accept on A1/A2 both ways",
-      "pre-cave pair: from S-EoT/D-EoT replay the 2c A0 detour (SNES Arris left console, Crane Room console, chests 128-130/147/148; both 0x14C to 0x10), return through the Medina pillar, visit Melchior's hut, world-save before the cave; accept on A1/A2 both ways with the cave bits and 0x1F0&01 clear",
-      "step 0 should trigger 0x1AE&08 and &40 deliberately on both platforms so they can be admitted"
+      {
+        "run": "R1",
+        "platforms": "both",
+        "from": "S-Cave2, D-Cave2",
+        "play": "in 0x02F trigger the &08 spot (x = 0x17) and touch object 2 (&40) short of Heckran's trigger; walk out by the 2c R1 route to (85,57); world-save",
+        "keeps": "post-cave pair with 0x1AE&08/40 observed; accept on A1/A2 both ways"
+      },
+      {
+        "run": "R2",
+        "platforms": "both",
+        "from": "S-EoT, D-EoT",
+        "play": "SNES: the 2c A0 route bits (Arris left console, Crane Room console, chests 128-130, 147, 148); with S2 no corridor walk; Medina pillar; skip Melchior's hut; world-save before the cave",
+        "keeps": "pre-cave pair; accept on A1/A2 both ways with the cave bits, 0x19A&40 and 0x1F0&01 clear"
+      },
+      {
+        "run": "R3",
+        "platforms": "DS",
+        "from": "D-Cave2",
+        "play": "fight Heckran, decline the vortex, walk out, world-save at (85,57)",
+        "keeps": "whether a decline exists; the first 0x51 save off the vortex tile; if it exists, a later change relaxes W11 for 0x1F0&01 at 0x51"
+      }
     ],
     "legs": {
-      "A": "anchor SNES pre-cave -> DS; DS plays the cave and Heckran; DS -> SNES writes 0x000 4E->51, 0x1F0 00->01, 0x1A3 00->02, the 0x1AE bits the leg set, and the tuples; SNES checks: no Heckran, no cave-entry scene, Medina post-Heckran, Telepod to 0x54 works",
-      "B": "mirror: SNES plays; SNES -> DS with the DS copies at the vortex tile x8",
-      "C": "one 4E -> 57 conversion with the 2c era-change checks"
+      "A": "anchor SNES pre-cave -> DS (W1 only); DS plays Melchior's hut, the cave, Heckran, Yes at the vortex; DS -> SNES writes 0x000 4E->51, 0x19A +40, 0x1A3 00->02, the 0x1AE bits set, 0x1F0 00->01 and the tuples",
+      "B": "mirror: DS pre-cave -> SNES anchor; SNES plays; SNES -> DS with the DS copies at the vortex tile x8",
+      "C": "from a fresh copy of Leg A's pre-cave anchor, DS plays the cave, Heckran, the era change and the Jerky chain to 0x57 and returns in one hop (every 2d and 2c entry), then the 2c era-change checks"
     },
     "controls": [
       {
         "id": "N1",
-        "what": "field save (cave save point)",
-        "expected": "G3"
+        "what": "field save: the Leg A cave save-point copy with the anchor sidecar",
+        "full_reasons": [
+          "G3 source fails the world-save test: primary map 0x031 is not a world map; event 0x1CF is 0x80; DS 0x2052 is 680, 0x2054 is 448, 0x204A is 3, 0x2050 is 2, 0x2129 is 128",
+          "W2 outside the story-crossing windows: source counter 0x4E on map 0x031",
+          "D3' not supported in the 2d window: story events 0x1CF; 0x1CF&80 is a scene byte and is never written",
+          "L1 planned output counter 0x4E on map 0x031 is not a pair of the 2d window"
+        ]
       },
       {
         "id": "P1",
-        "what": "partly explored cave (played, positive): enter 0x030 and the river, leave, world-save, convert",
-        "expected": "passes; writes 0x1A3&02 and the ambush bits set"
+        "what": "partial cave (played, positive)",
+        "full_reasons": [],
+        "expected": "passes; writes 0x1A3&02, the ambush bits and the tuples"
       },
       {
         "id": "N2",
-        "what": "an unobserved ambush bit (0x1AE&08 or &40) set during a leg, if step 0 has not observed it (played)",
-        "expected": "not supported in the 2d window: 0x1AE&08 (nominated only)"
+        "what": "unobserved ambush 0x1AE&08 (only if R1 failed to observe it)",
+        "full_reasons": [
+          "D3' not supported in the 2d window: story events 0x1AE; 0x1AE&08 value 0x08 was never observed natively"
+        ],
+        "planned_additions": [
+          "ban text"
+        ]
       },
       {
         "id": "N3",
         "what": "S0b (0x4E on 0x1F2) as an anchor onto the DS post-cave save",
-        "expected": "W2"
+        "full_reasons": [
+          "W2 outside the story-crossing windows: source counter 0x4E on map 0x1F2",
+          "A1 not a first-hop pair: primary differs"
+        ],
+        "without_S2": [
+          "A1 also: events differ outside history entries: 0x14C"
+        ]
       },
       {
         "id": "N4",
-        "what": "0x4D 2300 A.D. world save via the Proto Dome pillar (played), as an anchor onto the SNES pre-cave save",
-        "expected": "W2 counter 0x4D (A1 may join)"
+        "what": "0x4D 2300 A.D. world save (played) as an anchor onto the SNES pre-cave save",
+        "full_reasons": [
+          "W2 outside the story-crossing windows: source counter 0x4D on map 0x1F2",
+          "A1 not a first-hop pair: primary differs; events differ outside history entries: 0x000, 0x199, 0x19C, 0x1A2"
+        ],
+        "without_S2": [
+          "A1 also lists 0x14C"
+        ]
       },
       {
         "id": "N5",
-        "what": "Spekkio revisit with Robo (played)",
-        "expected": "W5"
+        "what": "Spekkio revisit with Robo in the party (played)",
+        "full_reasons": [
+          "player guard: Story history requires loss-free player transfer, including play time",
+          "D3' not supported in the 2d window: roster, story events 0x1E0, 0x1E2",
+          "D5 0x1E0 bits 0x08 have no entry; 0x1E2 bits 0x01 have no entry",
+          "W5 magic access 0x1E0 must agree with the tech plan"
+        ],
+        "planned_additions": [
+          "W5a"
+        ],
+        "variant": "without a roster change the same set minus 'roster'"
       },
       {
         "id": "N6",
         "what": "synthetic 0x4E with 0x1F0&01 set",
-        "expected": "W11"
+        "full_reasons": [
+          "W11 source 0x1F0&01 is 0x01 at counter 0x4E, not 0x00",
+          "W11 planned output 0x1F0&01 is 0x01 at counter 0x4E, not 0x00"
+        ]
       },
       {
         "id": "N7",
         "what": "synthetic 0x4E with 0x1E0 = 00",
-        "expected": "W13"
+        "full_reasons": [
+          "player guard",
+          "W13 source 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
+          "D3' story events 0x1E0; 0x1E0 bits 0x47 have no entry",
+          "W5",
+          "W13 planned output"
+        ],
+        "planned_additions": [
+          "W5a"
+        ]
       },
       {
         "id": "N8",
-        "what": "cross-window 2b ancestor, 2d source (unit test)",
-        "expected": "crosses story-crossing windows"
+        "what": "cross-window (unit test only)",
+        "full_reasons": [
+          "crosses story-crossing windows: ancestor 2b, source 2d"
+        ]
       },
       {
         "id": "N9",
-        "what": "1a profile on a crossing",
-        "expected": "D3 outside stage 1a"
+        "what": "Leg A's return with snes.story_history_experimental",
+        "full_reasons": [
+          "D3 outside stage 1a: counter, story events 0x000, 0x1A3, 0x1F0"
+        ]
       },
       {
         "id": "N10",
         "what": "forked template",
-        "expected": "D2"
+        "full_reasons": [
+          "D2 template differs from the recorded origin (fork)"
+        ]
+      },
+      {
+        "id": "N11",
+        "what": "Bangor detour, 0x0A6&02 set (played if reachable, else synthetic)",
+        "full_reasons": [
+          "D3' not supported in the 2d window: story events 0x0A6; 0x0A6 bits 0x02 have no entry"
+        ],
+        "planned_additions": [
+          "W11 Bangor ban"
+        ],
+        "door_variant": "adds W11 0x199&80 on the source and the planned output, and D3'/D5 0x199"
+      },
+      {
+        "id": "N12",
+        "what": "declined vortex (R3's save) as a return source",
+        "full_reasons": [
+          "W11 source 0x1F0&01 is 0x00 at counter 0x51, not 0x01",
+          "W11 planned output, same"
+        ],
+        "planned_additions": [
+          "decline ban"
+        ]
+      },
+      {
+        "id": "N13",
+        "what": "cross-lineage magic: SNES anchor side 0x1E0 = 4D onto DS 47",
+        "full_reasons": [
+          "player guard",
+          "A1 not a first-hop pair: events differ outside history entries: 0x1E0"
+        ],
+        "planned_additions": [
+          "W5a"
+        ]
+      },
+      {
+        "id": "N14",
+        "what": "Melchior differs at the anchor",
+        "full_reasons": [
+          "A2 source and template differ at pickup or flag bits 0x19A&40; if this save returns from the other platform, supply its story sidecar"
+        ]
       }
-    ]
+    ],
+    "prototype": {
+      "what": "proto/proto2d.py monkeypatches WINDOW_2D and admission table v7 into the current converter in-process (no tracked change) and runs ct-convert; --s2 adds 0x14C to EXCLUDED_EVENTS; --pin51 pins 0x1F0&01 = 01 from 0x51",
+      "inputs": "synthetic saves derived from the 2c aligned anchors S-Heck-aligned-allslots and D-Heck2 (proto/mksyn.py, proto/edit.py): 0x4E at (85,57), pre-cave and post-cave; leg sources derived from the anchor outputs",
+      "limits": "W13 runs as pins (W11 text); W5a and ban texts not prototyped",
+      "logs": "local-data/runtime-probe/story-stage2d-plan-20261002/proto/controls.log, controls2.log",
+      "positive_results": {
+        "anchors A, B, M": "pass with W1 only",
+        "Leg A": "writes 0x000, 0x1A3, 0x1AE, 0x1F0 and the tuples",
+        "Leg B": "same writes onto DS",
+        "Leg C (pre-cave to 0x57)": "writes 0x000, 0x0A6, 0x0A9, 0x19A, 0x1A3, 0x1AE, 0x1F0 and the tuples",
+        "Melchior leg": "writes 0x19A and the tuples",
+        "P1 partial cave": "writes 0x1A3, 0x1AE and the tuples"
+      }
+    }
   },
   "stage_3_smallest_step": {
     "name": "the Spekkio hop at the End of Time save point",
@@ -1308,27 +1477,63 @@
   },
   "outline_2e": "End of Time crossing at world saves: 0x3C/0x42/0x45 on 0x1F2 -> 0x4D/0x4E; carries Factory bits, R-Series and rejoin (0x150&03 clears entering Proto Dome at 0x42 and in the 0x45 scene), the exchange roster, 0x0A8&40, the Spekkio unit (M1, W5'), 0x14C, DS 0x2138 bit 0 by derivation; merges 2b and 2d into one window; needs native world saves at 0x42, 0x45 and 0x4D on 0x1F2 on both platforms",
   "missing_native_saves": [
-    "0x4E world saves on 0x1F0, pre-cave and post-cave, on both platforms, from aligned lineages (2d step 0)",
+    "step 0 R1: post-cave 0x4E world saves with 0x1AE&08/40 on both platforms",
+    "step 0 R2: pre-cave 0x4E world saves without Melchior's hut on both platforms",
+    "step 0 R3: a DS declined-vortex 0x51 save at (85,57)",
     "a DS End of Time save at 0x4C (the stage-3 Spekkio hop)",
-    "world saves at 0x42 and 0x45 (2300 A.D., after the R-Series and the rejoin) and 0x4D (2300 A.D., via the pillar) on both platforms (2e)",
-    "a world save after Factory progress and before the R-Series on SNES (DS has N5-source)"
+    "world saves at 0x42, 0x45 and 0x4D in 2300 A.D. on both platforms (2e)",
+    "a SNES world save after entering the Factory"
   ],
   "risks": [
-    "the assumption most likely to be wrong: the Medina and cave bytes vary only in the admitted ways; 0x1AE is route-dependent ambush history with two unseen bits, a declined vortex leaves 0x51 without 0x1F0&01 (inferred), and the pre-cave state rests on one corpus save until step 0",
-    "step 0's pre-cave replay depends on the 2c A0 detour working from the End of Time; the DS B,B crane code (0x058&40) already split one play-on from the native route",
-    "the default profiles move 0x1E0 without story agreement (finding, outside 2d)",
-    "0x1F0&01 readers outside the cave not exhaustively listed",
+    "the assumption most likely to be wrong: the Medina and cave bytes vary only in the admitted ways (0x1AE route-dependent, two bits unseen until R1; the Truce-side detour and a declined vortex inferred and banned; the pre-cave state rests on one corpus save until R2)",
+    "S2's safety rests on a static reader search: script readers exhausted on both ROMs; seven SNES word-address 014C operands not traced; DS engine not scanned",
+    "step 0's pre-cave replay depends on the 2c A0 route bits working from the End of Time; the DS B,B crane code (0x058&40) already split one play-on",
+    "the prototype is not the code: W13 runs as pins and W5a and ban texts are missing",
     "producers from the ct021 decoders; 0x1AE bit meanings not decoded beyond their sites"
   ],
   "limits": [
     "One native route per platform; both visited Melchior's hut and finished the cave before saving; no native 0x4E world save.",
     "Reachability of the 2300 A.D. world at 0x42/0x45/0x4D is static or inferred from the play-on records; no save was made there.",
     "The magic readers were located statically; no runtime test of a converted magic state.",
-    "The ct021 decoders mis-size opcodes DC..DF; producer lists were checked with a patched scratch copy, the tracked tools were not changed."
+    "The ct021 decoders mis-size opcodes DC..DF; producer lists were checked with a patched scratch copy, the tracked tools were not changed.",
+    "Controls ran on synthetic saves derived from the 2c aligned anchors, not played saves."
   ],
   "census_corrections": [
     "0x150&03 clears on entering Proto Dome at 0x42 and again in the 0x45 scene, not at the End of Time",
     "0x2138 bit 0 = counter >= 0x4C is a sampling artifact (A9d at 0x49 holds it)",
     "0x1F0&80 is set by the R-Series script but reads 0 in every later save; something outside the scripts clears it (inferred)"
+  ],
+  "revision": "revised after the plan review, 2026-10-02: every control prototyped offline with full reason sets; event 0x14C traced (template-owned, change S2); 0x1F0&01 pinned from 0x51; 0x1AE bits independent, &08/&40 scheduled in step 0; 0x19A&40 converted in Leg A; Truce-side 0x0A6&02 named ban; W5a named magic reason; magic section updated for b0122dd and de1e3d1; Leg C from the pre-cave anchor; release_scenarios.json in the code plan",
+  "event_0x14C": {
+    "what": "Proto Dome Portal (0x0E3) touch counter, script 0x15C object 13: fn0 reads it (sprite priority at >= 0x10); fn1 reads it and at >= 0x10 with 0x14A&01 clear sets 0x14A&01 and gives item 0xCD (Power Tab); fn2 on touch increments it below 0x10 and writes it back",
+    "sites": {
+      "snes": [
+        "0x15C obj13 fn0 read 0x817",
+        "fn1 read 0x83A",
+        "fn2 read 0x85B",
+        "fn2 write 0x86F"
+      ],
+      "ds": [
+        "0x15C obj13 fn0 read 0x7FF",
+        "fn1 read 0x822",
+        "fn2 read 0x845",
+        "fn2 write 0x859"
+      ]
+    },
+    "search": "decoded accesses of every script on both ROMs plus a raw scan of every script for its operand forms (16-bit 4c 01 after an event opcode, bit ops 65/66 with the 0x100 flag): only these sites; no undecoded hit. SNES ROM: no long-address access to 7F014C; seven word-address 014C operands not traced (likely bank 7E/00). DS engine not scanned",
+    "verdict": "template-owned (change S2): never written, ignored by A1/A2, D3'/D5 and the settled record, like 0x1EC/0x1EE in EXCLUDED_EVENTS; not bitfield history (OR of a counter gives impossible values such as 10|03 = 13). A stale count only changes how many touches the Power Tab needs; 0x14A&01 stays unlisted, so collecting the Power Tab during a leg rejects (named ban)",
+    "prototype": "anchor S4Epre-14c00 (0x14C = 00) onto D4Epre (10): today A1 'events differ outside history entries: 0x14C'; with S2 passes with W1 only",
+    "separate_change": "S2 changes verdicts of the gated 1a/2a/2b/2c profiles; lands and is tested on its own before 2d",
+    "follow_up_2c": "S2 would have made 2c amendment A0's corridor walk unnecessary and lets s13/d16-descended saves join the aligned 2c lineage on 0x14C; their other route bits still differ"
+  },
+  "code_plan_files": [
+    "story_state.py (change S2, first): EXCLUDED_EVENTS gains 0x14C",
+    "planners/story_crossing.py: WINDOW_2C -> WINDOW_2D (stage 2d), pair, masks, pins, W13, W5a, ban texts; WINDOWS = (WINDOW_2B, WINDOW_2D)",
+    "story_report.py: StoryStage adds 2d; report_stage fallback names 2d",
+    "data/story_admission_table.json: version 7, stage 2d; counter observed +0x4E; new entries; method text names 0x14C excluded",
+    "story_admission.py: docstring version 7",
+    "core/policies/capability_profiles.py: crossing descriptions name 2d",
+    "data/release_scenarios.json: line 822 names the stage 2c window; rename for 2d",
+    "docs/implementation/operator-guide.md: 2c subsection becomes 'Stage 2d window: Medina to Zombor' with the bans"
   ]
 }

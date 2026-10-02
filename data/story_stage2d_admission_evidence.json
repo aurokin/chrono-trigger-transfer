@@ -1,0 +1,1334 @@
+{
+  "version": 1,
+  "date": "2026-10-02",
+  "purpose": "Stage-2d feasibility and plan: the story gap between the 2b window (Robo joined, 0x3C, 2300 A.D. world) and the 2c window (Heckran defeated, 0x51, 1000 A.D. world); the magic-access (0x1E0) coupling at Spekkio; a minimal next window extending 2c down to world saves at 0x4E on the 1000 A.D. map; the smallest stage-3 step (the Spekkio hop at the End of Time save point).",
+  "plan": "docs/research/story-stage2d-plan.md",
+  "stage_2c_plan": "docs/research/story-stage2c-plan.md",
+  "stage_2b_plan": "docs/research/story-stage2b-plan.md",
+  "census": "data/story_transport_census_denadoro.json",
+  "admission_table": "src/saveconv/data/story_admission_table.json (version 6 today; this file proposes version 7)",
+  "admission_rule": "Native evidence only nominates. An entry is admitted for writing after a producer traced on both ROMs, or a matched native transition plus a converted gameplay gate.",
+  "sources": {
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "script_tooling": "local-data/runtime-probe/ct021-household-static-20260930/ (snes_extract, ds_extract, snes_decode, ds_decode)",
+    "builder": "local-data/runtime-probe/story-stage2d-plan-20261002/ (scan_gap.py, inventory.py, evsim.py, magic.py, trace1e0.py, span.py, trace/, build_evidence.py)",
+    "map_labels": "mcred-chrono-trigger-save-editor location list (navigation labels only)"
+  },
+  "gap_saves": {
+    "method": "scan_gap.py read every SNES and DS slot under local-data/ and kept distinct slots with 0x3C <= counter <= 0x51; the table lists every one except the 2a/2b gate copies at 0x3C on the 2300 A.D. world, which belong to the 2b window. save_type 'world' means story_state.world_save_problems is empty.",
+    "rows": [
+      {
+        "label": "s06",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+        "slot": 1,
+        "sha256_prefix": "1d3658766ab8daab",
+        "lineage": "native SNES campaign",
+        "note": "Robo joined (2b window end)",
+        "counter": "0x3C",
+        "primary": "0x1F2 (114,52,1)",
+        "secondary": "0x0E2",
+        "save_type": "world",
+        "roster": "00 03 02 82 01 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "00",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0D",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "d10",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "slot": 1,
+        "sha256_prefix": "496608448ba394e7",
+        "lineage": "native DS campaign",
+        "note": "Robo joined (2b window end)",
+        "counter": "0x3C",
+        "primary": "0x1F2 (114,51,1)",
+        "secondary": "0x0E2",
+        "save_type": "world",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "00",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0E",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "06"
+      },
+      {
+        "label": "N5-source",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9a/frozen/n5-source.sav",
+        "slot": 1,
+        "sha256_prefix": "1937b2d941d108de",
+        "lineage": "2b gate Leg A play-on (DS, converted join lineage)",
+        "note": "Factory entered and left; the only world save after Factory entry",
+        "counter": "0x3C",
+        "primary": "0x1F2 (115,37,1)",
+        "secondary": "0x0E4",
+        "save_type": "world",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "04",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0E",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "06"
+      },
+      {
+        "label": "s07",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+        "slot": 1,
+        "sha256_prefix": "967eb7e6b3868007",
+        "lineage": "native SNES campaign",
+        "note": "Factory B1 save point",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,2)",
+        "secondary": "0x0E6",
+        "save_type": "field",
+        "roster": "00 03 02 82 01 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0D",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "s09",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+        "slot": 1,
+        "sha256_prefix": "c11679940f252cd4",
+        "lineage": "native SNES campaign",
+        "note": "Factory B1 save point after grinding",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,2)",
+        "secondary": "0x0E6",
+        "save_type": "field",
+        "roster": "00 03 02 82 01 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0D",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "B7p1",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B7p1/frozen/b1-entry.srm",
+        "slot": 1,
+        "sha256_prefix": "4d52015faa349b6b",
+        "lineage": "2b gate Leg B play-on (SNES, converted join lineage)",
+        "note": "Factory B1 save point",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,1)",
+        "secondary": "0x0E4",
+        "save_type": "field",
+        "roster": "00 03 02 82 01 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "04",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0D",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "d11",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "slot": 1,
+        "sha256_prefix": "2d33311c57e58476",
+        "lineage": "native DS campaign",
+        "note": "Factory B1 save point",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,1)",
+        "secondary": "0x0E4",
+        "save_type": "field",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "04",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0E",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "06"
+      },
+      {
+        "label": "d12",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "slot": 1,
+        "sha256_prefix": "d2ff02524fa32ea3",
+        "lineage": "native DS campaign",
+        "note": "Factory B1 save point after grinding",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,1)",
+        "secondary": "0x0E4",
+        "save_type": "field",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0E",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "06"
+      },
+      {
+        "label": "A9b",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9b/frozen/factory-b1.sav",
+        "slot": 1,
+        "sha256_prefix": "ffe0b650a6c9a257",
+        "lineage": "2b gate Leg A play-on (DS)",
+        "note": "Factory B1 save point",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,1)",
+        "secondary": "0x0E4",
+        "save_type": "field",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "04",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0E",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "00",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "06"
+      },
+      {
+        "label": "A9c",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9c/frozen/factory-pre-core.sav",
+        "slot": 1,
+        "sha256_prefix": "c4d83b41e25541fa",
+        "lineage": "2b gate Leg A play-on (DS)",
+        "note": "Factory B1 save point after grinding",
+        "counter": "0x3C",
+        "primary": "0x0E5 (32,22,1)",
+        "secondary": "0x0E4",
+        "save_type": "field",
+        "roster": "00 03 01 02 81 80 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "65",
+          "0x0A8": "00",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0E",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "01",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "06"
+      },
+      {
+        "label": "A9d",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+        "slot": 1,
+        "sha256_prefix": "b57a00009bbdbe21",
+        "lineage": "2b gate Leg A play-on (DS)",
+        "note": "End of Time save point after the exchange and Gaspar's first talk, before Spekkio",
+        "counter": "0x49",
+        "primary": "0x1D0 (24,22,0)",
+        "secondary": "0x0E2",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "65",
+          "0x0A8": "40",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "07"
+      },
+      {
+        "label": "s10",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+        "slot": 1,
+        "sha256_prefix": "a3bb439b75a31ca0",
+        "lineage": "native SNES campaign",
+        "note": "End of Time save point, before magic",
+        "counter": "0x4C",
+        "primary": "0x1D0 (24,22,1)",
+        "secondary": "0x1D1",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "40",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "B7p2",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm",
+        "slot": 1,
+        "sha256_prefix": "fdf891dc850bfbfb",
+        "lineage": "2b gate Leg B play-on (SNES)",
+        "note": "End of Time save point, before magic",
+        "counter": "0x4C",
+        "primary": "0x1D0 (24,22,2)",
+        "secondary": "0x1D1",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "40",
+          "0x0E1": "00",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "00",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "s12",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+        "slot": 1,
+        "sha256_prefix": "ea8a722b60f857eb",
+        "lineage": "native SNES campaign",
+        "note": "End of Time save point, after Spekkio",
+        "counter": "0x4D",
+        "primary": "0x1D0 (24,22,1)",
+        "secondary": "0x1D1",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "d13",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "slot": 1,
+        "sha256_prefix": "e0717478410f6d2d",
+        "lineage": "native DS campaign",
+        "note": "End of Time save point, after Spekkio",
+        "counter": "0x4D",
+        "primary": "0x1D0 (24,22,2)",
+        "secondary": "0x1D1",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "2E",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "07"
+      },
+      {
+        "label": "s13",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+        "slot": 1,
+        "sha256_prefix": "5cb77cd34c09bb78",
+        "lineage": "native SNES campaign",
+        "note": "Heckran Cave save point",
+        "counter": "0x4E",
+        "primary": "0x031 (22,37,2)",
+        "secondary": "0x02F",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "d16",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "slot": 1,
+        "sha256_prefix": "c82e52080c240221",
+        "lineage": "native DS campaign",
+        "note": "Heckran Cave save point",
+        "counter": "0x4E",
+        "primary": "0x031 (22,37,3)",
+        "secondary": "0x02F",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "07"
+      },
+      {
+        "label": "S0b",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-S0b/frozen/detour-2300.srm",
+        "slot": 1,
+        "sha256_prefix": "58257805b82493cc",
+        "lineage": "2c gate step 0 (SNES, native replay from s13)",
+        "note": "2300 A.D. world save during the alignment detour (cave bits set)",
+        "counter": "0x4E",
+        "primary": "0x1F2 (81,31,1)",
+        "secondary": "0x0E1",
+        "save_type": "world",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "02",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "S0c",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-S0c/frozen/heckran-pre2.srm",
+        "slot": 1,
+        "sha256_prefix": "f919bc8e5c6a1917",
+        "lineage": "2c gate step 0 (SNES aligned lineage)",
+        "note": "Heckran Cave save point",
+        "counter": "0x4E",
+        "primary": "0x031 (22,37,2)",
+        "secondary": "0x02F",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "10",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        }
+      },
+      {
+        "label": "D0a",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-D0a/frozen/heckran-pre2.sav",
+        "slot": 1,
+        "sha256_prefix": "8ecce45905fb4ffc",
+        "lineage": "2c gate step 0 (DS aligned lineage, native replay from d16)",
+        "note": "Heckran Cave save point",
+        "counter": "0x4E",
+        "primary": "0x031 (22,37,2)",
+        "secondary": "0x02F",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "10",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "07"
+      },
+      {
+        "label": "s15",
+        "platform": "snes",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+        "slot": 1,
+        "sha256_prefix": "ec9484568ca2c75c",
+        "lineage": "native SNES campaign",
+        "note": "Heckran defeated (2c window start)",
+        "counter": "0x51",
+        "primary": "0x1F0 (44,50,2)",
+        "secondary": "0x02F",
+        "save_type": "world",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "01"
+        }
+      },
+      {
+        "label": "d19",
+        "platform": "ds",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "slot": 1,
+        "sha256_prefix": "b52abf4df1ee37b0",
+        "lineage": "native DS campaign",
+        "note": "Heckran defeated (2c window start)",
+        "counter": "0x51",
+        "primary": "0x1F0 (46,53,2)",
+        "secondary": "0x02F",
+        "save_type": "world",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "25",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "AE",
+          "0x19A": "40",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "02",
+          "0x1AE": "B7",
+          "0x1D0": "03",
+          "0x1E0": "47",
+          "0x1E2": "00",
+          "0x1F0": "01"
+        },
+        "ds_0x2138": "07"
+      },
+      {
+        "label": "corpus-4E",
+        "platform": "ds",
+        "path": "local-data/agent-ingest/claude-findings/saves/reddit-drastic-ct.sav",
+        "slot": 1,
+        "sha256_prefix": "fa734c1e424a5e9e",
+        "lineage": "public DS corpus",
+        "note": "1000 A.D. world, Medina side, before Heckran Cave",
+        "counter": "0x4E",
+        "primary": "0x1F0 (116,47,3)",
+        "secondary": "0x024",
+        "save_type": "field",
+        "world_save_problems": [
+          "event 0x197 is 0x03, not 0"
+        ],
+        "roster": "00 02 03 82 81 01 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "65",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "03",
+          "0x199": "AE",
+          "0x19A": "00",
+          "0x19C": "20",
+          "0x1A2": "01",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "4D",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "07"
+      },
+      {
+        "label": "corpus-4D",
+        "platform": "ds",
+        "path": "local-data/agent-ingest/claude-findings/saves/gamefaqs/chrono-trigger.18484.raw.sav",
+        "slot": 3,
+        "sha256_prefix": "c20f80a409258ca1",
+        "lineage": "public DS corpus",
+        "note": "field 0x1DA",
+        "counter": "0x4D",
+        "primary": "0x1DA (11,60,3)",
+        "secondary": "0x1D2",
+        "save_type": "field",
+        "roster": "00 01 02 82 81 03 80 80 80",
+        "joined": "F8",
+        "events": {
+          "0x058": "05",
+          "0x0A8": "40",
+          "0x0E1": "02",
+          "0x14C": "00",
+          "0x150": "0C",
+          "0x197": "00",
+          "0x199": "24",
+          "0x19A": "00",
+          "0x19C": "00",
+          "0x1A2": "00",
+          "0x1A3": "00",
+          "0x1AE": "00",
+          "0x1D0": "03",
+          "0x1E0": "57",
+          "0x1E2": "00",
+          "0x1F0": "00"
+        },
+        "ds_0x2138": "07"
+      }
+    ],
+    "summary": [
+      "No counter inside the gap (0x3F..0x4E) has a world-save pair on both platforms.",
+      "World saves at gap counters: DS N5-source (0x3C after entering the Factory, 0x058&04), SNES S0b (0x4E on 0x1F2, 2c gate detour). The corpus DS 0x4E save on 0x1F0 fails the world-save test on 0x197 = 03.",
+      "Field/field pairs at one save point: Factory B1 (B7p1 and d11 tuples identical), End of Time (s10/s12/B7p2 vs d13: secondary and tertiary equal), Heckran Cave (S0c vs D0a).",
+      "One native field->field step across a boundary at one save point: SNES s10 -> s12 (Spekkio). No DS 0x4C End of Time save exists; A9d stops at 0x49."
+    ]
+  },
+  "counter_sequence": {
+    "order": [
+      "0x3C",
+      "0x3F",
+      "0x40",
+      "0x42",
+      "0x45",
+      "0x48",
+      "0x49",
+      "0x4A",
+      "0x4B",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x51"
+    ],
+    "sites": {
+      "0x3C": "0x15B Proto Dome (join)",
+      "0x3F": "Power Core 0x0EB generator (direct write)",
+      "0x40": "0x29 Security Center 0x0E6, R-Series scene",
+      "0x42": "0x29 after the R-Series battle; Robo rejoins; the script moves the party onto 0x1F2 (54,24)",
+      "0x45": "0x15B Proto Dome door scene (stay-behind member rejoins)",
+      "0x48": "0x11B End of Time arrival",
+      "0x49, 0x4A, 0x4B": "0x11B: Gaspar's first talk, the bucket or another object, Gaspar again",
+      "0x4C": "0x11C on entering Spekkio's room 0x1D1",
+      "0x4D": "0x11C fn (9,3), the grant",
+      "0x4E": "0x1A1 Medina Portal (0x024) obj0 fn0 on any entry with the counter below 0x4E, before the party can move",
+      "0x51": "0x1AC Heckran Cave Passageways (Heckran)"
+    },
+    "world_map_reachability": {
+      "0x3C": "2300 A.D. (s06, d10, N5-source after entering the Factory); 1000 A.D. via the Bangor Dome gate, which below 0x48 leads to Guardia Forest 0x014 (inferred, 0x3C..0x45)",
+      "0x3F, 0x40": "no: the R-Series trigger stands between the Power Core and the exit (inferred)",
+      "0x42": "yes: the script moves the party onto the 2300 A.D. world at (54,24); A9d's DS copies (432,192) are that tile",
+      "0x45": "2300 A.D. by walking back out (inferred)",
+      "0x48..0x4C": "no: the End of Time and Spekkio's room exit only to each other; every pillar needs 0x4D",
+      "0x4D": "2300 A.D. through the Proto Dome pillar (crosses 0xE3, raising 0x14C); 1000 A.D. only by a detour (Bangor Dome gate at >= 0x48 sets 0x0A6&02 and leads to the End of Time; the Guardia Forest pillar then leads to 0x014, 0x013 and 0x1F0), inferred, not played; never through Medina",
+      "0x4E": "1000 A.D. Medina side before and after Heckran Cave (corpus save at (116,47)); 2300 A.D. (S0b)",
+      "0x51": "1000 A.D. after the vortex"
+    },
+    "status": "SetStoryline sites from ct021 listings of both ROMs (identical); reachability static plus the 2b/2c play-on records; items marked inferred were not played",
+    "decoder_note": "the ct021 decoders give opcodes DC..DF (change location) a length of 2; they are 5 bytes on SNES and 6 on DS. A patched scratch copy cut undecodable functions from 43 to 31 (SNES) and 25 to 8 (DS); the ct021 tools were not changed"
+  },
+  "ds_0x2138": {
+    "finding": "A9d (DS, End of Time, counter 0x49) holds 0x0A8&40 and 0x2138 = 07. The bit is set at End of Time arrival, not by Spekkio.",
+    "derivation": "0x2138&01 = 0x0A8&40 holds on one more DS slot; the census side claim 'equal to counter >= 0x4C' is route-specific and false at 0x49",
+    "static": "the DS op 45 00 0f at the start of End of Time obj0 fn1 sets bit 0 on every End of Time entry, from 0x48; 0x0A8&40 follows in Gaspar's first talk just before 0x49; the two differ only in a save made at 0x48 before that talk (inferred), so a derivation needs a source at 0x49 or more. The RAM-to-slot mapping of that op is inferred from the Bangor Dome's 45 02 0f matching the 0x06 value"
+  },
+  "magic": {
+    "meaning": "0x1E0 is a per-character magic grant mask, bit 1 << character index; 0x40 is set together with Crono's grant (and is also Magus's gate bit); 0x80 is not set here and is kept from the template by the tech planner",
+    "spekkio_script": "0x11C (map 0x1D1) fn (9,3), identical on both ROMs: Crono (active, bit clear) -> 0x1E0 |= 0x41; each other active member with a clear bit gets its bit (Marle 0x02, Lucca 0x04, Robo 0x08 plus 0x1E2&01, Frog 0x10); Crono/Marle/Lucca/Frog: tech count := 3, single mask |= E0, next-tech TP := 0xA0 (Marle 0x96); then SetStoryline 0x4D and 0x0E1&02. Later visits: fn (8,3) checks Marle, Lucca, Frog in 0x1E0 and Robo, Ayla, Magus in 0x1E2 bits 0-2; never Crono.",
+    "readers": "battle learn gate tests 1 << char when the next tech is magic (SNES C1:F49A; DS ldrb [r0,#0x1e0]); menu per-character read",
+    "save_values": [
+      {
+        "save": "s09",
+        "counter": "0x3C",
+        "0x1E0": "00",
+        "0x0E1": "00",
+        "counts_CML": [
+          2,
+          1,
+          2
+        ],
+        "singles_CML": [
+          "C0",
+          "80",
+          "C0"
+        ],
+        "next_tp_CML": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "save": "s10",
+        "counter": "0x4C",
+        "0x1E0": "00",
+        "0x0E1": "00",
+        "counts_CML": [
+          2,
+          1,
+          2
+        ],
+        "singles_CML": [
+          "C0",
+          "80",
+          "C0"
+        ],
+        "next_tp_CML": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "save": "B7p2",
+        "counter": "0x4C",
+        "0x1E0": "00",
+        "0x0E1": "00",
+        "counts_CML": [
+          2,
+          2,
+          2
+        ],
+        "singles_CML": [
+          "C0",
+          "C0",
+          "C0"
+        ],
+        "next_tp_CML": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "save": "s12",
+        "counter": "0x4D",
+        "0x1E0": "47",
+        "0x0E1": "02",
+        "counts_CML": [
+          3,
+          3,
+          3
+        ],
+        "singles_CML": [
+          "E0",
+          "E0",
+          "E0"
+        ],
+        "next_tp_CML": [
+          160,
+          150,
+          160
+        ]
+      },
+      {
+        "save": "d12",
+        "counter": "0x3C",
+        "0x1E0": "00",
+        "0x0E1": "00",
+        "counts_CML": [
+          2,
+          2,
+          2
+        ],
+        "singles_CML": [
+          "C0",
+          "C0",
+          "C0"
+        ],
+        "next_tp_CML": [
+          0,
+          0,
+          0
+        ],
+        "ds_registry_first": "03 03 03"
+      },
+      {
+        "save": "A9d",
+        "counter": "0x49",
+        "0x1E0": "00",
+        "0x0E1": "00",
+        "counts_CML": [
+          2,
+          2,
+          2
+        ],
+        "singles_CML": [
+          "C0",
+          "C0",
+          "C0"
+        ],
+        "next_tp_CML": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "save": "d13",
+        "counter": "0x4D",
+        "0x1E0": "47",
+        "0x0E1": "02",
+        "counts_CML": [
+          3,
+          3,
+          3
+        ],
+        "singles_CML": [
+          "E0",
+          "E0",
+          "E0"
+        ],
+        "next_tp_CML": [
+          160,
+          150,
+          160
+        ],
+        "ds_registry_first": "07 07 07"
+      }
+    ],
+    "snes_s10_to_s12_diff": "17 bytes: next-tech TP 0x22D/0x27D/0x2CD, counts 0x430-0x432, singles 0x437-0x439, 0x1E0 (magic/tech); counter, 0x0E1&02 (story); save count 0x59C, RNG 0x5AD, timer 0x5E3-0x5E5 (re-save). MP and max MP unchanged. 0x1E2 = 00 on every save.",
+    "ds_only": "no DS-only byte changes at Spekkio; the DS tech registry follows the masks through apply_tech_registry",
+    "corpus": "DS corpus 0x4E save with Crono/Lucca/Robo active holds 0x4D (fits the script); corpus 0x4D save holds 0x57 (Frog bit unexplained; a later visit is a guess)",
+    "converter_today": {
+      "tech_plan": "planners/techs.py emit_tech_state writes (source & 0x7F) | (template & 0x80) to 0x1E0 in every profile and both directions, in the same unit as counts, masks and TP; _preservation_reason keeps the template only on unsafe loadouts or unconfirmed/invalid tech data; nothing compares 0x1E0 with the counter, 0x0E1, 0x1E2 or the masks",
+      "crossing": "W5 (story_crossing.return_failures) requires 0x1E0 equal in ancestor, source and template and the planned write equal to the template byte, so no crossing window moves magic",
+      "default_profile_finding": "inferred, not played: a pre-Spekkio source onto a post-Spekkio template clears the template's grant bits, and no later script grants Crono's bit (fn (8,3) skips him); the reverse gives magic before Spekkio, and whether the first grant still sets 0x4D was not traced"
+    },
+    "proposed_guards": {
+      "M1": "on the planned output: below 0x4D, 0x1E0 & 0x7F = 0, 0x0E1&02 = 0, 0x1E2&07 = 0; at 0x4D or above, 0x1E0&41 = 41 and 0x0E1&02 set; for Crono, Marle, Lucca and Frog a count of 3 or more requires the character's bit",
+      "W5_prime": "only on a hop crossing 0x4D: ancestor and template pre-magic, source post-magic, planned write = source low bits; W5 unchanged elsewhere",
+      "spekkio_unit": [
+        "0x000 0x4C->0x4D",
+        "0x0E1&02",
+        "0x1E0",
+        "0x1E2&07",
+        "tech counts, single masks, next-tech TP (tech plan)"
+      ]
+    }
+  },
+  "window_2d": {
+    "decision": "extend the 2c window downward with (0x4E, 0x1F0), relabelled 2d; pairs (0x4E,0x1F0), (0x51,0x1F0), (0x57,0x1F1), (0x5A,0x1F1)",
+    "excluded": "0x4D on either map (0x1F2: Proto Dome pillar, 0x14C, era change, no new boundary; 0x1F0: the Bangor detour sets 0x0A6&02 and no save holds it); 0x4E on 0x1F2",
+    "story_masks": {
+      "0x000": "0xFF",
+      "0x0A6": "0x01",
+      "0x0A9": "0x1E",
+      "0x19A": "0x07",
+      "0x1A3": "0x02",
+      "0x1F0": "0x01"
+    },
+    "constant": "roster 00 01 02 82 81 03 80 80 80, joined F8, keys, 0x1E0 = 47, 0x0E1 = 02, 0x1E2 = 00, 0x150 = 0C, DS 0x2138 = 07 and 0x2166 = 07 on every 0x4E/0x51 save of both platforms",
+    "native_steps": {
+      "4D->4E": "both: 0x000 4D->4E, 0x199&80, 0x19C&20, 0x1A2&01 (Medina arrival), 0x19A&40 (position trigger near Melchior's hut), 0x1A3&02 (cave entry), 0x1AE 00->B7 (ambush battles); identical apart from the excluded 0x1EC",
+      "4E->51": "both: 0x000 4E->51, 0x1F0&01, 0x1CF&80 (field->world); identical"
+    },
+    "event_simulations": [
+      {
+        "case": "SNES s13 -> s15 onto DS d16, vs d19",
+        "changed": [
+          "0x000&1F",
+          "0x1CF&80",
+          "0x1F0&01"
+        ],
+        "residual": []
+      },
+      {
+        "case": "DS d16 -> d19 onto SNES s13, vs s15",
+        "changed": [
+          "0x000&1F",
+          "0x1CF&80",
+          "0x1F0&01"
+        ],
+        "residual": []
+      },
+      {
+        "case": "SNES S0c -> S-Heck-aligned onto DS D0a, vs the 2c A1 anchor",
+        "changed": [
+          "0x000&1F",
+          "0x1CF&80",
+          "0x1F0&01"
+        ],
+        "residual": []
+      },
+      {
+        "case": "SNES s10 -> s12 (Spekkio) onto DS A9d, vs d13 (value merge on the counter)",
+        "changed": [
+          "0x000",
+          "0x0E1&02",
+          "0x1E0&47"
+        ],
+        "residual": [
+          "0x010, 0x011, 0x058: A9d's own route (chests, crane code B,B)"
+        ]
+      }
+    ],
+    "producers": {
+      "SetStoryline 0x4E": "0x1A1 Medina Portal (0x024) map init, identical",
+      "0x1F0&01": "0x1AC obj3 fn1: the vortex Yes prompt after Heckran, then ChangeLocation 0x1F0 (55,50); declining is possible (inferred); a DS-only site writes 0x1F0&10 in 0x007 obj11 fn0 (Arris Dome), outside the window and not admitted",
+      "0x1A3&02": "0x1AD (0x030 Heckran Cave Entrance) obj0 fn0 on first entry after an ambush battle (mandatory); set again in 0x1AC; readers 0x1AD fn0/fn8/fn9",
+      "0x1AE": "one-time ambush battles: &01 0x030 obj10; &02/&04 river regions in 0x031; &08/&10 regions in 0x02F; &20/&40/&80 objects 1, 2, 21 in 0x02F; route-dependent; native B7 lacks &08 and &40",
+      "0x19A&40": "position trigger in 0x1A5 (map 0x028, mcred Melchior's Kitchen, world (87,65)) while the counter is below 0x51; optional (inferred)",
+      "0x199&80, 0x19C&20, 0x1A2&01": "0x1A1 Medina Portal obj0 fn0: 0x199&80 on the gate-arrival branch; 0x1A2&01 and 0x19C&20 by a position trigger covering the Imps' house exit (mandatory to leave); 0x19C&20 also by an imp talk",
+      "0x197": "prison only: 0x19A obj7 fn3 writes 03, 0x1BC obj1 fn3..6 counts down; 03 is a settled early-escape value, so the world-save pin of 0x197 = 0 is a campaign artifact"
+    },
+    "global_history_added": [
+      "0x1AE&01/02/04/10/20/80 per bit",
+      "0x19A&40"
+    ]
+  },
+  "admission_table_v7": {
+    "status": "proposal; the packaged table stays version 6 until the code lands",
+    "admitted": [
+      {
+        "index": "0x000",
+        "mask": "0xFF",
+        "merge": "value",
+        "class": "story",
+        "adds": "0x4E",
+        "evidence": "SetStoryline 0x4E in 0x1A1, identical; matched native 4E->51 on both"
+      },
+      {
+        "index": "0x1F0",
+        "mask": "0x01",
+        "merge": "bitfield",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x01"
+        ],
+        "evidence": "0x1AC obj3 fn1 (vortex prompt), identical; matched 4E->51 (identical transition)"
+      },
+      {
+        "index": "0x1A3",
+        "mask": "0x02",
+        "merge": "bitfield",
+        "class": "story",
+        "observed": [
+          "0x00",
+          "0x02"
+        ],
+        "evidence": "0x1AD obj0 fn0, identical; matched 4D->4E"
+      },
+      {
+        "index": "0x1AE",
+        "mask": "0x01, 0x02, 0x04, 0x10, 0x20, 0x80 (one entry per bit)",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "the bit"
+        ],
+        "evidence": "one-time ambush sites, identical; matched 4D->4E on both"
+      },
+      {
+        "index": "0x19A",
+        "mask": "0x40",
+        "merge": "bitfield",
+        "class": "history",
+        "observed": [
+          "0x00",
+          "0x40"
+        ],
+        "evidence": "position trigger in 0x1A5, identical; matched 4D->4E on both"
+      }
+    ],
+    "not_admitted": [
+      "0x1AE&08, 0x1AE&40 (stay nominated until step 0 observes them)",
+      "0x199&80, 0x19C&20, 0x1A2&01 (constant in the window; pinned by W11)",
+      "0x1E0, 0x0E1, 0x1E2 (constant; W5 and W13)",
+      "Factory, End of Time and Spekkio bits (outside 2d)"
+    ]
+  },
+  "guards_2d": {
+    "carried": [
+      "all 2b and 2c guards, W5 unchanged"
+    ],
+    "changed_or_new": {
+      "W2": "the window gains (0x4E, 0x1F0)",
+      "W11": "4E: 0x199&80, 0x19C&20, 0x1A2&01 set; 0x1F0&01 = 00; 0x1A3&02 in {00, 02}; 2c bits 0. 51/57/5A: Medina bits set, 0x1A3&02 = 02, plus the 2c pins; 0x1F0&01 free from 51 on (declined vortex)",
+      "W13": "0x1E0&41 = 41 and 0x0E1&02 set on every 2d save",
+      "D3_prime": "the 2d story masks"
+    },
+    "route_bans": [
+      "an ambush bit not yet observed (0x1AE&08, 0x1AE&40), until step 0",
+      "a new Spekkio grant during the leg (W5)",
+      "the 2c bans: Gold Helm skipped, inn rest, chest 31"
+    ]
+  },
+  "gameplay_gate_2d": {
+    "inputs": {
+      "S-EoT": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+        "sha256_prefix": "ea8a722b60f857eb"
+      },
+      "D-EoT": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "sha256_prefix": "e0717478410f6d2d"
+      },
+      "S-Cave2": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/snes-S0c/frozen/heckran-pre2.srm",
+        "sha256_prefix": "f919bc8e5c6a1917"
+      },
+      "D-Cave2": {
+        "path": "local-data/runtime-probe/story-crossing-2c-20261001/ds-D0a/frozen/heckran-pre2.sav",
+        "sha256_prefix": "8ecce45905fb4ffc"
+      }
+    },
+    "step_0": [
+      "post-cave pair: walk out of the cave from S-Cave2/D-Cave2 (2c R1 route) and world-save on one tile; accept on A1/A2 both ways",
+      "pre-cave pair: from S-EoT/D-EoT replay the 2c A0 detour (SNES Arris left console, Crane Room console, chests 128-130/147/148; both 0x14C to 0x10), return through the Medina pillar, visit Melchior's hut, world-save before the cave; accept on A1/A2 both ways with the cave bits and 0x1F0&01 clear",
+      "step 0 should trigger 0x1AE&08 and &40 deliberately on both platforms so they can be admitted"
+    ],
+    "legs": {
+      "A": "anchor SNES pre-cave -> DS; DS plays the cave and Heckran; DS -> SNES writes 0x000 4E->51, 0x1F0 00->01, 0x1A3 00->02, the 0x1AE bits the leg set, and the tuples; SNES checks: no Heckran, no cave-entry scene, Medina post-Heckran, Telepod to 0x54 works",
+      "B": "mirror: SNES plays; SNES -> DS with the DS copies at the vortex tile x8",
+      "C": "one 4E -> 57 conversion with the 2c era-change checks"
+    },
+    "controls": [
+      {
+        "id": "N1",
+        "what": "field save (cave save point)",
+        "expected": "G3"
+      },
+      {
+        "id": "P1",
+        "what": "partly explored cave (played, positive): enter 0x030 and the river, leave, world-save, convert",
+        "expected": "passes; writes 0x1A3&02 and the ambush bits set"
+      },
+      {
+        "id": "N2",
+        "what": "an unobserved ambush bit (0x1AE&08 or &40) set during a leg, if step 0 has not observed it (played)",
+        "expected": "not supported in the 2d window: 0x1AE&08 (nominated only)"
+      },
+      {
+        "id": "N3",
+        "what": "S0b (0x4E on 0x1F2) as an anchor onto the DS post-cave save",
+        "expected": "W2"
+      },
+      {
+        "id": "N4",
+        "what": "0x4D 2300 A.D. world save via the Proto Dome pillar (played), as an anchor onto the SNES pre-cave save",
+        "expected": "W2 counter 0x4D (A1 may join)"
+      },
+      {
+        "id": "N5",
+        "what": "Spekkio revisit with Robo (played)",
+        "expected": "W5"
+      },
+      {
+        "id": "N6",
+        "what": "synthetic 0x4E with 0x1F0&01 set",
+        "expected": "W11"
+      },
+      {
+        "id": "N7",
+        "what": "synthetic 0x4E with 0x1E0 = 00",
+        "expected": "W13"
+      },
+      {
+        "id": "N8",
+        "what": "cross-window 2b ancestor, 2d source (unit test)",
+        "expected": "crosses story-crossing windows"
+      },
+      {
+        "id": "N9",
+        "what": "1a profile on a crossing",
+        "expected": "D3 outside stage 1a"
+      },
+      {
+        "id": "N10",
+        "what": "forked template",
+        "expected": "D2"
+      }
+    ]
+  },
+  "stage_3_smallest_step": {
+    "name": "the Spekkio hop at the End of Time save point",
+    "scope": "ancestor and template at 0x4C (Spekkio's room entered, no grant yet), source at 0x4D, all at the 0x1D0 save point (24,22); location template-owned",
+    "writes": "counter, 0x0E1&02, and through W5'/M1 the tech plan's 0x1E0, counts, masks and TP; no location, roster, key or DS-only write",
+    "field_rules": "primary 0x1D0 at the save-point tile; 0x1CF&80 set on all three; DS 0x204A = 2, 0x2050 = 0, 0x2129 bit 7, template copies kept",
+    "evidence": "SNES native s10 -> s12 (same tuples); DS needs a native 0x4C End of Time save (A9d stops at 0x49)",
+    "chaining": "a hop's saves must share one window, so this hop cannot chain into 2d; continuity needs 2e or a merged window"
+  },
+  "stage_3_requirements_in_gap": {
+    "scene_bytes": "0x1CF&80 set at every field save, cleared by native reload; 0x1ED song latch; 0x1EC/0x1EE excluded",
+    "location": "third tuple saved as the entry tuple, reload uses the save-point tile; gap secondaries are field maps, so the world-map secondary-Y anomaly does not arise here",
+    "ds_mode_and_copies": "0x204A = 3 (2 at End of Time), 0x2050 = 2 (0 at End of Time), 0x2129 bit 7; 0x2052..0x2055 hold the last world position: Factory (115,36), End of Time (54,24), Heckran Cave (85,56); SNES has no counterpart",
+    "ds_locals": "transient scene state; the DS End of Time reload declared five locals bytes with no native precedent"
+  },
+  "outline_2e": "End of Time crossing at world saves: 0x3C/0x42/0x45 on 0x1F2 -> 0x4D/0x4E; carries Factory bits, R-Series and rejoin (0x150&03 clears entering Proto Dome at 0x42 and in the 0x45 scene), the exchange roster, 0x0A8&40, the Spekkio unit (M1, W5'), 0x14C, DS 0x2138 bit 0 by derivation; merges 2b and 2d into one window; needs native world saves at 0x42, 0x45 and 0x4D on 0x1F2 on both platforms",
+  "missing_native_saves": [
+    "0x4E world saves on 0x1F0, pre-cave and post-cave, on both platforms, from aligned lineages (2d step 0)",
+    "a DS End of Time save at 0x4C (the stage-3 Spekkio hop)",
+    "world saves at 0x42 and 0x45 (2300 A.D., after the R-Series and the rejoin) and 0x4D (2300 A.D., via the pillar) on both platforms (2e)",
+    "a world save after Factory progress and before the R-Series on SNES (DS has N5-source)"
+  ],
+  "risks": [
+    "the assumption most likely to be wrong: the Medina and cave bytes vary only in the admitted ways; 0x1AE is route-dependent ambush history with two unseen bits, a declined vortex leaves 0x51 without 0x1F0&01 (inferred), and the pre-cave state rests on one corpus save until step 0",
+    "step 0's pre-cave replay depends on the 2c A0 detour working from the End of Time; the DS B,B crane code (0x058&40) already split one play-on from the native route",
+    "the default profiles move 0x1E0 without story agreement (finding, outside 2d)",
+    "0x1F0&01 readers outside the cave not exhaustively listed",
+    "producers from the ct021 decoders; 0x1AE bit meanings not decoded beyond their sites"
+  ],
+  "limits": [
+    "One native route per platform; both visited Melchior's hut and finished the cave before saving; no native 0x4E world save.",
+    "Reachability of the 2300 A.D. world at 0x42/0x45/0x4D is static or inferred from the play-on records; no save was made there.",
+    "The magic readers were located statically; no runtime test of a converted magic state.",
+    "The ct021 decoders mis-size opcodes DC..DF; producer lists were checked with a patched scratch copy, the tracked tools were not changed."
+  ],
+  "census_corrections": [
+    "0x150&03 clears on entering Proto Dome at 0x42 and again in the 0x45 scene, not at the End of Time",
+    "0x2138 bit 0 = counter >= 0x4C is a sampling artifact (A9d at 0x49 holds it)",
+    "0x1F0&80 is set by the R-Series script but reads 0 in every later save; something outside the scripts clears it (inferred)"
+  ]
+}

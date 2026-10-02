@@ -201,8 +201,16 @@ def _preservation_reason(
         reason = "Target tech flag bytes are not confirmed"
     elif not _valid_techs(source_techs) or not _valid_techs(target_techs):
         reason = "Learned tech counts or masks are invalid or inconsistent"
+    elif _magic_access(source_techs) != _magic_access(target_techs):
+        # Spekkio grants magic together with the story counter, so moving the grant
+        # mask alone would give or remove magic outside the target's story.
+        reason = "Tech state retained because magic access differs from the target's story"
 
     return reason
+
+
+def _magic_access(techs: TechsCanonicalDict | None) -> int | None:
+    return None if techs is None else techs["magic_access_mask"] & 0x7F
 
 
 def _valid_techs(techs: TechsCanonicalDict | None) -> bool:

@@ -75,7 +75,11 @@ The default profiles transfer current/base/effective HP, MP, level, total and
 remaining EXP, growth baselines, base/current stats, and supported equipment; see
 [character validation](character-fidelity-validation.md).
 Learned techs, TP, and magic access transfer together when confirmed and all
-loadouts are representable. When SNES → DS conversion transfers them, it also
+loadouts are representable, and only when the source and template already grant
+the same magic access. Spekkio grants magic together with the story counter,
+which stays with the template, so a source on the other side of Spekkio keeps the
+template's whole tech unit and reports each skipped field as a loss
+([probe](../research/magic-access-default-risk.md)). When SNES → DS conversion transfers them, it also
 owns the DS Extras (Dojo) tech-list registry (slot `0x20BB`, 15 bytes). It writes
 the template's bits OR the bits the game derives from the tech masks it already
 owns and the output's joined mask, and never clears a bit. Every DS profile that

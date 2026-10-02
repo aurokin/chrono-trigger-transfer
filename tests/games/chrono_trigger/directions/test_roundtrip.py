@@ -56,6 +56,8 @@ def test_shared_fields_roundtrip_preserves_unowned_return_template_bytes(return_
         base = slot * 0xA00
         template[base + 0x430 : base + 0x43E] = bytes(14)
         template[base + 0x580 : base + 0x583] = bytes((0, 2, 0x80))
+        # Same magic grant as the source; the opaque high bit stays the template's.
+        template[base + 0x7E3] = 0x81
     return_template = write_snes_checksums(bytes(template))
     reverse = DsToSnesDirection().execute_conversion(
         source_bytes=forward.output_bytes,
@@ -129,6 +131,8 @@ def _roundtrip_ds_template() -> bytes:
     for slot in range(3):
         start = 0x28 + slot * 0x2800 + 0xD38
         ds_template[start : start + 3] = bytes((0, 2, 0x80))
+        # Same magic access as the source (SNES 0x7E3), so the tech unit transfers.
+        ds_template[0x28 + slot * 0x2800 + 0x408] = 1
     ds_bytes = bytes(ds_template)
     for slot in range(3):
         ds_bytes = write_ds_slot_checksum(ds_bytes, slot)

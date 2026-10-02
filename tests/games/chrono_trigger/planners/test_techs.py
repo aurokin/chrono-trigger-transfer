@@ -41,7 +41,8 @@ def _fixture(fmt: str, *, source: bool) -> tuple[bytes, ChronoTriggerIr]:
         raw[slot + adapter.TECH_TRIPLE_MASKS_OFFSET + index] = (
             (0x80 if index % 2 == 0 else 0) | 3 if source else 0xD5
         )
-    raw[slot + adapter.MAGIC_ACCESS_OFFSET] = 0xD3 if source else 0x80
+    # Equal grant bits; only the template sets the opaque high bit, which must survive.
+    raw[slot + adapter.MAGIC_ACCESS_OFFSET] = 0x53 if source else 0xD3
     for index in range(7):
         char = slot + base + index * stride
         total = 1_234_567 + index if source else 0
@@ -153,7 +154,6 @@ def test_rejected_loadout_preserves_entire_coupled_tech_state() -> None:
                 "single_masks",
                 "dual_masks",
                 "triple_masks",
-                "magic_access_mask",
             )
         ),
         *(
@@ -165,6 +165,21 @@ def test_rejected_loadout_preserves_entire_coupled_tech_state() -> None:
     crono_total = next(loss for loss in plan.losses if loss.field.endswith("Crono.total_tp"))
     assert crono_total.source_value == 1_234_567
     assert crono_total.written_value == 0
+
+
+def test_differing_magic_access_preserves_the_whole_tech_unit() -> None:
+    # A post-Spekkio source onto a pre-Spekkio template must not grant magic early.
+    _, source = _fixture("snes-raw", source=True)
+    _, target = _fixture("ds-raw", source=False)
+    target_techs = target.canonical.get("techs")
+    assert target_techs is not None
+    target_techs["magic_access_mask"] = 0x80
+    plan = _plan(source, target)
+    assert not plan.writes
+    assert plan.preserved_target_features[0].field == "canonical.techs"
+    assert "magic access differs" in plan.issues[0].message
+    magic = next(loss for loss in plan.losses if loss.field.endswith("magic_access_mask"))
+    assert (magic.source_value, magic.written_value) == (0x53, 0x80)
 
 
 def test_preservation_does_not_report_equal_values_or_opaque_bits_as_losses() -> None:
@@ -203,7 +218,7 @@ def test_tech_preservation_does_not_duplicate_whole_character_losses() -> None:
         losses=losses,
         preserved=[],
     )
-    assert len(losses) == 19
+    assert len(losses) == 18  # equal magic access is not reported as a loss
     assert sum(loss.field == existing.field for loss in losses) == 1
     assert losses[0] is existing
 

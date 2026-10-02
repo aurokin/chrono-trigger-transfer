@@ -239,7 +239,11 @@ plan), the stage 2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
 `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31 (`0x004&80`),
 the Factory entries and the inn tuple `0x166..0x16C` stay nominated. Events `0x1EC` (last battle lost) and `0x1EE`
 (battle-result scratch) are not part of the story record: they are read as 0,
-never compared and never written.
+never compared and never written. Since change S2
+([stage 2d plan](../research/story-stage2d-plan.md#event-0x14c-the-proto-dome-portal-counter))
+the same holds for `0x14C`, the Proto Dome Portal touch counter: the template
+keeps its own count, which only changes how many more touches its one-time
+Power Tab needs.
 Under default profiles the verdicts only describe what the story profiles would
 accept; the `delta` verdict applies no stage scope, so an Arris Dome change now
 reads `admissible` there.

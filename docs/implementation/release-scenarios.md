@@ -74,9 +74,10 @@ part of each claim. Examples:
 - The KO block never saves 0 HP: ordinary battles leave a KO'd member at 1 HP.
 - A later `0x21` rescue output is not an admitted source.
 - The stage 2c window (Heckran to Zombor) refuses its route bans (a skipped
-  Gold Helm, an inn rest, Guardia Kitchen chest 31) and any Proto Dome Portal
-  corridor count (`0x14C`) that differs between the saves; the fallback is an
-  earlier world save or a default profile.
+  Gold Helm, an inn rest, Guardia Kitchen chest 31); the fallback is an
+  earlier world save or a default profile. Since change S2 a Proto Dome Portal
+  corridor count (`0x14C`) that differs between the saves no longer blocks a
+  hop: the target keeps its own count.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its

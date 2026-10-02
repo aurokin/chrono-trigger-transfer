@@ -1486,7 +1486,7 @@
   ],
   "risks": [
     "the assumption most likely to be wrong: the Medina and cave bytes vary only in the admitted ways (0x1AE route-dependent, two bits unseen until R1; the Truce-side detour and a declined vortex inferred and banned; the pre-cave state rests on one corpus save until R2)",
-    "S2's safety rests on a static reader search: script readers exhausted on both ROMs; seven SNES word-address 014C operands not traced; DS engine not scanned",
+    "S2's safety rests on a static reader search: script readers exhausted on both ROMs; the SNES and DS engine scans found no other access (engine_scan); computed and indexed accesses remain unresolved",
     "step 0's pre-cave replay depends on the 2c A0 route bits working from the End of Time; the DS B,B crane code (0x058&40) already split one play-on",
     "the prototype is not the code: W13 runs as pins and W5a and ban texts are missing",
     "producers from the ct021 decoders; 0x1AE bit meanings not decoded beyond their sites"
@@ -1520,7 +1520,14 @@
         "fn2 write 0x859"
       ]
     },
-    "search": "decoded accesses of every script on both ROMs plus a raw scan of every script for its operand forms (16-bit 4c 01 after an event opcode, bit ops 65/66 with the 0x100 flag): only these sites; no undecoded hit. SNES ROM: no long-address access to 7F014C; seven word-address 014C operands not traced (likely bank 7E/00). DS engine not scanned",
+    "search": "decoded accesses of every script on both ROMs plus a raw scan of every script for its operand forms (16-bit 4c 01 after an event opcode, bit ops 65/66 with the 0x100 flag): only these sites; no undecoded hit. SNES ROM: no long-address access to 7F014C; the engine gaps are closed in engine_scan",
+    "engine_scan": {
+      "when": "2026-10-02, before S2 landed; static only; scratch tools in local-data/runtime-probe/story-stage2d-s2-trace-20261002/",
+      "snes": "whole-ROM scan for abs, abs,X, abs,Y and immediate operands 4C 01 and long/long,X 4C 01 7F, each hit disassembled in context: 21 absolute-form hits (10 abs, including the plan's seven, 8 abs,X, 3 abs,Y), no 7F014C. 19 are data or mid-instruction (inferred from context). The 2 code hits, CE:E3DD LDA $014C,Y and CE:E5D2 STA $014C,X, are one unrolled word-copy block whose only callers CD:3640/CD:3652 set Y >= $B900 and X >= $C161, so neither reaches $7F:014C. Control: the scan finds the known 0x1E0 reader C1:F49A",
+      "ds": "ARM9 and every overlay swept in ARM and Thumb, tracking constants, accumulated offsets and event-pointer bases (**0x020708D4 and *0x0207B50C): 44 candidates at offset 0x14C or 0x374, none with an event-pointer base and none a real byte access (word fields of other structures, stack slots, misdecoded bytes); no code loads the 8 literal words 0x14C. Control: the scanner finds the known 0x1E0 readers ov003 0212FC64 and ov012 0214DED4",
+      "verdict": "no reader or writer besides script 0x15C object 13",
+      "unresolved": "computed or indexed accesses (bulk save, load and new-game copies; the event pointer passed as an argument) and code a linear sweep misaligns"
+    },
     "verdict": "template-owned (change S2): never written, ignored by A1/A2, D3'/D5 and the settled record, like 0x1EC/0x1EE in EXCLUDED_EVENTS; not bitfield history (OR of a counter gives impossible values such as 10|03 = 13). A stale count only changes how many touches the Power Tab needs; 0x14A&01 stays unlisted, so collecting the Power Tab during a leg rejects (named ban)",
     "prototype": "anchor S4Epre-14c00 (0x14C = 00) onto D4Epre (10): today A1 'events differ outside history entries: 0x14C'; with S2 passes with W1 only",
     "separate_change": "S2 changes verdicts of the gated 1a/2a/2b/2c profiles; lands and is tested on its own before 2d",

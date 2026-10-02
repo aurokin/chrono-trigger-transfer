@@ -271,19 +271,29 @@ def test_delta_writes_exactly_the_admitted_bits_set_since_the_ancestor(
         assert output[base + index] == written.get(index, template.raw[base + index])
 
 
+# Excluded events with the values a source and a template may hold: 0x1EC (last battle lost,
+# change S0) and 0x14C (the Proto Dome Portal touch counter, change S2).
+_EXCLUDED_VALUES = [
+    (0x1EC, 0x01, 0x00),
+    (0x1EC, 0x00, 0x01),
+    (0x14C, 0x10, 0x00),
+    (0x14C, 0x03, 0x10),
+]
+
+
 @pytest.mark.parametrize("fmt", FORMATS)
-@pytest.mark.parametrize(("source_lost", "template_lost"), [(0x01, 0x00), (0x00, 0x01)])
-def test_a_lost_battle_flag_neither_blocks_nor_travels(
-    fmt: StoryFormat, source_lost: int, template_lost: int
+@pytest.mark.parametrize(("event", "source_value", "template_value"), _EXCLUDED_VALUES)
+def test_an_excluded_event_neither_blocks_nor_travels(
+    fmt: StoryFormat, event: int, source_value: int, template_value: int
 ) -> None:
-    """S0: 0x1EC (last battle lost) is excluded from the anchor join and the return delta;
-    the template keeps its own byte."""
+    """S0 and S2: 0x1EC (last battle lost) and 0x14C (Proto Dome Portal touches) are
+    excluded from the anchor join and the return delta; the template keeps its own byte."""
 
-    origin = save(fmt, TEMPLATE_SLOT, {0x1EC: template_lost})
+    origin = save(fmt, TEMPLATE_SLOT, {event: template_value})
     ancestor = save(other(fmt), SOURCE_SLOT)
-    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10, 0x1EC: source_lost})
+    source = save(other(fmt), SOURCE_SLOT, {0x004: 0x10, event: source_value})
 
-    anchor = _plan(save(other(fmt), SOURCE_SLOT, {0x1EC: source_lost}), origin)
+    anchor = _plan(save(other(fmt), SOURCE_SLOT, {event: source_value}), origin)
     plan = _plan(source, origin, story_baseline(origin, ancestor))
 
     assert not any(issue.severity == "error" for issue in anchor.issues)
@@ -293,20 +303,22 @@ def test_a_lost_battle_flag_neither_blocks_nor_travels(
         ("canonical.progress.story_state.events[0x004]", events + 0x004, 0x10)
     ]
     output = write_checked(plan, origin)
-    offset = slot_base(fmt, TEMPLATE_SLOT) + events + 0x1EC
-    assert output[offset] == origin.raw[offset] == template_lost
+    offset = slot_base(fmt, TEMPLATE_SLOT) + events + event
+    assert output[offset] == origin.raw[offset] == template_value
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-def test_an_old_sidecar_with_a_raw_lost_battle_flag_yields_no_delta_there(
-    fmt: StoryFormat,
+@pytest.mark.parametrize(("event", "value"), [(0x1EC, 0x01), (0x14C, 0x10)])
+def test_an_old_sidecar_with_a_raw_excluded_event_yields_no_delta_there(
+    fmt: StoryFormat, event: int, value: int
 ) -> None:
-    """S0: sidecars written before the exclusion recorded the raw 0x1EC in the ancestor."""
+    """S0 and S2: sidecars written before an exclusion recorded the raw byte in the
+    ancestor."""
 
     origin = save(fmt, TEMPLATE_SLOT)
     baseline = story_baseline(origin, save(other(fmt), SOURCE_SLOT))
     raw_events = bytearray(baseline.ancestor["events"])
-    raw_events[0x1EC] = 0x01
+    raw_events[event] = value
     old = replace(baseline, ancestor={**baseline.ancestor, "events": bytes(raw_events)})
 
     plan = _plan(save(other(fmt), SOURCE_SLOT, {0x004: 0x10}), origin, old)

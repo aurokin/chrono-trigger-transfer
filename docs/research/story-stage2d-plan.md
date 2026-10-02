@@ -424,9 +424,25 @@ The 2c gate needed amendment A0 because `0x14C` differed. The real lineages
   - fn2: on touch, below `0x10`, increments it and writes it back.
 - **No other reader.** A raw scan of every script for its operand forms found
   only these sites, and no undecoded span holds one. The SNES ROM has no
-  long-address access to `7F014C`. Seven word-address `014C` operands exist
-  but were not traced; they are more likely bank `7E`/`00`. The DS engine was
-  not scanned.
+  long-address access to `7F014C`. The engine gaps were closed before S2
+  landed (static, scratch tools in
+  `local-data/runtime-probe/story-stage2d-s2-trace-20261002/`):
+  - **SNES.** A whole-ROM scan finds 21 absolute-form operands `4C 01` (10
+    abs, among them the seven above, 8 abs,X and 3 abs,Y) and no long or
+    long,X `7F014C`. All but two sit in data or mid-instruction (inferred from
+    context, not from full code coverage). The two code hits, `CE:E3DD
+    LDA $014C,Y` and `CE:E5D2 STA $014C,X`, are one unrolled word-copy block
+    whose only callers (`CD:3640`, `CD:3652`) set Y ≥ `$B900` and X ≥ `$C161`,
+    so neither reaches `$7F:014C`. The same scan finds the known `0x1E0` reader
+    `C1:F49A`.
+  - **DS.** A sweep of ARM9 and every overlay, in ARM and Thumb, tracking
+    constants and event-pointer bases, finds 44 candidates at offset `0x14C`
+    or `0x374`. None has an event-pointer base and none is a real byte access:
+    they are word fields of other structures, stack slots or misdecoded
+    bytes. The same scanner finds the known `0x1E0` readers.
+  - **Not resolved statically:** computed or indexed accesses, such as bulk
+    save, load and new-game copies, or the event pointer passed as an
+    argument.
 - **Verdict: make `0x14C` template-owned (change S2).**
   - It is never written, and it is ignored by A1/A2, D3′/D5 and the settled
     story record, like `0x1EC`/`0x1EE` in `EXCLUDED_EVENTS`.
@@ -743,8 +759,9 @@ An outline of "2e", for after 2d and the 2b gate's play-on findings:
    - The pre-cave state rests on one corpus save and the static trace until
      R2 records it.
 2. **S2's safety rests on a static reader search.** The script readers are
-   exhausted on both ROMs. Seven SNES word-address `014C` operands were not
-   traced, and the DS engine was not scanned.
+   exhausted on both ROMs, and the SNES and DS engine scans found no other
+   access ([Event `0x14C`](#event-0x14c-the-proto-dome-portal-counter)).
+   Computed and indexed accesses remain unresolved.
 3. **Step 0's pre-cave replay** depends on the 2c A0 detour working again from
    the End of Time. The DS B,B crane code (`0x058&40`) already split one
    play-on from the native route.

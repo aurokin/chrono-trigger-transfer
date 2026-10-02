@@ -125,7 +125,7 @@
             "type": "string",
             "pattern": "^([0-9a-f]{2})*$"
           },
-          "description": "Story record exactly as written to the exported slot. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EC and 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
+          "description": "Story record exactly as written to the exported slot. Named byte regions, each a lower-case hex string: events (512 bytes; 0x14C, 0x1EC and 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
         },
         "origin": {
           "type": "object",
@@ -133,7 +133,7 @@
             "type": "string",
             "pattern": "^([0-9a-f]{2})*$"
           },
-          "description": "The conversion source's full story record. Named byte regions, each a lower-case hex string: events (512 bytes; 0x1EC and 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
+          "description": "The conversion source's full story record. Named byte regions, each a lower-case hex string: events (512 bytes; 0x14C, 0x1EC and 0x1EE stored as 0), locations (primary, secondary, tertiary, each map u16le, X, Y, facing), roster (9), joined (1), keys (per key, DS key ID u16le then count, sorted by ID) and, on DS only, ds_world (0x2052..0x2055, then 0x204A, 0x2050, 0x2129). inventory_errors (UTF-8, one per line) is present only when the bag could not be fully decoded, so the key multiset is unknown."
         },
         "origin_settled_sha256": {
           "type": "string",

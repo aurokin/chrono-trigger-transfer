@@ -900,7 +900,7 @@
       ],
       "qualifications": [
         "Legs A and C and every reachable control passed; a DS-played Zenan-to-Zombor step (Leg B) is blocked at the Zombor battle and unplayed.",
-        "The gate's DS Heckran anchor is a native replay (amendment A0), because walking the Proto Dome Portal corridor raises the non-history counter 0x14C; saves whose 0x14C differ cannot join.",
+        "The gate's DS Heckran anchor is a native replay (amendment A0), because walking the Proto Dome Portal corridor raised the non-history counter 0x14C. Since change S2 (docs/research/story-stage2d-plan.md) 0x14C is template-owned, so saves that differ only there join; the gate ran before S2.",
         "Route bans: a skipped Gold Helm, an inn rest and Guardia Kitchen chest 31 reject, with an earlier world save or a default profile as the fallback.",
         "Music was checked through memory and save bytes only.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."

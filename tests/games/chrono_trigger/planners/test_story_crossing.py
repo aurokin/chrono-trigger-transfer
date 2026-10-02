@@ -337,14 +337,16 @@ def test_crossing_writes_exactly_counter_events_bike_key_locations_and_ds_copies
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-def test_a_crossing_whose_leg_lost_a_battle_passes_and_leaves_0x1ec_alone(
-    fmt: StoryFormat,
+@pytest.mark.parametrize(("event", "value"), [(0x1EC, 0x01), (0x14C, 0x10)])
+def test_a_crossing_leaves_excluded_events_the_leg_changed_alone(
+    fmt: StoryFormat, event: int, value: int
 ) -> None:
-    """S0: the source's 0x1EC (last battle lost) neither rejects nor travels."""
+    """S0 and S2: a source whose leg lost a battle (0x1EC) or touched the Proto Dome Portal
+    (0x14C) neither rejects nor carries the byte."""
 
-    plan, template = _return(fmt, _played(other(fmt), {0x1EC: 0x01}))
+    plan, template = _return(fmt, _played(other(fmt), {event: value}))
 
-    offset = EVENTS_OFFSET[fmt] + 0x1EC
+    offset = EVENTS_OFFSET[fmt] + event
     assert not any(write.offset == offset for write in plan.writes)
     assert any("story crossing, stage 2b" in warning for warning in plan.warnings)
     output = _output_slot(write_checked(plan, template), fmt)
@@ -1199,6 +1201,19 @@ def test_2c_return_writes_exactly_counter_story_bits_locations_and_ds_copies(
     assert output.keys == extract_story_record(template.slot, fmt).keys
     assert output.locations == extract_story_record(source.slot, source.fmt).locations
     assert output.locations[0].map_id == world
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_an_anchor_whose_saves_differ_only_in_0x14c_passes(fmt: StoryFormat) -> None:
+    """S2: the native Heckran lineage (0x14C = 00) joins the 2c gate's aligned one (10)."""
+
+    template = _window_2c(fmt, TEMPLATE_SLOT, {0x14C: 0x10})
+
+    plan = _plan(_window_2c(other(fmt), SOURCE_SLOT), template)
+
+    assert _story_writes(plan) == []
+    assert NO_SIDECAR_WARNING in plan.warnings
+    write_checked(plan, template)
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

@@ -10,7 +10,12 @@ plans in structure, evidence standard and guard style.
 Implementation, October 2, 2026: change S2 and the stage 2d code of
 [section 4](#4-stage-2d-plan) are implemented, with admission table version 7.
 The 14 controls of [section 5](#5-gameplay-gate-2d) run as synthetic unit tests
-with their full reason sets. Step 0 and the gameplay gate have not run.
+with their full reason sets. One change from the plan (review finding F1):
+`0x19A&40` and the `0x1AE` ambush entries are story entries of the 2d window,
+not global history, so stage 1a and the stage 0 join judge them as before
+version 7. N9 therefore also lists `0x19A` and `0x1AE`, and N14 rejects on A1
+(`events differ outside history entries: 0x19A`) instead of A2. Step 0 and the
+gameplay gate have not run.
 
 - **Script traces** use the ct021 decoders under
   `local-data/runtime-probe/ct021-household-static-20260930/`.

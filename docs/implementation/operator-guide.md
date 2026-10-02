@@ -236,9 +236,9 @@ plan), the stage 2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
 `0x0EC&01/20/40`, the stage 2b entries `0x148&0F`, `0x150&03`, `0x154&0F`
 (values) and `0x150&04`, `0x150&08` (bitfields), the stage 2c bitfields
 `0x0A6&01`, `0x0A9&1E`, `0x19A&01` and `0x19A&06`, the stage 2d story bitfields
-`0x1A3&02` (Heckran Cave entered) and `0x1F0&01` (the vortex after Heckran), the
-stage 2d history bitfields `0x19A&40` (Melchior's hut) and
-`0x1AE&01/02/04/10/20/80` (Heckran Cave ambushes), and the story counter
+`0x19A&40` (Melchior's hut), `0x1A3&02` (Heckran Cave entered),
+`0x1AE&01/02/04/10/20/80` (Heckran Cave ambushes) and `0x1F0&01` (the vortex
+after Heckran), which only the 2d window writes, and the story counter
 `0x000` as a value entry observed at `0x33`, `0x34`, `0x37`, `0x3C`, `0x4E`,
 `0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
 (`0x004&80`), the Factory entries, the inn tuple `0x166..0x16C` and the two
@@ -683,10 +683,8 @@ the `0x144` bits were played; the other admitted chests are unplayed.
 They are the source-exact inventory profiles plus `story_history`, and are
 offered by `snes-to-ds` and `ds-to-snes` with an explicit template, not by
 `auto-snes-to-ds`. The only story bits they can write are the admitted chest bits
-(chests 9, 24, 28, 30, 109, 110, 111, 119, 208, 235 and 246), the Truce Inn
-(600 A.D.) NPC flags `0x144&04/08/10/20` and, since admission table version 7,
-the 1000 A.D. history bits of Melchior's hut `0x19A&40` and the Heckran Cave
-ambushes `0x1AE&01/02/04/10/20/80`. Counter, roster, joined mask, keys,
+(chests 9, 24, 28, 30, 109, 110, 111, 119, 208, 235 and 246) and the Truce Inn
+(600 A.D.) NPC flags `0x144&04/08/10/20`. Counter, roster, joined mask, keys,
 location, inn, fair, tally and every other event stay with the template.
 
 A switch is two conversions with the same pair of saves:
@@ -695,8 +693,7 @@ A switch is two conversions with the same pair of saves:
    is written. Source and template must be story-equivalent apart from nominated
    history: equal roster, joined mask, keys and primary location tuple, both
    world saves, and no other event difference. They must also be byte-equal on
-   every pickup byte (`0x001..0x020`, `0x1D3`) and on the admitted history bits
-   (`0x144`, `0x19A&40`, `0x1AE`).
+   every pickup byte (`0x001..0x020`, `0x1D3`) and on the admitted `0x144` bits.
    The plan warns `no story sidecar: treated as a first hop`. The write always
    emits `<--out name>.saveconv.sidecar.json` with the story ancestor and the
    profile ID.
@@ -931,9 +928,10 @@ after Heckran Cave), `0x51` (`0x1F0`, after Heckran), `0x57` (600 A.D. map
 2c window, Heckran to Zombor, extended down to `0x4E`; reports of earlier
 versions named it `2c`. A return writes the counter, the Heckran Cave entry
 `0x1A3&02`, the vortex `0x1F0&01`, the Truce Canyon pillar bit `0x0A6&01`, the
-Jerky chain `0x0A9&1E`, the Zenan Bridge bits `0x19A&07` and the location, which
-moves the party between eras. The Heckran Cave ambushes `0x1AE` and Melchior's
-hut `0x19A&40` travel as history, like chests. No key and no magic access moves.
+Jerky chain `0x0A9&1E`, the Zenan Bridge bits `0x19A&07`, Melchior's hut
+`0x19A&40`, the Heckran Cave ambushes `0x1AE` and the location, which moves the
+party between eras. Only this window carries the hut and the ambushes; stage 1a
+and the 2300 A.D. window refuse them. No key and no magic access moves.
 The DS world copies follow the written primary tile on both eras; the warning
 names the window and the bans below.
 
@@ -983,8 +981,9 @@ The 2300 A.D. guards apply per window, with these differences:
 
 - **DS-only bytes:** `0x2138` must be `07`.
 - **scope:** a changed story bit must be one of `0x000`, `0x0A6`, `0x0A9`,
-  `0x19A`, `0x1A3` and `0x1F0`, so an Arris Dome change, for example after a
-  detour, is refused.
+  `0x19A`, `0x1A3`, `0x1AE` and `0x1F0`, so an Arris Dome change, for example
+  after a detour, is refused. Unlike chests, the hut and ambush bits must be equal
+  on a first hop.
 - **keys:** any key change is refused; nothing is stripped from the losses.
 - **pinned story bits:** on the ancestor, source, template and planned output,
   every counter requires the Medina bits `0x199&80`, `0x19C&20` and `0x1A2&01`

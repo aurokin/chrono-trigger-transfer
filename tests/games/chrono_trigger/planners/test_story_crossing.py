@@ -1324,40 +1324,21 @@ def test_a_hop_that_mixes_windows_rejects_with_exactly_the_cross_window_reason(
     fmt: StoryFormat,
 ) -> None:
     """Test 2, the pinned case: the source is the 2a ancestor moved to 0x51 on 0x1F0 with the
-    2c DS-only value, and the template equals the ancestor. Mixing windows is the hop's only
-    defect; the source also fails its own window's pins, because a 2300 A.D. save holds
-    neither the Medina and Heckran bits nor Spekkio's grant."""
+    2c DS-only value, and the template equals the ancestor; mixing windows is the only
+    defect. All three saves hold the Medina, Heckran and magic state the 2d pins require,
+    which no 2300 A.D. pin forbids."""
 
-    ancestor = _window(other(fmt), SOURCE_SLOT, counter=0x37, keys=_BIKE_KEY_PLAYED)
+    keys = _BIKE_KEY_PLAYED
+    ancestor = _window(other(fmt), SOURCE_SLOT, _HECKRAN, counter=0x37, keys=keys)
     moved = {0x2138: 0x07} if other(fmt) == "ds-raw" else {}
     source = _window(
-        other(fmt), SOURCE_SLOT, counter=0x51, keys=_BIKE_KEY_PLAYED, map_id=0x1F0, patch=moved
+        other(fmt), SOURCE_SLOT, _HECKRAN, counter=0x51, keys=keys, map_id=0x1F0, patch=moved
     )
-    template = _window(fmt, TEMPLATE_SLOT, counter=0x37, keys=_BIKE_KEY_PLAYED)
+    template = _window(fmt, TEMPLATE_SLOT, _HECKRAN, counter=0x37, keys=keys)
 
     plan, _ = _return(fmt, source, ancestor=ancestor, template=template)
 
-    own_pins = [
-        f"{subject} disagree: source 0x{event:03X}&{mask:02X} is 0x00 at counter 0x51, not "
-        f"0x{value:02X}"
-        for subject, event, mask, value in (
-            ("story bits and counter", 0x199, 0x80, 0x80),
-            ("story bits and counter", 0x19C, 0x20, 0x20),
-            ("story bits and counter", 0x1A2, 0x01, 0x01),
-            ("story bits and counter", 0x1A3, 0x02, 0x02),
-            ("story bits and counter", 0x1F0, 0x01, 0x01),
-            ("magic access and story counter", 0x1E0, 0x41, 0x41),
-            ("magic access and story counter", 0x0E1, 0x02, 0x02),
-        )
-    ]
-    bans = [
-        f"not supported in the 2d window: {ban}" for ban in (MEDINA_DOOR_BAN, DECLINED_VORTEX_BAN)
-    ]
-    assert set(story_error(plan).split("; ")) == {
-        "crosses story-crossing windows: ancestor 2b, source 2d",
-        *own_pins,
-        *bans,
-    }
+    assert story_error(plan) == "crosses story-crossing windows: ancestor 2b, source 2d"
     assert_rejected(plan, template)
 
 
@@ -2767,7 +2748,11 @@ def _n9(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         events=_STARTS_2D["hut"],
         profile=_HISTORY[fmt],
     )
-    return plan, template, ["outside stage 1a: counter, story events 0x000, 0x1A3, 0x1F0"]
+    return (
+        plan,
+        template,
+        ["outside stage 1a: counter, story events 0x000, 0x19A, 0x1A3, 0x1AE, 0x1F0"],
+    )
 
 
 def _n10(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
@@ -2848,16 +2833,14 @@ def _n13(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
 
 
 def _n14(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
-    """Melchior's hut skipped on the source only, as an anchor."""
+    """Melchior's hut skipped on the source only, as an anchor. The hut is a story entry of
+    the 2d window (review finding F1), so the join refuses it (A1), not the pickup check."""
 
     template = _pre_cave(fmt, TEMPLATE_SLOT)
     return (
         _plan(_pre_cave(other(fmt), SOURCE_SLOT, {0x19A: 0x00}), template),
         template,
-        [
-            "source and template differ at pickup or flag bits 0x19A&40; if this save returns "
-            "from the other platform, supply its story sidecar"
-        ],
+        ["not a first-hop pair: events differ outside history entries: 0x19A"],
     )
 
 
@@ -2905,3 +2888,59 @@ def test_n8_a_2b_ancestor_with_a_2d_source_crosses_windows() -> None:
     )
 
     assert reasons == ["crosses story-crossing windows: ancestor 2b, source 2d"]
+
+
+# Review finding F1: the hut and ambush entries belong to the 2d window, not to stage 1a.
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_stage_1a_still_rejects_an_ambush_fought_on_its_leg(fmt: StoryFormat) -> None:
+    """A stage 1a return at 0x4E whose leg fought the entrance ambush 0x1AE&01 rejects as
+    before version 7, and writes nothing."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT)
+
+    plan, _ = _return_pre_cave(
+        fmt, _pre_cave(other(fmt), SOURCE_SLOT, {0x1AE: 0x01}), _HISTORY[fmt]
+    )
+
+    _assert_reasons(plan, template, "outside stage 1a: story events 0x1AE")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("crossing", [False, True])
+@pytest.mark.parametrize("events", [{0x1AE: 0x08}, {0x1AE: 0x01}, {0x19A: 0x00}])
+def test_a_first_hop_differing_in_hut_or_ambush_bits_rejects(
+    fmt: StoryFormat, crossing: bool, events: dict[int, int]
+) -> None:
+    """A nominated ambush (0x1AE&08), an admitted one or the hut, differing between the
+    saves of a first hop, rejects for both story profiles: no join treats them as history."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT)
+    profile = _CROSSING[fmt] if crossing else _HISTORY[fmt]
+    source = _pre_cave(other(fmt), SOURCE_SLOT, events)
+
+    plan = _apply(_ordinary(source, template, profile), source, template, None, profile)
+
+    (index,) = events
+    _assert_reasons(
+        plan,
+        template,
+        f"not a first-hop pair: events differ outside history entries: 0x{index:03X}",
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_first_hop_differing_in_the_power_tab_and_portal_count_names_only_the_tab(
+    fmt: StoryFormat,
+) -> None:
+    """Review finding F2: 0x14C (template-owned since S2) never blocks, but the Power Tab
+    award 0x14A&01 has no entry and does."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT, {0x14A: 0x01, 0x14C: 0x10})
+
+    plan = _plan(_pre_cave(other(fmt), SOURCE_SLOT, {0x14C: 0x03}), template)
+
+    _assert_reasons(
+        plan, template, "not a first-hop pair: events differ outside history entries: 0x14A"
+    )

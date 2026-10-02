@@ -53,7 +53,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside their windows (only the primary is validated, as a window pair; the secondary and tertiary are copied unchecked); the 2d window moves the party from the 1000 A.D. map `0x1F0` to the 600 A.D. map `0x1F1`; arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
-| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest, Truce Inn, Melchior's hut and Heckran Cave ambush bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`/`0x3C`, or `0x4E`/`0x51`/`0x57`/`0x5A`) and the admitted story bits of the hop's window (Arris Dome, Proto Dome and the Lab 32 race; or Heckran Cave entry, vortex, Truce Canyon pillar, Jerky chain and Zenan Bridge); no whole-buffer mapping |
+| Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`/`0x3C`, or `0x4E`/`0x51`/`0x57`/`0x5A`) and the admitted story bits of the hop's window (Arris Dome, Proto Dome and the Lab 32 race; or Melchior's hut, Heckran Cave entry and ambushes, vortex, Truce Canyon pillar, Jerky chain and Zenan Bridge); no whole-buffer mapping |
 | Learned counts | `0x0430`, 7 bytes | `0x0C68`, 7 bytes | Implemented | Counts 0..8 must agree with single masks |
 | Single-tech masks | `0x0437`, 7 bytes | `0x0C6F`, 7 bytes | Implemented | Eight MSB-first learned bits per character |
 | Dual-tech masks | `0x043E`, 15 bytes | `0x0C76`, 15 bytes | Implemented | Own upper three bits; preserve lower five |
@@ -353,8 +353,6 @@ event bits that the [admission table](../../src/saveconv/data/story_admission_ta
 | Chest 235 | Queen's tower 600 | `0x01E&08` |
 | Chest 246 | Guardia prison tower | `0x01F&40` |
 | Truce Inn NPC flags | Script `0x151` dialogue branches | `0x144&04/08/10/20` |
-| Melchior's hut (table version 7) | Position trigger in script `0x1A5`, 1000 A.D. | `0x19A&40` |
-| Heckran Cave ambushes (table version 7) | One-time battles; `&08` and `&40` stay nominated | `0x1AE&01/02/04/10/20/80` |
 
 A first hop (no story sidecar) writes no story byte and requires a
 story-equivalent pair: both world saves, equal roster, joined mask, keys and
@@ -445,15 +443,15 @@ of earlier versions named it 2c.
 |---|---|---|---|
 | Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x4E`, `0x51`, `0x57`, `0x5A` only; never falls; the output's counter and the written primary map must form a 2d pair |
 | 2c story bits | `0x0A6&01` (Truce Canyon pillar), `0x0A9&1E` (Jerky chain), `0x19A&01` (Gold Helm), `0x19A&06` (bridge battles) | same events | Set-only; pinned per counter on every save and the planned output (`0x4E` and `0x51`: all 0; `0x57`: `01`, `1E`, `01`; `0x5A`: `01`, `1E`, `07`) |
-| 2d story bits | `0x1A3&02` (Heckran Cave entered), `0x1F0&01` (vortex taken) | same events | Set-only; `0x1F0&01` clear at `0x4E`; both set from `0x51` on |
-| History | stage 1a entries, `0x19A&40` (Melchior's hut), `0x1AE&01/02/04/10/20/80` (Heckran Cave ambushes) | same | As stage 1a; chest 31 (`0x004&80`) and the unseen ambushes `0x1AE&08/40` stay nominated and are refused |
+| 2d story bits | `0x19A&40` (Melchior's hut), `0x1A3&02` (Heckran Cave entered), `0x1AE&01/02/04/10/20/80` (ambushes), `0x1F0&01` (vortex taken) | same events | Set-only, this window only; `0x1F0&01` clear at `0x4E`; `0x1A3&02` and `0x1F0&01` set from `0x51` on; the unseen ambushes `0x1AE&08/40` stay nominated and are refused |
+| Chests | stage 1a entries | same | As stage 1a; chest 31 (`0x004&80`) stays nominated and is refused |
 | Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source, map IDs included, so the era follows the source |
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 on both eras |
 
 No key moves in 2d; the keys must equal the ancestor's, and the Seed and the
 Jerky are never held. Each window may change only its own story bits (2b:
 `0x000`, `0x0A4`, `0x0EC`, `0x148`, `0x150`, `0x154`; 2d: `0x000`, `0x0A6`,
-`0x0A9`, `0x19A`, `0x1A3`, `0x1F0`); chest, Truce Inn, hut and ambush entries are
+`0x0A9`, `0x19A`, `0x1A3`, `0x1AE`, `0x1F0`); chest and Truce Inn entries are
 shared. The DS-only block must hold `0x2138 = 07` in 2d. Pinned on every 2d save
 and the planned output: the Medina bits `0x199&80`, `0x19C&20` and `0x1A2&01`
 set, the Bangor Dome gate bit `0x0A6&02` clear, and Spekkio's grant (Crono's

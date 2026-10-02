@@ -198,8 +198,10 @@ def _zenan(pillar: int, jerky: int, bridge: int) -> tuple[Pin, ...]:
 
 
 # The Medina-to-Zombor window: 2c, Heckran to Zombor, extended down to Medina at 0x4E (2d:
-# the cave entered and the vortex taken). Magic access stays as Spekkio left it (W13:
-# Crono's grant 0x1E0&41 and 0x0E1&02).
+# Melchior's hut 0x19A&40, the cave entered 0x1A3&02, the observed cave ambushes 0x1AE&B7
+# and the vortex taken 0x1F0&01, story entries of this window only, so stage 1a and other
+# windows never carry them). Magic access stays as Spekkio left it (W13: Crono's grant
+# 0x1E0&41 and 0x0E1&02).
 WINDOW_2D: Final[Window] = Window(
     stage="2d",
     pairs={0x4E: 0x1F0, 0x51: 0x1F0, 0x57: 0x1F1, 0x5A: 0x1F1},
@@ -207,8 +209,9 @@ WINDOW_2D: Final[Window] = Window(
         _COUNTER: 0xFF,
         0x0A6: 0x01,
         0x0A9: 0x1E,
-        0x19A: 0x07,
+        0x19A: 0x47,
         0x1A3: 0x02,
+        0x1AE: 0xB7,
         0x1F0: 0x01,
     },
     ds_bytes=_ds_bytes(0x07),
@@ -219,7 +222,7 @@ WINDOW_2D: Final[Window] = Window(
         0x57: (*_zenan(0x01, 0x1E, 0x01), *_AFTER_HECKRAN),
         0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN),
     },
-    carried="Heckran Cave, Truce Canyon pillar, Jerky chain, Zenan Bridge",
+    carried="Melchior's hut, Heckran Cave, Truce Canyon pillar, Jerky chain, Zenan Bridge",
     magic=(Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,))),
 )
 WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2D)
@@ -335,16 +338,15 @@ def stage_warning(event_bytes: int, window: Window) -> str:
         )
     return (
         "Experimental story crossing, stage 2d (gameplay acceptance pending): "
-        f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest, Truce "
-        "Inn, Heckran Cave ambush or Melchior's hut changes made on the other platform; the "
-        "world-map location, which may change the era, comes from the source. No key or "
-        "magic access moves. Roster, joined mask, inn, fair and other events stay "
-        "target-owned. Not supported in the 2d window: reaching 1000 A.D. through the Bangor "
-        "Dome gate, entering Medina without the End of Time pillar, declining the vortex "
-        "after Heckran, a Heckran Cave ambush never observed natively, the Proto Dome Power "
-        "Tab, leaving the Zenan Bridge captain without taking the Gold Helm, an inn rest, or "
-        "opening Guardia Kitchen chest 31; convert a world save made before them, or use a "
-        "default profile."
+        f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or Truce "
+        "Inn changes made on the other platform; the world-map location, which may change the "
+        "era, comes from the source. No key or magic access moves. Roster, joined mask, inn, "
+        "fair and other events stay target-owned. Not supported in the 2d window: reaching "
+        "1000 A.D. through the Bangor Dome gate, entering Medina without the End of Time "
+        "pillar, declining the vortex after Heckran, a Heckran Cave ambush never observed "
+        "natively, the Proto Dome Power Tab, leaving the Zenan Bridge captain without taking "
+        "the Gold Helm, an inn rest, or opening Guardia Kitchen chest 31; convert a world save "
+        "made before them, or use a default profile."
     )
 
 

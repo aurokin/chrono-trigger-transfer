@@ -14,10 +14,11 @@ and ``0x19A&06``. Version 5 (stage 2b, docs/research/story-stage2b-plan.md) adds
 the counter value ``0x3C``, the value entries ``0x148&0F``, ``0x150&03`` and
 ``0x154&0F`` and the bitfields ``0x150&04`` and ``0x150&08``. Version 6 (change
 S1 of the same plan) admits chest 119, ``0x00F&80``, for every story profile. Version 7
-(stage 2d, docs/research/story-stage2d-plan.md) adds the counter value ``0x4E``, the story
-bitfields ``0x1A3&02`` (Heckran Cave entered) and ``0x1F0&01`` (the vortex after Heckran)
-and the history bitfields ``0x19A&40`` (Melchior's hut) and ``0x1AE&01/02/04/10/20/80``
-(Heckran Cave ambushes); ``0x1AE&08`` and ``0x1AE&40``, never observed, are nominated.
+(stage 2d, docs/research/story-stage2d-plan.md) adds the counter value ``0x4E`` and the
+story bitfields ``0x19A&40`` (Melchior's hut), ``0x1A3&02`` (Heckran Cave entered),
+``0x1AE&01/02/04/10/20/80`` (Heckran Cave ambushes) and ``0x1F0&01`` (the vortex after
+Heckran); ``0x1AE&08`` and ``0x1AE&40``, never observed, are nominated. They are story
+entries, not history, so only the 2d window writes them.
 The table holds admission and evidence only; which window may change a story entry is set by the
 window list in ``planners/story_crossing.py``.
 """

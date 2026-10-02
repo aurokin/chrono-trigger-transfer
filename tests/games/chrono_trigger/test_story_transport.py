@@ -216,14 +216,14 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (6, 6)
+    assert (document["version"], _TABLE.version) == (7, 7)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_to_2d_entries_and_s1() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -253,6 +253,12 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1(
         (0x19A, 0x01, "bitfield"),
         (0x19A, 0x06, "bitfield"),
     }
+    # Stage 2d: the cave entry and the vortex (story), Melchior's hut and the six observed
+    # Heckran Cave ambushes (history).
+    story_2d = {(0x1A3, 0x02, "bitfield"), (0x1F0, 0x01, "bitfield")}
+    history_2d = {(0x19A, 0x40, "bitfield")} | {
+        (0x1AE, mask, "bitfield") for mask in (0x01, 0x02, 0x04, 0x10, 0x20, 0x80)
+    }
 
     assert (
         admitted
@@ -261,9 +267,11 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1(
         | story_2a
         | story_2b
         | story_2c
+        | story_2d
+        | history_2d
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x51, 0x57, 0x5A}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4E, 0x51, 0x57, 0x5A}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
@@ -282,6 +290,8 @@ def test_packaged_table_admits_exactly_the_stage_1a_2a_2b_and_2c_entries_and_s1(
         (0x05C, 0x20),
         (0x004, 0x80),
         (0x166, 0x7D),
+        (0x1AE, 0x08),
+        (0x1AE, 0x40),
     } <= nominated
 
 
@@ -291,7 +301,21 @@ def test_packaged_table_admits_the_2c_story_bits_as_one_entry_per_chain() -> Non
     assert {entry.entry_class for entry in _TABLE.covering(0x0A9, 0x1E)} == {"story"}
     assert _TABLE.change_verdict(0x0A9, 0x00, 0x1E)[0] == "admitted"
     assert _TABLE.change_verdict(0x0A9, 0x00, 0x0E)[0] == "value_not_observed"
-    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x07
+    # The Zenan Bridge bits 0x07, and since version 7 Melchior's hut 0x40 (history).
+    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x47
+    assert {entry.entry_class for entry in _TABLE.covering(0x19A, 0x40)} == {"history"}
+
+
+def test_packaged_table_holds_the_unseen_ambush_bits_at_00_only() -> None:
+    """Version 7: 0x1AE&08 and 0x1AE&40 are nominated with only 0x00 observed, so setting
+    either is a value never observed; the other ambush bits are admitted history."""
+
+    assert _TABLE.change_verdict(0x1AE, 0x00, 0x08) == (
+        "value_not_observed",
+        "0x1AE&08 value 0x08 was never observed natively",
+    )
+    assert _TABLE.change_verdict(0x1AE, 0x00, 0xB7)[0] == "admitted"
+    assert _TABLE.is_nominated_history(0x1AE, 0xFF)
 
 
 def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:

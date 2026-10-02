@@ -1,11 +1,13 @@
-"""Opt-in story crossing, stages 2b and 2c: boundary crossings inside the crossing windows.
+"""Opt-in story crossing, stages 2b and 2d: boundary crossings inside the crossing windows.
 
 Implements the 2300 A.D. window, labelled 2b: docs/research/story-stage2-plan.md (2a, the
 Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), and
-docs/research/story-stage2c-plan.md (2c, Heckran to Zombor across the 1000 A.D. -> 600 A.D.
-era change), for profiles that own ``story_crossing`` on top of ``story_history``. Every
-save of a hop must be a world save that resolves, by its story counter and primary world
-map, to a window of ``WINDOWS``, and all of them to the same window (W2). A return also
+the Medina-to-Zombor window, labelled 2d: docs/research/story-stage2c-plan.md (2c, Heckran
+to Zombor across the 1000 A.D. -> 600 A.D. era change) extended by
+docs/research/story-stage2d-plan.md (2d, from Medina through Heckran Cave), for profiles
+that own ``story_crossing`` on top of ``story_history``. Every save of a hop must be a world
+save that resolves, by its story counter and primary world map, to a window of
+``WINDOWS``, and all of them to the same window (W2). A return also
 moves the counter and the window's story bits (through the story-history event writes), the
 window's key gain and the three location tuples, plus the DS world copies, from the source.
 The roster and joined mask must equal the ancestor's, except on a 2b join hop (ancestor at
@@ -67,13 +69,15 @@ _MAGIC_ACCESS: Final[int] = 0x1E0
 
 
 class Pin(NamedTuple):
-    """W11: the story bits ``mask`` of ``event`` hold one of ``values``. A mismatch is
-    the route ban ``ban`` when one is named, otherwise a counter disagreement."""
+    """W11 (W13 for magic access): the bits ``mask`` of ``event`` hold one of ``values``. A
+    mismatch is the route ban ``ban`` when one is named, otherwise a counter disagreement,
+    which the route ban ``with_ban`` follows when one is named."""
 
     event: int
     mask: int
     values: tuple[int, ...]
     ban: str | None = None
+    with_ban: str | None = None
 
 
 class Window(NamedTuple):
@@ -82,17 +86,19 @@ class Window(NamedTuple):
     ``pairs`` maps each window counter to the world map its saves stand on (W2).
     ``story_masks`` are the story-class event bits the window may change (D3'); pickup and
     history entries are global. ``ds_bytes`` are the DS-only bytes every window world save
-    holds (W3). ``pinned`` lists, per counter, the story bits W11 fixes. ``carried`` names
-    the window's story bits for the warning and the plan note.
+    holds (W3). ``pinned`` lists, per counter, the story bits W11 fixes, and ``magic`` the
+    magic-access bits W13 fixes at every counter. ``carried`` names the window's story bits
+    for the warning and the plan note.
     """
 
-    stage: Literal["2b", "2c"]
+    stage: Literal["2b", "2d"]
     pairs: Mapping[int, int]
     story_masks: Mapping[int, int]
     ds_bytes: Mapping[int, int]
     bike_key_gain: bool
     pinned: Mapping[int, tuple[Pin, ...]]
     carried: str
+    magic: tuple[Pin, ...] = ()
 
 
 def _ds_bytes(script_0x2138: int) -> dict[int, int]:
@@ -153,26 +159,75 @@ WINDOW_2B: Final[Window] = Window(
     },
     carried="Arris Dome, Proto Dome, Lab 32 race",
 )
-# Truce Canyon pillar 0x0A6&01, Jerky chain 0x0A9&1E, Gold Helm 0x19A&01 and bridge 0x19A&06.
-WINDOW_2C: Final[Window] = Window(
-    stage="2c",
-    pairs={0x51: 0x1F0, 0x57: 0x1F1, 0x5A: 0x1F1},
-    story_masks={_COUNTER: 0xFF, 0x0A6: 0x01, 0x0A9: 0x1E, 0x19A: 0x07},
+# The 2d route bans W11 names (stage 2d plan, section 4). The Bangor Dome ban replaces the
+# counter disagreement; the Medina and vortex bans follow it.
+BANGOR_BAN: Final[str] = (
+    "1000 A.D. was reached through the Bangor Dome gate (0x0A6&02). Convert a world save "
+    "made before it, or use a default profile"
+)
+MEDINA_DOOR_BAN: Final[str] = (
+    "Medina was entered without the End of Time pillar (0x199&80). Use a default profile, "
+    "which keeps the target's story and location"
+)
+DECLINED_VORTEX_BAN: Final[str] = (
+    "the vortex after Heckran was declined (0x1F0&01). Use a default profile, which keeps "
+    "the target's story and location"
+)
+# Medina: arrival through the End of Time pillar 0x199&80, the Imps' house exit 0x19C&20 and
+# the arrival scene 0x1A2&01, all set before any 0x4E world save; no native save holds the
+# Bangor Dome gate 0x0A6&02. After Heckran: the cave entered 0x1A3&02 and the vortex taken
+# 0x1F0&01. At 0x4E, 0x1A3&02 is either value, so it has no pin.
+_MEDINA: Final[tuple[Pin, ...]] = (
+    Pin(0x199, 0x80, (0x80,), with_ban=MEDINA_DOOR_BAN),
+    Pin(0x19C, 0x20, (0x20,)),
+    Pin(0x1A2, 0x01, (0x01,)),
+    Pin(0x0A6, 0x02, (0x00,), BANGOR_BAN),
+)
+_AFTER_HECKRAN: Final[tuple[Pin, ...]] = (
+    *_MEDINA,
+    Pin(0x1A3, 0x02, (0x02,)),
+    Pin(0x1F0, 0x01, (0x01,), with_ban=DECLINED_VORTEX_BAN),
+)
+
+
+def _zenan(pillar: int, jerky: int, bridge: int) -> tuple[Pin, ...]:
+    """The 2c pins: Truce Canyon pillar 0x0A6&01, Jerky chain 0x0A9&1E, Gold Helm 0x19A&01
+    and bridge battles 0x19A&06."""
+
+    return (Pin(0x0A6, 0x01, (pillar,)), Pin(0x0A9, 0x1E, (jerky,)), Pin(0x19A, 0x07, (bridge,)))
+
+
+# The Medina-to-Zombor window: 2c, Heckran to Zombor, extended down to Medina at 0x4E (2d:
+# the cave entered and the vortex taken). Magic access stays as Spekkio left it (W13:
+# Crono's grant 0x1E0&41 and 0x0E1&02).
+WINDOW_2D: Final[Window] = Window(
+    stage="2d",
+    pairs={0x4E: 0x1F0, 0x51: 0x1F0, 0x57: 0x1F1, 0x5A: 0x1F1},
+    story_masks={
+        _COUNTER: 0xFF,
+        0x0A6: 0x01,
+        0x0A9: 0x1E,
+        0x19A: 0x07,
+        0x1A3: 0x02,
+        0x1F0: 0x01,
+    },
     ds_bytes=_ds_bytes(0x07),
     bike_key_gain=False,
     pinned={
-        0x51: (Pin(0x0A6, 0x01, (0x00,)), Pin(0x0A9, 0x1E, (0x00,)), Pin(0x19A, 0x07, (0x00,))),
-        0x57: (Pin(0x0A6, 0x01, (0x01,)), Pin(0x0A9, 0x1E, (0x1E,)), Pin(0x19A, 0x07, (0x01,))),
-        0x5A: (Pin(0x0A6, 0x01, (0x01,)), Pin(0x0A9, 0x1E, (0x1E,)), Pin(0x19A, 0x07, (0x07,))),
+        0x4E: (*_zenan(0x00, 0x00, 0x00), *_MEDINA, Pin(0x1F0, 0x01, (0x00,))),
+        0x51: (*_zenan(0x00, 0x00, 0x00), *_AFTER_HECKRAN),
+        0x57: (*_zenan(0x01, 0x1E, 0x01), *_AFTER_HECKRAN),
+        0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN),
     },
-    carried="Truce Canyon pillar, Jerky chain, Zenan Bridge",
+    carried="Heckran Cave, Truce Canyon pillar, Jerky chain, Zenan Bridge",
+    magic=(Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,))),
 )
-WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2C)
+WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2D)
 
-# The route bans (stage 2c plan, section 2; stage 2b plan, section 4): reachable states a
-# window rejects, each named with its fallback. The Gold Helm and race bans are W11
-# failures; the inn rest, chest 31 and the Factory are D5 failures on nominated entries. Any
-# other nominated change gets the generic text.
+# The route bans (stage 2d plan, section 4; stage 2c plan, section 2; stage 2b plan, section
+# 4): reachable states a window rejects, each named with its fallback. The Gold Helm and race
+# bans are W11 failures; the inn rest, chest 31 and the Factory are D5 failures on nominated
+# entries. Any other nominated change gets the generic text.
 _GOLD_HELM: Final[tuple[int, int]] = (0x19A, 0x01)
 GOLD_HELM_BAN: Final[str] = (
     "the Gold Helm was not taken (0x19A&01). Take the helm from the Zenan Bridge captain "
@@ -194,6 +249,28 @@ FACTORY_BAN: Final[str] = (
 _NOMINATED_BANS: Final[dict[tuple[int, int], str]] = {
     (0x004, 0x80): CHEST_31_BAN,
     (0x058, 0x25): FACTORY_BAN,
+}
+POWER_TAB_BAN: Final[str] = (
+    "the Proto Dome Power Tab (0x14A&01). Convert a world save made before collecting it, or "
+    "use a default profile"
+)
+
+
+def ambush_ban(mask: int) -> str:
+    """The route ban of a Heckran Cave ambush bit ``0x1AE&mask`` no native save holds."""
+
+    return (
+        f"0x1AE&{mask:02X} (a Heckran Cave ambush never observed natively). Convert a world "
+        "save made before the cave, or use a default profile"
+    )
+
+
+# Route bans on changes the table does not admit (an unlisted bit, or a value no native save
+# held), by (event, mask); D5 reports them after the table's own reason.
+_CHANGE_BANS: Final[dict[tuple[int, int], str]] = {
+    (0x14A, 0x01): POWER_TAB_BAN,
+    (0x1AE, 0x08): ambush_ban(0x08),
+    (0x1AE, 0x40): ambush_ban(0x40),
 }
 _KEY_FEATURE: Final[str] = "canonical.inventory.key_item"
 # The (field, message) of each ordinary-plan note that the location writes make obsolete;
@@ -257,13 +334,17 @@ def stage_warning(event_bytes: int, window: Window) -> str:
             "convert a world save made before them, or use a default profile."
         )
     return (
-        "Experimental story crossing, stage 2c (gameplay acceptance pending): "
-        f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or Truce "
-        "Inn changes made on the other platform; the world-map location, which may change "
-        "the era, comes from the source. No key moves. Roster, joined mask, inn, fair and "
-        "other events stay target-owned. Not supported in the 2c window: leaving the Zenan "
-        "Bridge captain without taking the Gold Helm, an inn rest, or opening Guardia Kitchen "
-        "chest 31; convert a world save made before them, or use a default profile."
+        "Experimental story crossing, stage 2d (gameplay acceptance pending): "
+        f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest, Truce "
+        "Inn, Heckran Cave ambush or Melchior's hut changes made on the other platform; the "
+        "world-map location, which may change the era, comes from the source. No key or "
+        "magic access moves. Roster, joined mask, inn, fair and other events stay "
+        "target-owned. Not supported in the 2d window: reaching 1000 A.D. through the Bangor "
+        "Dome gate, entering Medina without the End of Time pillar, declining the vortex "
+        "after Heckran, a Heckran Cave ambush never observed natively, the Proto Dome Power "
+        "Tab, leaving the Zenan Bridge captain without taking the Gold Helm, an inn rest, or "
+        "opening Guardia Kitchen chest 31; convert a world save made before them, or use a "
+        "default profile."
     )
 
 
@@ -324,28 +405,65 @@ def _ds_window_failures(label: str, slot: bytes, window: Window) -> list[str]:
     ]
 
 
-def _pinned_failures(label: str, events: bytes, window: Window) -> list[str]:
-    """W11: the story bits the window pins at the counter of ``events``."""
+def _pin_failures(label: str, events: bytes, pin: Pin, window: Window, subject: str) -> list[str]:
+    """One W11 or W13 pin on ``events``: nothing, its route ban, or the disagreement of
+    ``subject`` with the counter, followed by its ``with_ban``."""
 
-    counter = events[_COUNTER]
+    actual = events[pin.event] & pin.mask
+    if actual in pin.values:
+        return []
+    value = pin.values[0]
     helm_index, helm = _GOLD_HELM
-    reasons: list[str] = []
-    for pin in window.pinned.get(counter, ()):
-        actual = events[pin.event] & pin.mask
-        if actual in pin.values:
-            continue
-        value = pin.values[0]
-        if pin.ban is not None:
-            reasons.append(_unsupported(window, pin.ban))
-        elif pin.event == helm_index and value & helm and actual == value & ~helm:
-            reasons.append(_unsupported(window, GOLD_HELM_BAN))
-        else:
-            reasons.append(
-                f"story bits and counter disagree: {label} 0x{pin.event:03X}&{pin.mask:02X} is "
-                f"0x{actual:02X} at counter 0x{counter:02X}, not "
-                + " or ".join(f"0x{allowed:02X}" for allowed in pin.values)
-            )
-    return reasons
+    if pin.ban is not None:
+        return [_unsupported(window, pin.ban)]
+    if pin.event == helm_index and value & helm and actual == value & ~helm:
+        return [_unsupported(window, GOLD_HELM_BAN)]
+    disagreement = (
+        f"{subject} disagree: {label} 0x{pin.event:03X}&{pin.mask:02X} is 0x{actual:02X} at "
+        f"counter 0x{events[_COUNTER]:02X}, not "
+        + " or ".join(f"0x{allowed:02X}" for allowed in pin.values)
+    )
+    if pin.with_ban is None:
+        return [disagreement]
+    return [disagreement, _unsupported(window, pin.with_ban)]
+
+
+def _pinned_failures(label: str, events: bytes, window: Window) -> list[str]:
+    """W11: the story bits the window pins at the counter of ``events``; W13: the magic
+    access it pins at every counter."""
+
+    pins = [
+        *((pin, "story bits and counter") for pin in window.pinned.get(events[_COUNTER], ())),
+        *((pin, "magic access and story counter") for pin in window.magic),
+    ]
+    return [
+        reason
+        for pin, subject in pins
+        for reason in _pin_failures(label, events, pin, window, subject)
+    ]
+
+
+def _magic_members(value: int) -> str:
+    """The members whose bit ``1 << character`` the magic-access byte holds, Crono to Frog;
+    Spekkio sets 0x40 together with Crono's bit, so it names no one."""
+
+    members = [PARTY_ID_TO_NAME[member] for member in range(5) if value >> member & 1]
+    return ", ".join(members) or "none"
+
+
+def magic_failures(source: StoryRecord, template: StoryRecord) -> list[str]:
+    """W5a, on anchors and returns: name a difference in the low magic-access bits of the
+    source and template, for which the tech plan keeps the template's whole tech unit; the
+    player guard and W5 still reject it as they do."""
+
+    held, kept = source.events[_MAGIC_ACCESS], template.events[_MAGIC_ACCESS]
+    if not (held ^ kept) & 0x7F:
+        return []
+    return [
+        f"magic access differs: source 0x{held:02X} ({_magic_members(held)}), template "
+        f"0x{kept:02X} ({_magic_members(kept)}); the parties met Spekkio differently or a leg "
+        "revisited him. Convert with a default profile, which keeps the target's techs"
+    ]
 
 
 def _two_way_failures(label: str, counter: int, keys: Iterable[int]) -> list[str]:
@@ -372,7 +490,7 @@ def _key_ids(record: StoryRecord) -> list[int]:
 
 
 def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> list[str]:
-    """W2 on every record of the hop; W3 (DS records with a slot), W11 and, in the 2b
+    """W2 on every record of the hop; W3 (DS records with a slot), W11, W13 and, in the 2b
     window, J1-J3 against each in-window record's own window; W10. Anchors pass the source
     and template, returns also the ancestor, whose slot the sidecar does not carry."""
 
@@ -451,6 +569,17 @@ def nominated_failures(
     ]
 
 
+def change_bans(window: Window, index: int, changed: int) -> list[str]:
+    """D5 on a crossing profile, for a change the table does not admit: the route bans among
+    the changed bits, reported after the table's reason."""
+
+    return [
+        _unsupported(window, ban)
+        for (event, mask), ban in _CHANGE_BANS.items()
+        if event == index and mask & changed
+    ]
+
+
 def report_stage(
     profile: CapabilityProfile,
     *,
@@ -462,7 +591,7 @@ def report_stage(
 ) -> StoryStage:
     """The ``stage`` a story report names. Crossing profiles name the window the hop resolves
     to (its ancestor, when the sidecar holds a readable one, source and template): "2b" or
-    "2c". A crossing hop without one window, which W2 rejects, names "2c", the latest window
+    "2d". A crossing hop without one window, which W2 rejects, names "2d", the latest window
     the profiles implement. Other profiles report ``story_stage``."""
 
     if not profile.can_write(CROSSING_GROUP):
@@ -475,7 +604,7 @@ def report_stage(
         with suppress(ValueError):
             records.append(record_from_regions(baseline.ancestor, source_format))
     window = hop_window(records)
-    return "2c" if window is None else window.stage
+    return "2d" if window is None else window.stage
 
 
 def _key_entry(index: int) -> int:
@@ -519,7 +648,7 @@ def key_failure(
     window: Window | None,
 ) -> str | None:
     """W6: template keys equal the ancestor's; the source adds the window's key gain (2a: at
-    most one Bike Key, with room for it in the template; 2c, or no single window: none)."""
+    most one Bike Key, with room for it in the template; 2d, or no single window: none)."""
 
     if template.keys != ancestor.keys:
         return "key change not admitted: template keys differ from the ancestor's"
@@ -605,7 +734,7 @@ def _output_failures(
     source: StoryRecord, output: bytes, keys: Sequence[int], window: Window | None
 ) -> list[str]:
     """W10 on the planned output; with one hop window also L1 (the output's counter and the
-    written primary map form a window pair) and W11."""
+    written primary map form a window pair), W11 and W13."""
 
     counter = output[_COUNTER]
     reasons = _two_way_failures("planned output", counter, keys)
@@ -628,7 +757,7 @@ def return_failures(
     key_entry: int | None,
     window: Window | None,
 ) -> list[str]:
-    """The counter regression, D7, W5, W6, W8, W10, L1 and W11 on the planned output of
+    """The counter regression, D7, W5, W6, W8, W10, L1, W11 and W13 on the planned output of
     ``hop`` (ancestor, source, template), and in the 2b window ``join_failures``. W2, W3,
     W10, W11 and J1-J3 on the records are ``hop_failures``."""
 

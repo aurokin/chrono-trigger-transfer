@@ -8,11 +8,12 @@ ancestor: the admitted bits the source changed since then are merged into the
 template. Gameplay acceptance is pending; every failed check rejects the whole
 conversion.
 
-Profiles that also own ``story_crossing`` (stages 2b and 2c,
-docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md and
-docs/research/story-stage2c-plan.md) replace the stage-1a scope with the window
-checks of ``story_crossing.py``, phrase nominated-only changes as unsupported in
-the hop's window, and add its key, location and Robo's-join writes.
+Profiles that also own ``story_crossing`` (stages 2b and 2d,
+docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
+docs/research/story-stage2c-plan.md and docs/research/story-stage2d-plan.md) replace the
+stage-1a scope with the window checks of ``story_crossing.py``, phrase nominated-only
+changes and named route bans as unsupported in the hop's window, and add its key,
+location and Robo's-join writes.
 """
 
 from __future__ import annotations
@@ -37,11 +38,13 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     Window,
     accepted_join,
     accepted_key_entry,
+    change_bans,
     crossing_plan,
     crossing_story_note,
     hop_failures,
     hop_window,
     join_plan,
+    magic_failures,
     nominated_failures,
     return_failures,
     scope_failure,
@@ -116,9 +119,9 @@ def apply_story_history(
     records = _record_failures(source, template)
     # Crossing checks of the source and template alone; a return runs them with its ancestor.
     pair = (("source", source, source_slot), ("template", template, template_slot))
+    pair_failures = [*hop_failures(pair), *magic_failures(source, template)] if crossing else []
     if baseline is None:
-        reasons = [*_player(plan, target, profile), *records]
-        reasons.extend(hop_failures(pair) if crossing else [])
+        reasons = [*_player(plan, target, profile), *records, *pair_failures]
         reasons.extend(_anchor_failures(source, template, table))
         if reasons:
             return _rejected(plan, reasons)
@@ -129,8 +132,8 @@ def apply_story_history(
         else _ancestor(baseline, source_format)
     )
     if isinstance(ancestor, str):
-        hop = hop_failures(pair) if crossing else []
-        return _rejected(plan, [*_player(plan, target, profile), *records, *hop, ancestor])
+        player = _player(plan, target, profile)
+        return _rejected(plan, [*player, *records, *pair_failures, ancestor])
     assert isinstance(baseline, SidecarStory)  # only a readable sidecar yields an ancestor
     forked = settled_slot_sha256(template_slot, template_format) != baseline.origin_settled_sha256
     return _return_plan(
@@ -185,6 +188,7 @@ def _return_plan(
                 )
             )
         )
+        reasons.extend(magic_failures(source, template))
     if forked:
         reasons.append("template differs from the recorded origin (fork)")
     reasons.extend(_delta_failures(hop, table, crossing=crossing, window=window))
@@ -255,7 +259,7 @@ def _bits(pairs: Iterable[tuple[int, int]]) -> str:
 
 def _compared_masks(table: AdmissionTable) -> dict[int, int]:
     """Whole pickup bytes plus every admitted pickup or history bit; A2 and D4 compare these.
-    Admitted story bits (stages 2a to 2c) are compared by the join (A1) and by D7 instead."""
+    Admitted story bits (stages 2a to 2d) are compared by the join (A1) and by D7 instead."""
 
     masks = dict.fromkeys(PICKUP_EVENTS, 0xFF)
     for entry in table.entries:
@@ -363,7 +367,8 @@ def _delta_failures(
 ) -> list[str]:
     """D3 scope (D3' for crossing profiles), D4 template-ancestor agreement, D5 admission and
     D6 set-only for bitfield entries. In a crossing window a nominated-only change is named
-    as unsupported in that window, with the fallback."""
+    as unsupported in that window, with the fallback, and another unadmitted change is
+    followed by the route bans among its bits."""
 
     ancestor, source, template = hop
     scope = _scope(ancestor, source, table, crossing=crossing, window=window)
@@ -379,6 +384,7 @@ def _delta_failures(
             reasons.extend(nominated_failures(window, table, index, before ^ after))
         elif verdict != "admitted":
             reasons.append(reason)
+            reasons.extend([] if window is None else change_bans(window, index, before ^ after))
         if bits := before & ~after & table.admitted_bits(index, "bitfield"):
             cleared.append((index, bits))
     if cleared:

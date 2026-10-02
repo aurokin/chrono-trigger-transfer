@@ -1,13 +1,13 @@
 {
-  "version": 6,
-  "stage": "2b",
+  "version": 7,
+  "stage": "2d",
   "design_doc": "docs/research/story-transport-design.md",
   "stage_1_plan": "docs/research/story-stage1-plan.md",
   "census": "data/story_transport_census.json",
   "stage_1_evidence": "data/story_stage1_admission_evidence.json",
   "purpose": "Story-transport admission table (design section 5, item 4). Each entry names an event index, the bits it covers, its merge type and class, and the values native saves held under that mask.",
-  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EC (last battle lost) and 0x1EE (battle-result scratch) are excluded from the story record and therefore have no entry; so, since change S2 of the stage 2d plan, is 0x14C (the Proto Dome Portal touch counter), which the template keeps. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates. Version 4 (stage 2c) adds the counter values 0x51, 0x57 and 0x5A and the stage-2c story entries 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06. Version 5 (stage 2b) adds the counter value 0x3C, admits 0x148&0F and 0x154&0F, and splits 0x150 into the Proto Dome choice 0x150&03 and the two battle bits 0x150&04 and 0x150&08. Version 6 (change S1 of the stage 2b plan) admits chest 119 (0x00F&80); pickup entries are global, so the stage 1a profiles carry it too.",
-  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only; change S1 (stage 2b plan) adds chest 119 (0x00F&80). Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held. Stage 2c additionally admits the counter values 0x51, 0x57 and 0x5A and 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06 (bitfield) on a story_crossing return only. Stage 2b additionally admits the counter value 0x3C, 0x148&0F, 0x150&03 and 0x154&0F (value) and 0x150&04 and 0x150&08 (bitfield) on a story_crossing return only. Story-class entries are scoped per window by the window list in story_crossing.py (2b, the 2300 A.D. window that includes 2a: 0x000, 0x0A4, 0x0EC, 0x148, 0x150, 0x154; 2c: 0x000, 0x0A6, 0x0A9, 0x19A); pickup and history entries are global. Chest 31 (0x004&80), the Factory entries and the inn tuple 0x166..0x16C stay nominated.",
+  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EC (last battle lost) and 0x1EE (battle-result scratch) are excluded from the story record and therefore have no entry; so, since change S2 of the stage 2d plan, is 0x14C (the Proto Dome Portal touch counter), which the template keeps. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates. Version 4 (stage 2c) adds the counter values 0x51, 0x57 and 0x5A and the stage-2c story entries 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06. Version 5 (stage 2b) adds the counter value 0x3C, admits 0x148&0F and 0x154&0F, and splits 0x150 into the Proto Dome choice 0x150&03 and the two battle bits 0x150&04 and 0x150&08. Version 6 (change S1 of the stage 2b plan) admits chest 119 (0x00F&80); pickup entries are global, so the stage 1a profiles carry it too. Version 7 (stage 2d) adds the counter value 0x4E, the story bitfields 0x1A3&02 and 0x1F0&01, the history bitfield 0x19A&40 and one history entry per Heckran Cave ambush bit of 0x1AE; 0x1AE&08 and 0x1AE&40, set by no native save, are nominated with only 0x00 observed.",
+  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only; change S1 (stage 2b plan) adds chest 119 (0x00F&80). Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held. Stage 2c additionally admits the counter values 0x51, 0x57 and 0x5A and 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06 (bitfield) on a story_crossing return only. Stage 2b additionally admits the counter value 0x3C, 0x148&0F, 0x150&03 and 0x154&0F (value) and 0x150&04 and 0x150&08 (bitfield) on a story_crossing return only. Stage 2d additionally admits the counter value 0x4E and 0x1A3&02 and 0x1F0&01 (story, bitfield) on a story_crossing return only, and 0x19A&40 and 0x1AE&01/02/04/10/20/80 (history, bitfield), which every story profile carries. Story-class entries are scoped per window by the window list in story_crossing.py (2b, the 2300 A.D. window that includes 2a: 0x000, 0x0A4, 0x0EC, 0x148, 0x150, 0x154; 2d, the Medina-to-Zombor window that includes 2c: 0x000, 0x0A6, 0x0A9, 0x19A, 0x1A3, 0x1F0); pickup and history entries are global. Chest 31 (0x004&80), the Factory entries, the inn tuple 0x166..0x16C and the unseen ambush bits 0x1AE&08 and 0x1AE&40 stay nominated.",
   "admission_values": {
     "admitted": "may be written by a story_history return trip (bitfield entries set-only; value entries only on a story_crossing return)",
     "nominated": "census or static evidence only; not admitted for writing",
@@ -27,12 +27,13 @@
         "0x34",
         "0x37",
         "0x3C",
+        "0x4E",
         "0x51",
         "0x57",
         "0x5A"
       ],
       "meaning": "Story counter",
-      "evidence": "SetStoryline 0x34/0x35/0x37 in script 0x4 and 0x36 in script 0x7, identical on both ROMs; matched native steps 0x33->0x34->0x37 (data/story_stage2_admission_evidence.json#/window). SetStoryline 0x51 in script 0x1AC and 0x57/0x5A in scripts 0x1D1/0x1D2, identical on both ROMs; matched native steps 0x51->0x57->0x5A (data/story_stage2c_admission_evidence.json#/window). SetStoryline 0x3C in script 0x15B obj8 fn5, identical on both ROMs; matched native steps 0x37->0x3C (data/story_stage2b_admission_evidence.json#/script_traces). Observed lists only the window values; the guard W2 limits each window's writes to its own values",
+      "evidence": "SetStoryline 0x34/0x35/0x37 in script 0x4 and 0x36 in script 0x7, identical on both ROMs; matched native steps 0x33->0x34->0x37 (data/story_stage2_admission_evidence.json#/window). SetStoryline 0x51 in script 0x1AC and 0x57/0x5A in scripts 0x1D1/0x1D2, identical on both ROMs; matched native steps 0x51->0x57->0x5A (data/story_stage2c_admission_evidence.json#/window). SetStoryline 0x3C in script 0x15B obj8 fn5, identical on both ROMs; matched native steps 0x37->0x3C (data/story_stage2b_admission_evidence.json#/script_traces). SetStoryline 0x4E in script 0x1A1 (Medina Portal), identical on both ROMs; matched native steps 0x4E->0x51 (data/story_stage2d_admission_evidence.json#/window_2d). Observed lists only the window values; the guard W2 limits each window's writes to its own values",
       "census_observed": [
         "0x03",
         "0x08",
@@ -4187,6 +4188,19 @@
       "evidence": "0x1D1/0x1D2 obj1 fn0, identical on both ROMs; matched 0x57->0x5A on both (an identical transition) (data/story_stage2c_admission_evidence.json#/script_traces)"
     },
     {
+      "index": "0x19A",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "meaning": "Melchior's hut position trigger (map 0x028), optional",
+      "evidence": "script 0x1A5 position trigger below counter 0x51, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
       "index": "0x19B",
       "mask": "0x80",
       "merge": "value",
@@ -4198,6 +4212,121 @@
       ],
       "meaning": "Undecoded; changes identically on both platforms where both were observed",
       "evidence": "ds step prison_before_parcel->prison_after_parcel; snes step prison_before_parcel->prison_after_parcel"
+    },
+    {
+      "index": "0x1A3",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "meaning": "Heckran Cave entered (first entry)",
+      "evidence": "0x1AD obj0 fn0 (map 0x030), identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave Entrance (0x030) object 10",
+      "evidence": "one-time battle site, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave river region of map 0x031",
+      "evidence": "one-time battle site, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x04",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x04"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave river region of map 0x031",
+      "evidence": "one-time battle site, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x08",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave Passageways (0x02F) main loop at x = 0x17",
+      "evidence": "one-time battle site, identical on both ROMs; set by no native save; admitted after gate step 0 run R1 observes it on both platforms (data/story_stage2d_admission_evidence.json#/admission_table_v7)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x10",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x10"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave Passageways (0x02F) main loop at x >= 0x32, y >= 0x34",
+      "evidence": "one-time battle site, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave Passageways (0x02F) object 1",
+      "evidence": "one-time battle site, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "nominated",
+      "observed": [
+        "0x00"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave Passageways (0x02F) object 2",
+      "evidence": "one-time battle site, identical on both ROMs; set by no native save; admitted after gate step 0 run R1 observes it on both platforms (data/story_stage2d_admission_evidence.json#/admission_table_v7)"
+    },
+    {
+      "index": "0x1AE",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "history",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "meaning": "Heckran Cave one-time ambush: Heckran Cave Passageways (0x02F) main loop at x >= 0x10, y = 0x2C",
+      "evidence": "one-time battle site, identical on both ROMs; matched native 0x4D->0x4E on both (data/story_stage2d_admission_evidence.json#/window_2d)"
     },
     {
       "index": "0x1CF",
@@ -4237,6 +4366,19 @@
       ],
       "meaning": "Song latch",
       "evidence": "ds step office_grind->future_arrival; ds step prison_after_parcel->office; snes step arris_bikekey->robo_joined; snes step arris_pre_guardian->arris_bikekey; snes step office_grind->future_arrival; snes step prison_after_parcel->office"
+    },
+    {
+      "index": "0x1F0",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Vortex after Heckran taken (Yes at the prompt)",
+      "evidence": "0x1AC obj3 fn1, identical on both ROMs; matched native 0x4E->0x51 on both (an identical transition) (data/story_stage2d_admission_evidence.json#/window_2d)"
     }
   ],
   "stage_2_plan": "docs/research/story-stage2-plan.md",
@@ -4244,5 +4386,7 @@
   "stage_2c_plan": "docs/research/story-stage2c-plan.md",
   "stage_2c_evidence": "data/story_stage2c_admission_evidence.json",
   "stage_2b_plan": "docs/research/story-stage2b-plan.md",
-  "stage_2b_evidence": "data/story_stage2b_admission_evidence.json"
+  "stage_2b_evidence": "data/story_stage2b_admission_evidence.json",
+  "stage_2d_plan": "docs/research/story-stage2d-plan.md",
+  "stage_2d_evidence": "data/story_stage2d_admission_evidence.json"
 }

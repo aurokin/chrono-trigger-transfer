@@ -78,6 +78,12 @@ part of each claim. Examples:
   earlier world save or a default profile. Since change S2 a Proto Dome Portal
   corridor count (`0x14C`) that differs between the saves no longer blocks a
   hop: the target keeps its own count.
+- Since stage 2d the same window, relabelled 2d, also admits world saves at
+  counter `0x4E` (Medina, before or after Heckran Cave). That extension and its
+  route bans (the Bangor Dome gate, Medina without the pillar, a declined vortex,
+  an unseen ambush, the Proto Dome Power Tab, a magic-access difference) are
+  unplayed until the [2d gate](../research/story-stage2d-plan.md#5-gameplay-gate-2d)
+  and are not part of the 2c scenario.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -113,7 +119,8 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossings and the stage 2c window); whole event-buffer copies;
+  crossings, the stage 2c window and its unplayed 2d extension); whole
+  event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
 - Later recruitment and travel; story and event transport across the prison

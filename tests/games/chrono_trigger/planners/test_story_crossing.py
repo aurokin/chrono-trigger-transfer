@@ -1,7 +1,7 @@
 """Synthetic tests for the story crossing: the 2300 A.D. window, labelled 2b (the Bike Key
 boundary, docs/research/story-stage2-plan.md, and Robo's join,
-docs/research/story-stage2b-plan.md), and the stage-2c window
-(docs/research/story-stage2c-plan.md)."""
+docs/research/story-stage2b-plan.md), and the Medina-to-Zombor window, labelled 2d (2c,
+docs/research/story-stage2c-plan.md, extended by docs/research/story-stage2d-plan.md)."""
 
 from __future__ import annotations
 
@@ -57,20 +57,27 @@ from saveconv.games.chrono_trigger.planners.party_state import (
 )
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.story_crossing import (
+    BANGOR_BAN,
     BIKE_KEY_AND_JOIN_BAN,
     CHEST_31_BAN,
+    DECLINED_VORTEX_BAN,
     FACTORY_BAN,
     GOLD_HELM_BAN,
     INN_BAN,
     JOIN_LAYOUTS,
+    MEDINA_DOOR_BAN,
+    POWER_TAB_BAN,
     RACE_BAN,
     SWAP_BAN,
     WINDOW_2B,
-    WINDOW_2C,
+    WINDOW_2D,
+    ambush_ban,
+    hop_failures,
     join_plan,
     key_failure,
     report_stage,
     return_failures,
+    window_of,
     without_join_loss,
 )
 from saveconv.games.chrono_trigger.planners.story_history import (
@@ -81,6 +88,7 @@ from saveconv.games.chrono_trigger.story_report import StoryReportPayload
 from saveconv.games.chrono_trigger.story_state import (
     EVENTS_OFFSET,
     LOCATION_OFFSETS,
+    ROSTER_OFFSET,
     Location,
     StoryFormat,
     StoryRecord,
@@ -1103,15 +1111,25 @@ _JERKY = 0x500C
 _KEYS_2C = {_BIKE_KEY: 1, _KEY: 1, 0x5008: 1}
 # Per counter: world map, primary tile and the last field (secondary and tertiary).
 _STOPS_2C = {
+    0x4E: (0x1F0, (85, 57), (0x030, 36, 28, 2)),
     0x51: (0x1F0, (44, 50), (0x02F, 54, 14, 1)),
     0x57: (0x1F1, (31, 56), (0x087, 63, 9, 2)),
     0x5A: (0x1F1, (31, 65), (0x087, 0, 9, 3)),
 }
-# The story bits W11 pins at each counter, with the window's constant 0x19A&40.
+# Every save from Medina on (0x4E) holds the Medina bits 0x199&80, 0x19C&20 and 0x1A2&01 and
+# Spekkio's grant (0x1E0 = 47, 0x0E1&02); after Heckran (0x51) also the cave entry 0x1A3&02
+# and the vortex 0x1F0&01 (W11 and W13).
+_MEDINA = {0x199: 0x80, 0x19C: 0x20, 0x1A2: 0x01, 0x1E0: 0x47, 0x0E1: 0x02}
+# The cave entry and the ambushes the native routes set (0x1AE = B7).
+_CAVE = {0x1A3: 0x02, 0x1AE: 0xB7}
+_HECKRAN = _MEDINA | _CAVE | {0x1F0: 0x01}
+# The story bits W11 pins at each counter, with the window's constant 0x19A&40 (Melchior's
+# hut); 0x4E is a world save after the cave.
 _BITS_2C = {
-    0x51: {0x0A6: 0x00, 0x0A9: 0x00, 0x19A: 0x40},
-    0x57: {0x0A6: 0x01, 0x0A9: 0x1E, 0x19A: 0x41},
-    0x5A: {0x0A6: 0x01, 0x0A9: 0x1E, 0x19A: 0x47},
+    0x4E: _MEDINA | _CAVE | {0x1F0: 0x00, 0x0A6: 0x00, 0x0A9: 0x00, 0x19A: 0x40},
+    0x51: _HECKRAN | {0x0A6: 0x00, 0x0A9: 0x00, 0x19A: 0x40},
+    0x57: _HECKRAN | {0x0A6: 0x01, 0x0A9: 0x1E, 0x19A: 0x41},
+    0x5A: _HECKRAN | {0x0A6: 0x01, 0x0A9: 0x1E, 0x19A: 0x47},
 }
 _BANS = (
     "without taking the Gold Helm",
@@ -1154,15 +1172,17 @@ def _return_2c(
     source: Save,
     *,
     start: int = 0x51,
+    events: dict[int, int] | None = None,
     profile: CapabilityProfile | None = None,
 ) -> tuple[ConversionPlan, Save]:
-    """Return ``source`` into ``fmt`` onto the origin at ``start``; the ancestor is its hop."""
+    """Return ``source`` into ``fmt`` onto the origin at ``start`` with ``events``; the
+    ancestor is its hop."""
 
     return _return(
         fmt,
         source,
-        ancestor=_window_2c(other(fmt), SOURCE_SLOT, counter=start),
-        template=_window_2c(fmt, TEMPLATE_SLOT, counter=start),
+        ancestor=_window_2c(other(fmt), SOURCE_SLOT, events, counter=start),
+        template=_window_2c(fmt, TEMPLATE_SLOT, events, counter=start),
         profile=profile,
     )
 
@@ -1190,7 +1210,7 @@ def test_2c_return_writes_exactly_counter_story_bits_locations_and_ds_copies(
     assert plan.losses == ()
     assert {"story_history", "story_crossing"} <= set(plan.owned_field_groups)
     (warning,) = [w for w in plan.warnings if "story crossing" in w]
-    assert "stage 2c" in warning
+    assert "stage 2d" in warning
     assert all(ban in warning for ban in _BANS)
     assert "canonical.inventory.key_item" in {f.field for f in plan.preserved_target_features}
     output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
@@ -1234,7 +1254,15 @@ def test_anchor_inside_the_2c_window_writes_no_story(fmt: StoryFormat) -> None:
 @pytest.mark.parametrize("role", ["ancestor", "source", "template"])
 @pytest.mark.parametrize(
     ("counter", "map_id"),
-    [(0x54, 0x1F1), (0x4E, 0x1F0), (0x5D, 0x1F1), (0x51, 0x1F1), (0x57, 0x1F0)],
+    [
+        (0x54, 0x1F1),
+        (0x4E, 0x1F2),
+        (0x4D, 0x1F0),
+        (0x4D, 0x1F2),
+        (0x5D, 0x1F1),
+        (0x51, 0x1F1),
+        (0x57, 0x1F0),
+    ],
 )
 def test_every_save_of_a_2c_return_must_form_a_window_pair(
     fmt: StoryFormat, role: str, counter: int, map_id: int
@@ -1296,8 +1324,9 @@ def test_a_hop_that_mixes_windows_rejects_with_exactly_the_cross_window_reason(
     fmt: StoryFormat,
 ) -> None:
     """Test 2, the pinned case: the source is the 2a ancestor moved to 0x51 on 0x1F0 with the
-    2c DS-only value, and the template equals the ancestor; mixing windows is the only
-    defect."""
+    2c DS-only value, and the template equals the ancestor. Mixing windows is the hop's only
+    defect; the source also fails its own window's pins, because a 2300 A.D. save holds
+    neither the Medina and Heckran bits nor Spekkio's grant."""
 
     ancestor = _window(other(fmt), SOURCE_SLOT, counter=0x37, keys=_BIKE_KEY_PLAYED)
     moved = {0x2138: 0x07} if other(fmt) == "ds-raw" else {}
@@ -1308,7 +1337,27 @@ def test_a_hop_that_mixes_windows_rejects_with_exactly_the_cross_window_reason(
 
     plan, _ = _return(fmt, source, ancestor=ancestor, template=template)
 
-    assert story_error(plan) == "crosses story-crossing windows: ancestor 2b, source 2c"
+    own_pins = [
+        f"{subject} disagree: source 0x{event:03X}&{mask:02X} is 0x00 at counter 0x51, not "
+        f"0x{value:02X}"
+        for subject, event, mask, value in (
+            ("story bits and counter", 0x199, 0x80, 0x80),
+            ("story bits and counter", 0x19C, 0x20, 0x20),
+            ("story bits and counter", 0x1A2, 0x01, 0x01),
+            ("story bits and counter", 0x1A3, 0x02, 0x02),
+            ("story bits and counter", 0x1F0, 0x01, 0x01),
+            ("magic access and story counter", 0x1E0, 0x41, 0x41),
+            ("magic access and story counter", 0x0E1, 0x02, 0x02),
+        )
+    ]
+    bans = [
+        f"not supported in the 2d window: {ban}" for ban in (MEDINA_DOOR_BAN, DECLINED_VORTEX_BAN)
+    ]
+    assert set(story_error(plan).split("; ")) == {
+        "crosses story-crossing windows: ancestor 2b, source 2d",
+        *own_pins,
+        *bans,
+    }
     assert_rejected(plan, template)
 
 
@@ -1323,11 +1372,11 @@ def test_a_2a_source_under_a_2c_ancestor_or_a_2a_template_under_a_2c_anchor_reje
         ancestor=_window_2c(other(fmt), SOURCE_SLOT),
         template=template,
     )
-    assert_rejected(returned, template, "crosses story-crossing windows: ancestor 2c, source 2b")
+    assert_rejected(returned, template, "crosses story-crossing windows: ancestor 2d, source 2b")
 
     window_2a = _window(fmt, TEMPLATE_SLOT, counter=0x37, keys=_KEYS_2C)
     anchor = _plan(_window_2c(other(fmt), SOURCE_SLOT), window_2a)
-    assert_rejected(anchor, window_2a, "crosses story-crossing windows: source 2c, template 2b")
+    assert_rejected(anchor, window_2a, "crosses story-crossing windows: source 2d, template 2b")
 
 
 # Window scope (D3'), W3 and W6 per window.
@@ -1347,16 +1396,16 @@ def test_a_2c_return_may_not_change_2a_story_bits(fmt: StoryFormat) -> None:
 
     plan, template = _return_2c(fmt, _window_2c(other(fmt), SOURCE_SLOT, {0x0A4: 0x40}))
 
-    assert_rejected(plan, template, "not supported in the 2c window: story events 0x0A4")
+    assert_rejected(plan, template, "not supported in the 2d window: story events 0x0A4")
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-@pytest.mark.parametrize("stage", ["2b", "2c"])
+@pytest.mark.parametrize("stage", ["2b", "2d"])
 def test_ds_only_bytes_must_hold_their_window_value(fmt: StoryFormat, stage: str) -> None:
-    """Test 4: 0x2138 is 06 in 2b and 07 in 2c, on the DS source or the DS template."""
+    """Test 4: 0x2138 is 06 in 2b and 07 in 2d, on the DS source or the DS template."""
 
-    make: Callable[..., Save] = _window_2c if stage == "2c" else _window
-    wrong = {0x2138: 0x06 if stage == "2c" else 0x07}
+    make: Callable[..., Save] = _window_2c if stage == "2d" else _window
+    wrong = {0x2138: 0x06 if stage == "2d" else 0x07}
     if fmt == "snes-raw":
         template = make(fmt, TEMPLATE_SLOT)
         source, label = make("ds-raw", SOURCE_SLOT, patch=wrong), "source"
@@ -1423,7 +1472,7 @@ def test_2c_saves_hold_the_bike_key_and_never_the_jerky_or_seed(
 
 
 _DISAGREE = "story bits and counter disagree: "
-_HELM = f"not supported in the 2c window: {GOLD_HELM_BAN}"
+_HELM = f"not supported in the 2d window: {GOLD_HELM_BAN}"
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -1505,12 +1554,12 @@ def test_the_pinned_story_bits_also_bind_the_planned_output(fmt: StoryFormat) ->
 
     hop, template = _hop_records(fmt, (0x57, 0x5A, 0x57), {0x0A6: 0x00})
 
-    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2C)
+    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2D)
 
     assert _DISAGREE + "planned output 0x0A6&01 is 0x00 at counter 0x5A, not 0x01" in reasons
 
 
-_L1 = "planned output counter 0x57 on map 0x1F0 is not a pair of the 2c window"
+_L1 = "planned output counter 0x57 on map 0x1F0 is not a pair of the 2d window"
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -1520,8 +1569,8 @@ def test_l1_rejects_an_output_whose_counter_and_map_form_no_window_pair(fmt: Sto
 
     hop, template = _hop_records(fmt, (0x51, 0x51, 0x57))
     empty = _empty_plan(fmt)
-    assert _L1 in return_failures(empty, hop, template.slot, None, WINDOW_2C)
-    unchanged = return_failures(empty, (*hop[:2], hop[0]), template.slot, None, WINDOW_2C)
+    assert _L1 in return_failures(empty, hop, template.slot, None, WINDOW_2D)
+    unchanged = return_failures(empty, (*hop[:2], hop[0]), template.slot, None, WINDOW_2D)
     assert not any("is not a pair" in reason for reason in unchanged)
 
     origin = _window_2c(fmt, TEMPLATE_SLOT)
@@ -1560,7 +1609,7 @@ def test_2c_route_bans_name_the_ban_and_the_fallback(
 
     plan, _ = _return_2c(fmt, _window_2c(other(fmt), SOURCE_SLOT, played, counter=0x57))
 
-    message = f"not supported in the 2c window: {expected}"
+    message = f"not supported in the 2d window: {expected}"
     assert_rejected(plan, template, message)
     assert story_error(plan).count(message) == 1
     assert "is nominated only" not in story_error(plan)
@@ -1598,8 +1647,8 @@ def test_every_nominated_entry_a_change_touches_is_named(fmt: StoryFormat) -> No
     assert_rejected(
         plan,
         template,
-        "not supported in the 2c window: 0x004&02 (nominated only)",
-        f"not supported in the 2c window: {CHEST_31_BAN}",
+        "not supported in the 2d window: 0x004&02 (nominated only)",
+        f"not supported in the 2d window: {CHEST_31_BAN}",
     )
 
 
@@ -1608,13 +1657,13 @@ def test_every_nominated_entry_a_change_touches_is_named(fmt: StoryFormat) -> No
 
 @pytest.mark.parametrize(
     ("source_counter", "template_counter", "stage"),
-    [(0x57, 0x57, "2c"), (0x51, 0x37, "2c"), (0x37, 0x37, "2b")],
+    [(0x4E, 0x4E, "2d"), (0x57, 0x57, "2d"), (0x51, 0x37, "2d"), (0x37, 0x37, "2b")],
 )
 def test_crossing_reports_name_the_hop_window_and_match_the_schema(
     source_counter: int, template_counter: int, stage: str
 ) -> None:
-    """A 2c anchor reports 2c, a 2300 A.D. anchor 2b; a hop that mixes windows, which the
-    planner rejects, reports 2c."""
+    """A 2c anchor reports 2d, a 2300 A.D. anchor 2b; a hop that mixes windows, which the
+    planner rejects, reports 2d."""
 
     def make(fmt: StoryFormat, slot: int, counter: int) -> Save:
         if counter == 0x37:
@@ -1663,10 +1712,10 @@ def test_report_stage_reads_the_ancestor_and_ignores_an_unusable_one(fmt: StoryF
     unusable = replace(two_c, ancestor={"events": bytes(512)})
 
     assert stage(_HISTORY[fmt], template_2c, two_c) == "1a"
-    assert stage(_CROSSING[fmt], template_2c, None) == "2c"
-    assert stage(_CROSSING[fmt], template_2c, unusable) == "2c"
+    assert stage(_CROSSING[fmt], template_2c, None) == "2d"
+    assert stage(_CROSSING[fmt], template_2c, unusable) == "2d"
     assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_a) == "2b"
-    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_c) == "2c"
+    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_c) == "2d"
 
 
 # Stage 2b (docs/research/story-stage2b-plan.md): Robo's join at counter 0x3C.
@@ -2289,3 +2338,570 @@ def test_direction_chain_reports_stage_2b_for_a_join_and_writes_the_party() -> N
     )
     assert (returned.roster, returned.joined) == (_JOIN_ROSTERS[0x01], 0xF8)
     assert returned.locations[0] == Location(0x1F2, *_PROTO_DOME_EXIT, 0)
+
+
+# Stage 2d (docs/research/story-stage2d-plan.md): the window reaches down to Medina at 0x4E.
+
+# A 0x4E world save before Heckran Cave (gate step 0, run R2): no cave entry, no ambush yet.
+_PRE_CAVE = {0x1A3: 0x00, 0x1AE: 0x00}
+_PLAYER_GUARD = "Story history requires loss-free player transfer, including play time"
+_W5 = "magic access 0x1E0 must agree with the tech plan"
+_MAGIC = "magic access and story counter disagree: "
+_DOOR = f"not supported in the 2d window: {MEDINA_DOOR_BAN}"
+_DECLINED = f"not supported in the 2d window: {DECLINED_VORTEX_BAN}"
+_BANGOR_GATE = f"not supported in the 2d window: {BANGOR_BAN}"
+_SPEKKIO = "(Crono, Marle, Lucca)"
+
+
+def _w5a(source: str, template: str = f"0x47 {_SPEKKIO}") -> str:
+    return (
+        f"magic access differs: source {source}, template {template}; the parties met Spekkio "
+        "differently or a leg revisited him. Convert with a default profile, which keeps the "
+        "target's techs"
+    )
+
+
+def _pre_cave(fmt: StoryFormat, slot: int, events: dict[int, int] | None = None) -> Save:
+    return _window_2c(fmt, slot, _PRE_CAVE | (events or {}), counter=0x4E)
+
+
+def _return_pre_cave(
+    fmt: StoryFormat, source: Save, profile: CapabilityProfile | None = None
+) -> tuple[ConversionPlan, Save]:
+    return _return_2c(fmt, source, start=0x4E, events=_PRE_CAVE, profile=profile)
+
+
+def _assert_reasons(plan: ConversionPlan, template: Save, *expected: str) -> None:
+    """The plan rejects with exactly the ``expected`` reasons. The rejection joins reasons
+    with '; ', which some reasons also contain, so both sides are split there and compared
+    as multisets."""
+
+    assert_rejected(plan, template)
+    parts = sorted(part for reason in expected for part in reason.split("; "))
+    assert sorted(story_error(plan).split("; ")) == parts
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("cave", [False, True])
+def test_a_0x4e_world_save_on_the_1000_ad_map_anchors_in_the_2d_window(
+    fmt: StoryFormat, cave: bool
+) -> None:
+    """Test 2: 0x4E on 0x1F0 resolves to 2d, before and after the cave."""
+
+    events = None if cave else _PRE_CAVE
+    template = _window_2c(fmt, TEMPLATE_SLOT, events, counter=0x4E)
+    source = _window_2c(other(fmt), SOURCE_SLOT, events, counter=0x4E)
+
+    plan = _plan(source, template)
+
+    assert window_of(extract_story_record(source.slot, source.fmt)) is WINDOW_2D
+    assert _story_writes(plan) == []
+    assert NO_SIDECAR_WARNING in plan.warnings
+    write_checked(plan, template)
+
+
+# The ancestor and template of a 2d return from 0x4E, by what the leg on the other platform
+# still had to play: Heckran alone, or also the cave, or also Melchior's hut.
+_STARTS_2D = {
+    "Heckran": {},
+    "cave": _PRE_CAVE,
+    "hut": _PRE_CAVE | {0x19A: 0x00},
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("start", sorted(_STARTS_2D))
+@pytest.mark.parametrize("end", [0x51, 0x57])
+def test_2d_return_writes_exactly_the_changed_bits_and_the_location(
+    fmt: StoryFormat, start: str, end: int
+) -> None:
+    """Tests 3 and 4: from 0x4E the counter and the vortex; from before the cave also the
+    cave entry and the ambushes; the hut when the leg visited it. One hop to 0x57 also writes
+    the 2c bits across the era change, and L1 holds. No other byte changes."""
+
+    source = _window_2c(other(fmt), SOURCE_SLOT, counter=end)
+    plan, template = _return_2c(fmt, source, start=0x4E, events=_STARTS_2D[start])
+
+    before = {0x000: 0x4E} | _BITS_2C[0x4E] | _STARTS_2D[start]
+    after = {0x000: end} | _BITS_2C[end]
+    events = {index: value for index, value in after.items() if value != before[index]}
+    world, (x, y), last = _STOPS_2C[end]
+    expected = _event_writes(fmt, events) + _location_writes(fmt, (world, x, y, 0), last)
+    if fmt == "ds-raw":
+        expected += [
+            ("canonical.progress.ds_world.entrance_x8", 0x2052, x * 8),
+            ("canonical.progress.ds_world.entrance_y8", 0x2054, y * 8),
+        ]
+    assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
+    assert {0x000, 0x1F0} <= set(events)
+    assert plan.losses == ()
+    (warning,) = [w for w in plan.warnings if "story crossing" in w]
+    assert "stage 2d" in warning
+    output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
+    assert output.events[0x000] == end
+    assert output.locations == extract_story_record(source.slot, source.fmt).locations
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_p1_a_partial_cave_returns_its_cave_bits(fmt: StoryFormat) -> None:
+    """Control P1: the leg entered the cave and fought one ambush, then world-saved at 0x4E."""
+
+    source = _pre_cave(other(fmt), SOURCE_SLOT, {0x1A3: 0x02, 0x1AE: 0x01})
+
+    plan, template = _return_pre_cave(fmt, source)
+
+    assert [write for write in _story_writes(plan) if "story_state" in write[0]] == (
+        _event_writes(fmt, {0x1A3: 0x02, 0x1AE: 0x01})
+    )
+    write_checked(plan, template)
+
+
+# W11, W13 and the route bans (test 5).
+
+_PARTIAL_2D = {
+    "vortex at 0x4E": (
+        0x4E,
+        {0x1F0: 0x01},
+        [_DISAGREE + "source 0x1F0&01 is 0x01 at counter 0x4E, not 0x00"],
+    ),
+    "declined vortex": (
+        0x51,
+        {0x1F0: 0x00},
+        [_DISAGREE + "source 0x1F0&01 is 0x00 at counter 0x51, not 0x01", _DECLINED],
+    ),
+    "cave skipped": (
+        0x51,
+        {0x1A3: 0x00},
+        [_DISAGREE + "source 0x1A3&02 is 0x00 at counter 0x51, not 0x02"],
+    ),
+    "door": (
+        0x4E,
+        {0x199: 0x00},
+        [_DISAGREE + "source 0x199&80 is 0x00 at counter 0x4E, not 0x80", _DOOR],
+    ),
+    "Imps' house": (
+        0x57,
+        {0x19C: 0x00},
+        [_DISAGREE + "source 0x19C&20 is 0x00 at counter 0x57, not 0x20"],
+    ),
+    "arrival scene": (
+        0x5A,
+        {0x1A2: 0x00},
+        [_DISAGREE + "source 0x1A2&01 is 0x00 at counter 0x5A, not 0x01"],
+    ),
+    "Bangor": (0x57, {0x0A6: 0x03}, [_BANGOR_GATE]),
+    "no magic": (
+        0x4E,
+        {0x1E0: 0x00},
+        [_MAGIC + "source 0x1E0&41 is 0x00 at counter 0x4E, not 0x41"],
+    ),
+    "no Spekkio": (
+        0x5A,
+        {0x0E1: 0x00},
+        [_MAGIC + "source 0x0E1&02 is 0x00 at counter 0x5A, not 0x02"],
+    ),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("case", sorted(_PARTIAL_2D))
+def test_2d_partial_crossings_break_the_pins_and_name_their_bans(
+    fmt: StoryFormat, case: str
+) -> None:
+    counter, events, expected = _PARTIAL_2D[case]
+    template = _window_2c(fmt, TEMPLATE_SLOT, counter=0x4E)
+
+    plan, _ = _return_2c(
+        fmt, _window_2c(other(fmt), SOURCE_SLOT, events, counter=counter), start=0x4E
+    )
+
+    assert_rejected(plan, template, *expected)
+    # The source's disagreement is named once, and so is a ban, which also binds the output.
+    assert all(story_error(plan).count(reason) == 1 for reason in expected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("role", ["ancestor", "template"])
+def test_the_2d_pins_and_magic_also_bind_the_ancestor_and_template(
+    fmt: StoryFormat, role: str
+) -> None:
+    broken = {0x1A2: 0x00, 0x0E1: 0x00}
+    template = _window_2c(fmt, TEMPLATE_SLOT, broken if role == "template" else None, counter=0x4E)
+
+    plan, _ = _return(
+        fmt,
+        _window_2c(other(fmt), SOURCE_SLOT, counter=0x51),
+        ancestor=_window_2c(
+            other(fmt), SOURCE_SLOT, broken if role == "ancestor" else None, counter=0x4E
+        ),
+        template=template,
+    )
+
+    assert_rejected(
+        plan,
+        template,
+        _DISAGREE + f"{role} 0x1A2&01 is 0x00 at counter 0x4E, not 0x01",
+        _MAGIC + f"{role} 0x0E1&02 is 0x00 at counter 0x4E, not 0x02",
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_w13_binds_the_planned_output(fmt: StoryFormat) -> None:
+    """A template bit the source did not change stays, and W13 judges the merged events."""
+
+    hop, template = _hop_records(fmt, (0x51, 0x57, 0x51), {0x1E0: 0x00})
+
+    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2D)
+
+    assert _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x57, not 0x41" in reasons
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("crossing", [True, False])
+@pytest.mark.parametrize(
+    ("events", "reason", "ban"),
+    [
+        ({0x1AE: 0x08}, "0x1AE&08 value 0x08 was never observed natively", ambush_ban(0x08)),
+        ({0x1AE: 0x40}, "0x1AE&40 value 0x40 was never observed natively", ambush_ban(0x40)),
+        ({0x14A: 0x01}, "0x14A bits 0x01 have no entry", POWER_TAB_BAN),
+    ],
+)
+def test_2d_d5_route_bans_follow_the_tables_reason(
+    fmt: StoryFormat, crossing: bool, events: dict[int, int], reason: str, ban: str
+) -> None:
+    """An unseen ambush and the Proto Dome Power Tab: crossing profiles name the ban after
+    the table's reason, the stage 1a profile only the reason."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT)
+    profile = _CROSSING[fmt] if crossing else _HISTORY[fmt]
+
+    plan, _ = _return_pre_cave(fmt, _pre_cave(other(fmt), SOURCE_SLOT, events), profile)
+
+    message = f"not supported in the 2d window: {ban}"
+    assert_rejected(plan, template, reason)
+    assert story_error(plan).count(message) == (1 if crossing else 0)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("index", [0x0A4, 0x150])
+def test_a_2d_return_may_not_change_2b_story_bits(fmt: StoryFormat, index: int) -> None:
+    """Test 6: D3' holds the 2d window to its own story bits."""
+
+    template = _window_2c(fmt, TEMPLATE_SLOT, counter=0x4E)
+
+    plan, _ = _return_2c(
+        fmt, _window_2c(other(fmt), SOURCE_SLOT, {index: 0x40}, counter=0x51), start=0x4E
+    )
+
+    assert_rejected(plan, template, f"not supported in the 2d window: story events 0x{index:03X}")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_w5a_names_no_member_for_crono_s_companion_bit(fmt: StoryFormat) -> None:
+    """0x40 comes with Crono's grant and names no one; the 0x80 bit is not compared."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT, {0x1E0: 0xC7})
+    plan = _plan(_pre_cave(other(fmt), SOURCE_SLOT, {0x1E0: 0x41}), template)
+
+    assert_rejected(plan, template, _w5a("0x41 (Crono)", f"0xC7 {_SPEKKIO}"))
+    unflagged = _plan(_pre_cave(other(fmt), SOURCE_SLOT), template)
+    assert "magic access differs" not in story_error(unflagged)
+
+
+# The controls of the gameplay gate (stage 2d plan, section 5), each with its full reason set.
+
+
+def _n1(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A field save at the Heckran Cave save point, returned with the anchor's sidecar."""
+
+    source_fmt = other(fmt)
+    field = {0x204A: 3, 0x2050: 2, 0x2129: 0x80, 0x2052: 0xA8, 0x2053: 0x02, 0x2054: 0xC0}
+    source = _window(
+        source_fmt,
+        SOURCE_SLOT,
+        _BITS_2C[0x4E] | {0x1AE: 0x16, 0x1CF: 0x80},
+        counter=0x4E,
+        at=(22, 37),
+        last=_STOPS_2C[0x4E][2],
+        keys=_KEYS_2C,
+        patch={0x2138: 0x07, **field, 0x2055: 0x01} if source_fmt == "ds-raw" else None,
+        map_id=0x031,
+    )
+    plan, template = _return_pre_cave(fmt, source)
+    world = ["primary map 0x031 is not a world map (0x1F0..0x1FF)", "event 0x1CF is 0x80, not 0"]
+    if source_fmt == "ds-raw":
+        world += [
+            "DS 0x2052 is 680, not 176",
+            "DS 0x2054 is 448, not 296",
+            "DS 0x204A is 3, not 5",
+            "DS 0x2050 is 2, not 0",
+            "DS 0x2129 is 128, not 0 or 1",
+        ]
+    return (
+        plan,
+        template,
+        [
+            "source fails the world-save test: " + "; ".join(world),
+            "outside the story-crossing windows: source counter 0x4E on map 0x031",
+            "not supported in the 2d window: story events 0x1CF",
+            "0x1CF&80 is a scene byte and is never written",
+            "planned output counter 0x4E on map 0x031 is not a pair of the 2d window",
+        ],
+    )
+
+
+def _n2(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """An ambush no native save holds."""
+
+    plan, template = _return_pre_cave(fmt, _pre_cave(other(fmt), SOURCE_SLOT, {0x1AE: 0x08}))
+    return (
+        plan,
+        template,
+        [
+            "not supported in the 2d window: story events 0x1AE",
+            "0x1AE&08 value 0x08 was never observed natively",
+            f"not supported in the 2d window: {ambush_ban(0x08)}",
+        ],
+    )
+
+
+def _n3(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A 0x4E save on the 2300 A.D. map as an anchor onto a post-cave save; with S2 their
+    portal counts (02 and 10) no longer matter."""
+
+    template = _window_2c(fmt, TEMPLATE_SLOT, {0x14C: 0x10}, counter=0x4E)
+    source = _window_2c(other(fmt), SOURCE_SLOT, {0x14C: 0x02}, counter=0x4E, map_id=0x1F2)
+    return (
+        _plan(source, template),
+        template,
+        [
+            "outside the story-crossing windows: source counter 0x4E on map 0x1F2",
+            "not a first-hop pair: primary differs",
+        ],
+    )
+
+
+def _n4(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A 0x4D world save on the 2300 A.D. map (after Spekkio, before Medina) as an anchor."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT)
+    before_medina = _BITS_2C[0x4E] | _PRE_CAVE | {0x199: 0x00, 0x19C: 0x00, 0x1A2: 0x00}
+    source = _window_2c(other(fmt), SOURCE_SLOT, before_medina, counter=0x4D, map_id=0x1F2)
+    return (
+        _plan(source, template),
+        template,
+        [
+            "outside the story-crossing windows: source counter 0x4D on map 0x1F2",
+            "not a first-hop pair: primary differs; events differ outside history entries: "
+            "0x000, 0x199, 0x19C, 0x1A2",
+        ],
+    )
+
+
+def _n5(fmt: StoryFormat, roster: bool) -> tuple[ConversionPlan, Save, list[str]]:
+    """A Spekkio revisit with Robo in the party: his grant 0x1E0&08 and 0x1E2&01."""
+
+    source_fmt = other(fmt)
+    base = ROSTER_OFFSET[source_fmt]
+    swap = {base + 2: 0x03, base + 5: 0x01} if roster else None
+    source = _window_2c(
+        source_fmt, SOURCE_SLOT, _PRE_CAVE | {0x1E0: 0x4F, 0x1E2: 0x01}, counter=0x4E, patch=swap
+    )
+    plan, template = _return_pre_cave(fmt, source)
+    scope = "roster, story events 0x1E0, 0x1E2" if roster else "story events 0x1E0, 0x1E2"
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            f"not supported in the 2d window: {scope}",
+            "0x1E0 bits 0x08 have no entry",
+            "0x1E2 bits 0x01 have no entry",
+            _W5,
+            _w5a("0x4F (Crono, Marle, Lucca, Robo)"),
+        ],
+    )
+
+
+def _n6(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """The vortex bit at 0x4E."""
+
+    plan, template = _return_pre_cave(fmt, _pre_cave(other(fmt), SOURCE_SLOT, {0x1F0: 0x01}))
+    return (
+        plan,
+        template,
+        [
+            _DISAGREE + "source 0x1F0&01 is 0x01 at counter 0x4E, not 0x00",
+            _DISAGREE + "planned output 0x1F0&01 is 0x01 at counter 0x4E, not 0x00",
+        ],
+    )
+
+
+def _n7(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A 0x4E save without magic."""
+
+    plan, template = _return_pre_cave(fmt, _pre_cave(other(fmt), SOURCE_SLOT, {0x1E0: 0x00}))
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            _MAGIC + "source 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
+            "not supported in the 2d window: story events 0x1E0",
+            "0x1E0 bits 0x47 have no entry",
+            _W5,
+            _w5a("0x00 (none)"),
+            _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
+        ],
+    )
+
+
+def _n9(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Leg A's return (the hut, the cave and Heckran) with the stage 1a profile."""
+
+    template = _window_2c(fmt, TEMPLATE_SLOT, _STARTS_2D["hut"], counter=0x4E)
+    plan, _ = _return_2c(
+        fmt,
+        _window_2c(other(fmt), SOURCE_SLOT, counter=0x51),
+        start=0x4E,
+        events=_STARTS_2D["hut"],
+        profile=_HISTORY[fmt],
+    )
+    return plan, template, ["outside stage 1a: counter, story events 0x000, 0x1A3, 0x1F0"]
+
+
+def _n10(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Leg A's return onto its origin after one more save there (an opaque byte moved)."""
+
+    origin = _pre_cave(fmt, TEMPLATE_SLOT)
+    forked = _window_2c(fmt, TEMPLATE_SLOT, _PRE_CAVE, counter=0x4E, patch={0x5E0: 0x01})
+    baseline = story_baseline(origin, _pre_cave(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    source = _window_2c(other(fmt), SOURCE_SLOT, counter=0x51)
+    return (
+        _plan(source, forked, baseline),
+        forked,
+        ["template differs from the recorded origin (fork)"],
+    )
+
+
+def _n11(fmt: StoryFormat, door: bool) -> tuple[ConversionPlan, Save, list[str]]:
+    """The Bangor Dome detour (0x0A6&02), with Medina reached by the pillar or by a door."""
+
+    entry = {0x199: 0x00} if door else {}
+    source = _pre_cave(other(fmt), SOURCE_SLOT, {0x0A6: 0x02, **entry})
+    plan, template = _return_pre_cave(fmt, source)
+    if not door:
+        return (
+            plan,
+            template,
+            [
+                "not supported in the 2d window: story events 0x0A6",
+                "0x0A6 bits 0x02 have no entry",
+                _BANGOR_GATE,
+            ],
+        )
+    return (
+        plan,
+        template,
+        [
+            _DISAGREE + "source 0x199&80 is 0x00 at counter 0x4E, not 0x80",
+            _DOOR,
+            "not supported in the 2d window: story events 0x0A6, 0x199",
+            "0x0A6 bits 0x02 have no entry",
+            "0x199 bits 0x80 have no entry",
+            _BANGOR_GATE,
+            _DISAGREE + "planned output 0x199&80 is 0x00 at counter 0x4E, not 0x80",
+        ],
+    )
+
+
+def _n12(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A declined vortex: Heckran beaten, the party walked out."""
+
+    source = _window_2c(other(fmt), SOURCE_SLOT, {0x1F0: 0x00}, counter=0x51)
+    plan, template = _return_pre_cave(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            _DISAGREE + "source 0x1F0&01 is 0x00 at counter 0x51, not 0x01",
+            _DISAGREE + "planned output 0x1F0&01 is 0x00 at counter 0x51, not 0x01",
+            _DECLINED,
+        ],
+    )
+
+
+def _n13(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Lineages that met Spekkio with different parties, as an anchor."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT)
+    source = _pre_cave(other(fmt), SOURCE_SLOT, {0x1E0: 0x4D})
+    return (
+        _plan(source, template),
+        template,
+        [
+            _PLAYER_GUARD,
+            "not a first-hop pair: events differ outside history entries: 0x1E0",
+            _w5a("0x4D (Crono, Lucca, Robo)"),
+        ],
+    )
+
+
+def _n14(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Melchior's hut skipped on the source only, as an anchor."""
+
+    template = _pre_cave(fmt, TEMPLATE_SLOT)
+    return (
+        _plan(_pre_cave(other(fmt), SOURCE_SLOT, {0x19A: 0x00}), template),
+        template,
+        [
+            "source and template differ at pickup or flag bits 0x19A&40; if this save returns "
+            "from the other platform, supply its story sidecar"
+        ],
+    )
+
+
+_CONTROLS_2D: dict[str, Callable[[StoryFormat], tuple[ConversionPlan, Save, list[str]]]] = {
+    "N1": _n1,
+    "N2": _n2,
+    "N3": _n3,
+    "N4": _n4,
+    "N5": lambda fmt: _n5(fmt, roster=True),
+    "N5 without a roster change": lambda fmt: _n5(fmt, roster=False),
+    "N6": _n6,
+    "N7": _n7,
+    "N9": _n9,
+    "N10": _n10,
+    "N11": lambda fmt: _n11(fmt, door=False),
+    "N11 with a door entry": lambda fmt: _n11(fmt, door=True),
+    "N12": _n12,
+    "N13": _n13,
+    "N14": _n14,
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("control", sorted(_CONTROLS_2D))
+def test_2d_controls_reject_with_their_full_reason_set(fmt: StoryFormat, control: str) -> None:
+    plan, template, expected = _CONTROLS_2D[control](fmt)
+
+    _assert_reasons(plan, template, *expected)
+
+
+def test_n8_a_2b_ancestor_with_a_2d_source_crosses_windows() -> None:
+    """Control N8 (unit test only): a source played into the 2d window returned against a 2b
+    ancestor and its 2b origin; the hop guards name the cross-window reason alone."""
+
+    ancestor = _window("ds-raw", SOURCE_SLOT)
+    source = _window_2c("ds-raw", SOURCE_SLOT, counter=0x4E)
+    template = _window("snes-raw", TEMPLATE_SLOT)
+
+    reasons = hop_failures(
+        (
+            ("ancestor", extract_story_record(ancestor.slot, "ds-raw"), None),
+            ("source", extract_story_record(source.slot, "ds-raw"), source.slot),
+            ("template", extract_story_record(template.slot, "snes-raw"), template.slot),
+        )
+    )
+
+    assert reasons == ["crosses story-crossing windows: ancestor 2b, source 2d"]

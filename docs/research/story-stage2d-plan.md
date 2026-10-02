@@ -7,6 +7,11 @@ was run, no tracked source changed and no write ownership changed. It follows
 the [stage 2b](story-stage2b-plan.md) and [stage 2c](story-stage2c-plan.md)
 plans in structure, evidence standard and guard style.
 
+Implementation, October 2, 2026: change S2 and the stage 2d code of
+[section 4](#4-stage-2d-plan) are implemented, with admission table version 7.
+The 14 controls of [section 5](#5-gameplay-gate-2d) run as synthetic unit tests
+with their full reason sets. Step 0 and the gameplay gate have not run.
+
 - **Script traces** use the ct021 decoders under
   `local-data/runtime-probe/ct021-household-static-20260930/`.
 - **Save scans** read every SNES and DS slot under `local-data/` with the

@@ -1131,7 +1131,7 @@
     "prerequisite": "change S2 (0x14C template-owned)"
   },
   "admission_table_v7": {
-    "status": "proposal; the packaged table stays version 6 until the code lands",
+    "status": "implemented: the packaged table is version 7",
     "admitted": [
       {
         "index": "0x000",

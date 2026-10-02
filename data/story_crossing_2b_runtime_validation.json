@@ -1,0 +1,2198 @@
+{
+  "version": 1,
+  "date": "2026-10-02",
+  "task": "story transport stage 2b gameplay gate (docs/research/story-stage2b-plan.md section 9: P0, Legs A and B, join checks, equipment step, play-on, controls N1-N9 and P2; step 0 already recorded in data/story_stage2b_native_rosters.json)",
+  "scope": "Ordinary-input runtime play through the runtime harness on ports 55402 (SNES) and 55403 (DS); normal in-game saves, rt freeze, fresh rt reload; frame-exact rt replay of the step-0 logs where noted. No cheats, savestates, fast forward or memory/save writes. The only edited files are the synthetic control files N1, N1b and N3, built offline as the plan specifies.",
+  "converter": {
+    "commit": "701ee8d",
+    "note": "No converter or tracked source changed during the block."
+  },
+  "declarations_log": {
+    "path": "local-data/runtime-probe/story-crossing-2b-20261002/declarations.log",
+    "sha256": "f7cfcb8338cc56ceaff3006bf3d3a7901448a9e51199f836dfd80c1be2d600c1"
+  },
+  "battle_mode": "Wait. SNES settings bytes 0x2990..0x2992 = 80 A0 01 read live on the B1 lineage (snes-B2b); DS template-owned, the D37 lineage confirmed WAIT in the 2a and step-0 blocks; the DS Config screen was not reopened.",
+  "inputs": {
+    "S37 (also S37-all, AM1)": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/S37.srm",
+      "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91"
+    },
+    "D37": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/D37.sav",
+      "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f"
+    },
+    "N2-source": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/N2-source.srm",
+      "sha256": "ecbe2ea4774d334065f0f4c52ec24c0d0fa282063355e8ce0fd162f62277bc15"
+    },
+    "C2 origin": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/C2-origin.sav",
+      "sha256": "dfee3897b61f81e8e38e19ca8e4bad453b5877a617e18c409c8094ab40651382"
+    },
+    "C2 sidecar": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/C2-return.srm.saveconv.sidecar.json",
+      "sha256": "39903fe0d9dbc5f22269a23eaa53e30bd53c6939520999732f801fc02dc5ec82"
+    },
+    "s06": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/s06.srm",
+      "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87"
+    },
+    "d10": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/d10.sav",
+      "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51"
+    },
+    "s07": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/s07.srm",
+      "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f"
+    },
+    "s09": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/s09.srm",
+      "sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4"
+    },
+    "s10": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/s10.srm",
+      "sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689"
+    },
+    "s12": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/s12.srm",
+      "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456"
+    },
+    "d11": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/d11.sav",
+      "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c"
+    },
+    "d12": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/d12.sav",
+      "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37"
+    },
+    "d13": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/d13.sav",
+      "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb"
+    },
+    "SNES-L": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/SNES-L.srm",
+      "sha256": "3ac7ca63ef9daf8eb926651f61275839d3968965af10ecb90831e7a476b0e56f"
+    },
+    "SNES-L-swap": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/SNES-L-swap.srm",
+      "sha256": "acc272b29dd91ceee9406b5fb60f85b28e9c8be3fd367774e6ec61233baeb28d"
+    },
+    "SNES-L-back": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/SNES-L-back.srm",
+      "sha256": "d8b4fa80ea864ac96cb4a28841d635be6e69a2da5b1bea204cbda6d43a7263a4"
+    },
+    "DS-M": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/DS-M.sav",
+      "sha256": "f97135950a178db8183334f627a1571ba11d7c8d1546b1d6cd7ede2a48d5672e"
+    },
+    "DS-M-swap": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/DS-M-swap.sav",
+      "sha256": "93a00967defe173f9d8642d1656c584121e1df268b5feb4c14755bfadd6146df"
+    },
+    "DS-M-back": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/DS-M-back.sav",
+      "sha256": "5950ce1c593ca5fcce6b734897d2e756f5c5aa3b2a0da36f5bf02a0ee16e8a26"
+    },
+    "N2-pre": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/N2-pre.srm",
+      "sha256": "34c25b5db734e56714ea0c6112ed7551b9e04cfb8b51a8b78f320b2dd54817ea"
+    },
+    "ds-arris": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/ds-arris.sav",
+      "sha256": "6e2d897b91c199a512acc0092b0b15d410f8218441f30dbcbd04de31f171d148"
+    },
+    "ds-lab32": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/ds-lab32.sav",
+      "sha256": "4bf376638d579204612dac47ba2b329bfd5edfa483a115f3573e6ccfd3813100"
+    }
+  },
+  "P0": {
+    "output": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/P0/P0-join.sav",
+      "sha256": "f6c36ff0ecbfa1b17a444e50d734ec5890d517bc91c8a8ef9cb7d3c1de5d5a61"
+    },
+    "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/P0/P0-join.sav.saveconv.sidecar.json",
+      "sha256": "5e115cf694703294d90b14e395b629af7b1b25d883802850118bd53798a2c5d0"
+    },
+    "report": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/P0/report.json",
+      "sha256": "09e28e7d5752ac82f55751a4f2f3f57a176bc8484c5b77a9944256790c7a55ab"
+    },
+    "sidecar_used": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/C2-return.srm.saveconv.sidecar.json",
+      "sha256": "39903fe0d9dbc5f22269a23eaa53e30bd53c6939520999732f801fc02dc5ec82"
+    },
+    "status": "warning",
+    "warnings": [
+      "Experimental story crossing, stage 2b (gameplay acceptance pending): 4 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+    ],
+    "losses": [],
+    "story_writes": [
+      [
+        "canonical.progress.story_state.events[0x000]",
+        "0x37",
+        "0x3C"
+      ],
+      [
+        "canonical.progress.story_state.events[0x148]",
+        "0x00",
+        "0x0F"
+      ],
+      [
+        "canonical.progress.story_state.events[0x150]",
+        "0x00",
+        "0x05"
+      ],
+      [
+        "canonical.progress.story_state.events[0x154]",
+        "0x00",
+        "0x09"
+      ],
+      [
+        "canonical.progress.locations[0].map_id",
+        "0x01F2",
+        "0x01F2"
+      ],
+      [
+        "canonical.progress.locations[0].x",
+        "0x21",
+        "0x72"
+      ],
+      [
+        "canonical.progress.locations[0].y",
+        "0x2F",
+        "0x33"
+      ],
+      [
+        "canonical.progress.locations[0].facing",
+        "0x01",
+        "0x01"
+      ],
+      [
+        "canonical.progress.locations[1].map_id",
+        "0x00D4",
+        "0x00E2"
+      ],
+      [
+        "canonical.progress.locations[1].x",
+        "0x03",
+        "0x3D"
+      ],
+      [
+        "canonical.progress.locations[1].y",
+        "0x3F",
+        "0x2F"
+      ],
+      [
+        "canonical.progress.locations[1].facing",
+        "0x00",
+        "0x00"
+      ],
+      [
+        "canonical.progress.locations[2].map_id",
+        "0x00D4",
+        "0x00E2"
+      ],
+      [
+        "canonical.progress.locations[2].x",
+        "0x1D",
+        "0x38"
+      ],
+      [
+        "canonical.progress.locations[2].y",
+        "0x06",
+        "0x16"
+      ],
+      [
+        "canonical.progress.locations[2].facing",
+        "0x02",
+        "0x01"
+      ],
+      [
+        "canonical.progress.ds_world.entrance_x8",
+        "0x0108",
+        "0x0390"
+      ],
+      [
+        "canonical.progress.ds_world.entrance_y8",
+        "0x0178",
+        "0x0198"
+      ],
+      [
+        "canonical.party.roster[0]",
+        "0x00",
+        "0x00"
+      ],
+      [
+        "canonical.party.roster[1]",
+        "0x02",
+        "0x03"
+      ],
+      [
+        "canonical.party.roster[2]",
+        "0x01",
+        "0x02"
+      ],
+      [
+        "canonical.party.roster[3]",
+        "0x81",
+        "0x82"
+      ],
+      [
+        "canonical.party.roster[4]",
+        "0x82",
+        "0x01"
+      ],
+      [
+        "canonical.party.roster[5]",
+        "0x80",
+        "0x80"
+      ],
+      [
+        "canonical.party.roster[6]",
+        "0x80",
+        "0x80"
+      ],
+      [
+        "canonical.party.roster[7]",
+        "0x80",
+        "0x80"
+      ],
+      [
+        "canonical.party.roster[8]",
+        "0x80",
+        "0x80"
+      ],
+      [
+        "canonical.party.joined_mask",
+        "0xE8",
+        "0xF8"
+      ],
+      [
+        "canonical.party.ds_name_entry_mask",
+        "0x17",
+        "0x1F"
+      ],
+      [
+        "canonical.party.ds_extras_unlock[0]",
+        "0x17",
+        "0x1F"
+      ]
+    ],
+    "transport_case": "story-crossing-2b-P0-n2-join-snes-to-ds",
+    "result": "writes exactly 0x000 37->3C, 0x148 00->0F, 0x150 00->05, 0x154 00->09, roster 00 03 02 82 01 80 80 80 80 (= DS-M), joined E8->F8, 0xD5A 17->1F, 0x20AE 17->1F, registry 0x20BE (byte 3) 00->03 (and byte 1 0x20BC 01->03 from Marle's second tech, ordinary tech plan), tuples (0x1F2,114,51), copies (912,408); losses [] (membership loss stripped)"
+  },
+  "legs": {
+    "A": {
+      "direction": "SNES -> DS (DS: chest 119, race lost) -> SNES (SNES: join, Lucca stays) -> DS (join written onto DS) -> SNES -> DS",
+      "anchor": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A1/A1-anchor.sav",
+          "sha256": "89c46a546c662ff1e3afb346763b829fc182add88a10eb3bb50e89d3f3a9009f"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+          "sha256": "459b6b1bf63d4e4921d4618999dfb8eab645e0d619ea5a6ead40f94099cf8616"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A1/report.json",
+          "sha256": "3274b7fe5a0d6fe80bc8dcaf0287708c1d1c77b4ee22bcb1dd7e629dfd3dfd98"
+        },
+        "status": "warning",
+        "warnings": [
+          "no story sidecar: treated as a first hop; no story history written"
+        ],
+        "losses": [],
+        "story_writes": [],
+        "transport_case": "story-crossing-2b-legA-anchor-snes-to-ds",
+        "result": "exit 0, W1 only, no story write; output differs from D37 only in checksum, save count and timer"
+      },
+      "ds_play_A2": {
+        "replay": "ds-A2a: rt replay of step-0 ds-01 steps 13..10736 reproduced ds-arris (whole-slot diff only checksum, save count, timer)",
+        "arris": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2a/frozen/arris.sav",
+          "sha256": "b32cac773f084c5be44031e97af03aa8e83cb24959948120d179054f7236f724"
+        },
+        "played": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b",
+          "events": {
+            "counter": "37",
+            "e00F": "80",
+            "e058": "00",
+            "e0A4": "41",
+            "e0EC": "61",
+            "e148": "00",
+            "e150": "00",
+            "e154": "09",
+            "e1E0": "00",
+            "e166": "75",
+            "keys": [
+              [
+                "0x5006",
+                1
+              ],
+              [
+                "0x5007",
+                1
+              ],
+              [
+                "0x5008",
+                1
+              ]
+            ],
+            "loc": [
+              [
+                "0x1f2",
+                63,
+                35,
+                1
+              ],
+              [
+                "0xdf",
+                41,
+                31,
+                0
+              ],
+              [
+                "0xdf",
+                39,
+                14,
+                0
+              ]
+            ],
+            "roster": "00 02 01 81 82 80 80 80 80",
+            "joined": "E8",
+            "save_count": 31,
+            "gold": 97,
+            "levels": [
+              9,
+              9,
+              9,
+              10
+            ],
+            "ds_world": [
+              504,
+              280
+            ],
+            "w3_window": "ok",
+            "d5a_20ae_20ac_d6f": "17 17 00 04"
+          }
+        },
+        "steps": [
+          "ds-A2b: rt replay of step-0 ds-02 steps 13..253 (Lab 32, Johnny, race lost with no input, back in 0xDF (39,14); 0x154 09)",
+          "chest 119 (42,28): 'Obtained Mid-Potion!' (0x00F 00->80)",
+          "out west to (63,35), world save"
+        ]
+      },
+      "return_A3": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm",
+          "sha256": "7ea4d4cab77d415e886efd757669791a604428e34bf486d3967c5bd2d0f883a5"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/report.json",
+          "sha256": "d35dae2614003c602b18b9bb48670a9db9237bd9cec1a0fc324a85f4a19e80af"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+          "sha256": "459b6b1bf63d4e4921d4618999dfb8eab645e0d619ea5a6ead40f94099cf8616"
+        },
+        "status": "warning",
+        "warnings": [
+          "Experimental story crossing, stage 2b (gameplay acceptance pending): 2 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+        ],
+        "losses": [],
+        "story_writes": [
+          [
+            "canonical.progress.story_state.events[0x00F]",
+            "0x00",
+            "0x80"
+          ],
+          [
+            "canonical.progress.story_state.events[0x154]",
+            "0x00",
+            "0x09"
+          ],
+          [
+            "canonical.progress.locations[0].map_id",
+            "0x01F2",
+            "0x01F2"
+          ],
+          [
+            "canonical.progress.locations[0].x",
+            "0x21",
+            "0x3F"
+          ],
+          [
+            "canonical.progress.locations[0].y",
+            "0x2F",
+            "0x23"
+          ],
+          [
+            "canonical.progress.locations[0].facing",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.progress.locations[1].map_id",
+            "0x00D4",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[1].x",
+            "0x05",
+            "0x29"
+          ],
+          [
+            "canonical.progress.locations[1].y",
+            "0x3F",
+            "0x1F"
+          ],
+          [
+            "canonical.progress.locations[1].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.locations[2].map_id",
+            "0x00D4",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[2].x",
+            "0x05",
+            "0x27"
+          ],
+          [
+            "canonical.progress.locations[2].y",
+            "0x3E",
+            "0x0E"
+          ],
+          [
+            "canonical.progress.locations[2].facing",
+            "0x00",
+            "0x00"
+          ]
+        ],
+        "transport_case": "story-crossing-2b-legA-return-ds-to-snes",
+        "result": "writes exactly 0x00F 00->80, 0x154 00->09 and the three tuples (primary 0x1F2,63,35); slots 2/3 unchanged; losses []"
+      },
+      "snes_checks_A4": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4a/frozen/immediate.srm",
+          "sha256": "a5da0fda017201c84e8bcb934e105fdc298cf9c1c571973f91f3882401d0496c"
+        },
+        "chest_119": "A on chest 119 (42,28): no message, chest drawn open",
+        "no_forced_race": "walked 0xDF from (35,30) past the bike to the east edge (49,7) into 0xE0; no Johnny scene, no race"
+      },
+      "snes_play_A5": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4c/frozen/played.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836",
+        "events": {
+          "counter": "3C",
+          "e00F": "80",
+          "e058": "00",
+          "e0A4": "41",
+          "e0EC": "61",
+          "e148": "0F",
+          "e150": "0E",
+          "e154": "09",
+          "e1E0": "00",
+          "e166": "00",
+          "keys": [
+            [
+              "0x5006",
+              1
+            ],
+            [
+              "0x5007",
+              1
+            ],
+            [
+              "0x5008",
+              1
+            ]
+          ],
+          "loc": [
+            [
+              "0x1f2",
+              114,
+              51,
+              1
+            ],
+            [
+              "0xe2",
+              61,
+              47,
+              0
+            ],
+            [
+              "0xe2",
+              56,
+              22,
+              1
+            ]
+          ],
+          "roster": "00 03 01 02 81 80 80 80 80",
+          "joined": "F8",
+          "save_count": 34,
+          "gold": 652,
+          "levels": [
+            10,
+            9,
+            10,
+            10
+          ],
+          "s5ae_589": "2D 00"
+        },
+        "pre_proto": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4b/frozen/pre-proto.srm",
+          "sha256": "ad692fc871220e7b740ee0d2b98bd429b51edf3f40e48436e0454a415089fc55"
+        },
+        "steps": [
+          "Ethers on Marle and Lucca; 0xE0 Mutant battles; world (81,31) checkpoint; Shelter",
+          "Proto Dome battle 1 at (55.5,43) (0x150 ->04); battle 2 (Exterminators) after repeated walks into the robot row (0x150 ->0C)",
+          "Robo from below: repair scene; name entry 'AAbo' fixed to 'Robo'; 'Who will stay behind?' down + A (Lucca); 0x150 ->0E, counter 37->3C",
+          "exit to (114,51) without a battle; world save"
+        ],
+        "roster_vs_step0": "00 03 01 02 81 80 80 80 80 joined F8 = SNES-L = d10 (roster, reserve, joined)",
+        "join_diff_vs_A4_immediate": "inventory 3 bytes, characters 0/1/2 and block 4 (not Robo's), roster 0x581/0x583/0x584, save count, RNG, song 0x5AE, joined, gold, time, location, events 0x000/0x148/0x150 (+ excluded 0x1EE), battle cursor 0x821; no other byte: no SNES join bytes"
+      },
+      "join_A6": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A6/A6-return.sav",
+          "sha256": "7972f281f59642dece74cad889bb00ede469a624c677c44c010255e277f11b22"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A6/A6-return.sav.saveconv.sidecar.json",
+          "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A6/report.json",
+          "sha256": "5dc2ccf3c4944cec6d22c65bf6536cf6d0290384e936d2aa3a17e4f299673609"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        },
+        "status": "warning",
+        "warnings": [
+          "Experimental story crossing, stage 2b (gameplay acceptance pending): 3 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+        ],
+        "losses": [],
+        "story_writes": [
+          [
+            "canonical.progress.story_state.events[0x000]",
+            "0x37",
+            "0x3C"
+          ],
+          [
+            "canonical.progress.story_state.events[0x148]",
+            "0x00",
+            "0x0F"
+          ],
+          [
+            "canonical.progress.story_state.events[0x150]",
+            "0x00",
+            "0x0E"
+          ],
+          [
+            "canonical.progress.locations[0].map_id",
+            "0x01F2",
+            "0x01F2"
+          ],
+          [
+            "canonical.progress.locations[0].x",
+            "0x3F",
+            "0x72"
+          ],
+          [
+            "canonical.progress.locations[0].y",
+            "0x23",
+            "0x33"
+          ],
+          [
+            "canonical.progress.locations[0].facing",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.progress.locations[1].map_id",
+            "0x00DF",
+            "0x00E2"
+          ],
+          [
+            "canonical.progress.locations[1].x",
+            "0x29",
+            "0x3D"
+          ],
+          [
+            "canonical.progress.locations[1].y",
+            "0x1F",
+            "0x2F"
+          ],
+          [
+            "canonical.progress.locations[1].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.locations[2].map_id",
+            "0x00DF",
+            "0x00E2"
+          ],
+          [
+            "canonical.progress.locations[2].x",
+            "0x27",
+            "0x38"
+          ],
+          [
+            "canonical.progress.locations[2].y",
+            "0x0E",
+            "0x16"
+          ],
+          [
+            "canonical.progress.locations[2].facing",
+            "0x00",
+            "0x01"
+          ],
+          [
+            "canonical.progress.ds_world.entrance_x8",
+            "0x01F8",
+            "0x0390"
+          ],
+          [
+            "canonical.progress.ds_world.entrance_y8",
+            "0x0118",
+            "0x0198"
+          ],
+          [
+            "canonical.party.roster[0]",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.party.roster[1]",
+            "0x02",
+            "0x03"
+          ],
+          [
+            "canonical.party.roster[2]",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.party.roster[3]",
+            "0x81",
+            "0x02"
+          ],
+          [
+            "canonical.party.roster[4]",
+            "0x82",
+            "0x81"
+          ],
+          [
+            "canonical.party.roster[5]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.roster[6]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.roster[7]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.roster[8]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.joined_mask",
+            "0xE8",
+            "0xF8"
+          ],
+          [
+            "canonical.party.ds_name_entry_mask",
+            "0x17",
+            "0x1F"
+          ],
+          [
+            "canonical.party.ds_extras_unlock[0]",
+            "0x17",
+            "0x1F"
+          ]
+        ],
+        "transport_case": "story-crossing-2b-legA-join-snes-to-ds",
+        "result": "writes exactly 0x000 37->3C, 0x148 00->0F, 0x150 00->0E, roster 00 03 01 02 81 80 80 80 80, joined E8->F8, 0xD5A 17->1F, 0x20AE 17->1F, registry 0x20BE 00->03, tuples (0x1F2,114,51), copies (912,408); losses [] (membership loss stripped); 0x20AC 00 and 0xD6F 04 stay template-owned"
+      },
+      "ds_join_checks": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A6a/frozen/immediate.sav",
+          "sha256": "912b66cd349b11d28fdfab9c5793e09871f4ccc2d6ce7bd57da635db113c5b63"
+        },
+        "party": "menu: Crono LV10, Robo LV10 235/235 MP 24/24, Marle LV9",
+        "robo_status": "Tin Arm, Iron Helm, Titanium Vest, Guardian Bangle; Attack 39, Defense 74, Str 21, Spd 6, Eva 8, MDef 12, Acc 9, Mag 7, Stam 28, EXP 1840 (= SNES source)",
+        "proto_dome": "no battle at (55,43) or (55,34); no broken Robo; A at the platform: no scene; Lucca standing in the room; exit landed (114,51), 0x1DE283 = 0x390/0x198",
+        "battle": "0xE0 Mutants: battle 1 won (dsbattle, Robo tech-attack); battle 2: battle_ds --tech-all 1:0, Robo cast Rocket Punch (Mutant 105 -> 52), won",
+        "techs": "field Techs list Rocket Punch, Cure Beam (and Laser Spin, learned from TP in these battles); Cure Beam healed Crono 84 -> 187",
+        "lab_32": "walked 0xDF from the east to (40.9,10.1) beside Johnny and the gang: no scene, no race, 0x154 stays 09",
+        "extras_dojo": "ds-A6d (title, no save): Extras -> slot 1 'The Derelict Factory' -> Dojo: 025 Rocket Punch, 026 Cure Beam named; Techs learned 11%",
+        "offline_bytes": "0xD5A = 0x20AE = 1F, registry byte 3 = 03 in the output and in every later game-written DS save of the lineage",
+        "swap_round_trip": {
+          "swap": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A6s1/frozen/swap.sav",
+            "sha256": "bf38e5a50d03f451b6090aa96d19ff85d684844e374db4baaefa6ab152386102",
+            "roster": "00 03 02 01 82 80 80 80 80",
+            "0x150": "0E->0D",
+            "equals": "SNES-L-swap, DS-M-back"
+          },
+          "swap_back": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A6s2/frozen/swap-back.sav",
+            "sha256": "8504fcfad1a3d37dc859683660cf111b85bec7b03a74c742041836c63329c075",
+            "roster": "00 03 01 02 81 80 80 80 80",
+            "0x150": "0D->0E",
+            "equals": "SNES-L-back, d10"
+          }
+        }
+      },
+      "continuation_A7": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A7/A7-return.srm",
+          "sha256": "d11e15491f99398271782ce67763701f1ad71ab0716c2e041c12ac5b481ef3e5"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A7/A7-return.srm.saveconv.sidecar.json",
+          "sha256": "2aed7593240d8db9e27ac3785f8d7bf9e85e6c8b36f4c879bad836b5fb527a13"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A7/report.json",
+          "sha256": "325621fb8f290baab43f5ebd5fe2f037aabb703d0143e5e27b00d96228adaa33"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A6/A6-return.sav.saveconv.sidecar.json",
+          "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+        },
+        "status": "warning",
+        "warnings": [
+          "Experimental story crossing, stage 2b (gameplay acceptance pending): 0 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+        ],
+        "losses": [],
+        "story_writes": [
+          [
+            "canonical.progress.locations[0].map_id",
+            "0x01F2",
+            "0x01F2"
+          ],
+          [
+            "canonical.progress.locations[0].x",
+            "0x72",
+            "0x3F"
+          ],
+          [
+            "canonical.progress.locations[0].y",
+            "0x33",
+            "0x23"
+          ],
+          [
+            "canonical.progress.locations[0].facing",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.progress.locations[1].map_id",
+            "0x00E2",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[1].x",
+            "0x3D",
+            "0x24"
+          ],
+          [
+            "canonical.progress.locations[1].y",
+            "0x2F",
+            "0x1F"
+          ],
+          [
+            "canonical.progress.locations[1].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.locations[2].map_id",
+            "0x00E2",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[2].x",
+            "0x38",
+            "0x2E"
+          ],
+          [
+            "canonical.progress.locations[2].y",
+            "0x16",
+            "0x07"
+          ],
+          [
+            "canonical.progress.locations[2].facing",
+            "0x01",
+            "0x02"
+          ]
+        ],
+        "source": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A6b/frozen/a7-source.sav",
+          "sha256": "80cdd3dfe0355bce3ed403b8790169aa43aabf80771c2548d66a9d8bd4931969"
+        },
+        "transport_case": "story-crossing-2b-legA-continuation-ds-to-snes",
+        "result": "empty story delta (tuples only)"
+      },
+      "continuation_A8": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A8/A8-return.sav",
+          "sha256": "aad700205d784c53f824c1eeb9b791146735301466f7b634a034048d51a378e8"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A8/A8-return.sav.saveconv.sidecar.json",
+          "sha256": "5ebea7da03237cf48184e548bb9ca6fbdbb5d343cb178bfe3ba2bfad5d2d9030"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A8/report.json",
+          "sha256": "fbb1014a988e75a5b099a420cdc29ade17e09572d1d10489405d98f295a71662"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A7/A7-return.srm.saveconv.sidecar.json",
+          "sha256": "2aed7593240d8db9e27ac3785f8d7bf9e85e6c8b36f4c879bad836b5fb527a13"
+        },
+        "status": "warning",
+        "warnings": [
+          "Experimental story crossing, stage 2b (gameplay acceptance pending): 0 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+        ],
+        "losses": [],
+        "story_writes": [
+          [
+            "canonical.progress.locations[0].map_id",
+            "0x01F2",
+            "0x01F2"
+          ],
+          [
+            "canonical.progress.locations[0].x",
+            "0x3F",
+            "0x3F"
+          ],
+          [
+            "canonical.progress.locations[0].y",
+            "0x23",
+            "0x23"
+          ],
+          [
+            "canonical.progress.locations[0].facing",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.progress.locations[1].map_id",
+            "0x00DF",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[1].x",
+            "0x24",
+            "0x24"
+          ],
+          [
+            "canonical.progress.locations[1].y",
+            "0x1F",
+            "0x1F"
+          ],
+          [
+            "canonical.progress.locations[1].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.locations[2].map_id",
+            "0x00DF",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[2].x",
+            "0x2E",
+            "0x2E"
+          ],
+          [
+            "canonical.progress.locations[2].y",
+            "0x07",
+            "0x07"
+          ],
+          [
+            "canonical.progress.locations[2].facing",
+            "0x02",
+            "0x02"
+          ],
+          [
+            "canonical.progress.ds_world.entrance_x8",
+            "0x01F8",
+            "0x01F8"
+          ],
+          [
+            "canonical.progress.ds_world.entrance_y8",
+            "0x0118",
+            "0x0118"
+          ]
+        ],
+        "source": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A8a/frozen/immediate.srm",
+          "sha256": "dda12d9b9952830c88e260f160088fdb5812f313200ede7eb5ee7ba6379130a3"
+        },
+        "transport_case": "story-crossing-2b-legA-continuation-snes-to-ds",
+        "result": "empty story delta (tuples equal to the template's)"
+      }
+    },
+    "B": {
+      "direction": "DS -> SNES (SNES: chest 119, Johnny, race lost) -> DS (DS: join, Marle stays) -> SNES (join written onto SNES) -> DS -> SNES (equipment step)",
+      "anchor": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B1/B1-anchor.srm",
+          "sha256": "2294089aca15c68fb191ea0b3a2e6f8f07eb8988700f15e5b4f999a2b756a03b"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+          "sha256": "7357cdc6cbd2a55952e3f43503da186675c0f6e79d69aa7bfcca9fdd44ed709a"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B1/report.json",
+          "sha256": "26feaeb175a6475b036c7d0174ac3a627e43ab8ef18a28b100a0e33420f2d671"
+        },
+        "status": "warning",
+        "warnings": [
+          "no story sidecar: treated as a first hop; no story history written"
+        ],
+        "losses": [],
+        "story_writes": [],
+        "transport_case": "story-crossing-2b-legB-anchor-ds-to-snes",
+        "result": "exit 0, W1 only, no story write; output differs from S37 only in save count and timer"
+      },
+      "snes_play_B2": {
+        "p2_source": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2a/frozen/p2-source.srm",
+          "sha256": "611c8791f98a1a775d3e85e8af94f5c2c0673aab9dae4f7c013c69398808532c",
+          "events": {
+            "counter": "37",
+            "e00F": "80",
+            "e058": "00",
+            "e0A4": "41",
+            "e0EC": "61",
+            "e148": "00",
+            "e150": "00",
+            "e154": "00",
+            "e1E0": "00",
+            "e166": "00",
+            "keys": [
+              [
+                "0x5006",
+                1
+              ],
+              [
+                "0x5007",
+                1
+              ],
+              [
+                "0x5008",
+                1
+              ]
+            ],
+            "loc": [
+              [
+                "0x1f2",
+                63,
+                35,
+                1
+              ],
+              [
+                "0xdf",
+                41,
+                31,
+                0
+              ],
+              [
+                "0xdf",
+                35,
+                30,
+                0
+              ]
+            ],
+            "roster": "00 02 01 81 82 80 80 80 80",
+            "joined": "E8",
+            "save_count": 29,
+            "gold": 307,
+            "levels": [
+              10,
+              9,
+              10,
+              10
+            ],
+            "s5ae_589": "33 00"
+          }
+        },
+        "n6_source": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2b/frozen/n6-source.srm",
+          "sha256": "69ddbcd30c740bd1ea2dcca800342d485af7e6dfbb2b4866445202966c9a51c6",
+          "events": {
+            "counter": "37",
+            "e00F": "80",
+            "e058": "00",
+            "e0A4": "41",
+            "e0EC": "61",
+            "e148": "00",
+            "e150": "00",
+            "e154": "01",
+            "e1E0": "00",
+            "e166": "00",
+            "keys": [
+              [
+                "0x5006",
+                1
+              ],
+              [
+                "0x5007",
+                1
+              ],
+              [
+                "0x5008",
+                1
+              ]
+            ],
+            "loc": [
+              [
+                "0x1f2",
+                63,
+                35,
+                1
+              ],
+              [
+                "0xdf",
+                36,
+                31,
+                0
+              ],
+              [
+                "0xdf",
+                35,
+                30,
+                0
+              ]
+            ],
+            "roster": "00 02 01 81 82 80 80 80 80",
+            "joined": "E8",
+            "save_count": 30,
+            "gold": 307,
+            "levels": [
+              10,
+              9,
+              10,
+              10
+            ],
+            "s5ae_589": "27 00"
+          }
+        },
+        "played": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2c/frozen/played.srm",
+          "sha256": "bf713c7b219ac62832c6c9a2a04f3bcf98c020bc1a2f99303d6b113b65cff529",
+          "events": {
+            "counter": "37",
+            "e00F": "80",
+            "e058": "00",
+            "e0A4": "41",
+            "e0EC": "61",
+            "e148": "00",
+            "e150": "00",
+            "e154": "09",
+            "e1E0": "00",
+            "e166": "00",
+            "keys": [
+              [
+                "0x5006",
+                1
+              ],
+              [
+                "0x5007",
+                1
+              ],
+              [
+                "0x5008",
+                1
+              ]
+            ],
+            "loc": [
+              [
+                "0x1f2",
+                63,
+                35,
+                1
+              ],
+              [
+                "0xdf",
+                36,
+                31,
+                0
+              ],
+              [
+                "0xdf",
+                39,
+                14,
+                0
+              ]
+            ],
+            "roster": "00 02 01 81 82 80 80 80 80",
+            "joined": "E8",
+            "save_count": 31,
+            "gold": 307,
+            "levels": [
+              10,
+              9,
+              10,
+              10
+            ],
+            "s5ae_589": "27 00"
+          }
+        },
+        "steps": [
+          "snes-B2a: replay of step-0 snes-02 desynced in Lab 16 West (failed attempt); by hand through Lab 16 East to the world and 0xDF",
+          "chest 119 'Got 1 Mid Tonic!'; out west; world save (P2 source)",
+          "bike from below: 'Hold it right there!' ... 'You lowlifes can call me Johnny.'; no mount; 0x154 00->01; out; world save (N6 source)",
+          "bike: race started at once; no input; lost ('ROBOT: You're worthless!'), 0x154 01->09; out; world save"
+        ]
+      },
+      "return_B3": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B3/B3-return.sav",
+          "sha256": "e7eb8e1f5791a11999949ccda95aa39462af1bd033da52bef54ba184deb35d34"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B3/B3-return.sav.saveconv.sidecar.json",
+          "sha256": "3b82b0d49417ad64e83058fe72d9225cda7f976fe05ed5006145fcae9e200c18"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B3/report.json",
+          "sha256": "1a9c2ed0f5292de090896bb60393422a7e50e875943cbb95868c6e7452790db0"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+          "sha256": "7357cdc6cbd2a55952e3f43503da186675c0f6e79d69aa7bfcca9fdd44ed709a"
+        },
+        "status": "warning",
+        "warnings": [
+          "Experimental story crossing, stage 2b (gameplay acceptance pending): 2 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+        ],
+        "losses": [],
+        "story_writes": [
+          [
+            "canonical.progress.story_state.events[0x00F]",
+            "0x00",
+            "0x80"
+          ],
+          [
+            "canonical.progress.story_state.events[0x154]",
+            "0x00",
+            "0x09"
+          ],
+          [
+            "canonical.progress.locations[0].map_id",
+            "0x01F2",
+            "0x01F2"
+          ],
+          [
+            "canonical.progress.locations[0].x",
+            "0x21",
+            "0x3F"
+          ],
+          [
+            "canonical.progress.locations[0].y",
+            "0x2F",
+            "0x23"
+          ],
+          [
+            "canonical.progress.locations[0].facing",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.progress.locations[1].map_id",
+            "0x00D4",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[1].x",
+            "0x05",
+            "0x24"
+          ],
+          [
+            "canonical.progress.locations[1].y",
+            "0x3F",
+            "0x1F"
+          ],
+          [
+            "canonical.progress.locations[1].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.locations[2].map_id",
+            "0x00D4",
+            "0x00DF"
+          ],
+          [
+            "canonical.progress.locations[2].x",
+            "0x05",
+            "0x27"
+          ],
+          [
+            "canonical.progress.locations[2].y",
+            "0x3E",
+            "0x0E"
+          ],
+          [
+            "canonical.progress.locations[2].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.ds_world.entrance_x8",
+            "0x0108",
+            "0x01F8"
+          ],
+          [
+            "canonical.progress.ds_world.entrance_y8",
+            "0x0178",
+            "0x0118"
+          ]
+        ],
+        "transport_case": "story-crossing-2b-legB-return-snes-to-ds",
+        "result": "writes exactly 0x00F 00->80, 0x154 00->09, the tuples (primary 0x1F2,63,35) and copies (504,280); losses []"
+      },
+      "ds_checks_B3": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B3a/frozen/immediate.sav",
+          "sha256": "694e3c6bb09a469536bb60ff0e70f7229b43d94995607f52de7152c6878843a0"
+        },
+        "chest_119": "'It's empty!'",
+        "no_forced_race": "walked 0xDF past the bike into 0xE0: no Johnny scene, no race"
+      },
+      "ds_play_B4": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B4a/frozen/played.sav",
+        "sha256": "a55928c5af2a8ee0486a35327da2867d6f08a6499d813ecdc4194eae653a0c82",
+        "events": {
+          "counter": "3C",
+          "e00F": "80",
+          "e058": "00",
+          "e0A4": "41",
+          "e0EC": "61",
+          "e148": "0F",
+          "e150": "0D",
+          "e154": "09",
+          "e1E0": "00",
+          "e166": "75",
+          "keys": [
+            [
+              "0x5006",
+              1
+            ],
+            [
+              "0x5007",
+              1
+            ],
+            [
+              "0x5008",
+              1
+            ]
+          ],
+          "loc": [
+            [
+              "0x1f2",
+              114,
+              51,
+              1
+            ],
+            [
+              "0xe2",
+              61,
+              47,
+              0
+            ],
+            [
+              "0xe2",
+              56,
+              22,
+              1
+            ]
+          ],
+          "roster": "00 03 02 82 01 80 80 80 80",
+          "joined": "F8",
+          "save_count": 34,
+          "gold": 622,
+          "levels": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "ds_world": [
+            912,
+            408
+          ],
+          "w3_window": "ok",
+          "d5a_20ae_20ac_d6f": "1F 1F 08 03"
+        },
+        "pre_proto": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B3b/frozen/pre-proto.sav",
+          "sha256": "269dd7c4264ffeef9599f6d71a87002d88fdbfc0fcfa1a457a3354375a438987"
+        },
+        "steps": [
+          "0xE0 Mutants fled; world (81,31) checkpoint; Shelter on the world map",
+          "Proto Dome battles at (55.5,43) and (55,34) (0x150 ->04 ->0C)",
+          "Robo from below; DS anime cutscene; name entry 'RoboAA' fixed to 'Robo'; 'Who will stay behind?' default Marle, A; 0x150 ->0D, counter 37->3C",
+          "exit (114,51); world save"
+        ],
+        "roster_vs_step0": "00 03 02 82 01 80 80 80 80 joined F8 = DS-M = s06 (roster, reserve, joined); 0xD5A/0x20AE 17->1F and 0x20AC 08 game-written"
+      },
+      "join_B5": {
+        "output": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B5/B5-return.srm",
+          "sha256": "1c91964df85c239bc0528d0782d825c3adc666020dc3bae9da3d0de36d4867bc"
+        },
+        "sidecar_written": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B5/B5-return.srm.saveconv.sidecar.json",
+          "sha256": "e9acd6e9bb7a4f475cd296e7ae70a821f8b60c68feca340313b6e05ebf395c9f"
+        },
+        "report": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B5/report.json",
+          "sha256": "3da4ff48132b21d24ddef783177c5c7b859471ff367f57dd2421f22f4ab8d7e7"
+        },
+        "sidecar_used": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B3/B3-return.sav.saveconv.sidecar.json",
+          "sha256": "3b82b0d49417ad64e83058fe72d9225cda7f976fe05ed5006145fcae9e200c18"
+        },
+        "status": "warning",
+        "warnings": [
+          "Experimental story crossing, stage 2b (gameplay acceptance pending): 3 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+        ],
+        "losses": [],
+        "story_writes": [
+          [
+            "canonical.progress.story_state.events[0x000]",
+            "0x37",
+            "0x3C"
+          ],
+          [
+            "canonical.progress.story_state.events[0x148]",
+            "0x00",
+            "0x0F"
+          ],
+          [
+            "canonical.progress.story_state.events[0x150]",
+            "0x00",
+            "0x0D"
+          ],
+          [
+            "canonical.progress.locations[0].map_id",
+            "0x01F2",
+            "0x01F2"
+          ],
+          [
+            "canonical.progress.locations[0].x",
+            "0x3F",
+            "0x72"
+          ],
+          [
+            "canonical.progress.locations[0].y",
+            "0x23",
+            "0x33"
+          ],
+          [
+            "canonical.progress.locations[0].facing",
+            "0x01",
+            "0x01"
+          ],
+          [
+            "canonical.progress.locations[1].map_id",
+            "0x00DF",
+            "0x00E2"
+          ],
+          [
+            "canonical.progress.locations[1].x",
+            "0x24",
+            "0x3D"
+          ],
+          [
+            "canonical.progress.locations[1].y",
+            "0x1F",
+            "0x2F"
+          ],
+          [
+            "canonical.progress.locations[1].facing",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.progress.locations[2].map_id",
+            "0x00DF",
+            "0x00E2"
+          ],
+          [
+            "canonical.progress.locations[2].x",
+            "0x27",
+            "0x38"
+          ],
+          [
+            "canonical.progress.locations[2].y",
+            "0x0E",
+            "0x16"
+          ],
+          [
+            "canonical.progress.locations[2].facing",
+            "0x00",
+            "0x01"
+          ],
+          [
+            "canonical.party.roster[0]",
+            "0x00",
+            "0x00"
+          ],
+          [
+            "canonical.party.roster[1]",
+            "0x02",
+            "0x03"
+          ],
+          [
+            "canonical.party.roster[2]",
+            "0x01",
+            "0x02"
+          ],
+          [
+            "canonical.party.roster[3]",
+            "0x81",
+            "0x82"
+          ],
+          [
+            "canonical.party.roster[4]",
+            "0x82",
+            "0x01"
+          ],
+          [
+            "canonical.party.roster[5]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.roster[6]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.roster[7]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.roster[8]",
+            "0x80",
+            "0x80"
+          ],
+          [
+            "canonical.party.joined_mask",
+            "0xE8",
+            "0xF8"
+          ]
+        ],
+        "transport_case": "story-crossing-2b-legB-join-ds-to-snes",
+        "result": "writes exactly 0x000 37->3C, 0x148 00->0F, 0x150 00->0D, roster 00 03 02 82 01 80 80 80 80, joined E8->F8, the tuples (0x1F2,114,51); no DS bytes; losses [] (membership loss stripped); Robo's 0x41..0x4E stay FF; slots 2/3 unchanged"
+      },
+      "snes_join_checks": {
+        "immediate": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B5a/frozen/immediate.srm",
+          "sha256": "11a4682aa148f194ca931d6cd24aaa16b9b755e297930a0cd0a780d6d13061a1"
+        },
+        "party": "menu: Crono LV10, Robo LV10 235/235 MP 24, Lucca LV10",
+        "robo_status": "Tin Arm, Iron Helm, Titan Vest, Defender; PWR 21 SPD 6 HIT 9 EV 8 MAG 7 STAM 28 MDEF 12; attack/defense 39/74; EXP 1840 (= DS source)",
+        "proto_dome": "no battle at (55,43) or (55,34); no broken Robo; A at the platform: no scene; Marle standing in the room; exit landed (114,51)",
+        "techs": "field Tech list RocketPunch, Cure Beam (usable), Laser Spin (grey); Cure Beam healed Crono 144 -> 187",
+        "first_battle": "snes-B5c, 0xE0 three Mutants: bt.py with Robo tech 0 (Rocket Punch) and Lucca tech 0; won (after a failed attempt in snes-B5b, see failed_attempts)",
+        "robo_physical_attack": "B6 battle: Robo attacked on his own under Berserk",
+        "lab_32": "not repeated on the SNES receiving side of Leg B (the race there was native); converted race state checked in A4 and B3",
+        "swap_round_trip_and_N2b": {
+          "swap": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B5s1/frozen/swap.srm",
+            "sha256": "38f2238e4ab22fb0c309e2ce19af54f5b329af2be182a7e1b1511cf5774e37db",
+            "roster": "00 03 01 02 81 80 80 80 80",
+            "0x150": "0D->0E",
+            "equals": "DS-M-swap"
+          },
+          "swap_back": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B5s2/frozen/swap-back.srm",
+            "sha256": "e9094bd0f729a94a5c2315fd2528d289c321f1838ffdbd7e5141f6fd0017a556",
+            "roster": "00 03 02 01 82 80 80 80 80",
+            "0x150": "0E->0D",
+            "equals": "DS-M-back, SNES-L-swap"
+          }
+        }
+      },
+      "equipment_step_B6": {
+        "B6a": {
+          "output": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6a/B6a-return.sav",
+            "sha256": "5cc84cacc6dda973a853179f8e15fea65e3704c106d707f1a2491a3102fbec6e"
+          },
+          "sidecar_written": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6a/B6a-return.sav.saveconv.sidecar.json",
+            "sha256": "5f97fff319b62abc55cf35544a7ccfc81cca035b5e7e828719ab90df85e67be5"
+          },
+          "report": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6a/report.json",
+            "sha256": "debcf37f996ead623a3c14cf2a5a9cf580a7168e6600e78f5f70a791c2d82e63"
+          },
+          "sidecar_used": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B5/B5-return.srm.saveconv.sidecar.json",
+            "sha256": "e9acd6e9bb7a4f475cd296e7ae70a821f8b60c68feca340313b6e05ebf395c9f"
+          },
+          "status": "warning",
+          "warnings": [
+            "Experimental story crossing, stage 2b (gameplay acceptance pending): 0 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+          ],
+          "losses": [],
+          "story_writes": [
+            [
+              "canonical.progress.locations[0].map_id",
+              "0x01F2",
+              "0x01F2"
+            ],
+            [
+              "canonical.progress.locations[0].x",
+              "0x72",
+              "0x51"
+            ],
+            [
+              "canonical.progress.locations[0].y",
+              "0x33",
+              "0x1F"
+            ],
+            [
+              "canonical.progress.locations[0].facing",
+              "0x01",
+              "0x01"
+            ],
+            [
+              "canonical.progress.locations[1].map_id",
+              "0x00E2",
+              "0x00E1"
+            ],
+            [
+              "canonical.progress.locations[1].x",
+              "0x3D",
+              "0x36"
+            ],
+            [
+              "canonical.progress.locations[1].y",
+              "0x2F",
+              "0x0D"
+            ],
+            [
+              "canonical.progress.locations[1].facing",
+              "0x00",
+              "0x00"
+            ],
+            [
+              "canonical.progress.locations[2].map_id",
+              "0x00E2",
+              "0x00E1"
+            ],
+            [
+              "canonical.progress.locations[2].x",
+              "0x38",
+              "0x31"
+            ],
+            [
+              "canonical.progress.locations[2].y",
+              "0x16",
+              "0x07"
+            ],
+            [
+              "canonical.progress.locations[2].facing",
+              "0x01",
+              "0x03"
+            ],
+            [
+              "canonical.progress.ds_world.entrance_x8",
+              "0x0390",
+              "0x0288"
+            ],
+            [
+              "canonical.progress.ds_world.entrance_y8",
+              "0x0198",
+              "0x00F8"
+            ]
+          ],
+          "source": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B5c/frozen/b6-source.srm",
+            "sha256": "b29c701a25d24773329ed72d521f4d54cbd61b907b1288bc1a29528ad776b8cf"
+          },
+          "transport_case": "story-crossing-2b-legB-continuation-snes-to-ds",
+          "result": "empty story delta (tuples, copies (648,248))"
+        },
+        "ds_change": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B6b/frozen/equip.sav",
+          "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9",
+          "change": "weapon list empty (Tin Arm only); armor Titanium Vest -> Hide Tunic (Defense 74 -> 47); accessory Guardian Bangle -> Berserker Ring (Defense 45, Stamina 26); Attack 39"
+        },
+        "B6b": {
+          "output": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6b/B6b-return.srm",
+            "sha256": "5d43f729a4d1a3a45bac282e3fc54efd86c063562ad58c62f8d7cea3b7f35609"
+          },
+          "sidecar_written": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6b/B6b-return.srm.saveconv.sidecar.json",
+            "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+          },
+          "report": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6b/report.json",
+            "sha256": "4f4030a65ca2922154471e28fe65b220ba8d4bad62f992f6ae82908ef26fb5fc"
+          },
+          "sidecar_used": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B6a/B6a-return.sav.saveconv.sidecar.json",
+            "sha256": "5f97fff319b62abc55cf35544a7ccfc81cca035b5e7e828719ab90df85e67be5"
+          },
+          "status": "warning",
+          "warnings": [
+            "Experimental story crossing, stage 2b (gameplay acceptance pending): 0 event byte(s) take admitted counter, Arris Dome, Proto Dome, Lab 32 race, chest or Truce Inn changes made on the other platform; the Bike Key gain and the world-map location come from the source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and Extras bits). Otherwise the roster and joined mask stay target-owned, as do the inn, fair and other events. Not supported in the 2b window: entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped to another recorded roster before saving is supported), meeting Johnny without racing or winning the race, or the Bike Key and Robo's join in one conversion; convert a world save made before them, or use a default profile."
+          ],
+          "losses": [],
+          "story_writes": [
+            [
+              "canonical.progress.locations[0].map_id",
+              "0x01F2",
+              "0x01F2"
+            ],
+            [
+              "canonical.progress.locations[0].x",
+              "0x51",
+              "0x51"
+            ],
+            [
+              "canonical.progress.locations[0].y",
+              "0x1F",
+              "0x1F"
+            ],
+            [
+              "canonical.progress.locations[0].facing",
+              "0x01",
+              "0x01"
+            ],
+            [
+              "canonical.progress.locations[1].map_id",
+              "0x00E1",
+              "0x00E1"
+            ],
+            [
+              "canonical.progress.locations[1].x",
+              "0x36",
+              "0x36"
+            ],
+            [
+              "canonical.progress.locations[1].y",
+              "0x0D",
+              "0x0D"
+            ],
+            [
+              "canonical.progress.locations[1].facing",
+              "0x00",
+              "0x00"
+            ],
+            [
+              "canonical.progress.locations[2].map_id",
+              "0x00E1",
+              "0x00E1"
+            ],
+            [
+              "canonical.progress.locations[2].x",
+              "0x31",
+              "0x31"
+            ],
+            [
+              "canonical.progress.locations[2].y",
+              "0x07",
+              "0x07"
+            ],
+            [
+              "canonical.progress.locations[2].facing",
+              "0x03",
+              "0x03"
+            ]
+          ],
+          "source": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B6b/frozen/equip.sav",
+            "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+          },
+          "transport_case": "story-crossing-2b-legB-equipment-ds-to-snes",
+          "result": "empty story delta; Robo armor 0x5B, accessory 0xAB, attack 39, defense 45; 0x41..0x4E keep the template's 04 04 14 00 0A 00 00 20 00 00 00 40 04 00"
+        },
+        "snes_check": {
+          "immediate": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B6b/frozen/immediate.srm",
+            "sha256": "90c7b8c62b73150a3c2c0c6f0a08c3bcdeb3bea6dffa69bac56f7791ea4fd76b"
+          },
+          "after_battle_save": {
+            "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B6c/frozen/equip-checked.srm",
+            "sha256": "4eae9641474e06fc32a14f4e1dd0f9d9c1609380bfe9825a708a92564a4ae93c"
+          },
+          "status": "Tin Arm, Iron Helm, Hide Tunic, Berserker; attack 39, defense 45; PWR 21, STAM 26 (= DS source)",
+          "battle": "0xE0 three Mutants: Robo had no command menu (Berserk); battle record held helmet 7E, armor 5B, weapon 2E, accessory AB, defense 45 and effect bytes 04 04 14 00 0A 00 00 05 00 00 00 80 09 84; Robo took 7 per Mutant hit (143 -> 136 -> 129); won; Rocket Roll learned",
+          "cache": "during the battle Robo's WRAM 0x41..0x4E still held the stale template bytes; at the battle's end the game wrote 04 04 14 00 0A 00 00 05 00 00 00 80 09 84, which the next save holds",
+          "limit": "Robo's damage dealt was not isolated (Berserk hits mixed with Crono's and Lucca's actions); no same-equipment native control battle"
+        }
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "N1-joinedE8",
+      "expected": "J1 (J3 passes: the roster is a recorded Lucca layout)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; joined mask and story counter disagree: source joined mask 0xE8 at counter 0x3C; joined mask and story counter disagree: planned output joined mask 0xE8 at counter 0x3C",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N1-joinedE8/source.srm",
+        "sha256": "31c8ff4334af9d1af5315eeccebfc7ca07b906f9b3bb05e1b063e7bc82e3d510"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        }
+      }
+    },
+    {
+      "id": "N1-150-0C",
+      "expected": "J2, J3",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; party choice and story counter disagree: source 0x150&03 is 0x00 at counter 0x3C; roster is not a recorded layout for SNES without a Proto Dome choice: source 00 03 01 02 81 80 80 80 80; party choice and story counter disagree: planned output 0x150&03 is 0x00 at counter 0x3C; roster is not a recorded layout for DS without a Proto Dome choice: planned output 00 03 01 02 81 80 80 80 80",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N1-150-0C/source.srm",
+        "sha256": "83228a997620d5c4b9623a6b214d28eec9307738a2752147d1129e348d86c536"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        }
+      }
+    },
+    {
+      "id": "N1b-slip",
+      "expected": "J3 (plan's slip roster 00 03 02 82 01 04 80 80 80)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; roster is not a recorded layout for SNES with Lucca staying: source 00 03 02 82 01 04 80 80 80; roster is not a recorded layout for DS with Lucca staying: planned output 00 03 02 82 01 04 80 80 80",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N1b-slip/source.srm",
+        "sha256": "e0fd6a9ffd7cf22b216c07f8c248533f9f2a5f1f0f20d666cb7f363625f9ff48"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        }
+      }
+    },
+    {
+      "id": "N1b-slip-lucca",
+      "expected": "J3 (choice-consistent slip 00 03 01 02 81 04 80 80 80)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; roster is not a recorded layout for SNES with Lucca staying: source 00 03 01 02 81 04 80 80 80; roster is not a recorded layout for DS with Lucca staying: planned output 00 03 01 02 81 04 80 80 80",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N1b-slip-lucca/source.srm",
+        "sha256": "1734db81a893fd02125093abb3d48f91d9c716b19d87aafe834fcf4f81b32bb3"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        }
+      }
+    },
+    {
+      "id": "N2a",
+      "expected": "A1: roster, 0x150, primary",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; not a first-hop pair: roster differs; primary differs; events differ outside history entries: 0x0A4, 0x150",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N2a/source.srm",
+        "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/d10.sav",
+          "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51"
+        },
+        "sidecar": null
+      },
+      "note": "0x0A4 (61 vs 41) and the player guard also report"
+    },
+    {
+      "id": "N2b",
+      "expected": "J6",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; not supported in the 2b window: roster; not supported in the 2b window: a party change between two saves at counter 0x3C (a Proto Dome swap after a carried join). Convert a world save made before the swap, or use a default profile; roster is not a recorded layout for DS with Lucca staying: planned output 00 03 02 82 01 80 80 80 80",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N2b/source.srm",
+        "sha256": "38f2238e4ab22fb0c309e2ce19af54f5b329af2be182a7e1b1511cf5774e37db"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-B4a/frozen/played.sav",
+          "sha256": "a55928c5af2a8ee0486a35327da2867d6f08a6499d813ecdc4194eae653a0c82"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B5/B5-return.srm.saveconv.sidecar.json",
+          "sha256": "e9acd6e9bb7a4f475cd296e7ae70a821f8b60c68feca340313b6e05ebf395c9f"
+        }
+      },
+      "note": "played on the Leg B SNES swap branch (AM2)"
+    },
+    {
+      "id": "N3-counter37",
+      "expected": "J1, J2, J3, W11",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; story bits and counter disagree: source 0x148&0F is 0x0F at counter 0x37, not 0x00; story bits and counter disagree: source 0x150&0C is 0x0C at counter 0x37, not 0x00; joined mask and story counter disagree: source joined mask 0xF8 at counter 0x37; party choice and story counter disagree: source 0x150&03 is 0x02 at counter 0x37; roster is not a recorded layout for SNES before the join: source 00 03 01 02 81 80 80 80 80; not supported in the 2b window: roster, joined mask; story bits and counter disagree: planned output 0x148&0F is 0x0F at counter 0x37, not 0x00; story bits and counter disagree: planned output 0x150&0C is 0x0C at counter 0x37, not 0x00; party choice and story counter disagree: planned output 0x150&03 is 0x02 at counter 0x37",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N3-counter37/source.srm",
+        "sha256": "8bb53c8302e2460844a4346fc0a1cd5ad453b4fa6efd12140fbad9bd3dd9b89d"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        }
+      }
+    },
+    {
+      "id": "N4",
+      "expected": "player guard",
+      "unit_test": "tests/games/chrono_trigger/planners/test_story_crossing.py::test_an_unconfirmed_target_party_with_a_robo_gain_still_rejects",
+      "result": "passes (292 passed in the module)"
+    },
+    {
+      "id": "N5",
+      "expected": "Factory ban",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 2b window: story events 0x058; not supported in the 2b window: entering the Factory (0x058). Convert a world save made before entering it, or use a default profile",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N5/source.sav",
+        "sha256": "1937b2d941d108de4f2100eaad6c595c31d849041ba19367296ea529bf899afe"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4c/frozen/played.srm",
+          "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A6/A6-return.sav.saveconv.sidecar.json",
+          "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+        }
+      },
+      "note": "played by the A9 play-on agent: ds-A9a entered the Factory (0x058 00->04), left, world save at (115,37)"
+    },
+    {
+      "id": "N6",
+      "expected": "0x154 ban (race not run)",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 2b window: Johnny's race was won or not run (0x154). Convert a world save made before meeting Johnny, or use a default profile; 0x154&0F value 0x01 was never observed natively",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N6/source.srm",
+        "sha256": "69ddbcd30c740bd1ea2dcca800342d485af7e6dfbb2b4866445202966c9a51c6"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/inputs/D37.sav",
+          "sha256": "7c877728509441468c2cb9a6bf03eb90e3b745a2b4650d6e4a7ba88504dd0a6f"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+          "sha256": "7357cdc6cbd2a55952e3f43503da186675c0f6e79d69aa7bfcca9fdd44ed709a"
+        }
+      }
+    },
+    {
+      "id": "N7",
+      "expected": "A1; no strip",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; not a first-hop pair: roster differs; joined differs; primary differs; events differ outside history entries: 0x000, 0x148, 0x150",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N7/source.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": null
+      },
+      "note": "a first run with '--sidecar off' was a CLI usage refusal (conversions/N7-sidecar-off-usage)"
+    },
+    {
+      "id": "N8",
+      "expected": "D3 outside stage 1a",
+      "exit_code": 2,
+      "output_written": false,
+      "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; outside stage 1a: counter, roster, joined mask, story events 0x000, 0x148, 0x150",
+      "source": {
+        "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/N8/source.srm",
+        "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+      },
+      "inputs": {
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A2b/frozen/played.sav",
+          "sha256": "c83d00255de9783bd1999cb46bb71aa978b73ed4ce1dac61205bb94f600af72b"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+          "sha256": "e0ea17c9a6e85b68a1efdb2ba97edcd0ec8139882d7f50d58ee1bf5dcd5dbd54"
+        },
+        "profile": "chrono_trigger.ds.story_history_experimental"
+      }
+    },
+    {
+      "id": "N9",
+      "expected": "W12",
+      "unit_test": "tests/games/chrono_trigger/planners/test_story_crossing.py::test_the_bike_key_and_the_join_in_one_return_reject",
+      "result": "passes"
+    }
+  ],
+  "P2": {
+    "output": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/P2/P2-return.sav",
+      "sha256": "9e87f587bbf63fcfa2836800fd8c9d7a00599f6a80860128511e07182ffe8ffd"
+    },
+    "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/P2/P2-return.sav.saveconv.sidecar.json",
+      "sha256": "234baf7592551249ae7627d50cfad712904face57e002605c698dcf1eb0d5eba"
+    },
+    "report": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/P2/report.json",
+      "sha256": "d95159f6ea01ea2315b9556c3bfa9693856bbf57855c14bd6a04dbf614db198e"
+    },
+    "sidecar_used": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+      "sha256": "7357cdc6cbd2a55952e3f43503da186675c0f6e79d69aa7bfcca9fdd44ed709a"
+    },
+    "status": "warning",
+    "warnings": [
+      "Experimental story history, stage 1a (gameplay acceptance pending): 1 event byte(s) gain admitted chest or Truce Inn flag bits set on the other platform. Counter, roster, keys, location, inn, fair and other events stay target-owned."
+    ],
+    "losses": [],
+    "story_writes": [
+      [
+        "canonical.progress.story_state.events[0x00F]",
+        "0x00",
+        "0x80"
+      ]
+    ],
+    "source": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B2a/frozen/p2-source.srm",
+      "sha256": "611c8791f98a1a775d3e85e8af94f5c2c0673aab9dae4f7c013c69398808532c"
+    },
+    "profile": "chrono_trigger.ds.story_history_experimental",
+    "transport_case": "story-crossing-2b-P2-chest119-1a-snes-to-ds",
+    "result": "passes: stage 1a, writes exactly 0x00F 00->80, losses []"
+  },
+  "synthetic_inputs": {
+    "N1-joinedE8": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/synthetic/N1-joinedE8.srm",
+      "sha256": "31c8ff4334af9d1af5315eeccebfc7ca07b906f9b3bb05e1b063e7bc82e3d510"
+    },
+    "N1-150-0C": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/synthetic/N1-150-0C.srm",
+      "sha256": "83228a997620d5c4b9623a6b214d28eec9307738a2752147d1129e348d86c536"
+    },
+    "N1b-slip": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/synthetic/N1b-slip.srm",
+      "sha256": "e0fd6a9ffd7cf22b216c07f8c248533f9f2a5f1f0f20d666cb7f363625f9ff48"
+    },
+    "N1b-slip-lucca": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/synthetic/N1b-slip-lucca.srm",
+      "sha256": "1734db81a893fd02125093abb3d48f91d9c716b19d87aafe834fcf4f81b32bb3"
+    },
+    "N3-counter37": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/synthetic/N3-counter37.srm",
+      "sha256": "8bb53c8302e2460844a4346fc0a1cd5ad453b4fa6efd12140fbad9bd3dd9b89d"
+    },
+    "builder": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/synsnes.py",
+      "sha256": "8eed747862160d204eda2641dfc4a03d6bf7f4f81de1fa5d461cf0cf6ef9ebc6"
+    },
+    "base": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-A4c/frozen/played.srm",
+      "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    }
+  },
+  "plan_misses": [
+    "Inputs: the plan names S37-all without a path; S37 already holds three valid slots, so it served both legs (AM1). SNES outputs keep slots 2 and 3 unchanged.",
+    "Equipment step: Robo's only weapon before the Factory is the Tin Arm (no shop in reach sells an arm; the Hammer Arm chest is in the banned Factory), so the weapon could not change. The DS step changed armor (Titanium Vest -> Hide Tunic) and accessory (Guardian Bangle -> Berserker Ring) instead.",
+    "SNES 0x41..0x4E: the battle computed Robo's effect bytes from the new equipment and wrote them back at its end; the template's stale bytes did not show in the observed battle (Berserk and Protect applied, defense 45). The plan's expectation that a stale cache might matter was not borne out in this one battle.",
+    "Proto Dome on SNES: the second robot wave (0x150&08) did not trigger on the first approaches from below; it started only after repeated walks up into the robot row at x 54-56.5 from (55,33). The N2 lineage skipped it the same way.",
+    "N2b was played on the Leg B SNES swap branch instead of after Leg A step 8 (AM2): the Leg A SNES lineage stood west of Lab 32, and the Leg B branch is the same kind of control (a played SNES swap between two 0x3C saves).",
+    "N7 'without --sidecar-in': '--sidecar off' is a CLI usage refusal for the story profiles; the control was run with no sidecar argument (auto mode finds none beside the copied source).",
+    "Name entry: A presses that advance the dialogue type letters into Robo's name on both platforms (DS 'RoboAA', SNES 'AAbo'); deleted with B and fixed before START. SNES 0x5C6 stayed 00 in the A5 join (N2's 00 -> FF followed its delete-and-retype of all five letters).",
+    "Lab 32 no-forced-race on the SNES receiving side of Leg B is native (the race was played on SNES in B2); the converted race state was checked on SNES in A4 and on DS in B3 and A6.",
+    "DS join side effects 0x20AC (00 in the output, 08 natively) and 0xD6F (04, 03 natively) stay template-owned as planned (risk 2); menus, battles, swaps and the Dojo list showed no effect.",
+    "End of Time saves: the SNES save point refused until Gaspar's talks and one Spekkio talk (counter 4C, as native s10); the DS save point accepted a save at counter 49 (only at exact tiles with single-frame steps).",
+    "End of Time exchange: the DS live roster block did not change while swaps were applied on the Party screen; the save wrote the final order. The SNES WRAM roster changed with each swap.",
+    "The SNES X-menu exchange at the End of Time (counter 4C) only reorders active members; the reserve swap is the one-time Gaspar screen, which was reached again by a frame-exact replay."
+  ],
+  "failed_attempts": [
+    "snes-B2a: rt replay of step-0 snes-02 (steps 5..2575) from the B1 output desynced in Lab 16 West (ended at 0xD4 (29,37) instead of the (56,45) world save); cause not isolated (B1 differs from S37 only in save count and timer). Continued by hand in the same session; nothing saved before.",
+    "snes-B2a: bt.py looped on Marle's Aura with 0 MP; killed; the fight.py fallback finished the Lab 16 battle.",
+    "snes-B2a/sngo: rt route looped between Lab 16 West battles toward unreachable world exits; walked by hand through Lab 16 East.",
+    "snes-A4b: 0xE0 Mutant battle: the zsh wrapper passed '--aura 2' as one argument (bt.py refused) and the fight.py fallback left Crono KO'd; finished with bt.py (Lucca Flame Toss, Marle Aura), won.",
+    "snes-A4c: battle 1 at (55.5,43) again fell to fight.py through the same quoting bug (won).",
+    "ds-B4a: a world-menu save broke off inside the save menu on a GET_STATUS reply timeout; backed out with B and re-ran (no save happened in between).",
+    "snes-B5b: Robo's first SNES battle attempt (three Mutants) ran concurrently with DS driving; reply timeouts broke bt.py, the fight.py fallback dealt no damage, Crono was KO'd, L+R for 400 frames did not flee. Abandoned at Robo 11 HP with the enemies full; session stopped without saving; retried as snes-B5c from the same frozen save.",
+    "snes-B5c: the first bt.py run crashed on a STEP_FRAME reply timeout mid-battle; the second run won.",
+    "snes-B5s1: the first rt reload was refused (port 55402 busy with snes-B7a); no session was created; retried after freeport.",
+    "N7: first run used '--sidecar off' (CLI usage refusal, exit 2); folder kept as conversions/N7-sidecar-off-usage; re-run without a sidecar argument.",
+    "B7 (SNES play-on): the first R-Series driver run went no-menu after stray A presses left a target open; continued and won.",
+    "A9 (DS play-on): B3 password and the first crane code entered too early, repeated; one driver loop with Robo at 0 MP, stopped and finished without the tech option."
+  ],
+  "deviations": [
+    "AM1: S37 used as S37-all.",
+    "AM2: N2b played on the Leg B SNES swap branch.",
+    "Block-local harness patch pypatch/sitecustomize.py: 8 s UDP reply wait (host load); commands still sent once.",
+    "snbattle.sh fight.py fallback removed mid-block after it caused the snes-B5b KO.",
+    "snes-B5c was started with rt new on snes-B5a/frozen/immediate.srm rather than rt reload (same frozen bytes; no parent link in session.json).",
+    "Equipment step changed armor and accessory, not the weapon (see plan misses)."
+  ],
+  "tools": {
+    "block": [
+      "navb.sh (nav with battle handling)",
+      "newsess.sh",
+      "synsnes.py (SNES synthetic controls)",
+      "pypatch/sitecustomize.py (8 s reply wait)",
+      "snbattle.sh without the fight.py fallback",
+      "PLAYON-BRIEF.md (play-on agents)"
+    ]
+  },
+  "play_on": {
+    "A9_ds": {
+      "agent": "play-on subagent under this block's PLAYON-BRIEF.md; record in progress-A9.md and the A9 lines of declarations.log",
+      "start": "rt reload ds-A6a immediate -> ds-A9a (the converted join's immediate DS save)",
+      "saves": [
+        {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9a/frozen/n5-source.sav",
+          "sha256": "1937b2d941d108de4f2100eaad6c595c31d849041ba19367296ea529bf899afe",
+          "n": 36,
+          "counter": "3C",
+          "location": "0x1F2 (115,37)",
+          "roster": "00 03 01 02 81 80 80 80 80",
+          "note": "N5 source, 0x058 04"
+        },
+        {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9b/frozen/factory-b1.sav",
+          "sha256": "ffe0b650a6c9a2573e65d8053c64ed033f58335675bdd38e85d9a3a3e514da0a",
+          "n": 37,
+          "counter": "3C",
+          "location": "0xE5 (32,22) save point",
+          "roster": "00 03 01 02 81 80 80 80 80",
+          "native": "= d11 = d12; tuples = d11's"
+        },
+        {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9c/frozen/factory-pre-core.sav",
+          "sha256": "c4d83b41e25541fa8aa980a55c67ccfdc44859fd507d8160ebfbd8c753bd4e59",
+          "n": 38,
+          "counter": "3C",
+          "location": "0xE5 (32,22) save point",
+          "roster": "00 03 01 02 81 80 80 80 80",
+          "native": "= d12"
+        },
+        {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+          "sha256": "b57a00009bbdbe21f5f38878b2fdf663568bff8c3aea95fab6a4ae9b66d686a6",
+          "n": 39,
+          "counter": "49",
+          "location": "0x1D0 (24,22) save point",
+          "roster": "00 01 02 82 81 03 80 80 80",
+          "native": "= d13 (d13 is counter 4D, after Spekkio)"
+        }
+      ],
+      "route": "Factory: B1 hatch, B2 Hammer Arm and Robo console (0x058 04->05), B3 password (second try), right side (crane codes, Data Core, Archive Thunder Blade); crane-belt grinding to 13/13/13; generator; R-Series won on the first attempt (Crono and Marle); Proto Dome (Lucca rejoins); gate; End of Time",
+      "exchange": "Gaspar's dialogue opened the DS Party screen offering Robo, Marle and Lucca (Crono fixed). Four swaps applied: Marle<->Robo (Crono/Robo/Lucca), Marle<->Lucca (Crono/Robo/Marle), Robo<->Lucca (Crono/Lucca/Marle), Marle<->Lucca (Crono/Marle/Lucca, Robo in reserve); screenshots ds-A9d/screenshots/0075-0088. The live roster block read the old order during the screen; the save wrote 00 01 02 82 81 03 80 80 80.",
+      "failed_attempts": "none lost; the B3 password and the first crane code were entered too early and repeated; one driver loop (Robo at 0 MP told to use a tech) stopped and the battle finished without the tech option",
+      "unexplained": "factory-pre-core holds 0x058 = 65 against d12's 25 (bit 0x40; the B,B crane code sets 0x058&40 per the 2c gate); the End of Time reload shows locals 14/24/26/32/510 read 0, declared as per-case triples"
+    },
+    "B7_snes": {
+      "agent": "play-on subagent under this block's PLAYON-BRIEF.md; record in progress-B7.md and the B7 lines of declarations.log",
+      "start": "rt reload snes-B6c equip-checked -> snes-B7p1; Robo re-equipped Titan Vest and Defender (declared)",
+      "saves": [
+        {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B7p1/frozen/b1-entry.srm",
+          "sha256": "4d52015faa349b6b82bc6b8bc61842340d04dd42dc53cd9bd5e6e2455a0df306",
+          "n": 41,
+          "counter": "3C",
+          "location": "0xE5 (32,22) save point",
+          "roster": "00 03 02 82 01 80 80 80 80",
+          "native": "= s07 = s09"
+        },
+        {
+          "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm",
+          "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47",
+          "n": 42,
+          "counter": "4C",
+          "location": "0x1D0 (24,22) save point",
+          "roster": "00 01 02 82 81 03 80 80 80",
+          "native": "= s10 (s12 differs only in counter 4D)"
+        }
+      ],
+      "route": "Factory shutter (Robo override), B1 save point, B1 hatch, B2 console, B3 password, generator (escape, counter 3F); R-Series won at level 11 on the first attempt (Cyclone, Flame Toss); Proto Dome (Marle rejoins, counter 42 -> 45); gate; End of Time; the save point refused until Gaspar's talks and one Spekkio talk (counter 4C)",
+      "exchange": "'Who'll you replace?' offered Marle and Lucca (Crono greyed) with Robo in reserve (snes-B7p2 screenshot 2591); left with B, no swap. Apply check snes-B7x2: frame-exact replay of snes-B7p2 steps 5..4025 from the b1-entry reload reached the identical screen; Lucca -> Robo gave WRAM roster 00 01 03 82 81 02, then Marle -> Lucca gave 00 02 03 82 81 01 (screenshots 0004, 0006); no save. The X-menu exchange at counter 4C (snes-B7x1) only reorders active members.",
+      "failed_attempts": "none lost; the first R-Series driver run went no-menu (A presses during the pre-battle dialogue left a target open), confirmed by hand and continued; one mistyped menu sequence chose Item > Organize (counts unchanged)",
+      "note": "event 0x0A4 = 41 (native 61) comes from the S37 lineage (stage 2a Leg A), not from this leg"
+    }
+  }
+}

@@ -820,7 +820,7 @@
         "One window and one boundary (the Bike Key); the Factory and later eras are outside it.",
         "The Seed world save at counter 0x35 and counters outside the crossing windows reject; a hop that mixes windows rejects.",
         "The same profiles also implement the stage 2c window (Heckran to Zombor); see the story-crossing-2c scenario.",
-        "2b unplayed until its gate: the same profiles extend the 2300 A.D. window to Robo's join (counter 0x3C, docs/research/story-stage2b-plan.md). A return from 0x37 carries the roster, the joined mask and, on DS, Robo's name-entry and Extras bits; it is not part of this scenario. Its route bans (entering the Factory, a Proto Dome swap between two 0x3C saves (a join whose source swapped before saving is supported), meeting Johnny without racing or winning the race, the Bike Key and the join in one conversion) reject, with an earlier world save or a default profile as the fallback.",
+        "Robo's join (stage 2b) is a separate scenario; see story-crossing-2b.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -836,6 +836,47 @@
         "offline_manifests": [
           "data/story_crossing_transport_cases.json",
           "data/story_crossing_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "story-crossing-2b",
+      "evidence_level": "bounded experimental story crossing",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "A world save at counter 0x3C (after Robo's join) returning a join hop from a 0x37 world save onto the same original save, bound to a sidecar written by a story_crossing first hop; the source roster must be a natively recorded layout for its stay-behind choice.",
+      "transfers": [
+        "complete loss-free source-exact player state, including Robo's character record",
+        "story counter 0x37 -> 0x3C, 0x148, 0x150 and 0x154 (race lost), the source's recorded roster and joined mask F8",
+        "on DS, Robo's bit in 0xD5A and 0x20AE and the re-derived tech registry"
+      ],
+      "template_owned": [
+        "keys, magic access, DS-only script block, DS join bytes 0x20AC/0xD6F, music, battle cursor, DS locals, minimap and registries"
+      ],
+      "known_losses": [
+        "none accepted: unrecorded layouts, partial joins, reserve slips, route bans, fork or foreign sidecar reject output"
+      ],
+      "qualifications": [
+        "Changing Robo's weapon after a converted join is untested (no second arm exists before the Factory).",
+        "Factory and later saves, a won race, a Proto Dome swap between two 0x3C saves and the Bike Key plus the join in one conversion are rejected.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-crossing-2b-validation.md",
+          "docs/research/story-stage2b-plan.md"
+        ],
+        "data": [
+          "data/story_crossing_2b_runtime_validation.json",
+          "data/story_crossing_2b_reload_validation.json",
+          "data/story_stage2b_admission_evidence.json",
+          "data/story_stage2b_native_rosters.json"
+        ],
+        "offline_manifests": [
+          "data/story_crossing_2b_transport_cases.json",
+          "data/story_crossing_2b_reload_cases.json"
         ]
       }
     },

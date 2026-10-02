@@ -68,6 +68,9 @@ contain the publishable map and expectations.
 - [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.
+- [Story crossing stage 2b](story-crossing-2b-validation.md): Robo's join
+  carried across platforms in both directions, with in-game party, battle,
+  swap and play-on checks.
 - [Story crossing stage 2c](story-crossing-2c-validation.md): story progress
   from Heckran through Zombor across the era change, with era checks; one
   direction of the Zombor step is blocked.

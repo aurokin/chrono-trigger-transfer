@@ -385,7 +385,8 @@ NPC continues its dialogue.
 profiles plus a `story_crossing` group. The Bike Key boundary (2a) is a bounded
 experimental scenario; the 2c window passed its gameplay gate with one direction
 of the Zenan-to-Zombor step unplayed ([validation](../implementation/story-crossing-2c-validation.md));
-Robo's join (2b) is unplayed until its gate. They own story steps inside
+Robo's join (2b) passed its gate in both directions
+([validation](../implementation/story-crossing-2b-validation.md)). They own story steps inside
 two windows, and only on a sidecar-backed return whose ancestor,
 source and template are world saves of the same window, each with its counter on
 that counter's world map. A hop that falls outside the windows or mixes them is
@@ -427,8 +428,8 @@ swap between two `0x3C` saves, meeting Johnny without racing or winning the
 race, the Bike Key and the join in one conversion) are refused as `not
 supported in the 2b window` with the fallback to an earlier world save or a default profile. The
 stage 2a gameplay gate passed in both directions
-([validation](../implementation/story-crossing-validation.md)); the 2b gate has
-not run.
+([validation](../implementation/story-crossing-validation.md)), and so did the
+2b gate ([validation](../implementation/story-crossing-2b-validation.md)).
 
 The 2c window is Heckran to Zombor, across the era change: counter `0x51` on the
 1000 A.D. map `0x1F0`, and `0x57` and `0x5A` on the 600 A.D. map `0x1F1`.

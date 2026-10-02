@@ -750,7 +750,8 @@ and the [stage 1a evidence](../../data/story_stage1_admission_evidence.json).
 `chrono_trigger.snes.story_crossing_experimental` are experimental. The stage 2a
 gameplay gate passed in both directions
 ([validation](story-crossing-validation.md)); stage 2b,
-[Robo's join](#stage-2b-robos-join), is unplayed until its gate. They are the story-history profiles plus the `story_crossing` field
+[Robo's join](#stage-2b-robos-join), passed its gate in both directions
+([validation](story-crossing-2b-validation.md)). They are the story-history profiles plus the `story_crossing` field
 group, so the [stage 1a](#experimental-story-history-stage-1a) sidecar rules,
 command availability and first-hop behavior apply unchanged. The stage 1a
 profiles keep their exact ownership.
@@ -837,7 +838,9 @@ and the [stage 2 evidence](../../data/story_stage2_admission_evidence.json).
 
 The 2300 A.D. window also reaches counter `0x3C`: a world save after Robo
 joined at Proto Dome, normally at its exit (114,51)
-([plan](../research/story-stage2b-plan.md)). Its gameplay gate has not run.
+([plan](../research/story-stage2b-plan.md)). Its gameplay gate passed in both
+directions ([validation](story-crossing-2b-validation.md)); changing Robo's
+weapon after a converted join is untested.
 
 A return whose ancestor stands at `0x37` and whose source at `0x3C` is a join
 hop. It writes, from the source:

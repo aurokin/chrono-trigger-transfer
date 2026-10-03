@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "date": "2026-10-03",
+  "purpose": "Stage-2e plan: whether a save-point template can be turned into a world save (and the reverse), the minimal merged window (3a + 2d) with the field->world rule, admission table version 9, guards, a prototype and a gameplay gate.",
+  "plan": "docs/research/story-stage2e-plan.md",
+  "stage_3_plan": "docs/research/story-stage3-plan.md",
+  "stage_2d_plan": "docs/research/story-stage2d-plan.md",
+  "scratch_tools": "local-data/runtime-probe/story-stage2e-plan-20261003/ (fdiff.py, simulate.py, locals_reload.py, scan.py, proto/proto2e.py, proto/regress.py, proto/run.py, proto/run2.py, proto/run3.py, proto/cmp.py)",
+  "today_baseline": {
+    "case": "played DS N11-src (Medina world 0x4E) + K1 sidecar onto SNES a3-imm (End of Time 0x4D), chrono_trigger.snes.story_crossing_experimental, master 7d6524c",
+    "exit": 2,
+    "reasons": [
+      "crosses story-crossing windows: ancestor 3a, source 2d",
+      "0x199 bits 0x80 have no entry",
+      "0x19C bits 0x20 have no entry",
+      "0x1A2 bits 0x01 have no entry",
+      "0x1CF&80 is a scene byte and is never written"
+    ],
+    "note": "no player-guard, magic, lineage or location reason: exactly the window merge, three admissions and 0x1CF ownership block the hop"
+  },
+  "native_pairs": [
+    {
+      "label": "DS legA-4D -> N11-src (3a Leg A lineage)",
+      "field": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legA-4D.sav",
+        "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb"
+      },
+      "world": {
+        "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/N11-src.sav",
+        "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f"
+      },
+      "events": [
+        "0x000 4D->4E",
+        "0x199 2E->AE",
+        "0x19C 00->20",
+        "0x1A2 00->01",
+        "0x1CF 80->00"
+      ],
+      "tuples": {
+        "field": [
+          [
+            "0x1D0",
+            24,
+            22,
+            2
+          ],
+          [
+            "0x1D1",
+            5,
+            15,
+            0
+          ],
+          [
+            "0x1D0",
+            31,
+            16,
+            1
+          ]
+        ],
+        "world": [
+          [
+            "0x1F0",
+            116,
+            48,
+            3
+          ],
+          [
+            "0x024",
+            11,
+            12,
+            0
+          ],
+          [
+            "0x024",
+            7,
+            4,
+            1
+          ]
+        ]
+      },
+      "ds": {
+        "0x204A": "02->05",
+        "0x2050": "00 (both)",
+        "0x2129": "80->00",
+        "copies": "(432,192)->(928,384)",
+        "locals": {
+          "0x012": "18->0B",
+          "0x014": "16->0B",
+          "0x016": "02->00",
+          "0x024": "01->00",
+          "0x026": "02->00",
+          "0x1FE": "00->03"
+        },
+        "0x2082": "00->3C",
+        "0x209D": "00->10"
+      },
+      "bookkeeping": [
+        "checksum",
+        "0xD48 save count",
+        "0xD4C/0x21E8 timer",
+        "0xD58 field song 3E->3C"
+      ]
+    },
+    {
+      "label": "DS D-EoT (d13) -> D-pre (2d step 0)",
+      "field": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-EoT.sav",
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb"
+      },
+      "world": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-pre.sav",
+        "sha256": "8d8e8174e7c269d2d6646c2bc224ecf8171dc6db52883bd0dad46cbdf9b5ddc5"
+      },
+      "events": [
+        "0x000 4D->4E",
+        "0x199 2E->AE",
+        "0x19C 00->20",
+        "0x1A2 00->01",
+        "0x1CF 80->00"
+      ],
+      "ds": {
+        "0x204A": "02->05",
+        "0x2129": "80->00",
+        "copies": "(432,192)->(680,456)",
+        "locals": "the same six bytes",
+        "0x2082": "00->01",
+        "0x209D": "00->10"
+      },
+      "note": "world primary (0x1F0,85,57,3); secondary and tertiary as above"
+    },
+    {
+      "label": "SNES S-EoT (s12) -> S-pre (2d step 0, after a 2300 A.D. route detour)",
+      "field": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-EoT.srm",
+        "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456"
+      },
+      "world": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/S-pre.srm",
+        "sha256": "7a334ac13270336188b8e131ac769574f2ef17d4cb2f4cb01571105c40f3dfab"
+      },
+      "events": [
+        "the same five",
+        "detour: 0x011, 0x013, 0x058, 0x0A4 route bits; 0x14C and 0x1EE excluded"
+      ],
+      "other": "tuples; SNES 0x5AE song, 0x5AD RNG, 0x816..0x833 battle cursor, route characters/inventory; no SNES field byte outside the tuples and 0x1CF"
+    },
+    {
+      "label": "DS D-EoT -> N4-source (2300 A.D. world at 0x4D, Proto Dome pillar)",
+      "field": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/D-EoT.sav",
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb"
+      },
+      "world": {
+        "path": "local-data/runtime-probe/story-crossing-2d-20261002/inputs/N4-source.sav",
+        "sha256": "61f820c719af729006346249733aa0bd2c8ec4a3f2fdef35d33a571adbddfd74"
+      },
+      "events": [
+        "0x1CF 80->00 (0x14C excluded)"
+      ],
+      "ds": {
+        "0x204A": "02->05",
+        "0x2129": "80->00",
+        "locals": "End of Time locals replaced by {0x01C: 4D} after the Proto Dome Portal",
+        "0x2082": "00->05"
+      }
+    }
+  ],
+  "classification": {
+    "written_on_field_to_world": {
+      "tuples": "source (existing _location_writes)",
+      "ds_copies_0x2052_0x2055": "primary x 8 (existing _location_writes)",
+      "0x1CF": "00, location writer (new)",
+      "ds_0x204A": "5 (new)",
+      "ds_0x2050": "0 (new, a no-op at the End of Time)",
+      "ds_0x2129": "00 (new)"
+    },
+    "template_owned": [
+      "DS locals 0x28..0x227 (residue)",
+      "DS 0x2082 world song (selector runs before the controller; 2c trace, inferred)",
+      "DS area registry 0x209C..0x20AB",
+      "DS minimap, music history, bestiary",
+      "DS 0xD58 / SNES 0x5AE field song (0x1ED = 0)",
+      "battle cursor",
+      "0x14C"
+    ],
+    "pinned_not_written": [
+      "0x1ED = 0",
+      "0x197 = 0",
+      "DS 0x2138 = 07"
+    ]
+  },
+  "simulation": {
+    "tool": "local-data/runtime-probe/story-stage2e-plan-20261003/simulate.py",
+    "ds_legA-4D_plus_writes_vs_N11-src": [
+      "locals 6 bytes (0x012, 0x014, 0x016, 0x024, 0x026, 0x1FE)",
+      "0x2082 00/3C",
+      "0x209D 00/10",
+      "checksum, save count, timer, 0xD58"
+    ],
+    "ds_D-EoT_plus_writes_vs_D-pre": [
+      "the same classes; 0x2082 00/01"
+    ],
+    "snes_S-EoT_plus_writes_vs_S-pre": [
+      "detour route bytes, 0x5AE, 0x5AD, battle cursor; no field byte"
+    ]
+  },
+  "locals_reload_evidence": {
+    "tool": "local-data/runtime-probe/story-stage2e-plan-20261003/locals_reload.py",
+    "source": "every DS case of data/*reload_cases.json with a locals capture, deduplicated by (save, slot, capture)",
+    "world_boots": 274,
+    "world_boots_nonzero_locals": 261,
+    "world_boots_with_locals_difference": 0,
+    "field_boots": 30,
+    "field_boots_with_residue_cleared": 9,
+    "example_world_residue_at_end_of_time_indices": "cat-candy-ds-return-s3-trial (0x1F0): 0x016 = 02, 0x024 = 51, 0x026 = 39",
+    "verdict": "world loads restore saved locals verbatim; field maps replace them on entry; no world save with End of Time save-point residue has booted"
+  },
+  "reverse_direction": {
+    "reachable_in_minimal_2e": false,
+    "why": "save-point pairs (4C, 4D) lie below every world pair (4E..5A): a world ancestor with a save-point source is a counter regression, and an End of Time source at >= 0x4E is not a pair (W2). Prototype X2b. Also blocked by 'template location differs from the ancestor', D2 (fork) and the anchor join (source and template at one place); an End of Time save at >= 0x4E gets a named ban.",
+    "needed_when_2b_merges": [
+      "SNES: tuples, 0x1CF = 80",
+      "DS: 0x204A/0x2050/0x2129 = 2/0/80; copies = last world entry (54,24) before any pillar trip (inferred); save-point locals 0x012/0x014/0x016 and 0x022..0x026 (regeneration unproven: probe P0d never ran)"
+    ]
+  },
+  "window_2e": {
+    "merge": "3a + 2d; 2b stays a separate window (the full merge is 2f)",
+    "pairs": {
+      "0x4C": "0x1D0 (save point)",
+      "0x4D": "0x1D0 (save point)",
+      "0x4E": "0x1F0",
+      "0x51": "0x1F0",
+      "0x57": "0x1F1",
+      "0x5A": "0x1F1"
+    },
+    "kind_rule": "a record is a save-point record iff its window is 2e and its primary map is 0x1D0; one counter, one kind; save_point_of still requires a (counter, map) pair",
+    "story_masks": "2d's + 3a's + 0x199&80, 0x19C&20, 0x1A2&01",
+    "pins": "2d's at 4E..5A; at 4C/4D 3a's plus the three Medina bits clear",
+    "magic": "4C: 0x1E0&7F = 00, 0x0E1&02 = 00; >= 4D: 0x1E0&41 = 41, 0x0E1&02 = 02",
+    "w3": "0x2138 = 07; 0x2129 exempt on save-point records only",
+    "location_by_kinds": {
+      "field,field,field": "template-owned (3a)",
+      "world,world,world": "source-owned (2d)",
+      "field ancestor, world source, field template": "source-owned + 0x1CF = 00 + DS modes 5/0/00 (source <= 0x51)",
+      "same with ancestor < 0x4D": "rejected: leave ban",
+      "other": "unreachable in 2e",
+      "same with source > 0x51": "rejected: era ban"
+    },
+    "new_hops": [
+      "0x4D End of Time -> 0x4E/0x51 world, both directions (0x57/0x5A banned until a leg covers them)"
+    ],
+    "leave_ban": "not supported in the 2e window: Spekkio's grant and leaving the End of Time in one conversion. Convert a save made at the End of Time save point after the grant first, or use a default profile",
+    "new_guards": {
+      "LK": "location kinds; the leave, era and End of Time bans",
+      "L1'": "output map is the template's only when the source stands on the save point",
+      "L2": "apply the plan's story and crossing writes to the template and run the world-save test (prototyped)",
+      "D3'/D4/D5": "0x1CF dropped from changed events only on the field->world shape with 80 -> 00"
+    },
+    "location_owner_rule": "both return_failures (L1') and crossing_plan decide location ownership by the source's kind; keying on window.field would keep the template's location on every 2d world->world hop",
+    "era_ban": "not supported in the 2e window: leaving the End of Time and reaching 600 A.D. in one conversion. Convert a world save made in 1000 A.D. first, or use a default profile",
+    "end_of_time_after_medina_ban": "not supported in the 2e window: a save at the End of Time save point after Medina (counter 0x4E or later). Convert a world-map save instead, or use a default profile"
+  },
+  "admission_table_v9": [
+    {
+      "index": "0x199",
+      "mask": "0x80",
+      "merge": "bitfield",
+      "class": "story",
+      "observed": [
+        "0x00",
+        "0x80"
+      ],
+      "evidence": "0x1A1 Medina Portal obj0 fn0, gate-arrival branch (2d trace); native 4D->4E on two DS lineages and one SNES"
+    },
+    {
+      "index": "0x19C",
+      "mask": "0x20",
+      "merge": "bitfield",
+      "class": "story",
+      "observed": [
+        "0x00",
+        "0x20"
+      ],
+      "evidence": "position trigger over the Imps' house exit (mandatory to leave); also an imp talk"
+    },
+    {
+      "index": "0x1A2",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "evidence": "the same trigger"
+    },
+    {
+      "index": "0x1CF",
+      "mask": "0x80",
+      "note": "stays scene/never for the delta; the method names the location writer as its only writer, on a field->world return"
+    }
+  ],
+  "prototype": {
+    "patch": "local-data/runtime-probe/story-stage2e-plan-20261003/proto/proto2e.py",
+    "gaps": [
+      "W3 exempts 0x2129 on every 2e record"
+    ],
+    "regression": {
+      "cases": "all of data/story_crossing*_transport_cases.json",
+      "byte_identical": 50,
+      "different": 0
+    },
+    "runs": [
+      {
+        "id": "PA",
+        "direction": "ds-to-snes",
+        "source": {
+          "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/N11-src.sav",
+          "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f"
+        },
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-3a-20261003/snes-A4a/frozen/a3-imm.srm",
+          "sha256": "cdc43dcffc5bc7b0e368ffa7db8aa02575f5c8e4cb6fe3b77c353fe3a6772b21"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K1/K1-return.sav.saveconv.sidecar.json",
+          "sha256": "a197df7da821695aab0cabde3886680f472ea18fa38d81978d73d227d9deb4ba"
+        },
+        "result": "pass, stage 2e",
+        "writes": [
+          "0x000 4D->4E",
+          "0x199 2E->AE",
+          "0x19C 00->20",
+          "0x1A2 00->01",
+          "0x1CF 80->00",
+          "tuples (0x1F0,116,48,3), (0x024,11,12,0), (0x024,7,4,1)"
+        ],
+        "output": {
+          "path": "local-data/runtime-probe/story-stage2e-plan-20261003/proto/conv/PA/out.srm",
+          "sha256": "fbde176d7c2e69af6577ff8f27a3f5071c48afadf518add97837a734f3d6f6ae"
+        },
+        "template_diff": "those bytes plus the ordinary timer",
+        "note": "played source with a stand-in ancestor: N11-src descends from legA-4D, not from K1-return (never booted); story records equal, lineage markers pass"
+      },
+      {
+        "id": "PB",
+        "direction": "snes-to-ds",
+        "source": {
+          "path": "local-data/runtime-probe/story-stage2e-plan-20261003/proto/syn/PB-src.srm",
+          "sha256": "5e6e9d4957791c8d8b2626d5289cdf31c9eae50aa02d8a5994875cc431cfea21",
+          "synthetic": "K3-return + counter 4E, Medina bits, 0x1CF 00, Medina tuples at (85,57)"
+        },
+        "template": {
+          "path": "local-data/runtime-probe/story-crossing-3a-20261003/ds-B4a/frozen/b3-imm.sav",
+          "sha256": "dcbb1b7bcb3c16c1f1f07555bf044decacd327967ae94d9d7daed6fe40d7b066"
+        },
+        "sidecar": {
+          "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K3/K3-return.srm.saveconv.sidecar.json",
+          "sha256": "a67b5d50322b4aeee4944c2bc48cb032aa0d67683fe8ca35486438d4afc68a40"
+        },
+        "result": "pass, stage 2e",
+        "writes": [
+          "the PA events and 0x1CF",
+          "tuples",
+          "copies (680,456)",
+          "0x204A 02->05",
+          "0x2050 00->00",
+          "0x2129 80->00"
+        ],
+        "output": {
+          "path": "local-data/runtime-probe/story-stage2e-plan-20261003/proto/conv/PB/out.sav",
+          "sha256": "83d4befcc207edc558c68f87983958b7c3002a3f3f3ace39cb593e1b137de1f5"
+        },
+        "template_diff": "exactly the writes and the checksum",
+        "vs_native_N11-src": "locals, 0x2082, 0x209D, tile, and the Leg B lineage differences",
+        "report_finding": "template_compatibility incompatible (End of Time band vs 1000 A.D. band); outcome line says continuation blocked although the conversion succeeds"
+      },
+      {
+        "id": "KA",
+        "result": "PA output back onto N11-src with its sidecar: empty story delta"
+      },
+      {
+        "id": "KB",
+        "result": "PB output back onto PB-src with its sidecar: empty story delta"
+      },
+      {
+        "id": "X1",
+        "inputs": "played N11-src + A1 anchor sidecar (ancestor 0x4C) onto B7p2",
+        "reasons": [
+          "leave ban"
+        ],
+        "without_ban": "passes (O1 moves the grant and the location moves)"
+      },
+      {
+        "id": "X2b",
+        "inputs": "synthetic End of Time save at 0x4E from K1-return + K1 sidecar onto a3-imm",
+        "reasons": [
+          "source fails the world-save test (6 problems)",
+          "outside the story-crossing windows: source counter 0x4E on map 0x1D0",
+          "planned output counter 0x4E on map 0x1D0 is not a pair of the 2e window",
+          "End of Time after Medina ban"
+        ]
+      },
+      {
+        "id": "X3",
+        "inputs": "PB-src without 0x199&80",
+        "reasons": [
+          "W11 source 0x199&80",
+          "Medina door ban",
+          "W11 planned output"
+        ]
+      },
+      {
+        "id": "X4",
+        "inputs": "b3-imm with 0x2050 = 2 as template",
+        "reasons": [
+          "G3' template fails the save-point test: DS 0x2050 is 2, not 0",
+          "template differs from the recorded origin (fork)"
+        ]
+      },
+      {
+        "id": "X5",
+        "inputs": "PA with chrono_trigger.snes.story_history_experimental",
+        "reasons": [
+          "template fails the world-save test (2 problems)",
+          "outside stage 1a: counter, primary map, story events 0x000, 0x199, 0x19C, 0x1A2, 0x1CF"
+        ]
+      },
+      {
+        "id": "X6",
+        "inputs": "N11-src at counter 0x4D, Medina bits cleared",
+        "reasons": [
+          "outside the story-crossing windows: source counter 0x4D on map 0x1F0",
+          "D3' story events 0x1CF; 0x1CF&80 is a scene byte and is never written",
+          "L1"
+        ]
+      },
+      {
+        "id": "X7",
+        "inputs": "N11-src with 0x0A6&02",
+        "reasons": [
+          "Bangor ban",
+          "D3' 0x0A6; 0x0A6 bits 0x02 have no entry"
+        ]
+      },
+      {
+        "id": "X8",
+        "inputs": "PB onto b3-imm with one inventory byte changed",
+        "reasons": [
+          "template differs from the recorded origin (fork)"
+        ]
+      },
+      {
+        "id": "X57",
+        "inputs": "N11-src set to 0x57 on (0x1F1,31,56) with 2c and cave bits",
+        "reasons": [
+          "era ban"
+        ]
+      },
+      {
+        "id": "L2-neg",
+        "inputs": "PA and PB with the 0x1CF write removed",
+        "reasons": [
+          "planned output fails the world-save test: event 0x1CF is 0x80, not 0"
+        ],
+        "note": "both directions"
+      },
+      {
+        "id": "W-frog",
+        "inputs": "2d Leg A return source + 0x1E0&10, A1 sidecar onto S-pre-all",
+        "reasons": [
+          "player guard",
+          "W5a",
+          "0x1E0&7F value 0x57 was never observed natively",
+          "W5"
+        ]
+      }
+    ],
+    "changed_reason_sets": {
+      "2d N7": "loses D3' story events 0x1E0 and the planned-output W13 (the output reads the tech plan's 0x1E0, which keeps the template's 47); still: player guard, W13 source, W5a, W5",
+      "3a N11": "the leave ban alone",
+      "unchanged": [
+        "2d N4",
+        "3a N1 (sidecar lineage refusal first)"
+      ]
+    },
+    "mechanism_rerun": "first run substituted the source 0x1CF into the ancestor and had no L2; rerun with the skip set and L2 on writes: PA/PB outputs byte-identical (fbde176d..., 83d4befc...), same verdicts; X5 now also lists 0x1CF"
+  },
+  "gameplay_gate_2e": {
+    "tile": "(85,57) on 0x1F0",
+    "step_0": [
+      "S0-0 DS first: boot the prototype output PB (83d4befc), capture locals/location/world song, walk, enter and leave Medina Portal, world save; stop if it fails",
+      "S0-1 DS: boot K1-return, immediate save, reload (k1-imm)",
+      "S0-2 SNES: boot K3-return, the same (k3-imm)",
+      "S0-3 SNES: from S-4D, pillar, Medina, (85,57), world save (S-4E)",
+      "S0-4 required DS: from D-4D, the same (D-4E)"
+    ],
+    "leg_E": "DS from k1-imm to Medina, world save; return onto a3-imm with K1 sidecar; SNES checks (position, load text, no arrival replay, pillar to and from the End of Time, save point, Gaspar, Spekkio practice talk, magic battle, cave first-entry ambush); K back onto E-src; chain: SNES Heckran to 0x51 and return onto E-src",
+    "leg_F": "SNES from k3-imm to Medina, world save; return onto b3-imm with K3 sidecar; DS checks (boot locals equal saved, position, 1000 A.D. tag and minimap, live world-song RAM vs D-4E, Medina and End of Time checks, world re-save diff after a field map, magic battle); K back onto F-src; chain: DS Heckran to 0x51 and return onto F-src",
+    "leg_G_optional": "4D -> 51 in one hop from k1-imm onto a3-imm",
+    "controls": [
+      "X1 played (exists)",
+      "X2 played in the gate (End of Time save at 0x4E; End of Time ban)",
+      "X3-X8 synthetic",
+      "X9 L2 (prototype L2-neg)",
+      "X10 era ban (X57)",
+      "X11 world->world 0x1E0 gain (W-frog)"
+    ]
+  },
+  "existing_saves": {
+    "K1-return": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K1/K1-return.sav",
+      "sha256": "daa93337c64798b444b1359669c3acdf64e205dd6a8b848f4173e8c76f9dce90",
+      "note": "never booted"
+    },
+    "K3-return": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K3/K3-return.srm",
+      "sha256": "6668be43a04c843e4e692c7893b9eae0dac123fb1fc138bfd8b407a495f2fbe1",
+      "note": "never booted"
+    },
+    "S-4D": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/S-4D.srm",
+      "sha256": "3269117218dd3b73911df8d0d6644f489f90830e01ebb69b84de728aa1e73fa3"
+    },
+    "D-4D": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4D.sav",
+      "sha256": "6c4309056e98c12c0c7c4eab02ff8bfcc77e137c2aa8a6dccf36901c18b5c650"
+    },
+    "B7p2": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2.srm",
+      "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+    },
+    "A1_sidecar": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+      "sha256": "7bf4ac10272c9e0391b526249d7af6bbd2a29e8701149f9794ece079a6fa3554"
+    }
+  },
+  "missing_native_saves": [
+    "a SNES Medina world save on a 3a lineage (S0-3)",
+    "any End of Time save at >= 0x4E (X2, played in the gate)",
+    "a boot of K1-return and K3-return (S0-1, S0-2)",
+    "any world save holding End of Time save-point residue (Leg F)",
+    "for the reverse direction (2f only): probe P0d and world saves at 0x42/0x45"
+  ],
+  "risks": [
+    "Most likely wrong: the End of Time DS residue (save-point locals, 0x2082 = 00, 0xD58 = 3E) is harmless on a 1000 A.D. world boot",
+    "0x1CF becomes location-owned on one hop shape",
+    "0x2129 meaning unknown; 00 matches every census world save",
+    "merge relabels 2d/3a report stages and changes two control reason sets",
+    "magic guards thinner on 2d world->world hops (tech_owns_magic true): still rejected by player guard, W5a, W5 and D5; pinned by a test",
+    "the leave ban is strict",
+    "progression-band report says continuation blocked on a successful SNES->DS field->world return",
+    "the prototype simplifies W3"
+  ],
+  "limits": [
+    "two DS lineages and one SNES lineage (with a detour) for the native diff",
+    "PB's source is synthetic",
+    "no new static traces; world-map reads of locals untraced"
+  ],
+  "report_finding_decision": "fix in 2e (report-only): when a story-crossing return owns the location, the band check compares the source band with the output band",
+  "review": {
+    "date": "2026-10-03",
+    "changes": [
+      "S0-0 boot first; S0-4 required",
+      "location ownership by source kind in return_failures and crossing_plan",
+      "real 0x1CF skip-set mechanism and L2 on writes, prototype rerun",
+      "PA stand-in ancestor",
+      "only 4E/51 admitted; era ban",
+      "reverse argument cites guards; End of Time ban",
+      "world->world 0x1E0 test",
+      "guard renamed LK; continuation-blocked decided"
+    ]
+  }
+}

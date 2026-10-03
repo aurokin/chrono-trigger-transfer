@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "date": "2026-10-03",
+ "purpose": "Stage-3b gameplay gate S0-0 risk check: does a DS End of Time save-point boot survive the 2300 A.D. world template's residue in the prototype arrive output QB (SNES B7p2 -> DS onto the B6b origin)?",
+ "plan": "docs/research/story-stage3b-plan.md#step-0-no-conversion",
+ "evidence": "data/story_stage3b_admission_evidence.json",
+ "block": "local-data/runtime-probe/story-stage3b-s0-20261003",
+ "declarations": "local-data/runtime-probe/story-stage3b-s0-20261003/declarations.log",
+ "repo_head": "86c195e3e7402e86b5d4ba8cb77230ed3595cf94",
+ "rules": "ordinary input through the runtime harness only once booted; no cheats, savestates, fast forward or in-emulator memory writes; save-point save + rt freeze + fresh rt reload; DS port 55403 only, one emulator at a time; no session deleted. Inputs V2/V3 were edited offline before boot (synthetic diagnostics)",
+ "harness_patch": "block-local pypatch/sitecustomize.py (8 s RetroArch reply wait), copied from the 2e step-0 block",
+ "inputs": {
+  "V1": {
+   "path": "local-data/runtime-probe/story-stage3b-s0-20261003/inputs/V1-QB.sav",
+   "sha256": "b7a8ec4f3871f22e593e10ffb0b40f36f541bba06db003dd8e9facc5300da0c2",
+   "kind": "prototype QB output as produced (B7p2 -> DS onto the B6b origin)",
+   "origin": "local-data/runtime-probe/story-stage3b-plan-20261003/proto/conv/QB/out.sav"
+  },
+  "V2": {
+   "path": "local-data/runtime-probe/story-stage3b-s0-20261003/inputs/V2-QB-locals.sav",
+   "sha256": "8301a9a5c744794cbf6c554affedb9a3da198355e57f655703e8200ad7891b17",
+   "kind": "SYNTHETIC DIAGNOSTIC, not a converter output: QB with slot locals 0x28..0x227 copied from native D-4C (7 bytes: 0x3A, 0x3C, 0x3E, 0x44, 0x4A, 0x4C, 0x4E); slot-1 checksum recomputed"
+  },
+  "V3": {
+   "path": "local-data/runtime-probe/story-stage3b-s0-20261003/inputs/V3-QB-locals-2082-D58.sav",
+   "sha256": "f2f260191a85fc8e94796a1a4b5a1c58a3b42f17612ad6d4733725346cac5955",
+   "kind": "SYNTHETIC DIAGNOSTIC, not a converter output: V2 plus 0x2082 = 00 (QB 05) and 0xD58 = 3E (QB 2D); slot-1 checksum recomputed"
+  },
+  "V4": {
+   "path": "local-data/runtime-probe/story-stage3b-s0-20261003/inputs/V4-D4C.sav",
+   "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+   "kind": "native D-4C baseline (3a R1)",
+   "origin": "local-data/runtime-probe/story-crossing-3a-20261003/ds-R1d/frozen/d4c.sav"
+  }
+ },
+ "common_checks": {
+  "position": "0x1D0 End of Time save point (24,22), field (24.5,23.0); hub screen, End of Time minimap, HUD Crono/Marle/Lucca",
+  "save_point": "X menu Save icon ('Save: Record current progress.') opens the file list",
+  "gaspar": "from (30.875,22.0) facing left: 'You needn't be in such a rush. Before you go, have a look past the door behind me...' (no Party screen)",
+  "spekkio": "0x1D1 via the door (31,15); from (7.5,9.12) facing down, no laps: 'No cheatin'! I've got my eye on you!' then 'Do it over! From the door, clockwise along the wall, three times!' (pre-grant); counter 4C, 0x1E0 00, 0x0E1 00 after",
+  "pillar": "Medina pillar: A at (14.375,8.25) and (14.375,8.0) gives no prompt (pillars shut before the grant; same on the native baseline)",
+  "party": "X menu: Crono, Marle, Lucca active; Robo reserve; location 'The End of Time'",
+  "visible_problems": "none (no crash, black screen, wrong position or scene); music not audible through the harness"
+ },
+ "runs": [
+  {
+   "id": "V1",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V1a",
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V1b"
+   ],
+   "route": "by hand (the steps checks.sh later scripted), then dssp.sh",
+   "review_shots": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V1a/screenshots/0000..0023",
+   "boot": "identity pass; comparison: eight reviewed DS character triples, the save-point tertiary triple (31,16,1)->(24,22,2), and locals already regenerated at the boot capture: 0x012 00->18, 0x014 00->16, 0x016 00->02, 0x01C 3C->00, 0x022 01->00, 0x024 00->01, 0x026 00->02 (= D-4C's values)",
+   "resave_save_count": "42 -> 43",
+   "resave_diff_vs_input": "checksum; locals 0x00E 00->01, 0x012 00->18, 0x014 00->16, 0x016 00->01, 0x01C 3C->00, 0x022 01->00, 0x024 00->01, 0x026 00->02; primary facing 0x42C 02->01; save count 0xD48; timer 0xD4C/0x21E8; 0xD58 2D->3E; 0x20B6 04->1C; file trailer 0x7828..0x79A3 (12 bytes, outside the slots) rewritten to D-4C's value. 0x2082 stays 05. No event, tuple, mode, copy, roster or character byte",
+   "reload": "eight triples + tertiary (31,16)->(24,22) + locals 0x00E 01->00; on the save point; live 0x2082 mirror 0x0FCC10 = 05, 0xD58 mirrors 0x760F4/0x1D09AE/0x73210 = 3E",
+   "resave": {
+    "path": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V1a/frozen/v1-resave.sav",
+    "sha256": "a2727b827505fffcdb5bcc9bbe76c13ea6c0ac2f3fff5d84e155c5d095be1b1b"
+   }
+  },
+  {
+   "id": "V2",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V2a",
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V2b"
+   ],
+   "route": "local-data/runtime-probe/story-stage3b-s0-20261003/checks.sh then local-data/runtime-probe/story-stage3b-s0-20261003/dssp.sh",
+   "review_shots": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V2a-review.png",
+   "boot": "identity pass; eight triples + save-point tertiary triple; locals exact",
+   "resave_save_count": "42 -> 43",
+   "resave_diff_vs_input": "checksum; locals 0x00E 00->01, 0x016 02->01; facing 0x42C 02->01; save count; timer; 0xD58 2D->3E; 0x20B6 04->1C; trailer 12 bytes. 0x2082 stays 05",
+   "reload": "eight triples + tertiary + locals 0x00E; on the save point; 0x0FCC10 = 05",
+   "resave": {
+    "path": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V2a/frozen/v2-resave.sav",
+    "sha256": "758813e329948ef7dbda5ddd121fdcb01b18b64a0678139492eed446b1e67c8d"
+   }
+  },
+  {
+   "id": "V3",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V3a",
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V3b"
+   ],
+   "route": "local-data/runtime-probe/story-stage3b-s0-20261003/checks.sh then local-data/runtime-probe/story-stage3b-s0-20261003/dssp.sh",
+   "review_shots": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V3a-review.png",
+   "boot": "identity pass; eight triples + save-point tertiary triple; locals exact",
+   "resave_save_count": "42 -> 43",
+   "resave_diff_vs_input": "checksum; locals 0x00E 00->01, 0x016 02->01; facing 0x42C 02->01; save count; timer; 0x20B6 04->1C; trailer 12 bytes",
+   "reload": "eight triples + tertiary + locals 0x00E; on the save point; 0x0FCC10 = 00",
+   "resave": {
+    "path": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V3a/frozen/v3-resave.sav",
+    "sha256": "aa209a1044b82c2c2f2c0bca1f565a2d6a0ae1d3f4358b964be2e4b45e1b8c0e"
+   }
+  },
+  {
+   "id": "V4",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V4a",
+    "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V4b"
+   ],
+   "route": "local-data/runtime-probe/story-stage3b-s0-20261003/checks.sh then local-data/runtime-probe/story-stage3b-s0-20261003/dssp.sh",
+   "review_shots": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V4a-review.png",
+   "boot": "identity pass; eight triples + save-point tertiary triple; locals exact",
+   "resave_save_count": "40 -> 41",
+   "resave_diff_vs_input": "checksum; locals 0x00E 00->01, 0x016 02->01; facing 0x42C 02->01; save count; timer. Trailer and 0x20B6 (1D) unchanged",
+   "reload": "eight triples + tertiary + locals 0x00E; on the save point; 0x0FCC10 = 00",
+   "resave": {
+    "path": "local-data/runtime-probe/story-stage3b-s0-20261003/ds-V4a/frozen/v4-resave.sav",
+    "sha256": "23e58d18fdb077de6b60f52aae3bf19a8e9dfb8597c32073df413869b67b1624"
+   }
+  }
+ ],
+ "cross_checks": {
+  "v1_vs_v2_resave": "checksum and timer only: the game regenerated all of QB's world-residue locals; supplying D-4C's locals changes nothing",
+  "v2_vs_v3_resave": "checksum and 0x2082 only (05 vs 00): a save-point save does not rewrite 0x2082; 0xD58 is rewritten to the native 3E by every save",
+  "trailer": "file bytes 0x7828..0x79A3 (outside the three slots) were rewritten to D-4C's value by every QB-family save; meaning not decoded"
+ },
+ "verdict": {
+  "plain_qb_safe": true,
+  "summary": "QB boots on the End of Time save point and behaves like native D-4C in every check: save point, Gaspar, Spekkio's pre-grant talk, shut pillars, party, save and fresh reload. The world-residue locals are regenerated by the boot; 0xD58 turns native at the first save.",
+  "bytes_3b_must_write": [],
+  "residual": "0x2082 = 05 (template world value; native End of Time 00) survives a save-point re-save. Nothing visible at the End of Time; its effect after a world-map entry is not tested here (Leg H; 2e S0-0 saw a world entry rewrite it)"
+ },
+ "not_verified": [
+  "music (not audible through the harness)",
+  "any pillar trip or world-map entry from a QB lineage (pillars shut before the grant)",
+  "battles"
+ ],
+ "failed_attempts": [
+  "V1a: A on the save point did nothing (DS saves via the X menu Save icon)",
+  "V1a: rt route 0x1D0 from Spekkio's room stopped twice (his second text still open, then blocked at (7.5,9.12)); nav 14 8 there returned unreachable (other map); walked out by hand"
+ ]
+}

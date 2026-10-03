@@ -609,3 +609,19 @@ files. During the legs, also play:
   refresh are static or inferred.
 - **The SNES `0x49` refusal** is a single observation.
 - **Map labels** come from the mcred location list and are navigation labels.
+
+
+## S0-0 result (October 3)
+
+S0-0 passed ([findings](../../data/story_stage3b_s0.json)). The plain prototype
+output QB booted on DS on the End of Time save point (24,22) and matched native
+D-4C in every check: the hub screen and minimap, the save point, Gaspar's and
+Spekkio's pre-grant talk (counter stays `0x4C`), the party (Crono, Marle and Lucca
+active, Robo in reserve) and a clean save-point save, freeze and reload. The
+game had already rewritten the 2300 A.D. world-residue locals to native values in
+the boot capture, before any input, and the re-save also rewrote `0xD58`. Supplying
+native locals (variant 2) or also `0x2082`/`0xD58` (variant 3) changed nothing,
+so neither fallback F1 nor F2 is needed. `0x2082 = 05` survives a save-point
+re-save (native 00) with no visible effect; the first world-map entry, which
+rewrote this byte in the 2e step 0, belongs to Leg H. Variants 2 and 3 were
+synthetic diagnostic files, not converter outputs.

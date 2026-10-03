@@ -25,7 +25,12 @@ access, observed ``0x00`` and ``0x47``), which only the tech plan writes; Robo's
 ``0x0E2&01`` is nominated. Version 9 (stage 2e, docs/research/story-stage2e-plan.md) adds the
 story bitfields ``0x199&80``, ``0x19C&20`` and ``0x1A2&01`` (the Medina arrival); ``0x1CF&80``
 stays a scene byte the event delta never writes, and its method names the story-crossing
-location writer as its only writer.
+location writer as its only writer. Version 10 (stage 3b, docs/research/story-stage3b-plan.md)
+admits the Factory and End of Time arrival bits ``0x058&05`` (story value, observed ``0x00``,
+``0x04`` and ``0x05``; it replaces the nominated ``0x058&25``), ``0x05C&20``, ``0x0A8&40``,
+``0x1D0&01`` and ``0x1D0&02`` (story bitfields); nominates the Crane Room console
+``0x058&20``; and lists the toggles ``0x058&18`` and ``0x05C&0F`` as scene bytes. The Factory
+chests stay nominated here: change S3 admits them in the 3b window's arrive hop only.
 The table holds admission and evidence only; which window may change a story entry is set by the
 window list in ``planners/story_crossing.py``.
 """

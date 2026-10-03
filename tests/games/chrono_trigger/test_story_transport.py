@@ -216,14 +216,17 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (9, 9)
+    assert (document["version"], _TABLE.version) == (10, 10)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_to_2e_entries_and_s1() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_and_s1() -> None:
+    """Change S3 lives in the 3b window, not here: the Factory chests stay nominated, so only
+    the arrive hop admits them."""
+
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -261,6 +264,14 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_2e_entries_and_s1() -> No
     story_3a = {(0x0E1, 0x02, "bitfield"), (0x1E0, 0x7F, "value")}
     # Stage 2e: the Medina arrival bits, story entries of the 2e window.
     story_2e = {(0x199, 0x80, "bitfield"), (0x19C, 0x20, "bitfield"), (0x1A2, 0x01, "bitfield")}
+    # Stage 3b: the Factory, the B1 hatch, Gaspar's first talk, the password and Power Core.
+    story_3b = {
+        (0x058, 0x05, "value"),
+        (0x05C, 0x20, "bitfield"),
+        (0x0A8, 0x40, "bitfield"),
+        (0x1D0, 0x01, "bitfield"),
+        (0x1D0, 0x02, "bitfield"),
+    }
 
     assert (
         admitted
@@ -272,6 +283,7 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_2e_entries_and_s1() -> No
         | story_2d
         | story_3a
         | story_2e
+        | story_3b
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
     assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x51, 0x57, 0x5A}
@@ -288,11 +300,12 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_2e_entries_and_s1() -> No
     nominated = {(e.index, e.mask) for e in _TABLE.entries if e.admission == "nominated"}
     assert {
         (0x0EC, 0x10),
+        (0x010, 0x01),
         (0x010, 0x02),
-        (0x010, 0x04),
-        (0x010, 0x08),
-        (0x058, 0x25),
-        (0x05C, 0x20),
+        (0x010, 0x10),
+        (0x013, 0x08),
+        (0x011, 0x10),
+        (0x058, 0x20),
         (0x004, 0x80),
         (0x166, 0x7D),
         (0x1AE, 0x08),
@@ -346,6 +359,8 @@ def test_packaged_table_entries_never_overlap_and_hold_prison_bytes() -> None:
 
     assert {(0x190, "held"), (0x191, "held"), (0x199, "held")} <= admissions
     assert {entry.index for entry in _TABLE.entries if entry.admission == "never"} == {
+        0x058,
+        0x05C,
         0x0F3,
         0x197,
         0x1CF,
@@ -583,17 +598,17 @@ def test_delta_against_the_ancestor_is_empty_admissible_or_rejected() -> None:
         "within_scope": False,
     }
 
-    played = _snes_slot(events={0x000: 0x33, 0x058: 0x04})
+    played = _snes_slot(events={0x000: 0x33, 0x058: 0x20})
     changed = _return_report(played, origin, baseline)
     assert changed["verdict"] == "rejected"
     assert changed["events"] == [
         {
             "index": "0x058",
             "ancestor": "0x00",
-            "source": "0x04",
-            "changed_bits": "0x04",
+            "source": "0x20",
+            "changed_bits": "0x20",
             "admission": "nominated",
-            "reason": "0x058&25 is nominated only; not admitted for writing",
+            "reason": "0x058&20 is nominated only; not admitted for writing",
         }
     ]
     # Table v3 admits the Arris Dome masks; the general return rule is not stage-scoped.

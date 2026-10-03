@@ -1,13 +1,13 @@
 {
-  "version": 9,
-  "stage": "2e",
+  "version": 10,
+  "stage": "3b",
   "design_doc": "docs/research/story-transport-design.md",
   "stage_1_plan": "docs/research/story-stage1-plan.md",
   "census": "data/story_transport_census.json",
   "stage_1_evidence": "data/story_stage1_admission_evidence.json",
   "purpose": "Story-transport admission table (design section 5, item 4). Each entry names an event index, the bits it covers, its merge type and class, and the values native saves held under that mask.",
-  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EC (last battle lost) and 0x1EE (battle-result scratch) are excluded from the story record and therefore have no entry; so, since change S2 of the stage 2d plan, is 0x14C (the Proto Dome Portal touch counter), which the template keeps. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates. Version 4 (stage 2c) adds the counter values 0x51, 0x57 and 0x5A and the stage-2c story entries 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06. Version 5 (stage 2b) adds the counter value 0x3C, admits 0x148&0F and 0x154&0F, and splits 0x150 into the Proto Dome choice 0x150&03 and the two battle bits 0x150&04 and 0x150&08. Version 6 (change S1 of the stage 2b plan) admits chest 119 (0x00F&80); pickup entries are global, so the stage 1a profiles carry it too. Version 7 (stage 2d) adds the counter value 0x4E, the story bitfields 0x1A3&02, 0x1F0&01 and 0x19A&40 and one story entry per Heckran Cave ambush bit of 0x1AE (story class, so that only the 2d window, not stage 1a or the stage 0 join, admits them); 0x1AE&08 and 0x1AE&40, set by no native save, are nominated with only 0x00 observed. Version 8 (stage 3a) adds the counter values 0x4C and 0x4D, admits Spekkio's flag 0x0E1&02 (story bitfield) and magic access 0x1E0&7F (story value, observed 0x00 and 0x47), and nominates Robo's Spekkio talk 0x0E2&01. The tech plan is the only writer of 0x1E0: the event delta skips it, and a return across Spekkio's grant re-plans the tech unit under the override O1 of docs/research/story-stage3-plan.md. Version 9 (stage 2e) admits the Medina arrival bits 0x199&80, 0x19C&20 and 0x1A2&01 (story bitfields, observed 0x00 and the mask; pinned clear on the End of Time save point at 0x4C and 0x4D and set from 0x4E on), so that a return from the End of Time save point to a Medina world save carries them. 0x1CF&80 stays scene/never for the event delta: its only writer is the story-crossing location writer, which clears it on a return from the End of Time save point to the world map (an ancestor and template on the save point, a source on a world pair) and only for the change 80 -> 00 (docs/research/story-stage2e-plan.md, section 3).",
-  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only; change S1 (stage 2b plan) adds chest 119 (0x00F&80). Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held. Stage 2c additionally admits the counter values 0x51, 0x57 and 0x5A and 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06 (bitfield) on a story_crossing return only. Stage 2b additionally admits the counter value 0x3C, 0x148&0F, 0x150&03 and 0x154&0F (value) and 0x150&04 and 0x150&08 (bitfield) on a story_crossing return only. Stage 2d additionally admits the counter value 0x4E and 0x1A3&02, 0x1F0&01, 0x19A&40 and 0x1AE&01/02/04/10/20/80 (story, bitfield) on a story_crossing return only. Story-class entries are scoped per window by the window list in story_crossing.py (2b, the 2300 A.D. window that includes 2a: 0x000, 0x0A4, 0x0EC, 0x148, 0x150, 0x154; 2d, the Medina-to-Zombor window that includes 2c: 0x000, 0x0A6, 0x0A9, 0x19A, 0x1A3, 0x1AE, 0x1F0); pickup and history entries are global. Chest 31 (0x004&80), the Factory entries, the inn tuple 0x166..0x16C and the unseen ambush bits 0x1AE&08 and 0x1AE&40 stay nominated. Stage 3a additionally admits the counter values 0x4C and 0x4D, 0x0E1&02 (bitfield) and 0x1E0&7F (value, written by the tech plan only) on a story_crossing return only, in the 3a window (the End of Time save point: 0x000, 0x0E1, 0x1E0); 0x0E2&01 stays nominated. Stage 2e merges the 3a and 2d windows into one window, 2e (the End of Time save point at 0x4C and 0x4D and the world pairs 0x4E to 0x5A: 0x000, 0x0A6, 0x0A9, 0x0E1, 0x199, 0x19A, 0x19C, 0x1A2, 0x1A3, 0x1AE, 0x1E0, 0x1F0), and additionally admits 0x199&80, 0x19C&20 and 0x1A2&01 (story, bitfield) on a story_crossing return only.",
+  "method": "Stage 0 masks are the union of bits that changed at the index across the census matched pairs and consecutive chain steps, with observed values (byte & mask) across all 48 distinct native census saves. Version 2 replaces the census pickup guesses with one pickup entry per chest record (chest index i sets event 1 + (i >> 3), mask 1 << (i & 7), proven on both ROMs; observed 0x00 and the mask) and splits 0x144 into the four Truce Inn NPC flags. 0x1EC (last battle lost) and 0x1EE (battle-result scratch) are excluded from the story record and therefore have no entry; so, since change S2 of the stage 2d plan, is 0x14C (the Proto Dome Portal touch counter), which the template keeps. Version 3 (stage 2a) admits the story counter 0x000 as a value entry observed at 0x33, 0x34 and 0x37 (census_observed keeps the census values), splits 0x0A4 and 0x0EC into their traced masks and nominates the stage-2b candidates. Version 4 (stage 2c) adds the counter values 0x51, 0x57 and 0x5A and the stage-2c story entries 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06. Version 5 (stage 2b) adds the counter value 0x3C, admits 0x148&0F and 0x154&0F, and splits 0x150 into the Proto Dome choice 0x150&03 and the two battle bits 0x150&04 and 0x150&08. Version 6 (change S1 of the stage 2b plan) admits chest 119 (0x00F&80); pickup entries are global, so the stage 1a profiles carry it too. Version 7 (stage 2d) adds the counter value 0x4E, the story bitfields 0x1A3&02, 0x1F0&01 and 0x19A&40 and one story entry per Heckran Cave ambush bit of 0x1AE (story class, so that only the 2d window, not stage 1a or the stage 0 join, admits them); 0x1AE&08 and 0x1AE&40, set by no native save, are nominated with only 0x00 observed. Version 8 (stage 3a) adds the counter values 0x4C and 0x4D, admits Spekkio's flag 0x0E1&02 (story bitfield) and magic access 0x1E0&7F (story value, observed 0x00 and 0x47), and nominates Robo's Spekkio talk 0x0E2&01. The tech plan is the only writer of 0x1E0: the event delta skips it, and a return across Spekkio's grant re-plans the tech unit under the override O1 of docs/research/story-stage3-plan.md. Version 9 (stage 2e) admits the Medina arrival bits 0x199&80, 0x19C&20 and 0x1A2&01 (story bitfields, observed 0x00 and the mask; pinned clear on the End of Time save point at 0x4C and 0x4D and set from 0x4E on), so that a return from the End of Time save point to a Medina world save carries them. 0x1CF&80 stays scene/never for the event delta: its only writer is the story-crossing location writer, which clears it on a return from the End of Time save point to the world map (an ancestor and template on the save point, a source on a world pair) and only for the change 80 -> 00 (docs/research/story-stage2e-plan.md, section 3). Version 10 (stage 3b) admits the Factory and End of Time arrival bits 0x058&05 (story value, observed 0x00, 0x04 and 0x05; it replaces the nominated 0x058&25), 0x05C&20, 0x0A8&40, 0x1D0&01 and 0x1D0&02 (story bitfields), nominates the Crane Room console 0x058&20, lists the map-init toggles 0x058&18 and the Crane Room toggles 0x05C&0F as scene bytes (never written), and records change S3: the Factory chests stay nominated pickups here, and only the 3b window's arrive hop admits 121 to 123, 125, 128 to 131, 147 and 148 (story_crossing.py); 124, 126 and 127, set by no save, stay refused. The crane code 0x058&40 stays unlisted. The save-point latch 0x1CF&80 stays scene/never for the event delta; the story-crossing location writer also sets it, 00 -> 80, on a return from a 2300 A.D. world save at 0x3C to the End of Time save point at 0x4C (docs/research/story-stage3b-plan.md, section 3).",
+  "admission_rule": "Native census evidence only nominates. An entry is admitted for writing only after a producer traced on both ROMs, or a matched native transition plus a converted gameplay acceptance that exercises it. Stage 1a admits chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and 0x144&04/08/10/20, set-only, on a story_history return only; change S1 (stage 2b plan) adds chest 119 (0x00F&80). Stage 2a additionally admits the counter 0x000 (value), 0x0A4&01 (bitfield), 0x0A4&20 and 0x0A4&40 (value) and 0x0EC&01/20/40 (bitfield) on a story_crossing return only; 0x0A4&04 and 0x0EC&04 are held. Stage 2c additionally admits the counter values 0x51, 0x57 and 0x5A and 0x0A6&01, 0x0A9&1E, 0x19A&01 and 0x19A&06 (bitfield) on a story_crossing return only. Stage 2b additionally admits the counter value 0x3C, 0x148&0F, 0x150&03 and 0x154&0F (value) and 0x150&04 and 0x150&08 (bitfield) on a story_crossing return only. Stage 2d additionally admits the counter value 0x4E and 0x1A3&02, 0x1F0&01, 0x19A&40 and 0x1AE&01/02/04/10/20/80 (story, bitfield) on a story_crossing return only. Story-class entries are scoped per window by the window list in story_crossing.py (2b, the 2300 A.D. window that includes 2a: 0x000, 0x0A4, 0x0EC, 0x148, 0x150, 0x154; 2d, the Medina-to-Zombor window that includes 2c: 0x000, 0x0A6, 0x0A9, 0x19A, 0x1A3, 0x1AE, 0x1F0); pickup and history entries are global. Chest 31 (0x004&80), the Factory entries, the inn tuple 0x166..0x16C and the unseen ambush bits 0x1AE&08 and 0x1AE&40 stay nominated. Stage 3a additionally admits the counter values 0x4C and 0x4D, 0x0E1&02 (bitfield) and 0x1E0&7F (value, written by the tech plan only) on a story_crossing return only, in the 3a window (the End of Time save point: 0x000, 0x0E1, 0x1E0); 0x0E2&01 stays nominated. Stage 2e merges the 3a and 2d windows into one window, 2e (the End of Time save point at 0x4C and 0x4D and the world pairs 0x4E to 0x5A: 0x000, 0x0A6, 0x0A9, 0x0E1, 0x199, 0x19A, 0x19C, 0x1A2, 0x1A3, 0x1AE, 0x1E0, 0x1F0), and additionally admits 0x199&80, 0x19C&20 and 0x1A2&01 (story, bitfield) on a story_crossing return only. Stage 3b merges the 2b and 2e windows into one window, 3b, with story masks per band (2300 A.D.: 0x000, 0x0A4, 0x0EC, 0x148, 0x150, 0x154; End of Time to Zombor: 0x000, 0x0A6, 0x0A9, 0x0E1, 0x199, 0x19A, 0x19C, 0x1A2, 0x1A3, 0x1AE, 0x1E0, 0x1F0; their union plus 0x058, 0x05C, 0x0A8 and 0x1D0 only on a hop across the gap, of which only the return from 0x3C to the End of Time save point at 0x4C is admitted), and additionally admits 0x058&05 (value), 0x05C&20, 0x0A8&40, 0x1D0&01 and 0x1D0&02 (bitfield) on a story_crossing return only, and, on the arrive hop only (change S3, set in story_crossing.py, not in this table), the Factory chests 121-123, 125, 128-131, 147 and 148. 0x058&20 stays nominated.",
   "admission_values": {
     "admitted": "may be written by a story_history return trip (bitfield entries set-only; value entries only on a story_crossing return)",
     "nominated": "census or static evidence only; not admitted for writing",
@@ -1758,7 +1758,7 @@
       ],
       "chest_index": 121,
       "meaning": "Chest 121: map 0x0E5, tile (34,6)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x010",
@@ -1772,7 +1772,7 @@
       ],
       "chest_index": 122,
       "meaning": "Chest 122: map 0x0E6, tile (27,49)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x010",
@@ -1786,7 +1786,7 @@
       ],
       "chest_index": 123,
       "meaning": "Chest 123: map 0x0E6, tile (9,47)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x010",
@@ -1814,7 +1814,7 @@
       ],
       "chest_index": 125,
       "meaning": "Chest 125: map 0x0E7, tile (6,22)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x010",
@@ -1856,7 +1856,7 @@
       ],
       "chest_index": 128,
       "meaning": "Chest 128: map 0x0E9, tile (19,40)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x011",
@@ -1870,7 +1870,7 @@
       ],
       "chest_index": 129,
       "meaning": "Chest 129: map 0x0E9, tile (19,41)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x011",
@@ -1884,7 +1884,7 @@
       ],
       "chest_index": 130,
       "meaning": "Chest 130: map 0x0EA, tile (41,40)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x011",
@@ -1898,7 +1898,7 @@
       ],
       "chest_index": 131,
       "meaning": "Chest 131: map 0x0EB, tile (46,21)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x011",
@@ -2122,7 +2122,7 @@
       ],
       "chest_index": 147,
       "meaning": "Chest 147: map 0x103, tile (62,40)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x013",
@@ -2136,7 +2136,7 @@
       ],
       "chest_index": 148,
       "meaning": "Chest 148: map 0x103, tile (62,41)",
-      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule)"
+      "evidence": "chest rule proven on both ROMs; nominated until 1b (data/story_stage1_admission_evidence.json#/chest_rule); the 3b window admits it on the arrive hop only (change S3, data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x013",
@@ -3616,18 +3616,42 @@
     },
     {
       "index": "0x058",
-      "mask": "0x25",
+      "mask": "0x05",
       "merge": "value",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x04",
+        "0x05"
+      ],
+      "meaning": "Factory entered (0x04) and Robo's console (0x01)",
+      "evidence": "0x027 (0x0E4) obj8 fn1 sets 0x04 and 0x029 (0x0E6) obj17 fn1 sets 0x01, identical on both ROMs; matched native 0x3C world -> 0x4C End of Time save point on SNES B6c -> B7p2 and s06 -> s10 and DS A6a -> D-4C (data/story_stage3b_admission_evidence.json#/native_pairs); pinned 00 in 2300 A.D. (the Factory ban) and 05 from the End of Time on. Replaces the nominated 0x058&25 of version 3"
+    },
+    {
+      "index": "0x058",
+      "mask": "0x18",
+      "merge": "value",
+      "class": "scene",
+      "admission": "never",
+      "observed": [
+        "0x00"
+      ],
+      "meaning": "Factory map-init toggles",
+      "evidence": "set by the Factory objects just before a ChangeLocation and cleared by the destination's map init (0x027, 0x028, 0x029, 0x02A, 0x075), identical on both ROMs; 0x00 on all 418 local slots at counters 0x33..0x5A (data/story_stage3b_admission_evidence.json#/admission_table_v10)"
+    },
+    {
+      "index": "0x058",
+      "mask": "0x20",
+      "merge": "bitfield",
       "class": "story",
       "admission": "nominated",
       "observed": [
         "0x00",
-        "0x04",
-        "0x05",
-        "0x25"
+        "0x20"
       ],
-      "meaning": "Factory progress (bits 0x18 are scene toggles)",
-      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
+      "meaning": "Factory Crane Room console",
+      "evidence": "0x02A obj9 fn1, identical on both ROMs; set on one DS route only (A9); a named route ban of the 3b window (data/story_stage3b_admission_evidence.json#/admission_table_v10)"
     },
     {
       "index": "0x059",
@@ -3657,16 +3681,28 @@
     },
     {
       "index": "0x05C",
+      "mask": "0x0F",
+      "merge": "value",
+      "class": "scene",
+      "admission": "never",
+      "observed": [
+        "0x00"
+      ],
+      "meaning": "Factory Crane Room toggles",
+      "evidence": "0x02A (0,0) clears and 0x049 (0,0) sets them, identical on both ROMs; 0x00 on all 418 local slots at counters 0x33..0x5A (data/story_stage3b_admission_evidence.json#/admission_table_v10)"
+    },
+    {
+      "index": "0x05C",
       "mask": "0x20",
       "merge": "bitfield",
       "class": "story",
-      "admission": "nominated",
+      "admission": "admitted",
       "observed": [
         "0x00",
         "0x20"
       ],
-      "meaning": "Factory switch",
-      "evidence": "stage 2b candidate, nominated until the 2b open items close (data/story_stage2_admission_evidence.json#/stage_2b_evidence)"
+      "meaning": "Factory B1 hatch",
+      "evidence": "0x028 (0x0E5) obj12 fn1, identical on both ROMs; matched native 0x3C -> 0x4C pairs (data/story_stage3b_admission_evidence.json#/native_pairs)"
     },
     {
       "index": "0x05F",
@@ -3784,6 +3820,19 @@
       ],
       "meaning": "Truce Canyon pillar (End of Time)",
       "evidence": "5 sites, identical on both ROMs: writers 0x1C obj25 fn1 (map 0x008) and 0x14E obj1 fn7 (map 0x071), readers 0x11B; matched 0x51->0x57 on both (data/story_stage2c_admission_evidence.json#/script_traces)"
+    },
+    {
+      "index": "0x0A8",
+      "mask": "0x40",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x40"
+      ],
+      "meaning": "Gaspar's first talk at the End of Time",
+      "evidence": "0x11B obj28 fn1 with SetStoryline 0x49, identical on both ROMs; equals DS 0x2138&01 on every slot; matched native 0x3C -> 0x4C pairs (data/story_stage3b_admission_evidence.json#/native_pairs)"
     },
     {
       "index": "0x0A9",
@@ -4409,6 +4458,32 @@
       "evidence": "ds step future_arrival->arris_pre_guardian; ds step office_grind->future_arrival; ds step post_organ->pre_yakra; ds step pre_yakra->post_rescue; ds step return_1000->prison_before_parcel; snes step arris_bikekey->robo_joined; snes step future_arrival->arris_pre_guardian; snes step hq_arrival->post_rescue; snes step office_grind->future_arrival; snes step post_organ->hq_arrival; snes step return_1000->prison_before_parcel; the event delta never writes it, and its only writer is the story-crossing location writer, which clears it (80->00) on a return from the End of Time save point to the world map (docs/research/story-stage2e-plan.md, section 3)"
     },
     {
+      "index": "0x1D0",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x01"
+      ],
+      "meaning": "Factory B3 password entered",
+      "evidence": "0x075 (0x0EB) obj14 fn3, identical on both ROMs; matched native 0x3C -> 0x4C pairs (data/story_stage3b_admission_evidence.json#/native_pairs)"
+    },
+    {
+      "index": "0x1D0",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x02"
+      ],
+      "meaning": "Factory Power Core (the generator, counter 0x3C -> 0x3F)",
+      "evidence": "0x075 (0x0EB) obj1 fn3, identical on both ROMs; matched native 0x3C -> 0x4C pairs (data/story_stage3b_admission_evidence.json#/native_pairs)"
+    },
+    {
       "index": "0x1D3",
       "mask": "0x08",
       "merge": "bitfield",
@@ -4472,5 +4547,7 @@
   "stage_3_plan": "docs/research/story-stage3-plan.md",
   "stage_3_evidence": "data/story_stage3_admission_evidence.json",
   "stage_2e_plan": "docs/research/story-stage2e-plan.md",
-  "stage_2e_evidence": "data/story_stage2e_admission_evidence.json"
+  "stage_2e_evidence": "data/story_stage2e_admission_evidence.json",
+  "stage_3b_plan": "docs/research/story-stage3b-plan.md",
+  "stage_3b_evidence": "data/story_stage3b_admission_evidence.json"
 }

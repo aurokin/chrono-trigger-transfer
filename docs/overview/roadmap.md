@@ -68,9 +68,10 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    stage 2c (Heckran to Zombor) passed with one direction of the Zombor step
    blocked, and its extension back to Medina (2d) passed; stage 2b (Robo's
    join) passed in both directions, stage 3a (Spekkio's grant at the End of
-   Time save point) passed, and stage 2e links the End of Time to Medina; the
-   Factory and R-Series stretch between Robo's join and the End of Time, and
-   later windows, remain.
+   Time save point) passed, and stage 2e links the End of Time to Medina;
+   stage 3b, which carries the Factory and R-Series stretch from Robo's join to
+   the End of Time save point in one hop, is implemented and awaits its
+   gameplay gate; later windows remain.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

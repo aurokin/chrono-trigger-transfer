@@ -8,17 +8,17 @@ ancestor: the admitted bits the source changed since then are merged into the
 template. Gameplay acceptance is pending; every failed check rejects the whole
 conversion.
 
-Profiles that also own ``story_crossing`` (stages 2b and 2e,
-docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
+Profiles that also own ``story_crossing`` (stage 3b, docs/research/story-stage3b-plan.md,
+which merges docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
 docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md,
 docs/research/story-stage3-plan.md and docs/research/story-stage2e-plan.md) replace the
 stage-1a scope with the window checks of ``story_crossing.py``, phrase nominated-only changes
-and named route bans as unsupported in the hop's window, and add its key, location and
-Robo's-join writes. Records on a window's save point take the save-point test instead of the
-world-save test, a return across Spekkio's grant re-plans the tech unit under
+and named route bans as unsupported in the window, and add its key, location, Robo's-join and
+End of Time roster writes. Records on the window's save point take the save-point test instead
+of the world-save test, a return across Spekkio's grant re-plans the tech unit under
 ``spekkio_unit`` (O1) before the player guard runs, and the delta leaves the events the
-location writer owns (the latch 0x1CF on a return from the save point to the world map) to
-that writer, whose writes L2 checks.
+location writer owns (the latch 0x1CF on a return between the save point and the world map)
+to that writer, whose writes L2 and L2' check.
 """
 
 from __future__ import annotations
@@ -45,8 +45,12 @@ from saveconv.games.chrono_trigger.planners.spekkio_unit import (
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     CROSSING_GROUP,
     Window,
+    accepted_arrive,
     accepted_join,
     accepted_key_entry,
+    arrive_chests,
+    arrive_failures,
+    arrive_plan,
     change_bans,
     crosses_grant,
     crossing_plan,
@@ -64,6 +68,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     scope_failure,
     stage_warning,
     tech_owns_magic,
+    without_arrive_loss,
     without_bike_key_loss,
     without_join_loss,
 )
@@ -209,16 +214,22 @@ def _return_plan(
     # a rejection reports the ordinary plan, so no tech write of the override shows.
     ordinary = plan
     plan, overridden, spekkio = _spekkio_plan(plan, hop, irs, window)
-    # An accepted Bike Key gain replaces its key loss, and an accepted Robo's join its party
-    # membership loss, before the player guard runs.
+    # An accepted Bike Key gain replaces its key loss, and an accepted Robo's join or arrive
+    # hop its party membership loss, before the player guard runs.
     key_entry = (
         accepted_key_entry(plan, ancestor, source, template, template_slot, window)
         if crossing
         else None
     )
     join = accepted_join(plan, hop, window)
-    guarded = without_join_loss(
-        without_bike_key_loss(plan, source.format_id, key_entry), source, template, join
+    arrive = accepted_arrive(plan, hop, window)
+    guarded = without_arrive_loss(
+        without_join_loss(
+            without_bike_key_loss(plan, source.format_id, key_entry), source, template, join
+        ),
+        source,
+        template,
+        arrive,
     )
     reasons = [*_player(guarded, target, profile), *records]
     if crossing:
@@ -245,11 +256,16 @@ def _return_plan(
     planned = _delta_plan(plan, ancestor, source, template, window)
     if window is None:
         return planned
-    crossed = crossing_plan(planned, source, template, key_entry)
-    leave = leave_failures(crossed, hop, template_slot)
-    if leave:
-        return _rejected(ordinary, leave)
-    return join_plan(crossed, source, template, template_slot, target) if join else crossed
+    crossed = crossing_plan(planned, source, template, key_entry, template_slot)
+    if join:
+        crossed = join_plan(crossed, source, template, template_slot, target)
+    if arrive:
+        crossed = arrive_plan(crossed, source, template)
+    kind = [
+        *leave_failures(crossed, hop, template_slot),
+        *arrive_failures(crossed, hop, template_slot),
+    ]
+    return _rejected(ordinary, kind) if kind else crossed
 
 
 def _player(plan: ConversionPlan, target: ChronoTriggerIr, profile: CapabilityProfile) -> list[str]:
@@ -422,7 +438,8 @@ def _delta_failures(
     """D3 scope (D3' for crossing profiles), D4 template-ancestor agreement, D5 admission and
     D6 set-only for bitfield entries. In a crossing window a nominated-only change is named
     as unsupported in that window, with the fallback, and another unadmitted change is
-    followed by the route bans among its bits."""
+    followed by the route bans among its bits. On the arrive hop the window also admits the
+    Factory chests (S3), set-only, which the table only nominates."""
 
     ancestor, source, template = hop
     scope = _scope(ancestor, source, table, crossing=crossing, window=window)
@@ -430,20 +447,34 @@ def _delta_failures(
     disagree = _compared_differences(template, ancestor, table)
     if disagree:
         reasons.append(f"template and ancestor disagree at pickup or flag bits {_bits(disagree)}")
+    chests = arrive_chests(window, ancestor, source)
     cleared: list[tuple[int, int]] = []
     for index in delta_events(ancestor, source) if crossing else differing_events(ancestor, source):
         before, after = ancestor.events[index], source.events[index]
-        verdict, reason = table.change_verdict(index, before, after)
-        if verdict == "nominated" and window is not None:
-            reasons.extend(nominated_failures(window, table, index, before ^ after))
-        elif verdict != "admitted":
-            reasons.append(reason)
-            reasons.extend([] if window is None else change_bans(window, index, before ^ after))
-        if bits := before & ~after & table.admitted_bits(index, "bitfield"):
+        extra = chests.get(index, 0)
+        reasons.extend(
+            _change_failures(table, window, index, before, (after & ~extra) | (before & extra))
+        )
+        if bits := before & ~after & (table.admitted_bits(index, "bitfield") | extra):
             cleared.append((index, bits))
     if cleared:
         reasons.append(f"pickup or flag cleared: {_bits(cleared)}")
     return reasons
+
+
+def _change_failures(
+    table: AdmissionTable, window: Window | None, index: int, before: int, after: int
+) -> list[str]:
+    """D5 for one event change (none when ``after`` equals ``before``)."""
+
+    if before == after:
+        return []
+    verdict, reason = table.change_verdict(index, before, after)
+    if verdict == "nominated" and window is not None:
+        return nominated_failures(window, table, index, before ^ after)
+    if verdict != "admitted":
+        return [reason, *([] if window is None else change_bans(window, index, before ^ after))]
+    return []
 
 
 def _merged(ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, index: int) -> int:

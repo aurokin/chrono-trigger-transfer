@@ -100,9 +100,21 @@ part of each claim. Examples:
   `0x1CF` and, on DS, the world mode bytes come from the source's kind. That
   hop and its bans (Spekkio's grant and leaving the End of Time in one
   conversion, reaching 600 A.D. in the same conversion, an End of Time save
-  after Medina) are unplayed until the
-  [2e gate](../research/story-stage2e-plan.md#5-gameplay-gate-2e) and are not
-  part of any scenario.
+  after Medina) passed the [2e gate](story-crossing-2e-validation.md), recorded
+  as the story-crossing-2e scenario.
+- Since stage 3b the 2300 A.D. window and the 2e window are one window,
+  labelled 3b in reports, with story bits judged per band, and the same
+  profiles add the arrive hop: a 2300 A.D. world save at `0x3C` returning an
+  End of Time save-point source at `0x4C` (the Factory and arrival bits, the
+  source's location and End of Time roster, the latch `0x1CF` and, on DS, the
+  save point's world copies, mode bytes and `0x2138`) and, on that hop only,
+  the Factory chests a native save holds (change S3). Every earlier scenario keeps its outputs and its reasons (only
+  the window label changed). The arrive hop and its bans (a Factory B1 save, an
+  End of Time save before Spekkio's first talk, the join or the grant in the
+  same conversion, a world crossing of the End of Time, the Crane Room detour)
+  are unplayed until the
+  [3b gate](../research/story-stage3b-plan.md#5-gameplay-gate-3b) and are not
+  part of any scenario; only its DS boot (step 0 S0-0) has run.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -138,8 +150,9 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossings, the stage 2c/2d window, the stage 3a window and the unplayed
-  stage 2e return from the End of Time to the world map); whole
+  crossings, the stage 2c/2d window, the stage 3a window, the stage 2e return
+  from the End of Time to the world map and the unplayed stage 3b arrive hop
+  from 2300 A.D. to the End of Time); whole
   event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.

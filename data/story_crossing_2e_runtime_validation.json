@@ -1,0 +1,1028 @@
+{
+ "version": 1,
+ "date": "2026-10-03",
+ "task": "story transport stage 2e gameplay gate (docs/research/story-stage2e-plan.md section 5: Legs E and F with the chains to Heckran 0x51, the continuation hops, controls X1-X11; step 0 is data/story_stage2e_step0.json)",
+ "scope": "Ordinary-input runtime play through the runtime harness on ports 55402 (SNES) and 55403 (DS), one emulator at a time; offline conversions with ct-convert. No cheats, savestates, fast forward or memory/save writes.",
+ "converter": {
+  "commit": "23c5bd7",
+  "note": "stage 2e merged (admission table v9). No converter or tracked source changed during the gate."
+ },
+ "harness_patch": "block-local pypatch/sitecustomize.py (from the 3a/step 0 blocks) waits up to 8 s per RetroArch reply",
+ "declarations_log": {
+  "path": "local-data/runtime-probe/story-crossing-2e-20261003/declarations.log",
+  "sha256": "55917f5d36b49d8bda85ff373bac8d6725c10b4488004810cee87f77e546c7b4"
+ },
+ "battle_mode": "Wait, carried by the saves (not changed).",
+ "inputs": {
+  "k1-imm (DS End of Time 0x4D, step 0 S0-1)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/k1-imm.sav",
+   "sha256": "b6a2a9b5f15b62bf6973bec5c1b50038936e342da8603452b6388451e188dd4a"
+  },
+  "k3-imm (SNES End of Time 0x4D, step 0 S0-2)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/k3-imm.srm",
+   "sha256": "719e128467ba3c5572180818ecfe80f4452bbd5e7717f3b0be5d069155201801"
+  },
+  "a3-imm (K1 sidecar origin)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/a3-imm.srm",
+   "sha256": "cdc43dcffc5bc7b0e368ffa7db8aa02575f5c8e4cb6fe3b77c353fe3a6772b21"
+  },
+  "b3-imm (K3 sidecar origin)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/b3-imm.sav",
+   "sha256": "dcbb1b7bcb3c16c1f1f07555bf044decacd327967ae94d9d7daed6fe40d7b066"
+  },
+  "K1 sidecar": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/K1.sidecar.json",
+   "sha256": "a197df7da821695aab0cabde3886680f472ea18fa38d81978d73d227d9deb4ba"
+  },
+  "K3 sidecar": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/K3.sidecar.json",
+   "sha256": "a67b5d50322b4aeee4944c2bc48cb032aa0d67683fe8ca35486438d4afc68a40"
+  },
+  "S-4E (native)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/S-4E.srm",
+   "sha256": "f5866b82b425e134994fb8da7c7dea84844db7c6a61bd4c0527f6a626b2680a1"
+  },
+  "D-4E (native)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/D-4E.sav",
+   "sha256": "84ad99ed56ddf92a1f1d01f29abe6258cd4945e7485e93ea5d7818435cbb622c"
+  },
+  "N11-src (X1)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/N11-src.sav",
+   "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f"
+  },
+  "A1 sidecar (X1)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/A1.sidecar.json",
+   "sha256": "7bf4ac10272c9e0391b526249d7af6bbd2a29e8701149f9794ece079a6fa3554"
+  },
+  "B7p2 (X1 template)": {
+   "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/B7p2.srm",
+   "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+  }
+ },
+ "legs": {
+  "E": {
+   "direction": "DS k1-imm plays End of Time -> Medina; field->world return DS -> SNES onto a3-imm (K1 sidecar); SNES plays the cave and Heckran; world->world return SNES -> DS onto E-src (E2 sidecar)",
+   "E1_ds_play": {
+    "route": "B dismissed the 'Old Man: Hey!' box; nav (14,8); left/up to (14.44,8.18); A x3 -> 'Go to Medina Village, 1000 A.D.?' Yes; arrival scene (0x4E, 0x199&80); the Imps' exit trigger (0x19C&20, 0x1A2&01); route (116,47); nav (85,57); Melchior's hut not entered",
+    "E-src": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/E-src.sav",
+     "sha256": "bd126a9afd0ce379d58ecf2f9498f67b49eb72e2a6c2be939a3bfa814cb69cd1"
+    },
+    "save_count": "46 -> 47",
+    "diff_vs_k1-imm": "events exactly 0x000 4D->4E, 0x199 2E->AE, 0x19C 00->20, 0x1A2 00->01, 0x1CF 80->00; tuples (0x1F0,85,57,3), (0x024,11,12,0), (0x024,7,4,1); 0x204A 02->05, 0x2129 80->00, copies (432,192)->(680,456), locals 6 bytes, 0x2082 00->01, 0x209D 00->10, 0xD58 3E->3C, bookkeeping (the D-4D -> D-4E class)",
+    "reload": "ds-E1b: eight triples only"
+   },
+   "E2_return": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E2/E2-return.srm",
+     "sha256": "ae78c6062cac1086e19364e287ce85d34dbc60e7f401781a237bd8c8ccf9fdd5"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E2/E2-return.srm.saveconv.sidecar.json",
+     "sha256": "b694c5db73ebb1af09aebaef84cfdacb4a611690ed72bbe8f995445665e0eea6"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E2/report.json",
+     "sha256": "39f0988a2127ce575fd38f4e48922693afd6f1a2e1736667df61be2e9829628a"
+    },
+    "sidecar_used": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/K1.sidecar.json",
+     "sha256": "a197df7da821695aab0cabde3886680f472ea18fa38d81978d73d227d9deb4ba"
+    },
+    "status": "warning",
+    "losses": [],
+    "stage": "2e",
+    "story_writes": [
+     [
+      "canonical.progress.story_state.events[0x000]",
+      "0x4D",
+      "0x4E"
+     ],
+     [
+      "canonical.progress.story_state.events[0x199]",
+      "0x2E",
+      "0xAE"
+     ],
+     [
+      "canonical.progress.story_state.events[0x19C]",
+      "0x00",
+      "0x20"
+     ],
+     [
+      "canonical.progress.story_state.events[0x1A2]",
+      "0x00",
+      "0x01"
+     ],
+     [
+      "canonical.progress.locations[0].map_id",
+      "0x01D0",
+      "0x01F0"
+     ],
+     [
+      "canonical.progress.locations[0].x",
+      "0x18",
+      "0x55"
+     ],
+     [
+      "canonical.progress.locations[0].y",
+      "0x16",
+      "0x39"
+     ],
+     [
+      "canonical.progress.locations[0].facing",
+      "0x03",
+      "0x03"
+     ],
+     [
+      "canonical.progress.locations[1].map_id",
+      "0x01D1",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[1].x",
+      "0x05",
+      "0x0B"
+     ],
+     [
+      "canonical.progress.locations[1].y",
+      "0x0F",
+      "0x0C"
+     ],
+     [
+      "canonical.progress.locations[1].facing",
+      "0x00",
+      "0x00"
+     ],
+     [
+      "canonical.progress.locations[2].map_id",
+      "0x01D0",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[2].x",
+      "0x18",
+      "0x07"
+     ],
+     [
+      "canonical.progress.locations[2].y",
+      "0x16",
+      "0x04"
+     ],
+     [
+      "canonical.progress.locations[2].facing",
+      "0x02",
+      "0x01"
+     ],
+     [
+      "canonical.progress.story_state.events[0x1CF]",
+      "0x80",
+      "0x00"
+     ]
+    ],
+    "declared": "0x000 4D->4E, 0x199 2E->AE, 0x19C 00->20, 0x1A2 00->01, 0x1CF 80->00 and the three source tuples; no tech or key write; slots 2/3 unchanged",
+    "verdict": "exact",
+    "whole_file_vs_template": "slot 1 only: the 5 events, 12 location bytes, save count, timer; plus checksums",
+    "vs_S_4E": "0 event differences, tuples equal; bag order, 0x5AE (3E template-owned vs 3C), save count, timer",
+    "note": "ancestry is not declared in the transport case: its direct case is story-crossing-3a-continuation-K1-snes-to-ds in the 3a manifest"
+   },
+   "E3_snes_checks": {
+    "load_screen": "snes-E3fs (not loaded): slot 1 'The Village of Magic', 'Present', Save # 47, 04:14, 1862 G",
+    "boot": "snes-E3a: exact (no non-exact region); live tuple (0x1F0,85,57,3); '1000 A.D.' label at the Heckran mountain",
+    "immediate_save": {
+     "e3-imm": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/e3-imm.srm",
+      "sha256": "a9d8ef13abdd75260b9f92c9830e344582ade72dd599eadea7e3fcebaaebbcc9"
+     },
+     "reload": "snes-E3b exact",
+     "diff_vs_S-4E": "events equal, tuples equal; bag order, 0x5AE 3E/3C, save count, timer"
+    },
+    "medina": "snes-E3b branch: Medina village 0x01F played an entry camera scene over the statue (live 0x1A2&20, a village bit outside the 2e masks; S-4E's route never entered the village either); a statue Imp said 'Hut! Sir Magus'; the Imps' house 0x024 showed no arrival scene; counter 4E",
+    "end_of_time": "wardrobe gate; 'OLD MAN: Hey.'; the save point (latch 80) opened the Save slot list from the X menu, backed out; Gaspar's post-magic talk; Spekkio 'Hi! Looking for some practice?'; the Medina pillar returned the party to 0x024 with no arrival scene",
+    "magic_battle": "Spekkio's fight (incident: an accidental Yes) - Lightning, Ice and Fire cast, lost and restored, no game over; in the chain lineage the Heckran Cave entrance ambush was won with magic and 'Learns Dual Tech, Antipode!' (TP moved); next-tech TP e3-imm 160/150/160 -> E5-src 129/109/119 (Crono/Marle/Lucca)",
+    "cave_entrance": "'Death to the Mystics' enemies!' first-entry ambush played (snes-E5a), 0x1A3 00->02"
+   },
+   "E4_continuation": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E4/E4-return.sav",
+     "sha256": "7e9bd84dfb85a1909ce5e029ae8685338ac3942783b2b84ce041a5b8b897c146"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E4/E4-return.sav.saveconv.sidecar.json",
+     "sha256": "d2b824bcc2a719e756b08fd2c415bfa78fae331f5ef6abff02ab647075368092"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E4/report.json",
+     "sha256": "3e391ff841d02a8822f8d8394c3a0d9e51d7a01fcd7cb5f4d735a278bab8a40c"
+    },
+    "sidecar_used": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E2/E2-return.srm.saveconv.sidecar.json",
+     "sha256": "b694c5db73ebb1af09aebaef84cfdacb4a611690ed72bbe8f995445665e0eea6"
+    },
+    "status": "warning",
+    "losses": [],
+    "stage": "2e",
+    "story_writes": [
+     [
+      "canonical.progress.locations[0].map_id",
+      "0x01F0",
+      "0x01F0"
+     ],
+     [
+      "canonical.progress.locations[0].x",
+      "0x55",
+      "0x55"
+     ],
+     [
+      "canonical.progress.locations[0].y",
+      "0x39",
+      "0x39"
+     ],
+     [
+      "canonical.progress.locations[0].facing",
+      "0x03",
+      "0x03"
+     ],
+     [
+      "canonical.progress.locations[1].map_id",
+      "0x0024",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[1].x",
+      "0x0B",
+      "0x0B"
+     ],
+     [
+      "canonical.progress.locations[1].y",
+      "0x0C",
+      "0x0C"
+     ],
+     [
+      "canonical.progress.locations[1].facing",
+      "0x00",
+      "0x00"
+     ],
+     [
+      "canonical.progress.locations[2].map_id",
+      "0x0024",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[2].x",
+      "0x07",
+      "0x07"
+     ],
+     [
+      "canonical.progress.locations[2].y",
+      "0x04",
+      "0x04"
+     ],
+     [
+      "canonical.progress.locations[2].facing",
+      "0x01",
+      "0x01"
+     ],
+     [
+      "canonical.progress.ds_world.entrance_x8",
+      "0x02A8",
+      "0x02A8"
+     ],
+     [
+      "canonical.progress.ds_world.entrance_y8",
+      "0x01C8",
+      "0x01C8"
+     ]
+    ],
+    "verdict": "empty story delta (tuples and DS copies rewritten equal); output vs E-src: checksum, save count, timer"
+   },
+   "E5_chain": {
+    "snes_play": "snes-E5a (from e3-imm): Lode Sword / Lode Bow equipped from the bag, Aura and Ethers; entrance ambush, obj10, river (&02, &04), 0x2F bottom (&10, &20), left loop (&80): 0x1AE B7; the 0x2F top-left region (&08 spot, object 2) not entered; Medina village, the hut and Spekkio never entered; save-point save e5-sp (n=49); Heckran won on the first attempt (snes-E5b, heck_snes.py --heal-below 180); Yes at the vortex; world save at (46,53)",
+    "e5-sp": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/snes-E5a/frozen/e5-sp.srm",
+     "sha256": "a5b6c2bb0cb66c10ff235affab9a8b347bbcabb64d992436ab0b30e78370283d"
+    },
+    "E5-src": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/E5-src.srm",
+     "sha256": "94dc98a5d36ea41964c78281efeb3cdd5b24c7b8f87b8d78e281c6c2195f33b1"
+    },
+    "E5-src_vs_e3-imm": "events exactly 0x000 4E->51, 0x1A3 00->02, 0x1AE 00->B7, 0x1F0 00->01",
+    "return": {
+     "output": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E5/E5-return.sav",
+      "sha256": "5eb928b970a3f73a81fbfe9322047c57c0e061f0bf473f248a4c3ea85f87b72d"
+     },
+     "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E5/E5-return.sav.saveconv.sidecar.json",
+      "sha256": "7e2eccb99d2e3becde34a7d9204cc1ed468d6d99adca310418f022587e83cfb9"
+     },
+     "report": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E5/report.json",
+      "sha256": "9c8ee6aa55947437ec07b23b132a64f17041fc57c7a2db3b2e4886a5936e9014"
+     },
+     "sidecar_used": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/E2/E2-return.srm.saveconv.sidecar.json",
+      "sha256": "b694c5db73ebb1af09aebaef84cfdacb4a611690ed72bbe8f995445665e0eea6"
+     },
+     "status": "warning",
+     "losses": [],
+     "stage": "2e",
+     "story_writes": [
+      [
+       "canonical.progress.story_state.events[0x000]",
+       "0x4E",
+       "0x51"
+      ],
+      [
+       "canonical.progress.story_state.events[0x1A3]",
+       "0x00",
+       "0x02"
+      ],
+      [
+       "canonical.progress.story_state.events[0x1AE]",
+       "0x00",
+       "0xB7"
+      ],
+      [
+       "canonical.progress.story_state.events[0x1F0]",
+       "0x00",
+       "0x01"
+      ],
+      [
+       "canonical.progress.locations[0].map_id",
+       "0x01F0",
+       "0x01F0"
+      ],
+      [
+       "canonical.progress.locations[0].x",
+       "0x55",
+       "0x2E"
+      ],
+      [
+       "canonical.progress.locations[0].y",
+       "0x39",
+       "0x35"
+      ],
+      [
+       "canonical.progress.locations[0].facing",
+       "0x03",
+       "0x02"
+      ],
+      [
+       "canonical.progress.locations[1].map_id",
+       "0x0024",
+       "0x002F"
+      ],
+      [
+       "canonical.progress.locations[1].x",
+       "0x0B",
+       "0x36"
+      ],
+      [
+       "canonical.progress.locations[1].y",
+       "0x0C",
+       "0x0E"
+      ],
+      [
+       "canonical.progress.locations[1].facing",
+       "0x00",
+       "0x01"
+      ],
+      [
+       "canonical.progress.locations[2].map_id",
+       "0x0024",
+       "0x002F"
+      ],
+      [
+       "canonical.progress.locations[2].x",
+       "0x07",
+       "0x34"
+      ],
+      [
+       "canonical.progress.locations[2].y",
+       "0x04",
+       "0x21"
+      ],
+      [
+       "canonical.progress.locations[2].facing",
+       "0x01",
+       "0x00"
+      ],
+      [
+       "canonical.progress.ds_world.entrance_x8",
+       "0x02A8",
+       "0x0170"
+      ],
+      [
+       "canonical.progress.ds_world.entrance_y8",
+       "0x01C8",
+       "0x01A8"
+      ]
+     ],
+     "verdict": "exact: those four events, the three tuples (primary (0x1F0,46,53,2)) and 0x2052..0x2055 = (368,424); no 0x1CF or mode write"
+    }
+   },
+   "E6_ds_checks": {
+    "load_screen": "ds-E6fs (not loaded): slot 1 'Fiendish Folk', 'Present', LV 12/12/13, 4532 G",
+    "boot": "ds-E6a: eight triples only; (0x1F0,46,53,2); Coastal Vortex peninsula, '1000 A.D.' tag, 1000 A.D. minimap",
+    "immediate_save": "e6-imm n=51 -> ds-E6b eight triples; e6-imm vs E5-return: checksum, save count, timer, 0x2082 01->1E (the game's world song for the tile)",
+    "check_branch": "ds-E6b (not saved): Telepod gate -> End of Time -> Medina pillar -> 0x024 (no arrival scene, counter 51) -> Heckran Cave (ds-E6b-cave.log): no entrance scene, no battle at any admitted ambush spot, 0x1AE stayed B7, no Heckran past y = 0x1F; vortex 'Jump in?' Yes -> world with 0x51 and 0x1F0&01 unchanged; Guardia Forest battle won with magic"
+   }
+  },
+  "F": {
+   "direction": "SNES k3-imm plays End of Time -> Medina; field->world return SNES -> DS onto b3-imm (K3 sidecar; the risk leg); DS plays the cave and Heckran; world->world return DS -> SNES onto F-src (F2 sidecar)",
+   "F1_snes_play": {
+    "F-src": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/F-src.srm",
+     "sha256": "f6f3a0667183f59a25b3d5c434918894fb853dad803f6c019ff8dd96c3cfc113"
+    },
+    "save_count": "45 -> 46",
+    "diff_vs_k3-imm": "exactly the 5 events, 12 location bytes, save count, 0x5AE 3E->3C, timer",
+    "reload": "snes-F1b exact"
+   },
+   "F2_return": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F2/F2-return.sav",
+     "sha256": "12867321d2372d04f75726c5b74d6dcb48a1908973cc155706368c05dc392c1e"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F2/F2-return.sav.saveconv.sidecar.json",
+     "sha256": "1e5dd7842f04e9e5537e8245dcea74ea2cce89515b252ce38674f980e682956e"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F2/report.json",
+     "sha256": "8943b384a70b03d705c4f08a1630b2cd971fda8267b62f91bd8f17e7f7c781d9"
+    },
+    "sidecar_used": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/K3.sidecar.json",
+     "sha256": "a67b5d50322b4aeee4944c2bc48cb032aa0d67683fe8ca35486438d4afc68a40"
+    },
+    "status": "warning",
+    "losses": [],
+    "stage": "2e",
+    "story_writes": [
+     [
+      "canonical.progress.story_state.events[0x000]",
+      "0x4D",
+      "0x4E"
+     ],
+     [
+      "canonical.progress.story_state.events[0x199]",
+      "0x2E",
+      "0xAE"
+     ],
+     [
+      "canonical.progress.story_state.events[0x19C]",
+      "0x00",
+      "0x20"
+     ],
+     [
+      "canonical.progress.story_state.events[0x1A2]",
+      "0x00",
+      "0x01"
+     ],
+     [
+      "canonical.progress.locations[0].map_id",
+      "0x01D0",
+      "0x01F0"
+     ],
+     [
+      "canonical.progress.locations[0].x",
+      "0x18",
+      "0x55"
+     ],
+     [
+      "canonical.progress.locations[0].y",
+      "0x16",
+      "0x39"
+     ],
+     [
+      "canonical.progress.locations[0].facing",
+      "0x03",
+      "0x03"
+     ],
+     [
+      "canonical.progress.locations[1].map_id",
+      "0x01D1",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[1].x",
+      "0x05",
+      "0x0B"
+     ],
+     [
+      "canonical.progress.locations[1].y",
+      "0x0F",
+      "0x0C"
+     ],
+     [
+      "canonical.progress.locations[1].facing",
+      "0x00",
+      "0x00"
+     ],
+     [
+      "canonical.progress.locations[2].map_id",
+      "0x01D0",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[2].x",
+      "0x18",
+      "0x07"
+     ],
+     [
+      "canonical.progress.locations[2].y",
+      "0x16",
+      "0x04"
+     ],
+     [
+      "canonical.progress.locations[2].facing",
+      "0x03",
+      "0x01"
+     ],
+     [
+      "canonical.progress.ds_world.entrance_x8",
+      "0x01B0",
+      "0x02A8"
+     ],
+     [
+      "canonical.progress.ds_world.entrance_y8",
+      "0x00C0",
+      "0x01C8"
+     ],
+     [
+      "canonical.progress.story_state.events[0x1CF]",
+      "0x80",
+      "0x00"
+     ],
+     [
+      "canonical.progress.ds_world.mode[0x204A]",
+      "0x02",
+      "0x05"
+     ],
+     [
+      "canonical.progress.ds_world.mode[0x2050]",
+      "0x00",
+      "0x00"
+     ],
+     [
+      "canonical.progress.ds_world.mode[0x2129]",
+      "0x80",
+      "0x00"
+     ]
+    ],
+    "declared": "the five events (0x1CF 80->00 by the location writer), the tuples, copies (680,456), 0x204A 02->05, 0x2050 00->00, 0x2129 80->00",
+    "verdict": "exact",
+    "template_compatibility": "risky; continuation risky (not blocked)",
+    "vs_D_4E": "exactly the PB residual: locals 6 bytes (End of Time residue), 0x2082 00/01, 0x209D 00/10, 0xD58 3E/3C, Leg B lineage bytes (0xD39/0xD3A, 0x20B6), bookkeeping",
+    "note": "ancestry is not declared in the transport case: its direct case is story-crossing-3a-continuation-K3-ds-to-snes in the 3a manifest"
+   },
+   "F3_ds_checks": {
+    "load_screen": "ds-F3fs (not loaded): slot 1 'Fiendish Folk', 'Present', LV 14/13/13, 6232 G",
+    "boot_capture": "ds-F3a: eight triples only; live events, locals, tuples and techs equal the saved bytes (the End of Time locals read back as saved); 0x2082 mirror 0x0FCC10 = 00 (D-4E's boot: 01)",
+    "position": "(0x1F0,85,57,3); Heckran mountain, '1000 A.D.' tag, 1000 A.D. minimap",
+    "immediate_save": {
+     "f3-imm": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/f3-imm.sav",
+      "sha256": "a02fdd325986447d8fa41b483c35896f1de919dd15ad3fed62722e5adc7e0252"
+     },
+     "reload": "ds-F3b eight triples",
+     "diff_vs_F2": "checksum, save count, timer, 0x2082 00->01 (written by the game on a plain world re-save)"
+    },
+    "after_field_map": {
+     "f3-field": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/f3-field.sav",
+      "sha256": "846fe826052a4b4d997f2cb28db637ccaadbada35a9c970eeda64cd943a8bec0"
+     },
+     "route": "0x024 (no arrival scene; locals replaced on entry; the house Imp's 'You folks hungry?' answered No) and back; nav (85,57)",
+     "diff_vs_D-4E": "0x2082, 0x209D, 0xD58 equal; locals equal except 0x1FE (00/03); tertiary (0x024,12,10,4) vs (7,4,1); lineage bytes; bookkeeping"
+    },
+    "end_of_time": "ds-F3c branch: 'Old Man: Hey!'; A on the save point opened the Save screen (backed out); Gaspar's post-magic talk; Spekkio 'What do you want? You lookin' for some practice?', No -> 'Any time, friends.' (live 0x0D8&10); Medina pillar -> 0x024 with no arrival scene",
+    "magic_battle": "chain lineage ds-F5b: entrance ambush won with magic, live next-tech TP 160/150/160 -> 158/148/158; also Spekkio's fight (incident 2) with all three spells"
+   },
+   "F4_continuation": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F4/F4-return.srm",
+     "sha256": "9ec6fbe9964ad7fb4b7d19ddb7ae61af73344833babaa8bb39507f32d5ab6674"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F4/F4-return.srm.saveconv.sidecar.json",
+     "sha256": "f1c03f8aaae39d06ffdf78e8296299a6895a397b587d2c24287ba0e72d4bfe12"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F4/report.json",
+     "sha256": "878c081c9f7c4d4d263731d350ac8c15de674b5e13fd776a9fe4661847910ec4"
+    },
+    "sidecar_used": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F2/F2-return.sav.saveconv.sidecar.json",
+     "sha256": "1e5dd7842f04e9e5537e8245dcea74ea2cce89515b252ce38674f980e682956e"
+    },
+    "status": "warning",
+    "losses": [],
+    "stage": "2e",
+    "story_writes": [
+     [
+      "canonical.progress.locations[0].map_id",
+      "0x01F0",
+      "0x01F0"
+     ],
+     [
+      "canonical.progress.locations[0].x",
+      "0x55",
+      "0x55"
+     ],
+     [
+      "canonical.progress.locations[0].y",
+      "0x39",
+      "0x39"
+     ],
+     [
+      "canonical.progress.locations[0].facing",
+      "0x03",
+      "0x03"
+     ],
+     [
+      "canonical.progress.locations[1].map_id",
+      "0x0024",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[1].x",
+      "0x0B",
+      "0x0B"
+     ],
+     [
+      "canonical.progress.locations[1].y",
+      "0x0C",
+      "0x0C"
+     ],
+     [
+      "canonical.progress.locations[1].facing",
+      "0x00",
+      "0x00"
+     ],
+     [
+      "canonical.progress.locations[2].map_id",
+      "0x0024",
+      "0x0024"
+     ],
+     [
+      "canonical.progress.locations[2].x",
+      "0x07",
+      "0x07"
+     ],
+     [
+      "canonical.progress.locations[2].y",
+      "0x04",
+      "0x04"
+     ],
+     [
+      "canonical.progress.locations[2].facing",
+      "0x01",
+      "0x01"
+     ]
+    ],
+    "verdict": "empty story delta; output vs F-src: save count and timer only"
+   },
+   "F5_chain": {
+    "ds_play": "ds-F5a (abandoned after the f5-sp save: MP spent); AF1: ds-F5b from f3-field, Melchior's shop (3 Shelters), the cave (0x1AE B7), Shelter at the save point, save f5-sp2; Heckran lost in ds-F5c (1018/2100), won in ds-F5d after equipping the bag's Silver Sword / Silver Bow and --heal-below 230; Yes at the vortex; world save at (46,53)",
+    "f5-sp2": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/ds-F5b/frozen/f5-sp2.sav",
+     "sha256": "becc0bd7d9f8af50f795f80454ad9c0647f022c7b2a04e8af59a2128898ab3a7"
+    },
+    "F5-src": {
+     "path": "local-data/runtime-probe/story-crossing-2e-20261003/inputs/F5-src.sav",
+     "sha256": "14e7d5d457f5b81894e90ea55d7a0d929e4e709a1eb437f82f6deb56c376620b"
+    },
+    "F5-src_vs_f3-field": "events exactly 0x000 4E->51, 0x1A3 00->02, 0x1AE 00->B7, 0x1F0 00->01",
+    "return": {
+     "output": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F5/F5-return.srm",
+      "sha256": "90337626d7cecd4293ffa0d9c136e986d66e6b5d424475274b08f7975f8ffbb5"
+     },
+     "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F5/F5-return.srm.saveconv.sidecar.json",
+      "sha256": "dc0ca7416061248226d689ffd531453f0d9aad9d17f4e2a61f9f38cde5268f1f"
+     },
+     "report": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F5/report.json",
+      "sha256": "c2c79cfe6bdf65531f3738d8df2d1a06043124adc55f2e8ab4292c94985a6fdf"
+     },
+     "sidecar_used": {
+      "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/F2/F2-return.sav.saveconv.sidecar.json",
+      "sha256": "1e5dd7842f04e9e5537e8245dcea74ea2cce89515b252ce38674f980e682956e"
+     },
+     "status": "warning",
+     "losses": [],
+     "stage": "2e",
+     "story_writes": [
+      [
+       "canonical.progress.story_state.events[0x000]",
+       "0x4E",
+       "0x51"
+      ],
+      [
+       "canonical.progress.story_state.events[0x1A3]",
+       "0x00",
+       "0x02"
+      ],
+      [
+       "canonical.progress.story_state.events[0x1AE]",
+       "0x00",
+       "0xB7"
+      ],
+      [
+       "canonical.progress.story_state.events[0x1F0]",
+       "0x00",
+       "0x01"
+      ],
+      [
+       "canonical.progress.locations[0].map_id",
+       "0x01F0",
+       "0x01F0"
+      ],
+      [
+       "canonical.progress.locations[0].x",
+       "0x55",
+       "0x2E"
+      ],
+      [
+       "canonical.progress.locations[0].y",
+       "0x39",
+       "0x35"
+      ],
+      [
+       "canonical.progress.locations[0].facing",
+       "0x03",
+       "0x02"
+      ],
+      [
+       "canonical.progress.locations[1].map_id",
+       "0x0024",
+       "0x002F"
+      ],
+      [
+       "canonical.progress.locations[1].x",
+       "0x0B",
+       "0x36"
+      ],
+      [
+       "canonical.progress.locations[1].y",
+       "0x0C",
+       "0x0E"
+      ],
+      [
+       "canonical.progress.locations[1].facing",
+       "0x00",
+       "0x01"
+      ],
+      [
+       "canonical.progress.locations[2].map_id",
+       "0x0024",
+       "0x002F"
+      ],
+      [
+       "canonical.progress.locations[2].x",
+       "0x07",
+       "0x34"
+      ],
+      [
+       "canonical.progress.locations[2].y",
+       "0x04",
+       "0x21"
+      ],
+      [
+       "canonical.progress.locations[2].facing",
+       "0x01",
+       "0x00"
+      ]
+     ],
+     "verdict": "exact: those four events and the three tuples"
+    }
+   },
+   "F6_snes_checks": {
+    "load_screen": "snes-F6fs (not loaded): slot 1 'The Village of Magic', 'Present', Save # 50, 8452 G",
+    "boot": "snes-F6a exact, (0x1F0,46,53,2), '1000 A.D.' label; f6-imm -> snes-F6b exact",
+    "check_branch": "snes-F6b (not saved): Guardia Forest battle won with magic; Telepod -> End of Time -> Medina pillar -> 0x024 (no scene, counter 51); cave (snes-F6b-cave.log): no scene, no battle, 0x1AE B7; Heckran's room y 33 -> 15.9 with no battle; vortex Yes -> world, 0x51 and 0x1F0&01 unchanged"
+   }
+  }
+ },
+ "controls": [
+  {
+   "id": "X1",
+   "expected": [
+    "not supported in the 2e window: Spekkio's grant and leaving the End of Time in one conversion. Convert a save made at the End of Time save point after the grant first, or use a default profile"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 2e window: Spekkio's grant and leaving the End of Time in one conversion. Convert a save made at the End of Time save point after the grant first, or use a default profile",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X1/source.sav",
+    "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f"
+   },
+   "inputs": "played: N11-src -> SNES onto B7p2, A1 sidecar"
+  },
+  {
+   "id": "X2",
+   "expected": [
+    "source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; DS 0x204A is 2, not 5; DS 0x2129 is 128, not 0 or 1",
+    "outside the story-crossing windows: source counter 0x4E on map 0x1D0",
+    "planned output counter 0x4E on map 0x1D0 is not a pair of the 2e window",
+    "not supported in the 2e window: a save at the End of Time save point after Medina (counter 0x4E or later). Convert a world-map save instead, or use a default profile"
+   ],
+   "outcome": "plan miss in detail: the same four reasons, but the world-save test lists 7 problems (the played save holds copies (904,384), 0x204A 3 and 0x2050 2), the unit test 4",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; DS 0x2052 is 904, not 192; DS 0x2054 is 384, not 176; DS 0x204A is 3, not 5; DS 0x2050 is 2, not 0; DS 0x2129 is 128, not 0 or 1; outside the story-crossing windows: source counter 0x4E on map 0x1D0; planned output counter 0x4E on map 0x1D0 is not a pair of the 2e window; not supported in the 2e window: a save at the End of Time save point after Medina (counter 0x4E or later). Convert a world-map save instead, or use a default profile",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X2/source.sav",
+    "sha256": "402e376808df3747ed33ad230c46ed65a3b7d0dea16646e02e6f421bd2de937f"
+   },
+   "inputs": "played: E-src lineage, wardrobe -> End of Time, save-point save at 0x4E (x2-src) -> SNES onto a3-imm, K1 sidecar"
+  },
+  {
+   "id": "X3",
+   "expected": [
+    "story bits and counter disagree: source 0x199&80 is 0x00 at counter 0x4E, not 0x80",
+    "not supported in the 2e window: Medina was entered without the End of Time pillar (0x199&80). Use a default profile, which keeps the target's story and location",
+    "story bits and counter disagree: planned output 0x199&80 is 0x00 at counter 0x4E, not 0x80"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: story bits and counter disagree: source 0x199&80 is 0x00 at counter 0x4E, not 0x80; not supported in the 2e window: Medina was entered without the End of Time pillar (0x199&80). Use a default profile, which keeps the target's story and location; story bits and counter disagree: planned output 0x199&80 is 0x00 at counter 0x4E, not 0x80",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X3/source.srm",
+    "sha256": "81ebd4a97dd342757141979e82c440908fbd3cb1869ea4e06a9ae7a4cc04a95f"
+   },
+   "inputs": "synthetic: F-src with 0x199 AE->2E -> DS onto b3-imm, K3 sidecar"
+  },
+  {
+   "id": "X4",
+   "expected": [
+    "template fails the save-point test: DS 0x2050 is 2, not 0",
+    "template differs from the recorded origin (fork)"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template fails the save-point test: DS 0x2050 is 2, not 0; template differs from the recorded origin (fork)",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X4/source.srm",
+    "sha256": "f6f3a0667183f59a25b3d5c434918894fb853dad803f6c019ff8dd96c3cfc113"
+   },
+   "inputs": "synthetic template: b3-imm with 0x2050 = 02; F-src, K3 sidecar"
+  },
+  {
+   "id": "X5",
+   "expected": [
+    "template fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0",
+    "outside stage 1a: counter, primary map, story events 0x000, 0x199, 0x19C, 0x1A2, 0x1CF",
+    "0x1CF&80 is a scene byte and is never written"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; outside stage 1a: counter, primary map, story events 0x000, 0x199, 0x19C, 0x1A2, 0x1CF; 0x1CF&80 is a scene byte and is never written",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X5/source.sav",
+    "sha256": "bd126a9afd0ce379d58ecf2f9498f67b49eb72e2a6c2be939a3bfa814cb69cd1"
+   },
+   "inputs": "the E2 hop with chrono_trigger.snes.story_history_experimental"
+  },
+  {
+   "id": "X6",
+   "expected": [
+    "outside the story-crossing windows: source counter 0x4D on map 0x1F0",
+    "not supported in the 2e window: story events 0x1CF",
+    "0x1CF&80 is a scene byte and is never written",
+    "planned output counter 0x4D on map 0x1F0 is not a pair of the 2e window"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: outside the story-crossing windows: source counter 0x4D on map 0x1F0; not supported in the 2e window: story events 0x1CF; 0x1CF&80 is a scene byte and is never written; planned output counter 0x4D on map 0x1F0 is not a pair of the 2e window",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X6/source.sav",
+    "sha256": "273a6220804ceb5147a2ae5cd3e903f5a8018fb06e5aa03bb8fc65087d03ae50"
+   },
+   "inputs": "synthetic: E-src at 0x4D with the Medina bits cleared -> a3-imm, K1 sidecar"
+  },
+  {
+   "id": "X7",
+   "expected": [
+    "not supported in the 2e window: 1000 A.D. was reached through the Bangor Dome gate (0x0A6&02). Convert a world save made before it, or use a default profile",
+    "not supported in the 2e window: story events 0x0A6",
+    "0x0A6 bits 0x02 have no entry"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 2e window: 1000 A.D. was reached through the Bangor Dome gate (0x0A6&02). Convert a world save made before it, or use a default profile; not supported in the 2e window: story events 0x0A6; 0x0A6 bits 0x02 have no entry",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X7/source.sav",
+    "sha256": "7ff161b42ea8b1dcd67ba4971f5b4364c237b546bfd07f3994e75f7d81df6be0"
+   },
+   "inputs": "synthetic: E-src with 0x0A6|=02 -> a3-imm, K1 sidecar"
+  },
+  {
+   "id": "X8",
+   "expected": [
+    "template differs from the recorded origin (fork)"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template differs from the recorded origin (fork)",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X8/source.srm",
+    "sha256": "f6f3a0667183f59a25b3d5c434918894fb853dad803f6c019ff8dd96c3cfc113"
+   },
+   "inputs": "played fork: b3-imm + one Mid-Potion + a save-point save (x8-tmpl); F-src, K3 sidecar"
+  },
+  {
+   "id": "X9",
+   "expected": [
+    "planned output fails the world-save test: event 0x1CF is 0x80, not 0"
+   ],
+   "outcome": "exact (unit test)",
+   "inputs": "pytest test_l2_rejects_a_return_whose_crossing_plan_misses_the_latch and test_2e_controls_reject_with_their_full_reason_set: 22 passed",
+   "evidence": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/X9-pytest.txt",
+    "sha256": "25f7afd7b4a8580f2772dffdd0fe36a3106ecc0684c61ddebba44df0be76101a"
+   }
+  },
+  {
+   "id": "X10",
+   "expected": [
+    "not supported in the 2e window: leaving the End of Time and reaching 600 A.D. in one conversion. Convert a world save made in 1000 A.D. first, or use a default profile"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 2e window: leaving the End of Time and reaching 600 A.D. in one conversion. Convert a world save made in 1000 A.D. first, or use a default profile",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X10/source.sav",
+    "sha256": "a862b3cac700f1c52a506a8c81e767d468efc21fedbdcf8f11a291c2a9c466d9"
+   },
+   "inputs": "synthetic: E-src at 0x57 on (0x1F1,31,56,0) with the X10 bits -> a3-imm, K1 sidecar"
+  },
+  {
+   "id": "X11",
+   "expected": [
+    "Story history requires loss-free player transfer, including play time",
+    "magic access differs: source 0x57 (Crono, Marle, Lucca, Frog), template 0x47 (Crono, Marle, Lucca); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+    "0x1E0&7F value 0x57 was never observed natively",
+    "magic access 0x1E0 must agree with the tech plan"
+   ],
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; magic access differs: source 0x57 (Crono, Marle, Lucca, Frog), template 0x47 (Crono, Marle, Lucca); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; 0x1E0&7F value 0x57 was never observed natively; magic access 0x1E0 must agree with the tech plan",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-2e-20261003/conversions/X11/source.srm",
+    "sha256": "df0ae9ab7519cbb657572272bb72cc8a62a4ba207e3e978c85111b4bae884a79"
+   },
+   "inputs": "synthetic: E5-src with 0x1E0 = 57 -> DS onto E-src, E2 sidecar (the Leg E chain hop)"
+  }
+ ],
+ "amendments": {
+  "AF1": "Leg F's chain restarted from f3-field: Melchior's shop for Shelters, then the cave again; the first attempt's f5-sp (MP spent) stays recorded and unused",
+  "AF2": "declared (the hut bit 0x19A&40 might be carried) but not triggered: leaving the hut left 0x19A = 00"
+ },
+ "plan_misses": [
+  "X2: the played End of Time save at 0x4E holds 0x204A 3, 0x2050 2 and End of Time copies, so its world-save test lists 7 problems, not the unit test's 4; the guard set is the same",
+  "Leg F: the Medina house Imp's meal ('You folks hungry?') sets 0x1A2&02 (outside the 2e masks), so it cannot restore a leg party; Shelters come from Melchior's shop",
+  "Medina village's first entry plays a camera scene and sets 0x1A2&20 (outside the 2e masks); the gate's lineages avoid the village",
+  "The DS route to Spekkio's room returns no-route; walking up the door tile works",
+  "A DS Shelter at the cave save point is listed white; A, A ('A Button: Use') and a target use it"
+ ],
+ "incidents": [
+  "SNES (snes-E3b, never saved): a down press landed before Spekkio's cursor appeared and A answered Yes; his fight was lost and the party restored",
+  "DS (ds-F3c, never saved): two A presses after 'Any time, friends.' re-opened his prompt and answered Yes; fight lost and restored",
+  "bt.py looped on a Lightning command with Crono at MP 1 (snes-E5a); killed by me and finished by hand",
+  "sngo.sh invoked the Leg E battle helper (Marle as column 1) in the Leg F order (snes-F6b); its bt.py was killed before acting and snbF.sh finished the battle"
+ ],
+ "failed_attempts": [
+  "ds-F5c: Heckran lost at 1018/2100 (no stance message recognized; water attacks outpaced single Auras); retry ds-F5d after a party-state change won",
+  "ds-F5a: chain abandoned after the save-point save f5-sp because the cave battles spent the party's MP",
+  "ds-F5d: the first heckF.py run hit its wall-clock timeout with Heckran at 254; a second run in the same battle won"
+ ],
+ "findings": [
+  "Risk 1 did not show on the played leg: the F2 output booted with the End of Time locals read back as saved, 0x2082 = 00 and 0xD58 = 3E; the game's own world re-save wrote 0x2082 = 01 at once, and after one field map the re-save matched D-4E in 0x2082, 0x209D and 0xD58",
+  "A DS End of Time save made after arriving through the Medina gate holds modes 03/02/80, not the 02/00/80 of saves made after the Proto Dome gate",
+  "A post-grant Spekkio talk sets 0x0D8&10 on both platforms (seen live in branches only)",
+  "A DS End of Time save made from the A-on-sparkle Save screen wrote 0x2129 80->00 (X8 template); W3 exempts 0x2129 on save-point records"
+ ],
+ "not_verified": [
+  "audio (the world song)",
+  "the Medina house Imp's ordinary dialogue on SNES",
+  "a separate 0x4D -> 0x51 one-hop leg (optional Leg G, not run)"
+ ],
+ "checks": {
+  "transport": "data/story_crossing_2e_transport_cases.json: 6 cases, all pass",
+  "reload": "data/story_crossing_2e_reload_cases.json: 25 cases, all pass (data/story_crossing_2e_reload_validation.json)",
+  "release_check": "passes: 59 manifests, 910 cases"
+ }
+}

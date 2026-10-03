@@ -947,7 +947,7 @@
         "The Bangor Dome detour control ran synthetic; the 0x4E -> 0x5A hop is not separately played (the 2c gate covers 0x51 -> 0x5A).",
         "Music was checked through memory and save bytes only.",
         "The End of Time window (Spekkio's grant) is the separate story-crossing-3a scenario.",
-        "Since stage 2e the same profiles merge this window with the End of Time window into one window, 2e (reports name stage 2e), and add a return from the End of Time save point at 0x4D to a 1000 A.D. world save at 0x4E or 0x51; that hop is unplayed until its gameplay gate (docs/research/story-stage2e-plan.md section 5) and is not part of this or any scenario.",
+        "Since stage 2e the same profiles merge this window with the End of Time window into one window, 2e (reports name stage 2e), and add a return from the End of Time save point at 0x4D to a 1000 A.D. world save at 0x4E or 0x51; that hop is the story-crossing-2e scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -989,7 +989,7 @@
         "Legs A (DS plays Spekkio, return to SNES) and B (SNES plays Spekkio with the active party reordered to Crono, Lucca, Marle, return to DS) passed with the continuation hops; every control rejected, N1 (sidecar lineage) and N3 (no G2 Marle on the real origin) with plan-miss reason sets.",
         "Only the grant {Crono, Marle, Lucca} was played; a Robo grant is unplayed and banned.",
         "On SNES at 0x4C the X-menu Exchange keeps Crono first; Leg B used Crono, Lucca, Marle.",
-        "Since stage 2e an End of Time lineage at 0x4D may return a 1000 A.D. world save (0x4E or 0x51) onto its save-point origin; that hop is unplayed until the 2e gameplay gate and is not part of this scenario. Reports name stage 2e.",
+        "Since stage 2e an End of Time lineage at 0x4D may return a 1000 A.D. world save (0x4E or 0x51) onto its save-point origin; that hop is the story-crossing-2e scenario. Reports name stage 2e.",
         "Audio (the save-point sound) was not checked.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
@@ -1010,6 +1010,49 @@
         ]
       },
       "also_change": "story-crossing-2d qualifications: replace 'it is unplayed until its gameplay gate (docs/research/story-stage3-plan.md section 4) and is not part of this or any scenario' with a pointer to the story-crossing-3a scenario"
+    },
+    {
+      "id": "story-crossing-2e",
+      "evidence_level": "bounded experimental story crossing",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "A 1000 A.D. world save at story counter 0x4E (Medina) or 0x51 (after Heckran) on world 0x1F0 returning onto an End of Time save-point save at 0x4D (after Spekkio's grant), bound to a sidecar written by a story_crossing hop from that save; its world->world continuations in the merged 2e window.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "story counter 0x4D -> 0x4E -> 0x51, the Medina arrival bits 0x199&80, 0x19C&20, 0x1A2&01, and on 0x51 the Heckran Cave entry 0x1A3&02, ambushes 0x1AE&B7 and the vortex 0x1F0&01",
+        "the source's three location tuples with DS world copies, the save-point latch 0x1CF = 00 and, on DS, the world mode bytes 0x204A/0x2050/0x2129 = 5/0/00"
+      ],
+      "template_owned": [
+        "DS locals, world song 0x2082, area registry, minimap, music history, field song (DS 0xD58, SNES 0x5AE), battle cursor, 0x14C, party roster, keys, joined mask, magic access"
+      ],
+      "known_losses": [
+        "none accepted: the leave, era and after-Medina bans, route bans, out-of-window, regression, fork, foreign or other-profile sidecar reject output"
+      ],
+      "qualifications": [
+        "Legs E (DS plays End of Time -> Medina, return to SNES) and F (SNES plays it, return to DS; the End of Time DS residue booted and re-saved natively) passed, each with a continuation hop and a chain to Heckran (0x51); every control rejected, X2 with a longer world-save problem list than its unit test.",
+        "A 0x4D -> 0x51 hop in one conversion (optional Leg G) and 0x4D -> 0x57/0x5A are unplayed; the latter is banned.",
+        "Medina village's first entry (0x1A2&20) and the Medina house meal (0x1A2&02) are outside the window and reject.",
+        "Music was checked through memory and save bytes only.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-crossing-2e-validation.md",
+          "docs/research/story-stage2e-plan.md"
+        ],
+        "data": [
+          "data/story_crossing_2e_runtime_validation.json",
+          "data/story_crossing_2e_reload_validation.json",
+          "data/story_stage2e_admission_evidence.json",
+          "data/story_stage2e_step0.json"
+        ],
+        "offline_manifests": [
+          "data/story_crossing_2e_transport_cases.json",
+          "data/story_crossing_2e_reload_cases.json"
+        ]
+      }
     },
     {
       "id": "silver-points",

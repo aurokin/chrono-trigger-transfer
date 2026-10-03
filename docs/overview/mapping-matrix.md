@@ -400,7 +400,8 @@ save point (3a, [validation](../implementation/story-crossing-3a-validation.md))
 with Medina to Zombor (2d), saves on the End of Time save point at `0x4C` and
 `0x4D` and world saves from `0x4E` on. A hop that falls outside the windows or
 mixes them is refused. The return from the End of Time save point to a 1000
-A.D. world save, new in 2e, is unplayed until its gate.
+A.D. world save, new in 2e, passed its gate
+([validation](../implementation/story-crossing-2e-validation.md)).
 
 The 2300 A.D. window, labelled 2b, runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
@@ -524,8 +525,8 @@ the save point other than the 2e world saves below; each falls back to an
 earlier save or a default profile.
 
 The return from the End of Time save point to the world map is new in 2e
-([plan](../research/story-stage2e-plan.md#3-the-minimal-2e-rule)) and unplayed
-until its gate: an ancestor and template on the save point at `0x4D` and a
+([plan](../research/story-stage2e-plan.md#3-the-minimal-2e-rule)) and passed its
+gate ([validation](../implementation/story-crossing-2e-validation.md)): an ancestor and template on the save point at `0x4D` and a
 source on the 1000 A.D. map at `0x4E` or `0x51`. The location follows the
 source's kind, so this hop writes the source's location and clears the latch:
 

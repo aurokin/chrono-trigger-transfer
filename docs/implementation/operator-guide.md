@@ -1111,10 +1111,11 @@ Stage 2e ([plan](../research/story-stage2e-plan.md#3-the-minimal-2e-rule))
 merges the End of Time save point and Medina to Zombor into one window,
 labelled 2e, so that an End of Time lineage can continue into 1000 A.D.
 Reports name stage `2e` for every hop of the merged window, including the
-former 2d and 3a hops, whose writes are unchanged. The new hop is **unplayed**:
-its gate's step 0 passed (a DS boot of the prototype's End of Time to Medina
-output, which this implementation reproduces byte for byte), but its gameplay
-legs have not run.
+former 2d and 3a hops, whose writes are unchanged. The new hop passed its
+gameplay gate in both directions ([validation](story-crossing-2e-validation.md)): the receiving game stands on the
+written Medina tile under the 1000 A.D. label, the End of Time leftovers in the DS
+template load unchanged and cause nothing visible, and play continues through
+Heckran. A one-hop `0x4D` to `0x51` return (Leg G) was not played.
 
 Which save gives the location depends on where the source stands:
 

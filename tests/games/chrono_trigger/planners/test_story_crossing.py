@@ -32,7 +32,13 @@ from story_saves import (
     write_checked,
 )
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanIssue, PlanLoss
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PatchWrite,
+    PlanIssue,
+    PlanLoss,
+    SidecarCapture,
+)
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
     CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
@@ -45,10 +51,12 @@ from saveconv.core.sidecars.document import SidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
+    DsToSnesExecution,
     get_write_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
+    SnesToDsExecution,
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
@@ -3793,16 +3801,16 @@ def test_3a_controls_reject_with_their_full_reason_set(fmt: StoryFormat, control
     _assert_reasons(plan, template, *expected)
 
 
-def test_direction_chain_reports_stage_3a_and_the_save_point_test() -> None:
-    """Anchor SNES -> DS at 0x4C, play the grant on the DS output, return DS -> SNES. Both
-    reports name stage 3a, apply the save-point test to the field saves and validate against
-    the published schema; the return moves the grant and writes no location."""
+def _chain_3a() -> tuple[SnesToDsExecution, DsToSnesExecution, Save]:
+    """Anchor SNES -> DS at 0x4C (the saves facing different ways), play the grant on the DS
+    output, return DS -> SNES with a bound sidecar entry for Crono's name: the anchor, the
+    return and the SNES origin."""
 
     snes_origin = _before("snes-raw", SOURCE_SLOT)
     anchor = SnesToDsDirection().execute_conversion(
         source_bytes=snes_origin.raw,
         source_slot=SOURCE_SLOT,
-        target_bytes=_before("ds-raw", TEMPLATE_SLOT).raw,
+        target_bytes=_eot("ds-raw", TEMPLATE_SLOT, 0x4C, facing=2).raw,
         target_slot=TEMPLATE_SLOT,
         profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
         policy=compatible_policy(),
@@ -3825,13 +3833,26 @@ def test_direction_chain_reports_stage_3a_and_the_save_point_test() -> None:
         profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
         policy=compatible_policy(),
         sidecar_story=anchor.export_story,
+        sidecar_entries=(
+            SidecarCapture("canonical.names.characters.Crono", "Crono", "Hero", "test"),
+        ),
     )
+    return anchor, back, snes_origin
+
+
+def test_direction_chain_reports_stage_3a_and_the_save_point_test() -> None:
+    """Both reports name stage 3a, apply the save-point test to the field saves, judge the
+    join as the planner does (A1') and validate against the published schema; the return
+    moves the grant and writes no location."""
+
+    anchor, back, snes_origin = _chain_3a()
 
     for report in (anchor.report.story, back.report.story):
         story = cast(StoryReportPayload, report)
         assert story["stage"] == "3a"
         assert story["world_save"]["source"]["passed"] and story["world_save"]["template"]["passed"]
         assert _story_schema_errors(story) == []
+    assert cast(StoryReportPayload, anchor.report.story)["join"]["verdict"] == "story_equivalent"
     story = cast(StoryReportPayload, back.report.story)
     assert story["delta"]["verdict"] == "admissible"
     writes = story["writes"]
@@ -3843,6 +3864,37 @@ def test_direction_chain_reports_stage_3a_and_the_save_point_test() -> None:
     assert (record.events[0x000], record.events[0x1E0]) == (0x4D, 0x47)
     assert record.locations == extract_story_record(snes_origin.slot, "snes-raw").locations
     assert returned[snes.TECH_COUNTS_OFFSET : snes.TECH_COUNTS_OFFSET + 3] == bytes((3, 3, 3))
+
+
+def test_a_3a_return_restores_sidecar_entries_beside_the_re_emitted_techs() -> None:
+    """Sidecar restoration runs after the story planner: it restores the name and leaves the
+    override's tech writes as they are."""
+
+    _, back, _ = _chain_3a()
+
+    assert [item.status for item in back.plan.sidecar_restorations] == ["restored"]
+    techs = _tech_writes(back.plan)
+    assert techs["canonical.techs.magic_access_mask"] == 0x47
+    assert [techs[f"canonical.techs.counts[{m}]"] for m in range(3)] == [3, 3, 3]
+    assert back.output_bytes is not None
+    reader = snes.SnesSaveAdapter()
+    output_ir = reader.extract_ir(reader.parse(back.output_bytes), SOURCE_SLOT)
+    assert output_ir.canonical["names"]["characters"]["Crono"] == "Crono"
+    written = output_ir.canonical.get("techs")
+    assert written is not None and written["magic_access_mask"] == 0x47
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("control", ["N2", "N4", "N10"])
+def test_a_rejected_3a_return_reports_no_override_write(fmt: StoryFormat, control: str) -> None:
+    """The grant checks pass but another check rejects: the rejected plan is the ordinary
+    one, with the template's techs kept for magic access and no tech-unit write."""
+
+    plan, _, _ = _CONTROLS_3A[control](fmt)
+
+    assert _tech_writes(plan) == {}
+    (feature,) = [f for f in plan.preserved_target_features if f.field == "canonical.techs"]
+    assert isinstance(feature, TechPreservedFeature) and feature.code == "magic_access"
 
 
 # Local data (docs/research/story-stage3-plan.md, section 4 and the DS probe result): skipped
@@ -3972,10 +4024,119 @@ def test_the_3a_writes_on_d4c_prime_reproduce_d4d_prime() -> None:
         "canonical.progress.story_state.events[0x0E1]",
     }
     written = ds.extract_slots(DsSlotWriter().apply_plan(d4c, replace(back.plan, writes=unit)))
-    differing = {
-        offset
-        for offset, (left, right) in enumerate(zip(written[0].data, d_slot, strict=True))
-        if left != right
-    }
-    assert differing <= _PROBE_UNWRITTEN
+    assert _differing(written[0].data, d_slot) <= _PROBE_UNWRITTEN
+    # The whole output adds only the ordinary bag's order, which the round trip through the
+    # SNES bag re-sorts; its entries are D-4D''s.
+    assert back.output_bytes is not None
+    output = ds.extract_slots(back.output_bytes)[0].data
+    differing = _differing(output, d_slot)
     assert 0x20B6 in differing
+    assert differing - _PROBE_UNWRITTEN <= set(_DS_BAG)
+    assert _bag(output, "ds-raw") == _bag(d_slot, "ds-raw")
+
+
+_DS_BAG = range(0x6FC, 0xC68)
+_SNES_BAG = range(0x000, 0x200)
+_SNES_NAMES = range(snes.NAME_AREA_OFFSET, snes.NAME_AREA_OFFSET + 8 * snes.NAME_ENTRY_SIZE)
+# What a re-save alone changes on SNES: save count, saved RNG 0x5AD and play time.
+_SNES_BOOKKEEPING = frozenset(
+    (snes.SAVE_COUNT_OFFSET, 0x5AD, *range(snes.TIME_OFFSET, snes.TIME_OFFSET + snes.TIME_SIZE))
+)
+
+
+def _differing(left: bytes, right: bytes) -> set[int]:
+    return {offset for offset, (a, b) in enumerate(zip(left, right, strict=True)) if a != b}
+
+
+def _bag(slot: bytes, fmt: StoryFormat) -> list[bytes]:
+    """The ordinary bag as a sorted list of entries: DS 4-byte entries, SNES (ID, count)."""
+
+    if fmt == "ds-raw":
+        return sorted(
+            slot[at : at + 4]
+            for at in range(_DS_BAG.start, _DS_BAG.stop, 4)
+            if any(slot[at : at + 3])
+        )
+    return sorted(
+        bytes((slot[index], slot[0x100 + index])) for index in range(0x100) if slot[index]
+    )
+
+
+def _snes_all_slots(raw: bytes, events: dict[int, int]) -> bytes:
+    """``raw`` with ``events`` set in slot 1 and slot 1 copied to all three slots."""
+
+    out = bytearray(raw)
+    for index, value in events.items():
+        out[0x603 + index] = value
+    for copy in (1, 2):
+        out[copy * snes.SLOT_SIZE : (copy + 1) * snes.SLOT_SIZE] = out[: snes.SLOT_SIZE]
+    return snes.write_snes_checksums(bytes(out))
+
+
+def _copy_grant(
+    target: bytearray, target_fmt: StoryFormat, grant: bytes, grant_fmt: StoryFormat
+) -> None:
+    """Copy the Spekkio unit (counter, 0x0E1, 0x1E0, counts, single masks, next-tech TP) of
+    the slot ``grant`` into the slot bytes ``target``."""
+
+    for index in (0x000, 0x0E1, 0x1E0):
+        target[EVENTS_OFFSET[target_fmt] + index] = grant[EVENTS_OFFSET[grant_fmt] + index]
+    for member in range(7):
+        t_count, t_mask, t_tp, _ = _member_offsets(target_fmt, member)
+        g_count, g_mask, g_tp, _ = _member_offsets(grant_fmt, member)
+        target[t_count], target[t_mask] = grant[g_count], grant[g_mask]
+        target[t_tp : t_tp + 2] = grant[g_tp : g_tp + 2]
+
+
+def test_a_3a_return_reproduces_the_native_snes_grant_s10_to_s12() -> None:
+    """The SNES side on the campaign's native same-lineage grant s10 -> s12 (one save point,
+    one tile). As in the prototype, s10 and s12 take d13's route bits, and the DS leg is d13
+    with s10's unit; the DS play writes s12's grant. The return onto s10 equals s12 outside
+    SNES bookkeeping, the bag's order and the names' padding, which the ordinary round trip
+    re-encodes; the counter, Spekkio's flag, magic access and every tech byte are s12's."""
+
+    d13 = ds.extract_slots(_local("d13"))[0].data
+    route = {index: d13[0x228 + index] for index in (0x011, 0x013, 0x058, 0x0A4)}
+    template, native = (_snes_all_slots(_local(name), route) for name in ("s10", "s12"))
+    s10, s12 = (snes.extract_slots(raw)[0].data for raw in (template, native))
+    ds_template = bytearray(_local("d13"))
+    slot_bytes = bytearray(d13)
+    _copy_grant(slot_bytes, "ds-raw", s10, "snes-raw")
+    ds_template[ds.ds_abs(0, 0) : ds.ds_abs(0, 0) + ds.SLOT_SIZE] = slot_bytes
+    anchor = SnesToDsDirection().execute_conversion(
+        source_bytes=template,
+        source_slot=0,
+        target_bytes=ds.write_ds_slot_checksum(bytes(ds_template), 0),
+        target_slot=0,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+    )
+    assert anchor.output_bytes is not None and anchor.export_story is not None
+    played = bytearray(anchor.output_bytes)
+    slot_bytes = bytearray(ds.extract_slots(anchor.output_bytes)[0].data)
+    _copy_grant(slot_bytes, "ds-raw", s12, "snes-raw")
+    played[ds.ds_abs(0, 0) : ds.ds_abs(0, 0) + ds.SLOT_SIZE] = slot_bytes
+
+    back = DsToSnesDirection().execute_conversion(
+        source_bytes=ds.write_ds_slot_checksum(bytes(played), 0),
+        source_slot=0,
+        target_bytes=template,
+        target_slot=0,
+        profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
+        policy=compatible_policy(),
+        sidecar_story=anchor.export_story,
+    )
+
+    assert back.output_bytes is not None
+    output = snes.extract_slots(back.output_bytes)[0].data
+    differing = _differing(output, s12) - _SNES_BOOKKEEPING
+    assert differing <= {*_SNES_BAG, *_SNES_NAMES}
+    assert _bag(output, "snes-raw") == _bag(s12, "snes-raw")
+    reader = snes.SnesSaveAdapter()
+    names = [
+        reader.extract_ir(reader.parse(raw), 0).canonical["names"]
+        for raw in (back.output_bytes, native)
+    ]
+    assert names[0] == names[1]

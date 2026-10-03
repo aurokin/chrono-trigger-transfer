@@ -191,8 +191,10 @@ has `field`, slot `offset`, event `index` (`null` for non-event writes), and the
   or `0x01` (the values observed at world saves; field saves set bit 7) and
   `0x2052..0x2055` equal to the primary X×8, Y×8. `problems` names each failed
   condition. Under the story-crossing profiles a save of a field window (stage
-  3a) takes its save-point test here instead, as the planner does, and so does
-  the delta's record check.
+  3a) takes its save-point test here instead, as the planner does; the section
+  keeps its `world_save` name for compatibility. The join and the delta's
+  record check apply the same test, and the join compares two saves on one save
+  point without their facing.
 - `join`: whether source and template are story-equivalent (first hop). The
   `verdict` follows the design. The two saves must have equal events outside
   *admitted* history and pickup entries. They also need equal roster, joined

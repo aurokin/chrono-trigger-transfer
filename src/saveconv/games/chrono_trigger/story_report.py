@@ -251,18 +251,29 @@ def join_problems(
     return reasons
 
 
-def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> JoinPayload:
+def check_join(
+    source: StoryRecord,
+    template: StoryRecord,
+    table: AdmissionTable,
+    save_points: tuple[SavePoint | None, SavePoint | None] = (None, None),
+) -> JoinPayload:
     """Check story equivalence of a source and a template on the other platform.
 
     ``verdict`` follows the design: events must be equal outside *admitted*
     history entries, so a differing history byte that is only nominated keeps
     the pair ``not_equivalent``. ``equivalent_modulo_nominated_history`` is the
     informational check that also sets nominated history aside; it never
-    authorizes a write.
+    authorizes a write. ``save_points`` (see ``build_story_report``) replace the
+    world-save test per record; when both records stand on the same save point their
+    primaries are compared without the facing (A1'), as the story planner does.
     """
 
-    reasons = record_problems(("source", source, None), ("template", template, None))
-    reasons.extend(join_problems(source, template, table))
+    source_point, template_point = save_points
+    reasons = record_problems(
+        ("source", source, source_point), ("template", template, template_point)
+    )
+    facing_free = source_point is not None and source_point is template_point
+    reasons.extend(join_problems(source, template, table, compare_facing=not facing_free))
     history = [
         _history_difference(table, index, source.events[index], template.events[index])
         for index in differing_events(source, template)
@@ -482,7 +493,7 @@ def build_story_report(
             "source": _world_save(source, source_point),
             "template": _world_save(template, template_point),
         },
-        "join": check_join(source, template, table),
+        "join": check_join(source, template, table, save_points),
         "delta": delta,
     }
 

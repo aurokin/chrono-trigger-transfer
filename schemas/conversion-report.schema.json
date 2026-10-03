@@ -771,7 +771,7 @@
           "description": "delta when a bound sidecar supplied a story ancestor, otherwise join (first hop)."
         },
         "world_save": {
-          "description": "The world-save test of each record; for a story-crossing record of a field window (stage 3a), its save-point test instead.",
+          "description": "The world-save test of each record; for a story-crossing record of a field window (stage 3a), its save-point test instead (the key keeps its name for compatibility). The join and the delta apply the same test.",
           "type": "object",
           "required": [
             "source",

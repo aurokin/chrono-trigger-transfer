@@ -200,7 +200,9 @@ def _return_plan(
     target = irs[1]
     crossing = profile.can_write(CROSSING_GROUP)
     window = hop_window(hop) if crossing else None
-    # O1 re-plans the tech unit of a return across Spekkio's grant before any check reads it.
+    # O1 re-plans the tech unit of a return across Spekkio's grant before any check reads it;
+    # a rejection reports the ordinary plan, so no tech write of the override shows.
+    ordinary = plan
     plan, overridden, spekkio = _spekkio_plan(plan, hop, irs, window)
     # An accepted Bike Key gain replaces its key loss, and an accepted Robo's join its party
     # membership loss, before the player guard runs.
@@ -233,7 +235,7 @@ def _return_plan(
         reasons.extend(return_failures(plan, hop, template_slot, key_entry, window))
     reasons.extend(spekkio)
     if reasons:
-        return _rejected(plan, reasons)
+        return _rejected(ordinary, reasons)
     # A crossing hop without one window has failed W2 above, so no window means stage 1a.
     planned = _delta_plan(plan, ancestor, source, template, window)
     if window is None:

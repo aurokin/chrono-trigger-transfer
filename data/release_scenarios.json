@@ -946,7 +946,7 @@
         "A DS world save on the vortex arrival tile (45,50) fails the world-save test (0x2050 = 2); convert a world save made one step away.",
         "The Bangor Dome detour control ran synthetic; the 0x4E -> 0x5A hop is not separately played (the 2c gate covers 0x51 -> 0x5A).",
         "Music was checked through memory and save bytes only.",
-        "The same profiles also implement the stage 3a End of Time window (Spekkio's grant at the save point, counter 0x4C -> 0x4D, with the tech unit moved under the override O1); it is unplayed until its gameplay gate (docs/research/story-stage3-plan.md section 4) and is not part of this or any scenario.",
+        "The End of Time window (Spekkio's grant) is the separate story-crossing-3a scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -964,6 +964,51 @@
           "data/story_crossing_2d_reload_cases.json"
         ]
       }
+    },
+    {
+      "id": "story-crossing-3a",
+      "evidence_level": "bounded experimental story crossing",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "End of Time save-point saves (map 0x1D0, tile (24,22)) at story counter 0x4C (after Spekkio's first talk) and 0x4D (after his grant, the fight declined or lost), returning onto the same original save, bound to a sidecar written by a story_crossing first hop.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "story counter 0x4C -> 0x4D and Spekkio's flag 0x0E1&02 as events; Spekkio's grant {Crono, Marle, Lucca} through the tech plan (magic access 0x1E0, tech counts, single masks, next-tech TP; on DS the Extras tech registry)"
+      ],
+      "template_owned": [
+        "location tuples, field and scene bytes (0x1CF, 0x1ED, 0x197), DS mode bytes, world copies and locals, 0x2138, DS music history 0x20B6, party roster and order, keys, joined mask, fair and inn history"
+      ],
+      "known_losses": [
+        "DS music-request history 0x20B6 bit 0x20 (set by a native DS grant) keeps the template's value; play history, reported as a DS-only loss",
+        "none accepted otherwise: Robo grant or talk, won fight, other save point, play past the grant, tech or TP change since the anchor, fork, foreign sidecar reject output"
+      ],
+      "qualifications": [
+        "Legs A (DS plays Spekkio, return to SNES) and B (SNES plays Spekkio with the active party reordered to Crono, Lucca, Marle, return to DS) passed with the continuation hops; every control rejected, N1 (sidecar lineage) and N3 (no G2 Marle on the real origin) with plan-miss reason sets.",
+        "Only the grant {Crono, Marle, Lucca} was played; a Robo grant is unplayed and banned.",
+        "On SNES at 0x4C the X-menu Exchange keeps Crono first; Leg B used Crono, Lucca, Marle.",
+        "A 3a lineage cannot continue into the 2d window (convert before Medina).",
+        "Audio (the save-point sound) was not checked.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-crossing-3a-validation.md",
+          "docs/research/story-stage3-plan.md"
+        ],
+        "data": [
+          "data/story_crossing_3a_runtime_validation.json",
+          "data/story_crossing_3a_reload_validation.json",
+          "data/story_stage3_admission_evidence.json",
+          "data/story_stage3_ds_probe.json"
+        ],
+        "offline_manifests": [
+          "data/story_crossing_3a_transport_cases.json",
+          "data/story_crossing_3a_reload_cases.json"
+        ]
+      },
+      "also_change": "story-crossing-2d qualifications: replace 'it is unplayed until its gameplay gate (docs/research/story-stage3-plan.md section 4) and is not part of this or any scenario' with a pointer to the story-crossing-3a scenario"
     },
     {
       "id": "silver-points",

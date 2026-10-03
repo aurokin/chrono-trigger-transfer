@@ -1022,10 +1022,10 @@ visited on the other platform. See the
 
 The same profiles also carry Spekkio's grant across platforms, labelled 3a
 ([plan](../research/story-stage3-plan.md#3-stage-3a-plan)). Its gameplay gate
-has not run, so 3a is unplayed: the DS probe P0 showed that a native grant at the
-End of Time changes no field byte
-([findings](../../data/story_stage3_ds_probe.json)), but no converted 3a save has
-been loaded yet.
+passed in both directions ([validation](story-crossing-3a-validation.md)): the
+receiving game lists and casts Lightning, Ice and Fire, Spekkio does not repeat
+the ceremony, and the DS Dojo lists the new techs. A grant with Robo in the party
+was not played.
 
 It is the first window of save-point saves. Every save of the hop stands on the
 End of Time save point (map `0x1D0`, tile (24,22), any facing) at counter `0x4C`

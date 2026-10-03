@@ -394,7 +394,7 @@ Robo's join (2b) passed its gate in both directions
 three windows, and only on a sidecar-backed return whose ancestor,
 source and template are saves of the same window, each with its counter on
 that counter's map: world saves in 2b and 2d, saves on the End of Time save point in
-3a (unplayed). A hop that falls outside the windows or mixes them is
+3a ([validation](../implementation/story-crossing-3a-validation.md)). A hop that falls outside the windows or mixes them is
 refused.
 
 The 2300 A.D. window, labelled 2b, runs from the Bike Key boundary (2a) through

@@ -1,0 +1,1069 @@
+{
+ "version": 1,
+ "date": "2026-10-03",
+ "task": "story transport stage 3a gameplay gate (docs/research/story-stage3-plan.md section 4: step 0 R1 (with R1-cp) and R2, legs A and B, continuation, controls N0-N16; P0 was run earlier by the probe, data/story_stage3_ds_probe.json)",
+ "scope": "Ordinary-input runtime play through the runtime harness on ports 55402 (SNES) and 55403 (DS), one emulator at a time; normal in-game saves, rt freeze, fresh rt reload; one frame-exact rt replay of a block log (ds-R1b). No cheats, savestates, fast forward or memory/save writes. Synthetic control files (N2-N7, N13-N16) were built offline from game-written saves, as the plan allows, and were never booted.",
+ "converter": {
+  "commit": "c3f146d",
+  "note": "stage 3a merged (admission table v8). No converter or tracked source changed during the block."
+ },
+ "harness_patch": "block-local pypatch/sitecustomize.py (from the 2b/2d gates) waits up to 8 s per RetroArch UDP reply; commands are sent once",
+ "declarations_log": {
+  "path": "local-data/runtime-probe/story-crossing-3a-20261003/declarations.log",
+  "sha256": "c646b91793f50294b9a4a38f541d190615bd2afd2a8ae50f2caecf93b4ad83ff"
+ },
+ "battle_mode": "Wait. SNES settings bytes 7E2990..2992 = 80 A0 01 on B7p2 and every SNES output booted; DS template-owned (A9 lineage already Wait).",
+ "inputs": {
+  "B7p2": {
+   "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2.srm",
+   "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+  },
+  "B7p1 (reference)": {
+   "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p1.srm",
+   "sha256": "4d52015faa349b6b82bc6b8bc61842340d04dd42dc53cd9bd5e6e2455a0df306"
+  },
+  "A9b": {
+   "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/A9b.sav",
+   "sha256": "ffe0b650a6c9a2573e65d8053c64ed033f58335675bdd38e85d9a3a3e514da0a"
+  },
+  "D-4C' (probe)": {
+   "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4Cp.sav",
+   "sha256": "a005e011733a97812ceafe4886835e2d27db3abd15520593c7ad400f7ab0a708"
+  },
+  "D-4D' (probe)": {
+   "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4Dp.sav",
+   "sha256": "8baf55ab8056ec14117fdb590b4d8c1d4d64ffe22bfbdf2e88619c01769904e2"
+  }
+ },
+ "offline_baseline": "B7p2 vs D-4C' differ at 0x010/0x011/0x013 (Factory chests), 0x058 05/65 (crane codes), fair history and the inn tuple: the probe's saves cannot anchor with B7p2, so R1 started from A9b (the ancestor of A9d and the probe saves). B7p1 vs A9b: fair/inn history and 0x150 0D/0E only.",
+ "step_0": {
+  "R1": {
+   "result": "PASS: D-4C anchors with B7p2 both ways with W1 only (stage 3a, writes [], losses [])",
+   "route": [
+    "ds-R1a (A9b): B1 hatch console (28,6.4) facing up 'Hatch opened.' (0x05C 00->20); 0xE6 Robo console (22.4,46.4) facing up: 'Robo: All systems down. Defense lasers deactivated.', five-enemy battle won, 0x058 04->05; 0xEB password console (44.9,22.5) facing up: A, then x a b y at 45-frame gaps: 0x1D0 00->01. No chest, no crane code, no Data Core computer",
+    "ds-R1a FAILED: crane-belt grind in 0xE7 at L10-11: a grab battle (four enemies id 85) wiped the party; nothing saved",
+    "ds-R1b: frame-exact rt replay of ds-R1a steps 13..1909 reproduced the password state (capture equal); B1 save-point save pw-done",
+    "ds-R1c: crane-belt grind (grab rounds in 0x1B5; Crono plain attacks or Cyclone, Marle's Aura in battle, Robo's Cure Beam and two Ethers each for Crono/Marle in the field) to C13 M13 R13; left 0xE7 by boarding the lower belt with tools-ds/ride2.py (step left when a robot ahead is closer than 2.6); lobby, B1; save-point save pre-core",
+    "ds-R1d: generator (51.4,10.5) facing up (3C->3F); 0xEB -> 0xE6; R-Series scene at (4.5,35); R-Series won on attempt 1 (battle_ds --party 0,2 --healers 2 --tech-heal --heal-below 140 --tech-all 0:0; end HP Crono 32, Marle 116)",
+    "R1-cp deviation: the world-menu save at (54,24) failed (X ignored in the post-arrival lock; the token sequence's A entered Proto Dome); route bytes checked on a live capture at 0x42 instead (all equal to B7p2)",
+    "Proto Dome scene (Lucca rejoins, 0x45), gate, End of Time 0x48; Gaspar at (28.5,22.16) facing right -> Party screen: active Crono/Marle/Lucca, B without a swap (0x49); bucket at (33.45,17.97) facing right (0x4A); Gaspar from (30.83,21.97) facing left (0x4B); door; Spekkio's first talk from (7.5,8.5) facing down (0x4C, no laps); save at (24.875,22.25)"
+   ],
+   "R1_cp_live_capture": {
+    "session": "local-data/runtime-probe/story-crossing-3a-20261003/ds-R1d",
+    "label": "cp42",
+    "events": "counter 42; 0x010/0x011/0x013 00; 0x058 05; 0x05C 20; 0x0A4 41; 0x1D0 03; 0x14A 00; 0x150 0C (= B7p2 route bytes)"
+   },
+   "saves": {
+    "pw-done": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/ds-R1b/frozen/pw-done.sav",
+     "sha256": "6a08b339ee89fdf969e50306a46dccf69c03809cf6ed0a72e78238daf2238bbb",
+     "save_count": 38,
+     "reload": "ds-R1c"
+    },
+    "pre-core": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/ds-R1c/frozen/pre-core.sav",
+     "sha256": "1a9aae54854d640fb3b03cc71aded3cc2b05a550fd28ee686a60c47ff89c1fc5",
+     "save_count": 39,
+     "reload": "ds-R1d"
+    },
+    "D-4C": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C.sav",
+     "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9",
+     "frozen_in": "ds-R1d/frozen/d4c.sav",
+     "reload": "ds-R1e",
+     "events": {
+      "counter": "4C",
+      "e010": "00",
+      "e011": "00",
+      "e013": "00",
+      "e058": "05",
+      "e05C": "20",
+      "e0A4": "41",
+      "e0A8": "40",
+      "e0E1": "00",
+      "e0E2": "00",
+      "e150": "0C",
+      "e1CF": "80",
+      "e1D0": "03",
+      "e1E0": "00",
+      "roster": "00 01 02 82 81 03 80 80 80",
+      "loc": [
+       [
+        "0x1d0",
+        24,
+        22,
+        2
+       ],
+       [
+        "0x1d1",
+        5,
+        15,
+        0
+       ],
+       [
+        "0x1d0",
+        31,
+        16,
+        1
+       ]
+      ],
+      "window": "3a",
+      "save_point_problems": [],
+      "counts": [
+       2,
+       2,
+       2,
+       3
+      ],
+      "single": [
+       "C0",
+       "C0",
+       "C0",
+       "E0"
+      ],
+      "tp": {
+       "Crono": [
+        260,
+        0
+       ],
+       "Marle": [
+        191,
+        0
+       ],
+       "Lucca": [
+        139,
+        0
+       ],
+       "Robo": [
+        108,
+        46
+       ]
+      },
+      "levels": [
+       14,
+       13,
+       13,
+       13
+      ],
+      "save_count": 40,
+      "ds_mode": "02/00/80",
+      "ds_2138_20B6": "07 1D",
+      "registry": "03 03 03 07",
+      "locals_12_26": {
+       "012": 24,
+       "014": 22,
+       "016": 2,
+       "024": 1,
+       "026": 2
+      }
+     }
+    }
+   },
+   "D4C_vs_B7p2_events": "fair history 0x051/0x054/0x055 and inn tuple 0x166..0x16C only",
+   "acceptance": [
+    {
+     "output": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/R1-anchor-s2d/R1-anchor.sav",
+      "sha256": "b26867bcc2c90c4dbeb31a4d70bcf5b3864f0216a0f1a080ceb4419d9def5ea6"
+     },
+     "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/R1-anchor-s2d/R1-anchor.sav.saveconv.sidecar.json",
+      "sha256": "7bf4ac10272c9e0391b526249d7af6bbd2a29e8701149f9794ece079a6fa3554"
+     },
+     "report": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/R1-anchor-s2d/report.json",
+      "sha256": "b05a93eed66b689b8cb2fa9e54816f93cceff483689b5d410827a6bd6b31165c"
+     },
+     "status": "warning",
+     "losses": [],
+     "warnings": [
+      "no story sidecar: treated as a first hop; no story history written"
+     ],
+     "story_writes": [],
+     "result": "W1 only, no story write"
+    },
+    {
+     "output": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/R1-anchor-d2s/R1-anchor.srm",
+      "sha256": "a5c32c1939020f4e466689fa2d0f3c14d45557eb241b391f7fe8e424e3072c89"
+     },
+     "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/R1-anchor-d2s/R1-anchor.srm.saveconv.sidecar.json",
+      "sha256": "9a56d50f7dc485ea490c66165a1566cc33495411499d0d0a0192e12888e72eb3"
+     },
+     "report": {
+      "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/R1-anchor-d2s/report.json",
+      "sha256": "cfc4703f04a0a7489d2d46bee0630168a8eca3fcda85c0bc3ce1933a210096b0"
+     },
+     "status": "warning",
+     "losses": [],
+     "warnings": [
+      "no story sidecar: treated as a first hop; no story history written"
+     ],
+     "story_writes": [],
+     "result": "W1 only, no story write"
+    }
+   ]
+  },
+  "R2": {
+   "result": "PASS: native grants on both platforms equal the s10->s12 unit",
+   "D-4D": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4D.sav",
+    "sha256": "6c4309056e98c12c0c7c4eab02ff8bfcc77e137c2aa8a6dccf36901c18b5c650",
+    "frozen_in": "ds-R2a/frozen/d4d.sav",
+    "reload": "ds-R2b",
+    "events": {
+     "counter": "4D",
+     "e010": "00",
+     "e011": "00",
+     "e013": "00",
+     "e058": "05",
+     "e05C": "20",
+     "e0A4": "41",
+     "e0A8": "40",
+     "e0E1": "02",
+     "e0E2": "00",
+     "e150": "0C",
+     "e1CF": "80",
+     "e1D0": "03",
+     "e1E0": "47",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "loc": [
+      [
+       "0x1d0",
+       24,
+       22,
+       2
+      ],
+      [
+       "0x1d1",
+       5,
+       15,
+       0
+      ],
+      [
+       "0x1d0",
+       31,
+       16,
+       1
+      ]
+     ],
+     "window": "3a",
+     "save_point_problems": [],
+     "counts": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "single": [
+      "E0",
+      "E0",
+      "E0",
+      "E0"
+     ],
+     "tp": {
+      "Crono": [
+       260,
+       160
+      ],
+      "Marle": [
+       191,
+       150
+      ],
+      "Lucca": [
+       139,
+       160
+      ],
+      "Robo": [
+       108,
+       46
+      ]
+     },
+     "levels": [
+      14,
+      13,
+      13,
+      13
+     ],
+     "save_count": 41,
+     "ds_mode": "02/00/80",
+     "ds_2138_20B6": "07 3D",
+     "registry": "07 07 07 07",
+     "locals_12_26": {
+      "012": 24,
+      "014": 22,
+      "016": 2,
+      "024": 1,
+      "026": 2
+     }
+    },
+    "route": "door (nav (31,17), right:3, up:20); laps: up:8, LEFT/UP/RIGHT/DOWN x3 with 80-frame holds, final LEFT (lap local 0x1C = 3); talk from (7.5,9.18) facing down; 'So! All fortified with magic! Wanna try it out?' down, A (No); save at (24.875,22.25)",
+    "diff_vs_D-4C": "the 3a unit (0x000, 0x0E1&02, 0x1E0 47, counts 3, masks E0, next TP A0/96/A0, registry 07), checksum, save count, play time and 0x20B6 1D->3D: identical in kind to the probe's D-4C' -> D-4D'"
+   },
+   "S-4D": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/S-4D.srm",
+    "sha256": "3269117218dd3b73911df8d0d6644f489f90830e01ebb69b84de728aa1e73fa3",
+    "frozen_in": "snes-R2a/frozen/s4d.srm",
+    "reload": "snes-R2b",
+    "events": {
+     "counter": "4D",
+     "e010": "00",
+     "e011": "00",
+     "e013": "00",
+     "e058": "05",
+     "e05C": "20",
+     "e0A4": "41",
+     "e0A8": "40",
+     "e0E1": "02",
+     "e0E2": "00",
+     "e150": "0C",
+     "e1CF": "80",
+     "e1D0": "03",
+     "e1E0": "47",
+     "roster": "00 01 02 82 81 03 80 80 80",
+     "loc": [
+      [
+       "0x1d0",
+       24,
+       22,
+       2
+      ],
+      [
+       "0x1d1",
+       5,
+       15,
+       0
+      ],
+      [
+       "0x1d0",
+       31,
+       16,
+       1
+      ]
+     ],
+     "window": "3a",
+     "save_point_problems": [],
+     "counts": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "single": [
+      "E0",
+      "E0",
+      "E0",
+      "E0"
+     ],
+     "tp": {
+      "Crono": [
+       190,
+       160
+      ],
+      "Marle": [
+       89,
+       150
+      ],
+      "Lucca": [
+       178,
+       160
+      ],
+      "Robo": [
+       21,
+       131
+      ]
+     },
+     "levels": [
+      12,
+      11,
+      12,
+      11
+     ],
+     "save_count": 43
+    },
+    "route": "rt route 0x1D1; laps with 170-frame holds (7F021C = 03); talk from (7.5,9.12) facing down; 'So! Fortified with magic!' down, A (No); save at (24.94,22.06)",
+    "diff_vs_B7p2": "events 0x000 4C->4D, 0x0E1 00->02, 0x1E0 00->47; next TP A0/96/A0; counts 2->3; masks C0->E0; bookkeeping"
+   }
+  },
+  "R3": {
+   "result": "not run (optional); N3 and N14 ran synthetic"
+  }
+ },
+ "amendments": {
+  "R1-start": "R1 started from A9b (the probe lineage's ancestor) because every later save of that lineage holds the A9 Factory chests and crane codes",
+  "R1-cp": "checked on a live capture at 0x42 (cp42) instead of a world save; the save attempt entered Proto Dome",
+  "AB1": "Leg B's reorder is Crono, Lucca, Marle (00 02 01 82 81 03), not the plan's Lucca, Crono, Marle: the SNES X-menu Exchange at 0x4C keeps Crono in position 1"
+ },
+ "legs": {
+  "A": {
+   "direction": "SNES B7p2 -> DS D-4C (DS plays Spekkio) -> SNES B7p2",
+   "anchor_A1": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A1/A1-anchor.sav",
+     "sha256": "b26867bcc2c90c4dbeb31a4d70bcf5b3864f0216a0f1a080ceb4419d9def5ea6"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+     "sha256": "7bf4ac10272c9e0391b526249d7af6bbd2a29e8701149f9794ece079a6fa3554"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A1/report.json",
+     "sha256": "d33c13ce3cf4813dda6717691171c7c430b02feb0553782c104227abf6236f82"
+    },
+    "status": "warning",
+    "losses": [],
+    "warnings": [
+     "no story sidecar: treated as a first hop; no story history written"
+    ],
+    "story_writes": [],
+    "result": "W1 only; byte-identical to R1-anchor-s2d"
+   },
+   "ds_play": {
+    "a1_immediate": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/ds-A2a/frozen/a1-imm.sav",
+     "sha256": "063918e53de16c81e3d76c3c0769aaa580b9c295241765a04479a89d2a37b09f",
+     "reload": "ds-A2b"
+    },
+    "source_legA-4D": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legA-4D.sav",
+     "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb",
+     "frozen_in": "ds-A2b/frozen/legA-4d.sav",
+     "reload": "ds-A2c",
+     "events": {
+      "counter": "4D",
+      "e010": "00",
+      "e011": "00",
+      "e013": "00",
+      "e058": "05",
+      "e05C": "20",
+      "e0A4": "41",
+      "e0A8": "40",
+      "e0E1": "02",
+      "e0E2": "00",
+      "e150": "0C",
+      "e1CF": "80",
+      "e1D0": "03",
+      "e1E0": "47",
+      "roster": "00 01 02 82 81 03 80 80 80",
+      "loc": [
+       [
+        "0x1d0",
+        24,
+        22,
+        2
+       ],
+       [
+        "0x1d1",
+        5,
+        15,
+        0
+       ],
+       [
+        "0x1d0",
+        31,
+        16,
+        1
+       ]
+      ],
+      "window": "3a",
+      "save_point_problems": [],
+      "counts": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "single": [
+       "E0",
+       "E0",
+       "E0",
+       "E0"
+      ],
+      "tp": {
+       "Crono": [
+        190,
+        160
+       ],
+       "Marle": [
+        89,
+        150
+       ],
+       "Lucca": [
+        178,
+        160
+       ],
+       "Robo": [
+        21,
+        131
+       ]
+      },
+      "levels": [
+       12,
+       11,
+       12,
+       11
+      ],
+      "save_count": 44,
+      "ds_mode": "02/00/80",
+      "ds_2138_20B6": "07 3D",
+      "registry": "07 07 07 07",
+      "locals_12_26": {
+       "012": 24,
+       "014": 22,
+       "016": 2,
+       "024": 1,
+       "026": 2
+      }
+     }
+    },
+    "steps": "door; laps (dsspekkio.sh); talk at (7.5,9.06); ceremony 4C->4D; No; 0x0E1 ->02; no battle; save at (24.875,22.25)",
+    "diff_vs_anchor": "the 3a unit + bookkeeping + 0x20B6 1D->3D"
+   },
+   "return_A3": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A3/A3-return.srm",
+     "sha256": "4ddb008621ae9f640966c6e76069fb24e9ec49e81130f7a976722bbd98c4abb4"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+     "sha256": "f332525b3df294a266829f06422abda809ff3df8bdc01f56c8466e91e15964bb"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A3/report.json",
+     "sha256": "44a4746357b759d471baf0bfeed76c42683176ef949063d3808e2e762783bd23"
+    },
+    "sidecar_used": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+     "sha256": "7bf4ac10272c9e0391b526249d7af6bbd2a29e8701149f9794ece079a6fa3554"
+    },
+    "status": "warning",
+    "losses": [],
+    "warnings": [
+     "Experimental story crossing, stage 3a (gameplay acceptance pending): 2 event byte(s) take the admitted counter and Spekkio's flag 0x0E1&02 changed on the other platform at the End of Time save point; Spekkio's grant moves with the tech unit (magic access 0x1E0, tech counts, masks and TP). The location and every field byte stay target-owned, as do the DS-only bytes (the DS music history 0x20B6 keeps the template's value), the roster, joined mask, keys, inn, fair and other events. Not supported in the 3a window: a save away from the End of Time save point, Spekkio's grant or talk with Robo in the party, a won Spekkio fight, or play past the grant; convert a save made before them, or use a default profile."
+    ],
+    "story_writes": [
+     [
+      "canonical.progress.story_state.events[0x000]",
+      "0x4C",
+      "0x4D"
+     ],
+     [
+      "canonical.progress.story_state.events[0x0E1]",
+      "0x00",
+      "0x02"
+     ]
+    ],
+    "result": "writes exactly 0x000 4C->4D and 0x0E1 00->02 (events) and the tech unit (0x1E0 00->47, counts 2->3, masks C0->E0, next TP 160/150/160, total TP unchanged); the ordinary round trip's bag order; slots 2/3 unchanged; no location write",
+    "vs_native_S4D": "equal events, techs and tuples; differs in bag order and bookkeeping only"
+   },
+   "snes_checks_A4": {
+    "boot": "snes-A4a: location bytes 12-14 (31,16,1)->(24,22,2) only; stands on (24.5,23.0) at the save point; 'OLD MAN: Hey.' box at boot, also shown by native S-4D (snes-chkS4D): native behavior at 0x4D",
+    "immediate": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/snes-A4a/frozen/a3-imm.srm",
+     "sha256": "cdc43dcffc5bc7b0e368ffa7db8aa02575f5c8e4cb6fe3b77c353fe3a6772b21",
+     "reload": "snes-A4b",
+     "note": "events equal A3-return; the save-point sound cannot be heard through the harness"
+    },
+    "tech_menu": "Crono Cyclone, Slash, *Lightning (next Spincut greyed); Marle Aura, Provoke, *Ice (next Cure); Lucca Flame Toss, Hypno Wave, *Fire (next Napalm)",
+    "spekkio": "'SPEKKIO: Hi! Looking for some practice?' Yes/No: the post-grant revisit, not the ceremony",
+    "fight": "Yes; Lightning 104, Ice, Fire 144 cast (MP 10->8, 28->26, 18->16); L+R did not run; the party lost ('HEHEHEHE!! I WIN!'), no game over, HP/MP restored; 0x1EC 01, 0x0E1 02, no prize bit",
+    "medina": "pillar (14.5,8.5): 'Go to Medina Village 1000 A.D.?' Yes; counter 4D->4E in the arrival scene",
+    "battle_tp": "Heckran Cave entrance ambush won with Lightning/Ice/Fire; 'Learns Dual Tech, Antipode!'; next TP 160/150/160 -> 158/148/158"
+   }
+  },
+  "B": {
+   "direction": "DS D-4C-r -> SNES B7p2-r (SNES plays Spekkio with the reordered party) -> DS D-4C-r",
+   "reorder": {
+    "B7p2-r": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/B7p2-r.srm",
+     "sha256": "37822834092c24bdd3b5fda071a4dd0f284369ca4fc8938a7dbeafc69d155bb6",
+     "frozen_in": "snes-Br/frozen/b7p2-r.srm",
+     "reload": "snes-Br2",
+     "roster": "00 02 01 82 81 03 80 80 80",
+     "note": "X-menu Exchange, rows 2/3; slots 2/3 unchanged"
+    },
+    "D-4C-r": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4C-r.sav",
+     "sha256": "6815287c7935244f4bed614db983713b66c8aec1c3285e6d41b45cb8f57931c9",
+     "frozen_in": "ds-Dr/frozen/d4c-r.sav",
+     "reload": "ds-Dr2",
+     "roster": "00 02 01 82 81 03 80 80 80",
+     "locals_0x024_0x026": "2/1 (D-4C: 1/2)",
+     "note": "main menu Party screen, Marle <-> Lucca"
+    }
+   },
+   "anchor_B1": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B1/B1-anchor.srm",
+     "sha256": "a41f26f196213264967d4731f0c513c92ea7b54e712b773346cd32646305cbd7"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+     "sha256": "f9cf126c402418d7f3965144b47532416204e267e12cc84bca2158b3fb9a34b9"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B1/report.json",
+     "sha256": "6bbb3c0d99cea3d01a07aa91a4d27b411fe4e6f38999f3dd60f8f82556f457fa"
+    },
+    "status": "warning",
+    "losses": [],
+    "warnings": [
+     "no story sidecar: treated as a first hop; no story history written"
+    ],
+    "story_writes": [],
+    "result": "W1 only; no story write"
+   },
+   "snes_play": {
+    "b1_immediate": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/snes-B2a/frozen/b1-imm.srm",
+     "sha256": "38857288416f4c2567be2853933b89b9a2c8176dcb14f12593427b8f62e53176",
+     "reload": "snes-B2b"
+    },
+    "source_legB-4D": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/legB-4D.srm",
+     "sha256": "fd9b1ba6e7c963f1275692b47cb882f792d317a1a51663098770d65bb3f85c62",
+     "frozen_in": "snes-B2b/frozen/legB-4d.srm",
+     "reload": "snes-B2c",
+     "events": {
+      "counter": "4D",
+      "e010": "00",
+      "e011": "00",
+      "e013": "00",
+      "e058": "05",
+      "e05C": "20",
+      "e0A4": "41",
+      "e0A8": "40",
+      "e0E1": "02",
+      "e0E2": "00",
+      "e150": "0C",
+      "e1CF": "80",
+      "e1D0": "03",
+      "e1E0": "47",
+      "roster": "00 02 01 82 81 03 80 80 80",
+      "loc": [
+       [
+        "0x1d0",
+        24,
+        22,
+        2
+       ],
+       [
+        "0x1d1",
+        5,
+        15,
+        0
+       ],
+       [
+        "0x1d0",
+        31,
+        16,
+        1
+       ]
+      ],
+      "window": "3a",
+      "save_point_problems": [],
+      "counts": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "single": [
+       "E0",
+       "E0",
+       "E0",
+       "E0"
+      ],
+      "tp": {
+       "Crono": [
+        260,
+        160
+       ],
+       "Marle": [
+        191,
+        150
+       ],
+       "Lucca": [
+        139,
+        160
+       ],
+       "Robo": [
+        108,
+        46
+       ]
+      },
+      "levels": [
+       14,
+       13,
+       13,
+       13
+      ],
+      "save_count": 43
+     }
+    },
+    "steps": "sngrant.sh: route into 0x1D1, laps (7F021C=03), talk at (7.5,9.06); No; save at (24.94,22.06)"
+   },
+   "return_B3": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B3/B3-return.sav",
+     "sha256": "bb7130053f57bd9231d6f84056db6bdd65912913c840d2d377650e7002bb0d94"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B3/B3-return.sav.saveconv.sidecar.json",
+     "sha256": "e915337fe4b3e8fcf24f1050f867565759f32ff797fac8a47b8be3f8a66a15df"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B3/report.json",
+     "sha256": "112cd15e01a3d6e4da0879bb3c86bc090949f67060c87c0a2e96ade10d2fc3ad"
+    },
+    "sidecar_used": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B1/B1-anchor.srm.saveconv.sidecar.json",
+     "sha256": "f9cf126c402418d7f3965144b47532416204e267e12cc84bca2158b3fb9a34b9"
+    },
+    "status": "warning",
+    "losses": [],
+    "warnings": [
+     "Experimental story crossing, stage 3a (gameplay acceptance pending): 2 event byte(s) take the admitted counter and Spekkio's flag 0x0E1&02 changed on the other platform at the End of Time save point; Spekkio's grant moves with the tech unit (magic access 0x1E0, tech counts, masks and TP). The location and every field byte stay target-owned, as do the DS-only bytes (the DS music history 0x20B6 keeps the template's value), the roster, joined mask, keys, inn, fair and other events. Not supported in the 3a window: a save away from the End of Time save point, Spekkio's grant or talk with Robo in the party, a won Spekkio fight, or play past the grant; convert a save made before them, or use a default profile."
+    ],
+    "story_writes": [
+     [
+      "canonical.progress.story_state.events[0x000]",
+      "0x4C",
+      "0x4D"
+     ],
+     [
+      "canonical.progress.story_state.events[0x0E1]",
+      "0x00",
+      "0x02"
+     ]
+    ],
+    "result": "writes exactly 0x000 4C->4D, 0x0E1 00->02, the tech unit and DS registry bytes 0x20BB..0x20BD 03->07; nothing else (no tuple, local, mode, copy; 0x20B6 stays 1D)"
+   },
+   "ds_checks_B4": {
+    "boot": "ds-B4a: tertiary facing only + eight triples; live locals 0x012/0x014/0x016/0x024/0x026 = 24/22/3/2/1: the reordered party (Lucca, Marle in positions 2/3); 'Old Man: Hey!' at boot, also on native D-4D (ds-chkD4D)",
+    "immediate": {
+     "path": "local-data/runtime-probe/story-crossing-3a-20261003/ds-B4a/frozen/b3-imm.sav",
+     "sha256": "dcbb1b7bcb3c16c1f1f07555bf044decacd327967ae94d9d7daed6fe40d7b066",
+     "reload": "ds-B4b"
+    },
+    "tech_menu": "Crono Cyclone, Wind Slash, *Lightning; Lucca Flamethrower, Hypnowave, *Fire; Marle Aura, Allure, *Ice",
+    "spekkio": "'Spekkio: What do you want? You lookin' for some practice?': the post-grant revisit",
+    "fight": "Yes; Lightning (800->683), Ice (139), Fire (544->394); party lost ('Hee hee hee! I win!'), no game over; 0x1EC 01",
+    "medina": "pillar (14.375,8.25) facing up: 'Go to Medina Village, 1000 A.D.?' Yes; 4D->4E",
+    "battle_tp": "Heckran Cave entrance ambush won with magic; next TP 160/150/160 -> 158/148/158",
+    "dojo": "ds-B4dojo (title -> Extras -> slot 1, no save): Single Techs 003 *Lightning, 011 *Ice, 019 *Fire listed"
+   }
+  }
+ },
+ "continuation": {
+  "K1": {
+   "output": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K1/K1-return.sav",
+    "sha256": "daa93337c64798b444b1359669c3acdf64e205dd6a8b848f4173e8c76f9dce90"
+   },
+   "sidecar_written": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K1/K1-return.sav.saveconv.sidecar.json",
+    "sha256": "a197df7da821695aab0cabde3886680f472ea18fa38d81978d73d227d9deb4ba"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K1/report.json",
+    "sha256": "ef8570684d587db387c1ac089f8face80d11b0ad3c2aa541b84fec7da0abd5a3"
+   },
+   "sidecar_used": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/A3/A3-return.srm.saveconv.sidecar.json",
+    "sha256": "f332525b3df294a266829f06422abda809ff3df8bdc01f56c8466e91e15964bb"
+   },
+   "status": "warning",
+   "losses": [],
+   "warnings": [
+    "Experimental story crossing, stage 3a (gameplay acceptance pending): 0 event byte(s) take the admitted counter and Spekkio's flag 0x0E1&02 changed on the other platform at the End of Time save point; Spekkio's grant moves with the tech unit (magic access 0x1E0, tech counts, masks and TP). The location and every field byte stay target-owned, as do the DS-only bytes (the DS music history 0x20B6 keeps the template's value), the roster, joined mask, keys, inn, fair and other events. Not supported in the 3a window: a save away from the End of Time save point, Spekkio's grant or talk with Robo in the party, a won Spekkio fight, or play past the grant; convert a save made before them, or use a default profile."
+   ],
+   "story_writes": [],
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/K1-src.srm",
+    "sha256": "cdc43dcffc5bc7b0e368ffa7db8aa02575f5c8e4cb6fe3b77c353fe3a6772b21"
+   },
+   "result": "empty story delta (writes [], 0 event bytes)"
+  },
+  "K3": {
+   "output": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K3/K3-return.srm",
+    "sha256": "6668be43a04c843e4e692c7893b9eae0dac123fb1fc138bfd8b407a495f2fbe1"
+   },
+   "sidecar_written": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K3/K3-return.srm.saveconv.sidecar.json",
+    "sha256": "a67b5d50322b4aeee4944c2bc48cb032aa0d67683fe8ca35486438d4afc68a40"
+   },
+   "report": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K3/report.json",
+    "sha256": "4ea49ea118e87be79865c2b75d8daa555e12ae13bc5d57679e3992f7af25021a"
+   },
+   "sidecar_used": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/B3/B3-return.sav.saveconv.sidecar.json",
+    "sha256": "e915337fe4b3e8fcf24f1050f867565759f32ff797fac8a47b8be3f8a66a15df"
+   },
+   "status": "warning",
+   "losses": [],
+   "warnings": [
+    "Experimental story crossing, stage 3a (gameplay acceptance pending): 0 event byte(s) take the admitted counter and Spekkio's flag 0x0E1&02 changed on the other platform at the End of Time save point; Spekkio's grant moves with the tech unit (magic access 0x1E0, tech counts, masks and TP). The location and every field byte stay target-owned, as do the DS-only bytes (the DS music history 0x20B6 keeps the template's value), the roster, joined mask, keys, inn, fair and other events. Not supported in the 3a window: a save away from the End of Time save point, Spekkio's grant or talk with Robo in the party, a won Spekkio fight, or play past the grant; convert a save made before them, or use a default profile."
+   ],
+   "story_writes": [],
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/K3-src.sav",
+    "sha256": "dcbb1b7bcb3c16c1f1f07555bf044decacd327967ae94d9d7daed6fe40d7b066"
+   },
+   "result": "empty story delta (writes [], 0 event bytes)"
+  }
+ },
+ "controls": [
+  {
+   "id": "N0",
+   "expected": "test_n0: A1 0x058, 0x0A4; pickups the source lacks 0x011&01/02/04, 0x013&08/10; A2 0x011&07, 0x013&18; sidecar hint",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not a first-hop pair: events differ outside history entries: 0x058, 0x0A4; template holds pickups the source lacks: 0x011&01, 0x011&02, 0x011&04, 0x013&08, 0x013&10; source and template differ at pickup or flag bits 0x011&07, 0x013&18; if this save returns from the other platform, supply its story sidecar",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N0/source.srm",
+    "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456"
+   },
+   "inputs": "real s12 -> DS onto d13, no sidecar"
+  },
+  {
+   "id": "N1",
+   "expected": "_CONTROLS_3A N1 (player guard, world-save test, W2, W5a, D3', D5, W5, L1')",
+   "outcome": "plan miss: rejected by the sidecar lineage check only (source save count 33 below the exported 42)",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: sidecar local-data/runtime-probe/story-crossing-3a-20261003/conversions/A1/A1-anchor.sav.saveconv.sidecar.json cannot be used: source canonical.resources.save_count is 33, below the exported 42; the source is not a continuation of the export",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N1/source.sav",
+    "sha256": "7f1466f33586a39350744dafbfe6be3155c804642b6f8e0a8357c484ab9741b1"
+   },
+   "inputs": "2d DS Heckran Cave save 7f1466f3 -> SNES onto B7p2, --sidecar-in A1",
+   "note": "the real save predates the 3a export; the full reason set stays covered by the synthetic unit test"
+  },
+  {
+   "id": "N2",
+   "expected": "G3' source (24,23)",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: source fails the save-point test: primary 0x1D0 (24,23) is not the End of Time save point 0x1D0 (24,22)",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N2/source.sav",
+    "sha256": "e700bf770840ca4273e7a6d6866c899a6ab51abec0f1a8d6d97b614750476e4c"
+   },
+   "inputs": "synthetic: legA-4D primary y 23"
+  },
+  {
+   "id": "N3",
+   "expected": "_CONTROLS_3A N3 incl. G2 Marle",
+   "outcome": "difference: every reason except 'G2 ... beyond the grant: Marle'",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; magic access differs: source 0x4D (Crono, Lucca, Robo), template 0x00 (none); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; not supported in the 3a window: story events 0x0E2; not supported in the 3a window: Spekkio's grant or talk with Robo in the party (0x1E0&08, 0x0E2&01). Use a default profile, which keeps the target's story and techs; 0x1E0&7F value 0x4D was never observed natively; Spekkio's grant must move as one unit: the tech plan keeps the template's magic access; magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41; Spekkio's grant must move as one unit: source magic access {Crono, Lucca, Robo} is not the grant to the active party {Crono, Marle, Lucca}",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N3/source.sav",
+    "sha256": "3ececcfcce82d466403402c5f2b89b41d9f1913ec2bdbca2a9536180a103b865"
+   },
+   "inputs": "synthetic: legA-4D with 0x1E0 4D, 0x0E2 01, Marle count 2/mask C0/next TP 0",
+   "note": "the real origin B7p2 holds Marle count 2, mask C0 (the unit test's origin holds 1/80, as s10), so the reverted Marle equals the origin and G2 has nothing to report; input-dependent"
+  },
+  {
+   "id": "N4",
+   "expected": "D3' 0x0E1; 0x0E1 bits 0x04 no entry; fight ban",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 3a window: story events 0x0E1; 0x0E1 bits 0x04 have no entry; not supported in the 3a window: a won Spekkio fight (0x0E1&FC). Convert a save made before the fight, or use a default profile",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N4/source.sav",
+    "sha256": "67e8f297add5f6c599ee3a3577e2cc28102debec826864b8ee8090177ae85ada"
+   },
+   "inputs": "synthetic: legA-4D 0x0E1 = 06"
+  },
+  {
+   "id": "N5",
+   "expected": "player guard; W14 source 0x47 at 0x4C; W5a; W5",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; magic access and story counter disagree: source 0x1E0&7F is 0x47 at counter 0x4C, not 0x00; magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; magic access 0x1E0 must agree with the tech plan",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N5/source.sav",
+    "sha256": "2ff4ba852cbca5f6c2057be9e8889e2c5df3d52774b32f361bef28a3c5d259f3"
+   },
+   "inputs": "synthetic: legA-4D counter 4C, 0x0E1 00"
+  },
+  {
+   "id": "N6",
+   "expected": "W14 source and planned output; G1 none",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: magic access and story counter disagree: source 0x1E0&41 is 0x00 at counter 0x4D, not 0x41; magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41; Spekkio's grant must move as one unit: source magic access none is not the grant to the active party {Crono, Marle, Lucca}",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N6/source.sav",
+    "sha256": "e2cc43ac4e3c84b5605ba73cb82f26d31d814156193405cd4935ee89345370b3"
+   },
+   "inputs": "synthetic: a1-imm with counter 4D, 0x0E1 02"
+  },
+  {
+   "id": "N7",
+   "expected": "player guard; W5a 0x45; unobserved 0x45; W5' keeps; W14 output; G1 {Crono, Lucca}; G2 Marle",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; magic access differs: source 0x45 (Crono, Lucca), template 0x00 (none); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; 0x1E0&7F value 0x45 was never observed natively; Spekkio's grant must move as one unit: the tech plan keeps the template's magic access; magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41; Spekkio's grant must move as one unit: source magic access {Crono, Lucca} is not the grant to the active party {Crono, Marle, Lucca}; Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Marle",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N7/source.sav",
+    "sha256": "39daa0a6da8a3894a240a01b57f5a770524755bb52245d9dc54ad7505981bfbe"
+   },
+   "inputs": "synthetic: legA-4D 0x1E0 45"
+  },
+  {
+   "id": "N8",
+   "expected": "player guard; W5a; A1 events 0x000, 0x0E1, 0x1E0",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; not a first-hop pair: events differ outside history entries: 0x000, 0x0E1, 0x1E0",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N8/source.srm",
+    "sha256": "3269117218dd3b73911df8d0d6644f489f90830e01ebb69b84de728aa1e73fa3"
+   },
+   "inputs": "played files: S-4D -> DS onto D-4C, no sidecar"
+  },
+  {
+   "id": "N9",
+   "expected": "player guard; world-save test source (6) and template (2); outside stage 1a: counter, 0x000, 0x0E1, 0x1E0",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; DS 0x2052 is 432, not 192; DS 0x2054 is 192, not 176; DS 0x204A is 2, not 5; DS 0x2129 is 128, not 0 or 1; template fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; outside stage 1a: counter, story events 0x000, 0x0E1, 0x1E0",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N9/source.sav",
+    "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb"
+   },
+   "inputs": "the A3 hop with chrono_trigger.snes.story_history_experimental"
+  },
+  {
+   "id": "N10",
+   "expected": "template differs from the recorded origin (fork)",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template differs from the recorded origin (fork)",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N10/source.sav",
+    "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb"
+   },
+   "inputs": "legA-4D (A1 sidecar) onto N10-fork (B7p2 + one field Ether + save)"
+  },
+  {
+   "id": "N11",
+   "expected": "player guard; crosses windows 3a/2d; W5a; 0x199/0x19C/0x1A2 no entry; 0x1CF&80 scene byte; W5",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; crosses story-crossing windows: ancestor 3a, source 2d; magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; 0x199 bits 0x80 have no entry; 0x19C bits 0x20 have no entry; 0x1A2 bits 0x01 have no entry; 0x1CF&80 is a scene byte and is never written; magic access 0x1E0 must agree with the tech plan",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N11/source.sav",
+    "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f"
+   },
+   "inputs": "played: legA-4D -> Medina (0x4E) -> world save; A1 sidecar"
+  },
+  {
+   "id": "N12",
+   "expected": "player guard; world-save test both; W2 both; A1 roster, primary, 0x058, 0x05C, 0x0A4, 0x150; A2 0x010&0E",
+   "outcome": "exact (plus the first-hop sidecar hint)",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; source fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; template fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF); event 0x1CF is 0x80, not 0; DS 0x2052 is 920, not 256; DS 0x2054 is 288, not 176; DS 0x204A is 3, not 5; DS 0x2050 is 2, not 0; DS 0x2129 is 128, not 0 or 1; outside the story-crossing windows: source counter 0x3C on map 0x0E5; outside the story-crossing windows: template counter 0x3C on map 0x0E5; not a first-hop pair: roster differs; primary differs; events differ outside history entries: 0x058, 0x05C, 0x0A4, 0x150; source and template differ at pickup or flag bits 0x010&0E; if this save returns from the other platform, supply its story sidecar",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N12/source.srm",
+    "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f"
+   },
+   "inputs": "real s07 -> DS onto d11"
+  },
+  {
+   "id": "N13",
+   "expected": "W3 template 0x2138",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template DS-only script block differs from the 3a window value at 0x2138",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N13/source.srm",
+    "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+   },
+   "inputs": "synthetic template: D-4C with 0x2138 06; B7p2 anchor"
+  },
+  {
+   "id": "N14",
+   "expected": "D3' 0x0E2; Robo ban",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: not supported in the 3a window: story events 0x0E2; not supported in the 3a window: Spekkio's grant or talk with Robo in the party (0x1E0&08, 0x0E2&01). Use a default profile, which keeps the target's story and techs",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N14/source.srm",
+    "sha256": "859321c22d5843e0f2c52b17b33c8f7c21b6f9a60a9a1212ea3b6f6c6c291ec7"
+   },
+   "inputs": "synthetic: a3-imm with 0x0E2 01 -> DS onto legA-4D, --sidecar-in A3 (4D -> 4D)"
+  },
+  {
+   "id": "N15",
+   "expected": "G3' template 0x2050 is 2",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: template fails the save-point test: DS 0x2050 is 2, not 0",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N15/source.srm",
+    "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+   },
+   "inputs": "synthetic template: D-4C with 0x2050 2; B7p2 anchor"
+  },
+  {
+   "id": "N16",
+   "expected": "player guard; W5a; W5' keeps; W14 output; G2 Crono",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "error": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: Story history requires loss-free player transfer, including play time; magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none); the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs; Spekkio's grant must move as one unit: the tech plan keeps the template's magic access; magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41; Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Crono",
+   "source": {
+    "path": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/N16/source.sav",
+    "sha256": "9a60d6fa80d68394121cdba9935769e13c26d8272cd9847981fb14a5e1c15a59"
+   },
+   "inputs": "synthetic: legA-4D Crono total TP +10"
+  }
+ ],
+ "plan_misses": [
+  "Leg B order: the SNES X-menu Exchange at counter 0x4C keeps Crono in position 1, so the plan's Lucca, Crono, Marle cannot be set by ordinary input; Crono, Lucca, Marle was used on both platforms (AB1).",
+  "N1: the real 2d Heckran Cave save (save count 33) is refused by the sidecar lineage check before any story guard; the plan's reason set cannot be reached with that file.",
+  "N3 on real files lacks 'G2 ... beyond the grant: Marle': B7p2's Marle already holds count 2 and mask C0, unlike the unit test's origin.",
+  "R1-cp: a DS world-menu save right after the R-Series drop at (54,24) is not possible with the standard tokens (input lock; the A enters Proto Dome); the route bytes were checked on a live capture.",
+  "R1 grinding: Factory field enemies do not respawn; the only repeatable battles are the 0xE7 crane-belt grabs, which chain rounds and need ride2.py (gap to robots) to leave the room.",
+  "Both platforms show an 'Old Man: Hey!' box at boot of any 0x4D End of Time save (native S-4D and D-4D included); on DS an A press on the save point opens the Save screen.",
+  "The plan's 'the save-point sound does not replay' cannot be checked: audio is not observable through the harness."
+ ],
+ "failed_attempts": [
+  "ds-R1a: crane-belt grind at L10-11, a grab battle (four id 85 enemies) wiped the party; game over to the Load screen; nothing saved (save unchanged ffe0b650); retried from A9b (ds-R1b replay) with field Cure Beam heals, plain attacks and Aura below 130.",
+  "ds-R1c: one Cyclone target selection failed (target-failed), finished with plain attacks; label collisions from $RANDOM in subshells (one capture refused) fixed with uuid labels; a timed-out wrapper left an orphan battle_ds that won its battle before the next command ran; two belt boardings were grabbed into extra rounds (all won).",
+  "ds-R1d: the R1-cp world save failed (see plan misses); nothing saved.",
+  "snes-A4a: the first screenshots after the save showed the 'Hey' box over the menu; the save itself was performed (freeze accepted n=45).",
+  "snes-N10a: the first A on the save point opened the save list with 'Erase old save?'; backed out with B, nothing saved; the field Item menu needed a down press to enter the list before A.",
+  "ds-B4b: an A press on the save point opened the Save screen; backed out with No/B, nothing saved.",
+  "ds-B4dojo: the first title-menu down press did not register and Load Game opened; backed out with No/B, then Extras."
+ ],
+ "limits": [
+  "Audio was never heard: the save-point sound on reload is unchecked.",
+  "R3 (a Robo grant) was not played; N3 and N14 are synthetic.",
+  "Leg B's party order is Crono, Lucca, Marle (AB1), not the plan's Lucca-first order.",
+  "N1 with the real 2d Heckran Cave save stops at the sidecar lineage check; the plan's reason set is covered only by the unit test.",
+  "Raw saves, captures and screenshots remain ignored under local-data/runtime-probe/story-crossing-3a-20261003/."
+ ]
+}

@@ -56,6 +56,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Story crossing (stage 2a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the 2300 A.D. window (counter 33/34/37) returning onto the same original save, bound to a story sidecar | Story counter, Arris Dome and rat-password bits, the Bike Key and location across the Bike Key boundary, plus the stage 1a history | None accepted; out-of-window, regression, fork, partial crossing or foreign sidecar rejects | [Story crossing](story-crossing-validation.md) |
 | Story crossing (stage 2b) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | A 0x3C world save returning a join from 0x37, bound to a story sidecar, with a recorded roster layout | Robo's join: counter, Proto Dome/Lab 32 bits, roster and joined mask, DS join bits and tech registry | None accepted; unrecorded layouts, partial joins and route bans reject | [Story crossing 2b](story-crossing-2b-validation.md) |
+| Story crossing (stage 3a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | End of Time save-point saves before and after Spekkio's grant (counter 0x4C/0x4D) onto a target at the same save point, bound to a story sidecar | Spekkio's grant: the counter, `0x0E1&02` and the whole tech unit with magic access; the target keeps every field byte | None accepted; a Robo grant, a won Spekkio fight, a save off the save point or play past the grant reject | [Story crossing 3a](story-crossing-3a-validation.md) |
 | Story crossing (stage 2d) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves from Medina (counter 0x4E) through Zombor returning onto the same original save, bound to a story sidecar | The Heckran Cave stretch (Melchior's hut, cave entry and ambushes, the vortex) plus the 2c Zenan and Zombor steps across the era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2d](story-crossing-2d-validation.md) |
 | Story crossing (stage 2c) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the Heckran-Zenan-Zombor window (counter 0x51/0x57/0x5A) returning onto the same original save, bound to a story sidecar | Story counter, the Truce Canyon pillar, Jerky chain and Zenan Bridge bits, and location across the 1000 A.D. to 600 A.D. era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2c](story-crossing-2c-validation.md) |
 | Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
@@ -89,9 +90,9 @@ part of each claim. Examples:
   End of Time save point (counter `0x4C` to `0x4D`), the first window of
   save-point saves, which moves the tech unit with the counter. It and its
   route bans (Spekkio's grant or talk with Robo in the party, a won Spekkio
-  fight, a save away from the save point, play past the grant) are unplayed
-  until the [3a gate](../research/story-stage3-plan.md#4-gameplay-gate-3a) and
-  are not part of any scenario.
+  fight, a save away from the save point, play past the grant) are covered by
+  the [3a gate](story-crossing-3a-validation.md), recorded as the
+  story-crossing-3a scenario.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -127,7 +128,7 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossings, the stage 2c/2d window and the unplayed stage 3a window); whole
+  crossings, the stage 2c/2d window and the stage 3a window); whole
   event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.

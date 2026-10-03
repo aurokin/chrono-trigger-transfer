@@ -685,7 +685,7 @@
       "additionalProperties": false
     },
     "story": {
-      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0, story_history_experimental profiles report stage 1a (docs/research/story-stage1-plan.md) and story_crossing_experimental profiles report the stage of the hop's window, 2b or 2d (docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md, docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md), each with the writes their planners added.",
+      "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0, story_history_experimental profiles report stage 1a (docs/research/story-stage1-plan.md) and story_crossing_experimental profiles report the stage of the hop's window, 2b or 2e (docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md, docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md, docs/research/story-stage3-plan.md, docs/research/story-stage2e-plan.md), each with the writes their planners added.",
       "type": [
         "object",
         "null"
@@ -701,7 +701,7 @@
       ],
       "properties": {
         "stage": {
-          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2b, the 2300 A.D. window, 2d, the Medina-to-Zombor window, or 3a, the End of Time save-point window; 2d when no single window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a and the Medina-to-Zombor window, before it reached Medina, 2c.",
+          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2b, the 2300 A.D. window, or 2e, the window from the End of Time save point to Zombor; 2e when no single window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a, the Medina-to-Zombor window 2c (before it reached Medina) or 2d, and the End of Time save-point window 3a.",
           "enum": [
             0,
             "1a",
@@ -709,7 +709,8 @@
             "2b",
             "2c",
             "2d",
-            "3a"
+            "3a",
+            "2e"
           ]
         },
         "writes": {
@@ -719,7 +720,7 @@
             },
             {
               "type": "array",
-              "description": "Stages 1a, 2b, 2d and 3a (2c in earlier reports): the story_history writes (one per event byte) and, at stages 2b and 2d, the story_crossing key, location and DS world-copy writes, plus on a 2b join hop the roster, joined-mask and DS join-byte writes. Stage 3a writes no location; its tech writes are the characters planner's and are not listed.",
+              "description": "Stages 1a, 2b and 2e (2c, 2d and 3a in earlier reports): the story_history writes (one per event byte) and the story_crossing key, location and DS world-copy writes, plus on a 2b join hop the roster, joined-mask and DS join-byte writes, and on a 2e return from the End of Time save point to the world map the cleared latch 0x1CF and the DS world mode bytes. A 2e return whose source stands on the End of Time save point writes no location; tech writes are the characters planner's and are not listed.",
               "items": {
                 "type": "object",
                 "required": [
@@ -771,7 +772,7 @@
           "description": "delta when a bound sidecar supplied a story ancestor, otherwise join (first hop)."
         },
         "world_save": {
-          "description": "The world-save test of each record; for a story-crossing record of a field window (stage 3a), its save-point test instead (the key keeps its name for compatibility). The join and the delta apply the same test.",
+          "description": "The world-save test of each record; for a story-crossing record on a window's save point (the End of Time save point in stage 2e, 3a in earlier reports), its save-point test instead (the key keeps its name for compatibility). The join and the delta apply the same test.",
           "type": "object",
           "required": [
             "source",

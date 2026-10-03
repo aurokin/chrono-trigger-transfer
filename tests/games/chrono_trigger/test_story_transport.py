@@ -216,14 +216,14 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (8, 8)
+    assert (document["version"], _TABLE.version) == (9, 9)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_to_3a_entries_and_s1() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_to_2e_entries_and_s1() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -259,6 +259,8 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3a_entries_and_s1() -> No
     story_2d |= {(0x1AE, mask, "bitfield") for mask in (0x01, 0x02, 0x04, 0x10, 0x20, 0x80)}
     # Stage 3a: Spekkio's flag and magic access, which only the tech plan writes.
     story_3a = {(0x0E1, 0x02, "bitfield"), (0x1E0, 0x7F, "value")}
+    # Stage 2e: the Medina arrival bits, story entries of the 2e window.
+    story_2e = {(0x199, 0x80, "bitfield"), (0x19C, 0x20, "bitfield"), (0x1A2, 0x01, "bitfield")}
 
     assert (
         admitted
@@ -269,6 +271,7 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3a_entries_and_s1() -> No
         | story_2c
         | story_2d
         | story_3a
+        | story_2e
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
     assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x51, 0x57, 0x5A}
@@ -296,6 +299,15 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3a_entries_and_s1() -> No
         (0x1AE, 0x40),
         (0x0E2, 0x01),
     } <= nominated
+
+
+def test_packaged_table_admits_the_medina_arrival_as_story_and_keeps_the_latch_a_scene() -> None:
+    """Version 9: the Medina arrival bits are story entries of the 2e window, and the
+    save-point latch stays a scene byte that only the location writer clears."""
+
+    assert {entry.entry_class for entry in _TABLE.covering(0x199, 0x80)} == {"story"}
+    assert _TABLE.change_verdict(0x199, 0x00, 0x80)[0] == "admitted"
+    assert _TABLE.change_verdict(0x1CF, 0x80, 0x00)[0] == "scene"
 
 
 def test_packaged_table_admits_the_2c_story_bits_as_one_entry_per_chain() -> None:

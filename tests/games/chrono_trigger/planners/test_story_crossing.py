@@ -32,6 +32,7 @@ from story_saves import (
     write_checked,
 )
 
+from saveconv.cli import main as cli_main
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
@@ -60,6 +61,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
+from saveconv.games.chrono_trigger.planners import story_history
 from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
 from saveconv.games.chrono_trigger.planners.party_state import (
     MEMBERSHIP_REASON,
@@ -74,31 +76,36 @@ from saveconv.games.chrono_trigger.planners.spekkio_unit import (
     spekkio_tech_plan,
 )
 from saveconv.games.chrono_trigger.planners.story_crossing import (
+    AFTER_MEDINA_BAN,
     BANGOR_BAN,
     BIKE_KEY_AND_JOIN_BAN,
     CHEST_31_BAN,
     DECLINED_VORTEX_BAN,
     END_OF_TIME,
+    ERA_BAN,
     FACTORY_BAN,
     FIGHT_BAN,
     GOLD_HELM_BAN,
     INN_BAN,
     JOIN_LAYOUTS,
+    LEAVE_BAN,
     MEDINA_DOOR_BAN,
     POWER_TAB_BAN,
     RACE_BAN,
     ROBO_BAN,
     SWAP_BAN,
     WINDOW_2B,
-    WINDOW_2D,
-    WINDOW_3A,
+    WINDOW_2E,
     ambush_ban,
     crosses_grant,
     hop_failures,
     join_plan,
     key_failure,
+    leave_failures,
+    location_owned_events,
     report_stage,
     return_failures,
+    save_point_of,
     tech_owns_magic,
     window_of,
     without_join_loss,
@@ -111,6 +118,7 @@ from saveconv.games.chrono_trigger.planners.techs import (
     TECH_PRESERVATION_REASONS,
     TechPreservedFeature,
 )
+from saveconv.games.chrono_trigger.release_check import check_manifest
 from saveconv.games.chrono_trigger.story_report import StoryReportPayload
 from saveconv.games.chrono_trigger.story_state import (
     EVENTS_OFFSET,
@@ -121,6 +129,7 @@ from saveconv.games.chrono_trigger.story_state import (
     StoryRecord,
     extract_story_record,
     save_point_problems,
+    world_save_problems,
 )
 from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
@@ -1240,7 +1249,7 @@ def test_2c_return_writes_exactly_counter_story_bits_locations_and_ds_copies(
     assert plan.losses == ()
     assert {"story_history", "story_crossing"} <= set(plan.owned_field_groups)
     (warning,) = [w for w in plan.warnings if "story crossing" in w]
-    assert "stage 2d" in warning
+    assert "stage 2e" in warning
     assert all(ban in warning for ban in _BANS)
     assert "canonical.inventory.key_item" in {f.field for f in plan.preserved_target_features}
     output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
@@ -1368,7 +1377,7 @@ def test_a_hop_that_mixes_windows_rejects_with_exactly_the_cross_window_reason(
 
     plan, _ = _return(fmt, source, ancestor=ancestor, template=template)
 
-    assert story_error(plan) == "crosses story-crossing windows: ancestor 2b, source 2d"
+    assert story_error(plan) == "crosses story-crossing windows: ancestor 2b, source 2e"
     assert_rejected(plan, template)
 
 
@@ -1383,11 +1392,11 @@ def test_a_2a_source_under_a_2c_ancestor_or_a_2a_template_under_a_2c_anchor_reje
         ancestor=_window_2c(other(fmt), SOURCE_SLOT),
         template=template,
     )
-    assert_rejected(returned, template, "crosses story-crossing windows: ancestor 2d, source 2b")
+    assert_rejected(returned, template, "crosses story-crossing windows: ancestor 2e, source 2b")
 
     window_2a = _window(fmt, TEMPLATE_SLOT, counter=0x37, keys=_KEYS_2C)
     anchor = _plan(_window_2c(other(fmt), SOURCE_SLOT), window_2a)
-    assert_rejected(anchor, window_2a, "crosses story-crossing windows: source 2d, template 2b")
+    assert_rejected(anchor, window_2a, "crosses story-crossing windows: source 2e, template 2b")
 
 
 # Window scope (D3'), W3 and W6 per window.
@@ -1407,16 +1416,16 @@ def test_a_2c_return_may_not_change_2a_story_bits(fmt: StoryFormat) -> None:
 
     plan, template = _return_2c(fmt, _window_2c(other(fmt), SOURCE_SLOT, {0x0A4: 0x40}))
 
-    assert_rejected(plan, template, "not supported in the 2d window: story events 0x0A4")
+    assert_rejected(plan, template, "not supported in the 2e window: story events 0x0A4")
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-@pytest.mark.parametrize("stage", ["2b", "2d"])
+@pytest.mark.parametrize("stage", ["2b", "2e"])
 def test_ds_only_bytes_must_hold_their_window_value(fmt: StoryFormat, stage: str) -> None:
     """Test 4: 0x2138 is 06 in 2b and 07 in 2d, on the DS source or the DS template."""
 
-    make: Callable[..., Save] = _window_2c if stage == "2d" else _window
-    wrong = {0x2138: 0x06 if stage == "2d" else 0x07}
+    make: Callable[..., Save] = _window_2c if stage == "2e" else _window
+    wrong = {0x2138: 0x06 if stage == "2e" else 0x07}
     if fmt == "snes-raw":
         template = make(fmt, TEMPLATE_SLOT)
         source, label = make("ds-raw", SOURCE_SLOT, patch=wrong), "source"
@@ -1483,7 +1492,7 @@ def test_2c_saves_hold_the_bike_key_and_never_the_jerky_or_seed(
 
 
 _DISAGREE = "story bits and counter disagree: "
-_HELM = f"not supported in the 2d window: {GOLD_HELM_BAN}"
+_HELM = f"not supported in the 2e window: {GOLD_HELM_BAN}"
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -1565,12 +1574,12 @@ def test_the_pinned_story_bits_also_bind_the_planned_output(fmt: StoryFormat) ->
 
     hop, template = _hop_records(fmt, (0x57, 0x5A, 0x57), {0x0A6: 0x00})
 
-    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2D)
+    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2E)
 
     assert _DISAGREE + "planned output 0x0A6&01 is 0x00 at counter 0x5A, not 0x01" in reasons
 
 
-_L1 = "planned output counter 0x57 on map 0x1F0 is not a pair of the 2d window"
+_L1 = "planned output counter 0x57 on map 0x1F0 is not a pair of the 2e window"
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -1580,8 +1589,8 @@ def test_l1_rejects_an_output_whose_counter_and_map_form_no_window_pair(fmt: Sto
 
     hop, template = _hop_records(fmt, (0x51, 0x51, 0x57))
     empty = _empty_plan(fmt)
-    assert _L1 in return_failures(empty, hop, template.slot, None, WINDOW_2D)
-    unchanged = return_failures(empty, (*hop[:2], hop[0]), template.slot, None, WINDOW_2D)
+    assert _L1 in return_failures(empty, hop, template.slot, None, WINDOW_2E)
+    unchanged = return_failures(empty, (*hop[:2], hop[0]), template.slot, None, WINDOW_2E)
     assert not any("is not a pair" in reason for reason in unchanged)
 
     origin = _window_2c(fmt, TEMPLATE_SLOT)
@@ -1620,7 +1629,7 @@ def test_2c_route_bans_name_the_ban_and_the_fallback(
 
     plan, _ = _return_2c(fmt, _window_2c(other(fmt), SOURCE_SLOT, played, counter=0x57))
 
-    message = f"not supported in the 2d window: {expected}"
+    message = f"not supported in the 2e window: {expected}"
     assert_rejected(plan, template, message)
     assert story_error(plan).count(message) == 1
     assert "is nominated only" not in story_error(plan)
@@ -1658,8 +1667,8 @@ def test_every_nominated_entry_a_change_touches_is_named(fmt: StoryFormat) -> No
     assert_rejected(
         plan,
         template,
-        "not supported in the 2d window: 0x004&02 (nominated only)",
-        f"not supported in the 2d window: {CHEST_31_BAN}",
+        "not supported in the 2e window: 0x004&02 (nominated only)",
+        f"not supported in the 2e window: {CHEST_31_BAN}",
     )
 
 
@@ -1668,13 +1677,13 @@ def test_every_nominated_entry_a_change_touches_is_named(fmt: StoryFormat) -> No
 
 @pytest.mark.parametrize(
     ("source_counter", "template_counter", "stage"),
-    [(0x4E, 0x4E, "2d"), (0x57, 0x57, "2d"), (0x51, 0x37, "2d"), (0x37, 0x37, "2b")],
+    [(0x4E, 0x4E, "2e"), (0x57, 0x57, "2e"), (0x51, 0x37, "2e"), (0x37, 0x37, "2b")],
 )
 def test_crossing_reports_name_the_hop_window_and_match_the_schema(
     source_counter: int, template_counter: int, stage: str
 ) -> None:
-    """A 2c anchor reports 2d, a 2300 A.D. anchor 2b; a hop that mixes windows, which the
-    planner rejects, reports 2d."""
+    """A 2c anchor reports 2e (2d before the merge), a 2300 A.D. anchor 2b; a hop that mixes
+    windows, which the planner rejects, reports 2e."""
 
     def make(fmt: StoryFormat, slot: int, counter: int) -> Save:
         if counter == 0x37:
@@ -1723,10 +1732,10 @@ def test_report_stage_reads_the_ancestor_and_ignores_an_unusable_one(fmt: StoryF
     unusable = replace(two_c, ancestor={"events": bytes(512)})
 
     assert stage(_HISTORY[fmt], template_2c, two_c) == "1a"
-    assert stage(_CROSSING[fmt], template_2c, None) == "2d"
-    assert stage(_CROSSING[fmt], template_2c, unusable) == "2d"
+    assert stage(_CROSSING[fmt], template_2c, None) == "2e"
+    assert stage(_CROSSING[fmt], template_2c, unusable) == "2e"
     assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_a) == "2b"
-    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_c) == "2d"
+    assert stage(_CROSSING[fmt], _window(fmt, TEMPLATE_SLOT), two_c) == "2e"
 
 
 # Stage 2b (docs/research/story-stage2b-plan.md): Robo's join at counter 0x3C.
@@ -2358,9 +2367,9 @@ _PRE_CAVE = {0x1A3: 0x00, 0x1AE: 0x00}
 _PLAYER_GUARD = "Story history requires loss-free player transfer, including play time"
 _W5 = "magic access 0x1E0 must agree with the tech plan"
 _MAGIC = "magic access and story counter disagree: "
-_DOOR = f"not supported in the 2d window: {MEDINA_DOOR_BAN}"
-_DECLINED = f"not supported in the 2d window: {DECLINED_VORTEX_BAN}"
-_BANGOR_GATE = f"not supported in the 2d window: {BANGOR_BAN}"
+_DOOR = f"not supported in the 2e window: {MEDINA_DOOR_BAN}"
+_DECLINED = f"not supported in the 2e window: {DECLINED_VORTEX_BAN}"
+_BANGOR_GATE = f"not supported in the 2e window: {BANGOR_BAN}"
 _SPEKKIO = "(Crono, Marle, Lucca)"
 
 
@@ -2394,10 +2403,10 @@ def _assert_reasons(plan: ConversionPlan, template: Save, *expected: str) -> Non
 
 @pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize("cave", [False, True])
-def test_a_0x4e_world_save_on_the_1000_ad_map_anchors_in_the_2d_window(
+def test_a_0x4e_world_save_on_the_1000_ad_map_anchors_in_the_2e_window(
     fmt: StoryFormat, cave: bool
 ) -> None:
-    """Test 2: 0x4E on 0x1F0 resolves to 2d, before and after the cave."""
+    """Test 2: 0x4E on 0x1F0 resolves to 2e, before and after the cave."""
 
     events = None if cave else _PRE_CAVE
     template = _window_2c(fmt, TEMPLATE_SLOT, events, counter=0x4E)
@@ -2405,7 +2414,7 @@ def test_a_0x4e_world_save_on_the_1000_ad_map_anchors_in_the_2d_window(
 
     plan = _plan(source, template)
 
-    assert window_of(extract_story_record(source.slot, source.fmt)) is WINDOW_2D
+    assert window_of(extract_story_record(source.slot, source.fmt)) is WINDOW_2E
     assert _story_writes(plan) == []
     assert NO_SIDECAR_WARNING in plan.warnings
     write_checked(plan, template)
@@ -2447,7 +2456,7 @@ def test_2d_return_writes_exactly_the_changed_bits_and_the_location(
     assert {0x000, 0x1F0} <= set(events)
     assert plan.losses == ()
     (warning,) = [w for w in plan.warnings if "story crossing" in w]
-    assert "stage 2d" in warning
+    assert "stage 2e" in warning
     output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
     assert output.events[0x000] == end
     assert output.locations == extract_story_record(source.slot, source.fmt).locations
@@ -2562,7 +2571,7 @@ def test_w13_binds_the_planned_output(fmt: StoryFormat) -> None:
 
     hop, template = _hop_records(fmt, (0x51, 0x57, 0x51), {0x1E0: 0x00})
 
-    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2D)
+    reasons = return_failures(_empty_plan(fmt), hop, template.slot, None, WINDOW_2E)
 
     assert _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x57, not 0x41" in reasons
 
@@ -2588,7 +2597,7 @@ def test_2d_d5_route_bans_follow_the_tables_reason(
 
     plan, _ = _return_pre_cave(fmt, _pre_cave(other(fmt), SOURCE_SLOT, events), profile)
 
-    message = f"not supported in the 2d window: {ban}"
+    message = f"not supported in the 2e window: {ban}"
     assert_rejected(plan, template, reason)
     assert story_error(plan).count(message) == (1 if crossing else 0)
 
@@ -2596,7 +2605,7 @@ def test_2d_d5_route_bans_follow_the_tables_reason(
 @pytest.mark.parametrize("fmt", FORMATS)
 @pytest.mark.parametrize("index", [0x0A4, 0x150])
 def test_a_2d_return_may_not_change_2b_story_bits(fmt: StoryFormat, index: int) -> None:
-    """Test 6: D3' holds the 2d window to its own story bits."""
+    """Test 6: D3' holds the 2e window to its own story bits."""
 
     template = _window_2c(fmt, TEMPLATE_SLOT, counter=0x4E)
 
@@ -2604,7 +2613,7 @@ def test_a_2d_return_may_not_change_2b_story_bits(fmt: StoryFormat, index: int) 
         fmt, _window_2c(other(fmt), SOURCE_SLOT, {index: 0x40}, counter=0x51), start=0x4E
     )
 
-    assert_rejected(plan, template, f"not supported in the 2d window: story events 0x{index:03X}")
+    assert_rejected(plan, template, f"not supported in the 2e window: story events 0x{index:03X}")
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -2654,9 +2663,9 @@ def _n1(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         [
             "source fails the world-save test: " + "; ".join(world),
             "outside the story-crossing windows: source counter 0x4E on map 0x031",
-            "not supported in the 2d window: story events 0x1CF",
+            "not supported in the 2e window: story events 0x1CF",
             "0x1CF&80 is a scene byte and is never written",
-            "planned output counter 0x4E on map 0x031 is not a pair of the 2d window",
+            "planned output counter 0x4E on map 0x031 is not a pair of the 2e window",
         ],
     )
 
@@ -2669,9 +2678,9 @@ def _n2(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         plan,
         template,
         [
-            "not supported in the 2d window: story events 0x1AE",
+            "not supported in the 2e window: story events 0x1AE",
             "0x1AE&08 value 0x08 was never observed natively",
-            f"not supported in the 2d window: {ambush_ban(0x08)}",
+            f"not supported in the 2e window: {ambush_ban(0x08)}",
         ],
     )
 
@@ -2719,16 +2728,17 @@ def _n5(fmt: StoryFormat, roster: bool) -> tuple[ConversionPlan, Save, list[str]
         source_fmt, SOURCE_SLOT, _PRE_CAVE | {0x1E0: 0x4F, 0x1E2: 0x01}, counter=0x4E, patch=swap
     )
     plan, template = _return_pre_cave(fmt, source)
-    scope = "roster, story events 0x1E0, 0x1E2" if roster else "story events 0x1E0, 0x1E2"
+    # Since 2e merged the End of Time, 0x1E0&7F is a window story mask: D3' names only 0x1E2.
+    scope = "roster, story events 0x1E2" if roster else "story events 0x1E2"
     return (
         plan,
         template,
         [
             _PLAYER_GUARD,
-            f"not supported in the 2d window: {scope}",
+            f"not supported in the 2e window: {scope}",
             # Since table version 8 (3a) 0x1E0&7F is a value entry, and Robo's bit a route ban.
             "0x1E0&7F value 0x4F was never observed natively",
-            f"not supported in the 2d window: {ROBO_BAN}",
+            f"not supported in the 2e window: {ROBO_BAN}",
             "0x1E2 bits 0x01 have no entry",
             _W5,
             _w5a("0x4F (Crono, Marle, Lucca, Robo)"),
@@ -2760,12 +2770,11 @@ def _n7(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         [
             _PLAYER_GUARD,
             _MAGIC + "source 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
-            # 0x00 is an observed value of the 0x1E0&7F entry (table version 8), so D3' and
-            # W13 reject it here, not D5.
-            "not supported in the 2d window: story events 0x1E0",
+            # 0x00 is an observed value of the 0x1E0&7F entry (table version 8), so D5 passes
+            # it. Since 2e the window spans the grant: 0x1E0&7F is a story mask (no D3'), and
+            # the planned output reads the tech plan's write, the template's 0x47 (no W13).
             _W5,
             _w5a("0x00 (none)"),
-            _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
         ],
     )
 
@@ -2813,7 +2822,7 @@ def _n11(fmt: StoryFormat, door: bool) -> tuple[ConversionPlan, Save, list[str]]
             plan,
             template,
             [
-                "not supported in the 2d window: story events 0x0A6",
+                "not supported in the 2e window: story events 0x0A6",
                 "0x0A6 bits 0x02 have no entry",
                 _BANGOR_GATE,
             ],
@@ -2824,9 +2833,10 @@ def _n11(fmt: StoryFormat, door: bool) -> tuple[ConversionPlan, Save, list[str]]
         [
             _DISAGREE + "source 0x199&80 is 0x00 at counter 0x4E, not 0x80",
             _DOOR,
-            "not supported in the 2d window: story events 0x0A6, 0x199",
+            # Since table version 9, 0x199&80 is an admitted 2e bitfield: clearing it is D6.
+            "not supported in the 2e window: story events 0x0A6",
             "0x0A6 bits 0x02 have no entry",
-            "0x199 bits 0x80 have no entry",
+            "pickup or flag cleared: 0x199&80",
             _BANGOR_GATE,
             _DISAGREE + "planned output 0x199&80 is 0x00 at counter 0x4E, not 0x80",
         ],
@@ -2867,7 +2877,7 @@ def _n13(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
 
 def _n14(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
     """Melchior's hut skipped on the source only, as an anchor. The hut is a story entry of
-    the 2d window (review finding F1), so the join refuses it (A1), not the pickup check."""
+    the 2d window, now 2e (review finding F1), so the join refuses it (A1), not the pickup check."""
 
     template = _pre_cave(fmt, TEMPLATE_SLOT)
     return (
@@ -2905,8 +2915,9 @@ def test_2d_controls_reject_with_their_full_reason_set(fmt: StoryFormat, control
 
 
 def test_n8_a_2b_ancestor_with_a_2d_source_crosses_windows() -> None:
-    """Control N8 (unit test only): a source played into the 2d window returned against a 2b
-    ancestor and its 2b origin; the hop guards name the cross-window reason alone."""
+    """Control N8 (unit test only): a source played into the 2d (now 2e) window returned
+    against a 2b ancestor and its 2b origin; the hop guards name the cross-window reason
+    alone."""
 
     ancestor = _window("ds-raw", SOURCE_SLOT)
     source = _window_2c("ds-raw", SOURCE_SLOT, counter=0x4E)
@@ -2920,10 +2931,10 @@ def test_n8_a_2b_ancestor_with_a_2d_source_crosses_windows() -> None:
         )
     )
 
-    assert reasons == ["crosses story-crossing windows: ancestor 2b, source 2d"]
+    assert reasons == ["crosses story-crossing windows: ancestor 2b, source 2e"]
 
 
-# Review finding F1: the hut and ambush entries belong to the 2d window, not to stage 1a.
+# Review finding F1: the hut and ambush entries belong to the 2d (now 2e) window, not to stage 1a.
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -2999,7 +3010,7 @@ _UNIT = "Spekkio's grant must move as one unit: "
 _KEEPS = _UNIT + "the tech plan keeps the template's magic access"
 _G2 = _UNIT + "techs or TP differ from the origin beyond the grant: "
 _W14_OUTPUT = _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41"
-_UNSUPPORTED_3A = "not supported in the 3a window: "
+_UNSUPPORTED_2E = "not supported in the 2e window: "
 
 
 def _g1(held: str) -> str:
@@ -3057,7 +3068,7 @@ def _eot(
 ) -> Save:
     """A save on the End of Time save point at ``counter``; the ``granted`` members hold
     Spekkio's grant (their techs, 0x1E0 and 0x0E1&02). DS saves hold the save point's mode
-    bytes and the 3a window value 0x2138 = 07."""
+    bytes and the 2e window value 0x2138 = 07."""
 
     grant = {0x0E1: 0x02, 0x1E0: 0x40 | sum(1 << m for m in granted)} if granted else {}
     field = dict(_EOT_DS) if fmt == "ds-raw" else {}
@@ -3126,8 +3137,9 @@ def _tech_writes(plan: ConversionPlan) -> dict[str, object]:
 def test_3a_saves_resolve_to_the_field_window_and_anchor_without_a_write(
     fmt: StoryFormat, counter: int
 ) -> None:
-    """Tests 1 and 2: both 3a counters on the save point resolve to 3a and pass the
-    save-point test; an anchor between them writes no story byte, whatever their facing."""
+    """Tests 1 and 2: both 3a counters on the save point resolve to 2e (3a before the merge)
+    and pass the save-point test; an anchor between them writes no story byte, whatever their
+    facing."""
 
     granted = _CREW if counter == 0x4D else ()
     source = _eot(other(fmt), SOURCE_SLOT, counter, granted=granted, facing=1)
@@ -3136,7 +3148,7 @@ def test_3a_saves_resolve_to_the_field_window_and_anchor_without_a_write(
 
     plan = _plan(source, template)
 
-    assert window_of(record) is WINDOW_3A
+    assert window_of(record) is WINDOW_2E
     assert save_point_problems(record, END_OF_TIME) == ()
     assert _story_writes(plan) == []
     assert NO_SIDECAR_WARNING in plan.warnings
@@ -3221,7 +3233,7 @@ def test_3a_return_writes_the_counter_spekkio_flag_and_the_tech_unit(fmt: StoryF
     assert plan.losses == ()
     assert not any(f.field == "canonical.techs" for f in plan.preserved_target_features)
     (warning,) = [w for w in plan.warnings if "story crossing" in w]
-    assert "stage 3a" in warning and "0x20B6" in warning
+    assert "stage 2e" in warning and "0x20B6" in warning
     output_slot = _output_slot(write_checked(plan, template), fmt)
     output = extract_story_record(output_slot, fmt)
     native = _eot(fmt, TEMPLATE_SLOT, 0x4D, granted=_CREW, facing=1)
@@ -3470,21 +3482,17 @@ def test_m1_binds_the_planned_counts_to_the_planned_magic_access(fmt: StoryForma
 
 def test_the_spekkio_unit_is_keyed_on_the_boundary() -> None:
     """O1, W5' and the tech plan's ownership of 0x1E0 belong to a hop across 0x4D in a window
-    that spans it; the 2b and 2d windows lie on one side."""
+    that spans it (2e, which merged 3a and 2d); the 2b window lies on one side, and a 2e hop
+    that stays on one side of the grant is no crossing."""
 
     before, after = (
         extract_story_record(save.slot, save.fmt)
         for save in (_before("ds-raw", SOURCE_SLOT), _after("ds-raw", SOURCE_SLOT))
     )
-    assert [tech_owns_magic(w) for w in (WINDOW_2B, WINDOW_2D, WINDOW_3A, None)] == [
-        False,
-        False,
-        True,
-        False,
-    ]
-    assert crosses_grant((before, after, before), WINDOW_3A)
-    assert not crosses_grant((after, after, after), WINDOW_3A)
-    assert not crosses_grant((before, after, before), WINDOW_2D)
+    assert [tech_owns_magic(w) for w in (WINDOW_2B, WINDOW_2E, None)] == [False, True, False]
+    assert crosses_grant((before, after, before), WINDOW_2E)
+    assert not crosses_grant((after, after, after), WINDOW_2E)
+    assert not crosses_grant((before, after, before), WINDOW_2B)
     assert not crosses_grant((before, after, before), None)
 
 
@@ -3518,12 +3526,12 @@ def _n1_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
             "source fails the world-save test: " + "; ".join(world),
             "outside the story-crossing windows: source counter 0x4E on map 0x031",
             _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
-            _UNSUPPORTED_3A + "story events 0x199, 0x19A, 0x19C, 0x1A2, 0x1A3, 0x1AE",
-            "0x199 bits 0x80 have no entry",
-            "0x19C bits 0x20 have no entry",
-            "0x1A2 bits 0x01 have no entry",
+            # Since 2e every bit the leg set is a window story bit, the source is off the save
+            # point, so L1 reads its map, and W13 pins Crono's grant at 0x4E, which the kept
+            # tech unit does not hold.
             _W5,
-            "planned output counter 0x4E on map 0x1D0 is not a pair of the 3a window",
+            "planned output counter 0x4E on map 0x031 is not a pair of the 2e window",
+            _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
         ],
     )
 
@@ -3561,8 +3569,8 @@ def _n3_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         [
             _PLAYER_GUARD,
             _w5a("0x4D (Crono, Lucca, Robo)", "0x00 (none)"),
-            _UNSUPPORTED_3A + "story events 0x0E2",
-            _UNSUPPORTED_3A + ROBO_BAN,
+            _UNSUPPORTED_2E + "story events 0x0E2",
+            _UNSUPPORTED_2E + ROBO_BAN,
             "0x1E0&7F value 0x4D was never observed natively",
             _KEEPS,
             _W14_OUTPUT,
@@ -3580,9 +3588,9 @@ def _n4_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         plan,
         template,
         [
-            _UNSUPPORTED_3A + "story events 0x0E1",
+            _UNSUPPORTED_2E + "story events 0x0E1",
             "0x0E1 bits 0x04 have no entry",
-            _UNSUPPORTED_3A + FIGHT_BAN,
+            _UNSUPPORTED_2E + FIGHT_BAN,
         ],
     )
 
@@ -3687,7 +3695,8 @@ def _n10_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
 
 
 def _n11_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
-    """Play past the grant: the leg reached Medina and world-saved at 0x4E (2d window)."""
+    """Play past the grant: the leg reached Medina and world-saved at 0x4E, onto a 0x4C origin.
+    Since 2e the hop is in one window, and the leave ban LK is its only reason."""
 
     source_fmt = other(fmt)
     world = {0x204A: 5, 0x2050: 0, 0x2129: 0x00} if source_fmt == "ds-raw" else {}
@@ -3702,20 +3711,7 @@ def _n11_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         patch=world,
     )
     plan, template = _return_3a(fmt, source)
-    return (
-        plan,
-        template,
-        [
-            _PLAYER_GUARD,
-            "crosses story-crossing windows: ancestor 3a, source 2d",
-            _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
-            "0x199 bits 0x80 have no entry",
-            "0x19C bits 0x20 have no entry",
-            "0x1A2 bits 0x01 have no entry",
-            "0x1CF&80 is a scene byte and is never written",
-            _W5,
-        ],
-    )
+    return plan, template, [_UNSUPPORTED_2E + LEAVE_BAN]
 
 
 def _n13_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
@@ -3725,7 +3721,7 @@ def _n13_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
     return (
         _plan(_before("snes-raw", SOURCE_SLOT), template),
         template,
-        ["template DS-only script block differs from the 3a window value at 0x2138"],
+        ["template DS-only script block differs from the 2e window value at 0x2138"],
     )
 
 
@@ -3741,7 +3737,7 @@ def _n14_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
     return (
         plan,
         template,
-        [_UNSUPPORTED_3A + "story events 0x0E2", _UNSUPPORTED_3A + ROBO_BAN],
+        [_UNSUPPORTED_2E + "story events 0x0E2", _UNSUPPORTED_2E + ROBO_BAN],
     )
 
 
@@ -3840,16 +3836,16 @@ def _chain_3a() -> tuple[SnesToDsExecution, DsToSnesExecution, Save]:
     return anchor, back, snes_origin
 
 
-def test_direction_chain_reports_stage_3a_and_the_save_point_test() -> None:
-    """Both reports name stage 3a, apply the save-point test to the field saves, judge the
-    join as the planner does (A1') and validate against the published schema; the return
-    moves the grant and writes no location."""
+def test_direction_chain_reports_stage_2e_for_the_grant_and_the_save_point_test() -> None:
+    """Both reports name stage 2e (3a before the merge), apply the save-point test to the
+    field saves, judge the join as the planner does (A1') and validate against the published
+    schema; the return moves the grant and writes no location."""
 
     anchor, back, snes_origin = _chain_3a()
 
     for report in (anchor.report.story, back.report.story):
         story = cast(StoryReportPayload, report)
-        assert story["stage"] == "3a"
+        assert story["stage"] == "2e"
         assert story["world_save"]["source"]["passed"] and story["world_save"]["template"]["passed"]
         assert _story_schema_errors(story) == []
     assert cast(StoryReportPayload, anchor.report.story)["join"]["verdict"] == "story_equivalent"
@@ -3932,7 +3928,7 @@ def test_native_end_of_time_saves_pass_the_save_point_test(name: str) -> None:
     slot, fmt = _first_slot(_local(name))
     record = extract_story_record(slot, fmt)
 
-    assert window_of(record) is WINDOW_3A
+    assert window_of(record) is WINDOW_2E
     assert save_point_problems(record, END_OF_TIME) == ()
     assert hop_failures((("save", record, slot),)) == []
 
@@ -4140,3 +4136,572 @@ def test_a_3a_return_reproduces_the_native_snes_grant_s10_to_s12() -> None:
         for raw in (back.output_bytes, native)
     ]
     assert names[0] == names[1]
+
+
+# Stage 2e (docs/research/story-stage2e-plan.md): the End of Time save point and the Medina
+# world saves in one window, with the new hop from the save point to the world map.
+
+_MEDINA_TILE = (85, 57)
+# The secondary and tertiary of a Medina world save: the Medina Portal map.
+_PORTAL = (0x024, 11, 12, 0)
+_ARRIVAL_BITS = {0x199: 0x80, 0x19C: 0x20, 0x1A2: 0x01}
+_LATCH_FIELD = "canonical.progress.story_state.events[0x1CF]"
+_L2 = "planned output fails the world-save test: "
+
+
+def _medina(
+    fmt: StoryFormat,
+    slot: int,
+    events: dict[int, int] | None = None,
+    *,
+    counter: int = 0x4E,
+    at: tuple[int, int] = _MEDINA_TILE,
+    map_id: int = 0x1F0,
+    patch: dict[int, int] | None = None,
+) -> Save:
+    """A world save of the End of Time lineage after the leg left for Medina: the 0x4D save's
+    state with the counter, the Medina arrival bits and a clear latch, on the 1000 A.D. map
+    with a world save's DS mode bytes and copies and the window value 0x2138 = 07."""
+
+    world = {0x2138: 0x07} if fmt == "ds-raw" else {}
+    return _window(
+        fmt,
+        slot,
+        _EOT_EVENTS | {0x0E1: 0x02, 0x1E0: 0x47, 0x1CF: 0x00} | _ARRIVAL_BITS | (events or {}),
+        counter=counter,
+        at=at,
+        last=_PORTAL,
+        keys=_EOT_KEYS,
+        map_id=map_id,
+        patch={**world, **_tech_patch(fmt, _CREW), **(patch or {})},
+    )
+
+
+def _return_2e(
+    fmt: StoryFormat,
+    source: Save,
+    *,
+    ancestor: Save | None = None,
+    template: Save | None = None,
+    profile: CapabilityProfile | None = None,
+) -> tuple[ConversionPlan, Save]:
+    """Return ``source`` into ``fmt`` onto a 0x4D End of Time origin whose hop is a 0x4D
+    End of Time ancestor."""
+
+    return _return(
+        fmt,
+        source,
+        ancestor=ancestor or _after(other(fmt), SOURCE_SLOT),
+        template=template or _after(fmt, TEMPLATE_SLOT),
+        profile=profile,
+    )
+
+
+def _copy_writes(x: int, y: int) -> list[tuple[str, int, object]]:
+    return [
+        ("canonical.progress.ds_world.entrance_x8", 0x2052, x * 8),
+        ("canonical.progress.ds_world.entrance_y8", 0x2054, y * 8),
+    ]
+
+
+def _leave_writes(fmt: StoryFormat) -> list[tuple[str, int, object]]:
+    """The field -> world writes besides the location: the latch and the DS world modes."""
+
+    writes: list[tuple[str, int, object]] = [(_LATCH_FIELD, EVENTS_OFFSET[fmt] + 0x1CF, 0)]
+    if fmt == "ds-raw":
+        writes += [
+            ("canonical.progress.ds_world.mode[0x204A]", 0x204A, 5),
+            ("canonical.progress.ds_world.mode[0x2050]", 0x2050, 0),
+            ("canonical.progress.ds_world.mode[0x2129]", 0x2129, 0),
+        ]
+    return writes
+
+
+def _records(*saves: Save) -> tuple[StoryRecord, ...]:
+    return tuple(extract_story_record(save.slot, save.fmt) for save in saves)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_2e_record_kinds_follow_the_primary_map(fmt: StoryFormat) -> None:
+    """Test 1: 4C and 4D records on 0x1D0 stand on the End of Time save point; 2e world
+    records and 2b records stand on none; an End of Time save at 0x4E forms no pair, so it
+    takes the world-save test."""
+
+    saves = {
+        "4C": _before(fmt, SOURCE_SLOT),
+        "4D": _after(fmt, SOURCE_SLOT),
+        "4E": _medina(fmt, SOURCE_SLOT),
+        "51": _window_2c(fmt, SOURCE_SLOT),
+        "2b": _window(fmt, SOURCE_SLOT),
+        "End of Time at 4E": _eot(fmt, SOURCE_SLOT, 0x4E, _ARRIVAL_BITS, granted=_CREW),
+    }
+    records = dict(zip(saves, _records(*saves.values()), strict=True))
+
+    assert {name: window_of(record) for name, record in records.items()} == {
+        "4C": WINDOW_2E,
+        "4D": WINDOW_2E,
+        "4E": WINDOW_2E,
+        "51": WINDOW_2E,
+        "2b": WINDOW_2B,
+        "End of Time at 4E": None,
+    }
+    assert [name for name, record in records.items() if save_point_of(record)] == ["4C", "4D"]
+    assert save_point_of(records["4D"]) is END_OF_TIME
+
+
+_LEGS_2E: dict[int, tuple[dict[int, int], tuple[int, int]]] = {
+    0x4E: ({}, _MEDINA_TILE),
+    # Leg G: Medina, the cave and Heckran in one hop.
+    0x51: (_CAVE | {0x1F0: 0x01}, (44, 50)),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("end", sorted(_LEGS_2E))
+def test_2e_field_to_world_return_writes_the_events_latch_location_and_ds_modes(
+    fmt: StoryFormat, end: int
+) -> None:
+    """Test 2 (prototype PA and PB): a 4D -> 4E (or 51) return writes exactly the changed
+    story bits, the source's tuples, the latch 0x1CF = 00 and, on DS, the world copies and
+    the mode bytes 5/0/00; nothing else in the slot changes, and the output passes the
+    world-save test."""
+
+    played, (x, y) = _LEGS_2E[end]
+    source = _medina(other(fmt), SOURCE_SLOT, played, counter=end, at=(x, y))
+
+    plan, template = _return_2e(fmt, source)
+
+    events = {0x000: end, **_ARRIVAL_BITS, **played}
+    expected = [
+        *_event_writes(fmt, events),
+        *_location_writes(fmt, (0x1F0, x, y, 0), _PORTAL),
+        *_leave_writes(fmt),
+        *(_copy_writes(x, y) if fmt == "ds-raw" else []),
+    ]
+    assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
+    assert plan.losses == ()
+    (warning,) = [w for w in plan.warnings if "story crossing" in w]
+    assert "stage 2e" in warning and "0x1CF" in warning
+    output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
+    assert world_save_problems(output) == ()
+    assert output.locations == extract_story_record(source.slot, source.fmt).locations
+    expected_events = bytearray(template.slot[EVENTS_OFFSET[fmt] : EVENTS_OFFSET[fmt] + 512])
+    for index, value in {**events, 0x1CF: 0x00}.items():
+        expected_events[index] = value
+    assert output.events == bytes(expected_events)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_2e_a_return_between_medina_saves_writes_no_event_latch_or_mode(fmt: StoryFormat) -> None:
+    """Prototype KA and KB: the field -> world output returned onto its source is a world ->
+    world hop with an empty story delta; only the tuples (and DS copies) are rewritten,
+    unchanged."""
+
+    plan, template = _return_2e(
+        fmt,
+        _medina(other(fmt), SOURCE_SLOT),
+        ancestor=_medina(other(fmt), SOURCE_SLOT),
+        template=_medina(fmt, TEMPLATE_SLOT),
+    )
+
+    expected = _location_writes(fmt, (0x1F0, *_MEDINA_TILE, 0), _PORTAL)
+    expected += _copy_writes(*_MEDINA_TILE) if fmt == "ds-raw" else []
+    assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
+    write_checked(plan, template)
+
+
+def test_only_the_field_to_world_latch_change_is_location_owned() -> None:
+    """The delta skips 0x1CF only on the field -> world shape and only for 80 -> 00."""
+
+    field, world = _records(_after("ds-raw", SOURCE_SLOT), _medina("ds-raw", SOURCE_SLOT))
+    events = bytearray(field.events)
+    events[0x1CF] = 0x00
+    unlatched = replace(field, events=bytes(events))
+
+    assert location_owned_events(field, world) == frozenset({0x1CF})
+    assert location_owned_events(world, world) == frozenset()
+    assert location_owned_events(field, field) == frozenset()
+    assert location_owned_events(unlatched, world) == frozenset()
+
+
+def test_w3_exempts_0x2129_on_save_point_records_only() -> None:
+    """W3 pins 0x2129 = 00 on 2e world records; a save-point record holds 80 there, which
+    its save-point test judges."""
+
+    field = _after("ds-raw", SOURCE_SLOT)
+    world = _medina("ds-raw", SOURCE_SLOT, patch={0x2129: 0x80})
+    (field_record, world_record) = _records(field, world)
+
+    assert hop_failures((("source", field_record, field.slot),)) == []
+    assert hop_failures((("source", world_record, world.slot),)) == [
+        "source DS-only script block differs from the 2e window value at 0x2129"
+    ]
+
+
+def _accepted_2e(fmt: StoryFormat) -> tuple[ConversionPlan, tuple[StoryRecord, ...], Save]:
+    """The plan, (ancestor, source, template) records and template of a 4D -> 4E return."""
+
+    ancestor, source = _after(other(fmt), SOURCE_SLOT), _medina(other(fmt), SOURCE_SLOT)
+    plan, template = _return_2e(fmt, source, ancestor=ancestor)
+    return plan, _records(ancestor, source, template), template
+
+
+def _rewritten(plan: ConversionPlan, field: str, value: int | str | None) -> ConversionPlan:
+    """``plan`` with the write to ``field`` dropped (``None``) or given ``value``."""
+
+    writes = (
+        write if write.field != field else replace(write, value_preview=value)
+        for write in plan.writes
+        if write.field != field or value is not None
+    )
+    return replace(plan, writes=tuple(writes))
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_l2_checks_the_planned_writes_with_the_world_save_test(fmt: StoryFormat) -> None:
+    """Test 4: L2 passes the plan's writes; without the latch write, or with a wrong DS mode
+    or copy write, the planned output fails the world-save test. A story write without an
+    integer value is a programming error."""
+
+    plan, records, template = _accepted_2e(fmt)
+    hop = cast(tuple[StoryRecord, StoryRecord, StoryRecord], records)
+
+    assert leave_failures(plan, hop, template.slot) == []
+    assert leave_failures(_rewritten(plan, _LATCH_FIELD, None), hop, template.slot) == [
+        _L2 + "event 0x1CF is 0x80, not 0"
+    ]
+    if fmt == "ds-raw":
+        mode = _rewritten(plan, "canonical.progress.ds_world.mode[0x204A]", 2)
+        copy = _rewritten(plan, "canonical.progress.ds_world.entrance_x8", 0)
+        assert leave_failures(mode, hop, template.slot) == [_L2 + "DS 0x204A is 2, not 5"]
+        assert leave_failures(copy, hop, template.slot) == [_L2 + "DS 0x2052 is 0, not 680"]
+    with pytest.raises(ValueError, match=r"events\[0x1CF\] has no integer value"):
+        leave_failures(_rewritten(plan, _LATCH_FIELD, "00"), hop, template.slot)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_l2_rejects_a_return_whose_crossing_plan_misses_the_latch(
+    fmt: StoryFormat, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Control X9 (prototype L2-neg): with the latch write removed from the crossing plan,
+    the planner rejects with L2 alone, in both directions."""
+
+    crossing_plan = story_history.crossing_plan
+
+    def without_latch(
+        plan: ConversionPlan, source: StoryRecord, template: StoryRecord, key_entry: int | None
+    ) -> ConversionPlan:
+        return _rewritten(crossing_plan(plan, source, template, key_entry), _LATCH_FIELD, None)
+
+    monkeypatch.setattr(story_history, "crossing_plan", without_latch)
+
+    plan, template = _return_2e(fmt, _medina(other(fmt), SOURCE_SLOT))
+
+    _assert_reasons(plan, template, _L2 + "event 0x1CF is 0x80, not 0")
+
+
+# The controls of the 2e gate (stage 2e plan, section 5), each with its full reason set.
+
+
+def _x1(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Spekkio's grant and leaving the End of Time in one hop: a 4C ancestor and template
+    with a Medina source (the played X1 is N11-src onto B7p2 with the A1 sidecar)."""
+
+    plan, template = _return_2e(
+        fmt,
+        _medina(other(fmt), SOURCE_SLOT),
+        ancestor=_before(other(fmt), SOURCE_SLOT),
+        template=_before(fmt, TEMPLATE_SLOT),
+    )
+    return plan, template, [_UNSUPPORTED_2E + LEAVE_BAN]
+
+
+def _x2(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """An End of Time save-point save after Medina (0x4E), with the 4D sidecar."""
+
+    source_fmt = other(fmt)
+    source = _eot(source_fmt, SOURCE_SLOT, 0x4E, _ARRIVAL_BITS, granted=_CREW)
+    plan, template = _return_2e(fmt, source)
+    world = ["primary map 0x1D0 is not a world map (0x1F0..0x1FF)", "event 0x1CF is 0x80, not 0"]
+    if source_fmt == "ds-raw":
+        world += ["DS 0x204A is 2, not 5", "DS 0x2129 is 128, not 0 or 1"]
+    return (
+        plan,
+        template,
+        [
+            "source fails the world-save test: " + "; ".join(world),
+            "outside the story-crossing windows: source counter 0x4E on map 0x1D0",
+            "planned output counter 0x4E on map 0x1D0 is not a pair of the 2e window",
+            _UNSUPPORTED_2E + AFTER_MEDINA_BAN,
+        ],
+    )
+
+
+def _x3(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Medina entered without the pillar: the source lacks 0x199&80."""
+
+    plan, template = _return_2e(fmt, _medina(other(fmt), SOURCE_SLOT, {0x199: 0x00}))
+    return (
+        plan,
+        template,
+        [
+            _DISAGREE + "source 0x199&80 is 0x00 at counter 0x4E, not 0x80",
+            _DOOR,
+            _DISAGREE + "planned output 0x199&80 is 0x00 at counter 0x4E, not 0x80",
+        ],
+    )
+
+
+def _x4(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A DS End of Time template with 0x2050 = 2 (not the save point's), returned onto."""
+
+    origin = _after("ds-raw", TEMPLATE_SLOT)
+    template = _after("ds-raw", TEMPLATE_SLOT, patch={0x2050: 2})
+    baseline = story_baseline(origin, _after("snes-raw", SOURCE_SLOT), _CROSSING_ID)
+    return (
+        _plan(_medina("snes-raw", SOURCE_SLOT), template, baseline),
+        template,
+        [
+            "template fails the save-point test: DS 0x2050 is 2, not 0",
+            "template differs from the recorded origin (fork)",
+        ],
+    )
+
+
+def _x5(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """The field -> world return with the stage 1a profile, which keeps the world-save test
+    and owns no location."""
+
+    plan, template = _return_2e(fmt, _medina(other(fmt), SOURCE_SLOT), profile=_HISTORY[fmt])
+    world = ["primary map 0x1D0 is not a world map (0x1F0..0x1FF)", "event 0x1CF is 0x80, not 0"]
+    if fmt == "ds-raw":
+        world += ["DS 0x204A is 2, not 5", "DS 0x2129 is 128, not 0 or 1"]
+    return (
+        plan,
+        template,
+        [
+            "template fails the world-save test: " + "; ".join(world),
+            "outside stage 1a: counter, primary map, story events 0x000, 0x199, 0x19C, 0x1A2, "
+            "0x1CF",
+            "0x1CF&80 is a scene byte and is never written",
+        ],
+    )
+
+
+def _x6(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A world save at 0x4D (the pillar not yet taken): no 2e pair, so the latch is a scene
+    change."""
+
+    source = _medina(other(fmt), SOURCE_SLOT, dict.fromkeys(_ARRIVAL_BITS, 0x00), counter=0x4D)
+    plan, template = _return_2e(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            "outside the story-crossing windows: source counter 0x4D on map 0x1F0",
+            _UNSUPPORTED_2E + "story events 0x1CF",
+            "0x1CF&80 is a scene byte and is never written",
+            "planned output counter 0x4D on map 0x1F0 is not a pair of the 2e window",
+        ],
+    )
+
+
+def _x7(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """1000 A.D. reached through the Bangor Dome gate on the leg."""
+
+    plan, template = _return_2e(fmt, _medina(other(fmt), SOURCE_SLOT, {0x0A6: 0x02}))
+    return (
+        plan,
+        template,
+        [_BANGOR_GATE, _UNSUPPORTED_2E + "story events 0x0A6", "0x0A6 bits 0x02 have no entry"],
+    )
+
+
+def _x8(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """The return onto its origin after one more save there (an opaque byte moved)."""
+
+    origin = _after(fmt, TEMPLATE_SLOT)
+    forked = _after(fmt, TEMPLATE_SLOT, patch={0x5E0: 0x01})
+    baseline = story_baseline(origin, _after(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    return (
+        _plan(_medina(other(fmt), SOURCE_SLOT), forked, baseline),
+        forked,
+        ["template differs from the recorded origin (fork)"],
+    )
+
+
+def _x10(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Leaving the End of Time and reaching 600 A.D. (0x57) in one hop."""
+
+    played = _CAVE | {0x1F0: 0x01, 0x0A6: 0x01, 0x0A9: 0x1E, 0x19A: 0x01}
+    source = _medina(other(fmt), SOURCE_SLOT, played, counter=0x57, at=(31, 56), map_id=0x1F1)
+    plan, template = _return_2e(fmt, source)
+    return plan, template, [_UNSUPPORTED_2E + ERA_BAN]
+
+
+def _x11(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Test 5 (prototype W-frog): a world -> world return whose source gained Frog's grant.
+    With the tech plan the only writer of 0x1E0 in 2e, D3' no longer names it, but the hop
+    still rejects."""
+
+    source = _window_2c(other(fmt), SOURCE_SLOT, {0x1E0: 0x57}, counter=0x51)
+    plan, template = _return_pre_cave(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            _w5a("0x57 (Crono, Marle, Lucca, Frog)"),
+            "0x1E0&7F value 0x57 was never observed natively",
+            _W5,
+        ],
+    )
+
+
+_CONTROLS_2E: dict[str, Callable[[StoryFormat], tuple[ConversionPlan, Save, list[str]]]] = {
+    "X1": _x1,
+    "X2": _x2,
+    "X3": _x3,
+    "X4": _x4,
+    "X5": _x5,
+    "X6": _x6,
+    "X7": _x7,
+    "X8": _x8,
+    "X10": _x10,
+    "X11": _x11,
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("control", sorted(_CONTROLS_2E))
+def test_2e_controls_reject_with_their_full_reason_set(fmt: StoryFormat, control: str) -> None:
+    plan, template, expected = _CONTROLS_2E[control](fmt)
+
+    _assert_reasons(plan, template, *expected)
+
+
+def test_direction_chain_reports_stage_2e_and_a_location_owning_band_check() -> None:
+    """Both reports name stage 2e and validate against the schema. The SNES -> DS field ->
+    world return lists the latch and mode writes, and its band check compares the source with
+    the output, not with the End of Time template it replaced: the continuation is no longer
+    blocked (the stage 2e plan's report finding)."""
+
+    ds_origin, snes_template = _after("ds-raw", SOURCE_SLOT), _after("snes-raw", TEMPLATE_SLOT)
+    anchor = DsToSnesDirection().execute_conversion(
+        source_bytes=ds_origin.raw,
+        source_slot=SOURCE_SLOT,
+        target_bytes=snes_template.raw,
+        target_slot=TEMPLATE_SLOT,
+        profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
+        policy=compatible_policy(),
+    )
+    assert anchor.output_bytes is not None and anchor.export_story is not None
+    played = bytearray(anchor.output_bytes)
+    medina = _medina("snes-raw", TEMPLATE_SLOT)
+    base = slot_base("snes-raw", TEMPLATE_SLOT)
+    for offset in (*range(0x603, 0x603 + 512), *range(0x5F3, 0x602)):
+        played[base + offset] = medina.slot[offset]
+
+    back = SnesToDsDirection().execute_conversion(
+        source_bytes=Save(bytes(played), "snes-raw", TEMPLATE_SLOT).raw,
+        source_slot=TEMPLATE_SLOT,
+        target_bytes=ds_origin.raw,
+        target_slot=SOURCE_SLOT,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+        sidecar_story=anchor.export_story,
+    )
+
+    for report in (anchor.report.story, back.report.story):
+        story = cast(StoryReportPayload, report)
+        assert story["stage"] == "2e"
+        assert _story_schema_errors(story) == []
+    writes = cast(StoryReportPayload, back.report.story)["writes"]
+    assert isinstance(writes, list)
+    leave = {field for field, _, _ in _leave_writes("ds-raw")}
+    assert leave <= {write["field"] for write in writes}
+    report = back.report.to_dict()
+    compatibility = cast(dict[str, object], report["template_compatibility"])
+    assert compatibility["classification"] != "incompatible"
+    reasons = cast(list[str], compatibility["reasons"])
+    assert any("replacing the template band" in reason for reason in reasons)
+    outcome = cast(dict[str, object], report["outcome_summary"])
+    assert outcome["continuation_status"] == "risky"
+
+
+# Local data (stage 2e plan, section 3, test 9): skipped when the payloads are absent.
+
+_STORY_CROSSING_MANIFESTS = sorted(
+    path.name for path in (_REPO / "data").glob("story_crossing*_transport_cases.json")
+)
+
+
+@pytest.mark.parametrize("name", _STORY_CROSSING_MANIFESTS)
+def test_recorded_story_crossing_cases_keep_their_outputs(name: str) -> None:
+    """Every recorded 2a/2b, 2c, 2d and 3a transport case still writes its recorded output."""
+
+    summary = check_manifest(_REPO / "data" / name, "transport", _LOCAL_DATA)
+    if summary["status"] == "unavailable":
+        pytest.skip(f"local data absent for {name}")
+
+    assert summary["status"] == "pass", summary
+
+
+_A3 = "runtime-probe/story-crossing-3a-20261003"
+_PLAN_2E = "runtime-probe/story-stage2e-plan-20261003"
+# The prototype's field -> world returns (data/story_stage2e_admission_evidence.json): PA, the
+# played N11-src with the K1 sidecar onto a3-imm, and PB, whose output step 0 boots (S0-0).
+_PROTOTYPE_2E: dict[str, tuple[str, str, str, str, str]] = {
+    "PA": (
+        "ds-to-snes",
+        f"{_A3}/inputs/N11-src.sav",
+        f"{_A3}/snes-A4a/frozen/a3-imm.srm",
+        f"{_A3}/conversions/K1/K1-return.sav.saveconv.sidecar.json",
+        "fbde176d7c2e69af6577ff8f27a3f5071c48afadf518add97837a734f3d6f6ae",
+    ),
+    "PB": (
+        "snes-to-ds",
+        f"{_PLAN_2E}/proto/syn/PB-src.srm",
+        f"{_A3}/ds-B4a/frozen/b3-imm.sav",
+        f"{_A3}/conversions/K3/K3-return.srm.saveconv.sidecar.json",
+        "83d4befcc207edc558c68f87983958b7c3002a3f3f3ace39cb593e1b137de1f5",
+    ),
+}
+
+
+@pytest.mark.parametrize("name", sorted(_PROTOTYPE_2E))
+def test_the_2e_returns_reproduce_the_prototype_outputs(name: str, tmp_path: Path) -> None:
+    direction, source, template, sidecar, expected = _PROTOTYPE_2E[name]
+    paths = [_LOCAL_DATA / path for path in (source, template, sidecar)]
+    if not all(path.exists() for path in paths):
+        pytest.skip(f"local data absent for {name}")
+    snes_first = direction == "snes-to-ds"
+    out = tmp_path / ("out.sav" if snes_first else "out.srm")
+    flags = ("--snes", "--ds-template") if snes_first else ("--ds", "--snes-template")
+    slots = ("--snes-slot", "--ds-slot") if snes_first else ("--ds-slot", "--snes-slot")
+    profile = "ds" if snes_first else "snes"
+
+    code = cli_main(
+        [
+            direction,
+            flags[0],
+            str(paths[0]),
+            slots[0],
+            "1",
+            flags[1],
+            str(paths[1]),
+            slots[1],
+            "1",
+            "--target-profile",
+            f"chrono_trigger.{profile}.story_crossing_experimental",
+            "--sidecar-in",
+            str(paths[2]),
+            "--out",
+            str(out),
+        ]
+    )
+
+    assert code == 0
+    assert hashlib.sha256(out.read_bytes()).hexdigest() == expected

@@ -8,14 +8,17 @@ ancestor: the admitted bits the source changed since then are merged into the
 template. Gameplay acceptance is pending; every failed check rejects the whole
 conversion.
 
-Profiles that also own ``story_crossing`` (stages 2b, 2d and 3a,
+Profiles that also own ``story_crossing`` (stages 2b and 2e,
 docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
-docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md and
-docs/research/story-stage3-plan.md) replace the stage-1a scope with the window checks of
-``story_crossing.py``, phrase nominated-only changes and named route bans as unsupported in
-the hop's window, and add its key, location and Robo's-join writes. Records of a field window
-take the save-point test instead of the world-save test, and a return across Spekkio's grant
-re-plans the tech unit under ``spekkio_unit`` (O1) before the player guard runs.
+docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md,
+docs/research/story-stage3-plan.md and docs/research/story-stage2e-plan.md) replace the
+stage-1a scope with the window checks of ``story_crossing.py``, phrase nominated-only changes
+and named route bans as unsupported in the hop's window, and add its key, location and
+Robo's-join writes. Records on a window's save point take the save-point test instead of the
+world-save test, a return across Spekkio's grant re-plans the tech unit under
+``spekkio_unit`` (O1) before the player guard runs, and the delta leaves the events the
+location writer owns (the latch 0x1CF on a return from the save point to the world map) to
+that writer, whose writes L2 checks.
 """
 
 from __future__ import annotations
@@ -48,9 +51,11 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     crosses_grant,
     crossing_plan,
     crossing_story_note,
+    delta_events,
     hop_failures,
     hop_window,
     join_plan,
+    leave_failures,
     magic_failures,
     nominated_failures,
     return_failures,
@@ -240,7 +245,10 @@ def _return_plan(
     planned = _delta_plan(plan, ancestor, source, template, window)
     if window is None:
         return planned
-    crossed = crossing_plan(planned, source, template, key_entry, window)
+    crossed = crossing_plan(planned, source, template, key_entry)
+    leave = leave_failures(crossed, hop, template_slot)
+    if leave:
+        return _rejected(ordinary, leave)
     return join_plan(crossed, source, template, template_slot, target) if join else crossed
 
 
@@ -320,7 +328,7 @@ def _compared_differences(
 
 def _record_failures(source: StoryRecord, template: StoryRecord, *, crossing: bool) -> list[str]:
     """The world-save test, or on a crossing profile the save-point test (G3') for a record
-    of a field window, and the key decode."""
+    on a window's save point, and the key decode."""
 
     reasons: list[str] = []
     for label, record in (("source", source), ("template", template)):
@@ -335,7 +343,7 @@ def _record_failures(source: StoryRecord, template: StoryRecord, *, crossing: bo
 def _anchor_failures(
     source: StoryRecord, template: StoryRecord, table: AdmissionTable, *, facing_free: bool
 ) -> list[str]:
-    """A1 and A2. With ``facing_free`` (both saves in one field window) the join compares the
+    """A1 and A2. With ``facing_free`` (both saves on one save point) the join compares the
     primary on map and tile only (A1')."""
 
     reasons: list[str] = []
@@ -423,7 +431,7 @@ def _delta_failures(
     if disagree:
         reasons.append(f"template and ancestor disagree at pickup or flag bits {_bits(disagree)}")
     cleared: list[tuple[int, int]] = []
-    for index in differing_events(ancestor, source):
+    for index in delta_events(ancestor, source) if crossing else differing_events(ancestor, source):
         before, after = ancestor.events[index], source.events[index]
         verdict, reason = table.change_verdict(index, before, after)
         if verdict == "nominated" and window is not None:
@@ -455,10 +463,14 @@ def _delta_plan(
 ) -> ConversionPlan:
     """Own story_history and merge each admitted change the source made since the ancestor;
     ``window`` is the crossing window of the hop, or None on a stage-1a return. Where the
-    tech plan alone writes 0x1E0 (a window across Spekkio's grant), the delta skips it."""
+    tech plan alone writes 0x1E0 (a window across Spekkio's grant), the delta skips it, as it
+    skips the events the location writer owns on a crossing return."""
 
     base = EVENTS_OFFSET[template.format_id]
     skipped = {_MAGIC_ACCESS} if tech_owns_magic(window) else set[int]()
+    changed = (
+        differing_events(ancestor, source) if window is None else delta_events(ancestor, source)
+    )
     writes = tuple(
         PatchWrite(
             space="slot",
@@ -469,7 +481,7 @@ def _delta_plan(
             planner=_GROUP,
             value_preview=_merged(ancestor, source, template, index),
         )
-        for index in differing_events(ancestor, source)
+        for index in changed
         if index not in skipped
     )
     note = (

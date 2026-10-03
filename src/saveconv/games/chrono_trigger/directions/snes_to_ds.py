@@ -38,6 +38,7 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.story_crossing import (
+    CROSSING_GROUP,
     report_save_points,
     report_stage,
 )
@@ -51,6 +52,7 @@ from saveconv.games.chrono_trigger.story_report import (
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
     RankedTemplateCandidate,
+    TemplateCompatibility,
     extract_active_party_shape,
     infer_progression_band,
     rank_template_candidates,
@@ -63,6 +65,8 @@ InputWrapperHint = Literal["ds-raw", "ds-dsv"] | None
 _TARGET_OUTPUT_BAND_IDS = frozenset(
     {"early_present", "late_open_hub", "final_approach", "present_secondary", "unknown"}
 )
+# The story crossing's primary-map write: the return owns the output's location.
+_CROSSING_MAP_FIELD = "canonical.progress.locations[0].map_id"
 
 
 class SnesToDsDirectionError(SaveconvError):
@@ -331,6 +335,33 @@ def _build_template_band_validation(
     }
 
 
+def _crossed_compatibility(
+    compatibility: TemplateCompatibility,
+    plan: ConversionPlan,
+    *,
+    source: ChronoTriggerIr,
+    output: ChronoTriggerIr,
+) -> TemplateCompatibility:
+    """Report-only (stage 2e plan, section 3): when a story-crossing return writes the
+    location, the template's progression band no longer describes the output, so the source
+    is scored against the output instead and the template band is named as replaced."""
+
+    if not any(
+        write.planner == CROSSING_GROUP and write.field == _CROSSING_MAP_FIELD
+        for write in plan.writes
+    ):
+        return compatibility
+    crossed = score_template_compatibility(source=source, target=output)
+    return replace(
+        crossed,
+        reasons=(
+            *crossed.reasons,
+            "the story crossing wrote the source's location, replacing the template band "
+            f"({compatibility.target_band.label}) with the output band",
+        ),
+    )
+
+
 class SnesToDsDirection:
     """Build and execute the shipping SNES-to-DS conversion path."""
 
@@ -570,6 +601,9 @@ class SnesToDsDirection:
             source=source_ir,
             selected_template_band=template_compatibility.target_band,
             output=output_ir,
+        )
+        template_compatibility = _crossed_compatibility(
+            template_compatibility, resolved, source=source_ir, output=output_ir
         )
         runtime_crosswalk_validation = build_ds_runtime_crosswalk_report_from_bytes(
             output_raw,

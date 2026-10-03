@@ -93,6 +93,15 @@ part of each claim. Examples:
   fight, a save away from the save point, play past the grant) are covered by
   the [3a gate](story-crossing-3a-validation.md), recorded as the
   story-crossing-3a scenario.
+- Since stage 2e the 2d and 3a windows are one window, labelled 2e in
+  reports, which adds a return from the End of Time save point (counter
+  `0x4D`) to a 1000 A.D. world save (`0x4E` or `0x51`): the location, the latch
+  `0x1CF` and, on DS, the world mode bytes come from the source's kind. That
+  hop and its bans (Spekkio's grant and leaving the End of Time in one
+  conversion, reaching 600 A.D. in the same conversion, an End of Time save
+  after Medina) are unplayed until the
+  [2e gate](../research/story-stage2e-plan.md#5-gameplay-gate-2e) and are not
+  part of any scenario.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -128,7 +137,8 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossings, the stage 2c/2d window and the stage 3a window); whole
+  crossings, the stage 2c/2d window, the stage 3a window and the unplayed
+  stage 2e return from the End of Time to the world map); whole
   event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.

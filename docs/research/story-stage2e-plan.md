@@ -39,6 +39,25 @@ Revision after review, October 3, 2026:
 - **Names.** The location-kind guard is renamed LK. The `continuation
   blocked` report finding is decided: fix it in 2e.
 
+Implementation, October 3, 2026: the code of [section 3](#3-the-minimal-2e-rule)
+is implemented, with admission table version 9. `WINDOW_2E` replaces the 2d and
+3a windows; `save_point_of` returns the save point only on its map; location
+ownership follows the source's kind in `return_failures` and `crossing_plan`;
+`location_owned_events` drops `0x1CF` from the delta only on the field→world
+shape and only for `80 → 00`; L2 (`leave_failures`) checks the crossed plan's
+writes; W3 exempts `0x2129` on save-point records only; the three LK bans are
+named. The implementation reproduces the prototype's PA and PB outputs byte for
+byte (PB is the output step 0 boots) and every recorded transport output. The
+controls of [section 5](#5-gameplay-gate-2e) run as synthetic unit tests with
+their full reason sets (X9 by removing the latch write). Besides 2d N7 and 3a
+N11, three synthetic control reason sets changed with the merge: 2d N5 (D3′ no
+longer names `0x1E0`), 2d N11 with a door entry (clearing the now-admitted
+`0x199&80` is a D6 failure) and 3a N1 (L1 reads the source's map, and W13 pins
+magic access at `0x4E`). The report fix applies to executed SNES→DS runs; a dry
+run, which has no output, still compares the source band with the template's.
+The report's general-rule `delta` verdict reads `rejected` on the field→world
+hop because `0x1CF` is a scene entry. Step 0 and the gameplay gate have not run.
+
 ## Answers first
 
 - **Problem.** A 3a lineage cannot continue past the End of Time.

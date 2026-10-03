@@ -263,7 +263,7 @@ def world_save_problems(record: StoryRecord) -> tuple[str, ...]:
 
 def save_point_problems(record: StoryRecord, point: SavePoint) -> tuple[str, ...]:
     """Return why a record fails the save-point test of ``point`` (empty when it passes);
-    it replaces the world-save test for records of a field window."""
+    it replaces the world-save test for records on a crossing window's save point."""
 
     primary = record.locations[0]
     problems: list[str] = []

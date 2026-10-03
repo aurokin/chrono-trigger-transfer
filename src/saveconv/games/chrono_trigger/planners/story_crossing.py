@@ -1,23 +1,26 @@
-"""Opt-in story crossing, stages 2b, 2d and 3a: boundary crossings inside the crossing windows.
+"""Opt-in story crossing, stages 2b and 2e: boundary crossings inside the crossing windows.
 
 Implements the 2300 A.D. window, labelled 2b: docs/research/story-stage2-plan.md (2a, the
-Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), the
-Medina-to-Zombor window, labelled 2d: docs/research/story-stage2c-plan.md (2c, Heckran
-to Zombor across the 1000 A.D. -> 600 A.D. era change) extended by
-docs/research/story-stage2d-plan.md (2d, from Medina through Heckran Cave), and the End of
-Time window, labelled 3a: docs/research/story-stage3-plan.md (Spekkio's grant at the End of
-Time save point), for profiles that own ``story_crossing`` on top of ``story_history``. Every
-save of a hop must resolve, by its story counter and primary map, to a window of ``WINDOWS``,
-and all of them to the same window (W2). Saves of a world window are world saves; saves of a
-field window stand on its save point (G3'). A return also moves the counter and the window's
-story bits (through the story-history event writes) and the window's key gain; in a world
-window also the three location tuples, plus the DS world copies, from the source, while a
-field window keeps the template's location and every field byte. A return across Spekkio's
-grant moves the tech unit with it (``spekkio_unit``). The roster and joined mask must equal
-the ancestor's, except on a 2b join hop (ancestor at 0x37, source at 0x3C), which writes the
-source's recorded roster layout, the joined mask and, on DS, Robo's name-entry and Extras
-bits. Gameplay acceptance is pending; the story-history planner rejects the whole conversion
-on any failure listed here.
+Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), and
+the window from the End of Time to Zombor, labelled 2e: docs/research/story-stage2e-plan.md
+merges the End of Time save-point window (3a, Spekkio's grant,
+docs/research/story-stage3-plan.md) with the Medina-to-Zombor window (2d,
+docs/research/story-stage2c-plan.md extended by docs/research/story-stage2d-plan.md), for
+profiles that own ``story_crossing`` on top of ``story_history``. Every save of a hop must
+resolve, by its story counter and primary map, to a window of ``WINDOWS``, and all of them
+to the same window (W2). A save on a window's save point takes the save-point test, any
+other window save the world-save test (G3'). A return also moves the counter and the
+window's story bits (through the story-history event writes) and the window's key gain. The
+location is decided by the source's kind: a source on the save point keeps the template's
+location and every field byte; a source on a world pair moves the three location tuples,
+plus the DS world copies, from the source, and when the ancestor and template stand on the
+save point (field -> world) also clears the save-point latch 0x1CF and writes the DS world
+mode bytes; L2 checks those writes. A return across Spekkio's grant moves the tech unit with
+it (``spekkio_unit``). The roster and joined mask must equal the ancestor's, except on a 2b
+join hop (ancestor at 0x37, source at 0x3C), which writes the source's recorded roster
+layout, the joined mask and, on DS, Robo's name-entry and Extras bits. Gameplay acceptance
+is pending; the story-history planner rejects the whole conversion on any failure listed
+here.
 """
 
 from __future__ import annotations
@@ -52,9 +55,16 @@ from saveconv.games.chrono_trigger.planners.spekkio_unit import (
 )
 from saveconv.games.chrono_trigger.planners.tech_registry import apply_tech_registry
 from saveconv.games.chrono_trigger.story_admission import AdmissionTable
-from saveconv.games.chrono_trigger.story_report import StoryStage, differing_events, story_stage
+from saveconv.games.chrono_trigger.story_report import (
+    STORY_PLANNERS,
+    StoryStage,
+    differing_events,
+    story_stage,
+)
 from saveconv.games.chrono_trigger.story_state import (
     DS_ENTRANCE_OFFSET,
+    DS_MODE_BYTES,
+    EVENTS_OFFSET,
     JOINED_OFFSET,
     LOCATION_OFFSETS,
     ROSTER_OFFSET,
@@ -64,6 +74,7 @@ from saveconv.games.chrono_trigger.story_state import (
     StoryRecord,
     extract_story_record,
     record_from_regions,
+    world_save_problems,
 )
 from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME
 
@@ -78,6 +89,9 @@ NEVER_HELD: Final[dict[int, str]] = {SEED: "Seed", JERKY: "Jerky"}
 _SNES_BIKE_KEY: Final[int] = 0xD5
 _COUNTER: Final[int] = 0x000
 _MAGIC_ACCESS: Final[int] = 0x1E0
+# The save-point latch 0x1CF&80: set on a save-point save, clear on a world save.
+_SAVE_LATCH: Final[int] = 0x1CF
+_LATCH_SET: Final[int] = 0x80
 
 
 class Pin(NamedTuple):
@@ -96,15 +110,17 @@ class Window(NamedTuple):
     """One story-crossing window.
 
     ``pairs`` maps each window counter to the map its saves stand on (W2): a world map, or the
-    map of ``field``, the save point every save of a field window stands on (G3'). A field
-    window keeps the template's location. ``story_masks`` are the story-class event bits the
-    window may change (D3'); pickup and history entries are global. ``ds_bytes`` are the
-    DS-only bytes every window save holds (W3). ``pinned`` lists, per counter, the story bits
-    W11 fixes, and ``magic`` the magic-access bits W13 (W14 in 3a) fixes. ``carried`` names
-    the window's story bits for the warning and the plan note.
+    map of ``field``, the save point a save at that counter stands on (G3'). One counter has
+    one map, so a record's kind follows from its map. A source on the save point keeps the
+    template's location. ``story_masks`` are the story-class event bits the window may change
+    (D3'); pickup and history entries are global. ``ds_bytes`` are the DS-only bytes every
+    window save holds (W3; a save-point save is exempt at 0x2129, which its save-point test
+    judges). ``pinned`` lists, per counter, the story bits W11 fixes, and ``magic`` the
+    magic-access bits W13 (W14 at the End of Time) fixes. ``carried`` names the window's
+    story bits for the warning and the plan note.
     """
 
-    stage: Literal["2b", "2d", "3a"]
+    stage: Literal["2b", "2e"]
     pairs: Mapping[int, int]
     story_masks: Mapping[int, int]
     ds_bytes: Mapping[int, int]
@@ -212,61 +228,80 @@ def _zenan(pillar: int, jerky: int, bridge: int) -> tuple[Pin, ...]:
     return (Pin(0x0A6, 0x01, (pillar,)), Pin(0x0A9, 0x1E, (jerky,)), Pin(0x19A, 0x07, (bridge,)))
 
 
-# The Medina-to-Zombor window: 2c, Heckran to Zombor, extended down to Medina at 0x4E (2d:
-# Melchior's hut 0x19A&40, the cave entered 0x1A3&02, the observed cave ambushes 0x1AE&B7
-# and the vortex taken 0x1F0&01, story entries of this window only, so stage 1a and other
-# windows never carry them). Magic access stays as Spekkio left it (W13: Crono's grant
-# 0x1E0&41 and 0x0E1&02).
-WINDOW_2D: Final[Window] = Window(
-    stage="2d",
-    pairs={0x4E: 0x1F0, 0x51: 0x1F0, 0x57: 0x1F1, 0x5A: 0x1F1},
+# The End of Time save point: script 0x11B object 13's tile on both ROMs. DS 0x204A/0x2050
+# hold 2/0 there; 0x2129 is 00 or 80 (W3 exempts it on save-point saves).
+END_OF_TIME: Final[SavePoint] = SavePoint(
+    "the End of Time save point", 0x1D0, 24, 22, ((2,), (0,), (0x00, 0x80))
+)
+# Every save on the End of Time save point: Gaspar's first talk 0x0A8&40 and Proto Dome
+# cleared to 0x0C (W14), and nothing of 1000 A.D. or 600 A.D. played yet: every story bit
+# the window carries from Medina on is clear (the Medina bits, Melchior's hut and the Zenan
+# Bridge 0x19A&47, Heckran Cave 0x1A3&02 and 0x1AE&B7, the vortex 0x1F0&01, the Truce Canyon
+# pillar 0x0A6&01 and the Jerky chain 0x0A9&1E; clear on all 64 local End of Time saves).
+_AT_END_OF_TIME: Final[tuple[Pin, ...]] = (
+    Pin(0x0A8, 0x40, (0x40,)),
+    Pin(0x150, 0x0F, (0x0C,)),
+    Pin(0x199, 0x80, (0x00,)),
+    Pin(0x19C, 0x20, (0x00,)),
+    Pin(0x1A2, 0x01, (0x00,)),
+    Pin(0x0A6, 0x01, (0x00,)),
+    Pin(0x0A9, 0x1E, (0x00,)),
+    Pin(0x19A, 0x47, (0x00,)),
+    Pin(0x1A3, 0x02, (0x00,)),
+    Pin(0x1AE, 0xB7, (0x00,)),
+    Pin(0x1F0, 0x01, (0x00,)),
+)
+MEDINA_COUNTER: Final[int] = 0x4E
+_GRANTED: Final[tuple[Pin, ...]] = (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,)))
+# The window from the End of Time to Zombor (stage 2e plan, section 3): the End of Time save
+# point at 0x4C and 0x4D (3a, Spekkio's grant: the counter and 0x0E1&02 travel by the event
+# delta; magic access 0x1E0&7F is a story mask so that D3' and D5 judge it, but only the tech
+# plan writes it), the Medina arrival (0x199&80, 0x19C&20, 0x1A2&01) and 2c, Heckran to
+# Zombor, extended down to Medina at 0x4E (2d: Melchior's hut 0x19A&40, the cave entered
+# 0x1A3&02, the observed cave ambushes 0x1AE&B7 and the vortex taken 0x1F0&01, story entries
+# of this window only, so stage 1a and other windows never carry them). Magic access is pinned
+# per counter: none before the grant, Crono's grant from 0x4D on (W13/W14).
+WINDOW_2E: Final[Window] = Window(
+    stage="2e",
+    pairs={
+        **dict.fromkeys((0x4C, SPEKKIO_COUNTER), END_OF_TIME.map_id),
+        MEDINA_COUNTER: 0x1F0,
+        0x51: 0x1F0,
+        0x57: 0x1F1,
+        0x5A: 0x1F1,
+    },
     story_masks={
         _COUNTER: 0xFF,
         0x0A6: 0x01,
         0x0A9: 0x1E,
+        0x0E1: 0x02,
+        0x199: 0x80,
         0x19A: 0x47,
+        0x19C: 0x20,
+        0x1A2: 0x01,
         0x1A3: 0x02,
         0x1AE: 0xB7,
+        _MAGIC_ACCESS: 0x7F,
         0x1F0: 0x01,
     },
     ds_bytes=_ds_bytes(0x07),
     bike_key_gain=False,
     pinned={
-        0x4E: (*_zenan(0x00, 0x00, 0x00), *_MEDINA, Pin(0x1F0, 0x01, (0x00,))),
+        **dict.fromkeys((0x4C, SPEKKIO_COUNTER), _AT_END_OF_TIME),
+        MEDINA_COUNTER: (*_zenan(0x00, 0x00, 0x00), *_MEDINA, Pin(0x1F0, 0x01, (0x00,))),
         0x51: (*_zenan(0x00, 0x00, 0x00), *_AFTER_HECKRAN),
         0x57: (*_zenan(0x01, 0x1E, 0x01), *_AFTER_HECKRAN),
         0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN),
     },
-    carried="Melchior's hut, Heckran Cave, Truce Canyon pillar, Jerky chain, Zenan Bridge",
-    magic=dict.fromkeys(
-        range(0x100), (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,)))
-    ),
-)
-# The End of Time save point: script 0x11B object 13's tile on both ROMs. DS 0x204A/0x2050
-# hold 2/0 there; 0x2129 is 00 or 80 (W3 exempts it in this window).
-END_OF_TIME: Final[SavePoint] = SavePoint(
-    "the End of Time save point", 0x1D0, 24, 22, ((2,), (0,), (0x00, 0x80))
-)
-# Every 3a save: Gaspar's first talk 0x0A8&40, and Proto Dome cleared to 0x0C (W14).
-_AT_END_OF_TIME: Final[tuple[Pin, ...]] = (Pin(0x0A8, 0x40, (0x40,)), Pin(0x150, 0x0F, (0x0C,)))
-# The End of Time window: Spekkio's grant at the save point (counter 0x4C -> 0x4D). The
-# counter and 0x0E1&02 travel by the event delta; magic access 0x1E0&7F is a story mask so
-# that D3' and D5 judge it, but only the tech plan writes it. W14 pins it per counter.
-WINDOW_3A: Final[Window] = Window(
-    stage="3a",
-    pairs=dict.fromkeys((0x4C, SPEKKIO_COUNTER), END_OF_TIME.map_id),
-    story_masks={_COUNTER: 0xFF, 0x0E1: 0x02, _MAGIC_ACCESS: 0x7F},
-    ds_bytes={offset: value for offset, value in _ds_bytes(0x07).items() if offset != 0x2129},
-    bike_key_gain=False,
-    pinned=dict.fromkeys((0x4C, SPEKKIO_COUNTER), _AT_END_OF_TIME),
-    carried="Spekkio's flag 0x0E1&02",
+    carried="Spekkio's flag 0x0E1&02, the Medina arrival, Melchior's hut, Heckran Cave, "
+    "Truce Canyon pillar, Jerky chain, Zenan Bridge",
     magic={
+        **dict.fromkeys(range(0x100), _GRANTED),
         0x4C: (Pin(_MAGIC_ACCESS, 0x7F, (0x00,)), Pin(0x0E1, 0x02, (0x00,))),
-        SPEKKIO_COUNTER: (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,))),
     },
     field=END_OF_TIME,
 )
-WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2D, WINDOW_3A)
+WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2E)
 
 # The route bans (stage 2d plan, section 4; stage 2c plan, section 2; stage 2b plan, section
 # 4): reachable states a window rejects, each named with its fallback. The Gold Helm and race
@@ -309,6 +344,24 @@ POWER_TAB_BAN: Final[str] = (
     "the Proto Dome Power Tab (0x14A&01). Convert a world save made before collecting it, or "
     "use a default profile"
 )
+# The location-kind bans LK (stage 2e plan, section 3): a return from the End of Time save
+# point to the world map carries only gated compositions. Spekkio's grant and the departure
+# were gated separately, never together; no leg leaves the End of Time for 600 A.D. in one
+# hop; and an End of Time save after Medina is not a window pair.
+LEAVE_BAN: Final[str] = (
+    "Spekkio's grant and leaving the End of Time in one conversion. Convert a save made at the "
+    "End of Time save point after the grant first, or use a default profile"
+)
+ERA_BAN: Final[str] = (
+    "leaving the End of Time and reaching 600 A.D. in one conversion. Convert a world save "
+    "made in 1000 A.D. first, or use a default profile"
+)
+AFTER_MEDINA_BAN: Final[str] = (
+    "a save at the End of Time save point after Medina (counter 0x4E or later). Convert a "
+    "world-map save instead, or use a default profile"
+)
+# The last counter a return from the End of Time save point may reach: Heckran (0x51).
+_LEAVE_LIMIT: Final[int] = 0x51
 
 
 def ambush_ban(mask: int) -> str:
@@ -390,30 +443,26 @@ def stage_warning(event_bytes: int, window: Window) -> str:
             "racing or winning the race, or the Bike Key and Robo's join in one conversion; "
             "convert a world save made before them, or use a default profile."
         )
-    if window.stage == "3a":
-        return (
-            "Experimental story crossing, stage 3a (gameplay acceptance pending): "
-            f"{event_bytes} event byte(s) take the admitted counter and {window.carried} "
-            "changed on the other platform at the End of Time save point; Spekkio's grant "
-            "moves with the tech unit (magic access 0x1E0, tech counts, masks and TP). The "
-            "location and every field byte stay target-owned, as do the DS-only bytes (the DS "
-            "music history 0x20B6 keeps the template's value), the roster, joined mask, keys, "
-            "inn, fair and other events. Not supported in the 3a window: a save away from the "
-            "End of Time save point, Spekkio's grant or talk with Robo in the party, a won "
-            "Spekkio fight, or play past the grant; convert a save made before them, or use a "
-            "default profile."
-        )
     return (
-        "Experimental story crossing, stage 2d (gameplay acceptance pending): "
+        "Experimental story crossing, stage 2e (gameplay acceptance pending): "
         f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or Truce "
-        "Inn changes made on the other platform; the world-map location, which may change the "
-        "era, comes from the source. No key or magic access moves. Roster, joined mask, inn, "
-        "fair and other events stay target-owned. Not supported in the 2d window: reaching "
-        "1000 A.D. through the Bangor Dome gate, entering Medina without the End of Time "
-        "pillar, declining the vortex after Heckran, a Heckran Cave ambush never observed "
-        "natively, the Proto Dome Power Tab, leaving the Zenan Bridge captain without taking "
-        "the Gold Helm, an inn rest, or opening Guardia Kitchen chest 31; convert a world save "
-        "made before them, or use a default profile."
+        "Inn changes made on the other platform; Spekkio's grant moves with the tech unit "
+        "(magic access 0x1E0, tech counts, masks and TP). A source on the world map gives the "
+        "world-map location, which may change the era; one that left the End of Time save "
+        "point also clears the save-point latch 0x1CF and, on DS, sets the world mode bytes "
+        "0x204A, 0x2050 and 0x2129. A source on the End of Time save point keeps the "
+        "template's location and every field byte. The DS locals, world song 0x2082, area "
+        "registry, minimap and music history 0x20B6 keep the template's values, as do the "
+        "roster, joined mask, keys, inn, fair and other events. Not supported in the 2e "
+        "window: a field save other than the End of Time save point, Spekkio's grant and "
+        "leaving the End of Time in one conversion, leaving the End of Time and reaching 600 "
+        "A.D. in one conversion, an End of Time save after Medina, Spekkio's grant or talk "
+        "with Robo in the party, a won Spekkio fight, reaching 1000 A.D. through the Bangor "
+        "Dome gate, entering Medina without the End of Time pillar, declining the vortex after "
+        "Heckran, a Heckran Cave ambush never observed natively, the Proto Dome Power Tab, "
+        "leaving the Zenan Bridge captain without taking the Gold Helm, an inn rest, or "
+        "opening Guardia Kitchen chest 31; convert a save made before them, or use a default "
+        "profile."
     )
 
 
@@ -425,11 +474,45 @@ def window_of(record: StoryRecord) -> Window | None:
 
 
 def save_point_of(record: StoryRecord) -> SavePoint | None:
-    """G3': the save point of the record's window when that is a field window. The save-point
-    test then replaces the world-save test for the record on a crossing profile."""
+    """G3': the save point the record stands on, when its counter and map form a pair of a
+    window with one and the map is the save point's. The save-point test then replaces the
+    world-save test for the record on a crossing profile; any other record, including one on
+    the save point's map at a counter that forms no pair there, takes the world-save test."""
 
     window = window_of(record)
-    return None if window is None else window.field
+    point = None if window is None else window.field
+    return point if point is not None and record.locations[0].map_id == point.map_id else None
+
+
+def leaves_save_point(ancestor: StoryRecord, source: StoryRecord) -> bool:
+    """The field -> world shape: the ancestor stands on its window's save point and the source
+    on a world pair of the same window."""
+
+    window = window_of(ancestor)
+    return (
+        save_point_of(ancestor) is not None
+        and window_of(source) is window
+        and save_point_of(source) is None
+    )
+
+
+def location_owned_events(ancestor: StoryRecord, source: StoryRecord) -> frozenset[int]:
+    """The events the location writer owns on a hop: the save-point latch 0x1CF on the field
+    -> world shape when it changes exactly 80 -> 00. The delta (D3', D4, D5, D7 and its
+    writes) skips them; any other 0x1CF change stays a scene-byte change."""
+
+    change = (ancestor.events[_SAVE_LATCH], source.events[_SAVE_LATCH])
+    if leaves_save_point(ancestor, source) and change == (_LATCH_SET, 0x00):
+        return frozenset((_SAVE_LATCH,))
+    return frozenset()
+
+
+def delta_events(ancestor: StoryRecord, source: StoryRecord) -> list[int]:
+    """The events a crossing return's delta judges and writes: those that differ between the
+    ancestor and the source, less the location-owned ones."""
+
+    owned = location_owned_events(ancestor, source)
+    return [index for index in differing_events(ancestor, source) if index not in owned]
 
 
 def tech_owns_magic(window: Window | None) -> bool:
@@ -452,7 +535,7 @@ def crosses_grant(hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Win
 
 
 def same_save_point(left: StoryRecord, right: StoryRecord) -> bool:
-    """A1': both records resolve to one field window. Their primaries are then compared on
+    """A1': both records stand on one window's save point. Their primaries are then compared on
     map and tile only, because the facing is template-owned."""
 
     point = save_point_of(left)
@@ -460,7 +543,7 @@ def same_save_point(left: StoryRecord, right: StoryRecord) -> bool:
 
 
 def _same_place(left: StoryRecord, right: StoryRecord) -> bool:
-    """Whether two records stand at the same primary location (A1' in a field window)."""
+    """Whether two records stand at the same primary location (A1' on a save point)."""
 
     if same_save_point(left, right):
         return left.locations[0][:3] == right.locations[0][:3]
@@ -505,10 +588,17 @@ def _window_failures(labelled: Sequence[tuple[str, StoryRecord]]) -> list[str]:
     return reasons
 
 
-def _ds_window_failures(label: str, slot: bytes, window: Window) -> list[str]:
-    """W3: the DS-only bytes hold the value of the record's window."""
+def _ds_window_failures(label: str, record: StoryRecord, slot: bytes, window: Window) -> list[str]:
+    """W3: the DS-only bytes hold the value of the record's window. On a save-point record the
+    save-point test judges the DS mode bytes (0x2129 among them) instead."""
 
-    differing = [offset for offset, value in window.ds_bytes.items() if slot[offset] != value]
+    point = save_point_of(record)
+    exempt = {offset for offset, _ in DS_MODE_BYTES} if point is not None else set[int]()
+    differing = [
+        offset
+        for offset, value in window.ds_bytes.items()
+        if offset not in exempt and slot[offset] != value
+    ]
     if not differing:
         return []
     return [
@@ -613,7 +703,7 @@ def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> l
         if window is None:
             continue
         if slot is not None and record.format_id == "ds-raw":
-            reasons.extend(_ds_window_failures(label, slot, window))
+            reasons.extend(_ds_window_failures(label, record, slot, window))
         reasons.extend(_pinned_failures(label, record.events, window))
         if window is WINDOW_2B:
             reasons.extend(party_failures(label, record))
@@ -650,7 +740,7 @@ def scope_failure(
     ]
     events = [
         f"0x{index:03X}"
-        for index in differing_events(ancestor, source)
+        for index in delta_events(ancestor, source)
         if (ancestor.events[index] ^ source.events[index])
         & ~(window.story_masks.get(index, 0) | _global_bits(table, index))
     ]
@@ -703,9 +793,9 @@ def report_stage(
     baseline: SidecarStory | UnreadableSidecarStory | None,
 ) -> StoryStage:
     """The ``stage`` a story report names. Crossing profiles name the window the hop resolves
-    to (its ancestor, when the sidecar holds a readable one, source and template): "2b", "2d"
-    or "3a". A crossing hop without one window, which W2 rejects, names "2d", as it did before
-    3a. Other profiles report ``story_stage``."""
+    to (its ancestor, when the sidecar holds a readable one, source and template): "2b" or
+    "2e". A crossing hop without one window, which W2 rejects, names "2e" (it named "2d"
+    before the merge). Other profiles report ``story_stage``."""
 
     if not profile.can_write(CROSSING_GROUP):
         return story_stage(profile)
@@ -717,7 +807,24 @@ def report_stage(
         with suppress(ValueError):
             records.append(record_from_regions(baseline.ancestor, source_format))
     window = hop_window(records)
-    return "2d" if window is None else window.stage
+    return "2e" if window is None else window.stage
+
+
+def report_location_owned(
+    profile: CapabilityProfile,
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
+) -> frozenset[int]:
+    """The events the story report's delta leaves to the location writer, as the planner
+    does: on crossing profiles with a readable ancestor, ``location_owned_events``."""
+
+    if profile.can_write(CROSSING_GROUP) and isinstance(baseline, SidecarStory):
+        with suppress(ValueError):
+            ancestor = record_from_regions(baseline.ancestor, source_format)
+            return location_owned_events(ancestor, extract_story_record(source_slot, source_format))
+    return frozenset()
 
 
 def report_save_points(
@@ -729,8 +836,8 @@ def report_save_points(
     template_format: StoryFormat,
 ) -> tuple[SavePoint | None, SavePoint | None]:
     """The save points whose test the story report applies to the source and template in
-    place of the world-save test, as the planner does: on crossing profiles, each record's
-    field window's save point."""
+    place of the world-save test, as the planner does: on crossing profiles, the save point
+    each record stands on (``save_point_of``)."""
 
     if not profile.can_write(CROSSING_GROUP):
         return None, None
@@ -929,9 +1036,9 @@ def return_failures(
     window: Window | None,
 ) -> list[str]:
     """The counter regression, D7, W5 (W5' and M1 across Spekkio's grant), W6, W8, W10, L1,
-    W11 and W13 on the planned output of ``hop`` (ancestor, source, template), and in the 2b
-    window ``join_failures``. W2, W3, W10, W11 and J1-J3 on the records are
-    ``hop_failures``."""
+    W11 and W13 on the planned output of ``hop`` (ancestor, source, template), the
+    location-kind bans LK, and in the 2b window ``join_failures``. W2, W3, W10, W11 and J1-J3
+    on the records are ``hop_failures``; L2 on the crossed plan is ``leave_failures``."""
 
     ancestor, source, template = hop
     reasons: list[str] = []
@@ -940,7 +1047,7 @@ def return_failures(
         reasons.append(f"story counter fell from 0x{before:02X} to 0x{after:02X}")
     disagree = [
         f"0x{index:03X}&{bits:02X}"
-        for index in differing_events(ancestor, source)
+        for index in delta_events(ancestor, source)
         if (
             bits := (template.events[index] ^ ancestor.events[index])
             & (ancestor.events[index] ^ source.events[index])
@@ -955,12 +1062,73 @@ def return_failures(
     if not _same_place(template, ancestor):
         reasons.append("template location differs from the ancestor")
     gained = [] if key_entry is None else [BIKE_KEY]
-    # L1': a field window keeps the template's location, so its map is the output's.
-    kept = window is not None and window.field is not None
+    # L1': a source on the save point keeps the template's location, so its map is the
+    # output's; any other source gives its own.
+    kept = save_point_of(source) is not None
     location = (template if kept else source).locations[0]
     output = _planned_output(plan, hop, window)
     reasons.extend(_output_failures(location, output, [*_key_ids(template), *gained], window))
+    reasons.extend(_kind_failures(hop, window))
     reasons.extend(join_failures(plan, hop, window))
+    return reasons
+
+
+def _field_to_world(hop: tuple[StoryRecord, StoryRecord, StoryRecord]) -> bool:
+    """A return from the save point to the world map: the ancestor and template stand on the
+    save point, the source on a world pair of the same window."""
+
+    ancestor, source, template = hop
+    return leaves_save_point(ancestor, source) and save_point_of(template) is not None
+
+
+def _kind_failures(
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Window | None
+) -> list[str]:
+    """LK, in a window with a save point: on the field -> world shape the leave ban (an
+    ancestor before Spekkio's grant) and the era ban (a source past Heckran); and a source on
+    the save point's map from Medina's counter on."""
+
+    if window is None or window.field is None:
+        return []
+    ancestor, source, _ = hop
+    after = source.events[_COUNTER]
+    reasons: list[str] = []
+    if _field_to_world(hop):
+        if ancestor.events[_COUNTER] < SPEKKIO_COUNTER:
+            reasons.append(_unsupported(window, LEAVE_BAN))
+        if after > _LEAVE_LIMIT:
+            reasons.append(_unsupported(window, ERA_BAN))
+    if source.locations[0].map_id == window.field.map_id and after >= MEDINA_COUNTER:
+        reasons.append(_unsupported(window, AFTER_MEDINA_BAN))
+    return reasons
+
+
+def leave_failures(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], template_slot: bytes
+) -> list[str]:
+    """L2, on the field -> world shape: the template slot with the crossed plan's story and
+    crossing writes applied passes the world-save test (the map, the latch 0x1CF and, on DS,
+    the world copies and mode bytes) and holds the source's three location tuples, the ones
+    L1 judged. It reads the writes, not the merged events, because the delta skips the latch
+    whether or not the location writer clears it."""
+
+    if not _field_to_world(hop):
+        return []
+    slot = bytearray(template_slot)
+    for write in plan.writes:
+        if write.planner not in STORY_PLANNERS:
+            continue
+        value = write.value_preview
+        if not isinstance(value, int):
+            raise ValueError(f"story write {write.field} has no integer value")
+        slot[write.offset : write.offset + write.length] = value.to_bytes(write.length, "little")
+    output = extract_story_record(bytes(slot), hop[2].format_id)
+    reasons: list[str] = []
+    problems = world_save_problems(output)
+    if problems:
+        reasons.append("planned output fails the world-save test: " + "; ".join(problems))
+    if output.locations != hop[1].locations:
+        reasons.append("planned output location differs from the source's")
     return reasons
 
 
@@ -1011,23 +1179,47 @@ def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[
     return writes
 
 
+def _leave_writes(template_format: StoryFormat) -> list[PatchWrite]:
+    """The field -> world writes besides the location: the save-point latch 0x1CF cleared and,
+    on DS output, the world mode bytes 0x204A/0x2050/0x2129 = 5/0/00, the first value a world
+    save may hold (``DS_MODE_BYTES``)."""
+
+    writes = [
+        _write(
+            f"canonical.progress.story_state.events[0x{_SAVE_LATCH:03X}]",
+            EVENTS_OFFSET[template_format] + _SAVE_LATCH,
+            "u8",
+            0x00,
+        )
+    ]
+    if template_format == "ds-raw":
+        writes.extend(
+            _write(f"canonical.progress.ds_world.mode[0x{offset:X}]", offset, "u8", allowed[0])
+            for offset, allowed in DS_MODE_BYTES
+        )
+    return writes
+
+
 def crossing_plan(
     plan: ConversionPlan,
     source: StoryRecord,
     template: StoryRecord,
     key_entry: int | None,
-    window: Window,
 ) -> ConversionPlan:
-    """Add the Bike Key, location and DS world-copy writes of an accepted return. A field
-    window writes no location: the template stands at the same save point, so its location
-    notes stay.
+    """Add the Bike Key, location and DS world-copy writes of an accepted return. Location
+    ownership follows the source's kind: a source on the save point writes no location (the
+    template stands at the same save point, so its location notes stay); a source on a world
+    pair gives its tuples and DS world copies, and when the template stands on the save point
+    (field -> world) also the cleared latch 0x1CF and the DS world mode bytes.
 
     Call only after every check passed: on SNES the Bike Key pair replaces the
     source-inventory writes of its index, which the player guard requires to exist.
     """
 
-    kept = window.field is not None
+    kept = save_point_of(source) is not None
     writes = [] if kept else _location_writes(source, template.format_id)
+    if not kept and save_point_of(template) is not None:
+        writes.extend(_leave_writes(template.format_id))
     notes = frozenset[tuple[str, str]]() if kept else _LOCATION_NOTES
     features = [
         feature

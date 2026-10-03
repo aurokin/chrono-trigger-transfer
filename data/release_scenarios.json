@@ -947,6 +947,7 @@
         "The Bangor Dome detour control ran synthetic; the 0x4E -> 0x5A hop is not separately played (the 2c gate covers 0x51 -> 0x5A).",
         "Music was checked through memory and save bytes only.",
         "The End of Time window (Spekkio's grant) is the separate story-crossing-3a scenario.",
+        "Since stage 2e the same profiles merge this window with the End of Time window into one window, 2e (reports name stage 2e), and add a return from the End of Time save point at 0x4D to a 1000 A.D. world save at 0x4E or 0x51; that hop is unplayed until its gameplay gate (docs/research/story-stage2e-plan.md section 5) and is not part of this or any scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -988,7 +989,7 @@
         "Legs A (DS plays Spekkio, return to SNES) and B (SNES plays Spekkio with the active party reordered to Crono, Lucca, Marle, return to DS) passed with the continuation hops; every control rejected, N1 (sidecar lineage) and N3 (no G2 Marle on the real origin) with plan-miss reason sets.",
         "Only the grant {Crono, Marle, Lucca} was played; a Robo grant is unplayed and banned.",
         "On SNES at 0x4C the X-menu Exchange keeps Crono first; Leg B used Crono, Lucca, Marle.",
-        "A 3a lineage cannot continue into the 2d window (convert before Medina).",
+        "Since stage 2e an End of Time lineage at 0x4D may return a 1000 A.D. world save (0x4E or 0x51) onto its save-point origin; that hop is unplayed until the 2e gameplay gate and is not part of this scenario. Reports name stage 2e.",
         "Audio (the save-point sound) was not checked.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],

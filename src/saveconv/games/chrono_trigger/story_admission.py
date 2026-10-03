@@ -22,7 +22,10 @@ entries, not history, so only the 2d window writes them. Version 8 (stage 3a,
 docs/research/story-stage3-plan.md) adds the counter values ``0x4C`` and ``0x4D``, the story
 bitfield ``0x0E1&02`` (Spekkio's grant done) and the story value ``0x1E0&7F`` (magic
 access, observed ``0x00`` and ``0x47``), which only the tech plan writes; Robo's Spekkio talk
-``0x0E2&01`` is nominated.
+``0x0E2&01`` is nominated. Version 9 (stage 2e, docs/research/story-stage2e-plan.md) adds the
+story bitfields ``0x199&80``, ``0x19C&20`` and ``0x1A2&01`` (the Medina arrival); ``0x1CF&80``
+stays a scene byte the event delta never writes, and its method names the story-crossing
+location writer as its only writer.
 The table holds admission and evidence only; which window may change a story entry is set by the
 window list in ``planners/story_crossing.py``.
 """

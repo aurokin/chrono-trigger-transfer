@@ -50,7 +50,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
 | Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation; experimental exception | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved, except the Bike Key (`D5`/`5006`) gain the story-crossing profiles carry |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
-| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside their windows (only the primary is validated, as a window pair; the secondary and tertiary are copied unchecked); the 2d window moves the party from the 1000 A.D. map `0x1F0` to the 600 A.D. map `0x1F1`; the 3a window (End of Time save point) writes no location; arbitrary map/era transport is unsupported |
+| Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Read mapping; target preserved; experimental exception | Experimental coordinates require the recorded matching map; story-crossing profiles copy all three location tuples inside their windows (only the primary is validated, as a window pair; the secondary and tertiary are copied unchecked); the 2e window moves the party from the End of Time save point `0x1D0` or the 1000 A.D. map `0x1F0` to `0x1F0` or the 600 A.D. map `0x1F1`, and a 2e source on the End of Time save point writes no location; arbitrary map/era transport is unsupported |
 | World / era | unresolved | `0x204A` is an independent u8 candidate | Blocked | Era interpretation remains unconfirmed; adjacent `0x204B` is separate |
 | X/Y position | `0x5F5` | `0x042A` packed `X | (Y << 8)` | Default preservation; experimental exception | Cathedral profiles write recorded `(25,35)`; rescue profiles write `(35,26)`; both require matching map `0x01F1` |
 | Story counter / event flags | counter `0x603`; event buffer `0x603..0x802` | counter `0x228`; event buffer `0x228..0x427` | Default preservation; experimental exceptions | Cathedral/rescue own recorded checkpoint/pickup bits; separate cat/candy and Silver Points profiles own their narrow histories/resource byte; story-history profiles set admitted chest and Truce Inn bits on a sidecar-backed return; story-crossing profiles also move the counter (`0x33`/`0x34`/`0x37`/`0x3C`, `0x4E`/`0x51`/`0x57`/`0x5A`, or `0x4C`/`0x4D`) and the admitted story bits of the hop's window (Arris Dome, Proto Dome and the Lab 32 race; Melchior's hut, Heckran Cave entry and ambushes, vortex, Truce Canyon pillar, Jerky chain and Zenan Bridge; or Spekkio's flag `0x0E1&02`); no whole-buffer mapping |
@@ -375,15 +375,17 @@ NPC continues its dialogue.
 
 `chrono_trigger.ds.story_crossing_experimental` and
 `chrono_trigger.snes.story_crossing_experimental` (story transport stages 2a
-to 3a; plans [2a](../research/story-stage2-plan.md),
+to 2e; plans [2a](../research/story-stage2-plan.md),
 [2b](../research/story-stage2b-plan.md), [2c](../research/story-stage2c-plan.md)
-[2d](../research/story-stage2d-plan.md) and [3a](../research/story-stage3-plan.md), evidence
+[2d](../research/story-stage2d-plan.md), [3a](../research/story-stage3-plan.md) and
+[2e](../research/story-stage2e-plan.md), evidence
 [2a](../../data/story_stage2_admission_evidence.json),
 [2b](../../data/story_stage2b_admission_evidence.json) with the
 [recorded rosters](../../data/story_stage2b_native_rosters.json),
 [2c](../../data/story_stage2c_admission_evidence.json),
-[2d](../../data/story_stage2d_admission_evidence.json) and
-[3a](../../data/story_stage3_admission_evidence.json)) are the story-history
+[2d](../../data/story_stage2d_admission_evidence.json),
+[3a](../../data/story_stage3_admission_evidence.json) and
+[2e](../../data/story_stage2e_admission_evidence.json)) are the story-history
 profiles plus a `story_crossing` group. The Bike Key boundary (2a) is a bounded
 experimental scenario; the 2c window passed its gameplay gate with one direction
 of the Zenan-to-Zombor step unplayed ([validation](../implementation/story-crossing-2c-validation.md)),
@@ -391,11 +393,14 @@ and its extension to Medina (2d, counter `0x4E`) passed its gate
 ([validation](../implementation/story-crossing-2d-validation.md));
 Robo's join (2b) passed its gate in both directions
 ([validation](../implementation/story-crossing-2b-validation.md)). They own story steps inside
-three windows, and only on a sidecar-backed return whose ancestor,
+two windows, and only on a sidecar-backed return whose ancestor,
 source and template are saves of the same window, each with its counter on
-that counter's map: world saves in 2b and 2d, saves on the End of Time save point in
-3a ([validation](../implementation/story-crossing-3a-validation.md)). A hop that falls outside the windows or mixes them is
-refused.
+that counter's map: world saves in 2b; in 2e, which merges the End of Time
+save point (3a, [validation](../implementation/story-crossing-3a-validation.md))
+with Medina to Zombor (2d), saves on the End of Time save point at `0x4C` and
+`0x4D` and world saves from `0x4E` on. A hop that falls outside the windows or
+mixes them is refused. The return from the End of Time save point to a 1000
+A.D. world save, new in 2e, is unplayed until its gate.
 
 The 2300 A.D. window, labelled 2b, runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
@@ -437,49 +442,55 @@ stage 2a gameplay gate passed in both directions
 ([validation](../implementation/story-crossing-validation.md)), and so did the
 2b gate ([validation](../implementation/story-crossing-2b-validation.md)).
 
-The Medina-to-Zombor window, labelled 2d, is the 2c window (Heckran to Zombor,
-across the era change) extended down to Medina: counter `0x4E` and `0x51` on the
-1000 A.D. map `0x1F0`, and `0x57` and `0x5A` on the 600 A.D. map `0x1F1`. Reports
-of earlier versions named it 2c.
+The Medina-to-Zombor part of the 2e window (labelled 2d before the merge) is
+the 2c window (Heckran to Zombor, across the era change) extended down to
+Medina: counter `0x4E` and `0x51` on the 1000 A.D. map `0x1F0`, and `0x57` and
+`0x5A` on the 600 A.D. map `0x1F1`. Reports of earlier versions named it 2c or
+2d.
 
 | Owned field | SNES | DS | Rule |
 |---|---|---|---|
-| Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x4E`, `0x51`, `0x57`, `0x5A` only; never falls; the output's counter and the written primary map must form a 2d pair |
+| Story counter | event `0x000` (`0x603`) | event `0x000` (`0x228`) | Value from the source; `0x4E`, `0x51`, `0x57`, `0x5A` only; never falls; the output's counter and the written primary map must form a 2e pair |
 | 2c story bits | `0x0A6&01` (Truce Canyon pillar), `0x0A9&1E` (Jerky chain), `0x19A&01` (Gold Helm), `0x19A&06` (bridge battles) | same events | Set-only; pinned per counter on every save and the planned output (`0x4E` and `0x51`: all 0; `0x57`: `01`, `1E`, `01`; `0x5A`: `01`, `1E`, `07`) |
 | 2d story bits | `0x19A&40` (Melchior's hut), `0x1A3&02` (Heckran Cave entered), `0x1AE&01/02/04/10/20/80` (ambushes), `0x1F0&01` (vortex taken) | same events | Set-only, this window only; `0x1F0&01` clear at `0x4E`; `0x1A3&02` and `0x1F0&01` set from `0x51` on; the unseen ambushes `0x1AE&08/40` stay nominated and are refused |
 | Chests | stage 1a entries | same | As stage 1a; chest 31 (`0x004&80`) stays nominated and is refused |
 | Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source, map IDs included, so the era follows the source |
 | DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 on both eras |
 
-No key moves in 2d; the keys must equal the ancestor's, and the Seed and the
+No key moves in 2e; the keys must equal the ancestor's, and the Seed and the
 Jerky are never held. Each window may change only its own story bits (2b:
-`0x000`, `0x0A4`, `0x0EC`, `0x148`, `0x150`, `0x154`; 2d: `0x000`, `0x0A6`,
-`0x0A9`, `0x19A`, `0x1A3`, `0x1AE`, `0x1F0`); chest and Truce Inn entries are
-shared. The DS-only block must hold `0x2138 = 07` in 2d. Pinned on every 2d save
-and the planned output: the Medina bits `0x199&80`, `0x19C&20` and `0x1A2&01`
-set, the Bangor Dome gate bit `0x0A6&02` clear, and Spekkio's grant (Crono's
-`0x1E0&41` and `0x0E1&02`) set; magic access is never written. Event `0x14C`,
+`0x000`, `0x0A4`, `0x0EC`, `0x148`, `0x150`, `0x154`; 2e: `0x000`, `0x0A6`,
+`0x0A9`, `0x0E1`, `0x199`, `0x19A`, `0x19C`, `0x1A2`, `0x1A3`, `0x1AE`, `0x1E0`,
+`0x1F0`, with `0x1E0` written only by the tech plan); chest and Truce Inn
+entries are shared. The DS-only block must hold `0x2138 = 07` in 2e, and
+`0x2129 = 00` on its world saves. Pinned on every 2e world save and the planned
+output: the Medina bits `0x199&80`, `0x19C&20` and `0x1A2&01` set, the Bangor
+Dome gate bit `0x0A6&02` clear, and Spekkio's grant (Crono's `0x1E0&41` and
+`0x0E1&02`) set; on a world-to-world hop magic access never moves. Event `0x14C`,
 the Proto Dome Portal touch counter, is template-owned (change S2) and never
 compared. Template-owned across the era change: DS mode bytes, music (SNES
 `0x5AE`, DS `0xD58`, DS world song `0x2082`), battle settings (SNES `0x589`, DS
 `0xD42`), DS locals, minimap and area registry. Route bans (the Bangor Dome
 gate, Medina entered without the pillar, a declined vortex, an unseen ambush,
 the Proto Dome Power Tab, a magic-access difference, a skipped Gold Helm, an inn
-rest, chest 31) are refused as `not supported in the 2d window` or `magic access
+rest, chest 31) are refused as `not supported in the 2e window` or `magic access
 differs`, with the fallback to an earlier world save or a default profile. The
 stage 2c gameplay gate passed for Legs A and C and every reachable control; a
 DS-played Zenan-to-Zombor step (Leg B) is blocked at the Zombor battle and
 unplayed. The `0x4E` extension passed its gate
 ([validation](../implementation/story-crossing-2d-validation.md)).
 
-The End of Time window, labelled 3a, is the first field window: saves on the End
-of Time save point (map `0x1D0`, tile (24,22), any facing) at counter `0x4C`
-(before Spekkio's grant) or `0x4D` (after it)
+The End of Time part of the 2e window (labelled 3a before the merge) holds the
+saves on the End of Time save point (map `0x1D0`, tile (24,22), any facing) at
+counter `0x4C` (before Spekkio's grant) or `0x4D` (after it)
 ([plan](../research/story-stage3-plan.md#3-stage-3a-plan)). Its records take the
 save-point test instead of the world-save test: `0x1CF = 80`, `0x1ED = 00`,
 `0x197 = 00`, and on DS `0x204A = 2`, `0x2050 = 0` and `0x2129` `00` or `80`.
-Its gameplay gate has not run; the DS probe P0 found no field byte changed by a
-native grant ([findings](../../data/story_stage3_ds_probe.json)).
+Its gameplay gate passed in both directions
+([validation](../implementation/story-crossing-3a-validation.md)); the DS probe
+P0 found no field byte changed by a native grant
+([findings](../../data/story_stage3_ds_probe.json)). The rows below are the
+hops whose source stands on the save point.
 
 | Owned field | SNES | DS | Rule |
 |---|---|---|---|
@@ -497,18 +508,46 @@ per granted member, count `c <= 2 -> 3`, single mask `|E0` and next-tech TP
 `0xA0` (Marle `0x96`). It re-emits the unit from the source with only the
 magic-access check off, refuses the hop if anything is still kept, and checks
 each granted member's planned count and next-tech TP. Default profiles and
-every other hop keep the preservation. Pinned on every 3a save: Gaspar's talk
-`0x0A8&40`, Proto Dome cleared (`0x150&0F = 0C`), and magic access per counter
+every other hop keep the preservation. Pinned on every End of Time save:
+Gaspar's talk `0x0A8&40`, Proto Dome cleared (`0x150&0F = 0C`), the Medina
+bits `0x199&80`, `0x19C&20` and `0x1A2&01` clear, and magic access per counter
 (`0x1E0&7F = 00` at `0x4C`; `0x1E0&41 = 41` at `0x4D`), also on the planned
 output, whose `0x1E0` is the tech plan's. On the planned output each of
 Crono, Marle, Lucca and Frog has a tech count of 3 or more exactly when the
-member's bit is set. Template-owned: the location tuples, every scene and field
-byte, DS mode bytes, world copies, locals, `0x2138` (`07`), the DS music
-history `0x20B6` (which a native DS grant sets bit `0x20` in; a 3a output
-keeps the template's), keys, roster and joined mask. Route bans: Spekkio's
-grant or talk with Robo in the party (`0x1E0&08`, `0x0E2&01`), a won Spekkio
-fight (`0x0E1&FC`), a save away from the save point and play past the grant;
-each falls back to an earlier save or a default profile.
+member's bit is set. Template-owned when the source stands on the save point:
+the location tuples, every scene and field byte, DS mode bytes, world copies,
+locals, `0x2138` (`07`), the DS music history `0x20B6` (which a native DS grant
+sets bit `0x20` in; such an output keeps the template's), keys, roster and
+joined mask. Route bans: Spekkio's grant or talk with Robo in the party
+(`0x1E0&08`, `0x0E2&01`), a won Spekkio fight (`0x0E1&FC`) and a save away from
+the save point other than the 2e world saves below; each falls back to an
+earlier save or a default profile.
+
+The return from the End of Time save point to the world map is new in 2e
+([plan](../research/story-stage2e-plan.md#3-the-minimal-2e-rule)) and unplayed
+until its gate: an ancestor and template on the save point at `0x4D` and a
+source on the 1000 A.D. map at `0x4E` or `0x51`. The location follows the
+source's kind, so this hop writes the source's location and clears the latch:
+
+| Owned field | SNES | DS | Rule |
+|---|---|---|---|
+| Story counter and story bits | events as above | same events | Delta from the source; adds the Medina arrival bits `0x199&80`, `0x19C&20`, `0x1A2&01` (admission table version 9), and at `0x51` the cave and vortex bits |
+| Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source (the world tile and the Medina Portal map) |
+| DS world copies | none | `0x2052..0x2055` | Primary X×8, Y×8 |
+| Save-point latch | event `0x1CF` (`0x7D2`) | event `0x1CF` (`0x3F7`) | Written `00` by the location writer on this hop only, and only for the change `80` to `00`; the event delta never writes it |
+| DS world mode bytes | none | `0x204A`, `0x2050`, `0x2129` | Written `5`, `0`, `00` |
+
+Template-owned on this hop: DS locals (the save point's residue), the DS world
+song `0x2082`, area registry, minimap, music history and bestiary, the field
+song (SNES `0x5AE`, DS `0xD58`), the battle cursor, `0x14C`, magic access and
+the tech unit, keys, roster and joined mask. L2 applies the plan's story and
+location writes to the template and requires the world-save test to pass.
+Refused as `not supported in the 2e window`: an ancestor at `0x4C` (Spekkio's
+grant and leaving the End of Time in one conversion), a source at `0x57` or
+`0x5A` (reaching 600 A.D. in the same conversion) and a save on the End of
+Time save point at `0x4E` or later; the reverse, a world source onto the save
+point, is a counter regression or no window pair. The 2300 A.D. window stays
+separate.
 
 ## DS → SNES boundary
 

@@ -6,14 +6,16 @@ story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
 and list the writes their planner added (docs/research/story-stage1-plan.md);
 story_crossing profiles report the stage of the window the hop resolves to,
-``"2b"``, ``"2d"`` or ``"3a"`` (``planners/story_crossing.report_stage``;
+``"2b"`` or ``"2e"`` (``planners/story_crossing.report_stage``;
 docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
-docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md and
-docs/research/story-stage3-plan.md), and also list the key, location and party writes.
-Reports of earlier versions named the 2300 A.D. window ``"2a"`` and the Medina-to-Zombor
-window, before it reached Medina, ``"2c"``. The ``world_save`` section and the delta apply
+docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md,
+docs/research/story-stage3-plan.md and docs/research/story-stage2e-plan.md), and also list
+the key, location and party writes. Reports of earlier versions named the 2300 A.D. window
+``"2a"``, the Medina-to-Zombor window ``"2c"`` (before it reached Medina) or ``"2d"``, and
+the End of Time save-point window ``"3a"``. The ``world_save`` section and the delta apply
 the save-point test instead of the world-save test to a record the caller names a save
-point for (``planners/story_crossing.report_save_points``: a record of a field window).
+point for (``planners/story_crossing.report_save_points``: a record on a window's save
+point).
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
   equal events outside admitted history and pickup entries, equal roster, joined
@@ -51,7 +53,7 @@ from saveconv.games.chrono_trigger.story_state import (
     settled_slot_sha256,
 )
 
-type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a"]
+type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a", "2e"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
 # Planners whose writes the report lists: story-history event bytes and crossing writes.
@@ -319,10 +321,12 @@ def _no_delta(status: Literal["no_ancestor", "unreadable"], reason: str) -> Delt
 
 
 def _event_changes(
-    ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable
+    ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable, skipped: frozenset[int]
 ) -> list[EventChangePayload]:
     changes: list[EventChangePayload] = []
     for index in differing_events(ancestor, source):
+        if index in skipped:
+            continue
         before, after = ancestor.events[index], source.events[index]
         admission, reason = table.change_verdict(index, before, after)
         changes.append(
@@ -371,13 +375,15 @@ def compute_delta(
     baseline: SidecarStory | UnreadableSidecarStory | None,
     table: AdmissionTable,
     save_points: tuple[SavePoint | None, SavePoint | None] = (None, None),
+    location_owned: frozenset[int] = frozenset(),
 ) -> DeltaPayload:
     """Compare a returning source with the ancestor its bound sidecar recorded.
 
     ``verdict`` applies the general return rule (``VERDICT_RULE``); it is not
     scoped to any stage. ``stage_1_scope`` flags what the narrower stage 1 forbids.
     ``save_points`` names the source's and template's save point, if any (see
-    ``build_story_report``).
+    ``build_story_report``). ``location_owned`` events, which a story-crossing location
+    writer owns on this hop, are left out of ``events``.
     """
 
     if baseline is None:
@@ -392,7 +398,7 @@ def compute_delta(
     template_hash = settled_slot_sha256(template_slot, template.format_id)
     fork_passed = template_hash == baseline.origin_settled_sha256
     counter = (ancestor.events[_STORY_COUNTER], source.events[_STORY_COUNTER])
-    events = _event_changes(ancestor, source, table)
+    events = _event_changes(ancestor, source, table, location_owned)
     fields_changed = _field_differences(ancestor, source)
     reasons = [item["reason"] for item in events if item["admission"] != "admitted"]
     if not fork_passed:
@@ -471,18 +477,23 @@ def build_story_report(
     stage: StoryStage = 0,
     writes: Sequence[PatchWrite] = (),
     save_points: tuple[SavePoint | None, SavePoint | None] = (None, None),
+    location_owned: frozenset[int] = frozenset(),
 ) -> StoryReportPayload:
     """Build the ``story`` section for one conversion.
 
     ``writes`` are the plan's story writes (``STORY_PLANNERS``); they are listed
     from stage ``"1a"`` on. ``save_points`` are the source's and template's save points,
     whose test the ``world_save`` section and the delta apply in place of the world-save test.
+    ``location_owned`` are the events the delta leaves to a story-crossing location writer
+    (``planners/story_crossing.report_location_owned``).
     """
 
     table = load_admission_table()
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
-    delta = compute_delta(source, template_slot, template, baseline, table, save_points)
+    delta = compute_delta(
+        source, template_slot, template, baseline, table, save_points, location_owned
+    )
     source_point, template_point = save_points
     return {
         "stage": stage,

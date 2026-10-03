@@ -34,7 +34,7 @@ from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     BIKE_KEY_AND_JOIN_BAN,
     WINDOW_2B,
-    WINDOW_2D,
+    WINDOW_2E,
     Window,
     crossing_plan,
     hop_failures,
@@ -825,18 +825,18 @@ def _save_2c(name: str) -> str:
 @pytest.mark.parametrize("name", sorted(_SAVES_2C))
 def test_native_2c_window_saves_pass_the_window_guards(name: str) -> None:
     """W2, W3, W10, W11, W13 and the world-save test hold on every native 2c window save,
-    now in the 2d window."""
+    now in the 2e window."""
 
     format_id, slot = _slot(_SAVES_2C[name])
     record = extract_story_record(slot, format_id)
 
-    assert window_of(record) is WINDOW_2D
+    assert window_of(record) is WINDOW_2E
     assert hop_failures((("source", record, slot),)) == []
     assert world_save_problems(record) == ()
 
 
 def _proposed_events(
-    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, window: Window = WINDOW_2D
+    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, window: Window = WINDOW_2E
 ) -> list[PatchWrite]:
     """The simulation's event writes, built here rather than by the planner: the window's
     story masks of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
@@ -894,7 +894,7 @@ def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> No
     )
     events = _proposed_events(*records)
     planned = crossing_plan(
-        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None, WINDOW_2D
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
     )
 
     assert _crossing_writes(planned) == {
@@ -927,10 +927,10 @@ def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> No
 # converter rejects it; the native pairs do not anchor (A1).
 _NATIVE_RETURNS_2C = {
     # source, ancestor (the source platform's 0x51 save), origin and the expected route reason
-    "snes-51-57": ("s16", "s15", "d19", "not supported in the 2d window: an inn rest (0x166)"),
-    "snes-51-5A": ("s17", "s15", "d19", "not supported in the 2d window: an inn rest (0x166)"),
-    "ds-51-57": ("d20", "d19", "s15", "not supported in the 2d window: chest 31 (0x004&80)"),
-    "ds-51-5A": ("d21", "d19", "s15", "not supported in the 2d window: chest 31 (0x004&80)"),
+    "snes-51-57": ("s16", "s15", "d19", "not supported in the 2e window: an inn rest (0x166)"),
+    "snes-51-5A": ("s17", "s15", "d19", "not supported in the 2e window: an inn rest (0x166)"),
+    "ds-51-57": ("d20", "d19", "s15", "not supported in the 2e window: chest 31 (0x004&80)"),
+    "ds-51-5A": ("d21", "d19", "s15", "not supported in the 2e window: chest 31 (0x004&80)"),
 }
 
 
@@ -1197,7 +1197,7 @@ def _simulated_join(source: str, ancestor: str, template: str) -> tuple[bytes, S
     )
     events = _proposed_events(*records, window=WINDOW_2B)
     planned = crossing_plan(
-        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None, WINDOW_2B
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
     )
     raw, index = _file(template)
     if template_format == "snes-raw":

@@ -34,6 +34,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.story_crossing import (
+    report_location_owned,
     report_save_points,
     report_stage,
 )
@@ -341,6 +342,12 @@ class DsToSnesDirection:
                 source_format="ds-raw",
                 template_slot=template_slot_bytes,
                 template_format="snes-raw",
+            ),
+            location_owned=report_location_owned(
+                profile,
+                source_slot=source_slot_bytes,
+                source_format="ds-raw",
+                baseline=sidecar_story,
             ),
         )
         if dry_run:

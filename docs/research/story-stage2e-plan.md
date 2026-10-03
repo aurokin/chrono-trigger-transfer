@@ -599,3 +599,18 @@ texts.
 - **Static traces.** No new ones. Producers come from the 2d plan's traces.
   Engine reads of the locals at a world boot were not traced.
 - **Map labels** come from the mcred location list and are navigation labels.
+
+
+## Step 0 result (October 3)
+
+Step 0 passed ([findings](../../data/story_stage2e_step0.json)). S0-0 booted the
+prototype's DS End of Time → Medina output: identity passed with only the eight
+usual character triples, the party stood on (85,57) under the 1000 A.D. label and
+minimap, the Medina Portal could be entered and left without an arrival replay, a
+cave battle was won with magic, and a normal re-save reloaded cleanly. The
+leftover End of Time locals and `0x2082 = 00` caused nothing visible, and the
+game's own re-save brought `0x2082`, `0x209D` and `0xD58` to the native D-4E
+values. The never-booted 3a outputs K1 (DS) and K3 (SNES) loaded and listed the
+granted spells. Native Medina world saves S-4E and D-4E differ from their End of
+Time parents exactly as predicted. `0x2082` depends on the world tile (01 at
+(85,57), 3C at (116,48)). Music itself was not audible through the harness.

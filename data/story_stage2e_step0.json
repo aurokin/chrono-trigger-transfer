@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "date": "2026-10-03",
+ "purpose": "Stage-2e gameplay gate step 0: S0-0 risk boot of the prototype's End of Time -> 1000 A.D. world output on DS, first boots of the 3a continuation outputs K1 and K3, and native Medina world saves on both platforms from the 3a lineages S-4D and D-4D.",
+ "plan": "docs/research/story-stage2e-plan.md#step-0",
+ "evidence": "data/story_stage2e_admission_evidence.json",
+ "block": "local-data/runtime-probe/story-stage2e-step0-20261003",
+ "declarations": "local-data/runtime-probe/story-stage2e-step0-20261003/declarations.log",
+ "repo_head": "c3f9b24b5fc3645d07a953a229ec4de05ee11b34",
+ "rules": "ordinary input through the runtime harness only; no cheats, savestates, fast forward or memory/save writes; in-game save + rt freeze + fresh rt reload; Battle Mode Wait (carried by the saves, not changed); one emulator at a time on ports 55402 (SNES) / 55403 (DS); no session deleted",
+ "harness_patch": "block-local pypatch/sitecustomize.py (8 s RetroArch reply wait), copied from the 3a block",
+ "inputs": {
+  "PB-out": {
+   "path": "local-data/runtime-probe/story-stage2e-step0-20261003/inputs/PB-out.sav",
+   "sha256": "83d4befcc207edc558c68f87983958b7c3002a3f3f3ace39cb593e1b137de1f5",
+   "origin": "local-data/runtime-probe/story-stage2e-plan-20261003/proto/conv/PB/out.sav",
+   "note": "prototype PB: b3-imm + field->world writes; End of Time locals, 0x2082 = 00, 0xD58 = 3E kept"
+  },
+  "K1-return": {
+   "path": "local-data/runtime-probe/story-stage2e-step0-20261003/inputs/K1-return.sav",
+   "sha256": "daa93337c64798b444b1359669c3acdf64e205dd6a8b848f4173e8c76f9dce90",
+   "origin": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K1/K1-return.sav"
+  },
+  "K3-return": {
+   "path": "local-data/runtime-probe/story-stage2e-step0-20261003/inputs/K3-return.srm",
+   "sha256": "6668be43a04c843e4e692c7893b9eae0dac123fb1fc138bfd8b407a495f2fbe1",
+   "origin": "local-data/runtime-probe/story-crossing-3a-20261003/conversions/K3/K3-return.srm"
+  },
+  "S-4D": {
+   "path": "local-data/runtime-probe/story-stage2e-step0-20261003/inputs/S-4D.srm",
+   "sha256": "3269117218dd3b73911df8d0d6644f489f90830e01ebb69b84de728aa1e73fa3",
+   "origin": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/S-4D.srm"
+  },
+  "D-4D": {
+   "path": "local-data/runtime-probe/story-stage2e-step0-20261003/inputs/D-4D.sav",
+   "sha256": "6c4309056e98c12c0c7c4eab02ff8bfcc77e137c2aa8a6dccf36901c18b5c650",
+   "origin": "local-data/runtime-probe/story-crossing-3a-20261003/inputs/D-4D.sav"
+  },
+  "N11-src": {
+   "path": "local-data/runtime-probe/story-stage2e-step0-20261003/inputs/N11-src.sav",
+   "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f",
+   "note": "reference only"
+  }
+ },
+ "runs": [
+  {
+   "id": "S0-0",
+   "platform": "ds",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage2e-step0-20261003/ds-S00a",
+    "local-data/runtime-probe/story-stage2e-step0-20261003/ds-S00b"
+   ],
+   "boot": "identity pass; comparison: eight reviewed DS character triples only (locals, events and location exact: the End of Time locals read back as saved)",
+   "position": "0x1F0 tuple (85,57,3), world_xy (85,57), Heckran Cave mountain",
+   "era_label": "1000 A.D. (top-screen tag)",
+   "minimap": "1000 A.D. world map with the marker on the Medina continent",
+   "field_round_trip": "route 0x1F0 -> 0x024 Medina Portal (12,10): no arrival scene; field entry replaced the locals (0x012 18->0C, 0x014 16->0A, 0x016/0x024/0x026 -> 00); route back exit-taken to (116,47); nav to (85,57)",
+   "resave": {
+    "path": "local-data/runtime-probe/story-stage2e-step0-20261003/ds-S00a/frozen/s00-resave.sav",
+    "sha256": "c4931cf695cb3536e8c4513d9e1c857d73fbacb2c10df7904b33765488511ab6",
+    "save_count": "44 -> 45",
+    "diff_vs_PB": "locals now field residue (0x012 0C, 0x014 0B, rest 0), 0x2082 00->01, 0x209D 00->10, 0xD58 3E->3C, sec/ter tuples (0x024,12,12,0)/(0x024,12,10,4), bookkeeping; events unchanged",
+    "diff_vs_D-4E": "0x2082, 0x209D and 0xD58 equal; only locals, sec/ter tuples, the Leg B lineage bytes (roster order, 0x20B6) and bookkeeping"
+   },
+   "reload": "ds-S00b: eight triples only; same position, label and minimap",
+   "battle": "ds-S00b (not saved): Heckran Cave 0x030 first-entry ambush, won with magic (Lightning cast, exp +98); after it 0x1A3 00->02, a tech bit set",
+   "residue_effect": "nothing visible from the End of Time locals or 0x2082 = 00"
+  },
+  {
+   "id": "S0-1",
+   "platform": "ds",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage2e-step0-20261003/ds-K1a",
+    "local-data/runtime-probe/story-stage2e-step0-20261003/ds-K1b"
+   ],
+   "boot": "identity pass; comparison: eight triples + tertiary (31,16,1)->(24,22,2) (the save-point triple class); on the 0x1D0 save point; 'Old Man: Hey!' box (native at 0x4D)",
+   "check": "Tech menu: Crono *Lightning, Marle *Ice, Lucca *Fire",
+   "save": {
+    "path": "local-data/runtime-probe/story-stage2e-step0-20261003/ds-K1a/frozen/k1-imm.sav",
+    "sha256": "b6a2a9b5f15b62bf6973bec5c1b50038936e342da8603452b6388451e188dd4a",
+    "save_count": "45 -> 46",
+    "diff_vs_K1-return": "tertiary tuple -> (0x1D0,24,22,2), checksum, save count, timer"
+   },
+   "reload": "ds-K1b: eight triples only, on the save point"
+  },
+  {
+   "id": "S0-2",
+   "platform": "snes",
+   "verdict": "pass",
+   "sessions": [
+    "local-data/runtime-probe/story-stage2e-step0-20261003/snes-K3a",
+    "local-data/runtime-probe/story-stage2e-step0-20261003/snes-K3b"
+   ],
+   "boot": "identity pass; comparison: location bytes 12-14 only (save-point triple); on the save point; 'OLD MAN: Hey.' box",
+   "check": "Tech menu: Crono *Lightning, Lucca *Fire, Marle *Ice (next techs greyed)",
+   "save": {
+    "path": "local-data/runtime-probe/story-stage2e-step0-20261003/snes-K3a/frozen/k3-imm.srm",
+    "sha256": "719e128467ba3c5572180818ecfe80f4452bbd5e7717f3b0be5d069155201801",
+    "save_count": "44 -> 45",
+    "diff_vs_K3-return": "primary facing 2->3, tertiary -> (0x1D0,24,22,2), save count, 0x5E3/0x5E4 bookkeeping; events equal"
+   },
+   "reload": "snes-K3b: location byte 14 only (tertiary facing, saved 2, runtime 3: the save-point triple class)"
+  },
+  {
+   "id": "S0-3",
+   "platform": "snes",
+   "verdict": "pass",
+   "name": "S-4E",
+   "sessions": [
+    "local-data/runtime-probe/story-stage2e-step0-20261003/snes-S4Ea",
+    "local-data/runtime-probe/story-stage2e-step0-20261003/snes-S4Eb"
+   ],
+   "route": "S-4D boot; pillar (14.56,8.50) A, Yes; arrival in 0x024 sets 0x4E and 0x199&80; exit trigger 'Wait a sec.' sets 0x19C&20 and 0x1A2&01; route to 0x1F0 (116,47); nav (85,57); world-menu save",
+   "save": {
+    "path": "local-data/runtime-probe/story-stage2e-step0-20261003/snes-S4Ea/frozen/s-4e.srm",
+    "sha256": "f5866b82b425e134994fb8da7c7dea84844db7c6a61bd4c0527f6a626b2680a1",
+    "save_count": "43 -> 44"
+   },
+   "reload": "snes-S4Eb: all regions exact, on 0x1F0 (85,57)",
+   "diff_vs_S-4D": {
+    "events": [
+     "0x000 4D->4E",
+     "0x199 2E->AE",
+     "0x19C 00->20",
+     "0x1A2 00->01",
+     "0x1CF 80->00"
+    ],
+    "tuples": [
+     [
+      "0x1F0",
+      85,
+      57,
+      3
+     ],
+     [
+      "0x024",
+      11,
+      12,
+      0
+     ],
+     [
+      "0x024",
+      7,
+      4,
+      1
+     ]
+    ],
+    "other": "0x59C save count, 0x5AE song 3E->3C, 0x5E3..0x5E5 timer; nothing else"
+   },
+   "vs_prediction": "matches (plan section 1, SNES: only the tuples and 0x1CF outside story bits and bookkeeping)",
+   "vs_PA_output": "events equal; tuples equal except PA's primary tile (116,48); otherwise bag order (round trip), 0x5AE (PA keeps the template's 3E; template-owned as planned), save count, timer"
+  },
+  {
+   "id": "S0-4",
+   "platform": "ds",
+   "verdict": "pass",
+   "name": "D-4E",
+   "sessions": [
+    "local-data/runtime-probe/story-stage2e-step0-20261003/ds-D4Ea",
+    "local-data/runtime-probe/story-stage2e-step0-20261003/ds-D4Eb"
+   ],
+   "route": "D-4D boot; pillar (14.44,8.18) A, Yes; arrival sets 0x4E and 0x199&80; exit trigger sets 0x19C&20 and 0x1A2&01; route to 0x1F0 (116,47); nav (85,57); world-menu save",
+   "save": {
+    "path": "local-data/runtime-probe/story-stage2e-step0-20261003/ds-D4Ea/frozen/d-4e.sav",
+    "sha256": "84ad99ed56ddf92a1f1d01f29abe6258cd4945e7485e93ea5d7818435cbb622c",
+    "save_count": "41 -> 42"
+   },
+   "reload": "ds-D4Eb: eight triples only, on 0x1F0 (85,57)",
+   "diff_vs_D-4D": {
+    "events": [
+     "0x000 4D->4E",
+     "0x199 2E->AE",
+     "0x19C 00->20",
+     "0x1A2 00->01",
+     "0x1CF 80->00"
+    ],
+    "tuples": [
+     [
+      "0x1F0",
+      85,
+      57,
+      3
+     ],
+     [
+      "0x024",
+      11,
+      12,
+      0
+     ],
+     [
+      "0x024",
+      7,
+      4,
+      1
+     ]
+    ],
+    "ds": {
+     "0x204A": "02->05",
+     "0x2050": "00 (both)",
+     "0x2129": "80->00",
+     "copies": "(432,192)->(680,456)",
+     "locals": {
+      "0x012": "18->0B",
+      "0x014": "16->0B",
+      "0x016": "02->00",
+      "0x024": "01->00",
+      "0x026": "02->00",
+      "0x1FE": "00->03"
+     },
+     "0x2082": "00->01",
+     "0x209D": "00->10"
+    },
+    "bookkeeping": [
+     "checksum",
+     "save count",
+     "timer",
+     "0xD58 3E->3C"
+    ]
+   },
+   "vs_prediction": "matches the D-EoT -> D-pre class; 0x2082 = 01 as D-pre at the same tile (N11-src's 3C was saved at (116,48))",
+   "vs_PB_output": "exactly the plan's residual: locals (6 bytes), 0x2082 (01/00), 0x209D (10/00), 0xD58 (3C/3E), plus the Leg B lineage bytes (roster order 0xD39/0xD3A, 0x20B6 3D/1D) and bookkeeping; no status, inventory, tech, tuple, copy or mode byte",
+   "boot_ram_vs_S0-0": "full 4 MB main RAM at boot, PB (ds-S00a) vs D-4E (ds-D4Eb): 320 bytes differ: locals (0x1C0212..0x1C0226, 0x1C03FE), mirrors of 0x2082 (0x0FCC10 00/01), 0x209D (0x744FF 00/10), 0x20B6 (0x74518), 0xD58 (0x760F4, 0x1D09AE, 0x73210), roster/gold-area words and HUD/sprite buffers (party order). Each held its saved value"
+  }
+ ],
+ "findings": [
+  "Risk 1 did not show: a world save holding End of Time locals, 0x2082 = 00 and 0xD58 = 3E boots, plays, enters a field map, fights and re-saves normally on DS; the re-save makes 0x2082, 0x209D and 0xD58 native",
+  "0x2082 depends on where on the world the save is made: 01 at (85,57) on three saves (D-4E, S0-0 re-save, D-pre), 3C at (116,48) (N11-src)",
+  "0x0FCBD8 (+0x38 = 0x2082) is a stale mirror: it held End of Time copies just before the D-4E save; it is not evidence of the playing song"
+ ],
+ "failed_attempts": [
+  "S0-0 battle: battle_ds heal policy stopped 'heal-failed' twice (healer index 1 is Lucca in the reordered party; retry with healer 2 also failed); no HP lost; a third run without the heal policy won",
+  "S0-1: the first A after boot opened the Save screen on the save point ('Overwrite existing data?'); backed out with B twice, nothing saved (core save still daa93337); the next X was swallowed and two right presses moved the party to (26,23)",
+  "S0-3: pillar A at (14.94,8.93) and (14.56,8.68) did nothing; (14.56,8.50) opened the prompt",
+  "S0-4: pillar A at (14.44,8.43) did nothing; (14.44,8.18) opened the prompt",
+  "S0-3 and S0-4: the first route out of 0x024 stopped at the imps' exit trigger (expected; it is the mandatory trigger)",
+  "S0-3: a SNES read of 0x10000 during the arrival fade returned scratch bytes 40 41 42 43; a read after the fade was correct"
+ ],
+ "not_verified": [
+  "audio (no song heard)",
+  "the DS world song actually selected after the PB boot (only RAM bytes were read)",
+  "Legs E and F, controls"
+ ]
+}

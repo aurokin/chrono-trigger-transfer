@@ -107,8 +107,8 @@ part of each claim. Examples:
   profiles add the arrive hop: a 2300 A.D. world save at `0x3C` returning an
   End of Time save-point source at `0x4C` (the Factory and arrival bits, the
   source's location and End of Time roster, the latch `0x1CF` and, on DS, the
-  save point's world copies, mode bytes and `0x2138`), plus the Factory chests
-  (change S3). Every earlier scenario keeps its outputs and its reasons (only
+  save point's world copies, mode bytes and `0x2138`) and, on that hop only,
+  the Factory chests a native save holds (change S3). Every earlier scenario keeps its outputs and its reasons (only
   the window label changed). The arrive hop and its bans (a Factory B1 save, an
   End of Time save before Spekkio's first talk, the join or the grant in the
   same conversion, a world crossing of the End of Time, the Crane Room detour)

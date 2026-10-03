@@ -29,8 +29,8 @@ location writer as its only writer. Version 10 (stage 3b, docs/research/story-st
 admits the Factory and End of Time arrival bits ``0x058&05`` (story value, observed ``0x00``,
 ``0x04`` and ``0x05``; it replaces the nominated ``0x058&25``), ``0x05C&20``, ``0x0A8&40``,
 ``0x1D0&01`` and ``0x1D0&02`` (story bitfields); nominates the Crane Room console
-``0x058&20``; lists the toggles ``0x058&18`` and ``0x05C&0F`` as scene bytes; and, by change
-S3, admits the Factory chests 121 to 131, 147 and 148 for every story profile.
+``0x058&20``; and lists the toggles ``0x058&18`` and ``0x05C&0F`` as scene bytes. The Factory
+chests stay nominated here: change S3 admits them in the 3b window's arrive hop only.
 The table holds admission and evidence only; which window may change a story entry is set by the
 window list in ``planners/story_crossing.py``.
 """

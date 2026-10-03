@@ -143,7 +143,9 @@ class Window(NamedTuple):
     ``pairs`` maps each window counter to the map its saves stand on (W2): a world map, or the
     map of ``field``, the save point a save at that counter stands on (G3'). One counter has
     one map, so a record's kind follows from its map. ``story_masks`` are the story-class
-    event bits a hop may change, per band (D3'); pickup and history entries are global.
+    event bits a hop may change, per band (D3'); admitted pickup and history entries are
+    global. ``arrive_chests`` are chest bits the table only nominates that the window admits
+    on the arrive hop alone (change S3).
     ``ds_bytes`` are, per counter, the DS-only bytes every window save at that counter holds
     (W3; a save-point save is exempt at 0x2129, which its save-point test judges). A source
     at a counter in ``key_gain`` may add one Bike Key (W6). ``pinned`` lists, per counter, the
@@ -160,6 +162,7 @@ class Window(NamedTuple):
     carried: str
     magic: Mapping[int, tuple[Pin, ...]]
     field: SavePoint
+    arrive_chests: Mapping[int, int]
 
 
 # DS 0x2138: bit 0 is set at every End of Time entry (a DS-only opcode of the gate script).
@@ -311,6 +314,11 @@ _MASKS_LATE: Final[dict[int, int]] = {
 # Factory entered and Robo's console 0x058&05, the B1 hatch 0x05C&20, Gaspar's first talk
 # 0x0A8&40, and the B3 password and the Power Core 0x1D0&03.
 _FACTORY: Final[dict[int, int]] = {0x058: 0x05, 0x05C: 0x20, 0x0A8: 0x40, 0x1D0: 0x03}
+# Change S3 (stage 3b plan, section 3): the Factory chests a native save holds, 121-123 and 125
+# (0x010&2E), 128-131 (0x011&0F) and 147-148 (0x013&18). They stay nominated in the table, so
+# stage 1a and the other hops refuse them; only the arrive hop, whose leg crossed the Factory,
+# carries them. 124, 126 and 127 (0x010&D0) are set by no save and stay refused.
+_ARRIVE_CHESTS: Final[dict[int, int]] = {0x010: 0x2E, 0x011: 0x0F, 0x013: 0x18}
 # W11 per band. In 2300 A.D. the Factory and End of Time bits are clear (a Factory bit is the
 # Factory ban) and so is every story bit of the later band; magic access has its own pins.
 # From the End of Time on, the Factory bits are set and Proto Dome and the race are final.
@@ -386,6 +394,7 @@ WINDOW_3B: Final[Window] = Window(
         **dict.fromkeys(range(SPEKKIO_COUNTER, 0x100), _GRANTED),
     },
     field=END_OF_TIME,
+    arrive_chests=_ARRIVE_CHESTS,
 )
 WINDOWS: Final[tuple[Window, ...]] = (WINDOW_3B,)
 
@@ -832,17 +841,31 @@ def _global_bits(table: AdmissionTable, index: int) -> int:
     return bits
 
 
+def arrive_chests(
+    window: Window | None, ancestor: StoryRecord, source: StoryRecord
+) -> Mapping[int, int]:
+    """The chest bits the window admits beyond the table on this hop: its ``arrive_chests``
+    on the world -> field shape (the arrive hop; the AK bans judge its counters), none on any
+    other hop."""
+
+    if window is None or not arrives_at_save_point(ancestor, source):
+        return {}
+    return window.arrive_chests
+
+
 def scope_failure(
     ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable, window: Window
 ) -> str | None:
     """D3': roster and joined mask equal the ancestor's, except on a join hop, whose party
     the join guards judge, and the roster of the arrive hop, which J9 judges; every changed
-    event bit lies in the story masks of the hop's band or in an admitted pickup or history
-    entry. Keys and locations are checked by W6 and W2."""
+    event bit lies in the story masks of the hop's band, in an admitted pickup or history
+    entry, or on the arrive hop in a Factory chest (S3). Keys and locations are checked by W6
+    and W2."""
 
     party = not is_join_hop(ancestor, source, window)
     roster = party and not arrives_at_save_point(ancestor, source)
     masks = window.story_masks.of_hop(ancestor.events[_COUNTER], source.events[_COUNTER])
+    chests = arrive_chests(window, ancestor, source)
     changed = [
         label
         for label, differs in (
@@ -855,7 +878,7 @@ def scope_failure(
         f"0x{index:03X}"
         for index in delta_events(ancestor, source)
         if (ancestor.events[index] ^ source.events[index])
-        & ~(masks.get(index, 0) | _global_bits(table, index))
+        & ~(masks.get(index, 0) | chests.get(index, 0) | _global_bits(table, index))
     ]
     if events:
         changed.append("story events " + ", ".join(events))
@@ -1265,7 +1288,11 @@ def _gap_failures(
 def _crossed_output(plan: ConversionPlan, template_slot: bytes) -> bytes:
     """The template slot with the plan's story and crossing writes applied. L2 and L2' read the
     writes, not the merged events, because the delta skips the latch whether or not the
-    location writer writes it."""
+    location writer writes it. Other planners' writes are left out: every byte L2 and L2'
+    judge is either written here (the tuples, latch, roster, DS copies, modes and 0x2138), and
+    both slot writers refuse a plan whose writes overlap, or an event byte only the story
+    planners own (story history refuses the checkpoint, cat/candy, Silver Points and household
+    groups)."""
 
     slot = bytearray(template_slot)
     for write in plan.writes:

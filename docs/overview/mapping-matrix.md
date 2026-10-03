@@ -349,7 +349,6 @@ event bits that the [admission table](../../src/saveconv/data/story_admission_ta
 | Chests 28, 30 | Truce Canyon (Power Glove), Queen's chamber 600 | `0x004&10`, `0x004&40` |
 | Chests 109, 110, 111 | Lab 16 West | `0x00E&20/40/80` |
 | Chest 119 (change S1, stage 2b plan) | Lab 32 West Entrance | `0x00F&80` |
-| Chests 121-131, 147, 148 (change S3, stage 3b plan) | Factory `0x0E5`-`0x0EB`, Data Core `0x103` | `0x010&FE`, `0x011&0F`, `0x013&18` |
 | Chest 208 | Arris Dome food locker | `0x01B&01` |
 | Chest 235 | Queen's tower 600 | `0x01E&08` |
 | Chest 246 | Guardia prison tower | `0x01F&40` |
@@ -574,7 +573,8 @@ roster and sets the latch:
 
 | Owned field | SNES | DS | Rule |
 |---|---|---|---|
-| Story counter and story bits | events as above | same events | Delta from the source: `0x000` `3C` to `4C`, `0x058&05` (Factory entered, Robo's console), `0x05C&20` (B1 hatch), `0x0A8&40` (Gaspar's first talk), `0x1D0&03` (password, Power Core), `0x150` to `0C`, and admitted chests (the Factory chests of change S3); admission table version 10 |
+| Story counter and story bits | events as above | same events | Delta from the source: `0x000` `3C` to `4C`, `0x058&05` (Factory entered, Robo's console), `0x05C&20` (B1 hatch), `0x0A8&40` (Gaspar's first talk), `0x1D0&03` (password, Power Core), `0x150` to `0C`, admitted chests, and the Arris Dome console and rat-password bits `0x0A4&61`/`0x0EC&61` when the leg changed them on a 2300 A.D. revisit before the Factory (the 2300 A.D. band admits them; they are not pinned after the Factory, where `0x0A4&20` varies by route); admission table version 10 |
+| Factory chests (change S3) | `0x010&2E` (121-123, 125), `0x011&0F` (128-131), `0x013&18` (147, 148) | same events | Set-only, this hop only; nominated in the table, so every other hop and stage 1a refuse them; 124, 126 and 127 (`0x010&D0`, set by no save) stay refused |
 | Location tuples | `0x5F3`, `0x5F8`, `0x5FD` | `0x428`, `0x42E`, `0x434` | All three copied from the source (the save-point tile and Spekkio's room) |
 | Roster | `0x580..0x588` | `0xD38..0xD40` | Copied from the source, which must hold a recorded End of Time layout (Crono, Marle and Lucca in any order, reserve `82 81 03`); the planned output too; joined stays `F8` |
 | Save-point latch | event `0x1CF` (`0x7D2`) | event `0x1CF` (`0x3F7`) | Written `80` by the location writer on this hop only, and only for the change `00` to `80` |

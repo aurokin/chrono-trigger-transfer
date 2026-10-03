@@ -244,8 +244,7 @@ inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
 `unlisted`. Table version 10 has one pickup entry per chest record. It admits the
 stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
 Truce Inn flags `0x144&04/08/10/20`), chest 119 (change S1 of the stage 2b
-plan), the Factory chests 121 to 131, 147 and 148 (change S3 of the stage 3b
-plan; see [stage 3b](#stage-3b-from-robos-join-to-the-end-of-time)), the stage
+plan), the stage
 2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
 `0x0EC&01/20/40`, the stage 2b entries `0x148&0F`, `0x150&03`, `0x154&0F`
 (values) and `0x150&04`, `0x150&08` (bitfields), the stage 2c bitfields
@@ -264,7 +263,9 @@ entry observed at `0x33`, `0x34`, `0x37`, `0x3C`, `0x4C`, `0x4D`, `0x4E`,
 `0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
 (`0x004&80`), the Factory Crane Room console `0x058&20`, the inn tuple
 `0x166..0x16C` and the two ambush bits no native save holds, `0x1AE&08` and
-`0x1AE&40`, and Robo's Spekkio talk `0x0E2&01` stay nominated. The Factory
+`0x1AE&40`, and Robo's Spekkio talk `0x0E2&01` stay nominated, as do the Factory
+chests, which only the [stage 3b arrive hop](#stage-3b-from-robos-join-to-the-end-of-time)
+carries (change S3). The Factory
 map-init toggles `0x058&18` and Crane Room toggles `0x05C&0F` are scene bytes,
 never written, and a crane code `0x058&40` is unlisted. Events `0x1EC` (last battle lost) and `0x1EE`
 (battle-result scratch) are not part of the story record: they are read as 0,
@@ -1243,7 +1244,7 @@ The arrive hop writes, from the source:
   (Factory entered, Robo's console), `0x05C&20` (the B1 hatch), `0x0A8&40`
   (Gaspar's first talk), `0x1D0&03` (the password and the Power Core) and
   `0x150` from the template's Proto Dome choice (`0D` or `0E`) to `0C`, plus any
-  admitted chest the leg opened, such as the Factory chests below;
+  admitted chest the leg opened, the Factory chests below, and the Arris Dome console and rat-password bits `0x0A4&61`/`0x0EC&61` when the leg changed them on a 2300 A.D. revisit before the Factory (the 2300 A.D. band admits them; they are not pinned after the Factory, where `0x0A4&20` varies by route);
 - the three location tuples, and the save-point latch `0x1CF = 80` (the location
   writer sets it on this hop only, and only for the change `00` → `80`);
 - the roster, copied from the source: a recorded End of Time layout (Crono,
@@ -1313,23 +1314,27 @@ Not supported in the 3b window (the conversion is refused):
 Fallback: convert the save the ban names, or use a default profile, which keeps
 the target's story, party, location and techs.
 
-**Factory chests (change S3).** Admission table version 10 admits the Factory
-chests for every story profile (pickups are global, so stage 1a carries them
-too):
+**Factory chests (change S3).** The arrive hop alone carries the Factory chests
+a native save holds. The admission table keeps every Factory chest nominated, so
+stage 1a, the 2300 A.D. band (where a Factory chest without the Factory bits is
+no native state), the End of Time save point and the later world saves refuse
+them, and so does the arrive hop for 124, 126 and 127, which no save holds:
 
 | Chest | Event | Map, tile |
 |---|---|---|
 | 121 | `0x010&02` | `0x0E5` (Factory B1), (34,6) |
 | 122, 123 | `0x010&04`, `0x010&08` | `0x0E6`, (27,49) and (9,47) |
-| 124 to 127 | `0x010&10` to `0x010&80` | `0x0E7`, (35,8), (6,22), (20,28), (43,2) |
+| 125 | `0x010&20` | `0x0E7`, (6,22) |
 | 128, 129 | `0x011&01`, `0x011&02` | `0x0E9`, (19,40) and (19,41) |
 | 130 | `0x011&04` | `0x0EA`, (41,40) |
 | 131 | `0x011&08` | `0x0EB`, (46,21) |
 | 147, 148 | `0x013&08`, `0x013&10` | `0x103`, (62,40) and (62,41) |
 
 Native play set 121 to 123 on both platforms and 125, 128 to 131, 147 and 148 on
-DS only; no save holds 124, 126 or 127. The admission rests on the chest rule
-proven on both ROMs; Leg I of the gate is its gameplay acceptance. Other 2300
+DS only; no save holds 124, 126 or 127 (`0x0E7`, (35,8), (20,28) and (43,2)),
+which stay refused until a native or gate save shows them set. The admission
+rests on the chest rule proven on both ROMs; Leg I of the gate is its gameplay
+acceptance. Other 2300
 A.D. chests (120 in Lab 32, 132 to 134 in the Sewer Access, 139 to 146 in the
 Geno Dome) stay nominated and are refused.
 

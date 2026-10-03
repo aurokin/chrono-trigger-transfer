@@ -306,7 +306,7 @@ three same-lineage native pairs (section 1).
 
 | Owner | Writes |
 |---|---|
-| Event delta | `0x000` `3C → 4C`, `0x058` `00 → 05`, `0x05C` `00 → 20`, `0x0A8` `00 → 40`, `0x150` `0D/0E → 0C`, `0x1D0` `00 → 03`, and any admitted pickup or history bits (with S3, the Factory chests). Never `0x1CF` or `0x1E0` |
+| Event delta | `0x000` `3C → 4C`, `0x058` `00 → 05`, `0x05C` `00 → 20`, `0x0A8` `00 → 40`, `0x150` `0D/0E → 0C`, `0x1D0` `00 → 03`, any admitted pickup or history bits, the Factory chests of S3 a native save holds (121–123, 125, 128–131, 147, 148; this hop only, see the implementation note below), and the Arris Dome console and rat-password bits `0x0A4&61`/`0x0EC&61` when the leg changed them on a 2300 A.D. revisit before the Factory (2300 A.D. band masks; not pinned after the Factory). Never `0x1CF` or `0x1E0` |
 | Crossing (location) | The source's three tuples; `0x1CF = 80` (location-owned on this shape, only for `00 → 80`) |
 | Crossing (party) | The source's roster (a recorded End of Time layout). Joined stays `F8`. Exactly one membership loss is stripped |
 | Crossing (DS output) | Copies `(432,192)` (the save point's recorded world entry); `0x204A/0x2050/0x2129 = 2/0/80`; `0x2138 = template \| 01` |
@@ -625,3 +625,17 @@ so neither fallback F1 nor F2 is needed. `0x2082 = 05` survives a save-point
 re-save (native 00) with no visible effect; the first world-map entry, which
 rewrote this byte in the 2e step 0, belongs to Leg H. Variants 2 and 3 were
 synthetic diagnostic files, not converter outputs.
+
+## Implementation note (October 3, after review)
+
+- **S3 is scoped to the arrive hop.** Admitting the Factory chests in the table would have
+  made them global pickups, so stage 1a, the 2300 A.D. band (a Factory chest before the
+  Factory bits is no native state), the End of Time save point and the 2e hop would have
+  carried them. The table keeps every Factory chest nominated; the 3b window admits 121–123,
+  125, 128–131, 147 and 148 on the arrive hop only, set-only. 124, 126 and 127, set by no
+  save, stay refused until a native or gate save shows them set.
+- **Arris Dome bits on the arrive hop.** The union masks also carry `0x0A4&61` and
+  `0x0EC&61`. They stay: the 2300 A.D. map is open between Robo's join and the Factory, the
+  2b gate played these admitted bits on 2300 A.D. hops, and from `0x4C` on `0x0A4&20` varies
+  by route (41 on 249 local slots, 61 on 7), so no pin applies. They are listed in the write
+  table above.

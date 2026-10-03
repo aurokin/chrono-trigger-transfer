@@ -223,16 +223,17 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_s1_and_s3() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_and_s1() -> None:
+    """Change S3 lives in the 3b window, not here: the Factory chests stay nominated, so only
+    the arrive hop admits them."""
+
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
         if entry.admission == "admitted"
     }
-    # Stage 1a chests, chest 119 from change S1 of the stage 2b plan, and the Factory chests
-    # 121-131, 147 and 148 from change S3 of the stage 3b plan.
-    factory = (*range(121, 132), 147, 148)
-    chests = (9, 24, 28, 30, 109, 110, 111, 119, *factory, 208, 235, 246)
+    # Stage 1a chests, and chest 119 from change S1 of the stage 2b plan.
+    chests = (9, 24, 28, 30, 109, 110, 111, 119, 208, 235, 246)
     story_2a = {
         (0x000, 0xFF, "value"),
         (0x0A4, 0x01, "bitfield"),
@@ -300,6 +301,9 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_s1_and_s3() ->
     assert {
         (0x0EC, 0x10),
         (0x010, 0x01),
+        (0x010, 0x02),
+        (0x010, 0x10),
+        (0x013, 0x08),
         (0x011, 0x10),
         (0x058, 0x20),
         (0x004, 0x80),

@@ -4965,6 +4965,51 @@ def test_3b_arrive_carries_the_factory_chests_s3(fmt: StoryFormat) -> None:
     write_checked(plan, template)
 
 
+def _nominated(event: int, mask: int) -> str:
+    return (
+        f"{_UNSUPPORTED_3B}0x{event:03X}&{mask:02X} (nominated only). Convert a world save made "
+        "before this change, or use a default profile"
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_s3_admits_the_factory_chests_on_the_arrive_hop_only(fmt: StoryFormat) -> None:
+    """S3 is scoped to the arrive hop: the table keeps the Factory chests nominated, so stage
+    1a, the 2300 A.D. band (where chest 121 or 147 is no native state before the Factory), the
+    End of Time save point and the 2e hop refuse them; chests 124, 126 and 127, which no save
+    holds, are refused on the arrive hop too."""
+
+    history, template = _return(
+        fmt, _window(other(fmt), SOURCE_SLOT, {0x010: 0x02}), profile=_HISTORY[fmt]
+    )
+    assert_rejected(history, template, "0x010&02 is nominated only; not admitted for writing")
+    for event, mask in ((0x010, 0x02), (0x013, 0x08)):
+        plan, template = _return(fmt, _played(other(fmt), {event: mask}))
+        assert_rejected(plan, template, _nominated(event, mask))
+    plan, template = _return_3a(fmt, _before(other(fmt), SOURCE_SLOT, {0x010: 0x10}))
+    assert_rejected(plan, template, _nominated(0x010, 0x10))
+    plan, template = _return_2e(fmt, _medina(other(fmt), SOURCE_SLOT, {0x010: 0x40}))
+    assert_rejected(plan, template, _nominated(0x010, 0x40))
+    plan, template = _arrive(fmt, _arrived(other(fmt), {0x010: 0x12}))
+    _assert_reasons(
+        plan, template, _UNSUPPORTED_3B + "story events 0x010", _nominated(0x010, 0x10)
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a_factory_chest_cleared_on_the_arrive_hop_rejects(fmt: StoryFormat) -> None:
+    """D6 holds the arrive hop's chests set-only, like the table's admitted bitfields."""
+
+    plan, template = _arrive(
+        fmt,
+        _arrived(other(fmt)),
+        ancestor=_joined(other(fmt), 0x02, {0x010: 0x02}),
+        template=_joined(fmt, 0x02, {0x010: 0x02}, slot=TEMPLATE_SLOT),
+    )
+
+    _assert_reasons(plan, template, "pickup or flag cleared: 0x010&02")
+
+
 def test_3b_story_masks_are_kept_per_band() -> None:
     """D3' per band: a hop that ends in 2300 A.D. takes the 2300 A.D. masks, one that starts at
     the End of Time the later band's, and only a hop across the gap their union with the

@@ -1161,7 +1161,7 @@
     },
     {
       "id": "story-crossing-3b-arrive",
-      "description": "The stage 3b arrive hop (a 2300 A.D. world save at 0x3C returning an End of Time save-point source at 0x4C, with the Factory chests of change S3) is implemented but unplayed until its gameplay gate (legs G, H and I); only its DS boot (step 0 S0-0) has run. It is not part of any scenario.",
+      "description": "The stage 3b arrive hop (a 2300 A.D. world save at 0x3C returning an End of Time save-point source at 0x4C, which alone carries the Factory chests of change S3) is implemented but unplayed until its gameplay gate (legs G, H and I); only its DS boot (step 0 S0-0) has run. It is not part of any scenario.",
       "sources": [
         "docs/research/story-stage3b-plan.md",
         "docs/implementation/operator-guide.md",

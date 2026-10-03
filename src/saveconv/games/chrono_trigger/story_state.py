@@ -40,6 +40,24 @@ DS_MODE_BYTES: Final[tuple[tuple[int, tuple[int, ...]], ...]] = (
     (0x2129, (0x00, 0x01)),
 )
 DS_WORLD_SIZE: Final[int] = 4 + len(DS_MODE_BYTES)
+# A save-point save holds the save-point object's "standing on me" latch 0x1CF&80, a clear song
+# latch and a clear prison countdown (docs/research/story-stage3-plan.md, G3'b).
+SAVE_POINT_EVENTS: Final[tuple[tuple[int, int], ...]] = (
+    (0x1CF, 0x80),
+    (0x1ED, 0x00),
+    (0x197, 0x00),
+)
+
+
+class SavePoint(NamedTuple):
+    """A field save point: its primary map and tile (the facing is free) and, per
+    ``DS_MODE_BYTES`` offset, the DS mode values a save made on it holds."""
+
+    name: str
+    map_id: int
+    x: int
+    y: int
+    ds_modes: tuple[tuple[int, ...], ...]
 
 
 class _Layout(NamedTuple):
@@ -241,6 +259,44 @@ def world_save_problems(record: StoryRecord) -> tuple[str, ...]:
         if actual not in allowed
     )
     return tuple(problems)
+
+
+def save_point_problems(record: StoryRecord, point: SavePoint) -> tuple[str, ...]:
+    """Return why a record fails the save-point test of ``point`` (empty when it passes);
+    it replaces the world-save test for records of a field window."""
+
+    primary = record.locations[0]
+    problems: list[str] = []
+    if (primary.map_id, primary.x, primary.y) != (point.map_id, point.x, point.y):
+        problems.append(
+            f"primary 0x{primary.map_id:03X} ({primary.x},{primary.y}) is not {point.name} "
+            f"0x{point.map_id:03X} ({point.x},{point.y})"
+        )
+    problems.extend(
+        f"event 0x{index:03X} is 0x{record.events[index]:02X}, not 0x{value:02X}"
+        for index, value in SAVE_POINT_EVENTS
+        if record.events[index] != value
+    )
+    if record.ds_world is not None:
+        problems.extend(
+            f"DS 0x{offset:X} is {actual}, not {' or '.join(map(str, allowed))}"
+            for (offset, _), actual, allowed in zip(
+                DS_MODE_BYTES, record.ds_world.modes, point.ds_modes, strict=True
+            )
+            if actual not in allowed
+        )
+    return tuple(problems)
+
+
+def save_test(
+    record: StoryRecord, point: SavePoint | None
+) -> tuple[Literal["world-save", "save-point"], tuple[str, ...]]:
+    """The test a record takes, named, with its problems: the save-point test of ``point``
+    when one is given, else the world-save test."""
+
+    if point is None:
+        return "world-save", world_save_problems(record)
+    return "save-point", save_point_problems(record, point)
 
 
 def record_regions(record: StoryRecord) -> dict[str, bytes]:

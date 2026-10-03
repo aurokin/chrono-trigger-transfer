@@ -18,7 +18,11 @@ S1 of the same plan) admits chest 119, ``0x00F&80``, for every story profile. Ve
 story bitfields ``0x19A&40`` (Melchior's hut), ``0x1A3&02`` (Heckran Cave entered),
 ``0x1AE&01/02/04/10/20/80`` (Heckran Cave ambushes) and ``0x1F0&01`` (the vortex after
 Heckran); ``0x1AE&08`` and ``0x1AE&40``, never observed, are nominated. They are story
-entries, not history, so only the 2d window writes them.
+entries, not history, so only the 2d window writes them. Version 8 (stage 3a,
+docs/research/story-stage3-plan.md) adds the counter values ``0x4C`` and ``0x4D``, the story
+bitfield ``0x0E1&02`` (Spekkio's grant done) and the story value ``0x1E0&7F`` (magic
+access, observed ``0x00`` and ``0x47``), which only the tech plan writes; Robo's Spekkio talk
+``0x0E2&01`` is nominated.
 The table holds admission and evidence only; which window may change a story entry is set by the
 window list in ``planners/story_crossing.py``.
 """

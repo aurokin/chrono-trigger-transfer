@@ -1,19 +1,23 @@
-"""Opt-in story crossing, stages 2b and 2d: boundary crossings inside the crossing windows.
+"""Opt-in story crossing, stages 2b, 2d and 3a: boundary crossings inside the crossing windows.
 
 Implements the 2300 A.D. window, labelled 2b: docs/research/story-stage2-plan.md (2a, the
-Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), and
-the Medina-to-Zombor window, labelled 2d: docs/research/story-stage2c-plan.md (2c, Heckran
+Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), the
+Medina-to-Zombor window, labelled 2d: docs/research/story-stage2c-plan.md (2c, Heckran
 to Zombor across the 1000 A.D. -> 600 A.D. era change) extended by
-docs/research/story-stage2d-plan.md (2d, from Medina through Heckran Cave), for profiles
-that own ``story_crossing`` on top of ``story_history``. Every save of a hop must be a world
-save that resolves, by its story counter and primary world map, to a window of
-``WINDOWS``, and all of them to the same window (W2). A return also
-moves the counter and the window's story bits (through the story-history event writes), the
-window's key gain and the three location tuples, plus the DS world copies, from the source.
-The roster and joined mask must equal the ancestor's, except on a 2b join hop (ancestor at
-0x37, source at 0x3C), which writes the source's recorded roster layout, the joined mask
-and, on DS, Robo's name-entry and Extras bits. Gameplay acceptance is pending; the
-story-history planner rejects the whole conversion on any failure listed here.
+docs/research/story-stage2d-plan.md (2d, from Medina through Heckran Cave), and the End of
+Time window, labelled 3a: docs/research/story-stage3-plan.md (Spekkio's grant at the End of
+Time save point), for profiles that own ``story_crossing`` on top of ``story_history``. Every
+save of a hop must resolve, by its story counter and primary map, to a window of ``WINDOWS``,
+and all of them to the same window (W2). Saves of a world window are world saves; saves of a
+field window stand on its save point (G3'). A return also moves the counter and the window's
+story bits (through the story-history event writes) and the window's key gain; in a world
+window also the three location tuples, plus the DS world copies, from the source, while a
+field window keeps the template's location and every field byte. A return across Spekkio's
+grant moves the tech unit with it (``spekkio_unit``). The roster and joined mask must equal
+the ancestor's, except on a 2b join hop (ancestor at 0x37, source at 0x3C), which writes the
+source's recorded roster layout, the joined mask and, on DS, Robo's name-entry and Extras
+bits. Gameplay acceptance is pending; the story-history planner rejects the whole conversion
+on any failure listed here.
 """
 
 from __future__ import annotations
@@ -40,6 +44,12 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.party_state import MEMBERSHIP_REASON
 from saveconv.games.chrono_trigger.planners.player_state_guard import CHARACTER_FIELDS
 from saveconv.games.chrono_trigger.planners.source_inventory import KEY_LOSS_REASON
+from saveconv.games.chrono_trigger.planners.spekkio_unit import (
+    MAGIC_FIELD,
+    SPEKKIO_COUNTER,
+    crosses_spekkio,
+    output_failures,
+)
 from saveconv.games.chrono_trigger.planners.tech_registry import apply_tech_registry
 from saveconv.games.chrono_trigger.story_admission import AdmissionTable
 from saveconv.games.chrono_trigger.story_report import StoryStage, differing_events, story_stage
@@ -48,6 +58,8 @@ from saveconv.games.chrono_trigger.story_state import (
     JOINED_OFFSET,
     LOCATION_OFFSETS,
     ROSTER_OFFSET,
+    Location,
+    SavePoint,
     StoryFormat,
     StoryRecord,
     extract_story_record,
@@ -83,22 +95,24 @@ class Pin(NamedTuple):
 class Window(NamedTuple):
     """One story-crossing window.
 
-    ``pairs`` maps each window counter to the world map its saves stand on (W2).
-    ``story_masks`` are the story-class event bits the window may change (D3'); pickup and
-    history entries are global. ``ds_bytes`` are the DS-only bytes every window world save
-    holds (W3). ``pinned`` lists, per counter, the story bits W11 fixes, and ``magic`` the
-    magic-access bits W13 fixes at every counter. ``carried`` names the window's story bits
-    for the warning and the plan note.
+    ``pairs`` maps each window counter to the map its saves stand on (W2): a world map, or the
+    map of ``field``, the save point every save of a field window stands on (G3'). A field
+    window keeps the template's location. ``story_masks`` are the story-class event bits the
+    window may change (D3'); pickup and history entries are global. ``ds_bytes`` are the
+    DS-only bytes every window save holds (W3). ``pinned`` lists, per counter, the story bits
+    W11 fixes, and ``magic`` the magic-access bits W13 (W14 in 3a) fixes. ``carried`` names
+    the window's story bits for the warning and the plan note.
     """
 
-    stage: Literal["2b", "2d"]
+    stage: Literal["2b", "2d", "3a"]
     pairs: Mapping[int, int]
     story_masks: Mapping[int, int]
     ds_bytes: Mapping[int, int]
     bike_key_gain: bool
     pinned: Mapping[int, tuple[Pin, ...]]
     carried: str
-    magic: tuple[Pin, ...] = ()
+    magic: Mapping[int, tuple[Pin, ...]]
+    field: SavePoint | None = None
 
 
 def _ds_bytes(script_0x2138: int) -> dict[int, int]:
@@ -158,6 +172,7 @@ WINDOW_2B: Final[Window] = Window(
         0x3C: (Pin(0x148, 0x0F, (0x0F,)), Pin(0x154, 0x0F, (0x09,), RACE_BAN)),
     },
     carried="Arris Dome, Proto Dome, Lab 32 race",
+    magic={},
 )
 # The 2d route bans W11 names (stage 2d plan, section 4). The Bangor Dome ban replaces the
 # counter disagreement; the Medina and vortex bans follow it.
@@ -223,9 +238,35 @@ WINDOW_2D: Final[Window] = Window(
         0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN),
     },
     carried="Melchior's hut, Heckran Cave, Truce Canyon pillar, Jerky chain, Zenan Bridge",
-    magic=(Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,))),
+    magic=dict.fromkeys(
+        range(0x100), (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,)))
+    ),
 )
-WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2D)
+# The End of Time save point: script 0x11B object 13's tile on both ROMs. DS 0x204A/0x2050
+# hold 2/0 there; 0x2129 is 00 or 80 (W3 exempts it in this window).
+END_OF_TIME: Final[SavePoint] = SavePoint(
+    "the End of Time save point", 0x1D0, 24, 22, ((2,), (0,), (0x00, 0x80))
+)
+# Every 3a save: Gaspar's first talk 0x0A8&40, and Proto Dome cleared to 0x0C (W14).
+_AT_END_OF_TIME: Final[tuple[Pin, ...]] = (Pin(0x0A8, 0x40, (0x40,)), Pin(0x150, 0x0F, (0x0C,)))
+# The End of Time window: Spekkio's grant at the save point (counter 0x4C -> 0x4D). The
+# counter and 0x0E1&02 travel by the event delta; magic access 0x1E0&7F is a story mask so
+# that D3' and D5 judge it, but only the tech plan writes it. W14 pins it per counter.
+WINDOW_3A: Final[Window] = Window(
+    stage="3a",
+    pairs=dict.fromkeys((0x4C, SPEKKIO_COUNTER), END_OF_TIME.map_id),
+    story_masks={_COUNTER: 0xFF, 0x0E1: 0x02, _MAGIC_ACCESS: 0x7F},
+    ds_bytes={offset: value for offset, value in _ds_bytes(0x07).items() if offset != 0x2129},
+    bike_key_gain=False,
+    pinned=dict.fromkeys((0x4C, SPEKKIO_COUNTER), _AT_END_OF_TIME),
+    carried="Spekkio's flag 0x0E1&02",
+    magic={
+        0x4C: (Pin(_MAGIC_ACCESS, 0x7F, (0x00,)), Pin(0x0E1, 0x02, (0x00,))),
+        SPEKKIO_COUNTER: (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,))),
+    },
+    field=END_OF_TIME,
+)
+WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2D, WINDOW_3A)
 
 # The route bans (stage 2d plan, section 4; stage 2c plan, section 2; stage 2b plan, section
 # 4): reachable states a window rejects, each named with its fallback. The Gold Helm and race
@@ -248,10 +289,21 @@ FACTORY_BAN: Final[str] = (
     "entering the Factory (0x058). Convert a world save made before entering it, or use a "
     "default profile"
 )
+# The 3a route bans (stage 3 plan, section 3): Robo's grant (0x1E0&08, never played) or his
+# talk (0x0E2&01, nominated), and a won Spekkio fight (0x0E1&04..80, prizes not listed). Like
+# every route ban they are named in whichever window the change is refused.
+ROBO_BAN: Final[str] = (
+    "Spekkio's grant or talk with Robo in the party (0x1E0&08, 0x0E2&01). Use a default "
+    "profile, which keeps the target's story and techs"
+)
+FIGHT_BAN: Final[str] = (
+    "a won Spekkio fight (0x0E1&FC). Convert a save made before the fight, or use a default profile"
+)
 # Nominated entries whose change is a named route ban, by (event, mask).
 _NOMINATED_BANS: Final[dict[tuple[int, int], str]] = {
     (0x004, 0x80): CHEST_31_BAN,
     (0x058, 0x25): FACTORY_BAN,
+    (0x0E2, 0x01): ROBO_BAN,
 }
 POWER_TAB_BAN: Final[str] = (
     "the Proto Dome Power Tab (0x14A&01). Convert a world save made before collecting it, or "
@@ -274,6 +326,8 @@ _CHANGE_BANS: Final[dict[tuple[int, int], str]] = {
     (0x14A, 0x01): POWER_TAB_BAN,
     (0x1AE, 0x08): ambush_ban(0x08),
     (0x1AE, 0x40): ambush_ban(0x40),
+    (0x0E1, 0xFC): FIGHT_BAN,
+    (_MAGIC_ACCESS, 0x08): ROBO_BAN,
 }
 _KEY_FEATURE: Final[str] = "canonical.inventory.key_item"
 # The (field, message) of each ordinary-plan note that the location writes make obsolete;
@@ -336,6 +390,19 @@ def stage_warning(event_bytes: int, window: Window) -> str:
             "racing or winning the race, or the Bike Key and Robo's join in one conversion; "
             "convert a world save made before them, or use a default profile."
         )
+    if window.stage == "3a":
+        return (
+            "Experimental story crossing, stage 3a (gameplay acceptance pending): "
+            f"{event_bytes} event byte(s) take the admitted counter and {window.carried} "
+            "changed on the other platform at the End of Time save point; Spekkio's grant "
+            "moves with the tech unit (magic access 0x1E0, tech counts, masks and TP). The "
+            "location and every field byte stay target-owned, as do the DS-only bytes (the DS "
+            "music history 0x20B6 keeps the template's value), the roster, joined mask, keys, "
+            "inn, fair and other events. Not supported in the 3a window: a save away from the "
+            "End of Time save point, Spekkio's grant or talk with Robo in the party, a won "
+            "Spekkio fight, or play past the grant; convert a save made before them, or use a "
+            "default profile."
+        )
     return (
         "Experimental story crossing, stage 2d (gameplay acceptance pending): "
         f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or Truce "
@@ -355,6 +422,49 @@ def window_of(record: StoryRecord) -> Window | None:
 
     counter, map_id = record.events[_COUNTER], record.locations[0].map_id
     return next((window for window in WINDOWS if window.pairs.get(counter) == map_id), None)
+
+
+def save_point_of(record: StoryRecord) -> SavePoint | None:
+    """G3': the save point of the record's window when that is a field window. The save-point
+    test then replaces the world-save test for the record on a crossing profile."""
+
+    window = window_of(record)
+    return None if window is None else window.field
+
+
+def tech_owns_magic(window: Window | None) -> bool:
+    """Whether only the tech plan writes 0x1E0 in ``window``: the window spans Spekkio's grant,
+    so the event delta skips it and the planned output reads it from the tech plan."""
+
+    return window is not None and min(window.pairs) < SPEKKIO_COUNTER <= max(window.pairs)
+
+
+def crosses_grant(hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Window | None) -> bool:
+    """A return across Spekkio's grant: all three records resolve to ``window``, the ancestor
+    below 0x4D and the source at or above it. W5' then replaces W5 (``spekkio_unit``)."""
+
+    ancestor, source, _ = hop
+    return (
+        window is not None
+        and all(window_of(record) is window for record in hop)
+        and crosses_spekkio(ancestor, source)
+    )
+
+
+def same_save_point(left: StoryRecord, right: StoryRecord) -> bool:
+    """A1': both records resolve to one field window. Their primaries are then compared on
+    map and tile only, because the facing is template-owned."""
+
+    point = save_point_of(left)
+    return point is not None and save_point_of(right) is point
+
+
+def _same_place(left: StoryRecord, right: StoryRecord) -> bool:
+    """Whether two records stand at the same primary location (A1' in a field window)."""
+
+    if same_save_point(left, right):
+        return left.locations[0][:3] == right.locations[0][:3]
+    return left.locations[0] == right.locations[0]
 
 
 def hop_window(records: Iterable[StoryRecord]) -> Window | None:
@@ -431,12 +541,13 @@ def _pin_failures(label: str, events: bytes, pin: Pin, window: Window, subject: 
 
 
 def _pinned_failures(label: str, events: bytes, window: Window) -> list[str]:
-    """W11: the story bits the window pins at the counter of ``events``; W13: the magic
-    access it pins at every counter."""
+    """W11: the story bits the window pins at the counter of ``events``; W13 (W14): the
+    magic access it pins there."""
 
+    counter = events[_COUNTER]
     pins = [
-        *((pin, "story bits and counter") for pin in window.pinned.get(events[_COUNTER], ())),
-        *((pin, "magic access and story counter") for pin in window.magic),
+        *((pin, "story bits and counter") for pin in window.pinned.get(counter, ())),
+        *((pin, "magic access and story counter") for pin in window.magic.get(counter, ())),
     ]
     return [
         reason
@@ -592,9 +703,9 @@ def report_stage(
     baseline: SidecarStory | UnreadableSidecarStory | None,
 ) -> StoryStage:
     """The ``stage`` a story report names. Crossing profiles name the window the hop resolves
-    to (its ancestor, when the sidecar holds a readable one, source and template): "2b" or
-    "2d". A crossing hop without one window, which W2 rejects, names "2d", the latest window
-    the profiles implement. Other profiles report ``story_stage``."""
+    to (its ancestor, when the sidecar holds a readable one, source and template): "2b", "2d"
+    or "3a". A crossing hop without one window, which W2 rejects, names "2d", as it did before
+    3a. Other profiles report ``story_stage``."""
 
     if not profile.can_write(CROSSING_GROUP):
         return story_stage(profile)
@@ -607,6 +718,26 @@ def report_stage(
             records.append(record_from_regions(baseline.ancestor, source_format))
     window = hop_window(records)
     return "2d" if window is None else window.stage
+
+
+def report_save_points(
+    profile: CapabilityProfile,
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    template_slot: bytes,
+    template_format: StoryFormat,
+) -> tuple[SavePoint | None, SavePoint | None]:
+    """The save points whose test the story report applies to the source and template in
+    place of the world-save test, as the planner does: on crossing profiles, each record's
+    field window's save point."""
+
+    if not profile.can_write(CROSSING_GROUP):
+        return None, None
+    return (
+        save_point_of(extract_story_record(source_slot, source_format)),
+        save_point_of(extract_story_record(template_slot, template_format)),
+    )
 
 
 def _key_entry(index: int) -> int:
@@ -733,16 +864,16 @@ def _merged_events(ancestor: StoryRecord, source: StoryRecord, template: StoryRe
 
 
 def _output_failures(
-    source: StoryRecord, output: bytes, keys: Sequence[int], window: Window | None
+    location: Location, output: bytes, keys: Sequence[int], window: Window | None
 ) -> list[str]:
     """W10 on the planned output; with one hop window also L1 (the output's counter and the
-    written primary map form a window pair), W11 and W13."""
+    primary map at ``location``, the written or kept one, form a window pair), W11 and W13."""
 
     counter = output[_COUNTER]
     reasons = _two_way_failures("planned output", counter, keys)
     if window is None:
         return reasons
-    map_id = source.locations[0].map_id
+    map_id = location.map_id
     if window.pairs.get(counter) != map_id:
         reasons.append(
             f"planned output counter 0x{counter:02X} on map 0x{map_id:03X} is not a pair of "
@@ -752,6 +883,44 @@ def _output_failures(
     return reasons
 
 
+def _magic_write_failures(
+    plan: ConversionPlan,
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    template_slot: bytes,
+    window: Window | None,
+) -> list[str]:
+    """W5: the tech planner writes (source & 0x7F) | (template & 0x80) to event 0x1E0, and no
+    record of the hop differs there. A return across Spekkio's grant replaces it with the
+    planned-output part of W5' and M1 (``spekkio_unit.output_failures``)."""
+
+    if crosses_grant(hop, window):
+        return output_failures(plan, hop, template_slot)
+    ancestor, source, template = hop
+    magic = template.events[_MAGIC_ACCESS]
+    planned_magic = [write.value_preview for write in plan.writes if write.field == MAGIC_FIELD]
+    if {ancestor.events[_MAGIC_ACCESS], source.events[_MAGIC_ACCESS]} != {magic} or (
+        planned_magic != [magic]
+    ):
+        return ["magic access 0x1E0 must agree with the tech plan"]
+    return []
+
+
+def _planned_output(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Window | None
+) -> bytes:
+    """The planned output's events. Where the tech plan alone writes 0x1E0, the output holds
+    its write, or the template's byte when it writes none."""
+
+    ancestor, source, template = hop
+    output = bytearray(_merged_events(ancestor, source, template))
+    if tech_owns_magic(window):
+        planned = [write.value_preview for write in plan.writes if write.field == MAGIC_FIELD]
+        output[_MAGIC_ACCESS] = next(
+            (value for value in planned if isinstance(value, int)), template.events[_MAGIC_ACCESS]
+        )
+    return bytes(output)
+
+
 def return_failures(
     plan: ConversionPlan,
     hop: tuple[StoryRecord, StoryRecord, StoryRecord],
@@ -759,9 +928,10 @@ def return_failures(
     key_entry: int | None,
     window: Window | None,
 ) -> list[str]:
-    """The counter regression, D7, W5, W6, W8, W10, L1, W11 and W13 on the planned output of
-    ``hop`` (ancestor, source, template), and in the 2b window ``join_failures``. W2, W3,
-    W10, W11 and J1-J3 on the records are ``hop_failures``."""
+    """The counter regression, D7, W5 (W5' and M1 across Spekkio's grant), W6, W8, W10, L1,
+    W11 and W13 on the planned output of ``hop`` (ancestor, source, template), and in the 2b
+    window ``join_failures``. W2, W3, W10, W11 and J1-J3 on the records are
+    ``hop_failures``."""
 
     ancestor, source, template = hop
     reasons: list[str] = []
@@ -778,25 +948,18 @@ def return_failures(
     ]
     if disagree:
         reasons.append("template and ancestor disagree at " + ", ".join(disagree))
-    # W5: the tech planner writes (source & 0x7F) | (template & 0x80) to event 0x1E0.
-    magic = template.events[_MAGIC_ACCESS]
-    planned_magic = [
-        write.value_preview
-        for write in plan.writes
-        if write.field == "canonical.techs.magic_access_mask"
-    ]
-    if {ancestor.events[_MAGIC_ACCESS], source.events[_MAGIC_ACCESS]} != {magic} or (
-        planned_magic != [magic]
-    ):
-        reasons.append("magic access 0x1E0 must agree with the tech plan")
+    reasons.extend(_magic_write_failures(plan, hop, template_slot, window))
     keys = key_failure(plan, ancestor, source, template, template_slot, window)
     if keys is not None:
         reasons.append(keys)
-    if template.locations[0] != ancestor.locations[0]:
+    if not _same_place(template, ancestor):
         reasons.append("template location differs from the ancestor")
     gained = [] if key_entry is None else [BIKE_KEY]
-    output = _merged_events(ancestor, source, template)
-    reasons.extend(_output_failures(source, output, [*_key_ids(template), *gained], window))
+    # L1': a field window keeps the template's location, so its map is the output's.
+    kept = window is not None and window.field is not None
+    location = (template if kept else source).locations[0]
+    output = _planned_output(plan, hop, window)
+    reasons.extend(_output_failures(location, output, [*_key_ids(template), *gained], window))
     reasons.extend(join_failures(plan, hop, window))
     return reasons
 
@@ -849,19 +1012,27 @@ def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[
 
 
 def crossing_plan(
-    plan: ConversionPlan, source: StoryRecord, template: StoryRecord, key_entry: int | None
+    plan: ConversionPlan,
+    source: StoryRecord,
+    template: StoryRecord,
+    key_entry: int | None,
+    window: Window,
 ) -> ConversionPlan:
-    """Add the Bike Key, location and DS world-copy writes of an accepted return.
+    """Add the Bike Key, location and DS world-copy writes of an accepted return. A field
+    window writes no location: the template stands at the same save point, so its location
+    notes stay.
 
     Call only after every check passed: on SNES the Bike Key pair replaces the
     source-inventory writes of its index, which the player guard requires to exist.
     """
 
-    writes = _location_writes(source, template.format_id)
+    kept = window.field is not None
+    writes = [] if kept else _location_writes(source, template.format_id)
+    notes = frozenset[tuple[str, str]]() if kept else _LOCATION_NOTES
     features = [
         feature
         for feature in plan.preserved_target_features
-        if (feature.field, feature.reason) not in _LOCATION_NOTES
+        if (feature.field, feature.reason) not in notes
     ]
     replaced: set[str] = set()
     if key_entry is not None:
@@ -885,9 +1056,7 @@ def crossing_plan(
             *(w for w in plan.writes if not (w.planner == "inventory" and w.field in replaced)),
             *writes,
         ),
-        issues=tuple(
-            issue for issue in plan.issues if (issue.field, issue.message) not in _LOCATION_NOTES
-        ),
+        issues=tuple(issue for issue in plan.issues if (issue.field, issue.message) not in notes),
         preserved_target_features=tuple(features),
     )
 

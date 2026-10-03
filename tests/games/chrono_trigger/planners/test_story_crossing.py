@@ -1,12 +1,15 @@
 """Synthetic tests for the story crossing: the 2300 A.D. window, labelled 2b (the Bike Key
 boundary, docs/research/story-stage2-plan.md, and Robo's join,
-docs/research/story-stage2b-plan.md), and the Medina-to-Zombor window, labelled 2d (2c,
-docs/research/story-stage2c-plan.md, extended by docs/research/story-stage2d-plan.md)."""
+docs/research/story-stage2b-plan.md), the Medina-to-Zombor window, labelled 2d (2c,
+docs/research/story-stage2c-plan.md, extended by docs/research/story-stage2d-plan.md), and
+the End of Time save-point window, labelled 3a (docs/research/story-stage3-plan.md), with
+local-data checks that skip when the native saves are absent."""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from collections.abc import Callable
 from dataclasses import replace
@@ -56,33 +59,49 @@ from saveconv.games.chrono_trigger.planners.party_state import (
     UNKNOWN_POSITIONS_REASON,
 )
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
+from saveconv.games.chrono_trigger.planners.spekkio_unit import (
+    grant_failures,
+    grant_write_failures,
+    output_failures,
+    spekkio_tech_plan,
+)
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     BANGOR_BAN,
     BIKE_KEY_AND_JOIN_BAN,
     CHEST_31_BAN,
     DECLINED_VORTEX_BAN,
+    END_OF_TIME,
     FACTORY_BAN,
+    FIGHT_BAN,
     GOLD_HELM_BAN,
     INN_BAN,
     JOIN_LAYOUTS,
     MEDINA_DOOR_BAN,
     POWER_TAB_BAN,
     RACE_BAN,
+    ROBO_BAN,
     SWAP_BAN,
     WINDOW_2B,
     WINDOW_2D,
+    WINDOW_3A,
     ambush_ban,
+    crosses_grant,
     hop_failures,
     join_plan,
     key_failure,
     report_stage,
     return_failures,
+    tech_owns_magic,
     window_of,
     without_join_loss,
 )
 from saveconv.games.chrono_trigger.planners.story_history import (
     NO_SIDECAR_WARNING,
     apply_story_history,
+)
+from saveconv.games.chrono_trigger.planners.techs import (
+    TECH_PRESERVATION_REASONS,
+    TechPreservedFeature,
 )
 from saveconv.games.chrono_trigger.story_report import StoryReportPayload
 from saveconv.games.chrono_trigger.story_state import (
@@ -93,7 +112,9 @@ from saveconv.games.chrono_trigger.story_state import (
     StoryFormat,
     StoryRecord,
     extract_story_record,
+    save_point_problems,
 )
+from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
 _CROSSING: dict[StoryFormat, CapabilityProfile] = {
     "ds-raw": CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
@@ -212,6 +233,7 @@ def _apply(
         ordinary,
         source_slot=source.slot,
         source_format=source.fmt,
+        source_ir=source.ir,
         template_slot=template.slot,
         template_format=template.fmt,
         target=template.ir,
@@ -2696,7 +2718,9 @@ def _n5(fmt: StoryFormat, roster: bool) -> tuple[ConversionPlan, Save, list[str]
         [
             _PLAYER_GUARD,
             f"not supported in the 2d window: {scope}",
-            "0x1E0 bits 0x08 have no entry",
+            # Since table version 8 (3a) 0x1E0&7F is a value entry, and Robo's bit a route ban.
+            "0x1E0&7F value 0x4F was never observed natively",
+            f"not supported in the 2d window: {ROBO_BAN}",
             "0x1E2 bits 0x01 have no entry",
             _W5,
             _w5a("0x4F (Crono, Marle, Lucca, Robo)"),
@@ -2728,8 +2752,9 @@ def _n7(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         [
             _PLAYER_GUARD,
             _MAGIC + "source 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
+            # 0x00 is an observed value of the 0x1E0&7F entry (table version 8), so D3' and
+            # W13 reject it here, not D5.
             "not supported in the 2d window: story events 0x1E0",
-            "0x1E0 bits 0x47 have no entry",
             _W5,
             _w5a("0x00 (none)"),
             _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
@@ -2944,3 +2969,1013 @@ def test_a_first_hop_differing_in_the_power_tab_and_portal_count_names_only_the_
     _assert_reasons(
         plan, template, "not a first-hop pair: events differ outside history entries: 0x14A"
     )
+
+
+# Stage 3a (docs/research/story-stage3-plan.md): Spekkio's grant at the End of Time save point.
+
+_EOT = 0x1D0
+_EOT_TILE = (24, 22)
+# The secondary is Spekkio's room on both platforms at 0x4C and 0x4D.
+_SPEKKIO_ROOM = (0x1D1, 5, 15, 0)
+# Gaspar's first talk, Proto Dome cleared and the save-point latch: every 3a save (W14, G3').
+_EOT_EVENTS = {0x0A8: 0x40, 0x150: 0x0C, 0x1CF: 0x80}
+_EOT_KEYS = {_BIKE_KEY: 1, _KEY: 1}
+# DS mode bytes on the save point (0x2129 holds bit 7 at field saves) and the window value.
+_EOT_DS = {0x204A: 2, 0x2050: 0, 0x2129: 0x80, 0x2138: 0x07}
+# Before the grant, as in s10: Crono and Lucca hold two single techs, Marle one.
+_BEFORE_TECHS = {0: (2, 0xC0), 1: (1, 0x80), 2: (2, 0xC0)}
+_GRANT_TP = {0: 0xA0, 1: 0x96, 2: 0xA0}
+# Crono, Marle and Lucca: the active party of ROSTER, granted 0x47.
+_CREW = (0, 1, 2)
+_UNIT = "Spekkio's grant must move as one unit: "
+_KEEPS = _UNIT + "the tech plan keeps the template's magic access"
+_G2 = _UNIT + "techs or TP differ from the origin beyond the grant: "
+_W14_OUTPUT = _MAGIC + "planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41"
+_UNSUPPORTED_3A = "not supported in the 3a window: "
+
+
+def _g1(held: str) -> str:
+    return (
+        f"{_UNIT}source magic access {held} is not the grant to the active party "
+        "{Crono, Marle, Lucca}"
+    )
+
+
+def _member_offsets(fmt: StoryFormat, member: int) -> tuple[int, int, int, int]:
+    """Slot offsets of one member's tech count, single mask, next-tech TP and total TP."""
+
+    if fmt == "ds-raw":
+        base = ds.STATUS_BLOCK_OFFSET + member * ds.STATUS_BLOCK_SIZE
+        return (
+            ds.TECH_COUNTS_OFFSET + member,
+            ds.TECH_SINGLE_MASKS_OFFSET + member,
+            base + ds.CHAR_NEXT_TECH_TP_OFFSET,
+            base + ds.CHAR_TOTAL_TP_OFFSET,
+        )
+    base = snes.CHARACTER_BLOCK_OFFSET + member * snes.CHARACTER_BLOCK_SIZE
+    return (
+        snes.TECH_COUNTS_OFFSET + member,
+        snes.TECH_SINGLE_MASKS_OFFSET + member,
+        base + snes.CHAR_NEXT_TECH_TP_OFFSET,
+        base + snes.CHAR_TOTAL_TP_OFFSET,
+    )
+
+
+def _tech_patch(fmt: StoryFormat, granted: tuple[int, ...]) -> dict[int, int]:
+    """Counts, single masks and next-tech TP (low byte) of Crono, Marle and Lucca, with the
+    grant's for each ``granted`` member."""
+
+    patch: dict[int, int] = {}
+    for member, (count, mask) in _BEFORE_TECHS.items():
+        count_at, mask_at, tp_at, _ = _member_offsets(fmt, member)
+        taught = member in granted
+        patch[count_at] = 3 if taught else count
+        patch[mask_at] = mask | 0xE0 if taught else mask
+        patch[tp_at] = _GRANT_TP[member] if taught else 0
+    return patch
+
+
+def _eot(
+    fmt: StoryFormat,
+    slot: int,
+    counter: int,
+    events: dict[int, int] | None = None,
+    *,
+    granted: tuple[int, ...] = (),
+    at: tuple[int, int] = _EOT_TILE,
+    facing: int = 0,
+    map_id: int = _EOT,
+    patch: dict[int, int] | None = None,
+) -> Save:
+    """A save on the End of Time save point at ``counter``; the ``granted`` members hold
+    Spekkio's grant (their techs, 0x1E0 and 0x0E1&02). DS saves hold the save point's mode
+    bytes and the 3a window value 0x2138 = 07."""
+
+    grant = {0x0E1: 0x02, 0x1E0: 0x40 | sum(1 << m for m in granted)} if granted else {}
+    field = dict(_EOT_DS) if fmt == "ds-raw" else {}
+    return _window(
+        fmt,
+        slot,
+        _EOT_EVENTS | grant | (events or {}),
+        counter=counter,
+        at=at,
+        last=_SPEKKIO_ROOM,
+        keys=_EOT_KEYS,
+        map_id=map_id,
+        patch={
+            **field,
+            **_tech_patch(fmt, granted),
+            LOCATION_OFFSETS[fmt][0] + 4: facing,
+            **(patch or {}),
+        },
+    )
+
+
+def _before(fmt: StoryFormat, slot: int, events: dict[int, int] | None = None) -> Save:
+    """A 0x4C save before Spekkio's grant."""
+
+    return _eot(fmt, slot, 0x4C, events)
+
+
+def _after(
+    fmt: StoryFormat,
+    slot: int,
+    events: dict[int, int] | None = None,
+    *,
+    at: tuple[int, int] = _EOT_TILE,
+    patch: dict[int, int] | None = None,
+) -> Save:
+    """A 0x4D save after the grant to Crono, Marle and Lucca."""
+
+    return _eot(fmt, slot, 0x4D, events, granted=_CREW, at=at, patch=patch)
+
+
+def _return_3a(
+    fmt: StoryFormat,
+    source: Save,
+    *,
+    ancestor: Save | None = None,
+    template: Save | None = None,
+    profile: CapabilityProfile | None = None,
+) -> tuple[ConversionPlan, Save]:
+    """Return ``source`` into ``fmt`` onto a 0x4C origin whose hop is a 0x4C ancestor."""
+
+    return _return(
+        fmt,
+        source,
+        ancestor=ancestor or _before(other(fmt), SOURCE_SLOT),
+        template=template or _before(fmt, TEMPLATE_SLOT),
+        profile=profile,
+    )
+
+
+def _tech_writes(plan: ConversionPlan) -> dict[str, object]:
+    return {w.field: w.value_preview for w in plan.writes if w.field.startswith("canonical.techs")}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("counter", [0x4C, 0x4D])
+def test_3a_saves_resolve_to_the_field_window_and_anchor_without_a_write(
+    fmt: StoryFormat, counter: int
+) -> None:
+    """Tests 1 and 2: both 3a counters on the save point resolve to 3a and pass the
+    save-point test; an anchor between them writes no story byte, whatever their facing."""
+
+    granted = _CREW if counter == 0x4D else ()
+    source = _eot(other(fmt), SOURCE_SLOT, counter, granted=granted, facing=1)
+    template = _eot(fmt, TEMPLATE_SLOT, counter, granted=granted, facing=2)
+    record = extract_story_record(source.slot, source.fmt)
+
+    plan = _plan(source, template)
+
+    assert window_of(record) is WINDOW_3A
+    assert save_point_problems(record, END_OF_TIME) == ()
+    assert _story_writes(plan) == []
+    assert NO_SIDECAR_WARNING in plan.warnings
+    write_checked(plan, template)
+
+
+_SAVE_POINT_FAILURES: dict[str, tuple[dict[int, int], tuple[int, int], str]] = {
+    "off the tile": ({}, (24, 23), "primary 0x1D0 (24,23) is not the End of Time save point "),
+    "latch clear": ({0x1CF: 0x00}, _EOT_TILE, "event 0x1CF is 0x00, not 0x80"),
+    "song latch": ({0x1ED: 0x01}, _EOT_TILE, "event 0x1ED is 0x01, not 0x00"),
+    "prison countdown": ({0x197: 0x03}, _EOT_TILE, "event 0x197 is 0x03, not 0x00"),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("case", sorted(_SAVE_POINT_FAILURES))
+def test_the_save_point_test_names_each_failure(fmt: StoryFormat, case: str) -> None:
+    events, at, problem = _SAVE_POINT_FAILURES[case]
+    record = extract_story_record(_before(fmt, SOURCE_SLOT, events).slot, fmt)
+    if at != _EOT_TILE:
+        record = replace(record, locations=(Location(_EOT, *at, 0), *record.locations[1:]))
+
+    (failure,) = save_point_problems(record, END_OF_TIME)
+
+    assert failure.startswith(problem)
+
+
+@pytest.mark.parametrize(
+    ("offset", "value", "problem"),
+    [(0x2050, 2, "DS 0x2050 is 2, not 0"), (0x2129, 0x01, "DS 0x2129 is 1, not 0 or 128")],
+)
+def test_the_save_point_test_holds_the_ds_mode_bytes(offset: int, value: int, problem: str) -> None:
+    record = extract_story_record(_eot("ds-raw", 0, 0x4C, patch={offset: value}).slot, "ds-raw")
+
+    assert save_point_problems(record, END_OF_TIME) == (problem,)
+    clear = extract_story_record(_eot("ds-raw", 0, 0x4C, patch={0x2129: 0x00}).slot, "ds-raw")
+    assert save_point_problems(clear, END_OF_TIME) == ()
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_a1_prime_compares_the_primary_without_the_facing_but_with_the_tile(
+    fmt: StoryFormat,
+) -> None:
+    """Test 2: a 3a anchor whose primaries differ only in facing passes (above); one a tile
+    off rejects, by the join and by the save-point test."""
+
+    template = _before(fmt, TEMPLATE_SLOT)
+    source = _eot(other(fmt), SOURCE_SLOT, 0x4C, at=(24, 23))
+
+    _assert_reasons(
+        _plan(source, template),
+        template,
+        "source fails the save-point test: primary 0x1D0 (24,23) is not the End of Time save "
+        "point 0x1D0 (24,22)",
+        "not a first-hop pair: primary differs",
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_3a_return_writes_the_counter_spekkio_flag_and_the_tech_unit(fmt: StoryFormat) -> None:
+    """Test 3: a 4C -> 4D return writes the counter and 0x0E1 as events and the tech unit
+    through the tech plan under O1: no location, DS world copy or 0x1E0 event write, no loss,
+    and the output equals the native 4D save in events, tuples and techs. A template facing
+    another way than the ancestor is template-owned (A1')."""
+
+    template = _eot(fmt, TEMPLATE_SLOT, 0x4C, facing=1)
+    plan, _ = _return_3a(fmt, _after(other(fmt), SOURCE_SLOT), template=template)
+
+    assert _story_writes(plan) == _event_writes(fmt, {0x000: 0x4D, 0x0E1: 0x02})
+    techs = _tech_writes(plan)
+    assert techs["canonical.techs.magic_access_mask"] == 0x47
+    assert [techs[f"canonical.techs.counts[{m}]"] for m in range(3)] == [3, 3, 3]
+    assert [techs[f"canonical.techs.single_masks[{m}]"] for m in range(3)] == [0xE0] * 3
+    tp = {w.field: w.value_preview for w in plan.writes if w.field.endswith("next_tech_tp")}
+    assert [tp[f"canonical.characters.{n}.next_tech_tp"] for n in ("Crono", "Marle", "Lucca")] == [
+        0xA0,
+        0x96,
+        0xA0,
+    ]
+    registry = [w for w in plan.writes if w.field.startswith("canonical.techs.ds_tech_registry")]
+    assert bool(registry) == (fmt == "ds-raw")
+    assert plan.losses == ()
+    assert not any(f.field == "canonical.techs" for f in plan.preserved_target_features)
+    (warning,) = [w for w in plan.warnings if "story crossing" in w]
+    assert "stage 3a" in warning and "0x20B6" in warning
+    output_slot = _output_slot(write_checked(plan, template), fmt)
+    output = extract_story_record(output_slot, fmt)
+    native = _eot(fmt, TEMPLATE_SLOT, 0x4D, granted=_CREW, facing=1)
+    assert output.events == extract_story_record(native.slot, fmt).events
+    assert output.locations == extract_story_record(template.slot, fmt).locations
+    for member in range(3):
+        count_at, mask_at, tp_at, _ = _member_offsets(fmt, member)
+        assert [output_slot[at] for at in (count_at, mask_at, tp_at)] == [
+            native.slot[at] for at in (count_at, mask_at, tp_at)
+        ]
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("counter", [0x4C, 0x4D])
+def test_3a_returns_that_stay_on_one_side_of_the_grant_need_no_override(
+    fmt: StoryFormat, counter: int
+) -> None:
+    """Continuation (K1, K2): a return between two saves at one counter has an empty story
+    delta and writes the techs as the ordinary plan does."""
+
+    granted = _CREW if counter == 0x4D else ()
+    plan, template = _return_3a(
+        fmt,
+        _eot(other(fmt), SOURCE_SLOT, counter, granted=granted),
+        ancestor=_eot(other(fmt), SOURCE_SLOT, counter, granted=granted),
+        template=_eot(fmt, TEMPLATE_SLOT, counter, granted=granted),
+    )
+
+    assert _story_writes(plan) == []
+    assert _tech_writes(plan)["canonical.techs.magic_access_mask"] == (0x47 if granted else 0)
+    write_checked(plan, template)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_default_profiles_keep_the_magic_access_preservation(fmt: StoryFormat) -> None:
+    """Not a control: Leg A's source with a default profile keeps the template's techs and
+    story (de1e3d1), and the preserved unit carries the typed code."""
+
+    source, template = _after(other(fmt), SOURCE_SLOT), _before(fmt, TEMPLATE_SLOT)
+    profile = get_target_profile("chrono_trigger.ds.default")
+    if fmt == "snes-raw":
+        profile = get_write_target_profile("chrono_trigger.snes.default")
+
+    plan = _plan(source, template, None, profile)
+
+    (feature,) = [f for f in plan.preserved_target_features if f.field == "canonical.techs"]
+    assert isinstance(feature, TechPreservedFeature) and feature.code == "magic_access"
+    assert _tech_writes(plan) == {}
+    assert _story_writes(plan) == []
+
+
+def _magic_plan(fmt: StoryFormat) -> tuple[ConversionPlan, Save, Save]:
+    """The ordinary crossing plan of Leg A's pair: the tech unit kept for magic access."""
+
+    source, template = _after(other(fmt), SOURCE_SLOT), _before(fmt, TEMPLATE_SLOT)
+    return _ordinary(source, template, _CROSSING[fmt]), source, template
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_o1_applies_only_to_the_magic_access_code(fmt: StoryFormat) -> None:
+    """Test 4: a plan kept for another code, or not kept at all, comes back unchanged."""
+
+    plan, source, template = _magic_plan(fmt)
+    record = extract_story_record(source.slot, source.fmt)
+    loadout = replace(
+        plan,
+        preserved_target_features=tuple(
+            replace(f, code="loadout") if isinstance(f, TechPreservedFeature) else f
+            for f in plan.preserved_target_features
+        ),
+    )
+    unkept = replace(
+        plan,
+        preserved_target_features=tuple(
+            f for f in plan.preserved_target_features if not isinstance(f, TechPreservedFeature)
+        ),
+    )
+
+    for kept in (loadout, unkept):
+        assert spekkio_tech_plan(kept, record, source.ir, template.ir) == (kept, False, [])
+    replanned, applied, failures = spekkio_tech_plan(plan, record, source.ir, template.ir)
+    assert (applied, failures) == (True, [])
+    reason = TECH_PRESERVATION_REASONS["magic_access"]
+    assert not any(loss.reason == reason for loss in replanned.losses)
+    assert not any(issue.message == reason for issue in replanned.issues)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_o1_rejects_when_the_re_plan_still_keeps_the_techs(fmt: StoryFormat) -> None:
+    """Test 4: with the magic-access check off, the TP check runs; unconfirmed TP keeps the
+    unit, so the hop rejects instead of writing part of it."""
+
+    source = _after(other(fmt), SOURCE_SLOT)
+    source.ir.confidence["canonical.characters.Crono.next_tech_tp"] = "unknown"
+
+    plan, template = _return_3a(fmt, source)
+
+    assert_rejected(
+        plan,
+        template,
+        _UNIT
+        + "the tech plan still keeps the target's techs: "
+        + TECH_PRESERVATION_REASONS["tp_unconfirmed"],
+        _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
+    )
+
+
+# Test 4: one byte outside the grant delta, per member and field, rejects through G2.
+_DELTA_CHANGES: dict[str, tuple[int, int, str]] = {
+    "Crono count": (0, 0, "Crono"),
+    "Marle single mask": (1, 1, "Marle"),
+    "Lucca next-tech TP": (2, 2, "Lucca"),
+    "Crono total TP": (0, 3, "Crono"),
+    "Robo count": (3, 0, "Robo"),
+    "Robo next-tech TP": (3, 2, "Robo"),
+    "Frog total TP": (4, 3, "Frog"),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("case", sorted(_DELTA_CHANGES))
+def test_g2_names_each_change_beyond_the_grant(fmt: StoryFormat, case: str) -> None:
+    member, field, name = _DELTA_CHANGES[case]
+    source_fmt = other(fmt)
+    offset = _member_offsets(source_fmt, member)[field]
+    played = _after(source_fmt, SOURCE_SLOT)
+
+    plan, template = _return_3a(
+        fmt, _after(source_fmt, SOURCE_SLOT, patch={offset: played.slot[offset] + 1})
+    )
+
+    assert_rejected(plan, template, _G2 + name)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("group", ["dual", "triple"])
+def test_g2_holds_the_dual_and_triple_techs(fmt: StoryFormat, group: str) -> None:
+    source_fmt = other(fmt)
+    adapter = ds if source_fmt == "ds-raw" else snes
+    offset = adapter.TECH_DUAL_MASKS_OFFSET if group == "dual" else adapter.TECH_TRIPLE_MASKS_OFFSET
+
+    plan, template = _return_3a(fmt, _after(source_fmt, SOURCE_SLOT, patch={offset: 0x25}))
+
+    assert_rejected(plan, template, _G2 + "dual or triple techs")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_g0_and_g2_fail_closed(fmt: StoryFormat) -> None:
+    """W5' directly: a template or ancestor holding magic access already, and an origin
+    whose techs are not decoded."""
+
+    ancestor, source, template = (
+        extract_story_record(save.slot, save.fmt)
+        for save in (
+            _before(other(fmt), SOURCE_SLOT, {0x1E0: 0x41}),
+            _after(other(fmt), SOURCE_SLOT),
+            _before(fmt, TEMPLATE_SLOT, {0x1E0: 0x47}),
+        )
+    )
+    played, origin = _after(other(fmt), SOURCE_SLOT), _before(fmt, TEMPLATE_SLOT)
+
+    assert grant_failures((ancestor, source, template), played.ir, origin.ir)[:2] == [
+        _UNIT + "the ancestor already holds magic access 0x41",
+        _UNIT + "the template already holds magic access 0x47",
+    ]
+    del origin.ir.canonical["techs"]
+    assert grant_failures((ancestor, source, template), played.ir, origin.ir)[-1] == (
+        _UNIT + "the source or origin tech state is not decoded"
+    )
+
+
+@pytest.mark.parametrize(
+    ("active", "named"),
+    [("00 03 02", "{Crono, Lucca, Robo}"), ("01 02 04", "{Marle, Lucca, Frog}")],
+)
+def test_g1_admits_no_grant_with_robo_active_or_crono_away(active: str, named: str) -> None:
+    """The grant to a party with Robo, or without Crono, was never played: G1 rejects it
+    whatever 0x1E0 holds."""
+
+    before, played = _before("ds-raw", SOURCE_SLOT), _after("ds-raw", SOURCE_SLOT)
+    ancestor, template = (extract_story_record(save.slot, save.fmt) for save in (before, before))
+    source = replace(
+        extract_story_record(played.slot, played.fmt),
+        roster=bytes.fromhex(f"{active} 81 82 80 80 80 80"),
+    )
+
+    assert grant_failures((ancestor, source, template), played.ir, before.ir) == [
+        f"{_UNIT}source magic access {{Crono, Marle, Lucca}} is not the grant to the active "
+        f"party {named}"
+    ]
+
+
+def _planned(fields: dict[str, int]) -> list[PatchWrite]:
+    return [
+        PatchWrite("slot", field, 0, 1, "u8", "characters", value)
+        for field, value in fields.items()
+    ]
+
+
+def test_m3_checks_each_granted_members_planned_count_and_next_tech_tp() -> None:
+    """Test 5: a forced next-tech TP or count write other than the grant's rejects."""
+
+    writes = _planned(
+        {
+            "canonical.characters.Marle.next_tech_tp": 0xA0,
+            "canonical.techs.counts[1]": 2,
+            "canonical.characters.Crono.next_tech_tp": 0xA0,
+            "canonical.techs.counts[0]": 3,
+        }
+    )
+
+    assert grant_write_failures(writes, [0, 1, 2]) == [
+        _UNIT + "planned next-tech TP for Marle is 160, not 150",
+        _UNIT + "planned tech count for Marle is 2, not 3",
+        _UNIT + "planned next-tech TP for Lucca is None, not 160",
+        _UNIT + "planned tech count for Lucca is None, not 3",
+    ]
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_m1_binds_the_planned_counts_to_the_planned_magic_access(fmt: StoryFormat) -> None:
+    """M1 on the planned output: counts come from the tech writes, else the template."""
+
+    records = tuple(
+        extract_story_record(save.slot, save.fmt)
+        for save in (
+            _before(other(fmt), SOURCE_SLOT),
+            _after(other(fmt), SOURCE_SLOT),
+            _before(fmt, TEMPLATE_SLOT),
+        )
+    )
+    hop = cast(tuple[StoryRecord, StoryRecord, StoryRecord], records)
+    template = _before(fmt, TEMPLATE_SLOT)
+    plan = replace(
+        _empty_plan(fmt),
+        writes=tuple(
+            _planned({"canonical.techs.magic_access_mask": 0x47, "canonical.techs.counts[0]": 3})
+        ),
+    )
+
+    assert output_failures(plan, hop, template.slot) == [
+        "magic access 0x1E0 does not match the tech counts: planned output 0x1E0 is 0x47 for "
+        "Marle, Lucca"
+    ]
+
+
+def test_the_spekkio_unit_is_keyed_on_the_boundary() -> None:
+    """O1, W5' and the tech plan's ownership of 0x1E0 belong to a hop across 0x4D in a window
+    that spans it; the 2b and 2d windows lie on one side."""
+
+    before, after = (
+        extract_story_record(save.slot, save.fmt)
+        for save in (_before("ds-raw", SOURCE_SLOT), _after("ds-raw", SOURCE_SLOT))
+    )
+    assert [tech_owns_magic(w) for w in (WINDOW_2B, WINDOW_2D, WINDOW_3A, None)] == [
+        False,
+        False,
+        True,
+        False,
+    ]
+    assert crosses_grant((before, after, before), WINDOW_3A)
+    assert not crosses_grant((after, after, after), WINDOW_3A)
+    assert not crosses_grant((before, after, before), WINDOW_2D)
+    assert not crosses_grant((before, after, before), None)
+
+
+# The controls of the gameplay gate (stage 3 plan, section 4), each with its full reason set.
+
+
+def _n1_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A field save at another save point (Heckran Cave, 0x4E on 0x031) with the 3a sidecar."""
+
+    source_fmt = other(fmt)
+    heckran = {0x204A: 3, 0x2050: 2} if source_fmt == "ds-raw" else {}
+    source = _eot(
+        source_fmt,
+        SOURCE_SLOT,
+        0x4E,
+        _MEDINA | {0x1A3: 0x02, 0x1AE: 0x16, 0x19A: 0x40},
+        granted=_CREW,
+        at=(22, 37),
+        map_id=0x031,
+        patch=heckran,
+    )
+    plan, template = _return_3a(fmt, source)
+    world = ["primary map 0x031 is not a world map (0x1F0..0x1FF)", "event 0x1CF is 0x80, not 0"]
+    if source_fmt == "ds-raw":
+        world += ["DS 0x204A is 3, not 5", "DS 0x2050 is 2, not 0", "DS 0x2129 is 128, not 0 or 1"]
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            "source fails the world-save test: " + "; ".join(world),
+            "outside the story-crossing windows: source counter 0x4E on map 0x031",
+            _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
+            _UNSUPPORTED_3A + "story events 0x199, 0x19A, 0x19C, 0x1A2, 0x1A3, 0x1AE",
+            "0x199 bits 0x80 have no entry",
+            "0x19C bits 0x20 have no entry",
+            "0x1A2 bits 0x01 have no entry",
+            _W5,
+            "planned output counter 0x4E on map 0x1D0 is not a pair of the 3a window",
+        ],
+    )
+
+
+def _n2_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Leg A's source standing on (24,23)."""
+
+    plan, template = _return_3a(fmt, _after(other(fmt), SOURCE_SLOT, at=(24, 23)))
+    return (
+        plan,
+        template,
+        [
+            "source fails the save-point test: primary 0x1D0 (24,23) is not the End of Time "
+            "save point 0x1D0 (24,22)"
+        ],
+    )
+
+
+def _n3_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Robo's bit at the grant ({Crono, Lucca, Robo}, 0x4D) with 0x0E2&01, Marle's techs
+    moved as in the prototype; the roster is unchanged."""
+
+    source_fmt = other(fmt)
+    count_at, mask_at, tp_at, _ = _member_offsets(source_fmt, 1)
+    source = _after(
+        source_fmt,
+        SOURCE_SLOT,
+        {0x1E0: 0x4D, 0x0E2: 0x01},
+        patch={count_at: 2, mask_at: 0xC0, tp_at: 0},
+    )
+    plan, template = _return_3a(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            _w5a("0x4D (Crono, Lucca, Robo)", "0x00 (none)"),
+            _UNSUPPORTED_3A + "story events 0x0E2",
+            _UNSUPPORTED_3A + ROBO_BAN,
+            "0x1E0&7F value 0x4D was never observed natively",
+            _KEEPS,
+            _W14_OUTPUT,
+            _g1("{Crono, Lucca, Robo}"),
+            _G2 + "Marle",
+        ],
+    )
+
+
+def _n4_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A won Spekkio fight: 0x0E1 = 06."""
+
+    plan, template = _return_3a(fmt, _after(other(fmt), SOURCE_SLOT, {0x0E1: 0x06}))
+    return (
+        plan,
+        template,
+        [
+            _UNSUPPORTED_3A + "story events 0x0E1",
+            "0x0E1 bits 0x04 have no entry",
+            _UNSUPPORTED_3A + FIGHT_BAN,
+        ],
+    )
+
+
+def _n5_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Magic without the counter: the grant's techs and 0x1E0 at 0x4C."""
+
+    source = _eot(other(fmt), SOURCE_SLOT, 0x4C, {0x0E1: 0x00}, granted=_CREW)
+    plan, template = _return_3a(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            _MAGIC + "source 0x1E0&7F is 0x47 at counter 0x4C, not 0x00",
+            _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
+            _W5,
+        ],
+    )
+
+
+def _n6_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """The counter without magic, as the magic-access probe's P3."""
+
+    source = _eot(other(fmt), SOURCE_SLOT, 0x4D, {0x0E1: 0x02})
+    plan, template = _return_3a(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            _MAGIC + "source 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+            _W14_OUTPUT,
+            _g1("none"),
+        ],
+    )
+
+
+def _n7_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Marle's bit missing ({Crono, Lucca}, 0x45) with her count 3."""
+
+    plan, template = _return_3a(fmt, _after(other(fmt), SOURCE_SLOT, {0x1E0: 0x45}))
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            _w5a("0x45 (Crono, Lucca)", "0x00 (none)"),
+            "0x1E0&7F value 0x45 was never observed natively",
+            _KEEPS,
+            _W14_OUTPUT,
+            _g1("{Crono, Lucca}"),
+            _G2 + "Marle",
+        ],
+    )
+
+
+def _n8_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A cross-lineage anchor: a 0x4D save onto a 0x4C template."""
+
+    template = _before(fmt, TEMPLATE_SLOT)
+    return (
+        _plan(_after(other(fmt), SOURCE_SLOT), template),
+        template,
+        [
+            _PLAYER_GUARD,
+            _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
+            "not a first-hop pair: events differ outside history entries: 0x000, 0x0E1, 0x1E0",
+        ],
+    )
+
+
+def _n9_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Leg A's return with the stage 1a profile, which keeps the world-save test."""
+
+    plan, template = _return_3a(fmt, _after(other(fmt), SOURCE_SLOT), profile=_HISTORY[fmt])
+    world = ["primary map 0x1D0 is not a world map (0x1F0..0x1FF)", "event 0x1CF is 0x80, not 0"]
+    ds_world = [*world, "DS 0x204A is 2, not 5", "DS 0x2129 is 128, not 0 or 1"]
+    source_world, template_world = (ds_world, world) if fmt == "snes-raw" else (world, ds_world)
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            "source fails the world-save test: " + "; ".join(source_world),
+            "template fails the world-save test: " + "; ".join(template_world),
+            "outside stage 1a: counter, story events 0x000, 0x0E1, 0x1E0",
+        ],
+    )
+
+
+def _n10_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Leg A's return onto its origin after one more save there (an opaque byte moved)."""
+
+    origin = _before(fmt, TEMPLATE_SLOT)
+    forked = _eot(fmt, TEMPLATE_SLOT, 0x4C, patch={0x5E0: 0x01})
+    baseline = story_baseline(origin, _before(other(fmt), SOURCE_SLOT), _CROSSING_ID)
+    return (
+        _plan(_after(other(fmt), SOURCE_SLOT), forked, baseline),
+        forked,
+        ["template differs from the recorded origin (fork)"],
+    )
+
+
+def _n11_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """Play past the grant: the leg reached Medina and world-saved at 0x4E (2d window)."""
+
+    source_fmt = other(fmt)
+    world = {0x204A: 5, 0x2050: 0, 0x2129: 0x00} if source_fmt == "ds-raw" else {}
+    source = _eot(
+        source_fmt,
+        SOURCE_SLOT,
+        0x4E,
+        {0x199: 0x80, 0x19C: 0x20, 0x1A2: 0x01, 0x1CF: 0x00},
+        granted=_CREW,
+        at=(85, 57),
+        map_id=0x1F0,
+        patch=world,
+    )
+    plan, template = _return_3a(fmt, source)
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            "crosses story-crossing windows: ancestor 3a, source 2d",
+            _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
+            "0x199 bits 0x80 have no entry",
+            "0x19C bits 0x20 have no entry",
+            "0x1A2 bits 0x01 have no entry",
+            "0x1CF&80 is a scene byte and is never written",
+            _W5,
+        ],
+    )
+
+
+def _n13_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A DS template without the End of Time bit (0x2138 = 06) as an anchor target."""
+
+    template = _eot("ds-raw", TEMPLATE_SLOT, 0x4C, patch={0x2138: 0x06})
+    return (
+        _plan(_before("snes-raw", SOURCE_SLOT), template),
+        template,
+        ["template DS-only script block differs from the 3a window value at 0x2138"],
+    )
+
+
+def _n14_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A Robo talk after the grant: a 4D -> 4D return with 0x0E2&01."""
+
+    plan, template = _return_3a(
+        fmt,
+        _after(other(fmt), SOURCE_SLOT, {0x0E2: 0x01}),
+        ancestor=_after(other(fmt), SOURCE_SLOT),
+        template=_after(fmt, TEMPLATE_SLOT),
+    )
+    return (
+        plan,
+        template,
+        [_UNSUPPORTED_3A + "story events 0x0E2", _UNSUPPORTED_3A + ROBO_BAN],
+    )
+
+
+def _n15_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A DS template whose 0x2050 is not the save point's."""
+
+    template = _eot("ds-raw", TEMPLATE_SLOT, 0x4C, patch={0x2050: 2})
+    return (
+        _plan(_before("snes-raw", SOURCE_SLOT), template),
+        template,
+        ["template fails the save-point test: DS 0x2050 is 2, not 0"],
+    )
+
+
+def _n16_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
+    """A battle after the anchor: Leg A's source with Crono's total TP +10."""
+
+    total_at = _member_offsets(other(fmt), 0)[3]
+    plan, template = _return_3a(fmt, _after(other(fmt), SOURCE_SLOT, patch={total_at: 10}))
+    return (
+        plan,
+        template,
+        [
+            _PLAYER_GUARD,
+            _w5a(f"0x47 {_SPEKKIO}", "0x00 (none)"),
+            _KEEPS,
+            _W14_OUTPUT,
+            _G2 + "Crono",
+        ],
+    )
+
+
+_CONTROLS_3A: dict[str, Callable[[StoryFormat], tuple[ConversionPlan, Save, list[str]]]] = {
+    "N1": _n1_3a,
+    "N2": _n2_3a,
+    "N3": _n3_3a,
+    "N4": _n4_3a,
+    "N5": _n5_3a,
+    "N6": _n6_3a,
+    "N7": _n7_3a,
+    "N8": _n8_3a,
+    "N9": _n9_3a,
+    "N10": _n10_3a,
+    "N11": _n11_3a,
+    "N13": _n13_3a,
+    "N14": _n14_3a,
+    "N15": _n15_3a,
+    "N16": _n16_3a,
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("control", sorted(_CONTROLS_3A))
+def test_3a_controls_reject_with_their_full_reason_set(fmt: StoryFormat, control: str) -> None:
+    plan, template, expected = _CONTROLS_3A[control](fmt)
+
+    _assert_reasons(plan, template, *expected)
+
+
+def test_direction_chain_reports_stage_3a_and_the_save_point_test() -> None:
+    """Anchor SNES -> DS at 0x4C, play the grant on the DS output, return DS -> SNES. Both
+    reports name stage 3a, apply the save-point test to the field saves and validate against
+    the published schema; the return moves the grant and writes no location."""
+
+    snes_origin = _before("snes-raw", SOURCE_SLOT)
+    anchor = SnesToDsDirection().execute_conversion(
+        source_bytes=snes_origin.raw,
+        source_slot=SOURCE_SLOT,
+        target_bytes=_before("ds-raw", TEMPLATE_SLOT).raw,
+        target_slot=TEMPLATE_SLOT,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+    )
+    assert anchor.output_bytes is not None and anchor.export_story is not None
+    played = bytearray(anchor.output_bytes)
+    base = slot_base("ds-raw", TEMPLATE_SLOT)
+    for offset, value in (
+        _tech_patch("ds-raw", _CREW) | {0x228: 0x4D, 0x228 + 0x0E1: 0x02, 0x228 + 0x1E0: 0x47}
+    ).items():
+        played[base + offset] = value
+
+    back = DsToSnesDirection().execute_conversion(
+        source_bytes=Save(bytes(played), "ds-raw", TEMPLATE_SLOT).raw,
+        source_slot=TEMPLATE_SLOT,
+        target_bytes=snes_origin.raw,
+        target_slot=SOURCE_SLOT,
+        profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
+        policy=compatible_policy(),
+        sidecar_story=anchor.export_story,
+    )
+
+    for report in (anchor.report.story, back.report.story):
+        story = cast(StoryReportPayload, report)
+        assert story["stage"] == "3a"
+        assert story["world_save"]["source"]["passed"] and story["world_save"]["template"]["passed"]
+        assert _story_schema_errors(story) == []
+    story = cast(StoryReportPayload, back.report.story)
+    assert story["delta"]["verdict"] == "admissible"
+    writes = story["writes"]
+    assert isinstance(writes, list)
+    assert [write["index"] for write in writes] == ["0x000", "0x0E1"]
+    assert back.output_bytes is not None
+    returned = snes.extract_slots(back.output_bytes)[SOURCE_SLOT].data
+    record = extract_story_record(returned, "snes-raw")
+    assert (record.events[0x000], record.events[0x1E0]) == (0x4D, 0x47)
+    assert record.locations == extract_story_record(snes_origin.slot, "snes-raw").locations
+    assert returned[snes.TECH_COUNTS_OFFSET : snes.TECH_COUNTS_OFFSET + 3] == bytes((3, 3, 3))
+
+
+# Local data (docs/research/story-stage3-plan.md, section 4 and the DS probe result): skipped
+# when the native saves are absent.
+
+_REPO = Path(__file__).resolve().parents[4]
+_LOCAL_DATA = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
+_PROBE = "runtime-probe/story-stage3-probe-20261002"
+_CAMPAIGN = "runtime-probe/campaign-denadoro-20260930"
+_EOT_NATIVE = {
+    "s10": f"{_CAMPAIGN}/snes-agent/s10/frozen/end-of-time-magic.srm",
+    "s12": f"{_CAMPAIGN}/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+    "d13": f"{_CAMPAIGN}/ds-agent/d13/frozen/eot-magic.sav",
+    "B7p2": "runtime-probe/story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm",
+    "D-4C'": f"{_PROBE}/ds-P0a/frozen/d4c-prime.sav",
+    "D-4D'": f"{_PROBE}/ds-P0b/frozen/d4d-prime.sav",
+}
+
+
+def _local(name: str) -> bytes:
+    path = _LOCAL_DATA / _EOT_NATIVE[name]
+    if not path.exists():
+        pytest.skip(f"local data absent: {path}")
+    return path.read_bytes()
+
+
+def _first_slot(raw: bytes) -> tuple[bytes, StoryFormat]:
+    if len(raw) == snes.FILE_SIZE:
+        return snes.extract_slots(raw)[0].data, "snes-raw"
+    return ds.extract_slots(raw)[0].data, "ds-raw"
+
+
+@pytest.mark.parametrize("name", sorted(_EOT_NATIVE))
+def test_native_end_of_time_saves_pass_the_save_point_test(name: str) -> None:
+    slot, fmt = _first_slot(_local(name))
+    record = extract_story_record(slot, fmt)
+
+    assert window_of(record) is WINDOW_3A
+    assert save_point_problems(record, END_OF_TIME) == ()
+    assert hop_failures((("save", record, slot),)) == []
+
+
+def test_n0_the_native_unaligned_pair_rejects_as_an_anchor() -> None:
+    """Control N0: s12 onto d13 differs in route bits no player can undo at the End of Time."""
+
+    source, target = _local("s12"), _local("d13")
+    execution = SnesToDsDirection().execute_conversion(
+        source_bytes=source,
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+        dry_run=True,
+    )
+
+    assert sorted(story_error(execution.plan).split("; ")) == sorted(
+        [
+            "not a first-hop pair: events differ outside history entries: 0x058, 0x0A4",
+            "template holds pickups the source lacks: 0x011&01, 0x011&02, 0x011&04, 0x013&08, "
+            "0x013&10",
+            "source and template differ at pickup or flag bits 0x011&07, 0x013&18",
+            "if this save returns from the other platform, supply its story sidecar",
+        ]
+    )
+
+
+# Bookkeeping a re-save alone changes (checksum, save count, play time and its mirror) and
+# the DS music-request history 0x20B6, which the probe saw set by the grant and a 3a output
+# keeps from the template.
+_PROBE_UNWRITTEN = frozenset((0x0000, 0x0001, 0x0D48, 0x0D4C, 0x21E8, 0x20B6))
+
+
+def test_the_3a_writes_on_d4c_prime_reproduce_d4d_prime() -> None:
+    """The DS probe P0: anchor D-4C' onto B7p2 (its route bits aligned with D-4C', the plan's
+    synthetic SNES leg), write the grant D-4D' recorded into the SNES output, and return it
+    onto D-4C'. D-4C' with the return's 3a writes (story events, tech unit and DS registry)
+    equals D-4D' outside bookkeeping and 0x20B6."""
+
+    d4c, d4d = _local("D-4C'"), _local("D-4D'")
+    template = bytearray(_local("B7p2"))
+    c_slot, d_slot = ds.extract_slots(d4c)[0].data, ds.extract_slots(d4d)[0].data
+    for index in (0x010, 0x011, 0x013, 0x058):
+        template[0x603 + index] = c_slot[0x228 + index]
+    template_raw = snes.write_snes_checksums(bytes(template))
+    anchor = DsToSnesDirection().execute_conversion(
+        source_bytes=d4c,
+        source_slot=0,
+        target_bytes=template_raw,
+        target_slot=0,
+        profile=get_write_target_profile("chrono_trigger.snes.story_crossing_experimental"),
+        policy=compatible_policy(),
+    )
+    assert anchor.output_bytes is not None and anchor.export_story is not None
+    played = bytearray(anchor.output_bytes)
+    for index in (0x000, 0x0E1, 0x1E0):
+        played[0x603 + index] = d_slot[0x228 + index]
+    for member in range(7):
+        s_count, s_mask, s_tp, _ = _member_offsets("snes-raw", member)
+        d_count, d_mask, d_tp, _ = _member_offsets("ds-raw", member)
+        played[s_count], played[s_mask] = d_slot[d_count], d_slot[d_mask]
+        played[s_tp : s_tp + 2] = d_slot[d_tp : d_tp + 2]
+
+    back = SnesToDsDirection().execute_conversion(
+        source_bytes=snes.write_snes_checksums(bytes(played)),
+        source_slot=0,
+        target_bytes=d4c,
+        target_slot=0,
+        profile=get_target_profile("chrono_trigger.ds.story_crossing_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+        sidecar_story=anchor.export_story,
+    )
+
+    unit = tuple(
+        write
+        for write in back.plan.writes
+        if write.planner in ("story_history", "story_crossing")
+        or write.field.startswith("canonical.techs")
+        or write.field.endswith(("total_tp", "next_tech_tp"))
+    )
+    assert {write.field for write in unit if write.planner == "story_history"} == {
+        "canonical.progress.story_state.events[0x000]",
+        "canonical.progress.story_state.events[0x0E1]",
+    }
+    written = ds.extract_slots(DsSlotWriter().apply_plan(d4c, replace(back.plan, writes=unit)))
+    differing = {
+        offset
+        for offset, (left, right) in enumerate(zip(written[0].data, d_slot, strict=True))
+        if left != right
+    }
+    assert differing <= _PROBE_UNWRITTEN
+    assert 0x20B6 in differing

@@ -234,13 +234,22 @@ END_OF_TIME: Final[SavePoint] = SavePoint(
     "the End of Time save point", 0x1D0, 24, 22, ((2,), (0,), (0x00, 0x80))
 )
 # Every save on the End of Time save point: Gaspar's first talk 0x0A8&40 and Proto Dome
-# cleared to 0x0C (W14), and Medina not yet reached (the three Medina bits clear).
+# cleared to 0x0C (W14), and nothing of 1000 A.D. or 600 A.D. played yet: every story bit
+# the window carries from Medina on is clear (the Medina bits, Melchior's hut and the Zenan
+# Bridge 0x19A&47, Heckran Cave 0x1A3&02 and 0x1AE&B7, the vortex 0x1F0&01, the Truce Canyon
+# pillar 0x0A6&01 and the Jerky chain 0x0A9&1E; clear on all 64 local End of Time saves).
 _AT_END_OF_TIME: Final[tuple[Pin, ...]] = (
     Pin(0x0A8, 0x40, (0x40,)),
     Pin(0x150, 0x0F, (0x0C,)),
     Pin(0x199, 0x80, (0x00,)),
     Pin(0x19C, 0x20, (0x00,)),
     Pin(0x1A2, 0x01, (0x00,)),
+    Pin(0x0A6, 0x01, (0x00,)),
+    Pin(0x0A9, 0x1E, (0x00,)),
+    Pin(0x19A, 0x47, (0x00,)),
+    Pin(0x1A3, 0x02, (0x00,)),
+    Pin(0x1AE, 0xB7, (0x00,)),
+    Pin(0x1F0, 0x01, (0x00,)),
 )
 MEDINA_COUNTER: Final[int] = 0x4E
 _GRANTED: Final[tuple[Pin, ...]] = (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,)))
@@ -801,6 +810,23 @@ def report_stage(
     return "2e" if window is None else window.stage
 
 
+def report_location_owned(
+    profile: CapabilityProfile,
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
+) -> frozenset[int]:
+    """The events the story report's delta leaves to the location writer, as the planner
+    does: on crossing profiles with a readable ancestor, ``location_owned_events``."""
+
+    if profile.can_write(CROSSING_GROUP) and isinstance(baseline, SidecarStory):
+        with suppress(ValueError):
+            ancestor = record_from_regions(baseline.ancestor, source_format)
+            return location_owned_events(ancestor, extract_story_record(source_slot, source_format))
+    return frozenset()
+
+
 def report_save_points(
     profile: CapabilityProfile,
     *,
@@ -1082,8 +1108,9 @@ def leave_failures(
 ) -> list[str]:
     """L2, on the field -> world shape: the template slot with the crossed plan's story and
     crossing writes applied passes the world-save test (the map, the latch 0x1CF and, on DS,
-    the world copies and mode bytes). It reads the writes, not the merged events, because the
-    delta skips the latch whether or not the location writer clears it."""
+    the world copies and mode bytes) and holds the source's three location tuples, the ones
+    L1 judged. It reads the writes, not the merged events, because the delta skips the latch
+    whether or not the location writer clears it."""
 
     if not _field_to_world(hop):
         return []
@@ -1095,10 +1122,14 @@ def leave_failures(
         if not isinstance(value, int):
             raise ValueError(f"story write {write.field} has no integer value")
         slot[write.offset : write.offset + write.length] = value.to_bytes(write.length, "little")
-    problems = world_save_problems(extract_story_record(bytes(slot), hop[2].format_id))
-    if not problems:
-        return []
-    return ["planned output fails the world-save test: " + "; ".join(problems)]
+    output = extract_story_record(bytes(slot), hop[2].format_id)
+    reasons: list[str] = []
+    problems = world_save_problems(output)
+    if problems:
+        reasons.append("planned output fails the world-save test: " + "; ".join(problems))
+    if output.locations != hop[1].locations:
+        reasons.append("planned output location differs from the source's")
+    return reasons
 
 
 def _write(field: str, offset: int, encoding: str, value: int) -> PatchWrite:

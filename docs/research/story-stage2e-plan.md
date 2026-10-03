@@ -55,8 +55,11 @@ longer names `0x1E0`), 2d N11 with a door entry (clearing the now-admitted
 `0x199&80` is a D6 failure) and 3a N1 (L1 reads the source's map, and W13 pins
 magic access at `0x4E`). The report fix applies to executed SNES→DS runs; a dry
 run, which has no output, still compares the source band with the template's.
-The report's general-rule `delta` verdict reads `rejected` on the field→world
-hop because `0x1CF` is a scene entry. Step 0 and the gameplay gate have not run.
+Review fixes: every 2d story mask is pinned clear at `4C`/`4D` (W11), so a
+save-point return still refuses later story bits as the 3a window did; the
+report's general-rule `delta` leaves the location-owned latch out of `events`;
+L2 also checks that the written tuples are the source's. Step 0 passed
+([below](#step-0-result-october-3)); the gameplay legs have not run.
 
 ## Answers first
 
@@ -271,7 +274,7 @@ boot (risk 1).
 | Pairs | (`4C`, `0x1D0`), (`4D`, `0x1D0`), (`4E`, `0x1F0`), (`51`, `0x1F0`), (`57`, `0x1F1`), (`5A`, `0x1F1`) |
 | Pair kind | A save-point pair when the map is `field.map_id` (`0x1D0`), otherwise a world pair. `save_point_of(record)` still requires the record's (counter, map) to be a pair, and then returns the save point only for records on that map. An End of Time record at `0x4E` therefore takes the world-save test (X2). One counter, one kind, so `pairs: Mapping[int, int]` stays as it is |
 | Story masks | 2d's ∪ 3a's ∪ `0x199&80`, `0x19C&20`, `0x1A2&01` |
-| Pins (W11) | 2d's at `4E`..`5A`; at `4C`/`4D`, 3a's (`0x0A8&40`, `0x150&0F = 0C`) plus the three Medina bits **clear** |
+| Pins (W11) | 2d's at `4E`..`5A`; at `4C`/`4D`, 3a's (`0x0A8&40`, `0x150&0F = 0C`) plus every story mask the window carries from Medina on **clear**: the three Medina bits, `0x0A6&01`, `0x0A9&1E`, `0x19A&47`, `0x1A3&02`, `0x1AE&B7` and `0x1F0&01` (review fix: without these pins a save-point return could carry them) |
 | Magic (W13/W14) | `4C`: `0x1E0&7F = 00`, `0x0E1&02 = 00`. `≥ 4D`: `0x1E0&41 = 41`, `0x0E1&02 = 02` (2d's map with 3a's two counters) |
 | W3 | `0x2138 = 07`; `0x2129` exempt on save-point records only (pinned `00` on world records, as 2d) |
 | Keys, roster, joined mask | Unchanged (no gain; D3′ as both windows) |
@@ -345,7 +348,7 @@ and O1 stay keyed on the Spekkio boundary. Changes:
 | L1′ | delta | The output's map is the template's only when the source stands on the save point; otherwise the source's | as 2d |
 | **L2** | delta | **New, defensive.** On a field→world return, apply the plan's story and crossing writes to the template slot and run the world-save test on the result: map `0x1F0..0x1FF`, `0x1CF`/`0x1ED`/`0x197 = 0`, and on DS the copies (primary × 8) and modes `5`/`0`/`00`. It runs on the writes, not on the merged events, because the skip set makes the merge give `0x1CF = 00` even with no location write | `planned output fails the world-save test: …` |
 | D3′, D4, D5 | delta | 2e masks and table v9. `0x1CF` is dropped from the hop's changed events only on the field→world shape and only when it changes `80 → 00` (location-owned). Any other `0x1CF` change still rejects as a scene byte | as 2d/3a, stage `2e` |
-| W11 | both | Medina bits clear at `4C`/`4D`, set at `≥ 4E` (two-way) | `story bits and counter disagree: …` |
+| W11 | both | Medina bits clear at `4C`/`4D`, set at `≥ 4E` (two-way); every other 2d story mask clear at `4C`/`4D` | `story bits and counter disagree: …` |
 
 **Two-way rules in 2e:**
 

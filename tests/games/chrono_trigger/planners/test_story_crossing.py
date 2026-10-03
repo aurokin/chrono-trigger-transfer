@@ -103,6 +103,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     key_failure,
     leave_failures,
     location_owned_events,
+    report_location_owned,
     report_stage,
     return_failures,
     save_point_of,
@@ -4310,6 +4311,54 @@ def test_2e_a_return_between_medina_saves_writes_no_event_latch_or_mode(fmt: Sto
     write_checked(plan, template)
 
 
+_LATER_BITS: dict[str, tuple[int, int]] = {
+    "Truce Canyon pillar": (0x0A6, 0x01),
+    "Jerky chain": (0x0A9, 0x1E),
+    "Gold Helm": (0x19A, 0x01),
+    "Zenan Bridge battles": (0x19A, 0x06),
+    "Melchior's hut": (0x19A, 0x40),
+    "Heckran Cave entered": (0x1A3, 0x02),
+    "cave ambush": (0x1AE, 0x01),
+    "vortex": (0x1F0, 0x01),
+}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("start", [0x4C, 0x4D])
+@pytest.mark.parametrize("bit", sorted(_LATER_BITS))
+def test_an_end_of_time_return_may_not_carry_a_later_story_bit(
+    fmt: StoryFormat, start: int, bit: str
+) -> None:
+    """Review fix: on the save point every bit the window carries from Medina on is pinned
+    clear, so a 4C/4D -> 4D return whose source holds one rejects (W11 on the source and the
+    planned output), as the 3a window refused it before the merge."""
+
+    index, value = _LATER_BITS[bit]
+    ancestor = _eot(other(fmt), SOURCE_SLOT, start, granted=_CREW if start == 0x4D else ())
+    template = _eot(fmt, TEMPLATE_SLOT, start, granted=_CREW if start == 0x4D else ())
+
+    plan, _ = _return_2e(
+        fmt, _after(other(fmt), SOURCE_SLOT, {index: value}), ancestor=ancestor, template=template
+    )
+
+    mask = next(pin.mask for pin in WINDOW_2E.pinned[0x4D] if pin.event == index)
+    shown = f"0x{index:03X}&{mask:02X} is 0x{value:02X} at counter 0x4D, not 0x00"
+    _assert_reasons(
+        plan, template, _DISAGREE + "source " + shown, _DISAGREE + "planned output " + shown
+    )
+
+
+def test_every_story_bit_of_the_world_saves_is_pinned_clear_on_the_save_point() -> None:
+    """Every 2e story mask except the counter and the grant (pinned per counter by W14) has a
+    clear pin at 0x4C and 0x4D, so no later bit can ride a save-point return."""
+
+    for counter in (0x4C, 0x4D):
+        pinned = {pin.event: pin.mask for pin in WINDOW_2E.pinned[counter] if pin.values == (0x00,)}
+        for index, mask in WINDOW_2E.story_masks.items():
+            if index not in (0x000, 0x0E1, 0x1E0):
+                assert pinned.get(index, 0) & mask == mask, hex(index)
+
+
 def test_only_the_field_to_world_latch_change_is_location_owned() -> None:
     """The delta skips 0x1CF only on the field -> world shape and only for 80 -> 00."""
 
@@ -4375,6 +4424,10 @@ def test_l2_checks_the_planned_writes_with_the_world_save_test(fmt: StoryFormat)
         copy = _rewritten(plan, "canonical.progress.ds_world.entrance_x8", 0)
         assert leave_failures(mode, hop, template.slot) == [_L2 + "DS 0x204A is 2, not 5"]
         assert leave_failures(copy, hop, template.slot) == [_L2 + "DS 0x2052 is 0, not 680"]
+    tile = _rewritten(plan, "canonical.progress.locations[1].x", 12)
+    assert leave_failures(tile, hop, template.slot) == [
+        "planned output location differs from the source's"
+    ]
     with pytest.raises(ValueError, match=r"events\[0x1CF\] has no integer value"):
         leave_failures(_rewritten(plan, _LATCH_FIELD, "00"), hop, template.slot)
 
@@ -4629,6 +4682,29 @@ def test_direction_chain_reports_stage_2e_and_a_location_owning_band_check() -> 
     assert any("replacing the template band" in reason for reason in reasons)
     outcome = cast(dict[str, object], report["outcome_summary"])
     assert outcome["continuation_status"] == "risky"
+    # The report's general-rule delta leaves the latch to the location writer, as the planner.
+    delta = cast(StoryReportPayload, back.report.story)["delta"]
+    assert delta["verdict"] == "admissible"
+    assert "0x1CF" not in {change["index"] for change in delta["events"]}
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_report_location_owned_follows_the_planner_and_ignores_an_unusable_ancestor(
+    fmt: StoryFormat,
+) -> None:
+    source_fmt = other(fmt)
+    source = _medina(source_fmt, SOURCE_SLOT)
+    baseline = story_baseline(_after(fmt, TEMPLATE_SLOT), _after(source_fmt, SOURCE_SLOT))
+
+    def owned(profile: CapabilityProfile, story: SidecarStory | None) -> frozenset[int]:
+        return report_location_owned(
+            profile, source_slot=source.slot, source_format=source_fmt, baseline=story
+        )
+
+    assert owned(_CROSSING[fmt], baseline) == frozenset({0x1CF})
+    assert owned(_HISTORY[fmt], baseline) == frozenset()
+    assert owned(_CROSSING[fmt], None) == frozenset()
+    assert owned(_CROSSING[fmt], replace(baseline, ancestor={"events": bytes(512)})) == frozenset()
 
 
 # Local data (stage 2e plan, section 3, test 9): skipped when the payloads are absent.

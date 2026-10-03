@@ -221,9 +221,9 @@ has `field`, slot `offset`, event `index` (`null` for non-story-history writes),
     a stage-2a to 2e change (counter, Arris Dome, Proto Dome, Truce Canyon
     pillar, Jerky chain, Zenan Bridge, Heckran Cave, vortex, Spekkio or Medina
     arrival bits) can read `admissible` even when the active profile or the hop's
-    window rejects it. The reverse also happens: a stage 2e return from the End of
-    Time save point to the world map reads `rejected` on its scene byte `0x1CF`,
-    which the story-crossing location writer, not the event delta, clears. The
+    window rejects it. On a story-crossing profile, `events` leaves out the
+    save-point latch `0x1CF` of a stage 2e return from the End of Time save point
+    to the world map, which the location writer, not the event delta, clears. The
     plan's `story_history` issues are authoritative for what is written.
   - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
     counter, roster, joined mask, keys or primary map, and non-history events.
@@ -1112,8 +1112,9 @@ merges the End of Time save point and Medina to Zombor into one window,
 labelled 2e, so that an End of Time lineage can continue into 1000 A.D.
 Reports name stage `2e` for every hop of the merged window, including the
 former 2d and 3a hops, whose writes are unchanged. The new hop is **unplayed**:
-its gameplay gate has not run, and starts with a DS boot of a prototype output
-(step 0, S0-0).
+its gate's step 0 passed (a DS boot of the prototype's End of Time to Medina
+output, which this implementation reproduces byte for byte), but its gameplay
+legs have not run.
 
 Which save gives the location depends on where the source stands:
 
@@ -1164,14 +1165,20 @@ Fallback: convert the save the ban names, or use a default profile, which keeps
 the target's story, location and techs.
 
 Risks: the template's End of Time DS locals, a world song byte of `00` and the
-field song `3E` have never booted in a world save. Native world saves carry
-residue from the last field map at the same local indices, and world loads
-restore saved locals verbatim, so they are expected to be harmless; the gate's
-first step checks it. On a SNES-to-DS return that writes the location, the
-band check compares the source with the written output and names the template
-band as replaced, so the outcome reads `continuation risky` rather than
-`blocked`; a dry run writes no output and still compares the source with the
-template. See the
+field song `3E` stay in the output, and only step 0's one DS boot has played
+them. Native world saves carry residue from the last field map at the same
+local indices, and world loads restore saved locals verbatim; step 0 booted
+such an output with no visible effect, and the game's own re-save restored the
+native values. On every story-crossing SNES-to-DS return that writes the
+location (2b and 2e alike), `template_compatibility` scores the source
+against the written output and adds the reason `the story crossing wrote the
+source's location, replacing the template band (…) with the output band`. On
+the new hop this turns `continuation blocked` into `continuation risky`; on the
+recorded 2a to 2d returns it adds only that reason, with the classification,
+continuation status and output bytes unchanged. A dry run writes no output and
+still compares the source with the template. The story report's general-rule
+`delta` leaves the latch to the location writer, so it reads `admissible` on
+this hop. See the
 [stage 2e evidence](../../data/story_stage2e_admission_evidence.json).
 
 ## Offline inventory fixture validation

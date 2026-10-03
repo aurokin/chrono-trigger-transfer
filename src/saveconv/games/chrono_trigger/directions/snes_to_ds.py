@@ -39,6 +39,7 @@ from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     CROSSING_GROUP,
+    report_location_owned,
     report_save_points,
     report_stage,
 )
@@ -544,6 +545,12 @@ class SnesToDsDirection:
                 source_format="snes-raw",
                 template_slot=template_slot_bytes,
                 template_format="ds-raw",
+            ),
+            location_owned=report_location_owned(
+                profile,
+                source_slot=source_slot_bytes,
+                source_format="snes-raw",
+                baseline=sidecar_story,
             ),
         )
         template_compatibility = score_template_compatibility(

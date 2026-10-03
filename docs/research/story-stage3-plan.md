@@ -695,3 +695,19 @@ arrival delta. 3a stays the smaller step.
 - **Reload evidence** is boot captures. No converted End of Time save was
   played past boot except in the default-profile probe.
 - **Map labels** come from the mcred location list and are navigation labels.
+
+
+## DS probe result (October 2)
+
+The gate's first action passed
+([findings](../../data/story_stage3_ds_probe.json)). A native DS lineage from A9d
+made a save-point save before the grant (D-4C′, counter `0x4C`, set by Spekkio's
+first talk rather than by entering his room) and after it (D-4D′). Across the
+grant no field byte changed: locals, mode bytes, world copies, all three tuples,
+`0x1CF`/`0x1ED`/`0x197` and `0x2138` are identical, and both reloads regenerated
+the tertiary tuple the same way native `d13` did. The differences are exactly the
+3a writes (counter, `0x0E1&02`, `0x1E0`, tech counts, single masks, next-tech TP,
+DS registry) plus checksum, save count and play time. One unplanned DS-only byte
+changed: `0x20B6` (music-request history) `1D → 3D`. It is play history, not field
+state ([DS-only state](ds-only-state.md)); a 3a output keeps the template's value,
+which is a reported DS-only loss rather than a correctness risk.

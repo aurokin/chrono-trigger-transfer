@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "date": "2026-10-02",
+  "purpose": "Stage 3a gate probe P0 (DS only, native play, no conversion): the DS End of Time save-point field state before (D-4C', 0x4C) and after (D-4D', 0x4D) Spekkio's grant on one lineage, diffed with the plan's field classification.",
+  "plan": "docs/research/story-stage3-plan.md#p0-the-ds-field-state-probe-first-action-ds-only",
+  "evidence": "data/story_stage3_admission_evidence.json (gameplay_gate_3a.probe_P0)",
+  "runtime": {
+    "port": 55403,
+    "platform": "ds",
+    "rules": "ordinary input via rt press/nav/route only; no cheats, savestates, fast forward, memory or save writes; save-point save, rt freeze, fresh rt reload; Battle Mode Wait (unchanged from the A9 lineage)",
+    "harness_commit": "84ac982b5acf4cd044a85f20c2d65197234f0e16",
+    "declarations": "local-data/runtime-probe/story-stage3-probe-20261002/declarations.log",
+    "tools": "local-data/runtime-probe/story-stage3-probe-20261002 (p0diff.py, p0cset.py, evcap.py, fdiff.py)"
+  },
+  "saves": {
+    "A9d": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+      "probe_copy": "local-data/runtime-probe/story-stage3-probe-20261002/inputs/A9d-eot-exchange.sav",
+      "sha256": "b57a00009bbdbe21f5f38878b2fdf663568bff8c3aea95fab6a4ae9b66d686a6",
+      "save_count": 39,
+      "counter": "0x49"
+    },
+    "D-4C'": {
+      "path": "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0a/frozen/d4c-prime.sav",
+      "sha256": "a005e011733a97812ceafe4886835e2d27db3abd15520593c7ad400f7ab0a708",
+      "save_count": 40,
+      "counter": "0x4C",
+      "session": "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0a",
+      "reload": {
+        "session": "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0b",
+        "boot": {
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 3,
+              "saved": 16,
+              "runtime": 22
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 2
+            }
+          ],
+          "characters": "the eight reviewed DS character triples only"
+        }
+      }
+    },
+    "D-4D'": {
+      "path": "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0b/frozen/d4d-prime.sav",
+      "sha256": "8baf55ab8056ec14117fdb590b4d8c1d4d64ffe22bfbdf2e88619c01769904e2",
+      "save_count": 41,
+      "counter": "0x4D",
+      "session": "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0b",
+      "reload": {
+        "session": "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0c",
+        "boot": {
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 31,
+              "runtime": 24
+            },
+            {
+              "offset": 3,
+              "saved": 16,
+              "runtime": 22
+            },
+            {
+              "offset": 4,
+              "saved": 1,
+              "runtime": 2
+            }
+          ],
+          "characters": "the eight reviewed DS character triples only"
+        }
+      }
+    }
+  },
+  "route": {
+    "0x4A": "talk to the bucket (0x11B object 9) from (33.5,18.0): 'Old Man: Hey!', counter 49->4A",
+    "0x4B": "talk to Gaspar (object 28) from (30.875,22.0) facing left: counter 4A->4B during his dialogue",
+    "door": "walk up into (31,15) from (31.375,16.5): opens and enters 0x1D1 at (6,13,4)",
+    "0x4C": "Spekkio's first talk (intro text, 'circle clockwise along the walls ... three times'); entering the room alone left 4B",
+    "save_4C": "route back to 0x1D0 (arrival (31,16,1)), nav to (24.875,22.25) on the save point, menu Save slot 1",
+    "grant": "three clockwise laps from the door (LEFT, UP, RIGHT, DOWN to each wall, final LEFT; lap local 0x1C = 03), talk from (7.5,9.06) facing down, ceremony for Crono, Marle, Lucca, counter 4C->4D, prompt 'Wanna try it out?' answered No, then 0x0E1 00->02; no battle",
+    "save_4D": "same walk-out and the same save-point position (24.875,22.25), Save slot 1"
+  },
+  "diff_A9d_to_D4C_prime": {
+    "bookkeeping": [
+      {
+        "slot_offset": "0x0000",
+        "what": "slot checksum",
+        "a": "3D",
+        "b": "BA"
+      },
+      {
+        "slot_offset": "0x0D48",
+        "what": "save count",
+        "a": "27",
+        "b": "28"
+      },
+      {
+        "slot_offset": "0x0D4C",
+        "what": "play time (u32 seconds)",
+        "a": "0D",
+        "b": "67"
+      },
+      {
+        "slot_offset": "0x21E8",
+        "what": "play time mirror",
+        "a": "0D",
+        "b": "67"
+      }
+    ],
+    "field": [
+      {
+        "slot_offset": "0x0036",
+        "what": "DS local 0x00E",
+        "a": "01",
+        "b": "00"
+      },
+      {
+        "slot_offset": "0x003E",
+        "what": "DS local 0x016",
+        "a": "00",
+        "b": "02"
+      },
+      {
+        "slot_offset": "0x0040",
+        "what": "DS local 0x018",
+        "a": "0D",
+        "b": "00"
+      },
+      {
+        "slot_offset": "0x0042",
+        "what": "DS local 0x01A",
+        "a": "0A",
+        "b": "00"
+      },
+      {
+        "slot_offset": "0x0048",
+        "what": "DS local 0x020",
+        "a": "01",
+        "b": "00"
+      },
+      {
+        "slot_offset": "0x0226",
+        "what": "DS local 0x1FE",
+        "a": "03",
+        "b": "00"
+      },
+      {
+        "slot_offset": "0x042C",
+        "what": "location primary byte 4",
+        "a": "00",
+        "b": "02"
+      },
+      {
+        "slot_offset": "0x042E",
+        "what": "location secondary byte 0",
+        "a": "E2",
+        "b": "D1"
+      },
+      {
+        "slot_offset": "0x042F",
+        "what": "location secondary byte 1",
+        "a": "00",
+        "b": "01"
+      },
+      {
+        "slot_offset": "0x0430",
+        "what": "location secondary byte 2",
+        "a": "36",
+        "b": "05"
+      },
+      {
+        "slot_offset": "0x0431",
+        "what": "location secondary byte 3",
+        "a": "18",
+        "b": "0F"
+      },
+      {
+        "slot_offset": "0x0432",
+        "what": "location secondary byte 4",
+        "a": "01",
+        "b": "00"
+      },
+      {
+        "slot_offset": "0x0436",
+        "what": "location tertiary byte 2",
+        "a": "0D",
+        "b": "1F"
+      },
+      {
+        "slot_offset": "0x0437",
+        "what": "location tertiary byte 3",
+        "a": "0A",
+        "b": "10"
+      }
+    ],
+    "3a_write": [
+      {
+        "slot_offset": "0x0228",
+        "what": "event 0x000 story counter",
+        "a": "49",
+        "b": "4C"
+      }
+    ],
+    "ds_history": [
+      {
+        "slot_offset": "0x20B6",
+        "what": "DS music-request history 0x20B6",
+        "a": "0D",
+        "b": "1D"
+      }
+    ]
+  },
+  "diff_D4C_prime_to_D4D_prime": {
+    "bookkeeping": [
+      {
+        "slot_offset": "0x0000",
+        "what": "slot checksum",
+        "a": "BA",
+        "b": "1C"
+      },
+      {
+        "slot_offset": "0x0001",
+        "what": "slot checksum",
+        "a": "A4",
+        "b": "A8"
+      },
+      {
+        "slot_offset": "0x0D48",
+        "what": "save count",
+        "a": "28",
+        "b": "29"
+      },
+      {
+        "slot_offset": "0x0D4C",
+        "what": "play time (u32 seconds)",
+        "a": "67",
+        "b": "C0"
+      },
+      {
+        "slot_offset": "0x21E8",
+        "what": "play time mirror",
+        "a": "67",
+        "b": "C0"
+      }
+    ],
+    "3a_write": [
+      {
+        "slot_offset": "0x0228",
+        "what": "event 0x000 story counter",
+        "a": "4C",
+        "b": "4D"
+      },
+      {
+        "slot_offset": "0x0309",
+        "what": "event 0x0E1 (Spekkio flags)",
+        "a": "00",
+        "b": "02"
+      },
+      {
+        "slot_offset": "0x0408",
+        "what": "event 0x1E0 magic access (tech-plan write)",
+        "a": "00",
+        "b": "47"
+      },
+      {
+        "slot_offset": "0x0498",
+        "what": "Crono next-tech TP byte 0",
+        "a": "00",
+        "b": "A0"
+      },
+      {
+        "slot_offset": "0x04F8",
+        "what": "Marle next-tech TP byte 0",
+        "a": "00",
+        "b": "96"
+      },
+      {
+        "slot_offset": "0x0558",
+        "what": "Lucca next-tech TP byte 0",
+        "a": "00",
+        "b": "A0"
+      },
+      {
+        "slot_offset": "0x0C68",
+        "what": "tech count Crono",
+        "a": "02",
+        "b": "03"
+      },
+      {
+        "slot_offset": "0x0C69",
+        "what": "tech count Marle",
+        "a": "02",
+        "b": "03"
+      },
+      {
+        "slot_offset": "0x0C6A",
+        "what": "tech count Lucca",
+        "a": "02",
+        "b": "03"
+      },
+      {
+        "slot_offset": "0x0C6F",
+        "what": "single tech mask Crono",
+        "a": "C0",
+        "b": "E0"
+      },
+      {
+        "slot_offset": "0x0C70",
+        "what": "single tech mask Marle",
+        "a": "C0",
+        "b": "E0"
+      },
+      {
+        "slot_offset": "0x0C71",
+        "what": "single tech mask Lucca",
+        "a": "C0",
+        "b": "E0"
+      },
+      {
+        "slot_offset": "0x20BB",
+        "what": "DS tech registry byte 0",
+        "a": "03",
+        "b": "07"
+      },
+      {
+        "slot_offset": "0x20BC",
+        "what": "DS tech registry byte 1",
+        "a": "03",
+        "b": "07"
+      },
+      {
+        "slot_offset": "0x20BD",
+        "what": "DS tech registry byte 2",
+        "a": "03",
+        "b": "07"
+      }
+    ],
+    "ds_history": [
+      {
+        "slot_offset": "0x20B6",
+        "what": "DS music-request history 0x20B6",
+        "a": "1D",
+        "b": "3D"
+      }
+    ]
+  },
+  "field_bytes_D4C_prime_to_D4D_prime": {
+    "locals_0x28_0x227": "identical (nonzero locals both: 0x012=18, 0x014=16, 0x016=02, 0x024=01, 0x026=02; the same set as native d13)",
+    "mode_0x204A_0x2050_0x2129": "02/00/80 in both",
+    "world_copies_0x2052_0x2055": "(54,24) in both",
+    "primary": "(0x1D0,24,22,2) in both",
+    "secondary": "(0x1D1,5,15,0) in both",
+    "tertiary": "(0x1D0,31,16,1) in both; regenerated on load to (24,22,2) in both reloads",
+    "scene_0x1CF_0x1ED_0x197": "80/00/00 in both",
+    "ds_0x2138": "07 in both"
+  },
+  "verdict": {
+    "field_model": "pass: no field byte differs between D-4C' and D-4D'",
+    "plan_unit": "pass: events 0x000, 0x0E1&02, 0x1E0 = 47 (the grant {Crono, Marle, Lucca}); counts 2->3, single masks C0->E0, next-tech TP A0/96/A0, total TP and MP unchanged; DS registry 03->07 per member",
+    "outside_plan": "DS 0x20B6 (music-request history, DS-only, template-owned) 1D->3D, bit 0x20 set during the grant; bit 0x10 was set between A9d and D-4C'. The plan's 'no DS-only byte changes' does not hold for this byte. It is play history, not field state; a 3a output would keep the template's 0x1D. Which track each bit records, and its effect on Extras, is unverified",
+    "bookkeeping": "slot checksum, save count 0xD48, play time 0xD4C and mirror 0x21E8",
+    "P0a": "pass: A9d -> D-4C' changes events only at the counter (49->4C); 0x20B6 also gains bit 0x10"
+  },
+  "p0c_not_run": {
+    "reason": "needs the 3a converter, not implemented; nothing booted, no edited save written",
+    "write_set_on_D4C_prime": {
+      "0x0228": "4D",
+      "0x0309": "02",
+      "0x0408": "47",
+      "0x0498": "A0",
+      "0x0499": "00",
+      "0x04F8": "96",
+      "0x04F9": "00",
+      "0x0558": "A0",
+      "0x0559": "00",
+      "0x0C68": "03",
+      "0x0C69": "03",
+      "0x0C6A": "03",
+      "0x0C6F": "E0",
+      "0x0C70": "E0",
+      "0x0C71": "E0",
+      "0x20BB": "07",
+      "0x20BC": "07",
+      "0x20BD": "07"
+    },
+    "write_set_note": "slot offsets; plus the slot checksum. 0x0228 counter, 0x0309 event 0x0E1, 0x0408 event 0x1E0 (tech plan), 0x0498/0x04F8/0x0558 next-tech TP u16le, 0x0C68..0x0C6A counts, 0x0C6F..0x0C71 single masks, 0x20BB..0x20BD DS registry",
+    "remaining_vs_D4D_prime": [
+      "0x0000:BA/1C",
+      "0x0001:A4/A8",
+      "0x0D48:28/29",
+      "0x0D4C:67/C0",
+      "0x20B6:1D/3D",
+      "0x21E8:67/C0"
+    ],
+    "remaining_note": "computed in memory: checksum, save count, play time x2, and 0x20B6 bit 0x20"
+  },
+  "plan_misses": [
+    "0x4C is set by Spekkio's first talk (0x11C (0,4..7) is his intro text block), not by entering the room as the plan's P0a row and step list say"
+  ],
+  "failed_attempts": [
+    "ds-P0a: nav to Gaspar (28,22) stopped at (31.0,21.25) because Gaspar blocks; finished by hand",
+    "ds-P0b: the first right:3 after nav arrival did not move (DS input lock after arrival), so up:16 stopped below the door; repeated, then entered"
+  ],
+  "sessions_kept": [
+    "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0a",
+    "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0b",
+    "local-data/runtime-probe/story-stage3-probe-20261002/ds-P0c"
+  ],
+  "limits": [
+    "One lineage, one party (Crono, Marle, Lucca), one save-point position (24.875,22.25) for both saves.",
+    "P0c and P0d were not run; whether D-4C' with the write set boots and plays like D-4D' is untested.",
+    "0x20B6 bit meanings are inferred from timing only."
+  ]
+}

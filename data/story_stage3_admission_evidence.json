@@ -1,0 +1,2235 @@
+{
+  "version": 1,
+  "date": "2026-10-02",
+  "purpose": "Stage-3 feasibility and plan: a field-save (save-point) model from every native save-point pair, and the smallest stage-3 step, the Spekkio hop (0x4C -> 0x4D) at the End of Time save point, with the Spekkio unit, its two-way rules, the de1e3d1 override, the DS 0x2138 rule, admission table version 8, guards, a prototype with full control reason sets and a gameplay gate.",
+  "plan": "docs/research/story-stage3-plan.md",
+  "stage_2d_plan": "docs/research/story-stage2d-plan.md",
+  "magic_access": "docs/research/magic-access-default-risk.md",
+  "admission_table": "src/saveconv/data/story_admission_table.json (version 7 today; this file proposes version 8)",
+  "sources": {
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "script_tooling": "local-data/runtime-probe/ct021-household-static-20260930/ via the 2d listings in local-data/runtime-probe/story-stage2d-plan-20261002/trace/",
+    "builder": "local-data/runtime-probe/story-stage3-plan-20261002/ (scan_field.py, fdiff.py, pairs.py, locals.py, reloads.py, sites.py, savepoints.py, proto/, build_evidence.py)",
+    "slot_scan": "913 distinct slots under local-data; 148 fail the world-save test"
+  },
+  "field_pairs": [
+    {
+      "label": "HQ 0x15",
+      "kind": "x",
+      "a": "early-arc-20260928/snes-runtime/hq-arrival.srm",
+      "b": "early-arc-20260928/ds-runtime/hq-point-game-saved.sav",
+      "counter": [
+        21,
+        21
+      ],
+      "scene": {
+        "0x1EE": [
+          12,
+          15
+        ]
+      },
+      "other_events": {
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.y 40/41",
+        "secondary.y 3/4"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            25,
+            34
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00C": 17,
+            "0x00E": 41,
+            "0x012": 130,
+            "0x028": 35
+          }
+        }
+      ]
+    },
+    {
+      "label": "pre-Yakra 0x15",
+      "kind": "x",
+      "a": "rescue-transport-20260925/snes-pre-yakra.srm:2",
+      "b": "rescue-transport-20260925/ds-control/pre-yakra.sav",
+      "counter": [
+        21,
+        21
+      ],
+      "scene": {
+        "0x0F3": [
+          8,
+          0
+        ],
+        "0x1EE": [
+          51,
+          48
+        ]
+      },
+      "other_events": {
+        "0x004": [
+          88,
+          24
+        ],
+        "0x01E": [
+          8,
+          0
+        ],
+        "0x052": [
+          0,
+          15
+        ],
+        "0x055": [
+          149,
+          179
+        ],
+        "0x056": [
+          0,
+          2
+        ],
+        "0x144": [
+          0,
+          40
+        ],
+        "0x1D3": [
+          8,
+          0
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/0"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            25,
+            34
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00C": 3,
+            "0x00E": 39,
+            "0x014": 1,
+            "0x1FE": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "prison 0x2D",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/inputs/snes-native-prison-after-parcel.srm",
+      "b": "campaign-denadoro-20260930/inputs/ds-native-prison-after-parcel.sav",
+      "counter": [
+        45,
+        45
+      ],
+      "scene": {
+        "0x197": [
+          2,
+          3
+        ],
+        "0x1EE": [
+          38,
+          0
+        ]
+      },
+      "other_events": {
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/0",
+        "tertiary.facing 2/0"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            35,
+            25
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 17,
+            "0x014": 32
+          }
+        }
+      ]
+    },
+    {
+      "label": "office 0x2E",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/snes-01/frozen/office.srm",
+      "b": "campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+      "counter": [
+        46,
+        46
+      ],
+      "scene": {},
+      "other_events": {
+        "0x002": [
+          0,
+          2
+        ],
+        "0x004": [
+          0,
+          1
+        ],
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ],
+        "0x190": [
+          55,
+          39
+        ],
+        "0x191": [
+          197,
+          198
+        ],
+        "0x199": [
+          34,
+          32
+        ]
+      },
+      "tuples": [],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            35,
+            25
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 13,
+            "0x014": 10,
+            "0x016": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "office-l 0x2E",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm",
+      "b": "campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+      "counter": [
+        46,
+        46
+      ],
+      "scene": {},
+      "other_events": {
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            35,
+            25
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 13,
+            "0x014": 10,
+            "0x016": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "Arris 0x34",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+      "b": "campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+      "counter": [
+        52,
+        52
+      ],
+      "scene": {},
+      "other_events": {
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/1",
+        "secondary.y 46/0"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            56,
+            44
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00E": 1,
+            "0x010": 38,
+            "0x012": 9,
+            "0x1FE": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "Factory B1 0x3C",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+      "b": "campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+      "counter": [
+        60,
+        60
+      ],
+      "scene": {
+        "0x1EE": [
+          31,
+          64
+        ]
+      },
+      "other_events": {
+        "0x010": [
+          14,
+          0
+        ],
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x058": [
+          5,
+          4
+        ],
+        "0x05C": [
+          32,
+          0
+        ],
+        "0x0A4": [
+          97,
+          65
+        ],
+        "0x150": [
+          13,
+          14
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/1",
+        "secondary.map 230/228",
+        "secondary.x 27/4",
+        "secondary.y 34/9",
+        "secondary.facing 1/0",
+        "tertiary.x 34/32",
+        "tertiary.y 7/17",
+        "tertiary.facing 0/1"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            115,
+            36
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 32,
+            "0x014": 22
+          }
+        }
+      ]
+    },
+    {
+      "label": "Factory B1 0x3C (2b)",
+      "kind": "x",
+      "a": "story-crossing-2b-20261002/snes-B7p1/frozen/b1-entry.srm",
+      "b": "story-crossing-2b-20261002/ds-A9b/frozen/factory-b1.sav",
+      "counter": [
+        60,
+        60
+      ],
+      "scene": {},
+      "other_events": {
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x150": [
+          13,
+          14
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            115,
+            36
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 32,
+            "0x014": 22
+          }
+        }
+      ]
+    },
+    {
+      "label": "EoT 0x4D",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+      "b": "campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+      "counter": [
+        77,
+        77
+      ],
+      "scene": {
+        "0x1EC": [
+          0,
+          1
+        ],
+        "0x1EE": [
+          243,
+          0
+        ]
+      },
+      "other_events": {
+        "0x011": [
+          0,
+          7
+        ],
+        "0x013": [
+          0,
+          24
+        ],
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x058": [
+          5,
+          37
+        ],
+        "0x0A4": [
+          97,
+          65
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.facing 1/2"
+      ],
+      "ds": [
+        {
+          "m204A": 2,
+          "m2050": 0,
+          "m2129": 128,
+          "copies": [
+            54,
+            24
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 24,
+            "0x014": 22,
+            "0x016": 2,
+            "0x024": 1,
+            "0x026": 2
+          }
+        }
+      ]
+    },
+    {
+      "label": "EoT 0x4C/0x49 (2b)",
+      "kind": "x",
+      "a": "story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm",
+      "b": "story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+      "counter": [
+        76,
+        73
+      ],
+      "scene": {},
+      "other_events": {
+        "0x000": [
+          76,
+          73
+        ],
+        "0x010": [
+          0,
+          46
+        ],
+        "0x011": [
+          0,
+          15
+        ],
+        "0x013": [
+          0,
+          24
+        ],
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x058": [
+          5,
+          101
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/0",
+        "secondary.map 465/226",
+        "secondary.x 5/54",
+        "secondary.y 15/24",
+        "secondary.facing 0/1",
+        "tertiary.x 31/13",
+        "tertiary.y 16/10"
+      ],
+      "ds": [
+        {
+          "m204A": 2,
+          "m2050": 0,
+          "m2129": 128,
+          "copies": [
+            54,
+            24
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00E": 1,
+            "0x012": 24,
+            "0x014": 22,
+            "0x018": 13,
+            "0x01A": 10,
+            "0x020": 1,
+            "0x024": 1,
+            "0x026": 2,
+            "0x1FE": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "Heckran 0x4E",
+      "kind": "x",
+      "a": "campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+      "b": "campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+      "counter": [
+        78,
+        78
+      ],
+      "scene": {
+        "0x1EE": [
+          15,
+          0
+        ]
+      },
+      "other_events": {
+        "0x011": [
+          0,
+          7
+        ],
+        "0x013": [
+          0,
+          24
+        ],
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x058": [
+          5,
+          37
+        ],
+        "0x0A4": [
+          97,
+          65
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/3"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            85,
+            56
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 22,
+            "0x014": 37
+          }
+        }
+      ]
+    },
+    {
+      "label": "Heckran 0x4E (2c)",
+      "kind": "x",
+      "a": "story-crossing-2c-20261001/snes-S0c/frozen/heckran-pre2.srm",
+      "b": "story-crossing-2c-20261001/ds-D0a/frozen/heckran-pre2.sav",
+      "counter": [
+        78,
+        78
+      ],
+      "scene": {
+        "0x1EE": [
+          81,
+          0
+        ]
+      },
+      "other_events": {
+        "0x051": [
+          1,
+          3
+        ],
+        "0x054": [
+          13,
+          14
+        ],
+        "0x055": [
+          132,
+          180
+        ],
+        "0x166": [
+          0,
+          117
+        ],
+        "0x168": [
+          0,
+          39
+        ],
+        "0x16A": [
+          0,
+          12
+        ],
+        "0x16C": [
+          0,
+          1
+        ]
+      },
+      "tuples": [],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            85,
+            56
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 22,
+            "0x014": 37
+          }
+        }
+      ]
+    },
+    {
+      "label": "Factory SNES s07/s09",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+      "b": "campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+      "counter": [
+        60,
+        60
+      ],
+      "scene": {},
+      "other_events": {},
+      "tuples": [],
+      "ds": []
+    },
+    {
+      "label": "Factory DS d11/d12",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+      "b": "campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+      "counter": [
+        60,
+        60
+      ],
+      "scene": {
+        "0x1EE": [
+          64,
+          21
+        ]
+      },
+      "other_events": {
+        "0x010": [
+          0,
+          14
+        ],
+        "0x011": [
+          0,
+          7
+        ],
+        "0x013": [
+          0,
+          24
+        ],
+        "0x058": [
+          4,
+          37
+        ],
+        "0x05C": [
+          0,
+          32
+        ]
+      },
+      "tuples": [],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            115,
+            36
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 32,
+            "0x014": 22
+          }
+        },
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            115,
+            36
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 32,
+            "0x014": 22
+          }
+        }
+      ]
+    },
+    {
+      "label": "EoT SNES s10->s12",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+      "b": "campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+      "counter": [
+        76,
+        77
+      ],
+      "scene": {},
+      "other_events": {
+        "0x000": [
+          76,
+          77
+        ],
+        "0x0E1": [
+          0,
+          2
+        ],
+        "0x1E0": [
+          0,
+          71
+        ]
+      },
+      "tuples": [],
+      "ds": []
+    },
+    {
+      "label": "EoT SNES B7p2/s10",
+      "kind": "s",
+      "a": "story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm",
+      "b": "campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+      "counter": [
+        76,
+        76
+      ],
+      "scene": {},
+      "other_events": {
+        "0x010": [
+          0,
+          14
+        ],
+        "0x0A4": [
+          65,
+          97
+        ]
+      },
+      "tuples": [
+        "primary.facing 2/1"
+      ],
+      "ds": []
+    },
+    {
+      "label": "EoT DS A9d/d13",
+      "kind": "s",
+      "a": "story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+      "b": "campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+      "counter": [
+        73,
+        77
+      ],
+      "scene": {
+        "0x1EC": [
+          0,
+          1
+        ],
+        "0x1EE": [
+          243,
+          0
+        ]
+      },
+      "other_events": {
+        "0x000": [
+          73,
+          77
+        ],
+        "0x010": [
+          46,
+          14
+        ],
+        "0x011": [
+          15,
+          7
+        ],
+        "0x058": [
+          101,
+          37
+        ],
+        "0x0E1": [
+          0,
+          2
+        ],
+        "0x1E0": [
+          0,
+          71
+        ]
+      },
+      "tuples": [
+        "primary.facing 0/2",
+        "secondary.map 226/465",
+        "secondary.x 54/5",
+        "secondary.y 24/15",
+        "secondary.facing 1/0",
+        "tertiary.x 13/31",
+        "tertiary.y 10/16"
+      ],
+      "ds": [
+        {
+          "m204A": 2,
+          "m2050": 0,
+          "m2129": 128,
+          "copies": [
+            54,
+            24
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00E": 1,
+            "0x012": 24,
+            "0x014": 22,
+            "0x018": 13,
+            "0x01A": 10,
+            "0x020": 1,
+            "0x024": 1,
+            "0x026": 2,
+            "0x1FE": 3
+          }
+        },
+        {
+          "m204A": 2,
+          "m2050": 0,
+          "m2129": 128,
+          "copies": [
+            54,
+            24
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 24,
+            "0x014": 22,
+            "0x016": 2,
+            "0x024": 1,
+            "0x026": 2
+          }
+        }
+      ]
+    },
+    {
+      "label": "Heckran SNES s13/S0c",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+      "b": "story-crossing-2c-20261001/snes-S0c/frozen/heckran-pre2.srm",
+      "counter": [
+        78,
+        78
+      ],
+      "scene": {
+        "0x14C": [
+          0,
+          16
+        ],
+        "0x1EE": [
+          15,
+          81
+        ]
+      },
+      "other_events": {
+        "0x011": [
+          0,
+          7
+        ],
+        "0x013": [
+          0,
+          24
+        ],
+        "0x058": [
+          5,
+          37
+        ],
+        "0x0A4": [
+          97,
+          65
+        ]
+      },
+      "tuples": [],
+      "ds": []
+    },
+    {
+      "label": "Heckran DS d16/D0a",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+      "b": "story-crossing-2c-20261001/ds-D0a/frozen/heckran-pre2.sav",
+      "counter": [
+        78,
+        78
+      ],
+      "scene": {
+        "0x14C": [
+          0,
+          16
+        ]
+      },
+      "other_events": {},
+      "tuples": [
+        "primary.facing 3/2"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            85,
+            56
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 22,
+            "0x014": 37
+          }
+        },
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            85,
+            56
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 22,
+            "0x014": 37
+          }
+        }
+      ]
+    },
+    {
+      "label": "Heckran DS D0a/N1",
+      "kind": "s",
+      "a": "story-crossing-2c-20261001/ds-D0a/frozen/heckran-pre2.sav",
+      "b": "story-crossing-2d-20261002/conversions/N1/source.sav",
+      "counter": [
+        78,
+        78
+      ],
+      "scene": {
+        "0x14C": [
+          16,
+          0
+        ],
+        "0x1EE": [
+          0,
+          15
+        ]
+      },
+      "other_events": {},
+      "tuples": [
+        "primary.facing 2/0"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            85,
+            56
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 22,
+            "0x014": 37
+          }
+        },
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 0,
+          "copies": [
+            85,
+            56
+          ],
+          "x2138": 7,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 22,
+            "0x014": 37
+          }
+        }
+      ]
+    },
+    {
+      "label": "Arris DS d06/d08",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+      "b": "campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+      "counter": [
+        52,
+        52
+      ],
+      "scene": {},
+      "other_events": {},
+      "tuples": [
+        "primary.y 10/9"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            56,
+            44
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00E": 1,
+            "0x010": 38,
+            "0x012": 10,
+            "0x1FE": 3
+          }
+        },
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            56,
+            44
+          ],
+          "x2138": 6,
+          "x2166": 7,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x00E": 1,
+            "0x010": 38,
+            "0x012": 9,
+            "0x1FE": 3
+          }
+        }
+      ]
+    },
+    {
+      "label": "office DS d02/d04",
+      "kind": "s",
+      "a": "campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+      "b": "campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+      "counter": [
+        46,
+        46
+      ],
+      "scene": {
+        "0x1EE": [
+          12,
+          4
+        ]
+      },
+      "other_events": {
+        "0x190": [
+          39,
+          119
+        ],
+        "0x191": [
+          198,
+          205
+        ],
+        "0x199": [
+          32,
+          42
+        ]
+      },
+      "tuples": [
+        "primary.facing 0/3",
+        "secondary.y 5/6"
+      ],
+      "ds": [
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            35,
+            25
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 13,
+            "0x014": 10,
+            "0x016": 1
+          }
+        },
+        {
+          "m204A": 3,
+          "m2050": 2,
+          "m2129": 128,
+          "copies": [
+            35,
+            25
+          ],
+          "x2138": 2,
+          "x2166": 1,
+          "block_other": [],
+          "e43A": [
+            0,
+            0
+          ],
+          "locals": {
+            "0x012": 13,
+            "0x014": 10,
+            "0x016": 1
+          }
+        }
+      ]
+    }
+  ],
+  "reload_evidence": {
+    "tertiary_rule": "On reload of a save-point save the runtime tertiary (x, y, facing) equals the saved primary: 54 of 54 declared cases in data/*reload_cases.json, SNES and DS, native and converted.",
+    "latch_0x1CF": "Declared 0x1CF 0x80 -> 0x00 at boot in exactly two cases, SNES early-arc HQ arrival (primary (17,40), save point (17,41)) and DS Arris pre-Guardian (primary (38,10), save point (38,9)); every other save-point reload keeps 0x80.",
+    "locals": "Every declared DS locals difference is a non-zero saved value reading 0 at boot: offsets 0x00E, 0x014, 0x016, 0x018, 0x01A, 0x020, 0x032, 0x034, 0x1FE.",
+    "converted_field_saves_loaded": [
+      "cat-candy-snes-converted-prison-before-parcel",
+      "cat-candy-snes-converted-prison-after-parcel",
+      "hp-accessory-snes-d1",
+      "hp-accessory-snes-d4",
+      "hp-accessory-snes-r1",
+      "magic-access probe P1 (SNES End of Time), P2 (DS Factory B1), P3 (DS End of Time), booted only"
+    ],
+    "field_reload_cases": 75
+  },
+  "save_point_objects": {
+    "end_of_time": "script 0x11B object 13, identical on both ROMs: GetPcCoords; if (x, y) == (0x18, 0x16): if 0x1CF&80 clear -> PlaySound 0x0B, set 0x1CF&80; else if pressed -> OpenNameEntry 0x40 (save menu); off the tile -> clear 0x1CF&80",
+    "tiles": {
+      "0x083": [
+        17,
+        41
+      ],
+      "0x084": [
+        3,
+        39
+      ],
+      "0x047": [
+        17,
+        32
+      ],
+      "0x01D": [
+        13,
+        10
+      ],
+      "0x0D6": [
+        38,
+        9
+      ],
+      "0x0E5": [
+        32,
+        22
+      ],
+      "0x1D0": [
+        24,
+        22
+      ],
+      "0x031": [
+        22,
+        37
+      ],
+      "0x095": [
+        59,
+        10
+      ]
+    },
+    "site_count": "the same tile-compare and 0x1CF&80 test shape at 31 SNES and 50 DS script sites",
+    "ds_locals": "GetPcCoords writes script slots 9/10 (DS locals 0x012/0x014), GetPcFacing slot 11 (0x016); the End of Time init reads the three active members into slots 0x11..0x13 (locals 0x022..0x026)"
+  },
+  "classification": {
+    "must_match": [
+      "primary map, x, y",
+      "DS 0x204A and 0x2050 (the save point's values)",
+      "DS 0x2138 (W3)",
+      "every story-record byte outside the admitted delta"
+    ],
+    "regenerated_on_load": [
+      "tertiary tuple (:= primary)",
+      "0x1CF&80 (save-point object)",
+      "DS locals (map scripts; residue cleared)"
+    ],
+    "template_owned_unknown": [
+      "secondary tuple (consumer not traced)",
+      "DS 0x2129",
+      "DS 0x2052..0x2055",
+      "primary facing",
+      "0x1ED, 0x197, 0x0F3&08 (scene)"
+    ],
+    "must_transport": [
+      "counter 0x000",
+      "0x0E1&02",
+      "the tech unit: 0x1E0, counts, masks, TP (tech plan)"
+    ],
+    "verdict": "Same-save-point hops only: a converted save-point save loads safely when the template stands at the same save point and keeps every field byte. Field hops that move the location (cross-save-point or field<->world) stay rejected."
+  },
+  "spekkio_unit": {
+    "grant": "0x11C function (9,3), identical on both ROMs (SNES 0x577-0x700, DS 0x596-0x714): per active member whose bit is clear, Crono 0x1E0&01|40, Marle &02, Lucca &04, Frog &10 with count := 3, single mask |= E0, next-tech TP := 0xA0 (Marle 0x96); Robo &08 plus 0x0E2&01, no tech; then IfStorylineLt 0x4D / SetStoryline 0x4D; after the fight prompt 0x0E1&02",
+    "revisit": "0x11C function (8,3): tests Marle, Lucca, Frog in 0x1E0 and Robo, Ayla, Magus in 0x0E2&01/02/04, setting the 0x0E2 bits; never tests Crono",
+    "fight_prizes": "0x11C functions (9,4)..(9,9) set 0x0E1&04..&80",
+    "counter_4C": "SetStoryline 0x4C in 0x11C functions (0,4..7), entering Spekkio's room",
+    "native_step": "SNES s10 -> s12 at one save point, identical tuples: exactly 0x000, 0x0E1, 0x1E0, counts 0x430..0x432, single masks 0x437..0x439, next TP 0x22D/0x27D/0x2CD, plus save count, RNG and timer",
+    "ds": "A9d (0x49) -> d13 (0x4D), different lineages: the same unit plus route chests and 0x058; tech registry 03 -> 07 per member; no DS-only byte",
+    "rules": {
+      "U1": "counter < 0x4D <=> 0x1E0&7F = 0 <=> 0x0E1&02 = 0",
+      "U2": "counter >= 0x4D => 0x1E0&41 = 41 and 0x0E1&02",
+      "M1": "Crono, Marle, Lucca, Frog: tech count >= 3 <=> the member's 0x1E0 bit",
+      "M2": "0x1E0&08 => 0x0E2&01 (recorded; banned in 3a)",
+      "G1_exact_grant": "expected 0x1E0&7F = 0x40 | bits(active roster positions 0-2 within {Crono, Marle, Lucca, Frog}); Crono active, Robo not active",
+      "G2_exact_delta": "every source tech byte (counts, single/dual/triple masks) and every total and next-tech TP equals the origin (template) except, per granted member, count c<=2 -> 3, single mask m -> m|E0, next-tech TP -> 0xA0 (Marle 0x96); s10 -> s12 has Marle count 1 -> 3, mask 80 -> E0, so the rule is c<=2, not 2->3",
+      "W5_prime": "on a return crossing the Spekkio boundary only (ancestor < 0x4D <= source, one window): ancestor and template 0x1E0&7F = 0; G1 and G2; source 0x1E0&7F admitted; planned tech write (source & 7F) | (template & 80)",
+      "M3": "planned output: each granted member has a count write of 3 and a next-tech TP write equal to the grant value (not prototyped)",
+      "naming": "grant values are member sets; {Crono, Marle, Lucca} = 0x1E0 47, {Crono, Marle, Robo} = 4B, {Crono, Lucca, Robo} = 4D"
+    },
+    "override_O1": {
+      "why_redesigned": [
+        "_preservation_reason is an if/elif chain, so a string match cannot show it is the only reason",
+        "the TP-confirmation check in emit_tech_state runs only when no reason fired, so the magic reason masks it",
+        "the code string (\"Tech state retained because magic access differs from the target's story\") already differs from the magic-access proposal (\"Magic access 0x1E0 differs from the template; tech state follows the template's story\")"
+      ],
+      "typed_code": "techs.py returns a TechPreservation code (loadout, source_unconfirmed, target_missing, target_unconfirmed, invalid, magic_access, tp_unconfirmed) with the message and records it on the preserved feature; O1 matches magic_access only",
+      "trigger": "before the player guard; ancestor, source and template in one window containing the Spekkio boundary; ancestor < 0x4D <= source; W5' with G1 and G2 against the origin tech IR; preservation code magic_access",
+      "action": "strip the magic_access losses, feature and issue; re-emit the tech unit from the source with only the magic branch off (emit_tech_state(magic_follows_story=True)), so TP confirmation and validity still run; re-run apply_tech_registry; the event delta skips 0x1E0",
+      "after_re_emit": "reject when anything is still preserved or lost: Spekkio's grant must move as one unit: the tech plan still keeps the target's techs: <reason>"
+    },
+    "reuse_2e": {
+      "keyed_on_boundary": "W5', G1, G2, M1, M3 and O1 apply to any hop crossing 0x4D inside one window; they take (hop, source IR, origin IR, plan) and know nothing about window 3a",
+      "merge_rule": "a window lists pairs with a kind (world, or a save point: map, tile, DS mode values); 2e is one window merging 2b, 3a and 2d plus the Factory, R-Series and End of Time arrival entries",
+      "location_ownership": "all three records on one save point: template-owned; all on world pairs: source-owned with DS copies; mixed: rejected",
+      "undecided": "mixed field template with world source (the continuity unlock): candidate writes tuples, DS copies = primary x 8, DS 0x204A/0x2050/0x2129 = 5/0/00, 0x1CF = 00, locals left as residue; needs its own gate"
+    }
+  },
+  "ds_0x2138": {
+    "producer": "DS 0x11B function (0,1) starts with 45 00 0F (set bit 0 of block byte 0x0F = 0x2138) on every End of Time entry; SNES routes the opcode to its invalid-opcode halt",
+    "shared_event": "0x0A8&40 set in 0x11B object 28 function 1 with SetStoryline 0x49 on both ROMs; never cleared",
+    "rule": "0x2138&01 = 0x0A8&40 on every DS slot read; a save at 0x48 before Gaspar's talk would differ (inferred)",
+    "stage_3a": "no write; W3 pins 0x2138 = 07 on DS records and W14 pins 0x0A8&40 on all records",
+    "stage_2e": "SNES -> DS writes template | 01 when the merged events hold 0x0A8&40 and the template lacks it; DS -> SNES nothing"
+  },
+  "end_of_time_saves": {
+    "s10": {
+      "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s10/frozen/end-of-time-magic.srm",
+      "sha256_prefix": "a3bb439b75a31ca0",
+      "platform": "SNES",
+      "counter": "0x4C",
+      "note": "campaign lineage; slots 2-3 invalid"
+    },
+    "s12": {
+      "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+      "sha256_prefix": "ea8a722b60f857eb",
+      "platform": "SNES",
+      "counter": "0x4D",
+      "note": "campaign lineage, after Spekkio (fight declined); slots 2-3 invalid"
+    },
+    "B7p2": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/snes-B7p2/frozen/eot-exchange.srm",
+      "sha256_prefix": "fdf891dc850bfbfb",
+      "platform": "SNES",
+      "counter": "0x4C",
+      "note": "2b gate Leg B play-on; all three slots valid; no Factory chest"
+    },
+    "A9d": {
+      "path": "local-data/runtime-probe/story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+      "sha256_prefix": "b57a00009bbdbe21",
+      "platform": "DS",
+      "counter": "0x49",
+      "note": "2b gate Leg A play-on; Factory chests, 0x058&60"
+    },
+    "d13": {
+      "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+      "sha256_prefix": "e0717478410f6d2d",
+      "platform": "DS",
+      "counter": "0x4D",
+      "note": "campaign lineage, after Spekkio (fight lost, 0x1EC=01)"
+    },
+    "P1": {
+      "path": "local-data/runtime-probe/magic-access-probe-20261002/conversions/P1-d13-onto-B7p2.srm",
+      "sha256_prefix": "c5c67719e3b3f930",
+      "platform": "SNES",
+      "counter": "0x4C",
+      "note": "default-profile conversion; booted"
+    },
+    "P3": {
+      "path": "local-data/runtime-probe/magic-access-probe-20261002/conversions/P3-s10-onto-d13.sav",
+      "sha256_prefix": "1af7073ca5b8eaf2",
+      "platform": "DS",
+      "counter": "0x4D",
+      "note": "default-profile conversion; booted"
+    }
+  },
+  "window_3a": {
+    "pairs": {
+      "0x4C": "0x1D0",
+      "0x4D": "0x1D0"
+    },
+    "field": {
+      "map": "0x1D0",
+      "tile": [
+        24,
+        22
+      ],
+      "events": {
+        "0x1CF": "0x80",
+        "0x1ED": "0x00",
+        "0x197": "0x00"
+      },
+      "ds_modes": {
+        "0x204A": [
+          2
+        ],
+        "0x2050": [
+          0
+        ],
+        "0x2129": [
+          "0x00",
+          "0x80"
+        ]
+      }
+    },
+    "story_masks": {
+      "0x000": "0xFF",
+      "0x0E1": "0x02",
+      "0x1E0": "0x7F"
+    },
+    "ds_bytes": "_ds_bytes(0x07), 0x2129 exempt",
+    "pins_W14": {
+      "both": [
+        "0x0A8&40 = 40",
+        "0x150&0F = 0C"
+      ],
+      "0x4C": [
+        "0x1E0&7F = 00",
+        "0x0E1&02 = 00"
+      ],
+      "0x4D": [
+        "0x1E0&41 = 41",
+        "0x0E1&02 = 02"
+      ]
+    },
+    "writes": "counter and 0x0E1&02 by the event delta; the tech unit by the tech plan under O1; the DS registry; nothing else (no location, DS copy, mode byte, local, scene or 0x2138 write)",
+    "out_of_scope": [
+      "counters 0x49..0x4B",
+      "Robo at the grant",
+      "a won Spekkio fight",
+      "continuing into 2d (needs 2e)"
+    ]
+  },
+  "admission_table_v8": [
+    {
+      "index": "0x000",
+      "merge": "value",
+      "class": "story",
+      "admission": "admitted",
+      "observed_add": [
+        "0x4C",
+        "0x4D"
+      ]
+    },
+    {
+      "index": "0x0E1",
+      "mask": "0x02",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x02"
+      ]
+    },
+    {
+      "index": "0x1E0",
+      "mask": "0x7F",
+      "merge": "value",
+      "class": "story",
+      "admission": "admitted",
+      "observed": [
+        "0x00",
+        "0x47"
+      ],
+      "writer": "tech plan only"
+    },
+    {
+      "index": "0x0E2",
+      "mask": "0x01",
+      "merge": "bitfield",
+      "class": "story",
+      "admission": "nominated",
+      "observed": [
+        "0x00",
+        "0x01"
+      ]
+    }
+  ],
+  "route_bans_3a": {
+    "robo": "not supported in the 3a window: Spekkio's grant or talk with Robo in the party (0x1E0&08, 0x0E2&01). Use a default profile, which keeps the target's story and techs",
+    "fight": "not supported in the 3a window: a won Spekkio fight (0x0E1&FC). Convert a save made before the fight, or use a default profile"
+  },
+  "prototype": {
+    "script": "local-data/runtime-probe/story-stage3-plan-20261002/proto/proto3a.py",
+    "inputs": {
+      "S-4C-all": {
+        "path": "local-data/runtime-probe/story-stage3-plan-20261002/proto/syn/S-4C-all.srm",
+        "sha256_prefix": "7b355ea5a07feb9f"
+      },
+      "S-4D-all": {
+        "path": "local-data/runtime-probe/story-stage3-plan-20261002/proto/syn/S-4D-all.srm",
+        "sha256_prefix": "2abab5760bc4cd5a"
+      },
+      "D-4C": {
+        "path": "local-data/runtime-probe/story-stage3-plan-20261002/proto/syn/D-4C.sav",
+        "sha256_prefix": "a99291982fcfa07b"
+      },
+      "D-4D": {
+        "path": "local-data/runtime-probe/story-stage3-plan-20261002/proto/syn/D-4D.sav",
+        "sha256_prefix": "a85ae134689eb675"
+      },
+      "LegA-src": {
+        "path": "local-data/runtime-probe/story-stage3-plan-20261002/proto/syn/LegA-src.sav",
+        "sha256_prefix": "77ad868eaef42bd4"
+      },
+      "LegB-src": {
+        "path": "local-data/runtime-probe/story-stage3-plan-20261002/proto/syn/LegB-src.srm",
+        "sha256_prefix": "920caa2f0c809f82"
+      }
+    },
+    "synthesis": "S-4C-all/S-4D-all are s10/s12 with 0x011=07, 0x013=18, 0x058=25, 0x0A4=41 (aligned to d13) and slot 1 copied to slots 2-3; D-4C is d13 with the unit reverted (0x4C, 0x0E1=00, 0x1E0=00, counts 2, masks C0, next TP 0) and 0x1EC=00; D-4D is d13 with 0x1EC=00; leg sources are the anchor outputs with the 0x4D unit applied",
+    "outputs": {
+      "LegA": {
+        "sha256_prefix": "de524e49d515c0d1",
+        "equals": "S-4D-all in events and tuples"
+      },
+      "LegB": {
+        "sha256_prefix": "eb9d703d249f24d3",
+        "equals": "D-4D in events, tuples, locals, mode bytes and copies"
+      }
+    },
+    "runs_note": "reasons are the rejection message split at \"; \", so a world-save or save-point test with several problems spans several items",
+    "runs": {
+      "anchorA": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[]"
+      },
+      "anchorB": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[]"
+      },
+      "LegA": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[('canonical.progress.story_state.events[0x000]', None), ('canonical.progress.story_state.events[0x0E1]', None)]"
+      },
+      "LegB": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[('canonical.progress.story_state.events[0x000]', None), ('canonical.progress.story_state.events[0x0E1]', None)]"
+      },
+      "W1-4D": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[]"
+      },
+      "K1": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[]"
+      },
+      "K2": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "[]"
+      },
+      "N1": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "source fails the world-save test: primary map 0x031 is not a world map (0x1F0..0x1FF)",
+          "event 0x1CF is 0x80, not 0",
+          "DS 0x2052 is 680, not 176",
+          "DS 0x2054 is 448, not 296",
+          "DS 0x204A is 3, not 5",
+          "DS 0x2050 is 2, not 0",
+          "outside the story-crossing windows: source counter 0x4E on map 0x031",
+          "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "not supported in the 3a window: story events 0x199, 0x19A, 0x19C, 0x1A2, 0x1A3, 0x1AE",
+          "0x199 bits 0x80 have no entry",
+          "0x19C bits 0x20 have no entry",
+          "0x1A2 bits 0x01 have no entry",
+          "magic access 0x1E0 must agree with the tech plan",
+          "planned output counter 0x4E on map 0x031 is not a pair of the 3a window"
+        ]
+      },
+      "N2": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "source fails the save-point test: primary 0x1d0 (24,23) is not the End of Time save point 0x1D0 (24,22)"
+        ]
+      },
+      "N3": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "magic access differs: source 0x4D (Crono, Lucca, Robo), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "not supported in the 3a window: story events 0x0E2",
+          "not supported in the 3a window: Spekkio's grant or talk with Robo in the party (0x1E0&08, 0x0E2&01). Use a default profile, which keeps the target's story and techs",
+          "0x1E0&7F value 0x4D was never observed natively",
+          "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+          "Spekkio's grant must move as one unit: source magic access {Crono, Lucca, Robo} is not the grant to the active party {Crono, Marle, Lucca}",
+          "Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Marle",
+          "Spekkio's grant must move as one unit: the tech plan keeps the template's magic access"
+        ]
+      },
+      "N4": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "not supported in the 3a window: story events 0x0E1",
+          "0x0E1 bits 0x04 have no entry",
+          "not supported in the 3a window: a won Spekkio fight (0x0E1&FC). Convert a save made before the fight, or use a default profile"
+        ]
+      },
+      "N5": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "magic access and story counter disagree: source 0x1E0&7F is 0x47 at counter 0x4C, not 0x00",
+          "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "magic access 0x1E0 must agree with the tech plan"
+        ]
+      },
+      "N6": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "magic access and story counter disagree: source 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+          "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+          "Spekkio's grant must move as one unit: source magic access none is not the grant to the active party {Crono, Marle, Lucca}"
+        ]
+      },
+      "N7": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "magic access differs: source 0x45 (Crono, Lucca), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "0x1E0&7F value 0x45 was never observed natively",
+          "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+          "Spekkio's grant must move as one unit: source magic access {Crono, Lucca} is not the grant to the active party {Crono, Marle, Lucca}",
+          "Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Marle",
+          "Spekkio's grant must move as one unit: the tech plan keeps the template's magic access"
+        ]
+      },
+      "N8": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "not a first-hop pair: events differ outside history entries: 0x000, 0x0E1, 0x1E0"
+        ]
+      },
+      "N9": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF)",
+          "event 0x1CF is 0x80, not 0",
+          "DS 0x2052 is 432, not 192",
+          "DS 0x2054 is 192, not 176",
+          "DS 0x204A is 2, not 5",
+          "DS 0x2129 is 128, not 0 or 1",
+          "template fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF)",
+          "event 0x1CF is 0x80, not 0",
+          "outside stage 1a: counter, story events 0x000, 0x0E1, 0x1E0"
+        ]
+      },
+      "N10": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "template differs from the recorded origin (fork)"
+        ]
+      },
+      "N11": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "crosses story-crossing windows: ancestor 3a, source 2d",
+          "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "0x199 bits 0x80 have no entry",
+          "0x19C bits 0x20 have no entry",
+          "0x1A2 bits 0x01 have no entry",
+          "0x1CF&80 is a scene byte and is never written",
+          "magic access 0x1E0 must agree with the tech plan"
+        ]
+      },
+      "N12": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "source fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF)",
+          "event 0x1CF is 0x80, not 0",
+          "template fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF)",
+          "event 0x1CF is 0x80, not 0",
+          "DS 0x2052 is 920, not 256",
+          "DS 0x2054 is 288, not 176",
+          "DS 0x204A is 3, not 5",
+          "DS 0x2050 is 2, not 0",
+          "DS 0x2129 is 128, not 0 or 1",
+          "outside the story-crossing windows: source counter 0x3C on map 0x0E5",
+          "outside the story-crossing windows: template counter 0x3C on map 0x0E5",
+          "not a first-hop pair: roster differs",
+          "primary differs",
+          "events differ outside history entries: 0x058, 0x05C, 0x0A4, 0x150",
+          "source and template differ at pickup or flag bits 0x010&0E",
+          "if this save returns from the other platform, supply its story sidecar"
+        ]
+      },
+      "N13": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "template DS-only script block differs from the 3a window value at 0x2138"
+        ]
+      },
+      "N14": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "not supported in the 3a window: story events 0x0E2",
+          "not supported in the 3a window: Spekkio's grant or talk with Robo in the party (0x1E0&08, 0x0E2&01). Use a default profile, which keeps the target's story and techs"
+        ]
+      },
+      "N15": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "template fails the save-point test: DS 0x2050 is 2, not 0"
+        ]
+      },
+      "N16": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "Story history requires loss-free player transfer, including play time",
+          "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+          "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+          "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+          "Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Crono",
+          "Spekkio's grant must move as one unit: the tech plan keeps the template's magic access"
+        ]
+      },
+      "LegA-default": {
+        "exit": 0,
+        "output_written": true,
+        "reasons": [],
+        "story_writes": "['n', 'o', 'n', 'e', ' ', '(', 's', 't', 'a', 'g', 'e', ' ', '0', ')']"
+      },
+      "N0": {
+        "exit": 2,
+        "output_written": false,
+        "reasons": [
+          "not a first-hop pair: events differ outside history entries: 0x058, 0x0A4",
+          "template holds pickups the source lacks: 0x011&01, 0x011&02, 0x011&04, 0x013&08, 0x013&10",
+          "source and template differ at pickup or flag bits 0x011&07, 0x013&18",
+          "if this save returns from the other platform, supply its story sidecar"
+        ]
+      }
+    },
+    "findings": [
+      "the return check \"template location differs from the ancestor\" must ignore the facing in field windows (Leg A rejected on facing 1 against 2 without it)",
+      "the save-point test must apply to crossing profiles only (stage 1a keeps the world-save test, N9)",
+      "O1 must require every hop record in 3a (else a Heckran Cave source with a 3a sidecar re-plans techs, N1)",
+      "planned-output magic pins must read 0x1E0 from the tech plan, not the merged events",
+      "the story report still printed world-save failures for an accepted 3a hop"
+    ]
+  },
+  "gameplay_gate_3a": {
+    "prototype_caveat": "synthetic D-4C is d13 (native 0x4D) with the grant reverted, so its locals, copies and mode bytes are already in the 0x4D state; Leg B equal to D-4D is by construction and does not test DS field state",
+    "probe_P0": {
+      "from": "A9d (story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav, sha b57a00009bbdbe21), 0x49 on (24,22)",
+      "counter_steps": {
+        "0x4A": "0x11B object 9 function 1 or object 24 functions 2-5, at counter 0x49",
+        "0x4B": "Gaspar, 0x11B object 28 function 1, at counter 0x4A",
+        "door": "0x11B object 25 functions 2-5 open the way (CopyTiles2) only at counter >= 0x4B",
+        "0x4C": "0x11C functions (0,4..7) on entering Spekkio's room",
+        "other_writes": "only in branches at counter >= 0xCB (0x0D8, 0x0AB); B7p2 against A9d shows no event change besides the counter",
+        "needs_play": true
+      },
+      "steps": [
+        {
+          "step": "P0a",
+          "play": "A9d -> 0x4A -> 0x4B -> Spekkio's room -> save point",
+          "keeps": "D-4C'",
+          "check": "events differ from A9d in the counter only"
+        },
+        {
+          "step": "P0b",
+          "play": "laps, talk, No to the fight, save",
+          "keeps": "D-4D'",
+          "check": "D-4C' -> D-4D' changes no field byte (tuples, locals, 0x204A/0x2050/0x2129, copies, 0x1CF/0x1ED/0x197); events and techs match the s10 -> s12 unit"
+        },
+        {
+          "step": "P0c",
+          "edit": "D-4C' plus exactly the 3a writes (counter 4D, 0x0E1&02, tech unit and registry from D-4D'); boot",
+          "check": "Leg A's checks on DS and a reload-manifest diff against D-4D'; any failure stops 3a"
+        },
+        {
+          "step": "P0d",
+          "edit": "D-4C' with roster positions 0-2 reordered, locals stale; boot",
+          "check": "locals 0x022..0x026 refill to the new order (matters to 2e)"
+        }
+      ]
+    },
+    "step_0": [
+      {
+        "run": "R1",
+        "platforms": "DS",
+        "from": "A9b (story-crossing-2b-20261002/ds-A9b/frozen/factory-b1.sav, sha ffe0b650a6c9a257)",
+        "play": "B7's route: no Factory chest, no Crane Room console or B,B code, Robo console, B3 password, generator, R-Series, Proto Dome rejoin, gate, Gaspar, Spekkio's room (0x4C), back to the save point; Crono, Marle, Lucca",
+        "keeps": "D-4C; accept when B7p2 <-> D-4C anchor both ways with W1 only"
+      },
+      {
+        "run": "R1-cp",
+        "platforms": "DS (inside R1)",
+        "play": "world save on 0x1F2 at (54,24), counter 0x42, after the R-Series drop",
+        "keeps": "checkpoint; diff 0x010/0x011/0x013 = 00, 0x058 = 05, 0x05C, 0x0A4 = 41, 0x1D0&03 = 03, 0x14A&01 = 0 against B7p2 before reaching the End of Time"
+      },
+      {
+        "run": "R2",
+        "platforms": "both",
+        "from": "B7p2, D-4C",
+        "play": "laps, talk, No to the fight, save at the save point",
+        "keeps": "S-4D, D-4D native counterparts"
+      },
+      {
+        "run": "R3",
+        "platforms": "DS (optional)",
+        "from": "D-4C",
+        "play": "Robo in for Marle, grant, save",
+        "keeps": "the grant {Crono, Lucca, Robo} and 0x0E2&01 natively (N3 played)"
+      }
+    ],
+    "order": "P0 first; R1 only after P0 passes",
+    "proto_dome_choice": "A9b 0x150 = 0E, B7p1 0D; 0x150&03 is an admitted story value entry (not history) but clears at the 0x42 Proto Dome entry and the 0x45 scene; B7p2 and A9d both hold 0C with identical rosters 00 01 02 82 81 03; W14 pins 0x150&0F = 0C",
+    "party_order": "a source reorder against the ancestor rejects under D3' (roster) in every crossing window; Leg B runs with the active party reordered (Lucca, Crono, Marle) on both platforms before its anchor",
+    "legs": {
+      "A": "anchor B7p2 -> D-4C; DS plays Spekkio; return onto B7p2; writes counter, 0x0E1, tech unit only; SNES checks: reload on the save point, Tech menu magic, post-grant Spekkio talk and a cast in his fight (lose or flee), Medina pillar, TP in one battle",
+      "B": "mirror onto D-4C; plus the DS Extras tech list",
+      "continuation": "one more save at the save point, convert back: empty delta"
+    },
+    "controls": "N0-N15 with the prototype reason sets in prototype.runs"
+  },
+  "missing_native_saves": [
+    "DS probe P0 from A9d: D-4C' (0x4C) and D-4D' (native DS grant on one lineage)",
+    "DS 0x4C End of Time save-point save aligned with B7p2 (R1, required)",
+    "native Spekkio saves from B7p2 and D-4C (R2)",
+    "a DS grant with Robo active (R3, optional)",
+    "for 2e: pre-Spekkio world saves at 0x42/0x45 on 0x1F2 on both platforms (0x4D world saves on 0x1F2 already exist from the 2d gate: SNES R2b, R2c; DS N4 source)"
+  ],
+  "risks": [
+    "the assumption most likely to be wrong: a 0x4C template's End of Time field state (locals, mode bytes, copies, secondary) is native for a 0x4D story; no converted 0x4D End of Time save has been reloaded and played; P0c tests it first",
+    "O1 is the first story write that unlocks tech ownership; it is keyed on a typed code and the exact grant delta, so any battle between the anchor and the return (including a Spekkio fight that moves TP) blocks the hop",
+    "only the grant {Crono, Marle, Lucca} was played; {Crono, Marle, Robo}, {Crono, Lucca, Robo} and 0x0E2&01 are banned until recorded",
+    "a party reorder between ancestor and source rejects in every crossing window (D3' roster)",
+    "DS 0x2129, 0x2050 and the copies stay template-owned with unknown meaning",
+    "3a cannot chain into 2d; even in a merged 2e window the mixed field-template/world-source rule is undecided",
+    "the prototype ran on synthetic saves and is not the code"
+  ],
+  "corrections": [
+    "story-stage2d-plan.md names Robo's Spekkio bit 0x1E2&01 (and 0x1E2&07 in M1); the decoders give event 0x0E2 (the opcode's 0x80 flag is clear), and the 2d gate's N5 recorded 0x0E2&01",
+    "native-campaign-snes.md says byte 14 is equal '(0x02)' in the two End of Time reloads; both saves hold facing 0x01 and the runtime equals it"
+  ],
+  "revision": {
+    "date": "2026-10-02",
+    "after": "plan review",
+    "changes": [
+      "DS probe P0 first (field state on native DS saves)",
+      "O1 typed code, exact grant (G1) and exact delta (G2), reject after re-emit",
+      "R1 after P0 with a checkpoint; Proto Dome choice checked",
+      "Spekkio unit keyed on the boundary; 2e merge rule decided; mixed rule left open",
+      "M3 next-tech TP check, party-order probe and Leg B reorder, member-set naming",
+      "prototype re-run with G1/G2; control N16 added"
+    ]
+  },
+  "limits": [
+    "Controls and legs ran on synthetic saves derived from s10, s12 and d13; none was played. Leg B cannot test DS field state.",
+    "One same-lineage native step (SNES s10 -> s12); the DS unit is inferred from two lineages plus identical scripts.",
+    "Computed and engine accesses to 0x1CF, 0x204A, 0x2050 and 0x2129 were not traced.",
+    "Reload evidence is boot captures; no converted End of Time save was played past boot except the default-profile probe."
+  ]
+}

@@ -937,9 +937,9 @@ names the window and the bans below.
 
 The 2c gate passed for Legs A and C
 ([validation](story-crossing-2c-validation.md)); a DS-played Zenan-to-Zombor
-step is unplayed. **The `0x4E` extension is unplayed:** its gameplay gate
-([plan, section 5](../research/story-stage2d-plan.md#5-gameplay-gate-2d)) has not
-run, and no native `0x4E` world save exists yet.
+step is unplayed. The `0x4E` extension passed its gameplay gate
+([validation](story-crossing-2d-validation.md)); a DS world save on the vortex
+arrival tile fails the world-save test, so convert one made a step away.
 
 Not supported in this window (the conversion is refused):
 

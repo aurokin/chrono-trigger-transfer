@@ -71,6 +71,9 @@ contain the publishable map and expectations.
 - [Story crossing stage 2b](story-crossing-2b-validation.md): Robo's join
   carried across platforms in both directions, with in-game party, battle,
   swap and play-on checks.
+- [Story crossing stage 2d](story-crossing-2d-validation.md): story progress
+  from Medina through Heckran's Cave, with native step-0 recordings and three
+  legs.
 - [Story crossing stage 2c](story-crossing-2c-validation.md): story progress
   from Heckran through Zombor across the era change, with era checks; one
   direction of the Zombor step is blocked.

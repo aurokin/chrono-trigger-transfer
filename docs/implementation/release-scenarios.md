@@ -56,6 +56,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Story crossing (stage 2a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the 2300 A.D. window (counter 33/34/37) returning onto the same original save, bound to a story sidecar | Story counter, Arris Dome and rat-password bits, the Bike Key and location across the Bike Key boundary, plus the stage 1a history | None accepted; out-of-window, regression, fork, partial crossing or foreign sidecar rejects | [Story crossing](story-crossing-validation.md) |
 | Story crossing (stage 2b) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | A 0x3C world save returning a join from 0x37, bound to a story sidecar, with a recorded roster layout | Robo's join: counter, Proto Dome/Lab 32 bits, roster and joined mask, DS join bits and tech registry | None accepted; unrecorded layouts, partial joins and route bans reject | [Story crossing 2b](story-crossing-2b-validation.md) |
+| Story crossing (stage 2d) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves from Medina (counter 0x4E) through Zombor returning onto the same original save, bound to a story sidecar | The Heckran Cave stretch (Melchior's hut, cave entry and ambushes, the vortex) plus the 2c Zenan and Zombor steps across the era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2d](story-crossing-2d-validation.md) |
 | Story crossing (stage 2c) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the Heckran-Zenan-Zombor window (counter 0x51/0x57/0x5A) returning onto the same original save, bound to a story sidecar | Story counter, the Truce Canyon pillar, Jerky chain and Zenan Bridge bits, and location across the 1000 A.D. to 600 A.D. era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2c](story-crossing-2c-validation.md) |
 | Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
@@ -82,8 +83,8 @@ part of each claim. Examples:
   counter `0x4E` (Medina, before or after Heckran Cave). That extension and its
   route bans (the Bangor Dome gate, Medina without the pillar, a declined vortex,
   an unseen ambush, the Proto Dome Power Tab, a magic-access difference) are
-  unplayed until the [2d gate](../research/story-stage2d-plan.md#5-gameplay-gate-2d)
-  and are not part of the 2c scenario.
+  covered by the [2d gate](story-crossing-2d-validation.md), recorded as the
+  separate story-crossing-2d scenario.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -119,7 +120,7 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossings, the stage 2c window and its unplayed 2d extension); whole
+  crossings and the stage 2c/2d window); whole
   event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.

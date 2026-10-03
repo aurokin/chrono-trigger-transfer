@@ -903,7 +903,7 @@
         "The gate's DS Heckran anchor is a native replay (amendment A0), because walking the Proto Dome Portal corridor raised the non-history counter 0x14C. Since change S2 (docs/research/story-stage2d-plan.md) 0x14C is template-owned, so saves that differ only there join; the gate ran before S2.",
         "Route bans: a skipped Gold Helm, an inn rest and Guardia Kitchen chest 31 reject, with an earlier world save or a default profile as the fallback.",
         "Music was checked through memory and save bytes only.",
-        "Since stage 2d the same window, relabelled 2d, also admits 0x4E world saves on the 1000 A.D. map (Medina, before or after Heckran Cave), with Medina, vortex and magic-access pins and its own route bans; that extension is unplayed until its gameplay gate (docs/research/story-stage2d-plan.md section 5) and is not part of this scenario.",
+        "The window's extension to Medina (counter 0x4E) is the separate story-crossing-2d scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -919,6 +919,48 @@
         "offline_manifests": [
           "data/story_crossing_2c_transport_cases.json",
           "data/story_crossing_2c_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "story-crossing-2d",
+      "evidence_level": "bounded experimental story crossing",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "World saves in the Medina-to-Zombor window (story counter 0x4E and 0x51 on world 0x1F0; 0x57 and 0x5A on world 0x1F1) returning onto the same original save, bound to a sidecar written by a story_crossing first hop.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "story counter 0x4E -> 0x51 -> 0x57, Melchior's hut 0x19A&40, the Heckran Cave entry 0x1A3&02, the cave ambushes 0x1AE&B7, the vortex 0x1F0&01, the Truce Canyon pillar 0x0A6&01, the Jerky chain 0x0A9&1E, the Gold Helm 0x19A&01 and the location across the 1000 A.D. to 600 A.D. era change with DS world copies"
+      ],
+      "template_owned": [
+        "party roster, keys, magic access, Proto Dome Portal counter 0x14C, DS-only script block, world song byte, music, DS locals, minimap and registries"
+      ],
+      "known_losses": [
+        "none accepted: route bans, out-of-window, regression, fork, partial crossing, foreign or other-profile sidecar rejects output"
+      ],
+      "qualifications": [
+        "Legs A (DS plays the hut, the cave and Heckran), B (SNES plays them, after a partial-cave return) and C (DS plays 0x4E -> 0x57 in one hop) passed; every reachable control rejected, N1, N3 and N5 with plan-miss reason sets.",
+        "0x1AE&08 and 0x1AE&40 were observed natively on both platforms but stay banned until a code change admits them; a declined vortex was recorded natively on DS and stays banned.",
+        "A DS world save on the vortex arrival tile (45,50) fails the world-save test (0x2050 = 2); convert a world save made one step away.",
+        "The Bangor Dome detour control ran synthetic; the 0x4E -> 0x5A hop is not separately played (the 2c gate covers 0x51 -> 0x5A).",
+        "Music was checked through memory and save bytes only.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-crossing-2d-validation.md",
+          "docs/research/story-stage2d-plan.md"
+        ],
+        "data": [
+          "data/story_crossing_2d_runtime_validation.json",
+          "data/story_crossing_2d_reload_validation.json",
+          "data/story_stage2d_admission_evidence.json"
+        ],
+        "offline_manifests": [
+          "data/story_crossing_2d_transport_cases.json",
+          "data/story_crossing_2d_reload_cases.json"
         ]
       }
     },

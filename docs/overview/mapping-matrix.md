@@ -386,7 +386,8 @@ and [2d](../research/story-stage2d-plan.md), evidence
 profiles plus a `story_crossing` group. The Bike Key boundary (2a) is a bounded
 experimental scenario; the 2c window passed its gameplay gate with one direction
 of the Zenan-to-Zombor step unplayed ([validation](../implementation/story-crossing-2c-validation.md)),
-and its extension to Medina (2d, counter `0x4E`) is unplayed;
+and its extension to Medina (2d, counter `0x4E`) passed its gate
+([validation](../implementation/story-crossing-2d-validation.md));
 Robo's join (2b) passed its gate in both directions
 ([validation](../implementation/story-crossing-2b-validation.md)). They own story steps inside
 two windows, and only on a sidecar-backed return whose ancestor,

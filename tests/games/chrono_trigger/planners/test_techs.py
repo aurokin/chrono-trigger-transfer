@@ -14,7 +14,11 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.techs import emit_tech_state
+from saveconv.games.chrono_trigger.planners.techs import (
+    TECH_PRESERVATION_REASONS,
+    TechPreservedFeature,
+    emit_tech_state,
+)
 from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
@@ -63,7 +67,13 @@ def _fixture(fmt: str, *, source: bool) -> tuple[bytes, ChronoTriggerIr]:
         return data, snes_reader.extract_ir(snes_reader.parse(data), 0)
 
 
-def _plan(source: ChronoTriggerIr, target: ChronoTriggerIr, *, safe: bool = True) -> ConversionPlan:
+def _plan(
+    source: ChronoTriggerIr,
+    target: ChronoTriggerIr,
+    *,
+    safe: bool = True,
+    magic_follows_story: bool = False,
+) -> ConversionPlan:
     writes: list[PatchWrite] = []
     issues: list[PlanIssue] = []
     losses: list[PlanLoss] = []
@@ -78,6 +88,7 @@ def _plan(source: ChronoTriggerIr, target: ChronoTriggerIr, *, safe: bool = True
         issues=issues,
         losses=losses,
         preserved=preserved,
+        magic_follows_story=magic_follows_story,
     )
     return ConversionPlan(
         meta=PlanMeta(
@@ -180,6 +191,49 @@ def test_differing_magic_access_preserves_the_whole_tech_unit() -> None:
     assert "magic access differs" in plan.issues[0].message
     magic = next(loss for loss in plan.losses if loss.field.endswith("magic_access_mask"))
     assert (magic.source_value, magic.written_value) == (0x53, 0x80)
+
+
+@pytest.mark.parametrize(
+    ("safe", "magic", "code"), [(False, 0x80, "loadout"), (True, 0x80, "magic_access")]
+)
+def test_the_preserved_unit_records_the_first_reason_as_a_typed_code(
+    safe: bool, magic: int, code: str
+) -> None:
+    """The story crossing's Spekkio override matches the code; the message is its rendering."""
+
+    _, source = _fixture("snes-raw", source=True)
+    _, target = _fixture("ds-raw", source=False)
+    target_techs = target.canonical.get("techs")
+    assert target_techs is not None
+    target_techs["magic_access_mask"] = magic
+
+    (feature,) = _plan(source, target, safe=safe).preserved_target_features
+
+    assert isinstance(feature, TechPreservedFeature) and feature.code == code
+    assert feature.reason == TECH_PRESERVATION_REASONS[feature.code]
+    assert feature.to_dict()["code"] == code
+
+
+def test_magic_follows_story_skips_only_the_magic_access_check() -> None:
+    """With the story vouching for the grant, a differing 0x1E0 transfers; the TP check that
+    the magic-access reason used to mask still runs."""
+
+    _, source = _fixture("snes-raw", source=True)
+    _, target = _fixture("ds-raw", source=False)
+    target_techs = target.canonical.get("techs")
+    assert target_techs is not None
+    target_techs["magic_access_mask"] = 0x80
+
+    written = _plan(source, target, magic_follows_story=True)
+    assert not written.preserved_target_features
+    magic = next(w for w in written.writes if w.field == "canonical.techs.magic_access_mask")
+    assert magic.value_preview == 0xD3
+
+    source.canonical["characters"]["Crono"]["total_tp"] = 10_000_000
+    (feature,) = _plan(source, target, magic_follows_story=True).preserved_target_features
+    assert isinstance(feature, TechPreservedFeature) and feature.code == "tp_unconfirmed"
+    (masked,) = _plan(source, target).preserved_target_features
+    assert isinstance(masked, TechPreservedFeature) and masked.code == "magic_access"
 
 
 def test_preservation_does_not_report_equal_values_or_opaque_bits_as_losses() -> None:

@@ -5,7 +5,7 @@
   "plan": "docs/research/story-stage3-plan.md",
   "stage_2d_plan": "docs/research/story-stage2d-plan.md",
   "magic_access": "docs/research/magic-access-default-risk.md",
-  "admission_table": "src/saveconv/data/story_admission_table.json (version 7 today; this file proposes version 8)",
+  "admission_table": "src/saveconv/data/story_admission_table.json (version 8, implemented with stage 3a)",
   "sources": {
     "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
     "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",

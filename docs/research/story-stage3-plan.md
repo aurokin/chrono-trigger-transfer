@@ -7,6 +7,22 @@ was run, no tracked source changed and no write ownership changed. It follows
 the [stage 2c](story-stage2c-plan.md) and [stage 2d](story-stage2d-plan.md)
 plans in structure, evidence standard and guard style.
 
+Implementation, October 2, 2026: the stage 3a code of
+[section 3](#3-stage-3a-plan) is implemented, with admission table version 8.
+The Spekkio unit lives in `planners/spekkio_unit.py`, keyed on the grant; the
+tech plan's preservation reasons are a typed code. The controls of
+[section 4](#4-gameplay-gate-3a) except N0 and N12 run as synthetic unit tests
+with their full reason sets; N0, the native End of Time saves and the probe's
+D-4C′ plus the 3a writes (equal to D-4D′ outside bookkeeping and `0x20B6`) run
+on local data. So do whole-output checks on both platforms: the return onto
+D-4C′ equals D-4D′, and a return onto the native SNES `s10` (the campaign's
+same-lineage grant at the same tile) equals `s12`, apart from bookkeeping,
+`0x20B6` and the ordinary round trip's bag order and name padding. Both SNES
+legs are synthetic (route bits aligned, the grant copied in), as in the
+prototype; no native SNES pair on the A9/B7 lineage exists yet. One reason differs from the N1 row: as L1′ specifies, the output
+check names the template's map (`… counter 0x4E on map 0x1D0 …`), not the
+source's. Step 0 and the gameplay gate have not run.
+
 - **Save scans** read every SNES and DS slot under `local-data/` with the
   repository's adapters and `story_state` (913 distinct slots, 148 not world
   saves).

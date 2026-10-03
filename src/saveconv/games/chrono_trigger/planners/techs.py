@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Literal, cast
+from dataclasses import dataclass
+from typing import Final, Literal, cast
 
 from saveconv.core.plans.conversion_plan import (
     PatchWrite,
@@ -19,6 +20,35 @@ from saveconv.games.chrono_trigger.ir import (
 from saveconv.games.chrono_trigger.planners.character_fields import field_is_confirmed
 
 _ArrayKey = Literal["counts", "single_masks", "dual_masks", "triple_masks"]
+# Why the tech unit keeps the template's state, checked in this order; the first that applies
+# wins. Callers match the code, never the message.
+type TechPreservation = Literal[
+    "loadout",
+    "source_unconfirmed",
+    "target_missing",
+    "target_unconfirmed",
+    "invalid",
+    "magic_access",
+    "tp_unconfirmed",
+]
+TECH_PRESERVATION_REASONS: Final[dict[TechPreservation, str]] = {
+    "loadout": "Tech state retained because at least one source character loadout cannot transfer",
+    "source_unconfirmed": "Source learned tech state is not confirmed",
+    "target_missing": "Decoded target tech state is required to preserve unrelated flag bits",
+    "target_unconfirmed": "Target tech flag bytes are not confirmed",
+    "invalid": "Learned tech counts or masks are invalid or inconsistent",
+    # Spekkio grants magic together with the story counter, so moving the grant mask alone
+    # would give or remove magic outside the target's story.
+    "magic_access": "Tech state retained because magic access differs from the target's story",
+    "tp_unconfirmed": "Source TP totals or next-tech countdowns are unconfirmed or out of range",
+}
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class TechPreservedFeature(PreservedTargetFeature):
+    """The preserved tech unit, with the typed code whose message ``reason`` holds."""
+
+    code: TechPreservation
 
 
 def emit_tech_state(
@@ -31,27 +61,33 @@ def emit_tech_state(
     issues: list[PlanIssue],
     losses: list[PlanLoss],
     preserved: list[PreservedTargetFeature],
+    magic_follows_story: bool = False,
 ) -> None:
     """Write shared TP, learned masks and magic access as one validated unit.
 
     Rock triples depend on accessories. A rejected loadout therefore prevents
     global tech transport, even when the ordinary character stats can transfer.
     Instruction and table comparisons live in character_runtime_static_evidence.json.
+    ``magic_follows_story`` skips only the magic-access check, for the story crossing's
+    Spekkio override, which has checked the grant against the story; every other check,
+    the TP confirmation included, still runs.
     """
 
     source_techs = source.canonical.get("techs")
     target_techs = target.canonical.get("techs") if isinstance(target, ChronoTriggerIr) else None
-    reason = _preservation_reason(source, target, target_format, loadouts_safe)
+    code = _preservation(source, target, target_format, loadouts_safe, magic_follows_story)
     tp_values = _tp_values(source)
-    if reason is None and tp_values is None:
-        reason = "Source TP totals or next-tech countdowns are unconfirmed or out of range"
-    if reason is not None:
+    if code is None and tp_values is None:
+        code = "tp_unconfirmed"
+    if code is not None:
+        reason = TECH_PRESERVATION_REASONS[code]
         _preservation_losses(source, target, reason, losses)
         preserved.append(
-            PreservedTargetFeature(
+            TechPreservedFeature(
                 field="canonical.techs",
                 class_="preserve_target",
                 reason=reason,
+                code=code,
             )
         )
         issues.append(
@@ -180,33 +216,31 @@ def _tp_differences(source: ChronoTriggerIr, target: object) -> list[tuple[str, 
     return entries
 
 
-def _preservation_reason(
+def _preservation(
     source: ChronoTriggerIr,
     target: object,
     target_format: str,
     loadouts_safe: bool,
-) -> str | None:
+    magic_follows_story: bool,
+) -> TechPreservation | None:
     source_techs = source.canonical.get("techs")
     target_techs = target.canonical.get("techs") if isinstance(target, ChronoTriggerIr) else None
-    reason: str | None = None
+    code: TechPreservation | None = None
     if not loadouts_safe:
-        reason = "Tech state retained because at least one source character loadout cannot transfer"
+        code = "loadout"
     elif source.confidence.get("canonical.techs") != "confirmed":
-        reason = "Source learned tech state is not confirmed"
+        code = "source_unconfirmed"
     elif (
         not isinstance(target, ChronoTriggerIr) or target.meta["source"]["format"] != target_format
     ):
-        reason = "Decoded target tech state is required to preserve unrelated flag bits"
+        code = "target_missing"
     elif target.confidence.get("canonical.techs") != "confirmed":
-        reason = "Target tech flag bytes are not confirmed"
+        code = "target_unconfirmed"
     elif not _valid_techs(source_techs) or not _valid_techs(target_techs):
-        reason = "Learned tech counts or masks are invalid or inconsistent"
-    elif _magic_access(source_techs) != _magic_access(target_techs):
-        # Spekkio grants magic together with the story counter, so moving the grant
-        # mask alone would give or remove magic outside the target's story.
-        reason = "Tech state retained because magic access differs from the target's story"
-
-    return reason
+        code = "invalid"
+    elif not magic_follows_story and _magic_access(source_techs) != _magic_access(target_techs):
+        code = "magic_access"
+    return code
 
 
 def _magic_access(techs: TechsCanonicalDict | None) -> int | None:

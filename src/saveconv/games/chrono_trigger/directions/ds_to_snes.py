@@ -33,7 +33,10 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
-from saveconv.games.chrono_trigger.planners.story_crossing import report_stage
+from saveconv.games.chrono_trigger.planners.story_crossing import (
+    report_save_points,
+    report_stage,
+)
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
@@ -301,6 +304,7 @@ class DsToSnesDirection:
             plan,
             source_slot=source_slot_bytes,
             source_format="ds-raw",
+            source_ir=source_ir,
             template_slot=target_file.slots[target_slot].data,
             template_format="snes-raw",
             target=target_ir,
@@ -331,6 +335,13 @@ class DsToSnesDirection:
                 baseline=sidecar_story,
             ),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
+            save_points=report_save_points(
+                profile,
+                source_slot=source_slot_bytes,
+                source_format="ds-raw",
+                template_slot=template_slot_bytes,
+                template_format="snes-raw",
+            ),
         )
         if dry_run:
             return DsToSnesExecution(

@@ -216,14 +216,14 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (7, 7)
+    assert (document["version"], _TABLE.version) == (8, 8)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
         assert {entry.entry_class for entry in _TABLE.covering(index, mask)} == {"pickup"}
 
 
-def test_packaged_table_admits_exactly_the_stage_1a_to_2d_entries_and_s1() -> None:
+def test_packaged_table_admits_exactly_the_stage_1a_to_3a_entries_and_s1() -> None:
     admitted = {
         (entry.index, entry.mask, entry.merge)
         for entry in _TABLE.entries
@@ -257,6 +257,8 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_2d_entries_and_s1() -> No
     # the vortex, all story entries of the 2d window.
     story_2d = {(0x19A, 0x40, "bitfield"), (0x1A3, 0x02, "bitfield"), (0x1F0, 0x01, "bitfield")}
     story_2d |= {(0x1AE, mask, "bitfield") for mask in (0x01, 0x02, 0x04, 0x10, 0x20, 0x80)}
+    # Stage 3a: Spekkio's flag and magic access, which only the tech plan writes.
+    story_3a = {(0x0E1, 0x02, "bitfield"), (0x1E0, 0x7F, "value")}
 
     assert (
         admitted
@@ -266,9 +268,12 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_2d_entries_and_s1() -> No
         | story_2b
         | story_2c
         | story_2d
+        | story_3a
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4E, 0x51, 0x57, 0x5A}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x51, 0x57, 0x5A}
+    (magic,) = _TABLE.covering(0x1E0, 0x7F)
+    assert magic.observed == {0x00, 0x47}
     assert _TABLE.admitted_bits(0x004) == 0x51
     assert _TABLE.admitted_bits(0x144) == 0x3C
     assert _TABLE.admitted_bits(0x054) == 0
@@ -289,6 +294,7 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_2d_entries_and_s1() -> No
         (0x166, 0x7D),
         (0x1AE, 0x08),
         (0x1AE, 0x40),
+        (0x0E2, 0x01),
     } <= nominated
 
 

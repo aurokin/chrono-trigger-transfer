@@ -37,7 +37,10 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
-from saveconv.games.chrono_trigger.planners.story_crossing import report_stage
+from saveconv.games.chrono_trigger.planners.story_crossing import (
+    report_save_points,
+    report_stage,
+)
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
@@ -473,6 +476,7 @@ class SnesToDsDirection:
             plan,
             source_slot=source_slot_bytes,
             source_format="snes-raw",
+            source_ir=source_ir,
             template_slot=template.raw_save.slots[target_slot].data,
             template_format="ds-raw",
             target=template.target_ir,
@@ -503,6 +507,13 @@ class SnesToDsDirection:
                 baseline=sidecar_story,
             ),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
+            save_points=report_save_points(
+                profile,
+                source_slot=source_slot_bytes,
+                source_format="snes-raw",
+                template_slot=template_slot_bytes,
+                template_format="ds-raw",
+            ),
         )
         template_compatibility = score_template_compatibility(
             source=source_ir,

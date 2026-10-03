@@ -85,6 +85,13 @@ part of each claim. Examples:
   an unseen ambush, the Proto Dome Power Tab, a magic-access difference) are
   covered by the [2d gate](story-crossing-2d-validation.md), recorded as the
   separate story-crossing-2d scenario.
+- The same profiles also implement the stage 3a window: Spekkio's grant at the
+  End of Time save point (counter `0x4C` to `0x4D`), the first window of
+  save-point saves, which moves the tech unit with the counter. It and its
+  route bans (Spekkio's grant or talk with Robo in the party, a won Spekkio
+  fight, a save away from the save point, play past the grant) are unplayed
+  until the [3a gate](../research/story-stage3-plan.md#4-gameplay-gate-3a) and
+  are not part of any scenario.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -120,7 +127,7 @@ Not advertised:
 ## Excluded boundaries
 
 - General story, key, event and location transport (beyond the stage 2a
-  crossings and the stage 2c/2d window); whole
+  crossings, the stage 2c/2d window and the unplayed stage 3a window); whole
   event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.

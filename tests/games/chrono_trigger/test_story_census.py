@@ -894,7 +894,7 @@ def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> No
     )
     events = _proposed_events(*records)
     planned = crossing_plan(
-        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None, WINDOW_2D
     )
 
     assert _crossing_writes(planned) == {
@@ -1197,7 +1197,7 @@ def _simulated_join(source: str, ancestor: str, template: str) -> tuple[bytes, S
     )
     events = _proposed_events(*records, window=WINDOW_2B)
     planned = crossing_plan(
-        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None, WINDOW_2B
     )
     raw, index = _file(template)
     if template_format == "snes-raw":

@@ -8,12 +8,14 @@ ancestor: the admitted bits the source changed since then are merged into the
 template. Gameplay acceptance is pending; every failed check rejects the whole
 conversion.
 
-Profiles that also own ``story_crossing`` (stages 2b and 2d,
+Profiles that also own ``story_crossing`` (stages 2b, 2d and 3a,
 docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
-docs/research/story-stage2c-plan.md and docs/research/story-stage2d-plan.md) replace the
-stage-1a scope with the window checks of ``story_crossing.py``, phrase nominated-only
-changes and named route bans as unsupported in the hop's window, and add its key,
-location and Robo's-join writes.
+docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md and
+docs/research/story-stage3-plan.md) replace the stage-1a scope with the window checks of
+``story_crossing.py``, phrase nominated-only changes and named route bans as unsupported in
+the hop's window, and add its key, location and Robo's-join writes. Records of a field window
+take the save-point test instead of the world-save test, and a return across Spekkio's grant
+re-plans the tech unit under ``spekkio_unit`` (O1) before the player guard runs.
 """
 
 from __future__ import annotations
@@ -33,12 +35,17 @@ from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
+from saveconv.games.chrono_trigger.planners.spekkio_unit import (
+    grant_failures,
+    spekkio_tech_plan,
+)
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     CROSSING_GROUP,
     Window,
     accepted_join,
     accepted_key_entry,
     change_bans,
+    crosses_grant,
     crossing_plan,
     crossing_story_note,
     hop_failures,
@@ -47,8 +54,11 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     magic_failures,
     nominated_failures,
     return_failures,
+    same_save_point,
+    save_point_of,
     scope_failure,
     stage_warning,
+    tech_owns_magic,
     without_bike_key_loss,
     without_join_loss,
 )
@@ -64,8 +74,8 @@ from saveconv.games.chrono_trigger.story_state import (
     StoryRecord,
     extract_story_record,
     record_from_regions,
+    save_test,
     settled_slot_sha256,
-    world_save_problems,
 )
 
 # Chest bytes (chest index i sets event 1 + (i >> 3)) and the script pickup byte 0x1D3.
@@ -81,6 +91,7 @@ NO_SIDECAR_WARNING: Final[str] = (
 _GROUP = "story_history"
 _STORY = "canonical.progress.story_state"
 _EXCLUSIVE_GROUPS = ("checkpoint", "fair_history", "silver_points", "household")
+_MAGIC_ACCESS = 0x1E0
 
 
 def apply_story_history(
@@ -88,6 +99,7 @@ def apply_story_history(
     *,
     source_slot: bytes,
     source_format: StoryFormat,
+    source_ir: ChronoTriggerIr,
     template_slot: bytes,
     template_format: StoryFormat,
     target: ChronoTriggerIr,
@@ -97,7 +109,9 @@ def apply_story_history(
     """Check an anchor, or write the admitted delta of a return; reject on any failure.
 
     Other profiles get the plan back unchanged, plus a warning when they return
-    from a story_history hop with pickup or flag bits they will not carry.
+    from a story_history hop with pickup or flag bits they will not carry. ``source_ir``
+    is the source's decoded IR, from which a return across Spekkio's grant re-plans the
+    tech unit.
     """
 
     if not profile.can_write(_GROUP):
@@ -116,13 +130,14 @@ def apply_story_history(
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
     crossing = profile.can_write(CROSSING_GROUP)
-    records = _record_failures(source, template)
+    records = _record_failures(source, template, crossing=crossing)
     # Crossing checks of the source and template alone; a return runs them with its ancestor.
     pair = (("source", source, source_slot), ("template", template, template_slot))
     pair_failures = [*hop_failures(pair), *magic_failures(source, template)] if crossing else []
     if baseline is None:
         reasons = [*_player(plan, target, profile), *records, *pair_failures]
-        reasons.extend(_anchor_failures(source, template, table))
+        facing_free = crossing and same_save_point(source, template)
+        reasons.extend(_anchor_failures(source, template, table, facing_free=facing_free))
         if reasons:
             return _rejected(plan, reasons)
         return replace(plan, warnings=(*plan.warnings, NO_SIDECAR_WARNING))
@@ -142,10 +157,28 @@ def apply_story_history(
         (source_slot, template_slot),
         records=records,
         forked=forked,
-        target=target,
+        irs=(source_ir, target),
         profile=profile,
         table=table,
     )
+
+
+def _spekkio_plan(
+    plan: ConversionPlan,
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    irs: tuple[ChronoTriggerIr, ChronoTriggerIr],
+    window: Window | None,
+) -> tuple[ConversionPlan, bool, list[str]]:
+    """W5' and O1 of a return across Spekkio's grant: the plan, re-emitted when O1 applied,
+    whether it applied, and the rejections. Any other hop keeps its plan."""
+
+    if not crosses_grant(hop, window):
+        return plan, False, []
+    source_ir, target = irs
+    grant = grant_failures(hop, source_ir, target)
+    if grant:
+        return plan, False, grant
+    return spekkio_tech_plan(plan, hop[1], source_ir, target)
 
 
 def _return_plan(
@@ -155,17 +188,22 @@ def _return_plan(
     *,
     records: list[str],
     forked: bool,
-    target: ChronoTriggerIr,
+    irs: tuple[ChronoTriggerIr, ChronoTriggerIr],
     profile: CapabilityProfile,
     table: AdmissionTable,
 ) -> ConversionPlan:
-    """Delta mode: run the return checks on (ancestor, source, template) and their
-    (source, template) slots, then write."""
+    """Delta mode: run the return checks on (ancestor, source, template), their (source,
+    template) slots and their (source, target) IRs, then write."""
 
     ancestor, source, template = hop
     source_slot, template_slot = slots
+    target = irs[1]
     crossing = profile.can_write(CROSSING_GROUP)
     window = hop_window(hop) if crossing else None
+    # O1 re-plans the tech unit of a return across Spekkio's grant before any check reads it;
+    # a rejection reports the ordinary plan, so no tech write of the override shows.
+    ordinary = plan
+    plan, overridden, spekkio = _spekkio_plan(plan, hop, irs, window)
     # An accepted Bike Key gain replaces its key loss, and an accepted Robo's join its party
     # membership loss, before the player guard runs.
     key_entry = (
@@ -188,19 +226,21 @@ def _return_plan(
                 )
             )
         )
-        reasons.extend(magic_failures(source, template))
+        # W5a names a magic-access difference the tech plan keeps; after O1 it moves.
+        reasons.extend([] if overridden else magic_failures(source, template))
     if forked:
         reasons.append("template differs from the recorded origin (fork)")
     reasons.extend(_delta_failures(hop, table, crossing=crossing, window=window))
     if crossing:
         reasons.extend(return_failures(plan, hop, template_slot, key_entry, window))
+    reasons.extend(spekkio)
     if reasons:
-        return _rejected(plan, reasons)
+        return _rejected(ordinary, reasons)
     # A crossing hop without one window has failed W2 above, so no window means stage 1a.
     planned = _delta_plan(plan, ancestor, source, template, window)
     if window is None:
         return planned
-    crossed = crossing_plan(planned, source, template, key_entry)
+    crossed = crossing_plan(planned, source, template, key_entry, window)
     return join_plan(crossed, source, template, template_slot, target) if join else crossed
 
 
@@ -278,22 +318,28 @@ def _compared_differences(
     ]
 
 
-def _record_failures(source: StoryRecord, template: StoryRecord) -> list[str]:
+def _record_failures(source: StoryRecord, template: StoryRecord, *, crossing: bool) -> list[str]:
+    """The world-save test, or on a crossing profile the save-point test (G3') for a record
+    of a field window, and the key decode."""
+
     reasons: list[str] = []
     for label, record in (("source", source), ("template", template)):
-        problems = world_save_problems(record)
+        test, problems = save_test(record, save_point_of(record) if crossing else None)
         if problems:
-            reasons.append(f"{label} fails the world-save test: " + "; ".join(problems))
+            reasons.append(f"{label} fails the {test} test: " + "; ".join(problems))
         if record.inventory_errors:
             reasons.append(f"{label} keys are unknown: {record.inventory_errors[0]}")
     return reasons
 
 
 def _anchor_failures(
-    source: StoryRecord, template: StoryRecord, table: AdmissionTable
+    source: StoryRecord, template: StoryRecord, table: AdmissionTable, *, facing_free: bool
 ) -> list[str]:
+    """A1 and A2. With ``facing_free`` (both saves in one field window) the join compares the
+    primary on map and tile only (A1')."""
+
     reasons: list[str] = []
-    join = join_problems(source, template, table)
+    join = join_problems(source, template, table, compare_facing=not facing_free)
     if join:
         reasons.append("not a first-hop pair: " + "; ".join(join))
     differences = _compared_differences(source, template, table)
@@ -408,9 +454,11 @@ def _delta_plan(
     window: Window | None,
 ) -> ConversionPlan:
     """Own story_history and merge each admitted change the source made since the ancestor;
-    ``window`` is the crossing window of the hop, or None on a stage-1a return."""
+    ``window`` is the crossing window of the hop, or None on a stage-1a return. Where the
+    tech plan alone writes 0x1E0 (a window across Spekkio's grant), the delta skips it."""
 
     base = EVENTS_OFFSET[template.format_id]
+    skipped = {_MAGIC_ACCESS} if tech_owns_magic(window) else set[int]()
     writes = tuple(
         PatchWrite(
             space="slot",
@@ -422,6 +470,7 @@ def _delta_plan(
             value_preview=_merged(ancestor, source, template, index),
         )
         for index in differing_events(ancestor, source)
+        if index not in skipped
     )
     note = (
         crossing_story_note(window)

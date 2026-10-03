@@ -701,14 +701,15 @@
       ],
       "properties": {
         "stage": {
-          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2b, the 2300 A.D. window, or 2d, the Medina-to-Zombor window; 2d when no single window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a and the Medina-to-Zombor window, before it reached Medina, 2c.",
+          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2b, the 2300 A.D. window, 2d, the Medina-to-Zombor window, or 3a, the End of Time save-point window; 2d when no single window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a and the Medina-to-Zombor window, before it reached Medina, 2c.",
           "enum": [
             0,
             "1a",
             "2a",
             "2b",
             "2c",
-            "2d"
+            "2d",
+            "3a"
           ]
         },
         "writes": {
@@ -718,7 +719,7 @@
             },
             {
               "type": "array",
-              "description": "Stages 1a, 2b and 2d (2c in earlier reports): the story_history writes (one per event byte) and, at stages 2b and 2d, the story_crossing key, location and DS world-copy writes, plus on a 2b join hop the roster, joined-mask and DS join-byte writes.",
+              "description": "Stages 1a, 2b, 2d and 3a (2c in earlier reports): the story_history writes (one per event byte) and, at stages 2b and 2d, the story_crossing key, location and DS world-copy writes, plus on a 2b join hop the roster, joined-mask and DS join-byte writes. Stage 3a writes no location; its tech writes are the characters planner's and are not listed.",
               "items": {
                 "type": "object",
                 "required": [
@@ -770,6 +771,7 @@
           "description": "delta when a bound sidecar supplied a story ancestor, otherwise join (first hop)."
         },
         "world_save": {
+          "description": "The world-save test of each record; for a story-crossing record of a field window (stage 3a), its save-point test instead (the key keeps its name for compatibility). The join and the delta apply the same test.",
           "type": "object",
           "required": [
             "source",

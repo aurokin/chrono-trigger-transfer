@@ -284,7 +284,7 @@ CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL = replace(
         | {"story_crossing"}
     ),
     description=(
-        "Experimental story crossing, stages 2b and 2d: story history plus two windows. "
+        "Experimental story crossing, stages 2b, 2d and 3a: story history plus three windows. "
         "2b is the 2300 A.D. window from the Bike Key through Robo's join (counter 0x33, "
         "0x34, 0x37, 0x3C on the 2300 A.D. map): a return with its story sidecar carries the "
         "counter, the admitted Arris Dome, Proto Dome and Lab 32 race bits, the Bike Key "
@@ -293,9 +293,14 @@ CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL = replace(
         "bits). 2d is Medina to Zombor (counter 0x4E and 0x51 on the 1000 A.D. map, 0x57 "
         "and 0x5A on the 600 A.D. map): a return carries the counter, the Heckran Cave, "
         "vortex, Truce Canyon pillar, Jerky chain and Zenan Bridge bits and the location, "
-        "which may change the era; no key or magic access moves. Every save of a hop must "
-        "be a world save in one window; outside Robo's join the roster and joined mask stay "
-        "target-owned. Gameplay acceptance pending."
+        "which may change the era; no key or magic access moves. 3a is Spekkio's grant at the "
+        "End of Time save point (counter 0x4C and 0x4D on map 0x1D0): a return carries the "
+        "counter and 0x0E1&02, and from 0x4C to 0x4D the tech unit with magic access when the "
+        "source holds exactly the grant to its active party; the location stays the "
+        "template's. Every save of a hop must be in one window (world saves in 2b and 2d, "
+        "save-point saves in 3a); outside Robo's join the roster and joined mask stay "
+        "target-owned. Gameplay acceptance pending; 3a is unplayed. Not supported in 3a: "
+        "Robo's Spekkio grant or talk and a won Spekkio fight."
     ),
 )
 

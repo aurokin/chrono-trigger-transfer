@@ -946,6 +946,7 @@
         "A DS world save on the vortex arrival tile (45,50) fails the world-save test (0x2050 = 2); convert a world save made one step away.",
         "The Bangor Dome detour control ran synthetic; the 0x4E -> 0x5A hop is not separately played (the 2c gate covers 0x51 -> 0x5A).",
         "Music was checked through memory and save bytes only.",
+        "The same profiles also implement the stage 3a End of Time window (Spekkio's grant at the save point, counter 0x4C -> 0x4D, with the tech unit moved under the override O1); it is unplayed until its gameplay gate (docs/research/story-stage3-plan.md section 4) and is not part of this or any scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {

@@ -6,11 +6,14 @@ story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
 and list the writes their planner added (docs/research/story-stage1-plan.md);
 story_crossing profiles report the stage of the window the hop resolves to,
-``"2b"`` or ``"2d"`` (``planners/story_crossing.report_stage``;
+``"2b"``, ``"2d"`` or ``"3a"`` (``planners/story_crossing.report_stage``;
 docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
-docs/research/story-stage2c-plan.md and docs/research/story-stage2d-plan.md), and also
-list the key, location and party writes. Reports of earlier versions named the 2300 A.D.
-window ``"2a"`` and the Medina-to-Zombor window, before it reached Medina, ``"2c"``.
+docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md and
+docs/research/story-stage3-plan.md), and also list the key, location and party writes.
+Reports of earlier versions named the 2300 A.D. window ``"2a"`` and the Medina-to-Zombor
+window, before it reached Medina, ``"2c"``. The ``world_save`` section and the delta apply
+the save-point test instead of the world-save test to a record the caller names a save
+point for (``planners/story_crossing.report_save_points``: a record of a field window).
 
 - The **join** (first hop) asks whether source and template are story-equivalent:
   equal events outside admitted history and pickup entries, equal roster, joined
@@ -38,16 +41,17 @@ from saveconv.games.chrono_trigger.story_state import (
     EVENT_COUNT,
     EVENTS_OFFSET,
     EXCLUDED_EVENTS,
+    SavePoint,
     StoryFormat,
     StoryRecord,
     extract_story_record,
     record_from_regions,
     record_regions,
+    save_test,
     settled_slot_sha256,
-    world_save_problems,
 )
 
-type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d"]
+type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
 # Planners whose writes the report lists: story-history event bytes and crossing writes.
@@ -152,8 +156,8 @@ def _byte(value: int) -> str:
     return f"0x{value:02X}"
 
 
-def _world_save(record: StoryRecord) -> WorldSavePayload:
-    problems = world_save_problems(record)
+def _world_save(record: StoryRecord, point: SavePoint | None) -> WorldSavePayload:
+    _, problems = save_test(record, point)
     return {"format": record.format_id, "passed": not problems, "problems": list(problems)}
 
 
@@ -182,13 +186,15 @@ def _field_differences(left: StoryRecord, right: StoryRecord) -> list[str]:
     return [name for name, (a, b) in fields.items() if a != b]
 
 
-def record_problems(*labelled: tuple[str, StoryRecord]) -> list[str]:
-    """World-save failures, and key multisets the inventory decoder could not read."""
+def record_problems(*labelled: tuple[str, StoryRecord, SavePoint | None]) -> list[str]:
+    """World-save failures (save-point failures for a record given a save point), and key
+    multisets the inventory decoder could not read."""
 
     problems: list[str] = []
-    for label, record in labelled:
-        if world_save_problems(record):
-            problems.append(f"{label} fails the world-save test")
+    for label, record, point in labelled:
+        test, failed = save_test(record, point)
+        if failed:
+            problems.append(f"{label} fails the {test} test")
         if record.inventory_errors:
             problems.append(f"{label} keys are unknown: {record.inventory_errors[0]}")
     return problems
@@ -207,14 +213,26 @@ def _history_difference(
     }
 
 
-def join_problems(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> list[str]:
+def join_problems(
+    source: StoryRecord,
+    template: StoryRecord,
+    table: AdmissionTable,
+    *,
+    compare_facing: bool = True,
+) -> list[str]:
     """Why a pair is not story-equivalent modulo nominated history, besides world-save and
-    key problems: story fields, events outside history entries and template-ahead pickups."""
+    key problems: story fields, events outside history entries and template-ahead pickups.
+    Without ``compare_facing`` the primary is compared on map and tile only (A1')."""
 
+    primary = (
+        source.locations[0] != template.locations[0]
+        if compare_facing
+        else source.locations[0][:3] != template.locations[0][:3]
+    )
     reasons = [
         f"{name} differs"
         for name in _field_differences(source, template)
-        if name in ("roster", "joined", "keys", "primary")
+        if name in ("roster", "joined", "keys") or (name == "primary" and primary)
     ]
     outside = [
         _event(index)
@@ -233,18 +251,29 @@ def join_problems(source: StoryRecord, template: StoryRecord, table: AdmissionTa
     return reasons
 
 
-def check_join(source: StoryRecord, template: StoryRecord, table: AdmissionTable) -> JoinPayload:
+def check_join(
+    source: StoryRecord,
+    template: StoryRecord,
+    table: AdmissionTable,
+    save_points: tuple[SavePoint | None, SavePoint | None] = (None, None),
+) -> JoinPayload:
     """Check story equivalence of a source and a template on the other platform.
 
     ``verdict`` follows the design: events must be equal outside *admitted*
     history entries, so a differing history byte that is only nominated keeps
     the pair ``not_equivalent``. ``equivalent_modulo_nominated_history`` is the
     informational check that also sets nominated history aside; it never
-    authorizes a write.
+    authorizes a write. ``save_points`` (see ``build_story_report``) replace the
+    world-save test per record; when both records stand on the same save point their
+    primaries are compared without the facing (A1'), as the story planner does.
     """
 
-    reasons = record_problems(("source", source), ("template", template))
-    reasons.extend(join_problems(source, template, table))
+    source_point, template_point = save_points
+    reasons = record_problems(
+        ("source", source, source_point), ("template", template, template_point)
+    )
+    facing_free = source_point is not None and source_point is template_point
+    reasons.extend(join_problems(source, template, table, compare_facing=not facing_free))
     history = [
         _history_difference(table, index, source.events[index], template.events[index])
         for index in differing_events(source, template)
@@ -341,11 +370,14 @@ def compute_delta(
     template: StoryRecord,
     baseline: SidecarStory | UnreadableSidecarStory | None,
     table: AdmissionTable,
+    save_points: tuple[SavePoint | None, SavePoint | None] = (None, None),
 ) -> DeltaPayload:
     """Compare a returning source with the ancestor its bound sidecar recorded.
 
     ``verdict`` applies the general return rule (``VERDICT_RULE``); it is not
     scoped to any stage. ``stage_1_scope`` flags what the narrower stage 1 forbids.
+    ``save_points`` names the source's and template's save point, if any (see
+    ``build_story_report``).
     """
 
     if baseline is None:
@@ -367,7 +399,10 @@ def compute_delta(
         reasons.insert(0, "template differs from the recorded origin (fork)")
     if counter[1] < counter[0]:
         reasons.append(f"story counter fell from {_byte(counter[0])} to {_byte(counter[1])}")
-    reasons.extend(record_problems(("source", source), ("template", template)))
+    source_point, template_point = save_points
+    reasons.extend(
+        record_problems(("source", source, source_point), ("template", template, template_point))
+    )
     if ancestor.inventory_errors:
         reasons.append(f"ancestor keys are unknown: {ancestor.inventory_errors[0]}")
     if reasons:
@@ -435,24 +470,30 @@ def build_story_report(
     baseline: SidecarStory | UnreadableSidecarStory | None,
     stage: StoryStage = 0,
     writes: Sequence[PatchWrite] = (),
+    save_points: tuple[SavePoint | None, SavePoint | None] = (None, None),
 ) -> StoryReportPayload:
     """Build the ``story`` section for one conversion.
 
     ``writes`` are the plan's story writes (``STORY_PLANNERS``); they are listed
-    from stage ``"1a"`` on.
+    from stage ``"1a"`` on. ``save_points`` are the source's and template's save points,
+    whose test the ``world_save`` section and the delta apply in place of the world-save test.
     """
 
     table = load_admission_table()
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
-    delta = compute_delta(source, template_slot, template, baseline, table)
+    delta = compute_delta(source, template_slot, template, baseline, table, save_points)
+    source_point, template_point = save_points
     return {
         "stage": stage,
         "writes": STAGE_WRITES if stage == 0 else _written(writes, template_slot, template_format),
         "admission_table_version": table.version,
         "governing_check": "join" if baseline is None else "delta",
-        "world_save": {"source": _world_save(source), "template": _world_save(template)},
-        "join": check_join(source, template, table),
+        "world_save": {
+            "source": _world_save(source, source_point),
+            "template": _world_save(template, template_point),
+        },
+        "join": check_join(source, template, table, save_points),
         "delta": delta,
     }
 

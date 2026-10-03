@@ -50,14 +50,17 @@ SAVE_POINT_EVENTS: Final[tuple[tuple[int, int], ...]] = (
 
 
 class SavePoint(NamedTuple):
-    """A field save point: its primary map and tile (the facing is free) and, per
-    ``DS_MODE_BYTES`` offset, the DS mode values a save made on it holds."""
+    """A field save point: its primary map and tile (the facing is free); per
+    ``DS_MODE_BYTES`` offset, the DS mode values a save made on it holds, the first of each
+    being the one a native save writes; and ``world_entry``, the world tile whose copies
+    (``0x2052..0x2055``, times 8) every native DS save on it holds."""
 
     name: str
     map_id: int
     x: int
     y: int
     ds_modes: tuple[tuple[int, ...], ...]
+    world_entry: tuple[int, int]
 
 
 class _Layout(NamedTuple):
@@ -278,8 +281,9 @@ def save_point_problems(record: StoryRecord, point: SavePoint) -> tuple[str, ...
         if record.events[index] != value
     )
     if record.ds_world is not None:
+        # Allowed values are named in ascending order; ``ds_modes`` lists the native one first.
         problems.extend(
-            f"DS 0x{offset:X} is {actual}, not {' or '.join(map(str, allowed))}"
+            f"DS 0x{offset:X} is {actual}, not {' or '.join(map(str, sorted(allowed)))}"
             for (offset, _), actual, allowed in zip(
                 DS_MODE_BYTES, record.ds_world.modes, point.ds_modes, strict=True
             )

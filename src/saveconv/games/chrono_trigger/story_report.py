@@ -5,14 +5,15 @@ source and template slots and, when a bound sidecar carries one, the recorded
 story ancestor. It never adds a plan write. Default profiles report stage 0 with
 ``writes`` ``"none (stage 0)"``; story_history profiles report stage ``"1a"``
 and list the writes their planner added (docs/research/story-stage1-plan.md);
-story_crossing profiles report the stage of the window the hop resolves to,
-``"2b"`` or ``"2e"`` (``planners/story_crossing.report_stage``;
-docs/research/story-stage2-plan.md, docs/research/story-stage2b-plan.md,
-docs/research/story-stage2c-plan.md, docs/research/story-stage2d-plan.md,
-docs/research/story-stage3-plan.md and docs/research/story-stage2e-plan.md), and also list
+story_crossing profiles report the stage of the window, ``"3b"``
+(``planners/story_crossing.report_stage``; docs/research/story-stage2-plan.md,
+docs/research/story-stage2b-plan.md, docs/research/story-stage2c-plan.md,
+docs/research/story-stage2d-plan.md, docs/research/story-stage3-plan.md,
+docs/research/story-stage2e-plan.md and docs/research/story-stage3b-plan.md), and also list
 the key, location and party writes. Reports of earlier versions named the 2300 A.D. window
-``"2a"``, the Medina-to-Zombor window ``"2c"`` (before it reached Medina) or ``"2d"``, and
-the End of Time save-point window ``"3a"``. The ``world_save`` section and the delta apply
+``"2a"`` or ``"2b"``, the Medina-to-Zombor window ``"2c"`` (before it reached Medina) or
+``"2d"``, the End of Time save-point window ``"3a"``, and the window from the End of Time to
+Zombor ``"2e"``. The ``world_save`` section and the delta apply
 the save-point test instead of the world-save test to a record the caller names a save
 point for (``planners/story_crossing.report_save_points``: a record on a window's save
 point).
@@ -53,7 +54,7 @@ from saveconv.games.chrono_trigger.story_state import (
     settled_slot_sha256,
 )
 
-type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a", "2e"]
+type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a", "2e", "3b"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
 # Planners whose writes the report lists: story-history event bytes and crossing writes.

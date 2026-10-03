@@ -1,26 +1,28 @@
-"""Opt-in story crossing, stages 2b and 2e: boundary crossings inside the crossing windows.
+"""Opt-in story crossing, stage 3b: boundary crossings inside the crossing window.
 
-Implements the 2300 A.D. window, labelled 2b: docs/research/story-stage2-plan.md (2a, the
-Bike Key boundary) extended by docs/research/story-stage2b-plan.md (2b, Robo's join), and
-the window from the End of Time to Zombor, labelled 2e: docs/research/story-stage2e-plan.md
-merges the End of Time save-point window (3a, Spekkio's grant,
-docs/research/story-stage3-plan.md) with the Medina-to-Zombor window (2d,
-docs/research/story-stage2c-plan.md extended by docs/research/story-stage2d-plan.md), for
-profiles that own ``story_crossing`` on top of ``story_history``. Every save of a hop must
-resolve, by its story counter and primary map, to a window of ``WINDOWS``, and all of them
-to the same window (W2). A save on a window's save point takes the save-point test, any
-other window save the world-save test (G3'). A return also moves the counter and the
-window's story bits (through the story-history event writes) and the window's key gain. The
-location is decided by the source's kind: a source on the save point keeps the template's
-location and every field byte; a source on a world pair moves the three location tuples,
-plus the DS world copies, from the source, and when the ancestor and template stand on the
-save point (field -> world) also clears the save-point latch 0x1CF and writes the DS world
-mode bytes; L2 checks those writes. A return across Spekkio's grant moves the tech unit with
-it (``spekkio_unit``). The roster and joined mask must equal the ancestor's, except on a 2b
-join hop (ancestor at 0x37, source at 0x3C), which writes the source's recorded roster
-layout, the joined mask and, on DS, Robo's name-entry and Extras bits. Gameplay acceptance
-is pending; the story-history planner rejects the whole conversion on any failure listed
-here.
+Implements one window, labelled 3b (docs/research/story-stage3b-plan.md). It merges the
+2300 A.D. window (2a, the Bike Key boundary, docs/research/story-stage2-plan.md, extended by
+2b, Robo's join, docs/research/story-stage2b-plan.md) with the window from the End of Time to
+Zombor (2e, docs/research/story-stage2e-plan.md: the End of Time save point of 3a, Spekkio's
+grant, docs/research/story-stage3-plan.md, and the Medina-to-Zombor world saves of 2c and 2d,
+docs/research/story-stage2c-plan.md and docs/research/story-stage2d-plan.md), for profiles
+that own ``story_crossing`` on top of ``story_history``. Every save of a hop must resolve, by
+its story counter and primary map, to a pair of the window (W2). A save on the window's save
+point takes the save-point test, any other window save the world-save test (G3'). A return
+also moves the counter and the story bits of its band (through the story-history event
+writes; D3' per band) and, on a hop that ends in 2300 A.D., the Bike Key gain. The location is
+decided by the kinds of the source and template: when both stand on the save point the
+template keeps its location and every field byte; otherwise the three location tuples, plus
+the DS world copies, come from the source. From the save point to the world map (field ->
+world) the save-point latch 0x1CF is cleared and the DS world mode bytes written (L2 checks
+them); from the 2300 A.D. world at 0x3C to the End of Time save point at 0x4C (world ->
+field, the arrive hop) the latch is set, and on DS the save point's recorded world copies, its
+mode bytes and 0x2138 bit 0 are written (L2' checks them). A return across Spekkio's grant
+moves the tech unit with it (``spekkio_unit``). The roster and joined mask must equal the
+ancestor's, except on a join hop (ancestor at 0x37, source at 0x3C), which writes the source's
+recorded roster layout, the joined mask and, on DS, Robo's name-entry and Extras bits, and on
+the arrive hop, which writes the source's recorded End of Time roster. Gameplay acceptance is
+pending; the story-history planner rejects the whole conversion on any failure listed here.
 """
 
 from __future__ import annotations
@@ -68,12 +70,14 @@ from saveconv.games.chrono_trigger.story_state import (
     JOINED_OFFSET,
     LOCATION_OFFSETS,
     ROSTER_OFFSET,
+    DsWorldState,
     Location,
     SavePoint,
     StoryFormat,
     StoryRecord,
     extract_story_record,
     record_from_regions,
+    save_point_problems,
     world_save_problems,
 )
 from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME
@@ -106,38 +110,69 @@ class Pin(NamedTuple):
     with_ban: str | None = None
 
 
+class Masks(NamedTuple):
+    """D3' per band (stage 3b plan, section 2): the story-class event bits a hop may change.
+    A hop whose source stands at or below ``low_last`` takes ``low`` (the 2300 A.D. band), one
+    whose ancestor stands at or above ``high_first`` takes ``high`` (the End of Time to Zombor
+    band), and a hop across the gap between them takes their union with ``gap``; the
+    location-kind bans then leave only the arrive hop."""
+
+    low_last: int
+    low: Mapping[int, int]
+    high_first: int
+    high: Mapping[int, int]
+    gap: Mapping[int, int]
+
+    def of_hop(self, before: int, after: int) -> dict[int, int]:
+        """The masks of a hop from counter ``before`` to counter ``after``."""
+
+        if after <= self.low_last:
+            return dict(self.low)
+        if before >= self.high_first:
+            return dict(self.high)
+        masks: dict[int, int] = {}
+        for part in (self.low, self.high, self.gap):
+            for index, mask in part.items():
+                masks[index] = masks.get(index, 0) | mask
+        return masks
+
+
 class Window(NamedTuple):
-    """One story-crossing window.
+    """The story-crossing window.
 
     ``pairs`` maps each window counter to the map its saves stand on (W2): a world map, or the
     map of ``field``, the save point a save at that counter stands on (G3'). One counter has
-    one map, so a record's kind follows from its map. A source on the save point keeps the
-    template's location. ``story_masks`` are the story-class event bits the window may change
-    (D3'); pickup and history entries are global. ``ds_bytes`` are the DS-only bytes every
-    window save holds (W3; a save-point save is exempt at 0x2129, which its save-point test
-    judges). ``pinned`` lists, per counter, the story bits W11 fixes, and ``magic`` the
-    magic-access bits W13 (W14 at the End of Time) fixes. ``carried`` names the window's
-    story bits for the warning and the plan note.
+    one map, so a record's kind follows from its map. ``story_masks`` are the story-class
+    event bits a hop may change, per band (D3'); pickup and history entries are global.
+    ``ds_bytes`` are, per counter, the DS-only bytes every window save at that counter holds
+    (W3; a save-point save is exempt at 0x2129, which its save-point test judges). A source
+    at a counter in ``key_gain`` may add one Bike Key (W6). ``pinned`` lists, per counter, the
+    story bits W11 fixes, and ``magic`` the magic-access bits W13 (W14 at the End of Time)
+    fixes. ``carried`` names the window's story bits for the warning and the plan note.
     """
 
-    stage: Literal["2b", "2e"]
+    stage: Literal["3b"]
     pairs: Mapping[int, int]
-    story_masks: Mapping[int, int]
-    ds_bytes: Mapping[int, int]
-    bike_key_gain: bool
+    story_masks: Masks
+    ds_bytes: Mapping[int, Mapping[int, int]]
+    key_gain: range
     pinned: Mapping[int, tuple[Pin, ...]]
     carried: str
     magic: Mapping[int, tuple[Pin, ...]]
-    field: SavePoint | None = None
+    field: SavePoint
+
+
+# DS 0x2138: bit 0 is set at every End of Time entry (a DS-only opcode of the gate script).
+_DS_SCRIPT: Final[int] = 0x2138
 
 
 def _ds_bytes(script_0x2138: int) -> dict[int, int]:
-    """DS-only bytes of a window world save: the script block 0x2129..0x2178 (0x2138 per
-    window, 0x2166 = 07, otherwise 0) and the engine bytes 0x43A/0x43B."""
+    """DS-only bytes of a window save: the script block 0x2129..0x2178 (0x2138 per counter,
+    0x2166 = 07, otherwise 0) and the engine bytes 0x43A/0x43B."""
 
     return {
         **dict.fromkeys((0x43A, 0x43B, *range(0x2129, 0x2179)), 0),
-        0x2138: script_0x2138,
+        _DS_SCRIPT: script_0x2138,
         0x2166: 0x07,
     }
 
@@ -155,6 +190,12 @@ SWAP_BAN: Final[str] = (
     "a party change between two saves at counter 0x3C (a Proto Dome swap after a carried "
     "join). Convert a world save made before the swap, or use a default profile"
 )
+# Entering the Factory sets 0x058&04 at its entrance map; W11 names this ban for any Factory
+# bit on a 2300 A.D. world save (stage 3b plan, section 2).
+FACTORY_BAN: Final[str] = (
+    "entering the Factory (0x058). Convert a world save made before entering it, or use a "
+    "default profile"
+)
 # Below 0x3C Proto Dome is untouched; the race is unrun before the Bike Key and may be lost
 # (09) at 0x37.
 _BEFORE_BIKE_KEY: Final[tuple[Pin, ...]] = (
@@ -166,29 +207,6 @@ _AFTER_BIKE_KEY: Final[tuple[Pin, ...]] = (
     Pin(0x148, 0x0F, (0x00,)),
     Pin(0x150, 0x0C, (0x00,)),
     Pin(0x154, 0x0F, (0x00, 0x09), RACE_BAN),
-)
-# The 2300 A.D. window: the Bike Key boundary (2a) through Robo's join at 0x3C (2b). Arris
-# Dome 0x0A4/0x0EC, Proto Dome 0x148 and choice and battles 0x150, Lab 32 race 0x154.
-WINDOW_2B: Final[Window] = Window(
-    stage="2b",
-    pairs=dict.fromkeys((0x33, 0x34, 0x37, 0x3C), 0x1F2),
-    story_masks={
-        _COUNTER: 0xFF,
-        0x0A4: 0x61,
-        0x0EC: 0x61,
-        0x148: 0x0F,
-        0x150: 0x0F,
-        0x154: 0x0F,
-    },
-    ds_bytes=_ds_bytes(0x06),
-    bike_key_gain=True,
-    pinned={
-        **dict.fromkeys((0x33, 0x34), _BEFORE_BIKE_KEY),
-        0x37: _AFTER_BIKE_KEY,
-        0x3C: (Pin(0x148, 0x0F, (0x0F,)), Pin(0x154, 0x0F, (0x09,), RACE_BAN)),
-    },
-    carried="Arris Dome, Proto Dome, Lab 32 race",
-    magic={},
 )
 # The 2d route bans W11 names (stage 2d plan, section 4). The Bangor Dome ban replaces the
 # counter disagreement; the Medina and vortex bans follow it.
@@ -229,9 +247,11 @@ def _zenan(pillar: int, jerky: int, bridge: int) -> tuple[Pin, ...]:
 
 
 # The End of Time save point: script 0x11B object 13's tile on both ROMs. DS 0x204A/0x2050
-# hold 2/0 there; 0x2129 is 00 or 80 (W3 exempts it on save-point saves).
+# hold 2/0 there; 0x2129 is 80 natively or 00 (W3 exempts it on save-point saves). Every
+# native DS save on it holds the world copies of the R-Series drop (54,24), the last world
+# tile before Proto Dome and the gate (stage 3b plan, section 1).
 END_OF_TIME: Final[SavePoint] = SavePoint(
-    "the End of Time save point", 0x1D0, 24, 22, ((2,), (0,), (0x00, 0x80))
+    "the End of Time save point", 0x1D0, 24, 22, ((2,), (0,), (0x80, 0x00)), (54, 24)
 )
 # Every save on the End of Time save point: Gaspar's first talk 0x0A8&40 and Proto Dome
 # cleared to 0x0C (W14), and nothing of 1000 A.D. or 600 A.D. played yet: every story bit
@@ -252,61 +272,128 @@ _AT_END_OF_TIME: Final[tuple[Pin, ...]] = (
     Pin(0x1F0, 0x01, (0x00,)),
 )
 MEDINA_COUNTER: Final[int] = 0x4E
+JOIN_COUNTER: Final[int] = 0x3C
+# The End of Time arrival (DS 0x2138 bit 0 from here on) and Spekkio's first talk, the counter
+# of the End of Time save point before the grant (stage 3b plan, section 1).
+END_OF_TIME_ARRIVAL: Final[int] = 0x48
+ARRIVE_COUNTER: Final[int] = 0x4C
+# The 2300 A.D. band (2a and 2b): Arris Dome 0x0A4/0x0EC, Proto Dome 0x148 and choice and
+# battles 0x150, Lab 32 race 0x154.
+_MASKS_2300: Final[dict[int, int]] = {
+    _COUNTER: 0xFF,
+    0x0A4: 0x61,
+    0x0EC: 0x61,
+    0x148: 0x0F,
+    0x150: 0x0F,
+    0x154: 0x0F,
+}
+# The End of Time to Zombor band (2e): the End of Time save point at 0x4C and 0x4D (3a,
+# Spekkio's grant: the counter and 0x0E1&02 travel by the event delta; magic access 0x1E0&7F
+# is a story mask so that D3' and D5 judge it, but only the tech plan writes it), the Medina
+# arrival (0x199&80, 0x19C&20, 0x1A2&01) and 2c, Heckran to Zombor, extended down to Medina at
+# 0x4E (2d: Melchior's hut 0x19A&40, the cave entered 0x1A3&02, the observed cave ambushes
+# 0x1AE&B7 and the vortex taken 0x1F0&01).
+_MASKS_LATE: Final[dict[int, int]] = {
+    _COUNTER: 0xFF,
+    0x0A6: 0x01,
+    0x0A9: 0x1E,
+    0x0E1: 0x02,
+    0x199: 0x80,
+    0x19A: 0x47,
+    0x19C: 0x20,
+    0x1A2: 0x01,
+    0x1A3: 0x02,
+    0x1AE: 0xB7,
+    _MAGIC_ACCESS: 0x7F,
+    0x1F0: 0x01,
+}
+# The gap from Robo's join to the End of Time save point (stage 3b plan, section 1): the
+# Factory entered and Robo's console 0x058&05, the B1 hatch 0x05C&20, Gaspar's first talk
+# 0x0A8&40, and the B3 password and the Power Core 0x1D0&03.
+_FACTORY: Final[dict[int, int]] = {0x058: 0x05, 0x05C: 0x20, 0x0A8: 0x40, 0x1D0: 0x03}
+# W11 per band. In 2300 A.D. the Factory and End of Time bits are clear (a Factory bit is the
+# Factory ban) and so is every story bit of the later band; magic access has its own pins.
+# From the End of Time on, the Factory bits are set and Proto Dome and the race are final.
+# The Factory map-init toggles 0x058&18 and the Crane Room toggles 0x05C&0F are clear on every
+# save. Every local slot of each band holds these values.
+_SCENE_CLEAR: Final[tuple[Pin, ...]] = (Pin(0x058, 0x18, (0x00,)), Pin(0x05C, 0x0F, (0x00,)))
+_IN_2300: Final[tuple[Pin, ...]] = (
+    Pin(0x058, 0x05, (0x00,), FACTORY_BAN),
+    *(Pin(index, mask, (0x00,)) for index, mask in _FACTORY.items() if index != 0x058),
+    *(
+        Pin(index, mask, (0x00,))
+        for index, mask in _MASKS_LATE.items()
+        if index not in (_COUNTER, 0x0E1, _MAGIC_ACCESS)
+    ),
+    *_SCENE_CLEAR,
+)
+_PAST_FACTORY: Final[tuple[Pin, ...]] = (
+    *(Pin(index, mask, (mask,)) for index, mask in _FACTORY.items() if index != 0x0A8),
+    Pin(0x148, 0x0F, (0x0F,)),
+    Pin(0x154, 0x0F, (0x09,)),
+    *_SCENE_CLEAR,
+)
+_PAST_GASPAR: Final[tuple[Pin, ...]] = (Pin(0x0A8, 0x40, (0x40,)), Pin(0x150, 0x0F, (0x0C,)))
 _GRANTED: Final[tuple[Pin, ...]] = (Pin(_MAGIC_ACCESS, 0x41, (0x41,)), Pin(0x0E1, 0x02, (0x02,)))
-# The window from the End of Time to Zombor (stage 2e plan, section 3): the End of Time save
-# point at 0x4C and 0x4D (3a, Spekkio's grant: the counter and 0x0E1&02 travel by the event
-# delta; magic access 0x1E0&7F is a story mask so that D3' and D5 judge it, but only the tech
-# plan writes it), the Medina arrival (0x199&80, 0x19C&20, 0x1A2&01) and 2c, Heckran to
-# Zombor, extended down to Medina at 0x4E (2d: Melchior's hut 0x19A&40, the cave entered
-# 0x1A3&02, the observed cave ambushes 0x1AE&B7 and the vortex taken 0x1F0&01, story entries
-# of this window only, so stage 1a and other windows never carry them). Magic access is pinned
-# per counter: none before the grant, Crono's grant from 0x4D on (W13/W14).
-WINDOW_2E: Final[Window] = Window(
-    stage="2e",
-    pairs={
-        **dict.fromkeys((0x4C, SPEKKIO_COUNTER), END_OF_TIME.map_id),
-        MEDINA_COUNTER: 0x1F0,
-        0x51: 0x1F0,
-        0x57: 0x1F1,
-        0x5A: 0x1F1,
+_NO_MAGIC: Final[tuple[Pin, ...]] = (Pin(_MAGIC_ACCESS, 0x7F, (0x00,)), Pin(0x0E1, 0x02, (0x00,)))
+# The 3b window (stage 3b plan, section 2): the 2300 A.D. world pairs, the End of Time save
+# point at 0x4C and 0x4D, and the 1000 A.D. and 600 A.D. world pairs from Medina to Zombor.
+# Story entries of the later band are entries of this window only, so stage 1a never carries
+# them. Magic access is pinned per counter: none before the grant (at every counter, pair or
+# not), Crono's grant from 0x4D on (W13/W14). The Bike Key gain is admitted only on hops that
+# end in 2300 A.D.
+_PAIRS: Final[dict[int, int]] = {
+    **dict.fromkeys((0x33, 0x34, BIKE_KEY_COUNTER, JOIN_COUNTER), 0x1F2),
+    **dict.fromkeys((ARRIVE_COUNTER, SPEKKIO_COUNTER), END_OF_TIME.map_id),
+    MEDINA_COUNTER: 0x1F0,
+    0x51: 0x1F0,
+    0x57: 0x1F1,
+    0x5A: 0x1F1,
+}
+WINDOW_3B: Final[Window] = Window(
+    stage="3b",
+    pairs=_PAIRS,
+    story_masks=Masks(JOIN_COUNTER, _MASKS_2300, ARRIVE_COUNTER, _MASKS_LATE, _FACTORY),
+    ds_bytes={
+        counter: _ds_bytes(0x06 if counter < END_OF_TIME_ARRIVAL else 0x07) for counter in _PAIRS
     },
-    story_masks={
-        _COUNTER: 0xFF,
-        0x0A6: 0x01,
-        0x0A9: 0x1E,
-        0x0E1: 0x02,
-        0x199: 0x80,
-        0x19A: 0x47,
-        0x19C: 0x20,
-        0x1A2: 0x01,
-        0x1A3: 0x02,
-        0x1AE: 0xB7,
-        _MAGIC_ACCESS: 0x7F,
-        0x1F0: 0x01,
-    },
-    ds_bytes=_ds_bytes(0x07),
-    bike_key_gain=False,
+    key_gain=range(JOIN_COUNTER + 1),
     pinned={
-        **dict.fromkeys((0x4C, SPEKKIO_COUNTER), _AT_END_OF_TIME),
-        MEDINA_COUNTER: (*_zenan(0x00, 0x00, 0x00), *_MEDINA, Pin(0x1F0, 0x01, (0x00,))),
-        0x51: (*_zenan(0x00, 0x00, 0x00), *_AFTER_HECKRAN),
-        0x57: (*_zenan(0x01, 0x1E, 0x01), *_AFTER_HECKRAN),
-        0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN),
+        **dict.fromkeys((0x33, 0x34), (*_BEFORE_BIKE_KEY, *_IN_2300)),
+        BIKE_KEY_COUNTER: (*_AFTER_BIKE_KEY, *_IN_2300),
+        JOIN_COUNTER: (
+            Pin(0x148, 0x0F, (0x0F,)),
+            Pin(0x154, 0x0F, (0x09,), RACE_BAN),
+            *_IN_2300,
+        ),
+        **dict.fromkeys((ARRIVE_COUNTER, SPEKKIO_COUNTER), (*_AT_END_OF_TIME, *_PAST_FACTORY)),
+        MEDINA_COUNTER: (
+            *_zenan(0x00, 0x00, 0x00),
+            *_MEDINA,
+            Pin(0x1F0, 0x01, (0x00,)),
+            *_PAST_GASPAR,
+            *_PAST_FACTORY,
+        ),
+        0x51: (*_zenan(0x00, 0x00, 0x00), *_AFTER_HECKRAN, *_PAST_GASPAR, *_PAST_FACTORY),
+        0x57: (*_zenan(0x01, 0x1E, 0x01), *_AFTER_HECKRAN, *_PAST_GASPAR, *_PAST_FACTORY),
+        0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN, *_PAST_GASPAR, *_PAST_FACTORY),
     },
-    carried="Spekkio's flag 0x0E1&02, the Medina arrival, Melchior's hut, Heckran Cave, "
-    "Truce Canyon pillar, Jerky chain, Zenan Bridge",
+    carried="Arris Dome, Proto Dome, Lab 32 race, the Factory, the End of Time arrival, "
+    "Spekkio's flag 0x0E1&02, the Medina arrival, Melchior's hut, Heckran Cave, Truce Canyon "
+    "pillar, Jerky chain, Zenan Bridge",
     magic={
-        **dict.fromkeys(range(0x100), _GRANTED),
-        0x4C: (Pin(_MAGIC_ACCESS, 0x7F, (0x00,)), Pin(0x0E1, 0x02, (0x00,))),
+        **dict.fromkeys(range(SPEKKIO_COUNTER), _NO_MAGIC),
+        **dict.fromkeys(range(SPEKKIO_COUNTER, 0x100), _GRANTED),
     },
     field=END_OF_TIME,
 )
-WINDOWS: Final[tuple[Window, ...]] = (WINDOW_2B, WINDOW_2E)
+WINDOWS: Final[tuple[Window, ...]] = (WINDOW_3B,)
 
 # The route bans (stage 2d plan, section 4; stage 2c plan, section 2; stage 2b plan, section
-# 4): reachable states a window rejects, each named with its fallback. The Gold Helm and race
-# bans are W11 failures; the inn rest, chest 31 and the Factory are D5 failures on nominated
-# entries. Any other nominated change gets the generic text.
+# 4; stage 3b plan, section 3): reachable states the window rejects, each named with its
+# fallback. The Gold Helm, race and Factory bans are W11 failures; the inn rest, chest 31 and
+# the Factory detour are D5 failures on nominated entries. Any other nominated change gets the
+# generic text.
 _GOLD_HELM: Final[tuple[int, int]] = (0x19A, 0x01)
 GOLD_HELM_BAN: Final[str] = (
     "the Gold Helm was not taken (0x19A&01). Take the helm from the Zenan Bridge captain "
@@ -319,11 +406,6 @@ INN_BAN: Final[str] = (
 CHEST_31_BAN: Final[str] = (
     "chest 31 (0x004&80). Convert a world save made before opening it, or use a default profile"
 )
-# Entering the Factory sets 0x058&04 at its entrance map; the Factory stays outside 2b.
-FACTORY_BAN: Final[str] = (
-    "entering the Factory (0x058). Convert a world save made before entering it, or use a "
-    "default profile"
-)
 # The 3a route bans (stage 3 plan, section 3): Robo's grant (0x1E0&08, never played) or his
 # talk (0x0E2&01, nominated), and a won Spekkio fight (0x0E1&04..80, prizes not listed). Like
 # every route ban they are named in whichever window the change is refused.
@@ -334,10 +416,16 @@ ROBO_BAN: Final[str] = (
 FIGHT_BAN: Final[str] = (
     "a won Spekkio fight (0x0E1&FC). Convert a save made before the fight, or use a default profile"
 )
+# The Factory detour (stage 3b plan, section 3): the Crane Room console 0x058&20 (nominated)
+# and a crane code 0x058&40 (unlisted), both seen on one DS route only.
+FACTORY_DETOUR_BAN: Final[str] = (
+    "the Factory Crane Room console or a crane code (0x058&60). Use a default profile, which "
+    "keeps the target's story"
+)
 # Nominated entries whose change is a named route ban, by (event, mask).
 _NOMINATED_BANS: Final[dict[tuple[int, int], str]] = {
     (0x004, 0x80): CHEST_31_BAN,
-    (0x058, 0x25): FACTORY_BAN,
+    (0x058, 0x20): FACTORY_DETOUR_BAN,
     (0x0E2, 0x01): ROBO_BAN,
 }
 POWER_TAB_BAN: Final[str] = (
@@ -362,6 +450,31 @@ AFTER_MEDINA_BAN: Final[str] = (
 )
 # The last counter a return from the End of Time save point may reach: Heckran (0x51).
 _LEAVE_LIMIT: Final[int] = 0x51
+# The bans AK across the gap from Robo's join to the End of Time (stage 3b plan, section 3):
+# only the arrive hop from a 2300 A.D. world save at 0x3C to the End of Time save point at
+# 0x4C crosses it, and no save between them is a window pair.
+JOIN_AND_ARRIVAL_BAN: Final[str] = (
+    "Robo's join and the End of Time in one conversion. Convert a 2300 A.D. world save made "
+    "after the join (counter 0x3C) first, or use a default profile"
+)
+ARRIVAL_AND_GRANT_BAN: Final[str] = (
+    "reaching the End of Time and Spekkio's grant in one conversion. Convert a save made at "
+    "the End of Time save point before the grant (counter 0x4C) first, or use a default profile"
+)
+WORLD_CROSSING_BAN: Final[str] = (
+    "crossing the End of Time on the world map in one conversion. Convert a save made at the "
+    "End of Time save point first, or use a default profile"
+)
+EARLY_END_OF_TIME_BAN: Final[str] = (
+    "a save at the End of Time before Spekkio's first talk (counter 0x48 to 0x4B). Talk to "
+    "Spekkio, save at the save point, then convert, or use a default profile"
+)
+FACTORY_SAVE_BAN: Final[str] = (
+    "a save inside the Factory (the B1 save point). Convert a save made at the End of Time "
+    "save point, or use a default profile"
+)
+# The Factory maps, from its entrance to the Power Core (0x0E4..0x0EB).
+_FACTORY_MAPS: Final[range] = range(0x0E4, 0x0EC)
 
 
 def ambush_ban(mask: int) -> str:
@@ -381,6 +494,7 @@ _CHANGE_BANS: Final[dict[tuple[int, int], str]] = {
     (0x1AE, 0x40): ambush_ban(0x40),
     (0x0E1, 0xFC): FIGHT_BAN,
     (_MAGIC_ACCESS, 0x08): ROBO_BAN,
+    (0x058, 0x40): FACTORY_DETOUR_BAN,
 }
 _KEY_FEATURE: Final[str] = "canonical.inventory.key_item"
 # The (field, message) of each ordinary-plan note that the location writes make obsolete;
@@ -426,43 +540,38 @@ def crossing_story_note(window: Window) -> str:
 
 
 def stage_warning(event_bytes: int, window: Window) -> str:
-    """The warning a successful return carries; it names the hop's window and its route
-    bans."""
+    """The warning a successful return carries; it names the window and its route bans."""
 
-    if window.stage == "2b":
-        return (
-            "Experimental story crossing, stage 2b (gameplay acceptance pending): "
-            f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or "
-            "Truce Inn changes made on the other platform; the Bike Key gain and the world-map "
-            "location come from the source, and a return across Robo's join (counter 0x37 to "
-            "0x3C) also takes the roster and joined mask (on DS also Robo's name-entry and "
-            "Extras bits). Otherwise the roster and joined mask stay target-owned, as do the "
-            "inn, fair and other events. Not supported in the 2b window: entering the Factory, "
-            "a Proto Dome swap between two 0x3C saves (a join whose source swapped to "
-            "another recorded roster before saving is supported), meeting Johnny without "
-            "racing or winning the race, or the Bike Key and Robo's join in one conversion; "
-            "convert a world save made before them, or use a default profile."
-        )
     return (
-        "Experimental story crossing, stage 2e (gameplay acceptance pending): "
+        f"Experimental story crossing, stage {window.stage} (gameplay acceptance pending): "
         f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or Truce "
-        "Inn changes made on the other platform; Spekkio's grant moves with the tech unit "
-        "(magic access 0x1E0, tech counts, masks and TP). A source on the world map gives the "
-        "world-map location, which may change the era; one that left the End of Time save "
-        "point also clears the save-point latch 0x1CF and, on DS, sets the world mode bytes "
-        "0x204A, 0x2050 and 0x2129. A source on the End of Time save point keeps the "
-        "template's location and every field byte. The DS locals, world song 0x2082, area "
-        "registry, minimap and music history 0x20B6 keep the template's values, as do the "
-        "roster, joined mask, keys, inn, fair and other events. Not supported in the 2e "
-        "window: a field save other than the End of Time save point, Spekkio's grant and "
-        "leaving the End of Time in one conversion, leaving the End of Time and reaching 600 "
-        "A.D. in one conversion, an End of Time save after Medina, Spekkio's grant or talk "
-        "with Robo in the party, a won Spekkio fight, reaching 1000 A.D. through the Bangor "
-        "Dome gate, entering Medina without the End of Time pillar, declining the vortex after "
-        "Heckran, a Heckran Cave ambush never observed natively, the Proto Dome Power Tab, "
-        "leaving the Zenan Bridge captain without taking the Gold Helm, an inn rest, or "
-        "opening Guardia Kitchen chest 31; convert a save made before them, or use a default "
-        "profile."
+        "Inn changes made on the other platform. In 2300 A.D. the Bike Key gain comes from the "
+        "source, and a return across Robo's join (counter 0x37 to 0x3C) also takes the roster "
+        "and joined mask (on DS also Robo's name-entry and Extras bits). A return from a 2300 "
+        "A.D. world save at 0x3C to the End of Time save point at 0x4C takes the source's "
+        "location and End of Time roster, sets the save-point latch 0x1CF and, on DS, writes "
+        "the save point's world copies, the mode bytes 0x204A, 0x2050 and 0x2129 and 0x2138 "
+        "bit 0. Spekkio's grant moves with the tech unit (magic access 0x1E0, tech counts, "
+        "masks and TP). A source on the world map gives the world-map location, which may "
+        "change the era; one that left the End of Time save point also clears the save-point "
+        "latch and, on DS, sets the world mode bytes. When the source and the template stand "
+        "on the End of Time save point the template keeps its location and every field byte. "
+        "The DS locals, world song 0x2082, area registry, minimap and music history 0x20B6 "
+        "keep the template's values, as do, outside those returns, the roster, joined mask, "
+        "keys, inn, fair and other events. Not supported in the 3b window: a save inside the "
+        "Factory or at the End of Time before Spekkio's first talk, Robo's join and the End of "
+        "Time in one conversion, reaching the End of Time and Spekkio's grant in one "
+        "conversion, crossing the End of Time on the world map, the Factory Crane Room "
+        "console or a crane code, entering the Factory on a 2300 A.D. world save, a Proto "
+        "Dome swap between two 0x3C saves, meeting Johnny without racing or winning the race, "
+        "the Bike Key and Robo's join in one conversion, Spekkio's grant and leaving the End "
+        "of Time in one conversion, leaving the End of Time and reaching 600 A.D. in one "
+        "conversion, an End of Time save after Medina, Spekkio's grant or talk with Robo in "
+        "the party, a won Spekkio fight, reaching 1000 A.D. through the Bangor Dome gate, "
+        "entering Medina without the End of Time pillar, declining the vortex after Heckran, a "
+        "Heckran Cave ambush never observed natively, the Proto Dome Power Tab, leaving the "
+        "Zenan Bridge captain without taking the Gold Helm, an inn rest, or opening Guardia "
+        "Kitchen chest 31; convert a save made before them, or use a default profile."
     )
 
 
@@ -480,8 +589,9 @@ def save_point_of(record: StoryRecord) -> SavePoint | None:
     the save point's map at a counter that forms no pair there, takes the world-save test."""
 
     window = window_of(record)
-    point = None if window is None else window.field
-    return point if point is not None and record.locations[0].map_id == point.map_id else None
+    if window is None or record.locations[0].map_id != window.field.map_id:
+        return None
+    return window.field
 
 
 def leaves_save_point(ancestor: StoryRecord, source: StoryRecord) -> bool:
@@ -496,13 +606,29 @@ def leaves_save_point(ancestor: StoryRecord, source: StoryRecord) -> bool:
     )
 
 
+def arrives_at_save_point(ancestor: StoryRecord, source: StoryRecord) -> bool:
+    """The world -> field shape: the ancestor stands on a world pair of its window and the
+    source on the same window's save point."""
+
+    window = window_of(ancestor)
+    return (
+        window is not None
+        and save_point_of(ancestor) is None
+        and window_of(source) is window
+        and save_point_of(source) is not None
+    )
+
+
 def location_owned_events(ancestor: StoryRecord, source: StoryRecord) -> frozenset[int]:
-    """The events the location writer owns on a hop: the save-point latch 0x1CF on the field
-    -> world shape when it changes exactly 80 -> 00. The delta (D3', D4, D5, D7 and its
-    writes) skips them; any other 0x1CF change stays a scene-byte change."""
+    """The events the location writer owns on a hop: the save-point latch 0x1CF when it changes
+    exactly 80 -> 00 on the field -> world shape or exactly 00 -> 80 on the world -> field
+    shape. The delta (D3', D4, D5, D7 and its writes) skips them; any other 0x1CF change stays
+    a scene-byte change."""
 
     change = (ancestor.events[_SAVE_LATCH], source.events[_SAVE_LATCH])
-    if leaves_save_point(ancestor, source) and change == (_LATCH_SET, 0x00):
+    if (leaves_save_point(ancestor, source) and change == (_LATCH_SET, 0x00)) or (
+        arrives_at_save_point(ancestor, source) and change == (0x00, _LATCH_SET)
+    ):
         return frozenset((_SAVE_LATCH,))
     return frozenset()
 
@@ -551,52 +677,36 @@ def _same_place(left: StoryRecord, right: StoryRecord) -> bool:
 
 
 def hop_window(records: Iterable[StoryRecord]) -> Window | None:
-    """The one window every in-window record of a hop resolves to; None when no record
-    resolves or the records resolve to different windows (W2 then rejects the hop)."""
+    """The window the in-window records of a hop resolve to; None when no record resolves.
+    W2 rejects every record outside it, so one in-window record is enough to name it."""
 
-    windows = [window for record in records if (window := window_of(record)) is not None]
-    if windows and all(window is windows[0] for window in windows):
-        return windows[0]
-    return None
+    return next((window for record in records if (window := window_of(record)) is not None), None)
 
 
 def _window_failures(labelled: Sequence[tuple[str, StoryRecord]]) -> list[str]:
-    """W2: each record resolves to a window, and all of them to the same one."""
+    """W2: each record resolves to the window (one window since stage 3b, so no hop can mix
+    windows any more)."""
 
     reasons: list[str] = []
-    resolved: list[tuple[str, Window]] = []
     for label, record in labelled:
-        window = window_of(record)
-        if window is None:
+        if window_of(record) is None:
             counter, map_id = record.events[_COUNTER], record.locations[0].map_id
             reasons.append(
                 f"outside the story-crossing windows: {label} counter 0x{counter:02X} "
                 f"on map 0x{map_id:03X}"
             )
-        else:
-            resolved.append((label, window))
-    if any(window is not resolved[0][1] for _, window in resolved):
-        first = resolved[0][1]
-        reasons.append(
-            "crosses story-crossing windows: "
-            + ", ".join(
-                f"{label} {window.stage}"
-                for number, (label, window) in enumerate(resolved)
-                if number == 0 or window is not first
-            )
-        )
     return reasons
 
 
 def _ds_window_failures(label: str, record: StoryRecord, slot: bytes, window: Window) -> list[str]:
-    """W3: the DS-only bytes hold the value of the record's window. On a save-point record the
-    save-point test judges the DS mode bytes (0x2129 among them) instead."""
+    """W3: the DS-only bytes hold the window's value at the record's counter. On a save-point
+    record the save-point test judges the DS mode bytes (0x2129 among them) instead."""
 
     point = save_point_of(record)
     exempt = {offset for offset, _ in DS_MODE_BYTES} if point is not None else set[int]()
     differing = [
         offset
-        for offset, value in window.ds_bytes.items()
+        for offset, value in window.ds_bytes[record.events[_COUNTER]].items()
         if offset not in exempt and slot[offset] != value
     ]
     if not differing:
@@ -693,8 +803,8 @@ def _key_ids(record: StoryRecord) -> list[int]:
 
 
 def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> list[str]:
-    """W2 on every record of the hop; W3 (DS records with a slot), W11, W13 and, in the 2b
-    window, J1-J3 against each in-window record's own window; W10. Anchors pass the source
+    """W2 on every record of the hop; W3 (DS records with a slot), W11, W13 and, at counters
+    up to Robo's join (0x3C), J1-J3 on each in-window record; W10. Anchors pass the source
     and template, returns also the ancestor, whose slot the sidecar does not carry."""
 
     reasons = _window_failures([(label, record) for label, record, _ in labelled])
@@ -705,7 +815,7 @@ def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> l
         if slot is not None and record.format_id == "ds-raw":
             reasons.extend(_ds_window_failures(label, record, slot, window))
         reasons.extend(_pinned_failures(label, record.events, window))
-        if window is WINDOW_2B:
+        if record.events[_COUNTER] <= JOIN_COUNTER:
             reasons.extend(party_failures(label, record))
     for label, record, _ in labelled:
         reasons.extend(_two_way_failures(label, record.events[_COUNTER], _key_ids(record)))
@@ -726,14 +836,17 @@ def scope_failure(
     ancestor: StoryRecord, source: StoryRecord, table: AdmissionTable, window: Window
 ) -> str | None:
     """D3': roster and joined mask equal the ancestor's, except on a join hop, whose party
-    the join guards judge; every changed event bit lies in the window's story masks or in an
-    admitted pickup or history entry. Keys and locations are checked by W6 and W2."""
+    the join guards judge, and the roster of the arrive hop, which J9 judges; every changed
+    event bit lies in the story masks of the hop's band or in an admitted pickup or history
+    entry. Keys and locations are checked by W6 and W2."""
 
     party = not is_join_hop(ancestor, source, window)
+    roster = party and not arrives_at_save_point(ancestor, source)
+    masks = window.story_masks.of_hop(ancestor.events[_COUNTER], source.events[_COUNTER])
     changed = [
         label
         for label, differs in (
-            ("roster", party and ancestor.roster != source.roster),
+            ("roster", roster and ancestor.roster != source.roster),
             ("joined mask", party and ancestor.joined != source.joined),
         )
         if differs
@@ -742,7 +855,7 @@ def scope_failure(
         f"0x{index:03X}"
         for index in delta_events(ancestor, source)
         if (ancestor.events[index] ^ source.events[index])
-        & ~(window.story_masks.get(index, 0) | _global_bits(table, index))
+        & ~(masks.get(index, 0) | _global_bits(table, index))
     ]
     if events:
         changed.append("story events " + ", ".join(events))
@@ -793,9 +906,9 @@ def report_stage(
     baseline: SidecarStory | UnreadableSidecarStory | None,
 ) -> StoryStage:
     """The ``stage`` a story report names. Crossing profiles name the window the hop resolves
-    to (its ancestor, when the sidecar holds a readable one, source and template): "2b" or
-    "2e". A crossing hop without one window, which W2 rejects, names "2e" (it named "2d"
-    before the merge). Other profiles report ``story_stage``."""
+    to (its ancestor, when the sidecar holds a readable one, source and template): "3b". A
+    crossing hop that resolves to no window, which W2 rejects, also names "3b" (before the 3b
+    merge, "2b" or "2e"). Other profiles report ``story_stage``."""
 
     if not profile.can_write(CROSSING_GROUP):
         return story_stage(profile)
@@ -807,7 +920,7 @@ def report_stage(
         with suppress(ValueError):
             records.append(record_from_regions(baseline.ancestor, source_format))
     window = hop_window(records)
-    return "2e" if window is None else window.stage
+    return "3b" if window is None else window.stage
 
 
 def report_location_owned(
@@ -887,14 +1000,15 @@ def key_failure(
     template_slot: bytes,
     window: Window | None,
 ) -> str | None:
-    """W6: template keys equal the ancestor's; the source adds the window's key gain (2a: at
-    most one Bike Key, with room for it in the template; 2d, or no single window: none)."""
+    """W6: template keys equal the ancestor's; a source at a counter of the window's key gain
+    (a hop that ends in 2300 A.D.) adds at most one Bike Key, with room for it in the
+    template; any other source, or a hop without one window, adds none."""
 
     if template.keys != ancestor.keys:
         return "key change not admitted: template keys differ from the ancestor's"
     if source.keys == ancestor.keys:
         return None
-    if window is None or not window.bike_key_gain:
+    if window is None or source.events[_COUNTER] not in window.key_gain:
         return (
             f"key change not admitted: source keys {_describe(source.keys)} are not the "
             f"ancestor's {_describe(ancestor.keys)}"
@@ -942,8 +1056,8 @@ def without_bike_key_loss(
 
     Only a loss equal in every property to the one ``_key_losses`` reports for a Bike Key
     count of 1 is removed; every other loss stays, so the player guard still rejects it.
-    Returns only (delta mode) call this, with ``accepted_key_entry``; a window without a
-    key gain has no accepted entry, so nothing is stripped.
+    Returns only (delta mode) call this, with ``accepted_key_entry``; a hop without a key
+    gain has no accepted entry, so nothing is stripped.
     """
 
     if key_entry is None:
@@ -1037,8 +1151,9 @@ def return_failures(
 ) -> list[str]:
     """The counter regression, D7, W5 (W5' and M1 across Spekkio's grant), W6, W8, W10, L1,
     W11 and W13 on the planned output of ``hop`` (ancestor, source, template), the
-    location-kind bans LK, and in the 2b window ``join_failures``. W2, W3, W10, W11 and J1-J3
-    on the records are ``hop_failures``; L2 on the crossed plan is ``leave_failures``."""
+    location-kind bans LK and AK, and ``join_failures``. W2, W3, W10, W11 and J1-J3 on the
+    records are ``hop_failures``; L2 and L2' on the crossed plan are ``leave_failures`` and
+    ``arrive_failures``."""
 
     ancestor, source, template = hop
     reasons: list[str] = []
@@ -1062,15 +1177,22 @@ def return_failures(
     if not _same_place(template, ancestor):
         reasons.append("template location differs from the ancestor")
     gained = [] if key_entry is None else [BIKE_KEY]
-    # L1': a source on the save point keeps the template's location, so its map is the
-    # output's; any other source gives its own.
-    kept = save_point_of(source) is not None
-    location = (template if kept else source).locations[0]
+    # L1': a source and template on the save point keep the template's location, so its map is
+    # the output's; any other source gives its own.
+    location = (template if keeps_location(source, template) else source).locations[0]
     output = _planned_output(plan, hop, window)
     reasons.extend(_output_failures(location, output, [*_key_ids(template), *gained], window))
     reasons.extend(_kind_failures(hop, window))
+    reasons.extend(_gap_failures(hop, window))
     reasons.extend(join_failures(plan, hop, window))
     return reasons
+
+
+def keeps_location(source: StoryRecord, template: StoryRecord) -> bool:
+    """L1': the template keeps its location (and every field byte) when the source and the
+    template stand on the save point; otherwise the location comes from the source."""
+
+    return save_point_of(source) is not None and save_point_of(template) is not None
 
 
 def _field_to_world(hop: tuple[StoryRecord, StoryRecord, StoryRecord]) -> bool:
@@ -1081,14 +1203,22 @@ def _field_to_world(hop: tuple[StoryRecord, StoryRecord, StoryRecord]) -> bool:
     return leaves_save_point(ancestor, source) and save_point_of(template) is not None
 
 
+def is_arrive(hop: tuple[StoryRecord, StoryRecord, StoryRecord]) -> bool:
+    """A return from the world map to the save point: the ancestor and template stand on a
+    world pair, the source on the save point of the same window (the arrive hop)."""
+
+    ancestor, source, template = hop
+    return arrives_at_save_point(ancestor, source) and save_point_of(template) is None
+
+
 def _kind_failures(
     hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Window | None
 ) -> list[str]:
-    """LK, in a window with a save point: on the field -> world shape the leave ban (an
-    ancestor before Spekkio's grant) and the era ban (a source past Heckran); and a source on
-    the save point's map from Medina's counter on."""
+    """LK: on the field -> world shape the leave ban (an ancestor before Spekkio's grant) and
+    the era ban (a source past Heckran); and a source on the save point's map from Medina's
+    counter on."""
 
-    if window is None or window.field is None:
+    if window is None:
         return []
     ancestor, source, _ = hop
     after = source.events[_COUNTER]
@@ -1103,17 +1233,40 @@ def _kind_failures(
     return reasons
 
 
-def leave_failures(
-    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], template_slot: bytes
+def _gap_failures(
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Window | None
 ) -> list[str]:
-    """L2, on the field -> world shape: the template slot with the crossed plan's story and
-    crossing writes applied passes the world-save test (the map, the latch 0x1CF and, on DS,
-    the world copies and mode bytes) and holds the source's three location tuples, the ones
-    L1 judged. It reads the writes, not the merged events, because the delta skips the latch
-    whether or not the location writer clears it."""
+    """AK, across the gap from Robo's join to the End of Time: an arrive hop must start at 0x3C
+    and end at 0x4C; a world source may not reach the End of Time's counters from a world save
+    before them; and a source inside the Factory, or at the End of Time before Spekkio's first
+    talk, is banned by name (neither is a window pair, so W2 also rejects it)."""
 
-    if not _field_to_world(hop):
+    if window is None:
         return []
+    ancestor, source, _ = hop
+    before, after = ancestor.events[_COUNTER], source.events[_COUNTER]
+    map_id = source.locations[0].map_id
+    bans: list[str] = []
+    if is_arrive(hop):
+        if before != JOIN_COUNTER:
+            bans.append(JOIN_AND_ARRIVAL_BAN)
+        if after != ARRIVE_COUNTER:
+            bans.append(ARRIVAL_AND_GRANT_BAN)
+    world_source = window_of(source) is window and save_point_of(source) is None
+    if save_point_of(ancestor) is None and world_source and before < END_OF_TIME_ARRIVAL <= after:
+        bans.append(WORLD_CROSSING_BAN)
+    if map_id == window.field.map_id and END_OF_TIME_ARRIVAL <= after < ARRIVE_COUNTER:
+        bans.append(EARLY_END_OF_TIME_BAN)
+    if map_id in _FACTORY_MAPS:
+        bans.append(FACTORY_SAVE_BAN)
+    return [_unsupported(window, ban) for ban in bans]
+
+
+def _crossed_output(plan: ConversionPlan, template_slot: bytes) -> bytes:
+    """The template slot with the plan's story and crossing writes applied. L2 and L2' read the
+    writes, not the merged events, because the delta skips the latch whether or not the
+    location writer writes it."""
+
     slot = bytearray(template_slot)
     for write in plan.writes:
         if write.planner not in STORY_PLANNERS:
@@ -1122,13 +1275,71 @@ def leave_failures(
         if not isinstance(value, int):
             raise ValueError(f"story write {write.field} has no integer value")
         slot[write.offset : write.offset + write.length] = value.to_bytes(write.length, "little")
-    output = extract_story_record(bytes(slot), hop[2].format_id)
+    return bytes(slot)
+
+
+def leave_failures(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], template_slot: bytes
+) -> list[str]:
+    """L2, on the field -> world shape: the crossed output passes the world-save test (the map,
+    the latch 0x1CF and, on DS, the world copies and mode bytes) and holds the source's three
+    location tuples, the ones L1 judged."""
+
+    if not _field_to_world(hop):
+        return []
+    output = extract_story_record(_crossed_output(plan, template_slot), hop[2].format_id)
     reasons: list[str] = []
     problems = world_save_problems(output)
     if problems:
         reasons.append("planned output fails the world-save test: " + "; ".join(problems))
     if output.locations != hop[1].locations:
         reasons.append("planned output location differs from the source's")
+    return reasons
+
+
+def _copies(world: DsWorldState) -> tuple[int, int]:
+    return world.entrance_x8, world.entrance_y8
+
+
+def arrive_failures(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], template_slot: bytes
+) -> list[str]:
+    """L2', on the arrive hop: the crossed output passes the save-point test (the tile, the
+    latch 0x1CF and, on DS, the mode bytes) and holds the source's three location tuples and
+    roster; on DS output also the save point's recorded world copies and the window's 0x2138.
+    A DS source must itself hold those copies: any other value shows a walk-out to the world
+    map between Proto Dome and the gate, after which the native copies differ."""
+
+    if not is_arrive(hop):
+        return []
+    source, template = hop[1], hop[2]
+    point = WINDOW_3B.field
+    entry = (point.world_entry[0] * 8, point.world_entry[1] * 8)
+    slot = _crossed_output(plan, template_slot)
+    output = extract_story_record(slot, template.format_id)
+    reasons: list[str] = []
+    problems = save_point_problems(output, point)
+    if problems:
+        reasons.append("planned output fails the save-point test: " + "; ".join(problems))
+    if output.locations != source.locations:
+        reasons.append("planned output location differs from the source's")
+    if output.roster != source.roster:
+        reasons.append("planned output roster differs from the source's")
+    if output.ds_world is not None:
+        if _copies(output.ds_world) != entry:
+            reasons.append(
+                f"planned output DS world copies are not the End of Time's recorded entry {entry}"
+            )
+        script, written = WINDOW_3B.ds_bytes[ARRIVE_COUNTER][_DS_SCRIPT], slot[_DS_SCRIPT]
+        if written != script:
+            reasons.append(
+                f"planned output DS 0x{_DS_SCRIPT:X} is 0x{written:02X}, not 0x{script:02X}"
+            )
+    if source.ds_world is not None and _copies(source.ds_world) != entry:
+        reasons.append(
+            f"source DS world copies are not the End of Time's recorded entry {entry}: the "
+            "party left Proto Dome for the world map after 0x45 (a gate round trip before 0x4C)"
+        )
     return reasons
 
 
@@ -1151,8 +1362,11 @@ def _bike_key_writes(template_format: StoryFormat, index: int) -> tuple[PatchWri
     )
 
 
-def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[PatchWrite]:
-    """The three source tuples, plus the DS world copies of the primary tile on DS output."""
+def _location_writes(
+    source: StoryRecord, template_format: StoryFormat, entry: tuple[int, int]
+) -> list[PatchWrite]:
+    """The three source tuples, plus on DS output the world copies of the world tile
+    ``entry``."""
 
     writes: list[PatchWrite] = []
     for number, (offset, location) in enumerate(
@@ -1168,13 +1382,35 @@ def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[
             )
         )
     if template_format == "ds-raw":
-        primary = source.locations[0]
         world = "canonical.progress.ds_world"
+        x, y = entry
         writes.extend(
             (
-                _write(f"{world}.entrance_x8", DS_ENTRANCE_OFFSET, "u16le", primary.x * 8),
-                _write(f"{world}.entrance_y8", DS_ENTRANCE_OFFSET + 2, "u16le", primary.y * 8),
+                _write(f"{world}.entrance_x8", DS_ENTRANCE_OFFSET, "u16le", x * 8),
+                _write(f"{world}.entrance_y8", DS_ENTRANCE_OFFSET + 2, "u16le", y * 8),
             )
+        )
+    return writes
+
+
+def _kind_writes(
+    template_format: StoryFormat, latch: int, modes: Sequence[int]
+) -> list[PatchWrite]:
+    """The save-point latch 0x1CF and, on DS output, the mode bytes 0x204A/0x2050/0x2129 of
+    the output's kind."""
+
+    writes = [
+        _write(
+            f"canonical.progress.story_state.events[0x{_SAVE_LATCH:03X}]",
+            EVENTS_OFFSET[template_format] + _SAVE_LATCH,
+            "u8",
+            latch,
+        )
+    ]
+    if template_format == "ds-raw":
+        writes.extend(
+            _write(f"canonical.progress.ds_world.mode[0x{offset:X}]", offset, "u8", value)
+            for (offset, _), value in zip(DS_MODE_BYTES, modes, strict=True)
         )
     return writes
 
@@ -1184,19 +1420,50 @@ def _leave_writes(template_format: StoryFormat) -> list[PatchWrite]:
     on DS output, the world mode bytes 0x204A/0x2050/0x2129 = 5/0/00, the first value a world
     save may hold (``DS_MODE_BYTES``)."""
 
-    writes = [
-        _write(
-            f"canonical.progress.story_state.events[0x{_SAVE_LATCH:03X}]",
-            EVENTS_OFFSET[template_format] + _SAVE_LATCH,
-            "u8",
-            0x00,
-        )
-    ]
+    return _kind_writes(template_format, 0x00, [allowed[0] for _, allowed in DS_MODE_BYTES])
+
+
+def _arrive_writes(
+    point: SavePoint, template_format: StoryFormat, template_slot: bytes
+) -> list[PatchWrite]:
+    """The world -> field writes besides the location: the save-point latch 0x1CF set and, on
+    DS output, the save point's native mode bytes (2/0/80) and 0x2138 bit 0, which every End
+    of Time entry sets."""
+
+    writes = _kind_writes(template_format, _LATCH_SET, [allowed[0] for allowed in point.ds_modes])
     if template_format == "ds-raw":
-        writes.extend(
-            _write(f"canonical.progress.ds_world.mode[0x{offset:X}]", offset, "u8", allowed[0])
-            for offset, allowed in DS_MODE_BYTES
+        writes.append(
+            _write(
+                f"canonical.progress.ds_script_block[0x{_DS_SCRIPT:X}]",
+                _DS_SCRIPT,
+                "u8",
+                template_slot[_DS_SCRIPT] | 0x01,
+            )
         )
+    return writes
+
+
+def _crossing_location_writes(
+    source: StoryRecord, template: StoryRecord, template_slot: bytes
+) -> list[PatchWrite]:
+    """The location writes of an accepted return (L1'): none when the source and template
+    stand on the save point; otherwise the source's tuples and DS world copies (of the primary
+    tile, or on the arrive hop of the save point's recorded world entry), plus the leave writes
+    when the template stands on the save point or the arrive writes when the source does."""
+
+    if keeps_location(source, template):
+        return []
+    fmt = template.format_id
+    point = save_point_of(source)
+    if point is not None:
+        return [
+            *_location_writes(source, fmt, point.world_entry),
+            *_arrive_writes(point, fmt, template_slot),
+        ]
+    primary = source.locations[0]
+    writes = _location_writes(source, fmt, (primary.x, primary.y))
+    if save_point_of(template) is not None:
+        writes.extend(_leave_writes(fmt))
     return writes
 
 
@@ -1205,21 +1472,18 @@ def crossing_plan(
     source: StoryRecord,
     template: StoryRecord,
     key_entry: int | None,
+    template_slot: bytes,
 ) -> ConversionPlan:
     """Add the Bike Key, location and DS world-copy writes of an accepted return. Location
-    ownership follows the source's kind: a source on the save point writes no location (the
-    template stands at the same save point, so its location notes stay); a source on a world
-    pair gives its tuples and DS world copies, and when the template stands on the save point
-    (field -> world) also the cleared latch 0x1CF and the DS world mode bytes.
+    ownership follows the kinds of the source and template (``_crossing_location_writes``);
+    when the template keeps its location, its location notes stay.
 
     Call only after every check passed: on SNES the Bike Key pair replaces the
     source-inventory writes of its index, which the player guard requires to exist.
     """
 
-    kept = save_point_of(source) is not None
-    writes = [] if kept else _location_writes(source, template.format_id)
-    if not kept and save_point_of(template) is not None:
-        writes.extend(_leave_writes(template.format_id))
+    kept = keeps_location(source, template)
+    writes = _crossing_location_writes(source, template, template_slot)
     notes = frozenset[tuple[str, str]]() if kept else _LOCATION_NOTES
     features = [
         feature
@@ -1253,9 +1517,9 @@ def crossing_plan(
     )
 
 
-# Robo's join in the 2b window (docs/research/story-stage2b-plan.md, sections 4 to 7).
+# Robo's join in 2300 A.D. (docs/research/story-stage2b-plan.md, sections 4 to 7) and the
+# End of Time roster of the arrive hop (docs/research/story-stage3b-plan.md, section 3).
 
-JOIN_COUNTER: Final[int] = 0x3C
 _CHOICE_EVENT: Final[int] = 0x150
 _CHOICE_MASK: Final[int] = 0x03
 _JOINED: Final[dict[bool, int]] = {False: 0xE8, True: 0xF8}
@@ -1285,6 +1549,11 @@ class Layout(NamedTuple):
     active: frozenset[int]
     reserves: frozenset[bytes]
 
+    def holds(self, roster: bytes) -> bool:
+        """Whether ``roster`` is this layout."""
+
+        return sorted(roster[:3]) == sorted(self.active) and bytes(roster[3:]) in self.reserves
+
 
 _PRE_JOIN: Final[Layout] = Layout(
     frozenset((0x00, 0x01, 0x02)), frozenset((bytes.fromhex("81 82 80 80 80 80"),))
@@ -1305,25 +1574,42 @@ JOIN_LAYOUTS: Final[dict[StoryFormat, dict[int, Layout]]] = {
     "snes-raw": {0x01: _MARLE_STAYS, 0x02: _LUCCA_STAYS},
     "ds-raw": {0x01: _MARLE_STAYS, 0x02: _LUCCA_STAYS},
 }
+# The recorded End of Time layouts per platform (J9): every native 0x4C save on both
+# platforms holds Crono, Marle and Lucca active with the reserve 82 81 03, as chosen at
+# Gaspar's Party screen. A Robo-active layout is admitted only once a native 0x4C save records
+# it on both platforms (stage 3b plan, step 0 S0-3).
+_CREW_AT_END_OF_TIME: Final[Layout] = Layout(
+    frozenset((0x00, 0x01, 0x02)), frozenset((bytes.fromhex("82 81 03 80 80 80"),))
+)
+END_OF_TIME_LAYOUTS: Final[dict[StoryFormat, tuple[Layout, ...]]] = {
+    "snes-raw": (_CREW_AT_END_OF_TIME,),
+    "ds-raw": (_CREW_AT_END_OF_TIME,),
+}
 
 
 def _choice(record: StoryRecord) -> int:
     return record.events[_CHOICE_EVENT] & _CHOICE_MASK
 
 
+def _joined_failure(label: str, record: StoryRecord, joined: bool) -> list[str]:
+    """J1 (and J9's joined mask): the joined mask is F8 after Robo's join, E8 before."""
+
+    if record.joined == _JOINED[joined]:
+        return []
+    return [
+        f"joined mask and story counter disagree: {label} joined mask "
+        f"0x{record.joined:02X} at counter 0x{record.events[_COUNTER]:02X}"
+    ]
+
+
 def party_failures(label: str, record: StoryRecord) -> list[str]:
-    """J1-J3 on one 2b-window record: the joined mask is F8 exactly at counter 0x3C (E8
+    """J1-J3 on one 2300 A.D. record: the joined mask is F8 exactly at counter 0x3C (E8
     before); the Proto Dome choice is Marle or Lucca exactly at 0x3C; the roster is a
     recorded layout, the pre-join one below 0x3C."""
 
     counter, choice = record.events[_COUNTER], _choice(record)
     joined = counter == JOIN_COUNTER
-    reasons: list[str] = []
-    if record.joined != _JOINED[joined]:
-        reasons.append(
-            f"joined mask and story counter disagree: {label} joined mask "
-            f"0x{record.joined:02X} at counter 0x{counter:02X}"
-        )
+    reasons = _joined_failure(label, record, joined)
     if (choice in _STAYS_BEHIND) != joined or choice == _CHOICE_MASK:
         reasons.append(
             f"party choice and story counter disagree: {label} 0x150&03 is 0x{choice:02X} at "
@@ -1331,11 +1617,7 @@ def party_failures(label: str, record: StoryRecord) -> list[str]:
         )
     layout = JOIN_LAYOUTS[record.format_id].get(choice) if joined else _PRE_JOIN
     roster = record.roster
-    if (
-        layout is None
-        or sorted(roster[:3]) != sorted(layout.active)
-        or bytes(roster[3:]) not in layout.reserves
-    ):
+    if layout is None or not layout.holds(roster):
         state = _CHOICES[choice] if joined else "before the join"
         reasons.append(
             f"roster is not a recorded layout for {_PLATFORMS[record.format_id]} {state}: "
@@ -1344,28 +1626,47 @@ def party_failures(label: str, record: StoryRecord) -> list[str]:
     return reasons
 
 
+def end_of_time_party_failures(label: str, record: StoryRecord) -> list[str]:
+    """J9 on one record of the arrive hop: the roster is a recorded End of Time layout of its
+    platform, and the joined mask is F8."""
+
+    reasons = _joined_failure(label, record, joined=True)
+    if not any(layout.holds(record.roster) for layout in END_OF_TIME_LAYOUTS[record.format_id]):
+        reasons.append(
+            f"roster is not a recorded End of Time layout for "
+            f"{_PLATFORMS[record.format_id]}: {label} {record.roster.hex(' ').upper()}"
+        )
+    return reasons
+
+
 def is_join_hop(ancestor: StoryRecord, source: StoryRecord, window: Window | None) -> bool:
-    """A 2b return whose ancestor stands at 0x37 and whose source at 0x3C: Robo joined on
-    the source platform since the ancestor."""
+    """A return in the window whose ancestor stands at 0x37 and whose source at 0x3C: Robo
+    joined on the source platform since the ancestor."""
 
     return (
-        window is WINDOW_2B
+        window is not None
         and ancestor.events[_COUNTER] == BIKE_KEY_COUNTER
         and source.events[_COUNTER] == JOIN_COUNTER
     )
 
 
-def _join_target_failures(
-    plan: ConversionPlan, source: StoryRecord, template: StoryRecord
-) -> list[str]:
-    """J7: the ordinary party plan preserved the target for membership only. J8: the target
-    platform has a recorded layout for the source's choice."""
+def _preserved_party_failures(plan: ConversionPlan) -> list[str]:
+    """J7 (J7' on the arrive hop): the ordinary party plan preserved the target for
+    membership only."""
 
-    reasons = [
+    return [
         f"party plan preserved the target: {feature.reason}"
         for feature in plan.preserved_target_features
         if feature.field == _PARTY_FIELD and feature.reason != MEMBERSHIP_REASON
     ]
+
+
+def _join_target_failures(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord
+) -> list[str]:
+    """J7, and J8: the target platform has a recorded layout for the source's choice."""
+
+    reasons = _preserved_party_failures(plan)
     choice = _choice(source)
     if choice in _STAYS_BEHIND and choice not in JOIN_LAYOUTS[template.format_id]:
         reasons.append(
@@ -1375,29 +1676,31 @@ def _join_target_failures(
     return reasons
 
 
-def join_failures(
-    plan: ConversionPlan,
-    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
-    window: Window | None,
-) -> list[str]:
-    """The 2b party checks of a return: W12 (a join hop starts at 0x37), J5 (the template's
-    party is the ancestor's), J6 (no reserve or joined change at 0x3C without a join; below
-    0x3C, J1 and J3 already pin both), J7 and J8 on a join hop, and J1-J3 on the planned
-    output. Other windows have none."""
+def _template_party_failure(ancestor: StoryRecord, template: StoryRecord) -> list[str]:
+    """J5: the template's party (roster and joined mask) is the ancestor's."""
 
-    if window is not WINDOW_2B:
+    if (template.roster, template.joined) == (ancestor.roster, ancestor.joined):
         return []
+    return ["template party differs from the ancestor"]
+
+
+def _join_failures(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], window: Window
+) -> list[str]:
+    """The 2300 A.D. party checks of a return: W12 (a join hop starts at 0x37), J5, J6 (no
+    reserve or joined change at 0x3C without a join; below 0x3C, J1 and J3 already pin
+    both), J7 and J8 on a join hop, and J1-J3 on the planned output."""
+
     ancestor, source, template = hop
     before, after = ancestor.events[_COUNTER], source.events[_COUNTER]
     reasons: list[str] = []
     if after == JOIN_COUNTER and before < BIKE_KEY_COUNTER:
-        reasons.append(_unsupported(WINDOW_2B, BIKE_KEY_AND_JOIN_BAN))
-    if (template.roster, template.joined) != (ancestor.roster, ancestor.joined):
-        reasons.append("template party differs from the ancestor")
+        reasons.append(_unsupported(window, BIKE_KEY_AND_JOIN_BAN))
+    reasons.extend(_template_party_failure(ancestor, template))
     if before == after == JOIN_COUNTER and (
         (ancestor.roster[3:], ancestor.joined) != (source.roster[3:], source.joined)
     ):
-        reasons.append(_unsupported(WINDOW_2B, SWAP_BAN))
+        reasons.append(_unsupported(window, SWAP_BAN))
     join = is_join_hop(ancestor, source, window)
     if join:
         reasons.extend(_join_target_failures(plan, source, template))
@@ -1410,6 +1713,42 @@ def join_failures(
     )
     reasons.extend(party_failures("planned output", output))
     return reasons
+
+
+def _arrive_party_failures(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord]
+) -> list[str]:
+    """The party checks of the arrive hop: J5, J7', and J9 on the source and on the planned
+    output, which takes the source's roster and keeps the template's joined mask."""
+
+    ancestor, source, template = hop
+    output = replace(
+        template, events=_merged_events(ancestor, source, template), roster=source.roster
+    )
+    return [
+        *_template_party_failure(ancestor, template),
+        *_preserved_party_failures(plan),
+        *end_of_time_party_failures("source", source),
+        *end_of_time_party_failures("planned output", output),
+    ]
+
+
+def join_failures(
+    plan: ConversionPlan,
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    window: Window | None,
+) -> list[str]:
+    """The party checks of a return: on a hop that ends in 2300 A.D. those of Robo's join
+    (``_join_failures``), on the arrive hop those of the End of Time roster; other hops, and
+    hops without one window, have none."""
+
+    if window is None:
+        return []
+    if hop[1].events[_COUNTER] <= JOIN_COUNTER:
+        return _join_failures(plan, hop, window)
+    if is_arrive(hop):
+        return _arrive_party_failures(plan, hop)
+    return []
 
 
 def accepted_join(
@@ -1429,10 +1768,50 @@ def accepted_join(
     )
 
 
+def accepted_arrive(
+    plan: ConversionPlan,
+    hop: tuple[StoryRecord, StoryRecord, StoryRecord],
+    window: Window | None,
+) -> bool:
+    """Whether the return is an arrive hop whose party J1-J3 (on the template), J5, J7' and
+    J9 accept. Returns compute this once; the loss strip and the roster write use it."""
+
+    return (
+        window is not None
+        and is_arrive(hop)
+        and not join_failures(plan, hop, window)
+        and not party_failures("template", hop[2])
+    )
+
+
 def _active_names(record: StoryRecord) -> list[str]:
-    """The names of the active roster IDs, in order; J3 admits only named IDs there."""
+    """The names of the active roster IDs, in order; J3 and J9 admit only named IDs there."""
 
     return [PARTY_ID_TO_NAME[member] for member in record.roster[:3]]
+
+
+def _without_membership_loss(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord, expected: set[str]
+) -> ConversionPlan:
+    """Drop the one party-membership loss ``guard_party_reordering`` reports for the source's
+    and template's active members, and only when the source's members are ``expected``."""
+
+    source_names, template_names = _active_names(source), _active_names(template)
+    if set(source_names) != expected:
+        return plan
+    losses = list(plan.losses)
+    with suppress(ValueError):
+        losses.remove(
+            PlanLoss(
+                field=_PARTY_FIELD,
+                class_="lossy",
+                reason=MEMBERSHIP_REASON,
+                source_value=source_names,
+                written_value=template_names,
+                severity=None,
+            )
+        )
+    return replace(plan, losses=tuple(losses))
 
 
 def without_join_loss(
@@ -1449,23 +1828,74 @@ def without_join_loss(
 
     if not join:
         return plan
-    source_names, template_names = _active_names(source), _active_names(template)
     stays = _STAYS_BEHIND[_choice(source)]
-    if set(source_names) != (set(template_names) - {stays}) | {_ROBO}:
+    expected = (set(_active_names(template)) - {stays}) | {_ROBO}
+    return _without_membership_loss(plan, source, template, expected)
+
+
+def without_arrive_loss(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord, arrive: bool
+) -> ConversionPlan:
+    """Drop the single party-membership loss an accepted arrive hop replaces (check X).
+
+    As ``without_join_loss``, but the source's members must be the template's with the member
+    who stayed behind in Proto Dome (the template's 0x150&03 choice) in for Robo. J5, D2 and
+    J3/J9 make the strip exact: the template is the ancestor's recorded join layout and the
+    source a recorded End of Time layout. Returns only (delta mode) call this, with
+    ``accepted_arrive``.
+    """
+
+    stays = _STAYS_BEHIND.get(_choice(template))
+    if not arrive or stays is None:
         return plan
-    losses = list(plan.losses)
-    with suppress(ValueError):
-        losses.remove(
-            PlanLoss(
-                field=_PARTY_FIELD,
-                class_="lossy",
-                reason=MEMBERSHIP_REASON,
-                source_value=source_names,
-                written_value=template_names,
-                severity=None,
-            )
+    expected = (set(_active_names(template)) - {_ROBO}) | {stays}
+    return _without_membership_loss(plan, source, template, expected)
+
+
+def _check_party_rewrite(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord, what: str
+) -> None:
+    """R1 (R1' on the arrive hop): the ordinary party plan wrote nothing, and each newly
+    active member's record travels with the guarded character writes."""
+
+    if any(write.planner == "party" for write in plan.writes):
+        raise ValueError(f"{what} needs a party plan that wrote nothing")
+    fields = {write.field for write in plan.writes}
+    if not all(
+        {f"canonical.characters.{name}.{field}" for field in CHARACTER_FIELDS} <= fields
+        for name in set(_active_names(source)) - set(_active_names(template))
+    ):
+        raise ValueError(f"{what} needs complete character writes for every new member")
+
+
+def _roster_writes(source: StoryRecord, target_format: StoryFormat) -> list[PatchWrite]:
+    return [
+        _write(
+            f"canonical.party.roster[{index}]", ROSTER_OFFSET[target_format] + index, "u8", value
         )
-    return replace(plan, losses=tuple(losses))
+        for index, value in enumerate(source.roster)
+    ]
+
+
+def _party_replaced(
+    plan: ConversionPlan, stripped: ConversionPlan, writes: Sequence[PatchWrite], carried: str
+) -> ConversionPlan:
+    """``stripped`` with the party ``writes`` added to ``plan``'s, the party notes dropped and
+    one note naming what the story crossing ``carried``."""
+
+    return replace(
+        stripped,
+        writes=(*plan.writes, *writes),
+        issues=tuple(issue for issue in plan.issues if issue.field != _PARTY_FIELD),
+        preserved_target_features=(
+            *(f for f in plan.preserved_target_features if f.field != _PARTY_FIELD),
+            PreservedTargetFeature(
+                field="canonical.party.other_state",
+                class_="preserve_target",
+                reason=f"Party state is preserved except {carried}, carried by the story crossing",
+            ),
+        ),
+    )
 
 
 def join_plan(
@@ -1483,22 +1913,9 @@ def join_plan(
     Call only after ``accepted_join`` and every other check passed.
     """
 
-    fields = {write.field for write in plan.writes}
-    if any(write.planner == "party" for write in plan.writes):
-        raise ValueError("Robo's join needs a party plan that wrote nothing")
-    # R1: each newly active member's record travels with the guarded character writes.
-    if not all(
-        {f"canonical.characters.{name}.{field}" for field in CHARACTER_FIELDS} <= fields
-        for name in set(_active_names(source)) - set(_active_names(template))
-    ):
-        raise ValueError("Robo's join needs complete character writes for every new member")
+    _check_party_rewrite(plan, source, template, "Robo's join")
     target_format = template.format_id
-    writes = [
-        _write(
-            f"canonical.party.roster[{index}]", ROSTER_OFFSET[target_format] + index, "u8", value
-        )
-        for index, value in enumerate(source.roster)
-    ]
+    writes = _roster_writes(source, target_format)
     writes.append(
         _write("canonical.party.joined_mask", JOINED_OFFSET[target_format], "u8", source.joined)
     )
@@ -1507,19 +1924,27 @@ def join_plan(
             _write(field, offset, "u8", template_slot[offset] | _ROBO_BIT)
             for field, offset in _DS_JOIN_BYTES
         )
-    stripped = without_join_loss(plan, source, template, join=True)
-    joined = replace(
-        stripped,
-        writes=(*plan.writes, *writes),
-        issues=tuple(issue for issue in plan.issues if issue.field != _PARTY_FIELD),
-        preserved_target_features=(
-            *(f for f in plan.preserved_target_features if f.field != _PARTY_FIELD),
-            PreservedTargetFeature(
-                field="canonical.party.other_state",
-                class_="preserve_target",
-                reason="Party state is preserved except Robo's join (roster, joined mask and, "
-                "on DS, Robo's name-entry and Extras bits), carried by the story crossing",
-            ),
-        ),
+    joined = _party_replaced(
+        plan,
+        without_join_loss(plan, source, template, join=True),
+        writes,
+        "Robo's join (roster, joined mask and, on DS, Robo's name-entry and Extras bits)",
     )
     return apply_tech_registry(joined, target=target)
+
+
+def arrive_plan(plan: ConversionPlan, source: StoryRecord, template: StoryRecord) -> ConversionPlan:
+    """Add the End of Time roster to the crossing plan of an accepted arrive hop: strip the
+    membership loss and write the source's roster (a recorded End of Time layout, J9). The
+    joined mask (F8 on both sides) and the tech registry do not change.
+
+    Call only after ``accepted_arrive`` and every other check passed.
+    """
+
+    _check_party_rewrite(plan, source, template, "The End of Time roster")
+    return _party_replaced(
+        plan,
+        without_arrive_loss(plan, source, template, arrive=True),
+        _roster_writes(source, template.format_id),
+        "the End of Time roster",
+    )

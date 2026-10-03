@@ -701,7 +701,7 @@
       ],
       "properties": {
         "stage": {
-          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window the hop resolves to (2b, the 2300 A.D. window, or 2e, the window from the End of Time save point to Zombor; 2e when no single window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a, the Medina-to-Zombor window 2c (before it reached Medina) or 2d, and the End of Time save-point window 3a.",
+          "description": "0 (report only), 1a (story history), or for story-crossing profiles the window, 3b (from the Bike Key in 2300 A.D. through the End of Time save point to Zombor; also when no window resolves, a hop the planner rejects). Reports of earlier versions named the 2300 A.D. window 2a or 2b, the Medina-to-Zombor window 2c (before it reached Medina) or 2d, the End of Time save-point window 3a, and the window from the End of Time save point to Zombor 2e.",
           "enum": [
             0,
             "1a",
@@ -710,7 +710,8 @@
             "2c",
             "2d",
             "3a",
-            "2e"
+            "2e",
+            "3b"
           ]
         },
         "writes": {
@@ -772,7 +773,7 @@
           "description": "delta when a bound sidecar supplied a story ancestor, otherwise join (first hop)."
         },
         "world_save": {
-          "description": "The world-save test of each record; for a story-crossing record on a window's save point (the End of Time save point in stage 2e, 3a in earlier reports), its save-point test instead (the key keeps its name for compatibility). The join and the delta apply the same test.",
+          "description": "The world-save test of each record; for a story-crossing record on a window's save point (the End of Time save point in stage 3b, 2e or 3a in earlier reports), its save-point test instead (the key keeps its name for compatibility). The join and the delta apply the same test.",
           "type": "object",
           "required": [
             "source",

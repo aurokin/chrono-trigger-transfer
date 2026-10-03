@@ -33,8 +33,7 @@ from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.story_crossing import (
     BIKE_KEY_AND_JOIN_BAN,
-    WINDOW_2B,
-    WINDOW_2E,
+    WINDOW_3B,
     Window,
     crossing_plan,
     hop_failures,
@@ -791,8 +790,8 @@ def test_the_bike_key_and_robos_join_in_one_return_reject() -> None:
     )
 
     error = _story_error(plan)
-    assert f"not supported in the 2b window: {BIKE_KEY_AND_JOIN_BAN}" in error
-    assert "not supported in the 2b window: roster, joined mask" in error
+    assert f"not supported in the 3b window: {BIKE_KEY_AND_JOIN_BAN}" in error
+    assert "not supported in the 3b window: roster, joined mask" in error
     assert _story_writes(plan) == []
 
 
@@ -825,24 +824,25 @@ def _save_2c(name: str) -> str:
 @pytest.mark.parametrize("name", sorted(_SAVES_2C))
 def test_native_2c_window_saves_pass_the_window_guards(name: str) -> None:
     """W2, W3, W10, W11, W13 and the world-save test hold on every native 2c window save,
-    now in the 2e window."""
+    now in the 3b window."""
 
     format_id, slot = _slot(_SAVES_2C[name])
     record = extract_story_record(slot, format_id)
 
-    assert window_of(record) is WINDOW_2E
+    assert window_of(record) is WINDOW_3B
     assert hop_failures((("source", record, slot),)) == []
     assert world_save_problems(record) == ()
 
 
 def _proposed_events(
-    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, window: Window = WINDOW_2E
+    ancestor: StoryRecord, source: StoryRecord, template: StoryRecord, window: Window = WINDOW_3B
 ) -> list[PatchWrite]:
-    """The simulation's event writes, built here rather than by the planner: the window's
-    story masks of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
+    """The simulation's event writes, built here rather than by the planner: the story masks
+    of the hop's band of ``c = ancestor ^ source``, merged as ``(template & ~c) | (source & c)``;
     unadmitted route changes are not written."""
 
     base = EVENTS_OFFSET[template.format_id]
+    masks = window.story_masks.of_hop(ancestor.events[0x000], source.events[0x000])
     return [
         PatchWrite(
             "slot",
@@ -854,10 +854,7 @@ def _proposed_events(
             (template.events[index] & ~bits) | (source.events[index] & bits),
         )
         for index in differing_events(ancestor, source)
-        if (
-            bits := (ancestor.events[index] ^ source.events[index])
-            & window.story_masks.get(index, 0)
-        )
+        if (bits := (ancestor.events[index] ^ source.events[index]) & masks.get(index, 0))
     ]
 
 
@@ -894,7 +891,7 @@ def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> No
     )
     events = _proposed_events(*records)
     planned = crossing_plan(
-        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None, template_slot
     )
 
     assert _crossing_writes(planned) == {
@@ -927,10 +924,10 @@ def test_stage_2c_write_set_leaves_the_simulated_differences(case_id: str) -> No
 # converter rejects it; the native pairs do not anchor (A1).
 _NATIVE_RETURNS_2C = {
     # source, ancestor (the source platform's 0x51 save), origin and the expected route reason
-    "snes-51-57": ("s16", "s15", "d19", "not supported in the 2e window: an inn rest (0x166)"),
-    "snes-51-5A": ("s17", "s15", "d19", "not supported in the 2e window: an inn rest (0x166)"),
-    "ds-51-57": ("d20", "d19", "s15", "not supported in the 2e window: chest 31 (0x004&80)"),
-    "ds-51-5A": ("d21", "d19", "s15", "not supported in the 2e window: chest 31 (0x004&80)"),
+    "snes-51-57": ("s16", "s15", "d19", "not supported in the 3b window: an inn rest (0x166)"),
+    "snes-51-5A": ("s17", "s15", "d19", "not supported in the 3b window: an inn rest (0x166)"),
+    "ds-51-57": ("d20", "d19", "s15", "not supported in the 3b window: chest 31 (0x004&80)"),
+    "ds-51-5A": ("d21", "d19", "s15", "not supported in the 3b window: chest 31 (0x004&80)"),
 }
 
 
@@ -1009,7 +1006,7 @@ def test_every_recorded_native_roster_passes_the_2b_window_guards(name: str) -> 
 
     assert record.roster.hex(" ").upper() == recorded["roster"]
     assert f"{record.joined:02X}" == recorded["joined"]
-    assert window_of(record) is WINDOW_2B
+    assert window_of(record) is WINDOW_3B
     assert hop_failures((("source", record, slot),)) == []
 
 
@@ -1195,9 +1192,9 @@ def _simulated_join(source: str, ancestor: str, template: str) -> tuple[bytes, S
         _record(source),
         extract_story_record(template_slot, template_format),
     )
-    events = _proposed_events(*records, window=WINDOW_2B)
+    events = _proposed_events(*records, window=WINDOW_3B)
     planned = crossing_plan(
-        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None
+        replace(plan, writes=(*plan.writes, *events)), records[1], records[2], None, template_slot
     )
     raw, index = _file(template)
     if template_format == "snes-raw":

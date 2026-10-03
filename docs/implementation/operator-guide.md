@@ -176,14 +176,14 @@ a run without the section. Story, keys, roster and location still come from the
 template. Under the [story-history profiles](#experimental-story-history-stage-1a)
 `stage` is `1a` and `writes` lists the event bytes that planner wrote. Under the
 [story-crossing profiles](#experimental-story-crossing-stages-2a-and-2b) `stage` names the
-window the hop resolves to, `2b` (the 2300 A.D. window, reported as `2a` by
-earlier versions) or `2e` (the window from the End of Time save point to Zombor,
-reported by earlier versions as `3a` at the End of Time and as `2c` or `2d`
-from Medina on; `2e` also when the saves resolve to no single window, a hop the
-planner rejects), and `writes` also lists the key, location and DS world-copy
-writes, on a 2e return from the save point to the world map the latch `0x1CF`
-and the DS world mode bytes and, on Robo's join, the roster, joined-mask and DS
-join-byte writes. Each entry
+window, `3b` (reports of earlier versions named the 2300 A.D. window `2a` or
+`2b`, the End of Time save point `3a`, the world saves from Medina on `2c` or
+`2d`, and the window from the End of Time to Zombor `2e`; `3b` also when the
+saves resolve to no window, a hop the planner rejects), and `writes` also lists
+the key, location and DS world-copy writes, on a return between the End of
+Time save point and the world map the latch `0x1CF` and the DS mode bytes (and
+on the arrive hop `0x2138`), and on Robo's join or the arrive hop the roster
+(plus, on the join, the joined-mask and DS join-byte writes). Each entry
 has `field`, slot `offset`, event `index` (`null` for non-story-history writes), and the
 `template` and `written` values. The checks below are unchanged.
 
@@ -217,13 +217,14 @@ has `field`, slot `offset`, event `index` (`null` for non-story-history writes),
   - `fields_changed` names roster, keys or location fields that moved.
   - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
     `verdict_rule` states, it applies the design's general return rule under the
-    packaged admission table and no profile or stage scope. Under table version 9
-    a stage-2a to 2e change (counter, Arris Dome, Proto Dome, Truce Canyon
-    pillar, Jerky chain, Zenan Bridge, Heckran Cave, vortex, Spekkio or Medina
-    arrival bits) can read `admissible` even when the active profile or the hop's
-    window rejects it. On a story-crossing profile, `events` leaves out the
-    save-point latch `0x1CF` of a stage 2e return from the End of Time save point
-    to the world map, which the location writer, not the event delta, clears. The
+    packaged admission table and no profile or stage scope. Under table version 10
+    a stage-2a to 3b change (counter, Arris Dome, Proto Dome, Factory, End of
+    Time arrival, Truce Canyon pillar, Jerky chain, Zenan Bridge, Heckran Cave,
+    vortex, Spekkio or Medina arrival bits) can read `admissible` even when the
+    active profile or the hop's band rejects it. On a story-crossing profile,
+    `events` leaves out the save-point latch `0x1CF` of a return between the End
+    of Time save point and the world map, which the location writer, not the
+    event delta, clears or sets. The
     plan's `story_history` issues are authoritative for what is written.
   - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
     counter, roster, joined mask, keys or primary map, and non-history events.
@@ -240,24 +241,32 @@ Admission verdicts come from the
 [admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
 `nominated` (census or static evidence only), `value_not_observed`, `held` (the
 inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
-`unlisted`. Table version 9 has one pickup entry per chest record. It admits the
+`unlisted`. Table version 10 has one pickup entry per chest record. It admits the
 stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
 Truce Inn flags `0x144&04/08/10/20`), chest 119 (change S1 of the stage 2b
-plan), the stage 2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
+plan), the Factory chests 121 to 131, 147 and 148 (change S3 of the stage 3b
+plan; see [stage 3b](#stage-3b-from-robos-join-to-the-end-of-time)), the stage
+2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
 `0x0EC&01/20/40`, the stage 2b entries `0x148&0F`, `0x150&03`, `0x154&0F`
 (values) and `0x150&04`, `0x150&08` (bitfields), the stage 2c bitfields
 `0x0A6&01`, `0x0A9&1E`, `0x19A&01` and `0x19A&06`, the stage 2d story bitfields
 `0x19A&40` (Melchior's hut), `0x1A3&02` (Heckran Cave entered),
 `0x1AE&01/02/04/10/20/80` (Heckran Cave ambushes) and `0x1F0&01` (the vortex
-after Heckran), which only the 2e window writes, the stage 3a entries
+after Heckran), which only the later band of the 3b window writes, the stage 3a entries
 `0x0E1&02` (Spekkio's grant done, a story bitfield) and `0x1E0&7F` (magic
 access, a story value observed at `00` and `47`, which only the tech plan
 writes), the stage 2e story bitfields `0x199&80`, `0x19C&20` and `0x1A2&01`
-(the Medina arrival), and the story counter `0x000` as a value entry observed at `0x33`,
-`0x34`, `0x37`, `0x3C`, `0x4C`, `0x4D`, `0x4E`, `0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
-(`0x004&80`), the Factory entries, the inn tuple `0x166..0x16C` and the two
-ambush bits no native save holds, `0x1AE&08` and `0x1AE&40`, and Robo's
-Spekkio talk `0x0E2&01` stay nominated. Events `0x1EC` (last battle lost) and `0x1EE`
+(the Medina arrival), the stage 3b Factory and End of Time arrival entries
+`0x058&05` (a story value: Factory entered `04`, Robo's console `01`),
+`0x05C&20` (the B1 hatch), `0x0A8&40` (Gaspar's first talk) and `0x1D0&01/02`
+(the password and the Power Core), and the story counter `0x000` as a value
+entry observed at `0x33`, `0x34`, `0x37`, `0x3C`, `0x4C`, `0x4D`, `0x4E`,
+`0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
+(`0x004&80`), the Factory Crane Room console `0x058&20`, the inn tuple
+`0x166..0x16C` and the two ambush bits no native save holds, `0x1AE&08` and
+`0x1AE&40`, and Robo's Spekkio talk `0x0E2&01` stay nominated. The Factory
+map-init toggles `0x058&18` and Crane Room toggles `0x05C&0F` are scene bytes,
+never written, and a crane code `0x058&40` is unlisted. Events `0x1EC` (last battle lost) and `0x1EE`
 (battle-result scratch) are not part of the story record: they are read as 0,
 never compared and never written. Since change S2
 ([stage 2d plan](../research/story-stage2d-plan.md#event-0x14c-the-proto-dome-portal-counter))
@@ -784,18 +793,23 @@ group, so the [stage 1a](#experimental-story-history-stage-1a) sidecar rules,
 command availability and first-hop behavior apply unchanged. The stage 1a
 profiles keep their exact ownership.
 
-They move story steps across platforms inside two windows: the 2300 A.D.
-window, labelled 2b, from the Bike Key boundary
+They move story steps across platforms inside one window, labelled 3b
+([plan](../research/story-stage3b-plan.md)). It has two bands joined by one hop:
+the 2300 A.D. band (formerly the 2b window) from the Bike Key boundary
 ([plan](../research/story-stage2-plan.md#2-stage-2a-implementation-plan)) through
-[Robo's join](#stage-2b-robos-join); and the window from the End of Time to
-Zombor, labelled 2e, which merges
+[Robo's join](#stage-2b-robos-join); the band from the End of Time to Zombor
+(formerly the 2e window), which holds
 [Spekkio's grant](#stage-3a-spekkios-grant-at-the-end-of-time) at the End of Time
-save point (formerly 3a) with [Medina to Zombor](#stage-2d-window-medina-to-zombor)
-(formerly 2d) and adds the [return from the save point to the 1000 A.D.
-world](#stage-2e-from-the-end-of-time-to-medina). Each save of a hop must be in
-the same window: a world save in 2b; in 2e a save on the End of Time save point
-at `0x4C` or `0x4D`, or a world save from `0x4E` on. In the 2300 A.D. window a
-return writes, from the source:
+save point (formerly 3a), [Medina to Zombor](#stage-2d-window-medina-to-zombor)
+(formerly 2d) and the [return from the save point to the 1000 A.D.
+world](#stage-2e-from-the-end-of-time-to-medina); and the
+[arrive hop](#stage-3b-from-robos-join-to-the-end-of-time) from a 2300 A.D. world
+save at `0x3C` to the End of Time save point at `0x4C`. Each save of a hop must
+be a window save: a 2300 A.D. world save, a save on the End of Time save point at
+`0x4C` or `0x4D`, or a world save from `0x4E` on. A hop that ends in 2300 A.D.
+may change only that band's story bits, a hop that starts at the End of Time
+only the later band's; only the arrive hop crosses the gap. In the 2300 A.D.
+band a return writes, from the source:
 
 - the story counter `0x000`, only as `0x33`, `0x34`, `0x37` or `0x3C`;
 - the admitted Arris Dome bits `0x0A4&01/20/40` and rat password `0x0EC&01/20/40`,
@@ -818,18 +832,20 @@ conversion is also rejected when:
 
 - **window:** the ancestor, source or template counter and primary map do not
   form a window pair (`0x33`, `0x34`, `0x37` or `0x3C` on `0x1F2`, the 2300 A.D.
-  world map, or a 2e pair; `outside the story-crossing windows: …`), the saves of the
-  hop fall in different windows (`crosses story-crossing windows: …`), or the
-  counter fell. First hops are checked too, so the profiles refuse saves outside
-  the windows;
+  world map, or a pair of the later band; `outside the story-crossing windows:
+  …`), or the counter fell. First hops are checked too, so the profiles refuse
+  saves outside the window. Reports of earlier versions also named a hop that
+  mixed the two former windows (`crosses story-crossing windows: …`); since 3b
+  the bands' own checks and the [3b bans](#stage-3b-from-robos-join-to-the-end-of-time)
+  refuse it instead;
 - **DS-only bytes:** on the DS save of the hop, `0x2129..0x2178` is not the
-  window value (`0x2138 = 06` in this window, `0x2166 = 07`, all else 0) or
-  `0x43A`/`0x43B` is not 0;
+  window value at its counter (`0x2138 = 06` in 2300 A.D., `07` from the End of
+  Time arrival on; `0x2166 = 07`, all else 0) or `0x43A`/`0x43B` is not 0;
 - **scope:** the roster or joined mask moved outside Robo's join, or a changed
-  event bit lies outside this window's story bits (`0x000`, `0x0A4`, `0x0EC`,
-  `0x148`, `0x150`, `0x154`) and the admitted chest and Truce Inn entries
-  (`not supported in the 2b window: …`). A change the table only nominates, such
-  as an inn rest, is refused as `not supported in the 2b window: …` with the
+  event bit lies outside the 2300 A.D. band's story bits (`0x000`, `0x0A4`,
+  `0x0EC`, `0x148`, `0x150`, `0x154`) and the admitted chest and Truce Inn entries
+  (`not supported in the 3b window: …`). A change the table only nominates, such
+  as an inn rest, is refused as `not supported in the 3b window: …` with the
   fallback: convert a world save made before it, or use a default profile;
 - **template:** the template differs from the ancestor on a changed event bit,
   in its keys, or in its primary location;
@@ -845,7 +861,13 @@ conversion is also rejected when:
   handling of such a hole is unverified;
 - **two-way rule:** on the source, the template, the ancestor or the planned
   output, the Bike Key is held without counter `0x37` or the reverse, or the
-  Seed or the Jerky is held.
+  Seed or the Jerky is held;
+- **pinned bits:** on the same saves, the Factory and End of Time bits
+  (`0x058&05`, `0x05C&20`, `0x0A8&40`, `0x1D0&03`), every story bit of the later
+  band, the scene toggles `0x058&18` and `0x05C&0F` and magic access
+  (`0x1E0&7F`, `0x0E1&02`) are clear (`story bits and counter disagree: …`,
+  `magic access and story counter disagree: …`); a Factory bit names the
+  Factory ban.
 
 Loss stripping is exact. The ordinary player guard still rejects every loss
 except the one the Bike Key write replaces: `key_item[0x5006]` (DS source) or
@@ -862,7 +884,7 @@ User-facing risks, beyond those of stage 1a:
   in the hole the native game used; the game looks keys up by ID.
 - **Narrow window.** A closed-again console, a `0x0EC&10` memo state, the Seed
   counters `0x35`/`0x36`, the [2b route bans](#stage-2b-robos-join) and any save
-  outside the two windows are rejected.
+  outside the window are rejected.
 - **Music.** The template song byte stays and may play the wrong track until
   the next map change (unverified).
 - **Static evidence.** Producers come from a decoder with undecoded spans that
@@ -921,7 +943,7 @@ Join rules (each refused conversion names its rule):
   (`party plan preserved the target: …`); the reverse planner blocks such a
   party, and the player guard refuses that.
 
-Not supported in the 2b window (the conversion is refused):
+Not supported in the 2300 A.D. band of the 3b window (the conversion is refused):
 
 - a Proto Dome swap, or any other reserve or joined-mask change, between two
   saves at `0x3C` once a join was carried (`a party change between two saves at
@@ -929,7 +951,9 @@ Not supported in the 2b window (the conversion is refused):
   swapped roster is a recorded layout and travels as it is;
 - meeting Johnny without racing, or winning the race
   (`Johnny's race was won or not run (0x154)`);
-- entering the Factory (`entering the Factory (0x058)`);
+- a 2300 A.D. world save made after entering the Factory (`entering the
+  Factory (0x058)`); the Factory travels only with the
+  [arrive hop](#stage-3b-from-robos-join-to-the-end-of-time);
 - the Bike Key and Robo's join in one conversion.
 
 Fallback: convert a world save made before the unsupported action (for the
@@ -939,8 +963,8 @@ profile may lack Frog's bit in `0xD5A`/`0x20AE`; the join adds only Robo's.
 
 ### Stage 2d window: Medina to Zombor
 
-The same profiles also carry the Medina-to-Zombor window, now part of the 2e
-window (labelled 2d before the merge), between
+The same profiles also carry the Medina-to-Zombor window, now part of the 3b
+window (labelled 2d, then 2e, before the merges), between
 world saves at counter `0x4E` (1000 A.D. map `0x1F0`, after Medina, before or
 after Heckran Cave), `0x51` (`0x1F0`, after Heckran), `0x57` (600 A.D. map
 `0x1F1`, at the Zenan Bridge after the Jerky) and `0x5A` (`0x1F1`, after Zombor)
@@ -965,7 +989,7 @@ arrival tile fails the world-save test, so convert one made a step away.
 Not supported in this window (the conversion is refused):
 
 - reaching 1000 A.D. through the Bangor Dome gate instead of the Medina pillar
-  (`not supported in the 2e window: 1000 A.D. was reached through the Bangor
+  (`not supported in the 3b window: 1000 A.D. was reached through the Bangor
   Dome gate (0x0A6&02)`);
 - entering Medina without the End of Time pillar (`… Medina was entered without
   the End of Time pillar (0x199&80)`, after the counter disagreement);
@@ -986,8 +1010,9 @@ Not supported in this window (the conversion is refused):
 - a world save at counter `0x4D` (after Spekkio, before Medina) or `0x54`
   (between the 600 A.D. arrival and the Jerky handover), a `0x4E` save on the
   2300 A.D. map, or holding the Jerky;
-- mixing a save from the 2300 A.D. window with one from this window. A return
-  from the End of Time save point onto these world saves is the
+- a 2300 A.D. ancestor with a source on these world maps (`… crossing the End of
+  Time on the world map in one conversion`). A return from the End of Time save
+  point onto these world saves is the
   [2e hop](#stage-2e-from-the-end-of-time-to-medina), with its own bans.
 
 Fallback: convert a world save made before the unsupported action, or use a
@@ -1000,13 +1025,13 @@ change S2: saves whose lineages walked the portal corridor a different number of
 times join, and the target keeps its own count. Only the Power Tab it awards is
 refused, as above.
 
-The 2300 A.D. guards apply per window, with these differences:
+The 2300 A.D. guards apply per band, with these differences:
 
 - **DS-only bytes:** `0x2138` must be `07`.
-- **scope:** a changed story bit must be one of the 2e window's: `0x000`,
+- **scope:** a changed story bit must be one of the later band's: `0x000`,
   `0x0A6`, `0x0A9`, `0x0E1`, `0x199`, `0x19A`, `0x19C`, `0x1A2`, `0x1A3`,
   `0x1AE`, `0x1E0` and `0x1F0`, so an Arris Dome change, for example after a
-  detour, is refused. Unlike chests, the hut and ambush bits must be equal on a
+  detour through the Proto Dome pillar, is refused. Unlike chests, the hut and ambush bits must be equal on a
   first hop. Magic access `0x1E0` is a window bit only so that the admission
   table judges it; the tech plan alone writes it, and a world-to-world return
   whose source gained or lost a member's grant still rejects (the player guard,
@@ -1017,13 +1042,16 @@ The 2300 A.D. guards apply per window, with these differences:
   and `0x0A6&02` clear; `0x4E` requires the vortex `0x1F0&01` clear and
   `0x0A6&01`, `0x0A9&1E` and `0x19A&07` at `00`; from `0x51` on the cave entry
   `0x1A3&02` and the vortex are set, and the 2c bits are `00` at `0x51`, `01`,
-  `1E` and `01` at `0x57`, and `01`, `1E` and `07` at `0x5A`
-  (`story bits and counter disagree: …`). Partial bridge states and a partial
-  Jerky chain are refused.
+  `1E` and `01` at `0x57`, and `01`, `1E` and `07` at `0x5A`; and from `0x4C`
+  on the Factory bits are set (`0x058&05 = 05`, `0x05C&20`, `0x1D0&03`), so is
+  Gaspar's first talk `0x0A8&40`, Proto Dome and the race are final
+  (`0x148 = 0F`, `0x150&0F = 0C`, `0x154 = 09`) and the scene toggles
+  `0x058&18` and `0x05C&0F` are clear (`story bits and counter disagree: …`).
+  Partial bridge states and a partial Jerky chain are refused.
 - **magic access:** on the same saves, Crono's grant `0x1E0&41` and `0x0E1&02`
   are set, as Spekkio left them (`magic access and story counter disagree: …`).
 - **output pair:** the planned output's counter and the written primary map
-  must form a 2e pair (`planned output counter … is not a pair of the 2e
+  must form a window pair (`planned output counter … is not a pair of the 3b
   window`).
 
 Era-adjacent bytes stay with the target save: the current song, the DS
@@ -1036,7 +1064,7 @@ visited on the other platform. See the
 ### Stage 3a: Spekkio's grant at the End of Time
 
 The same profiles also carry Spekkio's grant across platforms, now part of the
-2e window (labelled 3a before the merge)
+3b window (labelled 3a, then 2e, before the merges)
 ([plan](../research/story-stage3-plan.md#3-stage-3a-plan)). Its gameplay gate
 passed in both directions ([validation](story-crossing-3a-validation.md)): the
 receiving game lists and casts Lightning, Ice and Fire, Spekkio does not repeat
@@ -1077,7 +1105,7 @@ between two saves at the same counter carries only chest and Truce Inn history.
 Not supported at the End of Time (the conversion is refused):
 
 - Spekkio's grant or his later talk with Robo in the party
-  (`not supported in the 2e window: Spekkio's grant or talk with Robo in the
+  (`not supported in the 3b window: Spekkio's grant or talk with Robo in the
   party (0x1E0&08, 0x0E2&01)`), until such a grant is recorded;
 - a won Spekkio fight (`… a won Spekkio fight (0x0E1&FC)`); a lost or declined
   fight is supported;
@@ -1087,7 +1115,8 @@ Not supported at the End of Time (the conversion is refused):
   …`); convert a save made right after the grant;
 - a save away from the save point (another tile, map or save point), other
   than the 1000 A.D. world saves of the
-  [2e hop](#stage-2e-from-the-end-of-time-to-medina);
+  [2e hop](#stage-2e-from-the-end-of-time-to-medina) and the 2300 A.D. world
+  saves at `0x3C` of the [arrive hop](#stage-3b-from-robos-join-to-the-end-of-time);
 - magic access without the counter or the counter without magic access
   (`magic access and story counter disagree: …`).
 
@@ -1108,10 +1137,11 @@ planned count is 3 and next-tech TP the grant's. See the
 ### Stage 2e: from the End of Time to Medina
 
 Stage 2e ([plan](../research/story-stage2e-plan.md#3-the-minimal-2e-rule))
-merges the End of Time save point and Medina to Zombor into one window,
-labelled 2e, so that an End of Time lineage can continue into 1000 A.D.
-Reports name stage `2e` for every hop of the merged window, including the
-former 2d and 3a hops, whose writes are unchanged. The new hop passed its
+merged the End of Time save point and Medina to Zombor into one window,
+labelled 2e and since stage 3b part of the 3b window, so that an End of Time
+lineage can continue into 1000 A.D. Reports named stage `2e` for every hop of
+the merged window (`3b` since), including the former 2d and 3a hops, whose
+writes are unchanged. The new hop passed its
 gameplay gate in both directions ([validation](story-crossing-2e-validation.md)): the receiving game stands on the
 written Medina tile under the 1000 A.D. label, the End of Time leftovers in the DS
 template load unchanged and cause nothing visible, and play continues through
@@ -1119,9 +1149,11 @@ Heckran. A one-hop `0x4D` to `0x51` return (Leg G) was not played.
 
 Which save gives the location depends on where the source stands:
 
-- **Source on the End of Time save point** (`0x4C`, `0x4D`): the template keeps
-  its location and every field byte, as
-  [at the End of Time](#stage-3a-spekkios-grant-at-the-end-of-time).
+- **Source and template on the End of Time save point** (`0x4C`, `0x4D`): the
+  template keeps its location and every field byte, as
+  [at the End of Time](#stage-3a-spekkios-grant-at-the-end-of-time). A source
+  on the save point over a 2300 A.D. template is the
+  [arrive hop](#stage-3b-from-robos-join-to-the-end-of-time).
 - **Source on a world map** (`0x4E` to `0x5A`): the location comes from the
   source, as [from Medina to Zombor](#stage-2d-window-medina-to-zombor).
 
@@ -1146,10 +1178,10 @@ bestiary, the field song (DS `0xD58`, SNES `0x5AE`), the battle cursor and
 applies the plan's story and location writes to the template and runs the
 world-save test on the result (`planned output fails the world-save test: …`).
 
-Not supported in the 2e window (the conversion is refused):
+Not supported in the 3b window (the conversion is refused):
 
 - Spekkio's grant and leaving the End of Time in one conversion, an ancestor
-  at `0x4C` with a world source (`not supported in the 2e window: Spekkio's
+  at `0x4C` with a world source (`not supported in the 3b window: Spekkio's
   grant and leaving the End of Time in one conversion`). Convert a save made on
   the End of Time save point after the grant first;
 - leaving the End of Time and reaching 600 A.D. (`0x57`, `0x5A`) in one
@@ -1159,8 +1191,9 @@ Not supported in the 2e window (the conversion is refused):
 - a save on the End of Time save point after Medina, at `0x4E` or later
   (`… a save at the End of Time save point after Medina (counter 0x4E or
   later)`), which forms no window pair. Convert a world-map save instead;
-- a return from a world save onto the End of Time save point, or across the
-  End of Time from the 2300 A.D. window: 2b stays a separate window.
+- a return from a 1000 A.D. or 600 A.D. world save onto the End of Time save
+  point. The only return onto the save point from a world save is the
+  [arrive hop](#stage-3b-from-robos-join-to-the-end-of-time) from 2300 A.D.
 
 Fallback: convert the save the ban names, or use a default profile, which keeps
 the target's story, location and techs.
@@ -1171,7 +1204,8 @@ them. Native world saves carry residue from the last field map at the same
 local indices, and world loads restore saved locals verbatim; step 0 booted
 such an output with no visible effect, and the game's own re-save restored the
 native values. On every story-crossing SNES-to-DS return that writes the
-location (2b and 2e alike), `template_compatibility` scores the source
+location (2300 A.D., the arrive hop and the later band alike),
+`template_compatibility` scores the source
 against the written output and adds the reason `the story crossing wrote the
 source's location, replacing the template band (…) with the output band`. On
 the new hop this turns `continuation blocked` into `continuation risky`; on the
@@ -1181,6 +1215,130 @@ still compares the source with the template. The story report's general-rule
 `delta` leaves the latch to the location writer, so it reads `admissible` on
 this hop. See the
 [stage 2e evidence](../../data/story_stage2e_admission_evidence.json).
+
+### Stage 3b: from Robo's join to the End of Time
+
+Stage 3b ([plan](../research/story-stage3b-plan.md)) merges the 2300 A.D. window
+(2b) and the window from the End of Time to Zombor (2e) into one window,
+labelled 3b, and adds the **arrive hop**: a return whose ancestor and template
+are 2300 A.D. world saves at counter `0x3C` (after Robo's join) and whose source
+stands on the End of Time save point at `0x4C` (after Spekkio's first talk,
+before the grant), in either direction. The Factory, the R-Series, Proto Dome,
+the gate and the End of Time arrival lie between them; the games save there only
+at the Factory B1 save point, so the source is the next save the player can
+make. Reports name stage `3b` for every hop of the window; every earlier hop
+keeps its writes and its reasons (only the window label in them changed).
+
+**Status.** Gameplay acceptance is pending. Step 0 S0-0 passed: the plain
+SNES → DS output booted on DS on the save point with the 2300 A.D. template's
+field residue and matched a native End of Time save in every check
+([findings](../../data/story_stage3b_s0.json)). Neither fallback was needed:
+F1 (writing the native End of Time DS locals) and F2 (also the song bytes
+`0x2082` and `0xD58`) are not part of the write set. Legs G, H and I of the gate
+are unplayed.
+
+The arrive hop writes, from the source:
+
+- the counter `0x4C` and the Factory and arrival bits as event bytes: `0x058&05`
+  (Factory entered, Robo's console), `0x05C&20` (the B1 hatch), `0x0A8&40`
+  (Gaspar's first talk), `0x1D0&03` (the password and the Power Core) and
+  `0x150` from the template's Proto Dome choice (`0D` or `0E`) to `0C`, plus any
+  admitted chest the leg opened, such as the Factory chests below;
+- the three location tuples, and the save-point latch `0x1CF = 80` (the location
+  writer sets it on this hop only, and only for the change `00` → `80`);
+- the roster, copied from the source: a recorded End of Time layout (Crono,
+  Marle and Lucca active in any order, then `82 81 03 80 80 80`); the joined
+  mask stays `F8`;
+- on DS output only, the world copies `0x2052..0x2055` of the R-Series drop
+  (54,24), the save point's mode bytes `0x204A = 2`, `0x2050 = 0`,
+  `0x2129 = 80`, and bit 0 of `0x2138` (`06` → `07`).
+
+The template keeps every other byte: the DS locals (the game rewrote them to the
+save point's values before the first input in S0-0), the DS world song `0x2082`
+and field song `0xD58`, the SNES song `0x5AE`, the minimap, music history
+`0x20B6`, bestiary, battle cursor memory and `0x14C`. Lucca or Marle, who stayed
+behind in Proto Dome on the template, becomes active with the record the
+ordinary character writes carry; Robo goes to the reserve. The membership loss
+the ordinary party plan reports for that exchange is the only loss the hop
+removes, and only when its values are exactly the source's and template's active
+members and the source's members are the template's with the member who stayed
+behind in for Robo.
+
+Arrive rules (each refused conversion names its rule):
+
+- **one boundary per conversion:** the ancestor must be at `0x3C` (`not
+  supported in the 3b window: Robo's join and the End of Time in one
+  conversion`) and the source at `0x4C` (`… reaching the End of Time and
+  Spekkio's grant in one conversion`). Convert the join first, or a save made at
+  the End of Time save point before the grant;
+- **recorded End of Time rosters only:** the source and the planned output hold a
+  recorded End of Time layout of their platform, and the joined mask `F8`
+  (`roster is not a recorded End of Time layout for …`). A Robo-active End of
+  Time party is refused until native `0x4C` saves record it on both platforms;
+- **template party:** the template's roster and joined mask equal the
+  ancestor's, the template holds a recorded join layout, and the ordinary party
+  plan kept the template party only for the membership change (`template party
+  differs from the ancestor`, `party plan preserved the target: …`);
+- **pinned bits:** below `0x4C` every Factory and End of Time bit is clear, from
+  `0x4C` on they are set (see the [Medina-to-Zombor
+  pins](#stage-2d-window-medina-to-zombor)), and magic access is clear below
+  `0x4D`; DS `0x2138` is `06` before the End of Time arrival and `07` from it;
+- **L2':** the plan's story and location writes, applied to the template, pass
+  the save-point test and hold the source's tuples and roster, and on DS output
+  the recorded world copies and `0x2138 = 07` (`planned output fails the
+  save-point test: …`, `planned output DS world copies are not the End of Time's
+  recorded entry (432, 192)`).
+
+Not supported in the 3b window (the conversion is refused):
+
+- a save on the Factory B1 save point (`… a save inside the Factory (the B1 save
+  point)`). Convert a save made at the End of Time save point;
+- a 2300 A.D. world save made after entering the Factory, for example at
+  counter `0x42` after the R-Series or `0x45` after the Proto Dome door scene:
+  these are not window pairs, and a `0x3C` world save with a Factory bit names
+  the Factory ban (`… entering the Factory (0x058)`);
+- an End of Time save before Spekkio's first talk, counter `0x48` to `0x4B`
+  (`… a save at the End of Time before Spekkio's first talk (counter 0x48 to
+  0x4B)`). Talk to Spekkio, save at the save point, then convert;
+- a world save before the End of Time with a world source from it on
+  (`… crossing the End of Time on the world map in one conversion`);
+- the Factory Crane Room console `0x058&20` or a crane code `0x058&40`
+  (`… the Factory Crane Room console or a crane code (0x058&60)`). Use a
+  default profile;
+- a DS End of Time source whose world copies are not the R-Series drop's
+  (`source DS world copies are not the End of Time's recorded entry (432, 192):
+  the party left Proto Dome for the world map after 0x45 (a gate round trip
+  before 0x4C)`).
+
+Fallback: convert the save the ban names, or use a default profile, which keeps
+the target's story, party, location and techs.
+
+**Factory chests (change S3).** Admission table version 10 admits the Factory
+chests for every story profile (pickups are global, so stage 1a carries them
+too):
+
+| Chest | Event | Map, tile |
+|---|---|---|
+| 121 | `0x010&02` | `0x0E5` (Factory B1), (34,6) |
+| 122, 123 | `0x010&04`, `0x010&08` | `0x0E6`, (27,49) and (9,47) |
+| 124 to 127 | `0x010&10` to `0x010&80` | `0x0E7`, (35,8), (6,22), (20,28), (43,2) |
+| 128, 129 | `0x011&01`, `0x011&02` | `0x0E9`, (19,40) and (19,41) |
+| 130 | `0x011&04` | `0x0EA`, (41,40) |
+| 131 | `0x011&08` | `0x0EB`, (46,21) |
+| 147, 148 | `0x013&08`, `0x013&10` | `0x103`, (62,40) and (62,41) |
+
+Native play set 121 to 123 on both platforms and 125, 128 to 131, 147 and 148 on
+DS only; no save holds 124, 126 or 127. The admission rests on the chest rule
+proven on both ROMs; Leg I of the gate is its gameplay acceptance. Other 2300
+A.D. chests (120 in Lab 32, 132 to 134 in the Sewer Access, 139 to 146 in the
+Geno Dome) stay nominated and are refused.
+
+Risks: the world copies are written as the native constant, which assumes the
+party did not walk out of the Proto Dome Portal and back between `0x45` and the
+gate; a DS source with other copies is refused, a SNES source cannot show it.
+`0x2082 = 05` (native `00`) survived a save-point re-save in S0-0 with no
+visible effect; the first world-map entry after the hop belongs to Leg H. See
+the [stage 3b evidence](../../data/story_stage3b_admission_evidence.json).
 
 ## Offline inventory fixture validation
 

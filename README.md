@@ -9,14 +9,19 @@ that template's story, location, key items and party availability. Keep original
 
 Confirmed character fields, guarded techniques, names, resources, time and shared
 ordinary inventory have implemented transport. Recorded US save families also
-have narrow opt-in Cathedral, rescue, cat/candy-history and Silver Points profiles.
-Gameplay validation covers several early-game continuations and actual return
-trips. The latest blocks completed Crono's permanent strength boost through
-levels 3/4, Lucca's level 3 → 4 growth with a two-character armor exchange,
-Marle's level 5 → 6 growth with her first technique, and both cat/candy actual
-return orders.
+have narrow opt-in Cathedral, rescue, cat/candy-history, Silver Points and
+household profiles. Gameplay validation covers many character behaviors (growth,
+techniques, equipment, the Silver Earring, a knocked-out member) on native
+controls, both conversions and actual return trips, plus six-switch chains in
+each starting direction.
 
-Broader character behavior, household dependencies, later campaign progression
+Opt-in experimental story profiles now carry story progress itself across
+platforms, played in game from the 2300 A.D. arrival through the Bike Key,
+Robo's join, the Factory, Spekkio's magic, Medina and Heckran's Cave to Zombor.
+They accept only recorded story points and reject anything else. Default
+profiles still keep the template's story.
+
+Later campaign progression (Denadoro onward), several character behavior families
 and independent release acceptance remain open. Passing file checks or loading a
 save does not establish a faithful continuation.
 

@@ -70,8 +70,9 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    join) passed in both directions, stage 3a (Spekkio's grant at the End of
    Time save point) passed, and stage 2e links the End of Time to Medina;
    stage 3b, which carries the Factory and R-Series stretch from Robo's join to
-   the End of Time save point in one hop, is implemented and awaits its
-   gameplay gate; later windows remain.
+   the End of Time save point in one hop, passed its gameplay gate. Story
+   transport now covers the shared campaign from the 2300 A.D. arrival to
+   Zombor; later windows (Denadoro onward, the Masamune and beyond) remain.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

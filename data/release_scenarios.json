@@ -861,7 +861,7 @@
       "qualifications": [
         "Changing Robo's weapon after a converted join is untested (no second arm exists before the Factory).",
         "Factory and later saves, a won race, a Proto Dome swap between two 0x3C saves and the Bike Key plus the join in one conversion are rejected.",
-        "Since stage 3b the same profiles merge this window with the 2e window into one window, 3b (reports name stage 3b), with story bits judged per band, and add an unplayed arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is not part of any scenario until its gate passes.",
+        "Since stage 3b the same profiles merge this window with the 2e window into one window, 3b (reports name stage 3b), with story bits judged per band, and add the arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is the story-crossing-3b scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -949,7 +949,7 @@
         "Music was checked through memory and save bytes only.",
         "The End of Time window (Spekkio's grant) is the separate story-crossing-3a scenario.",
         "Since stage 2e the same profiles merge this window with the End of Time window into one window, 2e (reports name stage 2e), and add a return from the End of Time save point at 0x4D to a 1000 A.D. world save at 0x4E or 0x51; that hop is the story-crossing-2e scenario.",
-        "Since stage 3b the same profiles merge this window with the 2300 A.D. window into one window, 3b (reports name stage 3b), with story bits judged per band, and add an unplayed arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is not part of any scenario until its gate passes.",
+        "Since stage 3b the same profiles merge this window with the 2300 A.D. window into one window, 3b (reports name stage 3b), with story bits judged per band, and add the arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is the story-crossing-3b scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -993,7 +993,7 @@
         "On SNES at 0x4C the X-menu Exchange keeps Crono first; Leg B used Crono, Lucca, Marle.",
         "Since stage 2e an End of Time lineage at 0x4D may return a 1000 A.D. world save (0x4E or 0x51) onto its save-point origin; that hop is the story-crossing-2e scenario. Reports name stage 2e.",
         "Audio (the save-point sound) was not checked.",
-        "Since stage 3b the same profiles merge this window with the 2300 A.D. window into one window, 3b (reports name stage 3b), with story bits judged per band, and add an unplayed arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is not part of any scenario until its gate passes.",
+        "Since stage 3b the same profiles merge this window with the 2300 A.D. window into one window, 3b (reports name stage 3b), with story bits judged per band, and add the arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is the story-crossing-3b scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -1038,7 +1038,7 @@
         "A 0x4D -> 0x51 hop in one conversion (optional Leg G) and 0x4D -> 0x57/0x5A are unplayed; the latter is banned.",
         "Medina village's first entry (0x1A2&20) and the Medina house meal (0x1A2&02) are outside the window and reject.",
         "Music was checked through memory and save bytes only.",
-        "Since stage 3b the same profiles merge this window with the 2300 A.D. window into one window, 3b (reports name stage 3b), with story bits judged per band, and add an unplayed arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is not part of any scenario until its gate passes.",
+        "Since stage 3b the same profiles merge this window with the 2300 A.D. window into one window, 3b (reports name stage 3b), with story bits judged per band, and add the arrive hop from a 0x3C world save to the End of Time save point at 0x4C; that hop is the story-crossing-3b scenario.",
         "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
       ],
       "evidence": {
@@ -1055,6 +1055,50 @@
         "offline_manifests": [
           "data/story_crossing_2e_transport_cases.json",
           "data/story_crossing_2e_reload_cases.json"
+        ]
+      }
+    },
+    {
+      "id": "story-crossing-3b",
+      "evidence_level": "bounded experimental story crossing",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "An End of Time save-point save at story counter 0x4C (after Spekkio's first talk, before the grant) with Crono, Marle and Lucca active and Robo in reserve, returning onto a 2300 A.D. world save at 0x3C (after Robo's join) on world 0x1F2, bound to a sidecar written by a story_crossing hop from that save; its continuation (empty delta) and the 3a grant hop on the new lineage.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "story counter 0x3C -> 0x4C and the Factory and arrival bits 0x058&05, 0x05C&20, 0x0A8&40, 0x1D0&03, 0x150 -> 0C",
+        "the Factory chests a native save holds (121-123, 125, 128-131, 147, 148; set-only; played: 121, 122, 123, 131)",
+        "the source's three location tuples and roster (Crono, Marle, Lucca active), the save-point latch 0x1CF = 80 and, on DS, the world copies (432,192), the mode bytes 0x204A/0x2050/0x2129 = 2/0/80 and 0x2138 bit 0"
+      ],
+      "template_owned": [
+        "DS locals (the boot regenerates them), world song 0x2082 (rewritten by the next world save), field song (DS 0xD58, SNES 0x5AE; rewritten by the first save), area registry, minimap, music history, battle cursor, 0x14C, keys"
+      ],
+      "known_losses": [
+        "none accepted: the Factory-save, early End of Time, join-and-arrival, arrival-and-grant, world-crossing and crane bans, Robo-active rosters (J9), out-of-window, fork, foreign or other-profile sidecar reject output"
+      ],
+      "qualifications": [
+        "Legs G (DS played the Factory, return to SNES) and H (SNES played it, return to DS; the 2300 A.D. world residue booted and re-saved natively) passed with a continuation hop and the 3a grant chained from each output; Leg I carried chests 121, 122, 123 and 131 both ways and the receiving platform found them empty with no item.",
+        "Robo-active End of Time rosters (00 01 03 82 81 02 and 00 02 03 82 81 01) were saved natively on both platforms with identical bytes but are still refused (J9).",
+        "Chest 125 (crane belts), 128-130, 147, 148 (behind the Crane Room console, banned) and 124, 126, 127 (never set) are not covered by play.",
+        "Music was checked through save bytes only.",
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-crossing-3b-validation.md",
+          "docs/research/story-stage3b-plan.md"
+        ],
+        "data": [
+          "data/story_crossing_3b_runtime_validation.json",
+          "data/story_crossing_3b_reload_validation.json",
+          "data/story_stage3b_admission_evidence.json",
+          "data/story_stage3b_s0.json"
+        ],
+        "offline_manifests": [
+          "data/story_crossing_3b_transport_cases.json",
+          "data/story_crossing_3b_reload_cases.json"
         ]
       }
     },
@@ -1157,15 +1201,6 @@
       "sources": [
         "docs/overview/mapping-matrix.md",
         "plans/task-board.yaml"
-      ]
-    },
-    {
-      "id": "story-crossing-3b-arrive",
-      "description": "The stage 3b arrive hop (a 2300 A.D. world save at 0x3C returning an End of Time save-point source at 0x4C, which alone carries the Factory chests of change S3) is implemented but unplayed until its gameplay gate (legs G, H and I); only its DS boot (step 0 S0-0) has run. It is not part of any scenario.",
-      "sources": [
-        "docs/research/story-stage3b-plan.md",
-        "docs/implementation/operator-guide.md",
-        "data/story_stage3b_s0.json"
       ]
     },
     {

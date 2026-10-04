@@ -2,7 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage3b_admission_evidence.json) · [Stage 2e plan](story-stage2e-plan.md) · [Stage 3 plan](story-stage3-plan.md) · [Stage 2b plan](story-stage2b-plan.md) · [2b gate](../implementation/story-crossing-2b-validation.md) · [3a gate](../implementation/story-crossing-3a-validation.md) · [2e gate](../implementation/story-crossing-2e-validation.md)
 
-Status: research and plan, October 3, 2026. Offline only. No emulator was run,
+Status: implemented (7212748); the gameplay gate passed on October 3, 2026
+([validation](../implementation/story-crossing-3b-validation.md)). The plan text below
+was written offline: No emulator was run,
 no tracked source changed and no write ownership changed. It follows the
 [stage 2e](story-stage2e-plan.md) and [stage 3](story-stage3-plan.md) plans in
 structure, evidence standard and guard style. Methods:

@@ -1230,13 +1230,17 @@ at the Factory B1 save point, so the source is the next save the player can
 make. Reports name stage `3b` for every hop of the window; every earlier hop
 keeps its writes and its reasons (only the window label in them changed).
 
-**Status.** Gameplay acceptance is pending. Step 0 S0-0 passed: the plain
+**Status.** The gameplay gate passed
+([validation](story-crossing-3b-validation.md)): Legs G and H carried the
+Factory stretch in both directions with Spekkio's grant continuing from each
+output, and Leg I carried opened Factory chests both ways with no second item.
+Robo-active End of Time rosters were recorded natively but are still refused.
+Step 0 S0-0 passed: the plain
 SNES → DS output booted on DS on the save point with the 2300 A.D. template's
 field residue and matched a native End of Time save in every check
 ([findings](../../data/story_stage3b_s0.json)). Neither fallback was needed:
 F1 (writing the native End of Time DS locals) and F2 (also the song bytes
-`0x2082` and `0xD58`) are not part of the write set. Legs G, H and I of the gate
-are unplayed.
+`0x2082` and `0xD58`) are not part of the write set.
 
 The arrive hop writes, from the source:
 

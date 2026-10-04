@@ -408,7 +408,8 @@ band's; only the arrive hop from `0x3C` to `0x4C` crosses the gap between them
 and sees both, plus the Factory and arrival bits. The return from the End of
 Time save point to a 1000 A.D. world save, new in 2e, passed its gate
 ([validation](../implementation/story-crossing-2e-validation.md)); the arrive
-hop, new in 3b, is gated but unplayed.
+hop, new in 3b, passed its gate
+([validation](../implementation/story-crossing-3b-validation.md)).
 
 The 2300 A.D. band (labelled 2b before 3b) runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,

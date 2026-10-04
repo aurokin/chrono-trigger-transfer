@@ -1,0 +1,1337 @@
+{
+ "version": 1,
+ "date": "2026-10-03",
+ "task": "story transport stage 3b gameplay gate (docs/research/story-stage3b-plan.md section 5: S0-1, S0-3 (S0-2 optional), legs G, H and I with their continuation and chain hops, controls Y1-Y21 and the played extras; S0-0 passed earlier, data/story_stage3b_s0.json)",
+ "scope": "Ordinary-input runtime play through the runtime harness on ports 55402 (SNES) and 55403 (DS), one emulator at a time; normal in-game saves, rt freeze, fresh rt reload; frame-exact rt replay of earlier block logs (2b snes-B7p2, 3a ds-R1d, 3a ds-B4dojo) to reach recorded points. No cheats, savestates, fast forward or memory/save writes. Synthetic control files are offline edits of block inputs (mk.py) and were never booted.",
+ "converter": {
+  "commit": "7212748ec35d42db28dee4fc215f06112cba7c59",
+  "note": "stage 3b merged (admission table v10, WINDOW_3B). No converter or tracked source changed during the block."
+ },
+ "harness_patch": "block-local pypatch/sitecustomize.py (from the 2b/2e/3a gates) waits up to 8 s per RetroArch UDP reply; commands are sent once",
+ "declarations_log": {
+  "path": "local-data/runtime-probe/story-crossing-3b-20261003/declarations.log",
+  "sha256": "2f8f4f2fdd684b25a2b7a048ee0f7f9d2a034398948ab71a55e535edf0dd2ed6"
+ },
+ "battle_mode": "Wait. SNES settings bytes 7E2990..2992 = 80 A0 01 on every SNES output booted (G1, I-D); DS template-owned (lineages already Wait).",
+ "inputs": {
+  "D-4C (3a ds-R1d d4c, DS 0x4C)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+   "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9"
+  },
+  "B7p2 (2b snes-B7p2, SNES 0x4C)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+   "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+  },
+  "B7p1 (2b snes-B7p1 b1-entry, SNES Factory B1)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p1.srm",
+   "sha256": "4d52015faa349b6b82bc6b8bc61842340d04dd42dc53cd9bd5e6e2455a0df306"
+  },
+  "pre-core (3a ds-R1c, DS Factory B1, L13)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/pre-core.sav",
+   "sha256": "1a9aae54854d640fb3b03cc71aded3cc2b05a550fd28ee686a60c47ff89c1fc5"
+  },
+  "A6 origin (2b conversions/A6/source.srm)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+   "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+  },
+  "A6 sidecar": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+   "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+  },
+  "B6b origin (2b conversions/B6b/source.sav)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+   "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+  },
+  "B6b sidecar": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+   "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+  },
+  "prototype QA (comparison)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/proto-QA.srm",
+   "sha256": "fbcd006ffdbfdcae3028ecdebf7a64e037d889da74ce30cbd5e918ebdf8448f1"
+  },
+  "prototype QB (comparison)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/proto-QB.sav",
+   "sha256": "b7a8ec4f3871f22e593e10ffb0b40f36f541bba06db003dd8e9facc5300da0c2"
+  },
+  "native s10 (reference)": {
+   "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/s10.srm",
+   "sha256": "a3bb439b75a31ca001901564936d927ba735d2b0071222d257f21de6afbb2689"
+  }
+ },
+ "step_0": {
+  "S0-0": "passed earlier (data/story_stage3b_s0.json); not rerun",
+  "S0-1": {
+   "result": "PASS: the SNES arrive output G1 (= prototype QA, fbcd006f) boots on the End of Time save point and behaves as native",
+   "sessions": [
+    "local-data/runtime-probe/story-crossing-3b-20261003/snes-G2a",
+    "local-data/runtime-probe/story-crossing-3b-20261003/snes-G2b",
+    "local-data/runtime-probe/story-crossing-3b-20261003/snes-Gload"
+   ],
+   "boot": "identity pass; non-exact only location bytes 12-14 (31,16,1 -> 24,22,2), the save-point pattern; on the sparkle (24.5,23.0); settings 80 A0 01",
+   "immediate_save": {
+    "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-G2a/frozen/immediate.srm",
+    "sha256": "90c5b0f0cceeefc3f2391376df875bf7c7a48f92218a1d331348a1023f1487e9"
+   },
+   "resave_vs_G1": "0x59C save count, 0x5AD RNG, 0x5AE 2D->3E (the template's song byte turned native on the first save), play time, tertiary tuple 31,16,1 -> 24,22,2; no event, roster or character byte",
+   "resave_vs_native_B7p2": "0x1EE scene byte, lineage player state (bag, characters, techs, gold, time), cursor memory 0x819/0x825/0x832/0x833, tertiary tuple; 0x5AE now equal (3E)",
+   "checks": "X menu Crono 14 / Marle 13 / Lucca 13 active; Gaspar from (30.81,22.0) facing left: 'Don't be in such a rush! Before you go, take a peek inside the room behind me!' (no Party screen); Spekkio without laps: 'No cheating! I'm watching!' 'Do it over! From the door, clockwise along the wall, 3 times!' (counter stays 4C); Medina pillar (14,8): no prompt; load screen 'The End of Time', Save # 40",
+   "reload": "snes-G2b: exact"
+  },
+  "S0-3": {
+   "result": "PASS: native Robo-active 0x4C saves on both platforms; both layouts are byte-identical across platforms",
+   "layouts": {
+    "CMR (Lucca -> Robo)": "00 01 03 82 81 02 80 80 80",
+    "CLR (Lucca -> Robo, then Marle -> Lucca)": "00 02 03 82 81 01 80 80 80"
+   },
+   "saves": {
+    "SNES CMR": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-S3b/frozen/s3-cmr.srm",
+     "sha256": "7f450694bb4fa96e2f6763b4a08393b3d94fc748bed92087e537bfdd6f79a3f8"
+    },
+    "SNES CLR": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-S3d/frozen/s3-clr.srm",
+     "sha256": "aff88cdbca689fa5bcd112cd6b8ec080e11e0e4a60a4e7b6a6581db5d395ac72"
+    },
+    "DS CMR": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-S3a/frozen/s3-cmr.sav",
+     "sha256": "617cd1de323fef1cc512052a88504fb394bafcc34f602ba36cc0a483513bfb1c"
+    },
+    "DS CLR": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-S3c/frozen/s3-clr.sav",
+     "sha256": "99a2caef96dbde1873ec6864b1991dada93488172b37053e63ea1fa7efe0bba8"
+    }
+   },
+   "route": [
+    "SNES: rt new from B7p1, default boot, rt replay of 2b snes-B7p2 steps 5..4025 -> the identical 'Who'll you replace?' screen (WRAM roster 00 01 02 82 81 03, counter 48); swaps with B7x2's inputs; B; A to 0x49; gate platform (0x4A); Gaspar (0x4B); door; Spekkio's first talk (0x4C); save at the save point; freeze; reload (location 12-14 only)",
+    "DS: rt new from pre-core, default boot, rt replay of 3a ds-R1d steps 13..2385 -> the identical Party screen (R1d shot 0087); A on ca, right to Robo, A (CMR); for CLR also A on ca (reserve), left to Marle, A; B; Gaspar's pillar talk; bucket (0x4A); Gaspar (0x4B); door; Spekkio (0x4C); save; freeze; reload (tertiary triple + eight triples)"
+   ],
+   "ds_locals": "DS CMR locals 0x024/0x026 = 1/3, CLR 2/3 (the active IDs, as the fixed rule says)",
+   "j9_today": "J9 admits neither layout (no code change in this block): each S0-3 save was converted once as a played Y5 and rejected with J9 on the source and the planned output",
+   "reloads": [
+    "snes-S3c",
+    "snes-S3e",
+    "ds-S3b",
+    "ds-S3d"
+   ]
+  },
+  "S0-2": "optional; attempted opportunistically on both Leg I routes and not made: SNES: the world-menu tokens at (54,24) did not save and their A entered Proto Dome (as 3a R1-cp); DS: X ignored 300+ frames after the drop and down:8 entered Proto Dome (the drop tile is the dome entrance)"
+ },
+ "amendments": {
+  "G-S01": "One boot serves S0-1 and Leg G step 2 (the same file, G1 = QA)",
+  "I-start": "Leg I SNES starts at B7p1 (Factory B1 save point, B6b lineage) and returns onto the B6b origin with the B6b sidecar; Leg I DS starts at 3a pre-core (Factory B1 save point, A6 lineage, L13) and returns onto the A6 origin with the A6 sidecar. Every Factory chest lies at or after B1 and both saves hold no chest, code or console bit",
+  "I-replay": "Leg I SNES replays B7p2 steps 5..1413 (to the password) before opening chests fresh",
+  "H4-save": "a check-only world save on the Medina branch to read 0x2082 as written"
+ },
+ "legs": {
+  "G": {
+   "direction": "DS D-4C (DS played the Factory) -> SNES onto the A6 origin, A6 sidecar",
+   "G1_return": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/G1/G1-return.srm",
+     "sha256": "fbcd006ffdbfdcae3028ecdebf7a64e037d889da74ce30cbd5e918ebdf8448f1"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/G1/G1-return.srm.saveconv.sidecar.json",
+     "sha256": "9a56d50f7dc485ea490c66165a1566cc33495411499d0d0a0192e12888e72eb3"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/G1/report.json",
+     "sha256": "46f82d7508124715d83286bd62e7ae50037130cf0d65bff193d97618802b564c"
+    },
+    "status": "warning",
+    "stage": "3b",
+    "losses": [],
+    "story_event_writes": [
+     "0x000 0x3C->0x4C",
+     "0x058 0x00->0x05",
+     "0x05C 0x00->0x20",
+     "0x0A8 0x00->0x40",
+     "0x150 0x0E->0x0C",
+     "0x1D0 0x00->0x03"
+    ]
+   },
+   "G1_vs_template": "exactly the declared writes (0x000, 0x058, 0x05C, 0x0A8, 0x150 0E->0C, 0x1D0, 0x1CF 00->80, the three tuples, roster 00 01 02 82 81 03) plus player state; slots 2/3 unchanged; byte-identical to prototype QA",
+   "checks": "S0-1 above; chain: laps, 'So! Fortified with magic! Wanna try it out?' No; save G-4D; reload: Spekkio 'Hi! Looking for some practice?'; his fight with Lucca active: Lightning (Crono MP 8->6), Ice (Marle 23->21), Fire (Lucca 30->28), lost, restored, no game over; Gaspar 'Hey.' on the pillar platform; Proto Dome pillar 'Go to \"Proto Dome\" 2300 A.D.?' Yes -> 0xE3 -> 0xE2 -> world (114,51) with the '2300 A.D.' label, live 0x5AE 2D; world save, reload exact",
+   "saves": {
+    "G immediate": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-G2a/frozen/immediate.srm",
+     "sha256": "90c5b0f0cceeefc3f2391376df875bf7c7a48f92218a1d331348a1023f1487e9"
+    },
+    "G-4D": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-G2b/frozen/g4d.srm",
+     "sha256": "9c7737e7412140867b3f30fdfc036b9d8a0bc855fdbc37ef6b6c60e485a639b8"
+    },
+    "G 2300 world": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-G3a/frozen/g-world2300.srm",
+     "sha256": "fec1cedf25d33960a6be0b0236b1e9e1fa494f853ff4c8eb695668178c46dcd8"
+    }
+   },
+   "continuation_K": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/GK/GK-return.sav",
+     "sha256": "bd0ccb4fbc36df9de67c9ac1f9de2b587770a9f38702b94191a455f5a9e364c4"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/GK/GK-return.sav.saveconv.sidecar.json",
+     "sha256": "aa97372f55edc5137c32b965187d47453a845ea768644d501b166c4849a505e4"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/GK/report.json",
+     "sha256": "6edc457728eaa2dc558aea9cedc34208af7194d4dc9d27d51e9bfc5dc0a374f4"
+    },
+    "status": "warning",
+    "stage": "3b",
+    "losses": [],
+    "story_event_writes": [],
+    "result": "empty story delta (save count and play time only)"
+   },
+   "chain": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/GC/GC-return.sav",
+     "sha256": "d7b90702566d7edd9abd376652be7230797c37ea55037401335deedaeab4d95c"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/GC/GC-return.sav.saveconv.sidecar.json",
+     "sha256": "6551ed2a1768d933a4d1c1c6958ddba9eaedbd2f3d06bf0389541b665fe38a4c"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/GC/report.json",
+     "sha256": "6abd38568a5ab9a7ff793879b92e0b1f3a5a24f5d969fb28fcd727a3196ca6e5"
+    },
+    "status": "warning",
+    "stage": "3b",
+    "losses": [],
+    "story_event_writes": [
+     "0x000 0x4C->0x4D",
+     "0x0E1 0x00->0x02"
+    ],
+    "result": "the 3a writes: 0x000 4C->4D, 0x0E1 00->02, tech unit (0x1E0 47, counts 3, masks E0, next TP A0/96/A0), registry 0x20BB..0x20BD 03->07; no tuple, local, mode or copy write",
+    "ds_check": "ds-GCa: boot on the save point, 'Old Man: Hey!' box (native 0x4D), Spekkio 'What do you want? You lookin' for some practice?' No: 'Any time, friends.'"
+   }
+  },
+  "H": {
+   "direction": "SNES B7p2 (SNES played the Factory) -> DS onto the B6b origin, B6b sidecar (the risk leg)",
+   "H1_return": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/H1/H1-return.sav",
+     "sha256": "b7a8ec4f3871f22e593e10ffb0b40f36f541bba06db003dd8e9facc5300da0c2"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/H1/H1-return.sav.saveconv.sidecar.json",
+     "sha256": "7bf4ac10272c9e0391b526249d7af6bbd2a29e8701149f9794ece079a6fa3554"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/H1/report.json",
+     "sha256": "52c82257e010e2e77d29f8d6f4014e35bcd755bf5046614d0ba4db42a290686e"
+    },
+    "status": "warning",
+    "stage": "3b",
+    "losses": [],
+    "story_event_writes": [
+     "0x000 0x3C->0x4C",
+     "0x058 0x00->0x05",
+     "0x05C 0x00->0x20",
+     "0x0A8 0x00->0x40",
+     "0x150 0x0D->0x0C",
+     "0x1D0 0x00->0x03"
+    ]
+   },
+   "H1_vs_template": "the declared writes plus copies (432,192), 0x204A 5->2, 0x2050 0, 0x2129 00->80, 0x2138 06->07, tech registry; byte-identical to prototype QB (the S0-0 file)",
+   "boot": "ds-H2a: load screen 'The End of Time' Crono 12 / Marle 11 / ca 12, Robo 11 reserve; identity pass; tertiary triple + eight triples + the world-residue locals regenerated before input (= S0-0 V1); live 0x2082 05",
+   "immediate_resave_vs_H1": "locals -> native, tertiary 24,22,2, 0xD58 2D->3E, 0x20B6 04->0C, save count, timer; 0x2082 stays 05",
+   "checks": "X menu 'The End of Time', Crono/Marle/Lucca, Robo reserve; Gaspar 'You needn't be in such a rush...'; Spekkio 'No cheatin'! I've got my eye on you!' (counter 4C); Medina and Proto Dome pillars: A, A, no prompt; Extras Dojo (ds-Hdojo): 001 Cyclone, 002 Wind Slash, 017 Flamethrower, 018 Hypnowave, 'Techs learned: 12 %'",
+   "field_map_change_resave": "H-4D (Spekkio's room and back, grant): vs the immediate save only the grant unit, the tertiary door-entry tuple 31,16,1, 0x20B6 0C->3C and bookkeeping; 0x2082 still 05; locals already native",
+   "battle_with_marle": "Spekkio's fight (check branch): Lightning 800->698, Marle's Ice ->572, Lightning; lost, restored at full HP",
+   "first_world_entry": "Proto Dome pillar (second A opens 'Go to Proto Dome, 2300 A.D.?') -> world (114,51), 2300 A.D. minimap; live 0x2082 05; world save: copies (912,408), modes 05/00/00, 0x2082 05, 0xD58 2D = native N4 source (2d) except route chests and lineage bytes",
+   "medina_branch": "ds-H4a from H-4D: Medina pillar -> 0x024 (counter 4E) -> world (116,47); the check-only world save holds 0x2082 = 3C, 0xD58 = 3C: the 05 residue is rewritten at the first 1000 A.D. world save (live mirror 0x0FCC10 kept reading 05)",
+   "saves": {
+    "H immediate": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-H2a/frozen/immediate.sav",
+     "sha256": "eec50d26c60fc9c3a88e12b3b8910393331b23ef6c666813e49bb21247964084"
+    },
+    "H-4D": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-H2b/frozen/h4d.sav",
+     "sha256": "04b8f897e933b532fddf87409018c1896c7ca9109aa578a1784a2c7a040ae577"
+    },
+    "H 2300 world": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-H3a/frozen/h-world2300.sav",
+     "sha256": "97db4e0adfd1993134406bc81beb4e295145e7eb5d994267da4d640f63d5826a"
+    },
+    "H4 Medina world (check only)": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-H4a/frozen/h4-medina-world.sav",
+     "sha256": "c6719ecf889aff19c075ff11b7bcb5863ac16cfe2fcebb9874fc41f535dd9663"
+    }
+   },
+   "continuation_K": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/HK/HK-return.srm",
+     "sha256": "acc87372593a9b451772fe842a1f2d8f1605a4469598a77955901f94ad457d2b"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/HK/HK-return.srm.saveconv.sidecar.json",
+     "sha256": "1188718b9e0b37f0e042d60acd5346ec1b64951a92fca5008439e9ea38ff68dc"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/HK/report.json",
+     "sha256": "53d6806b2d491b8891abd7d9acffd74c946b85398914230471eb3f7eca90d1aa"
+    },
+    "status": "warning",
+    "stage": "3b",
+    "losses": [],
+    "story_event_writes": [],
+    "result": "empty story delta (bag order, save count, play time)"
+   },
+   "chain": {
+    "output": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/HC/HC-return.srm",
+     "sha256": "d9f5436981a18c1f6b68905598658c180d1bc41e47917acea01b5d7150811f9c"
+    },
+    "sidecar_written": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/HC/HC-return.srm.saveconv.sidecar.json",
+     "sha256": "a18237c45a4935598296fb4ae2779b1dcafa41d3f183e5ada8c2df21567463c4"
+    },
+    "report": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/HC/report.json",
+     "sha256": "a26fd673cbe8f7cacab0fc0ff05a69224df52e2be04d4d356bac8afd6d7a020a"
+    },
+    "status": "warning",
+    "stage": "3b",
+    "losses": [],
+    "story_event_writes": [
+     "0x000 0x4C->0x4D",
+     "0x0E1 0x00->0x02"
+    ],
+    "result": "the 3a writes; no location write",
+    "snes_check": "snes-HCa: Spekkio 'Hi! Looking for some practice?'"
+   }
+  },
+  "I": {
+   "chests": {
+    "121 0x010&02 (0xE5 (34,6))": "Shelter on both platforms",
+    "122 0x010&04 (0xE6 (27,49))": "Hammer Arm on both platforms",
+    "123 0x010&08 (0xE6 (9,47))": "Titan Vest (SNES) / Titanium Vest (DS)",
+    "131 0x011&08 (0xEB (46,21))": "Plasma Gun on both platforms",
+    "125 0x010&20 (0xE7 (6,22))": "not opened: DS try abandoned (crane grabs and belts; no path), SNES not attempted",
+    "124, 126-130, 147, 148": "not opened (124/126/127 never set by any save; 128-130, 147, 148 lie behind the Crane Room console, banned)",
+    "0xE6 (4,44) chest-plane mark": "no chest there (SNES, blocked at y 45.5)"
+   },
+   "I-S": {
+    "route": "snes-I1a: replay of B7p2 steps 5..1413 (password done), chests 131, 122, 123, 121, B1 save (Y2s), reload snes-I1b; Lucca equipped Plasma Gun and Titan Vest; generator; R-Series won on attempt 1 (bt.py, 590 s wrapper timeout with one enemy at 2 HP, finished by a second run); Proto Dome; gate; Party screen B (Crono/Marle/Lucca); 0x49..0x4C; save",
+    "source": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/IS-src.srm",
+     "sha256": "597d81fe9684848e5a13da651bca5658de0edb5b94abfedb5cd5f0066c12cfbd"
+    },
+    "return": {
+     "output": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/IS/IS-return.sav",
+      "sha256": "9ec0f2538588487ec3ec64213abfb4c5329f47079e9943abd733779b4452ac45"
+     },
+     "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/IS/IS-return.sav.saveconv.sidecar.json",
+      "sha256": "4da13c680d992b5980f605cba9ad658a4a8a9bb86e24a2a2555986c0aa1b3913"
+     },
+     "report": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/IS/report.json",
+      "sha256": "bd7ebee32cff1e147ec258391ee4d5470bcb615aa64d0686b715b6b4b5d5ee04"
+     },
+     "status": "warning",
+     "stage": "3b",
+     "losses": [],
+     "story_event_writes": [
+      "0x000 0x3C->0x4C",
+      "0x010 0x00->0x0E",
+      "0x011 0x00->0x08",
+      "0x058 0x00->0x05",
+      "0x05C 0x00->0x20",
+      "0x0A8 0x00->0x40",
+      "0x150 0x0D->0x0C",
+      "0x1D0 0x00->0x03"
+     ],
+     "result": "H1's writes plus 0x010 00->0E and 0x011 00->08 (set-only)"
+    },
+    "receiving_DS": "ds-IS2a boot as H2a; immediate save; grant; Proto Dome pillar -> world (live 0x2082 05) -> Factory 0xE4 -> top-left elevator -> B1: chest 121 'It's empty!', 0xE6 chests 122 and 123 'It's empty!'; inventory region identical before and after; 131 not revisited (the shaft door to the password room is shut after the escape); B1 save at 0x4D (Y2d)",
+    "saves": {
+     "I-S immediate (DS)": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-IS2a/frozen/immediate.sav",
+      "sha256": "800ad57e3a1dd919d7b113744b462feb55fd4586b2d4dfa2130d649327ffd130"
+     },
+     "I-S 0x4D (DS)": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-IS2b/frozen/is-4d.sav",
+      "sha256": "20ddf29855473851b44a7e7cdbbba2d139e4f580af0ad6780b1b2a9d558a1468"
+     },
+     "I-S B1 0x4D (DS)": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/ds-IS2c/frozen/is-b1.sav",
+      "sha256": "735bf67a4ab6168f538367c6b56d9047b350a09ff1b3ce07989f4a588b3e5b0c"
+     }
+    }
+   },
+   "I-D": {
+    "route": "ds-I1a from pre-core: chests 121, 122, 123, 131 (the password room is reachable from 0xE6 before the escape); B1 save id-b1; chest 125 try (ds-I1b, abandoned); ds-I1c reload of id-b1: generator, R-Series won on attempt 1 (R1d's settings; 14 actions), Proto Dome, gate, Party screen B, bucket, Gaspar, door, Spekkio, save",
+    "source": {
+     "path": "local-data/runtime-probe/story-crossing-3b-20261003/inputs/ID-src.sav",
+     "sha256": "caf9b759f507c2052ab6fd0c42ecb78484bcb1257bae4e2934e7151507ec4875"
+    },
+    "return": {
+     "output": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/ID/ID-return.srm",
+      "sha256": "ae17ecfa924d3238482236a1586721b20f0f7b7d8a4196331accc0957a5aa829"
+     },
+     "sidecar_written": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/ID/ID-return.srm.saveconv.sidecar.json",
+      "sha256": "d1c1dc77578db1819d8d51582027048e7ff076e6ac86bf666cb7cbb85e4a05b4"
+     },
+     "report": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/conversions/ID/report.json",
+      "sha256": "362b577bf4ac98aa99e6bdbeaf774bab89eb81724201b135f23c9da91c9d04f8"
+     },
+     "status": "warning",
+     "stage": "3b",
+     "losses": [],
+     "story_event_writes": [
+      "0x000 0x3C->0x4C",
+      "0x010 0x00->0x0E",
+      "0x011 0x00->0x08",
+      "0x058 0x00->0x05",
+      "0x05C 0x00->0x20",
+      "0x0A8 0x00->0x40",
+      "0x150 0x0E->0x0C",
+      "0x1D0 0x00->0x03"
+     ],
+     "result": "G1's writes plus 0x010 00->0E and 0x011 00->08; slots 2/3 unchanged"
+    },
+    "receiving_SNES": "snes-ID2a boot (location 12-14 only; settings Wait); immediate save; grant; Proto Dome pillar -> world (0x5AE 2D) -> Factory -> elevator -> B1: chest 121 no message, no item; 0xE6 chests 122, 123 no message; inventory, events and characters regions identical before and after (SNES opened chests are silent)",
+    "saves": {
+     "I-D immediate (SNES)": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-ID2a/frozen/immediate.srm",
+      "sha256": "d13cd202a7ee894ab23e97b473462874acd353e64001e1b138d869c69286dbd3"
+     },
+     "I-D 0x4D (SNES)": {
+      "path": "local-data/runtime-probe/story-crossing-3b-20261003/snes-ID2b/frozen/id-4d.srm",
+      "sha256": "eb0119bd2075c81f095fcd55bd6fa3b8c823dbf5583066263fcaf9ecd9298d36"
+     }
+    }
+   }
+  }
+ },
+ "robo_active_roster_finding": "Yes, a different layout: a Robo-active choice saves 00 01 03 82 81 02 (Crono, Marle, Robo) or 00 02 03 82 81 01 (Crono, Lucca, Robo; via two swaps) at 0x4C, the same bytes on both platforms. J9 rejects both today; admitting them is a later J9 extension (each layout now has native saves on both platforms). A one-swap Marle -> Robo choice (Crono, Robo, Lucca) was not recorded",
+ "controls": [
+  {
+   "id": "Y1",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-2b-20261002/conversions/N5/source.sav",
+     "sha256": "1937b2d941d108de4f2100eaad6c595c31d849041ba19367296ea529bf899afe"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "FACTORY_BAN; D3' 0x058",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: entering the Factory (0x058). Convert a world save made before entering it, or use a default profile",
+    "not supported in the 3b window: story events 0x058"
+   ]
+  },
+  {
+   "id": "Y2",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3a-20261003/inputs/A9b.sav",
+     "sha256": "ffe0b650a6c9a2573e65d8053c64ed033f58335675bdd38e85d9a3a3e514da0a"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "world-save test (7 problems); W2; D3' 0x058, 0x1CF; scene 0x1CF; L1; FACTORY_BAN; the Factory save ban",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "source fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF)",
+    "event 0x1CF is 0x80, not 0",
+    "DS 0x2052 is 920, not 256",
+    "DS 0x2054 is 288, not 176",
+    "DS 0x204A is 3, not 5",
+    "DS 0x2050 is 2, not 0",
+    "DS 0x2129 is 128, not 0 or 1",
+    "outside the story-crossing windows: source counter 0x3C on map 0x0E5",
+    "not supported in the 3b window: story events 0x058, 0x1CF",
+    "0x1CF&80 is a scene byte and is never written",
+    "planned output counter 0x3C on map 0x0E5 is not a pair of the 3b window",
+    "not supported in the 3b window: entering the Factory (0x058). Convert a world save made before entering it, or use a default profile",
+    "not supported in the 3b window: a save inside the Factory (the B1 save point). Convert a save made at the End of Time save point, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y3",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-2b-20261002/ds-A9d/frozen/eot-exchange.sav",
+     "sha256": "b57a00009bbdbe21f5f38878b2fdf663568bff8c3aea95fab6a4ae9b66d686a6"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "player guard; world-save test; W2; D3' roster, 0x058, 0x1CF; 0x49 unobserved; 0x058&40 no entry; detour ban; scene; L1; early End of Time ban",
+   "outcome": "plan miss: the A9 Factory chests add D3' 0x010/0x011/0x013 and ten 'nominated only' reasons (S3 is scoped to the arrive hop since the review); every planned reason is present",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF)",
+    "event 0x1CF is 0x80, not 0",
+    "DS 0x2052 is 432, not 192",
+    "DS 0x2054 is 192, not 176",
+    "DS 0x204A is 2, not 5",
+    "DS 0x2129 is 128, not 0 or 1",
+    "outside the story-crossing windows: source counter 0x49 on map 0x1D0",
+    "not supported in the 3b window: roster, story events 0x010, 0x011, 0x013, 0x058, 0x1CF",
+    "0x000&FF value 0x49 was never observed natively",
+    "not supported in the 3b window: 0x010&02 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x010&04 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x010&08 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x010&20 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x011&01 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x011&02 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x011&04 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x011&08 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x013&08 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x013&10 (nominated only). Convert a world save made before this change, or use a default profile",
+    "0x058 bits 0x40 have no entry",
+    "not supported in the 3b window: the Factory Crane Room console or a crane code (0x058&60). Use a default profile, which keeps the target's story",
+    "0x1CF&80 is a scene byte and is never written",
+    "planned output counter 0x49 on map 0x1D0 is not a pair of the 3b window",
+    "not supported in the 3b window: a save at the End of Time before Spekkio's first talk (counter 0x48 to 0x4B). Talk to Spekkio, save at the save point, then convert, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y3s",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/Y3s-49.srm",
+     "sha256": "2aff0cb90d0687f30bb332d5fe537e2b0ee78e73c8d7b69eeeb2f839944fa071"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "played extra: SNES End of Time save at 0x49 (Y3's SNES twin); _y3 reasons for a SNES source",
+   "outcome": "exact (the SNES save point did save at 0x49)",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF)",
+    "event 0x1CF is 0x80, not 0",
+    "outside the story-crossing windows: source counter 0x49 on map 0x1D0",
+    "not supported in the 3b window: roster, story events 0x1CF",
+    "0x000&FF value 0x49 was never observed natively",
+    "0x1CF&80 is a scene byte and is never written",
+    "planned output counter 0x49 on map 0x1D0 is not a pair of the 3b window",
+    "not supported in the 3b window: a save at the End of Time before Spekkio's first talk (counter 0x48 to 0x4B). Talk to Spekkio, save at the save point, then convert, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y4",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3a-20261003/inputs/legA-4D.sav",
+     "sha256": "5d07da25a90693ee1f76917a9b90a0e9063b71911929e24c58535a0c3f0c71cb"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "player guard; W5a; W5'; W13 on the output; the grant ban; G2",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+    "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+    "Spekkio's grant must move as one unit: the tech plan keeps the template's magic access",
+    "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+    "not supported in the 3b window: reaching the End of Time and Spekkio's grant in one conversion. Convert a save made at the End of Time save point before the grant (counter 0x4C) first, or use a default profile",
+    "Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Crono, Marle, Lucca, Robo, dual or triple techs"
+   ]
+  },
+  {
+   "id": "Y5",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y5-robo-active.sav",
+     "sha256": "99d8754d5f8573505605e0d89f4dda364e1f7f11ff4b126b2b1d22c046b395fe"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "J9 on the source and the planned output (synthetic)",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "roster is not a recorded End of Time layout for DS: source 00 01 03 82 81 02 80 80 80",
+    "roster is not a recorded End of Time layout for SNES: planned output 00 01 03 82 81 02 80 80 80"
+   ]
+  },
+  {
+   "id": "Y5-snes-CMR",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/S3-snes-CMR.srm",
+     "sha256": "7f450694bb4fa96e2f6763b4a08393b3d94fc748bed92087e537bfdd6f79a3f8"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "played Y5: J9 (and the player guard: the membership loss is not the exchange)",
+   "outcome": "rejects as expected",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "roster is not a recorded End of Time layout for SNES: source 00 01 03 82 81 02 80 80 80",
+    "roster is not a recorded End of Time layout for DS: planned output 00 01 03 82 81 02 80 80 80"
+   ]
+  },
+  {
+   "id": "Y5-snes-CLR",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/S3-snes-CLR.srm",
+     "sha256": "aff88cdbca689fa5bcd112cd6b8ec080e11e0e4a60a4e7b6a6581db5d395ac72"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "played Y5: J9",
+   "outcome": "rejects as expected",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "roster is not a recorded End of Time layout for SNES: source 00 02 03 82 81 01 80 80 80",
+    "roster is not a recorded End of Time layout for DS: planned output 00 02 03 82 81 01 80 80 80"
+   ]
+  },
+  {
+   "id": "Y5-ds-CMR",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/S3-ds-CMR.sav",
+     "sha256": "617cd1de323fef1cc512052a88504fb394bafcc34f602ba36cc0a483513bfb1c"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "played Y5: J9",
+   "outcome": "rejects as expected",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "roster is not a recorded End of Time layout for DS: source 00 01 03 82 81 02 80 80 80",
+    "roster is not a recorded End of Time layout for SNES: planned output 00 01 03 82 81 02 80 80 80"
+   ]
+  },
+  {
+   "id": "Y5-ds-CLR",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/S3-ds-CLR.sav",
+     "sha256": "99a2caef96dbde1873ec6864b1991dada93488172b37053e63ea1fa7efe0bba8"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "played Y5: J9 (and the player guard)",
+   "outcome": "rejects as expected",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "roster is not a recorded End of Time layout for DS: source 00 02 03 82 81 01 80 80 80",
+    "roster is not a recorded End of Time layout for SNES: planned output 00 02 03 82 81 01 80 80 80"
+   ]
+  },
+  {
+   "id": "Y6",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+     "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-2b-20261002/inputs/S37.srm",
+     "sha256": "1a65567ab0d868872d37853d4e657046cd91a2673020d806ee73005851a43a91"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-2b-20261002/conversions/A1/A1-anchor.sav.saveconv.sidecar.json",
+     "sha256": "459b6b1bf63d4e4921d4618999dfb8eab645e0d619ea5a6ead40f94099cf8616"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "D3' joined mask; the join-and-arrival ban; J1 joined on the output",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: joined mask",
+    "not supported in the 3b window: Robo's join and the End of Time in one conversion. Convert a 2300 A.D. world save made after the join (counter 0x3C) first, or use a default profile",
+    "joined mask and story counter disagree: planned output joined mask 0xE8 at counter 0x4C"
+   ]
+  },
+  {
+   "id": "Y7",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3a-20261003/inputs/N11-src.sav",
+     "sha256": "f13fbc7ebd1bf7e9fb1a8fbc0ff8d044ee6d750336f391d9c5d60344690d478f"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "player guard; W5a; D3' roster; W5'; W13; the world-crossing ban; G2",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+    "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+    "not supported in the 3b window: roster",
+    "Spekkio's grant must move as one unit: the tech plan keeps the template's magic access",
+    "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4E, not 0x41",
+    "not supported in the 3b window: crossing the End of Time on the world map in one conversion. Convert a save made at the End of Time save point first, or use a default profile",
+    "Spekkio's grant must move as one unit: techs or TP differ from the origin beyond the grant: Crono, Marle, Lucca, Robo, dual or triple techs"
+   ]
+  },
+  {
+   "id": "Y8",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y8-no-gaspar.srm",
+     "sha256": "4657ad23201e7b55b58524af92bdc0f03bb8571076dad93b48c1aa4bfe6dde4f"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "W11' on the source and the output",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "story bits and counter disagree: source 0x0A8&40 is 0x00 at counter 0x4C, not 0x40",
+    "story bits and counter disagree: planned output 0x0A8&40 is 0x00 at counter 0x4C, not 0x40"
+   ]
+  },
+  {
+   "id": "Y10",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y10-chest132-sewer.srm",
+     "sha256": "740f62a3c46d743b07b4671089a780eb2f55f49ca9d7ff652eac2a4df35ec363"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "D3' 0x011; nominated 0x011&10",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: story events 0x011",
+    "not supported in the 3b window: 0x011&10 (nominated only). Convert a world save made before this change, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y11a",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y11a-crane-code.sav",
+     "sha256": "82459f52905f1c4af1fe03e4d5eaf292924e958b7dd0796c09f1dae854012223"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "D3' 0x058; 0x058&40 no entry; the detour ban",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: story events 0x058",
+    "0x058 bits 0x40 have no entry",
+    "not supported in the 3b window: the Factory Crane Room console or a crane code (0x058&60). Use a default profile, which keeps the target's story"
+   ]
+  },
+  {
+   "id": "Y11b",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y11b-crane-console.sav",
+     "sha256": "05d576bed50fc4ca87e823f39436b1cdc65ab499f3b5d4c8bdc94c7c0069afdf"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "D3' 0x058; the detour ban",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: story events 0x058",
+    "not supported in the 3b window: the Factory Crane Room console or a crane code (0x058&60). Use a default profile, which keeps the target's story"
+   ]
+  },
+  {
+   "id": "Y12",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+     "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_history_experimental"
+   },
+   "expected": "player guard; world-save test; outside stage 1a; scene 0x1CF",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "source fails the world-save test: primary map 0x1D0 is not a world map (0x1F0..0x1FF)",
+    "event 0x1CF is 0x80, not 0",
+    "DS 0x2052 is 432, not 192",
+    "DS 0x2054 is 192, not 176",
+    "DS 0x204A is 2, not 5",
+    "DS 0x2129 is 128, not 0 or 1",
+    "outside stage 1a: counter, roster, primary map, story events 0x000, 0x058, 0x05C, 0x0A8, 0x150, 0x1CF, 0x1D0",
+    "0x1CF&80 is a scene byte and is never written"
+   ]
+  },
+  {
+   "id": "Y13",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+     "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y13-fork.sav",
+     "sha256": "987823048a6847a4ba77a48d2353ec21ae42cf9b9aeffe100cf0b8e079f9bcbc"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "D2 fork",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "template differs from the recorded origin (fork)"
+   ]
+  },
+  {
+   "id": "Y14",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+     "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+     "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "D2 fork; D7; template location differs",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "template differs from the recorded origin (fork)",
+    "template and ancestor disagree at 0x000&70, 0x058&05, 0x05C&20, 0x0A8&40, 0x150&02, 0x1D0&03",
+    "template location differs from the ancestor"
+   ]
+  },
+  {
+   "id": "Y15",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B7p2.srm",
+     "sha256": "fdf891dc850bfbfb3df5ae5acabbc5134bb2aa6c0a7ab2131596e0f1b9fa7e47"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y15-2138.sav",
+     "sha256": "84fc170500a443ed5a579c2a7aa6953eb02abd158398cc9176ec26c9989e697b"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "W3' (template 0x2138); D2 fork (the edited template is a fork)",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "template DS-only script block differs from the 3b window value at 0x2138",
+    "template differs from the recorded origin (fork)"
+   ]
+  },
+  {
+   "id": "Y16",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y16-power-tab.sav",
+     "sha256": "8429701adbfaceba6e2c23a7dc28bbb5f2d8c26266343fc870b308d6dc39e726"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "D3' 0x14A; no entry; Power Tab ban",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: story events 0x14A",
+    "0x14A bits 0x01 have no entry",
+    "not supported in the 3b window: the Proto Dome Power Tab (0x14A&01). Convert a world save made before collecting it, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y17",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y17-choice-kept.srm",
+     "sha256": "b263cd94d3cbdfba43ae480d2bca8ba2cbec78d2ebabdaafccdfce7cbe171cd5"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "W11' on the source and the output",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "story bits and counter disagree: source 0x150&0F is 0x0D at counter 0x4C, not 0x0C",
+    "story bits and counter disagree: planned output 0x150&0F is 0x0D at counter 0x4C, not 0x0C"
+   ]
+  },
+  {
+   "id": "Y18",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y18-scene-toggle.sav",
+     "sha256": "9156e5c799a63d1ab3dbb34c020faf6d32943385b83eb3dbb819f6c8175a80bc"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "W11' x2; D3' 0x058; scene 0x058&18",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "story bits and counter disagree: source 0x058&18 is 0x08 at counter 0x4C, not 0x00",
+    "not supported in the 3b window: story events 0x058",
+    "0x058&18 is a scene byte and is never written",
+    "story bits and counter disagree: planned output 0x058&18 is 0x08 at counter 0x4C, not 0x00"
+   ]
+  },
+  {
+   "id": "Y19",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y19-arris-toggle.srm",
+     "sha256": "785b25c70e900653553628bc8e34c7da4d6193c267f60b0f67913584da58a657"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-2e-20261003/inputs/E-src.sav",
+     "sha256": "bd126a9afd0ce379d58ecf2f9498f67b49eb72e2a6c2be939a3bfa814cb69cd1"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-2e-20261003/conversions/E2/E2-return.srm.saveconv.sidecar.json",
+     "sha256": "b694c5db73ebb1af09aebaef84cfdacb4a611690ed72bbe8f995445665e0eea6"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "D3' story events 0x0A4",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "not supported in the 3b window: story events 0x0A4"
+   ]
+  },
+  {
+   "id": "Y20",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+     "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y20-tmpl-choice.srm",
+     "sha256": "f47399afbaebc14dba84b255ee1604b83742cd6b58d1de67e88c78bfac8b2249"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "player guard; J3; D2 fork; D7 0x150&02; W11' on the output",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "roster is not a recorded layout for SNES with Marle staying: template 00 03 01 02 81 80 80 80 80",
+    "template differs from the recorded origin (fork)",
+    "template and ancestor disagree at 0x150&02",
+    "story bits and counter disagree: planned output 0x150&0F is 0x0D at counter 0x4C, not 0x0C"
+   ]
+  },
+  {
+   "id": "Y20b",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/D-4C.sav",
+     "sha256": "8619a1e27e3ddedd0903ce3b7f8c080ed7c48e5359f71fed6bbfee0c050689a9"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y20b-tmpl-choice-roster.srm",
+     "sha256": "dd49ebf5bbd47690bf038230d5bad2579bf07a2c32c2f940242cda851cac659c"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "player guard; D2 fork; D7; W11'; J5",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "template differs from the recorded origin (fork)",
+    "template and ancestor disagree at 0x150&02",
+    "story bits and counter disagree: planned output 0x150&0F is 0x0D at counter 0x4C, not 0x0C",
+    "template party differs from the ancestor"
+   ]
+  },
+  {
+   "id": "Y21",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/synthetic/Y21-walkout-copies.sav",
+     "sha256": "3682289ad2c9e087b7011a5e3c5381b6d7ab91f3f7dfb2403652e582f81f9abc"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-origin.srm",
+     "sha256": "19a0903eb384790b5585ac111c831d41b60b7fcff9a59ebbaa177feb4d8d9836"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/A6-sidecar.json",
+     "sha256": "4b70b9412be32eeabc434c3cdcd7c4f83d84971cbfe893701eae6e46c024b39a"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "L2' (DS source copies), synthetic",
+   "outcome": "exact",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "source DS world copies are not the End of Time's recorded entry (432, 192): the party left Proto Dome for the world map after 0x45 (a gate round trip before 0x4C)"
+   ]
+  },
+  {
+   "id": "Y2s",
+   "inputs": {
+    "direction": "snes-to-ds",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/Y2s-b1.srm",
+     "sha256": "9b5a7da1c9508f86f2a88265b6a7383f6fcd0c8802e704b6f2787ebbd4fcc64b"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-origin.sav",
+     "sha256": "a0e8443b7dc9d7f75c27927205a26f9a37c42c293d42ae7faab95311899ca1e9"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/B6b-sidecar.json",
+     "sha256": "78449d7afc65863835512a563cff69c1cc00d887a7abff1344d06209252b7b3a"
+    },
+    "profile": "chrono_trigger.ds.story_crossing_experimental"
+   },
+   "expected": "played extra: SNES Factory B1 save with chests (Y2 again)",
+   "outcome": "rejects: world-save test, W2, D3', four nominated chest reasons, scene, L1, FACTORY_BAN, W11', the Factory save ban",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "source fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF)",
+    "event 0x1CF is 0x80, not 0",
+    "outside the story-crossing windows: source counter 0x3C on map 0x0E5",
+    "not supported in the 3b window: story events 0x010, 0x011, 0x058, 0x05C, 0x1CF, 0x1D0",
+    "not supported in the 3b window: 0x010&02 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x010&04 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x010&08 (nominated only). Convert a world save made before this change, or use a default profile",
+    "not supported in the 3b window: 0x011&08 (nominated only). Convert a world save made before this change, or use a default profile",
+    "0x1CF&80 is a scene byte and is never written",
+    "planned output counter 0x3C on map 0x0E5 is not a pair of the 3b window",
+    "not supported in the 3b window: entering the Factory (0x058). Convert a world save made before entering it, or use a default profile",
+    "story bits and counter disagree: planned output 0x05C&20 is 0x20 at counter 0x3C, not 0x00",
+    "story bits and counter disagree: planned output 0x1D0&03 is 0x01 at counter 0x3C, not 0x00",
+    "not supported in the 3b window: a save inside the Factory (the B1 save point). Convert a save made at the End of Time save point, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y2d",
+   "inputs": {
+    "direction": "ds-to-snes",
+    "source": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/Y2d-b1-4D.sav",
+     "sha256": "735bf67a4ab6168f538367c6b56d9047b350a09ff1b3ce07989f4a588b3e5b0c"
+    },
+    "template": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/inputs/IS-src.srm",
+     "sha256": "597d81fe9684848e5a13da651bca5658de0edb5b94abfedb5cd5f0066c12cfbd"
+    },
+    "sidecar": {
+     "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/story-crossing-3b-20261003/conversions/IS/IS-return.sav.saveconv.sidecar.json",
+     "sha256": "4da13c680d992b5980f605cba9ad658a4a8a9bb86e24a2a2555986c0aa1b3913"
+    },
+    "profile": "chrono_trigger.snes.story_crossing_experimental"
+   },
+   "expected": "played extra: DS Factory B1 save at 0x4D on the receiving platform (Y2 again)",
+   "outcome": "rejects: world-save test, W2, magic guards, L1, the Factory save ban",
+   "exit_code": 2,
+   "output_written": false,
+   "reasons": [
+    "Story history requires loss-free player transfer, including play time",
+    "source fails the world-save test: primary map 0x0E5 is not a world map (0x1F0..0x1FF)",
+    "event 0x1CF is 0x80, not 0",
+    "DS 0x2052 is 920, not 256",
+    "DS 0x2054 is 288, not 176",
+    "DS 0x204A is 3, not 5",
+    "DS 0x2050 is 2, not 0",
+    "DS 0x2129 is 128, not 0 or 1",
+    "outside the story-crossing windows: source counter 0x4D on map 0x0E5",
+    "magic access differs: source 0x47 (Crono, Marle, Lucca), template 0x00 (none)",
+    "the parties met Spekkio differently or a leg revisited him. Convert with a default profile, which keeps the target's techs",
+    "magic access 0x1E0 must agree with the tech plan",
+    "planned output counter 0x4D on map 0x0E5 is not a pair of the 3b window",
+    "magic access and story counter disagree: planned output 0x1E0&41 is 0x00 at counter 0x4D, not 0x41",
+    "not supported in the 3b window: a save inside the Factory (the B1 save point). Convert a save made at the End of Time save point, or use a default profile"
+   ]
+  },
+  {
+   "id": "Y9",
+   "expected": "L2' unit tests",
+   "outcome": "not rerun here; covered by tests/games/chrono_trigger/planners/test_story_crossing.py (L2' and Y21 tests)"
+  },
+  {
+   "id": "Y21-played",
+   "expected": "DS walk-out from the Proto Dome portal at 0x45, then a 0x4C save",
+   "outcome": "not playable: ds-Y21a replayed R1d to 0x42; at 0x45 the party stood in 0xE3 on a scripted walk up the gate stairs ('ca: Here we go!') with no control (down input did not move it); Y21 stays synthetic"
+  }
+ ],
+ "plan_misses": [
+  "Y3 (played A9d): the Factory chests reject too, because the review scoped S3 to the arrive hop; the plan's 'Its Factory chests no longer reject' predates that.",
+  "The SNES End of Time save point saves at 0x49 when the leader stands on the exact tile (try49, from (24,22) by rt nav): the B7 refusal was positional. Y3 now has a played SNES twin, and 0x49 is observed natively on both platforms (the converter still names it 'never observed natively').",
+  "S0-3 needs two swaps for Crono, Lucca, Robo in the plan's byte layout (00 02 03 82 81 01); a single Marle -> Robo swap would give another layout (unrecorded).",
+  "S0-2 / R1-cp: no 0x42 world save on either platform: the R-Series drop tile is the Proto Dome entrance and the post-arrival lock eats X.",
+  "Y21 played: the 0x45 door scene walks the party straight into the gate; no walk-out window was found on this route.",
+  "Chest 125 (0xE7) needs the crane belts; the abandoned DS try was grabbed into battles twice. Chest 131 cannot be revisited after the escape (the shaft door to the B3 password room stays shut).",
+  "SNES opened chests are silent; DS says 'It's empty!'.",
+  "An A press to close the boot 'Hey' box on a 0x4D End of Time save opens the Save screen on both platforms when the leader stands on the save point (as 3a noted for DS)."
+ ],
+ "failed_attempts": [
+  "snes-I1a S0-2: the world-menu save at (54,24) at 0x42 entered Proto Dome; nothing saved (freeze refused, count 42).",
+  "ds-I1c S0-2: X ignored at (54,24); down:8 entered Proto Dome; nothing saved.",
+  "ds-I1b chest 125: crane grabs (3 grab battles won, one lobby battle won) and the belt carried the party away twice; branch abandoned without a save; reloaded id-b1 into ds-I1c.",
+  "ds-IS2c: the first DS B1 save try at (32.0,22.06) did not save (freeze refused); retried from (32.25,22.56).",
+  "snes-I1b R-Series: the first bt.py run hit its 590 s wrapper timeout with one enemy at 2 HP; a second run won the same battle.",
+  "Menus: ds-H3a and snes-HCa A presses on the save point opened the Save screen (SNES up to 'Erase old save?' for slot 2, cursor Yes); both backed out with B, nothing saved (snes-HCa's flushed save equals its input).",
+  "Party screens: stray A presses selected Marle on the DS I-D screen (cancelled with B) and re-opened Gaspar's talk on SNES I-S (left with a second B); no swap was applied (rosters checked).",
+  "ds-Y21a: the walk-out could not be played (above); session stopped without a save.",
+  "ds-Hdojo: Marle's Dojo rows were not captured (scroll stopped at 012)."
+ ],
+ "limits": [
+  "Audio was never heard; song checks rest on 0x5AE / 0x2082 / 0xD58 bytes.",
+  "The live DS 0x2082 mirror 0x0FCC10 does not follow world entries; only saved bytes were trusted.",
+  "J9 still rejects the Robo-active layouts; no code changed.",
+  "Chests 124-130, 147, 148 are not covered by play; 131 was checked offline after the escape.",
+  "Leg I started at Factory B1 saves of existing lineages (amendment I-start), not at a fresh 0x3C world output.",
+  "Local data (raw saves, captures, screenshots) remain ignored under local-data/runtime-probe/story-crossing-3b-20261003/."
+ ]
+}

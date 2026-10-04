@@ -71,6 +71,9 @@ contain the publishable map and expectations.
 - [Story crossing stage 2b](story-crossing-2b-validation.md): Robo's join
   carried across platforms in both directions, with in-game party, battle,
   swap and play-on checks.
+- [Story crossing stage 3b](story-crossing-3b-validation.md): the Factory and
+  R-Series stretch from Robo's join to the End of Time, completing story
+  transport from the 2300 A.D. arrival to Zombor.
 - [Story crossing stage 2e](story-crossing-2e-validation.md): the End of Time
   save point linked to Medina and Heckran world saves in both directions.
 - [Story crossing stage 3a](story-crossing-3a-validation.md): Spekkio's grant

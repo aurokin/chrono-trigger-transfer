@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from saveconv.core.retroarch_session import Session, step
 from saveconv.games.chrono_trigger.navigation.field import Grid, level_after, split_part
 from saveconv.games.chrono_trigger.navigation.field import render as render_field
+from saveconv.games.chrono_trigger.navigation.rom import NavigationError
 from saveconv.games.chrono_trigger.navigation.world import (
     BLOCKS_SIZE,
     HEIGHT,
@@ -57,6 +58,7 @@ SNES_WALK_LEVEL = 0x155
 SNES_OBJECT_COUNT = 0x12000  # 7F2000
 DS_PARTY_SLOT = 0x7213A  # actor = slot / 2
 DS_ACTORS, DS_ACTOR_SIZE, DS_ACTOR_XY = 0x745DC, 0x58, 0x26
+DS_BATTLE_ACTIVE = 0x119A7A
 
 
 @dataclass
@@ -86,11 +88,18 @@ class Driver:
     def word(self, address: int) -> int:
         return int.from_bytes(self.read(address, 2), "little")
 
+    def require_navigation(self) -> None:
+        """Refuse active DS battles; retained enemy records also exist outside battle."""
+        if self.ds and self.read(DS_BATTLE_ACTIVE, 1)[0] == 1:
+            raise NavigationError("DS battle is active; navigation refused")
+
     def press(self, token: str) -> None:
         """Step one token. DS input lands a frame late, so a neutral frame completes moves."""
+        self.require_navigation()
         step(self.session, token)
         self.log.append(token)
         if self.ds and not token.startswith("none"):
+            self.require_navigation()
             step(self.session, "none:1")
             self.log.append("none:1")
 

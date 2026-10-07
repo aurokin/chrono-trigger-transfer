@@ -14,7 +14,7 @@ from saveconv.games.chrono_trigger import runtime_harness as harness
 from saveconv.games.chrono_trigger.navigation import live, walk
 from saveconv.games.chrono_trigger.navigation import route as route_module
 from saveconv.games.chrono_trigger.navigation.field import Grid, canon
-from saveconv.games.chrono_trigger.navigation.rom import SCRIPT_EXIT, Exit, Planes
+from saveconv.games.chrono_trigger.navigation.rom import SCRIPT_EXIT, Exit, NavigationError, Planes
 from saveconv.games.chrono_trigger.navigation.world import BLOCKS_SIZE, PROPS_SIZE
 
 SLOPES = bytes(66)
@@ -288,6 +288,49 @@ def test_dry_run_plans_without_pressing(tmp_path: Path, monkeypatch: pytest.Monk
     driver, _ = _driver(tmp_path, monkeypatch, emu)
     result = walk.navigate(driver, (10, 1), dry_run=True)
     assert result["result"] == "planned" and result["runs"] and emu.frame == 0
+
+
+@pytest.mark.parametrize("command", ["nav", "route"])
+@pytest.mark.parametrize("dry_run", [False, True])
+def test_ds_navigation_refuses_active_battle_before_input_even_at_goal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, command: str, dry_run: bool
+) -> None:
+    emu = _emu(ROOM, ds=True)
+    emu.put(live.DS_BATTLE_ACTIVE, b"\x01")
+    driver, session = _driver(tmp_path, monkeypatch, emu)
+    actions = session.actions.read_bytes()
+    with pytest.raises(NavigationError, match="DS battle is active"):
+        if command == "nav":
+            walk.navigate(driver, (1, 1), dry_run=dry_run)
+        else:
+            route_module.Router(driver, b"").route(0x10, dry_run=dry_run)
+    assert emu.frame == 0 and driver.log == []
+    assert session.actions.read_bytes() == actions
+
+
+@pytest.mark.parametrize("phase", ["settle", "walk"])
+def test_ds_route_stops_input_when_a_battle_starts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, phase: str
+) -> None:
+    _tables(monkeypatch)
+    emu = _emu(ROOM, ds=True)
+    before = emu.position()
+
+    def battle(fake: FakeEmu) -> None:
+        if phase == "settle" or fake.position() != before:
+            fake.put(live.DS_BATTLE_ACTIVE, b"\x01")
+
+    emu.hooks.append(battle)
+    driver, session = _driver(tmp_path, monkeypatch, emu)
+    with pytest.raises(NavigationError, match="DS battle is active"):
+        route_module.Router(driver, b"").route(0x12)
+    if phase == "settle":
+        assert driver.log == ["none:4"] and emu.position() == before
+    else:
+        assert emu.position() != before and not driver.log[-1].startswith("none")
+    assert emu.frame == sum(int(token.split(":")[1]) for token in driver.log)
+    rows = [json.loads(line) for line in session.actions.read_text().splitlines()]
+    assert [row["token"] for row in rows if row["event"] == "step"] == driver.log
 
 
 def test_adjacent_walks_beside_the_target_and_faces_it(

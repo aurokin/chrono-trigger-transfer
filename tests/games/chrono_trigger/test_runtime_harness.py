@@ -313,6 +313,7 @@ def test_where_reads_map_tuple_and_field_position(
         memory[0x1884:0x1886] = (46 * 256).to_bytes(2, "little")
     else:
         memory[DS_OBJECT + 0x18 : DS_OBJECT + 0x1D] = bytes([0x77, 0x00, 19, 45, 0])
+        memory[0x7213A] = 2
         memory[0x745DC + 0x58 + 0x26 : 0x745DC + 0x58 + 0x2A] = bytes([128, 19, 0, 46])
         memory.extend(bytes(0x1DEE10 - len(memory)))
         memory[0x1DE283:0x1DE287] = (46 * 8 | 37 * 8 << 16).to_bytes(4, "little")
@@ -323,6 +324,33 @@ def test_where_reads_map_tuple_and_field_position(
     assert result["field_xy"] == [19.5, 46.0]
     assert result["world_xy"] == ([35.0, 36.0] if name == "snes" else [46.0, 37.0])
     assert result["map"] == ("0x1f1" if name == "snes" else "0x77")
+    assert result["tuple"] == ([35, 36, 1, 0] if name == "snes" else [19, 45, 0])
     if name == "ds":  # not filled in yet (just after arrival) or on a field map
         memory[0x1DE283:0x1DE287] = bytes(4)
         assert harness.where(session)["world_xy"] is None
+
+
+@pytest.mark.parametrize("actor", [0, 3])
+def test_where_follows_ds_leader_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, actor: int
+) -> None:
+    save = _ds_save(1)
+    memory = _memory(harness.DS, save)
+    memory.extend(bytes(0x1DEE10 - len(memory)))
+    memory[DS_OBJECT + 0x18 : DS_OBJECT + 0x1D] = bytes([0x77, 0x00, 19, 45, 0])
+    memory[0x7213A] = 2
+    memory[0x745DC + 0x58 + 0x26 : 0x745DC + 0x58 + 0x2A] = bytes([0, 255, 0, 255])
+    leader_xy = 0x745DC + 0x58 * actor + 0x26
+    memory[leader_xy : leader_xy + 4] = bytes([128, 8, 255, 5])
+    memory[0x1DE283:0x1DE287] = (46 * 8 | 37 * 8 << 16).to_bytes(4, "little")
+    session = _session(tmp_path, "ds", save)
+    _use(monkeypatch, FakeGame(memory))
+
+    before = harness.where(session)
+    assert before["field_xy"] == [255.0, 255.0]
+    memory[0x7213A] = 2 * actor
+    after = harness.where(session)
+    assert after["field_xy"] == [8.5, 5 + 255 / 256]
+    assert after["map"] == before["map"] == "0x77"
+    assert after["tuple"] == before["tuple"] == [19, 45, 0]
+    assert after["world_xy"] == before["world_xy"] == [46.0, 37.0]

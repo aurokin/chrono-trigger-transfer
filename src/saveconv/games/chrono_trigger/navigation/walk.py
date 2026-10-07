@@ -421,6 +421,7 @@ def navigate(
     max_replans: int = 8,
 ) -> dict[str, object]:
     """Walk to a field tile, or on a world map to a world tile (without entering it)."""
+    driver.require_navigation()
     if driver.map_id() in WORLD_MAPS:
         return world_nav(driver, (*target, *size), enter=False, dry_run=dry_run)
     return FieldWalk(driver, target, adjacent, size, max_replans).run(dry_run)

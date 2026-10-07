@@ -174,8 +174,9 @@ def _bases(platform: Platform, client: RetroArchClient) -> dict[str, int]:
 def where(session: Session) -> dict[str, object]:
     """Read the map ID, saved location tuple, field and world positions without input.
 
-    Field coordinates are in tiles and only meaningful on field maps. World
-    coordinates are in world tiles and only meaningful on a world map: SNES
+    Field coordinates follow the active leader, are in tiles and are only
+    meaningful on field maps. World coordinates are in world tiles and only
+    meaningful on a world map: SNES
     reads its live tuple; DS reads the live pixel position at 01DE283/01DE285,
     the mirror of the SNES world-exit matcher's $0283/$0285 (DS refreshes its
     saved tuple only on map changes and saves). It tracked walks on world 0x1F1
@@ -194,7 +195,8 @@ def where(session: Session) -> dict[str, object]:
     else:
         game = _pointer(client, 0x708D4)
         location = client.read_memory(game + 0x18, 5)
-        x, y = (client.read_memory(0x745DC + 0x58 + offset, 2) for offset in (0x26, 0x28))
+        actor = client.read_memory(0x7213A, 1)[0] // 2
+        x, y = (client.read_memory(0x745DC + 0x58 * actor + offset, 2) for offset in (0x26, 0x28))
         raw = [int.from_bytes(client.read_memory(a, 2), "little") for a in (0x1DE283, 0x1DE285)]
         world = None if raw == [0, 0] else [value / 8 for value in raw]
     return {

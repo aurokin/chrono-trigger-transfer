@@ -215,6 +215,7 @@ class Router:
         self, dest: int, *, tile: Tile | None = None, max_hops: int = 12, dry_run: bool = False
     ) -> dict[str, object]:
         """Walk exit by exit to ``dest``, then optionally to ``tile`` inside it."""
+        self.driver.require_navigation()
         hops: list[dict[str, object]] = []
         arrival: Tile | None = None
         for _ in range(max_hops + 1):

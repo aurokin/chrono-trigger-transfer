@@ -68,6 +68,16 @@ means a comparison ran but found differences.
 
 ## Navigation
 
+DS `nav` and `route` refuse an active battle, including dry runs and requests
+already at their destination. They check the battle flag before each input and
+stop further input if a battle begins during a walk. SNES still uses the
+collision and stalled-movement checks; its battle flag is unconfirmed.
+
+Inspect the JSON `result` before continuing with dependent inputs: a command can
+finish normally with `nav-failed`, `stopped` or `no-route` instead of reaching
+the requested destination. `where` follows the active party leader on both
+platforms; an inactive DS actor can otherwise read `(255,255)`.
+
 `nav`, `route` and `grid` plan on the game's own collision planes and walk with
 ordinary frame-exact d-pad steps, logged like `press`. They read memory only.
 Each needs the SNES (USA) ROM, verified by hash: `--rom PATH`, else `nav_rom` in

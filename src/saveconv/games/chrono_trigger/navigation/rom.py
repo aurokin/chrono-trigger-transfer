@@ -28,7 +28,7 @@ PLANE_SIZE = 64 * 256
 
 
 class NavigationError(RuntimeError):
-    """Navigation inputs were unusable; nothing was pressed."""
+    """Navigation inputs were unusable, or navigation stopped before further input."""
 
 
 @dataclass(frozen=True)

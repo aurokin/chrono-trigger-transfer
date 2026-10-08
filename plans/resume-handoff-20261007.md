@@ -18,8 +18,18 @@ Runtime fixes now follow the active DS actor, refuse navigation during live
 DS battles, lock reload children throughout boot, and identify the loaded
 source checkout in provenance. They add no conversion ownership.
 
-Next progression work is an independent native SNES `5A` to `5D` Denadoro
-control, separating Tata's counter from the Gauntlet and Silver Earring chest.
+Independent [native Tata controls](../docs/implementation/native-tata-validation.md)
+now complete `5A` → `5D` on both platforms, without the Gauntlet or Silver
+Earring chest. Both normal world saves are count29 at `1F1 (53,73,1)`:
+SNES SHA-256 `2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995`,
+DS SHA-256 `9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e`.
+Fresh reloads match all mapped regions, with only the eight predeclared DS
+character cleanup triples. All emulator sessions are stopped.
+
+Next progression work is the narrow counter-only story guard and its converted
+receiving/return protocol. `5D` remains unadmitted. The new consumer audit calls
+for Tata non-repeat, Sandorino owner dialogue and both Zenan Bridge music checks,
+after immediate save/reload comparisons of all three location tuples.
 The old H7 resume point below is historical.
 
 ## Recovered resume point before execution

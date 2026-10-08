@@ -50,9 +50,13 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
 1. Preserve the completed early history, escape and 2300 A.D. arrival scenarios.
    Default profiles keep events template-owned; experimental story-crossing
    profiles carry the recorded boundaries through Zombor at counter `5A`.
-2. Investigate the next bounded `5A` to `5D` Denadoro transition with independent
-   native controls, including a SNES world save. Separate Tata's story counter,
-   the Gauntlet and treasure history before proposing new ownership.
+2. Qualify a narrow `5A` to `5D` Tata transition. The
+   [paired native controls](../implementation/native-tata-validation.md) now
+   isolate the counter from Gauntlet and treasure history and retain fresh
+   world-save reloads. Conversion still needs exact ancestry/event guards,
+   both receiving routes and actual returns. Exercise Tata's non-repeat,
+   Sandorino's owner dialogue and each Zenan Bridge music branch; compare saved
+   location histories before field entry replaces them.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

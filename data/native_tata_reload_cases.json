@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "native-tata-snes-firstload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+        "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/location.bin",
+            "sha256": "466dcef1fb18210e66773cc9332c55340d78dc30d585e6c53b168a4db8d2d7c5"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/inventory.bin",
+            "sha256": "35f39fd4b231cfb98b7a42222ef68af659d10a227ea3e45b4ae109e7d806dcaf"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/characters.bin",
+            "sha256": "7f10c7d98684e6334bf1b324282e5403f4c9ba4acd9b588d249c4ad6946b46fc"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/events.bin",
+            "sha256": "c47414482e25f19588a46a26a17e58ff6d2a4d1a0096bda721f4eeb1ce746550"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/gold.bin",
+            "sha256": "9707028ef5b742d1f316f185622f8cd9397c332e9511c5ce72e50fc79f341d00"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/save_count.bin",
+            "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/boot-0/capture.json",
+          "sha256": "fc8e33d8c1d5b8567d62db29c6483f9cddfb86d337f45d05a3b5f84dada843b2"
+        },
+        "contract": "Every persisted platform region is required. Non-persisted locals/keys remain observation artifacts, not inferred save mappings. Expected differences are explicitly configured exact triples."
+      }
+    },
+    {
+      "id": "native-tata-snes-reload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world.srm",
+        "sha256": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/location.bin",
+            "sha256": "c3b08ad570b6e310b138a5829724eba9a9ebef209af874606db58ab581aa9f45"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "cec9704cb95f136625aab5c5bc16a4f01defe6d40b7686dbfdb7b6adc24953c4"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/characters.bin",
+            "sha256": "8099fbe08c1fbcaf529b854db3f59ee0e6651173b36172a6880888331e7fb36f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/events.bin",
+            "sha256": "30adc64f11f1f1ee1e8ae32d51aa3a0aeeacf9e38fef3f313e68c01b54341fd3"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/gold.bin",
+            "sha256": "b03189d6e8fc9976ee83fc94b1943a9233c7004539744b3828d0b689620e576c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/save_count.bin",
+            "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/captures/boot-0/capture.json",
+          "sha256": "f36b2b20d455b92bc8ead440823ddf2151be41cdcc8f7b0910170a4c5dd3892e"
+        },
+        "contract": "Every persisted platform region is required. Non-persisted locals/keys remain observation artifacts, not inferred save mappings. Expected differences are explicitly configured exact triples."
+      }
+    },
+    {
+      "id": "native-tata-ds-firstload",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/events.bin",
+            "sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/locals.bin",
+            "sha256": "ae2ab5ab5c788e0a300f101212c650bd4f83478020bb973a499ee62a7b8b9838"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/location_primary.bin",
+            "sha256": "113895c3a04f21e0e30e2d85e51a7f03215e4942d70d9d6a643eb1543543e305"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/location_secondary.bin",
+            "sha256": "13ca333f175f672206ec7675c2d87bb9871fea128ab5e80987de01a2d92872e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "1b8c1177bc5076cb5e913bce9d331e4cc368a16095429ef298878f6bb61ccdeb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/inventory.bin",
+            "sha256": "bdf5aab4ac49cc334e5c6895dcd1cd2d07204bb7d9fe0695666c2ac326ee2496"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/gold.bin",
+            "sha256": "51dd6795d36a894b05872af4b43e8d2e700037109479be0a522c14fa931da24a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/characters.bin",
+            "sha256": "b0c26bed46d176a95b08bf2e8d12f2c70705e2ccb02b61fdc3914ec41ed4a50e"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/boot-0/capture.json",
+          "sha256": "d2e979f53babddc846b1091102b59c441f3365e5b2464905b7f4d239a4c0a718"
+        },
+        "contract": "Every persisted platform region is required. Non-persisted locals/keys remain observation artifacts, not inferred save mappings. Expected differences are explicitly configured exact triples."
+      }
+    },
+    {
+      "id": "native-tata-ds-reload",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/events.bin",
+            "sha256": "00669149ad6f252c28c49e3605b8bbe00a780c28cdc5f27becf5e95468126410"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/locals.bin",
+            "sha256": "64b5f12b903c44b7ddea4532bbbda21ab8f7d44ef1295f9919e876c33e7b6af2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/location_secondary.bin",
+            "sha256": "4c07fd07a1b5d610933fab06866d94f7f21641fddcd191cc3cba187e8d88157c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "a1738e7789bd83901c8b95bd4b63ebae5e43f2a8f2e3d6876026a9168d132d68"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/gold.bin",
+            "sha256": "df1f89ef0ee8635038d5767abaed8523d94a19c3a4b0c0ad692330d9111bd92d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/characters.bin",
+            "sha256": "b88b3a56fc8997f47205181825c38447844b768e4cab47609c187f972c2f2917"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/names.bin",
+            "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "capture": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/captures/boot-0/capture.json",
+          "sha256": "2978c703ca60119414cb9c888b81671a3de3b30aea143ac44dd77aed0507c63a"
+        },
+        "contract": "Every persisted platform region is required. Non-persisted locals/keys remain observation artifacts, not inferred save mappings. Expected differences are explicitly configured exact triples."
+      }
+    }
+  ]
+}

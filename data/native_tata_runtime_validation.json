@@ -1,0 +1,1437 @@
+{
+  "version": 1,
+  "status": "complete-native-controls",
+  "scope": "Independent native Tata controls; no conversion or profile admission",
+  "review_config": {
+    "path": "local-data/runtime-probe/native-tata-evidence-20261007/review-config.json",
+    "sha256": "8de98841f7901e85183537ac033d25865caffdb58caa8df05a3f4ff1cc5a5b93"
+  },
+  "controls": [
+    {
+      "id": "native-tata-snes",
+      "status": "stopped-ancestry-and-byte-contract-reviewed",
+      "gameplay_review_status": "operator-reviewed visuals; independent raw/resource review complete",
+      "source": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+        "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20"
+      },
+      "frozen": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world.srm",
+        "sha256": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world.json",
+        "sha256": "43be161ed261f1b302a99683c5984fa4da621fa684be3cbe8195504f56a515c8"
+      },
+      "frozen_input_log": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world-inputs.jsonl",
+        "sha256": "0c09956f412b5d7594770cc91237c862f9877234ab5fb8d526f9937c05786cf0"
+      },
+      "source_snapshot": {
+        "save_count": 28,
+        "counter": 90,
+        "world": [
+          497,
+          52,
+          74,
+          3
+        ],
+        "all_three_locations": [
+          [
+            497,
+            52,
+            74,
+            3
+          ],
+          [
+            139,
+            55,
+            30,
+            0
+          ],
+          [
+            139,
+            56,
+            28,
+            4
+          ]
+        ],
+        "events_007_074_1CF": [
+          0,
+          0,
+          0
+        ],
+        "frozen_raw_world_save_problems": [],
+        "resources": {
+          "gold": 266,
+          "save_count": 28,
+          "silver_points": 5,
+          "cat_food": 0
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 14,
+            "current_hp": 247,
+            "max_hp": 247,
+            "current_mp": 22,
+            "max_mp": 34,
+            "exp": 6573,
+            "total_tp": 279
+          },
+          "Marle": {
+            "level": 14,
+            "current_hp": 214,
+            "max_hp": 214,
+            "current_mp": 30,
+            "max_mp": 38,
+            "exp": 5541,
+            "total_tp": 124
+          },
+          "Lucca": {
+            "level": 14,
+            "current_hp": 235,
+            "max_hp": 235,
+            "current_mp": 23,
+            "max_mp": 38,
+            "exp": 6561,
+            "total_tp": 267
+          }
+        },
+        "predicate_qualification": "World-save predicate uses the complete actual save slot, including DS world copies and modes; a partial RAM-capture overlay is not substituted."
+      },
+      "frozen_snapshot": {
+        "save_count": 29,
+        "counter": 93,
+        "world": [
+          497,
+          53,
+          73,
+          1
+        ],
+        "all_three_locations": [
+          [
+            497,
+            53,
+            73,
+            1
+          ],
+          [
+            145,
+            20,
+            31,
+            0
+          ],
+          [
+            145,
+            19,
+            30,
+            0
+          ]
+        ],
+        "events_007_074_1CF": [
+          0,
+          0,
+          0
+        ],
+        "frozen_raw_world_save_problems": [],
+        "resources": {
+          "gold": 786,
+          "save_count": 29,
+          "silver_points": 5,
+          "cat_food": 0
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 15,
+            "current_hp": 180,
+            "max_hp": 262,
+            "current_mp": 22,
+            "max_mp": 36,
+            "exp": 6755,
+            "total_tp": 291
+          },
+          "Marle": {
+            "level": 14,
+            "current_hp": 201,
+            "max_hp": 214,
+            "current_mp": 30,
+            "max_mp": 38,
+            "exp": 5723,
+            "total_tp": 136
+          },
+          "Lucca": {
+            "level": 15,
+            "current_hp": 223,
+            "max_hp": 250,
+            "current_mp": 21,
+            "max_mp": 40,
+            "exp": 6743,
+            "total_tp": 279
+          }
+        },
+        "predicate_qualification": "World-save predicate uses the complete actual save slot, including DS world copies and modes; a partial RAM-capture overlay is not substituted."
+      },
+      "session": {
+        "session": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/session.json",
+          "sha256": "4811356aecdd375e0c18781f3725f69beaf459a823db3dd327d9f9878b5ac27a"
+        },
+        "immutable_input": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/input.save",
+          "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20"
+        },
+        "actions": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/actions.jsonl",
+          "sha256": "73171532d95fe0a63da2f4cefc1d7ae82f5a2275037dccfe27d9d5c8f134231a"
+        },
+        "processes": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/logs/processes.jsonl",
+          "sha256": "48da68e8cbd74db6fbc70549e970c5b4885336bd39cbd2bc3914cca073f51754"
+        },
+        "qualified_runtime_payloads": {
+          "executable": {
+            "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+            "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+          },
+          "core": {
+            "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+            "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6"
+          },
+          "rom": {
+            "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+            "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+          },
+          "config": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/config/retroarch.cfg",
+            "sha256": "404734f2362cd70c522d95d4ab525fee9e02230a94662aebdd6e69588ea0a19b"
+          },
+          "core_options": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/config/core-options.cfg",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "recorded_creation_git_metadata": {
+          "commit": "0ef497bf92384d2be6973b5fdd961fea2817491d",
+          "dirty": false
+        },
+        "qualification": "Creation Git metadata is preserved as recorded; loaded-module or later command provenance requires separate review."
+      },
+      "reload_session": {
+        "session": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/session.json",
+          "sha256": "ee81355c1bce153053c202cb62f01e794f94530dd175d577363d795666dedcf8"
+        },
+        "immutable_input": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/input.save",
+          "sha256": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995"
+        },
+        "actions": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/actions.jsonl",
+          "sha256": "12a49f64ef5bd4144b74119a06bdaf0ff789dbfbd0fef47dfc3869694b639650"
+        },
+        "processes": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/logs/processes.jsonl",
+          "sha256": "1ce682cb983df3e1cb504ff3a9f14da3d2842d9c2844fa3b0c4ee5c0f34c73e0"
+        },
+        "qualified_runtime_payloads": {
+          "executable": {
+            "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+            "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+          },
+          "core": {
+            "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+            "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6"
+          },
+          "rom": {
+            "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+            "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+          },
+          "config": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/config/retroarch.cfg",
+            "sha256": "3285a87c8ae927810d80cba42e2bf51983b006ff3660d4543a8594500b8cfa1d"
+          },
+          "core_options": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-reload-01/config/core-options.cfg",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "recorded_creation_git_metadata": {
+          "commit": "0ef497bf92384d2be6973b5fdd961fea2817491d",
+          "dirty": false
+        },
+        "qualification": "Creation Git metadata is preserved as recorded; loaded-module or later command provenance requires separate review."
+      },
+      "scene_capture_timeline": [
+        {
+          "label": "pre-tata",
+          "frame": 4892,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/capture.json",
+            "sha256": "e9699c11a81b1b05e5828da4523bbf8b5171b3845f076456ee12ea1f0313c1a9"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/events.bin",
+            "sha256": "461726980dca55c30b1cd3cc0926aab83f8f1c19b3e18e284765cd9f4ae58c60"
+          },
+          "counter": 90,
+          "captured_regions": {
+            "location": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/location.bin",
+              "sha256": "5d166efb23c35558d4e4d9266df9468e91f54ace69826151734671615e0cf21f"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/inventory.bin",
+              "sha256": "cec9704cb95f136625aab5c5bc16a4f01defe6d40b7686dbfdb7b6adc24953c4"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/characters.bin",
+              "sha256": "dd713675535dfa01ebdd3ed4d51f7b85f3acbbc6db9fab4da190f6f2edb06377"
+            },
+            "roster": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/roster.bin",
+              "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+            },
+            "joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/joined.bin",
+              "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+            },
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/events.bin",
+              "sha256": "461726980dca55c30b1cd3cc0926aab83f8f1c19b3e18e284765cd9f4ae58c60"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/gold.bin",
+              "sha256": "2b3172c1bb54d4f328c7486f1315b5a226e0b60423be091e4704ef57072215a4"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/names.bin",
+              "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/techs.bin",
+              "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+            },
+            "save_count": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/save_count.bin",
+              "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/pre-tata/locals.bin",
+              "sha256": "39b390073320a5d1488f77742e277a5cde608c54ce00d368cb3383beed6f9663"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "first-tata-dialogue",
+          "frame": 5164,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/capture.json",
+            "sha256": "b85199ed1c6b9f5da10d3a667bcd0c8c6f52b21a112fb2e811778b912d3cfc23"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/events.bin",
+            "sha256": "461726980dca55c30b1cd3cc0926aab83f8f1c19b3e18e284765cd9f4ae58c60"
+          },
+          "counter": 90,
+          "captured_regions": {
+            "location": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/location.bin",
+              "sha256": "5d166efb23c35558d4e4d9266df9468e91f54ace69826151734671615e0cf21f"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/inventory.bin",
+              "sha256": "cec9704cb95f136625aab5c5bc16a4f01defe6d40b7686dbfdb7b6adc24953c4"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/characters.bin",
+              "sha256": "dd713675535dfa01ebdd3ed4d51f7b85f3acbbc6db9fab4da190f6f2edb06377"
+            },
+            "roster": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/roster.bin",
+              "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+            },
+            "joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/joined.bin",
+              "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+            },
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/events.bin",
+              "sha256": "461726980dca55c30b1cd3cc0926aab83f8f1c19b3e18e284765cd9f4ae58c60"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/gold.bin",
+              "sha256": "2b3172c1bb54d4f328c7486f1315b5a226e0b60423be091e4704ef57072215a4"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/names.bin",
+              "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/techs.bin",
+              "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+            },
+            "save_count": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/save_count.bin",
+              "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-tata-dialogue/locals.bin",
+              "sha256": "766a8d683d6725f4577092b622c0fb23dc337732fd96d616b88cfc832e6b5891"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "tata-warning",
+          "frame": 6642,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/capture.json",
+            "sha256": "67a13922c4fd2eb55a6d5f5cf05ff549e266aa2e0c8eb170f9e6ceab7883a441"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/events.bin",
+            "sha256": "1c8aee399d9c301c9d05bedae407241f7485665da6b61232a3fd468c8d1cc5ba"
+          },
+          "counter": 90,
+          "captured_regions": {
+            "location": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/location.bin",
+              "sha256": "f6d0ee2357dd773747b0c81a1fa9481b1a7b9dd9de1c197976127a0508948dc1"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/inventory.bin",
+              "sha256": "cec9704cb95f136625aab5c5bc16a4f01defe6d40b7686dbfdb7b6adc24953c4"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/characters.bin",
+              "sha256": "11dff0dac258f55fed4f40eab175999fb2e1ed5adbd9c6ec73272cb33b9ae7f9"
+            },
+            "roster": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/roster.bin",
+              "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+            },
+            "joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/joined.bin",
+              "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+            },
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/events.bin",
+              "sha256": "1c8aee399d9c301c9d05bedae407241f7485665da6b61232a3fd468c8d1cc5ba"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/gold.bin",
+              "sha256": "067fbce3a60a9e948be0d7cdab179cfdf2d98a9d1d302145a0e395a58d50ffa7"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/names.bin",
+              "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/techs.bin",
+              "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+            },
+            "save_count": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/save_count.bin",
+              "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/tata-warning/locals.bin",
+              "sha256": "766a8d683d6725f4577092b622c0fb23dc337732fd96d616b88cfc832e6b5891"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "first-5d",
+          "frame": 11920,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/capture.json",
+            "sha256": "dbf37b90359a83c0d7d3be754a624b04d508647685e2033588a945db76a6cffb"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/events.bin",
+            "sha256": "30adc64f11f1f1ee1e8ae32d51aa3a0aeeacf9e38fef3f313e68c01b54341fd3"
+          },
+          "counter": 93,
+          "captured_regions": {
+            "location": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/location.bin",
+              "sha256": "f6d0ee2357dd773747b0c81a1fa9481b1a7b9dd9de1c197976127a0508948dc1"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/inventory.bin",
+              "sha256": "cec9704cb95f136625aab5c5bc16a4f01defe6d40b7686dbfdb7b6adc24953c4"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/characters.bin",
+              "sha256": "e71c7521dae9f5ca57f0149ef37b4392baaf696d500f6a8aae06e0c593335916"
+            },
+            "roster": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/roster.bin",
+              "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+            },
+            "joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/joined.bin",
+              "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+            },
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/events.bin",
+              "sha256": "30adc64f11f1f1ee1e8ae32d51aa3a0aeeacf9e38fef3f313e68c01b54341fd3"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/gold.bin",
+              "sha256": "b03189d6e8fc9976ee83fc94b1943a9233c7004539744b3828d0b689620e576c"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/names.bin",
+              "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/techs.bin",
+              "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+            },
+            "save_count": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/save_count.bin",
+              "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/first-5d/locals.bin",
+              "sha256": "9277cc084c717b9d64e5171f8f783bc0954d2ee3ccca3eda865cdd9f4ed1dfc4"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "final-world-before-save",
+          "frame": 12456,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/capture.json",
+            "sha256": "c9e31110369bf13da1bdab6cb29b3d52b8fc959dbc3bc8742276eaeddb5fb4f0"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/events.bin",
+            "sha256": "30adc64f11f1f1ee1e8ae32d51aa3a0aeeacf9e38fef3f313e68c01b54341fd3"
+          },
+          "counter": 93,
+          "captured_regions": {
+            "location": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/location.bin",
+              "sha256": "c3b08ad570b6e310b138a5829724eba9a9ebef209af874606db58ab581aa9f45"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/inventory.bin",
+              "sha256": "cec9704cb95f136625aab5c5bc16a4f01defe6d40b7686dbfdb7b6adc24953c4"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/characters.bin",
+              "sha256": "e71c7521dae9f5ca57f0149ef37b4392baaf696d500f6a8aae06e0c593335916"
+            },
+            "roster": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/roster.bin",
+              "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+            },
+            "joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/joined.bin",
+              "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+            },
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/events.bin",
+              "sha256": "30adc64f11f1f1ee1e8ae32d51aa3a0aeeacf9e38fef3f313e68c01b54341fd3"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/gold.bin",
+              "sha256": "b03189d6e8fc9976ee83fc94b1943a9233c7004539744b3828d0b689620e576c"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/names.bin",
+              "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/techs.bin",
+              "sha256": "d957172b9398e2bd63bf9e38ea82f39d90a90bca88a058548690316b9ad492ff"
+            },
+            "save_count": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/save_count.bin",
+              "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/captures/final-world-before-save/locals.bin",
+              "sha256": "7c47fb7d21ee8ca3799ddc2c2846efed2cf5e94d02789d83a93cb11e4ce3f266"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "raw_512_event_delta_source_to_frozen": [
+        {
+          "offset": 0,
+          "source": 90,
+          "frozen": 93
+        },
+        {
+          "offset": 494,
+          "source": 65,
+          "frozen": 16
+        }
+      ],
+      "independent_settled_resource_gains": {
+        "active_exp_each": 182,
+        "active_tp_each": 12,
+        "reserve_exp_each": 136,
+        "gold": 520
+      },
+      "inventory_source_to_frozen_raw_delta": [
+        {
+          "offset": 259,
+          "source": 2,
+          "frozen": 3
+        }
+      ],
+      "optional_keys_roster_names_techs_gear_stable": true,
+      "protocol": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/protocol.json",
+        "sha256": "5b56ba5082ccf1ed3be7ca0c0063a0b1eee85c7bf680b9182e54df21299446e2"
+      },
+      "helper": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/bt_tata.py",
+        "sha256": "393c0ca9aa363c262f3c05f2020f863b85a7c92ed4019ffbdbdddbb58f8a7c13"
+      },
+      "operator_reviewed_screenshots": [
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0085-game-261007-201946.png",
+          "sha256": "66d75bf6ce56c874c82426999ebb85d1c1746a6aab79b75051b7e05393b1fb4c"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0100-game-261007-202644.png",
+          "sha256": "d82782d1ef9fac4fb881ea6e2405dd32209196208d2f9e7ce3b3f746e7cd96de"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0102-game-261007-202736.png",
+          "sha256": "ada1406dac2d901a261c17a567cd918e119e7715fab5cfb8b3679d397b4a69eb"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0117-game-261007-203442.png",
+          "sha256": "ead96eedc06dd0fdf2ef6b6521e88840baca4fa875cdbed830051e8ce9ece05e"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0118-game-261007-203504.png",
+          "sha256": "9ac109a930f16aae6de9dddbfc3a64bcdba380249d5aca7ee361773913acb780"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0119-game-261007-203514.png",
+          "sha256": "10d1f14f93a433c912bb01205d9b6273dd076c237b5c26c22d8bd52c4325ce47"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0158-game-261007-203937.png",
+          "sha256": "7da6800a04757caa863077e136ce28b50da792efdefe1351055e517284b6c809"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/screenshots/0159-game-261007-204350.png",
+          "sha256": "efdd3157431f0d6be2ccd28a5e7cc860adb542618b5d87fe02c8579350a7ae3e"
+        }
+      ],
+      "screenshot_review_basis": "Reviewed by the gameplay operator; hashes independently bound by assembler. No relabelling as assembler visual review.",
+      "ordinary_world_save_log": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/logs/normal-world-save.json",
+        "sha256": "0c41d6dc0eda2006fd7683c42a5571fe9efa5c19fb60d2b81e8d788457f45b22"
+      },
+      "independent_reviews": [
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-snes-control-review.md",
+          "sha256": "c9545781ae0bd2b49d03c3f29a74864e63764f7b50dcfce295afb3fa29629132"
+        },
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-snes-control-review.json",
+          "sha256": "af6aeefa2b60f6fe5b03ae3a16070825937fb76fe78d9902b627dc4abe68b8fc"
+        },
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-snes-control-review-frozen.json",
+          "sha256": "429a35f4bcf546c9f9b5fa2bdf6f2706beb8a9aebfc0feb81000ce9a257d5d47"
+        },
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-snes-control-review-reload.json",
+          "sha256": "ee3b8c2fdadd9f7ed8079ffc0d6931778bdfad716d2758be259df3ce7cba2c54"
+        }
+      ],
+      "limits": "Native progression only; no transfer admission or write ownership established. Gameplay/menu/scene interpretation and raw/resource delta review remain separate from exact reload comparisons."
+    },
+    {
+      "id": "native-tata-ds",
+      "status": "stopped-ancestry-and-byte-contract-reviewed",
+      "gameplay_review_status": "operator-reviewed visuals; independent raw/resource review complete",
+      "source": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6"
+      },
+      "frozen": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.json",
+        "sha256": "5016705dea961c027d96b2acbe9e27c12a036971bef735daf863f155d2a7c69c"
+      },
+      "frozen_input_log": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world-inputs.jsonl",
+        "sha256": "16977ed22a11514dcb45d72e1ec005293347b641404aa213520c65af9eaf0bd0"
+      },
+      "source_snapshot": {
+        "save_count": 28,
+        "counter": 90,
+        "world": [
+          497,
+          31,
+          65,
+          1
+        ],
+        "all_three_locations": [
+          [
+            497,
+            31,
+            65,
+            1
+          ],
+          [
+            135,
+            0,
+            9,
+            3
+          ],
+          [
+            135,
+            62,
+            9,
+            2
+          ]
+        ],
+        "events_007_074_1CF": [
+          0,
+          0,
+          0
+        ],
+        "frozen_raw_world_save_problems": [],
+        "resources": {
+          "gold": 4314,
+          "save_count": 28,
+          "silver_points": 5,
+          "cat_food": 0
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 13,
+            "current_hp": 57,
+            "max_hp": 232,
+            "current_mp": 22,
+            "max_mp": 32,
+            "exp": 4840,
+            "total_tp": 212
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 174,
+            "max_hp": 200,
+            "current_mp": 18,
+            "max_mp": 36,
+            "exp": 5078,
+            "total_tp": 163
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 142,
+            "max_hp": 205,
+            "current_mp": 0,
+            "max_mp": 34,
+            "exp": 4444,
+            "total_tp": 123
+          }
+        },
+        "predicate_qualification": "World-save predicate uses the complete actual save slot, including DS world copies and modes; a partial RAM-capture overlay is not substituted."
+      },
+      "frozen_snapshot": {
+        "save_count": 29,
+        "counter": 93,
+        "world": [
+          497,
+          53,
+          73,
+          1
+        ],
+        "all_three_locations": [
+          [
+            497,
+            53,
+            73,
+            1
+          ],
+          [
+            145,
+            20,
+            31,
+            0
+          ],
+          [
+            145,
+            19,
+            30,
+            0
+          ]
+        ],
+        "events_007_074_1CF": [
+          0,
+          0,
+          0
+        ],
+        "frozen_raw_world_save_problems": [],
+        "resources": {
+          "gold": 4474,
+          "save_count": 29,
+          "silver_points": 5,
+          "cat_food": 0
+        },
+        "active_characters": {
+          "Crono": {
+            "level": 13,
+            "current_hp": 222,
+            "max_hp": 232,
+            "current_mp": 32,
+            "max_mp": 32,
+            "exp": 4904,
+            "total_tp": 216
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 200,
+            "max_hp": 200,
+            "current_mp": 36,
+            "max_mp": 36,
+            "exp": 5142,
+            "total_tp": 167
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 205,
+            "max_hp": 205,
+            "current_mp": 32,
+            "max_mp": 34,
+            "exp": 4508,
+            "total_tp": 127
+          }
+        },
+        "predicate_qualification": "World-save predicate uses the complete actual save slot, including DS world copies and modes; a partial RAM-capture overlay is not substituted."
+      },
+      "session": {
+        "session": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/session.json",
+          "sha256": "8222903eec089cab0aa5bd81820e9b79bc3759c43722a0939333a77cdd74f9f5"
+        },
+        "immutable_input": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/input.save",
+          "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6"
+        },
+        "actions": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/actions.jsonl",
+          "sha256": "5fb791c6ae4e7c9731e305ae94093e92d3b131fe8d28bcc682028b6811fc17a4"
+        },
+        "processes": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/logs/processes.jsonl",
+          "sha256": "c8dbccf30a528a21886f402cde55228cfa690a73b76e93532e832f675ba84254"
+        },
+        "qualified_runtime_payloads": {
+          "executable": {
+            "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+            "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+          },
+          "core": {
+            "path": "local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+            "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2"
+          },
+          "rom": {
+            "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+            "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+          },
+          "config": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/config/retroarch.cfg",
+            "sha256": "bdabb822e577d9c1efcb8b8fa5ec182ed439c256c3f56ea2b17a97c3b8c35416"
+          },
+          "core_options": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/config/core-options.cfg",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "recorded_creation_git_metadata": {
+          "commit": "0ef497bf92384d2be6973b5fdd961fea2817491d",
+          "dirty": false
+        },
+        "qualification": "Creation Git metadata is preserved as recorded; loaded-module or later command provenance requires separate review."
+      },
+      "reload_session": {
+        "session": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/session.json",
+          "sha256": "d7597388b80c79673de577eef1ef45a59d8fc28ee2d7ecd2320ed0045a84a8ed"
+        },
+        "immutable_input": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/input.save",
+          "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e"
+        },
+        "actions": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/actions.jsonl",
+          "sha256": "8e2c20189bf3ae1c9ec8e50ddb804381ef640bef7d908aa57d4890d4f51103d7"
+        },
+        "processes": {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/logs/processes.jsonl",
+          "sha256": "0aa204c5a4d2ec346b67b097e8190cb57e29e349b7d5ca6e5fe233e61eb11e53"
+        },
+        "qualified_runtime_payloads": {
+          "executable": {
+            "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+            "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+          },
+          "core": {
+            "path": "local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+            "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2"
+          },
+          "rom": {
+            "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+            "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+          },
+          "config": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/config/retroarch.cfg",
+            "sha256": "eb8d544a706812b905d50b65f5cd4493543811ea7a0c4cd3f32c0894e946ee4e"
+          },
+          "core_options": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-reload-01/config/core-options.cfg",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "recorded_creation_git_metadata": {
+          "commit": "0ef497bf92384d2be6973b5fdd961fea2817491d",
+          "dirty": false
+        },
+        "qualification": "Creation Git metadata is preserved as recorded; loaded-module or later command provenance requires separate review."
+      },
+      "scene_capture_timeline": [
+        {
+          "label": "pre-tata",
+          "frame": 3528,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/capture.json",
+            "sha256": "a860c5e2705da3c69b80ddb9cc0f010fa729b4f8fadbd2fb6e3ecfcc93499800"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/events.bin",
+            "sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0"
+          },
+          "counter": 90,
+          "captured_regions": {
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/events.bin",
+              "sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/locals.bin",
+              "sha256": "24eb0e8c54dedb3e3a9bc864117161d3c4957c8caa120d57fa736d4be50067b1"
+            },
+            "location_primary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/location_primary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "location_secondary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/location_secondary.bin",
+              "sha256": "63fd7836e7120219126c42548d84c6c0bf221ab7615ba81569ef13bd422ecf5e"
+            },
+            "location_tertiary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/location_tertiary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "roster_joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/roster_joined.bin",
+              "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/inventory.bin",
+              "sha256": "a1738e7789bd83901c8b95bd4b63ebae5e43f2a8f2e3d6876026a9168d132d68"
+            },
+            "keys": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/keys.bin",
+              "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/gold.bin",
+              "sha256": "51dd6795d36a894b05872af4b43e8d2e700037109479be0a522c14fa931da24a"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/characters.bin",
+              "sha256": "f1b3c036b9c009dfe1062331ffa5a43ca5db12f8f9836cf3630c2afcec6f457b"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/names.bin",
+              "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/pre-tata/techs.bin",
+              "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "first-tata-dialogue",
+          "frame": 3770,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/capture.json",
+            "sha256": "7b2940088f459cc042e1e4290351f4cd36550dec399848f4d76ffd605a73130c"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/events.bin",
+            "sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0"
+          },
+          "counter": 90,
+          "captured_regions": {
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/events.bin",
+              "sha256": "9602c1b75aa363f375b9f9a754379f3e8453e22cada3be36ae98d3dea3a8e9a0"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/locals.bin",
+              "sha256": "6347a7fc5b7a80948f38bc9f86888765affe65e24bed9852d5b1b8b59d10e0fa"
+            },
+            "location_primary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/location_primary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "location_secondary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/location_secondary.bin",
+              "sha256": "63fd7836e7120219126c42548d84c6c0bf221ab7615ba81569ef13bd422ecf5e"
+            },
+            "location_tertiary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/location_tertiary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "roster_joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/roster_joined.bin",
+              "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/inventory.bin",
+              "sha256": "a1738e7789bd83901c8b95bd4b63ebae5e43f2a8f2e3d6876026a9168d132d68"
+            },
+            "keys": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/keys.bin",
+              "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/gold.bin",
+              "sha256": "51dd6795d36a894b05872af4b43e8d2e700037109479be0a522c14fa931da24a"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/characters.bin",
+              "sha256": "f1b3c036b9c009dfe1062331ffa5a43ca5db12f8f9836cf3630c2afcec6f457b"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/names.bin",
+              "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-tata-dialogue/techs.bin",
+              "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "tata-warning-full",
+          "frame": 5768,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/capture.json",
+            "sha256": "f25a8580a0c4a944bc8b87412686ed31d770cb64a0f1f88a052a16c12da2962c"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/events.bin",
+            "sha256": "1674dfd537f3f84e2d8057db18e7899be42b6db3827a41e167710b8229587bc9"
+          },
+          "counter": 90,
+          "captured_regions": {
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/events.bin",
+              "sha256": "1674dfd537f3f84e2d8057db18e7899be42b6db3827a41e167710b8229587bc9"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/locals.bin",
+              "sha256": "af1d81a091cac1da22e38db5ef34fbca322f6bbf3aeed4d5cdbef8b33d190d4d"
+            },
+            "location_primary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/location_primary.bin",
+              "sha256": "2c2600f63854b449dce4b891e0e7564945701834f6fc3a196cb15b88d3cd58bd"
+            },
+            "location_secondary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/location_secondary.bin",
+              "sha256": "63fd7836e7120219126c42548d84c6c0bf221ab7615ba81569ef13bd422ecf5e"
+            },
+            "location_tertiary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/location_tertiary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "roster_joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/roster_joined.bin",
+              "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/inventory.bin",
+              "sha256": "a1738e7789bd83901c8b95bd4b63ebae5e43f2a8f2e3d6876026a9168d132d68"
+            },
+            "keys": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/keys.bin",
+              "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/gold.bin",
+              "sha256": "8616ad502ed50fbdb1060a417d9a4d0e667eaa24e19f3aef7322748bc33d8d7e"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/characters.bin",
+              "sha256": "9e93c41556cd80ca855d85def94d9325a441d1a083d98d535c9c354c9483bdc4"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/names.bin",
+              "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/tata-warning-full/techs.bin",
+              "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "first-5d",
+          "frame": 8108,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/capture.json",
+            "sha256": "bcb8057a4b54adf5395b605859a122a842b4efb2097fa3d525d0fb6d38978eb0"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/events.bin",
+            "sha256": "00669149ad6f252c28c49e3605b8bbe00a780c28cdc5f27becf5e95468126410"
+          },
+          "counter": 93,
+          "captured_regions": {
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/events.bin",
+              "sha256": "00669149ad6f252c28c49e3605b8bbe00a780c28cdc5f27becf5e95468126410"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/locals.bin",
+              "sha256": "3089656afec339cd7bb7c206b9a499e92d2f0d195c1cd64836ec3f7dd7f91dd5"
+            },
+            "location_primary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/location_primary.bin",
+              "sha256": "2c2600f63854b449dce4b891e0e7564945701834f6fc3a196cb15b88d3cd58bd"
+            },
+            "location_secondary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/location_secondary.bin",
+              "sha256": "63fd7836e7120219126c42548d84c6c0bf221ab7615ba81569ef13bd422ecf5e"
+            },
+            "location_tertiary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/location_tertiary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "roster_joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/roster_joined.bin",
+              "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/inventory.bin",
+              "sha256": "a1738e7789bd83901c8b95bd4b63ebae5e43f2a8f2e3d6876026a9168d132d68"
+            },
+            "keys": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/keys.bin",
+              "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/gold.bin",
+              "sha256": "df1f89ef0ee8635038d5767abaed8523d94a19c3a4b0c0ad692330d9111bd92d"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/characters.bin",
+              "sha256": "b88b3a56fc8997f47205181825c38447844b768e4cab47609c187f972c2f2917"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/names.bin",
+              "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/first-5d/techs.bin",
+              "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "true-final-world-before-save",
+          "frame": 9158,
+          "capture": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/capture.json",
+            "sha256": "a0ee7461eb44be40e143df83b07a2931a0c5e13c57ec93f657c4d2a28ccbabdd"
+          },
+          "events": {
+            "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/events.bin",
+            "sha256": "00669149ad6f252c28c49e3605b8bbe00a780c28cdc5f27becf5e95468126410"
+          },
+          "counter": 93,
+          "captured_regions": {
+            "events": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/events.bin",
+              "sha256": "00669149ad6f252c28c49e3605b8bbe00a780c28cdc5f27becf5e95468126410"
+            },
+            "locals": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/locals.bin",
+              "sha256": "64b5f12b903c44b7ddea4532bbbda21ab8f7d44ef1295f9919e876c33e7b6af2"
+            },
+            "location_primary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/location_primary.bin",
+              "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+            },
+            "location_secondary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/location_secondary.bin",
+              "sha256": "4c07fd07a1b5d610933fab06866d94f7f21641fddcd191cc3cba187e8d88157c"
+            },
+            "location_tertiary": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/location_tertiary.bin",
+              "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+            },
+            "roster_joined": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/roster_joined.bin",
+              "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+            },
+            "inventory": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/inventory.bin",
+              "sha256": "a1738e7789bd83901c8b95bd4b63ebae5e43f2a8f2e3d6876026a9168d132d68"
+            },
+            "keys": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/keys.bin",
+              "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64"
+            },
+            "gold": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/gold.bin",
+              "sha256": "df1f89ef0ee8635038d5767abaed8523d94a19c3a4b0c0ad692330d9111bd92d"
+            },
+            "characters": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/characters.bin",
+              "sha256": "b88b3a56fc8997f47205181825c38447844b768e4cab47609c187f972c2f2917"
+            },
+            "names": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/names.bin",
+              "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163"
+            },
+            "techs": {
+              "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/captures/true-final-world-before-save/techs.bin",
+              "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+            }
+          },
+          "events_007_074_1CF": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "raw_512_event_delta_source_to_frozen": [
+        {
+          "offset": 0,
+          "source": 90,
+          "frozen": 93
+        },
+        {
+          "offset": 494,
+          "source": 65,
+          "frozen": 16
+        }
+      ],
+      "independent_settled_resource_gains": {
+        "active_exp_each": 64,
+        "active_tp_each": 4,
+        "reserve_exp_each": 48,
+        "gold": 160
+      },
+      "inventory_source_to_frozen_raw_delta": [
+        {
+          "offset": 1050,
+          "source": 3,
+          "frozen": 2
+        }
+      ],
+      "optional_keys_roster_names_techs_gear_stable": true,
+      "protocol": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-protocol.json",
+        "sha256": "7dbc51021e24068e370c1340b8493ce2263a927ce46769a2b9dd37d3f3217e09"
+      },
+      "helper": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/battle_ds_tata.py",
+        "sha256": "71060e65f0f380b1a2eed867fc58d412855591350749ca0d06989901bf3acd4b"
+      },
+      "operator_reviewed_screenshots": [
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0001-game-261007-204644.png",
+          "sha256": "75e62d63d49a1aead16549e32068dad59cb3ef1f60996b36d684dee5ef4eb17a"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0003-game-261007-204711.png",
+          "sha256": "a402749a2254c4cd9a5c97c5ceb1b666943e3a0f32a5320a229470ce845448fe"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0004-game-261007-204738.png",
+          "sha256": "5b1a0d39365496e5147cd596c42dd3f87e1cb99c2cc50d883194420dca4345ee"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0005-game-261007-204802.png",
+          "sha256": "00f3bdcea9480d01d7dcaf0923a6945626337642dd9b3f59d594c4ce2a00f6af"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0012-game-261007-205043.png",
+          "sha256": "9972ad2fe414846c192eb0ecf6d6500941ab4c96779c11dbc429a75a15159032"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0013-game-261007-205106.png",
+          "sha256": "acfa3d867b4ad0c323d893f00801fdd2542794ceb7b2199a28e2d60094491299"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0014-game-261007-205138.png",
+          "sha256": "6eacce054c75288561310362d24b6b50f2eb72882728148f13d0cd9c06fbeb57"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0016-game-261007-205211.png",
+          "sha256": "a3e02e195a843b73bf737314648f7d3af2ae6fbc414407ec92cc334611a7d746"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0018-game-261007-205219.png",
+          "sha256": "b3590e6ec0e6fe99a8301c60484985225fad7f4a23bf60195448fe746f4d3045"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0023-game-261007-205337.png",
+          "sha256": "9b5f6ecf1390151bc7792be7d4ce29a9ee850301c5239439f4a9ecdcb13ec4d4"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0025-game-261007-205408.png",
+          "sha256": "e90dc5ec218495f2410b19a561d209ab9d9dcf0f9dbf320f7d194be95c1409f8"
+        },
+        {
+          "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/screenshots/0026-game-261007-205436.png",
+          "sha256": "205be1efad76f90598b39c580df8150b7c67cf75bdc46c0b9744f42abebae170"
+        }
+      ],
+      "screenshot_review_basis": "Reviewed by the gameplay operator; hashes independently bound by assembler. No relabelling as assembler visual review.",
+      "ordinary_world_save_log": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/logs/normal-world-save.json",
+        "sha256": "0c41d6dc0eda2006fd7683c42a5571fe9efa5c19fb60d2b81e8d788457f45b22"
+      },
+      "independent_reviews": [
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-ds-control-review.md",
+          "sha256": "5edbe3961bcd67b1bb9430008755ceee05f692c4867bc1e8ffdb3db2f864440e"
+        },
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-ds-control-review.json",
+          "sha256": "55a877db03952025af196b6fd3e79ea864fbcca54b6ffa08ed196d08d9ecf04f"
+        },
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-ds-control-review-frozen.json",
+          "sha256": "0c3d0d64e7570d388af27592e4f6bc81aba05f6f4c67d2e7b2946b40fc42d819"
+        },
+        {
+          "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/native-ds-control-review-reload.json",
+          "sha256": "577e191c33c43c5f4de87141563f7a09accdcab121575a5b7ee2d26f4b4f653e"
+        }
+      ],
+      "limits": "Native progression only; no transfer admission or write ownership established. Gameplay/menu/scene interpretation and raw/resource delta review remain separate from exact reload comparisons."
+    }
+  ],
+  "pending_controls": [],
+  "reload_case_count": 4,
+  "reload_validation_passed": true,
+  "conversion_admission": false,
+  "journal": {
+    "path": "local-data/runtime-probe/native-tata-control-20261007/journal.log",
+    "sha256": "2da782af2506221d7f9e6fd30818f6d983498b71acf522e8f421c04c1108ccdc"
+  },
+  "consumer_audit": {
+    "artifacts": [
+      {
+        "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-consumers-review.md",
+        "sha256": "15ab471f39858187950207791a3c39eaf58b36dc5fc42fbdc3e6d8362987203e"
+      },
+      {
+        "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-consumers-counter.json",
+        "sha256": "6d74df310dbe4c29c2ebd07e84e933ea17f2376e8715207fbc2c000f466fcfc2"
+      },
+      {
+        "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-consumers-indirect-local.json",
+        "sha256": "4c422626ddad74c9a3c3abdd37c01fcd628c842734b4fe9d5ef91925c600cd5b"
+      },
+      {
+        "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-consumers-engine.json",
+        "sha256": "0f8bfe0d75e2dba0749cf42085c03b67276c0608c73c110ae6039f200b83926c"
+      },
+      {
+        "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-consumers-engine-followup.json",
+        "sha256": "99326be4cd303b8015beb570051bf19787d74d4a6c849dd267496800108ca148"
+      },
+      {
+        "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-consumers-snes-counter-long.json",
+        "sha256": "098d55f0f6994d54692d25858b8cf68d947c76fe0e0149526ee85095b9f68323"
+      }
+    ],
+    "qualification": "Four paired direct script predicates distinguish 5A/5D: Tata non-repeat, inn clue, and bridge 086/087 music. They are prospective receiving checks, not played converted checks. Decoder errors, indirect aliases, legacy shadow and non-exhaustive engine scans remain explicit limits."
+  },
+  "operator_review": {
+    "basis": "Parent gameplay screenshot/state review recorded in hash-bound journal; builder independently checks saved/captured bytes and lifecycle. Visual observations are not relabelled as independent builder review.",
+    "SNES": "Approach Goblin/Bellbird win plus two scene battles; Lucca Fire menu/target/animation and MP23\u219221; active transformed target7 defeated despite stale old Ogan3 HP. No item use, return without extra battle.",
+    "DS": "One confirmed active-party Shelter, no approach battle, two scene wins. Actual Fire owner2/index2 costs2MP; slot7 header71 targeted, but screenshot0023 still displays Ogan label. Extra dumped slot11 is outside valid0..10. Route obstacle led to replan; no extra battle on return.",
+    "qualification": "Not every queued physical attack is certified as execution; neither parser success nor ordinary-save ancestry claims a repeated full input replay. Raw DS reload exit2 arose from known eight unexpected opaque cleanup triples; explicit exact review accepted them before subsequent inputs/stop, without retry or new masks.",
+    "excluded_capture": "DS final-world-before-save frame8797 is field091 and excluded; true-final-world-before-save frame9158 is actual world. ev3a overlay retains uncaptured source world bytes and cannot establish a complete live world-mode predicate; actual frozen raw save is used."
+  },
+  "independent_review_confirmation": "Parent confirmed both stopped independent native controls and final source-state/consumer reports; final DS closure artifact reviewed after writer completion, 2026-10-08 03:02 UTC.",
+  "design_review": {
+    "artifact": {
+      "path": "local-data/runtime-probe/denadoro-boundary-audit-20261007/tata-design-review.md",
+      "sha256": "c822b33f8f253166e7d5c6db7396f73ab4ce9504f9d241be971d8e0b971fc4db"
+    },
+    "qualification": "Prospective constraints only. The earlier review-time pending native status remains historical; current native completion is recorded separately. No conversion/profile extension or sidecar schema growth admitted."
+  }
+}

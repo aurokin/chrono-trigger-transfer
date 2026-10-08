@@ -26,6 +26,10 @@ continues one SNES-first save family through that route, using normal
 game-written saves as the next conversion inputs. Other starting orders and
 later campaign progression remain unverified.
 
+[Paired native Tata controls](docs/implementation/native-tata-validation.md)
+now isolate the next `5A` → `5D` boundary and pass normal world-save reloads.
+Converted continuations and returns at `5D` remain unverified and unadmitted.
+
 Later campaign progression (Denadoro onward), several character behavior families
 and independent release acceptance remain open. Passing file checks or loading a
 save does not establish a faithful continuation.

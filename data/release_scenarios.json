@@ -1217,6 +1217,16 @@
       "docs": [
         "docs/implementation/native-campaign-ds.md"
       ]
+    },
+    {
+      "id": "native-tata-counter-controls",
+      "note": "Independent native SNES and DS Tata scene chains isolate counter 5A to 5D from Gauntlet and chest flags. Each has an original load and a fresh normal-world-save reload; SNES regions are exact and DS retains only its eight predeclared character cleanup triples. This evidence adds no conversion admission.",
+      "offline_manifests": [
+        "data/native_tata_reload_cases.json"
+      ],
+      "docs": [
+        "docs/implementation/native-tata-validation.md"
+      ]
     }
   ],
   "unadvertised_profiles": [

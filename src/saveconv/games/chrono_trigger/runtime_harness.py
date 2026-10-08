@@ -30,6 +30,7 @@ from saveconv.core.retroarch_session import (
     load_session,
     port_is_free,
     process_state,
+    session_lock,
     sha256_file,
     step,
     stop,
@@ -446,8 +447,9 @@ def reload(
         parent={"session": str(parent.root), "frozen": label, "sha256": record["sha256"]},
         nav_rom=Path(nav_rom) if isinstance(nav_rom, str) else None,
     )
-    launch(child)
-    result = boot(child, slot, boot_tokens)
+    with session_lock(child):
+        launch(child)
+        result = boot(child, slot, boot_tokens)
     return {"session": str(child.root), **result}
 
 

@@ -9,7 +9,7 @@ from typing import cast
 import pytest
 
 from saveconv.core.retroarch import RuntimeControlError, StepResult
-from saveconv.core.retroarch_session import Session, SessionError
+from saveconv.core.retroarch_session import Session, SessionError, session_lock
 from saveconv.games.chrono_trigger import runtime_harness as harness
 from saveconv.games.chrono_trigger.adapters import ds, snes
 
@@ -240,9 +240,13 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
         events.append(f"stop {session.root.name}")
 
     def launch(session: Session) -> None:
+        with pytest.raises(SessionError, match="another controller"), session_lock(session):
+            pass
         events.append(f"launch {session.root.name}")
 
-    def boot(_session: Session, slot: int, _tokens: tuple[str, ...] | None) -> dict[str, object]:
+    def boot(session: Session, slot: int, _tokens: tuple[str, ...] | None) -> dict[str, object]:
+        with pytest.raises(SessionError, match="another controller"), session_lock(session):
+            pass
         return {"capture": "boot-0", "slot": slot, "passed": True}
 
     monkeypatch.setattr(harness, "process_state", state)
@@ -259,6 +263,8 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
     assert events == ["stop session", "launch child"]
     assert result["session"] == str((tmp_path / "child").resolve())
     child = harness.load(tmp_path / "child")
+    with session_lock(child):
+        pass
     assert child.save_file.read_bytes() == _snes_save(2)
     assert child.record["parent"] == {
         "session": str(parent.root),
@@ -279,6 +285,40 @@ def test_reload_starts_a_child_session_from_the_frozen_bytes(
     (parent.root / "frozen" / "saved.srm").write_bytes(b"tampered")
     with pytest.raises(SessionError, match="no longer matches"):
         harness.reload(parent, "saved", tmp_path / "child-3", 1)
+
+
+def test_reload_releases_child_lock_after_boot_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    parent = _session(tmp_path, "snes", _snes_save(1))
+    game = FakeGame(bytearray(), save_file=parent.save_file, written=_snes_save(2))
+    _use(monkeypatch, game)
+    harness.freeze(parent, "saved", 1)
+
+    def state(_session: Session) -> dict[str, object]:
+        return {"record": None}
+
+    def free(_port: int) -> bool:
+        return True
+
+    def launch(_session: Session) -> None:
+        pass
+
+    def fail_boot(
+        session: Session, _slot: int, _tokens: tuple[str, ...] | None
+    ) -> dict[str, object]:
+        with pytest.raises(SessionError, match="another controller"), session_lock(session):
+            pass
+        raise SessionError("boot identity check failed")
+
+    monkeypatch.setattr(harness, "process_state", state)
+    monkeypatch.setattr(harness, "port_is_free", free)
+    monkeypatch.setattr(harness, "launch", launch)
+    monkeypatch.setattr(harness, "boot", fail_boot)
+    with pytest.raises(SessionError, match="boot identity check failed"):
+        harness.reload(parent, "saved", tmp_path / "child", 1)
+    with session_lock(harness.load(tmp_path / "child")):
+        pass
 
 
 def test_load_rejects_unknown_platforms(tmp_path: Path) -> None:

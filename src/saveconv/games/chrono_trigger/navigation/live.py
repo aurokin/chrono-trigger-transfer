@@ -28,7 +28,6 @@ from saveconv.games.chrono_trigger.runtime_harness import DS_POINTER_WINDOW
 
 READ_CHUNK = 2048
 WORLD_MAPS = range(0x1F0, 0x1F8)
-NO_WORLD_EXIT = 0xFFFF
 
 Position = tuple[int, int, int, int]  # map, x, y, walk level
 
@@ -69,6 +68,7 @@ class Driver:
     slopes: bytes
     log: list[str] = field(default_factory=list[str])
     level: int = 1  # DS walk level, derived from the tile under the leader
+    world_rom_verified: bool = field(default=False, init=False, repr=False)
 
     @property
     def ds(self) -> bool:
@@ -201,9 +201,6 @@ class Driver:
         if self.ds:
             return x % 8 == 0 and y % 8 == 0
         return self.arrival_tile() == (x >> 3, y >> 3)
-
-    def world_trigger(self) -> int:
-        return self.word(self.layout.world_trigger)
 
 
 def show(driver: Driver, window: tuple[int, int, int, int] | None = None) -> str:

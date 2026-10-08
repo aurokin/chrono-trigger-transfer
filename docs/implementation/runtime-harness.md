@@ -120,8 +120,12 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
 - **`route`** floods the live grid to find the exits this room reaches, then runs
   a shortest-hop search over (map, arrival tile). Other rooms are flooded on ROM
   planes as loaded, and world maps on the live world grid once visited. It walks
-  one exit per hop. On a world map it walks the 2x2 exit and presses A once the
-  matched-exit variable is set. A room flooded live is reused only for the same
+  one exit per hop. On the current world it validates the native exit table
+  against ROM identities, reads live enabled flags and freezes them for the search.
+  It walks the selected 2x2 exit and presses A only when the native matcher equals
+  that record's byte offset (`7*index` SNES, `8*index` DS). Table identity, the
+  enabled flag and the matcher are rechecked immediately before every A.
+  A room flooded live is reused only for the same
   arrival tile. `--tile` walks like `nav`, in world tiles on a world map. A world
   `--tile` counts as reached only from an arrival whose world region holds it, so
   600 A.D. world (35, 30), cut off north of Guardia Forest, is reached through
@@ -129,6 +133,17 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
   and caches nothing across runs. After a transition onto a world map it waits
   until the world position equals the arrival tuple and the world buffers no
   longer hold the field planes (DS: 16 frames later).
+
+Current-world exit reads require a paused, stable frame/map and two identical
+complete native table captures; invalid tables stop navigation before entry.
+SNES tables must exactly match the qualified ROM except enabled bit `80`.
+DS automatic world entry is currently qualified only for the USA ROM's world
+`1F1`: all 75 native records are checked, while only the 74 shared records enter
+the routing graph. The DS-only extra record remains excluded. Other DS worlds
+refuse automatic entry; world walking and routes already at their goal remain
+available. Unvisited worlds retain conservative ROM predictions, so a route
+through an unvisited world can still miss an entrance enabled by live scripts.
+No story value is used to infer flags, and no save or game memory is patched.
 
 | Data | SNES (WRAM offset) | DS (main RAM) |
 |---|---|---|
@@ -139,7 +154,8 @@ rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
 | Walk level | `0155` | derived from the tile underfoot |
 | Solid objects | count `12000`, `0F00`, `1100` bit 7, `1B01` bit 0 | not modelled |
 | World blocks, properties | `5800`, `7000` | `1D3800`, `1D5000` |
-| World leader pixels, matched exit | `0283`/`0285`, `1B32` | `1DE283`/`1DE285`, `1DFB32` |
+| World leader pixels | `0283`/`0285` | `1DE283`/`1DE285` |
+| Native exit count / table / matcher | `1B38` / `7E00` / `1B32` | low + `1B38` / high + `5E00` / low + `1B32`; high/low/writer pointers at core `7B518`/`7B520`/`773B4` |
 | Walk speed per frame | 0x10 | 0x20, input lands one frame late; 0x10 on ladders (P1 shape 0x1E) |
 
 Validated on September 30. On SNES (office save), `nav` crossed 0x1D,

@@ -21,11 +21,11 @@ from saveconv.games.chrono_trigger.navigation.field import (
     simulate,
 )
 from saveconv.games.chrono_trigger.navigation.live import (
-    NO_WORLD_EXIT,
     WORLD_MAPS,
     Driver,
     Position,
 )
+from saveconv.games.chrono_trigger.navigation.rom import NavigationError
 from saveconv.games.chrono_trigger.navigation.world import (
     DIRECTIONS,
     ENTRY_PARITY,
@@ -36,6 +36,7 @@ from saveconv.games.chrono_trigger.navigation.world import (
     step_runs,
 )
 from saveconv.games.chrono_trigger.navigation.world import plan as world_plan
+from saveconv.games.chrono_trigger.navigation.world_live import read_world_exits
 
 EXIT_RESULTS = frozenset({"exit-taken", "map-change", "teleport"})
 STALL_TOLERANCE = 0x20  # raw units a run may end away from its prediction
@@ -345,18 +346,37 @@ def _step_off_and_back(driver: Driver, tile: Tile) -> None:
             return
 
 
-def _registered(driver: Driver, tile: Tile) -> bool:
-    """A world exit registers only when a completed step ends on a trigger spot."""
+@dataclass(frozen=True)
+class WorldEntry:
+    """The admitted native record selected by the route, not any overlapping trigger."""
+
+    world: int
+    index: int
+    references: tuple[bytes, ...]
+
+    def matched(self, driver: Driver) -> bool:
+        snapshot = read_world_exits(driver, self.world, self.references)
+        if not 0 <= self.index < len(snapshot.enabled) or not snapshot.enabled[self.index]:
+            raise NavigationError("selected world exit is absent or disabled")
+        return snapshot.matcher == self.index * snapshot.stride
+
+
+def _registered(driver: Driver, tile: Tile, entry: WorldEntry) -> bool:
+    """Only the selected native byte offset admits a confirmation."""
     driver.press("none:8")
-    if driver.world_trigger() != NO_WORLD_EXIT:
+    if entry.matched(driver):
         return True
     _step_off_and_back(driver, tile)
-    return driver.world_trigger() != NO_WORLD_EXIT
+    return entry.matched(driver)
 
 
-def _confirm(driver: Driver, leaving: Leaving) -> dict[str, object] | None:
+def _confirm(driver: Driver, leaving: Leaving, entry: WorldEntry) -> dict[str, object] | None:
     for attempt in range(3):  # A is ignored until the last step has fully stopped
         driver.press("none:16")
+        if driver.map_id() != entry.world:
+            return describe("map-change", driver.state(), driver)
+        if not entry.matched(driver):
+            return None
         driver.press("a:6")
         after = settle(driver, limit=400 if attempt == 0 else 120, leaving=leaving)
         if after[0] != leaving[0]:
@@ -381,29 +401,39 @@ def _world_dry_run(driver: Driver, here: Tile, tiles: list[Tile]) -> dict[str, o
 
 
 def world_nav(
-    driver: Driver, rect: tuple[int, int, int, int], *, enter: bool, dry_run: bool = False
+    driver: Driver,
+    rect: tuple[int, int, int, int],
+    *,
+    enter: bool,
+    dry_run: bool = False,
+    entry: WorldEntry | None = None,
 ) -> dict[str, object]:
-    """Walk onto a world rectangle; with ``enter``, confirm with A until the map changes.
+    """Walk onto a world rectangle; automatic entry requires a validated selected record.
 
-    Only some tiles of a 2x2 world exit register it, so each tile is tried in turn and
-    A is pressed only once the matched-exit variable is set.
+    Parity orders candidate tiles. Only the actual native matcher permits A, and
+    the selected record's identity and enabled flag are rechecked before each A.
     """
     start_map, x, y = driver.world_position()
+    if enter:
+        if entry is None or entry.world != start_map:
+            raise NavigationError("world entry requires the selected source-world record")
+        entry.matched(driver)
     tiles = rect_tiles(driver, rect)
     if dry_run:
         return _world_dry_run(driver, (x >> 3, y >> 3), tiles)
     if not enter:
         status, here = walk_world(driver, set(tiles), start_map)
         return {"result": status, "map": hex(start_map), "tile": list(here), "inputs": driver.log}
+    assert entry is not None  # entering was admitted above
     for tile in tiles:
         status, _ = walk_world(driver, {tile}, start_map)
         if status == "map-change":
             break
-        if status == "arrived" and _registered(driver, tile):
+        if status == "arrived" and _registered(driver, tile, entry):
             # Leave from where A is pressed: after a long walk the start tile is
             # already far away, and settle would return before a slow fade ends.
             _, here_x, here_y = driver.world_position()
-            entered = _confirm(driver, (start_map, here_x << 5, here_y << 5))
+            entered = _confirm(driver, (start_map, here_x << 5, here_y << 5), entry)
             if entered is not None:
                 return entered
     m, x, y = driver.world_position()

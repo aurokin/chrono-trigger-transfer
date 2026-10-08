@@ -31,16 +31,19 @@ from saveconv.games.chrono_trigger.navigation.rom import (
     NavigationError,
     exits,
     rom_planes,
+    world_records,
 )
 from saveconv.games.chrono_trigger.navigation.walk import (
     EXIT_RESULTS,
     FieldWalk,
+    WorldEntry,
     describe,
     navigate,
     settle,
     world_nav,
 )
 from saveconv.games.chrono_trigger.navigation.world import ENTRY_PARITY, World, distances
+from saveconv.games.chrono_trigger.navigation.world_live import read_world_exits
 
 HOP_COST = 2000
 UNKNOWN_WALK = 300  # frames assumed for a room nobody could flood
@@ -136,11 +139,15 @@ class Router:
     )
     _exits: dict[int, tuple[Exit, ...]] = field(default_factory=dict[int, tuple[Exit, ...]])
 
+    _world_overlay: tuple[int, tuple[Exit, ...]] | None = None
+
     @property
     def parity(self) -> Tile:
         return ENTRY_PARITY["ds" if self.driver.ds else "snes"]
 
     def exits(self, m: int) -> tuple[Exit, ...]:
+        if self._world_overlay is not None and self._world_overlay[0] == m:
+            return self._world_overlay[1]
         if m not in self._exits:
             self._exits[m] = exits(self.rom, m)
         return self._exits[m]
@@ -171,13 +178,11 @@ class Router:
         return self.reaches(m, (px >> 3, py >> 3), tile)
 
     def known_room(self, m: int, arrival: Tile, doors: bool) -> Room | None:
+        if m in WORLD_MAPS:
+            world = self.worlds.get(m)
+            return None if world is None else world_room(self.exits(m), world, arrival, self.parity)
         room = self._explored(m, arrival)
-        if room is not None:
-            return room
-        if m not in WORLD_MAPS:
-            return self._rom_room(m, arrival, doors)
-        world = self.worlds.get(m)
-        return None if world is None else world_room(self.exits(m), world, arrival, self.parity)
+        return room if room is not None else self._rom_room(m, arrival, doors)
 
     def _explored(self, m: int, arrival: Tile) -> Room | None:
         """The room flooded live from this exact arrival tile earlier in the run."""
@@ -215,11 +220,25 @@ class Router:
         self, dest: int, *, tile: Tile | None = None, max_hops: int = 12, dry_run: bool = False
     ) -> dict[str, object]:
         """Walk exit by exit to ``dest``, then optionally to ``tile`` inside it."""
+        self._world_overlay = None
         self.driver.require_navigation()
+        try:
+            return self._route(dest, tile, max_hops, dry_run)
+        finally:
+            self._world_overlay = None
+
+    def _route(
+        self, dest: int, tile: Tile | None, max_hops: int, dry_run: bool
+    ) -> dict[str, object]:
+        # Validate the current world's table before settle can advance neutral frames.
+        m = self.driver.map_id()
+        if m in WORLD_MAPS and not (m == dest and self._at_goal(m, tile)):
+            self._refresh_world(m)
         hops: list[dict[str, object]] = []
         arrival: Tile | None = None
         for _ in range(max_hops + 1):
             position = self.driver.state() if dry_run else settle(self.driver)
+            self._world_overlay = None
             if position[0] == dest and self._at_goal(dest, tile):
                 return self._arrived(position, tile, dry_run, hops)
             if position[0] in WORLD_MAPS:
@@ -294,7 +313,23 @@ class Router:
             return {"result": "unexpected-map", **info}, None
         return {"result": "continue", **info}, (target.dest_x, target.dest_y)
 
+    def _refresh_world(self, m: int) -> tuple[bytes, ...]:
+        """Freeze current native flags for one search; predictions elsewhere stay ROM-owned."""
+        self._world_overlay = None
+        references = world_records(self.rom, m)
+        snapshot = read_world_exits(self.driver, m, references)
+        defaults = self.exits(m)
+        if len(defaults) != len(snapshot.enabled):
+            raise NavigationError("world exit reference and graph counts differ")
+        options = tuple(
+            replace(exit_, enabled=enabled)
+            for exit_, enabled in zip(defaults, snapshot.enabled, strict=True)
+        )
+        self._world_overlay = m, options
+        return references
+
     def _world_hop(self, m: int, dest: int, tile: Tile | None, dry_run: bool) -> dict[str, object]:
+        references = self._refresh_world(m)
         _, px, py = self.driver.world_position()
         world = self.worlds[m] = self.driver.world()
         reach = world_room(self.exits(m), world, (px >> 3, py >> 3), self.parity)
@@ -311,6 +346,15 @@ class Router:
         }
         if dry_run:
             return {"result": "planned", **info}
-        walk = world_nav(self.driver, (target.x, target.y, target.w, target.h), enter=True)
+        walk = world_nav(
+            self.driver,
+            (target.x, target.y, target.w, target.h),
+            enter=True,
+            entry=WorldEntry(m, index, references),
+        )
         info["nav"] = {key: walk[key] for key in ("result", "map", "tile")}
-        return {"result": "continue" if walk["result"] == "map-change" else "nav-failed", **info}
+        if walk["result"] != "map-change":
+            return {"result": "nav-failed", **info}
+        if self.driver.map_id() != target.dest_map:
+            return {"result": "unexpected-map", **info}
+        return {"result": "continue", **info}

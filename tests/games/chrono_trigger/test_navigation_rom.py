@@ -105,6 +105,33 @@ def test_field_and_world_exits_decode_records() -> None:
     assert rom.exits(image, 0x1F2) == ()
 
 
+def test_raw_world_references_preserve_bits_discarded_by_geometry(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    record = bytes((0x85, 0xC6, 0xA5, 0x7B, 0xC3, 10, 11))
+
+    def decoded(_rom: bytes, _address: int) -> bytes:
+        return bytes((1,)) + record
+
+    monkeypatch.setattr(rom, "decompress", decoded)
+    image = bytes(_image())
+    assert rom.world_records(image, 0x1F1) == (record,)
+    assert rom.world_exits(image, 0x1F1) == (Exit(10, 12, 2, 2, 0x17B, 10, 11, True),)
+    assert rom.world_records(image, 0x1F2) == ()
+
+
+@pytest.mark.parametrize("data", [b"", bytes((2,)) + bytes(7)])
+def test_raw_world_reference_list_must_include_all_declared_records(
+    monkeypatch: pytest.MonkeyPatch, data: bytes
+) -> None:
+    def decoded(_rom: bytes, _address: int) -> bytes:
+        return data
+
+    monkeypatch.setattr(rom, "decompress", decoded)
+    with pytest.raises(NavigationError, match="truncated"):
+        rom.world_records(bytes(_image()), 0x1F1)
+
+
 def test_exit_geometry_helpers() -> None:
     exit_ = Exit(3, 4, 2, 1, 0x10, 0, 0)
     assert exit_.tiles() == [(3, 4), (4, 4)]

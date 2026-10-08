@@ -173,17 +173,25 @@ def _world_exit(record: bytes) -> Exit:
     )
 
 
-def world_exits(rom: bytes, world: int) -> tuple[Exit, ...]:
-    """World exits from the compressed per-world list (C2274D, unpacked by C22A44).
+def world_records(rom: bytes, world: int) -> tuple[bytes, ...]:
+    """Complete seven-byte references for the native world table (C22A44).
 
-    ``enabled`` is the ROM default; overworld scripts switch records on later.
+    Preserve parameter, facing and coordinate bits that the navigation geometry
+    decoder does not use: live records must match everything except the enable bit.
     """
     descriptor = _word(rom, WORLD_DESCRIPTORS + 2 * (world - WORLD_MAPS.start))
     index = _byte(rom, 0xC60000 + descriptor + 0x15)
     if index & 0x80:
         return ()
     data = decompress(rom, _long(rom, WORLD_BLOBS + 3 * index))
-    return tuple(_world_exit(data[1 + 7 * i : 8 + 7 * i]) for i in range(data[0]))
+    if not data or len(data) < 1 + 7 * data[0]:
+        raise NavigationError("ROM world exit list is truncated")
+    return tuple(data[1 + 7 * i : 8 + 7 * i] for i in range(data[0]))
+
+
+def world_exits(rom: bytes, world: int) -> tuple[Exit, ...]:
+    """World geometry with ROM-default flags; scripts can switch live flags later."""
+    return tuple(_world_exit(record) for record in world_records(rom, world))
 
 
 def exits(rom: bytes, location: int) -> tuple[Exit, ...]:

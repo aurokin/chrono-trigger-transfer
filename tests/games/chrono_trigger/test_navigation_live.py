@@ -16,6 +16,7 @@ from saveconv.games.chrono_trigger.navigation import route as route_module
 from saveconv.games.chrono_trigger.navigation.field import Grid, canon
 from saveconv.games.chrono_trigger.navigation.rom import SCRIPT_EXIT, Exit, NavigationError, Planes
 from saveconv.games.chrono_trigger.navigation.world import BLOCKS_SIZE, PROPS_SIZE
+from saveconv.games.chrono_trigger.navigation.world_live import WorldExitSnapshot
 
 SLOPES = bytes(66)
 TILES = {".": 1, "#": 0, "E": 1, "F": 1, "D": 0}
@@ -69,6 +70,8 @@ class FakeEmu:
     world_exits: dict[tuple[int, int], tuple[int, int, int]] = field(
         default_factory=dict[tuple[int, int], tuple[int, int, int]]
     )
+    world_flags: tuple[bool, ...] | None = None
+    world_matches: dict[tuple[int, int], int] = field(default_factory=dict[tuple[int, int], int])
     doors: set[tuple[int, int]] = field(default_factory=set[tuple[int, int]])
     hooks: list[Callable[[FakeEmu], None]] = field(
         default_factory=list[Callable[["FakeEmu"], None]]
@@ -213,8 +216,8 @@ class FakeEmu:
         self.put(self.map_address + 2, bytes(tile))
         self.put(self.layout.world_xy, (tile[0] * 8).to_bytes(2, "little"))
         self.put(self.layout.world_xy + 2, (tile[1] * 8).to_bytes(2, "little"))
-        trigger = b"\x00\x00" if tile in self.world_exits else b"\xff\xff"
-        self.put(self.layout.world_trigger, trigger)
+        trigger = self.world_matches.get(tile, 0) if tile in self.world_exits else 0xFFFF
+        self.put(self.layout.world_trigger, trigger.to_bytes(2, "little"))
 
 
 def _session(tmp_path: Path, platform: str) -> Session:
@@ -240,7 +243,19 @@ def _driver(
     def use(_session: Session) -> FakeEmu:
         return emu
 
+    def snapshot(
+        _driver: live.Driver, world: int, _references: tuple[bytes, ...]
+    ) -> WorldExitSnapshot:
+        if emu.map_id != world:
+            raise NavigationError("world snapshot changed map")
+        flags = emu.world_flags
+        if flags is None:
+            flags = tuple(exit_.enabled for exit_ in EXITS[world])
+        return WorldExitSnapshot(flags, emu.word(emu.layout.world_trigger), 8 if emu.ds else 7)
+
     monkeypatch.setattr(Session, "client", use)
+    monkeypatch.setattr(walk, "read_world_exits", snapshot)
+    monkeypatch.setattr(route_module, "read_world_exits", snapshot)
     return live.Driver(session, SLOPES), session
 
 
@@ -591,7 +606,7 @@ def test_world_nav_walks_onto_an_exit_and_enters_it(
     emu = _world_emu(ds)
     driver, _ = _driver(tmp_path, monkeypatch, emu)
     assert driver.world_position_valid(160, 160) and not driver.world_position_valid(0, 5)
-    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
     assert result["result"] == "map-change" and result["map"] == "0x12"
     assert "a:6" in driver.log
 
@@ -601,7 +616,7 @@ def test_world_exit_needs_a_completed_step_to_register(
 ) -> None:
     emu = _world_emu(False, start=(31, 21))
     driver, _ = _driver(tmp_path, monkeypatch, emu)
-    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
     assert result["result"] == "map-change"
     assert driver.log[:5] == ["none:8", "right:8", "none:8", "left:8", "none:8"]
 
@@ -622,12 +637,22 @@ def test_stepping_off_an_exit_uses_the_first_free_direction(
     emu = _world_emu(False, start=(31, 21))
     _block_world(emu, [(16, 10)])  # stepping right from (31, 21) is blocked
     driver, _ = _driver(tmp_path, monkeypatch, emu)
-    assert walk.world_nav(driver, (30, 20, 2, 2), enter=True)["result"] == "map-change"
+    assert (
+        walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))[
+            "result"
+        ]
+        == "map-change"
+    )
     assert driver.log[1:5] == ["left:8", "none:8", "right:8", "none:8"]
     boxed = _world_emu(False, start=(31, 21))
     _block_world(boxed, [(14, 10), (15, 10), (16, 10), (15, 9)])
     driver, _ = _driver(tmp_path / "boxed", monkeypatch, boxed)
-    assert walk.world_nav(driver, (30, 20, 2, 2), enter=True)["result"] == "no-entry"
+    assert (
+        walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))[
+            "result"
+        ]
+        == "no-entry"
+    )
 
 
 def test_a_slow_fade_after_a_long_world_walk_gets_one_confirm(
@@ -636,7 +661,7 @@ def test_a_slow_fade_after_a_long_world_walk_gets_one_confirm(
     emu = _world_emu(False, start=(20, 21))
     emu.world_fade = 60
     driver, _ = _driver(tmp_path, monkeypatch, emu)
-    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
     assert result["result"] == "map-change" and result["map"] == "0x12"
     assert driver.log.count("a:6") == 1
 
@@ -678,7 +703,7 @@ def test_world_nav_reports_no_entry_when_a_is_ignored(
     emu = _world_emu(False)
     emu.accept_a = False
     driver, _ = _driver(tmp_path, monkeypatch, emu)
-    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
     assert result["result"] == "no-entry"
 
 
@@ -703,7 +728,7 @@ def test_world_walks_stop_on_map_changes_and_stalls(
     emu.hooks.clear()
     emu.enter(WORLD, 20, 20)
     emu.hooks.append(warp)
-    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
     assert result["result"] == "map-change" and result["map"] == "0x12"
 
 
@@ -758,7 +783,11 @@ def _tables(monkeypatch: pytest.MonkeyPatch) -> None:
         grid = grid_from(PLANES[m])
         return Planes(grid.mask_x, grid.mask_y, grid.p1, grid.blk)
 
+    def records(_rom: bytes, world: int) -> tuple[bytes, ...]:
+        return tuple(b"reference" for _ in EXITS[world])
+
     monkeypatch.setattr(route_module, "exits", exits)
+    monkeypatch.setattr(route_module, "world_records", records)
     monkeypatch.setattr(route_module, "rom_planes", planes)
 
 
@@ -892,3 +921,175 @@ def test_known_rooms_prefer_live_floods_then_rom_planes(
     assert router.known_room(0x12, (0, 0), False) is None  # nowhere to stand
     assert router.known_room(WORLD, (1, 1), False) is None  # world not visited yet
     assert router.known_room(0x11, (6, 1), True) is not None
+
+
+@pytest.mark.parametrize("ds", [False, True])
+def test_route_uses_live_flags_for_both_graph_filters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ds: bool
+) -> None:
+    _tables(monkeypatch)
+    original = EXITS[WORLD][0]
+    monkeypatch.setitem(EXITS, WORLD, (replace(original, enabled=False), EXITS[WORLD][1]))
+    emu = _world_emu(ds)
+    emu.world_flags = (True, True)  # SCRIPT_EXIT still cannot be used
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    router = route_module.Router(driver, b"")
+    assert router.route(0x12, dry_run=True)["result"] == "planned"
+    assert emu.frame == 0 and driver.log == []
+    assert not router.exits(WORLD)[0].enabled  # ROM defaults remain immutable
+    emu.world_flags = (False, True)
+    assert router.route(0x12, dry_run=True)["result"] == "no-route"
+    assert router.route(SCRIPT_EXIT, dry_run=True)["result"] == "no-route"
+    emu.world_flags = (True, True)
+    assert router.route(0x12)["result"] == "arrived"
+    emu.enter(WORLD, 20, 20)
+    emu.world_flags = (False, True)
+    assert router.route(0x12, dry_run=True)["result"] == "no-route"
+    assert not router.exits(WORLD)[0].enabled
+
+
+@pytest.mark.parametrize("ds", [False, True])
+def test_world_entry_uses_exact_stride_and_tries_an_alternative_tile(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ds: bool
+) -> None:
+    emu = _world_emu(ds, start=(31, 21))
+    emu.world_flags = (False, True, True)
+    emu.world_exits[(31, 21)] = (0x12, 2, 2)
+    emu.world_exits[(31, 20)] = (0x12, 2, 2)
+    stride = 8 if ds else 7
+    emu.world_matches = {(31, 21): stride, (31, 20): 2 * stride}
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 2, ()))
+    assert result["result"] == "map-change"
+    assert driver.log.count("a:6") == 1
+    assert emu.world_tile() == (31, 20)
+
+
+@pytest.mark.parametrize("matcher", [0xFFFF, 7])
+def test_wrong_world_matcher_never_sends_a(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, matcher: int
+) -> None:
+    emu = _world_emu(False)
+    emu.world_matches = {tile: matcher for tile in emu.world_exits}
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
+    assert result["result"] == "no-entry"
+    assert "a:6" not in driver.log
+
+
+def test_world_entry_needs_an_admitted_source_record_before_input(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    emu = _world_emu(False)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    for entry in (None, walk.WorldEntry(0x1F1, 0, ()), walk.WorldEntry(WORLD, 3, ())):
+        with pytest.raises(NavigationError):
+            walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=entry)
+    assert emu.frame == 0 and driver.log == []
+
+
+@pytest.mark.parametrize("after_first_a", [False, True])
+def test_world_entry_rechecks_enabled_flag_before_every_a(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, after_first_a: bool
+) -> None:
+    emu = _world_emu(False)
+    emu.accept_a = False
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+
+    def disable(fake: FakeEmu) -> None:
+        if fake.last_frames == 16 and (not after_first_a or "a:6" in driver.log):
+            fake.world_flags = (False, True, False)
+
+    emu.hooks.append(disable)
+    with pytest.raises(NavigationError, match="absent or disabled"):
+        walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
+    assert driver.log.count("a:6") == int(after_first_a)
+
+
+def test_disappearing_matcher_during_final_wait_prevents_a(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    emu = _world_emu(False)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+
+    def unmatch(fake: FakeEmu) -> None:
+        if fake.last_frames == 16:
+            fake.put(fake.layout.world_trigger, b"\xff\xff")
+
+    emu.hooks.append(unmatch)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
+    assert result["result"] == "no-entry" and "a:6" not in driver.log
+
+
+def test_world_route_stops_on_unexpected_destination(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _tables(monkeypatch)
+    emu = _world_emu(False)
+    emu.grids[0x11] = grid_from(HALL)
+    emu.world_exits = {(31, 21): (0x11, 1, 1)}
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    result = route_module.Router(driver, b"").route(0x12)
+    assert result["result"] == "unexpected-map"
+    assert len(cast(list[object], result["hops"])) == 1
+
+
+def test_invalid_world_snapshot_clears_overlay_without_input(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _tables(monkeypatch)
+    emu = _world_emu(False)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    router = route_module.Router(driver, b"")
+    monkeypatch.setitem(EXITS, WORLD, (replace(EXITS[WORLD][0], enabled=False),))
+    emu.world_flags = (True,)
+    assert router.route(0x12, dry_run=True)["result"] == "planned"
+    emu.world_flags = (True, False)
+    with pytest.raises(NavigationError, match="graph counts differ"):
+        router.route(0x12)
+    assert not router.exits(WORLD)[0].enabled and emu.frame == 0 and driver.log == []
+
+
+def test_one_world_search_keeps_one_frozen_graph(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _tables(monkeypatch)
+    monkeypatch.setitem(EXITS, WORLD, (replace(EXITS[WORLD][0], enabled=False),))
+    emu = _world_emu(False)
+    emu.world_flags = (True,)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    router = route_module.Router(driver, b"")
+    search = router.search
+
+    def change_flags(
+        start_map: int,
+        reachable: route_module.Room,
+        dest: int,
+        doors: bool = False,
+        tile: tuple[int, int] | None = None,
+    ) -> list[route_module.Hop] | None:
+        emu.world_flags = (False,)
+        assert router.exits(WORLD)[0].enabled
+        return search(start_map, reachable, dest, doors, tile)
+
+    monkeypatch.setattr(router, "search", change_flags)
+    assert router.route(0x12, dry_run=True)["result"] == "planned"
+    assert not router.exits(WORLD)[0].enabled
+    monkeypatch.setattr(router, "search", search)
+    assert router.route(0x12, dry_run=True)["result"] == "no-route"
+    assert emu.frame == 0
+
+
+def test_a_world_map_change_during_final_wait_sends_no_a(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    emu = _world_emu(False)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+
+    def warp(fake: FakeEmu) -> None:
+        if fake.last_frames == 16:
+            fake.enter(0x12, 2, 2)
+
+    emu.hooks.append(warp)
+    result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
+    assert result["result"] == "map-change" and "a:6" not in driver.log

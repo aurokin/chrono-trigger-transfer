@@ -1,6 +1,6 @@
 # Project status
 
-Updated September 29, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 7, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
@@ -29,7 +29,9 @@ including removing consumed items, and reject uncertain raw inventory. They do
 not transport key/event history. Experimental profiles add only fingerprint-bound
 Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
 Points, or recorded fair-household families (converted households accepted in play
-for those families). None admits arbitrary saves at the same chapter or map.
+for those families). Story-crossing profiles also admit the recorded Bike Key,
+Robo, Factory/End of Time, magic-grant, Medina, Heckran and Zenan/Zombor boundaries
+through counter `5A`. None admits arbitrary saves at the same chapter or map.
 
 Lossy real writes now emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds
@@ -91,10 +93,11 @@ as a played loop confirmed.
 - **Character behavior (CT-023):** all eleven broad families remain open despite
   completed scenarios. Accessories, other boosts/characters, later growth,
   participant changes, discounted MP and later technique interactions need proof.
-  Ordinary HP-accessory acquisition first requires native play to Denadoro
-  Mountains, beyond the current native saves.
-- **Retained fair history (CT-021):** Cat Food/population, repeat prizes and
-  indirect trial/ending dependencies remain unowned. Currency is separately bounded.
+  Native campaigns reached Denadoro, and the Silver Earring scenario is complete.
+  Other wearers, the Gold Earring and near-cap bases remain open.
+- **Retained fair history (CT-021):** population 16, further prize dependencies
+  and indirect trial/ending dependencies remain unowned. Accepted household
+  families and currency remain bounded by their recorded controls.
 - **Campaign transport (CT-011/CT-012):** general key/event/location coupling,
   later recruitment and travel, optional histories and repeated switches through
   an ending remain unproven. First prison-parcel acceptance is not prison escape

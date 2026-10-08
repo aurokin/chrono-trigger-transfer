@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated September 30, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 7, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -19,8 +19,6 @@ may need many scene-specific contracts.
 The first row is a recommended next experiment, not an already executed protocol.
 It follows the completed early-party and permanent-strength blocks. Choose its
 exact behavior, native starting saves and stopping point before running it.
-Naturally acquired HP accessories are deferred: the only ordinary earring chests
-are at Denadoro Mountains (600 A.D.) and the Arris Dome sealed room (2300 A.D.).
 Both native campaigns reached the Silver Earring, and the HP-accessory block is
 complete on native controls, both direct conversions and both actual returns
 ([validation](../implementation/hp-accessory-validation.md)). The Gold Earring,
@@ -49,12 +47,12 @@ The [campaign evidence map](../../data/campaign_progression_map.json) separates
 observed early scenarios from proposed research packages. Its ordering is a
 research dependency sketch, not a verified walkthrough or automatic classifier.
 
-1. Close the remaining early history/escape prerequisites. Native campaigns now
-   pass the prison escape, and converted player state is played at the 2300 A.D.
-   arrival. Story progress made on the other platform still reverts on return,
-   because events stay template-owned.
-2. Establish future-era recruitment, route/key requirements, first hub arrival,
-   party selection and magic access as separate boundaries.
+1. Preserve the completed early history, escape and 2300 A.D. arrival scenarios.
+   Default profiles keep events template-owned; experimental story-crossing
+   profiles carry the recorded boundaries through Zombor at counter `5A`.
+2. Investigate the next bounded `5A` to `5D` Denadoro transition with independent
+   native controls, including a SNES world save. Separate Tata's story counter,
+   the Gauntlet and treasure history before proposing new ownership.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

@@ -1,6 +1,6 @@
 # Campaign transport work plan
 
-Updated September 29, 2026. This is the work-block index and reusable acceptance
+Updated October 7, 2026. This is the work-block index and reusable acceptance
 protocol for the inspected US SNES and DS games. Start with the
 [current status](../docs/overview/project-status.md) for results and limits, or the
 [roadmap](../docs/overview/roadmap.md) for priority and future direction.
@@ -12,8 +12,8 @@ The [task board](task-board.yaml) is the task-status ledger.
 |---|---|---|
 | CT-019 — Reproducible reload checks | Complete | [Offline comparison runner](../docs/implementation/runtime-reload-validation.md) checks frozen captures and explicit differences; it does not replay gameplay |
 | CT-020 — Campaign evidence map | Initial map complete | [Evidence map](../data/campaign_progression_map.json) separates observed boundaries from proposed research packages |
-| CT-021 — Retained fair history | Partial | [Fair and household evidence](../docs/implementation/fair-history-validation.md); bounded cat/candy and Silver Points transport are accepted, household transport remains unowned |
-| CT-022 — First return through time | Complete for recorded families | [Cat/candy acceptance](../docs/implementation/cat-candy-transport-validation.md) covers return travel, trial and first parcel; the opposite actual DS → SNES → DS loop remains unplayed |
+| CT-021 — Retained fair history | Partial | [Fair and household evidence](../docs/implementation/fair-history-validation.md); bounded cat/candy, Silver Points and recorded household families are accepted in play |
+| CT-022 — First return through time | Complete for recorded families | [Cat/candy acceptance](../docs/implementation/cat-candy-transport-validation.md) covers return travel, trial and first parcel; both actual return orders are played |
 | CT-023 — Character behavior | Open | [Eleven-family matrix](../data/character_behavior_matrix.json); selected early-party and strength scenarios complete, all broad families still open |
 | CT-024 — Independent limited release | Open | Independent reproduction of advertised scenarios, declared versions and explicit exclusions; packaging checks alone do not close acceptance |
 | CT-025 — Complexity gate | Complete | Report, adapter and planner responsibilities were separated; complexity limits are enforced in CI |
@@ -22,11 +22,12 @@ CT-011 and CT-012 remain umbrella fidelity tasks. Completing one block does not
 close either umbrella or authorize broader story writes. Campaign-map labels
 are research groupings, not runtime classifiers or accepted checkpoint families.
 
-The next recommended CT-023 scenario is naturally acquired HP-affecting
-accessories. Select an exact item, starting saves and stopping point before
-execution. CT-021 continues with population and indirect household dependencies;
-its native food-cap and extra-award controls are already complete. The roadmap
-owns the full priority order and later campaign packages.
+The naturally acquired Silver Earring scenario is complete on native controls,
+both direct conversions and both actual returns. CT-023 continues with other
+wearers, later growth and technique interactions. CT-021 continues beyond its
+completed population, empty-bowl and cat-loss observations to the remaining
+prize and ending dependencies. The roadmap owns the full priority order and
+later campaign packages.
 
 ## Completed execution protocols
 

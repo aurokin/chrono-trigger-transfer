@@ -58,6 +58,10 @@ contain the publishable map and expectations.
 - [DS-first six-switch chain](ds-switch-chain-validation.md): six switches
   starting on DS; the sidecar restores full-width names on every return hop and
   player state never drifts.
+- [Nine-hop story chain](story-chain-validation.md): one SNES-first family carries
+  the recorded story boundaries from the 2300 A.D. arrival through Zombor.
+  Immutable normal saves link the hops; isolated receiving checks, failed
+  attempts and limits on exact input replay remain explicit.
 - [Silver Earring HP accessory](hp-accessory-validation.md): native Silver
   Earring controls on both platforms, both direct conversions and both actual
   returns, separating base, effective and current HP through equip, healing,

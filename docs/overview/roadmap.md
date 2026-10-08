@@ -70,7 +70,10 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    stage 3b, which carries the Factory and R-Series stretch from Robo's join to
    the End of Time save point in one hop, passed its gameplay gate. Story
    transport now covers the shared campaign from the 2300 A.D. arrival to
-   Zombor; later windows (Denadoro onward, the Masamune and beyond) remain.
+   Zombor. A [nine-hop SNES-first story chain](../implementation/story-chain-validation.md)
+   now exercises those boundaries consecutively using game-written outputs.
+   The opposite starting order and later windows (Denadoro onward, the Masamune
+   and beyond) remain unverified.
 
 Each new family needs native producers/consumers, explicit coupled player/key/
 event/location ownership, unchanged unowned bytes, immediate save/reload and

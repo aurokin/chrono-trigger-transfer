@@ -42,6 +42,7 @@ and dated evidence have separate homes.
 - [Campaign evidence map](../data/campaign_progression_map.json): observed boundaries versus proposed later research.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.
+- [Nine-hop story chain](implementation/story-chain-validation.md): the resumed SNES-first progression through Zombor, source ancestry and retained failures.
 - [Runtime harness](implementation/runtime-harness.md): owned emulator sessions for new gameplay evidence, with or without computer use.
 - [Open research questions](implementation/open-questions-and-experiments.md): unresolved meanings and dependencies.
 - [Deferred extensions](future/phases-and-architecture.md): work outside the active SNES ↔ DS goal.

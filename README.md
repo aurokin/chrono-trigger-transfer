@@ -21,6 +21,11 @@ Robo's join, the Factory, Spekkio's magic, Medina and Heckran's Cave to Zombor.
 They accept only recorded story points and reject anything else. Default
 profiles still keep the template's story.
 
+A [nine-hop story chain](docs/implementation/story-chain-validation.md) now
+continues one SNES-first save family through that route, using normal
+game-written saves as the next conversion inputs. Other starting orders and
+later campaign progression remain unverified.
+
 Later campaign progression (Denadoro onward), several character behavior families
 and independent release acceptance remain open. Passing file checks or loading a
 save does not establish a faithful continuation.

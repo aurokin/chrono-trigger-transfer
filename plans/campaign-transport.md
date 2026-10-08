@@ -29,6 +29,13 @@ completed population, empty-bowl and cat-loss observations to the remaining
 prize and ending dependencies. The roadmap owns the full priority order and
 later campaign packages.
 
+The [nine-hop story chain](../docs/implementation/story-chain-validation.md)
+continues one SNES-first family through Zombor with immutable game-written
+sources. This completes the interrupted chain, while preserving its failed
+attempts and replay qualifications. The next progression experiment is a
+separate native `5A` to `5D` Denadoro control; no new story ownership follows
+from the chain result.
+
 ## Completed execution protocols
 
 These preserve how bounded work was planned. Their linked result reports state

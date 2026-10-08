@@ -63,6 +63,7 @@ feature family or campaign is complete.
 | Power Tab under a Power Glove | An unused forest Power Tab carried through conversion and consumed on Crono wearing the glove; accessory recomputation and level 6 → 7; native controls, both direct routes and both actual returns, 22 save/reload pairs | [Stat item](../implementation/stat-item-validation.md) |
 | Six-switch chain at 2300 A.D. | Six consecutive conversions of game-written saves, alternating platforms, with battles, growth, purchases and item use on every leg; no player-state drift across any conversion; whole-second time exact | [Switch chain](../implementation/switch-chain-validation.md) |
 | DS-first six-switch chain | Six switches starting on DS with play on every leg; the default sidecar restores full-width names on every SNES → DS hop; no player-state drift; DS-only slot bytes revert to the template | [DS switch chain](../implementation/ds-switch-chain-validation.md) |
+| Nine-hop story chain | One SNES-first family alternates through Bike Key, Robo, Factory/End of Time, Spekkio, Medina, Heckran, Zenan and Zombor; each continuing input is an immutable normal game-written save, with receiving checks and exact per-case reload comparisons | [Story chain](../implementation/story-chain-validation.md) |
 | Story crossing stage 2b | Robo's join carried across platforms in both directions: Robo in the party with the source's level, HP, equipment and stats, Rocket Punch in battle, Cure Beam in the field, DS Dojo entries, no repair scene; swaps and play on through the Factory and the End of Time exchange stay native; 13 controls reject | [Story crossing 2b](../implementation/story-crossing-2b-validation.md) |
 | Story crossing stage 3b | The Factory and R-Series stretch from Robo's join to the End of Time carried across platforms in both directions; Spekkio's grant continues from each output, opened Factory chests stay empty with no second item; completes story transport from the 2300 A.D. arrival to Zombor | [Story crossing 3b](../implementation/story-crossing-3b-validation.md) |
 | Story crossing stage 2e | End of Time linked to Medina: a lineage converted at the End of Time save point continues on the other platform to Medina and Heckran and returns, in both directions; the DS template's End of Time leftovers load harmlessly and play continues; 11 controls reject | [Story crossing 2e](../implementation/story-crossing-2e-validation.md) |
@@ -114,6 +115,12 @@ builds the distribution and runs the installed CLI outside the checkout. This is
 a dated baseline, not a permanently current test count or proof of gameplay
 correctness. New gameplay evidence runs through the qualified
 [runtime harness](../implementation/runtime-harness.md), which needs no computer use.
+
+On October 7, the resumed chain and runtime fixes passed 2,815 tests with 100%
+statement/branch coverage, lint, type and complexity checks. The offline release
+runner passed all 63 frozen manifests (1,012 cases). These checks reproduce
+declared software and byte contracts; the chain report separately records the
+observed gameplay and its limits.
 
 Evidence has distinct roles: tests check code contracts; static traces support
 field meanings; offline checks reproduce frozen byte comparisons; played native

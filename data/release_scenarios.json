@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-09-30",
+  "date": "2026-10-07",
   "task": "CT-024",
   "status": "groundwork; not a release claim",
   "scope": "Catalog of currently implemented, evidence-backed transport scenarios and explicitly excluded boundaries, derived from existing docs and data only. CT-024 independent reproduction remains open; the supported_checkpoint_release gate is not satisfied.",
@@ -13,7 +13,7 @@
     "The selected DS destination slot must have a valid checksum.",
     "The SNES destination template must have valid checksums in all three slots.",
     "Story, location, key items and party availability come from the destination template unless an experimental profile explicitly owns a recorded transition.",
-    "Sidecar emission is not implemented; sidecar_recommendation does not mean a recovery file was written."
+    "Real writes can emit bound restoration or story sidecars; sidecar_written records whether a file was written. sidecar_recommendation alone does not establish emission. Keep sidecars with their outputs."
   ],
   "recorded_runtime": {
     "games": "US releases",
@@ -1101,6 +1101,45 @@
           "data/story_crossing_3b_reload_cases.json"
         ]
       }
+    },
+    {
+      "id": "story-chain-2300-zombor-nine-hops",
+      "evidence_level": "bounded gameplay chain complete",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "One recorded SNES-first save family from the native 2300 A.D. arrival through counter 0x5A after Zombor; each continuing input is an immutable normal game-written save bound to the preceding story sidecar. The existing story-crossing admission and loss-free source-exact player-state guards apply.",
+      "known_losses": [
+        "none accepted in the nine recorded conversions; sub-second time is compared under the existing whole-second rule"
+      ],
+      "qualifications": [
+        "Nine alternating hops in one starting order and one save family; not a DS-first story chain or arbitrary checkpoint support.",
+        "Original receiving observations reused from byte-identical accepted routes are identified separately from newly played branches. H2 chest and H3 battle Cure Beam supplements are unsaved and excluded as continuing inputs.",
+        "H5 retains the independently observed magic selections, damage and wipe; execution of every individually queued spell and post-wipe restoration was not independently captured.",
+        "All ordinary save/reload comparisons have explicit per-case differences. The interrupted original L2c action log cannot be replayed frame-exactly; the overlapping failed H9 reload is excluded, with a fresh immutable-input retry accepted.",
+        "No conversion ownership is added. Counter 0x5D, later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-chain-validation.md"
+        ],
+        "data": [
+          "data/story_chain_runtime_validation.json",
+          "data/story_chain_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/story_chain_transport_cases.json",
+          "data/story_chain_reload_cases.json"
+        ]
+      },
+      "transfers": [
+        "loss-free source-exact player state across nine conversions, with a ledger comparison at each hop",
+        "the already admitted Bike Key, Robo, Factory/End of Time, Spekkio, Medina, Heckran, Zenan and Zombor story/location boundaries"
+      ],
+      "template_owned": [
+        "all bytes outside explicit conversion plans; DS-only opaque state, locals and per-band exclusions retain their existing contracts"
+      ]
     },
     {
       "id": "silver-points",

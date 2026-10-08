@@ -1,6 +1,6 @@
 # Release scenario catalog
 
-Updated September 30, 2026. CT-024 groundwork, **not a release claim**. The
+Updated October 7, 2026. CT-024 groundwork, **not a release claim**. The
 `supported_checkpoint_release` gate on the [task board](../../plans/task-board.yaml)
 is unsatisfied until advertised scenarios are independently reproduced.
 
@@ -30,7 +30,9 @@ usage remains in the [operator guide](operator-guide.md).
 - The selected DS slot must have a valid checksum. The SNES template needs valid
   checksums in all three slots.
 - Story, location, keys and party availability come from the template unless an
-  experimental profile owns a recorded transition. No sidecar is ever written.
+  experimental profile owns a recorded transition. Real writes can emit bound
+  restoration or story sidecars; the report's `sidecar_written` field records
+  whether a file was written. Keep those files with their outputs.
 
 ## Supported scenarios
 
@@ -62,6 +64,7 @@ usage remains in the [operator guide](operator-guide.md).
 | Story crossing (stage 2d) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves from Medina (counter 0x4E) through Zombor returning onto the same original save, bound to a story sidecar | The Heckran Cave stretch (Melchior's hut, cave entry and ambushes, the vortex) plus the 2c Zenan and Zombor steps across the era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2d](story-crossing-2d-validation.md) |
 | Story crossing (stage 2c) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the Heckran-Zenan-Zombor window (counter 0x51/0x57/0x5A) returning onto the same original save, bound to a story sidecar | Story counter, the Truce Canyon pillar, Jerky chain and Zenan Bridge bits, and location across the 1000 A.D. to 600 A.D. era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2c](story-crossing-2c-validation.md) |
 | Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
+| Nine-hop story chain through Zombor | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | One recorded SNES-first family; immutable game-written sources and bound story sidecars at every return | Existing admitted player/story/location units exercised consecutively through `5A` | None accepted in the recorded conversions; existing whole-second time rule applies | [Story chain](story-chain-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
@@ -72,6 +75,11 @@ part of each claim. Examples:
 - The only default-profile gameplay record is historical and used a manually
   prepared position fixture.
 - The strength boost covers low-stat Crono only.
+- The nine-hop story chain covers one SNES-first family and adds no write
+  ownership. Its H2 chest and H3 battle Cure Beam supplements are discarded
+  receiving branches. H5 does not independently prove execution of every queued
+  spell or post-wipe restoration. Failed inputs and the nonexact original L2c
+  replay remain disclosed in the report.
 - Lucca's block covers one armor exchange and one level threshold.
 - Marle's block covers one level threshold and her first technique.
 - The accessory block covers one chest-acquired accessory between two characters.

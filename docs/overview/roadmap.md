@@ -58,8 +58,10 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    now pass all saved location histories, immediate saves/fresh reloads and the
    three reachable consumers: Tata non-repeat, the owner clue and western `087`.
    Resolve the original `086` predicate before calling the four-consumer gate
-   complete. A route helper still filters live-enabled exits through ROM defaults;
-   its fix must use validated current-world records and actual matcher offsets.
+   complete. [Live world-exit routing](../implementation/live-world-navigation-validation.md)
+   now reads validated current-world flags and checks the selected native matcher;
+   both preserved USA world `1F1` saves pass entry and ordinary return. DS entry on
+   other worlds and unvisited-world lookahead need further qualification.
    Later Denadoro pickups and story remain a separate research package.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.

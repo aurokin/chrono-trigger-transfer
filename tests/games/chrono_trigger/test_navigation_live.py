@@ -1093,3 +1093,26 @@ def test_a_world_map_change_during_final_wait_sends_no_a(
     emu.hooks.append(warp)
     result = walk.world_nav(driver, (30, 20, 2, 2), enter=True, entry=walk.WorldEntry(WORLD, 0, ()))
     assert result["result"] == "map-change" and "a:6" not in driver.log
+
+
+def test_unsupported_ds_world_keeps_walking_and_goal_routes_but_refuses_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _tables(monkeypatch)
+    emu = _world_emu(True)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+
+    def unsupported(
+        _driver: live.Driver, _world: int, _references: tuple[bytes, ...]
+    ) -> WorldExitSnapshot:
+        raise NavigationError("DS live world exits are qualified only for USA world 1F1")
+
+    monkeypatch.setattr(walk, "read_world_exits", unsupported)
+    monkeypatch.setattr(route_module, "read_world_exits", unsupported)
+    assert walk.navigate(driver, (24, 22))["result"] == "arrived"
+    router = route_module.Router(driver, b"")
+    assert router.route(WORLD, tile=(26, 22))["result"] == "arrived"
+    before = emu.frame, list(driver.log)
+    with pytest.raises(NavigationError, match="qualified only"):
+        router.route(0x12)
+    assert (emu.frame, driver.log) == before

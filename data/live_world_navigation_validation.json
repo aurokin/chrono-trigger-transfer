@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "date": "2026-10-08",
+  "status": "Qualified on the preserved SNES and DS USA world 1F1 saves",
+  "scope": "Runtime navigation only; no converter or save ownership added. Two original routing branches plus one separately declared SNES settled-visual retry.",
+  "implementation": {
+    "commit": "09d5fa91519082bba8f1eac5234f589f9c615a30",
+    "source_files": [
+      {
+        "path": "src/saveconv/games/chrono_trigger/navigation/live.py",
+        "sha256": "4d18bfd2560140c25fdbcd55aa9126862717d85155eb0fc6a292415837b3c2aa"
+      },
+      {
+        "path": "src/saveconv/games/chrono_trigger/navigation/rom.py",
+        "sha256": "f9a99c083b84673b06d6d5454a54aca32ed302e9ae62295cd10f4b95c1031de0"
+      },
+      {
+        "path": "src/saveconv/games/chrono_trigger/navigation/route.py",
+        "sha256": "07e931cd12023d07c3a0be57f65c914385eee84f542e2513c4aaa79b290c917d"
+      },
+      {
+        "path": "src/saveconv/games/chrono_trigger/navigation/walk.py",
+        "sha256": "421da34d4c3ece988a7bcc27b8350c2b107b9d8c9f503f92298352f7779d3a20"
+      },
+      {
+        "path": "src/saveconv/games/chrono_trigger/navigation/world_live.py",
+        "sha256": "c3bb405381d2d4f1374b5c543b405eb9a9baf411e4f34fbd2f1628db99cad6b7"
+      }
+    ]
+  },
+  "protocol": {
+    "path": "local-data/runtime-probe/live-world-navigation-20261008/protocol.json",
+    "sha256": "95b136b3fa16a5ce5a91b23100c7831bc46537dcbf21200cc374f88bdc5ea31f"
+  },
+  "visual_retry_amendment": {
+    "path": "local-data/runtime-probe/live-world-navigation-20261008/visual-retry-amendment.json",
+    "sha256": "b889f64a8b32493d025bc623913d029625e5d578eb0185262a143fb897a7bbbc"
+  },
+  "support": {
+    "snes": "Current native table must exactly match the qualified ROM except enabled bit 80; actual runtime observations here are world 1F1 only.",
+    "ds": "Actual USA ROM hash checked; only world 1F1 automatic entry is qualified. All 75 native identities and writer aliases are validated; only 74 shared exits enter the graph.",
+    "search": "Current native flags frozen for one search; unvisited worlds retain conservative immutable ROM predictions.",
+    "entry": "Exact selected matcher offset (7*index SNES/8*index DS), identity and enabled flag rechecked after the final neutral wait before every A.",
+    "unsupported_ds_worlds": "Automatic entry refused before input; ordinary walking and routes already at their goal remain available.",
+    "unknown": "No flag inference from story; no new DS-only exit admission."
+  },
+  "sessions": [
+    {
+      "session": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01",
+      "metadata": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/session.json",
+        "sha256": "a068faa9eea48d015188e192c494509e1481f12f9978e894a5a7ec5594562799"
+      },
+      "input": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/input.save",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/frozen/immediate.srm",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "working_save": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/saves/Snes9x/game.srm",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "working_save_held": true,
+      "boot_review": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-boot-review.json",
+        "sha256": "c57c5f39f98b277505314d02a59e61816f9b07f206b5a0f47d61ccde052ce696"
+      },
+      "mapped_boot_regions": 10,
+      "boot_differences": {},
+      "captures": [
+        {
+          "label": "boot-0",
+          "frame": 604,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/captures/boot-0/capture.json",
+            "sha256": "0b49efc35b97bac5dfc550705616954043b260ad44ac04c0fccd3046ae2e416a"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-boot-projection.json",
+            "sha256": "9b0a8cddd0cf2e76a7b76ef58c71fb4156088cc22e86c0dc69831d82837543f0"
+          },
+          "raw_512_events_sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        },
+        {
+          "label": "bridge-entry",
+          "frame": 1118,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/captures/bridge-entry/capture.json",
+            "sha256": "86e4cc40bbc28a955e7159416499196e094dbfb35a2e9b82f7c6309f686f7ddf"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-entry-projection.json",
+            "sha256": "bbc1f610bcdcb1742bace3f694e251366d7d468ca35c1fc67e078bbfff262e86"
+          },
+          "raw_512_events_sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        },
+        {
+          "label": "final-world",
+          "frame": 1230,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/captures/final-world/capture.json",
+            "sha256": "b8bbe6354363d0b8920cd514f208855f2fc496b822beadcab049cc6429e7c669"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-final-projection.json",
+            "sha256": "c4fd9c5cec0ffb382864ca9227fb4bb7d9dc466abd945911bb108f722db135bc"
+          },
+          "raw_512_events_sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        }
+      ],
+      "entry_route": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-result.json",
+        "sha256": "7bf21d042530eea9fdb3c7afbcedf66f4a84f02349e22694dd86f9c62a55cdf5"
+      },
+      "entry_world_record_index": 2,
+      "native_selected_byte_offset": 14,
+      "entry_a_confirmations": 1,
+      "entry_map": "087",
+      "return_route": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-return-route.json",
+        "sha256": "df8186703eb24c977043f5326875efddbe1a8adcd2494c3b0fb076b10bac2766"
+      },
+      "final_world": "1F1 (31,65)",
+      "music": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-music.json",
+        "sha256": "b16e54fcf8d8cc83834a4ae0e8a113cb19b94b7796cd3848f7d22a959b8f156c"
+      },
+      "music_request": 2,
+      "music_request_cpu_address": "0x7e29ae",
+      "music_request_core_address": "0x29ae",
+      "music_qualification": "Request byte only; audio unverified. DS live mirror is separate from saved slot.",
+      "final_status": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-final-status.json",
+        "sha256": "5de7d5dbff4b15f83b923c665df857141142764553ded05c164bc6e012aa551e"
+      },
+      "actions": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/actions.jsonl",
+        "sha256": "7a2356b8f9157ae169b4e06b96b6b0b3979693ea5bdce353985628a94f579100"
+      },
+      "dry_run": {
+        "result": {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-dry-route.json",
+          "sha256": "b573eca229b93e683d6d82d28d542e366267615d0b4b163df5b669191de6c3a9"
+        },
+        "before_status": {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-before-dry.json",
+          "sha256": "de4de5739040fd5cc9a9b165edf6da20027c31855e8600a3e14f8944884dcc08"
+        },
+        "after_status": {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-after-dry.json",
+          "sha256": "de4de5739040fd5cc9a9b165edf6da20027c31855e8600a3e14f8944884dcc08"
+        },
+        "frame_held": true,
+        "inputs": []
+      },
+      "native_table_observation": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-live-exits.json",
+        "sha256": "ca9c1cc0301a70f6d9a79a20ad35303ac10454ae93998afd50f285c8dcce65c0"
+      },
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-route-01/screenshots/0000-game-261008-085957.png",
+          "sha256": "0ed7b26b91b35f00cac8a9909698a5aeec7f2b425d7f4726a7fb21d0427b3bf4"
+        }
+      ],
+      "visual_bridge_verified": false,
+      "visual_qualification": "First SNES shot is black transition fade and excluded; settled retry separately verified.",
+      "pre_a_qualification": "The guard requires a fresh snapshot with the selected index*stride matcher before each A; no separate raw pre-A matcher capture was retained."
+    },
+    {
+      "session": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01",
+      "metadata": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/session.json",
+        "sha256": "9c4133a4090cc0dd15b0182ba3a7b79a09cd9a5470e645ecaad2350529ea8f23"
+      },
+      "input": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/input.save",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/frozen/immediate.sav",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+      },
+      "working_save": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/saves/melonDS DS/game.srm",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+      },
+      "working_save_held": true,
+      "boot_review": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-boot-review.json",
+        "sha256": "1e384bd4b8ae1517a2c1460177c2481a116ca2d1cd5a681b5f800cb095e90d77"
+      },
+      "mapped_boot_regions": 11,
+      "boot_differences": {
+        "characters": [
+          {
+            "offset": 7,
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "offset": 26,
+            "saved": 153,
+            "runtime": 0
+          },
+          {
+            "offset": 27,
+            "saved": 119,
+            "runtime": 0
+          },
+          {
+            "offset": 94,
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "offset": 95,
+            "saved": 85,
+            "runtime": 0
+          },
+          {
+            "offset": 103,
+            "saved": 134,
+            "runtime": 0
+          },
+          {
+            "offset": 122,
+            "saved": 146,
+            "runtime": 0
+          },
+          {
+            "offset": 123,
+            "saved": 23,
+            "runtime": 0
+          }
+        ]
+      },
+      "captures": [
+        {
+          "label": "boot-0",
+          "frame": 1960,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/captures/boot-0/capture.json",
+            "sha256": "594659e82e82c2ff54739936079695f19cb6330ddd77f45869c1325d84dcad81"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-boot-projection.json",
+            "sha256": "a327e8354fda6720003c8d3fa931f2e94ffc15f7146180f8f8a7c02c4a915fc3"
+          },
+          "raw_512_events_sha256": "f52357c6603b7bf16d79c708a1d0ae7ea4388ab21b62b26f8c829fab8f9c1623",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        },
+        {
+          "label": "bridge-entry",
+          "frame": 2630,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/captures/bridge-entry/capture.json",
+            "sha256": "2885f5458f0591a215e53aa4bb277d11292c5ee76dcf893e2bd4b6d9b143effb"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-entry-projection.json",
+            "sha256": "9de2fa9962ce7bb4bc1849d39e6a4ac7f345947921120a0b32e3f34ae103a0ca"
+          },
+          "raw_512_events_sha256": "f52357c6603b7bf16d79c708a1d0ae7ea4388ab21b62b26f8c829fab8f9c1623",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        },
+        {
+          "label": "final-world",
+          "frame": 2724,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/captures/final-world/capture.json",
+            "sha256": "a5bbf8ad5f9a3d3081b973e1564e5bc1f1906e1d284a5306a580533c4cec4af7"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-final-projection.json",
+            "sha256": "46e3589795cd7d4afafca7e445cee12711c2ac964f15b2f0ae3e310c98ef44e6"
+          },
+          "raw_512_events_sha256": "f52357c6603b7bf16d79c708a1d0ae7ea4388ab21b62b26f8c829fab8f9c1623",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        }
+      ],
+      "entry_route": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-result.json",
+        "sha256": "6b95e6c3035446b6959be7393c55778960dccc6b0b10c2cf1a5b98e6a5b559a3"
+      },
+      "entry_world_record_index": 2,
+      "native_selected_byte_offset": 16,
+      "entry_a_confirmations": 1,
+      "entry_map": "087",
+      "return_route": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-return-route.json",
+        "sha256": "f17c8daae5680832697e3b560aca71c5da5bcb7c2cd3ac95161c99c87321e038"
+      },
+      "final_world": "1F1 (31,65)",
+      "music": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-music.json",
+        "sha256": "efc881efaf0c32889103e5fbb661e5199ff280e5ef8388a37db08b1a4d963cae"
+      },
+      "music_request": 2,
+      "music_request_cpu_address": "0x21d09ae",
+      "music_request_core_address": "0x1d09ae",
+      "music_qualification": "Request byte only; audio unverified. DS live mirror is separate from saved slot.",
+      "final_status": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-final-status.json",
+        "sha256": "5de7d5dbff4b15f83b923c665df857141142764553ded05c164bc6e012aa551e"
+      },
+      "actions": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/actions.jsonl",
+        "sha256": "7b80df3a0c2d79d7d0a746401a72fd00c7068d527323b72d8f046830893f26f9"
+      },
+      "dry_run": {
+        "result": {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-dry-route.json",
+          "sha256": "b573eca229b93e683d6d82d28d542e366267615d0b4b163df5b669191de6c3a9"
+        },
+        "before_status": {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-before-dry.json",
+          "sha256": "cc25913d90442ae12df951eda7e1a5d174edc37d4237d3f9031d03191918f4ec"
+        },
+        "after_status": {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-after-dry.json",
+          "sha256": "cc25913d90442ae12df951eda7e1a5d174edc37d4237d3f9031d03191918f4ec"
+        },
+        "frame_held": true,
+        "inputs": []
+      },
+      "native_table_observation": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-live-exits.json",
+        "sha256": "f790e9c52dbf9a0062702b5ea704ff5324ce07dc2b0f17bdd9df55755d03b1b7"
+      },
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/ds-route-01/screenshots/0000-game-261008-090513.png",
+          "sha256": "fc2c3214947a790ead85166209525ec5affa5f1f2e7d993e521ba6979da8d3ee"
+        }
+      ],
+      "visual_bridge_verified": true,
+      "visual_qualification": "Settled bridge/party screenshot inspected.",
+      "pre_a_qualification": "The guard requires a fresh snapshot with the selected index*stride matcher before each A; no separate raw pre-A matcher capture was retained."
+    },
+    {
+      "session": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02",
+      "metadata": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/session.json",
+        "sha256": "4b2bc4f94a5f4817f94c105a162ca0dfb9c55e6e522325b872037681a48e21b6"
+      },
+      "input": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/input.save",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/frozen/immediate.srm",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "working_save": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/saves/Snes9x/game.srm",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "working_save_held": true,
+      "boot_review": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-boot-review.json",
+        "sha256": "4a3e5fa6038df0fb540c2b5a2aae50d79370b57e726d7366f3152df576b62dfb"
+      },
+      "mapped_boot_regions": 10,
+      "boot_differences": {},
+      "captures": [
+        {
+          "label": "boot-0",
+          "frame": 604,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/captures/boot-0/capture.json",
+            "sha256": "463cc56b1b5243d9ce699de98887f5ad68ddfe942a378d373b49dc05f52fbad2"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-boot-projection.json",
+            "sha256": "e2e35214624a42eafdb6df851f391b08fdc3cd90361a329e12f97f4c883b6c5c"
+          },
+          "raw_512_events_sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        },
+        {
+          "label": "bridge-entry",
+          "frame": 1298,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/captures/bridge-entry/capture.json",
+            "sha256": "28c356cf14b738cdf8804c9846a1f67a3c5029c303b946955d25e46d2b72ba3e"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-entry-projection.json",
+            "sha256": "4bbb3f8747a2096daa71cf381fea83897c20bcba2b68b1a0691c93cfe3e6c0b3"
+          },
+          "raw_512_events_sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        },
+        {
+          "label": "final-world",
+          "frame": 1371,
+          "metadata": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/captures/final-world/capture.json",
+            "sha256": "a19f5449c606dfbf26078ef23c2a39eb96053de1da7212e84df5500c252ffd52"
+          },
+          "projection": {
+            "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-final-projection.json",
+            "sha256": "2b42e42f867a16e8c6eb18be3aa0a504f54bbf069b58a966285df5412d90e43f"
+          },
+          "raw_512_events_sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0",
+          "tech_44_bytes_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "captured_canonical_player_groups_held": true
+        }
+      ],
+      "entry_route": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-route-result.json",
+        "sha256": "7bf21d042530eea9fdb3c7afbcedf66f4a84f02349e22694dd86f9c62a55cdf5"
+      },
+      "entry_world_record_index": 2,
+      "native_selected_byte_offset": 14,
+      "entry_a_confirmations": 1,
+      "entry_map": "087",
+      "return_route": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-return-route.json",
+        "sha256": "384d2254a31d6aaf632f194ea795441af7b92d62f0da9514a73e0c08024f4cd3"
+      },
+      "final_world": "1F1 (31,65)",
+      "music": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-music.json",
+        "sha256": "a2d1d44a2643f0c1c8c6086c7a72813bb82cffab1cdffa7243d59ba3a518f0e1"
+      },
+      "music_request": 2,
+      "music_request_cpu_address": "0x7e29ae",
+      "music_request_core_address": "0x29ae",
+      "music_qualification": "Request byte only; audio unverified. DS live mirror is separate from saved slot.",
+      "final_status": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-final-status.json",
+        "sha256": "5de7d5dbff4b15f83b923c665df857141142764553ded05c164bc6e012aa551e"
+      },
+      "actions": {
+        "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/actions.jsonl",
+        "sha256": "f42aa2d976693aaf908e6d36d63f92ba555bb1a7e2a73387e3218735f8cd12ec"
+      },
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/live-world-navigation-20261008/snes-visual-02/screenshots/0000-game-261008-090711.png",
+          "sha256": "c16631dcaa7d84fab62ca4bea3973d24940c738b8345c110226edd5dad8f45fc"
+        }
+      ],
+      "visual_bridge_verified": true,
+      "visual_qualification": "Settled bridge/party screenshot inspected.",
+      "pre_a_qualification": "The guard requires a fresh snapshot with the selected index*stride matcher before each A; no separate raw pre-A matcher capture was retained."
+    }
+  ],
+  "independent_review": {
+    "json": {
+      "path": "local-data/runtime-probe/live-world-navigation-20261008/audit/world-navigation-independent-review.json",
+      "sha256": "548d8295c8b80238a4475c719c1c8275bec9bb7c53a8b84a5889f4cc32ddc500"
+    },
+    "markdown": {
+      "path": "local-data/runtime-probe/live-world-navigation-20261008/audit/world-navigation-independent-review.md",
+      "sha256": "ec3cd554acfb9ef7038797930e31494343ebab38cabac1889bf6983d0fb52684"
+    },
+    "paired_input_steps": 197,
+    "capture_region_hashes": 102
+  },
+  "software_checks": {
+    "tests": 3036,
+    "statement_and_branch_coverage_percent": 100,
+    "full_test_log": {
+      "path": "local-data/runtime-probe/live-world-navigation-20261008/audit/full-tests-published.log",
+      "sha256": "00bbb0bc5b04babcdd636c9299f73e6d53fdb74e8f46d1e654c30226482e785a"
+    },
+    "ruff": "passed",
+    "basedpyright": "0 errors, 0 warnings",
+    "xenon": "absolute C/module B/average A passed"
+  },
+  "retained_failures": [
+    "Initial SNES bridge screenshot caught all-black fade; excluded visual claim and declared a fresh settled-screen retry before inputs.",
+    "Initializer printed a nonexistent metadata key after creating the first session; no emulator input occurred, and initialization resumed without recreating it."
+  ],
+  "limits": [
+    "Only captured states establish event/44-byte-tech/player equality, not every-frame invariance. Canonical projections retain uncaptured input timer and metadata; they do not prove live clocks or all live world copies.",
+    "Locations naturally change through ordinary entry/return and are not held.",
+    "Unvisited-world lookahead can still miss live-enabled entrances.",
+    "Other DS worlds, other game/core builds, map086, eastern087, audible playback, later story and full exact-input replay remain unverified."
+  ]
+}

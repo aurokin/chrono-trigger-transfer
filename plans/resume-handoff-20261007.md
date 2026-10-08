@@ -59,13 +59,18 @@ excluded from the next lineage source.
 
 The tail refuses unchanged `5D` anchors/returns and progression beyond its exact
 shape. Further story transport needs a new native producer/consumer contract and
-guarded admission; these sidecars do not authorize a later counter. Next runtime
-maintenance is the live world-exit routing defect: native-enabled western `087`
-records are filtered by ROM default flags. Current-world native identity/aliases
-and actual matcher offsets are qualified; the ignored design is
-`T/audit/live-world-navigation-fix-plan.md`. No overlay is implemented yet.
-The generic world parity suggestion is only a heuristic; actual matched positions
-were `(31,64)`, byte offsets 14 on SNES / 16 on DS.
+guarded admission; these sidecars do not authorize a later counter. The next
+campaign work is a separately declared later Denadoro producer/consumer package.
+
+[Live world-exit routing](../docs/implementation/live-world-navigation-validation.md)
+is implemented at `09d5fa9` and exercised from both immutable continuation saves
+above. Its unsaved branches reach western `087` through native-enabled record `2`
+and return normally without changing their working saves. All processes are
+stopped; these checks are not new continuation sources. DS automatic entry is
+currently limited to USA world `1F1`; walking and routes at their goal remain
+available elsewhere. Unvisited-world lookahead still uses ROM defaults.
+The generic parity suggestion remains a heuristic; only the actual selected
+matcher admits A, byte offset 14 on SNES / 16 on DS.
 
 ## Recovered resume point before execution
 

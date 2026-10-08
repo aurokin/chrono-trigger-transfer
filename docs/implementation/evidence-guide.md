@@ -117,6 +117,8 @@ contain the publishable map and expectations.
 
 ## Runtime methods and foundational checks
 
+- [Live world-exit routing](live-world-navigation-validation.md): current native flags and exact selected matcher, exercised on preserved SNES/DS USA world `1F1` saves. Other DS worlds and unvisited-world lookahead remain limited; this adds no save ownership.
+
 - [Runtime mapping corrections](runtime-mapping-corrections.md):
   current HP/MP/level, accuracy/evasion, and equipment evidence.
 - [Runtime validation](retroarch-runtime-validation.md): isolated

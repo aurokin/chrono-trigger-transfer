@@ -194,6 +194,11 @@ Limits:
   corridor can make `route` treat the room's far exits as unreachable. Wait or
   walk around it with `nav`, then rerun `route`.
 
+October 8 [live world-exit qualification](live-world-navigation-validation.md)
+exercises western `087` entry and ordinary return from the preserved SNES and DS
+USA world `1F1` saves. The selected native matcher, raw table identity and enabled
+flags are now checked together; the stated DS-world and lookahead limits remain.
+
 ## Replaying a recorded route
 
 The emulator is deterministic for identical per-frame input. When a save matches

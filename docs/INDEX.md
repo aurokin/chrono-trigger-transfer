@@ -46,6 +46,7 @@ and dated evidence have separate homes.
 - [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves and exact reload contracts.
 - [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.
 - [Tata counter-tail plan](research/story-tata-counter-plan.md): ancestry/event guards, original gate and bounded receiving-scope amendment.
+- [Live world-exit routing](implementation/live-world-navigation-validation.md): validated native flags, exact selected matcher and stopped SNES/DS world `1F1` checks.
 - [Runtime harness](implementation/runtime-harness.md): owned emulator sessions for new gameplay evidence, with or without computer use.
 - [Open research questions](implementation/open-questions-and-experiments.md): unresolved meanings and dependencies.
 - [Deferred extensions](future/phases-and-architecture.md): work outside the active SNES ↔ DS goal.

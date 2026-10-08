@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 7, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 8, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
@@ -31,7 +31,10 @@ Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
 Points, or recorded fair-household families (converted households accepted in play
 for those families). Story-crossing profiles also admit the recorded Bike Key,
 Robo, Factory/End of Time, magic-grant, Medina, Heckran and Zenan/Zombor boundaries
-through counter `5A`. None admits arbitrary saves at the same chapter or map.
+through counter `5A`. An exact sidecar-backed `5A → 5D` Tata world return is
+also implemented with counter-only story scope and zero optional-history bytes;
+its [converted gameplay gate](../research/story-tata-counter-plan.md) is pending.
+None admits arbitrary saves at the same chapter or map.
 
 Lossy real writes now emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds
@@ -54,7 +57,7 @@ feature family or campaign is complete.
 | Silver Points | Native cap 200, extra capped award and spending; both direct conversions and actual returns in both platform orders | [Currency](../implementation/silver-points-transport-validation.md) |
 | Converted fair household | Food cap and won cat in both directions; house displays, fair-entry updates, repeat prize, actual returns, 17 save/reload pairs | [Household](../implementation/household-transport-validation.md) |
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
-| Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. Conversion remains unadmitted. | [Native Tata](../implementation/native-tata-validation.md) |
+| Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. The narrow return is implemented; converted gameplay remains pending. | [Native Tata](../implementation/native-tata-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |

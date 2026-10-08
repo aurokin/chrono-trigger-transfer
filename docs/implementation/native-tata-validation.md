@@ -45,6 +45,11 @@ The full 512 source-to-frozen event bytes differ only at `000:5A → 5D` and exi
 
 ## Prospective receiving checks and limits
 
+October 8 follow-up: the [counter-tail plan](../research/story-tata-counter-plan.md)
+is implemented with admission table version 11. The requirements below record
+the native-control handoff; converted receiving gameplay and actual returns remain
+pending. These native controls themselves add no write ownership.
+
 The paired static consumer audit identifies four direct predicates whose outcomes change between `5A` and `5D`: Tata entrance non-repeat, the Sandorino inn owner clue, and the two Zenan Bridge music branches. These are prospective receiving checks. Native control completion does not show that a converted `5D` save executes them correctly.
 
 | Consumer | Bounded follow-up |

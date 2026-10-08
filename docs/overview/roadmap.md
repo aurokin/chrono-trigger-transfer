@@ -53,8 +53,9 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
 2. Qualify a narrow `5A` to `5D` Tata transition. The
    [paired native controls](../implementation/native-tata-validation.md) now
    isolate the counter from Gauntlet and treasure history and retain fresh
-   world-save reloads. Conversion still needs exact ancestry/event guards,
-   both receiving routes and actual returns. Exercise Tata's non-repeat,
+   world-save reloads. The [counter-tail implementation](../research/story-tata-counter-plan.md)
+   now enforces exact ancestry/event guards; conversion still needs both
+   receiving routes and actual returns. Exercise Tata's non-repeat,
    Sandorino's owner dialogue and each Zenan Bridge music branch; compare saved
    location histories before field entry replaces them.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel

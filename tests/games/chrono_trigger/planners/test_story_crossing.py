@@ -119,6 +119,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     report_stage,
     return_failures,
     save_point_of,
+    tata_output_failures,
     tech_owns_magic,
     window_of,
     without_arrive_loss,
@@ -1345,11 +1346,15 @@ def test_every_save_of_a_2c_return_must_form_a_window_pair(
         template=template,
     )
 
-    assert_rejected(
-        plan,
-        template,
-        f"outside the story-crossing windows: {role} counter 0x{counter:02X} on map 0x{map_id:03X}",
+    expected = (
+        "Tata counter tail requires ancestor 0x5A, source 0x5D and template 0x5A"
+        if counter == 0x5D
+        else (
+            f"outside the story-crossing windows: {role} counter 0x{counter:02X} "
+            f"on map 0x{map_id:03X}"
+        )
     )
+    assert_rejected(plan, template, expected)
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -5644,3 +5649,350 @@ def test_y21_a_ds_source_with_walk_out_copies_rejects_with_l2_prime() -> None:
         "source DS world copies are not the End of Time's recorded entry (432, 192): the party "
         "left Proto Dome for the world map after 0x45 (a gate round trip before 0x4C)",
     )
+
+
+# Native Tata boundary: a counter-only tail of stage 3b, without Denadoro pickups/gauntlet.
+
+_TATA_LAST = (0x091, 8, 6, 2)
+_TATA_TILE = (32, 43)
+
+
+def _tata_save(
+    fmt: StoryFormat,
+    slot: int,
+    counter: int,
+    events: dict[int, int] | None = None,
+    *,
+    map_id: int = 0x1F1,
+    patch: dict[int, int] | None = None,
+    keys: dict[int, int] | None = None,
+) -> Save:
+    """A synthetic world save with the existing 5A pins and unchanged granted techs."""
+
+    at, last = (_TATA_TILE, _TATA_LAST) if counter == 0x5D else (_STOPS_2C[0x5A][1:])
+    return _window(
+        fmt,
+        slot,
+        _BITS_2C[0x5A] | (events or {}),
+        counter=counter,
+        at=at,
+        last=last,
+        keys=_KEYS_2C if keys is None else keys,
+        map_id=map_id,
+        patch=({0x2138: 0x07} if fmt == "ds-raw" else {}) | _tech_patch(fmt, _CREW) | (patch or {}),
+    )
+
+
+def _tata_return(
+    fmt: StoryFormat,
+    source: Save | None = None,
+    *,
+    ancestor: Save | None = None,
+    template: Save | None = None,
+) -> tuple[ConversionPlan, Save]:
+    return _return(
+        fmt,
+        source or _tata_save(other(fmt), SOURCE_SLOT, 0x5D),
+        ancestor=ancestor or _tata_save(other(fmt), SOURCE_SLOT, 0x5A),
+        template=template or _tata_save(fmt, TEMPLATE_SLOT, 0x5A),
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("battle_scratch", [False, True])
+@pytest.mark.parametrize("retained_history", [False, True])
+def test_tata_tail_writes_only_counter_player_and_location_unit(
+    fmt: StoryFormat, battle_scratch: bool, retained_history: bool
+) -> None:
+    scratch = {0x1EC: 1, 0x1EE: 0xC1, 0x14C: 0x10} if battle_scratch else {}
+    retained = {0x002: 0x02, 0x00F: 0x80, 0x144: 0x04} if retained_history else {}
+    source_fmt = other(fmt)
+    timer_at = snes.TIME_OFFSET + 1 if source_fmt == "snes-raw" else ds.TIMER_OFFSET
+    source = _tata_save(source_fmt, SOURCE_SLOT, 0x5D, retained | scratch, patch={timer_at: 12})
+    plan, template = _tata_return(
+        fmt, source,
+        ancestor=_tata_save(source_fmt, SOURCE_SLOT, 0x5A, retained),
+        template=_tata_save(fmt, TEMPLATE_SLOT, 0x5A, retained),
+    )
+
+    expected = _event_writes(fmt, {0x000: 0x5D}) + _location_writes(
+        fmt, (0x1F1, *_TATA_TILE, 0), _TATA_LAST
+    )
+    if fmt == "ds-raw":
+        expected += _copy_writes(*_TATA_TILE)
+    assert _story_writes(plan) == sorted(expected, key=lambda item: item[1])
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    assert [w for w in plan.writes if w.planner not in ("story_history", "story_crossing")] == list(
+        ordinary.writes
+    )
+    assert plan.losses == ()
+    assert any("story crossing, stage 3b" in warning for warning in plan.warnings)
+    raw = write_checked(plan, template)
+    output_slot = _output_slot(raw, fmt)
+    assert (
+        Save(raw, fmt, TEMPLATE_SLOT).ir.canonical["progress"]["timer"]
+        == source.ir.canonical["progress"]["timer"]
+    )
+    output = extract_story_record(output_slot, fmt)
+    source_record, template_record = _records(source, template)
+    assert output.events == source_record.events
+    assert output.locations == source_record.locations
+    assert (output.keys, output.roster, output.joined) == (
+        template_record.keys,
+        template_record.roster,
+        template_record.joined,
+    )
+    assert output.events[0x007] == output.events[0x074] == 0
+    assert world_save_problems(output) == ()
+    for index in scratch:
+        assert output_slot[EVENTS_OFFSET[fmt] + index] == template.slot[EVENTS_OFFSET[fmt] + index]
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("source_counter", "template_counter"), [(0x5A, 0x5D), (0x5D, 0x5A), (0x5D, 0x5D)]
+)
+def test_tata_tail_requires_a_sidecar_even_for_an_unchanged_5d_anchor(
+    fmt: StoryFormat, source_counter: int, template_counter: int
+) -> None:
+    template = _tata_save(fmt, TEMPLATE_SLOT, template_counter)
+    plan = _plan(_tata_save(other(fmt), SOURCE_SLOT, source_counter), template)
+    assert_rejected(plan, template)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    "counters",
+    [
+        (0x57, 0x5D, 0x57),
+        (0x51, 0x5D, 0x51),
+        (0x5D, 0x5D, 0x5D),
+        (0x5D, 0x5A, 0x5D),
+        (0x5A, 0x5D, 0x5D),
+        (0x5A, 0x5B, 0x5A),
+        (0x5A, 0x5C, 0x5A),
+        (0x5A, 0x5E, 0x5A),
+    ],
+)
+def test_tata_tail_rejects_earlier_skipped_reverse_unchanged_and_ahead_shapes(
+    fmt: StoryFormat, counters: tuple[int, int, int]
+) -> None:
+    def make(save_fmt: StoryFormat, slot: int, counter: int) -> Save:
+        if counter in (0x51, 0x57):
+            return _window_2c(save_fmt, slot, counter=counter, patch=_tech_patch(save_fmt, _CREW))
+        return _tata_save(save_fmt, slot, counter)
+
+    ancestor, source = (make(other(fmt), SOURCE_SLOT, c) for c in counters[:2])
+    template = make(fmt, TEMPLATE_SLOT, counters[2])
+    plan, _ = _tata_return(fmt, source, ancestor=ancestor, template=template)
+    assert_rejected(plan, template)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("role", ["ancestor", "source", "template"])
+@pytest.mark.parametrize("map_id", [0x091, 0x1F0, 0x1F2])
+def test_tata_tail_rejects_field_or_wrong_era_in_every_role(
+    fmt: StoryFormat, role: str, map_id: int
+) -> None:
+    roles: tuple[tuple[str, StoryFormat, int, int], ...] = (
+        ("ancestor", other(fmt), SOURCE_SLOT, 0x5A),
+        ("source", other(fmt), SOURCE_SLOT, 0x5D),
+        ("template", fmt, TEMPLATE_SLOT, 0x5A),
+    )
+    saves = {
+        name: _tata_save(save_fmt, slot, counter, map_id=map_id if name == role else 0x1F1)
+        for name, save_fmt, slot, counter in roles
+    }
+    plan, template = _tata_return(
+        fmt, saves["source"], ancestor=saves["ancestor"], template=saves["template"]
+    )
+    assert_rejected(plan, template, f"{role} counter")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("role", ["ancestor", "source", "template"])
+@pytest.mark.parametrize("event", [0x007, 0x074])
+@pytest.mark.parametrize("value", [0x01, 0x04, 0x80])
+def test_tata_tail_holds_entire_chest_and_gauntlet_bytes_zero_in_every_role(
+    fmt: StoryFormat, role: str, event: int, value: int
+) -> None:
+    roles: tuple[tuple[str, StoryFormat, int, int], ...] = (
+        ("ancestor", other(fmt), SOURCE_SLOT, 0x5A),
+        ("source", other(fmt), SOURCE_SLOT, 0x5D),
+        ("template", fmt, TEMPLATE_SLOT, 0x5A),
+    )
+    saves = {
+        name: _tata_save(save_fmt, slot, counter, {event: value} if name == role else None)
+        for name, save_fmt, slot, counter in roles
+    }
+    plan, template = _tata_return(
+        fmt, saves["source"], ancestor=saves["ancestor"], template=saves["template"]
+    )
+    assert_rejected(plan, template, f"0x{event:03X}")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("event", [0x007, 0x074])
+def test_tata_tail_rejects_nonzero_chest_or_gauntlet_shared_by_all_roles(
+    fmt: StoryFormat, event: int
+) -> None:
+    events = {event: 0x80}
+    plan, template = _tata_return(
+        fmt,
+        _tata_save(other(fmt), SOURCE_SLOT, 0x5D, events),
+        ancestor=_tata_save(other(fmt), SOURCE_SLOT, 0x5A, events),
+        template=_tata_save(fmt, TEMPLATE_SLOT, 0x5A, events),
+    )
+    assert_rejected(plan, template, f"0x{event:03X}")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("event", "value"), [(0x002, 0x02), (0x00F, 0x80), (0x144, 0x04), (0x0A4, 0x20)]
+)
+def test_tata_tail_rejects_extra_pickup_history_and_story_delta_even_if_admitted(
+    fmt: StoryFormat, event: int, value: int
+) -> None:
+    source = _tata_save(other(fmt), SOURCE_SLOT, 0x5D, {event: value})
+    plan, template = _tata_return(fmt, source)
+    assert_rejected(plan, template, f"0x{event:03X}")
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("damage", ["keys", "roster", "magic", "pin", "ds_bytes"])
+def test_tata_tail_retains_existing_key_roster_magic_pin_and_ds_byte_guards(
+    fmt: StoryFormat, damage: str
+) -> None:
+    source_fmt = other(fmt)
+    events = {"magic": {0x1E0: 0x4F}, "pin": {0x0A6: 0x00}}.get(damage)
+    patch = {ROSTER_OFFSET[source_fmt] + 2: 0x03} if damage == "roster" else {}
+    source = _tata_save(
+        source_fmt,
+        SOURCE_SLOT,
+        0x5D,
+        events,
+        patch=patch,
+        keys={_BIKE_KEY: 1, _KEY: 1} if damage == "keys" else None,
+    )
+    template = _tata_save(fmt, TEMPLATE_SLOT, 0x5A)
+    expected = {
+        "keys": "key change not admitted",
+        "roster": "roster",
+        "magic": "magic access",
+        "pin": "0x0A6",
+        "ds_bytes": "DS-only script block",
+    }[damage]
+    if damage == "ds_bytes":
+        if source_fmt == "ds-raw":
+            source = _tata_save(source_fmt, SOURCE_SLOT, 0x5D, patch={0x2138: 0x06})
+        else:
+            template = _tata_save(fmt, TEMPLATE_SLOT, 0x5A, patch={0x2138: 0x06})
+    plan, _ = _tata_return(fmt, source, template=template)
+    assert_rejected(plan, template, expected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("damage", ["timer", "character", "loss"])
+def test_tata_tail_requires_complete_loss_free_player_writes(fmt: StoryFormat, damage: str) -> None:
+    source = _tata_save(other(fmt), SOURCE_SLOT, 0x5D)
+    template = _tata_save(fmt, TEMPLATE_SLOT, 0x5A)
+    ordinary = _ordinary(source, template, _CROSSING[fmt])
+    field = (
+        "canonical.progress.timer" if damage == "timer" else "canonical.characters.Crono.current_hp"
+    )
+    broken = replace(ordinary, writes=tuple(w for w in ordinary.writes if w.field != field))
+    if damage == "loss":
+        broken = replace(
+            ordinary,
+            losses=(PlanLoss(field="canonical.resources.gold", class_="lossy", reason="clamped"),),
+        )
+    baseline = story_baseline(template, _tata_save(other(fmt), SOURCE_SLOT, 0x5A), _CROSSING_ID)
+    plan = _apply(broken, source, template, baseline, _CROSSING[fmt])
+    expected = "History transport requires complete character" if damage == "character" else _PLAYER
+    assert_rejected(plan, template, expected)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("canonical.progress.story_state.events[0x000]", None),
+        ("canonical.progress.story_state.events[0x000]", 0x5A),
+        ("canonical.progress.locations[0].map_id", 0x091),
+        ("canonical.progress.locations[1].x", 0),
+        ("canonical.progress.locations[2].facing", 1),
+    ],
+)
+def test_tata_output_guard_reads_written_counter_world_and_all_location_tuples(
+    fmt: StoryFormat, field: str, value: int | None
+) -> None:
+    ancestor = _tata_save(other(fmt), SOURCE_SLOT, 0x5A)
+    source = _tata_save(other(fmt), SOURCE_SLOT, 0x5D)
+    plan, template = _tata_return(fmt, source, ancestor=ancestor)
+    hop = cast(tuple[StoryRecord, StoryRecord, StoryRecord], _records(ancestor, source, template))
+    assert tata_output_failures(plan, hop, template.slot) == []
+    reasons = tata_output_failures(_rewritten(plan, field, value), hop, template.slot)
+    assert reasons
+    assert all("planned" in reason for reason in reasons)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize(
+    ("event", "value"), [(0x007, 0x80), (0x074, 0x80), (0x1CF, 0x80), (0x0A6, 0)]
+)
+def test_tata_output_guard_checks_written_chest_gauntlet_latch_and_story_pins(
+    fmt: StoryFormat, event: int, value: int
+) -> None:
+    ancestor = _tata_save(other(fmt), SOURCE_SLOT, 0x5A)
+    source = _tata_save(other(fmt), SOURCE_SLOT, 0x5D)
+    plan, template = _tata_return(fmt, source, ancestor=ancestor)
+    hop = cast(tuple[StoryRecord, StoryRecord, StoryRecord], _records(ancestor, source, template))
+    (counter,) = [w for w in plan.writes if w.planner == "story_history"]
+    corrupt = replace(
+        counter,
+        field=f"canonical.progress.story_state.events[0x{event:03X}]",
+        offset=EVENTS_OFFSET[fmt] + event,
+        value_preview=value,
+    )
+    reasons = tata_output_failures(
+        replace(plan, writes=(*plan.writes, corrupt)), hop, template.slot
+    )
+    assert any(f"0x{event:03X}" in reason for reason in reasons)
+
+
+def test_tata_output_guard_checks_the_actual_ds_world_copy() -> None:
+    ancestor = _tata_save("snes-raw", SOURCE_SLOT, 0x5A)
+    source = _tata_save("snes-raw", SOURCE_SLOT, 0x5D)
+    plan, template = _tata_return("ds-raw", source, ancestor=ancestor)
+    hop = cast(tuple[StoryRecord, StoryRecord, StoryRecord], _records(ancestor, source, template))
+    reasons = tata_output_failures(
+        _rewritten(plan, "canonical.progress.ds_world.entrance_x8", 0), hop, template.slot
+    )
+    assert any("DS 0x2052 is 0" in reason for reason in reasons)
+    with pytest.raises(ValueError, match="has no integer value"):
+        tata_output_failures(
+            _rewritten(plan, "canonical.progress.story_state.events[0x000]", "5D"),
+            hop,
+            template.slot,
+        )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_tata_return_rejects_a_crossing_plan_missing_a_location_write(
+    fmt: StoryFormat, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    crossing_plan = story_history.crossing_plan
+
+    def incomplete(
+        plan: ConversionPlan,
+        source: StoryRecord,
+        template: StoryRecord,
+        key_entry: int | None,
+        template_slot: bytes,
+    ) -> ConversionPlan:
+        crossed = crossing_plan(plan, source, template, key_entry, template_slot)
+        return _rewritten(crossed, "canonical.progress.locations[1].map_id", None)
+
+    monkeypatch.setattr(story_history, "crossing_plan", incomplete)
+    plan, template = _tata_return(fmt)
+    assert_rejected(plan, template, "planned Tata output location differs from the source's")

@@ -10,6 +10,7 @@ contains no separate active work queue.
 
 | Read when you need… | Record | Boundary |
 |---|---|---|
+| Exact Tata `5A → 5D` return guards and receiving gate | [Tata counter-tail plan](story-tata-counter-plan.md) | Paired native controls support the implemented table-version-11 tail; converted gameplay remains pending |
 | RAM-to-save comparison anchors | [DS runtime RAM crosswalk](ds-runtime-ram-crosswalk.md) | Recorded exact-copy regions after a normal load; not a whole-slot mirror |
 | Source-side corroboration | [SNES ROM cross-reference](snes-rom-cross-ref.md) | Links current inventory, character and location evidence |
 | Named RAM search seeds | [Action Replay code findings](action-replay-codes.md) | Historical US-code labels; ROM/runtime findings take precedence |

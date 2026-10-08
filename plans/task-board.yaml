@@ -1,7 +1,7 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
-updated: '2026-10-07'
+updated: '2026-10-08'
 navigation:
   current_status: docs/overview/project-status.md
   future_priorities: docs/overview/roadmap.md
@@ -49,7 +49,7 @@ progress:
     - CT-022 is complete only for the exact reviewed post-Marle travel/trial/parcel families; CT-021 remains partial. Native food-cap acceptance is complete on both platforms; native population pairing and converted households for the recorded families are accepted in play, while population 16, further prize dependencies and endings remain open; the empty-bowl and cat-loss observations are complete.
     - Source-exact inventory and bounded experimental profiles have separate ownership contracts; consult docs/overview/mapping-matrix.md and docs/implementation/operator-guide.md before selecting a profile.
     - October 7 nine-hop story-chain continuation is complete for one SNES-first family through Zombor, with immutable normal saves linking the hops and separate receiving checks. Failed attempts and exact-input-replay limits remain in docs/implementation/story-chain-validation.md. A DS-first story chain remains unverified.
-    - October 7 paired native Tata controls isolate 0x5A to 0x5D from Gauntlet and chest history; both count29 world saves pass fresh reloads, with only the eight predeclared DS character triples. See docs/implementation/native-tata-validation.md. Conversion at 0x5D remains unadmitted; narrow ancestry/event guards, converted receiving checks and actual returns are next.
+    - October 7 paired native Tata controls isolate 0x5A to 0x5D from Gauntlet and chest history; both count29 world saves pass fresh reloads, with only the eight predeclared DS character triples. October 8 implements the exact sidecar-backed counter tail with full-byte optional-history guards and actual-output checks; converted receiving checks and actual returns remain pending. See docs/research/story-tata-counter-plan.md and docs/implementation/native-tata-validation.md.
     - Archive evidence and failed hypotheses remain in the field-specific validation records and docs/research. Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
   - id: CT-000

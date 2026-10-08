@@ -411,6 +411,17 @@ Time save point to a 1000 A.D. world save, new in 2e, passed its gate
 hop, new in 3b, passed its gate
 ([validation](../implementation/story-crossing-3b-validation.md)).
 
+The [Tata counter tail](../research/story-tata-counter-plan.md), table version 11,
+adds only an exact sidecar-backed ancestor `5A` / source `5D` / original template
+`5A` return. All three records must be world saves on `1F1`. Only event `000`
+may change among non-excluded events; the tail suppresses global pickup/history
+allowances and requires entire events `007` and `074` zero in every role and
+the planned output. It carries ordinary player writes, all three source location
+tuples and DS world copies under the existing guards. Unchanged `5D`, skipped or
+combined progression, Gauntlet and chest 50 remain refused. Actual planned writes
+are checked for `5D`, world validity and exact source tuples. Converted gameplay
+acceptance is pending; earlier window gates remain separately bounded.
+
 The 2300 A.D. band (labelled 2b before 3b) runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
 `0x37` or `0x3C`:

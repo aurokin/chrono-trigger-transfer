@@ -21,8 +21,11 @@ mode bytes and 0x2138 bit 0 are written (L2' checks them). A return across Spekk
 moves the tech unit with it (``spekkio_unit``). The roster and joined mask must equal the
 ancestor's, except on a join hop (ancestor at 0x37, source at 0x3C), which writes the source's
 recorded roster layout, the joined mask and, on DS, Robo's name-entry and Extras bits, and on
-the arrive hop, which writes the source's recorded End of Time roster. Gameplay acceptance is
-pending; the story-history planner rejects the whole conversion on any failure listed here.
+the arrive hop, which writes the source's recorded End of Time roster. The Tata tail
+(docs/research/story-tata-counter-plan.md) admits only a sidecar-backed 5A -> 5D world
+return with no other non-excluded event delta and zero optional-history bytes 007/074;
+its converted gameplay acceptance is pending. Earlier window gates are recorded separately.
+The story-history planner rejects the whole conversion on any failure listed here.
 """
 
 from __future__ import annotations
@@ -276,6 +279,10 @@ _AT_END_OF_TIME: Final[tuple[Pin, ...]] = (
 )
 MEDINA_COUNTER: Final[int] = 0x4E
 JOIN_COUNTER: Final[int] = 0x3C
+ZOMBOR_COUNTER: Final[int] = 0x5A
+TATA_COUNTER: Final[int] = 0x5D
+# Tata's scene advances only the counter. Gauntlet and chest 50 are separate units.
+_TATA_CLEAR: Final[tuple[Pin, ...]] = (Pin(0x007, 0xFF, (0,)), Pin(0x074, 0xFF, (0,)))
 # The End of Time arrival (DS 0x2138 bit 0 from here on) and Spekkio's first talk, the counter
 # of the End of Time save point before the grant (stage 3b plan, section 1).
 END_OF_TIME_ARRIVAL: Final[int] = 0x48
@@ -357,6 +364,7 @@ _PAIRS: Final[dict[int, int]] = {
     0x51: 0x1F0,
     0x57: 0x1F1,
     0x5A: 0x1F1,
+    TATA_COUNTER: 0x1F1,
 }
 WINDOW_3B: Final[Window] = Window(
     stage="3b",
@@ -385,6 +393,13 @@ WINDOW_3B: Final[Window] = Window(
         0x51: (*_zenan(0x00, 0x00, 0x00), *_AFTER_HECKRAN, *_PAST_GASPAR, *_PAST_FACTORY),
         0x57: (*_zenan(0x01, 0x1E, 0x01), *_AFTER_HECKRAN, *_PAST_GASPAR, *_PAST_FACTORY),
         0x5A: (*_zenan(0x01, 0x1E, 0x07), *_AFTER_HECKRAN, *_PAST_GASPAR, *_PAST_FACTORY),
+        TATA_COUNTER: (
+            *_zenan(0x01, 0x1E, 0x07),
+            *_AFTER_HECKRAN,
+            *_PAST_GASPAR,
+            *_PAST_FACTORY,
+            *_TATA_CLEAR,
+        ),
     },
     carried="Arris Dome, Proto Dome, Lab 32 race, the Factory, the End of Time arrival, "
     "Spekkio's flag 0x0E1&02, the Medina arrival, Melchior's hut, Heckran Cave, Truce Canyon "
@@ -539,18 +554,30 @@ def _unsupported(window: Window, what: str) -> str:
     return f"not supported in the {window.stage} window: {what}"
 
 
-def crossing_story_note(window: Window) -> str:
+def crossing_story_note(window: Window, *, tata: bool = False) -> str:
     """The preserved-story note of an accepted return in ``window``."""
 
+    if tata:
+        return "Story is preserved except Tata's counter 0x000 carried from the story sidecar"
     return (
         f"Story is preserved except the admitted story counter, {window.carried} and chest "
         "bits and Truce Inn flags carried from the story sidecar"
     )
 
 
-def stage_warning(event_bytes: int, window: Window) -> str:
+def stage_warning(event_bytes: int, window: Window, *, tata: bool = False) -> str:
     """The warning a successful return carries; it names the window and its route bans."""
 
+    if tata:
+        return (
+            f"Experimental story crossing, stage {window.stage}, Tata counter tail "
+            "(gameplay acceptance pending): only counter 0x000 advances from 0x5A to 0x5D "
+            "onto the original 0x5A world save. The source's three location tuples and DS "
+            "world copies travel with ordinary player state. Gauntlet and chest history "
+            "are not carried; events 0x007 and 0x074 must remain zero. Other story and "
+            "opaque bytes keep the template's values. Unchanged 0x5D saves, skipped "
+            "boundaries and later progression are not supported."
+        )
     return (
         f"Experimental story crossing, stage {window.stage} (gameplay acceptance pending): "
         f"{event_bytes} event byte(s) take admitted counter, {window.carried}, chest or Truce "
@@ -811,12 +838,56 @@ def _key_ids(record: StoryRecord) -> list[int]:
     return [item_id for item_id, _ in record.keys]
 
 
+def is_tata_hop(ancestor: StoryRecord, source: StoryRecord) -> bool:
+    """The exact counter transition; role, world and event guards still qualify the hop."""
+
+    return (ancestor.events[_COUNTER], source.events[_COUNTER]) == (
+        ZOMBOR_COUNTER,
+        TATA_COUNTER,
+    )
+
+
+def _tata_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> list[str]:
+    """Restrict every use of 5D to the recorded sidecar-backed counter-only world return."""
+
+    counters = {label: record.events[_COUNTER] for label, record, _ in labelled}
+    if TATA_COUNTER not in counters.values():
+        return []
+    expected = {
+        "ancestor": ZOMBOR_COUNTER,
+        "source": TATA_COUNTER,
+        "template": ZOMBOR_COUNTER,
+    }
+    reasons: list[str] = []
+    if counters != expected:
+        reasons.append(
+            "Tata counter tail requires ancestor 0x5A, source 0x5D and template 0x5A; "
+            "supply the matching story sidecar and original world save. Unchanged 0x5D "
+            "saves and combined progression are not supported"
+        )
+    for label, record, _ in labelled:
+        problems = world_save_problems(record)
+        if record.locations[0].map_id != 0x1F1 or problems:
+            reasons.append(
+                f"Tata counter tail requires {label} on the 600 A.D. world map 0x1F1"
+                + (": " + "; ".join(problems) if problems else "")
+            )
+        for pin in _TATA_CLEAR:
+            reasons.extend(
+                _pin_failures(label, record.events, pin, WINDOW_3B, "Tata optional history")
+            )
+    return reasons
+
+
 def hop_failures(labelled: Sequence[tuple[str, StoryRecord, bytes | None]]) -> list[str]:
     """W2 on every record of the hop; W3 (DS records with a slot), W11, W13 and, at counters
     up to Robo's join (0x3C), J1-J3 on each in-window record; W10. Anchors pass the source
     and template, returns also the ancestor, whose slot the sidecar does not carry."""
 
-    reasons = _window_failures([(label, record) for label, record, _ in labelled])
+    reasons = [
+        *_window_failures([(label, record) for label, record, _ in labelled]),
+        *_tata_failures(labelled),
+    ]
     for label, record, slot in labelled:
         window = window_of(record)
         if window is None:
@@ -864,7 +935,12 @@ def scope_failure(
 
     party = not is_join_hop(ancestor, source, window)
     roster = party and not arrives_at_save_point(ancestor, source)
-    masks = window.story_masks.of_hop(ancestor.events[_COUNTER], source.events[_COUNTER])
+    tata = TATA_COUNTER in (ancestor.events[_COUNTER], source.events[_COUNTER])
+    masks = (
+        {_COUNTER: 0xFF}
+        if tata
+        else window.story_masks.of_hop(ancestor.events[_COUNTER], source.events[_COUNTER])
+    )
     chests = arrive_chests(window, ancestor, source)
     changed = [
         label
@@ -878,7 +954,11 @@ def scope_failure(
         f"0x{index:03X}"
         for index in delta_events(ancestor, source)
         if (ancestor.events[index] ^ source.events[index])
-        & ~(masks.get(index, 0) | chests.get(index, 0) | _global_bits(table, index))
+        & ~(
+            masks.get(index, 0)
+            | chests.get(index, 0)
+            | (0 if tata else _global_bits(table, index))
+        )
     ]
     if events:
         changed.append("story events " + ", ".join(events))
@@ -1321,6 +1401,25 @@ def leave_failures(
         reasons.append("planned output fails the world-save test: " + "; ".join(problems))
     if output.locations != hop[1].locations:
         reasons.append("planned output location differs from the source's")
+    return reasons
+
+
+def tata_output_failures(
+    plan: ConversionPlan, hop: tuple[StoryRecord, StoryRecord, StoryRecord], template_slot: bytes
+) -> list[str]:
+    """Check the actual counter-tail writes before a writer sees them, including world copies."""
+
+    if not is_tata_hop(hop[0], hop[1]):
+        return []
+    output = extract_story_record(_crossed_output(plan, template_slot), hop[2].format_id)
+    reasons = _output_failures(output.locations[0], output.events, _key_ids(output), WINDOW_3B)
+    if output.events[_COUNTER] != TATA_COUNTER:
+        reasons.append("planned Tata output counter is not 0x5D")
+    problems = world_save_problems(output)
+    if problems:
+        reasons.append("planned Tata output fails the world-save test: " + "; ".join(problems))
+    if output.locations != hop[1].locations:
+        reasons.append("planned Tata output location differs from the source's")
     return reasons
 
 

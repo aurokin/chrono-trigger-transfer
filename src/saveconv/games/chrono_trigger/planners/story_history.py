@@ -58,6 +58,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     delta_events,
     hop_failures,
     hop_window,
+    is_tata_hop,
     join_plan,
     leave_failures,
     magic_failures,
@@ -67,6 +68,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     save_point_of,
     scope_failure,
     stage_warning,
+    tata_output_failures,
     tech_owns_magic,
     without_arrive_loss,
     without_bike_key_loss,
@@ -264,6 +266,7 @@ def _return_plan(
     kind = [
         *leave_failures(crossed, hop, template_slot),
         *arrive_failures(crossed, hop, template_slot),
+        *tata_output_failures(crossed, hop, template_slot),
     ]
     return _rejected(ordinary, kind) if kind else crossed
 
@@ -516,13 +519,13 @@ def _delta_plan(
         if index not in skipped
     )
     note = (
-        crossing_story_note(window)
+        crossing_story_note(window, tata=is_tata_hop(ancestor, source))
         if window is not None
         else "Story is preserved except admitted chest bits and Truce Inn flags "
         "carried from the story sidecar"
     )
     warning = (
-        stage_warning(len(writes), window)
+        stage_warning(len(writes), window, tata=is_tata_hop(ancestor, source))
         if window is not None
         else "Experimental story history, stage 1a (gameplay acceptance pending): "
         f"{len(writes)} event byte(s) gain admitted chest or Truce Inn flag bits set on "

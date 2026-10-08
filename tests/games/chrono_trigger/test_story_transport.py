@@ -216,7 +216,7 @@ def test_packaged_table_has_one_pickup_entry_per_chest_at_its_rule_bit() -> None
         if "chest_index" in entry
     }
 
-    assert (document["version"], _TABLE.version) == (10, 10)
+    assert (document["version"], _TABLE.version) == (11, 11)
     assert sorted(chests) == list(range(249))
     for chest, (index, mask) in chests.items():
         assert (index, mask) == (1 + (chest >> 3), 1 << (chest & 7))
@@ -286,7 +286,7 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_and_s1() -> No
         | story_3b
     )
     (counter,) = _TABLE.covering(0x000, 0xFF)
-    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x51, 0x57, 0x5A}
+    assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x51, 0x57, 0x5A, 0x5D}
     (magic,) = _TABLE.covering(0x1E0, 0x7F)
     assert magic.observed == {0x00, 0x47}
     assert _TABLE.admitted_bits(0x004) == 0x51
@@ -312,6 +312,16 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_and_s1() -> No
         (0x1AE, 0x40),
         (0x0E2, 0x01),
     } <= nominated
+
+
+def test_tata_counter_observation_does_not_admit_denadoro_chest_or_gauntlet() -> None:
+    assert _TABLE.change_verdict(0x000, 0x5A, 0x5D)[0] == "admitted"
+    assert _TABLE.change_verdict(0x000, 0x5A, 0x5B)[0] != "admitted"
+    assert _TABLE.change_verdict(0x000, 0x5A, 0x5C)[0] != "admitted"
+    (chest,) = _TABLE.covering(0x007, 0x04)
+    assert (chest.entry_class, chest.admission) == ("pickup", "nominated")
+    assert _TABLE.admitted_bits(0x007) == 0
+    assert _TABLE.admitted_bits(0x074) == 0
 
 
 def test_packaged_table_admits_the_medina_arrival_as_story_and_keeps_the_latch_a_scene() -> None:

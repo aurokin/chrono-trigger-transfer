@@ -13,6 +13,17 @@ unbound.
 The harness records what happened. It does not decide whether a scenario passed.
 Route inputs, expectations and acceptance remain each experiment's responsibility.
 
+Commands hold the controlled session's lock. A reload holds both the parent
+lock and the new child's lock through launch and boot, so another command cannot
+drive the child while its title/load sequence runs. Wait for command completion
+before sending dependent input.
+
+New session records identify the checkout containing the loaded harness source,
+even when the command runs from another checkout. Installed packages and
+untracked source copies record an unknown Git identity. Older records used the
+caller's working directory; retain them and document any source-path discrepancy
+in the experiment's provenance.
+
 ## Requirements
 
 - macOS with `caffeinate`, and the qualified RetroArch build and cores recorded in

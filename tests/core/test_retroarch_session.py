@@ -169,9 +169,94 @@ def test_load_session_requires_a_session(tmp_path: Path) -> None:
         rs.load_session(tmp_path)
 
 
-def test_harness_revision_reports_git_state_or_none(monkeypatch: pytest.MonkeyPatch) -> None:
-    revision = rs._harness_revision()  # pyright: ignore[reportPrivateUsage]
-    assert isinstance(revision["commit"], str) and isinstance(revision["dirty"], bool)
+@pytest.fixture
+def harness_source(tmp_path: Path) -> Path:
+    root = tmp_path / "source-checkout"
+    module = root / "src/saveconv/core/retroarch_session.py"
+    module.parent.mkdir(parents=True)
+    module.write_text("source harness\n")
+    subprocess.run(["git", "init", str(root)], capture_output=True, check=True)
+    subprocess.run(["git", "add", str(module)], cwd=root, capture_output=True, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=Runtime Test",
+            "-c",
+            "user.email=runtime@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-m",
+            "Source harness",
+        ],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    )
+    return module
+
+
+def test_harness_revision_follows_loaded_source_instead_of_caller_cwd(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, harness_source: Path
+) -> None:
+    root = harness_source.parents[3]
+    caller = tmp_path / "caller-checkout"
+    subprocess.run(["git", "init", str(caller)], capture_output=True, check=True)
+    monkeypatch.chdir(caller)
+    monkeypatch.setattr(rs, "__file__", str(harness_source))
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert rs._harness_revision() == {"commit": commit, "dirty": False}  # pyright: ignore[reportPrivateUsage]
+    harness_source.write_text("changed source harness\n")
+    assert rs._harness_revision() == {"commit": commit, "dirty": True}  # pyright: ignore[reportPrivateUsage]
+
+
+@pytest.mark.parametrize("location", ["installed", "untracked", "no-git"])
+def test_harness_revision_refuses_copies_without_source_checkout_identity(
+    monkeypatch: pytest.MonkeyPatch, harness_source: Path, location: str
+) -> None:
+    root = harness_source.parents[3]
+    monkeypatch.chdir(root)
+    if location == "installed":
+        module = root / ".venv/lib/python3.13/site-packages/saveconv/core/retroarch_session.py"
+        module.parent.mkdir(parents=True)
+        module.write_text("installed harness\n")
+    elif location == "untracked":
+        subprocess.run(["git", "rm", "--cached", str(harness_source)], cwd=root, check=True)
+        module = harness_source
+    else:
+        (root / ".git").rename(root / "git-metadata")
+        module = harness_source
+    monkeypatch.setattr(rs, "__file__", str(module))
+    assert rs._harness_revision() == {"commit": None, "dirty": None}  # pyright: ignore[reportPrivateUsage]
+
+
+def test_harness_revision_accepts_worktree_git_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, harness_source: Path
+) -> None:
+    root = harness_source.parents[3]
+    worktree = tmp_path / "worktree"
+    subprocess.run(
+        ["git", "worktree", "add", "--detach", str(worktree)],
+        cwd=root,
+        capture_output=True,
+        check=True,
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(rs, "__file__", str(worktree / harness_source.relative_to(root)))
+    assert (worktree / ".git").is_file()
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert rs._harness_revision() == {"commit": commit, "dirty": False}  # pyright: ignore[reportPrivateUsage]
+
+
+def test_harness_revision_handles_unavailable_git(
+    monkeypatch: pytest.MonkeyPatch, harness_source: Path
+) -> None:
+    monkeypatch.setattr(rs, "__file__", str(harness_source))
 
     def fail(*_args: object, **_kwargs: object) -> None:
         raise OSError("no git")

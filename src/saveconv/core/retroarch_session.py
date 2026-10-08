@@ -224,12 +224,26 @@ class Session:
 
 
 def _harness_revision() -> dict[str, object]:
+    """Record the loaded source checkout's revision; installed copies have no Git identity."""
+    module = Path(__file__).resolve()
+    root = module.parents[3]
+    relative = Path("src/saveconv/core/retroarch_session.py")
+    if module != root / relative or not (root / ".git").exists():
+        return {"commit": None, "dirty": None}
     try:
+        subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", str(relative)],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
         commit = subprocess.run(
-            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+            ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
         ).stdout.strip()
         dirty = subprocess.run(
             ["git", "status", "--porcelain", "--untracked-files=no"],
+            cwd=root,
             capture_output=True,
             text=True,
             check=True,

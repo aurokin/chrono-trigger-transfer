@@ -14,7 +14,7 @@ sessions under ignored `local-data/runtime-probe/native-denadoro-summit-20261008
 | SNES | `local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world.srm` | `2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995` |
 | DS | `local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav` | `9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e` |
 
-Verify the DS path against the retained metadata before session creation. Both
+Both paths and hashes were verified against the retained metadata before input. Both
 sources have counter `5D`, world `1F1 (53,73,1)`, count 29, event bytes `007`
 and `074` zero. They are native reference controls, not compatible ancestors
 for a converted family. Check all source hashes and actual native inventory,
@@ -56,6 +56,15 @@ declared complete write masks. Native before/after execution must establish
 their actual values and all coupled writes. Bent Sword is an ordinary weapon;
 this is not automatically a new key-category item boundary.
 
+The hash-bound static artifact is
+`local-data/runtime-probe/denadoro-boundary-audit-20261007/summit-static-producer-consumer-trace.json`,
+SHA256 `9c25af7888d2ba6bbfb4e21652ce214597067d07b2f0d0229fc30905008a2588`.
+It binds ROM/decoder hashes, selected functions, map/resource bindings and
+cross-references with decode limitations. Summit entry uses both counter `60`
+and `0F3&20` to remove precompletion objects; actual revisit behavior remains
+to be observed. Ascent script `94` sets both `074` directional bits before
+starting its battles, so those flags alone do not prove a completed victory.
+
 Capture the entrance/ascent, first `074` change, summit pre-battle, each settled
 battle, award, true world return and pre-save states. Compare full raw 512-byte
 events separately from normalized StoryRecord, all 44 tech bytes, all seven
@@ -73,6 +82,11 @@ location/event/local masks are presumed. Freeze requires checksum validity,
 save count exactly +1 and unchanged unselected slots. Check complete frozen
 files for world state and slot/global differences rather than treating partial
 capture overlays as full save evidence.
+
+For the declared native DS source, the exact character-relative cleanup
+triples are `07:104→0`, `1A:153→0`, `1B:119→0`, `5E:104→0`, `5F:85→0`,
+`67:134→0`, `7A:146→0`, `7B:23→0`. Endpoint saved values must be checked
+before declaring its reload expectation; do not use these as a general mask.
 
 After the first endpoint reload, exercise a bounded ordinary summit revisit
 without another award or boss replay if the traced native consumers permit it.

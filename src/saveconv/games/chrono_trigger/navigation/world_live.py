@@ -1,8 +1,8 @@
 """Read qualified current-world exit flags without advancing the emulator.
 
 The caller holds the session controller lock. SNES records use the qualified ROM
-references directly. DS USA world 1F1 has a verified seven-to-eight-byte expansion
-plus one validation-only DS record; that extra record is never admitted to routing.
+references directly. DS USA worlds 1F0, 1F1 and 1F2 have qualified native identities;
+native script and extra records are validated without admitting them to routing.
 """
 
 from __future__ import annotations
@@ -28,6 +28,42 @@ DS_WRITER_POINTER = 0x773B4
 # Native extra 74 loads map 028E; its name/access are unqualified. Byte 7 is arrival Y.
 # Resource SHA256 e8e27e99627f68ee334a055b7cd4d18fcdfe517180eb9c08aff2b8cde8ef1d6f.
 DS_EXTRA_RECORD = bytes((0x39, 0x0D, 0x5B, 0x8E, 0x02, 0x00, 0x11, 0x00))
+
+
+@dataclass(frozen=True)
+class _DsWorld:
+    shared_count: int
+    extras: tuple[bytes, ...]
+    overrides: tuple[tuple[int, bytes], ...] = ()
+
+
+# Separate resource/native qualifications: data/ds_world_exit_native_validation.json.
+# World 1F0's script sentinel differs from SNES; all overrides and extras are
+# identity-validation only, regardless of their current enabled bit or matcher.
+DS_WORLDS = {
+    0x1F0: _DsWorld(
+        80, (bytes.fromhex("1e105c5302000c12"),), ((0, bytes.fromhex("16194dff03020002")),)
+    ),
+    0x1F1: _DsWorld(74, (DS_EXTRA_RECORD,)),
+    0x1F2: _DsWorld(
+        20,
+        tuple(
+            bytes.fromhex(record)
+            for record in (
+                "46295c9502000c12",
+                "47295c9502000c12",
+                "462a5c9502000c12",
+                "472a5c9502000c12",
+            )
+        ),
+    ),
+}
+
+
+@dataclass(frozen=True)
+class _References:
+    native: tuple[bytes, ...]
+    routable: tuple[bool, ...]
 
 
 @dataclass(frozen=True)
@@ -83,21 +119,26 @@ def _table(driver: Driver, count: int) -> _Table:
     )
 
 
-def _references(driver: Driver, world: int, records: tuple[bytes, ...]) -> tuple[bytes, ...]:
+def _references(driver: Driver, world: int, records: tuple[bytes, ...]) -> _References:
     if world not in WORLD_MAPS or len(records) > 255 or any(len(r) != 7 for r in records):
         raise NavigationError("invalid world exit references")
     if not driver.ds:
-        return records
-    if world != 0x1F1 or len(records) != 74:
-        raise NavigationError("DS live world exits are qualified only for USA world 1F1")
+        return _References(records, (True,) * len(records))
+    contract = DS_WORLDS.get(world)
+    if contract is None or len(records) != contract.shared_count:
+        raise NavigationError(
+            "DS live world exits require a qualified USA world and shared reference count"
+        )
     if not driver.world_rom_verified:
         if hashlib.sha256(driver.session.content.read_bytes()).hexdigest() != DS_ROM_SHA256:
             raise NavigationError("live world exits require the Chrono Trigger (USA) DS ROM")
         driver.world_rom_verified = True
-    return (
-        *(r[:4] + bytes((r[4] & 1, r[4] & 0xFE)) + r[5:] for r in records),
-        DS_EXTRA_RECORD,
-    )
+    native = [r[:4] + bytes((r[4] & 1, r[4] & 0xFE)) + r[5:] for r in records]
+    routable = [True] * len(records)
+    for index, identity in contract.overrides:
+        native[index] = identity
+        routable[index] = False
+    return _References(tuple(native) + contract.extras, tuple(routable))
 
 
 def _state(driver: Driver) -> tuple[str, int, int]:
@@ -132,14 +173,17 @@ def read_world_exits(
         before = _state(driver)
         if before[2] != world:
             raise NavigationError("current world differs from the requested exit snapshot")
-        first = _capture(driver, native)
-        second = _capture(driver, native)
+        first = _capture(driver, native.native)
+        second = _capture(driver, native.native)
         after = _state(driver)
         if before != after or first != second:
             raise NavigationError("world exit snapshot changed while reading")
         table, records, matcher = first
         return WorldExitSnapshot(
-            tuple(bool(records[index * table.stride] & 0x80) for index in range(len(references))),
+            tuple(
+                allowed and bool(records[index * table.stride] & 0x80)
+                for index, allowed in enumerate(native.routable)
+            ),
             matcher,
             table.stride,
         )

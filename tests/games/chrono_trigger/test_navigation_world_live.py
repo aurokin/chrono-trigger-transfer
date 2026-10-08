@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Callable
 from pathlib import Path
-from typing import cast
+from typing import Protocol, cast
 
 import pytest
 
@@ -19,6 +19,17 @@ SNES_TABLE, SNES_COUNT, SNES_MATCHER = 0x7E00, 0x1B38, 0x1B32
 HIGH, LOW, WRITER = 0x02100000, 0x02120000, 0x020E0000
 DS_TABLE, DS_COUNT, DS_MATCHER = 0x105E00, 0x121B38, 0x121B32
 PAUSED = "GET_STATUS PAUSED test,game,crc32=0,frame=120"
+DS_WORLDS = [(0x1F0, 80), (0x1F1, 74), (0x1F2, 20)]
+NATIVE_ONLY = {
+    0x1F0: [(0, bytes.fromhex("16194dff03020002")), (80, bytes.fromhex("1e105c5302000c12"))],
+    0x1F1: [(74, bytes.fromhex("390d5b8e02001100"))],
+    0x1F2: [
+        (20, bytes.fromhex("46295c9502000c12")),
+        (21, bytes.fromhex("47295c9502000c12")),
+        (22, bytes.fromhex("462a5c9502000c12")),
+        (23, bytes.fromhex("472a5c9502000c12")),
+    ],
+}
 
 
 def _references(count: int) -> tuple[bytes, ...]:
@@ -56,7 +67,10 @@ class _Memory:
         return self.statuses.pop(0)
 
 
-Factory = Callable[[bool, tuple[bytes, ...]], tuple[Driver, _Memory]]
+class Factory(Protocol):
+    def __call__(
+        self, is_ds: bool, references: tuple[bytes, ...], world: int = WORLD
+    ) -> tuple[Driver, _Memory]: ...
 
 
 @pytest.fixture
@@ -67,7 +81,9 @@ def factory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Factory:
         world_live, "DS_ROM_SHA256", hashlib.sha256(content.read_bytes()).hexdigest()
     )
 
-    def make(is_ds: bool, references: tuple[bytes, ...]) -> tuple[Driver, _Memory]:
+    def make(
+        is_ds: bool, references: tuple[bytes, ...], world: int = WORLD
+    ) -> tuple[Driver, _Memory]:
         memory = _Memory()
         session = Session(
             tmp_path, {"platform": "ds" if is_ds else "snes", "content": content.name}
@@ -86,12 +102,15 @@ def factory(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Factory:
                 (0x708D4, 0x02080000),
             ]:
                 memory.put(address, pointer)
-            memory.put(0x80018, WORLD, 2)
-            records = _native(references) + world_live.DS_EXTRA_RECORD
+            memory.put(0x80018, world, 2)
+            native = bytearray(_native(references))
+            for index, identity in NATIVE_ONLY[world]:
+                native[index * 8 : (index + 1) * 8] = identity
+            records = bytes(native)
             table, count, matcher = DS_TABLE, DS_COUNT, DS_MATCHER
-            native_count = len(references) + 1
+            native_count = len(records) // 8
         else:
-            memory.put(0x100, WORLD, 2)
+            memory.put(0x100, world, 2)
             records = b"".join(references)
             table, count, matcher = SNES_TABLE, SNES_COUNT, SNES_MATCHER
             native_count = len(references)
@@ -121,13 +140,37 @@ def test_native_flags_override_defaults_and_matcher_has_native_stride(
     assert memory.occurrences[table] == memory.occurrences[matcher] == 2
 
 
-def test_ds_only_extra_is_validated_but_not_admitted_even_when_enabled(factory: Factory) -> None:
-    driver, memory = factory(True, _references(74))
-    memory.data[DS_TABLE + 74 * 8] |= 0x80
-    memory.put(DS_MATCHER, 74 * 8, 2)
-    snapshot = read_world_exits(driver, WORLD, _references(74))
-    assert len(snapshot.enabled) == 74 and not any(snapshot.enabled)
-    assert snapshot.matcher == 592
+@pytest.mark.parametrize("world,count", DS_WORLDS)
+def test_ds_world_flags_and_selected_matcher_use_native_records(
+    factory: Factory, world: int, count: int
+) -> None:
+    refs = _references(count)
+    driver, memory = factory(True, refs, world)
+    memory.data[DS_TABLE + 8] |= 0x80
+    memory.data[DS_TABLE + (count - 1) * 8] |= 0x80
+    memory.put(DS_MATCHER, (count - 1) * 8, 2)
+    snapshot = read_world_exits(driver, world, refs)
+    assert snapshot == WorldExitSnapshot(
+        tuple(index in (1, count - 1) for index in range(count)), (count - 1) * 8, 8
+    )
+    assert driver.log == []
+    assert memory.occurrences[DS_TABLE] == memory.occurrences[DS_MATCHER] == 2
+
+
+@pytest.mark.parametrize(
+    "world,count,index",
+    [(world, count, index) for world, count in DS_WORLDS for index, _ in NATIVE_ONLY[world]],
+)
+def test_ds_native_only_records_are_validated_but_never_admitted(
+    factory: Factory, world: int, count: int, index: int
+) -> None:
+    driver, memory = factory(True, _references(count), world)
+    memory.data[DS_TABLE + index * 8] |= 0x80
+    memory.put(DS_MATCHER, index * 8, 2)
+    snapshot = read_world_exits(driver, world, _references(count))
+    assert len(snapshot.enabled) == count and not any(snapshot.enabled)
+    assert snapshot.matcher == index * 8
+    assert driver.log == []
 
 
 @pytest.mark.parametrize("is_ds", [False, True])
@@ -144,19 +187,30 @@ def test_unknown_identity_bit_corruption_refuses_input(
     assert driver.log == []
 
 
-@pytest.mark.parametrize("byte", [0, 1, 2, 3, 4, 5, 6, 7])
-def test_every_extra_record_byte_and_ds_arrival_y_are_guarded(factory: Factory, byte: int) -> None:
-    driver, memory = factory(True, _references(74))
-    memory.data[DS_TABLE + 74 * 8 + byte] ^= 1
-    with pytest.raises(NavigationError, match="record 74"):
-        read_world_exits(driver, WORLD, _references(74))
+@pytest.mark.parametrize(
+    "world,count,index",
+    [(world, count, index) for world, count in DS_WORLDS for index, _ in NATIVE_ONLY[world]],
+)
+@pytest.mark.parametrize("byte", range(8))
+def test_every_native_only_identity_byte_is_guarded(
+    factory: Factory, world: int, count: int, index: int, byte: int
+) -> None:
+    driver, memory = factory(True, _references(count), world)
+    memory.data[DS_TABLE + index * 8 + byte] ^= 1
+    with pytest.raises(NavigationError, match=f"record {index}"):
+        read_world_exits(driver, world, _references(count))
+    assert driver.log == []
 
 
-def test_ds_mapped_arrival_y_corruption_is_not_an_opaque_exception(factory: Factory) -> None:
-    driver, memory = factory(True, _references(74))
-    memory.data[DS_TABLE + 7] ^= 1
+@pytest.mark.parametrize("world,count", DS_WORLDS)
+@pytest.mark.parametrize("byte", range(8))
+def test_every_shared_ds_identity_byte_is_guarded(
+    factory: Factory, world: int, count: int, byte: int
+) -> None:
+    driver, memory = factory(True, _references(count), world)
+    memory.data[DS_TABLE + 8 + byte] ^= 1
     with pytest.raises(NavigationError, match="identity"):
-        read_world_exits(driver, WORLD, _references(74))
+        read_world_exits(driver, world, _references(count))
 
 
 @pytest.mark.parametrize("is_ds", [False, True])
@@ -168,6 +222,20 @@ def test_count_mismatch_stops_before_table_read(factory: Factory, is_ds: bool) -
     with pytest.raises(NavigationError, match="count"):
         read_world_exits(driver, WORLD, refs)
     assert all(address != table for address, _ in memory.reads)
+
+
+@pytest.mark.parametrize("world,count", DS_WORLDS)
+@pytest.mark.parametrize("delta", [-1, 1])
+def test_each_ds_world_requires_its_exact_native_count_before_table_read(
+    factory: Factory, world: int, count: int, delta: int
+) -> None:
+    refs = _references(count)
+    driver, memory = factory(True, refs, world)
+    memory.put(DS_COUNT, memory.data[DS_COUNT] + delta, 1)
+    with pytest.raises(NavigationError, match="count"):
+        read_world_exits(driver, world, refs)
+    assert all(address != DS_TABLE for address, _ in memory.reads)
+    assert driver.log == []
 
 
 @pytest.mark.parametrize(
@@ -182,13 +250,17 @@ def test_each_pointer_must_be_in_ds_main_memory(factory: Factory, pointer: int, 
     assert all(address != DS_TABLE for address, _ in memory.reads)
 
 
-def test_writer_alias_is_checked_for_all_records_not_just_first(factory: Factory) -> None:
-    driver, memory = factory(True, _references(74))
+@pytest.mark.parametrize("world,count", DS_WORLDS)
+def test_writer_alias_is_checked_through_the_last_native_record(
+    factory: Factory, world: int, count: int
+) -> None:
+    driver, memory = factory(True, _references(count), world)
     # First record aliases correctly, but a 64KiB wrap before the final record breaks it.
-    high = 0x02100000 + 0xFFFF - 0x5E00 - 73 * 8
+    native_count = memory.data[DS_COUNT]
+    high = 0x02100000 + 0xFFFF - 0x5E00 - (native_count - 2) * 8
     memory.put(world_live.DS_HIGH_POINTER, high)
     with pytest.raises(NavigationError, match="aliases"):
-        read_world_exits(driver, WORLD, _references(74))
+        read_world_exits(driver, world, _references(count))
     assert all(address != DS_TABLE for address, _ in memory.reads)
 
 
@@ -227,29 +299,37 @@ def test_unaligned_or_out_of_table_matcher_refuses(
         read_world_exits(driver, WORLD, refs)
 
 
-@pytest.mark.parametrize("mutation", ["flags", "count", "matcher", "pointer", "world"])
-def test_mid_snapshot_mutation_refuses(factory: Factory, mutation: str) -> None:
-    refs = _references(74)
-    driver, memory = factory(True, refs)
+@pytest.mark.parametrize("world,count", DS_WORLDS)
+@pytest.mark.parametrize(
+    "mutation", ["flags", "native-only-flags", "count", "matcher", "pointer", "world"]
+)
+def test_mid_snapshot_mutation_refuses(
+    factory: Factory, world: int, count: int, mutation: str
+) -> None:
+    refs = _references(count)
+    driver, memory = factory(True, refs, world)
+    native_count = memory.data[DS_COUNT]
 
     def hook(address: int, occurrence: int) -> None:
         if address == world_live.DS_HIGH_POINTER and occurrence == 2:
             if mutation == "flags":
                 memory.data[DS_TABLE] ^= 0x80
+            elif mutation == "native-only-flags":
+                memory.data[DS_TABLE + (native_count - 1) * 8] ^= 0x80
             elif mutation == "count":
-                memory.put(DS_COUNT, 74, 1)
+                memory.put(DS_COUNT, native_count - 1, 1)
             elif mutation == "matcher":
                 memory.put(DS_MATCHER, 16, 2)
             elif mutation == "pointer":
                 memory.put(world_live.DS_LOW_POINTER, LOW + 1)
-                memory.put(DS_COUNT + 1, 75, 1)
+                memory.put(DS_COUNT + 1, native_count, 1)
                 memory.put(DS_MATCHER + 1, 0xFFFF, 2)
             else:
-                memory.put(0x80018, 0x1F0, 2)
+                memory.put(0x80018, 0x1F3, 2)
 
     memory.hook = hook
     with pytest.raises(NavigationError, match=r"changed|count"):
-        read_world_exits(driver, WORLD, refs)
+        read_world_exits(driver, world, refs)
     assert driver.log == []
 
 
@@ -276,20 +356,22 @@ def test_initial_world_must_match_request(factory: Factory) -> None:
     assert memory.occurrences.get(SNES_TABLE, 0) == 0
 
 
-@pytest.mark.parametrize("references", [(), _references(73)])
+@pytest.mark.parametrize("world,count", DS_WORLDS)
+@pytest.mark.parametrize("delta", [None, -1, 1])
 def test_ds_unsupported_reference_count_is_not_qualified(
-    factory: Factory, references: tuple[bytes, ...]
+    factory: Factory, world: int, count: int, delta: int | None
 ) -> None:
-    driver, memory = factory(True, references)
-    with pytest.raises(NavigationError, match="only"):
-        read_world_exits(driver, WORLD, references)
+    driver, memory = factory(True, _references(count), world)
+    with pytest.raises(NavigationError, match="qualified"):
+        read_world_exits(driver, world, _references(count + delta if delta is not None else 0))
     assert memory.reads == []
 
 
-def test_ds_other_world_is_refused_before_live_reads(factory: Factory) -> None:
+@pytest.mark.parametrize("world", range(0x1F3, 0x1F8))
+def test_ds_other_world_is_refused_before_live_reads(factory: Factory, world: int) -> None:
     driver, memory = factory(True, _references(74))
-    with pytest.raises(NavigationError, match="only"):
-        read_world_exits(driver, 0x1F0, _references(74))
+    with pytest.raises(NavigationError, match="qualified"):
+        read_world_exits(driver, world, _references(74))
     assert memory.reads == []
 
 

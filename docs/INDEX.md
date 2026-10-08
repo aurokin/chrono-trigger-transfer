@@ -39,6 +39,7 @@ and dated evidence have separate homes.
 
 - [Task board](../plans/task-board.yaml): canonical task status and acceptance criteria.
 - [Campaign work plan](../plans/campaign-transport.md): reusable acceptance protocol and work-block links.
+- [Completion execution ledger](../plans/project-completion.md): shared-campaign work remaining and the active native summit block.
 - [Campaign evidence map](../data/campaign_progression_map.json): observed boundaries versus proposed later research.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.

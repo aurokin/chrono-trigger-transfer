@@ -8,6 +8,12 @@ first, then expanding the campaign one independently supported boundary at a tim
 There is no defensible whole-project completion date yet: later story dependencies
 may need many scene-specific contracts.
 
+The [completion execution ledger](../../plans/project-completion.md) tracks the
+full scoped work. The active campaign block is the prospective
+[native Denadoro summit protocol](../research/native-denadoro-summit-plan.md),
+from the independently native Tata `5D` world saves to the Bent Sword award
+and world save at `60`. No summit conversion admission is implied.
+
 ## Next work blocks
 
 | Priority | Deliverable | Acceptance before calling the block complete |

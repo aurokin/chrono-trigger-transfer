@@ -7,6 +7,7 @@ navigation:
   future_priorities: docs/overview/roadmap.md
   experiment_contract: plans/campaign-transport.md
   campaign_evidence_map: data/campaign_progression_map.json
+  completion_execution: plans/project-completion.md
 progress:
   completed:
     - CT-000

@@ -1,6 +1,6 @@
 # Campaign transport work plan
 
-Updated October 7, 2026. This is the work-block index and reusable acceptance
+Updated October 8, 2026. This is the work-block index and reusable acceptance
 protocol for the inspected US SNES and DS games. Start with the
 [current status](../docs/overview/project-status.md) for results and limits, or the
 [roadmap](../docs/overview/roadmap.md) for priority and future direction.
@@ -11,10 +11,10 @@ The [task board](task-board.yaml) is the task-status ledger.
 | Task | State | Deliverable and record |
 |---|---|---|
 | CT-019 — Reproducible reload checks | Complete | [Offline comparison runner](../docs/implementation/runtime-reload-validation.md) checks frozen captures and explicit differences; it does not replay gameplay |
-| CT-020 — Campaign evidence map | Initial map complete | [Evidence map](../data/campaign_progression_map.json) separates observed boundaries from proposed research packages |
+| CT-020 — Campaign evidence map | Map reconciled through narrow Tata return | [Evidence map](../data/campaign_progression_map.json) separates observed transport, native-only references and proposed later packages |
 | CT-021 — Retained fair history | Partial | [Fair and household evidence](../docs/implementation/fair-history-validation.md); bounded cat/candy, Silver Points and recorded household families are accepted in play |
 | CT-022 — First return through time | Complete for recorded families | [Cat/candy acceptance](../docs/implementation/cat-candy-transport-validation.md) covers return travel, trial and first parcel; both actual return orders are played |
-| CT-023 — Character behavior | Open | [Eleven-family matrix](../data/character_behavior_matrix.json); selected early-party and strength scenarios complete, all broad families still open |
+| CT-023 — Character behavior | Open | [Eleven-family matrix](../data/character_behavior_matrix.json); recorded growth, KO, technique, equipment and Silver Earring scenarios complete, all broad families still open |
 | CT-024 — Independent limited release | Open | Independent reproduction of advertised scenarios, declared versions and explicit exclusions; packaging checks alone do not close acceptance |
 | CT-025 — Complexity gate | Complete | Report, adapter and planner responsibilities were separated; complexity limits are enforced in CI |
 
@@ -23,9 +23,13 @@ close either umbrella or authorize broader story writes. Campaign-map labels
 are research groupings, not runtime classifiers or accepted checkpoint families.
 
 The naturally acquired Silver Earring scenario is complete on native controls,
-both direct conversions and both actual returns. CT-023 continues with other
-wearers, later growth and technique interactions. CT-021 continues beyond its
-completed population, empty-bowl and cat-loss observations to the remaining
+both direct conversions and both actual returns. The recorded Spekkio grant
+also has native controls and both converted returns with actual spell use.
+Neither is an unexecuted prerequisite. CT-023 continues with other wearers,
+later growth, controlled equipment exchanges and locked-versus-unlocked
+TP-learning or participant contrasts. Gold Earring, caps and rock techniques
+need separate ordinary prerequisites and behavior contracts. CT-021 continues
+beyond its completed population, empty-bowl and cat-loss observations to the remaining
 prize and ending dependencies. The roadmap owns the full priority order and
 later campaign packages.
 
@@ -35,7 +39,18 @@ sources. This completes the interrupted chain, while preserving its failed
 attempts and replay qualifications. The separate [Tata counter-tail block](../docs/implementation/story-tata-transport-validation.md)
 now includes paired native controls and both actual returns, accepted for three
 reachable receiving consumers. The original `086` predicate remains pending;
-later Denadoro history needs its own ownership evidence.
+later Denadoro history needs its own ownership evidence. Native campaigns reaching
+the Silver Earring do not establish that later story transport. Likewise, native
+prison escape and player-state play from arrival templates do not close escape
+event ownership. The [current-world routing result](../docs/implementation/live-world-navigation-validation.md)
+qualifies the preserved returned world `1F1` saves; it does not establish audio,
+unvisited-world dynamic closure or the missing bridge predicate.
+
+Select the next bounded scenario from the remaining criteria in the matrix and
+declare its inputs and stopping point before play. Keep completed narrow checks
+out of the active queue; retain their reports as controls. A whole-project claim
+still needs later campaign contracts, contrasting histories, all required
+character behavior and independent repeated-switch completion through an ending.
 
 ## Completed execution protocols
 

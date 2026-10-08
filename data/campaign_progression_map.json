@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "date": "2026-09-29",
+  "date": "2026-10-08",
   "purpose": "Research coverage and work-package map only; not runtime recognition, chapter equivalence, or write authorization.",
   "scope": "Inspected US SNES and DS versions; shared campaign first.",
-  "source_of_truth": "plans/task-board.yaml tracks task status; shipped profiles and data/cathedral_checkpoint_model.json define current checkpoint admission.",
+  "source_of_truth": "plans/task-board.yaml tracks task status; shipped profiles and their packaged checkpoint/story admission models define write boundaries. Linked runtime reports define observed scope; this map does not grant support.",
   "counter_backbone": {
     "status": "confirmed_read_mapping_only",
     "evidence": "data/character_runtime_static_evidence.json#/story_counter",
@@ -44,7 +44,7 @@
     {
       "id": "marle_trial",
       "label": "Marle recovery, return to present, trial and escape",
-      "status": "bounded_continuation_observed_escape_unverified",
+      "status": "bounded_continuation_observed_escape_transport_unverified",
       "investigate_after": [
         "opening_rescue"
       ],
@@ -56,46 +56,85 @@
         "data/location_static_evidence.json",
         "data/native_trial_controls.json",
         "data/native_marle_checkpoint_audit.json",
-        "data/cat_candy_transport_validation.json"
+        "data/cat_candy_transport_validation.json",
+        "data/future_arrival_runtime_validation.json",
+        "data/native_campaign_snes_runtime_validation.json",
+        "data/native_campaign_ds_runtime_validation.json"
       ],
       "confirmed_boundary": [
         "Independent native controls cover Marle recovery, return travel, all seven trial votes and first prison parcel/repeat denial after reload.",
         "Exact-reference post-Marle cat/candy profiles exchange same-stage history; they do not advance progression or admit arbitrary counter21 saves.",
-        "Both direct converted continuations and actual game-written returns in both orders (SNES-to-DS-to-SNES and DS-to-SNES-to-DS) pass the recorded trial/parcel boundaries."
+        "Both direct converted continuations and actual game-written returns in both orders (SNES-to-DS-to-SNES and DS-to-SNES-to-DS) pass the recorded trial/parcel boundaries.",
+        "Ordinary native campaigns also reach prison escape and 2300 A.D. arrival. The future-arrival block plays player-state conversions and both actual returns from native arrival templates; continuation events revert to the template on return."
       ],
       "missing_proof": [
         "General post-Marle progression ownership and differing fair/household histories remain unsupported.",
-        "Prison escape and subsequent future-era transitions are beyond the recorded first-parcel acceptance."
+        "Transport of the prison-escape story transition itself is not established by native arrival or player-only future continuation; general post-Marle/escape event ownership remains open."
       ],
       "split_into_experiments": [
         "Remaining retained-history dependencies",
-        "Prison/escape native controls and next coherent boundary"
+        "A coupled escape progression contract beyond the recorded trial/parcel and native arrival controls"
       ]
     },
     {
       "id": "future_hub",
       "label": "Future exploration and first End of Time access",
-      "status": "proposed",
+      "status": "bounded_transport_observed",
       "investigate_after": [
         "marle_trial"
       ],
       "evidence": [
-        "src/saveconv/data/progression_band_model.json",
-        "src/saveconv/data/ds_template_catalog.json",
-        "data/story_roster_static_evidence.json"
+        "data/future_arrival_runtime_validation.json",
+        "data/story_crossing_runtime_validation.json",
+        "data/story_crossing_2b_runtime_validation.json",
+        "data/story_crossing_3b_runtime_validation.json",
+        "data/story_crossing_3a_runtime_validation.json",
+        "data/story_crossing_2e_runtime_validation.json",
+        "data/story_crossing_2d_runtime_validation.json",
+        "data/story_chain_runtime_validation.json"
       ],
       "confirmed_boundary": [
-        "The corpus contains End of Time map anchors; their template labels do not establish first arrival or a unique chapter."
+        "Recorded experimental crossings carry the Bike Key, Robo join, Factory/R-Series to first End of Time access, Spekkio grant, Medina and Heckran boundaries in both directions. Exact keys, party, techs, events and location shapes are guarded per stage.",
+        "The nine-hop SNES-first chain uses immutable ordinary game-written inputs consecutively through these boundaries and Zombor. Separate receiving supplements and reused controls are identified; this is not a second independent chain."
       ],
       "missing_proof": [
-        "Matched first-arrival references and event consumers are absent from current acceptance.",
-        "Recruitment, keys, party selection and magic unlock must be coupled to the actual route."
+        "Arbitrary future histories, Robo-active End of Time/grant variants and unrecorded route/key/party shapes are not admitted.",
+        "The opposite-starting consecutive story chain, broader magic/party behavior and full exact-input replay remain unverified."
       ],
       "split_into_experiments": [
-        "One future recruitment boundary",
-        "One route/key prerequisite",
-        "First hub arrival",
-        "Party selection and magic access"
+        "One refused roster or route contrast with independent controls",
+        "Opposite-starting consecutive story-chain reproduction",
+        "Broader locked/unlocked learning or party-availability contrast"
+      ]
+    },
+    {
+      "id": "zenan_tata",
+      "label": "Zenan/Zombor and the narrow Tata world return",
+      "status": "bounded_transport_observed",
+      "investigate_after": [
+        "future_hub"
+      ],
+      "evidence": [
+        "data/story_crossing_2c_runtime_validation.json",
+        "data/story_chain_runtime_validation.json",
+        "data/native_tata_runtime_validation.json",
+        "data/story_tata_runtime_validation.json",
+        "data/live_world_navigation_validation.json"
+      ],
+      "confirmed_boundary": [
+        "Recorded Heckran-to-Zenan/Zombor crossings are observed, with the one stage 2c Zombor direction refusal retained. The later nine-hop SNES-first chain reaches the reviewed counter 5A capstone.",
+        "Paired native Tata controls isolate 5A to 5D. Both actual return orders pass the exact sidecar-backed ancestor 5A/source 5D/template 5A world 1F1 tail, with whole optional-history bytes 007 and 074 zero, ordinary saves and fresh reloads.",
+        "Tata non-repeat, the free Sandorino owner clue and western map 087 music request/ordinary exit pass on both actual returns. Current-world 1F1 routing is separately qualified on the preserved returned saves. Native Denadoro/Silver Earring campaigns are references, not general Denadoro story admission."
+      ],
+      "missing_proof": [
+        "The original four-consumer gate is pending at unexecuted map 086; eastern 087, audio playback and complete dynamic consumer closure remain unverified.",
+        "Later Denadoro pickups, Gauntlet history, higher mountain progression and later 5D anchors/returns need independent ownership contracts.",
+        "Counter-only describes new story ownership; ordinary player state, locations/copies and existing sidecars remain coupled. The narrow tail does not admit arbitrary 5D saves."
+      ],
+      "split_into_experiments": [
+        "Resolve or explicitly scope the original 086 receiving predicate",
+        "One later Denadoro pickup/consumer family with contrasting native controls",
+        "A next coherent quest boundary beyond the isolated Tata tail"
       ]
     },
     {
@@ -103,14 +142,15 @@
       "label": "Masamune, prehistoric visit and Magus work package",
       "status": "proposed",
       "investigate_after": [
-        "future_hub"
+        "zenan_tata"
       ],
       "evidence": [
         "src/saveconv/data/progression_band_model.json",
         "docs/implementation/archive-corpus-summary.md"
       ],
       "confirmed_boundary": [
-        "SNES prehistoric map anchors exist; this grouping is a research proposal, not verified cross-platform progression metadata."
+        "SNES prehistoric map anchors exist; this grouping is a research proposal, not verified cross-platform progression metadata.",
+        "Native SNES/DS campaigns reached the Denadoro Silver Earring, and its character-behavior block passed; this does not establish Masamune, prehistoric or Magus progression transport."
       ],
       "missing_proof": [
         "Matched DS controls, key transitions and recruitment dependencies remain unverified.",
@@ -247,5 +287,5 @@
       "requirement": "Advertised scenarios reproduced with independent saves and declared version/emulator coverage."
     }
   ],
-  "next_experiment": "CT-023 broader character behavior: next recommended bounded scenario is naturally acquired HP-affecting accessories; CT-021 household dependencies and CT-024 independent release acceptance follow. See docs/overview/roadmap.md."
+  "next_experiment": "Select a remaining CT-023 character contrast from current native saves; the Crono Silver Earring and recorded Spekkio grant are complete narrow scenarios. CT-021 retained-history dependencies and CT-024 independent release acceptance remain open. Later campaign work starts beyond the guarded Tata tail, not by repeating completed future/hub crossings. Priority is owned by docs/overview/roadmap.md."
 }

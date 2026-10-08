@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-09-29",
+  "date": "2026-10-08",
   "task": "CT-023",
   "scope": "Experiment matrix for confirmed character fields and remaining behavior coverage. This is a plan, not an expansion of write ownership or a claim of gameplay acceptance.",
   "evidence_sources": [
@@ -26,7 +26,7 @@
     },
     {
       "path": "data/early_party_runtime_validation.json",
-      "sha256": "21c55851b6f148b7fb4c771266119ae1f291738d6364a06a5ff97fbb0b9d12b8"
+      "sha256": "f4e4ff18287e9e3c9680560c656046e7fdf8879266f2663f5676f2c644f3729d"
     },
     {
       "path": "data/character_boost_static_evidence.json",
@@ -34,7 +34,7 @@
     },
     {
       "path": "data/character_boost_runtime_validation.json",
-      "sha256": "6b65189fef96f0f6e807e4f02dd7381bf1f8f8b726bc84e489749fa3c521c344"
+      "sha256": "3f9fe639ef0503accbdc22d9669b7dccfde219e6560d94763509d2c11d3bd1f9"
     },
     {
       "path": "data/lucca_growth_armor_static_evidence.json",
@@ -43,6 +43,42 @@
     {
       "path": "data/lucca_growth_armor_runtime_validation.json",
       "sha256": "7795f7d45ab3dcb287697b6f13beeda6cea8d0cb31ffe949c52519eb5900f7b5"
+    },
+    {
+      "path": "data/marle_growth_runtime_validation.json",
+      "sha256": "ab7084ce8f9166735f1decdeb9fbc17c03681c34fd5ad747223cdb5a0ea1dbce"
+    },
+    {
+      "path": "data/ko_growth_runtime_validation.json",
+      "sha256": "1cfba29f5b1344e3c9b2c097bea6196dbcd618d35b491fdbf844908109a1a1c0"
+    },
+    {
+      "path": "data/stat_item_runtime_validation.json",
+      "sha256": "bc4f03fba99ad9d18f8a00bc144df43306da071c372b59d9660e460d83b2ccc3"
+    },
+    {
+      "path": "data/accessory_effect_runtime_validation.json",
+      "sha256": "1a6bd8d6e4fd258bd2b51ac616b361e70cb48a4d6338750b121f364a24f76fa7"
+    },
+    {
+      "path": "data/tech_use_runtime_validation.json",
+      "sha256": "eb6f0f51b24b2ae0669fdc0cb0f3ea9fc50c7a356a851623568b45d98ecc4c93"
+    },
+    {
+      "path": "data/hp_accessory_runtime_validation.json",
+      "sha256": "0eaf41e86be1303a1cda14a7b077a7887aeb4f1ae5ac2969573032c31c2e963d"
+    },
+    {
+      "path": "data/story_crossing_2b_runtime_validation.json",
+      "sha256": "dcccb4dc8713b60f0314c47c2588d69faaddd8ae035dffc5c82c6255896b3160"
+    },
+    {
+      "path": "data/story_crossing_3a_runtime_validation.json",
+      "sha256": "a2c51000cecadebbe97aa6d553d529cadd0e7b596ee000b59fe5615188cb6d8b"
+    },
+    {
+      "path": "data/story_chain_runtime_validation.json",
+      "sha256": "507fdd36ee5cbe8abe4bebf9bbad52716feebd9e73c8911ca2f5849db0778034"
     }
   ],
   "common_protocol": [
@@ -80,7 +116,8 @@
       "runtime_validation": "data/early_party_runtime_validation.json",
       "strength_runtime_validation": "data/character_boost_runtime_validation.json",
       "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json",
-      "marle_runtime_validation": "data/marle_growth_runtime_validation.json"
+      "marle_runtime_validation": "data/marle_growth_runtime_validation.json",
+      "ko_runtime_validation": "data/ko_growth_runtime_validation.json"
     },
     {
       "id": "permanent-stat-boosts",
@@ -102,7 +139,8 @@
         "Reviewed item-effect baseline and cap behavior"
       ],
       "status": "open",
-      "runtime_validation": "data/character_boost_runtime_validation.json"
+      "runtime_validation": "data/character_boost_runtime_validation.json",
+      "stat_item_runtime_validation": "data/stat_item_runtime_validation.json"
     },
     {
       "id": "hp-accessories",
@@ -111,22 +149,23 @@
       "existing_evidence": [
         "Static evidence identifies Silver/Gold Earring +25%/+50% and effective cap999.",
         "The DS Silver Earring96\u2192120 probe used a manually inserted bag item; it is a prepared fixture, not natural acquisition or converted acceptance.",
-        "September 29 acquisition feasibility: only Silver Earring (SNES A0 / DS 300C) and Gold Earring (A1 / 300D) change maximum HP in the inspected SNES equipment routine. Each has exactly one ordinary treasure record in the SNES and DS tables: Silver Earring on Denadoro North Face (600 A.D.) and Gold Earring in the Arris Dome sealed room (2300 A.D.); no SNES shop sells either and the only SNES enemy source is a Synchrite Charm. No native save on either platform reaches these areas; the furthest native saves are at the first prison parcel. Story prerequisites, event-script gifts, DS shops and DS enemy tables were not verified.",
+        "Historical September 29 acquisition feasibility (native reachability was subsequently superseded by the October 1 campaigns): only Silver Earring (SNES A0 / DS 300C) and Gold Earring (A1 / 300D) change maximum HP in the inspected SNES equipment routine. Each has exactly one ordinary treasure record in the SNES and DS tables: Silver Earring on Denadoro North Face (600 A.D.) and Gold Earring in the Arris Dome sealed room (2300 A.D.); no SNES shop sells either and the only SNES enemy source is a Synchrite Charm. At that audit, neither native campaign reached these areas; its furthest saves were at the first prison parcel. Story prerequisites, event-script gifts, DS shops and DS enemy tables were not verified.",
         "September30 predeclared static contract (both platforms, frozen before play): effective max = min(999, base + floor(base/4)) for Silver, + floor(base/2) for Gold, recomputed from the unboosted base; equip leaves current HP; removal clamps current to the new max; inn events F8/F9 fill to the boosted max (SNES recomputes, DS copies the stored effective max); nine native tests T1-T9 are declared.",
-        "October1 HP-accessory block: the Silver Earring, naturally acquired at Denadoro by native campaigns on both platforms, on Crono (SNES base 262->327, DS base 247->308): equip keeps current HP, healing reaches effective max, removal clamps at full and below base, growth while equipped recomputes effective max; both direct conversions and both actual game-written returns keep effective max = base + floor(base/4) and match native fields. Gold Earring, other wearers and near-cap bases remain open."
+        "October1 HP-accessory block: the Silver Earring, naturally acquired at Denadoro by native campaigns on both platforms, on Crono (SNES base HP 262, effective HP 327; DS base HP 247, effective HP 308): equip keeps current HP, healing reaches effective max, removal clamps at full and below base, growth while equipped recomputes effective max; both direct conversions and both actual game-written returns keep effective max = base + floor(base/4) and match native fields. Gold Earring, other wearers and near-cap bases remain open."
       ],
-      "next_experiment": "After native campaign advancement reaches Denadoro on both platforms, acquire the Silver Earring there; equip, heal, remove it and reload on native and converted controls. Near-cap behavior is a separate scenario.",
+      "next_experiment": "Extend the completed naturally acquired Silver Earring test to another wearer with matched native controls, both direct conversions and actual game-written returns. Gold Earring and near-cap bases require separate acquisition and cap scenarios.",
       "acceptance": [
         "Base HP is unchanged by equipment; effective HP and full restoration match the native rule.",
         "Removing equipment clamps current HP correctly without losing the underlying base or growth baseline."
       ],
       "requires": [
-        "Native SNES and DS campaign advancement from the prison to Denadoro Mountains, with checkpoint saves",
-        "Ordinary native earring acquisition",
-        "Separate near-cap native fixture"
+        "Ordinary native Silver Earring saves for another wearer, or a separately acquired Gold Earring",
+        "Matched native and converted equip/heal/remove/growth checkpoints",
+        "Separate near-cap native controls"
       ],
       "status": "open",
-      "static_contract": "data/hp_accessory_static_evidence.json"
+      "static_contract": "data/hp_accessory_static_evidence.json",
+      "runtime_validation": "data/hp_accessory_runtime_validation.json"
     },
     {
       "id": "equipment-bag-accounting",
@@ -140,7 +179,8 @@
         "September 29 native controls, both direct Aura routes and both actual game-written Aura returns exercise Crono sword02-to-01-to-02 with each endpoint normally saved and freshly reloaded. Bag-plus-equipped totals conserve one of each weapon. Multi-character exchange and accessories remain open.",
         "September29 permanent-strength block repeats conserved Crono sword02-to-01-to-02 cycles with boosted/unboosted native level2 controls, direct level2 routes and actual level3 returns. Returned Wood attack12 follows the frozen formula; restored sword02 stats match native level3. A later native level3 Wood cycle on both platforms gives attack12 and restores every character byte, with normal saves and fresh reloads (character_boost_runtime_validation.json native_level3_sword01_cycle).",
         "September29 Lucca block: a purchased spare Karate Gi enables a two-character armor exchange (Crono Hide Tunic to Karate Gi, Lucca Karate Gi to Hide Tunic) and a later swap back on native controls, both direct routes and both actual returns. Defenses 20/20 to 25/15 and at level4 16 then 20/21 match the declared stamina+armor+helmet rule; bag-plus-equipped totals (Karate Gi 2, Hide Tunic 1) are conserved through every action, save and fresh reload.",
-        "September30 accessory block: a chest-acquired Power Glove (power +2; no accessory is sold on SNES) moves Crono to Marle and back, displacing Bandana and Ribbon, on native controls, both direct conversions and both actual game-written returns; all 16 declared checkpoints match power, speed, hit and attack, and every played checkpoint equals its originating native checkpoint. A third character, helmets and battle use remain open."
+        "September30 accessory block: a chest-acquired Power Glove (power +2; no accessory is sold on SNES) moves Crono to Marle and back, displacing Bandana and Ribbon, on native controls, both direct conversions and both actual game-written returns; all 16 declared checkpoints match power, speed, hit and attack, and every played checkpoint equals its originating native checkpoint. A third character, helmets and battle use remain open.",
+        "October 1 Silver Earring block adds Crono accessory equip/remove, clamping, restoration and growth on native controls, both direct conversions and both actual returns. The October 7 story chain records a native Gold Helm worn by Crono; Lucca incompatibility is retained. That incidental helmet action is not a controlled third-character exchange."
       ],
       "next_experiment": "Cover a third character (Lucca) and a helmet or second accessory with a non-defense effect before and after conversion; measure battle use of an equipped stat effect.",
       "acceptance": [
@@ -155,7 +195,9 @@
       "native_controls": "data/early_party_equipment_controls.json",
       "runtime_validation": "data/early_party_runtime_validation.json",
       "strength_runtime_validation": "data/character_boost_runtime_validation.json",
-      "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json"
+      "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json",
+      "accessory_runtime_validation": "data/accessory_effect_runtime_validation.json",
+      "hp_runtime_validation": "data/hp_accessory_runtime_validation.json"
     },
     {
       "id": "single-tech-learning",
@@ -170,7 +212,8 @@
         "A separate native SNES branch buys and equips Iron Blade, learns Cyclone, then selects it normally: Crono MP10\u21928 persists through battle settlement while Marle14 stays unchanged. A later healed checkpoint freshly reloads; this does not establish unhealed spent-MP disk retention.",
         "Native SNES Marle independently learns Aura and Aura Whirl in one ordinary battle and retains the coupled state through healed pre/post normal-save reloads. Her TP9\u219210/remaining1\u219249; Crono is already learned and oneTP ahead in this equipped branch.",
         "September 29 records all four direct Cyclone/Aura threshold routes, exact TP/count/mask transitions, complete decoded Crono/Marle and technique parity against original-platform native postlearning saves, actual use and unhealed reloads. Four actual game-written returns retain imported technique use. The direct SNES Cyclone announcement, missing from the original run, was later captured in a frame-exact re-execution that matched all seven original captures; later thresholds and other characters remain open.",
-        "September30 tech-use block: Crono's learned but unused Slash is used in battle for 2 MP on native controls, both direct conversions and both actual game-written returns, with declared damage (SNES 55 from the traced path; DS 53, untraced) and retained spent MP through unhealed reloads. Status techniques, line geometry and magic remain open."
+        "September30 tech-use block: Crono's learned but unused Slash is used in battle for 2 MP on native controls, both direct conversions and both actual game-written returns, with declared damage (SNES 55 from the traced path; DS 53, untraced) and retained spent MP through unhealed reloads. Status-tech use, line geometry and TP-based gated learning remain open; the later magic-grant block is separate.",
+        "October 3 stage 3a records the native Spekkio grant and both sidecar-backed converted returns, with Lightning, Ice and Fire listed and cast. This grant is distinct from earning a gated technique through TP; locked-versus-unlocked TP thresholds and other characters remain open."
       ],
       "next_experiment": "Cross the next naturally reachable single-tech threshold on an uninterrupted native and converted route, then actually use the learned tech.",
       "acceptance": [
@@ -183,7 +226,9 @@
       ],
       "status": "open",
       "native_controls": "data/early_party_learning_controls.json",
-      "runtime_validation": "data/early_party_runtime_validation.json"
+      "runtime_validation": "data/early_party_runtime_validation.json",
+      "tech_use_runtime_validation": "data/tech_use_runtime_validation.json",
+      "magic_runtime_validation": "data/story_crossing_3a_runtime_validation.json"
     },
     {
       "id": "dual-tech-learning-and-use",
@@ -240,16 +285,19 @@
       "priority": 1,
       "behavior": "The per-character magic gate governs learning without overwriting neighboring story bits.",
       "existing_evidence": [
-        "Both-game code and save binding identify the low seven magic-access bits and descriptor gate."
+        "Both-game code and save binding identify the low seven magic-access bits and descriptor gate.",
+        "October 3 stage 3a establishes ordinary native pre/post-Spekkio controls and both actual cross-platform grant returns at the End of Time save point. Lightning, Ice and Fire are listed and cast, practice dialogue replaces the ceremony, and the Medina pillar opens. The exact grant has guarded story/tech ownership; default profiles retain the template tech unit on a magic-access mismatch.",
+        "October 7 story-chain H4/H5 continues the same grant boundary in one SNES-first lineage. H5 establishes menus, selections and practice damage/wipe, but does not independently prove every queued first cast or post-wipe restoration. Separate stage 3a observations are not a replay of H5."
       ],
-      "next_experiment": "Establish native before/after ordinary magic-unlock controls, then test TP learning on both sides of the gate in each converted direction.",
+      "next_experiment": "Measure a naturally reached gated TP-learning threshold with magic locked and unlocked on matched native controls and both converted directions. Spekkio grant controls are complete for the recorded Crono/Marle/Lucca party; Robo-active grant, Frog and other party contrasts remain separate.",
       "acceptance": [
         "A locked character cannot learn a gated technique merely from transferred TP.",
         "Normal unlock allows the expected learning; unrelated event bits remain unchanged."
       ],
       "requires": [
-        "Native story-compatible unlock boundary",
-        "Explicit ownership decision if new progression writes are needed"
+        "Ordinary native locked/unlocked near-TP-threshold controls",
+        "Existing exact grant admission or a separately evidenced new progression contract",
+        "Normal saves/fresh reloads and actual return ancestry for the learning contrast"
       ],
       "status": "open",
       "selected_candidates": {
@@ -266,7 +314,9 @@
         ],
         "qualification": "Do not expect identical magic-gate behavior for all seven characters. Descriptor and paired handler evidence supports a learning predicate, not complete story equivalence.",
         "source_section": "magic_gate"
-      }
+      },
+      "runtime_validation": "data/story_crossing_3a_runtime_validation.json",
+      "chain_runtime_validation": "data/story_chain_runtime_validation.json"
     },
     {
       "id": "rock-triple-tech",
@@ -358,9 +408,10 @@
       "priority": 1,
       "behavior": "All seven characters retain their distinct growth and equipment behavior at later thresholds and caps.",
       "existing_evidence": [
-        "The production mapping covers seven records, but existing isolated growth observations concentrate on Crono and Lucca."
+        "Production mapping covers seven records. Controlled growth now covers Crono, Lucca and Marle at the recorded early thresholds, with distinct KO and Silver Earring scenarios; this does not establish every character or later caps.",
+        "October 3 stage 2b records Robo recruitment/status, Rocket Punch in battle, Cure Beam in the field and party swaps in both crossing directions. The October 7 H3 unsaved supplement measures battle Cure Beam on DS. These story-bound observations do not close controlled Robo growth/equipment or Frog/Ayla/Magus behavior."
       ],
-      "next_experiment": "Extend the measured level/tech/equipment sequence to Marle, Frog, Robo, Ayla and Magus; separately test later cap or character-specific behavior identified by static audit.",
+      "next_experiment": "Choose a remaining bounded contrast: later Robo growth/equipment on available native controls, or Frog once ordinary party access is available, followed by Ayla and Magus after ordinary recruitment. Extend Marle beyond her recorded early growth separately; caps and character-specific behavior need their own contracts.",
       "acceptance": [
         "Every character has a native and both-direction converted behavior record, not only a parsed save.",
         "Cap behavior is measured separately; an early low-level success does not certify it."
@@ -385,7 +436,9 @@
           "ayla_growth_exception.entry",
           "ayla_growth_exception.helper"
         ]
-      }
+      },
+      "robo_runtime_validation": "data/story_crossing_2b_runtime_validation.json",
+      "chain_runtime_validation": "data/story_chain_runtime_validation.json"
     },
     {
       "id": "opaque-character-state",
@@ -409,10 +462,10 @@
     }
   ],
   "execution_order": [
-    "The bounded early-party learning/use and low-stat Crono strength-retention blocks are complete. Continue with other character/equipment/participant contrasts; all broader behavior families remain open.",
-    "Use another naturally obtained stat item and HP accessories to extend recomputation and permanent-effect coverage beyond the measured Crono strength case.",
-    "Advance campaign evidence to magic access, later characters and rock techniques; do not synthesize those prerequisites.",
-    "Close remaining equipment-effect families and later caps, then reproduce the claimed subset on independent saves."
+    "Completed bounded scenarios include early-party learning/use, Crono strength retention, Lucca and Marle growth, KO reward exclusion, Power Glove exchange, Slash use and the naturally acquired Silver Earring on Crono. All eleven broader families remain open.",
+    "Choose one remaining behavior reachable from current native saves: another Silver Earring wearer, later growth, a controlled third-character equipment exchange, or a locked/unlocked TP-learning contrast. Declare exact native controls and stopping criteria before execution.",
+    "Use separate acquisition and cap scenarios for other permanent boosts, Gold Earring and MP/status/elemental equipment effects. Do not repeat completed Silver Earring acquisition or Spekkio grant merely as stale prerequisites.",
+    "Extend to later party members and rock techniques through ordinary campaign prerequisites; then independently reproduce the advertised subset."
   ],
   "completion_rule": "A family remains open until its native controls, both converted directions, normal-save reloads and actual game-written reverse ancestry are recorded. This matrix does not mark CT-023 complete.",
   "candidate_static_audit": {

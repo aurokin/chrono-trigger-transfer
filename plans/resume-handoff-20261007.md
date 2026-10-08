@@ -8,7 +8,7 @@ the historical findings below remain preserved.
 
 ## Current resume point after execution
 
-H7–H9 are complete, with the final DS immediate save at counter `5A`, count48,
+H7–H9 are complete, with the final DS immediate save at counter `5A`, count 48,
 SHA-256 `3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7`.
 H2's three literal Lab16 chest checks and H3's battle Cure Beam check were
 closed on separate unsaved branches. Raw inputs and failed attempts stay ignored.
@@ -20,17 +20,52 @@ source checkout in provenance. They add no conversion ownership.
 
 Independent [native Tata controls](../docs/implementation/native-tata-validation.md)
 now complete `5A` → `5D` on both platforms, without the Gauntlet or Silver
-Earring chest. Both normal world saves are count29 at `1F1 (53,73,1)`:
+Earring chest. Both normal world saves are count 29 at `1F1 (53,73,1)`:
 SNES SHA-256 `2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995`,
 DS SHA-256 `9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e`.
 Fresh reloads match all mapped regions, with only the eight predeclared DS
 character cleanup triples. All emulator sessions are stopped.
 
-Next progression work is the narrow counter-only story guard and its converted
-receiving/return protocol. `5D` remains unadmitted. The new consumer audit calls
-for Tata non-repeat, Sandorino owner dialogue and both Zenan Bridge music checks,
-after immediate save/reload comparisons of all three location tuples.
-The old H7 resume point below is historical.
+The exact sidecar-backed `5A -> 5D` tail is implemented, and [both actual return
+orders](../docs/implementation/story-tata-transport-validation.md) pass normal
+saves, fresh reloads and three reachable consumers: Tata non-repeat, the free
+Sandorino owner clue and western `087` request `02`/ordinary exit. Original `086`,
+eastern `087`, audible playback, later Denadoro history and full exact gameplay
+replay remain unverified. The original four-predicate gate is still pending.
+All runtime sessions are stopped. The old H7 resume point below is historical.
+
+### Current immutable continuation files
+
+Use the main checkout `/Users/auro/code/chrono_trigger_transfer`. Below, `T` means
+`local-data/runtime-probe/tata-transport-20261008/` in that checkout. The external
+worktree remains a read-only historical evidence source.
+
+| Purpose | Path under T | SHA256 |
+|---|---|---|
+| Resume SNES-first family on SNES | `snes-Breturn-firstload-01/frozen/immediate.srm` | `e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6` |
+| Sidecar binding that SNES output to its DS origin | `conversions/B-return-snes-01/return.srm.saveconv.sidecar.json` | `174c11da4cb41b57be749b0df6f32c9feb1a3a841608c084ee96c6214e57bdc0` |
+| Matching DS origin/template | `ds-Bplay-01/frozen/played-tata-5d-world-retry-01.sav` | `d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee` |
+| Opposite order: resume on DS | `ds-Areturn-firstload-01/frozen/immediate.sav` | `a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033` |
+| Sidecar binding that DS output to its SNES origin | `conversions/A-return-ds-01/return.sav.saveconv.sidecar.json` | `bf9f88eb15d9e35c8e3364041c924983890833e5f3e47551c281b7aa1d279ea8` |
+| Matching SNES origin/template | `snes-Aimmediate-reload-01/frozen/played-tata-5d-world-retry-01.srm` | `6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4` |
+
+The SNES resume has count 50/counter `5D`, world `1F1 (54,74,1)`,
+Crono/Marle/Lucca levels 15/15/14, HP 184/165/115, MP 10/0/16 and gold 17356.
+The opposite DS resume has count 51, world `1F1 (53,73,1)`, all three level 15,
+HP 182/154/115, MP 10/0/16 and gold 17716.
+Inherited blank Crono/spaces+ca Lucca names remain unchanged. Both immediate saves
+passed fresh-process reloads before field entry; unsaved consumer branches are
+excluded from the next lineage source.
+
+The tail refuses unchanged `5D` anchors/returns and progression beyond its exact
+shape. Further story transport needs a new native producer/consumer contract and
+guarded admission; these sidecars do not authorize a later counter. Next runtime
+maintenance is the live world-exit routing defect: native-enabled western `087`
+records are filtered by ROM default flags. Current-world native identity/aliases
+and actual matcher offsets are qualified; the ignored design is
+`T/audit/live-world-navigation-fix-plan.md`. No overlay is implemented yet.
+The generic world parity suggestion is only a heuristic; actual matched positions
+were `(31,64)`, byte offsets 14 on SNES / 16 on DS.
 
 ## Recovered resume point before execution
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-07",
+  "date": "2026-10-08",
   "task": "CT-024",
   "status": "groundwork; not a release claim",
   "scope": "Catalog of currently implemented, evidence-backed transport scenarios and explicitly excluded boundaries, derived from existing docs and data only. CT-024 independent reproduction remains open; the supported_checkpoint_release gate is not satisfied.",
@@ -1118,7 +1118,7 @@
         "Original receiving observations reused from byte-identical accepted routes are identified separately from newly played branches. H2 chest and H3 battle Cure Beam supplements are unsaved and excluded as continuing inputs.",
         "H5 retains the independently observed magic selections, damage and wipe; execution of every individually queued spell and post-wipe restoration was not independently captured.",
         "All ordinary save/reload comparisons have explicit per-case differences. The interrupted original L2c action log cannot be replayed frame-exactly; the overlapping failed H9 reload is excluded, with a fresh immutable-input retry accepted.",
-        "No conversion ownership is added. Counter 0x5D, later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
+        "The nine-hop chain adds no conversion ownership and ends at 5A. The exact Tata 5A\u21925D return has separate scoped evidence; later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
       ],
       "evidence": {
         "docs": [
@@ -1140,6 +1140,46 @@
       "template_owned": [
         "all bytes outside explicit conversion plans; DS-only opaque state, locals and per-band exclusions retain their existing contracts"
       ]
+    },
+    {
+      "id": "story-tata-counter-return",
+      "evidence_level": "both actual return orders complete for three reachable consumers; original four-predicate gate pending",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.story_crossing_experimental",
+        "ds-to-snes": "chrono_trigger.snes.story_crossing_experimental"
+      },
+      "admitted_saves": "Exact sidecar-backed ancestor 5A / played source 5D / original template 5A return. All primary maps are world 1F1, all world predicates pass, and entire event bytes 007/074 are zero in every role. The recorded SNES-first H9 and fresh DS-first anchor are separate lineages; arbitrary 5D saves are outside this contract.",
+      "transfers": [
+        "Only event 000 adds story ownership; existing source-exact shared player writes, all three location tuples and DS world copies remain coupled."
+      ],
+      "template_owned": [
+        "All unplanned bytes, unadmitted histories and excluded events 14C/1EC/1EE. Conversion holds unselected slots and bytes outside its owned payload."
+      ],
+      "known_losses": [
+        "None accepted in the three new conversions; existing whole-second time rule applies."
+      ],
+      "qualifications": [
+        "Both game-written 5D sources return onto their original 5A templates. Three new conversion executions plus the reused historical H9 anchor have nine first-load/fresh-reload cases.",
+        "Each returned output was normally re-saved and freshly reloaded before an isolated unsaved consumer branch: Tata 091 non-repeat, the free owner 08A clue and western 087 request 02/ordinary exit.",
+        "Original 086, supplementary eastern 087, audible playback, later story, complete dynamic consumer closure and full exact-input replay remain unverified.",
+        "Full 512 event bytes include native battle scratch separately from normalized StoryRecord. Learned-tech membership is not stored in ancestry; full 44-byte tech checks are separate.",
+        "Inherited blank Crono/spaces+ca Lucca names remain qualified, with no name or save repair. Native global residuals do not grant converter ownership."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/story-tata-transport-validation.md",
+          "docs/research/story-tata-counter-plan.md"
+        ],
+        "data": [
+          "data/story_tata_runtime_validation.json",
+          "data/story_tata_transport_validation.json",
+          "data/story_tata_reload_validation.json"
+        ],
+        "offline_manifests": [
+          "data/story_tata_transport_cases.json",
+          "data/story_tata_reload_cases.json"
+        ]
+      }
     },
     {
       "id": "silver-points",
@@ -1262,7 +1302,7 @@
     },
     {
       "id": "later-campaign",
-      "description": "Later recruitment and travel, story/event transport across the prison escape and future eras (player state is covered only at the recorded 2300 A.D. arrival), later campaign packages, optional histories and repeated switches through an ending.",
+      "description": "Later story/recruitment/travel beyond the recorded Zombor and narrow Tata return, optional histories and repeated switches through an ending. Existing staged story boundaries and separate character scenarios retain their own bounded acceptance.",
       "sources": [
         "docs/overview/project-status.md",
         "data/campaign_progression_map.json",
@@ -1279,7 +1319,7 @@
     },
     {
       "id": "open-character-families",
-      "description": "All eleven character behavior families remain open, including HP accessories (native play has not reached Denadoro Mountains), other boosts and caps, other characters and later growth, participant changes and MP modifiers.",
+      "description": "All eleven broad character behavior families remain open. The naturally acquired Silver Earring scenario is accepted on native controls and both actual returns; other wearers/accessories, boosts/caps, later growth, participant changes and MP modifiers remain separate work.",
       "sources": [
         "docs/overview/project-status.md",
         "data/character_behavior_matrix.json"

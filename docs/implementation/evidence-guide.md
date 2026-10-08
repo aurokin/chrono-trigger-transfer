@@ -74,7 +74,11 @@ contain the publishable map and expectations.
   seven story boundaries.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
-  flags unchanged. This evidence does not admit `5D` conversion.
+  flags unchanged. These native controls grant no conversion ownership.
+- [Tata actual returns](story-tata-transport-validation.md): both sidecar-backed
+  orders at the exact `5A → 5D` tail, with normal saves, all mapped reload regions
+  and three reachable consumers. Original `086`, audio and later progression
+  remain unverified; raw512 and learned-tech guards are reported separately.
 - [Story crossing stage 2b](story-crossing-2b-validation.md): Robo's join
   carried across platforms in both directions, with in-game party, battle,
   swap and play-on checks.

@@ -962,6 +962,18 @@ join, one at `0x37` after the race), or use a default profile, which keeps the
 target's story, party and location. A save that went through a checkpoint
 profile may lack Frog's bit in `0xD5A`/`0x20AE`; the join adds only Robo's.
 
+### Exact Tata counter return
+
+The story-crossing profiles also admit the exact sidecar-backed ancestor `5A` /
+played source `5D` / original template `5A` Tata return, with all primary locations
+on world `1F1` and full events `007`/`074` zero. Only counter `000` adds story ownership;
+ordinary player state and all three source tuples remain coupled. Unchanged `5D`
+anchors/returns, skips, Gauntlet/chest history and later progression are refused.
+[Both actual orders](story-tata-transport-validation.md) pass normal saves/fresh
+reloads and three reachable consumers. Original `086`, eastern `087`, audible
+playback and later history remain unverified. Keep the sidecar from the conversion
+that produced the played source; the two recorded orders use distinct sidecars.
+
 ### Stage 2d window: Medina to Zombor
 
 The same profiles also carry the Medina-to-Zombor window, now part of the 3b

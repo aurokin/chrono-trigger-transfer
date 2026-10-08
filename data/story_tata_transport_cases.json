@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "story-tata-A-ds-first-01",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/source.sav",
+        "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/template.srm",
+        "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 5,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 338,
+          "next_tech_tp": 100
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 277,
+          "next_tech_tp": 80
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "475da5a2638d81f46c8c8fb729387c235e411368b37f00a2c4457b3fa103a4d1"
+    },
+    {
+      "id": "story-tata-A-return-ds-01",
+      "direction": "snes-to-ds",
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-return-ds-01/source.srm",
+        "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-return-ds-01/template.sav",
+        "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.ds.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 6,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 350,
+          "next_tech_tp": 88
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 289,
+          "next_tech_tp": 68
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "615352b86079537db11ee553a6a654477634cb60a855f2989f0cd8d3258d2d39",
+      "sidecar": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/anchor.srm.saveconv.sidecar.json",
+        "sha256": "41bb2704e350915191e2b2b384749f8c574c472728d43dbf9016b5fd02c4a831"
+      },
+      "ancestry": {
+        "kind": "actual-game-written-return",
+        "direct_case": "story-tata-A-ds-first-01",
+        "source_kind": "Normally played frozen SNES5D descendant of immutable anchor immediate4442; source reload completed",
+        "source_reload_case": "story-tata-snes-Aplayed-reload-01"
+      }
+    },
+    {
+      "id": "story-tata-B-return-snes-01",
+      "direction": "ds-to-snes",
+      "source": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/B-return-snes-01/source.sav",
+        "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "slot": 1
+      },
+      "template": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/conversions/B-return-snes-01/template.srm",
+        "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7",
+        "slot": 1
+      },
+      "profile": "chrono_trigger.snes.story_crossing_experimental",
+      "expected_ordinary_counts": {
+        "1": 1,
+        "4": 1,
+        "19": 1,
+        "46": 1,
+        "91": 2,
+        "124": 1,
+        "171": 1,
+        "192": 1,
+        "198": 5,
+        "205": 1
+      },
+      "expected_first_two_characters": [
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 342,
+          "next_tech_tp": 96
+        },
+        {
+          "learned_count": 3,
+          "single_mask": 224,
+          "total_tp": 281,
+          "next_tech_tp": 76
+        }
+      ],
+      "expected_dual_group0": 128,
+      "expected_output_sha256": "8604ebdd62a2e6355749750900a400d7edccef2ffc4e94d69663fdaa270fc6b1",
+      "sidecar": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H9-resume-01/H9-zombor.sav.saveconv.sidecar.json",
+        "sha256": "c852f0765e28035e611900f7c181fc4a30c48daf11ecdd421d55c5afde0c7416"
+      }
+    }
+  ]
+}

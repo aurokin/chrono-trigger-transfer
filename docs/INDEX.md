@@ -43,8 +43,9 @@ and dated evidence have separate homes.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.
 - [Nine-hop story chain](implementation/story-chain-validation.md): the resumed SNES-first progression through Zombor, source ancestry and retained failures.
-- [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves, exact reload contracts and the remaining conversion gates.
-- [Tata counter-tail plan](research/story-tata-counter-plan.md): implemented ancestry/event guards and the pending receiving gameplay gate.
+- [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves and exact reload contracts.
+- [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.
+- [Tata counter-tail plan](research/story-tata-counter-plan.md): ancestry/event guards, original gate and bounded receiving-scope amendment.
 - [Runtime harness](implementation/runtime-harness.md): owned emulator sessions for new gameplay evidence, with or without computer use.
 - [Open research questions](implementation/open-questions-and-experiments.md): unresolved meanings and dependencies.
 - [Deferred extensions](future/phases-and-architecture.md): work outside the active SNES ↔ DS goal.

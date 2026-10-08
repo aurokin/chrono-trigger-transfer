@@ -419,8 +419,10 @@ allowances and requires entire events `007` and `074` zero in every role and
 the planned output. It carries ordinary player writes, all three source location
 tuples and DS world copies under the existing guards. Unchanged `5D`, skipped or
 combined progression, Gauntlet and chest 50 remain refused. Actual planned writes
-are checked for `5D`, world validity and exact source tuples. Converted gameplay
-acceptance is pending; earlier window gates remain separately bounded.
+are checked for `5D`, world validity and exact source tuples. [Both actual return
+orders](../implementation/story-tata-transport-validation.md) pass the three
+reachable receiving consumers. The original `086` predicate remains pending;
+earlier window gates remain separately bounded.
 
 The 2300 A.D. band (labelled 2b before 3b) runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,

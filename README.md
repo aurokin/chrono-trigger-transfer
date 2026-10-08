@@ -29,10 +29,11 @@ later campaign progression remain unverified.
 [Paired native Tata controls](docs/implementation/native-tata-validation.md)
 now isolate the next `5A` → `5D` boundary and pass normal world-save reloads.
 The experimental profiles implement a [guarded counter tail](docs/research/story-tata-counter-plan.md)
-for an exact sidecar-backed `5A → 5D` return. Converted continuations and returns
-at `5D` remain unverified in gameplay.
+for an exact sidecar-backed `5A → 5D` return. [Both actual return orders](docs/implementation/story-tata-transport-validation.md)
+now pass normal saves, fresh reloads and three reachable receiving consumers.
+The original `086` bridge predicate remains pending; this is a bounded Tata result.
 
-Later campaign progression (Denadoro onward), several character behavior families
+Later campaign progression after the Tata entrance, several character behavior families
 and independent release acceptance remain open. Passing file checks or loading a
 save does not establish a faithful continuation.
 

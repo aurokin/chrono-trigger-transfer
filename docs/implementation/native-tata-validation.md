@@ -46,9 +46,10 @@ The full 512 source-to-frozen event bytes differ only at `000:5A → 5D` and exi
 ## Prospective receiving checks and limits
 
 October 8 follow-up: the [counter-tail plan](../research/story-tata-counter-plan.md)
-is implemented with admission table version 11. The requirements below record
-the native-control handoff; converted receiving gameplay and actual returns remain
-pending. These native controls themselves add no write ownership.
+is implemented with admission table version 11. [Both actual return orders](story-tata-transport-validation.md)
+now pass the three reachable consumers; the original `086` predicate remains
+pending. The requirements below preserve the earlier native-control handoff.
+These native controls themselves add no write ownership.
 
 The paired static consumer audit identifies four direct predicates whose outcomes change between `5A` and `5D`: Tata entrance non-repeat, the Sandorino inn owner clue, and the two Zenan Bridge music branches. These are prospective receiving checks. Native control completion does not show that a converted `5D` save executes them correctly.
 
@@ -61,6 +62,6 @@ The paired static consumer audit identifies four direct predicates whose outcome
 
 The decoder census covers 489 SNES scripts and 645 DS scripts, with 43 and 25 spans reporting errors respectively. DS map labels reuse matched SNES script IDs. Indirect aliases, copied locals, legacy counter shadow, dynamic world bytecode and engine/control-flow coverage remain limits; static absence is not exhaustive consumer closure. Both script and engine findings retain their source/decoder hashes in the ignored audit map.
 
-A prospective counter tail must require exact ancestor `5A` / source `5D` / template `5A`, with every primary map `1F1`; only event `000` may change among non-excluded events. Whole bytes `007` and `074` must be zero on ancestor, source, template and output. The tail must suppress globally admitted pickup/history scope rather than merely add `5D` to a pair/table. Existing keys, roster, magic and loss-free player guards remain required. Learned-tech membership is absent from StoryRecord ancestry; current guards do not prove it unchanged. No sidecar schema growth is proposed. “Counter-only” describes new story ownership: source locations/copies and ordinary player writes remain coupled. Both conversion directions, actual sidecar-backed returns and receiving consumer gameplay remain pending. The hash-bound design review records these requirements without extending profile support.
+A prospective counter tail must require exact ancestor `5A` / source `5D` / template `5A`, with every primary map `1F1`; only event `000` may change among non-excluded events. Whole bytes `007` and `074` must be zero on ancestor, source, template and output. The tail must suppress globally admitted pickup/history scope rather than merely add `5D` to a pair/table. Existing keys, roster, magic and loss-free player guards remain required. Learned-tech membership is absent from StoryRecord ancestry; current guards do not prove it unchanged. No sidecar schema growth is proposed. “Counter-only” describes new story ownership: source locations/copies and ordinary player writes remain coupled. Both actual sidecar-backed return directions and three reachable receiving consumers are now recorded in the linked transport result; the original four-consumer gate remains pending at `086`. The hash-bound design review records these requirements without extending profile support.
 
 All sessions record creation Git metadata for clean checkout `0ef497b`; executable, core, ROM, config and helper hashes are bound separately. Visual observations remain attributed to operator review. Completed input logs are preserved without claiming every queued attack executed or that a full exact replay was performed. Raw saves, screenshots, RAM, action logs and ROM-derived listings remain ignored; only hashes and derived findings are curated.

@@ -1,0 +1,2197 @@
+{
+  "version": 1,
+  "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation",
+  "passed": true,
+  "cases": [
+    {
+      "id": "story-tata-snes-Afirstload-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/input.save",
+        "sha256": "475da5a2638d81f46c8c8fb729387c235e411368b37f00a2c4457b3fa103a4d1",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/session.json",
+          "sha256": "009d22295f6b201b471f5446876d893d97b3b372be4be9a2962afe21171d0d8b"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "e0032a0965045601702892b2dcea3e4eb27634ed1e8b335f5aa1c21ff900c043",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/capture.json",
+          "sha256": "2e61f77e7e2920ccd3afe4de2846de2e7f6273269627ffb60124b2444ea1f233"
+        },
+        "frame": 604,
+        "parent": null,
+        "captured_unmapped_regions": [
+          "locals"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "No differences allowed",
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/comparisons/boot-0-vs-475da5a2638d-slot1.json",
+          "sha256": "9e66dc32c26e55eaf1678c721ebdf11fa714e3d923bc8fde6d5acae2ec0420e5"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/logs/processes.jsonl",
+          "sha256": "20abb391fc41f98aa8294e41c7600a3e3ad72f2d6e91560ac976048e101bb696"
+        },
+        "stopped_working_sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/location.bin",
+            "sha256": "90901b82aaf53618dfaec72cca2a45f9b9c5fffd58c8b9ddb7d8cca201678f1d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/inventory.bin",
+            "sha256": "c576a1abd23305d77a621558e37b4a471c5e9924ddbf221c26fec92e97d09d0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/characters.bin",
+            "sha256": "ddf52f45ac77c96f1a9ed2c5620446cb3df1a9794ae6ce8fca7fbdf43f711889"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/events.bin",
+            "sha256": "beafdc604e3398a88b07d003ce05e99f73ba18d8d724fe728f267789fb86ac53"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/gold.bin",
+            "sha256": "ab65fce4ddfa80474337fd8793b73e04c498083aaa3ae75ec6e432f3c43844eb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/captures/boot-0/save_count.bin",
+            "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-snes-Aimmediate-reload-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/input.save",
+        "sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/session.json",
+          "sha256": "31fefbcd0d83addd74f20b0ffe56ccbc7aa3def1bc09f57ea54c304425275ac5"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "63b47f84b76decd10bf0395c94424a2f61b3137257d1c6dff3a52ccce5b8b14e",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/capture.json",
+          "sha256": "32f6878d77c1b0074037839f5b0adc35372ecf38d0dd9bacf8e3b05b79c44aef"
+        },
+        "frame": 604,
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01",
+          "frozen": "immediate",
+          "sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4"
+        },
+        "captured_unmapped_regions": [
+          "locals"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "No differences allowed",
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/comparisons/boot-0-vs-444266c14b0b-slot1.json",
+          "sha256": "fd78fd1d6504b6e1ed66649a898be56dbdac68a7ac3416ff8b4f896e440201aa"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/logs/processes.jsonl",
+          "sha256": "12d9b55ccd306b9084a946112f36096a0f18bc5ef7632040e3e47d8eba33b67c"
+        },
+        "stopped_working_sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/location.bin",
+            "sha256": "90901b82aaf53618dfaec72cca2a45f9b9c5fffd58c8b9ddb7d8cca201678f1d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "c576a1abd23305d77a621558e37b4a471c5e9924ddbf221c26fec92e97d09d0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/characters.bin",
+            "sha256": "ddf52f45ac77c96f1a9ed2c5620446cb3df1a9794ae6ce8fca7fbdf43f711889"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/events.bin",
+            "sha256": "beafdc604e3398a88b07d003ce05e99f73ba18d8d724fe728f267789fb86ac53"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/gold.bin",
+            "sha256": "ab65fce4ddfa80474337fd8793b73e04c498083aaa3ae75ec6e432f3c43844eb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/captures/boot-0/save_count.bin",
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-snes-Aplayed-reload-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/input.save",
+        "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/session.json",
+          "sha256": "f3908b246051ebbf28b91c7d060458451cc39bcc5815b4913fcf74c5f3fd0a90"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "42ad75493520e65f9f4e61a134a283ea6cebb7750daed852e8cbc9ae798087c3",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/capture.json",
+          "sha256": "3f81636473c50660b3a63948850c3f1e806c150cd829d0a7e90e182b88fcfe99"
+        },
+        "frame": 604,
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01",
+          "frozen": "played-tata-5d-world-retry-01",
+          "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4"
+        },
+        "captured_unmapped_regions": [
+          "locals"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "No differences allowed",
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/comparisons/boot-0-vs-6de5293b9640-slot1.json",
+          "sha256": "162cba1c0895b91fcbac31cb533b1000827cce2690d33eaaa00f0d5fed20b300"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/logs/processes.jsonl",
+          "sha256": "4677dea53829998f27cc6d11071dba11a1d470faa021bdc5d95607046d48a89a"
+        },
+        "stopped_working_sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/location.bin",
+            "sha256": "c3b08ad570b6e310b138a5829724eba9a9ebef209af874606db58ab581aa9f45"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "53f3c07a8bf68c265794c2bfb5bbc64af449482f49e5d5c759267f8c60b6f2e1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/characters.bin",
+            "sha256": "fd0d00119047807fd2027aa8a7b27d0fcc1821a84108f7a9dc9da5972d6d3604"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/events.bin",
+            "sha256": "74fbba6e6484abddc811ade33806ce4bc57be42a9110bec278012d67a890aad2"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/gold.bin",
+            "sha256": "409a69a69a42bf929d75e37d352a76e24e9e081c49f61ede242c8bef579a2e71"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/captures/boot-0/save_count.bin",
+            "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-ds-Areturn-firstload-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/input.save",
+        "sha256": "615352b86079537db11ee553a6a654477634cb60a855f2989f0cd8d3258d2d39",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/session.json",
+          "sha256": "1048c4fca804fe8e718e86781d2e1fb661ad6e8aec5a66277afe687624cdfbbd"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "f8be224a65051a2b9710dc8cbd9799622ed453ac090b6206640f2069f66b0b94",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/capture.json",
+          "sha256": "221cb0c6b707e0e785f457e2dd437cdc489060edc2a8307cd39bf19269b7f35f"
+        },
+        "frame": 1960,
+        "parent": null,
+        "captured_unmapped_regions": [
+          "keys"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "Exact eight original character cleanup triples predeclared from this actual immutable input; all other mapped bytes exact. Raw CLI false retained, explicit exact review only.",
+        "expected_file": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/A-return-ds-boot-expected.json",
+          "sha256": "cfc0de61b542df2df6f6358059129a4e2ff6c9000102b104c61d1c8b7b9871c5"
+        },
+        "declaration": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/A-return-ds-boot-declaration.json",
+          "sha256": "3b397fe6d7699ee1f03a6a658b4b48c1cbb503d695556938e8fdb93ae44c3d23"
+        },
+        "declared_before_session_creation": true,
+        "raw_cli_passed": false,
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/comparisons/boot-0-vs-615352b86079-slot1.json",
+          "sha256": "3a1e3548f1845c5001ecb4ed8f7425b3f3882f5876d77b6ef6ea7444655a0c86"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/logs/processes.jsonl",
+          "sha256": "ebc8b6e80836451ea4dc548bd7a995c54f940b3781b68376b703f31093e62233"
+        },
+        "stopped_working_sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/events.bin",
+            "sha256": "f52357c6603b7bf16d79c708a1d0ae7ea4388ab21b62b26f8c829fab8f9c1623"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/locals.bin",
+            "sha256": "e620d134449c6474dabfb529f204b40bbdf3203ffcdb17e0e7bee1af79f42d41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/location_secondary.bin",
+            "sha256": "4c07fd07a1b5d610933fab06866d94f7f21641fddcd191cc3cba187e8d88157c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/inventory.bin",
+            "sha256": "7171fffe197ddc15795f910a69b0b6545092e131485d7bb5368831022c6112d3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/gold.bin",
+            "sha256": "3da23f87988bbbbcb7b27bbf92619f420a6a1ae5b67404692663e88335a17027"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/characters.bin",
+            "sha256": "1d34c372e55abc8178477fa6997a8c4509c6a3790fc62594ae62aa292dcb7a5c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-ds-Areturn-immediate-reload-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/input.save",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/session.json",
+          "sha256": "ad81b9039a29e26d320d767bc69e805fe363b509245ebe3ee34328568602ca57"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "094c850cce89e1c1dca089e570b6b8feda90d20ad00e24c768ba44e7887af114",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/capture.json",
+          "sha256": "720919e57f52cbe168b2ef1e0ee3b3596aef2b729b636ea5568a4709abe4c076"
+        },
+        "frame": 1960,
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01",
+          "frozen": "immediate",
+          "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+        },
+        "captured_unmapped_regions": [
+          "keys"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "Exact eight original character cleanup triples predeclared from this actual immutable input; all other mapped bytes exact. Raw CLI false retained, explicit exact review only.",
+        "expected_file": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/A-return-ds-immediate-boot-expected.json",
+          "sha256": "cfc0de61b542df2df6f6358059129a4e2ff6c9000102b104c61d1c8b7b9871c5"
+        },
+        "declaration": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/A-return-ds-immediate-boot-declaration.json",
+          "sha256": "b1073252347be1295095201f23aec3bb9c4f84d6dd4f6d79c70445c44859500b"
+        },
+        "declared_before_session_creation": true,
+        "raw_cli_passed": false,
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/comparisons/boot-0-vs-a8163a40b79b-slot1.json",
+          "sha256": "f7926f7aebc2907842b4ce85f9ba795551252e4cd4d2389cfd9a294bf4c4c72e"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/logs/processes.jsonl",
+          "sha256": "eb834d60ff14db4014ecd401b575d21dfa39374fccc2fe7eb1864675a0b9a1e0"
+        },
+        "stopped_working_sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/events.bin",
+            "sha256": "f52357c6603b7bf16d79c708a1d0ae7ea4388ab21b62b26f8c829fab8f9c1623"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/locals.bin",
+            "sha256": "e620d134449c6474dabfb529f204b40bbdf3203ffcdb17e0e7bee1af79f42d41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/location_primary.bin",
+            "sha256": "15b69cd4f32a77ae0fe7944f3f2ca2a7fc3ad9d1c3dfae2a6468f30d8475599d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/location_secondary.bin",
+            "sha256": "4c07fd07a1b5d610933fab06866d94f7f21641fddcd191cc3cba187e8d88157c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "7171fffe197ddc15795f910a69b0b6545092e131485d7bb5368831022c6112d3"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/gold.bin",
+            "sha256": "3da23f87988bbbbcb7b27bbf92619f420a6a1ae5b67404692663e88335a17027"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/characters.bin",
+            "sha256": "1d34c372e55abc8178477fa6997a8c4509c6a3790fc62594ae62aa292dcb7a5c"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-ds-Bplay-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/input.save",
+        "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/session.json",
+          "sha256": "51d2feb7583e842839205c43031ffa2958734b789e1760472b941a194a7afff1"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "614570c7e0630926619e868eadf26f59f0776b3ad549e910c8d096d1952c598a",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/capture.json",
+          "sha256": "83bd3272bb44a70325386e8f5240fd28b34a04ad574e5486b8efe22a6512800e"
+        },
+        "frame": 1960,
+        "parent": null,
+        "captured_unmapped_regions": [
+          "keys"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "Exact eight original character cleanup triples predeclared from this actual immutable input; all other mapped bytes exact. Raw CLI false retained, explicit exact review only.",
+        "expected_file": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/B-ds-play-boot-expected.json",
+          "sha256": "cfc0de61b542df2df6f6358059129a4e2ff6c9000102b104c61d1c8b7b9871c5"
+        },
+        "declaration": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/B-ds-play-boot-declaration.json",
+          "sha256": "e31ae59bccaa12ee39a8238a45df8f4ec7afa85c3dabe62c4d7cc5a14df41a25"
+        },
+        "declared_before_session_creation": true,
+        "raw_cli_passed": false,
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/comparisons/boot-0-vs-3acbdb8591fa-slot1.json",
+          "sha256": "81d4bb1ff39a8a1dadc04e4010c8fb9bf5ba199ed45fc12b0cf6d692c61e2a8f"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/logs/processes.jsonl",
+          "sha256": "2e53c645324d0b9d15d92afe26b4de0c20b1bd4b1078fd5358cbcfa7f63efcf4"
+        },
+        "stopped_working_sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/events.bin",
+            "sha256": "d608ec9b1dd4b23ca74117f0effb2ad0d51142f85e457160ab0e0eb8a3f855f7"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/locals.bin",
+            "sha256": "e620d134449c6474dabfb529f204b40bbdf3203ffcdb17e0e7bee1af79f42d41"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/location_primary.bin",
+            "sha256": "113895c3a04f21e0e30e2d85e51a7f03215e4942d70d9d6a643eb1543543e305"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/location_secondary.bin",
+            "sha256": "13ca333f175f672206ec7675c2d87bb9871fea128ab5e80987de01a2d92872e9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "1b8c1177bc5076cb5e913bce9d331e4cc368a16095429ef298878f6bb61ccdeb"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/inventory.bin",
+            "sha256": "b06306c912a99f84ef34ed67fb6748ddc4732c4c07f11da446c81c3048e63a7d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/gold.bin",
+            "sha256": "a4ecbcab67acbdc90d803781960d4753f06f98b00efea707222fb8be43968f4b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/characters.bin",
+            "sha256": "d6741a0db348baecb2fd755e78fd663555c0682527512ad3dea4eb3a88583001"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-ds-Bplayed-reload-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/input.save",
+        "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/session.json",
+          "sha256": "ad7b171aacf6caeef8937c346c7433da1562724f6a0abe621cfb8056097be7c4"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "c096c46b7b70253d8bf22a8b27f31fbbeceebe8432f73897f47d949b84c6c58e",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/capture.json",
+          "sha256": "bb0b6a8ef3c9e9c09c700f1a9c43ed22cfba6354be22f6651cb172936a3cd6c1"
+        },
+        "frame": 1960,
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01",
+          "frozen": "played-tata-5d-world-retry-01",
+          "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee"
+        },
+        "captured_unmapped_regions": [
+          "keys"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "Exact eight original character cleanup triples predeclared from this actual immutable input; all other mapped bytes exact. Raw CLI false retained, explicit exact review only.",
+        "expected_file": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/B-ds-played-boot-expected.json",
+          "sha256": "cfc0de61b542df2df6f6358059129a4e2ff6c9000102b104c61d1c8b7b9871c5"
+        },
+        "declaration": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/B-ds-played-boot-declaration.json",
+          "sha256": "37d1f41412bc90180a1fa6f93afb972849cf3c70eaed9cc35de3c2250f179088"
+        },
+        "declared_before_session_creation": true,
+        "raw_cli_passed": false,
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/comparisons/boot-0-vs-d862dfa4fe74-slot1.json",
+          "sha256": "7f121e25c845f30c4918ec3a355a84a79e68a0518bc7cd9951047fb184446bdb"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/logs/processes.jsonl",
+          "sha256": "1839b789d590e16159c13bba9f44c43cd5a991752d38e90954dbc34075a0896b"
+        },
+        "stopped_working_sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/events.bin",
+            "sha256": "c19383c1a5446e98b6794d230ce2d425be3ede38c236187602ae20d81b97c29f"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/locals.bin",
+            "sha256": "adbe48588abdcf5f823d406d57bd31d27993d90106274742fde8037bfea7a95a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/location_primary.bin",
+            "sha256": "922b92a7574287b021d63d6ee5f52f156ca90f823d8a5a7bdc045997e7e58fc1"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/location_secondary.bin",
+            "sha256": "4c07fd07a1b5d610933fab06866d94f7f21641fddcd191cc3cba187e8d88157c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "cede6c912827964581a67b70a4767f3f5cb39c92f83f2c5b3251ff649b40ed48"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "b06306c912a99f84ef34ed67fb6748ddc4732c4c07f11da446c81c3048e63a7d"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/gold.bin",
+            "sha256": "6c6cb9fafea56b9e5ae47a59b0a5c533942a202f4201cc852ce2562827694016"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/characters.bin",
+            "sha256": "0c6ffa284a1e182f7abd2141e56c01fe4ce82dec9f1fb11eaf1b2e7940e97a86"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ],
+          "passed": true,
+          "status": "observed_differences",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-snes-Breturn-firstload-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/input.save",
+        "sha256": "8604ebdd62a2e6355749750900a400d7edccef2ffc4e94d69663fdaa270fc6b1",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/session.json",
+          "sha256": "9b3d75a80f8af104ecb0460c92e03f89af9dfdcf4142df75551b1657b5bbf404"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "db1cc23fc26db76f1342df7f9fde3d2099807e25394a3cbadb8e86e1b20badc4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/capture.json",
+          "sha256": "bd20c1af8891339f67ffacbe783933969721de0633cf4433c3782b1f078fe387"
+        },
+        "frame": 604,
+        "parent": null,
+        "captured_unmapped_regions": [
+          "locals"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "No differences allowed",
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/comparisons/boot-0-vs-8604ebdd62a2-slot1.json",
+          "sha256": "148848100c9d68ddb0bacbe0a6903f6a88443d9bdb5c781799ce5d857d417d72"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/logs/processes.jsonl",
+          "sha256": "9bb6c9ee547d51cdbf91ec4cb66992a55aac6fb0a193bb7b3bdb21a7174825ca"
+        },
+        "stopped_working_sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/location.bin",
+            "sha256": "e3700111f8b5a0f33af1337daa7f873bc80de5e761c6b317562a91b361b434f8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/inventory.bin",
+            "sha256": "c576a1abd23305d77a621558e37b4a471c5e9924ddbf221c26fec92e97d09d0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/characters.bin",
+            "sha256": "73cc2925edc277df75956163696890609f9365562de5241420cdbd10f2c1dec9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/events.bin",
+            "sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/gold.bin",
+            "sha256": "144a94ef66b80f977da782f59357c34933ac31e0d3db525f14d03a9751191e90"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/captures/boot-0/save_count.bin",
+            "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "story-tata-snes-Breturn-immediate-reload-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/input.save",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6",
+        "slot": 1
+      },
+      "evidence": {
+        "scope": "Offline boot byte comparisons only; no gameplay acceptance from this case.",
+        "session": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01",
+        "session_metadata": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/session.json",
+          "sha256": "1fcff79b28c22f8b7fa9d06de4ae547df6ceee14258a32bdf7fce44bd7a3c7a7"
+        },
+        "recorded_harness": {
+          "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Recorded creation metadata; later command/module provenance qualified separately.",
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "1de27ffafd0cdd9a89287d3f5e9793a183db352119ecdf9cad5f535285394408",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "capture": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/capture.json",
+          "sha256": "f7c5823831e8381ba95fb311023c44ed213b76e3069a7e3ec7926c8d4868fc31"
+        },
+        "frame": 604,
+        "parent": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01",
+          "frozen": "immediate",
+          "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+        },
+        "captured_unmapped_regions": [
+          "locals"
+        ],
+        "session_lifecycle": "stopped; closed retained owner process metadata",
+        "expected_difference_basis": "No differences allowed",
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/comparisons/boot-0-vs-e64a1ab5885b-slot1.json",
+          "sha256": "ffd898de735d9a7bcb18f63d6be49bfbffa95fb3892945553c38ef874d9696d0"
+        },
+        "closed_process_records": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/logs/processes.jsonl",
+          "sha256": "645680380259f0d6a371da7fff236cdd9511a74acca07f8b21fa7aa8396a7cde"
+        },
+        "stopped_working_sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6",
+        "lifecycle_qualification": "Retained owner process/free-port records; not a new process/socket query. Boot case alone does not establish gameplay."
+      },
+      "selected_checksum_valid": true,
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/location.bin",
+            "sha256": "e3700111f8b5a0f33af1337daa7f873bc80de5e761c6b317562a91b361b434f8"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "c576a1abd23305d77a621558e37b4a471c5e9924ddbf221c26fec92e97d09d0b"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/characters.bin",
+            "sha256": "73cc2925edc277df75956163696890609f9365562de5241420cdbd10f2c1dec9"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/events.bin",
+            "sha256": "40cbf535516e17250e71df051a192452ec02fe61a79371ce6330201fa3f8d4a0"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/gold.bin",
+            "sha256": "144a94ef66b80f977da782f59357c34933ac31e0d3db525f14d03a9751191e90"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/captures/boot-0/save_count.bin",
+            "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+          },
+          "expected_differences": [],
+          "passed": true,
+          "status": "exact",
+          "actual_differences": []
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

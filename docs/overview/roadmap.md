@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 7, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 8, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -54,10 +54,13 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    [paired native controls](../implementation/native-tata-validation.md) now
    isolate the counter from Gauntlet and treasure history and retain fresh
    world-save reloads. The [counter-tail implementation](../research/story-tata-counter-plan.md)
-   now enforces exact ancestry/event guards; conversion still needs both
-   receiving routes and actual returns. Exercise Tata's non-repeat,
-   Sandorino's owner dialogue and each Zenan Bridge music branch; compare saved
-   location histories before field entry replaces them.
+   enforces exact ancestry/event guards. [Both actual return orders](../implementation/story-tata-transport-validation.md)
+   now pass all saved location histories, immediate saves/fresh reloads and the
+   three reachable consumers: Tata non-repeat, the owner clue and western `087`.
+   Resolve the original `086` predicate before calling the four-consumer gate
+   complete. A route helper still filters live-enabled exits through ROM defaults;
+   its fix must use validated current-world records and actual matcher offsets.
+   Later Denadoro pickups and story remain a separate research package.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

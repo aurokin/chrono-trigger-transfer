@@ -32,9 +32,10 @@ later campaign packages.
 The [nine-hop story chain](../docs/implementation/story-chain-validation.md)
 continues one SNES-first family through Zombor with immutable game-written
 sources. This completes the interrupted chain, while preserving its failed
-attempts and replay qualifications. The next progression experiment is a
-separate native `5A` to `5D` Denadoro control; no new story ownership follows
-from the chain result.
+attempts and replay qualifications. The separate [Tata counter-tail block](../docs/implementation/story-tata-transport-validation.md)
+now includes paired native controls and both actual returns, accepted for three
+reachable receiving consumers. The original `086` predicate remains pending;
+later Denadoro history needs its own ownership evidence.
 
 ## Completed execution protocols
 

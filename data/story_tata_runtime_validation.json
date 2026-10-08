@@ -1,0 +1,2251 @@
+{
+  "version": 1,
+  "date": "2026-10-08",
+  "status": "complete-for-three-reachable-consumers-both-actual-orders",
+  "task": "Actual sidecar-backed Tata5A-to5D transport and returns in both platform orders",
+  "scope": "Three new conversions, nine actual-order boot cases, five new frozen ordinary saves and stopped receiving branches. Both orders pass the three reachable checks; the original four-predicate gate remains pending086. Offline byte passes and operator gameplay observations are distinct.",
+  "converter": {
+    "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+    "dirty_at_creation": false,
+    "qualification": "New conversion/runtime provenance declared clean570. Session metadata records creation revision; later command/module provenance is qualified separately. No source-code changes during the actual run. Historical H9 conversion ran from539d56d and is reused, not re-executed."
+  },
+  "protocol": {
+    "path": "local-data/runtime-probe/tata-transport-20261008/protocol.json",
+    "sha256": "b427eee42b87aea71c203942679152844f01bc06838a62b3f8b63d90d9f6c684"
+  },
+  "D0": {
+    "path": "local-data/runtime-probe/tata-transport-20261008/D0.json",
+    "sha256": "49fa6a939559a7a906299e592a89d2bdcf073faeef9d320487efbc6f3bf21d28"
+  },
+  "conversion_validation": {
+    "manifest": {
+      "path": "data/story_tata_transport_cases.json",
+      "sha256": "8610a2669be45c4fb9b5a65e88e4932e8847dd4181688697cac742063acc828d"
+    },
+    "report": {
+      "path": "data/story_tata_transport_validation.json",
+      "sha256": "a7f6e92e2b36c4805f51e88f2b43a37fd3d212c9f8764983313b7fffb7230a9b"
+    },
+    "case_count": 3,
+    "passed": true,
+    "scope": "offline conversion; no gameplay validation"
+  },
+  "reload_validation": {
+    "manifest": {
+      "path": "data/story_tata_reload_cases.json",
+      "sha256": "07083819bcf116df58dd6f5d77a3975e417ececb14e4fc5f9a427978bfde44cd"
+    },
+    "report": {
+      "path": "data/story_tata_reload_validation.json",
+      "sha256": "a0bf0ffc49c1d8af878ce8c0881aad240ad2f1966b48d238856e5c2990c0a975"
+    },
+    "case_count": 9,
+    "region_count": 94,
+    "passed": true,
+    "scope": "offline captured-byte comparisons; no emulator operation or gameplay validation"
+  },
+  "path_mapping": {
+    "capstone_root": "local-data/runtime-probe/codex-story-chain-20261007",
+    "current_root": "local-data/runtime-probe/tata-transport-20261008",
+    "qualification": "Preserve original aliases/source roots; hash matching does not invent replay or missing session parents."
+  },
+  "native_references": {
+    "draft_json": {
+      "path": "local-data/runtime-probe/tata-transport-20261008/drafts/native-tata-consumer-validation.json",
+      "sha256": "c01bc803b15a6f2ad10e865958dc9872857831714107ceef4869b7bb2ccaae0c"
+    },
+    "draft_markdown": {
+      "path": "local-data/runtime-probe/tata-transport-20261008/drafts/native-tata-consumer-validation.md",
+      "sha256": "f34d9e292d5e5ef7818207e6200d783ca6e1667c02f45627da6cf62e2a696e1c"
+    },
+    "scope": "Completed stopped native references only;Tata/OWNER behavior operator visual, raw/frame/resource review independent. Original086 gate and supplementary east087 not executed.",
+    "findings": [
+      "DS actual087 at5122; exact eight predeclared cleanup triples only.",
+      "SNES actual087 at7721;7520 world1F1 bridge label excluded.",
+      "SNES incidental118EXP/8TP/360G/Heal1 and source raw1EE10->1D; no whole-branch player stability, only fresh pretrigger4953->final7794.",
+      "Unsaved normalized projections do not replace raw512 events or an actual saved lineage.",
+      "Live music request02 is not audible output; no full gameplay replay."
+    ]
+  },
+  "orders": [
+    {
+      "id": "DS-first",
+      "status": "complete-three-reachable-consumers",
+      "lineage": {
+        "source": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/frozen/immediate.sav",
+          "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7"
+        },
+        "template": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/frozen/S8s.srm",
+          "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7"
+        },
+        "fresh_anchor": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/anchor.srm",
+          "sha256": "475da5a2638d81f46c8c8fb729387c235e411368b37f00a2c4457b3fa103a4d1"
+        },
+        "anchor_sidecar": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-ds-first-01/anchor.srm.saveconv.sidecar.json",
+          "sha256": "41bb2704e350915191e2b2b384749f8c574c472728d43dbf9016b5fd02c4a831"
+        },
+        "immediate": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/frozen/immediate.srm",
+          "sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4"
+        },
+        "played": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/frozen/played-tata-5d-world-retry-01.srm",
+          "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4"
+        },
+        "return": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-return-ds-01/return.sav",
+          "sha256": "615352b86079537db11ee553a6a654477634cb60a855f2989f0cd8d3258d2d39"
+        },
+        "return_sidecar": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/conversions/A-return-ds-01/return.sav.saveconv.sidecar.json",
+          "sha256": "bf9f88eb15d9e35c8e3364041c924983890833e5f3e47551c281b7aa1d279ea8"
+        },
+        "return_immediate": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/frozen/immediate.sav",
+          "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+        }
+      },
+      "played_review": {
+        "session": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01",
+        "source_sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4",
+        "frozen_sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "audit": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplay-frozen-audit.json",
+          "sha256": "c5f71d5fea27798d92603388752b98805cc48809ae8c990ebaeb0635b9a7a352"
+        },
+        "independent_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-snes-play-independent-review.json",
+          "sha256": "2eb803fbeb7a8ba9bda499fd692c8be78db52244af6d156cc47858b63830921f"
+        },
+        "selected_checksum_valid": {
+          "played": true,
+          "source": true
+        },
+        "normalized_story_delta": [
+          [
+            0,
+            90,
+            93
+          ]
+        ],
+        "raw512_event_delta": [
+          [
+            0,
+            90,
+            93
+          ],
+          [
+            494,
+            65,
+            16
+          ]
+        ],
+        "excluded_fields": [
+          {
+            "changed": false,
+            "offset": 332,
+            "offset_hex": "14C",
+            "played_raw": 0,
+            "source_raw": 0
+          },
+          {
+            "changed": false,
+            "offset": 492,
+            "offset_hex": "1EC",
+            "played_raw": 0,
+            "source_raw": 0
+          },
+          {
+            "changed": true,
+            "offset": 494,
+            "offset_hex": "1EE",
+            "played_raw": 16,
+            "source_raw": 65
+          }
+        ],
+        "full44_tech_equal": true,
+        "tech_region_hashes": {
+          "source_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "played_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+        },
+        "held_guards": {
+          "joined": true,
+          "key_items": true,
+          "magic_access_event1E0": true,
+          "roster": true
+        },
+        "all3_locations": [
+          {
+            "facing": 1,
+            "map_id": 497,
+            "x": 53,
+            "y": 73
+          },
+          {
+            "facing": 0,
+            "map_id": 145,
+            "x": 20,
+            "y": 31
+          },
+          {
+            "facing": 0,
+            "map_id": 145,
+            "x": 19,
+            "y": 30
+          }
+        ],
+        "world_save_problems": [],
+        "ds_world": null,
+        "player_ledger": {
+          "all7_source": {
+            "Ayla": {
+              "level": 18,
+              "current_hp": 335,
+              "max_hp": 335,
+              "current_mp": 38,
+              "max_mp": 38,
+              "exp": 11520,
+              "total_tp": 0,
+              "next_tech_tp": 10,
+              "equip.weapon": "0x44",
+              "equip.armor": "0x62",
+              "equip.helmet": "0x81",
+              "equip.accessory": "0xac"
+            },
+            "Crono": {
+              "level": 15,
+              "current_hp": 193,
+              "max_hp": 262,
+              "current_mp": 10,
+              "max_mp": 36,
+              "exp": 7028,
+              "total_tp": 338,
+              "next_tech_tp": 100,
+              "equip.weapon": "0x02",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x80",
+              "equip.accessory": "0x95"
+            },
+            "Frog": {
+              "level": 14,
+              "current_hp": 188,
+              "max_hp": 244,
+              "current_mp": 27,
+              "max_mp": 35,
+              "exp": 5737,
+              "total_tp": 52,
+              "next_tech_tp": 0,
+              "equip.weapon": "0x3b",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x7d",
+              "equip.accessory": "0x97"
+            },
+            "Lucca": {
+              "level": 14,
+              "current_hp": 115,
+              "max_hp": 235,
+              "current_mp": 18,
+              "max_mp": 38,
+              "exp": 6514,
+              "total_tp": 234,
+              "next_tech_tp": 90,
+              "equip.weapon": "0x1f",
+              "equip.armor": "0x5c",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0xa4"
+            },
+            "Magus": {
+              "level": 37,
+              "current_hp": 650,
+              "max_hp": 650,
+              "current_mp": 84,
+              "max_mp": 84,
+              "exp": 97780,
+              "total_tp": 400,
+              "next_tech_tp": 400,
+              "equip.weapon": "0x4b",
+              "equip.armor": "0x6f",
+              "equip.helmet": "0x87",
+              "equip.accessory": "0x9a"
+            },
+            "Marle": {
+              "level": 15,
+              "current_hp": 165,
+              "max_hp": 228,
+              "current_mp": 0,
+              "max_mp": 40,
+              "exp": 7176,
+              "total_tp": 277,
+              "next_tech_tp": 80,
+              "equip.weapon": "0x11",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0x96"
+            },
+            "Robo": {
+              "level": 14,
+              "current_hp": 280,
+              "max_hp": 295,
+              "current_mp": 30,
+              "max_mp": 32,
+              "exp": 6059,
+              "total_tp": 99,
+              "next_tech_tp": 54,
+              "equip.weapon": "0x2f",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7e",
+              "equip.accessory": "0x98"
+            }
+          },
+          "all7_played": {
+            "Ayla": {
+              "level": 18,
+              "current_hp": 335,
+              "max_hp": 335,
+              "current_mp": 38,
+              "max_mp": 38,
+              "exp": 11520,
+              "total_tp": 0,
+              "next_tech_tp": 10,
+              "equip.weapon": "0x44",
+              "equip.armor": "0x62",
+              "equip.helmet": "0x81",
+              "equip.accessory": "0xac"
+            },
+            "Crono": {
+              "level": 15,
+              "current_hp": 182,
+              "max_hp": 262,
+              "current_mp": 10,
+              "max_mp": 36,
+              "exp": 7210,
+              "total_tp": 350,
+              "next_tech_tp": 88,
+              "equip.weapon": "0x02",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x80",
+              "equip.accessory": "0x95"
+            },
+            "Frog": {
+              "level": 14,
+              "current_hp": 188,
+              "max_hp": 244,
+              "current_mp": 27,
+              "max_mp": 35,
+              "exp": 5873,
+              "total_tp": 52,
+              "next_tech_tp": 0,
+              "equip.weapon": "0x3b",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x7d",
+              "equip.accessory": "0x97"
+            },
+            "Lucca": {
+              "level": 15,
+              "current_hp": 115,
+              "max_hp": 250,
+              "current_mp": 16,
+              "max_mp": 40,
+              "exp": 6696,
+              "total_tp": 246,
+              "next_tech_tp": 78,
+              "equip.weapon": "0x1f",
+              "equip.armor": "0x5c",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0xa4"
+            },
+            "Magus": {
+              "level": 37,
+              "current_hp": 650,
+              "max_hp": 650,
+              "current_mp": 84,
+              "max_mp": 84,
+              "exp": 97780,
+              "total_tp": 400,
+              "next_tech_tp": 400,
+              "equip.weapon": "0x4b",
+              "equip.armor": "0x6f",
+              "equip.helmet": "0x87",
+              "equip.accessory": "0x9a"
+            },
+            "Marle": {
+              "level": 15,
+              "current_hp": 154,
+              "max_hp": 228,
+              "current_mp": 0,
+              "max_mp": 40,
+              "exp": 7358,
+              "total_tp": 289,
+              "next_tech_tp": 68,
+              "equip.weapon": "0x11",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0x96"
+            },
+            "Robo": {
+              "level": 14,
+              "current_hp": 280,
+              "max_hp": 295,
+              "current_mp": 30,
+              "max_mp": 32,
+              "exp": 6195,
+              "total_tp": 99,
+              "next_tech_tp": 54,
+              "equip.weapon": "0x2f",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7e",
+              "equip.accessory": "0x98"
+            }
+          },
+          "full_canonical_changes": {
+            "bag.0xc6": [
+              5,
+              6
+            ],
+            "characters.Crono.current_hp": [
+              193,
+              182
+            ],
+            "characters.Crono.exp": [
+              7028,
+              7210
+            ],
+            "characters.Crono.next_level_exp": [
+              1012,
+              830
+            ],
+            "characters.Crono.next_tech_tp": [
+              100,
+              88
+            ],
+            "characters.Crono.total_tp": [
+              338,
+              350
+            ],
+            "characters.Frog.exp": [
+              5737,
+              5873
+            ],
+            "characters.Frog.next_level_exp": [
+              1270,
+              1134
+            ],
+            "characters.Lucca.base_max_hp": [
+              235,
+              250
+            ],
+            "characters.Lucca.current_mp": [
+              18,
+              16
+            ],
+            "characters.Lucca.exp": [
+              6514,
+              6696
+            ],
+            "characters.Lucca.level": [
+              14,
+              15
+            ],
+            "characters.Lucca.max_hp": [
+              235,
+              250
+            ],
+            "characters.Lucca.max_mp": [
+              38,
+              40
+            ],
+            "characters.Lucca.next_level_exp": [
+              141,
+              1409
+            ],
+            "characters.Lucca.next_tech_tp": [
+              90,
+              78
+            ],
+            "characters.Lucca.stat.base_magdef": [
+              28,
+              30
+            ],
+            "characters.Lucca.stat.base_magic": [
+              21,
+              22
+            ],
+            "characters.Lucca.stat.base_stamina": [
+              16,
+              17
+            ],
+            "characters.Lucca.stat.current_defense": [
+              29,
+              30
+            ],
+            "characters.Lucca.stat.current_magdef": [
+              28,
+              30
+            ],
+            "characters.Lucca.stat.current_magic": [
+              21,
+              22
+            ],
+            "characters.Lucca.stat.current_stamina": [
+              16,
+              17
+            ],
+            "characters.Lucca.total_tp": [
+              234,
+              246
+            ],
+            "characters.Marle.current_hp": [
+              165,
+              154
+            ],
+            "characters.Marle.exp": [
+              7176,
+              7358
+            ],
+            "characters.Marle.next_level_exp": [
+              888,
+              706
+            ],
+            "characters.Marle.next_tech_tp": [
+              80,
+              68
+            ],
+            "characters.Marle.total_tp": [
+              277,
+              289
+            ],
+            "characters.Robo.exp": [
+              6059,
+              6195
+            ],
+            "characters.Robo.next_level_exp": [
+              612,
+              476
+            ],
+            "gold": [
+              17196,
+              17716
+            ],
+            "save_count": [
+              49,
+              50
+            ],
+            "timer": [
+              20984,
+              21143
+            ]
+          },
+          "qualification": "Includes all7 character ledger; ordinary HP/MP/reward/growth changes are expected on actual gameplay, not whole-player equality."
+        }
+      },
+      "return_conversion": {
+        "id": "story-tata-A-return-ds-01",
+        "incoming_sidecar_sha256": "41bb2704e350915191e2b2b384749f8c574c472728d43dbf9016b5fd02c4a831",
+        "template_output_raw512_event_delta": [
+          [
+            0,
+            90,
+            93
+          ]
+        ],
+        "source_output_raw512_event_delta": [
+          [
+            81,
+            1,
+            3
+          ],
+          [
+            84,
+            13,
+            14
+          ],
+          [
+            85,
+            132,
+            180
+          ],
+          [
+            358,
+            0,
+            117
+          ],
+          [
+            360,
+            0,
+            39
+          ],
+          [
+            362,
+            0,
+            12
+          ],
+          [
+            364,
+            0,
+            1
+          ],
+          [
+            494,
+            16,
+            68
+          ]
+        ],
+        "history_qualification": "Seven unadmitted source/template histories and excluded1EE preserve actual DS template; no global pickup history writes. Raw cross-platform differences recorded separately.",
+        "shared_player_equal": true,
+        "unselected_and_opaque_target_held": true,
+        "zero_losses_errors": true,
+        "review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-return-conversion-independent-review.json",
+          "sha256": "6cc20161e44b0f55df324514b249a275c08713abb738208341f682cb914d3b96"
+        }
+      },
+      "receiving": {
+        "result": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-consumers-result.json",
+          "sha256": "f551ef6a4217a23642a0cf491b47c85334e94058c9a5d3c2a6065263f6e05398"
+        },
+        "review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-ds-consumers-independent-review.json",
+          "sha256": "832c7864bf71d6ffa6d2a044e3bb8b352386f4d211e3f1604eb7a3af7d2381b1"
+        },
+        "review_status": "independent bytes and three stills reviewed",
+        "input_sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033",
+        "unsaved": true,
+        "raw512_and_captured_player_groups_held": true,
+        "invariant_frame_range": [
+          1960,
+          4602
+        ],
+        "Tata091": {
+          "frame": 2532,
+          "result": "Actual trigger crossed, no repeated scene/battle in observed field; ordinary world return"
+        },
+        "OWNER08A": {
+          "frame": 3660,
+          "result": "Free Denadoro sword clue, no payment/rest, gold17716 held"
+        },
+        "bridge087": {
+          "frame": 4508,
+          "request": 2,
+          "request_cpu_address": "0x021D09AE",
+          "request_core_address": "0x1D09AE",
+          "pointer_core_address": "0x7B518",
+          "pointer_cpu_value": "0x021D0000",
+          "RAM73210_mirror_decimal": 69,
+          "immutable_saved_slot2082": 2,
+          "qualified_music": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-consumer-bridge087-actual-music-reviewed.json",
+            "sha256": "2cee91e64383fee503ea250f02512abad5f797dddca35464780de906e8cc516a"
+          },
+          "native_exit_count_stride": [
+            75,
+            8
+          ],
+          "matched_world_xy": [
+            31,
+            64
+          ],
+          "normal_exit_world_xy": [
+            31,
+            65
+          ],
+          "final_frame": 4602
+        },
+        "stop": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-consumer-stop.json",
+          "sha256": "eb23afa875412a708b781484c6ab927859975a42e5a6b6174aae602c9f5e5f4c"
+        },
+        "source_input_working_hash_held": true,
+        "wording_correction": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-music-mirror-wording-correction.json",
+          "sha256": "bcd5cd265c8a1c5a31d281eeba48879dae44e612545658d09461134eb67a33b1"
+        },
+        "actions": {
+          "paired_steps": 225,
+          "continuous_frames": [
+            0,
+            4602
+          ],
+          "full_replay": false
+        }
+      }
+    },
+    {
+      "id": "SNES-first",
+      "status": "complete-three-reachable-consumers",
+      "lineage": {
+        "source": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/frozen/S8s.srm",
+          "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7"
+        },
+        "historical_H9_anchor": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H9-resume-01/H9-zombor.sav",
+          "sha256": "5789065313cf4620db4de6df3482049fd6457fdfabd8a55551ee62510bef29ad"
+        },
+        "historical_H9_sidecar": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/conversions/H9-resume-01/H9-zombor.sav.saveconv.sidecar.json",
+          "sha256": "c852f0765e28035e611900f7c181fc4a30c48daf11ecdd421d55c5afde0c7416"
+        },
+        "historical_immediate": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/frozen/immediate.sav",
+          "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7"
+        },
+        "historical_anchor_executed_this_run": false,
+        "played": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/frozen/played-tata-5d-world-retry-01.sav",
+          "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee"
+        },
+        "return": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/conversions/B-return-snes-01/return.srm",
+          "sha256": "8604ebdd62a2e6355749750900a400d7edccef2ffc4e94d69663fdaa270fc6b1"
+        },
+        "return_sidecar": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/conversions/B-return-snes-01/return.srm.saveconv.sidecar.json",
+          "sha256": "174c11da4cb41b57be749b0df6f32c9feb1a3a841608c084ee96c6214e57bdc0"
+        },
+        "return_immediate": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/frozen/immediate.srm",
+          "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+        }
+      },
+      "played_review": {
+        "session": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01",
+        "source_sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "frozen_sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "audit": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-frozen-audit.json",
+          "sha256": "def907e5fd2fa50553e1ab7631ddd27a2dbac0e4f3a172bb767a2c298d0bbce4"
+        },
+        "independent_review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-ds-play-start-independent-review.json",
+          "sha256": "230b5001be8f3141791ac6f3d0eac039a04175f5b919f649adc5390cb3374d8f"
+        },
+        "selected_checksum_valid": {
+          "played": true,
+          "source": true
+        },
+        "normalized_story_delta": [
+          [
+            0,
+            90,
+            93
+          ]
+        ],
+        "raw512_event_delta": [
+          [
+            0,
+            90,
+            93
+          ],
+          [
+            494,
+            68,
+            16
+          ]
+        ],
+        "excluded_fields": [
+          {
+            "changed": false,
+            "offset": 332,
+            "offset_hex": "14C",
+            "played_raw": 0,
+            "source_raw": 0
+          },
+          {
+            "changed": false,
+            "offset": 492,
+            "offset_hex": "1EC",
+            "played_raw": 0,
+            "source_raw": 0
+          },
+          {
+            "changed": true,
+            "offset": 494,
+            "offset_hex": "1EE",
+            "played_raw": 16,
+            "source_raw": 68
+          }
+        ],
+        "full44_tech_equal": true,
+        "tech_region_hashes": {
+          "source_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+          "played_sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+        },
+        "held_guards": {
+          "joined": true,
+          "key_items": true,
+          "magic_access_event1E0": true,
+          "roster": true
+        },
+        "all3_locations": [
+          {
+            "facing": 1,
+            "map_id": 497,
+            "x": 54,
+            "y": 74
+          },
+          {
+            "facing": 0,
+            "map_id": 145,
+            "x": 20,
+            "y": 31
+          },
+          {
+            "facing": 0,
+            "map_id": 145,
+            "x": 19,
+            "y": 30
+          }
+        ],
+        "world_save_problems": [],
+        "ds_world": {
+          "entrance_x8": 432,
+          "entrance_y8": 592,
+          "modes": [
+            5,
+            0,
+            0
+          ]
+        },
+        "player_ledger": {
+          "all7_source": {
+            "Ayla": {
+              "level": 18,
+              "current_hp": 335,
+              "max_hp": 335,
+              "current_mp": 38,
+              "max_mp": 38,
+              "exp": 11520,
+              "total_tp": 0,
+              "next_tech_tp": 10,
+              "equip.weapon": "0x44",
+              "equip.armor": "0x62",
+              "equip.helmet": "0x81",
+              "equip.accessory": "0xac"
+            },
+            "Crono": {
+              "level": 15,
+              "current_hp": 193,
+              "max_hp": 262,
+              "current_mp": 10,
+              "max_mp": 36,
+              "exp": 7028,
+              "total_tp": 338,
+              "next_tech_tp": 100,
+              "equip.weapon": "0x02",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x80",
+              "equip.accessory": "0x95"
+            },
+            "Frog": {
+              "level": 14,
+              "current_hp": 188,
+              "max_hp": 244,
+              "current_mp": 27,
+              "max_mp": 35,
+              "exp": 5737,
+              "total_tp": 52,
+              "next_tech_tp": 0,
+              "equip.weapon": "0x3b",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x7d",
+              "equip.accessory": "0x97"
+            },
+            "Lucca": {
+              "level": 14,
+              "current_hp": 115,
+              "max_hp": 235,
+              "current_mp": 18,
+              "max_mp": 38,
+              "exp": 6514,
+              "total_tp": 234,
+              "next_tech_tp": 90,
+              "equip.weapon": "0x1f",
+              "equip.armor": "0x5c",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0xa4"
+            },
+            "Magus": {
+              "level": 37,
+              "current_hp": 650,
+              "max_hp": 650,
+              "current_mp": 84,
+              "max_mp": 84,
+              "exp": 97780,
+              "total_tp": 400,
+              "next_tech_tp": 400,
+              "equip.weapon": "0x4b",
+              "equip.armor": "0x6f",
+              "equip.helmet": "0x87",
+              "equip.accessory": "0x9a"
+            },
+            "Marle": {
+              "level": 15,
+              "current_hp": 165,
+              "max_hp": 228,
+              "current_mp": 0,
+              "max_mp": 40,
+              "exp": 7176,
+              "total_tp": 277,
+              "next_tech_tp": 80,
+              "equip.weapon": "0x11",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0x96"
+            },
+            "Robo": {
+              "level": 14,
+              "current_hp": 280,
+              "max_hp": 295,
+              "current_mp": 30,
+              "max_mp": 32,
+              "exp": 6059,
+              "total_tp": 99,
+              "next_tech_tp": 54,
+              "equip.weapon": "0x2f",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7e",
+              "equip.accessory": "0x98"
+            }
+          },
+          "all7_played": {
+            "Ayla": {
+              "level": 18,
+              "current_hp": 335,
+              "max_hp": 335,
+              "current_mp": 38,
+              "max_mp": 38,
+              "exp": 11520,
+              "total_tp": 0,
+              "next_tech_tp": 10,
+              "equip.weapon": "0x44",
+              "equip.armor": "0x62",
+              "equip.helmet": "0x81",
+              "equip.accessory": "0xac"
+            },
+            "Crono": {
+              "level": 15,
+              "current_hp": 184,
+              "max_hp": 262,
+              "current_mp": 10,
+              "max_mp": 36,
+              "exp": 7092,
+              "total_tp": 342,
+              "next_tech_tp": 96,
+              "equip.weapon": "0x02",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x80",
+              "equip.accessory": "0x95"
+            },
+            "Frog": {
+              "level": 14,
+              "current_hp": 188,
+              "max_hp": 244,
+              "current_mp": 27,
+              "max_mp": 35,
+              "exp": 5785,
+              "total_tp": 52,
+              "next_tech_tp": 0,
+              "equip.weapon": "0x3b",
+              "equip.armor": "0x5d",
+              "equip.helmet": "0x7d",
+              "equip.accessory": "0x97"
+            },
+            "Lucca": {
+              "level": 14,
+              "current_hp": 115,
+              "max_hp": 235,
+              "current_mp": 16,
+              "max_mp": 38,
+              "exp": 6578,
+              "total_tp": 238,
+              "next_tech_tp": 86,
+              "equip.weapon": "0x1f",
+              "equip.armor": "0x5c",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0xa4"
+            },
+            "Magus": {
+              "level": 37,
+              "current_hp": 650,
+              "max_hp": 650,
+              "current_mp": 84,
+              "max_mp": 84,
+              "exp": 97780,
+              "total_tp": 400,
+              "next_tech_tp": 400,
+              "equip.weapon": "0x4b",
+              "equip.armor": "0x6f",
+              "equip.helmet": "0x87",
+              "equip.accessory": "0x9a"
+            },
+            "Marle": {
+              "level": 15,
+              "current_hp": 165,
+              "max_hp": 228,
+              "current_mp": 0,
+              "max_mp": 40,
+              "exp": 7240,
+              "total_tp": 281,
+              "next_tech_tp": 76,
+              "equip.weapon": "0x11",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7c",
+              "equip.accessory": "0x96"
+            },
+            "Robo": {
+              "level": 14,
+              "current_hp": 280,
+              "max_hp": 295,
+              "current_mp": 30,
+              "max_mp": 32,
+              "exp": 6107,
+              "total_tp": 99,
+              "next_tech_tp": 54,
+              "equip.weapon": "0x2f",
+              "equip.armor": "0x60",
+              "equip.helmet": "0x7e",
+              "equip.accessory": "0x98"
+            }
+          },
+          "full_canonical_changes": {
+            "characters.Crono.current_hp": [
+              193,
+              184
+            ],
+            "characters.Crono.exp": [
+              7028,
+              7092
+            ],
+            "characters.Crono.next_level_exp": [
+              1012,
+              948
+            ],
+            "characters.Crono.next_tech_tp": [
+              100,
+              96
+            ],
+            "characters.Crono.total_tp": [
+              338,
+              342
+            ],
+            "characters.Frog.exp": [
+              5737,
+              5785
+            ],
+            "characters.Frog.next_level_exp": [
+              1270,
+              1222
+            ],
+            "characters.Lucca.current_mp": [
+              18,
+              16
+            ],
+            "characters.Lucca.exp": [
+              6514,
+              6578
+            ],
+            "characters.Lucca.next_level_exp": [
+              141,
+              77
+            ],
+            "characters.Lucca.next_tech_tp": [
+              90,
+              86
+            ],
+            "characters.Lucca.total_tp": [
+              234,
+              238
+            ],
+            "characters.Marle.exp": [
+              7176,
+              7240
+            ],
+            "characters.Marle.next_level_exp": [
+              888,
+              824
+            ],
+            "characters.Marle.next_tech_tp": [
+              80,
+              76
+            ],
+            "characters.Marle.total_tp": [
+              277,
+              281
+            ],
+            "characters.Robo.exp": [
+              6059,
+              6107
+            ],
+            "characters.Robo.next_level_exp": [
+              612,
+              564
+            ],
+            "gold": [
+              17196,
+              17356
+            ],
+            "save_count": [
+              48,
+              49
+            ],
+            "timer": [
+              20979,
+              21114
+            ]
+          },
+          "qualification": "Includes all7 character ledger; ordinary HP/MP/reward/growth changes are expected on actual gameplay, not whole-player equality."
+        }
+      },
+      "native_save_residuals": {
+        "unselected_slots_held": true,
+        "outside_selected_slot_equal": false,
+        "outside_selected_slot_native_deltas": [
+          [
+            30760,
+            38,
+            194
+          ],
+          [
+            30761,
+            111,
+            110
+          ],
+          [
+            31128,
+            44,
+            88
+          ],
+          [
+            31132,
+            228,
+            84
+          ]
+        ],
+        "selected_slot_residuals": [
+          [
+            "0446",
+            0,
+            2
+          ],
+          [
+            "0447",
+            17,
+            19
+          ],
+          [
+            "0D42",
+            0,
+            130
+          ],
+          [
+            "0D58",
+            69,
+            21
+          ],
+          [
+            "1047",
+            0,
+            30
+          ],
+          [
+            "1048",
+            0,
+            252
+          ],
+          [
+            "209F",
+            7,
+            135
+          ],
+          [
+            "20B6",
+            61,
+            125
+          ],
+          [
+            "2107",
+            0,
+            18
+          ]
+        ],
+        "qualification": "Unassigned native gameplay/save residuals, not conversion-owned fields. Do not claim all source outside bytes held; conversion target outside preservation is independently verified."
+      },
+      "return_conversion": {
+        "id": "story-tata-B-return-snes-01",
+        "incoming_sidecar_sha256": "c852f0765e28035e611900f7c181fc4a30c48daf11ecdd421d55c5afde0c7416",
+        "template_output_raw512_event_delta": [
+          [
+            0,
+            90,
+            93
+          ]
+        ],
+        "shared_player_diff": {},
+        "full44_source_output_tech_delta": [],
+        "unselected_and_opaque_target_held": true,
+        "zero_losses_errors": true,
+        "review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-return-conversion-independent-review.json",
+          "sha256": "5f9011bcc6b189d25aa276dce647a748b6fa3719a01e347e6ae6b10555792ccc"
+        },
+        "ancestry_qualification": "Historical H9 direct ancestor lies outside three-new-execution transport manifest; no invented direct_case edge."
+      },
+      "immediate_persistence": {
+        "review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-snes-persistence-independent-review.json",
+          "sha256": "ca40b5bd2f418c79231fb12fd82e1ce2c5509817471e43cf406684aa71e1c2e3"
+        },
+        "audit": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-persistence.json",
+          "sha256": "0271204b79be42269d6d1174c8a22445507c96413847230d84d325f9174a6d64"
+        },
+        "frame": 1208,
+        "count": [
+          49,
+          50
+        ],
+        "timer": [
+          21114,
+          21118
+        ],
+        "raw_changes": "Selected count/time/native5AD62\u219222 plus selected checksum; fullraw512/44tech/all3tuples held"
+      },
+      "receiving": {
+        "result": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-consumers-result.json",
+          "sha256": "fe2ed67edf5346778ae7fc1e9c372e3824740bd5df6448ba8650eeb86102ecb6"
+        },
+        "review": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-snes-consumers-independent-review.json",
+          "sha256": "da119a627678a2849543a7bef9f38e83e628e2d32f6698ecbab9093555cb0050"
+        },
+        "review_status": "Independent bytes, action pairing and still images reviewed",
+        "input_sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6",
+        "unsaved": true,
+        "invariant_frame_range": [
+          4676,
+          7355
+        ],
+        "invariant_baseline": "Fresh pretrigger after incidental approach battle/reward settlement; no whole-branch player equality",
+        "raw512_and_six_captured_player_groups_held": true,
+        "Tata091": {
+          "before_frame": 4676,
+          "actual_cross_frame": 5071,
+          "actual_field_xy": [
+            14.625,
+            5.9375
+          ],
+          "excluded_short_capture_frame": 4874,
+          "result": "No repeated warning/scene/battle in operator-observed ordinary field"
+        },
+        "OWNER08A": {
+          "actual_full_clue_frame": 6305,
+          "second_page_frame": 6489,
+          "closed_frame": 6553,
+          "misnamed_label": "owner-full-clue6489 is second page; first full clue is owner-clue-initial6305/screenshot0045",
+          "gold_before_after": [
+            17716,
+            17716
+          ],
+          "payment_rest": false
+        },
+        "bridge087": {
+          "frame": 7282,
+          "request": 2,
+          "request_cpu_address": "0x7E29AE",
+          "request_core_address": "0x29AE",
+          "native_exit_count_stride": [
+            74,
+            7
+          ],
+          "matched_world_xy": [
+            31,
+            64
+          ],
+          "matched_byte_offset": 14,
+          "normal_exit_world_xy": [
+            31,
+            65
+          ],
+          "final_frame": 7355,
+          "matched_observation": {
+            "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/world-exit-observations/west-preentry-matched-v3.json",
+            "sha256": "9f30e024d46f34120fbc0b1d5892f0758520120de0d777f8f62edab8030f3635"
+          }
+        },
+        "incidental_approach_battle": {
+          "enemy_slots": [
+            3,
+            5,
+            6,
+            7
+          ],
+          "initialized_frame": 1188,
+          "helper_outcome_frame": 3768,
+          "settled_field_frame": 4378,
+          "active_exp_gain_each": 118,
+          "active_tp_gain_each": 8,
+          "reserve_robo_frog_exp_gain_each": 88,
+          "gold_gain": 360,
+          "heal_gain": 1,
+          "items_mp_used": false,
+          "final_active_hp": [
+            179,
+            154,
+            95
+          ],
+          "final_active_mp": [
+            10,
+            0,
+            16
+          ],
+          "lucca_level": [
+            14,
+            15
+          ],
+          "full_raw_event_change": [
+            [
+              494,
+              65,
+              29
+            ]
+          ],
+          "qualification": "Helper win precedes reward settlement; field caches/effective-stat bytes are not a normal saved/reloaded character ledger. Raw and canonical capture differences are reported below without assigning all cache meanings."
+        },
+        "stop": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-consumer-stop.json",
+          "sha256": "f2f1ef8c9cf6f8174ee512200d5fc3e42b16e461f22692cff8a2df4f644d2102"
+        },
+        "source_input_working_hash_held": true,
+        "projection_qualification": "Capture projections retain uncaptured immutable input timer/count/world-copy fields; held groups/raw512 do not prove clock or complete live world-mode invariance. Baseline after approach battle is required. Converted output and immediate save/reload were separately audited before field entry.",
+        "captured_region_hash_checks": 176,
+        "capture_count": 16,
+        "held_raw_groups": [
+          "inventory",
+          "characters",
+          "roster",
+          "joined",
+          "gold",
+          "names",
+          "techs",
+          "save_count"
+        ],
+        "held_canonical_groups": [
+          "names",
+          "resources",
+          "party",
+          "characters",
+          "techs",
+          "inventory"
+        ],
+        "actions": {
+          "paired_steps": 241,
+          "continuous_frames": [
+            0,
+            7355
+          ],
+          "full_replay": false,
+          "closed_actions_sha256": "1fa96e0471f67e5e2d6bba526dea65a964dfb91f48eec53538468f30ffdab455"
+        },
+        "independent_qualifications": [
+          "Full branch player invariance is false: approach battle changes rewards/resources plus field cache projections. Only pretrigger\u2192final held claim accepted.",
+          "Projected maxHP1029/1028 and currentattack26/14/231 are unsaved SNES field caches; not certified combat maxima or new serializer lineage.",
+          "Projection overlays retain uncaptured input timer/count; held canonical fields do not establish complete live clock/world-mode invariance.",
+          "Actual trigger5071 required correction after short4874 capture; actual first clue6305 rather than secondpage6489. Labels remain retained.",
+          "Issued inputs and inventory/MP/reward evidence support no item or MP use recorded; full continuous gameplay replay was not performed.",
+          "Music request02 is recorded at CPU7E29AE; no audible playback claim."
+        ]
+      }
+    }
+  ],
+  "normal_saves": [
+    {
+      "id": "A-anchor-immediate",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/frozen/immediate.srm",
+        "sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/frozen/immediate.json",
+        "sha256": "31a17596114d6b4093740bb482bce4f44352383a4f8f9334b02de345a232d3e0"
+      },
+      "input_log": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/frozen/immediate-inputs.jsonl",
+        "sha256": "c8d32c1def2e575869614cdb5b5b5020a6f4ca7449e182bcb4f10b5e60d9195e"
+      },
+      "count": 49,
+      "frame": 1268,
+      "baseline_sha256": "475da5a2638d81f46c8c8fb729387c235e411368b37f00a2c4457b3fa103a4d1",
+      "selected_slot": 1,
+      "ordinary_menu_save": "Operator witnessed; frozen file/checksum and fresh reload separately reviewed"
+    },
+    {
+      "id": "A-played5D",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/frozen/played-tata-5d-world-retry-01.srm",
+        "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/frozen/played-tata-5d-world-retry-01.json",
+        "sha256": "ce2631c5ce5874bbb3b4ff08f3ec47e38241029c96c1b54d372d21aaf3e70ee0"
+      },
+      "input_log": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/frozen/played-tata-5d-world-retry-01-inputs.jsonl",
+        "sha256": "60283d6ebc5a5078da441cd405b6d06ec42b6a3fbac6e486db7134b97b05cc53"
+      },
+      "count": 50,
+      "frame": 10806,
+      "baseline_sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4",
+      "selected_slot": 1,
+      "ordinary_menu_save": "Operator witnessed; frozen file/checksum and fresh reload separately reviewed"
+    },
+    {
+      "id": "A-return-immediate",
+      "session": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/frozen/immediate.sav",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/frozen/immediate.json",
+        "sha256": "07a7ec43385bfe6e1a9d5f87233985172adcaaf0cdae5b73eed0ea8f3f973e3f"
+      },
+      "input_log": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/frozen/immediate-inputs.jsonl",
+        "sha256": "53c722b2dce9bacff60ae88cd61d0fe599eb690df8a7a91e062431278569e5c1"
+      },
+      "count": 51,
+      "frame": 2976,
+      "baseline_sha256": "615352b86079537db11ee553a6a654477634cb60a855f2989f0cd8d3258d2d39",
+      "selected_slot": 1,
+      "ordinary_menu_save": "Operator witnessed; frozen file/checksum and fresh reload separately reviewed"
+    },
+    {
+      "id": "B-played5D",
+      "session": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/frozen/played-tata-5d-world-retry-01.sav",
+        "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/frozen/played-tata-5d-world-retry-01.json",
+        "sha256": "0bc4e01aa888681188d06591c7f943fe7d462db07a8086c5b91ed9525c7d7930"
+      },
+      "input_log": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/frozen/played-tata-5d-world-retry-01-inputs.jsonl",
+        "sha256": "3dcd7df3938257f103f55173d80a301d8b16f4092bd7fb29245e71e1d559ecfe"
+      },
+      "count": 49,
+      "frame": 9514,
+      "baseline_sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+      "selected_slot": 1,
+      "ordinary_menu_save": "Operator witnessed; frozen file/checksum and fresh reload separately reviewed"
+    },
+    {
+      "id": "B-return-immediate",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01",
+      "save": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/frozen/immediate.srm",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "freeze_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/frozen/immediate.json",
+        "sha256": "81cf0df046304f199ecab4d6beb86eccf433130de6022b36ca4760cda10fc191"
+      },
+      "input_log": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/frozen/immediate-inputs.jsonl",
+        "sha256": "7de9986c8887be774aad7056215f6e2ba1ed52f41fb8912940fcdff6814b53a7"
+      },
+      "count": 50,
+      "frame": 1208,
+      "baseline_sha256": "8604ebdd62a2e6355749750900a400d7edccef2ffc4e94d69663fdaa270fc6b1",
+      "selected_slot": 1,
+      "ordinary_menu_save": "Operator witnessed; frozen file/checksum and fresh reload separately reviewed"
+    }
+  ],
+  "boot_cases": [
+    {
+      "id": "story-tata-snes-Afirstload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/input.save",
+        "sha256": "475da5a2638d81f46c8c8fb729387c235e411368b37f00a2c4457b3fa103a4d1",
+        "slot": 1
+      },
+      "frame": 604,
+      "mapped_regions": 10,
+      "expected_character_cleanup_triples": [],
+      "raw_cli_passed": true,
+      "explicit_exact_difference_review_passed": true,
+      "parent": null,
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/session.json",
+        "sha256": "009d22295f6b201b471f5446876d893d97b3b372be4be9a2962afe21171d0d8b"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+        "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+        "config_sha256": "e0032a0965045601702892b2dcea3e4eb27634ed1e8b335f5aa1c21ff900c043",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01/logs/processes.jsonl",
+        "sha256": "20abb391fc41f98aa8294e41c7600a3e3ad72f2d6e91560ac976048e101bb696"
+      },
+      "stopped_working_sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4"
+    },
+    {
+      "id": "story-tata-snes-Aimmediate-reload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/input.save",
+        "sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4",
+        "slot": 1
+      },
+      "frame": 604,
+      "mapped_regions": 10,
+      "expected_character_cleanup_triples": [],
+      "raw_cli_passed": true,
+      "explicit_exact_difference_review_passed": true,
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/snes-Afirstload-01",
+        "frozen": "immediate",
+        "sha256": "444266c14b0bb7a2ee946e819476c228e0086bfd8b62e5886a341c1c370529a4"
+      },
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/session.json",
+        "sha256": "31fefbcd0d83addd74f20b0ffe56ccbc7aa3def1bc09f57ea54c304425275ac5"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+        "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+        "config_sha256": "63b47f84b76decd10bf0395c94424a2f61b3137257d1c6dff3a52ccce5b8b14e",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01/logs/processes.jsonl",
+        "sha256": "12d9b55ccd306b9084a946112f36096a0f18bc5ef7632040e3e47d8eba33b67c"
+      },
+      "stopped_working_sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4"
+    },
+    {
+      "id": "story-tata-snes-Aplayed-reload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/input.save",
+        "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4",
+        "slot": 1
+      },
+      "frame": 604,
+      "mapped_regions": 10,
+      "expected_character_cleanup_triples": [],
+      "raw_cli_passed": true,
+      "explicit_exact_difference_review_passed": true,
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/snes-Aimmediate-reload-01",
+        "frozen": "played-tata-5d-world-retry-01",
+        "sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4"
+      },
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/session.json",
+        "sha256": "f3908b246051ebbf28b91c7d060458451cc39bcc5815b4913fcf74c5f3fd0a90"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+        "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+        "config_sha256": "42ad75493520e65f9f4e61a134a283ea6cebb7750daed852e8cbc9ae798087c3",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Aplayed-reload-01/logs/processes.jsonl",
+        "sha256": "4677dea53829998f27cc6d11071dba11a1d470faa021bdc5d95607046d48a89a"
+      },
+      "stopped_working_sha256": "6de5293b96408ce8e30e44fe93d3be7c7906f26f8966844b2ab9a5f419c5d5a4"
+    },
+    {
+      "id": "story-tata-ds-Areturn-firstload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/input.save",
+        "sha256": "615352b86079537db11ee553a6a654477634cb60a855f2989f0cd8d3258d2d39",
+        "slot": 1
+      },
+      "frame": 1960,
+      "mapped_regions": 11,
+      "expected_character_cleanup_triples": [
+        {
+          "offset": 7,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 26,
+          "saved": 153,
+          "runtime": 0
+        },
+        {
+          "offset": 27,
+          "saved": 119,
+          "runtime": 0
+        },
+        {
+          "offset": 94,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 95,
+          "saved": 85,
+          "runtime": 0
+        },
+        {
+          "offset": 103,
+          "saved": 134,
+          "runtime": 0
+        },
+        {
+          "offset": 122,
+          "saved": 146,
+          "runtime": 0
+        },
+        {
+          "offset": 123,
+          "saved": 23,
+          "runtime": 0
+        }
+      ],
+      "raw_cli_passed": false,
+      "explicit_exact_difference_review_passed": true,
+      "parent": null,
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/session.json",
+        "sha256": "1048c4fca804fe8e718e86781d2e1fb661ad6e8aec5a66277afe687624cdfbbd"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+        "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+        "config_sha256": "f8be224a65051a2b9710dc8cbd9799622ed453ac090b6206640f2069f66b0b94",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01/logs/processes.jsonl",
+        "sha256": "ebc8b6e80836451ea4dc548bd7a995c54f940b3781b68376b703f31093e62233"
+      },
+      "stopped_working_sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+    },
+    {
+      "id": "story-tata-ds-Areturn-immediate-reload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/input.save",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033",
+        "slot": 1
+      },
+      "frame": 1960,
+      "mapped_regions": 11,
+      "expected_character_cleanup_triples": [
+        {
+          "offset": 7,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 26,
+          "saved": 153,
+          "runtime": 0
+        },
+        {
+          "offset": 27,
+          "saved": 119,
+          "runtime": 0
+        },
+        {
+          "offset": 94,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 95,
+          "saved": 85,
+          "runtime": 0
+        },
+        {
+          "offset": 103,
+          "saved": 134,
+          "runtime": 0
+        },
+        {
+          "offset": 122,
+          "saved": 146,
+          "runtime": 0
+        },
+        {
+          "offset": 123,
+          "saved": 23,
+          "runtime": 0
+        }
+      ],
+      "raw_cli_passed": false,
+      "explicit_exact_difference_review_passed": true,
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/ds-Areturn-firstload-01",
+        "frozen": "immediate",
+        "sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+      },
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/session.json",
+        "sha256": "ad81b9039a29e26d320d767bc69e805fe363b509245ebe3ee34328568602ca57"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+        "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+        "config_sha256": "094c850cce89e1c1dca089e570b6b8feda90d20ad00e24c768ba44e7887af114",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-immediate-reload-01/logs/processes.jsonl",
+        "sha256": "eb834d60ff14db4014ecd401b575d21dfa39374fccc2fe7eb1864675a0b9a1e0"
+      },
+      "stopped_working_sha256": "a8163a40b79b0fc80f7479541f88ba5a7149102602caa5e5a2b26384132f1033"
+    },
+    {
+      "id": "story-tata-ds-Bplay-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/input.save",
+        "sha256": "3acbdb8591fad12eab6187c93442cbabfed68c12f197370a2b15a6aa9bb030c7",
+        "slot": 1
+      },
+      "frame": 1960,
+      "mapped_regions": 11,
+      "expected_character_cleanup_triples": [
+        {
+          "offset": 7,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 26,
+          "saved": 153,
+          "runtime": 0
+        },
+        {
+          "offset": 27,
+          "saved": 119,
+          "runtime": 0
+        },
+        {
+          "offset": 94,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 95,
+          "saved": 85,
+          "runtime": 0
+        },
+        {
+          "offset": 103,
+          "saved": 134,
+          "runtime": 0
+        },
+        {
+          "offset": 122,
+          "saved": 146,
+          "runtime": 0
+        },
+        {
+          "offset": 123,
+          "saved": 23,
+          "runtime": 0
+        }
+      ],
+      "raw_cli_passed": false,
+      "explicit_exact_difference_review_passed": true,
+      "parent": null,
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/session.json",
+        "sha256": "51d2feb7583e842839205c43031ffa2958734b789e1760472b941a194a7afff1"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+        "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+        "config_sha256": "614570c7e0630926619e868eadf26f59f0776b3ad549e910c8d096d1952c598a",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01/logs/processes.jsonl",
+        "sha256": "2e53c645324d0b9d15d92afe26b4de0c20b1bd4b1078fd5358cbcfa7f63efcf4"
+      },
+      "stopped_working_sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee"
+    },
+    {
+      "id": "story-tata-ds-Bplayed-reload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/input.save",
+        "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee",
+        "slot": 1
+      },
+      "frame": 1960,
+      "mapped_regions": 11,
+      "expected_character_cleanup_triples": [
+        {
+          "offset": 7,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 26,
+          "saved": 153,
+          "runtime": 0
+        },
+        {
+          "offset": 27,
+          "saved": 119,
+          "runtime": 0
+        },
+        {
+          "offset": 94,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 95,
+          "saved": 85,
+          "runtime": 0
+        },
+        {
+          "offset": 103,
+          "saved": 134,
+          "runtime": 0
+        },
+        {
+          "offset": 122,
+          "saved": 146,
+          "runtime": 0
+        },
+        {
+          "offset": 123,
+          "saved": 23,
+          "runtime": 0
+        }
+      ],
+      "raw_cli_passed": false,
+      "explicit_exact_difference_review_passed": true,
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/ds-Bplay-01",
+        "frozen": "played-tata-5d-world-retry-01",
+        "sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee"
+      },
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/session.json",
+        "sha256": "ad7b171aacf6caeef8937c346c7433da1562724f6a0abe621cfb8056097be7c4"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+        "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+        "config_sha256": "c096c46b7b70253d8bf22a8b27f31fbbeceebe8432f73897f47d949b84c6c58e",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Bplayed-reload-01/logs/processes.jsonl",
+        "sha256": "1839b789d590e16159c13bba9f44c43cd5a991752d38e90954dbc34075a0896b"
+      },
+      "stopped_working_sha256": "d862dfa4fe74cbf2b01c78b2fbf16f7832fab570f3524bb0570f3cd3af8a4cee"
+    },
+    {
+      "id": "story-tata-snes-Breturn-firstload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/input.save",
+        "sha256": "8604ebdd62a2e6355749750900a400d7edccef2ffc4e94d69663fdaa270fc6b1",
+        "slot": 1
+      },
+      "frame": 604,
+      "mapped_regions": 10,
+      "expected_character_cleanup_triples": [],
+      "raw_cli_passed": true,
+      "explicit_exact_difference_review_passed": true,
+      "parent": null,
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/session.json",
+        "sha256": "9b3d75a80f8af104ecb0460c92e03f89af9dfdcf4142df75551b1657b5bbf404"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+        "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+        "config_sha256": "db1cc23fc26db76f1342df7f9fde3d2099807e25394a3cbadb8e86e1b20badc4",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01/logs/processes.jsonl",
+        "sha256": "9bb6c9ee547d51cdbf91ec4cb66992a55aac6fb0a193bb7b3bdb21a7174825ca"
+      },
+      "stopped_working_sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+    },
+    {
+      "id": "story-tata-snes-Breturn-immediate-reload-01",
+      "session": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01",
+      "input": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/input.save",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6",
+        "slot": 1
+      },
+      "frame": 604,
+      "mapped_regions": 10,
+      "expected_character_cleanup_triples": [],
+      "raw_cli_passed": true,
+      "explicit_exact_difference_review_passed": true,
+      "parent": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/tata-transport-20261008/snes-Breturn-firstload-01",
+        "frozen": "immediate",
+        "sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+      },
+      "session_metadata": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/session.json",
+        "sha256": "1fcff79b28c22f8b7fa9d06de4ae547df6ceee14258a32bdf7fce44bd7a3c7a7"
+      },
+      "recorded_harness": {
+        "commit": "57029fdbe7d1ca29d49f660dc7d77383ab75fac1",
+        "dirty": false
+      },
+      "qualified_payloads": {
+        "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+        "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+        "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+        "config_sha256": "1de27ffafd0cdd9a89287d3f5e9793a183db352119ecdf9cad5f535285394408",
+        "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "process_records": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-immediate-reload-01/logs/processes.jsonl",
+        "sha256": "645680380259f0d6a371da7fff236cdd9511a74acca07f8b21fa7aa8396a7cde"
+      },
+      "stopped_working_sha256": "e64a1ab5885bbfdc525dba274ef0b4496055f1564fcb9ca855ed9a6bf3daacb6"
+    }
+  ],
+  "byte_contract": {
+    "roles": "Only ancestor5A/source5D/template5A; all primary locations world1F1. No5D anchors or later5D returns admitted.",
+    "new_story_ownership": "Counter000 only; ordinary player state, all3locations and DS world copies/modes remain coupled writes. Global admitted pickup/history allowances suppressed for this tail.",
+    "required_normalized_event_delta": [
+      [
+        "000",
+        90,
+        93
+      ]
+    ],
+    "raw_events": "Report full512 raw differences separately. StoryRecord excludes14C/1EC/1EE; this does not certify raw equality.",
+    "whole_event_007_074_zero": true,
+    "held_keys_roster_joined_magic": true,
+    "full44_tech_guard": "Verified separately on both actual played saves; tech membership is not contained in StoryRecord ancestry.",
+    "conversion_source_output_player": "All7 shared canonical player fields/bag/names/equipment/resources equal after crosswalk; no losses/errors. Opaque target bytes remain template-owned.",
+    "sidecar_schema": 2,
+    "sidecar_schema_growth": false
+  },
+  "runtime_lifecycle": "All nine actual-order sessions stopped; process/free-port claims are retained owner metadata, not new process/socket queries.",
+  "independent_reviews": [
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-anchor-independent-review.json",
+      "sha256": "65adc9819aa1d292c7b90227e6fb8fb17bb9ab0efb382d5beb8b3c87bf7353ec"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-snes-play-independent-review.json",
+      "sha256": "2eb803fbeb7a8ba9bda499fd692c8be78db52244af6d156cc47858b63830921f"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-return-conversion-independent-review.json",
+      "sha256": "6cc20161e44b0f55df324514b249a275c08713abb738208341f682cb914d3b96"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-ds-consumers-independent-review.json",
+      "sha256": "832c7864bf71d6ffa6d2a044e3bb8b352386f4d211e3f1604eb7a3af7d2381b1"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-ds-play-start-independent-review.json",
+      "sha256": "230b5001be8f3141791ac6f3d0eac039a04175f5b919f649adc5390cb3374d8f"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-return-conversion-independent-review.json",
+      "sha256": "5f9011bcc6b189d25aa276dce647a748b6fa3719a01e347e6ae6b10555792ccc"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-snes-persistence-independent-review.json",
+      "sha256": "ca40b5bd2f418c79231fb12fd82e1ce2c5509817471e43cf406684aa71e1c2e3"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/native-ds-consumer-review.json",
+      "sha256": "3a7a1d3f36fe106ea433a501a49185070bbcf47c3d925bacc78150743b5c1357"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/native-snes-consumer-review.json",
+      "sha256": "4dc1f492c6227dcb999e0983be84a2c8631834f9c5905b738758c5308e0cb771"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/map086-inbound-census.json",
+      "sha256": "a54bc861613cca8fc1c80c2d2144b8388339a8bd84d43afaaa703c0f97eb6ee3"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/music-address-review.json",
+      "sha256": "9e1a8e798323f44581a16c810e3ef84edee5d7391192d9479c745a9cc9aba282"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/owner-hotspots-review.json",
+      "sha256": "ee7c024e85ba299b4585205289e014a8cb10afbc1824b1880c4b0f7be9c27779"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-live-exit-v3-observation-review.json",
+      "sha256": "793116078acf68ee4887373c7f5193bf898137e359b4769a6eabe059c8f0a66d"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-world-count-75-review.json",
+      "sha256": "b79fe2afc6ad11d71d3abaaf8d00988631950ad3b7818f62a89eda237b5f3769"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-snes-consumers-independent-review.json",
+      "sha256": "da119a627678a2849543a7bef9f38e83e628e2d32f6698ecbab9093555cb0050"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "stage": "DS-first anchor",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-anchor-independent-review.json",
+        "sha256": "65adc9819aa1d292c7b90227e6fb8fb17bb9ab0efb382d5beb8b3c87bf7353ec"
+      },
+      "facts": {
+        "original_checker": "checked.json failed because it required normalized source/output histories to match; checked-reviewed.json preserves template-owned history and passes.",
+        "immediate_wrapper": "persistence artifact records initial nonexistent SnesSlot.checksum_valid lookup after invariant assertions, then corrected checksum_status review. No raw file repair/retry claimed."
+      }
+    },
+    {
+      "stage": "Actual SNES played save",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-snes-play-independent-review.json",
+        "sha256": "2eb803fbeb7a8ba9bda499fd692c8be78db52244af6d156cc47858b63830921f"
+      },
+      "facts": {
+        "capture": "played-tata-5d-world",
+        "frame": 10202,
+        "raw_count": 49,
+        "helper_log_claim": "saved via world menu, contradicted by count49 and freeze refusal",
+        "freeze_refusal": "Owner retained failureexpected50/actual49; no frozenfile created for failedlabel",
+        "correction": "Normal menu retry with explicit slot1/Yes; no save repair."
+      },
+      "classification": "Retained helper false-positive, rejected freeze count49; successful ordinary retry count50, no save repair."
+    },
+    {
+      "stage": "DS return boot/reload",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-return-conversion-independent-review.json",
+        "sha256": "6cc20161e44b0f55df324514b249a275c08713abb738208341f682cb914d3b96"
+      },
+      "facts": "RawCLI comparison false due exactly8 predeclared cleanup triples; explicit exact review passes, no new masks or retry."
+    },
+    {
+      "stage": "DS receiving",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-first-ds-consumers-independent-review.json",
+        "sha256": "832c7864bf71d6ffa6d2a044e3bb8b352386f4d211e3f1604eb7a3af7d2381b1"
+      },
+      "facts": {
+        "owner_exit": {
+          "result": "nav-failed",
+          "hops": [
+            {
+              "result": "nav-failed",
+              "map": "0x8a",
+              "exit": 0,
+              "rect": [
+                3,
+                29,
+                2,
+                1
+              ],
+              "chain": [
+                "0x8a#0->0x1f1(40,70)"
+              ],
+              "nav": {
+                "result": "stopped",
+                "map": "0x8a",
+                "tile": [
+                  8,
+                  19
+                ]
+              }
+            }
+          ],
+          "inputs": [
+            "none:4",
+            "none:4",
+            "left:12",
+            "none:1",
+            "down+left:4",
+            "none:1",
+            "none:30",
+            "left:2",
+            "none:1",
+            "none:30",
+            "left:2",
+            "none:1",
+            "none:30",
+            "down+left:2",
+            "none:1"
+          ]
+        },
+        "first_music_missing_label": {
+          "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-consumer-bridge087-actual-music.json",
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "static_before_client_access": true,
+          "authoritative_corrected_records": [
+            "ds-Areturn-consumer-bridge087-actual-music-reviewed.json",
+            "music-observations/consumer-bridge087-actual.json"
+          ],
+          "same_frame": 4508
+        },
+        "handwritten_finalframe_typo": "Parent corrected4596\u21924602; rawcapture/actions always4602; currentresulthashbound.",
+        "independent_audit_wrapper": "First read-only check tried parsing intentionallyempty failedmusic artifact asJSON and stopped before writing. Corrected review explicitly retains emptyfailedfile and checks authoritative reviewed/session records; no emulator action or payload edit."
+      }
+    },
+    {
+      "stage": "DS request wording",
+      "correction": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-music-mirror-wording-correction.json",
+        "sha256": "bcd5cd265c8a1c5a31d281eeba48879dae44e612545658d09461134eb67a33b1"
+      },
+      "previous_result": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/ds-Areturn-consumers-result-before-mirror-wording-review.json",
+        "sha256": "b330e8e8cbde5d3c054b75b875eb744a5c1b43e22cc65867965e0f0071e0175c"
+      },
+      "facts": "Preserved original wording; corrected distinction RAM73210=45 / immutable saved2082=02 / actual live request02, no payload changes."
+    },
+    {
+      "stage": "DS live-exit optional inspector",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/ds-world-count-75-review.json",
+        "sha256": "b79fe2afc6ad11d71d3abaaf8d00988631950ad3b7818f62a89eda237b5f3769"
+      },
+      "facts": "Initial74-only inspector refused actualnative75. Qualified v3 reads actual75 stride8/allidentities and writeraliases; no navigation overlay or save patch."
+    },
+    {
+      "stage": "B played save",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-ds-play-start-independent-review.json",
+        "sha256": "230b5001be8f3141791ac6f3d0eac039a04175f5b919f649adc5390cb3374d8f"
+      },
+      "facts": "First helper claimed save at8522 but count48/expected49 caused freeze refusal; no failed frozenfile. Ordinary manual Save/slot1/Yes retry succeeded at9514/count49."
+    },
+    {
+      "stage": "B played fight observation",
+      "review": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/audit/snes-first-ds-play-start-independent-review.json",
+        "sha256": "230b5001be8f3141791ac6f3d0eac039a04175f5b919f649adc5390cb3374d8f"
+      },
+      "facts": "Missing-path read-only wrapper left empty observe3; corrected6798 state used. First Goblin EXP still absent; raw32EXP each proved. Stale oldslot3 and invalidrecord11 not accepted as live enemies."
+    },
+    {
+      "stage": "B receiving",
+      "result": {
+        "path": "local-data/runtime-probe/tata-transport-20261008/snes-Breturn-consumers-result.json",
+        "sha256": "fe2ed67edf5346778ae7fc1e9c372e3824740bd5df6448ba8650eeb86102ecb6"
+      },
+      "facts": "tata-crossed4874 atY6.9375 is short of trigger and excluded; actual5071 qualifies. Misnamed owner-full-clue6489 is second page; actual full clue6305 preserved. Approach helperwin3768 precedes settledfield4378; consumer stability baseline4676."
+    }
+  ],
+  "remaining_review": [
+    "Original fourth086 predicate unexecuted; no global dynamic inaccessibility proof",
+    "East087/audio/laterstory/full exact replay unverified"
+  ],
+  "limits": [
+    "Both actual platform orders passed only three reachable consumers. The original four-predicate gate remains pending086.",
+    "Native producer/consumer controls are independent references, not extra converted executions or repeated chain gameplay.",
+    "Captured unsaved projections retain uncaptured input timer/count/world-copy fields; no live-clock or complete live-world-mode equality claim.",
+    "Effective field caches and prematurely sampled rewards are not normally saved/reloaded canonical player state. Native battle rewards/growth can change player values.",
+    "Live song request02 is not proof of audio output; historical saved song and lagging DS mirror are separately qualified.",
+    "Inherited blank Crono/spaces+ca Lucca names held without repair. No healing stock or executed attack inferred from queued requests.",
+    "Action pairing and byte validators do not establish full exact-input gameplay replay; stop/free-port claims come from retained owner records.",
+    "Counter-only new story ownership does not mean only one file byte changes. Player/location/copy writes remain coupled and opaque target bytes preserved.",
+    "No raw saves, ROM payloads, full event buffers, exit-table hex or sidecar story payloads in tracked record."
+  ],
+  "helpers": [
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/audit-played-tata.py",
+      "sha256": "74bed6ea4dde62bcce67c4c988e3ab4ba1c4ecf78a808e2be8455523df730406"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/check_conversion.py",
+      "sha256": "f8d42d3e344fe83b6b2682335d0d21e885cf35c8220be0dccbd62f1913a911c3"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/audit/audit-immediate-persistence.py",
+      "sha256": "6cc7d891e20e0c6376a823119f2788ab3eeb267c6e25d80d6d5353af42eb3592"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/read_music.py",
+      "sha256": "73072d097594383e0200ee3bfd34de075c2f2a98f642a94ba56441cc9667f049"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/read_live_exits_v3.py",
+      "sha256": "bb1ab5560531cdd3aa6e0c9a549fe3c8f6633eade9b9912224f1ff25f7d29790"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/capture_snapshot_raw.py",
+      "sha256": "886c283fd4ceef4e8c8bda3a707cd972c38cff9bf0477e7a2181ff157278bbad"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/review_boot.py",
+      "sha256": "f22f7283a520c4af8d0bc10d2fa4678cad355e7f21c235ade836b14af89f9205"
+    },
+    {
+      "path": "local-data/runtime-probe/tata-transport-20261008/battle_snes_no_items.py",
+      "sha256": "513318991da5a0071221f2224c9eea0f174a49401905c1e59e2edfb91f735e75"
+    }
+  ]
+}

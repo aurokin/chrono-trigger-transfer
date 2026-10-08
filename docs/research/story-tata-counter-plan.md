@@ -3,7 +3,9 @@
 [Native controls](../implementation/native-tata-validation.md) · [Admission table](../../src/saveconv/data/story_admission_table.json) · [Story chain](../implementation/story-chain-validation.md)
 
 October 8, 2026: the narrow return is implemented for the experimental story-crossing
-profiles, under admission table version 11. Converted gameplay acceptance is pending.
+profiles, under admission table version 11. [Both actual return orders](../implementation/story-tata-transport-validation.md)
+pass normal saves/reloads and the three reachable receiving consumers. The original
+four-predicate gate remains pending at `086`.
 The existing window and report stage remain `3b`; this extends one return shape rather
 than admitting arbitrary saves at counter `5D`.
 
@@ -41,7 +43,18 @@ their existing planners. Native battles consume MP and award EXP, TP and Gold.
 StoryRecord ancestry does not store learned-tech membership, so these guards do not
 prove that membership unchanged. This change adds no sidecar schema fields.
 
-## Receiving gate
+## Receiving scope amendment and outcome
+
+A scope amendment recorded before converted receiving inputs separates the three
+ordinarily reachable checks (`091`, `08A`, western `087`) from the original `086`
+predicate below. Native reference branches and both actual return orders complete
+those three checks and are stopped. The literal SNES exit/script census found no
+ordinary `086` inbound route in the inspected records; dynamic destinations and
+decode errors prevent a global impossibility claim. No forced warp closes it.
+Eastern `087`, audible playback, later history and exact gameplay replay remain
+unverified. See the linked result for immutable ancestry and retained failures.
+
+## Original receiving gate
 
 Use the completed chain's matching SNES `S8s` and DS `H9` immediate `5A` saves.
 The existing H9 sidecar binds those story records, and all three SNES template slots

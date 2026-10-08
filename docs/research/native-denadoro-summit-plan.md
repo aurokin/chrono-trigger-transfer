@@ -48,7 +48,8 @@ Do not infer a successful award from a submitted attack or a projected capture.
 
 ## Prospective state expectations and observation
 
-Static matching scripts identify summit script `BC`, map `097`: both versions
+Static matching scripts identify SNES summit map `097` and matching DS script
+`BC`: both versions
 set the story counter to `60` and award ordinary weapon `50` (Bent Sword).
 The combined-battle sequence sets event `0F3&20`; the forced world return sets
 `1F3&10` and targets world `1F1 (53,63)`. These are trace expectations, not
@@ -59,11 +60,13 @@ this is not automatically a new key-category item boundary.
 The hash-bound static artifact is
 `local-data/runtime-probe/denadoro-boundary-audit-20261007/summit-static-producer-consumer-trace.json`,
 SHA256 `9c25af7888d2ba6bbfb4e21652ce214597067d07b2f0d0229fc30905008a2588`.
-It binds ROM/decoder hashes, selected functions, map/resource bindings and
+It binds ROM/decoder hashes, selected functions, SNES map/resource bindings and
 cross-references with decode limitations. Summit entry uses both counter `60`
 and `0F3&20` to remove precompletion objects; actual revisit behavior remains
 to be observed. Ascent script `94` sets both `074` directional bits before
 starting its battles, so those flags alone do not prove a completed victory.
+DS script-to-map binding is not independently proven by this trace; verify the
+actual DS arrival and scene in play before making that claim.
 
 Capture the entrance/ascent, first `074` change, summit pre-battle, each settled
 battle, award, true world return and pre-save states. Compare full raw 512-byte

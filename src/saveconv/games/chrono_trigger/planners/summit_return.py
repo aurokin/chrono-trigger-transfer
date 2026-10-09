@@ -43,6 +43,12 @@ _PROFILES: Final[dict[StoryFormat, str]] = {
     "ds-raw": "chrono_trigger.ds.story_crossing_experimental",
     "snes-raw": "chrono_trigger.snes.story_crossing_experimental",
 }
+# Export metadata records the DS wrapper, while story plans inspect raw slot bytes.
+# Accept only supported wrapper equivalence; other format names remain refusals.
+_EXPORT_FORMATS: Final[dict[StoryFormat, tuple[str, ...]]] = {
+    "ds-raw": ("ds-raw", "ds-dsv"),
+    "snes-raw": ("snes-raw",),
+}
 _STORY = "canonical.progress.story_state"
 _CONTRACT_FIELD = f"{_STORY}.summit_return_contract"
 _CONTRACT = "separate-sidecar-5D-60-5D"
@@ -90,8 +96,8 @@ def context_failures(
         plan.meta.source_format == source_format,
         plan.meta.target_format == template_format,
         plan.meta.target_profile == _PROFILES[template_format],
-        export.source_format == plan.meta.target_format,
-        export.target_format == plan.meta.source_format,
+        export.source_format in _EXPORT_FORMATS[template_format],
+        export.target_format in _EXPORT_FORMATS[source_format],
         export.source_slot == plan.meta.target_slot,
         export.target_slot == plan.meta.source_slot,
         export.target_profile == expected,

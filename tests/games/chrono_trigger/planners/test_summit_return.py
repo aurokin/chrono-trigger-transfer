@@ -34,6 +34,7 @@ from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.core.sidecars.document import SidecarDocument, SidecarExport, SidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners import summit_return
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
@@ -662,4 +663,84 @@ def test_summit_complete_location_write_unit_is_required_even_for_unchanged_faci
     monkeypatch.setattr(summit_return, "build_plan", corrupt)
     assert_rejected(
         _plan(source, template, baseline, export), template, "exact owned event/location"
+    )
+
+
+@pytest.mark.parametrize("extracted_raw", [False, True])
+def test_summit_dsv_export_returns_with_original_sidecar(
+    tmp_path: Path, extracted_raw: bool
+) -> None:
+    source, _, template, baseline, export = _fixture("snes-raw")
+    export = replace(export, target_format="ds-dsv")
+    wrapper = DsDsvAdapter()
+    wrapped = wrapper.wrap(source.raw)
+    source_path = tmp_path / ("played.sav" if extracted_raw else "played.dsv")
+    source_path.write_bytes(wrapper.parse(wrapped).raw_bytes if extracted_raw else wrapped)
+    template_path = tmp_path / "original.srm"
+    template_path.write_bytes(template.raw)
+    sidecar_path = tmp_path / "original.dsv.saveconv.sidecar.json"
+    sidecar_path.write_text(
+        json.dumps(
+            SidecarDocument(
+                export, (), lineage=lineage_markers(source.ir), story=baseline
+            ).to_dict()
+        )
+    )
+    output_path, report_path = tmp_path / "return.srm", tmp_path / "report.json"
+    code = main(
+        [
+            "ds-to-snes",
+            "--ds",
+            str(source_path),
+            "--ds-slot",
+            "1",
+            "--snes-template",
+            str(template_path),
+            "--snes-slot",
+            "3",
+            "--target-profile",
+            _CROSSING["snes-raw"].profile_id,
+            "--sidecar-in",
+            str(sidecar_path),
+            "--out",
+            str(output_path),
+            "--json-report",
+            str(report_path),
+        ]
+    )
+    assert code == 0
+    output = Save(output_path.read_bytes(), "snes-raw", TEMPLATE_SLOT)
+    assert extract_story_record(output.slot, "snes-raw").events[0] == 0x60
+    assert {
+        item["item_id"]: item["count"]
+        for item in inspect_inventory(output.slot, "snes-raw")["ordinary"]
+    } == {
+        item["item_id"]: item["count"]
+        for item in inspect_inventory(source.slot, "ds-raw")["ordinary"]
+    }
+    report = json.loads(report_path.read_text())["story"]
+    assert report["delta"]["verdict"] == "admissible"
+    assert "Separate sidecar-backed summit" in report["delta"]["verdict_rule"]
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_summit_library_accepts_ds_wrapper_export_identity(fmt: StoryFormat) -> None:
+    source, _, template, baseline, export = _fixture(fmt)
+    field = "source_format" if fmt == "ds-raw" else "target_format"
+    export = replace(export, **{field: "ds-dsv"})
+    plan = _plan(source, template, baseline, export)
+    output = Save(write_checked(plan, template), fmt, TEMPLATE_SLOT)
+    assert extract_story_record(output.slot, fmt).events[0] == 0x60
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("unsupported_format", ["ds", "ds-unknown", "snes-dsv"])
+def test_summit_wrapper_normalization_refuses_unsupported_formats(
+    fmt: StoryFormat, unsupported_format: str
+) -> None:
+    source, _, template, baseline, export = _fixture(fmt)
+    field = "source_format" if fmt == "ds-raw" else "target_format"
+    export = replace(export, **{field: unsupported_format})
+    assert_rejected(
+        _plan(source, template, baseline, export), template, "export direction, slots or profile"
     )

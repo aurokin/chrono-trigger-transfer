@@ -230,6 +230,7 @@ def test_summary_never_overwrites_manifests_or_payloads(tmp_path: Path, target: 
 
 def test_unwritable_summary_is_reported(tmp_path: Path) -> None:
     layout = Layout(tmp_path)
+    layout.manifest("absent_reload_cases.json", [layout.reload("absent", write=False)])
     blocker = tmp_path / "blocker"
     blocker.write_text("")
     args = [
@@ -241,6 +242,72 @@ def test_unwritable_summary_is_reported(tmp_path: Path) -> None:
         str(layout.local),
     ]
     assert release_check.main(args) == 1
+
+
+@pytest.mark.parametrize("kind", ["missing", "file", "empty", "unrecognized"])
+@pytest.mark.parametrize("existing_output", [False, True])
+def test_invalid_data_directory_refuses_without_writing(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    kind: str,
+    existing_output: bool,
+) -> None:
+    data = tmp_path / "data"
+    if kind == "file":
+        data.write_text("not a directory")
+    elif kind in {"empty", "unrecognized"}:
+        data.mkdir()
+        if kind == "unrecognized":
+            (data / "notes.json").write_text('{"cases": []}')
+    payload = tmp_path / "payload.txt"
+    payload.write_text("untouched payload sentinel")
+    output = tmp_path / "out" / "summary.json"
+    if existing_output:
+        output.parent.mkdir()
+        output.write_text("untouched summary sentinel")
+    before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+
+    with pytest.raises(ValueError, match="data directory"):
+        release_check.discover(data)
+    with pytest.raises(ValueError, match="data directory"):
+        release_check.build_summary(data, tmp_path)
+    assert release_check.main(["--data", str(data), "--output", str(output)]) == 1
+
+    diagnostic = capsys.readouterr().out
+    assert "invalid release data" in diagnostic
+    assert str(data) in diagnostic
+    if kind in {"empty", "unrecognized"}:
+        assert "no transport or reload manifests" in diagnostic
+    else:
+        assert "does not exist or is not a directory" in diagnostic
+    assert {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()} == before
+    assert output.exists() is existing_output
+    assert output.parent.exists() is existing_output
+
+
+def test_valid_nonempty_inventory_completes_only_after_cases_pass(tmp_path: Path) -> None:
+    layout = Layout(tmp_path)
+    layout.manifest("valid_reload_cases.json", [layout.reload("valid")])
+    summary = release_check.build_summary(layout.data, layout.local)
+    assert summary["passed"] is True
+    assert summary["complete"] is True
+    assert summary["totals"] == {
+        "manifests": {"pass": 1, "fail": 0, "unavailable": 0},
+        "cases": {"pass": 1, "fail": 0, "unavailable": 0},
+    }
+
+
+@pytest.mark.parametrize("kind", ["transport", "reload"])
+def test_manifest_without_cases_cannot_claim_completion(tmp_path: Path, kind: str) -> None:
+    layout = Layout(tmp_path)
+    layout.manifest(f"empty_{kind}_cases.json", [])
+    output = tmp_path / "summary.json"
+    assert release_check.main(["--data", str(layout.data), "--output", str(output)]) == 1
+    summary = json.loads(output.read_text())
+    assert summary["passed"] is False
+    assert summary["complete"] is False
+    assert summary["totals"]["cases"] == {"pass": 0, "fail": 0, "unavailable": 0}
+    assert summary["totals"]["manifests"] == {"pass": 0, "fail": 1, "unavailable": 0}
 
 
 def test_scenario_catalog_references_existing_files_and_every_manifest() -> None:

@@ -57,12 +57,16 @@ LOCAL_DATA_PREFIX = "local-data"
 
 
 def discover(data_dir: Path) -> list[tuple[Path, Kind]]:
-    """Return every frozen manifest in ``data_dir``, ordered by file name."""
+    """Return a nonempty manifest inventory from an existing data directory."""
+    if not data_dir.is_dir():
+        raise ValueError(f"data directory does not exist or is not a directory: {data_dir}")
     found: list[tuple[Path, Kind]] = [
         (path, kind)
         for kind, suffix in MANIFEST_SUFFIXES.items()
         for path in data_dir.glob(f"*{suffix}")
     ]
+    if not found:
+        raise ValueError(f"data directory contains no transport or reload manifests: {data_dir}")
     return sorted(found, key=lambda item: item[0].name)
 
 
@@ -213,10 +217,13 @@ def main(argv: list[str] | None = None) -> int:
     try:
         for protected in _protected(data_dir, local_data):
             validate_distinct_paths((protected, ("summary output", output)))
+        summary = build_summary(data_dir, local_data)
+    except ValueError as exc:
+        print(f"invalid release data: {exc}")
+        return 1
     except SaveconvError as exc:
         print(f"summary output must not overwrite a manifest or payload: {exc}")
         return 1
-    summary = build_summary(data_dir, local_data)
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(summary, indent=2) + "\n")

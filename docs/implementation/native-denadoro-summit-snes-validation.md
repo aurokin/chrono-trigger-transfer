@@ -2,7 +2,8 @@
 
 The native SNES control completed both summit battles, received the ordinary
 broken Masamune, made one world save at counter `60`, and passed a strict fresh
-load. Native summit revisit and transported ancestry remain separate pending gates.
+load. The later [native summit revisit](native-denadoro-summit-snes-consumer-validation.md)
+passed its bounded consumer checks; transported ancestry remains a separate gate.
 
 The [curated record](../../data/native_denadoro_summit_snes_validation.json)
 binds the ignored captures, journals, independent combined-battle review and
@@ -79,5 +80,6 @@ The ledger has 3131 exact paired steps through 82373 with no continuity findings
 The root verified 269 artifact bindings and six loaded-module hashes before
 later shipping integration. These are historical bindings; rerunning an old
 audit against the subsequently changed source does not replace that evidence.
-No native `097` no-repeat consumer, summit transport admission, converted lineage,
-audible playback, full replay or whole-campaign acceptance follows from this report.
+The later [native `097` no-repeat consumer](native-denadoro-summit-snes-consumer-validation.md)
+is recorded separately. Summit transport admission, converted lineage, audible
+playback, full replay or whole-campaign acceptance does not follow from this producer report.

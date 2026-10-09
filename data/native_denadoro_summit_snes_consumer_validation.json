@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "scope": "Native SNES unsaved completed-summit no-repeat chamber/former sword/wind consumer; converted ancestry and transport excluded",
+  "producer_record": "data/native_denadoro_summit_snes_validation.json",
+  "source_frozen_sha256": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+  "source_ancestry": "Independent native completed-summit endpoint, not converted campaign ancestry",
+  "harness_creation": {
+    "commit": "44073030bd021505a03f739fe396b2ca76610ec9",
+    "dirty": false
+  },
+  "qualified_assets": {
+    "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+    "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+    "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "config_sha256": "9f64c287de228efb3bebf8f75aaa0548449d93bf53b73680bd07a2ebb8127019"
+  },
+  "fresh_boot": {
+    "frame": 604,
+    "all10": {
+      "location": "exact",
+      "inventory": "exact",
+      "characters": "exact",
+      "roster": "exact",
+      "joined": "exact",
+      "events": "exact",
+      "gold": "exact",
+      "names": "exact",
+      "techs": "exact",
+      "save_count": "exact"
+    },
+    "exceptions": [],
+    "passed": true,
+    "protocol_sha256": "bbebcc66504c6ff60a4ab2fd767264498353bcbe4cc312b7e063ef8213710a4b"
+  },
+  "native_ascent": {
+    "route": [
+      "1F1",
+      "091",
+      "08E",
+      "092",
+      "08F east",
+      "093",
+      "096",
+      "090",
+      "094",
+      "095",
+      "08F west",
+      "097"
+    ],
+    "qualification": "Observed ordinary battle/healing/resources change during ascent; no whole-ascent or source-to-final player invariance. Optional095 treasure and090waterfall were avoided.",
+    "eight_battle_rewards": {
+      "active_EXP_each": 691,
+      "active_TP_each": 42,
+      "reserve_Robo_Frog_EXP_each": 515,
+      "gold": [
+        5291,
+        7406
+      ],
+      "gold_delta": 2115,
+      "Heal_C6_stock": [
+        5,
+        8
+      ]
+    },
+    "resources_and_casts": {
+      "active_EXP_each": 691,
+      "active_TP_each": 42,
+      "Robo_and_Frog_EXP_each": 515,
+      "gold": [
+        5291,
+        7406
+      ],
+      "gold_delta": 2115,
+      "save_count": [
+        30,
+        30
+      ],
+      "MP_changes": {
+        "Crono": [
+          26,
+          26
+        ],
+        "Marle": [
+          24,
+          18
+        ],
+        "Lucca": [
+          12,
+          4
+        ]
+      },
+      "six_actual_Aura_casts": "Three initial casts, including wrong Crono recipient for Aura02, and three later one-per-injured CML casts; actualM MP24\u219218. Four observed Fire casts LMP12\u21924. No item use/save.",
+      "rock_field_HP": "C248\u2192243 during32125\u219232213 native projectile interval. Exact frame unknown; retained battlecacheHP248 missed debit, corrected V2 and new authoritative fieldguard before resuming."
+    },
+    "all7_source_to_entry_canonical_deltas": {
+      "Crono": {
+        "exp": {
+          "before": 8520,
+          "after": 9211
+        },
+        "next_level_exp": {
+          "before": 1160,
+          "after": 469
+        },
+        "total_tp": {
+          "before": 357,
+          "after": 399
+        },
+        "next_tech_tp": {
+          "before": 12,
+          "after": 466
+        },
+        "current_hp": {
+          "before": 259,
+          "after": 243
+        },
+        "max_hp": {
+          "before": 277,
+          "after": 1029
+        },
+        "stats": {
+          "before": {
+            "baseline_power": 5,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 26,
+            "base_stamina": 32,
+            "base_speed": 12,
+            "base_magic": 11,
+            "base_hit": 12,
+            "base_evade": 13,
+            "base_magdef": 26,
+            "current_power": 26,
+            "current_stamina": 32,
+            "current_speed": 13,
+            "current_magic": 11,
+            "current_hit": 12,
+            "current_evade": 13,
+            "current_magdef": 26,
+            "current_attack": 45,
+            "current_defense": 78
+          },
+          "after": {
+            "baseline_power": 5,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 5,
+            "baseline_magdef": 2,
+            "base_power": 26,
+            "base_stamina": 32,
+            "base_speed": 12,
+            "base_magic": 11,
+            "base_hit": 12,
+            "base_evade": 13,
+            "base_magdef": 26,
+            "current_power": 26,
+            "current_stamina": 32,
+            "current_speed": 13,
+            "current_magic": 11,
+            "current_hit": 12,
+            "current_evade": 13,
+            "current_magdef": 26,
+            "current_attack": 28,
+            "current_defense": 78
+          }
+        }
+      },
+      "Marle": {
+        "exp": {
+          "before": 7488,
+          "after": 8179
+        },
+        "next_level_exp": {
+          "before": 764,
+          "after": 73
+        },
+        "total_tp": {
+          "before": 202,
+          "after": 244
+        },
+        "next_tech_tp": {
+          "before": 2,
+          "after": 202
+        },
+        "current_hp": {
+          "before": 44,
+          "after": 196
+        },
+        "max_hp": {
+          "before": 228,
+          "after": 1028
+        },
+        "current_mp": {
+          "before": 24,
+          "after": 18
+        },
+        "stats": {
+          "before": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 6,
+            "baseline_magic": 8,
+            "baseline_magdef": 8,
+            "base_power": 6,
+            "base_stamina": 15,
+            "base_speed": 8,
+            "base_magic": 20,
+            "base_hit": 12,
+            "base_evade": 11,
+            "base_magdef": 32,
+            "current_power": 6,
+            "current_stamina": 15,
+            "current_speed": 8,
+            "current_magic": 20,
+            "current_hit": 14,
+            "current_evade": 11,
+            "current_magdef": 32,
+            "current_attack": 22,
+            "current_defense": 54
+          },
+          "after": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 6,
+            "baseline_magic": 8,
+            "baseline_magdef": 8,
+            "base_power": 6,
+            "base_stamina": 15,
+            "base_speed": 8,
+            "base_magic": 20,
+            "base_hit": 12,
+            "base_evade": 11,
+            "base_magdef": 32,
+            "current_power": 6,
+            "current_stamina": 15,
+            "current_speed": 8,
+            "current_magic": 20,
+            "current_hit": 14,
+            "current_evade": 11,
+            "current_magdef": 32,
+            "current_attack": 14,
+            "current_defense": 54
+          }
+        }
+      },
+      "Lucca": {
+        "exp": {
+          "before": 8508,
+          "after": 9199
+        },
+        "next_level_exp": {
+          "before": 1172,
+          "after": 481
+        },
+        "total_tp": {
+          "before": 345,
+          "after": 387
+        },
+        "next_tech_tp": {
+          "before": 12,
+          "after": 216
+        },
+        "current_hp": {
+          "before": 250,
+          "after": 252
+        },
+        "max_hp": {
+          "before": 265,
+          "after": 1028
+        },
+        "current_mp": {
+          "before": 12,
+          "after": 4
+        },
+        "stats": {
+          "before": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 6,
+            "base_stamina": 18,
+            "base_speed": 6,
+            "base_magic": 23,
+            "base_hit": 14,
+            "base_evade": 11,
+            "base_magdef": 32,
+            "current_power": 6,
+            "current_stamina": 18,
+            "current_speed": 6,
+            "current_magic": 23,
+            "current_hit": 14,
+            "current_evade": 11,
+            "current_magdef": 32,
+            "current_attack": 12,
+            "current_defense": 42
+          },
+          "after": {
+            "baseline_power": 2,
+            "baseline_stamina": 6,
+            "baseline_hit": 8,
+            "baseline_evade": 7,
+            "baseline_magic": 8,
+            "baseline_magdef": 7,
+            "base_power": 6,
+            "base_stamina": 18,
+            "base_speed": 6,
+            "base_magic": 23,
+            "base_hit": 14,
+            "base_evade": 11,
+            "base_magdef": 32,
+            "current_power": 6,
+            "current_stamina": 18,
+            "current_speed": 6,
+            "current_magic": 23,
+            "current_hit": 14,
+            "current_evade": 11,
+            "current_magdef": 32,
+            "current_attack": 232,
+            "current_defense": 42
+          }
+        }
+      },
+      "Robo": {
+        "level": {
+          "before": 15,
+          "after": 16
+        },
+        "exp": {
+          "before": 7725,
+          "after": 8240
+        },
+        "next_level_exp": {
+          "before": 406,
+          "after": 1539
+        },
+        "base_max_hp": {
+          "before": 310,
+          "after": 325
+        },
+        "max_mp": {
+          "before": 34,
+          "after": 36
+        },
+        "stats": {
+          "before": {
+            "baseline_power": 7,
+            "baseline_stamina": 10,
+            "baseline_hit": 7,
+            "baseline_evade": 7,
+            "baseline_magic": 3,
+            "baseline_magdef": 1,
+            "base_power": 29,
+            "base_stamina": 34,
+            "base_speed": 6,
+            "base_magic": 10,
+            "base_hit": 12,
+            "base_evade": 11,
+            "base_magdef": 19,
+            "current_power": 29,
+            "current_stamina": 36,
+            "current_speed": 6,
+            "current_magic": 10,
+            "current_hit": 12,
+            "current_evade": 11,
+            "current_magdef": 19,
+            "current_attack": 52,
+            "current_defense": 82
+          },
+          "after": {
+            "baseline_power": 7,
+            "baseline_stamina": 10,
+            "baseline_hit": 7,
+            "baseline_evade": 7,
+            "baseline_magic": 3,
+            "baseline_magdef": 1,
+            "base_power": 31,
+            "base_stamina": 36,
+            "base_speed": 6,
+            "base_magic": 10,
+            "base_hit": 13,
+            "base_evade": 11,
+            "base_magdef": 20,
+            "current_power": 29,
+            "current_stamina": 36,
+            "current_speed": 6,
+            "current_magic": 10,
+            "current_hit": 12,
+            "current_evade": 11,
+            "current_magdef": 19,
+            "current_attack": 52,
+            "current_defense": 82
+          }
+        }
+      },
+      "Frog": {
+        "exp": {
+          "before": 6636,
+          "after": 7151
+        },
+        "next_level_exp": {
+          "before": 1270,
+          "after": 755
+        }
+      },
+      "Ayla": {},
+      "Magus": {}
+    },
+    "tech44_source_to_entry_deltas": [
+      {
+        "offset": 0,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "offset": 1,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "offset": 2,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "offset": 7,
+        "before": 224,
+        "after": 240
+      },
+      {
+        "offset": 8,
+        "before": 224,
+        "after": 240
+      },
+      {
+        "offset": 9,
+        "before": 224,
+        "after": 240
+      },
+      {
+        "offset": 14,
+        "before": 128,
+        "after": 192
+      },
+      {
+        "offset": 15,
+        "before": 128,
+        "after": 192
+      }
+    ],
+    "raw512_source_to_final_deltas": [
+      {
+        "offset": "1EE",
+        "before": 8,
+        "after": 78
+      }
+    ],
+    "counter_and_history": {
+      "000": 96,
+      "007": 0,
+      "074": 3,
+      "0F3": 32,
+      "1F3": 16
+    }
+  },
+  "consumer": {
+    "boundaries": [
+      {
+        "label": "097 entry",
+        "frame": 32503
+      },
+      {
+        "label": "completed empty chamber",
+        "frame": 32635
+      },
+      {
+        "label": "empty former sword area before interaction",
+        "frame": 32831
+      },
+      {
+        "label": "Ride the wind? prompt with Yes already selected",
+        "frame": 32895
+      },
+      {
+        "label": "first grounded world",
+        "frame": 33559
+      },
+      {
+        "label": "second grounded world",
+        "frame": 33679
+      }
+    ],
+    "actual_world": {
+      "map_id": 497,
+      "x": 49,
+      "y": 74,
+      "standing_image_frames": [
+        33559,
+        33679
+      ]
+    },
+    "final_captured_locations": [
+      [
+        497,
+        49,
+        74,
+        1
+      ],
+      [
+        151,
+        8,
+        0,
+        1
+      ],
+      [
+        151,
+        5,
+        27,
+        4
+      ]
+    ],
+    "entry_to_final_raw512_deltas": [],
+    "held_regions": [
+      "events512",
+      "techs44",
+      "inventory512 including keys",
+      "all7characters560",
+      "names48",
+      "roster9",
+      "joined1",
+      "gold3",
+      "save_count1"
+    ],
+    "all7_final_characters": {
+      "Crono": {
+        "level": 16,
+        "exp": 9211,
+        "next_level_exp": 469,
+        "total_tp": 399,
+        "next_tech_tp": 466,
+        "current_hp": 243,
+        "max_hp": 1029,
+        "base_max_hp": 277,
+        "current_mp": 26,
+        "max_mp": 38,
+        "stats": {
+          "baseline_power": 5,
+          "baseline_stamina": 8,
+          "baseline_hit": 8,
+          "baseline_evade": 8,
+          "baseline_magic": 5,
+          "baseline_magdef": 2,
+          "base_power": 26,
+          "base_stamina": 32,
+          "base_speed": 12,
+          "base_magic": 11,
+          "base_hit": 12,
+          "base_evade": 13,
+          "base_magdef": 26,
+          "current_power": 26,
+          "current_stamina": 32,
+          "current_speed": 13,
+          "current_magic": 11,
+          "current_hit": 12,
+          "current_evade": 13,
+          "current_magdef": 26,
+          "current_attack": 28,
+          "current_defense": 78
+        },
+        "equipment": {
+          "weapon": 4,
+          "helmet": 126,
+          "armor": 96,
+          "accessory": 149
+        }
+      },
+      "Marle": {
+        "level": 15,
+        "exp": 8179,
+        "next_level_exp": 73,
+        "total_tp": 244,
+        "next_tech_tp": 202,
+        "current_hp": 196,
+        "max_hp": 1028,
+        "base_max_hp": 228,
+        "current_mp": 18,
+        "max_mp": 40,
+        "stats": {
+          "baseline_power": 2,
+          "baseline_stamina": 6,
+          "baseline_hit": 8,
+          "baseline_evade": 6,
+          "baseline_magic": 8,
+          "baseline_magdef": 8,
+          "base_power": 6,
+          "base_stamina": 15,
+          "base_speed": 8,
+          "base_magic": 20,
+          "base_hit": 12,
+          "base_evade": 11,
+          "base_magdef": 32,
+          "current_power": 6,
+          "current_stamina": 15,
+          "current_speed": 8,
+          "current_magic": 20,
+          "current_hit": 14,
+          "current_evade": 11,
+          "current_magdef": 32,
+          "current_attack": 14,
+          "current_defense": 54
+        },
+        "equipment": {
+          "weapon": 19,
+          "helmet": 126,
+          "armor": 95,
+          "accessory": 150
+        }
+      },
+      "Lucca": {
+        "level": 16,
+        "exp": 9199,
+        "next_level_exp": 481,
+        "total_tp": 387,
+        "next_tech_tp": 216,
+        "current_hp": 252,
+        "max_hp": 1028,
+        "base_max_hp": 265,
+        "current_mp": 4,
+        "max_mp": 42,
+        "stats": {
+          "baseline_power": 2,
+          "baseline_stamina": 6,
+          "baseline_hit": 8,
+          "baseline_evade": 7,
+          "baseline_magic": 8,
+          "baseline_magdef": 7,
+          "base_power": 6,
+          "base_stamina": 18,
+          "base_speed": 6,
+          "base_magic": 23,
+          "base_hit": 14,
+          "base_evade": 11,
+          "base_magdef": 32,
+          "current_power": 6,
+          "current_stamina": 18,
+          "current_speed": 6,
+          "current_magic": 23,
+          "current_hit": 14,
+          "current_evade": 11,
+          "current_magdef": 32,
+          "current_attack": 232,
+          "current_defense": 42
+        },
+        "equipment": {
+          "weapon": 31,
+          "helmet": 126,
+          "armor": 92,
+          "accessory": 164
+        }
+      },
+      "Robo": {
+        "level": 16,
+        "exp": 8240,
+        "next_level_exp": 1539,
+        "total_tp": 75,
+        "next_tech_tp": 79,
+        "current_hp": 295,
+        "max_hp": 310,
+        "base_max_hp": 325,
+        "current_mp": 32,
+        "max_mp": 36,
+        "stats": {
+          "baseline_power": 7,
+          "baseline_stamina": 10,
+          "baseline_hit": 7,
+          "baseline_evade": 7,
+          "baseline_magic": 3,
+          "baseline_magdef": 1,
+          "base_power": 31,
+          "base_stamina": 36,
+          "base_speed": 6,
+          "base_magic": 10,
+          "base_hit": 13,
+          "base_evade": 11,
+          "base_magdef": 20,
+          "current_power": 29,
+          "current_stamina": 36,
+          "current_speed": 6,
+          "current_magic": 10,
+          "current_hit": 12,
+          "current_evade": 11,
+          "current_magdef": 19,
+          "current_attack": 52,
+          "current_defense": 82
+        },
+        "equipment": {
+          "weapon": 47,
+          "helmet": 126,
+          "armor": 96,
+          "accessory": 152
+        }
+      },
+      "Frog": {
+        "level": 14,
+        "exp": 7151,
+        "next_level_exp": 755,
+        "total_tp": 52,
+        "next_tech_tp": 0,
+        "current_hp": 216,
+        "max_hp": 244,
+        "base_max_hp": 244,
+        "current_mp": 31,
+        "max_mp": 35,
+        "stats": {
+          "baseline_power": 4,
+          "baseline_stamina": 8,
+          "baseline_hit": 8,
+          "baseline_evade": 8,
+          "baseline_magic": 6,
+          "baseline_magdef": 3,
+          "base_power": 20,
+          "base_stamina": 28,
+          "base_speed": 11,
+          "base_magic": 12,
+          "base_hit": 12,
+          "base_evade": 13,
+          "base_magdef": 24,
+          "current_power": 22,
+          "current_stamina": 28,
+          "current_speed": 11,
+          "current_magic": 12,
+          "current_hit": 12,
+          "current_evade": 13,
+          "current_magdef": 24,
+          "current_attack": 32,
+          "current_defense": 52
+        },
+        "equipment": {
+          "weapon": 59,
+          "helmet": 125,
+          "armor": 93,
+          "accessory": 151
+        }
+      },
+      "Ayla": {
+        "level": 18,
+        "exp": 11520,
+        "next_level_exp": 2050,
+        "total_tp": 0,
+        "next_tech_tp": 10,
+        "current_hp": 335,
+        "max_hp": 335,
+        "base_max_hp": 335,
+        "current_mp": 38,
+        "max_mp": 38,
+        "stats": {
+          "baseline_power": 10,
+          "baseline_stamina": 9,
+          "baseline_hit": 10,
+          "baseline_evade": 12,
+          "baseline_magic": 3,
+          "baseline_magdef": 1,
+          "base_power": 35,
+          "base_stamina": 38,
+          "base_speed": 13,
+          "base_magic": 8,
+          "base_hit": 22,
+          "base_evade": 25,
+          "base_magdef": 26,
+          "current_power": 39,
+          "current_stamina": 38,
+          "current_speed": 13,
+          "current_magic": 8,
+          "current_hit": 22,
+          "current_evade": 25,
+          "current_magdef": 26,
+          "current_attack": 76,
+          "current_defense": 103
+        },
+        "equipment": {
+          "weapon": 68,
+          "helmet": 129,
+          "armor": 98,
+          "accessory": 172
+        }
+      },
+      "Magus": {
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 9200,
+        "total_tp": 400,
+        "next_tech_tp": 400,
+        "current_hp": 650,
+        "max_hp": 650,
+        "base_max_hp": 650,
+        "current_mp": 84,
+        "max_mp": 84,
+        "stats": {
+          "baseline_power": 8,
+          "baseline_stamina": 7,
+          "baseline_hit": 12,
+          "baseline_evade": 10,
+          "baseline_magic": 10,
+          "baseline_magdef": 9,
+          "base_power": 51,
+          "base_stamina": 43,
+          "base_speed": 12,
+          "base_magic": 50,
+          "base_hit": 20,
+          "base_evade": 33,
+          "base_magdef": 72,
+          "current_power": 51,
+          "current_stamina": 43,
+          "current_speed": 12,
+          "current_magic": 50,
+          "current_hit": 20,
+          "current_evade": 33,
+          "current_magdef": 72,
+          "current_attack": 134,
+          "current_defense": 148
+        },
+        "equipment": {
+          "weapon": 75,
+          "helmet": 135,
+          "armor": 111,
+          "accessory": 154
+        }
+      }
+    },
+    "resources": {
+      "gold": 7406,
+      "save_count": 30,
+      "silver_points": 5,
+      "cat_food": 0
+    },
+    "final_inventory": {
+      "errors": [],
+      "ordinary": [
+        {
+          "item_id": 189,
+          "count": 21,
+          "index": 0
+        },
+        {
+          "item_id": 192,
+          "count": 3,
+          "index": 1
+        },
+        {
+          "item_id": 193,
+          "count": 1,
+          "index": 2
+        },
+        {
+          "item_id": 198,
+          "count": 8,
+          "index": 3
+        },
+        {
+          "item_id": 199,
+          "count": 3,
+          "index": 4
+        },
+        {
+          "item_id": 200,
+          "count": 3,
+          "index": 5
+        },
+        {
+          "item_id": 205,
+          "count": 1,
+          "index": 6
+        },
+        {
+          "item_id": 1,
+          "count": 1,
+          "index": 10
+        },
+        {
+          "item_id": 2,
+          "count": 1,
+          "index": 11
+        },
+        {
+          "item_id": 17,
+          "count": 1,
+          "index": 12
+        },
+        {
+          "item_id": 46,
+          "count": 1,
+          "index": 13
+        },
+        {
+          "item_id": 91,
+          "count": 2,
+          "index": 14
+        },
+        {
+          "item_id": 93,
+          "count": 1,
+          "index": 15
+        },
+        {
+          "item_id": 95,
+          "count": 1,
+          "index": 16
+        },
+        {
+          "item_id": 124,
+          "count": 3,
+          "index": 17
+        },
+        {
+          "item_id": 128,
+          "count": 1,
+          "index": 18
+        },
+        {
+          "item_id": 171,
+          "count": 1,
+          "index": 19
+        },
+        {
+          "item_id": 190,
+          "count": 39,
+          "index": 20
+        },
+        {
+          "item_id": 80,
+          "count": 1,
+          "index": 21
+        }
+      ],
+      "keys": [
+        {
+          "item_id": 213,
+          "count": 1,
+          "index": 7
+        },
+        {
+          "item_id": 214,
+          "count": 1,
+          "index": 8
+        },
+        {
+          "item_id": 215,
+          "count": 1,
+          "index": 9
+        }
+      ]
+    },
+    "ordinary_weapon50_count": 1,
+    "prompt_and_return": "Single ordinary interaction exposes Ride the wind? with Yes already selected in SNES; one further A confirms. Six separately observed neutral120 steps reach standing world. No boss or second sword award observed.",
+    "no_extra_save": true,
+    "no_items_used": true,
+    "qualification": "Held-state claim applies only from097entry throughworld33679; source-to-entry rewards, learned techs/healing and cached player changes are separately recorded. Actualfield/world coordinates and captures are distinct from retainedbattlecache."
+  },
+  "retained_deviations": [
+    "Initial Aura02 wrong recipient Crono; root visually reviewed, no reset/replay; Aura03 correct Marle prospectively reviewed.",
+    "Unauthorized none120 after failed lowHPassertion090 retained; root later prospectively authorized separateterminalcontinuation, no retroactive authorization.",
+    "Before-input CLIstep unknownverb and overlapping095route lock refusal retained, unique serialized corrections only.",
+    "Wrong08F static call-nibble review and threshold proposal preserved/revoked; corrected exactcallsemantics/observedscriptwait superseded.",
+    "Up4/Right8 no-motion stops retained; later down/right/up corridor and scriptedExplore0 wait separately root-authorized.",
+    "V1 interpreted heldbattlecache as heldfieldHP; V2 correctrawC5debit retained and new readhelper qualified beforeUp16/32.",
+    "Eight intermediate assemblywrites of ladderneutral report disclosed; originalrawlogs/captures unchanged."
+  ],
+  "world_guard_refusal_and_correction": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-wind-refusal-stop01.json",
+    "sha256": "fdf3b58ace9e6f7cc2c280e380ad65ee56a398f738eaf5b4cb081409a91470b8",
+    "details": "Afterthirdnone120frame33319 originalfieldhelperfailedcachedactorassertwithworldbytesDC/07/99; no subsequentinput. Rootreviewedblackimage/authoritative560held; NEWworldhelper28c659acceptedprospectivelybeforefourthnone120. Original278ahelperuntouched; cacheuninterpreted."
+  },
+  "projection_limits": [
+    "Unsaved currentmaxHP1029/1028/1028 and currentattack28/14/232 are retained native projection/cache anomalies; actual fieldguard uses baseMax277/228/265, all7rawHPMP. Do not serialize this projection as a new native save.",
+    "Names raw48 bytes held from source despite Crono empty and Lucca partial decodedstrings; no new name change claimed.",
+    "Robo reserve EXP/level/base stats changed natively; current effective maxHP310 remains older than updatedbase325. Ayla/Magus wholecanonical held.",
+    "Battlecache statuses00/records are cache outside initializedbattle, not new field status proof."
+  ],
+  "lifecycle": {
+    "pid": 44485,
+    "caffeinate_pid": 44486,
+    "both_absent_independently_checked": true,
+    "port": 55402,
+    "port_connection_refused_independently_checked": true,
+    "stop_report": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-owned-stop01.json",
+    "stop_report_sha256": "5cb9467ff64351aea21b21201c3ec78061b6ac30b98e04cdeb8ed5308ccdd7f0",
+    "control_failures_reported": []
+  },
+  "source_input_working_hashes_after_stop": {
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/frozen/native-summit-60-world-agent-01.srm": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+    "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/input.save": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+    "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/saves/Snes9x/game.srm": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3"
+  },
+  "journal": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/actions.jsonl",
+    "sha256": "50d83f3a5a0c16a0e5c6410c5c2feae514fd934be1dc6107f3f011199a13e036",
+    "copied_prefix_path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-stopped-action-prefix01.jsonl",
+    "copied_prefix_sha256": "50d83f3a5a0c16a0e5c6410c5c2feae514fd934be1dc6107f3f011199a13e036",
+    "lines": 2881,
+    "completed_exact_pairs": 1152,
+    "frame_chain": [
+      0,
+      33679
+    ],
+    "unmatched_starts": 0,
+    "recorded_frame_gaps": 0,
+    "event_counts": {
+      "launch": 1,
+      "step-start": 1152,
+      "step": 1152,
+      "capture": 70,
+      "screenshot": 505,
+      "stop": 1
+    },
+    "final_event": "stop"
+  },
+  "loaded_module_provenance": {
+    "saveconv.games.chrono_trigger.runtime_cli": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/runtime_cli.py",
+      "sha256": "99dac5735800a5ce44568a74edd043f4e9fa088f11d188e6f47971f7435b0a9f",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.runtime_harness": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/runtime_harness.py",
+      "sha256": "0c4647f0f95a03a4a1fce90b4be17bd1d1f311d9a72e355ad13aad16ba13c009",
+      "held": true
+    },
+    "saveconv.core.retroarch": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/core/retroarch.py",
+      "sha256": "723999d922232a2a26edffe0f61d43a45184444b19ca5767f04e29f27514c6d2",
+      "held": true
+    },
+    "saveconv.core.retroarch_session": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/core/retroarch_session.py",
+      "sha256": "e014f79272306c409180c8ed142be987cfc8dd602affabb559d5bf03b3f33f7b",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.adapters.snes": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/adapters/snes.py",
+      "sha256": "8535ed5d4a7e4dee2255c314842e23d3f2658c03257676a34047a418bf4d15d3",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.story_state": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/story_state.py",
+      "sha256": "2d004b326bf729046e05cb30a4185fee71c5be20677d3bb980281b5689bf33aa",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.navigation.live": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/navigation/live.py",
+      "sha256": "4d18bfd2560140c25fdbcd55aa9126862717d85155eb0fc6a292415837b3c2aa",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.navigation.route": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/navigation/route.py",
+      "sha256": "07e931cd12023d07c3a0be57f65c914385eee84f542e2513c4aaa79b290c917d",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.navigation.walk": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/navigation/walk.py",
+      "sha256": "421da34d4c3ece988a7bcc27b8350c2b107b9d8c9f503f92298352f7779d3a20",
+      "held": true
+    },
+    "saveconv.games.chrono_trigger.navigation.world_live": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/src/saveconv/games/chrono_trigger/navigation/world_live.py",
+      "sha256": "d90fe26159f6947be6b7c655950383c51a0125f5d19928cdb908747c265f4553",
+      "held": true
+    }
+  },
+  "full_stopped_artifact_ledger": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-stopped-bindings01.json",
+    "sha256": "23387f03fcd16c733f592049fc66527526fba0caec939da3fb75a43f8793d528",
+    "count": 3007
+  },
+  "evidence_refs": [
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-08e-derived-accounting01.json",
+      "sha256": "5fda263bc92f9ac13fb7f21c26076062223e3a6e6f6ec45ec5d0e3e18fdb736c"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-08f-climb-wait-result-v2.json",
+      "sha256": "f60138db8c2662fcc58a0ee567d7bca4548196882e3ff0b4e44c4e988c8e7f0c"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-08f-climb-wait-result01.json",
+      "sha256": "336f6cbee74f29a789b4094edfb3440cb693c88453ce6cc8fcaf800b58f17378"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-08f-ladder-static-correction01.json",
+      "sha256": "f821611cdbb67e36cc718f270c1098ecf25cfc7df00674601aea599f677e510d"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-08f-ladder-static-review01.json",
+      "sha256": "5676f6178d71cc9c68ced0dc09e9585661969ee7dbef71c49e1e41cc41f88056"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-08f-west-derived-accounting01.json",
+      "sha256": "b6015c55d6268079503331821b63ab5e322caefbf438f91766358022eff3f9d8"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-090-derived-accounting01.json",
+      "sha256": "5591591befe5c14ae96fe7f8c1e52a05c82fc788081f18de13e757fdfe937e50"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-090-low-hp-deviation-stop01.json",
+      "sha256": "aa5237573bf6b0679b7bbeecbb4ec15b01ce7400d5729af9b20e9498cae9c446"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-092-freelancer-derived-accounting01.json",
+      "sha256": "c0d85d51a29a6ef204e4f1ac530f7b0b28cb518d77c91d06cec4459f71ad1051"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-092-north-derived-accounting01.json",
+      "sha256": "3c992ed2debddd69c2233a76f98e0a7c49367a2f82b543ee6e2ece87a0d91dd7"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-093-derived-accounting01.json",
+      "sha256": "458f8cb4e21bfaee5b7e1d311de9ed244c94e31d75bb8d56ee4eef891f126cad"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-094-derived-accounting01.json",
+      "sha256": "1258a98ea1a12ecbee9c0249c0bba3f65d1fdb9bcd9ef7e5cf44f958fb6d1ea4"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-097-before-A-result01.json",
+      "sha256": "f5e02dfb1435e4a1e1d59f22e501fdbcc796768e47822c38d5bae5a0f7cb78d8"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-097-consumer-protocol01.json",
+      "sha256": "11de7a454ba6be5b9eb2e88117a56952a5d638df95614839cdd3920a8425bb3b"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-097-entry-bindings01.json",
+      "sha256": "3d3009f35f2a1872132c3e922d77183965b6d7191f9394f04ded0f75e999c65b"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-097-entry-result01.json",
+      "sha256": "5a9a2d0fd4949c842e728cd84324d3a8cdc4085ad72e5df98918cadef77ef1e5"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-097-wind-prompt-result01.json",
+      "sha256": "41f92a351a1eab66e89b5969e23a5ea3bb42d4325371bad74bc7ecbcad76ae0a"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-approach01-derived-accounting01.json",
+      "sha256": "d6f98e3d136b5717ef67d4da89008f71163e000deae0d5b59c028f40e20fd5ce"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-boot-reviewed01.json",
+      "sha256": "1d47b8123b9caad503575f632a56936347b967887c30e7a18d486b1b6fbf0e88"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-owned-stop01.json",
+      "sha256": "5cb9467ff64351aea21b21201c3ec78061b6ac30b98e04cdeb8ed5308ccdd7f0"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-protocol-v1.json",
+      "sha256": "bbebcc66504c6ff60a4ab2fd767264498353bcbe4cc312b7e063ef8213710a4b"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-stopped-bindings01.json",
+      "sha256": "23387f03fcd16c733f592049fc66527526fba0caec939da3fb75a43f8793d528"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-stopped-result01.json",
+      "sha256": "c71c4ce584a654d339b70e773ddd09da94daee6003bf002f5ac240985805d132"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-wind-grounded-bindings01.json",
+      "sha256": "5dfc8e1613c450855e362c40379e5f3011e38b5db3293f6040b0ff3540e8424a"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-wind-grounded-result01.json",
+      "sha256": "499b20d8ba4c690305963377d0dbd90de8ca8acba9046143a327ecc3eb4c739b"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-wind-refusal-stop01.json",
+      "sha256": "fdf3b58ace9e6f7cc2c280e380ad65ee56a398f738eaf5b4cb081409a91470b8"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-world-guard-acceptance01.json",
+      "sha256": "8ff8fcc43e0d98fcc48b8f530b472a32b9face4b4b924cc04d038e85d03a6bb4"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-revisit-agent-world-guard-proposal01.json",
+      "sha256": "5e85c88d499d2e0a15ee34cdb4ce1f53bc8b7bca2303dd00e4f0ba9062dc316a"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0494-game-261009-013911.png",
+      "sha256": "13d16c2ef306c6224aac809a42312f3db93e1acacbe41a8d3f5297cbe0885fde"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0495-game-261009-014942.png",
+      "sha256": "c72a27c9332d54be6011e19d1e757c8b91fb19930e160335237655c3748cec94"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0496-game-261009-015104.png",
+      "sha256": "d89aa25a9d859ff053ef7e07f13f7d8e2b392b70d71e3176ee6bb014e5094f0b"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0497-game-261009-020137.png",
+      "sha256": "f0b575eb2feefe9e89a72957873919797b16d9b36647f6bb6633a13968e370ca"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0501-game-261009-020542.png",
+      "sha256": "0ed7b26b91b35f00cac8a9909698a5aeec7f2b425d7f4726a7fb21d0427b3bf4"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0503-game-261009-020937.png",
+      "sha256": "e497ba5dbb593aababb55a6563449953f2412cfea60ad4824f8cf22da2312275"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-summit-revisit-agent-01/screenshots/0504-game-261009-021012.png",
+      "sha256": "00d9d185805f749024a45bd08116c2e85809df1342c03a13321a152c08f9d13f"
+    }
+  ],
+  "limits": [
+    "No native source-to-final all-player or whole-ascent resource invariance.",
+    "Unsaved consumer overlays are not a new serialized/frozen save. No checksum repair or timer inference.",
+    "No converted receiving/ancestry or summit transport admission, audio/full replay/whole-campaign or later story claim.",
+    "Input pairing proves retained journal continuity, not absence of all possible external unjournaled input. Retained operator deviations remain material.",
+    "Fieldbattlecache IDs/status/HP are uninterpreted outside initialized battle. Newworldguard copies original, adds exact097entry560 equality and omits cachedactorassertions only; originalhelper and refused artifacts are preserved."
+  ]
+}

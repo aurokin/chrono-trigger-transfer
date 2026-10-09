@@ -14,7 +14,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
-| Denadoro summit | Native campaigns stop at Silver Earring; narrow Tata `5A → 5D` returns pass three reachable consumers | Paired native `5D → 60` controls, full coupled state/consumer traces, guarded admission, both direct conversions and actual return orders |
+| Denadoro summit | Native DS `60` award/world save and two mapped fresh loads qualified; SNES control and native revisit in progress; narrow Tata returns pass three reachable consumers | Complete paired controls and full coupled consumer traces, guarded admission, both direct conversions and actual return orders |
 | Hero Medal and Bent Hilt | Static producers identified; no new admission | Separate `60 → 66` Tata-house and `66 → 69` Frog boundaries; establish native keys/ordinary items, recruitment and event/location coupling before implementation |
 | Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
@@ -40,6 +40,13 @@ The Hero Medal and Bent Hilt are separate subsequent producers. Source tracing
 does not replace an observed native endpoint. Ordinary ascent can set Gauntlet
 history even without picking up a chest, so the existing zero-history Tata
 counter tail must not be widened to accept summit saves.
+
+The [native DS producer record](../docs/implementation/native-denadoro-summit-ds-validation.md)
+separates its completed award/save/reload scope from later revisit inputs.
+Its game-written world endpoint has `2050=02`, outside the original strict
+world predicate; native flag traces support a separate read-classification
+change, with the original audit failure retained. This supplies no new summit
+conversion ownership or converted-family ancestry.
 
 ## Completion gates
 

@@ -45,6 +45,7 @@ and dated evidence have separate homes.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.
 - [Nine-hop story chain](implementation/story-chain-validation.md): the resumed SNES-first progression through Zombor, source ancestry and retained failures.
 - [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves and exact reload contracts.
+- [Native DS Denadoro summit](implementation/native-denadoro-summit-ds-validation.md): ordinary `60` award, one world save and two exact mapped fresh loads; paired control and transport remain pending.
 - [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.
 - [Tata counter-tail plan](research/story-tata-counter-plan.md): ancestry/event guards, original gate and bounded receiving-scope amendment.
 - [Live world-exit routing](implementation/live-world-navigation-validation.md): validated native flags, exact selected matcher and stopped SNES/DS world `1F1` checks.

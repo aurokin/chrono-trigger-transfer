@@ -1,0 +1,1230 @@
+{
+  "schema_version": 1,
+  "scope": "Native DS summit producer, ordinary one-save endpoint and two exact mapped fresh loads; R2 post-boot consumers excluded.",
+  "status": "native producer and mapped persistence qualified; original world-predicate failure retained; transport pending",
+  "protocol": "docs/research/native-denadoro-summit-plan.md",
+  "source_sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+  "endpoint_sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+  "save_count": {
+    "source": 29,
+    "endpoint": 30
+  },
+  "selected_checksum_valid": true,
+  "outside_selected_slot_held": true,
+  "unused_slot_checksums": "Pre-existing invalid unused entries preserved; no repair.",
+  "award": {
+    "visual_prompt_frame": 72437,
+    "first_retained_counter_and_inventory_capture_frame": 72561,
+    "counter_change": [
+      "5D",
+      "60"
+    ],
+    "ordinary_item": {
+      "ds_id": "0050",
+      "category": "weapon",
+      "count_delta": 1
+    },
+    "supplemental_keys180_held": true,
+    "all7_raw_characters_held_after_battle": true,
+    "full44_tech_region_held": true,
+    "qualification": "No sword-award claim from boss HP alone. Raw capture and normal saved bag establish ordinary item, distinct from key namespace."
+  },
+  "world_landing": {
+    "script_saved_tuple_before_normal_save": [
+      497,
+      53,
+      63,
+      1
+    ],
+    "retained_where_observations": {
+      "root-summit-world-settled02-where.json": {
+        "map": "0x1f1",
+        "tuple": [
+          53,
+          63,
+          1
+        ],
+        "field_xy": [
+          8.93359375,
+          0.796875
+        ],
+        "world_xy": [
+          49.0,
+          74.0
+        ]
+      },
+      "root-summit-world-settled03-where.json": {
+        "map": "0x1f1",
+        "tuple": [
+          53,
+          63,
+          1
+        ],
+        "field_xy": [
+          8.93359375,
+          0.796875
+        ],
+        "world_xy": [
+          49.0,
+          74.0
+        ]
+      }
+    },
+    "frozen_normal_world_tuple": [
+      497,
+      49,
+      74,
+      1
+    ],
+    "copies": [
+      392,
+      592
+    ],
+    "modes": [
+      5,
+      2,
+      0
+    ],
+    "airborne73529_excluded": true,
+    "true_settled_world_image_frame": 73769,
+    "qualification": "Live world coordinates are separate from cached captured location tuple; ordinary save updates tuple and copies."
+  },
+  "raw_save_delta_qualification": {
+    "events": [],
+    "locals": [],
+    "location_primary": [
+      [
+        2,
+        53,
+        49
+      ],
+      [
+        3,
+        63,
+        74
+      ]
+    ],
+    "location_secondary": [],
+    "location_tertiary": [],
+    "roster_joined": [],
+    "inventory": [],
+    "gold": [],
+    "characters": [
+      [
+        7,
+        0,
+        104
+      ],
+      [
+        26,
+        0,
+        153
+      ],
+      [
+        27,
+        0,
+        119
+      ],
+      [
+        94,
+        0,
+        104
+      ],
+      [
+        95,
+        0,
+        85
+      ],
+      [
+        103,
+        0,
+        134
+      ],
+      [
+        122,
+        0,
+        146
+      ],
+      [
+        123,
+        0,
+        23
+      ]
+    ],
+    "names": [],
+    "techs": []
+  },
+  "reloads": {
+    "cases": 2,
+    "mapped_regions_per_case": 11,
+    "exact_cleanup": {
+      "original_predeclared_exact8": [
+        {
+          "offset": 7,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 26,
+          "saved": 153,
+          "runtime": 0
+        },
+        {
+          "offset": 27,
+          "saved": 119,
+          "runtime": 0
+        },
+        {
+          "offset": 94,
+          "saved": 104,
+          "runtime": 0
+        },
+        {
+          "offset": 95,
+          "saved": 85,
+          "runtime": 0
+        },
+        {
+          "offset": 103,
+          "saved": 134,
+          "runtime": 0
+        },
+        {
+          "offset": 122,
+          "saved": 146,
+          "runtime": 0
+        },
+        {
+          "offset": 123,
+          "saved": 23,
+          "runtime": 0
+        }
+      ],
+      "wrong_expected01": {
+        "characters": []
+      },
+      "corrected_expected02": {
+        "characters": [
+          {
+            "offset": 7,
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "offset": 26,
+            "saved": 153,
+            "runtime": 0
+          },
+          {
+            "offset": 27,
+            "saved": 119,
+            "runtime": 0
+          },
+          {
+            "offset": 94,
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "offset": 95,
+            "saved": 85,
+            "runtime": 0
+          },
+          {
+            "offset": 103,
+            "saved": 134,
+            "runtime": 0
+          },
+          {
+            "offset": 122,
+            "saved": 146,
+            "runtime": 0
+          },
+          {
+            "offset": 123,
+            "saved": 23,
+            "runtime": 0
+          }
+        ]
+      },
+      "corrected_expected02_retained_mtime": 1791508350.0970068,
+      "R2_creation_epoch": 1791508387.7492301,
+      "qualification": "Root reported expected01 accidentally used wrong character offset 0xB38, yielding empty expectations; file retained. R1 explicit correction was retrospective against original protocol; corrected expected02 reads characters at 0x45C length672 and was present before R2 creation. Retained mtime supports order but is not a tamper-proof declaration timestamp."
+    },
+    "r2_ancestry": "Independent new session has parent:null. Exact frozen SHA bound in session/input plus manually recorded root ancestry; no invented parent metadata. Scope excludes every input after boot1960."
+  },
+  "journal_cutoffs": {
+    "ds-native-01": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/actions.jsonl",
+      "bytes": 1020988,
+      "sha256": "8c7e07a1106870f4a808c368217b91bbe274857aa1257f650d9f3457d770b47b",
+      "lines": 6693,
+      "current_file_still_matches_prefix": true
+    },
+    "ds-native-reload-01": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/actions.jsonl",
+      "bytes": 4242,
+      "sha256": "6779b2f4dfade5be88475bcb2a8f39dd6d0c9d1852544e7ed3fb21c145249615",
+      "lines": 30,
+      "current_file_still_matches_prefix": true
+    },
+    "ds-native-reload-02": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/actions.jsonl",
+      "bytes": 3972,
+      "sha256": "c1bbb694e3085123629695e7c8b748b0171940be612fe753ff3ab3e8569ffa0c",
+      "lines": 28,
+      "current_file_still_matches_prefix": true
+    }
+  },
+  "independent_review": {
+    "post_battle_pairs": 84,
+    "captures": 8,
+    "region_hashes": 96,
+    "screenshot_bindings": 43
+  },
+  "retained_failures": [
+    "Original endpoint audit remains failed solely because current world_save_problems requires2050=00; frozen native2050=02 is selected-checksum-valid.",
+    "Default raw CLI comparisons preserve exit2/unexpected character differences; exactly original eight triples independently pass, no generic mask.",
+    "Wrong expected01 empty character list is retained, corrected before independent R2 boot.",
+    "Misnamed world-before-save73529 is airborne and not settled field-control proof.",
+    "Prior capture_snapshot_with_meta.py --help IndexError is a read-only operator failure, retained in bound combined-phase review.",
+    "Earlier approach refusals, stale projections, timeouts and queue qualifications remain in prior ascent/phase reviews; this review does not replace them.",
+    "R2 later consumer/item errors and outcomes are outside boot cutoff and not audited here."
+  ],
+  "limits": [
+    "No runtime/client/socket/port/process/controller calls or source/helper edits.",
+    "No 097 no-repeat consumer, consumer acceptance, SNES completion, transport admission, later progression or whole campaign claim.",
+    "Mapped reload regions exclude2050; live static/working mode-byte read is pending.",
+    "Live captures do not contain saved timer/count/copies; source count29 is inherited projection, actual frozen count30 is authoritative.",
+    "Unselected slots2/3 retain preexisting invalid checksum entries; selected source/endpoint valid. No checksum repair.",
+    "All seven canonical players and raw 512 event/44 tech/bag/script/full-file checks are separately reported; no whole-player invariance across native battle/reward progression.",
+    "No full replay or every-frame visual proof.",
+    "Current recorded creation commits and separately hash-bound loaded files are provenance evidence, not an assertion of universal runtime-version equivalence."
+  ],
+  "bindings": {
+    "docs/research/native-denadoro-summit-plan.md": {
+      "sha256": "5cd16bcf23899950bd145e124cf8c9f680d2b2e8c13c3a3b95dfc5d57cf82905",
+      "bytes": 6318
+    },
+    "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds": {
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "bytes": 134217728
+    },
+    "local-data/runtime-probe/codex-story-chain-20261007/ledger.py": {
+      "sha256": "ac03bcc1a1172017a58ea474263210ffa2f1fc31140d36debdc1feb54e7ca836",
+      "bytes": 3388
+    },
+    "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch": {
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/build-ds-summit-record.py": {
+      "sha256": "93eca8858f41eb2dfe47c1abaa18dacfc86f64e3968e89338bb634761d51e06e",
+      "bytes": 3161
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-award-reload-review-v1.json": {
+      "sha256": "38d30b72b5e130fac14c166d7b90f78709c92265d3d9012c23818fd04568bb91",
+      "bytes": 226055
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-award-reload-review-v1.md": {
+      "sha256": "76e9fb1cdd2e78d3908a6d78c8389278dcac2d93889b1bf3006182580e4203bc",
+      "bytes": 5676
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-combined-native-review-v1.json": {
+      "sha256": "4c05e6368fd0306d10298a62f5db10689d2954a91257f456ec916426e2cd89fa",
+      "bytes": 465462
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-combined-native-review-v1.md": {
+      "sha256": "398f7801e579c3f861a6d74e1d416e9a2a72fc23c5a6e41acc413b2da1a2d1ae",
+      "bytes": 6918
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-world-mode2-preflight.json": {
+      "sha256": "0731d23621e39451d60d19c6db3b016eeef23ad6d6e12ff51ac53da6d5d9984a",
+      "bytes": 38395
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-world-mode2-preflight.md": {
+      "sha256": "0f70c3a9bc1b758d64f35b9ed3d992b82c80da6280eaf470355b1f5c8c01188a",
+      "bytes": 3707
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/native-summit-audit.py": {
+      "sha256": "dd640493b16a64f72328b25c3ebad4157198d064592e3dc984b2627238629165",
+      "bytes": 18487
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-endpoint-pre-reload.json": {
+      "sha256": "bdf5635d56ad37624d735e2983f4b10fa6c37c866f0edea6e20fce955010cf1a",
+      "bytes": 63415
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-reload-cases01.json": {
+      "sha256": "4f813bbdfbc9a89bee7f8a7a7c54e0a8f79baeb78cf27baf103dfb839d19c095",
+      "bytes": 13574
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-reload-check01.json": {
+      "sha256": "3c8361a7ae5ac574fdc0f1a3bea7ad7f2d9dc8247d862e87029ae34043e5b5aa",
+      "bytes": 17652
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-reload-expected01.json": {
+      "sha256": "8e76e0ae3b428234e6de3d46495d35245ad46defa4baecd07bfdb592a476dcbd",
+      "bytes": 23
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-reload-expected02.json": {
+      "sha256": "cfc0de61b542df2df6f6358059129a4e2ff6c9000102b104c61d1c8b7b9871c5",
+      "bytes": 601
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-reload01-reviewed.json": {
+      "sha256": "cb25963d15fbd454eb23b2a1eaa6e094a9fbefe287315969e13ed7cbcb51c4f2",
+      "bytes": 681
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-summit-reload02-reviewed.json": {
+      "sha256": "8bb90e1dedb12f0d4ce4d411a121fe3fe937a50182d51ee5b129e98d591c6273",
+      "bytes": 681
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-read-impact-v1.json": {
+      "sha256": "bc7223621f7ac7faf7da0ed8c56f1c274d949eefbf2a8543dfd54e40b2d43822",
+      "bytes": 12380
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-read-impact-v1.md": {
+      "sha256": "674e9ff17f82790c7cc03b13f6c6f4a75ffe153a105373ec11acfc5d292d6250",
+      "bytes": 4292
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/capture_snapshot_with_meta.py": {
+      "sha256": "66fcd145b403b0c79d20553e7b9d0dad66415d18a6d60361baed175184f6a428",
+      "bytes": 1568
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/loaded-source-and-helpers.json": {
+      "sha256": "c9515d2efef15a995c43b7c19f85382f4a079365316b278c03a20cfbc1da6bf5",
+      "bytes": 1847
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/observe.py": {
+      "sha256": "d58e3734a2d76bf50dd8337675a7433f2d8da32f19c51739438d7094549a0e01",
+      "bytes": 1444
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-summit-world-settled02-where.json": {
+      "sha256": "1fea9641dab7fe29a2d9929010d6deeb4552d133cb015a1a2054a751afa5e30c",
+      "bytes": 151
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-summit-world-settled03-where.json": {
+      "sha256": "1fea9641dab7fe29a2d9929010d6deeb4552d133cb015a1a2054a751afa5e30c",
+      "bytes": 151
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-boot-expected.json": {
+      "sha256": "cfc0de61b542df2df6f6358059129a4e2ff6c9000102b104c61d1c8b7b9871c5",
+      "bytes": 601
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/capture.json": {
+      "sha256": "2c65cdd75ff90be5b4d50f36f5663a96d7321c61064ea4908cfe9ed4b11ee06c",
+      "bytes": 4590
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/events.bin": {
+      "sha256": "66943a6c3c78c4e20d33ea1cd2adbfcf5b759f2e5b41f0462a91e275e7d0e587",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/inventory.bin": {
+      "sha256": "2409c2ff594ac194802bd9a84e7d74c17264a117da55680c551cfa2379847135",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/locals.bin": {
+      "sha256": "854e881bed2e27db9c1ec297117af1a1f79921f91466f3d90111d39df049ab48",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/location_primary.bin": {
+      "sha256": "7e36e83d3f549fb2af319ed3cb8b3fd0978c02460364b1c4848f5271f4ab3f97",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/location_secondary.bin": {
+      "sha256": "4edf5c4ad73db22b13283bb0ab2ee9121635d2c6fc3c6a1218e61056f567a5b5",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-boss-phase2-true-field/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/capture.json": {
+      "sha256": "2787bb56af26120176666c16f2b5ff23ba9e2298c7c4736dc4107ecbd7b9bbec",
+      "bytes": 4512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/events.bin": {
+      "sha256": "66943a6c3c78c4e20d33ea1cd2adbfcf5b759f2e5b41f0462a91e275e7d0e587",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/inventory.bin": {
+      "sha256": "2409c2ff594ac194802bd9a84e7d74c17264a117da55680c551cfa2379847135",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/locals.bin": {
+      "sha256": "5004df5bb447836e0a3311530ab82afc7dfb746aaa6de7672206ddb9c34c21ad",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/location_primary.bin": {
+      "sha256": "7e36e83d3f549fb2af319ed3cb8b3fd0978c02460364b1c4848f5271f4ab3f97",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/location_secondary.bin": {
+      "sha256": "4edf5c4ad73db22b13283bb0ab2ee9121635d2c6fc3c6a1218e61056f567a5b5",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-pre-sword/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/capture.json": {
+      "sha256": "9e5bbdc90311caae918e46ca80171f87ed189312f053c5f070d344f944eb5408",
+      "bytes": 4601
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/events.bin": {
+      "sha256": "66943a6c3c78c4e20d33ea1cd2adbfcf5b759f2e5b41f0462a91e275e7d0e587",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/inventory.bin": {
+      "sha256": "2409c2ff594ac194802bd9a84e7d74c17264a117da55680c551cfa2379847135",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/locals.bin": {
+      "sha256": "3f810ab7a3d0d0b1ab7eb08f4cd0a02d668f0d603ca6880ce387fca60e0232bf",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/location_primary.bin": {
+      "sha256": "7e36e83d3f549fb2af319ed3cb8b3fd0978c02460364b1c4848f5271f4ab3f97",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/location_secondary.bin": {
+      "sha256": "4edf5c4ad73db22b13283bb0ab2ee9121635d2c6fc3c6a1218e61056f567a5b5",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact02/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/capture.json": {
+      "sha256": "25ef3b6cdbf999230cc35c5e3cf19548db35083be0e1f594b390cc544fae2e68",
+      "bytes": 4603
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/events.bin": {
+      "sha256": "66943a6c3c78c4e20d33ea1cd2adbfcf5b759f2e5b41f0462a91e275e7d0e587",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/inventory.bin": {
+      "sha256": "2409c2ff594ac194802bd9a84e7d74c17264a117da55680c551cfa2379847135",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/locals.bin": {
+      "sha256": "a8a92b5f7c429a3d5fc60bf6e1b4978163bf6fb4de9f4cf7e9d312d66eb57f94",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/location_primary.bin": {
+      "sha256": "7e36e83d3f549fb2af319ed3cb8b3fd0978c02460364b1c4848f5271f4ab3f97",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/location_secondary.bin": {
+      "sha256": "4edf5c4ad73db22b13283bb0ab2ee9121635d2c6fc3c6a1218e61056f567a5b5",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact07/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/capture.json": {
+      "sha256": "9b52b05aca6a310da6a12b90bf51e37d5adcdf85e56b4092bc37eeceb736c9e9",
+      "bytes": 4603
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/events.bin": {
+      "sha256": "66943a6c3c78c4e20d33ea1cd2adbfcf5b759f2e5b41f0462a91e275e7d0e587",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/inventory.bin": {
+      "sha256": "2409c2ff594ac194802bd9a84e7d74c17264a117da55680c551cfa2379847135",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/locals.bin": {
+      "sha256": "8dbd6310dabb9a2d15b016f7b30b46a2a2d2de20165425f45e6b1dbcec98306d",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/location_primary.bin": {
+      "sha256": "7e36e83d3f549fb2af319ed3cb8b3fd0978c02460364b1c4848f5271f4ab3f97",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/location_secondary.bin": {
+      "sha256": "4edf5c4ad73db22b13283bb0ab2ee9121635d2c6fc3c6a1218e61056f567a5b5",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact10/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/capture.json": {
+      "sha256": "080d1fb3cef78bc7169899ca791dec4cee8447e91091d7d9959f2984e76bed6c",
+      "bytes": 4604
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/events.bin": {
+      "sha256": "534bbc46cfa547fb5fb3f34f206f866d6b5c3ff43e488f8dbde478bfdf6a5191",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/inventory.bin": {
+      "sha256": "6df6a281e2634a198ed9c2d3a45bc193f182dcd49595038d64443e0c3668b123",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/locals.bin": {
+      "sha256": "c965124140550ee3a292184ff2514120d2edbcd83fc73fbc30931b11b99d151e",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/location_primary.bin": {
+      "sha256": "7e36e83d3f549fb2af319ed3cb8b3fd0978c02460364b1c4848f5271f4ab3f97",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/location_secondary.bin": {
+      "sha256": "4edf5c4ad73db22b13283bb0ab2ee9121635d2c6fc3c6a1218e61056f567a5b5",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-sword-interact12/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/capture.json": {
+      "sha256": "3ce1da8fe063bc57768ed7b63d626e792e58060d57ce33f3c728fd87cc7d8962",
+      "bytes": 4616
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/events.bin": {
+      "sha256": "ce0753d946f10d7d2af351c784aa32572cbefd2105a4eff68da046426a79edad",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/inventory.bin": {
+      "sha256": "6df6a281e2634a198ed9c2d3a45bc193f182dcd49595038d64443e0c3668b123",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/locals.bin": {
+      "sha256": "5b34d946d5bba9f3f28a3864d1502656898546ca7dc05354363532977044aa4c",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/location_primary.bin": {
+      "sha256": "f06d4bbd3d10bc1fdd7bd949a9743522d1ed0ab505e7b531785519b7791d2c87",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/location_secondary.bin": {
+      "sha256": "2f60f37cfbe5f9c15b8f600b88a77e6a7fca3dac1ebd8758b7fe5700de746977",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-before-save/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/capture.json": {
+      "sha256": "32f1289aa1925ad10f3cc8d3570e9309b8af50f7eb465cfdaae3b35a21efcbd0",
+      "bytes": 4643
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/events.bin": {
+      "sha256": "ce0753d946f10d7d2af351c784aa32572cbefd2105a4eff68da046426a79edad",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/inventory.bin": {
+      "sha256": "6df6a281e2634a198ed9c2d3a45bc193f182dcd49595038d64443e0c3668b123",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/locals.bin": {
+      "sha256": "5b34d946d5bba9f3f28a3864d1502656898546ca7dc05354363532977044aa4c",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/location_primary.bin": {
+      "sha256": "f06d4bbd3d10bc1fdd7bd949a9743522d1ed0ab505e7b531785519b7791d2c87",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/location_secondary.bin": {
+      "sha256": "2f60f37cfbe5f9c15b8f600b88a77e6a7fca3dac1ebd8758b7fe5700de746977",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/captures/root-summit-world-true-pre-save/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world-inputs.jsonl": {
+      "sha256": "96faccf3760adcd53683ab9312b23d159f91cb5365181ac8353bc0778d7131a0",
+      "bytes": 1020860
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.json": {
+      "sha256": "9f26abb39e10e199bf25c8ff6de0c5222108840d980c66e2fcc80ef03a224c63",
+      "bytes": 698
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav": {
+      "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+      "bytes": 65536
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/logs/processes.jsonl": {
+      "sha256": "5ef0bc1a0801ad90c1a14060feb676212acf316207241f35278d8c67e78dd5ea",
+      "bytes": 1271
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/saves/melonDS DS/game.srm": {
+      "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+      "bytes": 65536
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0642-game-261008-185117.png": {
+      "sha256": "23ec310201b68d342d5f927fd6badef7b8e8d37a046f037f22d0ec552f624513",
+      "bytes": 40983
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0643-game-261008-185222.png": {
+      "sha256": "fd8578b5b5b97f931a8f549bb3f542bfe7f6eab2b5b723ce005741bf18a3d4e4",
+      "bytes": 41319
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0644-game-261008-185244.png": {
+      "sha256": "cdfa29f7a85d87c86a337bb4dfb6791a5705b841e8afbe58c9176cf018c39fda",
+      "bytes": 40971
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0645-game-261008-185310.png": {
+      "sha256": "b26a821492e9264ea93c978adf43c8766d181f2ccc27631d17e995fc136aa629",
+      "bytes": 38706
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0646-game-261008-185327.png": {
+      "sha256": "00614a8379a3eec1d932f06c64abd9b7306637c0dd61d5a1d1ad16174a6a7e63",
+      "bytes": 38460
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0647-game-261008-185347.png": {
+      "sha256": "9365c2dd87a74d1537ab17eeffabc2b2eac2d6ecdc0b13636e0e0493f5e41712",
+      "bytes": 38708
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0648-game-261008-185410.png": {
+      "sha256": "31b63411d4a4edc2f0af31125a02bbc09d58826bcfa94f069d5cde3c5ec3a206",
+      "bytes": 38938
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0649-game-261008-185432.png": {
+      "sha256": "380de93d3bf1072f5b7d34133e493d9fb720823bf7886b7d1c491305d8ea8943",
+      "bytes": 38885
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0650-game-261008-185455.png": {
+      "sha256": "0db8e23c36e5f7040aeab72b7959635759e4d8d8911a1126b9acfb1353691a93",
+      "bytes": 39000
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0651-game-261008-185519.png": {
+      "sha256": "9f3232dd186f65ace7971dcd135bcbf056f208af98418006ac96500a4012ca0f",
+      "bytes": 41250
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0652-game-261008-185541.png": {
+      "sha256": "51921526b56f8b6a473bbe3f6ee67ce177d413d528d44ad863a1245182d1984c",
+      "bytes": 44074
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0653-game-261008-185646.png": {
+      "sha256": "c539c767e984818dca23f9de850380a93bb7d4d2a48f58cc5bb245c5f9fce9ce",
+      "bytes": 42230
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0654-game-261008-185721.png": {
+      "sha256": "04b9951b684651de5dc201a5e2b8df6a3aaa6be230772da7557b60a9f17059a2",
+      "bytes": 42260
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0655-game-261008-185746.png": {
+      "sha256": "b8aaeb5fbfa8366c0e14350e072381db5152da5aa03396295a6ddfb5b94315bd",
+      "bytes": 42502
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0656-game-261008-185825.png": {
+      "sha256": "5064852c16166dcbccc03f79e1e753b7867683d729f0f2108d8ab141ae2c48ed",
+      "bytes": 42637
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0657-game-261008-185845.png": {
+      "sha256": "4b2aeeecbe0f435043c098d020ae119490e3e7a997bcc2d6dc3fdf05556477be",
+      "bytes": 42584
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0658-game-261008-185903.png": {
+      "sha256": "8c7bd790b6a9c11059a39ee24f6d710d09dd05eec991efd20463d2782c2b18d5",
+      "bytes": 42352
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0659-game-261008-185925.png": {
+      "sha256": "ae18afa93c729ff358dc07c9494f930d3325cd8b0cf56567c84897e4b8f85718",
+      "bytes": 42411
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0660-game-261008-185954.png": {
+      "sha256": "82fcbad8200241225a85ffd6272a4968ef880c3d36c5d776307cad3cea0dadad",
+      "bytes": 42793
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0661-game-261008-190026.png": {
+      "sha256": "12d718a1e65bf9a7699ae8f42f7787dfe84e198c557bb4a08055cd621aa78f23",
+      "bytes": 42671
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0662-game-261008-190109.png": {
+      "sha256": "aee795fa16ba99c2824f398144d7dda84141da93be4c8d7a0f41917673e38c90",
+      "bytes": 39594
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0663-game-261008-190128.png": {
+      "sha256": "aee795fa16ba99c2824f398144d7dda84141da93be4c8d7a0f41917673e38c90",
+      "bytes": 39594
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0664-game-261008-190148.png": {
+      "sha256": "7f7f9b737dc572e86be4c5b03078d15c637f06bdb80c45ae84fc88d5581f8d8b",
+      "bytes": 39768
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0665-game-261008-190215.png": {
+      "sha256": "cad198639dc2afea64f9b1581797c052eaf5ccabe46859d7e0d141cd98a984e9",
+      "bytes": 39385
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0666-game-261008-190236.png": {
+      "sha256": "df2827061310eefca2c1ae7985d6e89e895d025f0498f8f8310d30f10360e271",
+      "bytes": 42552
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0667-game-261008-190307.png": {
+      "sha256": "df2827061310eefca2c1ae7985d6e89e895d025f0498f8f8310d30f10360e271",
+      "bytes": 42552
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0668-game-261008-190331.png": {
+      "sha256": "1d90f2ec1eeccfffe0a471b664f91d44a9a90877476f83690d7021d3675ca2f8",
+      "bytes": 39845
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0669-game-261008-190350.png": {
+      "sha256": "1d90f2ec1eeccfffe0a471b664f91d44a9a90877476f83690d7021d3675ca2f8",
+      "bytes": 39845
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0670-game-261008-190410.png": {
+      "sha256": "1f0ad25257a9bc894245c168fd2bf3288fd0b9b4fbeff8ef27e37252259bf61f",
+      "bytes": 39458
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0671-game-261008-190435.png": {
+      "sha256": "4a5a3bea6dbb1306e6b87bf7f4f84cc1af1494c29671028a56ebd899c4499de6",
+      "bytes": 43023
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0672-game-261008-190454.png": {
+      "sha256": "4ac0b58572b74dae1f5e5d294c2091f1e94eebb860f1a1f075f6d823f82e5c3a",
+      "bytes": 41941
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0673-game-261008-190513.png": {
+      "sha256": "76689c5a953ac4862072624b35bdcb7d52d419ccfd21ed9ab63545d36a53fe47",
+      "bytes": 366
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0674-game-261008-190534.png": {
+      "sha256": "ec8fc9fd0baaa4496538971f2ebd48130d9e180efe260580f3a00549e74bc0b8",
+      "bytes": 69763
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0675-game-261008-190558.png": {
+      "sha256": "4803975141842ec81eb728f10d0f02a523a6bae52d665d0f561f70a429fbbd45",
+      "bytes": 78598
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0676-game-261008-190618.png": {
+      "sha256": "1bfc6b06963e38ac9056d16cdff2bacb500054fb02c9dab06574a66df464e6d4",
+      "bytes": 82721
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0677-game-261008-190651.png": {
+      "sha256": "383a5179df3d85195edec9d184bfa49709786a68669e77970cc5e7bde664ebe0",
+      "bytes": 32427
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0678-game-261008-190706.png": {
+      "sha256": "babba1ae5712ca4b440219e0accd0b0f43442a80513e83400d6be042bd191f50",
+      "bytes": 32236
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0679-game-261008-190725.png": {
+      "sha256": "e55783cb3517927b145e87abcefab1c66da6e62c557041abe3f0b802b80e1f99",
+      "bytes": 32255
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0680-game-261008-190747.png": {
+      "sha256": "aaae4a0c9d6cfe565123778e24fed6adbca9789ab94484fde9d6518bf4b93dca",
+      "bytes": 31488
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0681-game-261008-190808.png": {
+      "sha256": "3a9b2f14d8230e8979ccfb405b9272d31045d7b4007c42fd055d2621a1cf5eea",
+      "bytes": 29916
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0682-game-261008-190900.png": {
+      "sha256": "83d1a90613e82ec79a0110231d606358a4ca537fa2bbe66c64ac3cd34cef147c",
+      "bytes": 29881
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0683-game-261008-190926.png": {
+      "sha256": "9eb49680e3ab8b3eac9c9047b3ea49bf9f8aeaa417b088e698bcf6734ee9b205",
+      "bytes": 26903
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/screenshots/0684-game-261008-190943.png": {
+      "sha256": "dbef44f1375b65a71a0a8edaadd61241f5339edc739db83bec60c2926b5cd6e7",
+      "bytes": 31587
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/session.json": {
+      "sha256": "b45dbb42a8675f290f9edaa1e372c84321a0afa1e2b78138194eca4c41207ac2",
+      "bytes": 1520
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/capture.json": {
+      "sha256": "756e10b910d67372513ce62d7cab4645b21cff2a5908556b903e8b0d1d2cb740",
+      "bytes": 4399
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/events.bin": {
+      "sha256": "ce0753d946f10d7d2af351c784aa32572cbefd2105a4eff68da046426a79edad",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/inventory.bin": {
+      "sha256": "6df6a281e2634a198ed9c2d3a45bc193f182dcd49595038d64443e0c3668b123",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/locals.bin": {
+      "sha256": "5b34d946d5bba9f3f28a3864d1502656898546ca7dc05354363532977044aa4c",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/location_primary.bin": {
+      "sha256": "c1b4b1d8202edfd626b652aa5abc468774bc356dafa91fbf97ce82058e492304",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/location_secondary.bin": {
+      "sha256": "2f60f37cfbe5f9c15b8f600b88a77e6a7fca3dac1ebd8758b7fe5700de746977",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/captures/boot-0/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/comparisons/boot-0-vs-25ea7b4e8403-slot1.json": {
+      "sha256": "7f38677fadd606970e8088cf9365fb503f8f46fcc8165cac6e3fd7fac44537ea",
+      "bytes": 6954
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/config/core-options.cfg": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/config/retroarch.cfg": {
+      "sha256": "ae1090945ffabe28c7e9e05cea1985af5bcbb7f7fb299b13ceb2aaaa403e86cc",
+      "bytes": 3566
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/input.save": {
+      "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+      "bytes": 65536
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/logs/processes.jsonl": {
+      "sha256": "b2087b34f24d5b6861aef444bec0fdbd7801c0909617610ec4bd477e7a69dc7c",
+      "bytes": 1294
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/saves/melonDS DS/game.srm": {
+      "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+      "bytes": 65536
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/screenshots/0000-game-261008-191307.png": {
+      "sha256": "2d73c0df882943b263415d66621cc89d00eca284b1ba4c2e2d5ca4b6211ffdbe",
+      "bytes": 81942
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-01/session.json": {
+      "sha256": "31b32501ef02f18d684e9d85f75ada1b480fe1ab5380341d07bc11cdc8f86038",
+      "bytes": 1778
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/capture.json": {
+      "sha256": "8a9d3ceacf6b82e6b4802f82ff07f27db83a12539cc8f6e02bd4b80580147d72",
+      "bytes": 4399
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/characters.bin": {
+      "sha256": "b4c57534fc8cc9e1a62cf4611b508913b25edf5bdcdc8a6a90c09f3539c21327",
+      "bytes": 672
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/events.bin": {
+      "sha256": "ce0753d946f10d7d2af351c784aa32572cbefd2105a4eff68da046426a79edad",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/gold.bin": {
+      "sha256": "3b69549cb61dc184448582a3c1532cfc94a4ccbe432319ce8bfed0d3f3a8bfc8",
+      "bytes": 4
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/inventory.bin": {
+      "sha256": "6df6a281e2634a198ed9c2d3a45bc193f182dcd49595038d64443e0c3668b123",
+      "bytes": 1388
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/keys.bin": {
+      "sha256": "daa74aba99cba67e348edcd60462523bce346768193fd31fc928ce5ca7392c64",
+      "bytes": 180
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/locals.bin": {
+      "sha256": "5b34d946d5bba9f3f28a3864d1502656898546ca7dc05354363532977044aa4c",
+      "bytes": 512
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/location_primary.bin": {
+      "sha256": "c1b4b1d8202edfd626b652aa5abc468774bc356dafa91fbf97ce82058e492304",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/location_secondary.bin": {
+      "sha256": "2f60f37cfbe5f9c15b8f600b88a77e6a7fca3dac1ebd8758b7fe5700de746977",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/location_tertiary.bin": {
+      "sha256": "f2675859a58605cc615009baf23fff00feae574a259ed63d98c735c49069d6ca",
+      "bytes": 5
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/names.bin": {
+      "sha256": "e42eb31b4185d664885f9db0289c88db1236423f83122d7ad8a3e215c9b81163",
+      "bytes": 112
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/roster_joined.bin": {
+      "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe",
+      "bytes": 10
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/captures/boot-0/techs.bin": {
+      "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da",
+      "bytes": 44
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/comparisons/boot-0-vs-25ea7b4e8403-slot1.json": {
+      "sha256": "9c9a93e04590ad608d4c275e6c75859300d7c10ef347554eacd89d4060492d81",
+      "bytes": 6954
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/config/core-options.cfg": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/config/retroarch.cfg": {
+      "sha256": "2cd405ea181ea0ca557c82b871b88f923c9122a852397f81425727d776482d19",
+      "bytes": 3566
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/input.save": {
+      "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+      "bytes": 65536
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/screenshots/0000-game-261008-191428.png": {
+      "sha256": "2d73c0df882943b263415d66621cc89d00eca284b1ba4c2e2d5ca4b6211ffdbe",
+      "bytes": 81942
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/session.json": {
+      "sha256": "cb842f362fc5ab766200011294b57f0b1c0405d3472b6197f0155369c91aef9a",
+      "bytes": 1527
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/tools/battle_ds.py": {
+      "sha256": "8a78c3c1e87da46352f0aaa3e65d4deeee4461128db60e84fad2c0e10161b194",
+      "bytes": 5017
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/tools/battle_guard.py": {
+      "sha256": "4a7bffd6c4113c111dd9adc5023bcbf4fec61566d1c4a46363fe11d4e1f3fb6c",
+      "bytes": 6780
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/tools/battle_snes.py": {
+      "sha256": "6c4c7a0eafa44d409c5c256ab9295a34240f5865a8acf8f52e928250d89e59d3",
+      "bytes": 7970
+    },
+    "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav": {
+      "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+      "bytes": 65536
+    },
+    "local-data/tools/retroarch/cores/melondsds_libretro.dylib": {
+      "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+      "bytes": 5433432
+    },
+    "src/saveconv/core/retroarch_session.py": {
+      "sha256": "e014f79272306c409180c8ed142be987cfc8dd602affabb559d5bf03b3f33f7b",
+      "bytes": 25890
+    },
+    "src/saveconv/games/chrono_trigger/adapters/ds.py": {
+      "sha256": "f1696abbb40ee8068e61e64a2791ffe337afad6b6b39a54b2178e6fd8d6a0d74",
+      "bytes": 28428
+    },
+    "src/saveconv/games/chrono_trigger/runtime_cli.py": {
+      "sha256": "99dac5735800a5ce44568a74edd043f4e9fa088f11d188e6f47971f7435b0a9f",
+      "bytes": 11489
+    },
+    "src/saveconv/games/chrono_trigger/runtime_harness.py": {
+      "sha256": "0c4647f0f95a03a4a1fce90b4be17bd1d1f311d9a72e355ad13aad16ba13c009",
+      "bytes": 16835
+    },
+    "src/saveconv/games/chrono_trigger/runtime_validation.py": {
+      "sha256": "06d52d5fda537a6b4792a0118edb55d9baf22a64ddc9183b1ec5880c1210c91c",
+      "bytes": 9861
+    },
+    "src/saveconv/games/chrono_trigger/story_state.py": {
+      "sha256": "8926d7fe94bbb2f840383fb3a4c6a4a421bb29b1834e50620a6ac4f786b41128",
+      "bytes": 14765
+    }
+  }
+}

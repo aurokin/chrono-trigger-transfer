@@ -19,7 +19,7 @@ from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
-from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
+from saveconv.core.sidecars.document import SidecarExport, SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import DsSaveAdapter, DsSaveFile
 from saveconv.games.chrono_trigger.adapters.ds_dsv import (
     DsDsvAdapter,
@@ -44,6 +44,7 @@ from saveconv.games.chrono_trigger.planners.story_crossing import (
     report_stage,
 )
 from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
+from saveconv.games.chrono_trigger.planners.summit_return import annotate_report
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
@@ -477,6 +478,7 @@ class SnesToDsDirection:
         template_selection: TemplateSelectionPayload | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
+        sidecar_export: SidecarExport | None = None,
     ) -> SnesToDsExecution:
         """Run SNES-to-DS planning, resolution, and optional patch execution.
 
@@ -485,6 +487,8 @@ class SnesToDsDirection:
         ``sidecar_story`` from the same sidecar feeds the ``story`` report section
         and, for story_history profiles only, the story-history delta planner
         (with the stage-2b and 2d crossings for story_crossing profiles).
+        A summit return additionally requires ``sidecar_export`` from that document;
+        its reverse direction and both slot identities are checked by the planner.
         """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
@@ -514,6 +518,7 @@ class SnesToDsDirection:
             target=template.target_ir,
             baseline=sidecar_story,
             profile=profile,
+            sidecar_export=sidecar_export,
         )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
@@ -553,6 +558,7 @@ class SnesToDsDirection:
                 baseline=sidecar_story,
             ),
         )
+        story = annotate_report(story, resolved)
         template_compatibility = score_template_compatibility(
             source=source_ir,
             target=template.target_ir,

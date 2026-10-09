@@ -21,6 +21,7 @@ from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.core.sidecars.document import (
     SidecarDocument,
     SidecarError,
+    SidecarExport,
     SidecarStory,
     UnreadableSidecarStory,
     build_sidecar_document,
@@ -62,6 +63,7 @@ class SidecarInput:
     # Story ancestor/origin (schema version 2): the story report reads it, and the
     # story_history planner uses it as the return ancestor.
     story: SidecarStory | UnreadableSidecarStory | None = None
+    export: SidecarExport | None = None
 
 
 def locate_sidecars(
@@ -147,6 +149,7 @@ def load_sidecar_input(
         entries=document.entries,
         report=_input_record(paths, path, "applied", None),
         story=document.story,
+        export=document.export,
     )
 
 

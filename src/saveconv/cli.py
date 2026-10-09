@@ -477,6 +477,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             input_wrapper_hint=_selected_input_wrapper_hint(args),
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+            sidecar_export=sidecar_input.export,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -557,6 +558,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+            sidecar_export=sidecar_input.export,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -891,6 +893,7 @@ def _prepare_auto_snes_to_ds_execution(
         ),
         sidecar_entries=sidecar_input.entries,
         sidecar_story=sidecar_input.story,
+        sidecar_export=sidecar_input.export,
     )
     return execution, output_path, report_path, sidecar_paths, sidecar_input
 

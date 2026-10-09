@@ -490,6 +490,7 @@ def _convert(
             input_wrapper_hint="ds-raw",
             sidecar_entries=sidecar.entries,
             sidecar_story=sidecar.story,
+            sidecar_export=sidecar.export,
         )
     else:
         reverse = ds_to_snes.DsToSnesDirection()
@@ -505,6 +506,7 @@ def _convert(
             policy=policy,
             sidecar_entries=sidecar.entries,
             sidecar_story=sidecar.story,
+            sidecar_export=sidecar.export,
         )
     return execution.output_bytes, execution.plan, sidecar
 

@@ -35,8 +35,9 @@ from saveconv.core.plans.conversion_plan import (
     PreservedTargetFeature,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
-from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
+from saveconv.core.sidecars.document import SidecarExport, SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners import summit_return
 from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
 from saveconv.games.chrono_trigger.planners.spekkio_unit import (
     grant_failures,
@@ -117,6 +118,7 @@ def apply_story_history(
     target: ChronoTriggerIr,
     baseline: SidecarStory | UnreadableSidecarStory | None,
     profile: CapabilityProfile,
+    sidecar_export: SidecarExport | None = None,
 ) -> ConversionPlan:
     """Check an anchor, or write the admitted delta of a return; reject on any failure.
 
@@ -142,6 +144,18 @@ def apply_story_history(
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
     crossing = profile.can_write(CROSSING_GROUP)
+    if crossing and summit_return.candidate(source, template):
+        return _summit_plan(
+            plan,
+            source,
+            template,
+            source_slot,
+            template_slot,
+            baseline,
+            sidecar_export,
+            target,
+            profile,
+        )
     records = _record_failures(source, template, crossing=crossing)
     # Crossing checks of the source and template alone; a return runs them with its ancestor.
     pair = (("source", source, source_slot), ("template", template, template_slot))
@@ -173,6 +187,41 @@ def apply_story_history(
         profile=profile,
         table=table,
     )
+
+
+def _summit_plan(
+    plan: ConversionPlan,
+    source: StoryRecord,
+    template: StoryRecord,
+    source_slot: bytes,
+    template_slot: bytes,
+    baseline: SidecarStory | UnreadableSidecarStory | None,
+    export: SidecarExport | None,
+    target: ChronoTriggerIr,
+    profile: CapabilityProfile,
+) -> ConversionPlan:
+    plan = summit_return.label_plan(plan)
+    if not isinstance(baseline, SidecarStory):
+        return _rejected(plan, ["summit return requires a readable story sidecar"])
+    ancestor = _ancestor(baseline, source.format_id)
+    if isinstance(ancestor, str):
+        return _rejected(plan, [ancestor])
+    hop = (ancestor, source, template)
+    reasons = [
+        *_player(plan, target, profile),
+        *summit_return.context_failures(
+            plan, baseline, export, source.format_id, template.format_id
+        ),
+        *summit_return.role_failures(hop, baseline),
+        *summit_return.item_failures(source_slot, template_slot, source),
+    ]
+    if settled_slot_sha256(template_slot, template.format_id) != baseline.origin_settled_sha256:
+        reasons.append("template differs from the recorded origin (fork)")
+    if reasons:
+        return _rejected(plan, reasons)
+    planned = summit_return.build_plan(plan, source, template, template_slot)
+    failures = summit_return.output_failures(planned, hop, source_slot, template_slot)
+    return _rejected(plan, failures) if failures else planned
 
 
 def _spekkio_plan(

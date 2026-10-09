@@ -14,7 +14,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
-| Denadoro summit | Native DS `60` award/world save and two mapped fresh loads qualified; SNES control and native revisit in progress; narrow Tata returns pass three reachable consumers | Complete paired controls and full coupled consumer traces, guarded admission, both direct conversions and actual return orders |
+| Denadoro summit | Paired native `60` award/world saves and exact fresh loads qualified; DS completed-room/sword/wind consumer qualified; narrow Tata returns pass three reachable consumers | SNES revisit, separate guarded summit admission, both direct conversions and actual return orders |
 | Hero Medal and Bent Hilt | Static producers identified; no new admission | Separate `60 → 66` Tata-house and `66 → 69` Frog boundaries; establish native keys/ordinary items, recruitment and event/location coupling before implementation |
 | Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
@@ -43,10 +43,20 @@ counter tail must not be widened to accept summit saves.
 
 The [native DS producer record](../docs/implementation/native-denadoro-summit-ds-validation.md)
 separates its completed award/save/reload scope from later revisit inputs.
-Its game-written world endpoint has `2050=02`, outside the original strict
-world predicate; native flag traces support a separate read-classification
-change, with the original audit failure retained. This supplies no new summit
-conversion ownership or converted-family ancestry.
+The [paired SNES producer](../docs/implementation/native-denadoro-summit-snes-validation.md)
+also passes one world save and strict ten-region fresh reload. Its physically
+external selected-slot checksum is accounted separately from unowned bytes.
+The [DS revisit](../docs/implementation/native-denadoro-summit-ds-consumer-validation.md)
+passes the completed chamber, former sword area and native wind return; its
+premature prompt walking failure remains retained. SNES revisit is next.
+
+The DS endpoint has `2050=02`. The integrated
+[read classification](../docs/implementation/ds-world-mode-read-validation.md)
+accepts exact `00/02`, with a separate fresh probe showing static `02` and
+working `00`. Original failures remain historical. No new summit conversion
+ownership or converted-family ancestry follows. The next transport contract
+requires original matching `5D` sidecars/templates, complete Bent Sword
+accounting and actual played `60` converted outputs in both orders.
 
 ## Completion gates
 

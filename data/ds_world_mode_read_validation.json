@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "scope": "Native DS worldflag readclassification00/02, separate from newstory/writeownership",
+  "original_failed_report": "data/native_denadoro_summit_ds_validation.json",
+  "original_predicate_failure_retained": true,
+  "decision": {
+    "2050_read_values": [
+      0,
+      2
+    ],
+    "2050_field_to_world_output": 0,
+    "2050_world_to_world_template_owned": true,
+    "savepoint2050_value2_rejected": true,
+    "other_mode_latch_copy_map_guards_unchanged": true,
+    "new_story_event_inventory_ownership": false,
+    "new_normalization_or_origin_hash_masks": false
+  },
+  "native_endpoint_sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+  "native_frozen_mode": {
+    "204A": 5,
+    "2050": 2,
+    "2129": 0
+  },
+  "fresh_R3": {
+    "frame": 1960,
+    "map": "1F1",
+    "actual_world": [
+      49,
+      74
+    ],
+    "normal_mapped_regions": 11,
+    "cleanup": "Original exacteight character triples declared beforelaunch; no additional masks",
+    "keys180_exact": true,
+    "brackets_identical": true,
+    "static_flag": {
+      "cpu": "020FCBDE",
+      "value": 2
+    },
+    "working_flag": {
+      "pointer_cell_cpu": "0207B520",
+      "actual_pointer_cpu": "021DE000",
+      "offset_hex": "282",
+      "actual_flag_cpu": "021DE282",
+      "value": 0
+    },
+    "qualification": "Static/saved2 and activeworking0 are separate values/layouts. No copied/preservedworking2 claim. Stable paused brackets are executed by pinnedhelper; no independent RPCtranscript."
+  },
+  "journal": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-03/actions.jsonl",
+    "sha256": "75244108883544dfc945a5186b4ce6892f0c3095db0a59efbdef4b46120cbcd6",
+    "bytes": 4240,
+    "lines": 30,
+    "paired_boot_inputs": 13,
+    "last_frame": 1960,
+    "no_logged_inputs_after_boot_capture": true,
+    "unmatched_starts": 0,
+    "frame_gaps": 0,
+    "pair_or_increment_mismatches": 0,
+    "event_counts": {
+      "launch": 1,
+      "step-start": 13,
+      "step": 13,
+      "capture": 1,
+      "screenshot": 1,
+      "stop": 1
+    }
+  },
+  "isolated_code_commit": "66f30aca925738dad0242b0e5a3bcca737027011",
+  "isolated_checks": [
+    {
+      "name": "ruff",
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0,
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-ruff-v1.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "qualification": "Offline code check; not gameplay proof."
+    },
+    {
+      "name": "types",
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-types-v1.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c",
+        "bytes": 30
+      },
+      "qualification": "Offline code check; not gameplay proof."
+    },
+    {
+      "name": "complexity",
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0,
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-complexity-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "qualification": "Offline code check; not gameplay proof."
+    },
+    {
+      "name": "pytest",
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-pytest-v1.log",
+        "sha256": "7c389908232df23b26e9e6f1adda39bdb40adeecf6e273ae8d7bd359a2c9ed16",
+        "bytes": 14021
+      },
+      "qualification": "Offline code check; not gameplay proof."
+    }
+  ],
+  "isolated_coverage": {
+    "statements": 10940,
+    "missing_statements": 0,
+    "branches": 3240,
+    "partial_branches": 0,
+    "percent": 100,
+    "source_unchanged_during_test_execution": true,
+    "qualification": "Coverage and passing checks establish only their observed code behavior, not faithful wholecampaign transport."
+  },
+  "read_impact": "Otherwisevalid experimentalhistory/crossing worldanchors/returns may newlyaccept2050=2; alltheir otherguards stillapply. Defaultownershipunchanged; summit60crossing remainsrejected until separatefamilyimplementation.",
+  "limits": [
+    "Normal mapped boot capture excludes saved2050. Separate bounded static/working probe supplies only these native boot flag observations.",
+    "Pinned helper implements paused within-bracket status/frame/where stability and exact two complete brackets; retained output is not an independent low-level RPC transcript.",
+    "No logged postboot inputs and pinned helper has no input implementation; journal is not an exhaustive independent external-controller trace.",
+    "Original native failed world-predicate report remains retained; this audit does not rewrite it or decide new ownership/profile admission.",
+    "Native reference only: no converted mode2 receiving, full campaign, later story, audio or full replay guarantee. No whole live-save/count/timer/unmapped bytes claimed.",
+    "Convertedmode2receivinggameplay, everyworld/counterconsumer, audio/fullreplay/latercampaign notqualified."
+  ],
+  "bindings": [
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-world-mode-r3-review-v1.json",
+      "sha256": "8a7d894d54f9ad6a71b3985553a907c2851f2dace987ff290b40c98fea9b6765",
+      "bytes": 20668
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-world-mode-r3-review-v1.md",
+      "sha256": "752bd06d83ddad4a47ae66115c5419cb998f400581a5befe49fd2e4715ae9d85",
+      "bytes": 3287
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-ds-world-mode-r3-live01.json",
+      "sha256": "812af94a091b32418e5f0aefcf1c8f3288dcf67b869fbb42f28d6863a8575bfc",
+      "bytes": 2141
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-world-mode-live-read-protocol-v1.json",
+      "sha256": "6840a51141d80421609eeee923300d5b5c8d22745a963b9f4a4c597851254a9e",
+      "bytes": 6115
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-world-mode2-preflight.json",
+      "sha256": "0731d23621e39451d60d19c6db3b016eeef23ad6d6e12ff51ac53da6d5d9984a",
+      "bytes": 38395
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-world-mode2-preflight.md",
+      "sha256": "0f70c3a9bc1b758d64f35b9ed3d992b82c80da6280eaf470355b1f5c8c01188a",
+      "bytes": 3707
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-read-impact-v1.json",
+      "sha256": "bc7223621f7ac7faf7da0ed8c56f1c274d949eefbf2a8543dfd54e40b2d43822",
+      "bytes": 12380
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-read-impact-v1.md",
+      "sha256": "674e9ff17f82790c7cc03b13f6c6f4a75ffe153a105373ec11acfc5d292d6250",
+      "bytes": 4292
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-validation-v1.json",
+      "sha256": "74a359abe4f90cbf8df06d6a1f44d136e9ad2702d3726647460718ef767af961",
+      "bytes": 7664
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-validation-v1.md",
+      "sha256": "b590cc3e0221dba58ba5a86aa01ee81907344528be6cad03a12a830ec4149de7",
+      "bytes": 1440
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-ds-world-mode-r3-prelaunch01.json",
+      "sha256": "82bde9484585ef5d6c40010860f0ee25d84ea34ec8521073f8b97900bfd462d4",
+      "bytes": 1313
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-ds-world-mode-r3-boot-reviewed01.json",
+      "sha256": "348432eb25d36122fa35af13063ddd2f8dc9cfc821e9d4fbf89c1a86f85afc85",
+      "bytes": 1389
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-ds-world-mode-r3-stop01.json",
+      "sha256": "e8a0edae9ac3976cf5d7a71e0eb5e578dfa680654d518b4e9b6aff13c62aae5a",
+      "bytes": 1367
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-ds-world-mode-r3-held01.json",
+      "sha256": "75242a038b519aadaa3db1f113698cb1224608715eec11b15ff0be3a18cdba5b",
+      "bytes": 639
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-ruff-v1.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-types-v1.log",
+      "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c",
+      "bytes": 30
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-complexity-v1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/world-mode2-code-pytest-v1.log",
+      "sha256": "7c389908232df23b26e9e6f1adda39bdb40adeecf6e273ae8d7bd359a2c9ed16",
+      "bytes": 14021
+    }
+  ],
+  "main_integration": {
+    "reader_commit": "21a1eed",
+    "flag_commit": "9ba80fec2cb17beac81b5d948f0c5b916d2a052a",
+    "source_unchanged_during_checks": true,
+    "source_hashes": {
+      "src/saveconv/games/chrono_trigger/navigation/world_live.py": "d90fe26159f6947be6b7c655950383c51a0125f5d19928cdb908747c265f4553",
+      "src/saveconv/games/chrono_trigger/story_state.py": "2d004b326bf729046e05cb30a4185fee71c5be20677d3bb980281b5689bf33aa"
+    },
+    "checks": {
+      "ruff": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/main-integrated-ruff01.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19,
+        "exit_code": 0
+      },
+      "types": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/main-integrated-types01.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c",
+        "bytes": 30,
+        "exit_code": 0
+      },
+      "complexity": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/main-integrated-complexity01.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "exit_code": 0
+      },
+      "pytest": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/main-integrated-pytest01.log",
+        "sha256": "6192b0282539af1916d3faa92de7f6e80c763f3afa6281481a6e04d55cde259b",
+        "bytes": 14181,
+        "exit_code": 0
+      }
+    },
+    "pytest": {
+      "passed": 3173,
+      "skipped": 0,
+      "statements": 10956,
+      "missing": 0,
+      "branches": 3242,
+      "partial": 0,
+      "coverage_percent": 100
+    },
+    "qualification": "Software behavior under these checks; not convertedreceiving/wholecampaign proof."
+  }
+}

@@ -110,6 +110,12 @@ as a played loop confirmed.
   later recruitment and travel, optional histories and repeated switches through
   an ending remain unproven. First prison-parcel acceptance is not prison escape
   or future-era transport.
+  Paired native summit `60` award/save/reload controls and the
+  [DS completed-room revisit](../implementation/native-denadoro-summit-ds-consumer-validation.md)
+  pass; SNES revisit and summit transport remain pending. The integrated
+  [DS world reader](../implementation/ds-world-exit-reader-validation.md) and
+  [native flag classification](../implementation/ds-world-mode-read-validation.md)
+  add no summit story ownership.
 - **Independent limited release (CT-024):** advertised scenarios need independent
   reproduction, explicit version/core coverage and usable loss/recovery guidance.
   Packaging and output-safety work are implemented; these do not close the gate.

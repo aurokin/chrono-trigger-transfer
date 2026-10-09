@@ -63,8 +63,10 @@ coordinate/matcher flags, with explicit native bit-`02` producers and consumers.
 The checksum-valid native `[5,2,0]` endpoint and ordinary fresh world loads
 support recognizing exact `00/02` in the world-read predicate. They do not
 establish a new conversion write rule. Mapped boot regions exclude `2050`,
-so direct static/working live-byte reads and exact producer attribution remain
-unverified. The original failure must remain retained after any predicate fix.
+so they do not supply direct static/working live-byte evidence. A separate
+[fresh R3 probe and read-classification fix](ds-world-mode-read-validation.md)
+now qualify static `02` and active working `00`; exact attribution of the
+original saved-bit producer remains unverified. The original failure is retained.
 
 Rebuild the curated metadata from the matching original checkout with:
 
@@ -73,6 +75,7 @@ python3 local-data/runtime-probe/native-denadoro-summit-20261008/audit/build-ds-
 ```
 
 The builder verifies 231 bound artifacts and fixed journal prefixes. It publishes
-derived metadata only. No summit transport admission, converted ancestry,
-no-repeat summit consumer, audible playback, full replay or later campaign
-acceptance follows from this native result.
+derived metadata only. The later [native no-repeat revisit](native-denadoro-summit-ds-consumer-validation.md)
+and [paired SNES producer](native-denadoro-summit-snes-validation.md) have separate
+records. No summit transport admission, converted ancestry, audible playback,
+full replay or later campaign acceptance follows from this producer record.

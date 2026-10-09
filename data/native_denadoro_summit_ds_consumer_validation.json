@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "scope": "Native DS unsaved summit no-repeat consumer after independent fresh load; converted ancestry and transport excluded",
+  "source_frozen_sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+  "producer_record": "data/native_denadoro_summit_ds_validation.json",
+  "source_ancestry": "Independent native control, not an actual converted campaign ancestor",
+  "journal": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-reload-02/actions.jsonl",
+    "sha256": "00b596fe6489a302a6f499fcd0f35780effdd36d98d3b1b920671e87e1d8784f",
+    "bytes": 305631,
+    "lines": 2000,
+    "end_frame": 23221,
+    "previous_cutoff_frame": 17427,
+    "previous_prefix_bytes": 203788,
+    "previous_prefix_sha256": "4f577c0ceba80b63d66ef7261a6c99bdac39558d364c8b7c9afcda741f899c27",
+    "preliminary_cutoff_frame": 22483,
+    "preliminary_prefix_bytes": 300771,
+    "preliminary_prefix_sha256": "19efc79de0e4b64b7548783c881aafade04751f9bc366d93e98f0fe09fd9acc9",
+    "total_paired_inputs": 896,
+    "review_paired_inputs": 306,
+    "review_frames": 5794,
+    "unmatched_starts": 0,
+    "frame_gaps": 0,
+    "pair_or_increment_mismatches": 0,
+    "event_counts": {
+      "launch": 1,
+      "step-start": 896,
+      "step": 896,
+      "capture": 20,
+      "screenshot": 186,
+      "stop": 1
+    },
+    "fully_stopped_journal": true
+  },
+  "review_intervals": [
+    {
+      "start": 1960,
+      "end": 9109,
+      "post_boot_pairs": 299
+    },
+    {
+      "start": 9109,
+      "end": 17427,
+      "pairs": 278
+    },
+    {
+      "start": 17427,
+      "end": 23221,
+      "pairs": 306
+    }
+  ],
+  "observed_lower_route": {
+    "08e": {
+      "initialized_frame": 3289,
+      "enemy_slots": [
+        {
+          "slot": 3,
+          "id_hex": "74",
+          "max_hp": 146
+        },
+        {
+          "slot": 7,
+          "id_hex": "71",
+          "max_hp": 146
+        },
+        {
+          "slot": 9,
+          "id_hex": "71",
+          "max_hp": 146
+        }
+      ],
+      "confirmations": {
+        "physical": 2,
+        "Fire": 1,
+        "Aura": 1
+      },
+      "effects": "MarleMP20 to19, LuccaHP144 to235 after queued healing; LuccaMP2 to0. No exclusive43Firedamage attribution.",
+      "rewards": {
+        "EXP": 64,
+        "TP": 4,
+        "Gold": 160
+      },
+      "true_field_frame": 5809,
+      "residual_record": "Slot3 retainsHP103 after rewards/field; no all-enemy-zero or invented inactive-bit semantics.",
+      "growth": "Crono and reserveRobo14 to15; activeEXP+64/TP+4, reserveRobo/FrogEXP+48."
+    },
+    "field_item": {
+      "retained_failure": "FirstA move/reorder swappedEther/Potion; misnameduse01 at6237 consumednothing/MP0 unchanged.",
+      "restored1388_exact_frame": 6309,
+      "AthenaWater": "First-stage selection canceled/no-use.",
+      "actual_use_frame": 6717,
+      "item": "Ether",
+      "ds_ordinary_id_hex": "4004",
+      "canonical_snes_id_hex": "C0",
+      "root_review_namespace_qualification": "Its native_ordinary_id192 is canonicalSNESC0, not nativeDS4004; original retained.",
+      "quantity": [
+        3,
+        2
+      ],
+      "recipient": "Lucca",
+      "MP": [
+        0,
+        10
+      ],
+      "inventory_relative_offset": 1042,
+      "derived_zoom": "Not native screenshot/semanticproof."
+    },
+    "092": {
+      "initialized_frame": 7931,
+      "enemy": {
+        "slot": 5,
+        "id_hex": "33",
+        "max_hp": 110
+      },
+      "physical_confirmation_attempts": 3,
+      "damage_qualification": "HP110 to13 after Crono window;13 persists through Marle window;0 afterLucca window. Marle hit not proved; no exclusive simultaneous effect attribution.",
+      "enemy_zero_frame": 8741,
+      "rewards": {
+        "EXP": 39,
+        "EXP_evidence": "Independently viewed retained0059 at8741; closes initial operator unviewed limit.",
+        "TP": 2,
+        "Gold": 125
+      },
+      "true_field_frame": 9109,
+      "growth": "ActiveEXP+39/TP+2; reserveRobo/FrogEXP+29; allparty alive."
+    }
+  },
+  "observed_middle_route": {
+    "093": {
+      "initialized_frame": 11184,
+      "enemies": [
+        {
+          "slot": 3,
+          "id_hex": "33",
+          "max_hp": 110
+        },
+        {
+          "slot": 5,
+          "id_hex": "33",
+          "max_hp": 110
+        }
+      ],
+      "physical_confirmation_attempts": 4,
+      "AuraC": {
+        "actor": "Marle",
+        "tech_hex": "09",
+        "cost": 1,
+        "recipient": 0,
+        "target_frame": 11490,
+        "result_frame": 11614,
+        "qualification": "Crono183 to165 during concurrent native damage; queued Aura resolves262 by11824, not immediate confirm proof. Marle19 to18."
+      },
+      "queued_damage": "Slot3 HP110 to16 by11394, then0 by12004; slot5 HP110 to18 by12514 then0 by12904. Attribution is bounded by owner/target windows, not assumed every queued input hit immediately.",
+      "rewards": {
+        "EXP": 78,
+        "EXP_frame": 13084,
+        "TP": 4,
+        "TP_frame": 13148,
+        "Gold": 250,
+        "Gold_frame": 13212
+      },
+      "true_field_frame": 13456
+    },
+    "090_upper": {
+      "initialized_frame": 14737,
+      "enemies": [
+        {
+          "slot": 3,
+          "id_hex": "33",
+          "max_hp": 110
+        },
+        {
+          "slot": 4,
+          "id_hex": "33",
+          "max_hp": 110
+        },
+        {
+          "slot": 7,
+          "id_hex": "08",
+          "max_hp": 94
+        }
+      ],
+      "Lightning": {
+        "actor": "Crono",
+        "tech_hex": "07",
+        "cost": 2,
+        "actual_target": 3,
+        "target_frame": 14833,
+        "MP": [
+          18,
+          16
+        ],
+        "target_zero_frame": 15181,
+        "qualification": "Selection/result first remainsHP110 at15017; later zero after queued settlement."
+      },
+      "physical_confirmations": [
+        {
+          "actor": "Marle",
+          "target": 4,
+          "target_frame": 15057,
+          "HP": [
+            110,
+            54
+          ],
+          "settled_frame": 15461
+        },
+        {
+          "actor": "Crono",
+          "target": 4,
+          "target_frame": 16087,
+          "HP": [
+            54,
+            0
+          ],
+          "settled_frame": 16391
+        }
+      ],
+      "Fire": {
+        "actor": "Lucca",
+        "tech_hex": "13",
+        "cost": 2,
+        "actual_target": 7,
+        "target_frame": 15277,
+        "MP": [
+          10,
+          8
+        ],
+        "MP_debit_frame": 15701,
+        "target_zero_frame": 15941,
+        "qualification": "Confirmation15461 stillMP10/HP94; delayedMP/damage proved by later neutral observations."
+      },
+      "rewards": {
+        "EXP": 105,
+        "EXP_frame": 16571,
+        "TP": 6,
+        "TP_frame": 16635,
+        "Gold": 350,
+        "Gold_frame": 16699,
+        "ordinary_drop": "Panacea+1",
+        "drop_frame": 16763,
+        "native_ds_id_hex": "400A",
+        "inventory_count_offset": 1054,
+        "quantity": [
+          7,
+          8
+        ]
+      },
+      "true_field_frame": 17007
+    },
+    "field_Aura": {
+      "actor": "Marle",
+      "tech_hex": "09",
+      "cost": 1,
+      "recipient": "Marle",
+      "recipient_frame": 17361,
+      "confirm_inputs": [
+        "a:6",
+        "none:60"
+      ],
+      "full_capture_frame": 17427,
+      "HP": [
+        137,
+        228
+      ],
+      "MP": [
+        18,
+        17
+      ],
+      "menu_closed": false,
+      "qualification": "Image0136 still displays recipient UI and next-cast17 to16 preview. No second heal/menuclosure claim; later Bexit excluded. Last all-eleven battle cache at17007 retains137/18 and is not the authoritative post-field-heal character state. A later stale cache must not be treated as new damage or MP loss.",
+      "menu_sequence": "X8/none120 mainmenu17135, ordinary navigation to Crono Tech17287; R4/none20 selectsMarle Tech17311. No Crono Aura claim."
+    }
+  },
+  "observed_final_route": {
+    "090_lower": {
+      "initialized_frame": 18565,
+      "enemy_slots": [
+        3,
+        7
+      ],
+      "native_enemy_id": 51,
+      "maximum_hp": 110,
+      "lightning_list_frame": 18613,
+      "lightning_target_frame": 18647,
+      "lightning_mp_debit_frame": 18771,
+      "first_enemy_zero_frame": 19065,
+      "fire_list_frame": 18833,
+      "fire_final_target_frame": 18881,
+      "fire_mp_debit_frame": 19245,
+      "second_enemy_zero_frame": 19425,
+      "rewards": {
+        "exp": 78,
+        "tp": 4,
+        "gold": 250,
+        "independently_viewed_exp_frame": 19605,
+        "independently_viewed_tp_frame": 19725,
+        "independently_viewed_gold_frame": 19789
+      },
+      "true_field_frame": 20033,
+      "queued_effect_qualification": "Confirmation did not immediately imply execution: enemy3 remained110 at18771; LuccaMP8 and enemy7HP110 remained at19065. Later MP6 at19245 and enemy7zero19425 resolve the queue. Initial stale field cache18325 Marle137/18 is not new loss; rebuilt18445 and initialized18565 Marle228/17. Actual native Marle HP228->208 during battle. No exclusive damage attribution from menu requests."
+    },
+    "097_completed_consumer": {
+      "entry_frame": 22053,
+      "chamber_frame": 22125,
+      "empty_sword_area_frame": 22228,
+      "single_interaction_frame": 22292,
+      "prompt": "Ride the wind?",
+      "prompt_state_after_failed_walk": "No selected at22483",
+      "held_regions_entry_to_final": [
+        "events",
+        "characters",
+        "inventory",
+        "keys",
+        "techs",
+        "names",
+        "roster_joined",
+        "gold"
+      ],
+      "no_repeat_scope": "No repeated boss, sword award or player/story change observed in this actual native completed room/sword-area visit; a native wind prompt and return occur. No blank/no-dialogue consumer claim.",
+      "actual_world": {
+        "map": 497,
+        "x": 49,
+        "y": 74,
+        "stable_where_frames": [
+          23161,
+          23221
+        ],
+        "fully_rendered_image_frame": 23221
+      },
+      "cached_locations": {
+        "location_primary": {
+          "map": 497,
+          "x": 53,
+          "y": 63,
+          "facing": 1
+        },
+        "location_secondary": {
+          "map": 151,
+          "x": 8,
+          "y": 0,
+          "facing": 1
+        },
+        "location_tertiary": {
+          "map": 151,
+          "x": 5,
+          "y": 27,
+          "facing": 4
+        }
+      },
+      "post_amendment_inputs": [
+        {
+          "token": "up:4",
+          "frame_before": 22483,
+          "frame_after": 22487
+        },
+        {
+          "token": "none:10",
+          "frame_before": 22487,
+          "frame_after": 22497
+        },
+        {
+          "token": "a:4",
+          "frame_before": 22497,
+          "frame_after": 22501
+        },
+        {
+          "token": "none:60",
+          "frame_before": 22501,
+          "frame_after": 22561
+        },
+        {
+          "token": "none:120",
+          "frame_before": 22561,
+          "frame_after": 22681
+        },
+        {
+          "token": "none:120",
+          "frame_before": 22681,
+          "frame_after": 22801
+        },
+        {
+          "token": "none:120",
+          "frame_before": 22801,
+          "frame_after": 22921
+        },
+        {
+          "token": "none:120",
+          "frame_before": 22921,
+          "frame_after": 23041
+        },
+        {
+          "token": "none:120",
+          "frame_before": 23041,
+          "frame_after": 23161
+        },
+        {
+          "token": "none:60",
+          "frame_before": 23161,
+          "frame_after": 23221
+        }
+      ],
+      "ordinary_lower_cave_exit_succeeded": false
+    }
+  },
+  "raw_and_normalized": "Full512 baseline1EE13->11 only; normalized events excluding14C/1EC/1EE held. Counter60, whole00700,07403,0F320,1F310 held. Full44 tech, ordinary bag1388,keys180,names112,roster/joined10 held throughout sampled full captures. Gold9364->9614 reflects reward; all7 player deltas reported separately. From097entry full512 and player groups exact through world.",
+  "consumer_held_regions": [
+    "events",
+    "characters",
+    "inventory",
+    "keys",
+    "techs",
+    "names",
+    "roster_joined",
+    "gold"
+  ],
+  "player_observation": {
+    "actual_final_HUD_HP": [
+      220,
+      208,
+      210
+    ],
+    "actual_final_HUD_MP": [
+      14,
+      17,
+      6
+    ],
+    "all_seven_ledgers_independently_reviewed": true,
+    "qualification": "Ascent battles, one Ether and healing changed player resources and growth. Consumer-entry to final player groups held."
+  },
+  "retained_failures": [
+    "FirstA move/reorder swappedEther/Potion; misnameduse01 at6237 consumednothing/MP0 unchanged.",
+    "Its native_ordinary_id192 is canonicalSNESC0, not nativeDS4004; original retained.",
+    {
+      "kind": "operator_policy_deviation",
+      "frame_before": 22292,
+      "frame_after": 22483,
+      "journal_lines": [
+        1950,
+        1952,
+        1954,
+        1956,
+        1958,
+        1960,
+        1962,
+        1964,
+        1966,
+        1968
+      ],
+      "description": "Unexpected Ride the wind? prompt was followed prematurely by an ordinary walking route despite pause-on-unexpected-dialogue rule. Down-only/neutral191frames, no A, map097/position8.5,7.996 held; No selected. Route nav-failed, not cave-exit success. Corrective native wind amendment declared before Up/Yes/confirm; original attempt preserved."
+    },
+    {
+      "kind": "misleading_capture_label",
+      "label": "revisit097-empty-interaction01",
+      "frame": 22292,
+      "description": "Actual image is Ride the wind? dialogue, not empty/no-dialogue. Parent amended scoped native consumer expectation."
+    },
+    {
+      "kind": "stale_field_battle_cache",
+      "frame": 18325,
+      "description": "Post-Aura old Marle137/18 battle cache; fresh initialization proves228/17. No new HP/MP loss asserted from stale field record."
+    }
+  ],
+  "stopped_lifecycle": {
+    "operator_stop_artifact": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-ds-revisit-r2-stop01.json",
+      "sha256": "113a3e87f69bfb10ee1e63b4b449da9b4a9d6f9c9393530b7420d39ca44c84ff",
+      "bytes": 1369
+    },
+    "operator_reported_pid": 99125,
+    "operator_reported_caffeinate_pid": 99126,
+    "operator_reported_processes_exited": true,
+    "operator_reported_port_free": true,
+    "zero_reported_control_failures": true,
+    "input_frozen_and_stopped_working_hash_independently_held": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+    "qualification": "Read retained stop report and hashed stopped files; no independent live process or port calls."
+  },
+  "limits": [
+    "Native-only unsaved R2 consumer; no new normal save, transport acceptance, converted lineage, audio, later story or full replay.",
+    "Mapped capture overlays do not establish whole-save validity/checksums, live count/time, uncaptured world copies or live native mode2050. No checksum repair or synthetic checksum evidence.",
+    "Sampled full regions and all11 paused snapshots plus exact journal pairs cannot establish inputs never omitted from the journal; no exhaustive external-controller trace is supplied.",
+    "Original eight boot cleanup contract qualified by earlier independent audits; no additional masks inferred.",
+    "No ordinary097 lower cave exit success. Only separately amended native wind return is observed."
+  ],
+  "independent_artifact_bindings_verified": 176,
+  "bindings": [
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-revisit-lower-review-v1.json",
+      "sha256": "59b6beb71d139edb6a088e65e81ca7ae9302b79721d0549a073db2295b3e6ab7",
+      "bytes": 315519
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-revisit-lower-review-v1.md",
+      "sha256": "aaf9145b874bd814d928a398a84ed1ffc20635ce035836a13eb9fc33e56a0412",
+      "bytes": 4712
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-revisit-upper-review-v1.json",
+      "sha256": "a47fc0941482add5c64251ffea96f7691186fb65ab11856e0cdd88c1dbde9fa8",
+      "bytes": 268500
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-revisit-upper-review-v1.md",
+      "sha256": "4ec510e5e2a855a39adefd66c15e4a0bb78cc8831ee8908ca9e9492be52c3dec",
+      "bytes": 4746
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-revisit-final-review-v1.json",
+      "sha256": "ba93f7f04b3433c3b866027eade4232cc56a10bfa9e65dab9c242233fc917fea",
+      "bytes": 195439
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-summit-revisit-final-review-v1.md",
+      "sha256": "18be74a3ac7262f5a447c4826017afc9514b97ee3592bc223a08dd0cdf626072",
+      "bytes": 4272
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-revisit097-consumer-policy01.json",
+      "sha256": "ea94cfabad93c02b260c190edb0fcee481b4a8fee73f1656d5d73961fce8a7a8",
+      "bytes": 1860
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-revisit097-consumer-interaction-amendment01.json",
+      "sha256": "6f8464f9152c132833dec1e0515747be54270b42b9c50701e15f7c3d15072239",
+      "bytes": 1464
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-revisit097-native-wind-amendment01.json",
+      "sha256": "5f08c4d4e68a69149192747767633ce2a5dfd2745c05d0e713add5c80b0b76ad",
+      "bytes": 2345
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-revisit097-endpoint-review01.json",
+      "sha256": "c90a6f76875ec84a69c5d4ad4126797426d8e67aedeb7cdf2425c94ac8a112e9",
+      "bytes": 1938
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-audit/root-ds-revisit-r2-stop01.json",
+      "sha256": "113a3e87f69bfb10ee1e63b4b449da9b4a9d6f9c9393530b7420d39ca44c84ff",
+      "bytes": 1369
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/build-ds-consumer-record.py",
+      "sha256": "ca8512bcd827b59ed16d51d07b8dcd4ac14603cc5d7bd2c71bf0f227351c5161",
+      "bytes": 3686
+    }
+  ]
+}

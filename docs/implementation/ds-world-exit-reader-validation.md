@@ -7,6 +7,11 @@ production reader was
 `d90fe26159f6947be6b7c655950383c51a0125f5d19928cdb908747c265f4553`.
 It remained unchanged throughout both sessions. Main source was unchanged.
 
+The qualified extension was subsequently integrated in main commit `21a1eed`.
+Combined checks with the world-flag read fix passed 3173 tests with zero skips,
+full statement/branch coverage, Ruff, basedpyright and Xenon. The original
+runtime evidence still refers to its isolated captured revision and hashes.
+
 The curated record is
 [data/ds_world_exit_reader_runtime_validation.json](../../data/ds_world_exit_reader_runtime_validation.json).
 It binds the pre-input protocol, helpers and amendments, actual imports,

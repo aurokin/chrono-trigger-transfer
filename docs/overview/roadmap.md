@@ -66,9 +66,15 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    Resolve the original `086` predicate before calling the four-consumer gate
    complete. [Live world-exit routing](../implementation/live-world-navigation-validation.md)
    now reads validated current-world flags and checks the selected native matcher;
-   both preserved USA world `1F1` saves pass entry and ordinary return. DS entry on
-   other worlds and unvisited-world lookahead need further qualification.
-   Later Denadoro pickups and story remain a separate research package.
+   both preserved USA world `1F1` saves pass entry and ordinary return. The
+   [integrated DS reader](../implementation/ds-world-exit-reader-validation.md)
+   also qualifies two native entrances/returns on `1F0` and `1F2`; other
+   entrances and unvisited-world lookahead need further qualification.
+   Paired native summit award/save/reload controls and the
+   [DS completed-summit revisit](../implementation/native-denadoro-summit-ds-consumer-validation.md)
+   are qualified. Finish the SNES revisit, then a separate guarded summit
+   return family and both actual converted orders. Hero Medal and Bent Hilt
+   remain subsequent, separate producers.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

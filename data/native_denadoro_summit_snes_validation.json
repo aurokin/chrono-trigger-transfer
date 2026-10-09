@@ -1,0 +1,370 @@
+{
+  "source_sha256": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995",
+  "endpoint": {
+    "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/frozen/native-summit-60-world-agent-01.srm",
+    "sha256": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+    "size": 8192
+  },
+  "save_count": 30,
+  "saved_frame": 82373,
+  "award": {
+    "message_frame": 80459,
+    "message_not_yet_written": true,
+    "actual_written_frame": 80523,
+    "counter": [
+      93,
+      96
+    ],
+    "ordinary_item_id_hex": "50",
+    "quantity": [
+      0,
+      1
+    ],
+    "raw512_otherwise_held_at80523": true
+  },
+  "world": {
+    "transition_frame": 81491,
+    "transition_primary": [
+      497,
+      53,
+      63,
+      1
+    ],
+    "true_ground_frames": [
+      81795,
+      81915
+    ],
+    "frozen_locations": [
+      {
+        "facing": 1,
+        "map_id": 497,
+        "x": 49,
+        "y": 74
+      },
+      {
+        "facing": 1,
+        "map_id": 151,
+        "x": 8,
+        "y": 0
+      },
+      {
+        "facing": 4,
+        "map_id": 151,
+        "x": 5,
+        "y": 27
+      }
+    ],
+    "world_save_problems": []
+  },
+  "raw_source_to_endpoint_events": [
+    [
+      0,
+      93,
+      96
+    ],
+    [
+      116,
+      0,
+      3
+    ],
+    [
+      243,
+      0,
+      32
+    ],
+    [
+      494,
+      16,
+      8
+    ],
+    [
+      499,
+      0,
+      16
+    ]
+  ],
+  "normalized_source_to_endpoint_events": [
+    [
+      0,
+      93,
+      96
+    ],
+    [
+      116,
+      0,
+      3
+    ],
+    [
+      243,
+      0,
+      32
+    ],
+    [
+      499,
+      0,
+      16
+    ]
+  ],
+  "source_to_endpoint_bag_changes": {
+    "bag.0x50": [
+      null,
+      1
+    ],
+    "bag.0xc6": [
+      3,
+      5
+    ],
+    "bag.0xc8": [
+      5,
+      3
+    ]
+  },
+  "saved_active_resources": {
+    "Crono": {
+      "current_hp": 259,
+      "current_mp": 26,
+      "exp": 8520,
+      "level": 16,
+      "max_hp": 277,
+      "max_mp": 38,
+      "total_tp": 357
+    },
+    "Marle": {
+      "current_hp": 44,
+      "current_mp": 24,
+      "exp": 7488,
+      "level": 15,
+      "max_hp": 228,
+      "max_mp": 40,
+      "total_tp": 202
+    },
+    "Lucca": {
+      "current_hp": 250,
+      "current_mp": 12,
+      "exp": 8508,
+      "level": 16,
+      "max_hp": 265,
+      "max_mp": 42,
+      "total_tp": 345
+    }
+  },
+  "raw_held": [
+    "all44tech",
+    "names",
+    "roster",
+    "joined",
+    "keys",
+    "unselectedslots2/3",
+    "outside selectedslot AND its knownselectedchecksum",
+    "other slot checksums"
+  ],
+  "checksum_tail_correction": {
+    "qualification": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-snes-summit-checksum-tail-qualification01.json",
+      "sha256": "2f6f993d50e37291e6f1d20d26da3025289b9cb5283e45a75ad6c6daa552a695",
+      "size": 1191
+    },
+    "direct_recomputed": [
+      {
+        "stored": 30528,
+        "calculated": 30528
+      },
+      {
+        "stored": 61718,
+        "calculated": 61718
+      }
+    ],
+    "tail_offsets": [
+      8176,
+      8177
+    ],
+    "tail_semantics": "Known selectedslot0 checksum outside0A00 data. Prior genericaudit/messagemislabel unassignedglobals superseded; artifactsretained."
+  },
+  "persistence_checks": {
+    "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/snes-summit-endpoint-agent-saved-world": {
+      "frame": 82373,
+      "mapped_regions": {
+        "location": "exact",
+        "inventory": "exact",
+        "characters": "exact",
+        "roster": "exact",
+        "joined": "exact",
+        "events": "exact",
+        "gold": "exact",
+        "names": "exact",
+        "techs": "exact",
+        "save_count": "exact"
+      }
+    },
+    "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-endpoint-reload-agent-01/boot-0": {
+      "frame": 604,
+      "mapped_regions": {
+        "location": "exact",
+        "inventory": "exact",
+        "characters": "exact",
+        "roster": "exact",
+        "joined": "exact",
+        "events": "exact",
+        "gold": "exact",
+        "names": "exact",
+        "techs": "exact",
+        "save_count": "exact"
+      }
+    }
+  },
+  "reload": {
+    "frame": 604,
+    "all10_exact": true,
+    "exceptions": [],
+    "post_boot_inputs": "None; where/shot/status/stop only",
+    "review": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-endpoint-agent-reload-reviewed01.json",
+      "sha256": "8781a16d905295efbe72a98b113928a733cc92ed288c111cbc02bfd29d96f230",
+      "size": 502
+    }
+  },
+  "lifecycle": {
+    "parent": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "child": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "child_stop": {
+      "pid": 40232,
+      "caffeinate_pid": 40233,
+      "argv": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+        "--start-paused",
+        "--verbose",
+        "--log-file",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-endpoint-reload-agent-01/logs/runtime-0.log",
+        "-c",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-endpoint-reload-agent-01/config/retroarch.cfg",
+        "-L",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-endpoint-reload-agent-01/content/game.sfc"
+      ],
+      "started": 1791516272.8794281,
+      "save_sha256_at_launch": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+      "fast_forward": "never enabled; hotkeys unbound",
+      "ready_status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=0",
+      "stopped": 1791516317.549866,
+      "signal": "SIGTERM",
+      "exited": true,
+      "caffeinate_exited": true,
+      "control_failures_before_stop": [],
+      "port_free": true,
+      "save_sha256_after_stop": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3"
+    },
+    "hashes": {
+      "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/input.save": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995",
+      "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/saves/Snes9x/game.srm": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+      "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/frozen/native-summit-60-world-agent-01.srm": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+      "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-endpoint-reload-agent-01/input.save": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+      "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-endpoint-reload-agent-01/saves/Snes9x/game.srm": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3"
+    }
+  },
+  "input_continuity": {
+    "continuous_exact_pairs": true,
+    "event_counts": {
+      "capture": 54,
+      "freeze": 1,
+      "launch": 1,
+      "screenshot": 1973,
+      "step": 3131,
+      "step-start": 3131,
+      "stop": 1
+    },
+    "findings": [],
+    "last_recorded_frame": 82373,
+    "paired_steps": 3131,
+    "qualification": "Logged pairs only; no exact-input replay or every-frame visual proof."
+  },
+  "limits": [
+    "No summit revisit/no-repeatconsumer in thisscope.",
+    "No transport admission, convertedancestry, audiblemusic or exactinputreplay.",
+    "Unconfirmed nativefield/cache semantics remainunknown; frozenfile governs savedresources.",
+    "Native fullproject scope remains partial."
+  ],
+  "schema_version": 1,
+  "scope": "Native SNES summit producer, one ordinaryworldsave and strictfreshreload; no native097revisit or transported ancestry",
+  "combined_battle": {
+    "initialized": 58563,
+    "truefield": 77483,
+    "enemy_native_id": "99",
+    "enemy_max_hp": 3600,
+    "effective_damage": {
+      "physical": 1285,
+      "Fire": 2023,
+      "Slash": 292
+    },
+    "all_alive": true,
+    "Aura14": "No MP debit/healing; retained unconsumed attempt",
+    "independent_review": "snes-combined-review-v1.json"
+  },
+  "retained_failures": [
+    "Provenance preflight nonexistent runtime_client module failedbeforeanyRPC/input; corrected module names.",
+    "First dialogue exec yield metadata was accidentally not printed; empty output observed then completed journal/artifact verifiedbeforeanydependentinput; no missing/mismatchedpairs.",
+    "80335 capture award-message prematurecounter5D/no50;80459 actualawardmessage stillbeforecounter/itemwrites; actual80523 governed.",
+    "81611 settledworldlabel prematureflight;Xignored/no menu/save. Rootreviewed2groundimages/freshcapture81915 beforeactualsave.",
+    "First offlinefrozenaudit exited1 solely parentnotyetstopped; preserved; NEWpoststopaudit passeddeclaredconditions.",
+    "Reloaddeclaration used nonexistentRegion.length andfailedbefore rt reload under set-e; retained; correctedRegion.size anddeclaredbeforelaunch.",
+    "Prior combinedbattle lowHP/helperrefusal/Aura14unsettled retained in result83cd3579; no cancellation/debit/restoration claim forAura14."
+  ],
+  "native097_consumer": "pending",
+  "transport_admission": false,
+  "artifact_bindings_verified": 269,
+  "loaded_modules_held_before_shipping_changes": 6,
+  "bindings": [
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-endpoint-agent-result01.json",
+      "sha256": "899f12feece09fcd7d6b6a3661e366c9b382dd211bd2a303ddb7251dcf6d58c8",
+      "bytes": 10426
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-endpoint-agent-artifact-bindings01.json",
+      "sha256": "778cb948ab08091008cd070d1fa93388c1b74bbe1016ecaebb6bc32ac70696fa",
+      "bytes": 80865
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-endpoint-agent-result01.md",
+      "sha256": "929c3c219f62fda35c435f8bd53c5098a4ccbb5c40b2ed9c1cc3688161de91e4",
+      "bytes": 3878
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-summit-endpoint-agent-frozen-audit02-stopped.json",
+      "sha256": "ad24d78d9bf64408ada6ee12720ee6094c2340ac8ccb73bc72bdf82a8082abae",
+      "bytes": 60439
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-snes-summit-checksum-tail-qualification01.json",
+      "sha256": "2f6f993d50e37291e6f1d20d26da3025289b9cb5283e45a75ad6c6daa552a695",
+      "bytes": 1191
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-combined-review-v1.json",
+      "sha256": "d4dfb4ff2d6c5c6b6c72fe87b0e740356b6665e8a0de79f458a356abc3a21b9a",
+      "bytes": 611092
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-combined-review-v1.md",
+      "sha256": "3765ee89f48a75b726fe434ad78b1dc47a53fbac17987d56679f3b9410332737",
+      "bytes": 4734
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-boss-agent-phase2-fight-result.json",
+      "sha256": "83cd3579b10113894e6ebd448e53e50c7e05703825b88e7d927daa1b1ed81436",
+      "bytes": 7342
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-boss-agent-phase2-fight-artifact-bindings.json",
+      "sha256": "72f2b31c3531f71d1606e041cd027a94d24c12e95cb61a7e0f8ef8da1ddddd3f",
+      "bytes": 303690
+    }
+  ]
+}

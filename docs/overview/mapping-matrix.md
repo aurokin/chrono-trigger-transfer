@@ -354,6 +354,12 @@ event bits that the [admission table](../../src/saveconv/data/story_admission_ta
 | Chest 246 | Guardia prison tower | `0x01F&40` |
 | Truce Inn NPC flags | Script `0x151` dialogue branches | `0x144&04/08/10/20` |
 
+The generic DS world-read predicate accepts exact `00` or `02` at `0x2050`,
+with every other mode, latch and entrance-copy guard retained. This native
+engine flag classification changes no ownership: world-to-world output keeps
+the template's flag, existing field-to-world writes remain `00`, and savepoint
+`02` remains rejected. See the [native read validation](../implementation/ds-world-mode-read-validation.md).
+
 A first hop (no story sidecar) writes no story byte and requires a
 story-equivalent pair: both world saves, equal roster, joined mask, keys and
 primary tuple, no other event difference, and byte-equal pickup bytes

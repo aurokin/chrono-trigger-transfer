@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 8, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 9, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
@@ -112,15 +112,26 @@ as a played loop confirmed.
   or future-era transport.
   Paired native summit `60` award/save/reload controls and the
   [DS completed-room revisit](../implementation/native-denadoro-summit-ds-consumer-validation.md)
-  pass; SNES revisit and summit transport remain pending. The integrated
+  and [SNES revisit](../implementation/native-denadoro-summit-snes-consumer-validation.md)
+  pass. The [separate summit return contract](../research/story-summit-return-contract.md)
+  is implemented; converted summit saves and both actual return orders remain
+  pending. The October 9 outage ended the unsaved converted ascents; immutable
+  Tata source files remain intact and fresh replay is required. The integrated
   [DS world reader](../implementation/ds-world-exit-reader-validation.md) and
   [native flag classification](../implementation/ds-world-mode-read-validation.md)
-  add no summit story ownership.
+  add no further story ownership.
 - **Independent limited release (CT-024):** advertised scenarios need independent
   reproduction, explicit version/core coverage and usable loss/recovery guidance.
   Packaging and output-safety work are implemented; these do not close the gate.
 
 ## Engineering baseline and confidence
+
+On October 9, after summit-contract and release-inventory integration, 3,357
+tests passed with zero skips and 100% statement/branch coverage. Lint, type and
+complexity checks passed; Diffwarden found no actionable integration findings.
+The retained local release checks passed 66 manifests and 1,028 cases with no
+unavailable payloads. This reproduces the recorded cases on this machine;
+converted summit gameplay and independent release acceptance remain open.
 
 On September 29, after the runtime harness was added, 1,501 tests passed with
 100% statement/branch coverage; lint, type and complexity checks passed. CI also

@@ -1,6 +1,6 @@
 # Shared-campaign completion execution ledger
 
-Updated October 8, 2026. [Status](../docs/overview/project-status.md) ·
+Updated October 9, 2026. [Status](../docs/overview/project-status.md) ·
 [Task board](task-board.yaml) · [Campaign protocol](campaign-transport.md)
 
 The completion target is ordinary SNES ↔ DS continuation from the opening
@@ -14,8 +14,8 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
-| Denadoro summit | Paired native `60` award/world saves and exact fresh loads qualified; DS completed-room/sword/wind consumer qualified; narrow Tata returns pass three reachable consumers | SNES revisit, separate guarded summit admission, both direct conversions and actual return orders |
-| Hero Medal and Bent Hilt | Static producers identified; no new admission | Separate `60 → 66` Tata-house and `66 → 69` Frog boundaries; establish native keys/ordinary items, recruitment and event/location coupling before implementation |
+| Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; outage requires fresh ascent replay |
+| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls retained locally; static `66 → 69` producers identified | Curate the Medal evidence and qualify its actual converted family; paired native Hilt producers/consumers, resource/battle controls and exact coupled event/location/item ownership, then both actual converted orders |
 | Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
@@ -32,7 +32,7 @@ still name them. Newer validation records and the reconciled machine-readable
 evidence maps take precedence over historical proposed queues. An experiment
 may establish a refusal boundary without closing its parent family.
 
-## Active block: native Denadoro summit
+## Active block: actual summit returns and native Hilt controls
 
 The prospective [native protocol](../docs/research/native-denadoro-summit-plan.md)
 stops after the summit's Bent Sword award and the first world save at `60`.
@@ -48,15 +48,36 @@ also passes one world save and strict ten-region fresh reload. Its physically
 external selected-slot checksum is accounted separately from unowned bytes.
 The [DS revisit](../docs/implementation/native-denadoro-summit-ds-consumer-validation.md)
 passes the completed chamber, former sword area and native wind return; its
-premature prompt walking failure remains retained. SNES revisit is next.
+premature prompt walking failure remains retained. The
+[SNES revisit](../docs/implementation/native-denadoro-summit-snes-consumer-validation.md)
+also passes these consumers, with ordinary ascent changes and guard failures
+retained.
 
 The DS endpoint has `2050=02`. The integrated
 [read classification](../docs/implementation/ds-world-mode-read-validation.md)
 accepts exact `00/02`, with a separate fresh probe showing static `02` and
-working `00`. Original failures remain historical. No new summit conversion
-ownership or converted-family ancestry follows. The next transport contract
+working `00`. Original failures remain historical. This reader adds no new
+story ownership. The implemented
+[separate summit contract](../docs/research/story-summit-return-contract.md)
 requires original matching `5D` sidecars/templates, complete Bent Sword
-accounting and actual played `60` converted outputs in both orders.
+accounting and actual played `60` converted outputs in both orders. Converted
+gameplay acceptance remains open.
+
+The October 9 outage ended all four active emulator processes. Sources, input
+copies and working save files remain byte-exact; no summit or Hilt source save
+was created by those interrupted runs. Converted DS reached the combined battle
+with boss HP 2051/3600 at frame 65407; the last physical attack was pending.
+Converted SNES stopped at frame 13604 when all three party records acquired
+`1E=10`, before another action. Native DS reached forest candidate `(31,95)`
+at 3270 but the native matcher was `FFFF`, so no entrance A was sent. Native
+SNES stopped after its strict source-exact boot at 604, before resource use.
+Captures are retained observations, not restorable game state or normal saves.
+
+Fresh recovery starts from immutable normal Tata/Medal saves and must qualify
+every replay checkpoint. Resolve the SNES status and DS entrance predicates
+before dependent actions. Preserve old sessions and their historical revision
+bindings. The [October 9 handoff](resume-handoff-20261009.md) identifies the
+sources, completed code integration and remaining recovery work.
 
 ## Completion gates
 

@@ -430,6 +430,19 @@ orders](../implementation/story-tata-transport-validation.md) pass the three
 reachable receiving consumers. The original `086` predicate remains pending;
 earlier window gates remain separately bounded.
 
+The [separate summit return contract](../research/story-summit-return-contract.md)
+is implemented only for exact sidecar-backed `5D/60/5D` roles. It owns events
+`000:5D→60`, `074:00→03`, `0F3:00→20`, `1F3:00→10`, all three exact source
+location tuples and the existing DS world-coordinate writes. All other
+normalized events hold, `007` is entirely zero, and excluded events remain
+target-owned. Stable roster/joined/keys, a source bag Sword `50` count one and
+target count zero with none equipped, exact origin/fork guards, export direction
+and both slot identities, and complete loss-free player transfer are required.
+Actual resolved output coupling is checked. This separate dispatch leaves the
+Tata tail and packaged window masks unchanged. Converted summit gameplay and
+both actual return orders remain pending; native producer/consumer evidence
+does not close that gate.
+
 The 2300 A.D. band (labelled 2b before 3b) runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
 `0x37` or `0x3C`:

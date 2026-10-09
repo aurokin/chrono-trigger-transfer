@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 8, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 9, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -9,10 +9,11 @@ There is no defensible whole-project completion date yet: later story dependenci
 may need many scene-specific contracts.
 
 The [completion execution ledger](../../plans/project-completion.md) tracks the
-full scoped work. The active campaign block is the prospective
-[native Denadoro summit protocol](../research/native-denadoro-summit-plan.md),
-from the independently native Tata `5D` world saves to the Bent Sword award
-and world save at `60`. No summit conversion admission is implied.
+full scoped work. Paired native summit producers and consumers are complete
+within their recorded scope. The active transport block is the
+[separate guarded summit return](../research/story-summit-return-contract.md):
+earn a normal `60` save from each actual converted Tata family, return it onto
+its original `5D` template, and qualify the receiving consumers in both orders.
 
 ## Next work blocks
 
@@ -72,9 +73,10 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    entrances and unvisited-world lookahead need further qualification.
    Paired native summit award/save/reload controls and the
    [DS completed-summit revisit](../implementation/native-denadoro-summit-ds-consumer-validation.md)
-   are qualified. Finish the SNES revisit, then a separate guarded summit
-   return family and both actual converted orders. Hero Medal and Bent Hilt
-   remain subsequent, separate producers.
+   and [SNES revisit](../implementation/native-denadoro-summit-snes-consumer-validation.md)
+   are qualified. The [separate summit return contract](../research/story-summit-return-contract.md)
+   is implemented; finish both actual converted orders and their receiving
+   consumers. Hero Medal and Bent Hilt remain separate transport families.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

@@ -471,6 +471,75 @@ def test_anchor_inside_the_window_writes_no_story(fmt: StoryFormat) -> None:
     write_checked(plan, template)
 
 
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("crossing", [False, True])
+def test_world_flag_two_anchors_without_acquiring_flag_write_ownership(
+    fmt: StoryFormat, crossing: bool
+) -> None:
+    source_fmt = other(fmt)
+    source = _window(source_fmt, SOURCE_SLOT, patch={0x2050: 2} if source_fmt == "ds-raw" else {})
+    template = _window(fmt, TEMPLATE_SLOT, patch={0x2050: 2} if fmt == "ds-raw" else {})
+    profile = _CROSSING[fmt] if crossing else _HISTORY[fmt]
+
+    plan = _plan(source, template, profile=profile)
+
+    assert _story_writes(plan) == []
+    output = _output_slot(write_checked(plan, template), fmt)
+    assert world_save_problems(extract_story_record(output, fmt)) == ()
+    if fmt == "ds-raw":
+        assert output[0x2050] == 2
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_world_flag_two_return_keeps_the_target_flag(fmt: StoryFormat) -> None:
+    source_fmt = other(fmt)
+    source = _window(
+        source_fmt,
+        SOURCE_SLOT,
+        {0x00E: 0x20},
+        at=(30, 50),
+        patch={0x2050: 2} if source_fmt == "ds-raw" else {},
+    )
+    template = _window(fmt, TEMPLATE_SLOT, patch={0x2050: 2} if fmt == "ds-raw" else {})
+
+    plan, _ = _return(fmt, source, template=template)
+
+    assert not any(write.offset == 0x2050 for write in plan.writes)
+    output = extract_story_record(_output_slot(write_checked(plan, template), fmt), fmt)
+    assert output.locations == extract_story_record(source.slot, source_fmt).locations
+    assert output.events[0x00E] == 0x20
+    assert world_save_problems(output) == ()
+    if output.ds_world is not None:
+        assert output.ds_world.modes == (5, 2, 0)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_world_flag_two_does_not_admit_the_summit_counter(fmt: StoryFormat) -> None:
+    source_fmt = other(fmt)
+    source = _window(
+        source_fmt,
+        SOURCE_SLOT,
+        counter=0x60,
+        map_id=0x1F1,
+        patch={0x2050: 2} if source_fmt == "ds-raw" else {},
+    )
+    template = _window(
+        fmt,
+        TEMPLATE_SLOT,
+        counter=0x60,
+        map_id=0x1F1,
+        patch={0x2050: 2} if fmt == "ds-raw" else {},
+    )
+    assert world_save_problems(extract_story_record(source.slot, source_fmt)) == ()
+
+    assert_rejected(
+        _plan(source, template),
+        template,
+        "outside the story-crossing windows: source counter 0x60 on map 0x1F1",
+        "outside the story-crossing windows: template counter 0x60 on map 0x1F1",
+    )
+
+
 # Exact loss stripping (test 4).
 
 
@@ -2684,7 +2753,6 @@ def _n1(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
             "DS 0x2052 is 680, not 176",
             "DS 0x2054 is 448, not 296",
             "DS 0x204A is 3, not 5",
-            "DS 0x2050 is 2, not 0",
             "DS 0x2129 is 128, not 0 or 1",
         ]
     return (
@@ -3548,7 +3616,7 @@ def _n1_3a(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
     plan, template = _return_3a(fmt, source)
     world = ["primary map 0x031 is not a world map (0x1F0..0x1FF)", "event 0x1CF is 0x80, not 0"]
     if source_fmt == "ds-raw":
-        world += ["DS 0x204A is 3, not 5", "DS 0x2050 is 2, not 0", "DS 0x2129 is 128, not 0 or 1"]
+        world += ["DS 0x204A is 3, not 5", "DS 0x2129 is 128, not 0 or 1"]
     return (
         plan,
         template,
@@ -5297,7 +5365,6 @@ def _y2(fmt: StoryFormat) -> tuple[ConversionPlan, Save, list[str]]:
         "DS 0x2052 is 920, not 256",
         "DS 0x2054 is 288, not 176",
         "DS 0x204A is 3, not 5",
-        "DS 0x2050 is 2, not 0",
         "DS 0x2129 is 128, not 0 or 1",
     ]
     return (

@@ -157,7 +157,6 @@ def test_world_save_test_names_each_failed_condition() -> None:
     assert world_save_problems(ds_record) == (
         "DS 0x2052 is 8, not 280",
         "DS 0x204A is 3, not 5",
-        "DS 0x2050 is 2, not 0",
         "DS 0x2129 is 128, not 0 or 1",
     )
 
@@ -180,6 +179,36 @@ def _with(slot: bytes, offset: int, value: int) -> bytes:
     changed = bytearray(slot)
     changed[offset] = value
     return bytes(changed)
+
+
+@pytest.mark.parametrize("value", [0, 1, 2, 3, 4, 6, 0x80, 0x82, 0xFF])
+def test_ds_world_flags_accept_only_the_two_native_saved_values(value: int) -> None:
+    record = extract_story_record(_ds_slot(modes=(5, value, 0)), "ds-raw")
+
+    expected = () if value in (0, 2) else (f"DS 0x2050 is {value}, not 0 or 2",)
+    assert world_save_problems(record) == expected
+
+
+@pytest.mark.parametrize(
+    ("offset", "value", "problem"),
+    [
+        (0x428, 0xD0, "primary map 0x1D0 is not a world map"),
+        (0x228 + 0x1CF, 0x80, "event 0x1CF is 0x80, not 0"),
+        (0x228 + 0x1ED, 1, "event 0x1ED is 0x01, not 0"),
+        (0x228 + 0x197, 1, "event 0x197 is 0x01, not 0"),
+        (0x2052, 0, "DS 0x2052 is 256, not 280"),
+        (0x2054, 0, "DS 0x2054 is 0, not 208"),
+        (0x204A, 3, "DS 0x204A is 3, not 5"),
+        (0x2129, 0x80, "DS 0x2129 is 128, not 0 or 1"),
+    ],
+)
+def test_ds_world_flag_two_keeps_the_coupled_checkpoint_guards(
+    offset: int, value: int, problem: str
+) -> None:
+    record = extract_story_record(_with(_ds_slot(modes=(5, 2, 0)), offset, value), "ds-raw")
+
+    (actual,) = world_save_problems(record)
+    assert actual.startswith(problem)
 
 
 @pytest.mark.parametrize(

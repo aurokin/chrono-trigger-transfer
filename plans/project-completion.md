@@ -73,7 +73,7 @@ at 3270 but the native matcher was `FFFF`, so no entrance A was sent. Native
 SNES stopped after its strict source-exact boot at 604, before resource use.
 Captures are retained observations, not restorable game state or normal saves.
 
-October 10 recovery closes the [native SNES Hilt control](../docs/implementation/native-bent-hilt-snes-validation.md): ordinary `69` award, world Save32, exact ten-region fresh reload, Frog no-repeat and unsaved return to `1F1 (31,95)`. Visual-protocol deviations, earned battle/copyback changes and unexplained native bytes remain explicit. Native DS and both converted summit/Hilt families remain in progress. The October 9 outage observations above are historical, not current runtime positions.
+October 10 recovery closes the [native SNES Hilt control](../docs/implementation/native-bent-hilt-snes-validation.md): ordinary `69` award, world Save32, exact ten-region fresh reload, Frog no-repeat, return to `1F1 (31,95)` and a second normal Save33/exact reload. Visual-protocol deviations, earned battle/copyback changes and unexplained native bytes remain explicit. Native DS and both converted summit/Hilt families remain in progress. The October 9 outage observations above are historical, not current runtime positions.
 
 Fresh recovery starts from immutable normal Tata/Medal saves and must qualify
 every replay checkpoint. Resolve the SNES status and DS entrance predicates

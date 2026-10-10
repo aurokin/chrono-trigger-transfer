@@ -2,7 +2,8 @@
 
 Updated October 10, 2026. The native SNES control completed the `66 → 69`
 Hilt award, one normal world save, a fresh reload, Frog's postaward reply without
-a repeat, and the ordinary return to world `1F1 (31,95)`. This closes that
+a repeat, the ordinary return to world `1F1 (31,95)`, and a second normal save/fresh
+reload that preserves the revisit. This closes that
 recorded native control. Native DS and converted Hilt families remain open;
 no converter ownership is added.
 
@@ -49,7 +50,32 @@ Ordinary southward movement and a neutral exit observation reach standing
 world `1F1 (31,95)` at frame 21456. All nine protected buffers, including the
 complete earned seven-character buffer, hold across the exit; only location
 and locals change. The map-boundary refusal is retained as the endpoint
-observation. No further save occurs during this revisit or return.
+observation. The revisit and return are subsequently preserved by the second normal save
+and fresh reload below.
+
+## Revisit save and reload
+
+Opening the native menu refreshes exactly nine derived character bytes: attack
+and effective maximum HP for the three active members. These match the original
+Save32 values; the other 551 character bytes and all ten other captured regions
+hold. The strict character refusal and a separate qualification remain preserved.
+Effective maximum HP is `277/228/265`; earned resources and growth remain intact.
+
+One normal Slot1 save advances count 32 to 33 at frame 21696; a neutral
+completion observation reaches frame 21876 with the displayed Save33. The
+frozen SHA-256 is
+`6d5d8d812120abeee172aa5b93dc47fcb66f075ff7ad7383bfce705b1ffbe074`;
+the selected checksum is 45951. All ten mapped regions and all seven character
+records match live state. Both other slots and bytes outside the selected slot
+are unchanged, except its own checksum. Known timer bytes advance play time
+from 05:05:00 to 05:10:39. Native changes at `5AD`, `818` and `819` remain
+unknown and are preserved verbatim without granting converter ownership. The
+raw residual refusal is retained with a separate native qualification.
+
+A new process loads Save33 at frame 604: all ten mapped regions are exact,
+with no exceptions. Its actual image shows the ordinary world return. The
+owned parent and reload child are stopped, and both immutable Save32 and
+Save33 files remain preserved.
 
 ## Limits
 

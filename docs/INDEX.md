@@ -57,6 +57,7 @@ and dated evidence have separate homes.
 - [Native DS world entries](implementation/ds-world-exit-native-validation.md): original-source `1F0` and `1F2` entrance/return controls, complete native tables and retained walking-model refusal.
 - [DS world reader qualification](implementation/ds-world-exit-reader-validation.md): integrated reader with two qualified native entrances and returns; other entrances remain unverified.
 - [Runtime harness](implementation/runtime-harness.md): owned emulator sessions for new gameplay evidence, with or without computer use.
+- [Native DS walk level](implementation/ds-native-walk-level-validation.md): native retained-level getter, guarded live reads and remaining movement-model limits.
 - [Open research questions](implementation/open-questions-and-experiments.md): unresolved meanings and dependencies.
 - [Deferred extensions](future/phases-and-architecture.md): work outside the active SNES ↔ DS goal.
 

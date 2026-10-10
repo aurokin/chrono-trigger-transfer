@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from saveconv.core.retroarch_session import Session, step
-from saveconv.games.chrono_trigger.navigation.field import Grid, level_after, split_part
+from saveconv.games.chrono_trigger.navigation.field import Grid
 from saveconv.games.chrono_trigger.navigation.field import render as render_field
 from saveconv.games.chrono_trigger.navigation.rom import NavigationError
 from saveconv.games.chrono_trigger.navigation.world import (
@@ -58,6 +58,8 @@ SNES_OBJECT_COUNT = 0x12000  # 7F2000
 DS_PARTY_SLOT = 0x7213A  # actor = slot / 2
 DS_ACTORS, DS_ACTOR_SIZE, DS_ACTOR_XY = 0x745DC, 0x58, 0x26
 DS_BATTLE_ACTIVE = 0x119A7A
+DS_WALK_LEVEL_POINTER = 0x773B4
+DS_WALK_LEVEL_OFFSET = 0x2E155
 
 
 @dataclass
@@ -67,7 +69,6 @@ class Driver:
     session: Session
     slopes: bytes
     log: list[str] = field(default_factory=list[str])
-    level: int = 1  # DS walk level, derived from the tile under the leader
     world_rom_verified: bool = field(default=False, init=False, repr=False)
 
     @property
@@ -121,7 +122,7 @@ class Driver:
 
     def state(self) -> Position:
         x, y = self._leader()
-        return self.map_id(), x, y, self._level(x, y)
+        return self.map_id(), x, y, self._level()
 
     def _leader(self) -> tuple[int, int]:
         if self.ds:
@@ -131,17 +132,25 @@ class Driver:
         slot = self.read(SNES_LEADER_SLOT, 1)[0]
         return self.word(SNES_OBJECT_X + slot), self.word(SNES_OBJECT_Y + slot)
 
-    def _level(self, x: int, y: int) -> int:
+    def _level(self) -> int:
         if not self.ds:
             return self.read(SNES_WALK_LEVEL, 1)[0]
-        # The DS level byte is not located; apply the game's rule to the tile underfoot.
-        if x < 0x4000 and y < 0x4000:
-            i = ((y >> 8) & 0x3F) * 256 + ((x >> 8) & 0x3F)
-            p1 = self.read(self.layout.tile_rows + i + 0xC0, 1)[0]
-            p3 = self.read(self.layout.block_rows + i + 0x40, 1)[0]
-            part = split_part(p1, p3, x & 0xFF, y & 0xFF, self.slopes)
-            self.level = level_after(*part, self.level)
-        return self.level
+        # USA ARM9 getter 0202A46C reads this retained level, including on bridges.
+        raw_pointer = self.read(DS_WALK_LEVEL_POINTER, 4)
+        if len(raw_pointer) != 4:
+            raise NavigationError("DS walk level pointer read is incomplete")
+        pointer = int.from_bytes(raw_pointer, "little")
+        address = pointer + DS_WALK_LEVEL_OFFSET
+        if (
+            pointer not in DS_POINTER_WINDOW
+            or pointer % 4
+            or address not in DS_POINTER_WINDOW
+        ):
+            raise NavigationError("DS walk level pointer is outside aligned main RAM")
+        raw_level = self.read(address - DS_POINTER_WINDOW.start, 1)
+        if len(raw_level) != 1:
+            raise NavigationError("DS walk level read is incomplete")
+        return raw_level[0]
 
     def grid(self) -> Grid:
         layout = self.layout

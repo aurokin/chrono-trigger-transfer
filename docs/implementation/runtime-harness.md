@@ -91,6 +91,12 @@ platforms; an inactive DS actor can otherwise read `(255,255)`.
 
 `nav`, `route` and `grid` plan on the game's own collision planes and walk with
 ordinary frame-exact d-pad steps, logged like `press`. They read memory only.
+DS field state reads the retained walk level through the native USA getter's
+pointer (`*[020773B4] + 2E155`), with alignment, main-RAM bounds and exact-read
+checks. It does not infer the current level from the tile under the leader.
+This getter finding does not validate the navigation model's DS speed, input
+timing, object filtering or slope handling; those still need measured gameplay
+evidence. See [Native DS walk level](ds-native-walk-level-validation.md).
 Each needs the SNES (USA) ROM, verified by hash: `--rom PATH`, else `nav_rom` in
 `session.json`, else an SNES session's own ROM. DS sessions therefore need
 `--rom` or `new --nav-rom`. Exit tables, map planes and slope tables are decoded

@@ -168,7 +168,7 @@
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
         "wearer": "Marle",
-        "status": "native_cycles_save_reload_observed_transport_open",
+        "status": "native_cycles_saved_direct_files_prepared_snes_to_ds_loaded_transport_open",
         "native_sources": [
           {
             "platform": "snes",
@@ -218,7 +218,7 @@
           "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
           "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "Both direct directions and actual game-written returns for Marle. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
+        "remaining": "Converted equipment/heal/save/reload cycles in both direct directions and both actual game-written returns for Marle. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
         "derived_stat_contract": "data/accessory_effect_static_evidence.json",
         "native_snes_observation": {
           "date": "2026-10-10",
@@ -550,6 +550,48 @@
             "bytes": 1205
           },
           "qualification": "NormalSave30 preserves original file opaque bytes at the same eight individually enumerated character offsets cleared in RAM on the original load. Strict all11 file/RAM comparison remains negative; fresh reload matches all12 native menu-endpoint RAM regions exactly and all7 decoded characters equal Save30. Missing-protocol before guard failed but an A8 menu-entry press was erroneously sent; that negative remains closed, with distinct fixed3552 read-only qualification before new bounded rendering. No converter write, generalized mask or profile ownership was added."
+        },
+        "direct_transport_observation": {
+          "scope": "Both direct Save30 files prepared offline; SNES-to-DS ordinary load only observed, converted cycles and returns OPEN",
+          "static_preflight": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/direct-save30-static-preflight-v1.json",
+            "sha256": "1785654c2b6f899b4a166b8802371abf30ac87bf37a7f60bbd04ca6e69e05882"
+          },
+          "snes_to_ds_output": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/direct-snes-to-ds-save30-v1.sav",
+            "sha256": "551385f884e511ea0bfd93bc955fff20d73e82c7ba6cb7d37e7da8832a34b0c3"
+          },
+          "ds_to_snes_output": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/direct-ds-to-snes-save30-v1.srm",
+            "sha256": "c8614c018577828cdad0d56e3437377e5a91b68377bbc544080a5ebf46a47bcf"
+          },
+          "snes_template_composition": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/snes-native-save30-template-composition-v1.json",
+            "sha256": "1fa161bc447305880be2e6bf6e25ce52b3e5183cdc838a5803ae9d46e6cc1c3e"
+          },
+          "snes_to_ds_load": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-converted-s2d-loaded2030-source-qualification-v1.json",
+            "sha256": "cd79633fbe2fc6bd4deea8825a29ee81eb8bfe600516038abef4d975a4ec7be4"
+          },
+          "snes_to_ds_loaded_Marle": {
+            "frame": 2030,
+            "current_hp": 214,
+            "max_hp": 267,
+            "base_max_hp": 214,
+            "current_mp": 38,
+            "max_mp": 38,
+            "Hit": 11,
+            "Attack": 20,
+            "Silver_Earring": "300C"
+          },
+          "all7_RAM_canonical_exact_converted_file": true,
+          "strict11_RAM_file_exact": false,
+          "only_eight_original_opaque_triples": true,
+          "keys180_exact_native_target": true,
+          "no_location_exception": true,
+          "ds_to_snes_runtime": "UNRUN",
+          "game_written_returns": "UNRUN",
+          "no_new_write_ownership": true
         }
       }
     },

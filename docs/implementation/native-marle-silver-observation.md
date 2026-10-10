@@ -6,7 +6,8 @@ The native SNES Marle cycle now includes equip, healing, removal, re-equip,
 normal Save #30 and a fresh-process reload. This second-wearer result does not
 close the Marle transport experiment or extend the advertised Crono scenario.
 The native DS cycle, normal Save #30 and fresh reload are also observed.
-Both direct conversions and actual game-written returns remain open.
+Both direct files are prepared; only the SNES-to-DS load is observed.
+Converted cycles and actual game-written returns remain open.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -154,6 +155,44 @@ remains a separate negative at3552. The resulting raw double and actual image
 were retained; a distinct fixed3552 read-only source/state qualification
 preceded the later render and save phases. It was not relabeled passed.
 
-This DS result covers the native cycle and save/reload only. Both direct
-conversions and actual game-written returns remain unverified. It adds no
-converter writes or capability ownership.
+This DS result covers the native cycle and save/reload only. Converted equipment
+cycles and actual game-written returns remain unverified; the first direct load
+is recorded below. This adds no converter writes or capability ownership.
+
+## Direct conversion preparation and first load
+
+Both native Save30 endpoints were converted with the existing `source_inventory`
+profiles into the opposite native target checkpoint. Offline validation confirms
+all seven canonical characters, with crosswalked equipment, source ordinary bag
+counts and gold. All changed bytes are covered by explicit plan writes or the
+selected-slot checksum; key items and unowned bytes remain target-owned.
+
+The native SNES Save30 has invalid checksums in its empty other slots and was
+rejected as a reverse target template. That refusal remains recorded. A separate
+composed template keeps slot1 and its checksum byte-exact to native Save30;
+slots2/3 and their checksums come from the earlier game-written all-slot template.
+This composition is an offline fixture, not a newly game-written full file.
+The conversion changes only the selected target slot and its checksum.
+
+The direct SNES-to-DS file has SHA-256
+`551385f884e511ea0bfd93bc955fff20d73e82c7ba6cb7d37e7da8832a34b0c3`.
+A fresh process loaded it through the ordinary title/slot1 menu to the 600 A.D.
+world map at2030. Marle retained HP214/267, base214, MP38/38, Silver Earring,
+Hit11 and Attack20. All seven independently decoded live characters equal the
+converted file. Ten mapped regions match exactly; the character region retains
+only the same eight individually enumerated opaque differences as the native
+DS source. Its180-byte key buffer matches the native target reload exactly.
+No location exception was used. Input and working files remain byte-exact to
+conversion output. The converter does not transport the source mountain location
+or its story state under this profile.
+
+An invalid CLI verb was rejected by argument parsing before any runtime input.
+The empty output is preserved, and a distinct fresh frame-zero raw qualification
+preceded the correct ordinary `press` command; no runtime input was replayed.
+
+The direct DS-to-SNES file has SHA-256
+`c8614c018577828cdad0d56e3437377e5a91b68377bbc544080a5ebf46a47bcf`.
+It is prepared offline only. Its sidecar captures the eight normalized full-width
+names for the later actual SNES game-written return. Neither converted equipment
+cycle, converted normal save/reload nor either actual return is verified yet.
+The matrix binds the static preflight, template composition and first DS load.

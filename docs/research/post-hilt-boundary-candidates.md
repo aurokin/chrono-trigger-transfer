@@ -14,8 +14,8 @@ The repair branch contains removal operands for Bent Sword (`50`), Bent Hilt
 (`51`) and Dreamstone (SNES `DC`, DS `500D`). The repaired weapon award uses
 `52` elsewhere in the same function, alongside the counter `81` write. The
 function also contains temporary party-removal paths. These observations do
-not establish removal quantities, item-service behavior, the complete called
-scene, party restoration or the final saved-state contract.
+not establish native removal outcomes, the complete called scene, party
+restoration or the final saved-state contract.
 
 The old ignored DS research decoder inherited the SNES two-byte length for
 opcode `CB`. That split the DS repair operands into spurious instructions,
@@ -33,6 +33,16 @@ overlay 3 instead of field overlay 4 and stopped at its dispatch assertion.
 The successful audit uses the original field overlay, ends its handler span
 at the return before the literal pool, and retains the literal words separately.
 No emulator access or input occurred.
+
+A further bounded trace of the selected original DS overlay 0 follows the
+`CB` service stub to its operation dispatcher. Its removal branch requests one
+exact-ID inventory item, subtracts from the first positive matching record and
+clears the ID when the count reaches zero. Missing items take the no-removal
+path. These are static branch rules for the three repair operands, not observed
+material consumption. Overlays 1 and 2 overlap the stub address; active overlay
+binding, equipment relationships and saved native effects remain unverified.
+The retained audit covers seven spans, 210 instructions and 25 literal pairs.
+No product code, runtime state or write ownership changes.
 
 Before implementing a later family, independently qualify ordinary native
 sources, the examination scene, material acquisition, repair handoff and award,

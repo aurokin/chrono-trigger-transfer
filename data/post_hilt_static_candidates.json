@@ -12,20 +12,54 @@
     "snes_map": 40,
     "DS_resource": "PS_BIN/Atel/Atel_0421.dat",
     "DS_live_map_binding": "unknown",
-    "object_function": [8, 1],
+    "object_function": [
+      8,
+      1
+    ],
     "snes_sha256": "77673285000365a0e9b42d3b4350b8c3db3a0e46fb08886b9d35960c0a4e2c65",
     "ds_sha256": "45dfc88f54e38f2ce1f0c8e0a719966eb81cc0b97d6605dbd7878b9e0350d575",
     "counter_writes": [
-      {"counter": 108, "snes_offset": 986, "ds_offset": 1026},
-      {"counter": 129, "snes_offset": 903, "ds_offset": 936}
+      {
+        "counter": 108,
+        "snes_offset": 986,
+        "ds_offset": 1026
+      },
+      {
+        "counter": 129,
+        "snes_offset": 903,
+        "ds_offset": 936
+      }
     ],
     "item_removal_operands": [
-      {"snes_id": 80, "ds_id": 80, "snes_offset": 1094, "ds_offset": 1144},
-      {"snes_id": 81, "ds_id": 81, "snes_offset": 1096, "ds_offset": 1147},
-      {"snes_id": 220, "ds_id": 20493, "snes_offset": 1098, "ds_offset": 1150}
+      {
+        "snes_id": 80,
+        "ds_id": 80,
+        "snes_offset": 1094,
+        "ds_offset": 1144
+      },
+      {
+        "snes_id": 81,
+        "ds_id": 81,
+        "snes_offset": 1096,
+        "ds_offset": 1147
+      },
+      {
+        "snes_id": 220,
+        "ds_id": 20493,
+        "snes_offset": 1098,
+        "ds_offset": 1150
+      }
     ],
-    "item_addition_operand": {"snes_id": 82, "ds_id": 82, "snes_offset": 901, "ds_offset": 933},
-    "complete_spans_decoded": {"snes": 54, "ds": 56},
+    "item_addition_operand": {
+      "snes_id": 82,
+      "ds_id": 82,
+      "snes_offset": 901,
+      "ds_offset": 933
+    },
+    "complete_spans_decoded": {
+      "snes": 54,
+      "ds": 56
+    },
     "bounded_decode_errors": [],
     "party_contract": "Temporary removal paths observed; complete closure and persisted result unknown."
   },
@@ -39,7 +73,7 @@
     "handler_Thumb_target": "0212D98D",
     "instruction_span_end_exclusive": "0212D9FA",
     "correction_scope": "Audit-local in-process length copy; original helper and product code unchanged.",
-    "item_service_effects": "not independently reviewed"
+    "item_service_effects": "Selected original overlay0 branch requests single exact-ID inventory removal; live overlay binding and native saved effects remain unverified."
   },
   "local_evidence": [
     {
@@ -51,6 +85,11 @@
       "path": "local-data/runtime-probe/post-hilt-static-20261010/ds-CB-width-and-post-hilt-candidates-v1.json",
       "sha256": "741a562f3bb80609ff355b73b39a80cee1af87dbe703cf0bd535d4c8ef8cc091",
       "qualification": "Original field handler, literal words and bounded scripts; no RPC."
+    },
+    {
+      "path": "local-data/runtime-probe/post-hilt-static-20261010/ds-field-CB-single-item-quantity-static-v2.json",
+      "sha256": "a6b2253843a5a8f7776728a128d529863bbc88dc2da14a84d79dccc1b3c44cfd",
+      "qualification": "Seven bounded original spans: 210 instructions and 25 literal pairs; no RPC. V1 excludes the operand helper return and remains retained."
     }
   ],
   "remaining": [
@@ -59,5 +98,24 @@
     "Item quantities, event coupling, complete called scene and party restoration",
     "Normal saves, fresh reloads and no-repeat/receiving consumers",
     "Both actual converted orders using game-written sources"
-  ]
+  ],
+  "field_item_service_static": {
+    "status": "selected_original_overlay0_branch_only",
+    "overlay0_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+    "ARM9_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "stub_CPU": "020FD848",
+    "dispatch_CPU": "021072A0",
+    "remove_one_branch_CPU": "0210744C",
+    "inventory_lookup_CPU": "0202C210",
+    "inventory_subtract_CPU": "0202C3BC",
+    "requested_quantity": 1,
+    "match": "Exact u16 ID; first positive inventory record; no remapping requested.",
+    "zero_count": "Clear ID when subtraction reaches zero; absent ID or zero count follows no-removal path.",
+    "inventory_layout": "347 four-byte records at native base+B2C; quantity at record+2.",
+    "limits": [
+      "Overlay1/2 overlap the stub address; active overlay and current execution are unverified.",
+      "Native counts, equipment relationships, scene reachability and persistence require gameplay controls.",
+      "No converter write ownership or complete repair/party contract."
+    ]
+  }
 }

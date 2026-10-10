@@ -50,5 +50,33 @@
     "Version is embedded self-identification; fae2fea is not independently verified as the source checkout of this binary.",
     "September28-29 logs still contain no Snes9x version string; this later static examination resolves the pinned binary version without modifying historical observations.",
     "Historical frontend Git-line and unsigned/re-signed exception hash gaps remain; no additional emulator versions are qualified."
-  ]
+  ],
+  "source_identifier_corroboration": {
+    "commit_sha": "fae2fea08f74180759ef540ee94259213f503480",
+    "commit_tree_sha": "0b80b926eb73b10417d02e878bfb6e98272e2fbc",
+    "commit_url": "https://github.com/libretro/snes9x/commit/fae2fea08f74180759ef540ee94259213f503480",
+    "source_version": "1.63",
+    "source_git_suffix": " fae2fea",
+    "source_constructor": "VERSION concatenated with Makefile short-HEAD GIT_VERSION",
+    "source_lines": {
+      "snes9x.h": [
+        10,
+        12
+      ],
+      "libretro/Makefile": [
+        51,
+        54
+      ],
+      "libretro/libretro.cpp": [
+        1077,
+        1086
+      ]
+    },
+    "evidence": {
+      "path": "local-data/reports/snes9x-pinned-core-identity-20261010/source-prefix-corroboration-v1.json",
+      "sha256": "6a022af7f704a6b31363972783f0ef9aabdf96f0b91330f6c4b8bd7fae037252",
+      "bytes": 2850
+    },
+    "compiled_binary_provenance_verified": false
+  }
 }

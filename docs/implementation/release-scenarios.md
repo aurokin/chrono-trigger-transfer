@@ -25,7 +25,10 @@ usage remains in the [operator guide](operator-guide.md).
   on October 10 from the pinned binary's `retro_get_system_info` implementation;
   [the identity record](../../data/snes9x_pinned_core_identity.json) binds its
   embedded version to the historical core hash. This is later static evidence;
-  the original logs still contain no Snes9x version string. The frontend build
+  the original logs still contain no Snes9x version string. The upstream
+  [commit](https://github.com/libretro/snes9x/commit/fae2fea08f74180759ef540ee94259213f503480) and its source
+  version construction now corroborate the embedded identifier. The binary
+  has not been reproduced from that checkout. The frontend build
   prints no Git line, and some early-arc cat and fair branches ran re-signed
   copies or the older build. Those gaps remain open.
 - Slots are 1-based. Inputs are raw `.srm` and `.sav` files; a `.dsv` wrapper is

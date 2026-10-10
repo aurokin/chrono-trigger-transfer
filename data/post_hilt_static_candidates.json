@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "date": "2026-10-10",
+  "status": "static_candidates_only",
+  "scope": "Original US SNES and DS; no runtime, route, converter admission or write ownership.",
+  "rom_sha256": {
+    "snes": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+  },
+  "candidate_script": {
+    "id": 421,
+    "snes_map": 40,
+    "DS_resource": "PS_BIN/Atel/Atel_0421.dat",
+    "DS_live_map_binding": "unknown",
+    "object_function": [8, 1],
+    "snes_sha256": "77673285000365a0e9b42d3b4350b8c3db3a0e46fb08886b9d35960c0a4e2c65",
+    "ds_sha256": "45dfc88f54e38f2ce1f0c8e0a719966eb81cc0b97d6605dbd7878b9e0350d575",
+    "counter_writes": [
+      {"counter": 108, "snes_offset": 986, "ds_offset": 1026},
+      {"counter": 129, "snes_offset": 903, "ds_offset": 936}
+    ],
+    "item_removal_operands": [
+      {"snes_id": 80, "ds_id": 80, "snes_offset": 1094, "ds_offset": 1144},
+      {"snes_id": 81, "ds_id": 81, "snes_offset": 1096, "ds_offset": 1147},
+      {"snes_id": 220, "ds_id": 20493, "snes_offset": 1098, "ds_offset": 1150}
+    ],
+    "item_addition_operand": {"snes_id": 82, "ds_id": 82, "snes_offset": 901, "ds_offset": 933},
+    "complete_spans_decoded": {"snes": 54, "ds": 56},
+    "bounded_decode_errors": [],
+    "party_contract": "Temporary removal paths observed; complete closure and persisted result unknown."
+  },
+  "research_decoder_finding": {
+    "opcode": 203,
+    "original_DS_length": 2,
+    "verified_DS_length": 3,
+    "original_field_overlay": 4,
+    "overlay_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+    "dispatch_table_CPU": "0213EE30",
+    "handler_Thumb_target": "0212D98D",
+    "instruction_span_end_exclusive": "0212D9FA",
+    "correction_scope": "Audit-local in-process length copy; original helper and product code unchanged.",
+    "item_service_effects": "not independently reviewed"
+  },
+  "local_evidence": [
+    {
+      "path": "local-data/runtime-probe/post-hilt-static-20261010/snes-next-counter-census-v1.json",
+      "sha256": "0e4783f3404495b654c6c705cf6897d8bec51709ffd7b10f9662bbc061e43842",
+      "qualification": "Broad candidate scan retains 43 decode errors; not a complete route."
+    },
+    {
+      "path": "local-data/runtime-probe/post-hilt-static-20261010/ds-CB-width-and-post-hilt-candidates-v1.json",
+      "sha256": "741a562f3bb80609ff355b73b39a80cee1af87dbe703cf0bd535d4c8ef8cc091",
+      "qualification": "Original field handler, literal words and bounded scripts; no RPC."
+    }
+  ],
+  "remaining": [
+    "Independent DS map binding and native scene reachability",
+    "Separate examination, material acquisition, repair handoff and weapon award controls",
+    "Item quantities, event coupling, complete called scene and party restoration",
+    "Normal saves, fresh reloads and no-repeat/receiving consumers",
+    "Both actual converted orders using game-written sources"
+  ]
+}

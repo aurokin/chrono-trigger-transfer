@@ -168,7 +168,7 @@
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
         "wearer": "Marle",
-        "status": "native_snes_cycle_save_reload_observed_ds_and_transport_open",
+        "status": "native_snes_cycle_save_reload_and_ds_equip_observed_transport_open",
         "native_sources": [
           {
             "platform": "snes",
@@ -212,13 +212,13 @@
             ]
           }
         },
-        "source_qualification": "Both copies match naturally acquired native Denadoro sources. The SNES second-wearer equip/heal/remove/re-equip cycle, normal Save30 and exact mapped fresh reload are now observed; DS runtime and converted acceptance remain open.",
-        "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Native SNES equip, Ribbon return and re-equip observe those SNES changes; DS remains unverified.",
+        "source_qualification": "Both copies match naturally acquired native Denadoro sources. Native SNES second-wearer cycle, normal Save30 and exact fresh reload are observed. Native DS source load independently matches all seven canonical characters; equip and settlement are observed. DS remaining cycle and converted acceptance remain open.",
+        "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Native SNES equip, Ribbon return and re-equip observe the SNES changes; native DS equip and settlement observe the DS changes.",
         "preflight": {
           "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
           "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "Native DS Marle equip/heal/remove/re-equip and normal saves/fresh reloads; both direct directions and actual game-written returns. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
+        "remaining": "Native DS Marle heal/remove/re-equip and normal saves/fresh reloads; both direct directions and actual game-written returns. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
         "derived_stat_contract": "data/accessory_effect_static_evidence.json",
         "native_snes_observation": {
           "date": "2026-10-10",
@@ -384,6 +384,96 @@
             "all560_character_bytes_exact": true,
             "all512_inventory_bytes_exact": true,
             "location_exception": false
+          }
+        },
+        "native_ds_observation": {
+          "date": "2026-10-10",
+          "documentation": "docs/implementation/native-marle-silver-observation.md",
+          "scope": "Native DS Marle equip and settlement only; no healing, removal, Save/reload or converted acceptance.",
+          "frames": {
+            "independently_qualified_source_load": 2030,
+            "before_equip": 2440,
+            "after_equip": 2448,
+            "settled": 2478
+          },
+          "current_hp": 188,
+          "base_max_hp": 214,
+          "effective_max_hp": 267,
+          "current_mp": 27,
+          "max_mp": 38,
+          "effective_hit": 11,
+          "effective_attack": 9,
+          "character_changes": [
+            {
+              "block_offset": 104,
+              "before": 214,
+              "after": 11
+            },
+            {
+              "block_offset": 105,
+              "before": 0,
+              "after": 1
+            },
+            {
+              "block_offset": 152,
+              "before": 2,
+              "after": 12
+            },
+            {
+              "block_offset": 168,
+              "before": 13,
+              "after": 11
+            },
+            {
+              "block_offset": 171,
+              "before": 10,
+              "after": 9
+            }
+          ],
+          "inventory_changes": [
+            {
+              "offset": 804,
+              "before": 12,
+              "after": 2
+            }
+          ],
+          "all_other10_regions_held": true,
+          "other667_character_bytes_and1387_inventory_bytes_held": true,
+          "bag_exchange": "Silver record 0C300100 becomes Ribbon 02300100 in the same804 slot; count1 and opaque fourth byte0 held.",
+          "load_qualification": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-native-marle-loaded2030-source-qualification-v1.json",
+            "sha256": "091249e45abb5c9547ee330c9a8f599fe52f4359291696a36d764039c9f5db6d",
+            "bytes": 15143
+          },
+          "equip_closure": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-ds-marle-silver-equip2478-closed-v1.json",
+            "sha256": "ecf2a28d06dffb948a21e3abb23b3e04c05aee06d708455a9fd907fb05db24a3",
+            "bytes": 4394
+          },
+          "immediate_raw": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-silver-equip2440-after1/raw-observation.json",
+            "sha256": "d181c1a7fe41b1b13c49bf4effd87701f51aa4c74f50c43891b5df93e61c6c75",
+            "bytes": 13758
+          },
+          "settled_raw": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-silver-equip2440-after2/raw-observation.json",
+            "sha256": "0f03684e74752eb72ed3b71797ddd2b0e580968f41f00a95ca65a61600bf7859",
+            "bytes": 13759
+          },
+          "settled_actual": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-native-marle-01/screenshots/0030-game-261010-143538.png",
+            "sha256": "3c4f78c7fa2733003893d86f080e9e4fe8fd0e5bf566c9669d1404f5aefad642",
+            "bytes": 28612
+          },
+          "preserved_title_stop": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-bootstrap-black1170-UI-stop-closed-v1.json",
+            "sha256": "4b0a408c9ebc51c759cbc83f412402fc0d6c758bbc0c57a591fc48765fca3201",
+            "bytes": 2429
+          },
+          "preserved_view_order_deviation": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-confirm-load1595-view-order-negative-closed1605-v1.json",
+            "sha256": "faa2e1e9116ec67d4b523d52245241b8b3c888d7672e9fcd1d8d2e84b8cae3f3",
+            "bytes": 1519
           }
         }
       }

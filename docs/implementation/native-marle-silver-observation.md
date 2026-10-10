@@ -6,8 +6,9 @@ The native SNES Marle cycle now includes equip, healing, removal, re-equip,
 normal Save #30 and a fresh-process reload. This second-wearer result does not
 close the Marle transport experiment or extend the advertised Crono scenario.
 The native DS cycle, normal Save #30 and fresh reload are also observed.
-Both direct files are prepared; only the SNES-to-DS load is observed.
-Converted cycles and actual game-written returns remain open.
+Both direct files now load through ordinary title menus. The SNES-to-DS
+converted menu cycle, normal Save #31 and fresh reload are also observed.
+The reverse converted cycle and both actual game-written returns remain open.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -155,11 +156,12 @@ remains a separate negative at3552. The resulting raw double and actual image
 were retained; a distinct fixed3552 read-only source/state qualification
 preceded the later render and save phases. It was not relabeled passed.
 
-This DS result covers the native cycle and save/reload only. Converted equipment
-cycles and actual game-written returns remain unverified; the first direct load
-is recorded below. This adds no converter writes or capability ownership.
+This DS result covers the native cycle and save/reload only. The converted
+SNES-to-DS menu cycle and save/reload are recorded below. The reverse cycle
+and both actual game-written returns remain unverified. This adds no converter
+writes or capability ownership.
 
-## Direct conversion preparation and first load
+## Direct conversions and ordinary loads
 
 Both native Save30 endpoints were converted with the existing `source_inventory`
 profiles into the opposite native target checkpoint. Offline validation confirms
@@ -192,7 +194,51 @@ preceded the correct ordinary `press` command; no runtime input was replayed.
 
 The direct DS-to-SNES file has SHA-256
 `c8614c018577828cdad0d56e3437377e5a91b68377bbc544080a5ebf46a47bcf`.
-It is prepared offline only. Its sidecar captures the eight normalized full-width
-names for the later actual SNES game-written return. Neither converted equipment
-cycle, converted normal save/reload nor either actual return is verified yet.
-The matrix binds the static preflight, template composition and first DS load.
+A fresh process loaded it through the ordinary title/slot1 menu to the mountain
+field at604. All ten mapped regions match the converted file exactly, including
+all560 character and512 inventory bytes; all seven independently decoded
+characters equal the output. Marle retained HP214/267, base214, MP27/38, Silver
+Earring, Hit11 and Attack9, with7344G. No location exception was used. The
+sidecar captures the eight normalized full-width names for the later actual
+SNES game-written return. Its converted equipment/heal/save/reload cycle and
+both actual returns remain open. The matrix binds both load qualifications.
+
+## Converted SNES-to-DS cycle and Save31 reload
+
+The converted DS file started with Marle214/267, MP38/38 and Mid Potion stock26.
+Ordinary menu navigation selected Marle at2386. One A8, followed by a separately
+observed NONE60, restored HP267 and reduced stock to25 at2454. The complete672-byte
+character block changed only at her two current-HP bytes; inventory changed only
+at quantity1042, and the other ten captured regions held exactly. The converted
+bag record is1040, distinct from the native DS control's1060. A preflight that
+used the native record failed before input and remains negative.
+
+Ribbon confirmation at2798, settled2828, clamped current/effective HP267→214,
+restored Hit13 and Attack22, and exchanged exactly one accessory with the bag.
+Silver confirmation at2904, settled2934, retained current HP214 and restored
+maximum267, Hit11 and Attack20. All672 character bytes then matched the original
+converted load. The only net1388-byte inventory difference was Mid Potion26→25;
+the other eleven complete RAM regions and all three root pointers were unchanged.
+The off-by-one input-count and stale-prefix preflight failures remain recorded;
+neither sent its scheduled cancellation. A distinct read-only prefix qualification
+preceded the later menu phase.
+
+One normal selected-slot save confirmation at3238 showed “Save complete” at3358.
+The frozen65536-byte Save31 has SHA-256
+`d1a08a6dc149bf09ebc168ef335b26468c68b79543c3dd25bd8a07ee7f51a32d`.
+Its selected checksum is valid, both other slots are unchanged, and the whole
+file differs from the direct output at only six bytes: checksum, the one item
+quantity, save count and recorded time. A fresh process loaded this game-written
+file through ordinary title/slot1 controls to the600 A.D. world map at2030.
+All twelve captured RAM regions match endpoint2934 exactly; all seven decoded
+characters equal Save31. Ten mapped RAM/file regions match exactly, while the
+character comparison retains only the same eight individually enumerated opaque
+differences from the native DS source. Its strict eleven-region comparison remains
+negative; no mask, location exception or converter ownership was added.
+
+The metadata serializer's first comparison attempt left a partial JSON artifact;
+it is preserved and qualified by a separate valid comparison. The final reload
+closure binds802 current artifacts with no mismatch and separately identifies
+four historical mutable references. It does not treat an earlier working-file or
+journal hash as the current post-save state. Growth, other accessories, the reverse
+converted cycle and both actual game-written returns remain unverified.

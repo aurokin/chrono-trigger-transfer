@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 9, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 10, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -14,16 +14,21 @@ within their recorded scope. The active transport block is the
 [separate guarded summit return](../research/story-summit-return-contract.md):
 earn a normal `60` save from each actual converted Tata family, return it onto
 its original `5D` template, and qualify the receiving consumers in both orders.
+Paired [native Hero Medal controls](../implementation/native-hero-medal-validation.md)
+and the [native SNES Hilt control](../implementation/native-bent-hilt-snes-validation.md)
+are qualified separately; native DS Hilt and all converted quest-item families
+remain open.
 
 ## Next work blocks
 
 | Priority | Deliverable | Acceptance before calling the block complete |
 |---|---|---|
+| Active — Summit and quest items | Finish the converted summit lineages and native DS Hilt control | Actual summit60 game-written saves and returns in both orders with receiving consumers; paired native Hilt award/save/reload/no-repeat/world-return evidence before new ownership |
 | 1 — Character behavior, CT-023 | A scenario reachable from the current native saves: a later threshold, a knocked-out member, a third character's equipment exchange, or tech use after conversion (Marle's first threshold and technique and the Power Glove exchange are done) | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
 | 2 — Remaining fair/household boundary, CT-021 | Native pairing, count 3, the empty bowl and cat loss are observed, and converted households are accepted for the recorded families. Remaining: first prizes, the Clone exchange, population 16 and endings | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
 | 3 — Independent limited release, CT-024 | A reproducible set of advertised scenarios with exact support/exclusion statements | Independent saves, declared game/core versions, clean installation, clear loss reports and output/recovery checks |
 
-The first row is a recommended next experiment, not an already executed protocol.
+The character-behavior row is a recommended next experiment, not an already executed protocol.
 It follows the completed early-party and permanent-strength blocks. Choose its
 exact behavior, native starting saves and stopping point before running it.
 Both native campaigns reached the Silver Earring, and the HP-accessory block is

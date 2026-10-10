@@ -62,6 +62,9 @@ contain the publishable map and expectations.
   the recorded story boundaries from the 2300 A.D. arrival through Zombor.
   Immutable normal saves link the hops; isolated receiving checks, failed
   attempts and limits on exact input replay remain explicit.
+- [Native Marle Silver Earring observation](native-marle-silver-observation.md):
+  SNES equip/stat recomputation only; failed bag prediction retained. No healing,
+  normal save/reload, DS Marle or converted acceptance.
 - [Silver Earring HP accessory](hp-accessory-validation.md): native Silver
   Earring controls on both platforms, both direct conversions and both actual
   returns, separating base, effective and current HP through equip, healing,

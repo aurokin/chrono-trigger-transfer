@@ -42,6 +42,7 @@ and dated evidence have separate homes.
 - [Completion execution ledger](../plans/project-completion.md): shared-campaign work remaining and the active native summit block.
 - [Campaign evidence map](../data/campaign_progression_map.json): observed boundaries versus proposed later research.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
+- [Native Marle Silver Earring observation](implementation/native-marle-silver-observation.md): bounded SNES equip/stat changes, retained bag-prediction failure and unresolved item-target admission; healing and transport remain open.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.
 - [Nine-hop story chain](implementation/story-chain-validation.md): the resumed SNES-first progression through Zombor, source ancestry and retained failures.
 - [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves and exact reload contracts.

@@ -19,6 +19,16 @@ and one Hero Medal `B3`. From the already revealed `66` scene, only the counter
 and Hilt entry change among the compared mapped regions. Earlier native scene
 flags and woods rewards have separate qualifications.
 
+The [saved-endpoint census](../../data/native_bent_hilt_snes_saved_roles.json)
+compares the original Medal `66` world save with Hilt Save32. Its normalized
+story differences are `000:66→69`, `0F3:20→30` and `0FF:16→96`; the raw
+excluded byte `1EE` also changes `08→9C` and remains unknown. The ordinary
+bag changes only by adding one Hilt `51`; Sword `50` and Medal `B3` remain
+one each, and roster, joined members and keys hold. Optional-history byte
+`007` remains zero, while `074` remains `03`. These saved endpoints include
+the reveal and intervening battle processing; they do not isolate the award
+handler or admit a transport mask. A paired DS endpoint is still required.
+
 One normal save advances count 31 to 32. Its frozen SHA-256 is
 `7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea`;
 the selected checksum is 54082. All ten compared pre-save regions match the

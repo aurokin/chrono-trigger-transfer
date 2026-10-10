@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-08",
+  "date": "2026-10-10",
   "task": "CT-023",
   "scope": "Experiment matrix for confirmed character fields and remaining behavior coverage. This is a plan, not an expansion of write ownership or a claim of gameplay acceptance.",
   "evidence_sources": [
@@ -165,7 +165,47 @@
       ],
       "status": "open",
       "static_contract": "data/hp_accessory_static_evidence.json",
-      "runtime_validation": "data/hp_accessory_runtime_validation.json"
+      "runtime_validation": "data/hp_accessory_runtime_validation.json",
+      "selected_candidate": {
+        "wearer": "Marle",
+        "status": "offline_preflight_only_runtime_unrun",
+        "native_sources": [
+          {
+            "platform": "snes",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/snes-native-start.srm",
+            "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+            "slot": 1,
+            "level": 14,
+            "base_max_hp": 214,
+            "current_hp": 214,
+            "silver_earring_bag_count": 1
+          },
+          {
+            "platform": "ds",
+            "path": "local-data/runtime-probe/hp-accessory-20261001/inputs/ds-native-start.sav",
+            "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+            "slot": 1,
+            "level": 14,
+            "base_max_hp": 214,
+            "current_hp": 188,
+            "silver_earring_bag_count": 1
+          }
+        ],
+        "predeclared_predictions": {
+          "equipped_effective_hp": 267,
+          "equip_current_hp_unchanged": true,
+          "one_field_mid_tonic_restores_to": 267,
+          "return_to_original_accessory_at_full_clamps_to": 214,
+          "reequip_current_hp": 214
+        },
+        "source_qualification": "Both source copies match their original naturally acquired Denadoro campaign payloads. No emulator call, new converter ownership or gameplay acceptance follows from this preflight.",
+        "derived_stat_qualification": "Marle starts with a Ribbon. Independently trace and qualify exact derived hit/attack changes; the HP formula does not grant a whole-record waiver.",
+        "preflight": {
+          "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v2.json",
+          "sha256": "89e33d2c884a4656dc5048add765f3ef9735247ffef1616dbe79775ea53f5ca0"
+        },
+        "remaining": "Separate runtime packet and native measured saves/reloads, both direct directions and game-written returns; other wearers, growth and near-cap scenarios remain open."
+      }
     },
     {
       "id": "equipment-bag-accounting",

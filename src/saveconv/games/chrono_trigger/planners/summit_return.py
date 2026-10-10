@@ -18,13 +18,12 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.sidecars.document import SidecarExport, SidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
+from saveconv.games.chrono_trigger.planners import return_guards
 from saveconv.games.chrono_trigger.planners.story_crossing import crossing_plan
-from saveconv.games.chrono_trigger.story_report import STORY_PLANNERS, StoryReportPayload
+from saveconv.games.chrono_trigger.story_report import StoryReportPayload
 from saveconv.games.chrono_trigger.story_state import (
-    DS_ENTRANCE_OFFSET,
     EVENTS_OFFSET,
     EXCLUDED_EVENTS,
-    LOCATION_OFFSETS,
     Location,
     StoryFormat,
     StoryRecord,
@@ -39,16 +38,6 @@ _EVENTS: Final[tuple[tuple[int, int, int], ...]] = (
     (0x0F3, 0x00, 0x20),
     (0x1F3, 0x00, 0x10),
 )
-_PROFILES: Final[dict[StoryFormat, str]] = {
-    "ds-raw": "chrono_trigger.ds.story_crossing_experimental",
-    "snes-raw": "chrono_trigger.snes.story_crossing_experimental",
-}
-# Export metadata records the DS wrapper, while story plans inspect raw slot bytes.
-# Accept only supported wrapper equivalence; other format names remain refusals.
-_EXPORT_FORMATS: Final[dict[StoryFormat, tuple[str, ...]]] = {
-    "ds-raw": ("ds-raw", "ds-dsv"),
-    "snes-raw": ("snes-raw",),
-}
 _STORY = "canonical.progress.story_state"
 _CONTRACT_FIELD = f"{_STORY}.summit_return_contract"
 _CONTRACT = "separate-sidecar-5D-60-5D"
@@ -86,24 +75,10 @@ def context_failures(
     source_format: StoryFormat,
     template_format: StoryFormat,
 ) -> list[str]:
-    """A bare story payload cannot certify the export's direction and both slots."""
-    if export is None:
-        return ["summit return requires the sidecar export context"]
-    expected = _PROFILES[source_format]
-    identity = (
-        export.game == plan.meta.game == "chrono-trigger",
-        source_format != template_format,
-        plan.meta.source_format == source_format,
-        plan.meta.target_format == template_format,
-        plan.meta.target_profile == _PROFILES[template_format],
-        export.source_format in _EXPORT_FORMATS[template_format],
-        export.target_format in _EXPORT_FORMATS[source_format],
-        export.source_slot == plan.meta.target_slot,
-        export.target_slot == plan.meta.source_slot,
-        export.target_profile == expected,
-        baseline.profile_id == expected,
+    """A bare story payload cannot certify the export direction and both slots."""
+    return return_guards.context_failures(
+        plan, baseline, export, source_format, template_format, family="summit"
     )
-    return [] if all(identity) else ["summit sidecar export direction, slots or profile mismatch"]
 
 
 def role_failures(
@@ -258,7 +233,13 @@ def output_failures(
 ) -> list[str]:
     """Judge actual planned event/location/bag/equipment bytes, including other planners."""
     _, source, template = hop
-    ownership = _write_failures(plan, source, template.format_id)
+    ownership = return_guards.owned_write_failures(
+        plan,
+        source,
+        template.format_id,
+        tuple((index, after) for index, _, after in _EVENTS),
+        family="summit",
+    )
     if ownership:
         return ownership
     output = bytearray(template_slot)
@@ -269,7 +250,7 @@ def output_failures(
             )
     slot = bytes(output)
     record = extract_story_record(slot, template.format_id)
-    reasons = _output_story_failures(record, source, template)
+    reasons = return_guards.output_story_failures(record, source, template, family="summit")
     reasons.extend(_item_failures("output", slot, template.format_id, 1))
     source_bag = inspect_inventory(source_slot, source.format_id)["ordinary"]
     output_bag = inspect_inventory(slot, template.format_id)["ordinary"]
@@ -280,63 +261,6 @@ def output_failures(
     base = EVENTS_OFFSET[template.format_id]
     if any(slot[base + index] != template_slot[base + index] for index in EXCLUDED_EVENTS):
         reasons.append("summit planned output changed target-owned excluded events")
-    return reasons
-
-
-def _write_failures(plan: ConversionPlan, source: StoryRecord, fmt: StoryFormat) -> list[str]:
-    """Require the complete explicit unit; unchanged target bytes cannot hide missing writes."""
-    expected = {
-        (f"{_STORY}.events[0x{index:03X}]", EVENTS_OFFSET[fmt] + index, 1, "u8", after)
-        for index, _, after in _EVENTS
-    }
-    for number, (base, location) in enumerate(
-        zip(LOCATION_OFFSETS[fmt], source.locations, strict=True)
-    ):
-        field = f"canonical.progress.locations[{number}]"
-        expected.add((f"{field}.map_id", base, 2, "u16le", location.map_id))
-        for offset, name in enumerate(("x", "y", "facing"), 2):
-            expected.add((f"{field}.{name}", base + offset, 1, "u8", location[offset - 1]))
-    if fmt == "ds-raw":
-        for index, value in enumerate((source.locations[0].x, source.locations[0].y)):
-            name = "x" if index == 0 else "y"
-            expected.add(
-                (
-                    f"canonical.progress.ds_world.entrance_{name}8",
-                    DS_ENTRANCE_OFFSET + index * 2,
-                    2,
-                    "u16le",
-                    value * 8,
-                )
-            )
-    writes = [write for write in plan.writes if write.planner in STORY_PLANNERS]
-    actual = {(w.field, w.offset, w.length, w.encoding, w.value_preview) for w in writes}
-    if (
-        actual != expected
-        or len(writes) != len(expected)
-        or any(w.space != "slot" or type(w.value_preview) is not int for w in writes)
-    ):
-        return ["summit planned output lacks the exact owned event/location write unit"]
-    return []
-
-
-def _output_story_failures(
-    output: StoryRecord, source: StoryRecord, template: StoryRecord
-) -> list[str]:
-    reasons: list[str] = []
-    if output.events != source.events or output.locations != source.locations:
-        reasons.append("summit planned output events or all three locations differ from source")
-    if world_save_problems(output):
-        reasons.append("summit planned output fails the world-save test")
-    if (output.roster, output.joined, output.keys) != (
-        template.roster,
-        template.joined,
-        template.keys,
-    ):
-        reasons.append("summit planned output changed target roster, joined mask or keys")
-    if template.ds_world and (
-        not output.ds_world or output.ds_world.modes != template.ds_world.modes
-    ):
-        reasons.append("summit planned output changed target-owned DS world modes")
     return reasons
 
 

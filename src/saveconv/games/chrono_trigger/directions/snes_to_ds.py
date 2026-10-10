@@ -35,6 +35,9 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
     build_ds_runtime_crosswalk_report_from_bytes,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.medal_return import (
+    annotate_report as annotate_medal_report,
+)
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.story_crossing import (
@@ -487,8 +490,8 @@ class SnesToDsDirection:
         ``sidecar_story`` from the same sidecar feeds the ``story`` report section
         and, for story_history profiles only, the story-history delta planner
         (with the stage-2b and 2d crossings for story_crossing profiles).
-        A summit return additionally requires ``sidecar_export`` from that document;
-        its reverse direction and both slot identities are checked by the planner.
+        Separate summit and Hero Medal returns additionally require ``sidecar_export``
+        from that document; its direction and both slot identities are checked by the planner.
         """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
@@ -559,6 +562,7 @@ class SnesToDsDirection:
             ),
         )
         story = annotate_report(story, resolved)
+        story = annotate_medal_report(story, resolved)
         template_compatibility = score_template_compatibility(
             source=source_ir,
             target=template.target_ir,

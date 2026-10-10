@@ -37,7 +37,7 @@ from saveconv.core.plans.conversion_plan import (
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.sidecars.document import SidecarExport, SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners import summit_return
+from saveconv.games.chrono_trigger.planners import medal_return, summit_return
 from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
 from saveconv.games.chrono_trigger.planners.spekkio_unit import (
     grant_failures,
@@ -145,7 +145,7 @@ def apply_story_history(
     template = extract_story_record(template_slot, template_format)
     crossing = profile.can_write(CROSSING_GROUP)
     if crossing and summit_return.candidate(source, template):
-        return _summit_plan(
+        return _quest_return_plan(
             plan,
             source,
             template,
@@ -155,6 +155,19 @@ def apply_story_history(
             sidecar_export,
             target,
             profile,
+        )
+    if crossing and medal_return.candidate(source, template):
+        return _quest_return_plan(
+            plan,
+            source,
+            template,
+            source_slot,
+            template_slot,
+            baseline,
+            sidecar_export,
+            target,
+            profile,
+            medal=True,
         )
     records = _record_failures(source, template, crossing=crossing)
     # Crossing checks of the source and template alone; a return runs them with its ancestor.
@@ -189,7 +202,7 @@ def apply_story_history(
     )
 
 
-def _summit_plan(
+def _quest_return_plan(
     plan: ConversionPlan,
     source: StoryRecord,
     template: StoryRecord,
@@ -199,28 +212,30 @@ def _summit_plan(
     export: SidecarExport | None,
     target: ChronoTriggerIr,
     profile: CapabilityProfile,
+    *,
+    medal: bool = False,
 ) -> ConversionPlan:
-    plan = summit_return.label_plan(plan)
+    family = medal_return if medal else summit_return
+    name = "Hero Medal" if medal else "summit"
+    plan = family.label_plan(plan)
     if not isinstance(baseline, SidecarStory):
-        return _rejected(plan, ["summit return requires a readable story sidecar"])
+        return _rejected(plan, [f"{name} return requires a readable story sidecar"])
     ancestor = _ancestor(baseline, source.format_id)
     if isinstance(ancestor, str):
         return _rejected(plan, [ancestor])
     hop = (ancestor, source, template)
     reasons = [
         *_player(plan, target, profile),
-        *summit_return.context_failures(
-            plan, baseline, export, source.format_id, template.format_id
-        ),
-        *summit_return.role_failures(hop, baseline),
-        *summit_return.item_failures(source_slot, template_slot, source),
+        *family.context_failures(plan, baseline, export, source.format_id, template.format_id),
+        *family.role_failures(hop, baseline),
+        *family.item_failures(source_slot, template_slot, source),
     ]
     if settled_slot_sha256(template_slot, template.format_id) != baseline.origin_settled_sha256:
         reasons.append("template differs from the recorded origin (fork)")
     if reasons:
         return _rejected(plan, reasons)
-    planned = summit_return.build_plan(plan, source, template, template_slot)
-    failures = summit_return.output_failures(planned, hop, source_slot, template_slot)
+    planned = family.build_plan(plan, source, template, template_slot)
+    failures = family.output_failures(planned, hop, source_slot, template_slot)
     return _rejected(plan, failures) if failures else planned
 
 

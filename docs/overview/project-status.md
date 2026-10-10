@@ -121,8 +121,9 @@ as a played loop confirmed.
   now passes its `69` award, Save32/fresh reload, Frog no-repeat, ordinary
   world return and Save33/exact fresh reload. Paired
   [native Hero Medal controls](../implementation/native-hero-medal-validation.md)
-  pass `60 → 66`, normal saves/reloads and Tata no-repeat; their converted
-  family remains open. Native DS Hilt and both converted Hilt families remain
+  pass `60 → 66`, normal saves/reloads and Tata no-repeat. Their
+  [separate return contract](../research/story-hero-medal-return-contract.md) is
+  implemented experimentally; the converted family remains open. Native DS Hilt and both converted Hilt families remain
   open. The integrated
   [DS world reader](../implementation/ds-world-exit-reader-validation.md) and
   [native flag classification](../implementation/ds-world-mode-read-validation.md)

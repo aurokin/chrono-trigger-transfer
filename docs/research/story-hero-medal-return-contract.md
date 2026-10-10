@@ -70,8 +70,11 @@ Reports identify this separate contract and leave gameplay pending.
 The October 10 isolated implementation passes 3,478 tests with zero skips and
 100% statement/branch coverage, lint, type and complexity checks. Diffwarden
 reported no actionable findings. A clean installed wheel outside the checkout
-passes four synthetic CLI returns: both directions with raw and DeSmuME DS
-wrappers. These checks do not establish converted gameplay acceptance.
+passes four synthetic CLI returns: both directions with raw DS data and a
+DeSmuME (`.dsv`) prefix. The forward DSV-template case preserves the footer;
+reverse conversion reads the raw prefix without validating the wrapper. These
+checks do not establish converted gameplay acceptance or independent release
+acceptance.
 
 ## Gameplay gate
 

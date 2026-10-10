@@ -168,7 +168,7 @@
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
         "wearer": "Marle",
-        "status": "native_snes_equip_observed_healing_and_transport_open",
+        "status": "native_snes_cycle_save_reload_observed_ds_and_transport_open",
         "native_sources": [
           {
             "platform": "snes",
@@ -212,23 +212,35 @@
             ]
           }
         },
-        "source_qualification": "Both source copies match their original naturally acquired Denadoro campaign payloads. The SNES source has now been used for the bounded native equip observation below; DS runtime and converted acceptance remain open.",
-        "derived_stat_qualification": "Paired original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Native SNES Marle equip observes the predicted Hit and Attack changes; the DS result and returning to Ribbon remain unverified.",
+        "source_qualification": "Both copies match naturally acquired native Denadoro sources. The SNES second-wearer equip/heal/remove/re-equip cycle, normal Save30 and exact mapped fresh reload are now observed; DS runtime and converted acceptance remain open.",
+        "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Native SNES equip, Ribbon return and re-equip observe those SNES changes; DS remains unverified.",
         "preflight": {
           "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
           "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "Original field-item eligibility investigation, native healing/removal/re-equip and normal saves/reloads on both platforms; both direct directions and actual game-written returns. Growth, Gold Earring and near-cap scenarios remain open.",
+        "remaining": "Native DS Marle equip/heal/remove/re-equip and normal saves/fresh reloads; both direct directions and actual game-written returns. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
         "derived_stat_contract": "data/accessory_effect_static_evidence.json",
         "native_snes_observation": {
           "date": "2026-10-10",
           "documentation": "docs/implementation/native-marle-silver-observation.md",
-          "scope": "ONE native Silver Earring equip and distinct passive settlement only; original inventory guard was negative.",
+          "scope": "Native SNES Marle equip/heal/remove/re-equip, normal Save30 and exact ten-region fresh-process reload only; original inventory and paired HP/stock guard negatives remain preserved.",
           "frames": {
             "before_equip": 974,
             "after_equip": 978,
             "settled": 1008,
-            "last_menu_observation": 2164
+            "last_menu_observation": 2164,
+            "target_popup": 2168,
+            "marle_target": 2202,
+            "first_tonic": 2206,
+            "first_stock_settled": 2266,
+            "second_tonic_settled": 2330,
+            "ribbon_return": 2682,
+            "ribbon_settled": 2712,
+            "silver_reequip": 2784,
+            "silver_reequip_settled": 2814,
+            "normal_save": 3094,
+            "save_render": 3274,
+            "fresh_reload": 604
           },
           "current_hp": 214,
           "base_max_hp": 214,
@@ -315,11 +327,64 @@
             "bytes": 2684
           },
           "last_view": {
-            "path": "local-data/runtime-probe/marle-silver-earring-20261010/first-tonic-after4/personal-view.json",
-            "sha256": "aa9d01d9349a06c42d24f1dd7351aa73604775e96cbf91741950f947c7dff268",
-            "bytes": 955
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/reload-remainder-after4/personal-view.json",
+            "sha256": "38694aa3342d7602867d6351aab4c4c8062cbf3331bcf837e75da6fb77b0c776",
+            "bytes": 860
           },
-          "qualification": "The original predicted slot21 Silver\u2192Ribbon replacement failed: native execution cleared21 and added Ribbon22 with corresponding quantity bytes. That guard remains negative; a distinct passive scope holds the measured978 state at1008. ONE Mid Tonic A4 and a later distinct first Tonic A4 produced no visible target selector and no HP or bag change. All active members are at base HP maxima; an eligibility explanation is an unverified hypothesis. No healing, native normal save, reload, DS Marle or conversion acceptance follows."
+          "qualification": "Original equip bag guard and first Tonic simultaneous HP/stock prediction remain negative. Distinct scopes observed stock settlement, Ribbon HP clamp and re-equip. Save30 and fresh reload match all ten mapped regions exactly. Earlier single-confirmation item-eligibility hypothesis is superseded by a separately observed second confirmation opening the recipient selector; no executed-PC or cause claim. No DS or conversion acceptance follows.",
+          "initial_equip_byte_conservation_qualification": "The existing555-character/508-inventory assertions apply to the first equip only; removal changes seven character bytes. Whole-cycle byte deltas are separately bound below.",
+          "menu_cycle": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-snes-marle-menu-cycle2814-v1.json",
+            "sha256": "75a133b1f7193e098d2cde3ebacebb8bea43eb8cbe5a829c4e244c22306137db",
+            "bytes": 7174
+          },
+          "save_and_fresh_reload": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-snes-marle-save30-fresh-reload604-closed-v1.json",
+            "sha256": "2d6ff5ad4b5fe73f10272ec0a4d2d7004931e628155fc842d799085fa7c095d7",
+            "bytes": 10433
+          },
+          "healing": {
+            "item": "Tonic",
+            "current_hp": [
+              214,
+              264,
+              267
+            ],
+            "stock": [
+              21,
+              20,
+              19
+            ],
+            "base_max_hp_held": 214,
+            "paired_hp_and_stock_prediction_negative": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/tonic-heal2206-negative-closed-v1.json",
+              "sha256": "6978c951ee90e7378eb637af2287ff7fbdf0281c02391085dd39d147b01500e0",
+              "bytes": 1970
+            },
+            "stock_settlement_observed_in_distinct_scope": true
+          },
+          "ribbon_return": {
+            "current_hp": 214,
+            "effective_max_hp": 214,
+            "hit": 13,
+            "attack": 22,
+            "changed_character_bytes": 7,
+            "changed_inventory_bytes": 4
+          },
+          "reequip_and_reload": {
+            "current_hp": 214,
+            "effective_max_hp": 267,
+            "base_max_hp": 214,
+            "current_mp": 38,
+            "hit": 11,
+            "attack": 20,
+            "tonic_stock": 19,
+            "save_count": 30,
+            "all10_regions_exact": true,
+            "all560_character_bytes_exact": true,
+            "all512_inventory_bytes_exact": true,
+            "location_exception": false
+          }
         }
       }
     },

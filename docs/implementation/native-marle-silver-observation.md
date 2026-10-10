@@ -2,9 +2,10 @@
 
 [Evidence guide](evidence-guide.md) · [Character behavior matrix](../../data/character_behavior_matrix.json)
 
-This is a bounded SNES equip observation. It does not close the Marle experiment
-or extend the advertised Crono transport scenario. Healing, removal, re-equip,
-normal saves, fresh reloads, DS Marle and converted gameplay remain unverified.
+The native SNES Marle cycle now includes equip, healing, removal, re-equip,
+normal Save #30 and a fresh-process reload. This second-wearer result does not
+close the Marle transport experiment or extend the advertised Crono scenario.
+DS Marle, both direct conversions and actual game-written returns remain open.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -39,17 +40,46 @@ all eleven captured regions at1008. This independently observed settlement
 does not relabel the earlier guard as passed. Raw observations, actual images,
 negative closure and source hashes are bound in the matrix.
 
-Later read-only menu navigation held all ten mapped nonlocal regions through
-2164. ONE A4 on visibly selected Mid Tonic26 and, after a distinct cancel and
-navigation approach, ONE A4 on first Tonic21 each left no visible character
-target selector after passive rendering. No item was consumed or HP restored.
-Crono262/262, Marle214/214 and Lucca250/250 are all at their base maxima, while
-Marle's effective maximum is267. Whether item eligibility uses a different
-maximum or another admission condition is unresolved; these observations do
-not establish a cause, rejected physical input or item-use behavior.
+Earlier single confirmations on Mid Tonic and Tonic left no visible recipient
+selector and consumed nothing. A distinct second confirmation on the same
+Tonic row opened the selector at2168; ordinary navigation selected Marle at2202.
+These later observations supersede the earlier item-eligibility hypothesis.
+They do not establish an executed instruction path or physical-input cause.
+
+The first Tonic confirmation at2206 changed HP214→264 while stock remained21.
+The prediction that HP and stock would change together failed and remains
+negative; its scheduled next input did not run. A separately qualified passive
+60 frames reached2266 with HP264 and stock20. The second Tonic reached HP267
+and, after its separately observed render, stock19 at2330. Across both uses,
+only two character HP bytes and one bag quantity byte changed; base HP214,
+MP and the eight other mapped nonlocal regions held.
+
+Ordinary equipment confirmation restored Ribbon at2682: current/effective HP
+clamped267→214, Hit11→13 and Attack20→22. Exactly seven character bytes and
+four bag bytes changed; the other553 character and508 bag bytes held. The
+separate passive observation at2712 held that result. Re-equipping Silver at2784
+retained current HP214, restored effective HP267, Hit11 and Attack20, with the
+original five-character/four-bag exchange. At2814 the complete character block
+matched the first settled equip; inventory differed only by the two used Tonics.
+
+The normal save menu wrote Save #30 at3094; its rendered panel was observed
+at3274 before flushing the owned save. The frozen8192-byte file has SHA-256
+`7ad8fbeedf4874432062b56d0907fc9f6cbe16ead852c29b343ee632ad564f43`.
+All ten mapped regions matched RAM exactly, its selected checksum was valid,
+and the other two slots were unchanged. A distinct fresh process loaded that
+file through the title menu and reached the ordinary mountain field at604.
+All ten mapped regions again matched exactly, including all560 character and
+512 inventory bytes. Marle retained HP214/267, base214, MP38, Silver Earring,
+Hit11 and Attack20; Tonic stock remained19. No location exception was used.
+
+The fresh process's initial frame-zero screenshot produced no PNG. That failed
+attempt remains recorded. A distinct, previously qualified neutral startup
+render preceded the title/load inputs; no screenshot retry or input replay was
+used. The menu-cycle and save/reload closures are bound separately in the matrix.
 
 The runtime used the existing owned SNES harness, full paused raw doubles and
 separate actual-image review before dependent inputs. The pinned Snes9x core
-identity is recorded separately. There were no RAM writes, save states, normal
-saves, converter writes or new profile ownership in this observation. Raw game
+identity is recorded separately. There were no RAM writes, save states,
+converter writes or new profile ownership in this observation. Growth under
+the accessory, Gold Earring, near-cap bases and other wearers remain open. Raw game
 payloads and runtime logs remain under ignored `local-data/`.

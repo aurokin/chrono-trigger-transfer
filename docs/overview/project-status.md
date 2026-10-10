@@ -134,6 +134,17 @@ as a played loop confirmed.
 
 ## Engineering baseline and confidence
 
+On October 10, after the native DS retained-floor reader and separate Hero Medal
+return implementation, 3,478 tests passed with zero skips and 100%
+statement/branch coverage. Lint, type and complexity checks passed; the final
+implementation-commit review found no actionable issues. An isolated installation
+of that committed wheel passed four synthetic CLI cases covering both return
+directions, DS raw and DSV-prefix inputs, selected-slot preservation and reports
+that explicitly keep gameplay acceptance pending. The forward DSV case preserves
+the template footer; reverse conversion still reads the raw prefix without
+validating the wrapper. These checks do not establish converted Medal gameplay
+or independent release acceptance.
+
 On October 9, after summit-contract and release-inventory integration, 3,357
 tests passed with zero skips and 100% statement/branch coverage. Lint, type and
 complexity checks passed; Diffwarden found no actionable integration findings.

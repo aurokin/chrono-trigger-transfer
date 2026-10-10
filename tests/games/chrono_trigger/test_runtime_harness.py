@@ -182,6 +182,58 @@ def test_capture_rejects_ds_pointers_outside_main_ram(
         harness.capture(session, "bad")
 
 
+@pytest.mark.parametrize(
+    "pointer_address,value",
+    [(0x708D4, 0x23FFFF0), (DS_OBJECT, 0x23FFF00), (DS_OBJECT + 4, 0x23FFF00)],
+)
+def test_capture_refuses_crossing_ds_pointer_spans_before_dependent_reads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pointer_address: int, value: int
+) -> None:
+    save = _ds_save(3)
+    memory = _memory(harness.DS, save)
+    memory.extend(bytes(0x400000 - len(memory)))
+    memory[pointer_address : pointer_address + 4] = value.to_bytes(4, "little")
+    game = FakeGame(memory)
+    reads: list[tuple[int, int]] = []
+
+    def read(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        return bytes(memory[address : address + size])
+
+    monkeypatch.setattr(game, "read_memory", read)
+    _use(monkeypatch, game)
+    session = _session(tmp_path, "ds", save)
+    with pytest.raises(RuntimeControlError, match="spans outside main RAM"):
+        harness.capture(session, "bad-span")
+    assert not any(address >= value - 0x2000000 for address, _size in reads)
+    assert not (session.root / "captures" / "bad-span").exists()
+
+
+def test_capture_accepts_ds_region_ending_at_ram_boundary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    save = _ds_save(3)
+    memory = _memory(harness.DS, save)
+    memory.extend(bytes(0x400000 - len(memory)))
+    memory[DS_OBJECT : DS_OBJECT + 4] = (0x2400000 - 512).to_bytes(4, "little")
+    memory[-512:] = bytes([0xA5]) * 512
+    _use(monkeypatch, FakeGame(memory))
+    session = _session(tmp_path, "ds", save)
+    harness.capture(session, "last-span")
+    assert (session.root / "captures" / "last-span" / "events.bin").read_bytes() == memory[-512:]
+
+
+def test_where_refuses_ds_location_span_crossing_ram_boundary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    memory = bytearray(0x708D8)
+    memory[0x708D4:0x708D8] = (0x23FFFF0).to_bytes(4, "little")
+    _use(monkeypatch, FakeGame(memory))
+    session = _session(tmp_path, "ds", _ds_save(3))
+    with pytest.raises(RuntimeControlError, match="spans outside main RAM"):
+        harness.where(session)
+
+
 def test_freeze_keeps_only_a_new_game_write_of_the_selected_slot(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

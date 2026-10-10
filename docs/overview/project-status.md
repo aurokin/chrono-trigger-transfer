@@ -134,6 +134,13 @@ as a played loop confirmed.
 
 ## Engineering baseline and confidence
 
+The isolated October 10 DS capture-reader update rejects object, event and local
+spans crossing main RAM before dependent reads, while accepting an exact end at
+the RAM boundary. Its full suite passes 3,483 tests with zero skips and 100%
+statement/branch coverage; lint, type, complexity checks and read-only review pass.
+The active gameplay sessions remain pinned to their earlier source revision;
+this update has not been exercised in an emulator.
+
 On October 10, after the native DS retained-floor reader and separate Hero Medal
 return implementation, 3,478 tests passed with zero skips and 100%
 statement/branch coverage. Lint, type and complexity checks passed; the final

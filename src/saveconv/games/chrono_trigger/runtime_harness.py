@@ -158,18 +158,29 @@ def platform_of(session: Session) -> Platform:
     return PLATFORMS[session.platform]
 
 
-def _pointer(client: RetroArchClient, address: int) -> int:
+def _pointer(client: RetroArchClient, address: int, span: int) -> int:
+    """Validate the full pointed-to span before issuing any dependent RAM read."""
     value = int.from_bytes(client.read_memory(address, 4), "little")
-    if value not in DS_POINTER_WINDOW:
-        raise RuntimeControlError(f"pointer at {address:#x} is outside main RAM: {value:#x}")
+    if value not in DS_POINTER_WINDOW or value + span > DS_POINTER_WINDOW.stop:
+        raise RuntimeControlError(
+            f"pointer at {address:#x} spans outside main RAM: {value:#x} + {span:#x}"
+        )
     return value - DS_POINTER_WINDOW.start
 
 
 def _bases(platform: Platform, client: RetroArchClient) -> dict[str, int]:
     if platform.name == "snes":
         return {}
-    game = _pointer(client, 0x708D4)
-    return {"object": game, "events": _pointer(client, game), "locals": _pointer(client, game + 4)}
+    spans = {
+        base: max(region.offset + region.size for region in platform.regions if region.base == base)
+        for base in ("object", "events", "locals")
+    }
+    game = _pointer(client, 0x708D4, spans["object"])
+    return {
+        "object": game,
+        "events": _pointer(client, game, spans["events"]),
+        "locals": _pointer(client, game + 4, spans["locals"]),
+    }
 
 
 def where(session: Session) -> dict[str, object]:
@@ -194,7 +205,7 @@ def where(session: Session) -> dict[str, object]:
         x, y = (client.read_memory(base + actor, 2) for base in (0x1800, 0x1880))
         world = [float(location[2]), float(location[3])]
     else:
-        game = _pointer(client, 0x708D4)
+        game = _pointer(client, 0x708D4, 0x1D)
         location = client.read_memory(game + 0x18, 5)
         actor = client.read_memory(0x7213A, 1)[0] // 2
         x, y = (client.read_memory(0x745DC + 0x58 * actor + offset, 2) for offset in (0x26, 0x28))

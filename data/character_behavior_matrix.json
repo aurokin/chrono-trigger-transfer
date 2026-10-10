@@ -153,7 +153,7 @@
         "September30 predeclared static contract (both platforms, frozen before play): effective max = min(999, base + floor(base/4)) for Silver, + floor(base/2) for Gold, recomputed from the unboosted base; equip leaves current HP; removal clamps current to the new max; inn events F8/F9 fill to the boosted max (SNES recomputes, DS copies the stored effective max); nine native tests T1-T9 are declared.",
         "October1 HP-accessory block: the Silver Earring, naturally acquired at Denadoro by native campaigns on both platforms, on Crono (SNES base HP 262, effective HP 327; DS base HP 247, effective HP 308): equip keeps current HP, healing reaches effective max, removal clamps at full and below base, growth while equipped recomputes effective max; both direct conversions and both actual game-written returns keep effective max = base + floor(base/4) and match native fields. Gold Earring, other wearers and near-cap bases remain open."
       ],
-      "next_experiment": "Extend the completed naturally acquired Silver Earring test to another wearer with matched native controls, both direct conversions and actual game-written returns. Gold Earring and near-cap bases require separate acquisition and cap scenarios.",
+      "next_experiment": "Complete receiving-return healing/normal Save/fresh reload on both platforms and DS receiving-return gear. SNES returned Ribbon/Silver gear consumer is observed; growth, another wearer, Gold Earring and near-cap bases require separate matched controls.",
       "acceptance": [
         "Base HP is unchanged by equipment; effective HP and full restoration match the native rule.",
         "Removing equipment clamps current HP correctly without losing the underlying base or growth baseline."
@@ -168,7 +168,7 @@
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
         "wearer": "Marle",
-        "status": "native_cycles_saved_both_direct_loaded_snes_to_ds_cycle_saved_transport_open",
+        "status": "native_and_direct_cycles_saved_both_returns_loaded_transport_open",
         "native_sources": [
           {
             "platform": "snes",
@@ -212,13 +212,13 @@
             ]
           }
         },
-        "source_qualification": "Both naturally acquired native controls complete Marle equip/heal/remove/re-equip, Save30 and fresh reload. Both direct conversions load through ordinary menus; SNES-to-DS also completes heal/Ribbon clamp/Silver re-equip, Save31 and fresh reload. Reverse direct cycle and both actual game-written returns remain open.",
+        "source_qualification": "Both native controls and both direct converted Marle cycles complete normal saves and fresh reloads. Both actual game-written returns are ordinarily loaded; the SNES receiving Ribbon/Silver cycle also restores its complete character/bag endpoint. DS receiving gear and both receiving healing/normal-save/fresh-reload paths remain UNRUN.",
         "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Both native equip, Ribbon return and re-equip cycles observe these changes.",
         "preflight": {
           "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
           "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "DS-to-SNES converted equipment/heal/save/reload cycle and both actual game-written returns for Marle. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
+        "remaining": "DS receiving-return gear and receiving healing/normal Save/fresh reload on both platforms. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open; all eleven families remain OPEN.",
         "derived_stat_contract": "data/accessory_effect_static_evidence.json",
         "native_snes_observation": {
           "date": "2026-10-10",
@@ -552,7 +552,7 @@
           "qualification": "NormalSave30 preserves original file opaque bytes at the same eight individually enumerated character offsets cleared in RAM on the original load. Strict all11 file/RAM comparison remains negative; fresh reload matches all12 native menu-endpoint RAM regions exactly and all7 decoded characters equal Save30. Missing-protocol before guard failed but an A8 menu-entry press was erroneously sent; that negative remains closed, with distinct fixed3552 read-only qualification before new bounded rendering. No converter write, generalized mask or profile ownership was added."
         },
         "direct_transport_observation": {
-          "scope": "Both direct Save30 files loaded through ordinary menus; SNES-to-DS converted heal/Ribbon clamp/Silver re-equip, Save31 and fresh reload observed. Reverse direct cycle and both actual returns OPEN.",
+          "scope": "Both direct converted Marle cycles complete normal Save31 and fresh reload. Both actual game-written returns are ordinarily loaded, and SNES receiving Ribbon/Silver gear is observed; DS receiving gear and both receiving heal/Save/reload paths remain UNRUN.",
           "static_preflight": {
             "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/direct-save30-static-preflight-v1.json",
             "sha256": "1785654c2b6f899b4a166b8802371abf30ac87bf37a7f60bbd04ca6e69e05882"
@@ -589,8 +589,8 @@
           "only_eight_original_opaque_triples": true,
           "keys180_exact_native_target": true,
           "no_location_exception": true,
-          "ds_to_snes_runtime": "Ordinary slot1 load604 observed; all10 mapped RAM regions exact output/all7 independently decoded characters equal/no location exception. Equipment/heal/Save/reload cycle UNRUN.",
-          "game_written_returns": "UNRUN",
+          "ds_to_snes_runtime": "Ordinary load604, converted MidTonic heal/Ribbon clamp/Silver re-equip cycle1796, normal Save31 and fresh reload604 observed; all10 mapped source-backed regions exact/all7 independently decoded characters equal. SNES receiving-return gear observed separately; receiving heal/normal Save/fresh reload UNRUN.",
+          "game_written_returns": "Both ordinary receiving loads match native origin all7. SNES returned Ribbon/Silver gear restores full560 characters and512 inventory; DS returned gear and both receiving heal/normal Save/fresh reload paths remain UNRUN.",
           "no_new_write_ownership": true,
           "snes_to_ds_menu_cycle": {
             "path": "local-data/runtime-probe/marle-silver-earring-20261010/converted-s2d-marle-menu-cycle2934-closed-v1.json",
@@ -676,6 +676,301 @@
             "Hit": 11,
             "Attack": 9,
             "Silver_Earring": "A0"
+          },
+          "ds_to_snes_menu_cycle": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/converted-d2s-marle-menu-cycle1796-closed-v1.json",
+            "sha256": "6389ac901d312238e19b49aa4b2acb67af270782a15e7a9be9cf1becf7120b6e",
+            "bytes": 3271
+          },
+          "ds_to_snes_Save31": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/snes-converted-d2s-save30-01/frozen/marle-silver-cycle-count31-v1.srm",
+            "sha256": "f48d6f855760ae560cf8f917dc7b709349d4e6b13eda0e6dab29826004d66a38",
+            "bytes": 8192
+          },
+          "ds_to_snes_Save31_RAM_file_comparison": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/converted-d2s-marle-save31-ram-file-comparison-v1.json",
+            "sha256": "adfd9f057037652aa9dfaa76b2806b70dbd99c04753a9764563ff550c6c2f406",
+            "bytes": 19134
+          },
+          "ds_to_snes_Save31_fresh_reload": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/converted-d2s-marle-save31-fresh-reload604-closed-v1.json",
+            "sha256": "93fcb6adc5e78c209750729316510d083f43e961ebc8d2139df296baeb9b50d7",
+            "bytes": 26247
+          },
+          "ds_to_snes_cycle": {
+            "frame": 1796,
+            "current_hp_sequence": [
+              214,
+              267,
+              214,
+              214
+            ],
+            "effective_max_hp_sequence": [
+              267,
+              267,
+              214,
+              267
+            ],
+            "base_max_hp": 214,
+            "MP": "27/38",
+            "Hit_sequence": [
+              11,
+              11,
+              13,
+              11
+            ],
+            "Attack_sequence": [
+              9,
+              9,
+              10,
+              9
+            ],
+            "MidTonic_stock": [
+              12,
+              11
+            ],
+            "all560_character_bytes_restore_initial": true,
+            "only_net_inventory_quantity_offset273_12to11": true,
+            "all10_RAM_file_exact_Save31": true,
+            "full11_RAM_fresh_reload_exact_endpoint2286": true,
+            "all7_RAM_canonical_equal_Save31": true,
+            "no_location_exception": true,
+            "timing_qualification": "ONE A4 from1158 wrote HP before stock. Paired quantity prediction failed at1192; separate NONE60 observed stock11 at1252. Original preflight and quantity negatives remain; no second healing input/replay.",
+            "negatives": [
+              {
+                "path": "local-data/runtime-probe/marle-silver-earring-20261010/snes-d2s-heal1192-negative-closed-v1.json",
+                "sha256": "a12de9d57aa63831f8efefb402f4325266d82d3d5b5e02cbca21cd2b2ba10701",
+                "bytes": 1843
+              },
+              {
+                "path": "local-data/runtime-probe/marle-silver-earring-20261010/snes-d2s-heal1158-count-preflight-negative-v1.json",
+                "sha256": "e6a492279265e440f0970bf183314993f905c64b49e3656f0a90608d7d31e8fb",
+                "bytes": 1505
+              },
+              {
+                "path": "local-data/runtime-probe/marle-silver-earring-20261010/snes-d2s-itemrecipient1056-missing-protocol-preflight-negative-v1.json",
+                "sha256": "e3740f473ec53fc3c5136fef5b2b4709b676d115ded135b01fefc74dc832c2ee",
+                "bytes": 336
+              }
+            ]
+          },
+          "actual_game_written_return_observation": {
+            "scope": "Both ordinary return loads plus SNES receiving Ribbon/Silver gear only; all11 families OPEN/no new capability/write ownership.",
+            "static_preflight": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/actual-save31-return-static-preflight-v1.json",
+              "sha256": "ab3dd02d570d0112a7abfce7b02bdd4560bf28425da4c3f327b977a2356701e2",
+              "bytes": 29577
+            },
+            "game_written_DS_Save31_source": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-converted-s2d-save30-01/frozen/marle-silver-cycle-count31-v1.sav",
+              "sha256": "d1a08a6dc149bf09ebc168ef335b26468c68b79543c3dd25bd8a07ee7f51a32d",
+              "bytes": 65536
+            },
+            "game_written_SNES_Save31_source": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/snes-converted-d2s-save30-01/frozen/marle-silver-cycle-count31-v1.srm",
+              "sha256": "f48d6f855760ae560cf8f917dc7b709349d4e6b13eda0e6dab29826004d66a38",
+              "bytes": 8192
+            },
+            "SNES_target_composed_template": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/snes-native-save30-selected-slot-valid-other-slots-template-v1.srm",
+              "sha256": "21c5813f6380f213ceaa9dc11ade86833e8fe02be0e1257c7b8dede4e7f07ffe",
+              "bytes": 8192
+            },
+            "DS_target_native_template": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-native-marle-01/frozen/marle-silver-cycle-count30-v1.sav",
+              "sha256": "1aaac81dd4dc20ac372acb9fa53528d18b0a602b8034e651d06a80b6040aa6db",
+              "bytes": 65536
+            },
+            "DS_name_sidecar": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/direct-ds-to-snes-save30-v1.srm.saveconv.sidecar.json",
+              "sha256": "6e9c8165c5bdbf69d109ce33bc189a82780f1e31b8a28f2a56a4aa88a6fdcc44",
+              "bytes": 5120
+            },
+            "snes_return_output": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/actual-snes-ds-snes-save31-v1.srm",
+              "sha256": "e080948a392b2466043fec46630d305e86292be3334987a92de0e8115aa9687f",
+              "bytes": 8192
+            },
+            "ds_return_output": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/actual-ds-snes-ds-save31-v1.sav",
+              "sha256": "fff8bfa9656844535bb7cff0749b28b11d28782fa662d79f453c338274a4b93b",
+              "bytes": 65536
+            },
+            "snes_return_load604": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/actual-snes-ds-snes-marle-return-loaded604-closed-v1.json",
+              "sha256": "85318bba4fd2e67263ce2eadc28e3d0afa440435deb8d1c79fc555f50ade63d9",
+              "bytes": 19454
+            },
+            "ds_return_load2030": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/actual-ds-snes-ds-marle-return-loaded2030-closed-v1.json",
+              "sha256": "78f067e7074cf06dcccadd043ea2190ece8dd9bd2bc0364d8dedda939909c045",
+              "bytes": 213656
+            },
+            "SNES_all10_RAM_file_exact": true,
+            "SNES_all7_RAM_canonical_exact_native_origin": true,
+            "DS_all12_paused_pairs_exact": true,
+            "DS_all7_RAM_canonical_exact_saved_and_native_origin": true,
+            "DS_full112_names_exact_origin": true,
+            "DS_fullwidth_names": [
+              "\uff23\uff52\uff4f\uff4e\uff4f",
+              "\uff2d\uff41\uff52\uff4c\uff45",
+              "\uff2c\uff55\uff43\uff43\uff41",
+              "\uff32\uff4f\uff42\uff4f",
+              "\uff26\uff52\uff4f\uff47",
+              "\uff21\uff59\uff4c\uff41",
+              "\uff2d\uff41\uff47\uff55\uff53"
+            ],
+            "DS_strict_all11_RAM_file_exact": false,
+            "DS_only_exact_original_eight_opaque_triples": [
+              [
+                7,
+                0,
+                104
+              ],
+              [
+                26,
+                0,
+                153
+              ],
+              [
+                27,
+                0,
+                119
+              ],
+              [
+                94,
+                0,
+                104
+              ],
+              [
+                95,
+                0,
+                85
+              ],
+              [
+                103,
+                0,
+                134
+              ],
+              [
+                122,
+                0,
+                146
+              ],
+              [
+                123,
+                0,
+                23
+              ]
+            ],
+            "SNES_MidTonic_quantity": 25,
+            "DS_MidPotion_quantity": 11,
+            "selected_checksums_valid": true,
+            "other_two_slots_held": true,
+            "target_story_location_availability_keyitems_preserved": true,
+            "DS_bootstrap_stdout_alias_no_replay": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-d2s2d-return-input-namespace-qualified-v1.json",
+              "sha256": "2c41029d75a20a857efdacd9bf162d00148c9ac20ca42fbfd051fa3a5731954b",
+              "bytes": 993
+            },
+            "receiving_return_gear_heal_normalSave_freshreload": "SNES gear observed; DS gear and both receiving healing/normal Save/fresh reload UNRUN.",
+            "no_default_story_location_transport_claim": true,
+            "snes_return_gear1042": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/actual-snes-ds-snes-marle-return-gear1042-closed-v1.json",
+              "sha256": "77bb96b9238281e6c3bb6963f8dae1e1d1c3f758250df6c583e87e63db72507b",
+              "bytes": 75818
+            },
+            "snes_return_gear_observation": {
+              "frames": {
+                "loaded": 604,
+                "Ribbon_before": 906,
+                "Ribbon_A4": 910,
+                "Ribbon_NONE30": 940,
+                "Silver_before": 1008,
+                "Silver_A4": 1012,
+                "Silver_NONE30": 1042
+              },
+              "Marle": {
+                "currentHP": [
+                  214,
+                  214,
+                  214
+                ],
+                "effectiveMaxHP": [
+                  267,
+                  214,
+                  267
+                ],
+                "baseMaxHP": 214,
+                "MP": "38/38",
+                "Hit": [
+                  11,
+                  13,
+                  11
+                ],
+                "Attack": [
+                  20,
+                  22,
+                  20
+                ]
+              },
+              "Ribbon_exact_differences": {
+                "characters": [
+                  [
+                    122,
+                    160,
+                    150
+                  ],
+                  [
+                    138,
+                    11,
+                    13
+                  ],
+                  [
+                    141,
+                    20,
+                    22
+                  ],
+                  [
+                    143,
+                    11,
+                    214
+                  ],
+                  [
+                    144,
+                    1,
+                    0
+                  ]
+                ],
+                "inventory": [
+                  [
+                    12,
+                    150,
+                    0
+                  ],
+                  [
+                    22,
+                    0,
+                    160
+                  ],
+                  [
+                    268,
+                    1,
+                    0
+                  ],
+                  [
+                    278,
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "all560_characters_and512_bag_restore_loaded604": true,
+              "other9_nonlocals_held": true,
+              "donor_prose_qualification": "Ribbon donor prose calls this sevenbyte fullHPclamp; actualpredeclared expectedfunction and buffer comparisons require only five exact changedbytes because currentHP already214. Originalhelper/protocol immutable; no runtimeguard relaxation, no failed input/replay.",
+              "offline_curator_failure_preserved": "Root inline curator compared region metadata dictionary address/size/slot_offset against plainref dictionary. Assertion failed before closurewrites. This successor compares hash+actual declared byte size while retaining original region metadata; no RPC or runtime input.",
+              "no_healing_Save_fresh_reload_admission": true
+            }
           }
         }
       }

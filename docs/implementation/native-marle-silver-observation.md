@@ -8,7 +8,10 @@ close the Marle transport experiment or extend the advertised Crono scenario.
 The native DS cycle, normal Save #30 and fresh reload are also observed.
 Both direct files now load through ordinary title menus. The SNES-to-DS
 converted menu cycle, normal Save #31 and fresh reload are also observed.
-The reverse converted cycle and both actual game-written returns remain open.
+Both direct converted cycles now complete normal Save #31 and fresh reload.
+Both actual game-written returns are converted and ordinarily loaded. The SNES
+receiving Ribbon/Silver cycle is also observed; DS receiving gear and both
+receiving healing, normal Save and fresh reload paths remain unrun.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -156,10 +159,10 @@ remains a separate negative at3552. The resulting raw double and actual image
 were retained; a distinct fixed3552 read-only source/state qualification
 preceded the later render and save phases. It was not relabeled passed.
 
-This DS result covers the native cycle and save/reload only. The converted
-SNES-to-DS menu cycle and save/reload are recorded below. The reverse cycle
-and both actual game-written returns remain unverified. This adds no converter
-writes or capability ownership.
+This DS result covers the native cycle and save/reload only. Both direct
+converted cycles and actual return loads are recorded below. Receiving-return
+healing, Save/fresh reload and DS return gear remain unverified. This adds no
+converter writes or capability ownership.
 
 ## Direct conversions and ordinary loads
 
@@ -201,7 +204,8 @@ characters equal the output. Marle retained HP214/267, base214, MP27/38, Silver
 Earring, Hit11 and Attack9, with7344G. No location exception was used. The
 sidecar captures the eight normalized full-width names for the later actual
 SNES game-written return. Its converted equipment/heal/save/reload cycle and
-both actual returns remain open. The matrix binds both load qualifications.
+both actual return loads are recorded below. The matrix binds each scoped
+qualification.
 
 ## Converted SNES-to-DS cycle and Save31 reload
 
@@ -240,5 +244,60 @@ The metadata serializer's first comparison attempt left a partial JSON artifact;
 it is preserved and qualified by a separate valid comparison. The final reload
 closure binds802 current artifacts with no mismatch and separately identifies
 four historical mutable references. It does not treat an earlier working-file or
-journal hash as the current post-save state. Growth, other accessories, the reverse
-converted cycle and both actual game-written returns remain unverified.
+journal hash as the current post-save state. Growth and other accessories remain
+open. The reverse converted cycle and both actual return loads are recorded
+below; receiving healing, Save/fresh reload and DS gear remain unverified.
+
+## Converted DS-to-SNES cycle and Save31 reload
+
+The converted SNES cycle reached 1796 after one Mid Tonic restored Marle 214→267,
+Ribbon clamped current/effective HP to 214, and Silver restored maximum 267 with
+current HP 214. Hit 11→13→11 and Attack 9→10→9 match the native DS origin. All 560
+character bytes returned to the initial converted load; the only net bag change
+was Mid Tonic 12→11 at quantity 273.
+
+The one confirmation from 1158 wrote HP before the quantity changed. The paired
+stock prediction failed at 1192 and remains negative; a distinct NONE60 observed
+stock 11 at 1252. Preflight refusals and the original quantity refusal are retained.
+No second healing confirmation or input replay was used.
+
+Normal Save31 froze the 8192-byte file with SHA-256
+`f48d6f855760ae560cf8f917dc7b709349d4e6b13eda0e6dab29826004d66a38`.
+All ten source-backed RAM/file regions matched exactly, the selected checksum
+was valid, and both other slots held. A fresh ordinary load at 604 matched all
+eleven captured RAM regions to endpoint 2286, including locals, and all seven
+decoded characters to Save31. No location exception was used.
+
+## Actual game-written returns: loads and SNES gear
+
+The frozen DS Save31 `d1a08a6d…` returned to the composed SNES target `21c5813f…`;
+the frozen SNES Save31 `f48d6f85…` returned to native DS target `1aaac81d…`.
+The static preflight binds both sources, targets, selected checksums and untouched
+other slots. It independently matches all seven characters to the native origins
+and preserves target story, location, availability and key items. The DS name
+sidecar restores the original full-width names; no name repair was performed.
+
+The returned SNES file loaded ordinarily at 604: all ten mapped regions match
+the file, all seven decoded characters equal the native SNES origin, and Mid
+Tonic stock 25 carries the converted DS use. The returned DS file loaded at 2030
+to the 600 A.D. world: all twelve paused RAM pairs are stable, all seven decoded
+characters equal the file and native DS origin, full 112-byte names equal that
+origin, and Mid Potion stock 11 carries the converted SNES use. Its strict
+eleven-region RAM/file comparison remains false with only the exact original
+eight opaque triples; no general mask or normalization was introduced. The
+bootstrap stdout-name alias is byte-exact to one completed input, not a replay.
+
+The returned SNES gear consumer then confirmed Ribbon once from 906→910,
+settled at 940, and Silver once from 1008→1012, settled at 1042. Current HP214
+and MP38/38 stayed fixed; maximum267→214→267, Hit11→13→11 and Attack20→22→20
+match the origin. All560 character and512 bag bytes returned exactly to load604;
+the other nine nonlocal regions held. Ribbon changed five exact Marle bytes
+and four bag bytes, exchanging slots12/22. The immutable donor prose says
+seven character bytes, but current HP already equaled base214, so the observed
+and predeclared guard uses five. That qualification and the offline curator's
+pre-output dictionary-shape failure are retained; neither required input replay.
+
+The matrix binds immutable paths, full hashes and byte sizes for these closures
+and the static preflight. DS receiving gear and receiving healing, normal Save
+and fresh reload on both platforms remain unrun. All eleven character families
+remain open; default progression transport and capability ownership do not expand.

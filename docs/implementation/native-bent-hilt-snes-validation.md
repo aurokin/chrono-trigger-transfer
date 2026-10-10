@@ -11,6 +11,9 @@ The [machine-readable record](../../data/native_bent_hilt_snes_validation.json)
 binds the producer, saved-file audit and separate qualification, reload
 comparison, conversation, reward/copyback and world-return reviews. Raw
 payloads remain ignored under `local-data/runtime-probe/native-denadoro-summit-20261008/`.
+The [frozen reload manifest](../../data/native_bent_hilt_snes_reload_cases.json)
+reproduces the ten saved/runtime region comparisons for Save32 and Save33
+without operating an emulator. It does not replay their gameplay.
 
 ## Award, save and receiving conversation
 

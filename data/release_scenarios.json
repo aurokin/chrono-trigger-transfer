@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-08",
+  "date": "2026-10-10",
   "task": "CT-024",
   "status": "groundwork; not a release claim",
   "scope": "Catalog of currently implemented, evidence-backed transport scenarios and explicitly excluded boundaries, derived from existing docs and data only. CT-024 independent reproduction remains open; the supported_checkpoint_release gate is not satisfied.",
@@ -1267,6 +1267,20 @@
       "docs": [
         "docs/implementation/native-tata-validation.md"
       ]
+    },
+    {
+      "id": "native-bent-hilt-snes",
+      "note": "Qualified native SNES 66→69 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
+      "offline_manifests": [
+        "data/native_bent_hilt_snes_reload_cases.json"
+      ],
+      "docs": [
+        "docs/implementation/native-bent-hilt-snes-validation.md"
+      ],
+      "data": [
+        "data/native_bent_hilt_snes_validation.json",
+        "data/native_bent_hilt_snes_saved_roles.json"
+      ]
     }
   ],
   "unadvertised_profiles": [
@@ -1343,10 +1357,11 @@
     },
     {
       "id": "sidecar-restoration",
-      "description": "Sidecar emission and restoration of unrepresentable state are not implemented.",
+      "description": "Restoration beyond bound character/Epoch names and DS gold/save count/time above SNES limits. DS-only items, sub-second SNES time and other reported losses are not restorable; foreign, stale or changed exported values do not receive unconditional restoration.",
       "sources": [
         "docs/implementation/operator-guide.md",
-        "docs/overview/conversion-strategy.md"
+        "docs/overview/conversion-strategy.md",
+        "docs/implementation/sidecar-roundtrip-validation.md"
       ]
     },
     {
@@ -1379,6 +1394,16 @@
       "sources": [
         "plans/task-board.yaml",
         "docs/implementation/evidence-guide.md"
+      ]
+    },
+    {
+      "id": "unplayed-summit-medal-and-hilt",
+      "description": "Separate exact sidecar-backed summit and Hero Medal return planners are implemented, but both converted producer/return orders and receiving consumers remain unverified. Native SNES Hilt control is qualified; native DS Hilt, a paired Hilt transport contract and converted Hilt acceptance remain open.",
+      "sources": [
+        "docs/research/story-summit-return-contract.md",
+        "docs/research/story-hero-medal-return-contract.md",
+        "docs/implementation/native-bent-hilt-snes-validation.md",
+        "docs/overview/project-status.md"
       ]
     }
   ]

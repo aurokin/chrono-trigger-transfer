@@ -1,6 +1,6 @@
 # Release scenario catalog
 
-Updated October 7, 2026. CT-024 groundwork, **not a release claim**. The
+Updated October 10, 2026. CT-024 groundwork, **not a release claim**. The
 `supported_checkpoint_release` gate on the [task board](../../plans/task-board.yaml)
 is unsatisfied until advertised scenarios are independently reproduced.
 
@@ -118,13 +118,13 @@ part of each claim. Examples:
   End of Time save-point source at `0x4C` (the Factory and arrival bits, the
   source's location and End of Time roster, the latch `0x1CF` and, on DS, the
   save point's world copies, mode bytes and `0x2138`) and, on that hop only,
-  the Factory chests a native save holds (change S3). Every earlier scenario keeps its outputs and its reasons (only
-  the window label changed). The arrive hop and its bans (a Factory B1 save, an
-  End of Time save before Spekkio's first talk, the join or the grant in the
-  same conversion, a world crossing of the End of Time, the Crane Room detour)
-  are unplayed until the
-  [3b gate](../research/story-stage3b-plan.md#5-gameplay-gate-3b) and are not
-  part of any scenario; only its DS boot (step 0 S0-0) has run.
+  the Factory chests a native save holds (change S3). Every earlier scenario
+  keeps its outputs and its reasons (only the window label changed). The
+  [3b gameplay gate](story-crossing-3b-validation.md) passed both return
+  directions, chained magic grants and chest non-repeat checks. Its Factory
+  B1, early arrival, combined join/grant, world-crossing and Crane Room route
+  bans remain enforced. Four amendments, eight plan misses and failed
+  attempts stay qualified in that record.
 - The same profiles extend the 2300 A.D. window to Robo's join (stage 2b,
   counter `0x3C`): a return from `0x37` carries the roster, the joined mask and,
   on DS, Robo's name-entry and Extras bits. Its
@@ -156,6 +156,10 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
+- The separate summit and Hero Medal returns are implemented experimentally;
+  both actual converted families and their receiving consumers remain pending.
+  The native SNES Hilt control adds two frozen reload cases, but native DS and
+  converted Hilt acceptance remain open.
 
 ## Excluded boundaries
 
@@ -166,17 +170,20 @@ Not advertised:
   event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
-- Later recruitment and travel; story and event transport across the prison
-  escape and future eras (player state is covered only at the recorded 2300 A.D.
-  arrival); later campaign packages, optional histories and repeated switches
-  through an ending.
+- Later story, recruitment and travel beyond the recorded Zombor and bounded
+  Tata families; optional histories and repeated switches through an ending.
+  Earlier staged crossings and character scenarios retain their recorded scope.
 - Cat Food, cat population, prizes and other household writes outside the
   household profiles' recorded families.
-- All eleven character behavior families remain open. This includes HP
-  accessories, which need native play to Denadoro Mountains first.
+- All eleven broad character behavior families remain open. The Silver Earring
+  scenario is accepted; other accessories, wearers, near-cap bases and later
+  behavior need separate proof.
 - Party membership changes under default profiles.
 - NG+, alternative endings and DS-exclusive persistence or restoration.
-- Sidecar emission or restoration of unrepresentable state.
+- Restoration beyond bound names and DS gold, save count and time above SNES
+  limits. DS-only items, sub-second SNES time and other losses remain
+  nonrestorable; stale, foreign or changed exports do not receive unconditional
+  restoration.
 - Non-US versions and arbitrary emulator versions.
 - Real batch writes and crash-atomic multi-file writes.
 - Other games and platforms, savestates, GUI and plugin architecture.

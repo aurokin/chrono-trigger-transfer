@@ -144,6 +144,8 @@ that explicitly keep gameplay acceptance pending. The forward DSV case preserves
 the template footer; reverse conversion still reads the raw prefix without
 validating the wrapper. These checks do not establish converted Medal gameplay
 or independent release acceptance.
+The frozen offline runner also passes 67 manifests and 1,030 cases, with no
+unavailable payloads, after adding the two native SNES Hilt reload comparisons.
 
 On October 9, after summit-contract and release-inventory integration, 3,357
 tests passed with zero skips and 100% statement/branch coverage. Lint, type and

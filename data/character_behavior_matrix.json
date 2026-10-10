@@ -196,15 +196,30 @@
           "equip_current_hp_unchanged": true,
           "one_field_mid_tonic_restores_to": 267,
           "return_to_original_accessory_at_full_clamps_to": 214,
-          "reequip_current_hp": 214
+          "reequip_current_hp": 214,
+          "effective_hit_before_after": [
+            13,
+            11
+          ],
+          "effective_attack_before_after": {
+            "snes": [
+              22,
+              20
+            ],
+            "ds": [
+              10,
+              9
+            ]
+          }
         },
         "source_qualification": "Both source copies match their original naturally acquired Denadoro campaign payloads. No emulator call, new converter ownership or gameplay acceptance follows from this preflight.",
-        "derived_stat_qualification": "Marle starts with a Ribbon. Independently trace and qualify exact derived hit/attack changes; the HP formula does not grant a whole-record waiver.",
+        "derived_stat_qualification": "Paired original Ribbon/+2 Hit and weapon descriptors, with the existing paired attack-consumer contract, predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929 when equipping the Silver Earring. Returning to the Ribbon predicts the reverse. Native behavior remains unrun; complete raw records and unexplained differences still require review.",
         "preflight": {
-          "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v2.json",
-          "sha256": "89e33d2c884a4656dc5048add765f3ef9735247ffef1616dbe79775ea53f5ca0"
+          "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
+          "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "Separate runtime packet and native measured saves/reloads, both direct directions and game-written returns; other wearers, growth and near-cap scenarios remain open."
+        "remaining": "Separate runtime packet and native measured saves/reloads, both direct directions and game-written returns; other wearers, growth and near-cap scenarios remain open.",
+        "derived_stat_contract": "data/accessory_effect_static_evidence.json"
       }
     },
     {

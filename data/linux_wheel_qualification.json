@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "date": "2026-10-10",
+  "task": "CT-024",
+  "scope": "Clean installed wheel on Linux x86_64: CLI startup and six retained HP-accessory offline transport byte contracts",
+  "source_commit": "129b3cffa13cd1a86836bb050607ca3576b84dc2",
+  "platform": {
+    "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "arch": "x86_64"
+  },
+  "tools": {
+    "python": "3.14.8",
+    "uv": "0.12.22",
+    "package": "saveconv 0.1.0"
+  },
+  "build": "uv build creates a source distribution, then builds the wheel from that source distribution in the isolated worktree",
+  "wheel": {
+    "path": "local-data/dist/saveconv-0.1.0-py3-none-any.whl",
+    "sha256": "ba363c6c2019a438a9a605665d79641b54c292b38ea1b11c9efe8efba8392d29",
+    "bytes": 321858
+  },
+  "manifest": {
+    "path": "data/hp_accessory_transport_cases.json",
+    "sha256": "44557ab5eb5b32849379c30817e3705b33850cd7fd41dc1ecaad429bcd5e884d",
+    "bytes": 7491
+  },
+  "environments": {
+    "build": "isolated worktree on macOS; tracked source at source_commit",
+    "test": "Linux development VM, fresh virtual environment outside any source checkout; installed wheel only; PYTHONPATH and PYTHONHOME unset",
+    "payloads": "Eight explicitly hashed retained inputs under ignored local-data; no ROM or emulator copied"
+  },
+  "commands": [
+    {
+      "command": "uv venv --python /home/auro/.local/share/mise/installs/python/latest/bin/python3.14 .venv-314",
+      "exit_code": 0
+    },
+    {
+      "command": "uv pip install --python .venv-314/bin/python local-data/dist/saveconv-0.1.0-py3-none-any.whl",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv-314/bin/ct-convert --help",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv-314/bin/python -m saveconv.games.chrono_trigger.release_check --data data --local-data local-data --output local-data/hp-release-check.json",
+      "exit_code": 0
+    }
+  ],
+  "package_origin_verified": "fresh venv site-packages/saveconv/__init__.py; outside source checkout",
+  "case_counts": {
+    "pass": 6,
+    "fail": 0,
+    "unavailable": 0
+  },
+  "cases": [
+    {
+      "id": "hp-accessory-native-snes-equip-to-ds",
+      "expected_output_sha256": "9677bef3125b858314d64e8871fb4c6871d6cb71681b5d203c61e44d3f102ef8",
+      "status": "pass"
+    },
+    {
+      "id": "hp-accessory-native-snes-restored-to-ds",
+      "expected_output_sha256": "7a321ada113de4a791244849b02fb588332d6576b3adb3a6a096a0172f7ea51e",
+      "status": "pass"
+    },
+    {
+      "id": "hp-accessory-native-ds-equip-to-snes",
+      "expected_output_sha256": "79aafed7948d45159a9481ba93f256e3774608c62b15744a6df1f15e6f03829a",
+      "status": "pass"
+    },
+    {
+      "id": "hp-accessory-native-ds-restored-to-snes",
+      "expected_output_sha256": "f2054e00fe9766f060ec8670ce0d80c16609727913c2060529cb078c6313dae6",
+      "status": "pass"
+    },
+    {
+      "id": "hp-accessory-played-ds-return-to-snes",
+      "expected_output_sha256": "8becd5ca23e621268e10a31feeeae53a7580284c1124dd9097efb947cebbb9a7",
+      "status": "pass"
+    },
+    {
+      "id": "hp-accessory-played-snes-return-to-ds",
+      "expected_output_sha256": "fd5e0a891f72b89439a0089c4ed45c579fab0b4b8bf81bdd150f79cdd2fe9a77",
+      "status": "pass"
+    }
+  ],
+  "initial_refusal": {
+    "status": "preserved install refusal",
+    "python": "3.11.15",
+    "reason": "Login shell default uv interpreter did not satisfy package Python>=3.13",
+    "checker_executed": false,
+    "followup": "Separate venv with explicit existing Python3.14.8; original venv retained"
+  },
+  "evidence": [
+    {
+      "path": "local-data/release-linux-20261010-1905/linux-wheel-qualification-v2.json",
+      "sha256": "52db281f6dad4541edac0e004b3efe51700b91be82e85562745d32f7757a4fe5",
+      "bytes": 4609
+    },
+    {
+      "path": "local-data/release-linux-20261010-1905/initial-login-interpreter-refusal.json",
+      "sha256": "8d2d083d46039483e0327cb2d731aa9f91ab95c01a9aa26bd535b1e8a577cde1",
+      "bytes": 350
+    },
+    {
+      "path": "local-data/release-linux-20261010-1905/run_remote.sh",
+      "sha256": "809a017d9d61390241c7e7a0c2a22becb7ac8e8a778f1ec04d004d579ec4f686",
+      "bytes": 2255
+    },
+    {
+      "path": "local-data/release-linux-20261010-1905/run_remote_v2.sh",
+      "sha256": "1672602bd5104b4c16bcb06a246e7c3a64074231066ad9f2fee4852b566c5719",
+      "bytes": 2323
+    },
+    {
+      "path": "local-data/release-linux-20261010-1905/bundle-inputs.json",
+      "sha256": "f4bfa6369cc164f3c4a3027589098f6bfc06480d6d98e162d17cc56eb13a3998",
+      "bytes": 2270
+    }
+  ],
+  "not_verified": [
+    "Gameplay loading or runtime behavior of outputs on Linux",
+    "All 69 README/operator-guide commands from the earlier macOS audit",
+    "Other transport/reload manifests or release scenarios on Linux",
+    "Windows installation, other Python versions or emulator/core versions",
+    "Independent campaign or advertised gameplay acceptance"
+  ],
+  "write_ownership_changed": false
+}

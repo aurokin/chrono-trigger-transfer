@@ -234,3 +234,15 @@ workflow, the claim that reverse conversion rejects `.dsv` input, and two report
 field descriptions. It also documented the batch exit status and how catalog
 paths resolve. Nothing needed a ROM or emulator. This is macOS arm64 evidence
 only and does not cover gameplay.
+
+[linux_wheel_qualification.json](../../data/linux_wheel_qualification.json)
+records an October 10 clean wheel install on Linux x86_64 with Python 3.14.8.
+The wheel was built from its source distribution at commit `129b3cf`, installed
+in a fresh environment outside a source checkout, and imported from that
+environment’s `site-packages` with `PYTHONPATH` unset. CLI startup and all six
+retained HP-accessory transport cases pass, including their recorded output
+hashes and protected-byte checks. The initial login-shell Python 3.11 install
+refusal is preserved; the successful check uses an explicit existing Python
+3.14 interpreter in a separate environment. This adds a Linux packaging and
+offline conversion qualification. The full documented-command audit and
+gameplay loading of outputs on Linux remain unverified.

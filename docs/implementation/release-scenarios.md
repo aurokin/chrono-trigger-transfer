@@ -18,12 +18,16 @@ usage remains in the [operator guide](operator-guide.md).
   [converted gameplay validation](converted-gameplay-validation.md) and
   [runtime validation](retroarch-runtime-validation.md).
 - September 28–29 blocks ran RetroArch 1.22.2 built September 27 (SHA-256
-  `31936a0b…`), melonDS DS 1.2.0 (`74ba0dcd…`) and the Snes9x core `8ed333ac…`.
+  `31936a0b…`), melonDS DS 1.2.0 (`74ba0dcd…`) and Snes9x 1.63 fae2fea (`8ed333ac…`).
   The catalog's `september_28_to_29_identity` names the local session, process
   and log files behind each value. Those files are ignored local data; the block
-  records themselves still omit these values. Gaps remain open: no Snes9x version
-  string is logged, and the build prints no Git line. Some early-arc cat and fair
-  branches ran re-signed copies or the older build.
+  records themselves still omit these values. The Snes9x version was identified
+  on October 10 from the pinned binary's `retro_get_system_info` implementation;
+  [the identity record](../../data/snes9x_pinned_core_identity.json) binds its
+  embedded version to the historical core hash. This is later static evidence;
+  the original logs still contain no Snes9x version string. The frontend build
+  prints no Git line, and some early-arc cat and fair branches ran re-signed
+  copies or the older build. Those gaps remain open.
 - Slots are 1-based. Inputs are raw `.srm` and `.sav` files; a `.dsv` wrapper is
   supported only as a forward template. Reverse conversion does not detect a
   wrapper; it reads the raw image at the start of the file.

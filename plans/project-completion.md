@@ -15,7 +15,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
 | Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; outage requires fresh ascent replay |
-| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls [curated](../docs/implementation/native-hero-medal-validation.md); static `66 → 69` producers identified | Qualify the Medal's actual converted family; paired native Hilt producers/consumers, resource/battle controls and exact coupled event/location/item ownership, then both actual converted orders |
+| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls [curated](../docs/implementation/native-hero-medal-validation.md); native SNES `66 → 69` award/save/reload/Frog/world-return [qualified](../docs/implementation/native-bent-hilt-snes-validation.md); native DS remains open | Qualify the Medal's actual converted family; paired native Hilt producers/consumers, resource/battle controls and exact coupled event/location/item ownership, then both actual converted orders |
 | Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
@@ -72,6 +72,8 @@ Converted SNES stopped at frame 13604 when all three party records acquired
 at 3270 but the native matcher was `FFFF`, so no entrance A was sent. Native
 SNES stopped after its strict source-exact boot at 604, before resource use.
 Captures are retained observations, not restorable game state or normal saves.
+
+October 10 recovery closes the [native SNES Hilt control](../docs/implementation/native-bent-hilt-snes-validation.md): ordinary `69` award, world Save32, exact ten-region fresh reload, Frog no-repeat and unsaved return to `1F1 (31,95)`. Visual-protocol deviations, earned battle/copyback changes and unexplained native bytes remain explicit. Native DS and both converted summit/Hilt families remain in progress. The October 9 outage observations above are historical, not current runtime positions.
 
 Fresh recovery starts from immutable normal Tata/Medal saves and must qualify
 every replay checkpoint. Resolve the SNES status and DS entrance predicates

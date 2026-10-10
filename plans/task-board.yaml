@@ -1,7 +1,7 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
-updated: '2026-10-09'
+updated: '2026-10-10'
 navigation:
   current_status: docs/overview/project-status.md
   future_priorities: docs/overview/roadmap.md
@@ -54,6 +54,7 @@ progress:
     - October 8 runtime maintenance reads validated live world-exit flags and the exact selected matcher before every A. Both preserved USA world 1F1 saves pass western 087 entry and ordinary return; other DS world entries and unvisited-world lookahead remain limited. No conversion ownership is added; see docs/implementation/live-world-navigation-validation.md.
     - October 8 paired native Denadoro summit controls pass ordinary60 award, count29->30 world saves and fresh loads (SNES ten exact regions, DS eleven with original exacteight cleanuptriples). DS completed-room/sword-area/wind-return revisit passes without repeat; SNES revisit and guarded summit transport remain pending. The integrated DS1F0/1F2 reader qualifies two selected native entrances/returns; exact2050 values00/02 pass world reads without new writes or story ownership. Combined3173 tests pass with zero skips/full coverage. See plans/project-completion.md and the separate producer/consumer/flag records.
     - October 9 supersedes the pending native SNES revisit above with its completed bounded consumer record. The separate sidecar-backed5D/60/5D summit contract is implemented with exact event/location/item/player and origin/export guards; packaged window masks remain unchanged. Both actual converted summit saves, return orders and receivers remain pending. A power outage ended both unsaved converted ascents; original Tata sources/input/working saves remain exact and require fresh replay. See docs/research/story-summit-return-contract.md and plans/project-completion.md.
+    - October 10 recovery closes the qualified native SNES Bent Hilt66->69 award, Save32/fresh reload, Frog no-repeat and unsaved world return. Unknown event1EE, native residuals and visual ordering/JSON guard failures remain explicit. Native DS and converted summit/Hilt families remain open; no ownership expands. See docs/implementation/native-bent-hilt-snes-validation.md.
     - Archive evidence and failed hypotheses remain in the field-specific validation records and docs/research. Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
   - id: CT-000

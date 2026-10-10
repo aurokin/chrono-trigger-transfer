@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "updated": "2026-10-10",
+  "scope": "Native SNES66→69 Bent Hilt award, normal Save32/fresh reload, Frog no-repeat and unsaved ordinary world return. Qualified native control only; DS/converted acceptance open.",
+  "platform": "snes",
+  "selected_slot": 1,
+  "source_story_and_count": [
+    102,
+    31
+  ],
+  "endpoint": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-recovery-01/frozen/native-hilt69-world-count32-v1.srm",
+    "sha256": "7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea",
+    "story_counter": 105,
+    "save_count": 32,
+    "selected_checksum": 54082
+  },
+  "producer": {
+    "closed_frame": 9016,
+    "Hilt51": 1,
+    "Blade50": 1,
+    "MedalB3": 1
+  },
+  "normal_save": {
+    "count_before_after": [
+      31,
+      32
+    ],
+    "raw_audit_residual_refusal_preserved": [
+      "unassigned native selected bytes need root review"
+    ],
+    "separate_qualified_unknown_residuals": [
+      {
+        "offset": 1417,
+        "before": 0,
+        "after": 2
+      },
+      {
+        "offset": 1453,
+        "before": 23,
+        "after": 189
+      },
+      {
+        "offset": 1454,
+        "before": 2,
+        "after": 8
+      },
+      {
+        "offset": 2076,
+        "before": 0,
+        "after": 2
+      },
+      {
+        "offset": 2077,
+        "before": 9,
+        "after": 11
+      }
+    ]
+  },
+  "fresh_reload": {
+    "mapped_regions": 10,
+    "all_exact": true,
+    "exceptions": []
+  },
+  "frog_consumer": {
+    "closed_frame": 7934,
+    "full_reply": "Nary a soul remains to mend’eth the Masamune.",
+    "mapped11_held": true,
+    "repeat_award": false
+  },
+  "world_return": {
+    "frame": 21456,
+    "from_map": 140,
+    "to_map": 497,
+    "world_xy": [
+      31,
+      95
+    ],
+    "persistent9_full7_held": true,
+    "save_after_revisit": false,
+    "image": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/screenshots/0314-game-261010-034813.png",
+      "sha256": "8354a90ea92f1daf4d8d83e8eb70702885578d08283ed867f5d473eb5e2a2cdb"
+    }
+  },
+  "last_return_battle": {
+    "displayed_rewards": {
+      "XP": 104,
+      "TP": 6,
+      "gold": 660
+    },
+    "active_XP_delta": 104,
+    "active_TP_delta": 6,
+    "reserve_Robo_Frog_XP_delta": 78,
+    "full80_active_copyback_exact": true,
+    "active_HP": [
+      158,
+      116,
+      227
+    ],
+    "active_MP": [
+      24,
+      4,
+      0
+    ],
+    "active_EXP": [
+      9014,
+      7982,
+      9002
+    ],
+    "active_TP": [
+      383,
+      228,
+      371
+    ],
+    "gold": 7751
+  },
+  "qualifications": [
+    "Native SNES only; DS native producer and both converted families open; no ownership expansion.",
+    "Five normal-save residuals and event1EE changes remain unknown; raw refusals stay negative. Unused-slot checksums are preserved.",
+    "Input/image ordering deviations and JSON tuple/list comparison failure retained; strict end-to-end visual protocol and exact-input replay unproven.",
+    "Audio/original086/latercampaign remain open. Revisit and world-return play is unsaved."
+  ],
+  "evidence": [
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hilt69-recovery-den-hilt-award-reviewed-v1.json",
+      "sha256": "e6c312ddf254e860bc6d66ba9f8320131dfa599ed5e3447ebb62a6562942f7cb"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hilt69-recovery-frozen-count32-audit-v1.json",
+      "sha256": "3703b532f02b455784a54d72ff41ed3da8791338496c5a689b24f1de7e094325"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hilt69-recovery-frozen-count32-root-qualification-v1.json",
+      "sha256": "0d84517a698f49bddd90464fd76c1f027c7d729ef1f6c4c251037dbde7f5131a"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hilt69-reload-frog-closed7934-qualification-v1.json",
+      "sha256": "c458b39831d0f9e8d0a4b6382555a83ba57a52983f1cedb68ec9fe949d854659"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-snes-native69-reward20560-qualification-v1.json",
+      "sha256": "98746b002ee7d480b4a4e52ff9d368f29fae198b6d76522c8c074a0cbee6b9ae"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-snes-native69-postvictory21160-qualification-v1.json",
+      "sha256": "bb142cf5866620e6ee789e0540d591acba50fb06376e88c9490815327d8d35d8"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-snes-native69-worldreturn21456-qualification-v1.json",
+      "sha256": "b76d9dc8d8b4b2a1afaff5919c2f1777da7b6dee9d2d4dba8ae2eca82dce0f07"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-v205-personal-image-order-deviation-v1.json",
+      "sha256": "ec08a80344c331dc1b2ae87285cfb382f444a54b10ac0a780a61a7923d6d478e"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-v244-before-negative-JSON-shape-qualification-v1.json",
+      "sha256": "861f4271d84cd128b391286809a5edcc31a344a25bf5ede69c6c4fe599d65417"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/comparisons/boot-0-vs-7de0341d4fd2-slot1.json",
+      "sha256": "4edb6745b9811d0e676f3a6fe7b898fd2ade269e253e4297aba9c7ffeb48ac72"
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/session.json",
+      "sha256": "8e736de3a35d664b72f343b99400f1177d4a0a301ad3e7a4259366cb5e59168d"
+    }
+  ]
+}

@@ -72,6 +72,7 @@ contain the publishable map and expectations.
 - [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.
+- [Native SNES Bent Hilt](native-bent-hilt-snes-validation.md): `66 → 69` award, world save/fresh reload, Frog no-repeat and unsaved world return, with retained harness and visual-protocol qualifications.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
   flags unchanged. These native controls grant no conversion ownership.

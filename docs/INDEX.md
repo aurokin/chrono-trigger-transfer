@@ -49,9 +49,10 @@ and dated evidence have separate homes.
 - [Native SNES Denadoro summit](implementation/native-denadoro-summit-snes-validation.md): paired native award/save and strict ten-region fresh reload, with checksum-tail accounting.
 - [Native DS summit revisit](implementation/native-denadoro-summit-ds-consumer-validation.md): completed chamber and sword-area non-repeat, native wind return and retained prompt-navigation failure.
 - [Native SNES summit revisit](implementation/native-denadoro-summit-snes-consumer-validation.md): completed chamber, former sword area and ordinary wind return; ascent changes and guard failures retained.
-- [Native SNES Bent Hilt control](implementation/native-bent-hilt-snes-validation.md): award, Save32/fresh reload, Frog no-repeat and ordinary world return; DS/converted work and protocol qualifications remain open.
+- [Native SNES Bent Hilt control](implementation/native-bent-hilt-snes-validation.md): award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact reload; DS/converted work and protocol qualifications remain open.
 - [Native Hero Medal controls](implementation/native-hero-medal-validation.md): paired `60 → 66` awards, world saves, fresh reloads and Tata no-repeat consumers; converted transport remains open.
 - [Separate summit return contract](research/story-summit-return-contract.md): implemented strict sidecar-backed `5D/60/5D` unit; converted gameplay remains pending.
+- [Proposed Hero Medal return contract](research/story-hero-medal-return-contract.md): exact `60/66/60` roles and refusal boundaries; implementation and converted gameplay remain pending.
 - [DS world flag read classification](implementation/ds-world-mode-read-validation.md): exact `00/02` reads, fresh static/working observation and unchanged write boundaries.
 - [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.
 - [Tata counter-tail plan](research/story-tata-counter-plan.md): ancestry/event guards, original gate and bounded receiving-scope amendment.

@@ -168,7 +168,7 @@
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
         "wearer": "Marle",
-        "status": "native_snes_cycle_save_reload_and_ds_equip_observed_transport_open",
+        "status": "native_cycles_save_reload_observed_transport_open",
         "native_sources": [
           {
             "platform": "snes",
@@ -212,13 +212,13 @@
             ]
           }
         },
-        "source_qualification": "Both copies match naturally acquired native Denadoro sources. Native SNES second-wearer cycle, normal Save30 and exact fresh reload are observed. Native DS source load independently matches all seven canonical characters; equip and settlement are observed. DS remaining cycle and converted acceptance remain open.",
-        "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Native SNES equip, Ribbon return and re-equip observe the SNES changes; native DS equip and settlement observe the DS changes.",
+        "source_qualification": "Both copies match naturally acquired native Denadoro sources. Native SNES and DS Marle second-wearer equip/heal/remove/re-equip cycles, normal Save30 and fresh-process reloads are observed. DS all seven canonical characters match Save30, with the original eight opaque file/RAM differences individually retained. Both direct conversions and actual returns remain open.",
+        "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Both native equip, Ribbon return and re-equip cycles observe these changes.",
         "preflight": {
           "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
           "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "Native DS Marle heal/remove/re-equip and normal saves/fresh reloads; both direct directions and actual game-written returns. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
+        "remaining": "Both direct directions and actual game-written returns for Marle. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open.",
         "derived_stat_contract": "data/accessory_effect_static_evidence.json",
         "native_snes_observation": {
           "date": "2026-10-10",
@@ -389,14 +389,23 @@
         "native_ds_observation": {
           "date": "2026-10-10",
           "documentation": "docs/implementation/native-marle-silver-observation.md",
-          "scope": "Native DS Marle equip and settlement only; no healing, removal, Save/reload or converted acceptance.",
+          "scope": "Native DS Marle equip/heal/remove/re-equip, normalSave30 and fresh-process reload only; original startup/view-order/missing-protocol order negatives retained, no converted acceptance.",
           "frames": {
             "independently_qualified_source_load": 2030,
             "before_equip": 2440,
             "after_equip": 2448,
-            "settled": 2478
+            "settled": 2478,
+            "midpotion_confirmation": 2812,
+            "midpotion_settled": 2872,
+            "ribbon_return": 3276,
+            "ribbon_settled": 3306,
+            "silver_reequip": 3382,
+            "silver_reequip_settled": 3412,
+            "normal_save_confirmation": 3716,
+            "save_complete_render": 3836,
+            "fresh_reload": 2030
           },
-          "current_hp": 188,
+          "current_hp": 214,
           "base_max_hp": 214,
           "effective_max_hp": 267,
           "current_mp": 27,
@@ -474,7 +483,73 @@
             "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-confirm-load1595-view-order-negative-closed1605-v1.json",
             "sha256": "faa2e1e9116ec67d4b523d52245241b8b3c888d7672e9fcd1d8d2e84b8cae3f3",
             "bytes": 1519
-          }
+          },
+          "initial_equip_current_hp": 188,
+          "initial_equip_byte_conservation_qualification": "Existing five-character/one-inventory deltas and other667/1387 assertions describe first equip only; removal changes seven character bytes. Whole-cycle deltas are separately bound.",
+          "menu_cycle": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-ds-marle-menu-cycle3412-v1.json",
+            "sha256": "63aefbdfeafac9cc21ab53b52fbb6eeb4e1e4639431c2f99d992f074e185234b",
+            "bytes": 11666
+          },
+          "save_and_fresh_reload": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-ds-marle-save30-fresh-reload2030-closed-v1.json",
+            "sha256": "ff84d4d17a36360e1ccd5909a0cb5b701cdd3998c5c0f649354c3e51e3d95205",
+            "bytes": 18139
+          },
+          "fresh_source_integrity": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-ds-marle-save30-reload-source-integrity-v1.json",
+            "sha256": "374319e75ecbd7f79d3947b6d4805e889833835ac8bf8497c6fc277080113efc",
+            "bytes": 1640
+          },
+          "healing": {
+            "item": "Mid Potion",
+            "native_id": "0x4002",
+            "current_hp": [
+              188,
+              267
+            ],
+            "stock": [
+              13,
+              12
+            ],
+            "base_max_hp_held": 214,
+            "changed_character_bytes": 2,
+            "changed_inventory_bytes": 1
+          },
+          "ribbon_return": {
+            "current_hp": 214,
+            "effective_max_hp": 214,
+            "hit": 13,
+            "attack": 10,
+            "changed_character_bytes": 7,
+            "changed_inventory_bytes": 1
+          },
+          "reequip_and_reload": {
+            "current_hp": 214,
+            "effective_max_hp": 267,
+            "base_max_hp": 214,
+            "current_mp": 27,
+            "max_mp": 38,
+            "hit": 11,
+            "attack": 9,
+            "midpotion_stock": 12,
+            "ribbon_bag_count": 1,
+            "save_count": 30,
+            "all12_RAM_regions_exact_native_menu_endpoint": true,
+            "all672_RAM_characters_and1388_inventory_bytes_exact": true,
+            "all7_canonical_characters_equal_Save30": true,
+            "selectedslot_checksum_valid": true,
+            "other2slots_held": true,
+            "strict_all11_RAM_saved_file_exact": false,
+            "opaque_file_RAM_differences": 8,
+            "location_exception": false
+          },
+          "guard_order_negative": {
+            "path": "local-data/runtime-probe/marle-silver-earring-20261010/ds-save-open3544-missing-protocol-order-negative-v1.json",
+            "sha256": "0bc6c36f35551a5ccf997c79096acca3e3c2ed27a59fe3dc9b138c3b42b8a089",
+            "bytes": 1205
+          },
+          "qualification": "NormalSave30 preserves original file opaque bytes at the same eight individually enumerated character offsets cleared in RAM on the original load. Strict all11 file/RAM comparison remains negative; fresh reload matches all12 native menu-endpoint RAM regions exactly and all7 decoded characters equal Save30. Missing-protocol before guard failed but an A8 menu-entry press was erroneously sent; that negative remains closed, with distinct fixed3552 read-only qualification before new bounded rendering. No converter write, generalized mask or profile ownership was added."
         }
       }
     },

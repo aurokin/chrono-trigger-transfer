@@ -5,8 +5,8 @@
 The native SNES Marle cycle now includes equip, healing, removal, re-equip,
 normal Save #30 and a fresh-process reload. This second-wearer result does not
 close the Marle transport experiment or extend the advertised Crono scenario.
-Native DS equip and settlement are also observed. The rest of the DS cycle,
-both direct conversions and actual game-written returns remain open.
+The native DS cycle, normal Save #30 and fresh reload are also observed.
+Both direct conversions and actual game-written returns remain open.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -85,7 +85,7 @@ converter writes or new profile ownership in this observation. Growth under
 the accessory, Gold Earring, near-cap bases and other wearers remain open. Raw game
 payloads and runtime logs remain under ignored `local-data/`.
 
-## Native DS equip and settlement
+## Native DS cycle and save/reload
 
 The native DS source is slot1 of `ds-native-start.sav`, SHA-256
 `113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8`.
@@ -112,6 +112,48 @@ were unrun. Neither scope was relabeled passed. A new current-state source
 qualification at2030 preceded this equipment trial. Their closures, raw equip
 observations and personally reviewed images are bound in the matrix.
 
-This DS result covers equip and settlement only. Healing, removal, re-equip,
-normal saving, fresh reload and converted acceptance remain unverified. It
-adds no converter writes or capability ownership.
+One ordinary Mid Potion confirmation at2812, followed by a separate NONE60
+observation at2872, restored Marle188→267 and reduced stock13→12. Only the two
+current-HP bytes and inventory quantity byte1062 changed; base HP214, MP27/38
+and the other ten captured regions held. Ribbon removal at3276 and its separate
+settlement at3306 clamped current/effective HP267→214, restored Hit13 and
+Attack10, and changed seven character bytes plus the same accessory bag byte804.
+Re-equipping Silver at3382, settled3412, retained current HP214 and restored
+maximum267, Hit11 and Attack9. Its five-character/one-bag exchange matches the
+first equip. Bag-plus-equipped accessory quantities remain conserved.
+
+| Native DS endpoint | Current/effective HP | Hit | Attack | Mid Potion stock |
+|---|---:|---:|---:|---:|
+| Loaded source2030, Ribbon | 188/214 | 13 | 10 | 13 |
+| Silver settled2478 | 188/267 | 11 | 9 | 13 |
+| Mid Potion settled2872 | 267/267 | 11 | 9 | 12 |
+| Ribbon settled3306 | 214/214 | 13 | 10 | 12 |
+| Silver settled3412 | 214/267 | 11 | 9 | 12 |
+| Save30/fresh reload2030 | 214/267 | 11 | 9 | 12 |
+
+The native slot1 save was confirmed once at3716 and showed “Save complete” at3836.
+The frozen65536-byte Save30 file has SHA-256
+`1aaac81dd4dc20ac372acb9fa53528d18b0a602b8034e651d06a80b6040aa6db`.
+Its selected checksum is valid and the other two slots are byte-exact to the
+source. Ten mapped regions match RAM exactly; the character region differs
+only at the same eight opaque offsets recorded on the original source load.
+Normal saving preserves those original file bytes. The strict eleven-region
+file/RAM comparison therefore remains negative, with all eight differences
+individually retained; no general mask was introduced.
+
+After the parent stopped, a fresh process loaded Save30 through ordinary title
+and slot1 controls. The 600 A.D. world map at2030 shows Marle214/267, MP27/38.
+All twelve captured RAM regions match the native menu endpoint3412 exactly,
+including all672 character,1388 inventory and180 key bytes. All seven characters
+independently decoded from RAM equal Save30; its input, working copy and frozen
+file are byte-exact. No location exception or field input was used.
+
+A menu-entry helper's before guard failed because its protocol had not been
+prepared, but the next command erroneously sent A8. That sequencing failure
+remains a separate negative at3552. The resulting raw double and actual image
+were retained; a distinct fixed3552 read-only source/state qualification
+preceded the later render and save phases. It was not relabeled passed.
+
+This DS result covers the native cycle and save/reload only. Both direct
+conversions and actual game-written returns remain unverified. It adds no
+converter writes or capability ownership.

@@ -140,7 +140,7 @@
     {
       "id": "denadoro_quest_items",
       "label": "Denadoro summit, Hero Medal and Bent Hilt",
-      "status": "native_controls_qualified_converted_acceptance_pending",
+      "status": "bounded_return_implemented_converted_acceptance_pending",
       "investigate_after": [
         "zenan_tata"
       ],
@@ -151,23 +151,25 @@
         "data/native_denadoro_summit_ds_consumer_validation.json",
         "docs/research/story-summit-return-contract.md",
         "data/native_hero_medal_validation.json",
-        "data/native_bent_hilt_snes_validation.json"
+        "data/native_bent_hilt_snes_validation.json",
+        "data/hero_medal_return_contract.json"
       ],
       "confirmed_boundary": [
         "Paired native summit60 award/world-save/fresh-reload controls and completed chamber, sword-area and ordinary wind-return consumers are qualified within their recorded scope.",
         "The separate sidecar-backed ancestor5D/played60/original5D summit return is implemented; this does not extend the Tata zero-history tail and does not establish converted gameplay.",
         "Independent native Hero Medal60\u219266 producers, one world save/fresh reload per platform and postaward Tata no-repeat controls are qualified; converted Medal acceptance remains open.",
+        "The separate sidecar-backed ancestor60/played66/original60 Hero Medal return is implemented experimentally with exact export/origin/event/location/item and loss-free player guards; actual converted lineage and receiving consumers remain pending.",
         "Native SNES66\u219269 Hilt award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact fresh reload are qualified. Native DS and both converted Hilt families remain open. Native unknown bytes and visual-protocol deviations remain explicit."
       ],
       "missing_proof": [
         "Both actual converted summit60 saves and return orders, receiving save/reloads and non-repeat/wind consumers remain unverified.",
-        "Native DS69 producer/save/reload/Frog/world-return control and exact coupled Medal/Hilt event, item and location ownership require proof.",
+        "Native DS69 producer/save/reload/Frog/world-return control and exact coupled Hilt event, item and location ownership require proof.",
         "Actual Medal/Hilt converted families, contrasting histories and game-written returns remain unverified. Native controls alone grant no converter writes."
       ],
       "split_into_experiments": [
         "Finish converted summit family in each starting order and its actual return consumers",
         "Finish native DS Hilt69 producer/normal save/reload and no-repeat/world-return consumers",
-        "Derive one guarded Medal acquisition/return contract from matched native controls, then play both actual converted orders",
+        "Play both actual converted Medal orders with game-written sources, original60 targets, receiving save/reloads and Tata no-repeat consumers",
         "Derive one guarded Hilt acquisition/return contract only after paired native controls, then play both actual converted orders"
       ]
     },

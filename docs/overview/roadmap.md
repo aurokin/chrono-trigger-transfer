@@ -16,8 +16,9 @@ earn a normal `60` save from each actual converted Tata family, return it onto
 its original `5D` template, and qualify the receiving consumers in both orders.
 Paired [native Hero Medal controls](../implementation/native-hero-medal-validation.md)
 and the [native SNES Hilt control](../implementation/native-bent-hilt-snes-validation.md)
-are qualified separately; native DS Hilt and all converted quest-item families
-remain open.
+are qualified separately. The [Hero Medal return contract](../research/story-hero-medal-return-contract.md)
+is implemented experimentally; native DS Hilt and all converted quest-item
+families remain open.
 
 ## Next work blocks
 
@@ -81,7 +82,9 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    and [SNES revisit](../implementation/native-denadoro-summit-snes-consumer-validation.md)
    are qualified. The [separate summit return contract](../research/story-summit-return-contract.md)
    is implemented; finish both actual converted orders and their receiving
-   consumers. Hero Medal and Bent Hilt remain separate transport families.
+   consumers. The [Hero Medal return](../research/story-hero-medal-return-contract.md)
+   is implemented experimentally with converted acceptance pending. Bent Hilt
+   requires paired native controls before a separate transport contract.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

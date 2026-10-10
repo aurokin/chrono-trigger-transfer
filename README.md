@@ -33,6 +33,12 @@ for an exact sidecar-backed `5A → 5D` return. [Both actual return orders](docs
 now pass normal saves, fresh reloads and three reachable receiving consumers.
 The original `086` bridge predicate remains pending; this is a bounded Tata result.
 
+Separate experimental [summit](docs/research/story-summit-return-contract.md)
+and [Hero Medal](docs/research/story-hero-medal-return-contract.md) return planners
+are implemented with exact sidecar, state and item guards. Paired native controls
+are recorded, but both actual converted families and their receiving consumers
+still need gameplay acceptance. Bent Hilt transport remains pending.
+
 Later campaign progression after the Tata entrance, several character behavior families
 and independent release acceptance remain open. Passing file checks or loading a
 save does not establish a faithful continuation.

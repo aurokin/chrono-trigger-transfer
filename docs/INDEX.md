@@ -53,6 +53,8 @@ and dated evidence have separate homes.
 - [Native Hero Medal controls](implementation/native-hero-medal-validation.md): paired `60 → 66` awards, world saves, fresh reloads and Tata no-repeat consumers; converted transport remains open.
 - [Separate summit return contract](research/story-summit-return-contract.md): implemented strict sidecar-backed `5D/60/5D` unit; converted gameplay remains pending.
 - [Separate Hero Medal return contract](research/story-hero-medal-return-contract.md): implemented exact sidecar-backed `60/66/60` roles and refusal boundaries; converted gameplay remains pending.
+- [Post-Hilt boundary candidates](research/post-hilt-boundary-candidates.md): separate examination and repair paths, corrected DS removal-opcode width and remaining native controls; static research only.
+- [Converted summit source names](research/converted-summit-source-names.md): exact blank Crono and shortened Lucca ancestry, with bounded recipient-identification requirements.
 - [DS world flag read classification](implementation/ds-world-mode-read-validation.md): exact `00/02` reads, fresh static/working observation and unchanged write boundaries.
 - [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.
 - [Tata counter-tail plan](research/story-tata-counter-plan.md): ancestry/event guards, original gate and bounded receiving-scope amendment.

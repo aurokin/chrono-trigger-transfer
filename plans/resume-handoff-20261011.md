@@ -12,16 +12,41 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `662fb80e351a5ae3a8b5dae883a8ea38763eb801` before this update.
+branch was at `b47d2a9fa13b8368e57a1906e25dbd6247f53cbe` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
-| Session | Last whole-phase closure | Next work |
+| Session | Last recorded checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Original Thumb opcode22 and map092/script0035 now link these bytes to leader integer coordinates. Prepare a bounded route with that exact relationship; scratch bytes, collision and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 14158, immediate capture was started before input completed and refused before connecting. Recovery captures retain source and saved state; actual Ogan HP118/146 | Preserve the ordering failure and qualify a separate continuation. One render wait remains before any final attack because the target hand is unclear |
-| Native DS Hilt continuation, port 55418 | Frame 27844, actual “Found 60 G.” after a separately qualified A4 and NONE30. Saved state, source and native cache hold; the inherited visual policy expected “Earned 60 G.” and stops | Qualify the literal gold page and observe copyback, then normal world Save32 and Frog Save33 with fresh reloads; earlier ordering, earned-state and visual-policy refusals remain negative |
-| Native DS Marle growth preparation, port 55421 | Frame 8843, a separately qualified Crono final reaches the declared native MAIN boundary while the actual image still shows Fangtooth210/210. Party HP181/162/160, MP32/27/10 and all twelve saved regions hold | Reconcile native readiness with an actual matching command menu, then guarded ordinary turns. Historical action effects, growth, copyback and save remain unverified |
-| Native SNES Melchior examination preparation, port 55431 | Frame 1771, the entry locals guard remains negative. A separate input-free snapshot qualifies both full saved-state and field-data copies at the unchanged frame: leader raw5248/7935, level1, object count27 | Qualify field movement and the route toward map071. Field control, local roles, collision, examination `69` to `6C`, repair `81` and Save34 remain unverified |
+| Converted DS summit ascent, port 55420 | Frame 11130 after one Right12. Coordinate locals18/20 match leader integer XY3/28; the first unknown actor-byte guard stops. Other eleven saved regions and all seven characters hold | Resolve the bounded live actor context before another route; collision, actor roles and coordinate-commit execution remain unverified |
+| Converted SNES summit battle, port 55419 | Frame 15570 after the second and final target-render NONE30. Source/native qualification passes, but the actual target hand remains unconfirmed; no final A was sent. Ogan92/146, party43/105/182 | Check original cursor rendering and the known positive visual comparator. Preserve the render cap and prior ordering/resource/ready-arrival failures |
+| Native DS Hilt continuation, port 55418 | Frame 27998 after one restoration NONE120. Request/cache/cost clear and raw actor count becomes27, while game phase remains0/1/0. First restoration-phase guard stops; protected eight regions and all seven characters hold | Qualify the pending field transition and actual standing HUD, then normal world Save32 and Frog Save33 with fresh reloads |
+| Native DS Marle growth preparation, port 55421 | Frame 10479 after two NONE120. Actual Crono MAIN and fresh native stock11/canonical stock12 qualify. A new before-reader stops on dispatch01 where preview required00; no preview input was sent. Party181/144/134 | Check the original MAIN dispatch branch before ordinary Attack. Last living target is Fangtooth8/MAX210; growth, copyback and normal save remain unverified |
+| Native SNES Melchior examination preparation, port 55431 | Frame 2105 after twelve bounded route steps. Eleven steps pass; the first additional local-byte guard stops on locals50/52 changing to8/19. Other ten saved regions and source files hold; dependent field reads are suppressed | Bind the additional coordinate-query site, freshly qualify the field, and continue toward map071. Examination `69` to `6C`, repair `81` and Save34 remain unverified |
+
+The latest closures are immutable. None authorizes replaying unused inputs.
+Live animation, queue and scratch buffers are paired runtime observations;
+conversion ownership still preserves opaque save bytes. Each prospective reader
+must keep its source-used operands strict and freshly qualify its predecessor.
+The eleven positive SNES route steps agree with the finite model, but that does
+not establish collision behavior at unvisited tiles. Its final field position is
+unevaluated because the local guard suppressed dependent reads.
+
+A separate zero-input snapshot at2105 subsequently qualifies both saved-state
+and field copies, leader raw2176/4927 and level1, with the complete2084-byte
+live script matching the original ROM. The third original opcode22 site at
+decompressed offset5C5 writes locals50/52 from party selector0 coordinates.
+This supports a prospective six-byte coordinate contract; the other506 local
+bytes remain strict. It does not replace the route's negative result or prove
+the current script PC, collision query or converter ownership.
+
+Current closure anchors are
+`ds-A-prepared52-092-11118-context-east12-v1-terminal11130-actor-negative-closed-v1.json`,
+`snes-B15540-attack-closed15570-hand-render-cap-v1.json`,
+`ds-native-hilt69-27878-worldreturn-v4-wholeclosed27998-v1.json`,
+`root-Marle10239-Attack-turns-v2-closed10479-v1.json` and
+`root-field0701796-route-whole-closed2105-negative-v1.json`.
+Their external audits verify retained file identities; they do not qualify
+previously unevaluated gameplay predicates.
 
 The TP-page continuation consumed A4 and NONE30, then stopped on the literal
 **Found 60 G.** page at frame27844 because its inherited text policy expected
@@ -718,5 +743,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`662fb80e351a5ae3a8b5dae883a8ea38763eb801`; these checks remain separate from
+`b47d2a9fa13b8368e57a1906e25dbd6247f53cbe` (run38151662638); these checks remain separate from
 the gameplay gates above.

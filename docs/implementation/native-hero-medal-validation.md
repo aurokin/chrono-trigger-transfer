@@ -1,6 +1,6 @@
 # Native Hero Medal controls
 
-Updated October 10, 2026. The independent SNES and DS controls completed the
+Updated October 11, 2026. The independent SNES and DS controls completed the
 Hero Medal award, one ordinary world save, a fresh-process reload and an unsaved
 Tata revisit without a second award. This closes the native `60 → 66` control
 block. Actual converted producers and return orders remain open; this evidence
@@ -73,11 +73,30 @@ image qualification, rather than silently rewritten. Earlier navigation
 refusals, no-motion probes, producer extension and audit failures remain bound
 to their original artifacts.
 
+## File-only integrity review
+
+The October 11 recheck covered 2,630 reference contracts across 2,597 paths.
+All source saves, frozen endpoints, captures, images, result records and final
+stopped ledgers retain their identities. Two earlier SNES log contracts are
+explicitly historical: runtime output grew from 4,013 to 4,229 bytes, with the
+original prefix exact, and stdout grew from zero to 4,096 bytes. The stopped
+result already records both changes; its 533-entry final ledger binds the
+current logs. Those earlier paused-ledger hashes remain unchanged, rather than
+being relabeled as current equality. No generic mutable-path exception is added.
+
+The DS endpoint and stopped-consumer ledgers independently rehash at 1,094 and
+664 entries. The SNES endpoint, world-return and stopped ledgers contain 624,
+525 and 533 entries. The machine record now binds these ledgers and the final
+cleanup records with byte lengths. This is an integrity check of existing
+native observations, not new gameplay. The SNES startup audio-driver error is
+retained; audio acceptance remains open.
+
 ## Remaining acceptance
 
-A separately reviewed transport contract must establish the exact coupled
-counter, inventory and location writes, ancestor/template identity and refusal
-boundaries. Both actual converted producer families, game-written return
-orders, immediate save/fresh reload and receiving no-repeat consumers remain
+The implemented lineage-bound Medal return planner still needs actual converted
+gameplay validation of the coupled counter, inventory and location writes,
+ancestor/template identity and refusal boundaries. Both actual converted producer
+families, game-written return orders, immediate save/fresh reload and receiving
+no-repeat consumers remain
 unverified. Bent Hilt progression, audio, exact-input replay and whole-campaign
 acceptance are outside this native control block.

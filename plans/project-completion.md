@@ -88,6 +88,11 @@ failure remains negative; its later fresh reload2030 repeats no freeze or Save.
 Growth, Gold Earring, caps and other wearers remain open. This bounded result
 closes no character family and grants no new story ownership.
 
+The [October 11 continuation handoff](resume-handoff-20261011.md) records the
+converted ascent/battle and native DS Hilt/Marle preparation checkpoints. These
+are retained intermediate observations; actual converted summit returns,
+native DS Hilt world saves and Marle growth acceptance remain open.
+
 The [process-kill qualification](../data/process_kill_recovery_qualification.json)
 records nine actual SIGKILL cases on synthetic fixtures and a portable abrupt-exit
 regression. The current engineering baseline is 3,495 tests without skips; the

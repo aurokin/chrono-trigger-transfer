@@ -17,36 +17,41 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last recorded checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 11130 after one Right12. Coordinate locals18/20 match leader integer XY3/28; the first unknown actor-byte guard stops. Other eleven saved regions and all seven characters hold | Resolve the bounded live actor context before another route; collision, actor roles and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 15570 after the second and final target-render NONE30. Source/native qualification passes, but the actual target hand remains unconfirmed; no final A was sent. Ogan92/146, party43/105/182 | Check original cursor rendering and the known positive visual comparator. Preserve the render cap and prior ordering/resource/ready-arrival failures |
-| Native DS Hilt continuation, port 55418 | Frame 27998 after one restoration NONE120. Request/cache/cost clear and raw actor count becomes27, while game phase remains0/1/0. First restoration-phase guard stops; protected eight regions and all seven characters hold | Qualify the pending field transition and actual standing HUD, then normal world Save32 and Frog Save33 with fresh reloads |
-| Native DS Marle growth preparation, port 55421 | Frame 10479 after two NONE120. Actual Crono MAIN and fresh native stock11/canonical stock12 qualify. A new before-reader stops on dispatch01 where preview required00; no preview input was sent. Party181/144/134 | Check the original MAIN dispatch branch before ordinary Attack. Last living target is Fangtooth8/MAX210; growth, copyback and normal save remain unverified |
-| Native SNES Melchior examination preparation, port 55431 | Frame 2105 after twelve bounded route steps. Eleven steps pass; the first additional local-byte guard stops on locals50/52 changing to8/19. Other ten saved regions and source files hold; dependent field reads are suppressed | Bind the additional coordinate-query site, freshly qualify the field, and continue toward map071. Examination `69` to `6C`, repair `81` and Save34 remain unverified |
+| Converted DS summit ascent, port 55420 | Frame 11130 after one Right12. Coordinate locals18/20 match leader integer XY3/28; the first unknown actor-byte guard stops. Other eleven saved regions and all seven characters hold | Independent paired actor-data qualification passes with source-used identities and all saved/control operands strict; a fixed-frame fresh read retains two exact current samples with no input. Collision, actor roles and coordinate-commit execution remain unverified |
+| Converted SNES summit battle, port 55419 | Frame 15852 after six inputs in a separate Attack scope. The first Crono header guard stops on byte+2 `80→81`, with native HP43→6; saved/source state remains exact | Original code defines bit0 by HP≤MAX/8. Fresh living-party qualification and one bounded move to Item are being prepared; live item stock, healing and reward/save remain unverified |
+| Native DS Hilt continuation, port 55418 | Frame28214 after three Down32 blocks in a separate south route. The first map guard stops on08C→1F1(31,95); source, protected eight regions and all seven characters hold. Actual image is black during transition | Fresh world arrival and menu readiness are unverified. Remaining five Down32 blocks stay unused; normal world Save32, Frog Save33 and fresh reloads remain open |
+| Native DS Marle growth preparation, port 55421 | Frame11509 after22 inputs in a separate source-bounded Attack scope. Last observed living enemy8 HP64→0/status800000; the first native header guard stops. Party181/144/123 MP32/27/10 | Freshly qualify reward consumers and inspect growth/copyback. Item reads are suppressed at this boundary; the last complete stock witness at11389 is native11/canonical12 |
+| Native SNES Melchior examination preparation, port 55431 | Frame2277 after four inputs in a separate route; the first additional local-byte guard stops. A zero-input paired snapshot retains original full2084-byte script, leader3056/2543/level1 and control bytes011F=00/0162=00 | No direction is admitted while the sampled pad gate is zero. Prepare a bounded neutral script observation; examination69→6C, repair81 and Save34 remain unverified |
 
 The latest closures are immutable. None authorizes replaying unused inputs.
 Live animation, queue and scratch buffers are paired runtime observations;
 conversion ownership still preserves opaque save bytes. Each prospective reader
 must keep its source-used operands strict and freshly qualify its predecessor.
-The eleven positive SNES route steps agree with the finite model, but that does
-not establish collision behavior at unvisited tiles. Its final field position is
-unevaluated because the local guard suppressed dependent reads.
+The earlier eleven positive SNES route steps agreed with the finite model.
+The newer input-free2277 snapshot differs from its preceding advisory endpoint;
+neither establishes collision behavior or current script execution. The sampled
+source pad gate is zero, so the next scope is passive observation. Original code
+and paired raw buffers support prospective live-script diagnostics only;
+conversion ownership remains unchanged.
 
-A separate zero-input snapshot at2105 subsequently qualifies both saved-state
-and field copies, leader raw2176/4927 and level1, with the complete2084-byte
-live script matching the original ROM. The third original opcode22 site at
-decompressed offset5C5 writes locals50/52 from party selector0 coordinates.
-This supports a prospective six-byte coordinate contract; the other506 local
-bytes remain strict. It does not replace the route's negative result or prove
-the current script PC, collision query or converter ownership.
+Current closed anchors are
+`ds-A-prepared52-092-11118-context-east12-v1-terminal11130-actor-negative-closed-v1.json` plus the separate
+`root-A11130-readonly-closed-v1.json`,
+`snes-B15570-attack-closed15852-native-header-negative-v1.json`,
+`ds-native-hilt69-28118-south-v2-whole28214-v1.json`,
+`root-Marle10479-Attack-turns-v2-closed11509-v1.json` and
+`root-field0702277-readonly-whole-closed2277-v1.json`.
+Later journals and immutable closures
+supersede these historical checkpoints; unfinished preparation does not admit
+inputs. External audits verify file identity, separately from gameplay.
 
-Current closure anchors are
-`ds-A-prepared52-092-11118-context-east12-v1-terminal11130-actor-negative-closed-v1.json`,
-`snes-B15540-attack-closed15570-hand-render-cap-v1.json`,
-`ds-native-hilt69-27878-worldreturn-v4-wholeclosed27998-v1.json`,
-`root-Marle10239-Attack-turns-v2-closed10479-v1.json` and
-`root-field0701796-route-whole-closed2105-negative-v1.json`.
-Their external audits verify retained file identities; they do not qualify
-previously unevaluated gameplay predicates.
+At2277, two full paused captures qualify all eleven saved regions and the
+original field buffers with zero input. OriginalC0881E..C0885A conditionally
+skips pad-intent processing for zero011F or nonzero0162. The originalE3 event
+handler writes011F; the recorded script containsE300. This supports the new
+observation guards without identifying the sampled PC or which writer executed.
+The gate primary contains34 instructions/72 bytes; an earlier release's count36
+is a transcription error, corrected here without rewriting that receipt.
 
 The TP-page continuation consumed A4 and NONE30, then stopped on the literal
 **Found 60 G.** page at frame27844 because its inherited text policy expected

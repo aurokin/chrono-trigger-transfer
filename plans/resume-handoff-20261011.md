@@ -17,8 +17,8 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Closed checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 10962 after another distinct NONE30; the first changed native raw bytes stopped, and the actual image remains black; destination `092`, tuple 1/27/3, request `00` and count `14` hex remain diagnostic | Qualify loading and the actual destination render; arrival and control remain unverified, and both earlier scopes retain their two unused waits |
-| Converted SNES summit battle, port 55419 | Frame 13568 after one NONE120; the first native presence change stopped; raw enemy slot 6 has HP 0/status `80`/presence 0, while party HP 137/151/235 and MP 34/38/36 hold | Qualify the defeated-enemy boundary and next actual command menu; preserve the presence refusal, later unevaluated predicates and eleven unused waits |
+| Converted DS summit ascent, port 55420 | Frame 11082 after a distinct single NONE120; the first locals change stopped, while the actual image now shows mountain scenery, the party HUD and map pane; map `092`, tuple 1/27/3, request `00` and count `14` hex hold | Qualify the new current field data and source-backed destination geometry before control; earlier negatives and unused waits remain |
+| Converted SNES summit battle, port 55419 | Frame 13688 after another distinct NONE120; the first status change stopped at all three party records (`+1E` `00` to `10`); HP 137/151/235 and MP 34/38/36 hold, with no actual MAIN menu | Qualify the current literal status as data and next command-menu boundary; its meaning remains unknown, and both earlier scopes retain eleven unused waits |
 | Native DS Hilt continuation, port 55418 | Frame 24818 after the reviewed Attack phase; first native enemy-slot-5 knockout stops, with HP 0/status `80`, remaining enemy HP 150, party HP 130/82/171 and MP 16/12/2; saved state held | Qualify the defeated-enemy boundary and next actual command menu, finish the encounter, then obtain world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
 | Native DS Marle growth preparation, port 55421 | Frame 4645; a separate fixed-frame read qualifies all five native item spans, confirming Mid-Potion stock 11 versus saved quantity 12; live HP 247/208/177 and MP 32/27/10 hold | Qualify ordinary attacks and growth; the prior UI/Q refusal and two unused waits remain, and saved inventory copyback/normal-save acceptance remain open |
 
@@ -122,6 +122,14 @@ or initialization. The sole actual image remains black. Its two remaining
 waits stay unrun; destination actors, geometry, arrival and control remain
 unverified.
 
+The distinct one-input observer consumed NONE120 to frame 11082. Its first
+locals comparison stopped at offsets `18` and `20`; the other eleven saved
+regions hold. Complete paused raw pairs retain map `092`, tuple 1/27/3,
+request `00` and count `14` hex. The sole actual image now shows mountain
+scenery, the party HUD and map pane instead of black. This scope closes on
+that first new scene and raw boundary. It does not qualify playable control,
+initialized destination actor roles or original DS terrain/collision data.
+
 Lucca's separate SNES turn independently qualified the actual frame 12920 data,
 including Marle's different-owner pending command. Opening A4 and a mandatory
 NONE30 exposed the full Free Lancer target. The final A4 executed once, but the
@@ -165,6 +173,15 @@ These are diagnostic observations, without attributing damage or command
 execution. All other native battle-record bytes and saved state hold. The
 actual image remains a battle name panel and ordinary poses without a command
 menu or target selector. Eleven remaining waits stay unrun.
+
+The separately reviewed known-knockout observer consumed one NONE120 to
+frame 13688. The first literal status guard stopped: relative byte `+1E`
+changes from `00` to `10` in each of the three party records. Party and enemy
+HP/MP hold, as do the eleven saved regions and all seven saved characters.
+No status meaning or effect cause is inferred. Later native-header, queue,
+command and filter predicates remain unevaluated. The actual image retains
+the battle name panel and poses without MAIN or a target hand. Its eleven
+remaining waits stay unrun.
 
 Lucca's subsequent Attack opening changed the native stage and saved owner while
 its actual image still showed MAIN. One separately qualified NONE30 then exposed
@@ -314,6 +331,7 @@ checkpoint records include:
 - `ds-A-prepared52-08e-10894-eastcontact-v1-terminal10902-mapchange-negative-closed-v1.json`
 - `ds-A-prepared52-08e-10902-transition-v1-terminal10932-locals-negative-closed-v1.json`
 - `ds-A-prepared52-092-10932-blackrender-v1-terminal10962-native-negative-closed-v1.json`
+- `ds-A-prepared52-092-10962-blackrender-v1-terminal11082-locals-negative-closed-v1.json`
 - `snes-B12796-final-reviewed-result03.json`
 - `snes-B12800-processing-closed12920-ROOT-v1.json`
 - `snes-B12920-turn-closed12958-v1.json`
@@ -322,6 +340,7 @@ checkpoint records include:
 - `snes-B13088-passive-observe-closed13208-v1.json`
 - `snes-B13208-consumer-observe-closed13448-v1.json`
 - `snes-B13448-consumer-observe-closed13568-v1.json`
+- `snes-B13568-knownKO-consumer-closed13688-v1.json`
 - `ds-native-hilt69-21276-consumer-closed21396-v2.json`
 - `ds-native-hilt69-21400-render-closed21430-v2.json`
 - `ds-native-hilt69-21430-final-consumer-closed22874-v2.json`
@@ -373,5 +392,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`934a533ae97053cd169e8df14cb9d9f390bd69d3`; these checks remain separate from
+`449334627365be2e0261ad7949929ff4cd797560`; these checks remain separate from
 the gameplay gates above.

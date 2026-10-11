@@ -627,6 +627,60 @@ def test_ds_map_and_tuple_come_from_the_game_object_not_the_stale_mirror(
     assert driver.map_id() == 0x10 and driver.arrival_tile() == (3, 3)
 
 
+@pytest.mark.parametrize(
+    "raw_pointer",
+    [
+        b"",
+        b"\x00" * 3,
+        (0x1FFFFFF).to_bytes(4, "little"),
+        (0x2400000).to_bytes(4, "little"),
+        (0x23FFFE7).to_bytes(4, "little"),
+    ],
+)
+@pytest.mark.parametrize("read_location", [live.Driver.map_id, live.Driver.arrival_tile])
+def test_ds_location_refuses_invalid_pointer_before_dependent_read(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    raw_pointer: bytes,
+    read_location: Callable[[live.Driver], object],
+) -> None:
+    driver, _ = _driver(tmp_path, monkeypatch, _emu(ROOM, ds=True))
+    reads: list[tuple[int, int]] = []
+
+    def pointer_only(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        assert (address, size) == (live.DS.location_base, 4)
+        return raw_pointer
+
+    monkeypatch.setattr(driver, "read", pointer_only)
+    with pytest.raises(NavigationError, match="location pointer"):
+        read_location(driver)
+    assert reads == [(live.DS.location_base, 4)]
+
+
+def test_ds_location_accepts_complete_span_at_ram_end_and_refreshes_pointer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    driver, _ = _driver(tmp_path, monkeypatch, _emu(ROOM, ds=True))
+    pointer = harness.DS_POINTER_WINDOW.stop - live.DS.map_word - 4
+    reads: list[tuple[int, int]] = []
+
+    def location(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        if address == live.DS.location_base:
+            return pointer.to_bytes(4, "little")
+        offset = pointer - harness.DS_POINTER_WINDOW.start + live.DS.map_word
+        assert address in (offset, offset + 2)
+        return b"\xf1\x01" if address == offset else b"\x1f\x5f"
+
+    monkeypatch.setattr(driver, "read", location)
+    assert driver.map_id() == 0x1F1
+    assert driver.arrival_tile() == (31, 95)
+    pointer = harness.DS_POINTER_WINDOW.start
+    assert driver.arrival_tile() == (31, 95)
+    assert reads[4:] == [(live.DS.location_base, 4), (live.DS.map_word + 2, 2)]
+
+
 def test_settle_waits_out_transitions_and_gives_up(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

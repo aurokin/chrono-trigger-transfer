@@ -109,7 +109,16 @@ class Driver:
         base = self.layout.location_base
         if base is None:
             return self.layout.map_word
-        pointer = int.from_bytes(self.read(base, 4), "little")
+        raw_pointer = self.read(base, 4)
+        if len(raw_pointer) != 4:
+            raise NavigationError("DS location pointer read is incomplete")
+        pointer = int.from_bytes(raw_pointer, "little")
+        # Map and arrival coordinates share a four-byte location record.
+        if (
+            pointer not in DS_POINTER_WINDOW
+            or pointer + self.layout.map_word + 4 > DS_POINTER_WINDOW.stop
+        ):
+            raise NavigationError("DS location pointer spans outside main RAM")
         return pointer - DS_POINTER_WINDOW.start + self.layout.map_word
 
     def map_id(self) -> int:

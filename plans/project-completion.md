@@ -88,8 +88,8 @@ family or grants new story ownership.
 
 The [process-kill qualification](../data/process_kill_recovery_qualification.json)
 records nine actual SIGKILL cases on synthetic fixtures and a portable abrupt-exit
-regression. The current engineering baseline is 3,484 tests without skips and 68
-installed-wheel CLI tests outside the checkout. These results qualify software
+regression. The current engineering baseline is 3,495 tests without skips; the
+earlier installed wheel passed 68 CLI tests outside the checkout. These results qualify software
 behavior on the declared macOS environment; actual power-loss recovery, Windows
 execution and independent gameplay acceptance remain unverified.
 

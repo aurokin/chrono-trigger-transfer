@@ -91,6 +91,8 @@ platforms; an inactive DS actor can otherwise read `(255,255)`.
 
 `nav`, `route` and `grid` plan on the game's own collision planes and walk with
 ordinary frame-exact d-pad steps, logged like `press`. They read memory only.
+The DS game-object pointer must be a complete four-byte read, and the full map
+and arrival-coordinate record must fit main RAM before navigation dereferences it.
 DS field state reads the retained walk level through the native USA getter's
 pointer (`*[020773B4] + 2E155`), with alignment, main-RAM bounds and exact-read
 checks. It does not infer the current level from the tile under the leader.

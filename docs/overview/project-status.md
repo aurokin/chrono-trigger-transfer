@@ -134,6 +134,14 @@ as a played loop confirmed.
 
 ## Engineering baseline and confidence
 
+The October 11 navigation update also refuses incomplete DS game-object pointers
+and locations whose full map/arrival record crosses main RAM. Focused tests prove
+refusal before dependent reads and pointer refresh at the exact RAM boundary.
+The full suite passes 3,495 tests with zero skips and 100% statement/branch
+coverage; lint, type, complexity checks and read-only review pass. This update
+has not been exercised in an emulator; active sessions retain their earlier
+source revision. The installed-wheel results below predate this navigation change.
+
 The October 10 process-recovery follow-up adds a portable abrupt-exit regression
 and [nine macOS SIGKILL checks](../../data/process_kill_recovery_qualification.json).
 The full suite passes 3,484 tests with zero skips and 100% statement/branch

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-10",
+  "scope": "Actual SIGKILL during synthetic ds-to-snes CLI conversions at completed file-replacement boundaries; macOS process recovery only.",
+  "tested_worktree_head": "b77467b90d1fe78c17cb93530060a526d5fa301b",
+  "cli_source_sha256": "e7e282f48b30cea001fc8abf180123b4d3268912ef902f040bd41905753f1785",
+  "platform": {
+    "os": "darwin",
+    "machine": "arm64",
+    "python": "3.13.13 (main, Apr 14 2026, 14:32:41) [Clang 22.1.3 ]"
+  },
+  "evidence": {
+    "result": {
+      "path": "local-data/reports/process-kill-recovery-20261011-v2/result.json",
+      "sha256": "df771ea2f21cecb11be3da35e4b955eee11ba63b4cdeb31feb9aef02fe84e2f4"
+    },
+    "harness": {
+      "path": "local-data/reports/process-kill-recovery-20261011-v2/qualify.py",
+      "sha256": "8b725863720cee71fe73341b6403703e32134815dc55ec75dbee24e4038a4021"
+    },
+    "child": {
+      "path": "local-data/reports/process-kill-recovery-20261011-v2/kill_child.py",
+      "sha256": "d4ea03fa3d80110b61426086c59f699db0b185e25958db552a905461628a8316"
+    }
+  },
+  "fixtures": "Synthetic DS full-width Frog and gold20,000,000; SNES selectedslot2. Previous successful export uses gold12,345; all three previous/new artifacts have distinct hashes. No ROMs or emulator processes.",
+  "method": "Kill child immediately after each completed os.replace: six boundaries with existing output/sidecar/report and three with absent destinations. Preserve interrupted artifacts and hidden backups; identify prior artifacts by exacthash; rerun unchanged source/template into fresh destination names.",
+  "verification": "All nine children terminate by SIGKILL. Existing prior output/sidecar/report remain recoverable by hash. Fresh output and restoration sidecar equal the uninterrupted result; report equals after substituting only the three explicit destination paths. Inputs remain byteexact. Interrupted new reports are classified by the same explicit destination-path substitution, since their filenames differ from the reference run.",
+  "case_count": 9,
+  "cases": [
+    {
+      "existing_destinations": true,
+      "kill_after_completed_replace": 1,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "absent",
+        "result.srm.saveconv.sidecar.json": "previous",
+        "report.json": "previous"
+      },
+      "previous_three_artifacts_recoverable_by_hash": true,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": true,
+      "kill_after_completed_replace": 2,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "absent",
+        "result.srm.saveconv.sidecar.json": "absent",
+        "report.json": "previous"
+      },
+      "previous_three_artifacts_recoverable_by_hash": true,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": true,
+      "kill_after_completed_replace": 3,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "absent",
+        "result.srm.saveconv.sidecar.json": "absent",
+        "report.json": "absent"
+      },
+      "previous_three_artifacts_recoverable_by_hash": true,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": true,
+      "kill_after_completed_replace": 4,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "new",
+        "result.srm.saveconv.sidecar.json": "absent",
+        "report.json": "absent"
+      },
+      "previous_three_artifacts_recoverable_by_hash": true,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": true,
+      "kill_after_completed_replace": 5,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "new",
+        "result.srm.saveconv.sidecar.json": "new",
+        "report.json": "absent"
+      },
+      "previous_three_artifacts_recoverable_by_hash": true,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": true,
+      "kill_after_completed_replace": 6,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "new",
+        "result.srm.saveconv.sidecar.json": "new",
+        "report.json": "new"
+      },
+      "previous_three_artifacts_recoverable_by_hash": true,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": false,
+      "kill_after_completed_replace": 1,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "new",
+        "result.srm.saveconv.sidecar.json": "absent",
+        "report.json": "absent"
+      },
+      "previous_three_artifacts_recoverable_by_hash": null,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": false,
+      "kill_after_completed_replace": 2,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "new",
+        "result.srm.saveconv.sidecar.json": "new",
+        "report.json": "absent"
+      },
+      "previous_three_artifacts_recoverable_by_hash": null,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    },
+    {
+      "existing_destinations": false,
+      "kill_after_completed_replace": 3,
+      "child_returncode": -9,
+      "interrupted_destination_states": {
+        "result.srm": "new",
+        "result.srm.saveconv.sidecar.json": "new",
+        "report.json": "new"
+      },
+      "previous_three_artifacts_recoverable_by_hash": null,
+      "fresh_output_sidecar_report_match_uninterrupted_conversion": true,
+      "inputs_unchanged": true
+    }
+  ],
+  "prior_experiment": {
+    "result": {
+      "path": "local-data/reports/process-kill-recovery-20261011/result.json",
+      "sha256": "bcb4fc498e67f5fd5ca54d13e364952f95f6f96d653a03ddc553557792dc046d"
+    },
+    "qualification": "Nine cases also pass, but old/new save bytes coincide because both gold values clamp. The final experiment uses distinct previous/new artifacts."
+  },
+  "limitations": [
+    "No actual filesystem power loss, storage flush failure, kill before/inside a rename, or concurrent writer.",
+    "Only ds-to-snes with output, restoration sidecar and report; source fixtures have full-width Frog and overflowing gold.",
+    "Recovery reruns preserved inputs under new destination names; no automatic recovery or multi-file atomicity established."
+  ],
+  "ct_024_complete": false,
+  "power_loss_durability_verified": false,
+  "multi_file_crash_atomicity_verified": false
+}

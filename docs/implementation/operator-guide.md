@@ -140,9 +140,15 @@ An existing output alone does not prove that the conversion finished.
    the new report. Load the selected slot in the destination game, make a normal
    save and reload it before continuing play.
 
-Handled write/rollback failures have automated checks. Recovery from an actual
-process kill or power loss has not been independently verified. The converter
-does not restore unsaved emulator memory; resume from a preserved normal save.
+Handled write/rollback failures have automated checks. A separate
+[process-kill qualification](../../data/process_kill_recovery_qualification.json)
+interrupts synthetic conversions with SIGKILL after nine completed file-replacement
+boundaries on macOS. Existing artifacts remain recoverable by hash, and rerunning
+the preserved inputs into fresh filenames reproduces the output, sidecar and
+report. Interrupted destinations can be absent or incomplete, so the files must
+still be checked together. Filesystem power-loss durability, interruption inside
+a rename and concurrent writers remain unverified. The converter does not restore
+unsaved emulator memory; resume from a preserved normal save.
 
 ## Restoration sidecars
 

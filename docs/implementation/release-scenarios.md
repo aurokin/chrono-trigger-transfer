@@ -18,6 +18,14 @@ sidecar tests against the wheel. The exact commands pass in a fresh macOS
 environment (67 tests); Windows execution remains unverified. These checks do
 not establish independent gameplay reproduction or satisfy CT-024.
 
+The [process-kill qualification](../../data/process_kill_recovery_qualification.json)
+also verifies recovery from nine SIGKILL interruptions of synthetic conversions
+at completed file-replacement boundaries on macOS. Previous artifacts remain
+recoverable by hash, and rerunning preserved inputs into fresh names reproduces
+the complete conversion. Interrupted destinations can be absent or incomplete;
+this does not establish filesystem power-loss durability or atomic multi-file
+writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupted-write).
+
 ## Common preconditions
 
 - Evidence covers the inspected US games only. ROM hashes and emulator builds

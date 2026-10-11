@@ -3,8 +3,11 @@
 The implementation remains partial. The scoped Marle Silver Earring transport
 and receiving return cycles are complete in
 [the observation record](../docs/implementation/native-marle-silver-observation.md).
-Actual converted Denadoro summit returns, native DS Hilt world saves and the
-remaining campaign gates are still open. The
+The native DS Hilt world Save32 is preserved with a valid checksum; its strict
+RAM/file audit remains negative on eight opaque character bytes. Its isolated
+fresh reload independently passes all twelve mapped regions and all seven
+characters under the literal save-specific eight-byte load prediction. Converted Denadoro summit returns and the remaining campaign
+gates are still open. The
 [completion ledger](project-completion.md) defines the full target.
 
 ## Retained continuation checkpoints
@@ -12,16 +15,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `e52ef8e67effd24e5377bf878c9334d51b923f7b` before this update.
+branch was at `860194d0921a24eaaa756eb0a8d243093a8e7540` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last recorded checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame11178 after one new Right16. First location-primary boundary: saved coordinates1/27→7/28, map092 held; leader7.5/28.49609375 unchanged. Later source/native predicates remain unevaluated; the actual image remains the mountain scene. Inputs2–4 are unused. Before-read child0 is retained, its outer exit is unknown, and the explicit root exception is bound; later terminals are explicit | Independently qualify the current phase before movement. Coordinate observations do not establish collision, encounter, object roles or route completion; no converter write ownership changes |
-| Converted SNES summit battle, port 55419 | Frame15936 after NONE30 first stopped on dirty993A00→01. A separate zero-input qualification now holds source/full1408/current context and freshly observes Ether1, Heal5 and Mid Tonic10, separately from canonical counts. Original suppressed reads remain unknown at their timestamp | Original ally targets skip enemy name/HP captions. Selected2 directly indexes the actor-screen arrays, but the full hand-glyph check still fails the actual image. Qualify one ordinary target-direction candidate before final use. HP6/105/182, healing, reward and save remain open |
-| Native DS Hilt continuation, port 55418 | Frame28314 after one normal X4, with full12/all7/source and world31/95 held. Actual image shows the overworld with a partial HUD transition, without a readable main menu. Prior mirror refusal and unused inputs remain retained; retired cells are fixed diagnostics with no pointed reads | Observe menu rendering under a separate finite neutral scope, then qualify ordinary world Save32, fresh reload and Frog Save33. No menu selection or Save eligibility is inferred from X4 alone |
-| Native DS Marle growth preparation, port 55421 | Frame11937 after one NONE30. The gold panel is gone; first saved-events boundary remains negative. Separate raw comparison observes active saved HP181/144/123, TP+5 and next-TP−5 matching earlier native records, one bag quantity12→11 and event49411→F0. Conditional item reads were suppressed; later predicates remain unevaluated | Independently qualify complete current data, source and fresh native stock before further play. No cleanup cause or field control is inferred; natural Marle14→15 remains unobserved |
-| Native SNES Melchior examination preparation, port 55431 | Frame2795 after final A4 at2671→2675 and a separate NONE120. Q0 is source-shaped4180000300FFB0 with owner0 pending/count1; byte6 is unprescribed source scratch84. The passive scope first stops on ready-tailFE→FF; full saved11/fixed8/full1408 and nine unknown character bytes hold. Actual Poly99/99 remains | Observe passive processing with explicit native identity safeguards and paired transient diagnostics. No damage or completed execution is established. Examination69→6C, repair81 and Save34 remain open |
+| Converted DS summit ascent, port 55420 | Frame11456 after separately source-qualified finalA4 from actual FreeLancer110/110 target5. Full paired saved12/all7/native1408/source hold; raw owner changes0→1 and queue bytes are retained as diagnostics. Actual command grid/card/header clear with unchanged HP261/118/125 and MP32/40/40 | Qualify bounded passive native processing separately. The final input receipt and queue snapshot establish no execution, damage, summit completion, reward or save |
+| Converted SNES summit battle, port 55419 | Frame16544 after two NONE120 observations. First ready-list structural-domain refusal remains negative; later predicates are unevaluated. Saved/source state holds; both conditional item reads are suppressed and unknown. Native and actual HUD agree at HP184/76/157, MP34/38/36; an older Marle104 transcription is corrected separately | Fresh current source MAIN supports owner0/Q81 and excludes living slot3 via the original filters. Only slot9/Ogan is currently eligible. Qualify ordinary turns before reward or save; never infer current stock from a suppressed read |
+| Native DS Hilt continuation, port 55418 | Fresh null-parent process paused at1960 after ordinary Save32 at28808. Original thirteen load tokens completed; original boot comparisonFalse/exit2 remains retained. Independent paired all12/all7 checks pass with exactly the declared eight opaque saved values loading to zero. Actual image shows standing600AD world, HP79/55/154 and MP16/12/2 | Qualify Frog no-repeat and normal Save33/fresh reload separately. Strict freeze audit stays negative; no opaque-byte write ownership or converted Hilt acceptance |
+| Native DS Marle growth preparation, port 55421 | Frame12031 after one NONE30. First locals boundary remains negative: offset18 changes1C→1B, offset1FE changes00→01; other eleven saved regions hold in both raw copies. Complete actual152 reads are retained; old fixed178-count closure failure is preserved. Forest minimap appears without HUD or menu; later source predicates remain unevaluated | Independently qualify this current field state before another input. Meanings of both local differences, menu acceptance, field control and natural Marle14→15 remain unverified |
+| Native SNES Melchior examination preparation, port 55431 | Frame3745 after one openingA4 and one NONE30. Complete source/native DATA passes; native GreenImp HP7/MAX32 differs from the lingering actual caption32/32. The final-admission seal stops correctly. A subsequent declaration was refused before any runtime call; no final attack ran and46 tokens remain unrun | Qualify a fresh rendering boundary before final confirmation; never use a stale caption over fresh native HP. Examination69→6C, repair81 and Save34 remain open |
 
 The latest closures are immutable. None authorizes replaying unused inputs.
 Live animation, queue and scratch buffers are paired runtime observations;
@@ -35,11 +38,22 @@ and paired raw buffers support prospective live-script diagnostics only;
 conversion ownership remains unchanged.
 
 Current closed anchors include
-`root-A11162-east-whole11178-v2.json`,
-`snes-B15936-current-readonly-closed15936-v1.json`,
-`ds-native-hilt69-28310-menu-whole28314-v4.json`,
-`root-Marle11907-Gold390-render-v1-closed11937-firstevents-negative-v1.json` and
-`root-field0702675-processing-v1-whole-closed2795-v1.json`.
+`root-A11452-whole11456-v1.json`,
+`snes-B16304-passive-closed16544-negative-v1.json`,
+`ds-native-hilt69-world32-fresh-whole-v1.json`,
+`root-Marle12001-render30-v1-whole-closed12031-v2.json` and
+`root-field0703711-three-turn-v1-whole-closed3745-v1.json`.
+The independent DS file enumeration is
+`ds-native-hilt69-world32-DATA-report-v2.json`, SHA256
+`daae350fc60bc474cb1a2b99901d5bade90f577637d7187a57c32aa07ee78b46`.
+Its frozen65536-byte Save32 is SHA256
+`606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761`.
+The full file has130 differences from Save31, all within the selected slot;
+all unassigned triples are retained without granting write ownership.
+The fresh reload closure is SHA256
+`e748c05b6543203d25e6e65f92aa327b17f91f1801dca9763ab0c37206fa3135`;
+the [native DS Hilt record](../docs/implementation/native-bent-hilt-ds-validation.md)
+keeps the original freeze and boot negatives separate from the independent read.
 They retain the original local16, native HP and world-mirror negative closures;
 the newer read-only qualifications do not rewrite those failures.
 Later journals and immutable closures
@@ -762,5 +776,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`b47d2a9fa13b8368e57a1906e25dbd6247f53cbe` (run38151662638); these checks remain separate from
+`860194d0921a24eaaa756eb0a8d243093a8e7540` (run38170460237), the prior handoff revision; these checks remain separate from
 the gameplay gates above.

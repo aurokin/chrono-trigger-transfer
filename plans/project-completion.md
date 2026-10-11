@@ -15,7 +15,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
 | Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; fresh converted ascents remain in progress |
-| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls [curated](../docs/implementation/native-hero-medal-validation.md); separate `60/66/60` [contract implemented experimentally](../docs/research/story-hero-medal-return-contract.md); native SNES `66 → 69` award/save/reload/Frog/world-return [qualified](../docs/implementation/native-bent-hilt-snes-validation.md); native DS remains open | Qualify the Medal's actual converted family; DS world Save32/Frog Save33 with fresh loads, remaining paired consumers and exact coupled event/location/item ownership, then both actual converted orders |
+| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls [curated](../docs/implementation/native-hero-medal-validation.md); separate `60/66/60` [contract implemented experimentally](../docs/research/story-hero-medal-return-contract.md); native SNES `66 → 69` award/save/reload/Frog/world-return [qualified](../docs/implementation/native-bent-hilt-snes-validation.md); native DS `69` award and world Save32/source-specific fresh reload qualified with a retained opaque-byte audit failure | Qualify the Medal's actual converted family; DS Frog Save33 with fresh load, remaining paired consumers and exact coupled event/location/item ownership, then both actual converted orders |
 | Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
@@ -103,7 +103,7 @@ closes no character family and grants no new story ownership.
 The [October 11 continuation handoff](resume-handoff-20261011.md) records the
 converted ascent/battle and native DS Hilt/Marle preparation checkpoints. These
 are retained intermediate observations; actual converted summit returns,
-native DS Hilt world saves and Marle growth acceptance remain open.
+native DS Frog/receiving consumers and Marle growth acceptance remain open.
 
 The [process-kill qualification](../data/process_kill_recovery_qualification.json)
 records nine actual SIGKILL cases on synthetic fixtures and a portable abrupt-exit
@@ -120,7 +120,7 @@ and independent gameplay acceptance remain unverified.
 The recovered October11 runs now retain the native SNES Hilt world Save32,
 Frog Save33 and exact fresh loads; they must not be replayed as unfinished
 producers. Native DS earned the Hilt and cleared its post-battle field transition,
-but its world Save32/Frog Save33 and receiving routes remain open. The scoped
+and now passes ordinary world Save32 and its source-specific isolated fresh reload. The strict RAM/file eight-byte audit and original boot comparisonFalse remain negative; independently paired all12/all7 reload checks pass. See the [native DS Hilt record](../docs/implementation/native-bent-hilt-ds-validation.md). Frog Save33 and receiving routes remain open. The scoped
 Marle Silver Earring second-wearer direct/return acceptance is complete; natural
 growth and eleven broader character families remain open. Converted summit
 continuations are still stopped at new native boundaries. The

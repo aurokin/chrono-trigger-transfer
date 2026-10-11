@@ -152,23 +152,25 @@
         "docs/research/story-summit-return-contract.md",
         "data/native_hero_medal_validation.json",
         "data/native_bent_hilt_snes_validation.json",
-        "data/hero_medal_return_contract.json"
+        "data/hero_medal_return_contract.json",
+        "data/native_bent_hilt_ds_runtime_validation.json"
       ],
       "confirmed_boundary": [
         "Paired native summit60 award/world-save/fresh-reload controls and completed chamber, sword-area and ordinary wind-return consumers are qualified within their recorded scope.",
         "The separate sidecar-backed ancestor5D/played60/original5D summit return is implemented; this does not extend the Tata zero-history tail and does not establish converted gameplay.",
         "Independent native Hero Medal60\u219266 producers, one world save/fresh reload per platform and postaward Tata no-repeat controls are qualified; converted Medal acceptance remains open.",
         "The separate sidecar-backed ancestor60/played66/original60 Hero Medal return is implemented experimentally with exact export/origin/event/location/item and loss-free player guards; actual converted lineage and receiving consumers remain pending.",
-        "Native SNES66\u219269 Hilt award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact fresh reload are qualified. Native DS and both converted Hilt families remain open. Native unknown bytes and visual-protocol deviations remain explicit."
+        "Native SNES66\u219269 Hilt award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact fresh reload are qualified. Native DS Frog/Save33 receivers and both converted Hilt families remain open. Native unknown bytes and visual-protocol deviations remain explicit.",
+        "Native DS66\u219269 Hilt award, ordinary Save32 and source-specific isolated fresh reload are qualified. The strict eight-byte RAM/file audit and original boot comparisonFalse remain negative; independent paired12/all7 reload checks pass. No opaque write ownership expands."
       ],
       "missing_proof": [
         "Both actual converted summit60 saves and return orders, receiving save/reloads and non-repeat/wind consumers remain unverified.",
-        "Native DS69 producer/save/reload/Frog/world-return control and exact coupled Hilt event, item and location ownership require proof.",
+        "Native DS69 Frog no-repeat, ordinary world return and Save33/fresh reload and exact coupled Hilt event, item and location ownership require proof.",
         "Actual Medal/Hilt converted families, contrasting histories and game-written returns remain unverified. Native controls alone grant no converter writes."
       ],
       "split_into_experiments": [
         "Finish converted summit family in each starting order and its actual return consumers",
-        "Finish native DS Hilt69 producer/normal save/reload and no-repeat/world-return consumers",
+        "Finish native DS Hilt69 Frog no-repeat/world-return consumers and normal Save33/fresh reload",
         "Play both actual converted Medal orders with game-written sources, original60 targets, receiving save/reloads and Tata no-repeat consumers",
         "Derive one guarded Hilt acquisition/return contract only after paired native controls, then play both actual converted orders"
       ]
@@ -323,5 +325,5 @@
       "requirement": "Advertised scenarios reproduced with independent saves and declared version/emulator coverage."
     }
   ],
-  "next_experiment": "Active campaign work is both actual converted summit60 families/returns and the native DS Hilt69 control. Paired native Medal and native SNES Hilt controls are completed narrow scenarios; do not repeat them. CT-023 character contrasts, CT-021 retained-history dependencies and CT-024 independent release acceptance remain open. Later campaign work follows exact quest-item/consumer contracts beyond the guarded Tata tail; priorities are owned by docs/overview/roadmap.md."
+  "next_experiment": "Active campaign work is both actual converted summit60 families/returns and the native DS Hilt69 Frog/revisit-Save33 control. Paired native Medal, native SNES Hilt and native DS Hilt award/Save32/fresh reload are completed narrow scenarios; do not repeat them. CT-023 character contrasts, CT-021 retained-history dependencies and CT-024 independent release acceptance remain open. Later campaign work follows exact quest-item/consumer contracts beyond the guarded Tata tail; priorities are owned by docs/overview/roadmap.md."
 }

@@ -51,6 +51,7 @@ and dated evidence have separate homes.
 - [Native DS summit revisit](implementation/native-denadoro-summit-ds-consumer-validation.md): completed chamber and sword-area non-repeat, native wind return and retained prompt-navigation failure.
 - [Native SNES summit revisit](implementation/native-denadoro-summit-snes-consumer-validation.md): completed chamber, former sword area and ordinary wind return; ascent changes and guard failures retained.
 - [Native SNES Bent Hilt control](implementation/native-bent-hilt-snes-validation.md): award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact reload; DS/converted work and protocol qualifications remain open.
+- [Native DS Bent Hilt control](implementation/native-bent-hilt-ds-validation.md): award, normal world Save32 and source-specific fresh reload; strict failures retained, Frog/Save33 and converted acceptance open.
 - [Native Hero Medal controls](implementation/native-hero-medal-validation.md): paired `60 → 66` awards, world saves, fresh reloads and Tata no-repeat consumers; converted transport remains open.
 - [Separate summit return contract](research/story-summit-return-contract.md): implemented strict sidecar-backed `5D/60/5D` unit; converted gameplay remains pending.
 - [Separate Hero Medal return contract](research/story-hero-medal-return-contract.md): implemented exact sidecar-backed `60/66/60` roles and refusal boundaries; converted gameplay remains pending.

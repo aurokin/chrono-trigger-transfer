@@ -124,8 +124,11 @@ as a played loop confirmed.
   [native Hero Medal controls](../implementation/native-hero-medal-validation.md)
   pass `60 → 66`, normal saves/reloads and Tata no-repeat. Their
   [separate return contract](../research/story-hero-medal-return-contract.md) is
-  implemented experimentally; the converted family remains open. Native DS Hilt and both converted Hilt families remain
-  open. The integrated
+  implemented experimentally; the converted family remains open. The [native DS Hilt control](../implementation/native-bent-hilt-ds-validation.md)
+  now reaches the ordinary `69` award and world Save32 with a source-specific
+  fresh reload. The strict eight-byte RAM/file audit and original boot comparison
+  remain negative; independent full mapped/all-seven-character reload checks pass.
+  DS Frog/receiving consumers and both converted Hilt families remain open. The integrated
   [DS world reader](../implementation/ds-world-exit-reader-validation.md) and
   [native flag classification](../implementation/ds-world-mode-read-validation.md)
   add no further story ownership.

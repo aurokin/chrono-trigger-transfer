@@ -32,16 +32,20 @@ jobs:
 
       - name: Check installed CLI outside the checkout
         working-directory: ${{ runner.temp }}
-        run: '"$GITHUB_WORKSPACE/.venv/bin/ct-convert" --help'
+        run: |
+          "$GITHUB_WORKSPACE/.venv/bin/python" -I "$GITHUB_WORKSPACE/.github/scripts/verify_installed_package.py" "$RUNNER_TEMP/saveconv-dist/"*.whl
+          "$GITHUB_WORKSPACE/.venv/bin/ct-convert" --help
 
       - name: Lint
-        run: uv run --no-sync ruff check src tests docs
+        run: uv run --no-sync ruff check src tests docs .github/scripts
 
       - name: Type check
-        run: uv run --no-sync basedpyright
+        run: |
+          uv run --no-sync basedpyright
+          uv run --no-sync basedpyright .github/scripts
 
       - name: Complexity
-        run: uv run --no-sync xenon --max-absolute C --max-modules B --max-average A src tests
+        run: uv run --no-sync xenon --max-absolute C --max-modules B --max-average A src tests .github/scripts
 
       - name: Test
         run: uv run --no-sync pytest -q
@@ -98,8 +102,14 @@ jobs:
               "Scripts" if os.name == "nt" else "bin"
           )
           executable = scripts / ("ct-convert.exe" if os.name == "nt" else "ct-convert")
+          interpreter = scripts / ("python.exe" if os.name == "nt" else "python")
+          verifier = Path(os.environ["GITHUB_WORKSPACE"]) / ".github/scripts/verify_installed_package.py"
+          wheel, = (Path(os.environ["RUNNER_TEMP"]) / "saveconv-dist").glob("*.whl")
           env = dict(os.environ)
           env.pop("PYTHONPATH", None)
+          subprocess.run(
+              [str(interpreter), "-I", str(verifier), str(wheel)], check=True, env=env
+          )
           subprocess.run([str(executable), "--help"], check=True, env=env)
 
       - name: Check installed conversion and sidecar behavior

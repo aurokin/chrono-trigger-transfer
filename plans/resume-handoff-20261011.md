@@ -12,14 +12,14 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `0e8fd1bd49b3cabcf604eed47c5e77bfefd5b156` before this update.
+branch was at `f53704fffd148fddebab3e82a569ace43bdc43e8` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last whole-phase closure | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Original Thumb opcode22 and map092/script0035 now link these bytes to leader integer coordinates. Prepare a bounded route with that exact relationship; scratch bytes, collision and coordinate-commit execution remain unverified |
 | Converted SNES summit battle, port 55419 | Frame 14158, immediate capture was started before input completed and refused before connecting. Recovery captures retain source and saved state; actual Ogan HP118/146 | Preserve the ordering failure and qualify a separate continuation. One render wait remains before any final attack because the target hand is unclear |
-| Native DS Hilt continuation, port 55418 | Frame 27776, actual Earned52EXP and gold+60. Exact saved EXP deltas and native TP changes match the source prediction; saved HP/TP have not copied back | Bounded reward dismissal and copyback observation, then normal world Save32 and Frog Save33 with fresh reloads; both earlier ordering and earned-state refusals remain negative |
+| Native DS Hilt continuation, port 55418 | Frame 27810, actual Earned2TP after one A4 and one NONE30. Saved state, source and native cache hold the preceding earned-EXP baseline; saved HP/TP have not copied back | Bounded TP and conditional gold-page dismissal and copyback observation, then normal world Save32 and Frog Save33 with fresh reloads; both earlier ordering and earned-state refusals remain negative |
 | Native DS Marle growth preparation, port 55421 | Frame 8295, first enemy-7 knockout after six new passive observations. Party HP 181/162/160, MP 32/27/10; saved state holds | Qualify the known knockout and remaining battle before further input. Native item reads were suppressed at the failure; growth, copyback and save remain unverified |
 | Native SNES Melchior examination preparation, port 55431 | Frame 1771, one A6 and one NONE120 reach a visible canyon and raw map070/arrival20,30. First local-state guard refuses; all nine other saved regions hold | Qualify current field state, locals and location changes before gameplay. Field control, examination `69` to `6C`, repair `81` and Save34 remain unverified |
 
@@ -543,6 +543,17 @@ A separate decoder report corrects the earlier descriptive level-zero error
 without editing that report: actual levels are15/15/14/15/14/18/37.
 The closure is `ds-native-hilt69-27656-reward-manual-whole27776-v1.json`.
 
+A separately qualified earned-page phase consumes one A4 and one NONE30
+to27810. The first confirmation leaves the EXP text visible; the passive
+observation reaches actual “Earned 2 TP.” Complete paired saved state,
+all seven characters, source and native cache hold the earned-EXP baseline.
+Every input finished before its dependent observation. This visual boundary
+stops the phase; the third NONE30 remains unrun. Saved HP/TP copyback,
+gold-page dismissal and normal save/reload are still open. The whole closure
+is `ds-native-hilt69-27776-earned-manual-whole27810-v1.json`; independent
+file-identity review passes307 retained references. That identity check
+does not establish any later gameplay outcome.
+
 The next SNES entry phase consumed one A6 and one NONE120. At1771 the first
 full-locals guard refused eight changed bytes. Raw location records map070
 and arrival20/30; the actual image shows Truce Canyon. Nine other saved
@@ -686,5 +697,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`0e8fd1bd49b3cabcf604eed47c5e77bfefd5b156`; these checks remain separate from
+`f53704fffd148fddebab3e82a569ace43bdc43e8`; these checks remain separate from
 the gameplay gates above.

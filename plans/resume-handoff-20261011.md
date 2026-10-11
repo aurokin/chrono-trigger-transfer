@@ -17,10 +17,10 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Closed checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 10366, map `08E`, native floor 1, position 27.4375/22.4375; Down16 and the first Right16 moved, the second Right16 had no east displacement | Qualify a further approach below the ladder and any native floor transition before continuing |
+| Converted DS summit ascent, port 55420 | Frame 10510, map `08E`, native floor 1, position 23.4375/36.3125; Left32, three Down32 steps and Down16 reached the lower-ladder approach with protected state held | Qualify alignment and the lower-ladder climb, including actual floor transitions, before continuing |
 | Converted SNES summit battle, port 55419 | Frame 12800 after one Marle final A4; the image reads “Free Lancer 32/110”; a source-shaped queue entry was captured, followed by a ready-list guard failure | Review a separate battle observation profile against the actual ready list; preserve the failed guard and unevaluated later checks |
-| Native DS Hilt continuation, port 55418 | Frame 21396 after one separately reviewed NONE120; an actual Lucca MAIN menu is visible; party resources, enemy HP 99/150 and 150/150, and saved state held | Qualify Lucca's next command, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
-| Native DS Marle growth preparation, port 55421 | Frame 4201; Item panel remains blank, page 230; stored page/cursor is 230/0 and native upper-page bound is 248; list entry 5 contains MidPotion quantity 12; party HP 116/208/177 and MP 32/27/10 held | Establish ordinary page-back navigation to populated entries, inspect actual item and recipient, heal Crono, then resume the growth experiment |
+| Native DS Hilt continuation, port 55418 | Frame 21430 after one Lucca Attack-opening A4 and one NONE30; the actual target grid highlights Edible Frog 99/150; party resources and saved state held | Qualify final confirmation with Lucca as the last ready owner, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
+| Native DS Marle growth preparation, port 55421 | Frame 4345 after a separately qualified R24; page 0 and a named Item menu are visible, including Mid-Potion quantity 12; native resources and saved state held | Qualify cursor navigation to Mid-Potion and inspect its actual recipient before healing or resuming growth |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -54,12 +54,39 @@ does not establish an actual Lucca command menu or resolved damage.
 The later battle observation consumed one NONE120 and stopped at the first
 actual Lucca MAIN menu, with no HP change. Its other eleven waits remain unrun.
 
+The separate lower-ladder approach consumed all five declared inputs and stopped
+at the observed lower turn row. The western grass column and lower ladder are
+distinct from the previously attempted upper ladder. All steps retained native
+floor 1; no climb or floor transition was executed. Earlier no-displacement
+failures and unused inputs remain unchanged.
+
+Lucca's subsequent Attack opening changed the native stage and saved owner while
+its actual image still showed MAIN. One separately qualified NONE30 then exposed
+the named target grid and Edible Frog 99/150. That visual boundary stopped the
+render phase even though raw guards passed; its second wait remains unrun.
+
 The separate fixed-frame Item read added eleven source-bounded bytes per
 paused copy and passed, with no input, time advance or screenshot. Page-forward
 clamps against 248, so it cannot reset page 230 to zero. Page-back subtracts
 eight with a zero clamp; physical input mapping and held-button repetition need
 their own qualification before a long hold. No item navigation or heal is
 accepted by this read.
+
+One empirical R120 subsequently captured page 230 to 14, with complete native
+resources and saved state held. Its first guard refused ten changed bytes in the
+inherited 175-by-88-byte raw span. Those entries are not all confirmed initialized
+actors; the original failure remains negative, and later page/control predicates
+remain unevaluated. The actual Item panel stayed blank. A separate prospective
+page-only profile retains the complete paired span as diagnostic data while
+guarding its metadata, native battle resources, party, inventory and save state.
+This adds no item-selection, healing or converter-write ownership.
+
+The distinct continuation used the actual held-key state and consumed one R24.
+Its new guards passed at page 0; the actual menu displays Athenian Water 3,
+Ether 2, Mid-Ether 2, Panacea 8, Potion 2 and Mid-Potion 12. Earlier raw-entry
+labels were not confirmed rendered names. Stored page 230 and normalized page 0
+remained unchanged. The phase stopped before cursor navigation, selection or
+healing, and the original R120 failure remains negative.
 
 The native DS Marle battle has live Marle HP 208, while the saved character
 shadow still has 214. Preserve that distinction. Static Item code establishes a
@@ -75,8 +102,10 @@ checkpoint records include:
 
 - `ds-A-prepared52-08e-10262-north-v1-terminal10270-pureNorth-negative-closed-v1.json`
 - `ds-A-prepared52-08e-10318-southapproach-v1-terminal10366-noEast-negative-closed-v2.json`
+- `ds-A-prepared52-08e-10366-lowerroute-v1-terminal10510-lowerturn-positive-closed-v1.json`
 - `snes-B12796-final-reviewed-result03.json`
 - `ds-native-hilt69-21276-consumer-closed21396-v2.json`
+- `ds-native-hilt69-21400-render-closed21430-v2.json`
 
 The native Marle directory is
 `local-data/runtime-probe/marle-silver-earring-20261010/`, with
@@ -86,6 +115,12 @@ matched. The separate page-lifetime review matches 26 spans, 422 instructions
 and 164 literal bytes against the original ROM; initializer, persistence and
 final-reset tails are explicitly partial. Focused checks verify read bounds and
 refusal behavior; they do not verify a heal or expand converter write ownership.
+The empirical page hold is retained separately in
+`root-Marle4201-Item-Rhold-closed-v1.json`. Seven additional original input/remap
+and repeat spans match 203 instructions and 32 literal bytes; they do not prove
+the physical shoulder mapping or current execution cadence.
+The separately qualified continuation is retained in
+`root-Marle4321-Item-R24-closed-v1.json`.
 
 Each newly released finite phase requires a fresh paused before observation,
 one completed production input, immediate complete paired raw capture before
@@ -98,5 +133,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`71859be61e69e18d9a6e964b080d5123a115e5d9`; these checks remain separate from
+`6d6f5c401ceccafc0c8d9f1d3b8a646cebb79489`; these checks remain separate from
 the gameplay gates above.

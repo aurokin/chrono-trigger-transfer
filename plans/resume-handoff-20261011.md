@@ -12,16 +12,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `b47d2a9fa13b8368e57a1906e25dbd6247f53cbe` before this update.
+branch was at `a5e2297948b7788d89c9617f7622161ae6090b0f` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last recorded checkpoint | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame 11130 after one Right12. Coordinate locals18/20 match leader integer XY3/28; the first unknown actor-byte guard stops. Other eleven saved regions and all seven characters hold | Independent paired actor-data qualification passes with source-used identities and all saved/control operands strict; a fixed-frame fresh read retains two exact current samples with no input. Collision, actor roles and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 15852 after six inputs in a separate Attack scope. The first Crono header guard stops on byte+2 `80→81`, with native HP43→6; saved/source state remains exact | Original code defines bit0 by HP≤MAX/8. Fresh living-party qualification and one bounded move to Item are being prepared; live item stock, healing and reward/save remain unverified |
-| Native DS Hilt continuation, port 55418 | Frame28214 after three Down32 blocks in a separate south route. The first map guard stops on08C→1F1(31,95); source, protected eight regions and all seven characters hold. Actual image is black during transition | Fresh world arrival and menu readiness are unverified. Remaining five Down32 blocks stay unused; normal world Save32, Frog Save33 and fresh reloads remain open |
-| Native DS Marle growth preparation, port 55421 | Frame11509 after22 inputs in a separate source-bounded Attack scope. Last observed living enemy8 HP64→0/status800000; the first native header guard stops. Party181/144/123 MP32/27/10 | Freshly qualify reward consumers and inspect growth/copyback. Item reads are suppressed at this boundary; the last complete stock witness at11389 is native11/canonical12 |
-| Native SNES Melchior examination preparation, port 55431 | Frame2277 after four inputs in a separate route; the first additional local-byte guard stops. A zero-input paired snapshot retains original full2084-byte script, leader3056/2543/level1 and control bytes011F=00/0162=00 | No direction is admitted while the sampled pad gate is zero. Prepare a bounded neutral script observation; examination69→6C, repair81 and Save34 remain unverified |
+| Converted SNES summit battle, port 55419 | Frame15860 after a separate Up4 and NONE4. Native row2 and the actual visible hand both select Item; whole1408 native records, HP6/105/182, queues and saved/source state hold | Prepare one Item-opening input and a complete live1280-byte list read. Item stock, selection, healing and reward/save remain unverified |
+| Native DS Hilt continuation, port 55418 | Frame28246 after one separate NONE32 from the08C→1F1 boundary. All twelve saved regions and all seven characters hold; the first cache guard stops. The actual image remains black | Former battle-pointer/flag cells now contain invalid values for that decoder, and the fixed cache span changes. Identify the loaded representation before a world reader, cleanup qualification, normal Save32/Frog Save33 and fresh reloads. Five old Down32 and the second NONE32 stay unused |
+| Native DS Marle growth preparation, port 55421 | Frame11629 after one separate NONE120. Actual Earned104EXP popup; saved gold+390, active EXP+104 and reserve Robo/Frog EXP+78; native activeTP+5 is separate from unchanged savedTP | Qualify reward settlement/copyback. All saved levels remain unchanged; current item reads are suppressed. The last complete stock witness at11389 is native11/canonical12; growth remains unobserved |
+| Native SNES Melchior examination preparation, port 55431 | Frame2517 after two separate NONE120 observations. First protected-location guard stops on cached coordinates20,30→13,9; other nine mapped regions hold. A subsequent zero-input read retains former field-header byte0x55/masks0000 and suppresses dependent reads after the field-count bound fails | Original battle-entry code reuses the field-script buffer and stores cached coordinates; this supports investigating a handoff without claiming the sampled PC or writer. Identify the current representation before another input; examination69→6C, repair81 and Save34 remain unverified |
 
 The latest closures are immutable. None authorizes replaying unused inputs.
 Live animation, queue and scratch buffers are paired runtime observations;
@@ -37,13 +37,27 @@ conversion ownership remains unchanged.
 Current closed anchors are
 `ds-A-prepared52-092-11118-context-east12-v1-terminal11130-actor-negative-closed-v1.json` plus the separate
 `root-A11130-readonly-closed-v1.json`,
-`snes-B15570-attack-closed15852-native-header-negative-v1.json`,
-`ds-native-hilt69-28118-south-v2-whole28214-v1.json`,
-`root-Marle10479-Attack-turns-v2-closed11509-v1.json` and
-`root-field0702277-readonly-whole-closed2277-v1.json`.
+`snes-B15856-menu-render-closed15860-v1.json`,
+`ds-native-hilt69-28214-arrival-v2-whole28246-v1.json`,
+`root-Marle11509-postKO-v3-closed11629-firstgold-negative-v1.json` and
+`root-field0702277-passive-whole-closed2517-negative-v1.json` plus the separate
+`root-field0702517-readonly-closed-negative-v1.json`.
 Later journals and immutable closures
 supersede these historical checkpoints; unfinished preparation does not admit
 inputs. External audits verify file identity, separately from gameplay.
+
+Original SNES battle-entry source was checked against the USA ROM:67
+instructions/152 bytes across four contiguous spans. `C00265..C0027D` saves
+field work and caches leader coordinates/facing; `C00918..C0092A` copies0x14E0
+bytes from000920 to7F2000, reusing the field-script buffer.
+`C0188C..C018CD` launches the blocking battle and restores the field after it;
+`C03A83..C03AAC` sets the battle request and clears exploration on its source
+branch. The retained primary is `root-field0702517-handoff-primary-v1.json`,
+SHA256 `8f762984c42dd4222a68163f753baed5299e68ec619dc67fbb27ae3f67f06354`.
+This explains why a field-shaped decoder cannot simply remain active through
+every transition. It establishes no current invocation, cause, battle readiness
+or conversion write ownership. Original refusals and skipped reads remain
+unchanged.
 
 At2277, two full paused captures qualify all eleven saved regions and the
 original field buffers with zero input. OriginalC0881E..C0885A conditionally

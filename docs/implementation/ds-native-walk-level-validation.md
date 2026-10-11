@@ -30,6 +30,14 @@ nondefault levels, relocated pointers, changes between successive reads and
 refusals before an unsafe dependent read. This change owns no save bytes and
 changes no conversion plan. SNES continues to read its native `$0155` byte.
 
+A later [read-only check](../../data/ds_runtime_pointer_live_validation.json)
+at native world `1F1 (53,73)`, paused frame2030, uses the updated Python reader
+and observes the same CPU base `021B0000` with retained byte `00` at `021DE155`.
+Both complete twelve-region captures match the independently recorded reload;
+no frames advance or gameplay inputs occur. The reader preserves this unsigned
+world value without assigning a terrain meaning. The new Python source and the
+session's older runtime metadata revision are bound separately.
+
 DS speed, controller latency, coordinate commit, slopes and native actor
 collision are separate questions. A one-frame Up probe in the converted
 mountain session advanced 2909 to 2910 without moving the leader or changing

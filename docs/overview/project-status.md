@@ -138,9 +138,13 @@ The October 11 navigation update also refuses incomplete DS game-object pointers
 and locations whose full map/arrival record crosses main RAM. Focused tests prove
 refusal before dependent reads and pointer refresh at the exact RAM boundary.
 The full suite passes 3,495 tests with zero skips and 100% statement/branch
-coverage; lint, type, complexity checks and read-only review pass. This update
-has not been exercised in an emulator; active sessions retain their earlier
-source revision. The installed-wheel results below predate this navigation change.
+coverage; lint, type, complexity checks and read-only review pass. A separate
+[read-only native DS check](../../data/ds_runtime_pointer_live_validation.json)
+also exercises the new capture and navigation readers at one paused world point:
+both full twelve-region captures match the independently recorded endpoint,
+with zero frame advance or gameplay inputs. Invalid-pointer refusal remains a
+software-test result. Active campaign sessions retain their earlier source
+revision. The installed-wheel results below predate this navigation change.
 
 The October 10 process-recovery follow-up adds a portable abrupt-exit regression
 and [nine macOS SIGKILL checks](../../data/process_kill_recovery_qualification.json).
@@ -155,7 +159,7 @@ spans crossing main RAM before dependent reads, while accepting an exact end at
 the RAM boundary. Its full suite passes 3,483 tests with zero skips and 100%
 statement/branch coverage; lint, type, complexity checks and read-only review pass.
 The active gameplay sessions remain pinned to their earlier source revision;
-this update has not been exercised in an emulator.
+the later read-only check above qualifies one valid native endpoint separately.
 
 On October 10, after the native DS retained-floor reader and separate Hero Medal
 return implementation, 3,478 tests passed with zero skips and 100%

@@ -11,6 +11,13 @@ a test keeps its paths and manifest list consistent with `data/`. Exact offsets
 and guards remain in the [mapping matrix](../overview/mapping-matrix.md); profile
 usage remains in the [operator guide](operator-guide.md).
 
+CI now configures installed-package checks on macOS and Windows alongside the
+Linux quality job. Each added job builds from the source distribution, starts
+the installed CLI outside the checkout, and runs the existing conversion and
+sidecar tests against the wheel. The exact commands pass in a fresh macOS
+environment (67 tests); Windows execution remains unverified. These checks do
+not establish independent gameplay reproduction or satisfy CT-024.
+
 ## Common preconditions
 
 - Evidence covers the inspected US games only. ROM hashes and emulator builds

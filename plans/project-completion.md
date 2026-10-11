@@ -21,7 +21,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
 | Late quests, Black Omen and ordinary ending | Proposed packages | Optional-history contrasts, treasure upgrades and dependencies, final progression and ending consumers |
 | Earlier progression gaps | Rescue and trial/parcel are bounded; later future-window transport is implemented | Identify and qualify the links between opening, rescue, trial/prison/escape and future arrival without using destination history as source progress |
-| Character families, CT-023 | Eleven open families with completed bounded scenarios; Marle Silver Earring native/direct cycles save and reload on both platforms, and the actual SNES receiving return completes Save32/reload | Finish the DS receiving return, then work the remaining experiments in the [matrix](../data/character_behavior_matrix.json), including caps, other wearers/characters, learning gates, participant changes, MP modifiers and late gear |
+| Character families, CT-023 | Eleven open families with completed bounded scenarios; Marle Silver Earring native/direct cycles save and reload on both platforms, and the actual SNES receiving return completes Save32/reload | Finish the DS receiving fresh reload of its independently qualified native Save32, then work the remaining experiments in the [matrix](../data/character_behavior_matrix.json), including caps, other wearers/characters, learning gates, participant changes, MP modifiers and late gear |
 | Fair/household, CT-021 | Recorded currency/cat/prize families accepted; native caps/pairing observations retained | Further prizes, Clone, population 16 and indirect trial/ending consumers |
 | Platform differences | Guarded shared fields and restoration sidecars implemented | Explicit DS-only persistence/loss/restoration policy, unknown metadata/name encodings and resource-overflow gameplay acceptance |
 | Continuous switch chains | Six player-state switches both starts; nine-hop story chain SNES-first through Zombor | DS-first progression chain, complete campaign chains both starts and independent save families |
@@ -83,8 +83,9 @@ sources, completed code integration and remaining recovery work.
 
 The [Marle Silver Earring record](../docs/implementation/native-marle-silver-observation.md)
 separately closes the SNES receiving return through Save32/fresh reload. Its DS
-receiving Save32/fresh reload remains pending. Neither result closes a character
-family or grants new story ownership.
+receiving gear/healing and actual native Save32 file are independently qualified;
+fresh reload remains pending after a retained audit binding failure. Neither
+result closes a character family or grants new story ownership.
 
 The [process-kill qualification](../data/process_kill_recovery_qualification.json)
 records nine actual SIGKILL cases on synthetic fixtures and a portable abrupt-exit
@@ -93,8 +94,10 @@ earlier installed wheel passed 68 CLI tests outside the checkout. These results 
 behavior on the declared macOS environment. The separate
 [October 11 hosted CI run](../data/installed_platform_ci_qualification.json)
 passes 68 installed-package tests each on Windows and macOS; Linux passes 3,287
-tests with 208 private-fixture checks skipped. Actual power-loss recovery and
-independent gameplay acceptance remain unverified.
+tests with 208 private-fixture checks skipped. The [subsequent identity check](../data/installed_package_identity_qualification.json)
+verifies isolated import origins and all 108 installed package files on all
+three platforms against each runner's own wheel. Actual power-loss recovery
+and independent gameplay acceptance remain unverified.
 
 ## Completion gates
 

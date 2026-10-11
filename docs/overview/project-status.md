@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 10, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 11, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
@@ -151,8 +151,12 @@ The [October 11 hosted CI run](../../data/installed_platform_ci_qualification.js
 passes 68 installed conversion/sidecar tests each on Windows Server 2025 x64
 and macOS 26 arm64 under Python 3.13.15. Linux under Python 3.13.16 passes 3,287
 tests with 208 optional private-save checks skipped and full statement/branch
-coverage. These qualify software on the recorded environments; hosted-runner
-gameplay and independent release acceptance remain open.
+coverage. The [subsequent installed-identity run](../../data/installed_package_identity_qualification.json)
+also verifies each platform's isolated import origin and all 108 installed package
+files against its own wheel. Each installation matches its built artifact;
+cross-platform wheel archive equality is not claimed. These qualify software
+on the recorded environments; hosted-runner gameplay and independent release
+acceptance remain open.
 
 The October 10 process-recovery follow-up adds a portable abrupt-exit regression
 and [nine macOS SIGKILL checks](../../data/process_kill_recovery_qualification.json).

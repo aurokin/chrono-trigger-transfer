@@ -1,4 +1,4 @@
-# Native Marle Silver Earring observation — October 10, 2026
+# Marle Silver Earring observation — October 11, 2026
 
 [Evidence guide](evidence-guide.md) · [Character behavior matrix](../../data/character_behavior_matrix.json)
 
@@ -11,7 +11,9 @@ converted menu cycle, normal Save #31 and fresh reload are also observed.
 Both direct converted cycles now complete normal Save #31 and fresh reload.
 Both actual game-written returns are converted and ordinarily loaded. The SNES
 receiving Ribbon/Silver gear, healing, normal Save #32 and fresh reload are also
-observed. DS receiving gear/healing/normal Save/fresh reload remain unrun.
+observed. DS receiving gear/healing and its actual native Save #32 file are
+independently qualified; fresh reload remains pending after a retained audit
+binding failure.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -314,7 +316,34 @@ were exact. Marle retained267/267, base214, MP38/38, Hit11, Attack20 and Silver;
 Mid Tonic stock24 was saved and reloaded. Earlier closure prose saying Save or
 fresh reload was unrun remains time-qualified; the later reload closes that scope.
 
+The returned DS gear cycle restored Silver at2704, with currentHP214 and
+MP27/38 fixed, effective maximum214→267, Hit13→11 and Attack10→9. Its full672
+character and1388 inventory buffers returned to the pre-removal point. One
+Mid Potion then settled at3078: HP214→267 and stock11→10, changing only character
+offsets106/107 and inventory1042; the other ten regions and three roots held.
+
+The game reported Save complete at3558. One standard normal flush/freeze wrote
+65536 bytes with SHA-256
+`b07e33bb1d9fa9457fa51fa7f331835217e64a841ca3987f0bf2ab1a2e1de973`.
+The selected count is32 and its stored/computed checksum is450299. Eight whole-file
+bytes changed: checksum, healed HP, item quantity, count and the low bytes of two
+matching timers. Both other menu-Empty slots and all other unowned bytes held.
+The Empty slots retain their original native headers and zero bodies; their
+literal placeholder checksums are not valid played-save checksums.
+
+The first freeze-after audit stopped because its builder had reintroduced the
+writer-owned working file into immutable pre-save bindings. That negative and
+all raw observations remain retained. Independent offline checks using the
+original native-file validator match all eleven slot-backed regions, retaining
+only the exact original eight opaque character triples, and match all seven
+decoded RAM characters to the native Save32. Marle267/267, base214, MP27/38,
+Hit11, Attack9, Silver and Mid Potion10 are saved. The full112-byte names held.
+A separate identity audit checks2,890 reference occurrences, explicitly retaining
+four historical references to the same now-written working file. Every other
+identity holds. This does not turn the failed runtime audit into PASS; no save
+operation or gameplay input was repeated.
+
 The matrix binds immutable paths, full hashes and byte sizes for these closures
-and the static preflight. Only DS receiving gear/healing/normal Save/fresh reload
-remain unrun. Growth, Gold Earring, near-cap bases and other wearers remain open;
-all eleven families stay open, with no new default progression or write ownership.
+and the static preflight. DS receiving fresh-process reload remains unrun.
+Growth, Gold Earring, near-cap bases and other wearers remain open; all eleven
+families stay open, with no new default progression or write ownership.

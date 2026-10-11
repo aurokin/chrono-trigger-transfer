@@ -12,16 +12,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `89b88a2c4678704e2357d8ed8f1dfb4196ef8693` before this handoff.
+branch was at `e263f3c7262aff353a78240355befaf8b7034df0` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Closed checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 11094 after one separately released Up12; the first locals guard stops at decimal offset 20, `1B` to `1A`; all other saved regions hold, and the actual image retains mountain scenery | Qualify the fresh current data and a short ordinary directional candidate; the measured northward displacement is diagnostic, and full actor membership, collision and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 13808 after one separately released NONE120; the first cursor/menu guard stops, while the actual image shows Crono's Attack MAIN and HP 113/130/208, MP 34/38/36 | Prepare bounded ordinary Attacks against living enemy slot 9; known knockout slot 6 stays excluded, unknown party-status byte `10` stays literal, and unsupported ready/queue transitions must stop |
-| Native DS Hilt continuation, port 55418 | Frame 24938 after one post-knockout NONE120; native and actual Crono MAIN appear, known enemy-slot-5 HP 0/status `80` and living enemy HP 150 hold, with party HP 130/82/171 and MP 16/12/2; saved state held | Continue bounded ordinary Attacks against the remaining enemy, finish the encounter, then obtain world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
-| Native DS Marle growth preparation, port 55421 | Frame 4783 after a separately qualified final A4 and one NONE120; native and actual Lucca MAIN appear together, with live HP 247/208/177 and MP 32/27/10; native Mid-Potion stock 11 versus saved quantity 12 holds | Prepare bounded ordinary Attack turns with cumulative journal budgets and a fresh eligibility witness before reusing an owner; growth, inventory copyback, normal save and fresh reload remain open |
-| Native SNES Melchior examination preparation, port 55431 | Fresh process at frame 604 from qualified Hilt/Frog world Save33; all ten saved regions match exactly and all eleven paused capture pairs hold; actual image shows ordinary world scenery | Qualify the ordinary route from 600 A.D. toward Melchior and the separate `69` to `6C` examination; no movement, talk, repair `81` or new save has run |
+| Converted DS summit ascent, port 55420 | Frame 11094; the subsequent fresh before-reader refused a missing decoded `characters7` field after retaining complete paired raw data. No Right12 or frame advance occurred | Correct the baseline-to-reader contract and verify the actual collector path before another directional scope; the original Up12 locals failure and unknown actor/collision/commit behavior remain |
+| Converted SNES summit battle, port 55419 | Frame 13812 after one Attack-opening A4; the after-reader refused missing legacy `arrival_first` operands. Complete raw pairs and protected saved state remain retained; no render wait or final A occurred | Bind the successful fresh before operands into the after-reader and check the exact source-backed target alias; resume at the render stage, preserving the original failure and unused inputs |
+| Native DS Hilt continuation, port 55418 | Frame 26672; native and actual Crono Attack MAIN appear together. Known knockout slot 5 holds, living enemy slot 10 has HP 66/150, party HP 98/69/154 and MP 16/12/2; saved state holds | Prepare ordinary Attacks against the remaining enemy, stop at the next knockout/reward boundary, then finish world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
+| Native DS Marle growth preparation, port 55421 | Frame 6501; native and actual Crono Attack MAIN appear together after two separate passive samples. Party HP 235/167/160, MP 32/27/10 and enemy-slot-7 HP 96/150 hold; native Mid-Potion stock 11 versus saved quantity 12 remains distinct | Prepare guarded ordinary Attack turns with fresh owner eligibility; first knockout, growth, inventory copyback, normal save and fresh reload remain open |
+| Native SNES Melchior examination preparation, port 55431 | Frame 741, world tile 43/100 after one separately qualified Right1 alignment. Protected saved bytes, full locals and all seven characters hold | Prepare the remaining ordinary route toward Truce Canyon and Melchior; the previous long-run coordinate failure remains negative. World entry, examination `69` to `6C`, repair `81` and Save34 remain unrun |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -364,17 +364,54 @@ A new owned process follows the recorded five-input, 604-frame title/load
 sequence. All ten saved regions match without exceptions, and two complete
 paused captures retain all eleven regions. Bent Sword and Bent Hilt each have
 quantity one; Dreamstone and repaired Masamune are absent. Its sole actual
-image shows ordinary 600 A.D. world scenery. Read-only planning identifies
-the Truce Canyon entrance rectangle, but no navigation or examination has run.
+image shows ordinary 600 A.D. world scenery. At that bootstrap, read-only planning
+identified the Truce Canyon entrance rectangle; navigation and examination were unrun.
 The later examination `6C` and repair `81` remain separate native controls.
 
-The native DS Marle battle has live Marle HP 208, while the saved character
+At the earlier native DS Marle checkpoint, live Marle HP was 208 while the saved character
 shadow still has 214. Preserve that distinction. Static Item code establishes a
 native inventory debit before enqueue; it does not establish the healing
 formula, current HP writer or canonical inventory copyback. A historical capped
-heal is not a prediction for Crono's current 116/247 HP.
+heal is not a prediction for Crono's earlier 116/247 HP.
 
 ## Evidence and continuation rules
+
+The later Hilt Attack phase stopped at frame 25832 on an offline scene-enum
+refusal after retaining its completed input and raw observation. The unsupported
+scene name and failed next-plan attempt remain unchanged. A separate four-sample
+passive phase reached its cap at 26312. The next separately reviewed passive
+phase consumed three NONE120 samples and stopped at the first matching native
+and actual Crono MAIN at 26672; its remaining nine samples stay unrun. Complete
+source, all twelve saved regions and all seven characters hold. HP changes are
+observations with unverified causes, and no new Save32 was produced.
+
+The native Marle Attack phase consumed one opening, one render wait, one final
+and twelve processing samples before its cap at 6261. A separate passive phase
+consumed two NONE120 samples and stopped on native and actual Crono MAIN at
+6501, with its other ten samples unrun. All twelve saved regions, complete
+character shadow and the distinct native/saved inventory quantities hold.
+The ready-list and cleared-command observations support a fresh eligibility
+check; they do not establish an old command's execution or effect cause.
+
+The SNES source review binds 149 instructions, 330 opcode bytes and four vector
+bytes for ready production, dequeue and owner selection. Its first actual
+opening still stopped at 13812: the after-reader used a legacy snapshot missing
+the newly captured operands. Pure predicate controls had supplied those fields
+and missed the real handoff defect. The later three-byte target alias must also
+agree with the already qualified selection buffer. Both require controls through
+the actual collector path; later predicates remain unevaluated. The DS ascent's
+separate before-reader similarly stopped on a missing decoded character field,
+without sending its proposed direction input. Neither refusal is a gameplay pass.
+
+The SNES world route consumed eight new direction runs after frame 620. Its
+eighth run charged Right56 but observed 55 pixels of displacement, stopping at
+the exact-coordinate predicate at frame 740. All other saved regions, full
+locals and opaque location bytes hold; the later collision predicate and 31
+remaining route inputs stay unevaluated or unrun. A distinct one-frame Right1
+scope reached pixel 344/800 and tile 43/100 at frame 741, then stopped. The cause
+of the earlier short displacement is unverified. Original V1 metadata naming a
+mutable journal is preserved; corrected V2 metadata binds byte-exact immutable
+prefixes without game replay. No world entry, examination or new save occurred.
 
 The experiment audit directory is
 `local-data/runtime-probe/native-denadoro-summit-20261008/audit/`. Its immutable
@@ -412,6 +449,11 @@ checkpoint records include:
 - `ds-A-prepared52-092-11082-current-v1-fixed11082-readonly-closed-v1.json`
 - `ds-A-prepared52-092-11082-north12-v1-terminal11094-locals-negative-closed-v2.json`
 - `snes-B13688-status-consumer-closed13808-v1.json`
+- `ds-A-prepared52-092-11094-east12-v1-terminal11094-before-refusal-closed-v1.json`
+- `snes-B13808-attack-macro-closed13812-negative-v1.json`
+- `ds-native-hilt69-24938-attacks-v2-manual-closed25832-v1.json`
+- `ds-native-hilt69-25832-consumer-v1-closed26312-v1.json`
+- `ds-native-hilt69-26312-consumer-v1-closed26672-v1.json`
 
 The native Marle directory is
 `local-data/runtime-probe/marle-silver-earring-20261010/`, with
@@ -448,10 +490,16 @@ The separate Attack preview is retained in
 `root-Marle4645-Attack-closed4659-v1.json`, with its external postwriter record.
 The distinct final suffix is retained in
 `root-Marle4659-Attack-closed4783-v1.json`, with its external postwriter record.
+The later whole phases are retained in
+`root-Marle4783-Attack-turns-closed6261-v1.json` and
+`root-Marle6261-passive-closed6501-v1.json`, each with external integrity records.
 The new native SNES bootstrap is retained under
 `local-data/runtime-probe/native-melchior-exam-20261011/` in
-`root-native-exam69-bootstrap-closed604-v1.json`; it does not reopen the completed
-native SNES Hilt controls.
+`root-native-exam69-bootstrap-closed604-v2.json`. Later boundaries are
+`root-world-right16-closed620-v2.json`,
+`root-world-route620-manual-closed740-v3.json` and
+`root-world-alignment-closed741-v1.json`. They preserve the completed native SNES
+Hilt controls and do not qualify Melchior examination or transport.
 
 Each newly released finite phase requires a fresh paused before observation,
 one completed production input, immediate complete paired raw capture before
@@ -464,5 +512,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`374cc7a5ae757f1fd1ff4e8b6bf669d33886d6a2`; these checks remain separate from
+`e263f3c7262aff353a78240355befaf8b7034df0`; these checks remain separate from
 the gameplay gates above.

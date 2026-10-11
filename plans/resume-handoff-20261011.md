@@ -12,16 +12,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `62eeff93c33650f4e59908ac4574bb6ce5c85d96` before this update.
+branch was at `0e8fd1bd49b3cabcf604eed47c5e77bfefd5b156` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last whole-phase closure | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Identify the original DS coordinate writer before admitting any local-coordinate domain; actor initialization, collision and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 14124, first changed byte outside the declared workspace at `AD89`, after four new inputs. Saved state holds; the actual image shows Lucca MAIN | Review a distinct continuation using the second original battle buffer, keeping the gap and dedicated aliases strict. Earlier failures and unused tokens remain unchanged |
-| Native DS Hilt continuation, port 55418 | Frame 27656, first new enemy 10 knockout after 15 distinct inputs. Party HP 79/55/154, MP 16/12/2; all saved regions and seven characters hold | Observe source-qualified reward and copyback, then normal world Save32 and Frog Save33 with fresh reloads; original ordering refusal remains negative |
+| Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Original Thumb opcode22 and map092/script0035 now link these bytes to leader integer coordinates. Prepare a bounded route with that exact relationship; scratch bytes, collision and coordinate-commit execution remain unverified |
+| Converted SNES summit battle, port 55419 | Frame 14158, immediate capture was started before input completed and refused before connecting. Recovery captures retain source and saved state; actual Ogan HP118/146 | Preserve the ordering failure and qualify a separate continuation. One render wait remains before any final attack because the target hand is unclear |
+| Native DS Hilt continuation, port 55418 | Frame 27776, actual Earned52EXP and gold+60. Exact saved EXP deltas and native TP changes match the source prediction; saved HP/TP have not copied back | Bounded reward dismissal and copyback observation, then normal world Save32 and Frog Save33 with fresh reloads; both earlier ordering and earned-state refusals remain negative |
 | Native DS Marle growth preparation, port 55421 | Frame 8295, first enemy-7 knockout after six new passive observations. Party HP 181/162/160, MP 32/27/10; saved state holds | Qualify the known knockout and remaining battle before further input. Native item reads were suppressed at the failure; growth, copyback and save remain unverified |
-| Native SNES Melchior examination preparation, port 55431 | Frame 1645. One Up8 reaches pixel 440/208, tile 55/26 and native matcher 84 for enabled exit record 12, with protected state held | Prepare a bounded field-entry observation. World entry, examination `69` to `6C`, repair `81` and Save34 remain unrun |
+| Native SNES Melchior examination preparation, port 55431 | Frame 1771, one A6 and one NONE120 reach a visible canyon and raw map070/arrival20,30. First local-state guard refuses; all nine other saved regions hold | Qualify current field state, locals and location changes before gameplay. Field control, examination `69` to `6C`, repair `81` and Save34 remain unverified |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -532,6 +532,45 @@ a command menu. Its other six waits stay unrun. Whole and external records
 are `root-Marle7575-passive-v2-closed8295-v2.json` and
 `root-Marle7575-passive-v2-closed8295-external-postwriter-v1.json`.
 
+The new native DS reward observer consumed one NONE120 to 27776 and stopped
+at the first protected saved-state mutation. The actual image reads
+“Earned 52 EXP.” Full character EXP matches the exact source prediction:
+active Crono/Marle/Lucca gain52 and joined reserves Robo/Frog gain39; gold
+gains60. All other ten saved regions hold. Native cache TP and nextTP have
+six exact predicted byte changes, while saved TP and battle HP have not
+copied back. Original failures and later unevaluated semantics remain intact.
+A separate decoder report corrects the earlier descriptive level-zero error
+without editing that report: actual levels are15/15/14/15/14/18/37.
+The closure is `ds-native-hilt69-27656-reward-manual-whole27776-v1.json`.
+
+The next SNES entry phase consumed one A6 and one NONE120. At1771 the first
+full-locals guard refused eight changed bytes. Raw location records map070
+and arrival20/30; the actual image shows Truce Canyon. Nine other saved
+regions, source files and all seven characters hold. Both copies suppress
+all retired world reads. Fourteen location bytes also differ, including
+unowned tail bytes; the location guard remains unevaluated after the first
+failure. The other two waits stay unrun. No field-control, loader-execution
+or new local/location ownership is claimed. The whole closure is
+`root-world-entry1645-whole-closed1771-negative-v1.json`.
+
+The later converted SNES phase consumes A4 and NONE30 to14158. Its immediate
+capture was mistakenly started before the input process finished; the session
+lock refused before connecting. After input completion, a separate required
+capture, paired raw observation and actual image retain the state without
+replaying input. Raw guards pass independently and Ogan has118/146HP, but
+the production-ordering result remains negative. The target hand is unclear
+and the remaining158 inputs stay unrun. The closure is
+`snes-B14124-attack-closed14158-capture-refusal-v1.json`. Future orchestration
+must complete the standalone input before starting its dependent capture.
+
+The converted DS local-coordinate source proof matches three original spans,
+157 instructions and18 literals. Original map092 record selects script0035;
+its opcode22 destinations9/10 are byte offsets18/20. Both paused copies match
+those bytes to actor1 integer coordinates. Current game-object byte28 is
+a separate shared scratch value and is not treated as a coordinate. No
+executed caller, collision behavior or converter write ownership follows.
+The proof is `ds-A11106-coordinate-writer-primary01.json`.
+
 The experiment audit directory is
 `local-data/runtime-probe/native-denadoro-summit-20261008/audit/`. Its immutable
 checkpoint records include:
@@ -647,5 +686,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`62eeff93c33650f4e59908ac4574bb6ce5c85d96`; these checks remain separate from
+`0e8fd1bd49b3cabcf604eed47c5e77bfefd5b156`; these checks remain separate from
 the gameplay gates above.

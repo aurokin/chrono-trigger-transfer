@@ -12,16 +12,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `3743b28873555538172583418121ffcad1def194` before this update.
+branch was at `ed08d328f689998c7a19accd9cd3762bed1feefa` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last whole-phase closure | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Identify the original DS coordinate writer before admitting any local-coordinate domain; actor initialization, collision and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 13966 after one distinct NONE120; the native consumer guard passed before the first unknown overlay-byte refusal. Full saved state and all seven characters hold; the image shows the command menu | Classify the changed renderer bands against original source before a new scope. Eleven remaining waits stay unrun; no producer acceptance or effect cause is established |
-| Native DS Hilt continuation, port 55418 | Frame 26706 independently requalified by a token-free read after an ordering refusal. Target 10 has HP 66/150, party HP 98/69/154 and MP 16/12/2; saved state holds | Continue the unconsumed final from the charged preview/render handoff, then remaining guarded turns. The original refusal remains negative; world Save32 and Frog Save33/fresh reloads remain open |
-| Native DS Marle growth preparation, port 55421 | Frame 6851; the before-reader refused dispatch byte `01`, without sending Lucca's final. Party HP 221/167/160, MP 32/27/10 and enemy 7 HP 96/150; saved/native inventory quantities remain distinct | A separate source-qualified dispatch domain supports one pending Lucca final and bounded neutral observation; growth, copyback and normal save/reload remain open |
-| Native SNES Melchior examination preparation, port 55431 | Frame 1386, pixel 320/329 and world tile 40/41. Up8 moved seven pixels and failed its exact endpoint guard; other saved regions, full locals, all seven characters and world geometry hold | Prepare a finite partial-motion observation guard. World entry, examination `69` to `6C`, repair `81` and Save34 remain unrun |
+| Converted SNES summit battle, port 55419 | Frame 13966 retains the unknown overlay-byte refusal. Original ROM code independently classifies the changed wide buffers as retired battle workspace; saved state and dedicated live aliases remain strict | A distinct ordinary-Attack scope uses this phase-specific lifetime rule. Eleven old waits remain unrun; producer acceptance and effect cause remain unverified |
+| Native DS Hilt continuation, port 55418 | Frame 27656, first new enemy 10 knockout after 15 distinct inputs. Party HP 79/55/154, MP 16/12/2; all saved regions and seven characters hold | Observe source-qualified reward and copyback, then normal world Save32 and Frog Save33 with fresh reloads; original ordering refusal remains negative |
+| Native DS Marle growth preparation, port 55421 | Frame 7575, hard cap after one pending Lucca final and six neutral observations. Enemy 7 has 8/150 HP; party HP 210/162/160, MP 32/27/10; saved state holds | Prepare a distinct passive continuation; no knockout, growth, copyback or save acceptance yet |
+| Native SNES Melchior examination preparation, port 55431 | Frame 1637. Thirteen adaptive walking inputs reached native pixel 440/216, world tile 55/27; a separate NONE8 preserved state but left matcher `FFFF` | Verify the source-derived approach candidate 55/26 before entrance input. World entry, examination `69` to `6C`, repair `81` and Save34 remain unrun |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -438,6 +438,17 @@ The sole actual image shows the command menu, but it does not qualify those
 renderer bytes. All eleven saved regions, full locals and all seven characters
 hold; the other eleven waits remain unrun.
 
+Original USA ROM code independently confirms that battle bootstrap clears
+WRAM `2D01` through `ACEC`, and its graphics loader reuses scratch at `2D00`.
+All 1,270 changed wide-buffer bytes lie in that retired range. A prospective
+battle-only observation contract retains full paired raw data there, checks all
+33 dedicated aliases against both wide copies, and keeps `ACED` through `AFFF`
+strict. Dedicated native, queue, character and saved-state guards remain active.
+This classifies buffer lifetime; it does not establish the current writer or PC.
+The distinct ordinary-Attack scope requires actual matching command menus,
+source-cleared ready records and fresh physical held-word zero before both
+opening and final inputs. Original refusals remain unchanged.
+
 The native DS Hilt preview and mandatory render wait advanced 26672 to 26706.
 The after-reader was invoked while the input process was pending and refused
 before connecting. Its negative result and incomplete after observation remain
@@ -445,6 +456,13 @@ preserved. A separate token-free read subsequently qualified current 26706
 with stable complete pairs and source state held. A distinct continuation
 binds the actual charged preview/render declarations and terminal receipt;
 it does not replay either input or synthesize an old successful seal.
+
+The continuation consumed 15 inputs and completed three final inputs, then
+stopped at the first new enemy-10 knockout at 27656. Native HP fell from 20 to
+zero with status `800000`; party HP is 79/55/154 and MP 16/12/2. All twelve
+saved regions and all seven characters hold. The actual image shows the enemy
+absent and no reward panel. Reward, copyback and save/reload remain unobserved;
+no damage cause is inferred. New indices 16 through 214 remain unrun.
 
 The native Marle phase completed Crono and Marle finals, followed by Lucca's
 preview and render wait, reaching 6851. The first before-final guard refused
@@ -454,17 +472,33 @@ finite `00/01` domain is coupled to the unconsumed Lucca target, released
 hardware/normalized input, ready membership, exact queue and native filters.
 It grants no generic nonzero admission or execution/effect claim.
 
+The separate Lucca scope completed one A4 and six NONE120 observations, all
+positive, then stopped at its hard cap 7575. Enemy 7 now has 8/150 HP; native
+party HP is 210/162/160 and MP 32/27/10. Saved state, all seven characters and
+the native/saved inventory distinction hold. No new knockout, growth, reward,
+copyback or save is qualified, and the cause of HP changes remains unknown.
+
 Later native SNES world runs preserve three more endpoint refusals and a
 personal-image timestamp seal refusal. Separate one-frame alignments retain
-those negatives. The latest literal input is Up8 from 1378 to 1386; it moves
-seven pixels, ending at 320/329. An intermediate handoff summary incorrectly
+those negatives. The retained exact-endpoint refusal is Up8 from 1378 to 1386;
+it moves seven pixels, ending at 320/329. An intermediate handoff summary incorrectly
 said Up16/frame 1394; the retained terminal receipt and raw pair correct it.
 All nine other saved regions, full locals, all seven characters, source files
 and world geometry/table hold. Exact pixels per frame remains unverified.
-The proposed partial-motion guard permits only positive movement along a
-finite planned segment; zero motion, lateral motion, overshoot or protected
+The separately released partial-motion guard permits only positive movement
+along a finite planned segment; zero motion, lateral motion, overshoot or protected
 state changes stop it. It is an observation contract, not a collision or
 cadence claim. No world entrance or new Save was produced.
+
+It completed thirteen cardinal inputs to 1629, reaching pixel 440/216 and
+world tile 55/27, with source, other saved regions, full locals, all characters
+and complete world geometry held. A distinct NONE8 reached 1637 without
+changing those data; the entrance matcher remains `FFFF`. Original ROM
+references identify enabled record 12 as Truce Canyon, field `070` arrival
+20/30. Its trigger consumer additionally requires cover properties from the
+two upper neighbours; retained geometry suggests tile 55/26 as a separate
+approach candidate. This static result grants no entry, collision or cause
+acceptance. No A, field entry, examination or Save34 has run.
 
 The experiment audit directory is
 `local-data/runtime-probe/native-denadoro-summit-20261008/audit/`. Its immutable
@@ -513,6 +547,7 @@ checkpoint records include:
 - `snes-B13846-consumer-closed13966-negative-v1.json`
 - `ds-native-hilt69-26672-attacks-v1-manual-closed26706-v1.json`
 - `ds-native-hilt69-26706-readonly-closed26706-v1.json`
+- `ds-native-hilt69-26706-continuation-manual-whole27656-v1.json`
 
 The native Marle directory is
 `local-data/runtime-probe/marle-silver-earring-20261010/`, with
@@ -551,8 +586,9 @@ The distinct final suffix is retained in
 `root-Marle4659-Attack-closed4783-v1.json`, with its external postwriter record.
 The later whole phases are retained in
 `root-Marle4783-Attack-turns-closed6261-v1.json`,
-`root-Marle6261-passive-closed6501-v1.json` and
-`root-Marle6501-Attack-turns-closed6851-v1.json`, each with external integrity records.
+`root-Marle6261-passive-closed6501-v1.json`,
+`root-Marle6501-Attack-turns-closed6851-v1.json` and
+`root-Marle6851-Lucca-final-v4-closed7575-v1.json`, each with external integrity records.
 The new native SNES bootstrap is retained under
 `local-data/runtime-probe/native-melchior-exam-20261011/` in
 `root-native-exam69-bootstrap-closed604-v2.json`. Later boundaries are
@@ -563,8 +599,10 @@ Hilt controls and do not qualify Melchior examination or transport. Subsequent
 world checkpoints include `root-world-route741-manual-closed973-v1.json`,
 `root-world-route973-manual-closed1277-v1.json`,
 `root-world-route1281-manual-closed1377-v1.json`,
-`root-world-alignment-closed1378-v1.json` and
-`root-world-route1378-manual-closed1386-v1.json`.
+`root-world-alignment-closed1378-v1.json`,
+`root-world-route1378-manual-closed1386-v1.json`,
+`root-world-adaptive1386-whole-closed1629-v1.json` and
+`world-register1629-v1-closed.json` (1637).
 
 Each newly released finite phase requires a fresh paused before observation,
 one completed production input, immediate complete paired raw capture before
@@ -577,5 +615,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`3743b28873555538172583418121ffcad1def194`; these checks remain separate from
+`ed08d328f689998c7a19accd9cd3762bed1feefa`; these checks remain separate from
 the gameplay gates above.

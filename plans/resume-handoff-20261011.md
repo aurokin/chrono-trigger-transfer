@@ -12,16 +12,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `ed08d328f689998c7a19accd9cd3762bed1feefa` before this update.
+branch was at `62eeff93c33650f4e59908ac4574bb6ce5c85d96` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last whole-phase closure | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Identify the original DS coordinate writer before admitting any local-coordinate domain; actor initialization, collision and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame 13966 retains the unknown overlay-byte refusal. Original ROM code independently classifies the changed wide buffers as retired battle workspace; saved state and dedicated live aliases remain strict | A distinct ordinary-Attack scope uses this phase-specific lifetime rule. Eleven old waits remain unrun; producer acceptance and effect cause remain unverified |
+| Converted SNES summit battle, port 55419 | Frame 14124, first changed byte outside the declared workspace at `AD89`, after four new inputs. Saved state holds; the actual image shows Lucca MAIN | Review a distinct continuation using the second original battle buffer, keeping the gap and dedicated aliases strict. Earlier failures and unused tokens remain unchanged |
 | Native DS Hilt continuation, port 55418 | Frame 27656, first new enemy 10 knockout after 15 distinct inputs. Party HP 79/55/154, MP 16/12/2; all saved regions and seven characters hold | Observe source-qualified reward and copyback, then normal world Save32 and Frog Save33 with fresh reloads; original ordering refusal remains negative |
-| Native DS Marle growth preparation, port 55421 | Frame 7575, hard cap after one pending Lucca final and six neutral observations. Enemy 7 has 8/150 HP; party HP 210/162/160, MP 32/27/10; saved state holds | Prepare a distinct passive continuation; no knockout, growth, copyback or save acceptance yet |
-| Native SNES Melchior examination preparation, port 55431 | Frame 1637. Thirteen adaptive walking inputs reached native pixel 440/216, world tile 55/27; a separate NONE8 preserved state but left matcher `FFFF` | Verify the source-derived approach candidate 55/26 before entrance input. World entry, examination `69` to `6C`, repair `81` and Save34 remain unrun |
+| Native DS Marle growth preparation, port 55421 | Frame 8295, first enemy-7 knockout after six new passive observations. Party HP 181/162/160, MP 32/27/10; saved state holds | Qualify the known knockout and remaining battle before further input. Native item reads were suppressed at the failure; growth, copyback and save remain unverified |
+| Native SNES Melchior examination preparation, port 55431 | Frame 1645. One Up8 reaches pixel 440/208, tile 55/26 and native matcher 84 for enabled exit record 12, with protected state held | Prepare a bounded field-entry observation. World entry, examination `69` to `6C`, repair `81` and Save34 remain unrun |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -500,6 +500,38 @@ two upper neighbours; retained geometry suggests tile 55/26 as a separate
 approach candidate. This static result grants no entry, collision or cause
 acceptance. No A, field entry, examination or Save34 has run.
 
+The next SNES world observation consumed one Up8 to 1645. It moved the full
+eight pixels north to 440/208 and changed the native matcher to record offset
+84, the selected enabled exit. Saved state, source files and world data hold.
+The actual image remains the ordinary world map. This qualifies the observed
+approach and matcher; it does not establish field entry or permit an automatic
+retry. The five-event closure and independent 134-reference integrity audit
+are retained in `world-up1637-v1-closed.json` and
+`root-world-up1637-closed1645-external-postwriter-v1.json`.
+
+The new converted SNES Attack phase consumed opening A4, NONE30, final A4
+and NONE120. At 14124 its first outside-workspace guard stopped at `AD89`,
+`1C` to `06`; fourteen other tail bytes changed. Later guards remain
+unevaluated and all remaining inputs stay unrun. The actual image shows
+Lucca MAIN and Ogan 146/146. Independent original ROM verification identifies
+a second battle buffer cleared by `FDA982`: `AD89` through `B3F5` exclusive.
+All fifteen tail changes lie within its captured overlap, while the gap
+`ACED` through `AD89` remains strict. All 33 dedicated aliases retain their
+independent guards. This source lifetime evidence does not establish the
+executed initializer, individual writers, damage cause or converter ownership.
+The negative remains in `snes-B13966-attack-closed14124-negative-v1.json`;
+the tiny source proof is `snes-B14124-tail-workspace-primary01.json`.
+
+The distinct native Marle passive phase consumed six NONE120 observations
+and stopped at 8295 on enemy 7 HP 8 to 0 and status `800000`. Party HP is
+181/162/160 with MP 32/27/10 held. Complete saved regions, source files and
+all seven characters hold. All five native item reads were suppressed at
+this first failure, so no post-failure native-stock equality is asserted.
+The actual image shows battle effects and the absent upper enemy without
+a command menu. Its other six waits stay unrun. Whole and external records
+are `root-Marle7575-passive-v2-closed8295-v2.json` and
+`root-Marle7575-passive-v2-closed8295-external-postwriter-v1.json`.
+
 The experiment audit directory is
 `local-data/runtime-probe/native-denadoro-summit-20261008/audit/`. Its immutable
 checkpoint records include:
@@ -615,5 +647,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`ed08d328f689998c7a19accd9cd3762bed1feefa`; these checks remain separate from
+`62eeff93c33650f4e59908ac4574bb6ce5c85d96`; these checks remain separate from
 the gameplay gates above.

@@ -145,7 +145,8 @@ Handled write/rollback failures have automated checks. A separate
 interrupts synthetic conversions with SIGKILL after nine completed file-replacement
 boundaries on macOS. Existing artifacts remain recoverable by hash, and rerunning
 the preserved inputs into fresh filenames reproduces the output, sidecar and
-report. Interrupted destinations can be absent or incomplete, so the files must
+report. A portable abrupt-exit regression also passes against the installed
+wheel. Interrupted destinations can be absent or incomplete, so the files must
 still be checked together. Filesystem power-loss durability, interruption inside
 a rename and concurrent writers remain unverified. The converter does not restore
 unsaved emulator memory; resume from a preserved normal save.

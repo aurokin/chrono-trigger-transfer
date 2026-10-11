@@ -134,6 +134,14 @@ as a played loop confirmed.
 
 ## Engineering baseline and confidence
 
+The October 10 process-recovery follow-up adds a portable abrupt-exit regression
+and [nine macOS SIGKILL checks](../../data/process_kill_recovery_qualification.json).
+The full suite passes 3,484 tests with zero skips and 100% statement/branch
+coverage; lint, type, complexity checks and read-only review pass. The installed
+wheel passes 68 conversion/sidecar tests outside the checkout, including the new
+regression. Windows execution, filesystem power-loss durability and independent
+gameplay release acceptance remain unverified.
+
 The isolated October 10 DS capture-reader update rejects object, event and local
 spans crossing main RAM before dependent reads, while accepting an exact end at
 the RAM boundary. Its full suite passes 3,483 tests with zero skips and 100%

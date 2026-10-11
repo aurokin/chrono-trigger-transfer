@@ -14,7 +14,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
-| Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; outage requires fresh ascent replay |
+| Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; fresh converted ascents remain in progress |
 | Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls [curated](../docs/implementation/native-hero-medal-validation.md); separate `60/66/60` [contract implemented experimentally](../docs/research/story-hero-medal-return-contract.md); native SNES `66 → 69` award/save/reload/Frog/world-return [qualified](../docs/implementation/native-bent-hilt-snes-validation.md); native DS remains open | Qualify the Medal's actual converted family; paired native Hilt producers/consumers, resource/battle controls and exact coupled event/location/item ownership, then both actual converted orders |
 | Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
@@ -80,6 +80,18 @@ every replay checkpoint. Resolve the SNES status and DS entrance predicates
 before dependent actions. Preserve old sessions and their historical revision
 bindings. The [October 9 handoff](resume-handoff-20261009.md) identifies the
 sources, completed code integration and remaining recovery work.
+
+The [October 11 handoff](resume-handoff-20261011.md) records the resumed
+converted ascents and native DS Hilt battle checkpoints. The native SNES
+Hilt award and both ordinary save/reload cycles are complete in the
+[native control record](../docs/implementation/native-bent-hilt-snes-validation.md).
+The [Hero Medal controls](../docs/implementation/native-hero-medal-validation.md)
+and [experimental return contract](../docs/research/story-hero-medal-return-contract.md)
+are also qualified within their recorded scopes; actual converted Medal and
+Hilt gameplay remains open. The scoped Marle Silver Earring second-wearer
+cycles are complete in
+[the observation record](../docs/implementation/native-marle-silver-observation.md);
+its later growth work does not reopen those completed gear/healing cycles.
 
 The [Marle Silver Earring record](../docs/implementation/native-marle-silver-observation.md)
 closes both receiving return cycles through native Save32/fresh reload, alongside

@@ -17,8 +17,8 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Closed checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 10750, map `08E`, native floor 3, position 29.4375/19.1875; the separate upper approach stopped at its first floor change on the upper ladder | Qualify a new climb from the actual endpoint; preserve the floor-change refusal and later unevaluated predicates |
-| Converted SNES summit battle, port 55419 | Frame 12958 after Lucca's opening A4, one mandatory NONE30 and final A4; the conditional queue guard stopped because the prior queue and target remain; “Free Lancer 32/110”, resources and saved state held | Qualify a separate passive confirmation observation; preserve the original queue refusal and unused processing inputs |
+| Converted DS summit ascent, port 55420 | Frame 10814, map `08E`, native floor 1, position 29.4375/14.3125; two separate Up32 steps reached the grass above the upper ladder and stopped at the first top transition | Qualify a new plateau route from the actual endpoint; preserve earlier floor-change refusals and unused inputs |
+| Converted SNES summit battle, port 55419 | Frame 12968 after one separate NONE10; the first full-native-resource guard stopped at Crono HP 161 to 137 while the visible HUD still showed 161; saved state held | Qualify a distinct bounded battle consumer from the actual raw state; preserve the resource refusal and later unevaluated queue predicates |
 | Native DS Hilt continuation, port 55418 | Frame 23114 after two separate NONE120 observations; the first native MAIN and queue change stopped the phase, with Crono's Attack menu visible; live HP 160/95/185 and MP 16/12/2, saved state held | Qualify a complete Crono turn, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
 | Native DS Marle growth preparation, port 55421 | Frame 4387 after Down4, NONE10, Right4 and NONE10; cursor 5, page 0 and Mid-Potion 12 are visible; the final raw operand guard stopped at `28` rather than `00`; resources and stock held | Qualify a distinct selection and actual recipient before healing or resuming growth; retain the operand refusal |
 
@@ -81,12 +81,25 @@ ladder and stopped at the first floor-change guard, with complete paired raw
 data retained. Later kind and motion predicates remain unevaluated. No upper
 ladder continuation or plateau route is admitted by that result.
 
+The separately qualified upper-ladder phase consumed two Up32 steps. Both raw
+qualifications passed; the first reached native floor 3 at Y 17.1875, and the
+second reached floor 1 at Y 14.3125. The actual image shows the leader on grass
+above the ladder. This first top transition stopped the phase, and its third
+input stays unrun. It does not replace the prior floor-change refusal or admit
+plateau movement without a new route qualification.
+
 Lucca's separate SNES turn independently qualified the actual frame 12920 data,
 including Marle's different-owner pending command. Opening A4 and a mandatory
 NONE30 exposed the full Free Lancer target. The final A4 executed once, but the
 immediate sample retained the previous queue and target, so its conditional
 append guard stopped. Later producer predicates remain unevaluated, and all
 twelve processing waits stay unrun. No execution or damage is inferred.
+
+The distinct SNES confirmation observation consumed one NONE10 and stopped at
+the first native-resource change: Crono HP 161 to 137. The actual image still
+printed 161, so it does not override the complete native cache. Saved state held;
+later queue, ready and producer predicates remain unevaluated. The second
+NONE10 stays unrun, and no command or damage cause is inferred.
 
 Lucca's subsequent Attack opening changed the native stage and saved owner while
 its actual image still showed MAIN. One separately qualified NONE30 then exposed
@@ -168,9 +181,11 @@ checkpoint records include:
 - `ds-A-prepared52-08e-10366-lowerroute-v1-terminal10510-lowerturn-positive-closed-v1.json`
 - `ds-A-prepared52-08e-10510-lowerladder-v3-terminal10630-topinterval-negative-closed-v1.json`
 - `ds-A-prepared52-08e-10630-upperapproach-v1-terminal10750-floorchange-negative-closed-v1.json`
+- `ds-A-prepared52-08e-10750-upperladder-v1-terminal10814-top-positive-closed-v1.json`
 - `snes-B12796-final-reviewed-result03.json`
 - `snes-B12800-processing-closed12920-ROOT-v1.json`
 - `snes-B12920-turn-closed12958-v1.json`
+- `snes-B12958-confirm-observe-closed12968-v1.json`
 - `ds-native-hilt69-21276-consumer-closed21396-v2.json`
 - `ds-native-hilt69-21400-render-closed21430-v2.json`
 - `ds-native-hilt69-21430-final-consumer-closed22874-v2.json`

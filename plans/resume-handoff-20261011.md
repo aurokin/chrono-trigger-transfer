@@ -12,16 +12,37 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `f53704fffd148fddebab3e82a569ace43bdc43e8` before this update.
+branch was at `662fb80e351a5ae3a8b5dae883a8ea38763eb801` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last whole-phase closure | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame 11106 after one Right12; the first locals guard refused offsets 18 and 20 changing. Eleven other regions and all seven characters hold | Original Thumb opcode22 and map092/script0035 now link these bytes to leader integer coordinates. Prepare a bounded route with that exact relationship; scratch bytes, collision and coordinate-commit execution remain unverified |
 | Converted SNES summit battle, port 55419 | Frame 14158, immediate capture was started before input completed and refused before connecting. Recovery captures retain source and saved state; actual Ogan HP118/146 | Preserve the ordering failure and qualify a separate continuation. One render wait remains before any final attack because the target hand is unclear |
-| Native DS Hilt continuation, port 55418 | Frame 27810, actual Earned2TP after one A4 and one NONE30. Saved state, source and native cache hold the preceding earned-EXP baseline; saved HP/TP have not copied back | Bounded TP and conditional gold-page dismissal and copyback observation, then normal world Save32 and Frog Save33 with fresh reloads; both earlier ordering and earned-state refusals remain negative |
-| Native DS Marle growth preparation, port 55421 | Frame 8295, first enemy-7 knockout after six new passive observations. Party HP 181/162/160, MP 32/27/10; saved state holds | Qualify the known knockout and remaining battle before further input. Native item reads were suppressed at the failure; growth, copyback and save remain unverified |
-| Native SNES Melchior examination preparation, port 55431 | Frame 1771, one A6 and one NONE120 reach a visible canyon and raw map070/arrival20,30. First local-state guard refuses; all nine other saved regions hold | Qualify current field state, locals and location changes before gameplay. Field control, examination `69` to `6C`, repair `81` and Save34 remain unverified |
+| Native DS Hilt continuation, port 55418 | Frame 27844, actual “Found 60 G.” after a separately qualified A4 and NONE30. Saved state, source and native cache hold; the inherited visual policy expected “Earned 60 G.” and stops | Qualify the literal gold page and observe copyback, then normal world Save32 and Frog Save33 with fresh reloads; earlier ordering, earned-state and visual-policy refusals remain negative |
+| Native DS Marle growth preparation, port 55421 | Frame 8843, a separately qualified Crono final reaches the declared native MAIN boundary while the actual image still shows Fangtooth210/210. Party HP181/162/160, MP32/27/10 and all twelve saved regions hold | Reconcile native readiness with an actual matching command menu, then guarded ordinary turns. Historical action effects, growth, copyback and save remain unverified |
+| Native SNES Melchior examination preparation, port 55431 | Frame 1771, the entry locals guard remains negative. A separate input-free snapshot qualifies both full saved-state and field-data copies at the unchanged frame: leader raw5248/7935, level1, object count27 | Qualify field movement and the route toward map071. Field control, local roles, collision, examination `69` to `6C`, repair `81` and Save34 remain unverified |
+
+The TP-page continuation consumed A4 and NONE30, then stopped on the literal
+**Found 60 G.** page at frame27844 because its inherited text policy expected
+“Earned 60 G.” This is a retained visual-policy refusal, with full saved state,
+all seven characters and native resources unchanged. The subsequent gold-only
+phase is separately bounded; it adds no save or receiving acceptance.
+
+The Marle continuation qualified the known enemy7 knockout and consumed four
+NONE120, one release NONE30, preview A4, target-render NONE30 and final A4.
+It stopped at frame8843 on native owner1/stage0 readiness while the actual image
+still displayed the prior Fangtooth target card. Independent comparisons retain
+all twelve saved regions, full672 character bytes and both native item captures.
+The earlier suppressed reads remain suppressed in their original record.
+
+The canyon snapshot consumed no input and advanced no frames. Two complete
+captures retain all eleven saved regions, source files and paired field buffers.
+Both report leader slot2, raw coordinates5248/7935, level1 and object count27.
+Its exact journal suffix contains only two captures; capture-internal idempotent
+pause calls are allowed at the already paused frame. This qualifies data only:
+local roles, collision queries, source initialization and playable control remain
+unverified. It does not replace the entry's local-state refusal.
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -697,5 +718,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`f53704fffd148fddebab3e82a569ace43bdc43e8`; these checks remain separate from
+`662fb80e351a5ae3a8b5dae883a8ea38763eb801`; these checks remain separate from
 the gameplay gates above.

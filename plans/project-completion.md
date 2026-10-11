@@ -1,6 +1,6 @@
 # Shared-campaign completion execution ledger
 
-Updated October 10, 2026. [Status](../docs/overview/project-status.md) ·
+Updated October 11, 2026. [Status](../docs/overview/project-status.md) ·
 [Task board](task-board.yaml) · [Campaign protocol](campaign-transport.md)
 
 The completion target is ordinary SNES ↔ DS continuation from the opening
@@ -21,11 +21,11 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
 | Late quests, Black Omen and ordinary ending | Proposed packages | Optional-history contrasts, treasure upgrades and dependencies, final progression and ending consumers |
 | Earlier progression gaps | Rescue and trial/parcel are bounded; later future-window transport is implemented | Identify and qualify the links between opening, rescue, trial/prison/escape and future arrival without using destination history as source progress |
-| Character families, CT-023 | Eleven open families with completed bounded scenarios | Work the remaining experiments in the [matrix](../data/character_behavior_matrix.json), including caps, other wearers/characters, learning gates, participant changes, MP modifiers and late gear |
+| Character families, CT-023 | Eleven open families with completed bounded scenarios; Marle Silver Earring native/direct cycles save and reload on both platforms, and the actual SNES receiving return completes Save32/reload | Finish the DS receiving return, then work the remaining experiments in the [matrix](../data/character_behavior_matrix.json), including caps, other wearers/characters, learning gates, participant changes, MP modifiers and late gear |
 | Fair/household, CT-021 | Recorded currency/cat/prize families accepted; native caps/pairing observations retained | Further prizes, Clone, population 16 and indirect trial/ending consumers |
 | Platform differences | Guarded shared fields and restoration sidecars implemented | Explicit DS-only persistence/loss/restoration policy, unknown metadata/name encodings and resource-overflow gameplay acceptance |
 | Continuous switch chains | Six player-state switches both starts; nine-hop story chain SNES-first through Zombor | DS-first progression chain, complete campaign chains both starts and independent save families |
-| Independent release, CT-024 | Packaging, output safety and archive reproduction implemented | Independent advertised gameplay scenarios, clean installation, exact versions/cores, exclusions and usable loss/recovery guidance |
+| Independent release, CT-024 | Packaging, output safety and archive reproduction implemented; installed macOS wheel tests and nine synthetic process-kill recovery cases pass | Independent advertised gameplay scenarios, Windows execution, exact versions/cores, exclusions and remaining recovery qualifications |
 
 Completed narrow experiments must not be repeated simply because older plans
 still name them. Newer validation records and the reconciled machine-readable
@@ -80,6 +80,18 @@ every replay checkpoint. Resolve the SNES status and DS entrance predicates
 before dependent actions. Preserve old sessions and their historical revision
 bindings. The [October 9 handoff](resume-handoff-20261009.md) identifies the
 sources, completed code integration and remaining recovery work.
+
+The [Marle Silver Earring record](../docs/implementation/native-marle-silver-observation.md)
+separately closes the SNES receiving return through Save32/fresh reload. Its DS
+receiving Save32/fresh reload remains pending. Neither result closes a character
+family or grants new story ownership.
+
+The [process-kill qualification](../data/process_kill_recovery_qualification.json)
+records nine actual SIGKILL cases on synthetic fixtures and a portable abrupt-exit
+regression. The current engineering baseline is 3,484 tests without skips and 68
+installed-wheel CLI tests outside the checkout. These results qualify software
+behavior on the declared macOS environment; actual power-loss recovery, Windows
+execution and independent gameplay acceptance remain unverified.
 
 ## Completion gates
 

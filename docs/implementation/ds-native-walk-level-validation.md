@@ -38,6 +38,12 @@ no frames advance or gameplay inputs occur. The reader preserves this unsigned
 world value without assigning a terrain meaning. The new Python source and the
 session's older runtime metadata revision are bound separately.
 
+A fresh macOS wheel, built through the source distribution, also passes all
+86 navigation-driver tests outside the checkout with `PYTHONPATH` absent.
+The installed reader's hash matches the source, and the installed CLI starts
+there. This qualifies the packaged software; it adds no gameplay or Windows
+acceptance.
+
 DS speed, controller latency, coordinate commit, slopes and native actor
 collision are separate questions. A one-frame Up probe in the converted
 mountain session advanced 2909 to 2910 without moving the leader or changing

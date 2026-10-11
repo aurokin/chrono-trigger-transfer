@@ -51,6 +51,21 @@
       "path": "local-data/reports/continuation-audit-20261011/navigation-pointer-review-v1.json",
       "sha256": "453bcfc62ebc3129b5f8c8197d8d0bfd108d0909c3f5daa48f83c15a9a4432d6",
       "bytes": 6408
+    },
+    "installed_navigation_wheel": {
+      "platform": "macOSarm64",
+      "python": "3.13.13",
+      "passed": 86,
+      "skipped": 0,
+      "CLI_outside_checkout": "PASS",
+      "installed_module_matches_reader_source": true,
+      "PYTHONPATH_and_PYTHONHOME_absent": true,
+      "evidence": {
+        "path": "local-data/reports/navigation-installed-wheel-20261011-0125/validation-v1.json",
+        "sha256": "01f1615c94a07ee3013f36927d57c4680a88e292d691f368390a5d535783c3cb",
+        "bytes": 2181
+      },
+      "limits": "Focused navigation software checks; no gameplay or Windows execution."
     }
   },
   "limits": [

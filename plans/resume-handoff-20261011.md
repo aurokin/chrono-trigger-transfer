@@ -17,10 +17,10 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Closed checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 10510, map `08E`, native floor 1, position 23.4375/36.3125; Left32, three Down32 steps and Down16 reached the lower-ladder approach with protected state held | Qualify alignment and the lower-ladder climb, including actual floor transitions, before continuing |
-| Converted SNES summit battle, port 55419 | Frame 12920 after one separately qualified NONE120; the ready-list guard stopped the phase; the image shows Lucca's command menu and “Free Lancer 32/110”; resources and saved state held | Qualify a separate Lucca turn against the actual menu and ready list; preserve both failed guards and unevaluated later checks |
-| Native DS Hilt continuation, port 55418 | Frame 21430 after one Lucca Attack-opening A4 and one NONE30; the actual target grid highlights Edible Frog 99/150; party resources and saved state held | Qualify final confirmation with Lucca as the last ready owner, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
-| Native DS Marle growth preparation, port 55421 | Frame 4345 after a separately qualified R24; page 0 and a named Item menu are visible, including Mid-Potion quantity 12; native resources and saved state held | Qualify cursor navigation to Mid-Potion and inspect its actual recipient before healing or resuming growth |
+| Converted DS summit ascent, port 55420 | Frame 10750, map `08E`, native floor 3, position 29.4375/19.1875; the separate upper approach stopped at its first floor change on the upper ladder | Qualify a new climb from the actual endpoint; preserve the floor-change refusal and later unevaluated predicates |
+| Converted SNES summit battle, port 55419 | Frame 12958 after Lucca's opening A4, one mandatory NONE30 and final A4; the conditional queue guard stopped because the prior queue and target remain; “Free Lancer 32/110”, resources and saved state held | Qualify a separate passive confirmation observation; preserve the original queue refusal and unused processing inputs |
+| Native DS Hilt continuation, port 55418 | Frame 23114 after two separate NONE120 observations; the first native MAIN and queue change stopped the phase, with Crono's Attack menu visible; live HP 160/95/185 and MP 16/12/2, saved state held | Qualify a complete Crono turn, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
+| Native DS Marle growth preparation, port 55421 | Frame 4387 after Down4, NONE10, Right4 and NONE10; cursor 5, page 0 and Mid-Potion 12 are visible; the final raw operand guard stopped at `28` rather than `00`; resources and stock held | Qualify a distinct selection and actual recipient before healing or resuming growth; retain the operand refusal |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -67,10 +67,45 @@ distinct from the previously attempted upper ladder. All steps retained native
 floor 1; no climb or floor transition was executed. Earlier no-displacement
 failures and unused inputs remain unchanged.
 
+The separate alignment and climb consumed Right24 and three Up32. Its first
+three observations passed, including a native floor 1 to 3 transition and a
+visible ladder climb. The final raw observation reported floor 2 at Y 28.9375,
+outside the declared transition interval, and stopped at that guard. Later
+motion and top predicates remain unevaluated. Independent raw comparisons retain
+protected state and all seven characters; this does not turn the failed guard
+into a passing route qualification or admit a further input.
+
+The separate upper approach consumed Right24 and three Up32. Its first three
+observations passed on native floor 2. The fourth reported floor 3 at the upper
+ladder and stopped at the first floor-change guard, with complete paired raw
+data retained. Later kind and motion predicates remain unevaluated. No upper
+ladder continuation or plateau route is admitted by that result.
+
+Lucca's separate SNES turn independently qualified the actual frame 12920 data,
+including Marle's different-owner pending command. Opening A4 and a mandatory
+NONE30 exposed the full Free Lancer target. The final A4 executed once, but the
+immediate sample retained the previous queue and target, so its conditional
+append guard stopped. Later producer predicates remain unevaluated, and all
+twelve processing waits stay unrun. No execution or damage is inferred.
+
 Lucca's subsequent Attack opening changed the native stage and saved owner while
 its actual image still showed MAIN. One separately qualified NONE30 then exposed
 the named target grid and Edible Frog 99/150. That visual boundary stopped the
 render phase even though raw guards passed; its second wait remains unrun.
+
+The subsequent native DS final and passive phase consumed one A4 and all twelve
+NONE120 samples, then stopped at its limit. The native ready list became empty;
+the actual images show battle animation without a new command menu. Native
+enemy HP changed from 99 to 71, and live party HP became 160/95/201. Saved party
+HP remains 179/119/217, with MP 16/12/2 held. These observations establish neither
+which command caused a change nor encounter completion. No new save was made.
+
+The distinct passive continuation consumed two NONE120 samples and stopped at
+the first native MAIN and raw queue change at frame 23114. The actual image
+shows Crono's Attack menu. Lucca's live HP became 185; other live HP, MP and
+saved state held. The remaining twenty-two waits stay unrun. The queue bytes
+identify a boundary without proving command acceptance, execution or damage
+cause. The earlier twelve-sample limit remains closed.
 
 The separate fixed-frame Item read added eleven source-bounded bytes per
 paused copy and passed, with no input, time advance or screenshot. Page-forward
@@ -95,6 +130,27 @@ labels were not confirmed rendered names. Stored page 230 and normalized page 0
 remained unchanged. The phase stopped before cursor navigation, selection or
 healing, and the original R120 failure remains negative.
 
+The separate cursor phase consumed one Down4 and stopped because the observed
+cursor remained 0 instead of the declared 2. Complete paired data retains saved
+state, native resources and stock, and the actual named menu still highlights
+Athenian Water. Native normalized input contains `EF04`; the reason the cursor
+had not moved at that sample and the executed handler remain unknown. Later
+page-alias predicates remain unevaluated, and the other five inputs stay unrun.
+The separate passive phase independently qualified the actual negative state
+as data and consumed one NONE10. Cursor 2 and the highlighted Mid-Ether appeared
+at frame 4359, with protected state and stock held. The first observed cursor 2
+stopped that phase; its second wait remains unrun. This does not replace the
+original cursor failure or establish an execution cadence.
+
+The next distinct navigation consumed Down4, NONE10, Right4 and NONE10. The
+first three raw qualifications passed. At frame 4387, cursor 5 and page 0 held,
+and the actual menu highlighted Mid-Potion 12 with “Restores 200 HP.” The final
+read stopped because normalized-root operand `+80` remained `28` instead of the
+declared `00`. Its role and executed handler at this sample remain unknown;
+later predicates remain unevaluated. Independent full raw comparisons retain
+all twelve saved regions, native resources and stock. No item was selected or
+used, and the visible cursor does not replace the failed guard.
+
 The native DS Marle battle has live Marle HP 208, while the saved character
 shadow still has 214. Preserve that distinction. Static Item code establishes a
 native inventory debit before enqueue; it does not establish the healing
@@ -110,10 +166,15 @@ checkpoint records include:
 - `ds-A-prepared52-08e-10262-north-v1-terminal10270-pureNorth-negative-closed-v1.json`
 - `ds-A-prepared52-08e-10318-southapproach-v1-terminal10366-noEast-negative-closed-v2.json`
 - `ds-A-prepared52-08e-10366-lowerroute-v1-terminal10510-lowerturn-positive-closed-v1.json`
+- `ds-A-prepared52-08e-10510-lowerladder-v3-terminal10630-topinterval-negative-closed-v1.json`
+- `ds-A-prepared52-08e-10630-upperapproach-v1-terminal10750-floorchange-negative-closed-v1.json`
 - `snes-B12796-final-reviewed-result03.json`
 - `snes-B12800-processing-closed12920-ROOT-v1.json`
+- `snes-B12920-turn-closed12958-v1.json`
 - `ds-native-hilt69-21276-consumer-closed21396-v2.json`
 - `ds-native-hilt69-21400-render-closed21430-v2.json`
+- `ds-native-hilt69-21430-final-consumer-closed22874-v2.json`
+- `ds-native-hilt69-22874-consumer-closed23114-v2.json`
 
 The native Marle directory is
 `local-data/runtime-probe/marle-silver-earring-20261010/`, with
@@ -129,6 +190,14 @@ and repeat spans match 203 instructions and 32 literal bytes; they do not prove
 the physical shoulder mapping or current execution cadence.
 The separately qualified continuation is retained in
 `root-Marle4321-Item-R24-closed-v1.json`.
+The first cursor candidate is retained in
+`root-Marle4345-cursor-closed4349-v3.json`. Its separate original-code review
+matches 104 instructions, 416 code bytes and 28 literal bytes, including the
+complete input-clear callee; this proves neither current execution nor timing.
+The separate passive observation is retained in
+`root-Marle4349-passive-closed4359-v1.json`.
+The subsequent navigation is retained in
+`root-Marle4359-cursor-closed4387-v1.json`.
 
 Each newly released finite phase requires a fresh paused before observation,
 one completed production input, immediate complete paired raw capture before
@@ -141,5 +210,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`867917e31c5cfe7b89a347a4f4d1842d2e0be895`; these checks remain separate from
+`43885ec6321524ae05d6cfc5f296354bfe53890b`; these checks remain separate from
 the gameplay gates above.

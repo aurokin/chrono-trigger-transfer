@@ -144,15 +144,24 @@ also exercises the new capture and navigation readers at one paused world point:
 both full twelve-region captures match the independently recorded endpoint,
 with zero frame advance or gameplay inputs. Invalid-pointer refusal remains a
 software-test result. Active campaign sessions retain their earlier source
-revision. The installed-wheel results below predate this navigation change.
+revision. A fresh installed wheel also passes all 86 navigation tests outside
+the macOS checkout, with the installed reader hash matched to source.
+
+The [October 11 hosted CI run](../../data/installed_platform_ci_qualification.json)
+passes 68 installed conversion/sidecar tests each on Windows Server 2025 x64
+and macOS 26 arm64 under Python 3.13.15. Linux under Python 3.13.16 passes 3,287
+tests with 208 optional private-save checks skipped and full statement/branch
+coverage. These qualify software on the recorded environments; hosted-runner
+gameplay and independent release acceptance remain open.
 
 The October 10 process-recovery follow-up adds a portable abrupt-exit regression
 and [nine macOS SIGKILL checks](../../data/process_kill_recovery_qualification.json).
 The full suite passes 3,484 tests with zero skips and 100% statement/branch
 coverage; lint, type, complexity checks and read-only review pass. The installed
 wheel passes 68 conversion/sidecar tests outside the checkout, including the new
-regression. Windows execution, filesystem power-loss durability and independent
-gameplay release acceptance remain unverified.
+regression. Windows was unrun at that point; the later hosted CI result above
+supersedes that software limitation. Filesystem power-loss durability and
+independent gameplay release acceptance remain unverified.
 
 The isolated October 10 DS capture-reader update rejects object, event and local
 spans crossing main RAM before dependent reads, while accepting an exact end at

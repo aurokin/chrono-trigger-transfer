@@ -25,7 +25,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Fair/household, CT-021 | Recorded currency/cat/prize families accepted; native caps/pairing observations retained | Further prizes, Clone, population 16 and indirect trial/ending consumers |
 | Platform differences | Guarded shared fields and restoration sidecars implemented | Explicit DS-only persistence/loss/restoration policy, unknown metadata/name encodings and resource-overflow gameplay acceptance |
 | Continuous switch chains | Six player-state switches both starts; nine-hop story chain SNES-first through Zombor | DS-first progression chain, complete campaign chains both starts and independent save families |
-| Independent release, CT-024 | Packaging, output safety and archive reproduction implemented; installed macOS wheel tests and nine synthetic process-kill recovery cases pass | Independent advertised gameplay scenarios, Windows execution, exact versions/cores, exclusions and remaining recovery qualifications |
+| Independent release, CT-024 | Packaging, output safety and archive reproduction implemented; installed Windows/macOS CI checks and nine synthetic process-kill recovery cases pass | Independent advertised gameplay scenarios, other versions/cores, exclusions and remaining recovery qualifications |
 
 Completed narrow experiments must not be repeated simply because older plans
 still name them. Newer validation records and the reconciled machine-readable
@@ -90,8 +90,11 @@ The [process-kill qualification](../data/process_kill_recovery_qualification.jso
 records nine actual SIGKILL cases on synthetic fixtures and a portable abrupt-exit
 regression. The current engineering baseline is 3,495 tests without skips; the
 earlier installed wheel passed 68 CLI tests outside the checkout. These results qualify software
-behavior on the declared macOS environment; actual power-loss recovery, Windows
-execution and independent gameplay acceptance remain unverified.
+behavior on the declared macOS environment. The separate
+[October 11 hosted CI run](../data/installed_platform_ci_qualification.json)
+passes 68 installed-package tests each on Windows and macOS; Linux passes 3,287
+tests with 208 private-fixture checks skipped. Actual power-loss recovery and
+independent gameplay acceptance remain unverified.
 
 ## Completion gates
 

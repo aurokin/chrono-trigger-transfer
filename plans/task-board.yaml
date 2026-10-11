@@ -1,7 +1,7 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
-updated: '2026-10-10'
+updated: '2026-10-11'
 navigation:
   current_status: docs/overview/project-status.md
   future_priorities: docs/overview/roadmap.md
@@ -57,6 +57,7 @@ progress:
     - October 10 recovery closes the qualified native SNES Bent Hilt66->69 award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact fresh reload. Unknown event1EE, native residuals and visual ordering/JSON guard failures remain explicit. Native DS and converted summit/Hilt families remain open; no ownership expands. See docs/implementation/native-bent-hilt-snes-validation.md.
     - October 10 isolated work implements the separate sidecar-backed60/66/60 Hero Medal return with exact origin/export/slot/fork, event/location, unequipped Medal and Sword, loss-free player and resolved-output guards. Paired native controls establish the saved tuples; both converted producers/return orders/receiving consumers remain pending. Packaged masks remain unchanged. See docs/research/story-hero-medal-return-contract.md.
     - Archive evidence and failed hypotheses remain in the field-specific validation records and docs/research. Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
+    - October 11 hosted CI at 73c6401 passes 68 installed-package conversion/sidecar tests each on Windows Server 2025 x64 and macOS 26 arm64 under Python 3.13.15; Linux under Python 3.13.16 passes 3,287 tests, with 208 optional private-save checks skipped and full coverage. The local retained-fixture run passes 3,495 without skips. This supersedes earlier Windows-unrun statements for this software scope; no hosted-runner gameplay or CT-024 completion claim. See data/installed_platform_ci_qualification.json.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts

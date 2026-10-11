@@ -1,6 +1,6 @@
 # Release scenario catalog
 
-Updated October 10, 2026. CT-024 groundwork, **not a release claim**. The
+Updated October 11, 2026. CT-024 groundwork, **not a release claim**. The
 `supported_checkpoint_release` gate on the [task board](../../plans/task-board.yaml)
 is unsatisfied until advertised scenarios are independently reproduced.
 
@@ -14,9 +14,13 @@ usage remains in the [operator guide](operator-guide.md).
 CI now configures installed-package checks on macOS and Windows alongside the
 Linux quality job. Each added job builds from the source distribution, starts
 the installed CLI outside the checkout, and runs the existing conversion and
-sidecar tests against the wheel. The exact commands pass in a fresh macOS
-environment (67 tests); Windows execution remains unverified. These checks do
-not establish independent gameplay reproduction or satisfy CT-024.
+sidecar tests against the wheel. The October 11
+[completed CI run](../../data/installed_platform_ci_qualification.json) passes
+68 installed-package tests on each of Windows Server 2025 x64 and macOS 26
+arm64, with Python 3.13.15. Linux passes 3,287 tests and skips 208 checks whose
+private save fixtures are absent, with full statement/branch coverage. The local
+fixture-backed run passes all 3,495 without skips. These checks do not establish
+independent gameplay reproduction or satisfy CT-024.
 
 The [process-kill qualification](../../data/process_kill_recovery_qualification.json)
 also verifies recovery from nine SIGKILL interruptions of synthetic conversions

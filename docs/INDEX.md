@@ -42,7 +42,7 @@ and dated evidence have separate homes.
 - [Completion execution ledger](../plans/project-completion.md): shared-campaign work remaining and the active native summit block.
 - [Campaign evidence map](../data/campaign_progression_map.json): observed boundaries versus proposed later research.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
-- [Marle Silver Earring observation](implementation/native-marle-silver-observation.md): native and direct converted gear/healing cycles save and freshly reload on both platforms; the SNES receiving return also completes Save32/reload. The DS receiving reload and later growth, Gold Earring, caps and other wearers remain open.
+- [Marle Silver Earring observation](implementation/native-marle-silver-observation.md): native, both direct converted and both actual-return gear/healing cycles complete normal saves and fresh reloads. Growth, Gold Earring, caps and other wearers remain open.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.
 - [Nine-hop story chain](implementation/story-chain-validation.md): the resumed SNES-first progression through Zombor, source ancestry and retained failures.
 - [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves and exact reload contracts.

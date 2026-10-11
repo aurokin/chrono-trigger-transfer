@@ -2,18 +2,12 @@
 
 [Evidence guide](evidence-guide.md) · [Character behavior matrix](../../data/character_behavior_matrix.json)
 
-The native SNES Marle cycle now includes equip, healing, removal, re-equip,
-normal Save #30 and a fresh-process reload. This second-wearer result does not
-close the Marle transport experiment or extend the advertised Crono scenario.
-The native DS cycle, normal Save #30 and fresh reload are also observed.
-Both direct files now load through ordinary title menus. The SNES-to-DS
-converted menu cycle, normal Save #31 and fresh reload are also observed.
-Both direct converted cycles now complete normal Save #31 and fresh reload.
-Both actual game-written returns are converted and ordinarily loaded. The SNES
-receiving Ribbon/Silver gear, healing, normal Save #32 and fresh reload are also
-observed. DS receiving gear/healing and its actual native Save #32 file are
-independently qualified; fresh reload remains pending after a retained audit
-binding failure.
+Marle's second-wearer Silver Earring experiment completes both native controls,
+both direct converted cycles and both actual game-written return orders,
+including gear, healing, normal saves and fresh-process reloads. The DS receiving
+Save32/fresh reload at2030 closes the last receiving checkpoint. The original
+freeze-after audit failure remains negative; no freeze or save was replayed.
+Growth under the accessory, Gold Earring, caps and other wearers remain open.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -343,7 +337,36 @@ four historical references to the same now-written working file. Every other
 identity holds. This does not turn the failed runtime audit into PASS; no save
 operation or gameplay input was repeated.
 
+## DS receiving fresh-process reload
+
+A distinct V7 continuation re-read the paused3558 state and the already-written
+native Save32, then stopped the owned parent normally. Its working file remained
+byte-exact to the frozen65536-byte `b07e33bb…` file. A fresh process on port55429
+used that file with a null runtime parent and independently bound preparation,
+configuration and process identities. No additional freeze, save or healing
+operation occurred. V6 remained unrun after its stale-predecessor finding.
+
+Fourteen separate ordinary title/load inputs reached2030. Every input used its
+own fresh predecessor, full raw paused pair, sole actual image and separate
+personal inspection before the next input. All30 paused pairs qualified. At2030,
+all12 RAM regions, three roots and bases exactly matched saved3558, including
+keys180, locations and locals. All eleven slot-backed comparisons matched the
+native Save32 except the original exact eight opaque character triples; strict
+whole-buffer equality remains false. All seven independently decoded characters
+and the full112-byte names matched. Marle retained267/267, base214, MP27/38,
+Hit11, Attack9 and Silver `300C`; Mid Potion stock remained10. The final image
+shows the ordinary600 A.D. world map.
+
+The closure SHA-256 is
+`48f044e0b7e32682d1c047f4316222966b6c35f6316318923ffdefc94b984beb`.
+Independent root checks rehashed2,227 referenced files, repeated the original
+native-file/loaded-state predicates, checked all30 paused pairs and all14 input
+terminals, and separately inspected the final actual image. The original runtime
+negative and offline curation failures remain retained with their qualifications.
+This completes the bounded native, direct and actual-return equip/healing cycles;
+it does not establish growth, battle effects or general story continuation.
+
 The matrix binds immutable paths, full hashes and byte sizes for these closures
-and the static preflight. DS receiving fresh-process reload remains unrun.
-Growth, Gold Earring, near-cap bases and other wearers remain open; all eleven
-families stay open, with no new default progression or write ownership.
+and the static preflight. Growth, Gold Earring, near-cap bases and other wearers
+remain open; all eleven families stay open, with no new default progression or
+write ownership.

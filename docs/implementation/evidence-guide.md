@@ -63,8 +63,9 @@ contain the publishable map and expectations.
   Immutable normal saves link the hops; isolated receiving checks, failed
   attempts and limits on exact input replay remain explicit.
 - [Native Marle Silver Earring observation](native-marle-silver-observation.md):
-  SNES equip/stat recomputation only; failed bag prediction retained. No healing,
-  normal save/reload, DS Marle or converted acceptance.
+  second-wearer equip/healing cycles on native controls, both direct conversions
+  and both actual game-written returns, each normally saved and freshly reloaded.
+  Original failures are retained; growth, Gold Earring and caps remain open.
 - [Silver Earring HP accessory](hp-accessory-validation.md): native Silver
   Earring controls on both platforms, both direct conversions and both actual
   returns, separating base, effective and current HP through equip, healing,

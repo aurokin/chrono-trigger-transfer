@@ -151,9 +151,10 @@
         "The DS Silver Earring96\u2192120 probe used a manually inserted bag item; it is a prepared fixture, not natural acquisition or converted acceptance.",
         "Historical September 29 acquisition feasibility (native reachability was subsequently superseded by the October 1 campaigns): only Silver Earring (SNES A0 / DS 300C) and Gold Earring (A1 / 300D) change maximum HP in the inspected SNES equipment routine. Each has exactly one ordinary treasure record in the SNES and DS tables: Silver Earring on Denadoro North Face (600 A.D.) and Gold Earring in the Arris Dome sealed room (2300 A.D.); no SNES shop sells either and the only SNES enemy source is a Synchrite Charm. At that audit, neither native campaign reached these areas; its furthest saves were at the first prison parcel. Story prerequisites, event-script gifts, DS shops and DS enemy tables were not verified.",
         "September30 predeclared static contract (both platforms, frozen before play): effective max = min(999, base + floor(base/4)) for Silver, + floor(base/2) for Gold, recomputed from the unboosted base; equip leaves current HP; removal clamps current to the new max; inn events F8/F9 fill to the boosted max (SNES recomputes, DS copies the stored effective max); nine native tests T1-T9 are declared.",
-        "October1 HP-accessory block: the Silver Earring, naturally acquired at Denadoro by native campaigns on both platforms, on Crono (SNES base HP 262, effective HP 327; DS base HP 247, effective HP 308): equip keeps current HP, healing reaches effective max, removal clamps at full and below base, growth while equipped recomputes effective max; both direct conversions and both actual game-written returns keep effective max = base + floor(base/4) and match native fields. Gold Earring, other wearers and near-cap bases remain open."
+        "October1 HP-accessory block: the Silver Earring, naturally acquired at Denadoro by native campaigns on both platforms, on Crono (SNES base HP 262, effective HP 327; DS base HP 247, effective HP 308): equip keeps current HP, healing reaches effective max, removal clamps at full and below base, growth while equipped recomputes effective max; both direct conversions and both actual game-written returns keep effective max = base + floor(base/4) and match native fields. Gold Earring, other wearers and near-cap bases remain open.",
+        "October11 Marle second-wearer equip/healing/removal/re-equip cycles complete on both native controls, both direct conversions and both actual game-written return orders, each with normal save/fresh reload. Receiving SNES Save32/reload604 and DS native Save32/reload2030 retain the healed equipped state. DS strict RAM/file equality remains false only for the original eight opaque triples; the first freeze-after binding failure is preserved, with no freeze/input replay. Growth under the accessory, Gold Earring, caps and other wearers remain open."
       ],
-      "next_experiment": "Finish the DS receiving fresh-process reload of its already-written native Save32. Then qualify growth under the accessory, Gold Earring, near-cap bases and other wearers with separate matched controls.",
+      "next_experiment": "Qualify Marle growth under the accessory, Gold Earring, near-cap bases and other wearers with separate matched native and converted controls.",
       "acceptance": [
         "Base HP is unchanged by equipment; effective HP and full restoration match the native rule.",
         "Removing equipment clamps current HP correctly without losing the underlying base or growth baseline."
@@ -168,7 +169,7 @@
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
         "wearer": "Marle",
-        "status": "native_direct_and_SNES_return_cycles_saved_DS_return_Save32_written_reload_open",
+        "status": "native_direct_and_both_actual_return_cycles_saved_freshreloaded",
         "native_sources": [
           {
             "platform": "snes",
@@ -212,13 +213,13 @@
             ]
           }
         },
-        "source_qualification": "Both native controls and both direct converted Marle cycles complete normal saves and fresh reloads. Both actual game-written returns are ordinarily loaded; SNES receiving Ribbon/Silver gear, healing, Save32 and fresh reload are complete. DS receiving gear/healing and the actual game-written Save32 file are independently qualified; its first lifecycle audit has a retained immutable-working binding failure, and fresh reload remains unrun.",
+        "source_qualification": "Both native controls, both direct converted cycles and both actual game-written returns complete gear/healing, normal saves and fresh-process reloads. The DS receiving native Save32 is independently qualified through ordinary reload2030; its original V5 immutable-working binding failure remains negative, V6 is unrun and V7 repeats no freeze or Save.",
         "derived_stat_qualification": "Original Ribbon/+2 Hit and weapon descriptors predict Hit13\u219211, SNES Attack22\u219220 and DS Attack10\u21929. Both native equip, Ribbon return and re-equip cycles observe these changes.",
         "preflight": {
           "path": "local-data/reports/marle-silver-earring-next-block-preflight-20261010-v3.json",
           "sha256": "990194784628d792b37d7e5b58110bd3bc7e8353781960819ade3aa27d9d955f"
         },
-        "remaining": "DS receiving fresh-process reload of native Save32. Growth under the accessory, Gold Earring, near-cap bases and other wearers remain open; all eleven families remain OPEN.",
+        "remaining": "Marle growth under the accessory, Gold Earring, near-cap bases and other wearers remain open; all eleven families remain OPEN.",
         "derived_stat_contract": "data/accessory_effect_static_evidence.json",
         "native_snes_observation": {
           "date": "2026-10-10",
@@ -552,7 +553,7 @@
           "qualification": "NormalSave30 preserves original file opaque bytes at the same eight individually enumerated character offsets cleared in RAM on the original load. Strict all11 file/RAM comparison remains negative; fresh reload matches all12 native menu-endpoint RAM regions exactly and all7 decoded characters equal Save30. Missing-protocol before guard failed but an A8 menu-entry press was erroneously sent; that negative remains closed, with distinct fixed3552 read-only qualification before new bounded rendering. No converter write, generalized mask or profile ownership was added."
         },
         "direct_transport_observation": {
-          "scope": "Both direct cycles complete Save31/fresh reload. Both actual returns load ordinarily; SNES receiving Save32/fresh reload complete, DS gear/healing/native Save32 file qualified and fresh reload pending.",
+          "scope": "Both native and direct cycles and both actual game-written return orders complete normal saves and fresh reloads. Scoped Marle equip/healing acceptance only; growth/caps/Gold/other wearers remain open.",
           "static_preflight": {
             "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/direct-save30-static-preflight-v1.json",
             "sha256": "1785654c2b6f899b4a166b8802371abf30ac87bf37a7f60bbd04ca6e69e05882"
@@ -755,7 +756,7 @@
             ]
           },
           "actual_game_written_return_observation": {
-            "scope": "Both ordinary return loads and receiving gear/healing cycles; SNES normal Save32/fresh reload complete, DS native Save32 independently qualified and fresh reload pending. All11 families OPEN/no new capability/write ownership.",
+            "scope": "Both ordinary return loads and receiving gear/healing/normal Save32/fresh reload cycles complete: SNES604 and DS2030. All11 families OPEN/no new capability/write ownership.",
             "static_preflight": {
               "path": "local-data/runtime-probe/marle-silver-earring-20261010/conversions/actual-save31-return-static-preflight-v1.json",
               "sha256": "ab3dd02d570d0112a7abfce7b02bdd4560bf28425da4c3f327b977a2356701e2",
@@ -873,7 +874,7 @@
               "sha256": "2c41029d75a20a857efdacd9bf162d00148c9ac20ca42fbfd051fa3a5731954b",
               "bytes": 993
             },
-            "receiving_return_gear_heal_normalSave_freshreload": "SNES receiving gear/healing/normal Save32/fresh reload complete. DS receiving gear/healing/native Save32 file independently qualified; fresh reload UNRUN, original V5 runtime binding failure retained.",
+            "receiving_return_gear_heal_normalSave_freshreload": "Both receiving cycles complete. DS original V5 runtime binding failure stays negative; V6 unrun; V7 current-state/normal-stop/fresh-reload2030 completes without freeze or input replay.",
             "no_default_story_location_transport_claim": true,
             "snes_return_gear1042": {
               "path": "local-data/runtime-probe/marle-silver-earring-20261010/actual-snes-ds-snes-marle-return-gear1042-closed-v1.json",
@@ -1091,7 +1092,7 @@
               "qualifications": [
                 "HP reached267 after the one A4 while stock25 remained; the separately released NONE90 observed stock24. No second healing confirmation/replay.",
                 "Earlier immutable heal1812 and RAM/file comparison prose said Save/fresh reload UNRUN at their publication times; freshreload604 closes that later scope additively.",
-                "At publication of this SNES closure, the DS receiving cycle remained open. Later DS gear/heal/native Save32 qualification is recorded below; fresh reload and growth/Gold Earring/caps/other wearers remain open."
+                "At publication of this SNES closure the DS receiving cycle remained open. The later DS native Save32/fresh reload2030 is recorded below; growth/Gold Earring/caps/other wearers remain open."
               ]
             },
             "ds_return_gear2704": {
@@ -1157,14 +1158,91 @@
               "all7_independent_RAM_canonical_equal_native32": true,
               "strict_all11_RAM_file_byteexact": false,
               "full112_names_preserved": true,
-              "fresh_reload": "UNRUN",
+              "fresh_reload": {
+                "port": 55429,
+                "frame": 2030,
+                "runtime_parent": null,
+                "ordinary_inputs": [
+                  "none:780",
+                  "a:30",
+                  "none:480",
+                  "a:10",
+                  "none:120",
+                  "a:10",
+                  "none:30",
+                  "none:120",
+                  "a:5",
+                  "none:10",
+                  "left:5",
+                  "none:5",
+                  "a:5",
+                  "none:420"
+                ],
+                "actual_frames": [
+                  0,
+                  780,
+                  810,
+                  1290,
+                  1300,
+                  1420,
+                  1430,
+                  1460,
+                  1580,
+                  1585,
+                  1595,
+                  1600,
+                  1605,
+                  1610,
+                  2030
+                ],
+                "normal_parent_stop_once": true,
+                "new_process_identity_qualified": true,
+                "all30_paused_pairs": true,
+                "all12_RAM_root3_bases_exact_saved3558": true,
+                "all11_RAM_file_exact_except_original8": true,
+                "all7_independent_RAM_canonical_equal_native32": true,
+                "full112_names_exact": true,
+                "keys180_locations_locals_exact": true,
+                "input_working_frozen_exact": true,
+                "root_separate_IMAGEONLY_UTC": "2026-10-11T02:26:14Z"
+              },
               "qualifications": [
                 "The original freeze-after audit is negative: its builder reintroduced the writer-owned working file as an immutable pre-save hash. Exactly that historical path changed fff8\u2192b07; all other bindings held. No freeze or gameplay input was repeated.",
                 "Independent root original file_facts and exact_snapshot checks qualify the already-written file and retained full raw. They do not relabel the failed runtime predicate as PASS.",
                 "The explicit postwriter identity audit checks 2,890 occurrences, retaining four historical mutable working-file references and confirming all others. Old closure assertions remain time-qualified.",
                 "The other two native DS slots are menu-Empty headers plus zero bodies with literal original checksums, not valid played saves or all-FF placeholders. They remain byte-exact.",
-                "No growth, caps, other wearer, Gold Earring, effect cause, story/location or new write ownership acceptance."
+                "No growth, caps, other wearer, Gold Earring, effect cause, story/location or new write ownership acceptance.",
+                "The later V7 fresh reload2030 completes this receiving scope without altering the earlier negative or replaying freeze/Save. Offline curation failures are separately retained; no new runtime predicate or ownership is inferred."
               ]
+            },
+            "ds_return_Save32_fresh_reload2030": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/actual-ds-snes-ds-marle-return-native32-fresh-reload2030-closed-v1.json",
+              "sha256": "48f044e0b7e32682d1c047f4316222966b6c35f6316318923ffdefc94b984beb",
+              "bytes": 777860
+            },
+            "ds_return_Save32_fresh_reload_root_qualification": {
+              "path": "local-data/runtime-probe/marle-silver-earring-20261010/root-20261011-0228-DS-native32-fresh2030-offline-qualification-v2.json",
+              "sha256": "59a8ef0997e48f05766f77eae08c4194f68b62ebbf0d5ffa54057181669029cb",
+              "bytes": 30665
+            },
+            "ds_receiving_completed_cycle": {
+              "scope": "Actual returned DS gear/healing/native Save32/normal stop/fresh reload2030 complete; all11 broad families OPEN.",
+              "final_frame": 2030,
+              "facts_record": "ds_receiving_Save32_observation",
+              "closure": {
+                "path": "local-data/runtime-probe/marle-silver-earring-20261010/actual-ds-snes-ds-marle-return-native32-fresh-reload2030-closed-v1.json",
+                "sha256": "48f044e0b7e32682d1c047f4316222966b6c35f6316318923ffdefc94b984beb",
+                "bytes": 777860
+              },
+              "independent_root_qualification": {
+                "path": "local-data/runtime-probe/marle-silver-earring-20261010/root-20261011-0228-DS-native32-fresh2030-offline-qualification-v2.json",
+                "sha256": "59a8ef0997e48f05766f77eae08c4194f68b62ebbf0d5ffa54057181669029cb",
+                "bytes": 30665
+              },
+              "strict_all11_RAM_file_byteexact": false,
+              "only_original8_opaque_triples": true,
+              "no_new_write_ownership": true,
+              "no_growth_Gold_caps_other_wearer_acceptance": true
             }
           }
         }

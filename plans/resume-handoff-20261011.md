@@ -12,16 +12,16 @@ remaining campaign gates are still open. The
 These are historical paused checkpoints, not instructions to replay their
 inputs. Later journal entries take precedence. Runtime readers remain bound to
 main revision `2af3dddeeb2af940ffe4ea13ec465de42cda0a77`; the draft implementation
-branch was at `6cd3512178f75714f6c51d41315f60732b19317d` before this update.
+branch was at `41a640edf13f25437895a2495d99b7a0cb987b03` before this update.
 All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Last recorded checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame11162 after Right16 and UpRight4 in a new finite scope. The first step moved east; the second changed local byte16 from00 to01 and moved X7.375→7.5 with Y28.49609375 held. That local boundary stops the scope before later predicates; four remaining Right16 inputs are unused | Trace the local writer from original source and qualify the actual predecessor before another route. Original geometry and local refusals remain negative; collision, actor roles and executed instruction paths remain unverified |
-| Converted SNES summit battle, port 55419 | Frame15876 after release NONE4 and preview A4. Native stage1/mode80 selects ally2 with compact list[2,0,1], but the actual image still shows the Item list and Mid Tonic10. Full1280 list, full1408, HP6/105/182, quantities, queues and all saved/source state hold | Observe the recipient display under a new finite scope. Native ally2 alone does not prove the displayed recipient. No item has been spent or healing observed; final use and reward/save remain unverified |
-| Native DS Hilt continuation, port 55418 | Frame28246 retains the positive zero-input paired world snapshot: full12/all7/source hold; mirror31/94 differs from saved tuple31/95; former cache spans correlate with original overlay2. A subsequent render runner refused boolean metadata in its subprocess environment before any child or emulator call | Correct and test the runner environment path before a new render scope. No input or frame was spent by that refusal. Last actual image remains black; no retired pointer is dereferenced. Standing/control, Save32/Frog Save33 and reloads remain unverified; old unused inputs stay unused |
-| Native DS Marle growth preparation, port 55421 | Frame11903 after one separately reviewed NONE30. Actual Found390G panel follows the prior Earned5TP text. Full12, native TP/resources, complete items, queues and source data hold; active nativeTP+5 remains separate from unchanged savedTP | Qualify the current reward acknowledgement and subsequent copyback separately. No acceptance or cause is inferred from the page change. All saved levels remain unchanged; natural growth remains unobserved |
-| Native SNES Melchior examination preparation, port 55431 | Frame2637 now has a separate zero-input complete battle data read. All eleven saved regions and eight previous raw groups remain exact;315 additional source-bounded bytes are stable in two paused copies. Four filters admit enemy slots3/8; native owner0/MAINrow0, ready and pending data correlate with original source | Qualify the normal Attack target-opening consumer and actual UI before input. Initialization execution and command acceptance remain unverified; action admission is false. Nine saved/native character bytes remain unknown and protected by full1408 equality. Examination69→6C, repair81 and Save34 remain open |
+| Converted DS summit ascent, port 55420 | Frame11162 now has a separate positive zero-input current-data read: full12/all7/source hold, local16=1 and leader7.5/28.49609375. Original opcode75 with operand08 is a source candidate for writing1 to local16; the prior first-change refusal remains negative and four Right16 inputs remain unused | Qualify a new ordinary eastward scope from this exact predecessor. Current invocation, object role, collision and route completion remain unverified; the source candidate adds no save-write ownership |
+| Converted SNES summit battle, port 55419 | Frame15906 stopped after NONE30 on full1408 enemy9 HP92→77; Q0 is now zero. Both dependent1280 reads were suppressed. A distinct zero-input read then independently qualified the current full data and observed native Mid Tonic10, separately from saved10; old suppressed quantities remain unknown at their timestamp | Observe the actual recipient display under a new finite scope. Native ally2 remains separate from the enemy-list screenshot. No item has been spent or healing observed; HP6/105/182, final use, reward and save remain unverified |
+| Native DS Hilt continuation, port 55418 | Frame28310 after a separate ONE NONE32 render scope. Full12/all7/source/roots and mirror31/95 hold; the actual image now shows the overworld, player and lower map pane. Prior mirror31/94→31/95 refusal remains negative and inputs2–4 stay unused; retired cells remain fixed diagnostics with no pointed reads | Qualify the ordinary menu and world Save32, then fresh reload and Frog Save33. The overworld image does not by itself establish control or Save eligibility; receiving routes remain unverified |
+| Native DS Marle growth preparation, port 55421 | Frame11907 after one separately reviewed A4 on the actual Found390G page. All saved/native/items/source guards hold and the sole screenshot still shows that page. Active nativeTP+5 remains separate from unchanged savedTP | Observe key release and rendering before any further acknowledgement. Acceptance, reward copyback and natural growth remain unobserved; no automatic page advance or additional input is inferred |
+| Native SNES Melchior examination preparation, port 55431 | Frame2671 after Attack preview A4 and separate NONE30. Full target card reads Poly99/99 with a hand at the upper-right enemy; independently native selected slot3/ID11/HP99 agrees. Full11/fixed8/full1408 hold, all12 pad bytes are zero, and the nine unknown saved/native character bytes remain protected | Qualify one normal final Attack confirmation from the original producer source. No attack was confirmed and no execution/effect is inferred. Examination69→6C, repair81 and Save34 remain open |
 
 The latest closures are immutable. None authorizes replaying unused inputs.
 Live animation, queue and scratch buffers are paired runtime observations;
@@ -29,22 +29,19 @@ conversion ownership still preserves opaque save bytes. Each prospective reader
 must keep its source-used operands strict and freshly qualify its predecessor.
 The earlier eleven positive SNES route steps agreed with the finite model.
 The newer input-free2277 snapshot differs from its preceding advisory endpoint;
-neither establishes collision behavior or current script execution. The sampled
-source pad gate is zero, so the next scope is passive observation. Original code
+neither establishes collision behavior or current script execution. At that historical2277 checkpoint, the sampled
+source pad gate was zero and its subsequent scope was passive observation. Original code
 and paired raw buffers support prospective live-script diagnostics only;
 conversion ownership remains unchanged.
 
-Current closed anchors are
-`root-A11142-ground-whole11162-v1.json`,
-`snes-B15868-MidTonic-preview-closed15876-v1.json`,
-`ds-native-hilt69-28246-world-readonly-whole28246-v1.json` with the separate
-`ds-native-hilt69-28246-world-render-whole-prechild-v1.json`,
-`root-Marle11873-TP5-render-v1-closed11903-Gold390-boundary-v1.json` and
-`root-field0702277-passive-whole-closed2517-negative-v1.json` plus the separate
-`root-field0702517-readonly-closed-negative-v1.json` and
-`root-field0702517-handoff-readonly-closed-v2.json` and the new
-`root-field0702517-passive-v1-closed2637.json` plus
-`root-field0702637-battle-readonly-v2-closed2637-v1.json`.
+Current closed anchors include
+`root-A11162-readonly-whole11162-v1.json`,
+`snes-B15906-current-readonly-closed15906-v1.json`,
+`ds-native-hilt69-28278-world-render-whole28310-v3.json`,
+`root-Marle11903-Gold390-ack-v1-closed11907-Gold390-ack-cap-v1.json` and
+`root-field0702641-target-render-v1-closed2671.json`.
+They retain the original local16, native HP and world-mirror negative closures;
+the newer read-only qualifications do not rewrite those failures.
 Later journals and immutable closures
 supersede these historical checkpoints; unfinished preparation does not admit
 inputs. External audits verify file identity, separately from gameplay.

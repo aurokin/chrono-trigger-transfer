@@ -18,7 +18,7 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 | Session | Closed checkpoint | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame 10510, map `08E`, native floor 1, position 23.4375/36.3125; Left32, three Down32 steps and Down16 reached the lower-ladder approach with protected state held | Qualify alignment and the lower-ladder climb, including actual floor transitions, before continuing |
-| Converted SNES summit battle, port 55419 | Frame 12800 after one Marle final A4; the image reads “Free Lancer 32/110”; a source-shaped queue entry was captured, followed by a ready-list guard failure | Review a separate battle observation profile against the actual ready list; preserve the failed guard and unevaluated later checks |
+| Converted SNES summit battle, port 55419 | Frame 12920 after one separately qualified NONE120; the ready-list guard stopped the phase; the image shows Lucca's command menu and “Free Lancer 32/110”; resources and saved state held | Qualify a separate Lucca turn against the actual menu and ready list; preserve both failed guards and unevaluated later checks |
 | Native DS Hilt continuation, port 55418 | Frame 21430 after one Lucca Attack-opening A4 and one NONE30; the actual target grid highlights Edible Frog 99/150; party resources and saved state held | Qualify final confirmation with Lucca as the last ready owner, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
 | Native DS Marle growth preparation, port 55421 | Frame 4345 after a separately qualified R24; page 0 and a named Item menu are visible, including Mid-Potion quantity 12; native resources and saved state held | Qualify cursor navigation to Mid-Potion and inspect its actual recipient before healing or resuming growth |
 
@@ -53,6 +53,13 @@ owner checks remain unevaluated. The DS confirmation's native owner change
 does not establish an actual Lucca command menu or resolved damage.
 The later battle observation consumed one NONE120 and stopped at the first
 actual Lucca MAIN menu, with no HP change. Its other eleven waits remain unrun.
+
+The separate SNES passive observation adopted frame 12800 as raw data and
+independently qualified a fresh before bracket. One NONE120 reached frame 12920,
+then stopped at the first ready-list mutation. Full native resources and saved
+state held; later cursor, profile, initializer and message predicates remain
+unevaluated. The actual image shows Lucca's command menu. Its other eleven waits
+remain unrun, and neither ready-list failure is rewritten as a passing result.
 
 The separate lower-ladder approach consumed all five declared inputs and stopped
 at the observed lower turn row. The western grass column and lower ladder are
@@ -104,6 +111,7 @@ checkpoint records include:
 - `ds-A-prepared52-08e-10318-southapproach-v1-terminal10366-noEast-negative-closed-v2.json`
 - `ds-A-prepared52-08e-10366-lowerroute-v1-terminal10510-lowerturn-positive-closed-v1.json`
 - `snes-B12796-final-reviewed-result03.json`
+- `snes-B12800-processing-closed12920-ROOT-v1.json`
 - `ds-native-hilt69-21276-consumer-closed21396-v2.json`
 - `ds-native-hilt69-21400-render-closed21430-v2.json`
 
@@ -133,5 +141,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`6d6f5c401ceccafc0c8d9f1d3b8a646cebb79489`; these checks remain separate from
+`867917e31c5cfe7b89a347a4f4d1842d2e0be895`; these checks remain separate from
 the gameplay gates above.

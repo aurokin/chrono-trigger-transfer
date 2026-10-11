@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "date": "2026-10-11",
+  "scope": "Local controls and completed Linux/macOS/Windows CI qualification of installed wheel identity; no gameplay acceptance",
+  "source_commit": "a982b46277b4ad581fcd65b2d52de8381981f660",
+  "verifier": {
+    "repository_path": ".github/scripts/verify_installed_package.py",
+    "sha256": "1ae441a5b874ea9d4906d1c82199d749d188a8634a804245be82984a1484f174"
+  },
+  "controls": {
+    "path": "local-data/reports/installed-payload-audit-20261011-0144/result-v2.json",
+    "sha256": "d0c3a354fba98d62c21963a2e1ae9b5a8690624cc54cc3fb505ac5732a269816",
+    "bytes": 502
+  },
+  "positive": {
+    "installed_payload_files": 108,
+    "wheel_sha256": "d2c6e284e59f0fda8cc452542a3d21b3166537e60bcfaeb7eef22bf9e1a2e076",
+    "log": {
+      "path": "local-data/reports/installed-payload-audit-20261011-0144/actual-installed-wheel-v2.stdout.txt",
+      "sha256": "2013057c648fc50d5343945606d3f7c52e90eceaf7fa5f97c6e014a5b8f2e3dc",
+      "bytes": 619
+    }
+  },
+  "negative_controls": [
+    "altered wheel payload rejected",
+    "empty package payload rejected",
+    "source checkout import rejected"
+  ],
+  "review": {
+    "path": "local-data/reports/installed-payload-audit-20261011-0144/diffwarden-v1.json",
+    "sha256": "b46c80b09a765473e29bd4e505989ed21b4a5663a86d1e6a35a7db0be9a3d394",
+    "bytes": 6475
+  },
+  "review_limit": "Review precedes three subsequent CI quality-command additions; verifier and platform invocation reviewed with zero findings.",
+  "checks": [
+    "Ruff",
+    "Basedpyright",
+    "Xenon"
+  ],
+  "limitations": [
+    "Local wheel was built at 0b9a8a3; it qualifies verifier behavior, not a rebuild of a982b46.",
+    "Windows and macOS pass 68 installed conversion/sidecar tests; Linux passes 3,287 with 208 private-fixture checks skipped. Full gameplay acceptance remains open.",
+    "No game save state, write ownership, or supported gameplay scope changes.",
+    "Wheel archive hashes differ between Windows and the other runners; each actual installation matches its own built wheel. Cross-platform archive equality is not claimed."
+  ],
+  "date_utc": "2026-10-11T01:53:24.290451+00:00",
+  "hosted_run": {
+    "url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102938389",
+    "source_commit": "a982b46277b4ad581fcd65b2d52de8381981f660",
+    "record": {
+      "path": "local-data/reports/installed-payload-audit-20261011-0144/hosted-run-completed-v2.json",
+      "sha256": "be3a5702788f956c8f3a5fa1d6616a7764706b671028a009cd1c50c3a688cfd3",
+      "bytes": 7278
+    },
+    "jobs": [
+      {
+        "platform": "windows",
+        "job_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102938389/job/114362455818",
+        "conclusion": "success",
+        "installed_identity": {
+          "wheel": "D:\\a\\_temp\\saveconv-dist\\saveconv-0.1.0-py3-none-any.whl",
+          "wheel_sha256": "eb392434d90bb140c1537c599f89f5df36157a9633db0946cd8568fc74b23fdd",
+          "installed_origin": "D:\\a\\chrono_trigger_transfer\\chrono_trigger_transfer\\.venv\\Lib\\site-packages\\saveconv\\__init__.py",
+          "installed_payload_files_verified": 108,
+          "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+          "platform": "Windows-2025Server-10.0.26100-SP0",
+          "isolated_interpreter": true
+        },
+        "tests_passed": 68,
+        "tests_skipped": 0,
+        "log": {
+          "path": "local-data/reports/installed-payload-audit-20261011-0144/windows-hosted-v1.log",
+          "sha256": "e5719c3f789bb33f1b6f4ca156de661d5b7af876d3efaba26dac4e6e4526e3e9",
+          "bytes": 55453
+        }
+      },
+      {
+        "platform": "macos",
+        "job_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102938389/job/114362455799",
+        "conclusion": "success",
+        "installed_identity": {
+          "wheel": "/Users/runner/work/_temp/saveconv-dist/saveconv-0.1.0-py3-none-any.whl",
+          "wheel_sha256": "d2c6e284e59f0fda8cc452542a3d21b3166537e60bcfaeb7eef22bf9e1a2e076",
+          "installed_origin": "/Users/runner/work/chrono_trigger_transfer/chrono_trigger_transfer/.venv/lib/python3.13/site-packages/saveconv/__init__.py",
+          "installed_payload_files_verified": 108,
+          "python": "3.13.15 (v3.13.15:4061bc4c35f, Aug  5 2026, 09:08:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+          "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+          "isolated_interpreter": true
+        },
+        "tests_passed": 68,
+        "tests_skipped": 0,
+        "log": {
+          "path": "local-data/reports/installed-payload-audit-20261011-0144/macos-hosted-v2.log",
+          "sha256": "6be94919eea1621ef2a544bd429a81555a7a606e2ad4e6ec8ff5ffba074bb739",
+          "bytes": 52742
+        }
+      },
+      {
+        "platform": "linux",
+        "job_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102938389/job/114362455850",
+        "conclusion": "success",
+        "installed_identity": {
+          "wheel": "/home/runner/work/_temp/saveconv-dist/saveconv-0.1.0-py3-none-any.whl",
+          "wheel_sha256": "d2c6e284e59f0fda8cc452542a3d21b3166537e60bcfaeb7eef22bf9e1a2e076",
+          "installed_origin": "/home/runner/work/chrono_trigger_transfer/chrono_trigger_transfer/.venv/lib/python3.13/site-packages/saveconv/__init__.py",
+          "installed_payload_files_verified": 108,
+          "python": "3.13.16 (main, Oct  1 2026, 02:37:54) [GCC 13.3.0]",
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "isolated_interpreter": true
+        },
+        "tests_passed": 3287,
+        "tests_skipped": 208,
+        "log": {
+          "path": "local-data/reports/installed-payload-audit-20261011-0144/linux-hosted-v1.log",
+          "sha256": "07eee455f591916744863ade26a0bd3678423b924a56966586d52639de01ab1a",
+          "bytes": 90337
+        }
+      }
+    ],
+    "linux_statement_branch_coverage_percent": 100
+  },
+  "log_recovery": "First macOS log download failed with EOF and left its v1 log empty; the distinct v2 read completed successfully. No CI rerun was required."
+}

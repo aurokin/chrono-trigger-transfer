@@ -22,6 +22,12 @@ private save fixtures are absent, with full statement/branch coverage. The local
 fixture-backed run passes all 3,495 without skips. These checks do not establish
 independent gameplay reproduction or satisfy CT-024.
 
+A subsequent [installed-package identity check](../../data/installed_package_identity_qualification.json)
+records each runner's wheel hash and import origin, and verifies all 108 package
+payload files against that wheel under an isolated interpreter. It passes on
+Linux, macOS and Windows with the same test counts above. The Windows archive
+hash differs; each installation is checked against its own built artifact.
+
 The [process-kill qualification](../../data/process_kill_recovery_qualification.json)
 also verifies recovery from nine SIGKILL interruptions of synthetic conversions
 at completed file-replacement boundaries on macOS. Previous artifacts remain

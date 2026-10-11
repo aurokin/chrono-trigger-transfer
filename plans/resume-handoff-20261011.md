@@ -18,10 +18,10 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 | Session | Last recorded checkpoint | Next work |
 |---|---|---|
 | Converted DS summit ascent, port 55420 | Frame11142 after one separately reviewed Right12. Leader X3.875→5.375, Y28.49609375 held; the declared X<5 observation bound fails despite actual east displacement. Other eleven saved regions, other510 local bytes and all seven characters hold in a separate data audit | Continue the ascent from the actual position under a new finite scope. Original geometry refusal and later unevaluated predicates remain unchanged; collision, actor roles and coordinate-commit execution remain unverified |
-| Converted SNES summit battle, port 55419 | Frame15864 after one Item-opening A4. Category/context change0→2 together; full1408, HP6/105/182, queues and all saved/source state hold. Both full1280 list captures remain byte-exact; Mid Tonic is native listindex2, quantity10. The actual hand selects Heal | Prepare a separately guarded move to Mid Tonic. Item selection, recipient, healing and reward/save remain unverified |
-| Native DS Hilt continuation, port 55418 | Frame28246 after one separate NONE32 from the08C→1F1 boundary. All twelve saved regions and all seven characters hold; the first cache guard stops. The actual image remains black | The former pointer cell, flag cell and entire1408-byte cache span exactly match original overlay2 bytes. Retire their battle interpretation and qualify the current world representation before normal Save32/Frog Save33 and fresh reloads. This correlation identifies no sampled PC or writer. Five old Down32 and the second NONE32 stay unused |
-| Native DS Marle growth preparation, port 55421 | Frame11869 after separately reviewed passive observations. Actual Earned5TP page; saved gold+390, active EXP+104 and reserve Robo/Frog EXP+78 remain. Native activeTP+5 is separate from unchanged savedTP; all guarded native/saved/source data hold | Qualify reward-page continuation and copyback. Fresh complete item reads again qualify native11/canonical12; old suppressed reads remain unknown. All saved levels remain unchanged; growth remains unobserved |
-| Native SNES Melchior examination preparation, port 55431 | Frame2517 at a layout boundary. The old field-count reader retains byte55/masks0000 and stops. A new zero-input fixed-span reader validates all22 retained save anchors before comparing two current full11/source pairs; request0117/0118 is0100 and gates011F/0162 are00/00 | Original battle-entry code reuses the field-script buffer and stores cached coordinates. The new fixed1408-byte pair remains unowned raw, with no field/battle decoder or current-PC/cause claim. Prepare a finite passive observation; examination69→6C, repair81 and Save34 remain unverified |
+| Converted SNES summit battle, port 55419 | Frame15868 after one separately reviewed Down4. The actual hand and native cursor select Mid Tonic, listindex2, quantity10, scroll0. Only the declared cursor byte changes; full1280 list, full1408, HP6/105/182, queues and all saved/source state hold | Prepare release and target preview under a new finite scope. No item has been spent or healing observed; recipient selection and reward/save remain unverified |
+| Native DS Hilt continuation, port 55418 | Frame28246 after a separate zero-input paired world snapshot. Full12, all seven characters and source files hold. The native world mirror31/94 is distinct from the saved tuple31/95; the fixed former cache cells and full1408 span still match original overlay2 | Prepare a finite world-render observation. No retired battle pointer is dereferenced. The last actual image remains black; standing/control, normal Save32/Frog Save33 and fresh reloads remain unverified. Five old Down32 and the second NONE32 stay unused |
+| Native DS Marle growth preparation, port 55421 | Frame11873 after one separately reviewed reward acknowledgement A4. The actual image retains Earned5TP text while its enclosing panel is absent. Full12, native TP/resources, complete items, queues and source data hold; active nativeTP+5 remains separate from unchanged savedTP | Prepare a finite render observation and qualify copyback. No acknowledgement acceptance or copyback completion is inferred from the input. Old suppressed reads remain unknown; all saved levels remain unchanged and growth remains unobserved |
+| Native SNES Melchior examination preparation, port 55431 | Frame2637 after one separately reviewed NONE120. The actual image shows battle command and HP/MP panels. All eleven saved regions, source files and five source-used phase spans hold in two complete paused samples; former header55/masks0000 remain unowned literals | Qualify the current battle representation from original source before issuing a command. The passive reader has no field/battle decoder or readiness admission. Examination69→6C, repair81 and Save34 remain unverified |
 
 The latest closures are immutable. None authorizes replaying unused inputs.
 Live animation, queue and scratch buffers are paired runtime observations;
@@ -36,12 +36,13 @@ conversion ownership remains unchanged.
 
 Current closed anchors are
 `root-A11130-east12-whole11142-v1.json`,
-`snes-B15860-Itemopen-closed15864-v1.json`,
-`ds-native-hilt69-28214-arrival-v2-whole28246-v1.json`,
-`root-Marle11749-TP5-settlement-v1-closed11869-TP5-cap-v1.json` and
+`snes-B15864-MidTonic-row-closed15868-v1.json`,
+`ds-native-hilt69-28246-world-readonly-whole28246-v1.json`,
+`root-Marle11869-TP5-ack-v1-closed11873-TP5ack-cap-v1.json` and
 `root-field0702277-passive-whole-closed2517-negative-v1.json` plus the separate
 `root-field0702517-readonly-closed-negative-v1.json` and
-`root-field0702517-handoff-readonly-closed-v2.json`.
+`root-field0702517-handoff-readonly-closed-v2.json` and the new
+`root-field0702517-passive-v1-closed2637.json`.
 Later journals and immutable closures
 supersede these historical checkpoints; unfinished preparation does not admit
 inputs. External audits verify file identity, separately from gameplay.

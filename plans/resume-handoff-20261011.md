@@ -17,10 +17,10 @@ All raw payloads and runtime helpers remain ignored under `local-data/`.
 
 | Session | Closed checkpoint | Next work |
 |---|---|---|
-| Converted DS summit ascent, port 55420 | Frame 10814, map `08E`, native floor 1, position 29.4375/14.3125; two separate Up32 steps reached the grass above the upper ladder and stopped at the first top transition | Qualify a new plateau route from the actual endpoint; preserve earlier floor-change refusals and unused inputs |
-| Converted SNES summit battle, port 55419 | Frame 12968 after one separate NONE10; the first full-native-resource guard stopped at Crono HP 161 to 137 while the visible HUD still showed 161; saved state held | Qualify a distinct bounded battle consumer from the actual raw state; preserve the resource refusal and later unevaluated queue predicates |
-| Native DS Hilt continuation, port 55418 | Frame 23114 after two separate NONE120 observations; the first native MAIN and queue change stopped the phase, with Crono's Attack menu visible; live HP 160/95/185 and MP 16/12/2, saved state held | Qualify a complete Crono turn, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
-| Native DS Marle growth preparation, port 55421 | Frame 4387 after Down4, NONE10, Right4 and NONE10; cursor 5, page 0 and Mid-Potion 12 are visible; the final raw operand guard stopped at `28` rather than `00`; resources and stock held | Qualify a distinct selection and actual recipient before healing or resuming growth; retain the operand refusal |
+| Converted DS summit ascent, port 55420 | Frame 10878, map `08E`, native floor 1, position 29.4375/6.3125; two separately guarded Up32 steps crossed the plateau and stopped at the declared northern frontier and cap | Qualify the next route from the actual endpoint; preserve earlier floor-change refusals and unused inputs |
+| Converted SNES summit battle, port 55419 | Frame 13208 after one separate NONE120; the first command-record mutation stopped the guard, after enemy HP 32 to 7 had passed its source envelope; live party HP 137/173/235 and MP 34/38/36, saved state held | Trace the distinct command boundary before a new passive or command scope; preserve all earlier refusals and unused inputs |
+| Native DS Hilt continuation, port 55418 | Frame 23272 after one Crono Attack preview, render, final confirmation and passive sample; the first native MAIN and actual Marle Attack menu stopped the phase; live HP 160/95/185 and MP 16/12/2, saved state held | Qualify the next ordinary turn, finish the encounter, then obtain ordinary world Save32/fresh reload and Frog non-repeat Save33/fresh reload |
+| Native DS Marle growth preparation, port 55421 | Frame 4401 after one item-selection A4 and one NONE10; the complete Mid-Potion 12 recipient grid highlights Crono, while dispatch `W15A6=01` stopped the guard requiring `00`; resources and stock held | Trace the new control boundary and qualify final use separately before healing or resuming growth; retain both raw refusals |
 
 The ascent's first guard failure is **lateral movement**, not absence of
 northward movement. Its unused second Up8 remains unrun. The earlier SNES
@@ -88,6 +88,13 @@ above the ladder. This first top transition stopped the phase, and its third
 input stays unrun. It does not replace the prior floor-change refusal or admit
 plateau movement without a new route qualification.
 
+The distinct plateau phase consumed two Up32 steps, with full paired guards
+passing at Y 10.3125 and 6.3125 on native floor 1. Both actual images show
+ordinary grass and waterfall scenery with the party HUD held. The declared
+northern frontier and second-input cap stopped the phase. This records the
+played positions without proving collision-query execution or admitting the
+next route.
+
 Lucca's separate SNES turn independently qualified the actual frame 12920 data,
 including Marle's different-owner pending command. Opening A4 and a mandatory
 NONE30 exposed the full Free Lancer target. The final A4 executed once, but the
@@ -100,6 +107,20 @@ the first native-resource change: Crono HP 161 to 137. The actual image still
 printed 161, so it does not override the complete native cache. Saved state held;
 later queue, ready and producer predicates remain unevaluated. The second
 NONE10 stays unrun, and no command or damage cause is inferred.
+
+The separate SNES consumer consumed one NONE120 to frame 13088. Complete raw
+guards passed and native resources held, but the actual image lost the
+continuing command text required by that visual scope. The two remaining waits
+stay unrun. A visible floating number is unattributed; the observation does not
+establish a command or damage cause.
+
+The next distinct SNES passive scope consumed one NONE120 to frame 13208. Enemy
+slot 6 HP changed from 32 to 7 within its declared source envelope, and live
+party resources held. The first command-record mutation then stopped the raw
+guard; later target, filter and remaining predicates remain unevaluated. The
+actual image shows battle poses and the name panel without a readable command
+menu or target selector. Its eleven remaining waits stay unrun. Neither the HP
+delta nor the command change establishes an effect cause or accepted producer.
 
 Lucca's subsequent Attack opening changed the native stage and saved owner while
 its actual image still showed MAIN. One separately qualified NONE30 then exposed
@@ -119,6 +140,13 @@ shows Crono's Attack menu. Lucca's live HP became 185; other live HP, MP and
 saved state held. The remaining twenty-two waits stay unrun. The queue bytes
 identify a boundary without proving command acceptance, execution or damage
 cause. The earlier twelve-sample limit remains closed.
+
+The subsequent native DS Crono turn consumed one preview A4, one mandatory
+NONE30, one final A4 and one NONE120. The rendered target was Edible Frog
+71/150. At frame 23272 the first native MAIN and actual Marle Attack menu
+stopped the phase; live party resources and both enemy HP values held. Its
+eleven remaining passive samples stay unrun. The queue boundary proves neither
+execution nor damage cause.
 
 The separate fixed-frame Item read added eleven source-bounded bytes per
 paused copy and passed, with no input, time advance or screenshot. Page-forward
@@ -164,6 +192,16 @@ later predicates remain unevaluated. Independent full raw comparisons retain
 all twelve saved regions, native resources and stock. No item was selected or
 used, and the visible cursor does not replace the failed guard.
 
+The distinct item preview consumed one A4 and one NONE10. The first raw
+observation entered the source-shaped ally branch while the actual image still
+showed Item. At frame 4401 the complete recipient grid showed Crono, Marle and
+Lucca, with Crono highlighted and stock 12. The raw qualification stopped at
+dispatch `W15A6=01` versus required `00`; later predicates remain unevaluated
+and the second render wait stays unrun. Full paired saved state, native
+resources and stock held. No final use, healing or quantity debit occurred, and
+neither the new visual preview nor static code replaces the negative raw
+result.
+
 The native DS Marle battle has live Marle HP 208, while the saved character
 shadow still has 214. Preserve that distinction. Static Item code establishes a
 native inventory debit before enqueue; it does not establish the healing
@@ -182,14 +220,18 @@ checkpoint records include:
 - `ds-A-prepared52-08e-10510-lowerladder-v3-terminal10630-topinterval-negative-closed-v1.json`
 - `ds-A-prepared52-08e-10630-upperapproach-v1-terminal10750-floorchange-negative-closed-v1.json`
 - `ds-A-prepared52-08e-10750-upperladder-v1-terminal10814-top-positive-closed-v1.json`
+- `ds-A-prepared52-08e-10814-plateau-v1-terminal10878-frontier-positive-closed-v1.json`
 - `snes-B12796-final-reviewed-result03.json`
 - `snes-B12800-processing-closed12920-ROOT-v1.json`
 - `snes-B12920-turn-closed12958-v1.json`
 - `snes-B12958-confirm-observe-closed12968-v1.json`
+- `snes-B12968-consumer-observe-closed13088-v1.json`
+- `snes-B13088-passive-observe-closed13208-v1.json`
 - `ds-native-hilt69-21276-consumer-closed21396-v2.json`
 - `ds-native-hilt69-21400-render-closed21430-v2.json`
 - `ds-native-hilt69-21430-final-consumer-closed22874-v2.json`
 - `ds-native-hilt69-22874-consumer-closed23114-v2.json`
+- `ds-native-hilt69-23114-turn-closed23272-v1.json`
 
 The native Marle directory is
 `local-data/runtime-probe/marle-silver-earring-20261010/`, with
@@ -213,6 +255,8 @@ The separate passive observation is retained in
 `root-Marle4349-passive-closed4359-v1.json`.
 The subsequent navigation is retained in
 `root-Marle4359-cursor-closed4387-v1.json`.
+The subsequent recipient preview is retained in
+`root-Marle4387-preview-closed4401-v1.json`.
 
 Each newly released finite phase requires a fresh paused before observation,
 one completed production input, immediate complete paired raw capture before
@@ -225,5 +269,5 @@ experiments. Never replace unknown fields with inferred values.
 The draft PR is <https://github.com/aurokin/chrono_trigger_transfer/pull/1>.
 T3 thread linking returned `Authentication required` on October 11; the PR is
 not registered with the thread. All three hosted CI jobs pass at draft revision
-`43885ec6321524ae05d6cfc5f296354bfe53890b`; these checks remain separate from
+`098f67b27c105a01e19c7a7a93ef0338bbe3b3fa`; these checks remain separate from
 the gameplay gates above.

@@ -16,10 +16,10 @@ under `local-data/`. A paused capture is not a normal game-written resume save.
 
 | Session | Recorded checkpoint | Remaining work |
 |---|---|---|
-| Converted DS summit, port 55420 | Dated09:39 snapshot: frame14262, carry382. Source-gated native cache and UI qualify at14228. Up4 changes Crono's row0→2 while the display initially stays on Attack. A distinct NONE30 reveals three ready party members and the actual Item highlight; its old ready-count1 guard remains negative with one complete sample retained. Native HP223/96/125 holds. | Freshly qualify the expanded ready queue before opening Item and recovering Marle. CountAF still permits zero extended actor reads. No Attack while Marle96 fails floor100. Award, normal save, actual return and receiving consumers remain open. |
-| Converted SNES summit, port 55419 | Dated09:39 snapshot: frame19896, carry441. Left120 retains protected state but stops when the object filter becomes[34]. A distinct token-free176-payload read qualifies the current source operands. Leader4736/1280, floor1, map092 and all seven characters hold. Record34's source collision operands are legal; its identity and cause remain unknown. | Continue with current objects included in collision geometry. Canonical active HP115/48/124 remains depleted; no Attack while Marle48 fails floor100. Field-menu opening, summit award, normal save and actual return remain open. |
-| Native DS Hilt, port 55418 | Dated09:39 snapshot: frame3276, carry351. Item opens with native stock10 versus save-backed11. A4 produces recipient-target data but fails the earlier stage-to-enable prediction. A distinct NONE30 retains full232-payload pairs, names all three recipients and visibly selects Marle. Native HP262/55/154 and saved HP79/55/154 hold. | Separately confirm Marle's target, observe native debit and deferred healing, and validate save copyback. Earlier failed comparisons and unrun commands stay unchanged. No Attack while Marle55 fails floor100. Frog no-repeat, world Save33 and fresh reload remain open. |
-| Native SNES examination preparation, port 55431 | Dated09:39 snapshot: frame6867, carry151. The warp allocation gives way to a lit fenced platform. A token-free98-payload pair matches original map01D0/event283/script5882/header37, party2/4/6 and masks3F/3F. Leader3200/2037, floor1; current event story69. | Qualify current directional operands and collision geometry. CPU7E011F=01 and control-lock7E0162=00 meet two movement prerequisites; saved-event7F011F=00 is separate. No player-control or destination acceptance follows from this snapshot. Examination69→6C, repair81 and Save34 remain open. |
+| Converted DS summit, port 55420 | Dated11:07 snapshot: frame14728, carry391. The named Marle card and native target1 agree after a distinct display wait. One confirmation debits native Mid-Potion8→7 while canonical stock stays8. Passive120 displays green200 with HP96 held; a distinct passive240 reaches native HP184/228/125, agreeing with the HUD. The first native-resource guard remains negative with one complete sample and later predicates unevaluated. | Freshly qualify the current battle command and resources. All three observed HP values exceed floor100. CountAF permits zero extended actor reads. Award, normal save, canonical inventory copyback, actual return and receiving consumers remain open. |
+| Converted SNES summit, port 55419 | Dated11:07 snapshot: frame20040, carry445. X4 and its separate fade wait lead to a location/character-cache boundary and black screen. Original menu code supports snapshot/stat-cache/WRAM-clear families conditionally. A distinct token-free180 read qualifies current operands; one separate render wait shows the main menu. Visible HP115/262,48/228,124/250 agrees with captured state. | Qualify the current menu selection and ordinary Item route before recovering Marle. No Attack while Marle48 fails floor100. The old location guard stays false and old field buffers remain opaque. Summit award, normal save and actual return remain open. |
+| Native DS Hilt, port 55418 | Dated11:07 snapshot: frame3550, carry355. One Marle confirmation debits native stock10→9 while saved stock stays11. Native Marle HP subsequently becomes39; healing is not observed. A separately declared E6-after diagnostic scope closes positively. Token-free238 paired reads retain pending Marle Item data and the scheduler operands; source invocation and timing remain unproved. | Resolve the pending item through source-qualified ordinary progression, without repeating its confirmation. Native HP262/39/154 and saved HP79/55/154 remain distinct. No Attack while Marle39 fails floor100. Canonical copyback, Frog no-repeat, world Save33 and fresh reload remain open. |
+| Native SNES examination preparation, port 55431 | Dated11:07 snapshot: frame6995, carry153. Original map01D0/event283/script5882 and current controls qualify. An initial Up8 release is withdrawn before input because its velocity preset was missing. A distinct token-free114 read captures preset0000; separately released fresh114 Up8 moves leader3200/2037→3200/1909 on floor1. Protected save state holds and the sprite visibly moves north. | Follow the recorded Medina route with independently qualified movement and gate interaction. CPU7E011F=01 is distinct from saved-event7F011F=00. No destination or story acceptance follows from this movement. Examination69→6C, repair81 and Save34 remain open. |
 | Native DS Marle growth preparation, port 55421 | Frame12159, carry225, unchanged in this continuation. The earlier Up8 retains unowned object-word changes without a qualified leader displacement. | Qualify field control and natural Marle14→15. The completed Silver Earring gear/healing return cycles are not reopened. |
 
 Each checkpoint is an observation of its stated scope. Original failures remain
@@ -37,6 +37,28 @@ guard outcomes. The original field handler tests CPU7E011F=01 and7E0162=00;
 saved-event7F011F=00 does not block that handler. Current geometry and the other
 directional operands still require their own qualification.
 
+
+The later converted DS recovery observes Marle228/228 in native data and the
+HUD after one item debit and separately bounded animation waits. Saved HP and
+inventory have not copied back at this checkpoint. Original deferred storage is
+three parallel44-byte lanes, each containing eleven4-byte entries, not eleven
+interleaved12-byte records. The HP lane at WORK+590 has Marle's signed-200 and
+flags8000 at native index1; its conditional consumer caps96+200 to228. Observed
+healing agrees with that result without proving the executed branch or cause.
+Crono's native HP also changes223→184 during the same wait.
+
+Crono's blank name and Lucca's three spaces plus `ca` already exist in the
+prepared conversion source. The recipient screen retains those names and
+Marle's full name. All three portraits render; it does not display three full
+character names. No name repair or new conversion ownership is implied.
+
+The SNES menu transition retains a first location failure and nine changed
+character-cache bytes. The current attack and maximum-HP cache fields align
+with original all-character recalculation and commit families; snapshot direction
+was not captured before the transition. Original WRAM clearing retires the old
+field buffers. Static compatibility establishes neither execution nor cause.
+The later visible menu agrees with current HP and maximum-HP data, while its
+Item selection still requires fresh qualification.
 
 The SNES gate approach previously expected an endpoint from the map-plane model
 alone and stopped on a different actual X coordinate. Original object-probe code
@@ -92,6 +114,8 @@ Later immutable closures and their journals take precedence over this dated map.
 
 | Checkpoint | Closure or retained raw anchor |
 |---|---|
+| All five stopped,11:07UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1107-closed.json`, SHA256 `412ab928432b3a5ebc12ad9640c03d8b29985621a691e9b57e02ab910495c794`; verifies1643 retained identities and all five closed journal prefixes. Converted DS native Marle228/HUD and converted SNES visible main menu are independently pictured; normal saves and receiving endpoints remain open. |
+| Deferred DS parallel-lane source correction | `native-denadoro-summit-20261008/audit/ds-native-hilt69-D3550-stage-parallel-lanes-primary-v2.json`, SHA256 `f528d5b2bdfbd3b1d23631209a42439d2ccdfdfdc48fa46296bc7279a7ff8b57`; original loop and helpers separate CODE from DATA. Conditional arithmetic is distinct from observed healing. |
 | All five stopped,09:39UTC, address correction retained | `marle-silver-earring-20261010/continuation-handoff-20261012-0939-corrected-v2.json`, SHA256 `b9f76e83b8d257c417d365a9fca9c75071942d4bf546b3f8a4f2a2b94dc915a6`; its original checkpoint verifies1923 retained identities and all five stopped journals. The correction changes descriptive address attribution only. |
 | All five stopped,06:30UTC, count correction06:31 | `marle-silver-earring-20261010/continuation-handoff-20261012-0631-closed.json`, SHA256 `1a9e7088affe732d4a761263f213971c0b143a2d5a44cb1648ff97c9eeb1ee58`; its ancestor verifies2658 retained identities and all five sealed journals |
 | All five stopped,05:38UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-0538-closed.json`, SHA256 `1c5860d0e146708b7c33b3561c4b4ad6b31df5ca3a2d49f7e63ef1546c1f0b6f` |

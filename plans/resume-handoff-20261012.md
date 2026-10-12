@@ -49,6 +49,26 @@ bytes8000 to0080. It refused before any input; the negative observation is
 retained, and a distinct corrected scope matches the actual bytes. No game state
 or prior guard outcome was repaired. Later closures supersede this checkpoint.
 
+## Later checkpoint,14:02UTC
+
+The immutable14:02 checkpoint records5417 closure identities and5422 complete
+audit references, with all five live journals matching their closed prefixes.
+Later runtime closures supersede its stated frames.
+
+| Session | Observation at this checkpoint | Next gate |
+|---|---|---|
+| Converted DS summit | Frame15486/carry415. One Lucca Mid-Potion confirmation debits native stock7→6; a later observation records HP98→249. Current native HP119/197/249 and MP32/40/40 remain distinct from saved resources. Fire is visibly selected at2MP before its separate preview; preview data then records category1/stage1/action07, target9 and candidate9 only. The actual image still shows the technique list. | Render and independently qualify the target before final confirmation. Canonical stock remains8; no normal save, award or return is established. |
+| Converted SNES summit | Frame20090/carry450. Separate Down navigation and a neutral render show Ether at row9. A token-free220 read records ten visible rows, scroll0 and the flagged next-row boundary. Current menu HP115/48/124 and Mid-Tonic bag slot14/quantity9 hold. | Source-qualify the first scroll, then recover Marle48. Old field buffers remain opaque; no item use or offensive command is accepted. |
+| Native DS Hilt | Frame4414/carry370. Native HP250/224/154 and MP16/12/2 hold. Fangtooth is210HP, living Frog slot9 is150HP, and slot10 is0HP with status1D80. A token-free map read supports a conditional route from target8 to9; one Right4 records target9/index1. The image still has conflicting Fangtooth/Frog markers. | Render and qualify the actual recipient before confirmation. Victory, copyback, Frog no-repeat and world Save33 remain open. |
+| Native SNES gate | Frame7052/carry158. A neutral16 opens a dialogue box with only “Go” visible. The original text-code-zero guard fails on code10; later phase claims remain unevaluated. Retained data records state6/mode1, box1/result0, stored PC0E36, no last choice and zero input bytes. Original decoder source identifies code10 as glyph-budget exhaustion with conditional continuation. | Freshly qualify a neutral rendering continuation. No complete prompt, choice, Medina transport, examination, repair or Save34 is accepted. |
+| Native DS Marle | Frame12159/carry225, unchanged. | Field control and natural14→15 remain open. |
+
+The native DS Right4 audit used mask32 while the runtime parser and actual
+journal record mask128. Its first after-read refuses before opening a client.
+A distinct observation-only recovery binds the spent input, derives mask128
+from the parser and closes the actual three events. It retains both the original
+mask failure and the subsequent target-UI boundary failure; it sends no input.
+
 ## Source findings and retained limits
 
 The09:39 checkpoint originally conflated saved-event7F011F with the CPU movement
@@ -134,6 +154,7 @@ Later immutable closures and their journals take precedence over this dated map.
 
 | Checkpoint | Closure or retained raw anchor |
 |---|---|
+| All five stopped,14:02UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1402-closed.json`, SHA256 `177bef7b9969f342da544eac435d44ffdd081f989d3826e83caf1497f9c4c33a`; converted Lucca healing, Fire preview, Ether row9, native Frog selection and partial dialogue remain intermediate observations. |
 | All five stopped,12:38UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1238-closed.json`, SHA256 `f8b06dd992640600b8d9f9b4fbac3a0dda6efd87067965510c861d179723d0d4`; later native heal/damage and converted Item states remain bounded observations, with no new normal save or return acceptance. |
 | All five stopped,11:07UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1107-closed.json`, SHA256 `412ab928432b3a5ebc12ad9640c03d8b29985621a691e9b57e02ab910495c794`; verifies1643 retained identities and all five closed journal prefixes. Converted DS native Marle228/HUD and converted SNES visible main menu are independently pictured; normal saves and receiving endpoints remain open. |
 | Deferred DS parallel-lane source correction | `native-denadoro-summit-20261008/audit/ds-native-hilt69-D3550-stage-parallel-lanes-primary-v2.json`, SHA256 `f528d5b2bdfbd3b1d23631209a42439d2ccdfdfdc48fa46296bc7279a7ff8b57`; original loop and helpers separate CODE from DATA. Conditional arithmetic is distinct from observed healing. |

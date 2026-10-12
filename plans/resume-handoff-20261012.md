@@ -16,10 +16,10 @@ under `local-data/`. A paused capture is not a normal game-written resume save.
 
 | Session | Recorded checkpoint | Remaining work |
 |---|---|---|
-| Converted DS summit, port 55420 | Frame13212, carry359. A new input-free qualification retains two complete206-read copies of the field state, all twelve saved regions and all seven characters. HP223/96/125 and MP32/40/40 remain held. Source object count20 is distinct from the captured24-record buffers; four extra records remain unowned. | Resolve the source-derived readiness context before movement. Summit award, normal save, actual return and receiving consumers remain open. |
-| Converted SNES summit, port 55419 | Frame19474 after one new NONE120. The preceding reward pages displayed71EXP, four tech points and205G. The latest complete170-read AFTER stops at the first full-eleven-region saved-state boundary; subsequent predicates remain unevaluated. | Independently enumerate the new saved/native state, qualify the current transition, then continue to the summit award and normal save. A reward page does not establish completed saved copyback or summit transport. |
-| Native DS Hilt, port 55418 | Frame2780 after one new NONE30, carry341. The actual Item recipient cards appear for Mid-Potion11 with Crono highlighted. The complete232-read AFTER stops at the first injury guard: native Crono HP79→73; Marle55 and Lucca154 remain observed. No final item use ran. | Independently qualify the injured target state and original Item confirmation/effect path. Healing, Frog no-repeat, world Save33 and fresh reload remain open. |
-| Native SNES examination preparation, port 55431 | Frame5995, carry144. One Up16 moves the leader to raw coordinates1824/2047, level1, in map071. Complete68-read pairs retain the declared saved/source state and original2471-byte script/count17. The actual scene shows the party beside the blue gate orb. | Qualify facing and interaction prerequisites before entering the gate. Examination69→6C, repair81 and Save34 remain open. |
+| Converted DS summit, port 55420 | Frame13300, carry365. Six separately checked movement probes retain complete paired state, protected eleven saved regions, all seven characters and source. The selected first-party record ends at3168/6752. The final northward probe advances only32 units; the later eastward probe changes both axes. HP223/96/125 and MP32/40/40 hold. Locals and native actor records remain unowned. | Continue bounded field navigation without assuming a collision cause or route. Summit award, normal save, actual return and receiving consumers remain open. |
+| Converted SNES summit, port 55419 | Frame19594, carry436. The preceding NONE120 remains negative at saved-local offsets18,20,1FE. A new token-free176-payload capture holds the existing170 fields/all eleven saved regions/all seven characters and captures three paired source-backed ranges. The installed32-byte program matches original source. The actual mountain scene has no old reward HUD. | Necessary direction gate011F remains zero. Qualify one pending catch-up observation before navigation; summit award, normal save and actual return remain open. |
+| Native DS Hilt, port 55418 | Frame2814, carry343 after one NONE30 following A4. The complete232-read AFTER stops at native item-list byte40 changing11→10, the recorded Mid-Potion entry. Full twelve saved regions, all seven characters and complete1408-byte cache hold; saved inventory is unchanged. Native HP73/55/154 and MP16/12/2 hold. The new image shows Attack highlighted in the command menu. | Trace the deferred item effect before another battle input. Healing and saved debit remain unverified. Frog no-repeat, world Save33 and fresh reload remain open. |
+| Native SNES examination preparation, port 55431 | Frame5997, carry146 after one source-qualified A1. Full86 paired AFTER stops at drawn256 offset5 changing22→2; saved eleven regions/all seven characters hold. Captured entry flag0→1, exploration1→0, selected priority2→1 and VM-PC aliasD808→CA08 are DATA. The actual image remains the gate clearing. | Qualify one pending-entry observation. Both original Right1 and A1 failures stay negative; no destination or executed cause is claimed. Examination69→6C, repair81 and Save34 remain open. |
 | Native DS Marle growth preparation, port 55421 | Frame12159, carry225, unchanged in this continuation. The earlier Up8 retains unowned object-word changes without a qualified leader displacement. | Qualify field control and natural Marle14→15. The completed Silver Earring gear/healing return cycles are not reopened. |
 
 Each checkpoint is an observation of its stated scope. Original failures remain
@@ -39,18 +39,33 @@ coordinates and supports the subsequent bounded northward movement. The earlier
 endpoint guard stays false; the model establishes no actor identity, current
 program counter, executed collision query or conversion write ownership.
 
-The DS summit field update checks a context returned by a manager/resource call
-before controller dispatch. Its current returned address and readiness byte are
-unknown. A field icon, a minimap or the necessary Game flags cannot replace that
-operand. Current battle-cache pointer zero suppresses thirteen dependent
-technique, item and dispatch reads. Retired battle arrays remain unqualified;
-saved inventory equality does not establish current native stock.
+The DS summit source uses a dynamic cast of the manager context before controller
+dispatch. A new bounded read verifies the recorded static RTTI profile, manager
+0223CC80, vtable02115558, zero top offset and exact cField type0211540C. The
+returned context byte at0224CD02 is zero. These operands support the recorded
+individual empirical movement probes; they establish no general collision,
+endpoint, executed-PC or route guarantee. Source object count20 is distinct from
+the24-record capture; four extra records remain unowned. Null battle-cache pointer
+suppresses thirteen dependent technique, item and dispatch reads. Retired battle
+arrays remain unqualified; saved inventory does not establish native stock.
 
-The DS Item dispatcher source supports observing a pending normalized input flag
-and its conditional clear. The new passive observation reaches recipient cards
-but also detects damage, so its guard refuses before later dispatch predicates.
-The injury must become a separately qualified current baseline before a final
-confirmation. No item debit, healing, accepted command or cause is inferred.
+Original DS Item confirmation source tests `(EE & C0) != 0`: either40 or80
+suffices after the other prerequisites. EF zero is not an added confirmation
+requirement. Captured EE80 satisfies that bit predicate only; the target builder
+and upstream dispatch still require actual execution. The A4 observation
+produces no observed healing or stock change; the following NONE30 records native
+quantity11→10 while saved inventory and HP hold. Current option remap bytes4..A and
+the frontend-to-raw-input bridge remain unproved. No forced input combination,
+accepted command, canonical debit or cause follows from the static source or paused data.
+
+The SNES field source requires0162 zero and011F nonzero before directional intent.
+At19594 both are zero, so the necessary direction gate is false despite the field
+image. The source-derived inclusive object count21, party2/4/6 and leader
+coordinates27/6 are current DATA; they do not admit movement. A token-free paired
+read also matches the installed32-byte program against original source and retains camera0120=01
+and the complete1D2A..31 source operands. This proves neither executed program
+counter nor control restoration. The original local boundary failure and unrun
+commands remain unchanged.
 
 ## Local evidence anchors
 
@@ -59,10 +74,11 @@ Later immutable closures and their journals take precedence over this dated map.
 
 | Checkpoint | Closure or retained raw anchor |
 |---|---|
-| SNES map071,5995 | `native-melchior-exam-20261011/root-T5979-field071-up16-v1-whole-closed.json`, SHA256 `065e92d9a3c8eb8d5805eb11b5728526f39e33a9a3e207a2cb270a5e6f1d9a26` |
-| DS summit input-free13212 | `native-denadoro-summit-20261008/audit/root-A13212-field-readonly-closed13212-v2.json`, SHA256 `fe7a4202049f2ea933bd3d34320460c2a947c4db3f6a313736c4f983e0ce761c` |
-| SNES reward boundary19474 | `native-denadoro-summit-20261008/audit/snes-B19354-reward-closed19474-v2.json`, SHA256 `d546f9807ec3d5feba0b35599c4c8c495da1261cccf5e2b01522514e61c07da3` |
-| DS Item injury2780 | `native-denadoro-summit-20261008/audit/ds-native-hilt69-D2750-passive-whole-v1.json`, SHA256 `9eb6467da6ec15f2ae6a8d51e6dfbf8e65283f57222a0c1b84d34d492295484e` |
+| All five stopped,04:50UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-0449-closed.json`, SHA256 `35a890d03fd5c0753cbfb9784ca5040bed4dca6f587610c97326dde2ce2ff543` |
+| SNES map071,5997 | `native-melchior-exam-20261011/source-agent-T5996-interact-v1-whole-closed.json`, SHA256 `d604ee56070892fd4dec4ede26a9cd20335e6587e549b96a04468570f5feddc0` |
+| DS summit13300 | `native-denadoro-summit-20261008/audit/root-A13284-east16-whole13300-v1.json`, SHA256 `02414e60e73896205895af56aa9f2f6d42c66ce7f3008acdc6cd78152d6b64c4` |
+| SNES field read-only19594 | `native-denadoro-summit-20261008/audit/snes-B19594-field-readonly-02/whole.json`, SHA256 `601d1571db74f657d8e41179b87d05ceada9f8928da81843ca27fb6c47850a79` |
+| DS native quantity boundary2814 | `native-denadoro-summit-20261008/audit/ds-native-hilt69-D2784-passive-whole-v1.json`, SHA256 `21dac8ffd25d311913a6d0b37615688cb6e94bc530f945b13f7b2a3ea7c78443` |
 | Marle12159 | `marle-silver-earring-20261010/root-Marle12151-north8-v1-whole12159.json`, SHA256 `0d70eb1130713b26b2352b0b8925edd046765c5cc94d5f7047befdc569416972` |
 
 Identity audits establish retained file identity, separately from gameplay.

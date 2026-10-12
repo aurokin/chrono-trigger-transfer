@@ -92,6 +92,29 @@ baseline passes without input, frames or another image. The original failure and
 mandatory image remain retained. This working-buffer result is not a normal save
 or a new conversion ownership contract.
 
+## Later checkpoint,17:04UTC
+
+All five paused sessions have closed journals at this checkpoint. The closure
+identity audit verifies16142 files; the complete checkpoint audit verifies16153
+references. The checkpoint records evidence and resume points; it does not
+persist emulator RAM or replace an in-game save.
+
+| Session | Observation at this checkpoint | Next gate |
+|---|---|---|
+| Converted DS summit | Frame17282/carry436. A neutral240 completes the field transition: Game flags1/1/0, count20, null battle cache and manager context0. Three separate Up16 probes move the source party position6912/1536→6912/1056→6672/768→6544/640 on map092/floor1. The field map and sprite movement are pictured; protected save fields except locals hold. HP118/197/248, MP30/40/38 and TP358/297/254 remain in working character buffers. | Continue the ascent with fresh field reads. Summit award, normal save, actual return and receiving consumers remain open. |
+| Converted SNES summit | Frame20145/carry456. The first A4 marks bag slot14; a separate neutral1 releases A. A fresh236 read confirms marked14=selected14, Mid-Tonic quantity9, root state3 and zero pad bytes. | Separately qualify recipient setup and healing. Marle remains48HP; no offensive command while she fails floor100. |
+| Native DS Hilt | Frame5698/carry386. Crono's separate target9 confirmation is followed by a neutral240 observation: Frog HP137→90 and Crono's queue clears. Party HP232/212/154 and MP16/12/2 hold. One Marle opener reaches target stage1, while the actual target labels are still partial. | Render and qualify Marle's recipient before final confirmation. Victory, canonical copyback, Frog no-repeat and world Save33 remain open. |
+| Native SNES Medina route | Frame8064/carry167. A fresh110 read qualifies the original room body and current field operands. One Right32 moves the getter position1792/2319→2304/2319 on floor1; the sprites shift east in the same interior. Protected saved state, room body, planes and controls hold. | Continue toward the exit with current collision and event review. The recorded exit11,12 lies in the source coordinate regionX≥10/Y≥9, requiring separate branch review. Examination69→6C, repair81 and Save34 remain open. |
+| Native DS Marle | Frame12159/carry225, unchanged. | Field control and natural14→15 remain open. |
+
+The converted DS field capture initially expected20 captured actor records. The
+collector retains a minimum24-record buffer, so that check fails. An additive,
+file-only qualification verifies the original collector and the retained paired
+capture; it leaves the original failure unchanged and assigns no role to the
+extra four records. A separate manager read precedes each movement probe.
+Observed movement and damage remain separate from claims about executed branches
+or causes. No new normal save or receiving endpoint is established here.
+
 ## Source findings and retained limits
 
 The09:39 checkpoint originally conflated saved-event7F011F with the CPU movement
@@ -177,6 +200,7 @@ Later immutable closures and their journals take precedence over this dated map.
 
 | Checkpoint | Closure or retained raw anchor |
 |---|---|
+| All five stopped,17:04UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1704-closed.json`, SHA256 `9c4064fdfb2e121d4a005611516bf0f8f8cea2ba2c07db03cb93678e35c96c3f`; field recovery and movement, the SNES item marker and release, native Frog damage and Medina room movement remain bounded observations, with no new normal save or return acceptance. |
 | All five stopped,16:16UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1616-closed.json`, SHA256 `8b63d6ab30cce8818a842d2b153ae0ce1eed96cf27926d85d893fd2ec2351684`; converted DS encounter rewards and working resource copyback, literal SNES Mid-Tonic selection, native DS target navigation and the original SNES interior body remain bounded observations, with no new normal save or return acceptance. |
 | All five stopped,14:02UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1402-closed.json`, SHA256 `177bef7b9969f342da544eac435d44ffdd081f989d3826e83caf1497f9c4c33a`; converted Lucca healing, Fire preview, Ether row9, native Frog selection and partial dialogue remain intermediate observations. |
 | All five stopped,12:38UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1238-closed.json`, SHA256 `f8b06dd992640600b8d9f9b4fbac3a0dda6efd87067965510c861d179723d0d4`; later native heal/damage and converted Item states remain bounded observations, with no new normal save or return acceptance. |

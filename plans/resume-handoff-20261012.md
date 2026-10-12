@@ -29,6 +29,26 @@ Before every new input, require its declared source contract, fresh paired reads
 completed child and outer commands, and an independently viewed actual image.
 Retain complete raw data before interpretation and stop at the first boundary.
 
+## Later checkpoint,12:38UTC
+
+The immutable12:38 checkpoint supersedes the11:07 table above for its recorded
+frames. All five session journals match their closed prefixes. It records3586
+closure identities; the complete checkpoint audit verifies3592 referenced files.
+These checks establish file identity, separately from the observed gameplay.
+
+| Session | Later observation | Next gate |
+|---|---|---|
+| Converted DS summit | Frame14992/carry402. Subsequent combat leaves native HP161/199/98, while saved HP remains223/96/125. Item opening and Mid-Potion selection record target0/stage1 with native stock7 versus canonical8; the actual screen still shows the item list. | Render and independently qualify recipients, then heal Lucca. No offensive command while her98 HP fails floor100. Award, normal save and actual return remain open. |
+| Converted SNES summit | Frame20048/carry447. One A4 opens the Item list at Pendant row0. A distinct token-free210 read captures current row0/scroll0, task, button-map and repeat operands; stock and all eleven saved families hold. | Qualify navigation toward Mid-Tonic bag slot14/quantity9, then recover Marle48. No use or healing has occurred at this checkpoint. |
+| Native DS Hilt | Frame3978/carry361. Marle healing is now observed; native party HP250/228/154 remains distinct from saved79/55/154. Lucca's recorded Attack stages28 damage for native Fangtooth slot8, and a separate passive observation records210→182 HP. Lucca's cleared queue has not re-enrolled her in the actual ready list. | Freshly qualify Crono's command. Victory, canonical copyback, Frog no-repeat, world Save33 and reload remain open. |
+| Native SNES gate | Frame7032/carry156. Movement reaches native getter14,8. One A4 advances shared coordinates to14,8 and stored gate-PC association0E32, before the held-A test and dialogue opcode; marker remainszero. The actual image has no dialogue. | Source-qualify continued held-A behavior before any prompt or destination choice. No dialogue success, transport, examination, repair or Save34 follows from this attempt. |
+| Native DS Marle | Frame12159/carry225, unchanged. | Natural14→15 and field qualification remain open. |
+
+A DS helper's before-input guard incorrectly transposed raw input
+bytes8000 to0080. It refused before any input; the negative observation is
+retained, and a distinct corrected scope matches the actual bytes. No game state
+or prior guard outcome was repaired. Later closures supersede this checkpoint.
+
 ## Source findings and retained limits
 
 The09:39 checkpoint originally conflated saved-event7F011F with the CPU movement
@@ -114,6 +134,7 @@ Later immutable closures and their journals take precedence over this dated map.
 
 | Checkpoint | Closure or retained raw anchor |
 |---|---|
+| All five stopped,12:38UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1238-closed.json`, SHA256 `f8b06dd992640600b8d9f9b4fbac3a0dda6efd87067965510c861d179723d0d4`; later native heal/damage and converted Item states remain bounded observations, with no new normal save or return acceptance. |
 | All five stopped,11:07UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-1107-closed.json`, SHA256 `412ab928432b3a5ebc12ad9640c03d8b29985621a691e9b57e02ab910495c794`; verifies1643 retained identities and all five closed journal prefixes. Converted DS native Marle228/HUD and converted SNES visible main menu are independently pictured; normal saves and receiving endpoints remain open. |
 | Deferred DS parallel-lane source correction | `native-denadoro-summit-20261008/audit/ds-native-hilt69-D3550-stage-parallel-lanes-primary-v2.json`, SHA256 `f528d5b2bdfbd3b1d23631209a42439d2ccdfdfdc48fa46296bc7279a7ff8b57`; original loop and helpers separate CODE from DATA. Conditional arithmetic is distinct from observed healing. |
 | All five stopped,09:39UTC, address correction retained | `marle-silver-earring-20261010/continuation-handoff-20261012-0939-corrected-v2.json`, SHA256 `b9f76e83b8d257c417d365a9fca9c75071942d4bf546b3f8a4f2a2b94dc915a6`; its original checkpoint verifies1923 retained identities and all five stopped journals. The correction changes descriptive address attribution only. |

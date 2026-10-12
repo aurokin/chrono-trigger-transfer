@@ -1,6 +1,6 @@
 # Shared-campaign completion execution ledger
 
-Updated October 11, 2026. [Status](../docs/overview/project-status.md) ·
+Updated October 12, 2026. [Status](../docs/overview/project-status.md) ·
 [Task board](task-board.yaml) · [Campaign protocol](campaign-transport.md)
 
 The completion target is ordinary SNES ↔ DS continuation from the opening
@@ -128,6 +128,13 @@ continuations are still stopped at new native boundaries. The
 and source-qualified next scopes; none certifies a campaign endpoint.
 
 ## Completion gates
+
+The [October 12 continuation handoff](resume-handoff-20261012.md) records newer
+intermediate summit reward/field, native DS Item recipient and SNES gate
+checkpoints. The DS summit source readiness context remains unknown; the Item
+wait stops on a newly observed injury, and the SNES reward wait stops on a saved
+state boundary. These observations establish no new campaign endpoint or
+conversion ownership. Original failures and unused inputs remain unchanged.
 
 1. Every new family has matched native producers and reachable consumers,
    declared before/after states, independent expectations and explicit coupling.

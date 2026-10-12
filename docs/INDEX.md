@@ -40,6 +40,7 @@ and dated evidence have separate homes.
 - [Task board](../plans/task-board.yaml): canonical task status and acceptance criteria.
 - [Campaign work plan](../plans/campaign-transport.md): reusable acceptance protocol and work-block links.
 - [Completion execution ledger](../plans/project-completion.md): shared-campaign work remaining and the active native summit block.
+- [October 12 continuation handoff](../plans/resume-handoff-20261012.md): current summit reward/field, native Hilt Item and SNES gate checkpoints, with original failures and unfinished acceptance retained.
 - [Campaign evidence map](../data/campaign_progression_map.json): observed boundaries versus proposed later research.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
 - [Marle Silver Earring observation](implementation/native-marle-silver-observation.md): native, both direct converted and both actual-return gear/healing cycles complete normal saves and fresh reloads. Growth, Gold Earring, caps and other wearers remain open.

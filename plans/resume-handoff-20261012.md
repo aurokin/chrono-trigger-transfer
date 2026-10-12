@@ -16,10 +16,10 @@ under `local-data/`. A paused capture is not a normal game-written resume save.
 
 | Session | Recorded checkpoint | Remaining work |
 |---|---|---|
-| Converted DS summit, port 55420 | Frame14108, carry379. Nineteen movement steps reach the upper plateau; the last stops at phase0/1/0. One NONE120 records count14→AF before dependent reads stop. Fresh observations retain request01, null cache and location92001B0600; ten other saved regions match the preceding complete capture. The party separates with an Ogan visible; current cast and battle resources remain unqualified. | Adopt the captured location under a fresh paired source profile; unsupported countAF permits zero extended actor reads. No battle command while Marle's last saved HP96 fails floor100. Summit award, normal save, actual return and receiving consumers remain open. |
-| Converted SNES summit, port 55419 | Frame19776, carry440. A neutral observation restores gate011F to01. Separate Up16 and Left16 retain complete176-payload pairs, ten protected saved regions, all seven characters and source. The selected leader moves27/6→27/5→26/5; floor1 and map092 hold. | Continue the summit route using current source and actual image. These movements establish no general collision, endpoint or control guarantee. Summit award, normal save and actual return remain open. |
-| Native DS Hilt, port 55418 | Frame3178, carry346. After NONE240, native Crono HP73→262; the actual HUD agrees262/262. Twelve saved regions retain saved HP79/55/154 and bag11; native quantity remains10. One Up4 highlights Item on Marle's grid and changes her row byte0→2. Its guard fails because the draft checked Crono's row; three remaining tokens stay unrun. | Qualify the source-indexed Marle row before releasing and opening the item menu. No recipient preview, item use, saved debit, accepted-command cause or Attack is established. Frog no-repeat, world Save33 and fresh reload remain open. |
-| Native SNES examination preparation, port 55431 | Frame6567, carry150 after NONE300. The viewport is black; raw location becomesD0010C0701. Eight saved groups hold, while events and locals match1025 bytes of the original time-travel texture formula. Former map071 dependent reads remain suppressed. | Qualify the alternate WRAM allocation and original512-byte backup before another neutral observation. Do not interpret texture bytes as story progress or claim a destination. Examination69→6C, repair81 and Save34 remain open. |
+| Converted DS summit, port 55420 | Dated09:39 snapshot: frame14262, carry382. Source-gated native cache and UI qualify at14228. Up4 changes Crono's row0→2 while the display initially stays on Attack. A distinct NONE30 reveals three ready party members and the actual Item highlight; its old ready-count1 guard remains negative with one complete sample retained. Native HP223/96/125 holds. | Freshly qualify the expanded ready queue before opening Item and recovering Marle. CountAF still permits zero extended actor reads. No Attack while Marle96 fails floor100. Award, normal save, actual return and receiving consumers remain open. |
+| Converted SNES summit, port 55419 | Dated09:39 snapshot: frame19896, carry441. Left120 retains protected state but stops when the object filter becomes[34]. A distinct token-free176-payload read qualifies the current source operands. Leader4736/1280, floor1, map092 and all seven characters hold. Record34's source collision operands are legal; its identity and cause remain unknown. | Continue with current objects included in collision geometry. Canonical active HP115/48/124 remains depleted; no Attack while Marle48 fails floor100. Field-menu opening, summit award, normal save and actual return remain open. |
+| Native DS Hilt, port 55418 | Dated09:39 snapshot: frame3276, carry351. Item opens with native stock10 versus save-backed11. A4 produces recipient-target data but fails the earlier stage-to-enable prediction. A distinct NONE30 retains full232-payload pairs, names all three recipients and visibly selects Marle. Native HP262/55/154 and saved HP79/55/154 hold. | Separately confirm Marle's target, observe native debit and deferred healing, and validate save copyback. Earlier failed comparisons and unrun commands stay unchanged. No Attack while Marle55 fails floor100. Frog no-repeat, world Save33 and fresh reload remain open. |
+| Native SNES examination preparation, port 55431 | Dated09:39 snapshot: frame6867, carry151. The warp allocation gives way to a lit fenced platform. A token-free98-payload pair matches original map01D0/event283/script5882/header37, party2/4/6 and masks3F/3F. Leader3200/2037, floor1; current event story69. | Qualify current directional operands and collision geometry. CPU7E011F=01 and control-lock7E0162=00 meet two movement prerequisites; saved-event7F011F=00 is separate. No player-control or destination acceptance follows from this snapshot. Examination69→6C, repair81 and Save34 remain open. |
 | Native DS Marle growth preparation, port 55421 | Frame12159, carry225, unchanged in this continuation. The earlier Up8 retains unowned object-word changes without a qualified leader displacement. | Qualify field control and natural Marle14→15. The completed Silver Earring gear/healing return cycles are not reopened. |
 
 Each checkpoint is an observation of its stated scope. Original failures remain
@@ -30,6 +30,13 @@ completed child and outer commands, and an independently viewed actual image.
 Retain complete raw data before interpretation and stop at the first boundary.
 
 ## Source findings and retained limits
+
+The09:39 checkpoint originally conflated saved-event7F011F with the CPU movement
+operand7E011F. Its additive correction preserves the original checkpoint and all
+guard outcomes. The original field handler tests CPU7E011F=01 and7E0162=00;
+saved-event7F011F=00 does not block that handler. Current geometry and the other
+directional operands still require their own qualification.
+
 
 The SNES gate approach previously expected an endpoint from the map-plane model
 alone and stopped on a different actual X coordinate. Original object-probe code
@@ -45,9 +52,13 @@ dispatch. A new bounded read verifies the recorded static RTTI profile, manager
 returned context byte at0224CD02 is zero. These operands support the recorded
 individual empirical movement probes; they establish no general collision,
 endpoint, executed-PC or route guarantee. Source object count20 is distinct from
-the24-record capture; four extra records remain unowned. Null battle-cache pointer
-suppresses thirteen dependent technique, item and dispatch reads. Retired battle
-arrays remain unqualified; saved inventory does not establish native stock.
+the24-record capture; four extra records remain unowned. The historical null battle-cache pointer
+suppresses thirteen dependent technique, item and dispatch reads. A distinct
+source-gated14228 read qualifies the active cache pointer02119A80, native11-record
+buffer and current UI. Saved inventory remains separate from native stock.
+Original menu source indexes the row by its current owner. The outer dispatcher
+readsW15A6, skips its update when zero, and clears a nonzero latch before owner
+and stage dispatch; a target stage does not require the latch to remain one.
 
 Original DS Item confirmation source tests `(EE & C0) != 0`: either40 or80
 suffices after the other prerequisites. EF zero is not an added confirmation
@@ -81,6 +92,7 @@ Later immutable closures and their journals take precedence over this dated map.
 
 | Checkpoint | Closure or retained raw anchor |
 |---|---|
+| All five stopped,09:39UTC, address correction retained | `marle-silver-earring-20261010/continuation-handoff-20261012-0939-corrected-v2.json`, SHA256 `b9f76e83b8d257c417d365a9fca9c75071942d4bf546b3f8a4f2a2b94dc915a6`; its original checkpoint verifies1923 retained identities and all five stopped journals. The correction changes descriptive address attribution only. |
 | All five stopped,06:30UTC, count correction06:31 | `marle-silver-earring-20261010/continuation-handoff-20261012-0631-closed.json`, SHA256 `1a9e7088affe732d4a761263f213971c0b143a2d5a44cb1648ff97c9eeb1ee58`; its ancestor verifies2658 retained identities and all five sealed journals |
 | All five stopped,05:38UTC | `marle-silver-earring-20261010/continuation-handoff-20261012-0538-closed.json`, SHA256 `1c5860d0e146708b7c33b3561c4b4ad6b31df5ca3a2d49f7e63ef1546c1f0b6f` |
 | SNES map071,6147 | `native-melchior-exam-20261011/source-agent-T6027-passive-v1-whole-closed.json`, SHA256 `cf88baf9720d053696740e27a3f4ee29bdaf5ff791841fbfab21972f7b53800d` |

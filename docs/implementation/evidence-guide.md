@@ -77,6 +77,7 @@ contain the publishable map and expectations.
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.
 - [Native SNES Bent Hilt](native-bent-hilt-snes-validation.md): `66 → 69` award, world save/fresh reload, Frog no-repeat and unsaved world return, with retained harness and visual-protocol qualifications.
+- [Native SNES Melchior examination](native-melchior-examination-snes-validation.md): observed `69 → 6C`, game-written world Save34 and fresh-process reload with ten persisted regions exact. Runtime locals remain separate; DS, no-repeat, repair and converted consumers are unverified.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
   flags unchanged. These native controls grant no conversion ownership.

@@ -1,6 +1,6 @@
 # Shared-campaign completion execution ledger
 
-Updated October 12, 2026. [Status](../docs/overview/project-status.md) ·
+Updated October 13, 2026. [Status](../docs/overview/project-status.md) ·
 [Task board](task-board.yaml) · [Campaign protocol](campaign-transport.md)
 
 The completion target is ordinary SNES ↔ DS continuation from the opening
@@ -16,7 +16,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 |---|---|---|
 | Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; fresh converted ascents remain in progress |
 | Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls [curated](../docs/implementation/native-hero-medal-validation.md); separate `60/66/60` [contract implemented experimentally](../docs/research/story-hero-medal-return-contract.md); native SNES `66 → 69` award/save/reload/Frog/world-return [qualified](../docs/implementation/native-bent-hilt-snes-validation.md); native DS `69` award and world Save32/source-specific fresh reload qualified with a retained opaque-byte audit failure | Qualify the Medal's actual converted family; DS Frog Save33 with fresh load, remaining paired consumers and exact coupled event/location/item ownership, then both actual converted orders |
-| Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
+| Masamune repair, prehistoric and Magus | Native SNES Melchior examination `69 → 6C`, ordinary world Save34 and ten-region fresh-process reload [qualified](../docs/implementation/native-melchior-examination-snes-validation.md); later packages remain proposed | Matched DS examination and no-repeat consumers; separate repair/material accounting, Ayla/party changes, portals and battle consumers; both directions and contrasts |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
 | Late quests, Black Omen and ordinary ending | Proposed packages | Optional-history contrasts, treasure upgrades and dependencies, final progression and ending consumers |
@@ -126,6 +126,16 @@ growth and eleven broader character families remain open. Converted summit
 continuations are still stopped at new native boundaries. The
 [October11 handoff](resume-handoff-20261011.md) records current paused checkpoints
 and source-qualified next scopes; none certifies a campaign endpoint.
+
+October 13 closes the bounded
+[native SNES Melchior examination](../docs/implementation/native-melchior-examination-snes-validation.md):
+observed `69 → 6C`, ordinary world Save34, checksum/owned-change validation and a
+new-process reload with ten persisted regions exact. The fresh process launched
+from the frozen ordinary save. Runtime locals are paired observations, not
+serialized save state. The older Save33 preview's 7,751 gold remains a valid
+historical observation; Save34 and its reload contain 7,810. This adds no
+conversion ownership and does not qualify DS examination, no-repeat, repair or
+converted consumers.
 
 ## Completion gates
 

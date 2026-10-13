@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 10, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 13, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -19,6 +19,12 @@ and the [native SNES Hilt control](../implementation/native-bent-hilt-snes-valid
 are qualified separately. The [Hero Medal return contract](../research/story-hero-medal-return-contract.md)
 is implemented experimentally; native DS Hilt and all converted quest-item
 families remain open.
+
+The [native SNES Melchior examination](../implementation/native-melchior-examination-snes-validation.md)
+passes the observed `69 → 6C` path, game-written world Save34 and a fresh-process
+reload with ten persisted regions exact. Continue with matched DS evidence,
+no-repeat consumers and separate repair/material accounting before expanding
+conversion ownership; the completed SNES examination does not need replay.
 
 ## Next work blocks
 

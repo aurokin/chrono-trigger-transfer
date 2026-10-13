@@ -1,7 +1,7 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
-updated: '2026-10-11'
+updated: '2026-10-13'
 navigation:
   current_status: docs/overview/project-status.md
   future_priorities: docs/overview/roadmap.md
@@ -43,6 +43,7 @@ progress:
   deferred:
     - CT-015
   notes:
+    - October 13 native SNES Melchior examination69->6C, ordinary world Save34 and fresh-process reload pass ten persisted regions exactly; runtime locals are paired observations only. Save34 checksum/selected-slot ownership and unchanged other slots pass. Historical Save33 preview gold7751 remains valid; current Save34/reload gold7810. Matched DS examination, no-repeat, repair/material and converted consumers remain open; no conversion ownership expands. See docs/implementation/native-melchior-examination-snes-validation.md and data/native_melchior_examination_snes_evidence.json.
     - This board is the durable task and release-gate ledger. Read the linked project status for progress and roadmap for the next work; completed tasks retain their original bounded acceptance criteria.
     - CT-023 is active, followed by CT-021 and CT-024. CT-011 and CT-012 are umbrella fidelity tasks, not two small remaining fixes.
     - Both directions implement partial template-based player-state transfer. Default profiles preserve story, location and party availability; parser/template agreement does not establish gameplay fidelity.

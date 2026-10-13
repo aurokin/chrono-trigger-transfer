@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 11, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 13, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
@@ -61,6 +61,7 @@ feature family or campaign is complete.
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Tata actual returns | Both platform orders carry normally played `5D` state back onto their original `5A` templates; first load, immediate save/fresh reload, Tata non-repeat, free owner clue and western `087` request/ordinary exit pass. Original `086`, audio and later progression remain open. | [Tata transport](../implementation/story-tata-transport-validation.md) |
 | Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. The narrow return is implemented; its converted evidence is separately bounded to three reachable consumers. | [Native Tata](../implementation/native-tata-validation.md) |
+| Native SNES Melchior examination | Observed `69 → 6C`, ordinary world Save34, checksum and owned-change validation, then a fresh-process reload with ten persisted regions exact; runtime locals compared separately. This is one native SNES route. | [Melchior examination](../implementation/native-melchior-examination-snes-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
@@ -128,7 +129,12 @@ as a played loop confirmed.
   now reaches the ordinary `69` award and world Save32 with a source-specific
   fresh reload. The strict eight-byte RAM/file audit and original boot comparison
   remain negative; independent full mapped/all-seven-character reload checks pass.
-  DS Frog/receiving consumers and both converted Hilt families remain open. The integrated
+  DS Frog/receiving consumers and both converted Hilt families remain open.
+  The [native SNES Melchior examination](../implementation/native-melchior-examination-snes-validation.md)
+  now passes its observed `69 → 6C` path, ordinary world Save34 and fresh-process
+  reload of ten persisted regions. Matched DS examination, no-repeat consumers,
+  repair/material accounting and converted examination routes remain open.
+  The integrated
   [DS world reader](../implementation/ds-world-exit-reader-validation.md) and
   [native flag classification](../implementation/ds-world-mode-read-validation.md)
   add no further story ownership.

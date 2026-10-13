@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "scope": "Native SNES Melchior examination counter69\u21926C, ordinary Save34, independent fresh-process ten-persisted-region reload; transport and later consumers excluded",
+  "status": "native_snes_boundary_save_and_fresh_reload_verified",
+  "source_ancestry": "Independent native SNES Save33 story69; no converted receiving lineage",
+  "recorded_UTC": "2026-10-13T22:00:18.466009+00:00",
+  "harness_creation": {
+    "commit": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+    "dirty": false
+  },
+  "acceptance": {
+    "native_snes_examination_boundary": true,
+    "ordinary_gamewritten_Save34": true,
+    "freshprocess_all10_persistent_exact": true,
+    "locals_runtime_only_paired": true,
+    "paired_DS": false,
+    "converted_family": false,
+    "transport_profile_expansion": false,
+    "examination_no_repeat": false,
+    "repair81_or_material_consumption": false
+  },
+  "claims": {
+    "native_platform_only": "SNES",
+    "transported_or_converted_lineage_accepted": false,
+    "paired_DS_accepted": false,
+    "examination_no_repeat_accepted": false,
+    "repair81_or_material_consumption_accepted": false,
+    "story_change": {
+      "before": 105,
+      "after": 108,
+      "observation_frame_interval": [
+        8872,
+        8888
+      ],
+      "input": "none:16",
+      "carry_interval": [
+        186,
+        187
+      ],
+      "exact_write_frame_UNPROVEN": true,
+      "source_conditional_body_offset": 986,
+      "source_opcode": "5A",
+      "source_operand": 108,
+      "executing_CPU_or_script_owner_UNPROVEN": true,
+      "all_retained_changes": [
+        {
+          "group": "saved",
+          "name": "events",
+          "changes": [
+            {
+              "offset": 0,
+              "before": 105,
+              "after": 108
+            }
+          ]
+        },
+        {
+          "group": "saved",
+          "name": "locals",
+          "changes": [
+            {
+              "offset": 508,
+              "before": 0,
+              "after": 2
+            }
+          ]
+        },
+        {
+          "group": "raw",
+          "name": "explore_mode1",
+          "changes": [
+            {
+              "offset": 0,
+              "before": 1,
+              "after": 0
+            }
+          ]
+        }
+      ],
+      "original_reader_negative_preserved": [
+        "AssertionError: FIRST current19 saved/story/location/control/RAW boundary; ZERO mode/all room body/NPC fields"
+      ],
+      "retained_reads": 19,
+      "dependent_live_reads": 0
+    },
+    "ordinary_save": {
+      "selected_slot": 1,
+      "save_count": 34,
+      "full_save_count_WORD_RAW2": "2200",
+      "story": 108,
+      "bytes": 8192,
+      "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+      "checksum_expected": 64609,
+      "checksum_actual": 64609,
+      "magic_RAW2": "1be4",
+      "lastslot": 0,
+      "changed_bytes": 42,
+      "changed_offsets": [
+        256,
+        257,
+        515,
+        531,
+        534,
+        555,
+        557,
+        595,
+        611,
+        614,
+        635,
+        637,
+        675,
+        691,
+        694,
+        715,
+        717,
+        771,
+        795,
+        851,
+        875,
+        1417,
+        1436,
+        1453,
+        1454,
+        1504,
+        1507,
+        1508,
+        1509,
+        1523,
+        1525,
+        1526,
+        1528,
+        1530,
+        1531,
+        1533,
+        1535,
+        1536,
+        1539,
+        2033,
+        8176,
+        8177
+      ],
+      "allowed_file_ranges": [
+        [
+          0,
+          2100
+        ],
+        [
+          8160,
+          8162
+        ],
+        [
+          8176,
+          8178
+        ],
+        [
+          8184,
+          8186
+        ]
+      ],
+      "other2_slots_and_footers_unchanged": true,
+      "selected_padding_outside0834_unchanged": true,
+      "checksum_status_all_slots_before": [
+        true,
+        false,
+        false
+      ],
+      "checksum_status_all_slots_after": [
+        true,
+        false,
+        false
+      ],
+      "other2_mismatches_preserved_not_repaired": true
+    },
+    "fresh_load": {
+      "session": "snes-native-exam6c-save34-reload-01",
+      "port": 55431,
+      "frame": 604,
+      "carry": 5,
+      "pid": 34767,
+      "caffeinate_pid": 34768,
+      "tokens": [
+        "none:300",
+        "start:2",
+        "none:120",
+        "a:2",
+        "none:180"
+      ],
+      "inputs": 5,
+      "frames": 604,
+      "child_events": 13,
+      "parent_added_events": 1,
+      "all10_persistent_exact": true,
+      "persisted_regions": [
+        "location",
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events",
+        "gold",
+        "names",
+        "techs",
+        "save_count"
+      ],
+      "locals_runtime_only_paired_and_bootcapture_exact": true,
+      "no_persisted_locals_exception": true,
+      "primary_location": [
+        496,
+        87,
+        65
+      ],
+      "all_native_and_closure_explicit_outer_codes_zero": true,
+      "one_own_screenshot_after_terminal": true,
+      "own_image_observation": "1000 A.D. outdoor world map; no dialogue/save menu",
+      "no_native_after_closure": true,
+      "timer_and_other_unlisted_saved_bytes_runtime_exactness_UNVERIFIED": true
+    },
+    "gold": {
+      "stored_Save33_RAW3": "471e00",
+      "stored_Save33_decimal": 7751,
+      "stored_Save33_story": 105,
+      "stored_Save33_count": 33,
+      "actual_Save34_fresh_RAW3": "821e00",
+      "actual_Save34_fresh_decimal": 7810,
+      "slot0_file_offset": 1504,
+      "saved_snapshot_difference": 59,
+      "cause_UNEVALUATED": true,
+      "historical7751_captions_valid_as_stored_Save33_preview": true,
+      "historical7751_retired_as_current_RAM_authority": true,
+      "original_captions_UNCHANGED": true
+    }
+  },
+  "qualified_assets": {
+    "executable": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    "core": {
+      "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+      "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+      "bytes": 2915160
+    },
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "bytes": 4194304
+    }
+  },
+  "source_modules": {
+    "runtime_module_0": {
+      "path": "src/saveconv/games/chrono_trigger/runtime_harness.py",
+      "sha256": "0c4647f0f95a03a4a1fce90b4be17bd1d1f311d9a72e355ad13aad16ba13c009",
+      "bytes": 16835
+    },
+    "runtime_module_1": {
+      "path": "src/saveconv/games/chrono_trigger/runtime_cli.py",
+      "sha256": "99dac5735800a5ce44568a74edd043f4e9fa088f11d188e6f47971f7435b0a9f",
+      "bytes": 11489
+    },
+    "runtime_module_2": {
+      "path": "src/saveconv/core/retroarch_session.py",
+      "sha256": "e014f79272306c409180c8ed142be987cfc8dd602affabb559d5bf03b3f33f7b",
+      "bytes": 25890
+    },
+    "runtime_module_3": {
+      "path": "src/saveconv/core/retroarch.py",
+      "sha256": "723999d922232a2a26edffe0f61d43a45184444b19ca5767f04e29f27514c6d2",
+      "bytes": 6868
+    }
+  },
+  "payload_artifacts": {
+    "source_save33": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/input.save",
+      "sha256": "6d5d8d812120abeee172aa5b93dc47fcb66f075ff7ad7383bfce705b1ffbe074",
+      "bytes": 8192
+    },
+    "ordinary_Save34": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+      "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+      "bytes": 8192
+    },
+    "ordinary_Save34_metadata": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.json",
+      "sha256": "a6fa0bbf75a89cc826a16360cf6df8e80d95b4488e0a7c473600a6680cdbfe28",
+      "bytes": 773
+    },
+    "source_original_room_body": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T8740-room110-v1-original-event.bin",
+      "sha256": "77673285000365a0e9b42d3b4350b8c3db3a0e46fb08886b9d35960c0a4e2c65",
+      "bytes": 1253
+    },
+    "examination_conditional_source": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T8872-NONE16-exam-observation-v4-source.json",
+      "sha256": "72d0d62950c883ca9d536f967c7dc736f3777579d1fc5c49a1e0a534819e0bec",
+      "bytes": 1794
+    },
+    "examination_before": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T8872-NONE16-exam-observation-v4-step01-before/raw.json",
+      "sha256": "bb2c279b1b93db910cf891428a7e01588f196efd08f9b33bfd1887d2be401b7a",
+      "bytes": 58399
+    },
+    "examination_after_first19": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T8872-NONE16-exam-observation-v4-step01-after/raw.json",
+      "sha256": "47eee3c6a93c57be2ea9210bf3486e15f5dc9d3b10bc906d37691d8efcd46239",
+      "bytes": 20475
+    },
+    "examination_closed": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T8872-NONE16-exam-observation-v4-closed8888-final-postwriter.json",
+      "sha256": "45189d103b7f9ebf71ad2756ca33390a6cc057e2f7baf90f86b15a12b15b39b0",
+      "bytes": 66271
+    },
+    "examination_own_image": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/screenshots/0185-game-261012-184056.png",
+      "sha256": "f04361cdcefe9d0890f4853658af69dd6445cb5f8c35926ae0ddc9553c95276b",
+      "bytes": 23834
+    },
+    "examination_own_view": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T8872-NONE16-exam-observation-v4-after-view.json",
+      "sha256": "f760e256ed5cac714a9a69c0d9543954788ce29bcf5d2701c7dffacd219b87e3",
+      "bytes": 619
+    },
+    "poststory_fresh_qualification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T8888-poststory66-v1-step01-before/raw.json",
+      "sha256": "fd4ca5ecacee881adbf2fd8d002ca2421014a97f06ada6a8cd74f57c3d5219e6",
+      "bytes": 59786
+    },
+    "dialogue_batch1_ledger": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T9996-manual-dialogue-profile-v1-aggregate-closed-cap-ledger-v1.json",
+      "sha256": "4e9616cbdaa24c03f6f259c7ead8c5681790b9a8d4cb570ffb21315f845e0206",
+      "bytes": 408984
+    },
+    "dialogue_batch2_ledger": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T10608-manual-dialogue-batch2-v1-aggregate-closed-boundary-ledger-v1.json",
+      "sha256": "b079f68854ad1dfe95c842209ae8f95236967499918b10173b505fcc40823a99",
+      "bytes": 206331
+    },
+    "world_fresh_qualification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11120-world38-v2-step01-before/raw.json",
+      "sha256": "3fe4004a018c6e8a9953f498d8f61ced721123cb28b07cbdead32c4f3709565a",
+      "bytes": 38786
+    },
+    "Yes_A4_original_count_negative": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T11300-save-Yes-A4-v2-step01-after/raw.json",
+      "sha256": "7fb5205a52651834ee1c7bc67633176d60158db59950fc620652c4548b453381",
+      "bytes": 20228
+    },
+    "Yes_A4_final": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T11300-save-Yes-A4-v2-closed11304-final-postwriter.json",
+      "sha256": "a27b478d5b569ec03fbfb185d7391dff9f59096d3ac878d3119ee484c5fc1f18",
+      "bytes": 73305
+    },
+    "gamewritten_immediate_capture": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/captures/resume-T11300-save-Yes-A4-v2-step01-immediate/capture.json",
+      "sha256": "bb2e98c14ed0d7243bf93314e071641bb1416bc59361638320c313f7a4863d9f",
+      "bytes": 4441
+    },
+    "all11_snapshot_contract": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-file-only-capture-contract-v2.json",
+      "sha256": "871040f0e6d6d6c1dc444ac9485b287acd7ae968bcf9682827efe2141b122552",
+      "bytes": 12182
+    },
+    "freeze_source_writer": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-source.json",
+      "sha256": "b51a15f274564717bc178fe9832595dfc54234eb93ff5405e070a6ada2e56e9c",
+      "bytes": 13933
+    },
+    "freeze_spec": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-spec.json",
+      "sha256": "4556bc4417f414145cc7230bec0e802da00ced9de7a8f0502ff9ae4568f733e7",
+      "bytes": 11995
+    },
+    "freeze_recipe": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-recipe.json",
+      "sha256": "5c9b66cebf28dd964e7951e8ca1da897e10c01fa1ca80a593fd8da50425f2fbe",
+      "bytes": 4465
+    },
+    "freeze_file_validation": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-file-validation.json",
+      "sha256": "3273920a927e9107e879d24b1260daa7b80608db9e687301c92cbfbaa9103017",
+      "bytes": 2140
+    },
+    "failed_postflush_close_outer": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-failed-close-v2-outer.json",
+      "sha256": "1fb577dd59ad082de8bcc8c4c04b35c986b410028914895957de72bdba3902dd",
+      "bytes": 686
+    },
+    "exact_old_disk_alias": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-exact-historical-alias-proof.json",
+      "sha256": "bea71c9900eb9634f2f282a96cc456b559b12a137c2cbca101e27877a9f40963",
+      "bytes": 7476
+    },
+    "freeze_final": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-closed11304-final-postwriter.json",
+      "sha256": "154be2dd3b9a24043133302d89f09cac5574f410ffed751c125c0fc34d8e0b69",
+      "bytes": 41092
+    },
+    "freeze_final_outer": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-final-outer.json",
+      "sha256": "d4b9cf4e6c8c79e0b24d20c3372b02a0f47ab0969204f2f57e3059b379ddd79d",
+      "bytes": 838
+    },
+    "frozen_parent_before_process": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-parent-process-before.json",
+      "sha256": "3c36a75a8fd9513e6bf31af725e619923188564597f6e00afc9b04d49b0e2eed",
+      "bytes": 1123
+    },
+    "immutable_parent_authority_fsync": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-fsync-immutable-parent-authority-v2.json",
+      "sha256": "904bad323b7b9c833f12f05c7ab6618b812c604814ef539df4c0ec4268c84471",
+      "bytes": 1717
+    },
+    "reload_spec": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-spec-v2.json",
+      "sha256": "840846929317ebd6907002d6b1474a72bb4c2788e734992472ff3727068d8835",
+      "bytes": 17844
+    },
+    "reload_recipe": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-recipe-v2.json",
+      "sha256": "b9d79d3e01815c6a8db993b6de44300594cb152f6657b24f786b2d9cc68bd866",
+      "bytes": 4011
+    },
+    "reload_current_after22": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-after22/raw.json",
+      "sha256": "bc39181b03de991be7a8bc376472d9e567ad8918719d5f79caf27b254100ceb3",
+      "bytes": 20477
+    },
+    "reload_current_boot_capture": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/captures/boot-0/capture.json",
+      "sha256": "ba1d200194793cb38de4b06501fc3a846a50550a4fa826c1a4cf2cd2b65451cb",
+      "bytes": 4045
+    },
+    "reload_native_outer": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-actual-outer.json",
+      "sha256": "9631f6f6204d9324cfcbc8acbf5d6f1af21686bd6bc0e1fe4045d02ad8edc678",
+      "bytes": 3007
+    },
+    "reload_final": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-closed604-final-postwriter.json",
+      "sha256": "d724d607797dcc2fd7966abf8c29cecfd2ea2ec8f707d44d197fe2dbcf8489f5",
+      "bytes": 33184
+    },
+    "reload_final_outer": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-final-outer.json",
+      "sha256": "fccc3a5146fa27a43843f19ab2536ff9ddec6e97ce63bcf7362389a2b00e0619",
+      "bytes": 791
+    },
+    "parent_exact_retirement": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-exact-parent-process-retirement.json",
+      "sha256": "910df566dfd709701ab36035f1d117cda4f33e3eeaccca69cba6bf846779fd5a",
+      "bytes": 2618
+    },
+    "parent_full_closed_ledger": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-parent-closed.actions.jsonl",
+      "sha256": "d50883c8008ead07d3fa39fbc99161259cf2103f6516793bfba6d38514ad25a6",
+      "bytes": 174348
+    },
+    "fresh_child_closed_ledger": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-child-closed.actions.jsonl",
+      "sha256": "cb0686c13e12671046901c1f17493a600ae2e22999db6d3829639cdff4a3373d",
+      "bytes": 1864
+    },
+    "fresh_child_process_snapshot": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/curation-draft-20261013/fresh-child-process-at604.json",
+      "sha256": "3947d7edfd6b9571883484ef6e530dd2e9639eec853f537ff3a4a0552cce475d",
+      "bytes": 1144
+    },
+    "fresh_child_session": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/session.json",
+      "sha256": "03e017cac526bca2a14f172985da3715571d13b4d8e0fd380dda9036b308cfdc",
+      "bytes": 1704
+    },
+    "fresh_child_own_view": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-own-view.json",
+      "sha256": "6dd75cb5b5fedddb66fc843463fa8d59426a39f9b17479b6c8d0ceed1e51ce10",
+      "bytes": 703
+    },
+    "fresh_child_own_image": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/screenshots/0000-game-261013-154809.png",
+      "sha256": "1b1c918aae5df5b1ae6693f0963edc4205da6b51b8e1500097ef9eb064707027",
+      "bytes": 50381
+    },
+    "gold_authority": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-gold-authority-curation-v1-gold-authority.json",
+      "sha256": "321ffac99c9fd91690f3a29b289c542acbe5f658fc5061ced9cd7c3f8e4454cf",
+      "bytes": 7434
+    },
+    "historical_stored_Save33_view": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/resume-T11284-menu-A4-v1-after-view.json",
+      "sha256": "7bfab841cf1a78de6212fac23e7663859c40aa37a9896453f7bfff2e5e2d8e7c",
+      "bytes": 759
+    },
+    "historical_stored_Save33_image": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/screenshots/0230-game-261013-135957.png",
+      "sha256": "e3808407d4fbd246c64ba1c42c157b9bd522594171b1a47daba81e76d34439bb",
+      "bytes": 14118
+    },
+    "freeze_focus_controls": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-T11304-nativeSave34-freeze-v3-controls-result-v2.json",
+      "sha256": "229473db6af8aeb44f0cdd899abaab3dca3af451ee5e1bfad9167c662f615610",
+      "bytes": 2008
+    },
+    "reload_focus_controls": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/source-agent-TSave34-freshreload-v1-controls-result.json",
+      "sha256": "d90ce4f16022b61478fa52a5157d5226e5899b7242e0ea6eeb3348c4ff158083",
+      "bytes": 2244
+    },
+    "dated_root_checkpoint_2154": {
+      "path": "local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261013-2154-closed.json",
+      "sha256": "7713ad722c29ec147b7d3e9bd13da6df3410fa621435585e7b1de2ba766d74a7",
+      "bytes": 28824
+    },
+    "ignored_draft_provenance": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/curation-draft-20261013/native-melchior-examination-snes-provenance.json",
+      "sha256": "7abccdae1000a840cb46f40570f16cfbd807d2d2460e0167aa82f1c428488611",
+      "bytes": 26947
+    },
+    "ignored_draft_verification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/curation-draft-20261013/draft-verification.json",
+      "sha256": "4e434daaf5078d520c2390b485a090f6c11765956fc77c1bdc74c1e23898aec8",
+      "bytes": 1110
+    }
+  },
+  "retained_failing_hypotheses": [
+    {
+      "hypothesis": "Story6C or room screenshot alone proves dialogue completion/current owner/control.",
+      "outcome": "Not established; first19 saved/raw boundary retained, dependent mode/NPC reads zero; new qualification required.",
+      "proof_roles": [
+        "examination_after_first19",
+        "examination_closed",
+        "examination_own_view",
+        "poststory_fresh_qualification"
+      ]
+    },
+    {
+      "hypothesis": "Unspent dialogue batch budget remains available after first unknown boundary.",
+      "outcome": "Rejected; all unused inputs/frames retired on STOP.",
+      "proof_roles": [
+        "dialogue_batch1_ledger",
+        "dialogue_batch2_ledger"
+      ]
+    },
+    {
+      "hypothesis": "Native count34 alone proves a disk Save34.",
+      "outcome": "Rejected; immediate RAM count34 retained original negative while immutable preflush disk snapshot remained Save33.",
+      "proof_roles": [
+        "Yes_A4_original_count_negative",
+        "all11_snapshot_contract",
+        "ordinary_Save34",
+        "freeze_file_validation"
+      ]
+    },
+    {
+      "hypothesis": "Postflush live game.srm retains its historical Save33 hash.",
+      "outcome": "Original closure explicitly failed; only exact oldpath/hash/8192 tuple archived to immutable oldpayload, actual Save34 separately checked.",
+      "proof_roles": [
+        "failed_postflush_close_outer",
+        "exact_old_disk_alias",
+        "freeze_file_validation"
+      ]
+    },
+    {
+      "hypothesis": "Parent live process.json remains present after stock stop.",
+      "outcome": "Source archives/unlinks it; exact fsynced beforepayload and actual stoparchive retire only that oldtuple; fresh child actualidentity distinct.",
+      "proof_roles": [
+        "immutable_parent_authority_fsync",
+        "parent_exact_retirement",
+        "fresh_child_process_snapshot"
+      ]
+    },
+    {
+      "hypothesis": "Old7751 preview caption is a typo or current fresh RAM value.",
+      "outcome": "Oldcaption correctly describes storedSave33; current7810 independently held in preYes/Save34/freshcopies.",
+      "proof_roles": [
+        "historical_stored_Save33_view",
+        "historical_stored_Save33_image",
+        "gold_authority",
+        "source_save33",
+        "ordinary_Save34",
+        "reload_current_after22"
+      ]
+    }
+  ],
+  "preclient_drafts": {
+    "source_binding_v1_and_inherited_empty_freeze_hooks_retired_UNRUN": true,
+    "operative_freeze_minimalpaired38": true,
+    "freeze_controls_count": 27,
+    "reload_controls_count": 22,
+    "genuine_default_constructor_denial_before_native_flushing_stopping": true
+  },
+  "limits": [
+    "No paired DS producer/consumer acceptance",
+    "No converted family or receiving ancestry acceptance",
+    "No examination no-repeat acceptance",
+    "No repair81/material consumption acceptance",
+    "No active CPU/script/controller role or exact write-frame acceptance",
+    "No audio/full-replay/whole-campaign acceptance",
+    "Timer and other unlisted saved bytes are outside this ten-region exact runtime reload contract"
+  ],
+  "remaining_work": [
+    "Matched native DS examination and examination no-repeat consumers",
+    "Separate source/current/owned-process qualification for further native consumers",
+    "Separate repair and material accounting, plus original-source and DS-native coupling evidence before transport-profile expansion",
+    "Both converted receiving routes and actual return orders"
+  ],
+  "dated_root_checkpoint": {
+    "role": "Historical all-five-session snapshot at2026-10-13 21:54UTC; not authority for subsequent other-agent state",
+    "reference": {
+      "path": "local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261013-2154-closed.json",
+      "sha256": "7713ad722c29ec147b7d3e9bd13da6df3410fa621435585e7b1de2ba766d74a7",
+      "bytes": 28824
+    }
+  },
+  "historical_mutable_path_handling": "Authoritative journals use immutable closed-prefix copies. Old disk/process paths retire only through exact bound archive proofs. Fresh process metadata has an exact fsynced copy in this curated record. Original historical records are unchanged.",
+  "payload_policy": "Only repository-relative ignored locators, SHA256, byte sizes, provenance and derived findings are tracked. Raw saves, ROMs, binaries, states, source excerpts and screenshots remain ignored.",
+  "source_stage_interpretation": "Source conditional path and observed native data are recorded without executing CPU/script ownership or exact intra-interval timing acceptance.",
+  "software_or_write_ownership_changed": false
+}

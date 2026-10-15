@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-10-15",
-  "observed_through_UTC": "2026-10-15 20:12:31 UTC",
-  "scope": "Native SNES festival, Dreamstone/Gate Key exchange, Ayla recruitment and Kino scene, ordinary world Saves38/39 and strict fresh-process reloads.",
+  "observed_through_UTC": "2026-10-15 21:51:07 UTC",
+  "scope": "Native SNES festival, Dreamstone/Gate Key exchange, Ayla recruitment, Kino and one post-load forest battle; normal world Saves38/39/40 and strict fresh-process reloads.",
   "status": "native_bounded_producer_save_and_exact_reload",
   "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
   "baseline": {
@@ -139,7 +139,8 @@
     "postreload_gameplay_consumer": true,
     "converted_boundary": false,
     "write_ownership_expanded": false,
-    "Kino_story7B_Save39_strict_reload": true
+    "Kino_story7B_Save39_strict_reload": true,
+    "Save39_forest_victory_Save40_strict_reload": true
   },
   "native_transition": {
     "story": [
@@ -249,7 +250,7 @@
     "Original world-route arrival preceded a black image; normal save was attempted only after a recognized world image and full paired observations.",
     "Native event and auxiliary byte changes remain observations, not newly owned transport fields.",
     "Kino is a native Save38 post-load consumer. Reptite battles, Gate Key recovery, repair/material consumption, the DS counterpart, both converted prehistoric families, audio and independent release remain open.",
-    "Save39 strict reload passes; no subsequent image or gameplay from that fresh process is accepted yet."
+    "Save40 strict reload and fresh world image pass; no later Save40 gameplay is accepted. Reptite Lair, Gate Key recovery, repair/material consumption, DS counterpart, converted prehistoric families, audio and independent release remain open."
   ],
   "Kino_continuation": {
     "sources": {
@@ -440,6 +441,217 @@
     "Reptite_battle_or_repair_accepted": false,
     "DS_counterpart_or_converted_boundary_accepted": false,
     "new_write_ownership": false,
-    "fresh_Save39_image_or_later_gameplay_accepted": false
+    "fresh_Save39_image_or_later_gameplay_accepted": true
+  },
+  "forest_Save40_consumer": {
+    "sources": {
+      "initial_battle_protocol_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1593-native-SNES-GoldEaglets-battle-20261015T2047-v1-closed.json",
+        "sha256": "8d41b34e25d3a7077eac1d203a57d8f76ddb40e99f6abcbcf5c500ae79c30be5",
+        "bytes": 7981
+      },
+      "new_form_boundary": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2913-forest-battle-continuation-20261015T2103-v1-closed.json",
+        "sha256": "2c7137d45b7e29d8c632fbb004f55286e0a216403062a7ea6d0397506fe91204",
+        "bytes": 8999
+      },
+      "unclear_sprite_scope_no_offense": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4165-forest-RedEaglet-continuation-20261015T2114-v1-closed.json",
+        "sha256": "6e8dd3d5938baac1bba2a0bfd11769b80c1492cc550411ec3a9b29ab2dac7986",
+        "bytes": 4784
+      },
+      "actual_UI_target_policy": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4825-forest-UI-target-battle-20261015T2122-v1-plan.json",
+        "sha256": "87ec76973818245350271bb8ffe0cec513d811379fc1defe59ef958bbfc4a2d9",
+        "bytes": 29825
+      },
+      "victory": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4825-forest-UI-target-battle-20261015T2122-v1-closed.json",
+        "sha256": "f51a85db2cd34783c6fe643d784c04ea0bac410670cd79d870f04911ee75c498",
+        "bytes": 4267
+      },
+      "Aura_effect": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4165-forest-RedEaglet-continuation-20261015T2114-v1-Aura01-effect-confirmed.json",
+        "sha256": "72c0708d35403257164382047a69f980e49e72b1740f03403bac6fa3727a1b46",
+        "bytes": 184
+      },
+      "rewards": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5837-forest-rewards-20261015T2128-v1-closed.json",
+        "sha256": "e612e20b3cd07f5ff4f1b41e55ecd885463d8475cc181eff179848ce82c6d1ff",
+        "bytes": 3205
+      },
+      "postbattle_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5837-forest-rewards-20261015T2128-v1-capture-pair-qualified.json",
+        "sha256": "8d4776b59ca8271f359b4ca65dda847a5ebe82c0560bb2a382a1251f16d75ce3",
+        "bytes": 6290
+      },
+      "ordinary_north_world_exit": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6329-forest-north-world-exit-20261015T2135-v1-closed.json",
+        "sha256": "41dbe036f7828ba0ce59a8a0b53ef3eae3063be440fb6c80bdb6050981295046",
+        "bytes": 4155
+      },
+      "normal_Save40": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6908-forest-world-Save40-20261015T2140-v1-closed.json",
+        "sha256": "ae4c43b5b8b8b4150d5738271e82fa467b9448b8f5e727e74a4526a445902adf",
+        "bytes": 4565
+      },
+      "wholefile_Save40": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6908-forest-world-Save40-20261015T2140-v1-wholefile-analysis.json",
+        "sha256": "eeb4de2f212d61b9e852f5fbfb93b33920a64abdf786492945005e4cf99e8d17",
+        "bytes": 4599
+      },
+      "fresh_Save40_reload": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7686-forest-world-Save40-reload-20261015T2147-v1-closed.json",
+        "sha256": "d293771e12b602c67484105dc3f17ac5c605a7432305c173c19326d132ed4970",
+        "bytes": 893
+      },
+      "fresh_Save40_beforeboot": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7686-forest-world-Save40-reload-20261015T2147-v1-fresh-child-beforeboot-bindings.json",
+        "sha256": "6fa9b780212aa12586c41bdbf92cabfe5a147d8ce29da5b8aedbb02df7c2101a",
+        "bytes": 6301
+      },
+      "fresh_Save40_qualification": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7686-forest-world-Save40-reload-20261015T2147-v1-fresh-child-qualified-v1.json",
+        "sha256": "675320e033160f6c22edf130eb349ef06127d0979a9d88b0d4f70606cfd2b20a",
+        "bytes": 6584
+      },
+      "fresh_Save40_world_image": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-Save40-fresh-world-image-20261015T2150-v1-closed.json",
+        "sha256": "2366f4602033c7bda5cc388e45aa177347e93cbe6749c21e6e1491f26c6fce68",
+        "bytes": 1379
+      }
+    },
+    "frozen_Save40": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-save39-reload-01/frozen/native-Kino-forest-world-Save40-v1.srm",
+      "sha256": "a78786b8ee4c48bfd7af1de3aa697ec43df465e6d1c74a69f83f1e7fae582471",
+      "bytes": 8192
+    },
+    "baseline_Save39": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+      "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
+      "bytes": 8192
+    },
+    "actual_battle": {
+      "initial_target_name": "Gold Eaglet",
+      "later_target_name": "Red Eaglet",
+      "numeric_enemy_HP_and_slots": "UNKNOWN; ordinary commands used actual named selectors",
+      "party": [
+        "Crono",
+        "Ayla",
+        "Marle"
+      ],
+      "all_survived": true,
+      "rewards": {
+        "EXP": 126,
+        "TP": 4,
+        "Feather": 1
+      },
+      "Aura": {
+        "caster": "Marle",
+        "recipient": "Marle",
+        "HP": [
+          130,
+          242
+        ],
+        "MP": [
+          42,
+          41
+        ]
+      }
+    },
+    "postbattle": {
+      "frame": 6329,
+      "whole11_RAW_pairs_exact": true,
+      "story_held": "7B",
+      "gold_held": 7810,
+      "roster_joined_names_techs_held": true,
+      "inventory_delta": {
+        "index": 26,
+        "item_id": "D3",
+        "quantity": [
+          0,
+          1
+        ],
+        "actual_reward_name": "Feather"
+      },
+      "event_delta": {
+        "offset": "1EE",
+        "before": "0F",
+        "after": "0A",
+        "ownership": "unowned"
+      },
+      "character_raw_deltas_recorded": true,
+      "unknown_character_scratch_fields_NOT_adopted": true
+    },
+    "ordinary_world_return": {
+      "map": "1F3",
+      "XY": [
+        68,
+        88
+      ],
+      "original_result": "exit-taken",
+      "field_control_consumer": true
+    },
+    "persistence": {
+      "save_count": [
+        39,
+        40
+      ],
+      "selected_checksum": 43080,
+      "whole_file_changed_bytes": 73,
+      "selected_slot_changed_bytes": 71,
+      "other_two_slots_whole_exact": true,
+      "other_checksum_entries_unchanged": true,
+      "outside_selected_changes": [
+        {
+          "offset": "1FF0",
+          "before": "EC",
+          "after": "48"
+        },
+        {
+          "offset": "1FF1",
+          "before": "6A",
+          "after": "A8"
+        }
+      ],
+      "all10_saved_regions_match_live_pair": true,
+      "active_HP_MP": {
+        "Crono": [
+          237,
+          40
+        ],
+        "Ayla": [
+          294,
+          38
+        ],
+        "Marle": [
+          213,
+          41
+        ]
+      },
+      "clock_before_hex": "00001d00000000",
+      "clock_after_hex": "00001d00000000",
+      "strict_fresh_reload": {
+        "inputs": 6,
+        "frames": 604,
+        "reads": 11,
+        "bytes": 2218,
+        "all10_saved_regions_exact": true,
+        "cleanup_exceptions": 0,
+        "fresh_child_qualified_before_first_input": true
+      },
+      "fresh_world_image": true,
+      "gameplay_after_Save40_reload": false
+    },
+    "retained_negatives": [
+      "The initial battle scope used final A4/N8 batches where its physical-policy text said N120; whole protocol PASS remains false. Later scopes declared their timing prospectively.",
+      "A possible new form stopped offense. The actual selector later identified Red Eaglet. An unclear sprite/glove association scope closed without a physical final; a new prospective ordinary-UI policy accepted the actual named selector while leaving enemy numeric HP/slot unknown.",
+      "Early forest waypoint, entrance-index and interim-activation candidates failed and remain recorded; original live navigation determined later progress.",
+      "Metadata-only count, baseline-span, stale-view and timestamp mistakes were corrected additively before dependent native work; original failures remain retained."
+    ],
+    "Reptite_Lair_or_Gate_Key_recovery": false,
+    "repair_or_material_consumption": false,
+    "converted_boundary": false,
+    "new_write_ownership": false
   }
 }

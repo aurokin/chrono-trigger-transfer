@@ -13,9 +13,11 @@ gate. Converted summit saves, actual returns and independent release acceptance
 remain open.
 
 The [native SNES festival/Ayla checkpoint](../implementation/native-prehistory-ayla-snes-validation.md)
-now has normal world Saves38/39 and strict ten-region fresh reloads.
+now has normal world Saves38/39/40 and strict ten-region fresh reloads.
 Dreamstone, Gate Key loss and the new party persist; the native Kino consumer
-advances 78→7B and returns to ordinary world control. The DS counterpart and
+advances 78→7B and returns to ordinary world control. A fresh Save39 forest battle
+consumer earns 126 EXP / 4 TP / one Feather, returns to the world and persists through
+Save40 and a strict reload. The DS counterpart and
 converted prehistoric families remain unverified; no transport ownership expands.
 
 ## Implemented capabilities

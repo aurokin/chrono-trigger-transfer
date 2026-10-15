@@ -4,7 +4,8 @@ Recorded October 15, 2026. Ordinary play from the qualified prehistoric Save37
 reached story **78**, acquired Dreamstone, lost the Gate Key and recruited Ayla.
 Normal world **Save38** passes a strict fresh-process comparison for all ten
 mapped saved regions. A later native Kino consumer reaches **7B**, normal
-**Save39** and another exact fresh reload. Converted continuation remains open.
+**Save39** and another exact fresh reload. Its forest battle consumer now has
+normal **Save40** and an exact fresh reload. Converted continuation remains open.
 
 ## Observed story and party changes
 
@@ -91,16 +92,49 @@ two slots remain byte-exact. This includes the earlier Shelter effects, story
 regions match the live pair; only save count changes across the actual save.
 A new process, qualified before boot, restores all ten mapped saved regions
 exactly using the original six-input/604-frame load, without an exception.
-No later image or gameplay from that fresh Save39 process is accepted yet.
+The fresh Save39 forest consumer below is separately qualified.
+
+## Forest consumer and Save40
+
+The fresh Save39 process re-enters map 11A and wins one ordinary forest battle.
+Actual selectors identify Gold Eaglet and later Red Eaglet. The final reward
+screens report **126 EXP / 4 TP / one Feather**. All three active members survive.
+Marle casts one Aura on herself: **130→242 HP**, **42→41 MP**. Enemy numeric HP
+and slots remain unknown; ordinary commands use the actual named selector.
+An earlier battle window retains a timing-protocol negative. Later command scopes
+were declared separately; the victory, paired state and persistence checks are
+recorded independently.
+
+Full paired postbattle observations retain story **7B**, gold **7810**, roster,
+joined state, names and tech flags. The only inventory change is **D3 ×1**
+(the awarded Feather). Event **1EE:0F→0A** remains unowned. Character differences
+are retained as raw evidence; unexplained working bytes gain no canonical meaning
+or converter ownership. A separate ordinary walk exits north to world **1F3
+(68,88)**, verifying postbattle field control.
+
+One normal slot-1 Save40 has SHA-256
+**a78786b8ee4c48bfd7af1de3aa697ec43df465e6d1c74a69f83f1e7fae582471**
+and valid selected checksum **43080**. Seventy-three file bytes change from
+Save39: 71 in slot 1 and only its external checksum at 1FF0/1FF1. The other two
+slots and their checksum entries are byte-exact. All ten saved regions match the
+post-save live pair. Active HP/MP are **Crono 237/40, Ayla 294/38, Marle 213/41**.
+No pre-save world pair was taken, so this does not claim that only the save count
+changed across the save operation.
+
+A distinct process, qualified before its first boot input, loads only the frozen
+Save40 bytes. The original six-input/604-frame boot and eleven full-width reads
+pass the strict comparison for all ten saved regions, without exceptions. Its
+owned image shows the prehistoric world. Gameplay after this fresh Save40 load
+is not yet accepted.
 
 ## Evidence and remaining work
 
 [The machine-readable record](../../data/native_prehistory_ayla_snes_validation.json)
 binds the original 18 proof references and the separately rehashed Kino, Shelter
-and Save39 records. It includes runtime assets, retained failed attempts, full
+and Save39/40 records. It includes runtime assets, retained failed attempts, full
 paired observations, whole-file audits and fresh-load qualifications.
 Raw payloads remain ignored under local-data.
 
-Reptite battles, Gate Key recovery, repair, material consumption, the paired
+Reptite Lair continuation, Gate Key recovery, repair, material consumption, the paired
 DS checkpoint, both converted prehistoric continuations, audio and independent
 release reproduction remain unverified. No profile, mask or planner changes.

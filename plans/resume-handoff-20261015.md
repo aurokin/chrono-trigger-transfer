@@ -1,12 +1,52 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 20:12 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 21:56 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native SNES forest Save40: 21:51 UTC
+
+The fresh Save39 consumer wins one forest encounter, with actual Gold Eaglet
+and Red Eaglet selectors and **126 EXP / 4 TP / one Feather**. One Marle Aura
+restores 130→242 HP for 1 MP. Paired postbattle state retains story 7B, gold 7810,
+roster, joined state, names and tech flags. Event 1EE:0F→0A and unexplained
+character working-byte changes remain unowned. Original navigation exits to
+world 1F3 (68,88), verifying a separate postbattle control consumer.
+
+One normal slot-1 Save40 has valid checksum 43080 and SHA-256
+`a78786b8ee4c48bfd7af1de3aa697ec43df465e6d1c74a69f83f1e7fae582471`.
+Seventy-three file bytes change from Save39: 71 in slot 1 and only 1FF0/1FF1
+outside it; slots 2/3 and their checksum entries hold. All ten saved regions
+match the live pair. Saved active HP/MP are Crono 237/40, Ayla 294/38 and
+Marle 213/41. A distinct process, qualified before boot, loads all ten saved
+regions strictly exactly with six inputs, 604 frames and eleven reads/2218 B.
+Its world image is accepted. No later Save40 gameplay is accepted.
+
+The first battle scope's final-confirmation timing mismatch remains a protocol
+negative. Later scopes declared their UI gates prospectively; hidden enemy HP
+and slots are unknown. Save40 and its exact reload are independently recorded.
+See the [report](../docs/implementation/native-prehistory-ayla-snes-validation.md)
+and [record](../data/native_prehistory_ayla_snes_validation.json) for rehashed proofs.
+
+Both converted summit attempts failed and stopped at KO boundaries. Fresh
+replays from recovery Save53 (DS) and Save52 (SNES) are separately qualified
+against the existing source-specific load cases; the original strict negatives
+remain. Both ordinary Settings screens now show speed 8 at the slow end with
+Wait held. These menu changes are not normal saves or reload-persistence claims.
+The proposed southern shop backtrack from 08F is unproven: its currently
+reachable collision component leads north, so an alternate retreat is under
+source review. No final summit award, story-60 save, actual return or receiving
+consumer is accepted.
+
+Native DS won its first Reptite battle with 360 EXP / 10 TP / one Petal and
+paired story 6C held, then reached a second scripted battle. Corrected original
+DS C2 length 3 and the original movie hook distinguish that continuing scene
+from the earlier incorrect control-return interpretation. Current second-battle
+play is not a completed 6F checkpoint.
 
 ## Native SNES Kino Save39: 20:12 UTC
 

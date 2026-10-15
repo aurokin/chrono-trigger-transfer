@@ -1,12 +1,53 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 14:27 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 15:06 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Examination and gathering observations: 15:06 UTC
+
+The native DS Melchior dialogue returned to ordinary workshop `028`.
+Full-width paired observations confirm story **69 → 6C**, with Bent Blade
+`0050` and Hilt `0051` still present once each. Repaired sword `0052` and
+Dreamstone `500D` remain absent. Inventory, characters, gold, roster, names,
+techniques, keys and all three saved location tuples held against the
+pre-examination snapshot. Local changes remain unowned. This closes the live
+examination observation; ordinary Save34, fresh reload and its receiving
+consumer remain open.
+
+Native SNES reached Chief's Hut `113`, activated actual Ayla-labelled
+dialogue, and followed her invitation into the night gathering `118`.
+The first paired gathering observation retains story **6F** and every mapped
+persistent family except location from Save37. Blank dynamic names visible
+in dialogue were already present in the saved input; the captured name bytes
+held exactly. No name repair or converter ownership is inferred. Recruitment,
+Dreamstone and the later repair remain open. The initial gathering movement
+attempt stopped without movement while Ayla's introductory scene was active;
+that failure is retained.
+
+Converted DS A answered the actual Masamune intent question and reached the
+first boss HUD. That activation closure contains no offensive command; the
+subsequent first phase is still in progress and its award remains unaccepted.
+Converted SNES B finished the intervening Goblin/Free Lancer encounter:
+paired rewards confirm **135 EXP / 8 TP / 365 G**, Marle's level increase and
+gold **17801 → 18166**. Story **5D**, inventory and other recorded persistent
+families held. Event **1CF:80 → 00** and **1EE:15 → 4E** remain unowned.
+Its later ladder ascent does not yet establish summit arrival or a final save.
+
+The following closed local proof identities were rehashed before curation.
+They are historical evidence, not current input authority:
+
+- `source-agent-A4172-Child-activation-v1-independent-fileonly-proof-v1.json`, SHA-256 `9f8a3570f0588e386753b9350dcb451630b99027356a2b5347f0d7f0b97d4b47` (91613 bytes).
+- `source-agent-B6463-08F-reward-copyback20x900-v1-independent-proof-v2.json`, SHA-256 `f2881d9359b13491ba3f93e7e44b7463d3190e36c48b25308e44cd459c797837` (2518 bytes).
+- `ds-native-hilt69-D12142-Melchior-examination-dialogue-20261015T1451-v1-final-v1.json`, SHA-256 `d1fabf38367ddae8c8e20105bcfe5c5eb1cffed0550c5c8487542690013eb70f` (2243 bytes).
+- `ds-native-hilt69-D12142-Melchior-examination-dialogue-20261015T1451-v1-independent-file-only-reopen-v1.json`, SHA-256 `f03ecd8106f9fa2d20f219d8fe4e7b452e9525f4b1fa7ef471150c5ca20cb63a` (2016 bytes).
+- `root-T604-IokaChief113-route-20261015T1438-v1-closed.json`, SHA-256 `7b803d60449ae1ac7bf6e8a34d47985fb2597d4ea8b8cf5b02e7e660978c1c29` (5993 bytes).
+- `root-T1564-Ayla-activation-20261015T1500-v1-closed.json`, SHA-256 `8003a4fe69f96737145b6807a6c35df180c0314f13c718fb7e6c25d80d05482c` (2089 bytes).
+- `root-T2052-festival-observe-20261015T1503-v1-closed.json`, SHA-256 `43fbef8fe2998439a4869b590ba42f751827ca571b68bf39f13fc2aab6e13d05` (4844 bytes).
 
 ## Native SNES prehistoric world save: 14:27 UTC
 

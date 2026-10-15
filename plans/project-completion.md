@@ -82,8 +82,12 @@ award/save/return endpoints; one native DS Mid-Potion restored Lucca from 84 to
 boundary remains open; the SNES Melchior purchase prompt has been declined and
 dismissed, followed by measured field movement, a normal world exit and Save35.
 That save passed a fresh-process reload with all ten mapped persistent regions
-exact. Converted SNES has also won and copied back its Free Lancer battle
-rewards; its summit endpoint remains pending.
+exact. Native SNES subsequently reached the End of Time and used its fountain;
+paired captures confirm the exact seven-character HP/MP restoration with all
+other bytes held. Converted SNES has won and copied back its Free Lancer rewards
+and later reached its Ogan/Goblin reward screen. Converted DS has won one Ogan
+encounter and qualified its copied-back resources; another encounter is staging,
+with Marle below the attack floor. Both summit endpoints remain pending.
 
 [Draft PR 1](https://github.com/aurokin/chrono_trigger_transfer/pull/1) and
 [draft PR 2](https://github.com/aurokin/chrono_trigger_transfer/pull/2) contain the

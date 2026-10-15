@@ -1,12 +1,67 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 04:44 UTC on October 15 (October 14 in Denver).
+Checkpoints and observations through 05:54 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 05:54 UTC
+
+These are dated observations, not a stopped-session checkpoint. Later native
+work is active; consult the current journals before sending input.
+
+- Converted DS A won its Ogan encounter, then displayed **64 EXP, 4 TP and
+  160 G**. A fresh paired field-layout observation confirms HP **207/87/216**,
+  MP **28/40/30** and Mid-Potion stock **2**, establishing both earlier doses'
+  cumulative debit. The first reward capture stopped on event `1EE:05→50`;
+  that negative remains intact. Separate source tracing identifies a packed
+  working-flag mask, without proving the current cause or granting ownership.
+  Fresh captures qualify the current RAW value `50` independently. The original
+  `where` low-byte leader operand does not establish full actor identity or
+  geometry. Reward clearance and a field image also did not establish menu
+  control: X produced no menu, and another Ogan/Goblin encounter subsequently
+  staged. No field medicine was consumed. Marle remains below the attack floor;
+  healing in the next readable battle UI is pending.
+- Converted SNES B won its Ogan/Goblin encounter and reached **64 EXP** at
+  **28428 / 648**. One source-qualified Fire spent **2 MP**, followed by one
+  physical Attack against a named Ogan. Exact damage and universal armor-removal
+  behavior were not established. HP remained **123/185/200**, MP **34/38/34**.
+  While the Tech panel hid the HUD, paired reads of the original HUD's working
+  HP words established the same values; the **100 HP floor was retained**.
+  Target slot 03 was separately identified as Ogan from its actual byte and the
+  original name table. Reward dismissal/copy-back remains a later operation.
+- Native DS D remains at **20998 / 674**, with blank commands. Read-only
+  observations establish class-12 counter bytes **16/30/38**, flags `01/01/01`,
+  and both sampled timer-skip gates clear. Source tracing locates the generic
+  timer array's completion setter; it does not prove current execution or why
+  the commands are blank. These are the first counter values observed, so
+  earlier waits do not establish a lack of counter progress. No further attack
+  was issued; woods completion and Save33/fresh reload remain open.
+- Native SNES T continued from Save35 through Medina `024` and its wardrobe
+  gate to End of Time `1D0`. Complete paired captures preserve all persistent
+  families except the declared location change; locals remain runtime evidence.
+  The fountain subsequently displayed **HP/MP restored!**. Before/after pairs
+  match the original script's exact HP/MP effect for all seven characters, with
+  every other captured byte unchanged. Active HP is **277/228/265**, MP
+  **38/40/42**. The first interaction at the wrong sub-tile Y produced no text
+  or effect and is retained as a negative. Ordinary saving of the recovered
+  state and prehistoric travel remain pending.
+
+Local proof identities for this section, in the summit audit or native Melchior
+runtime directories respectively:
+
+- `source-agent-A32561-endpoint-readonly-v1-independent-fileonly-proof-v1.json`, SHA-256 `f0c9cb8f599fe1f81dc2f4715936f85d7b35586e8874ed19877a673affd467ef` (44065 bytes).
+- `source-agent-B27908-Ogan-physical-response12x600-v1-independent-proof.json`, SHA-256 `36a06a30905fba34018667caa643501d256e49eb52941d69d83a49572c061709` (13981 bytes).
+- `ds-native-hilt69-D20998-timer-gates-readonly-20261015T0544-v1-actual-closed-summary-v1.json`, SHA-256 `a8d29da7eec71cc4a73e17c78fa63ab002a4a47cd52f2a8b4993ce09041bb458` (5137 bytes).
+- `root-T1322-Medina024-closed-20261015T0452-v1.json`, SHA-256 `6d6bcd108a8d2a2de21ad4ee9d275b2e91821832f4894caf777ff4b662e76c7d` (4825 bytes).
+- `root-T2316-EoT-gate-closed-20261015T0508-v1.json`, SHA-256 `c479f982a2c7371fb0ea616eff9af11f9261b4a5cf7d28f4f177130e24a0d359` (4150 bytes).
+- `root-T3218-fountain-heal-closed-20261015T0552-v1.json`, SHA-256 `37d043ee8cadb78294a9bc72d05e45d27a6f5a5b49ce97a8b207434934e7ecb5` (4902 bytes).
+
+These observations add no converter write ownership and close no campaign or
+independent-release gate.
 
 ## Later gameplay observations: 04:44 UTC
 

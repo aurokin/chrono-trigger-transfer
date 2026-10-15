@@ -19,8 +19,12 @@ Later native controls have also reached the SNES festival/Ayla story-78 world
 checkpoint, Kino story-7B consumer and a post-load forest battle, with normal
 Saves38/39/40 and strict fresh reloads
 ([evidence](../implementation/native-prehistory-ayla-snes-validation.md)). Its DS
-counterpart, Reptite battles, Gate Key recovery, repair and both converted
-prehistoric routes remain open. Native controls do not close the active summit transport gate.
+festival/Ayla counterpart, Reptite Lair, Gate Key recovery, repair and both
+converted prehistoric routes remain open. The native DS route has separately
+reached paired story6F after both introductory scripted battles; its normal
+Save36 and fresh reload remain open
+([evidence](../implementation/native-melchior-postload-ds-validation.md)).
+Native controls do not close the active summit transport gate.
 
 ## Next work blocks
 

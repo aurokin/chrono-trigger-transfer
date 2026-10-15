@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-10-15",
-  "scope": "Native DS post-load Melchior response, declined shop, ordinary world Save35 and source-specific fresh-process reload; strict comparison remains negative.",
+  "scope": "Native DS post-load Melchior response, declined shop, ordinary world Save35 and source-specific fresh reload; later ordinary play reaches paired native scene endpoint6F. The original strict comparison remains negative. A later ordinary menu consumer uses one Mid Ether and one Ether and returns to the field; post-item RAW state and Save36 remain unobserved.",
   "status": "native_bounded_consumer_save_and_qualified_reload",
   "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
   "prior_curated_record": "data/native_melchior_examination_ds_evidence.json",
@@ -108,7 +108,8 @@
     "original_strict_reload_pass": false,
     "converted_lineage": false,
     "repair_or_material_consumption": false,
-    "transport_write_expansion": false
+    "transport_write_expansion": false,
+    "downstream_scene_6F_paired_state": true
   },
   "observations": {
     "postload_consumer": {
@@ -271,14 +272,281 @@
         65,
         1
       ],
-      "post_reload_gameplay_not_tested": true
+      "post_reload_gameplay_not_tested": false
     }
   },
   "limitations": [
     "One native DS consumer; converted receiving families and repair remain unverified.",
     "Exact serialized eight-byte character prediction is source-specific; meanings remain unknown and no general mask is adopted.",
     "Original strict full-byte negative retained.",
-    "Audio, later campaign progression and independent release reproduction remain unverified."
+    "Audio, progression beyond the paired6F scene endpoint, converted consumers and independent release reproduction remain unverified."
   ],
-  "payload_policy": "Only derived findings and provenance; raw saves, ROMs, screenshots and traces remain ignored local data."
+  "payload_policy": "Only derived findings and provenance; raw saves, ROMs, screenshots and traces remain ignored local data.",
+  "downstream_native_6F_scene": {
+    "date": "2026-10-15",
+    "observed_frame": 24968,
+    "sources": {
+      "paired_state": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-capture-pair-qualified-v1.json",
+        "sha256": "e2eb9b8b2930abb51e7bc5698da75ef7d3461566d60baccdbd23503ce89d17e4",
+        "bytes": 38610
+      },
+      "whole": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-whole-v2.json",
+        "sha256": "bd96b8aea88ffcd0e1fd407f85d57290f52fe3eeb5509e1992d69d274c430969",
+        "bytes": 5577
+      },
+      "final": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-final-v2.json",
+        "sha256": "949aff992f31f64bdca65a07decf3b706e1426c9682c3b436e4f3f2e9e810935",
+        "bytes": 1573
+      },
+      "retired": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-retired-v1.json",
+        "sha256": "8b8cfa242d5d469e8f67ae511bf38ea23268fcc6a0b63c63490c921d29e0fb60",
+        "bytes": 1025
+      },
+      "independent_reopen": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-independent-fileonly-reopen-v2.json",
+        "sha256": "fccdf459c662327f9b324e3d859c6f00f09f43a9d152364de20ed47a5eb7bba1",
+        "bytes": 3789
+      },
+      "copy1": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-capture1-postqualified-v1.json",
+        "sha256": "7fc801402d7d693f2dd6bcc5abf90417db1d7d876fc6b0170718accdd313acfd",
+        "bytes": 17170
+      },
+      "copy2": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-scene-endpoint-RAW-PREP-20261015T2234-v1-capture2-postqualified-v1.json",
+        "sha256": "34db333019943ceaa1425677dc04a7eac4d79c23ab10dd5a7baa82e9ce0a4d57",
+        "bytes": 17170
+      },
+      "first_battle_reward_pair": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D11228-Reptite-reward-copyback-20261015T2042-v1-capture-pair-qualified-v1.json",
+        "sha256": "6f0f178c2de77b0b9ce927ecab3c0af413418c4c80e5d96d3981a9353d5b59ca",
+        "bytes": 19314
+      },
+      "second_battle": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D15344-second-scripted-battle-20261015T2118-v1-whole-v1.json",
+        "sha256": "7ad2dee7c2fd5ac09706622d18564cc58859751f0f5059b9a7279db7522995a7",
+        "bytes": 192447
+      },
+      "second_rewards": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D21148-second-reward-only-20261015T2205-v1-whole-v1.json",
+        "sha256": "89e4e836a31d8554f42d741c58042fee696af9f2002af67659b0e2e7d60b85b5",
+        "bytes": 9973
+      },
+      "default_name_acceptance": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D22624-default-Ayla-name-20261015T2221-v1-whole-v1.json",
+        "sha256": "548675779b789d8e34c1c2df949821ae303b211304f1b904e9177a74c8b77305",
+        "bytes": 4113
+      },
+      "last_dialogue": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D24596-scene-continuation-20261015T2231-v1-whole-v1.json",
+        "sha256": "4dee96ce9f4ffd932597d7e240069b3468fed8c3709591103c0e7cae3a834713",
+        "bytes": 8624
+      }
+    },
+    "route": "Ordinary native play from the separately qualified fresh Save35 through the End of Time, both scripted prehistoric battles, the movie and Ayla introduction.",
+    "battle_rewards": [
+      {
+        "EXP": 360,
+        "TP": 10,
+        "Petal": 1,
+        "growth": "Lucca reaches level15"
+      },
+      {
+        "EXP": 288,
+        "TP": 8,
+        "Petal": 1,
+        "learning": "Marle learns Cure"
+      }
+    ],
+    "naming": {
+      "actual_displayed_name": "Ayla",
+      "actual_accept_control": "START Accept",
+      "accepted_via": "One Start4 followed by neutral120",
+      "all_fullwidth_name_bytes_held_from_6C": true,
+      "Ayla_join_claim": false
+    },
+    "paired_state": {
+      "copies": 2,
+      "observed_families": 12,
+      "every_full_width_RAW_pair_exact": true,
+      "physical_reads": 30,
+      "returned_bytes": 6922,
+      "explicit_status_calls": 2,
+      "pause_calls": 2,
+      "story_before": "0x6C",
+      "story_after": "0x6F",
+      "primary_map": "0x111",
+      "primary_tuple": [
+        15,
+        4,
+        1
+      ],
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "active_HP_MP": {
+        "Crono": {
+          "HP": 236,
+          "MP": 0
+        },
+        "Marle": {
+          "HP": 208,
+          "MP": 6
+        },
+        "Lucca": {
+          "HP": 162,
+          "MP": 30
+        }
+      },
+      "gold": 11182,
+      "gold_held_vs_first_reward": true,
+      "second_battle_active_EXP_delta_each": 288,
+      "second_battle_active_TP_delta_each": 8,
+      "second_battle_Robo_Frog_EXP_delta_each": 216,
+      "Marle_single_count": [
+        3,
+        4
+      ],
+      "Marle_single_mask": [
+        "0xE0",
+        "0xF0"
+      ],
+      "Petal_id": "0x5001",
+      "Petal_count": [
+        1,
+        2
+      ],
+      "unowned_event_1EE": [
+        "0x73",
+        "0x33"
+      ],
+      "all_temporal_byte_differences_recorded_in_proof": true,
+      "locals_runtime_only": true
+    },
+    "canonical_consumable_stock": {
+      "Potion": 4,
+      "MidPotion": 6,
+      "HiPotion": 0,
+      "Ether": 3,
+      "MidEther": 1,
+      "HiEther": 0,
+      "Panacea": 7,
+      "AthenianWater": 3,
+      "Shelter": 0
+    },
+    "acceptance": {
+      "story_6F_observed_in_source_qualified_saved_region": true,
+      "ordinary_field_control": false,
+      "normal_Save36": false,
+      "fresh_Save36_reload": false,
+      "converted_lineage": false,
+      "transport_write_expansion": false
+    },
+    "limits": [
+      "Scene endpoint only; ordinary field control, normal Save36 and fresh reload remain open at this observation.",
+      "Original strict character reload negatives remain negative; source-specific predictions do not become a general mask.",
+      "Event1EE, runtime locals and unexplained raw character differences remain unowned.",
+      "Original script PC and complete naming consumer were not observed; actual UI name acceptance is recorded separately.",
+      "An exclusive-path collision during file-only endpoint closure was corrected additively; its failed packaging receipt remains bound by the final/reopen evidence. No additional native input or read occurred during that correction."
+    ],
+    "postscene_MP_menu_consumer": {
+      "sources": {
+        "whole": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-field-MP-resupply-20261015T2241-v1-whole-v1.json",
+          "sha256": "a3fbd13a241990a5159f9b952fa58382426fc4e8f0a92099c4efdbd86ef3d15f",
+          "bytes": 29993
+        },
+        "final": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-field-MP-resupply-20261015T2241-v1-final-v1.json",
+          "sha256": "e854c722c3ca69e4b559ec9bf51c16713cce3a744a5ae7c7ba9c6a788715ae72",
+          "bytes": 1502
+        },
+        "retired": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-field-MP-resupply-20261015T2241-v1-retired-v1.json",
+          "sha256": "31e4274af237107ca19f2523daff93f7149320a733fb2a1af87073da06bdf0ad",
+          "bytes": 2561
+        },
+        "current": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-field-MP-resupply-20261015T2241-v1-current-v1.json",
+          "sha256": "5c833bc930096fca0e92c33802d24e11a0412467eca3e1590228aae8074315c9",
+          "bytes": 2329
+        },
+        "independent_reopen": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-field-MP-resupply-20261015T2241-v1-independent-fileonly-reopen-v1.json",
+          "sha256": "995efdc95377a73e2117afb67d6360c4ec30138d1b32157596bddadaf49f7d2c",
+          "bytes": 3605
+        },
+        "dose_ledger": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6F-D24968-field-MP-resupply-20261015T2241-v1-single-dose-actual-IMAGEONLY-ledger-v1.json",
+          "sha256": "1ac11ab1ca78194e6d87c1f8400463041711852e2c05668dbbe077a5645a9425",
+          "bytes": 2066
+        },
+        "dose1_image": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-postload-world35-reload-20261015T1633-v1/screenshots/0271-game-261015-164419.png",
+          "sha256": "484d2c0ba084d998037070029b0850fdf6aed0edf00ce2c19cc61e89a9dba046",
+          "bytes": 31624
+        },
+        "dose2_image": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-postload-world35-reload-20261015T1633-v1/screenshots/0279-game-261015-164706.png",
+          "sha256": "c6d6d3dcfe1076d41fe4d5e8b93061236ca9803a889a7a58d1f1134856815e35",
+          "bytes": 31605
+        },
+        "field_return_image": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-postload-world35-reload-20261015T1633-v1/screenshots/0283-game-261015-164832.png",
+          "sha256": "121d808f30c27eaada8f764410f66b0bcb7eb4c8fa8d18229005387d91df0aa1",
+          "bytes": 39588
+        }
+      },
+      "endpoint_frame": 26292,
+      "endpoint_separate_actual_clock_UTC": "2026-10-15 22:48:42 UTC",
+      "ordinary_titled_Main_opened": true,
+      "doses": [
+        {
+          "item": "MidEther",
+          "recipient": "Crono",
+          "MP_before": 0,
+          "MP_after": 30,
+          "stock_before": 1,
+          "stock_after": 0,
+          "effect_frame": 25620,
+          "qualification": "IMAGEONLY actualCrono30/36MP+MidEtherStock0; allotherHPMPheld"
+        },
+        {
+          "item": "Ether",
+          "recipient": "Marle",
+          "MP_before": 6,
+          "MP_after": 16,
+          "stock_before": 3,
+          "stock_after": 2,
+          "effect_frame": 26070,
+          "qualification": "IMAGEONLY actualMarle16/40MP+EtherStock2; Crono30MP/Lucca30MP andHPallheld"
+        }
+      ],
+      "first_dose_effect_confirmed_before_second": true,
+      "all_HP_and_other_MP_held": true,
+      "final_active_MP": [
+        30,
+        16,
+        30
+      ],
+      "returned_to_recognized_field": true,
+      "inputs": 37,
+      "frames": 1324,
+      "images": 20,
+      "added_memory_reads": 0,
+      "added_status_queries": 0,
+      "original_CLI_internal_status_counts": "UNKNOWN separately",
+      "postitem_saved_RAW": "UNOBSERVED",
+      "movement_control": "UNTESTED",
+      "normal_Save36": false,
+      "fresh_Save36_reload": false,
+      "converter_ownership_change": false
+    }
+  }
 }

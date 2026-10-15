@@ -46,7 +46,40 @@ exit 2 on the eight previously predicted character bytes. That failure is kept.
 A separate paired observation matches all twelve source-specific region
 predictions and all seven canonical characters, with every other byte exact.
 No additional field-location cleanup exception was needed. The endpoint image
-shows world 1F0; later gameplay after this second reload was not tested.
+shows world 1F0. Later ordinary play from this reload reaches the bounded
+scene endpoint below; its original strict negative remains unchanged.
+
+## Later native scene endpoint 6F
+
+Ordinary play through the End of Time reaches both scripted prehistoric battles.
+Their actual rewards are 360 EXP / 10 TP / one Petal, then 288 EXP / 8 TP / one
+Petal. Lucca reaches level 15 and Marle learns Cure. The original movie plays,
+and the actual name screen displays Ayla with START Accept. One Start4 accepts
+that displayed name; all full-width name bytes remain unchanged from the 6C source.
+
+At frame 24968, two source-qualified copies match in all twelve observed regions.
+The pair uses 30 reads / 6922 bytes / two explicit status calls, with the first
+copy fully qualified before the second. It confirms story **6C→6F**, active party
+Crono/Marle/Lucca, primary location 111 (15,4,1), and unchanged gold 11182. Against
+the first reward pair, each active member gains 288 EXP / 8 TP, Robo and Frog
+each gain 216 EXP, the Petal count rises 1→2, and Marle's single-tech count/mask
+change 3→4 / E0→F0. All temporal byte differences remain recorded in the proof.
+Event 1EE:73→33, runtime locals and unexplained character bytes remain unowned.
+
+This records a scene endpoint. Ordinary field control, normal Save36, its fresh
+reload and converted receiving behavior are not accepted by this observation.
+No transport write ownership expands. The corrected endpoint closure retains a
+file-only packaging failure separately; that correction used no further native
+inputs or reads.
+
+A later ordinary menu consumer opens the titled Main menu, uses one Mid Ether
+on Crono (MP0→30, stock1→0), then one Ether on Marle (MP6→16, stock3→2).
+The first dose's MP increase and stock debit were observed before the second.
+HP and the other MP values hold. The menu closes to the recognized field at
+frame26292, with MP30/16/30. This takes 37 inputs / 1324 frames / 20 images,
+with no added memory reads or status queries; the original CLI's internal
+status count is unknown. These item effects are image observations. Post-item
+RAW state, movement, normal Save36 and its fresh reload remain untested.
 
 ## Evidence and limits
 
@@ -56,5 +89,5 @@ file-only reopens, and ordinary saved-file audit. A file-only reopen verifies
 recorded evidence; it is separate from loading a game in a new process.
 
 This is one native DS consumer. Converted receiving families, paired transport,
-repair, material consumption, audio, later campaign progression and independent
-release reproduction remain unverified.
+repair, material consumption, audio, progression beyond the paired 6F scene
+endpoint and independent release reproduction remain unverified.

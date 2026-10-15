@@ -1,12 +1,35 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 21:56 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 22:50 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native DS paired scene endpoint 6F
+
+Ordinary play from qualified fresh Save35 wins both scripted introductory
+prehistoric battles: 360 EXP / 10 TP / one Petal, then 288 EXP / 8 TP / one Petal.
+Lucca reaches level15 and Marle learns Cure. The movie and Ayla introduction
+continue through the actual default-name UI, accepted with its visible START
+control. At24968, a separately selected pair of twelve full-width regions agrees
+exactly (30 reads / 6922 B / two explicit status calls), confirming **6C→6F**.
+All full-width names hold, party remains Crono/Marle/Lucca, primary pose is111
+(15,4,1), gold11182 holds, and the second Petal is present. Event1EE:73→33,
+runtime locals and unexplained raw character changes remain unowned.
+
+The paired endpoint has HP/MP C236/0, M208/6, L162/30, three Ethers and one Mid
+Ether. A later ordinary titled-Main consumer uses one Mid Ether on Crono and
+one Ether on Marle, with both actual MP increases and stock debits checked
+separately. It returns to the recognized field at26292 with MP30/16/30 and
+unchanged HP (37 inputs / 1324 frames / 20 images; no added RAM or status query).
+Post-item RAW state, movement, ordinary world Save36 and its fresh reload remain
+open. No converted or converter ownership claim is made. The record retains the original strict
+character reload negative and the corrected file-only endpoint closure.
+See the [report](../docs/implementation/native-melchior-postload-ds-validation.md)
+and [record](../data/native_melchior_postload_ds_validation.json).
 
 ## Native SNES forest Save40: 21:51 UTC
 
@@ -24,7 +47,14 @@ outside it; slots 2/3 and their checksum entries hold. All ten saved regions
 match the live pair. Saved active HP/MP are Crono 237/40, Ayla 294/38 and
 Marle 213/41. A distinct process, qualified before boot, loads all ten saved
 regions strictly exactly with six inputs, 604 frames and eleven reads/2218 B.
-Its world image is accepted. No later Save40 gameplay is accepted.
+Its world image is accepted. Later active work re-enters the forest and reaches
+a Kilwala/Winged Ape encounter. That second battle is still in progress; no
+second reward, Save41 or later reload is accepted. Its ignored finite battle
+plan is `root-T4620-native-forest-Kilwala-WingedApe-battle-20261015T2224-v1-plan.json`
+(SHA256 `7d983a966c5860946fdf9f50e05f007ad8a4bd851938b9e25973f27b7dbf1f51`,
+16930 B) under the native-Melchior runtime directory. Recover its current
+journal, receipts and actor locks before any further input; this dated handoff
+does not replace the current-source and paused-prefix checks.
 
 The first battle scope's final-confirmation timing mismatch remains a protocol
 negative. Later scopes declared their UI gates prospectively; hidden enemy HP
@@ -37,9 +67,14 @@ replays from recovery Save53 (DS) and Save52 (SNES) are separately qualified
 against the existing source-specific load cases; the original strict negatives
 remain. Both ordinary Settings screens now show speed 8 at the slow end with
 Wait held. These menu changes are not normal saves or reload-persistence claims.
-The proposed southern shop backtrack from 08F is unproven: its currently
-reachable collision component leads north, so an alternate retreat is under
-source review. No final summit award, story-60 save, actual return or receiving
+The original west-side08F backtrack led into a component that returns north.
+Both replays instead reach094 through the095 north exit. Their next094→090
+attempts stop at encounter formation. SNES has an actual Bellbird battle; the
+DS endpoint has reached command cards, with the target name still unqualified.
+The source-only remaining retreat candidate
+is090→096→093→08F east(30,4)→092→08E exit2→091(11,2 level1)→world1F1→Dorino08B.
+These remaining segments and shop access have not been played successfully.
+No final summit award, story-60 save, actual return or receiving
 consumer is accepted.
 
 Native DS won its first Reptite battle with 360 EXP / 10 TP / one Petal and

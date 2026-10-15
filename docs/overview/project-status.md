@@ -12,12 +12,19 @@ observations and screenshots add no story write ownership or completed campaign
 gate. Converted summit saves, actual returns and independent release acceptance
 remain open.
 
+The [native DS continuation](../implementation/native-melchior-postload-ds-validation.md)
+now reaches a paired story-6F scene endpoint after both scripted prehistoric
+battles and Ayla's name screen. Marle's Cure, the second Petal and unchanged
+full-width names are observed. A later ordinary menu consumer restores MP with
+two inspected single item uses and returns to the field. Normal Save36, fresh
+reload and converted prehistoric acceptance remain open.
+
 The [native SNES festival/Ayla checkpoint](../implementation/native-prehistory-ayla-snes-validation.md)
 now has normal world Saves38/39/40 and strict ten-region fresh reloads.
 Dreamstone, Gate Key loss and the new party persist; the native Kino consumer
 advances 78→7B and returns to ordinary world control. A fresh Save39 forest battle
 consumer earns 126 EXP / 4 TP / one Feather, returns to the world and persists through
-Save40 and a strict reload. The DS counterpart and
+Save40 and a strict reload. The DS festival/Ayla counterpart and
 converted prehistoric families remain unverified; no transport ownership expands.
 
 ## Implemented capabilities

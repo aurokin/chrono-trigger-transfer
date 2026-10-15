@@ -1,6 +1,6 @@
 # Shared-campaign completion execution ledger
 
-Updated October 9, 2026. [Status](../docs/overview/project-status.md) ·
+Updated October 15, 2026. [Status](../docs/overview/project-status.md) ·
 [Task board](task-board.yaml) · [Campaign protocol](campaign-transport.md)
 
 The completion target is ordinary SNES ↔ DS continuation from the opening
@@ -15,8 +15,8 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
 | Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; outage requires fresh ascent replay |
-| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers, world saves/reloads and Tata non-repeat controls retained locally; static `66 → 69` producers identified | Curate the Medal evidence and qualify its actual converted family; paired native Hilt producers/consumers, resource/battle controls and exact coupled event/location/item ownership, then both actual converted orders |
-| Masamune repair, prehistoric and Magus | Proposed packages | Native boundaries, Ayla/party changes, material/item accounting, portals and battle consumers; both directions and contrasts |
+| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers and recorded Hilt `66 → 69` producers retained; native DS Frog no-repeat observed. Source/evidence work is isolated in draft PRs 1–2 | Curate and review those records; actual converted families and both return orders; DS healing, woods encounter and Save33 reload; exact coupled ownership remains a separate gate |
+| Masamune repair, prehistoric and Magus | Native SNES Melchior `69 → 6C`, Save34 and fresh reload recorded in draft PR 2; subsequent post-load conversation and purchase-prompt dismissal observed | Paired DS examination, broader consumer acceptance, repair `0x81` / Save52, Ayla/party changes, material accounting, portals, battle consumers and both converted orders |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
 | Late quests, Black Omen and ordinary ending | Proposed packages | Optional-history contrasts, treasure upgrades and dependencies, final progression and ending consumers |
@@ -63,7 +63,7 @@ requires original matching `5D` sidecars/templates, complete Bent Sword
 accounting and actual played `60` converted outputs in both orders. Converted
 gameplay acceptance remains open.
 
-The October 9 outage ended all four active emulator processes. Sources, input
+The October 9 outage ended all four then-active emulator processes. Sources, input
 copies and working save files remain byte-exact; no summit or Hilt source save
 was created by those interrupted runs. Converted DS reached the combined battle
 with boss HP 2051/3600 at frame 65407; the last physical attack was pending.
@@ -73,11 +73,18 @@ at 3270 but the native matcher was `FFFF`, so no entrance A was sent. Native
 SNES stopped after its strict source-exact boot at 604, before resource use.
 Captures are retained observations, not restorable game state or normal saves.
 
-Fresh recovery starts from immutable normal Tata/Medal saves and must qualify
-every replay checkpoint. Resolve the SNES status and DS entrance predicates
-before dependent actions. Preserve old sessions and their historical revision
-bindings. The [October 9 handoff](resume-handoff-20261009.md) identifies the
-sources, completed code integration and remaining recovery work.
+That outage record remains historical. Fresh sessions have since replayed from
+immutable normal saves, and their evidence keeps the original source and process
+bindings. The [October 15 handoff](resume-handoff-20261015.md) records the latest
+dated continuation checkpoint: both converted summit ascents still lack their
+award/save/return endpoints; the DS consumables menu is open but healing has not
+occurred; the SNES Melchior purchase prompt has been declined and dismissed.
+
+[Draft PR 1](https://github.com/aurokin/chrono_trigger_transfer/pull/1) and
+[draft PR 2](https://github.com/aurokin/chrono_trigger_transfer/pull/2) contain the
+isolated source/evidence changes. These observations do not accept the converted
+Hilt, Melchior or repair families, or close a campaign completion gate. Preserve
+the earlier failed attempts and their historical revision bindings.
 
 ## Completion gates
 

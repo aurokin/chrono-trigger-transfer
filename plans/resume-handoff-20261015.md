@@ -1,12 +1,42 @@
 # October 15 continuation checkpoint
 
-Checkpoint taken at 00:20 UTC on October 15 (October 14 in Denver).
+Checkpoints taken at 00:20 and 01:08 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
+## Later checkpoint: 01:08 UTC
+
+The later complete local record is
+`local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261015-0108-closed-v69.json`,
+SHA-256 `677f2df8bb0e3430944f1e477afa39d6abd509e36b0dd78d5e055078f9ae565f`
+(321249 bytes). Its writer verified 1046 referenced files and exact closed
+journals. All covered operations completed and their input budgets were retired.
+New source-only designs remain unissued. These records preserve evidence, not
+restorable emulator state; consult subsequent local closures before any input.
+
+| Lineage | Closed frame / input count | New observation | Remaining boundary |
+|---|---|---|---|
+| A | 28863 / 658 | A zero-frame probe returned 14 matching reads, 62 bytes and two paused statuses. Game flags, the request DWORD and WORD8 were zero | Battle phase, cache, readiness and field control remain unknown. Crono 80 HP and Lucca 88 HP remain below the current battle floor of 100 |
+| B | 22738 / 534 | Up16 then NONE1 moved the paired field Y from `16FF` to `15FF`; map `093`, slot `02`, X `2B80`, floor `01` and masks `3F1F` held. Ten persistent saved families held; runtime locals changed | Current cell is `(43,21)`, at the northern edge of the retained strip. Further map-plane sampling is prepared; ladder acceptance, award, save/reload and returns remain open |
+| D | 17308 / 602 | A4 then NONE120 opened the readable Inventory/Consumables page with Athenian Water highlighted. All twelve saved families held | No recipient, confirmation, consumption or healing. Lucca remains 84 HP / 2 MP; nine Mid Potions and two Mid Ethers remain available |
+| T | 1572 / 29 | Down4 visibly selected No at Melchior's purchase prompt; A4 then NONE120 dismissed the prompt. All eleven saved families held | This records the post-load conversation and visual dismissal. Field control, broader no-repeat acceptance, paired DS examination and repair remain unverified |
+| M | 12159 / 225 | Parked; unchanged journal | Remaining growth/accessory experiments |
+
+The A read-only probe's first wrapper imported an older reader. Its model setup
+had substituted the selected reader and masked that startup mismatch. Root review
+caught the error before release or native execution. The unrun packet and earlier
+model results remain retained with their startup qualification withdrawn. The
+corrected packet pins the actual reader before import and checks it again after
+import; eighteen reader controls and eight startup/pipeline cases passed before
+the actual observation. No attack or confirmation was sent under that probe.
+
+The earlier checkpoint below remains a historical snapshot. Its statements about
+unreadable menus and incomplete prompt rendering are superseded only by the
+specific later observations above. None establishes new converter ownership.
+
 ## Resume from the closed evidence
 
-The latest complete local checkpoint is
+The earlier complete local checkpoint is
 `local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261015-0020-closed-v66.json`,
 SHA-256 `52b2ac312e06ff861d25e2bf7872ea9a0f338eeb869fb873bf09a9055a113f63`
 (226852 bytes). Its writer verified 951 referenced files and exact closed action

@@ -1,12 +1,50 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 13:31 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 14:27 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native SNES prehistoric world save: 14:27 UTC
+
+The native SNES descent reached world `1F3` and completed an ordinary slot-1
+**Save37**. A distinct fresh process then passed the original strict comparison
+for **all ten mapped regions**. The new process was qualified before its first
+boot input; a later owned image and paired original position reads confirm the
+prehistoric world at **49,89**, tuple **(49,89,1,18)**. Field coordinates returned
+by the same reader are not adopted on the world map.
+
+The preceding four-Kilwala reward observation confirms **168 EXP / 8 TP**, Petal
+**3 → 4**, the one battle Tonic **21 → 20**, and **126 EXP** each for reserve
+Robo and Frog. Gold **7810**, story **6F**, roster, joined state, names and
+techniques held. Event **1EE:30 → 0F** remains unowned. The saved and reloaded
+active resources are **131/142/131 HP**, **8/35/38 MP**.
+
+The frozen 8192-byte Save37 file has SHA-256
+`397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265`.
+Its audit finds **118 changed bytes** from Save36, valid selected checksum,
+byte-exact slots 2 and 3, and only the documented selected checksum bytes
+`1FF0..1FF1` changed outside slot 1. All ten post-save mapped regions match the
+frozen file exactly. The fresh reload used the original six-token, 604-frame
+sequence and returned exit 0 with every mapped region exact.
+
+This accepts the native SNES prehistoric world save/reload boundary. Ayla
+recruitment, Ioka continuation, Dreamstone, repair, paired DS evidence and both
+converted prehistoric continuations remain open. It closes no broader campaign
+or independent-release gate and grants no converter write ownership.
+
+Local proof identities under the native Melchior runtime directory were rehashed
+before curation:
+
+- `root-T33322-southMountain-Kilwala-battle-20261015T1248-v1-closed.json`, SHA-256 `2c6ff56142ae545665cfae8449a60be378fff9a74a9c165b7e6a599985d56e75` (27400 bytes).
+- `root-T40016-southKilwala-reward-copyback-20261015T1400-v1-closed.json`, SHA-256 `73e5860b7cecfd4c0b07bdc455f9e12a4ff64216336ccc7c58d601bf919f7cfa` (14476 bytes).
+- `root-T40272-prehistory-world1F3-20261015T1407-v1-closed.json`, SHA-256 `e8f714f8010c79c9e9d76998a4802160c765a65f7addb293270294006070a30a` (5715 bytes).
+- `root-T40565-world-Save37-20261015T1412-v1-closed.json`, SHA-256 `802116126c28d2e5041a0b9e30cb0f2e0338d39c9a4d677218f1ca00a6964dbf` (15913 bytes).
+- `root-T41343-world-Save37-reload-20261015T1423-v1-closed.json`, SHA-256 `2edded78b2ee0a91bcedcf8c5ccfa783dadba10f256977a0571e3cd56f6e9bca` (7654 bytes).
+- `root-T604-Save37-world-observe-20261015T1427-v1-closed.json`, SHA-256 `6fac24ae790754d9d9b03e2ca0e8f5485bfb7f663d5373e1d3ad1fb1863d9c40` (3475 bytes).
 
 ## Later gameplay observations: 13:31 UTC
 

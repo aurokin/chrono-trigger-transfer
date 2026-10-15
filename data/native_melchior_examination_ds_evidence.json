@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-15",
+  "scope": "Native DS Melchior examination 69 to 6C, normal Save34 and source-specific fresh-process reload; original strict comparison remains negative.",
+  "status": "native_ds_bounded_save_and_qualified_reload",
+  "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "versions": {
+    "executable": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    "core": {
+      "path": "local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+      "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+      "bytes": 5433432
+    },
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "bytes": 134217728
+    }
+  },
+  "sources": {
+    "examination_closed": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-D12142-Melchior-examination-dialogue-20261015T1451-v1-final-v1.json",
+      "sha256": "d1fabf38367ddae8c8e20105bcfe5c5eb1cffed0550c5c8487542690013eb70f",
+      "bytes": 2243
+    },
+    "save34_data": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-nativeSave34-DATA-v1.json",
+      "sha256": "1eb45bc51dbbaf3691cac86d64bdb58b76ee8ee2f8a10b74ff38a2884e253872",
+      "bytes": 22671
+    },
+    "save34_final": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-final-v1.json",
+      "sha256": "296cc44a351aff6d27f91dfa4a09709f66dda61644e79697007a122972fe0501",
+      "bytes": 5833
+    },
+    "fresh_qualification": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-fresh-read-postqualified-v1.json",
+      "sha256": "b06da1c991da780f4d2a870bb5d45c51eb06e287bb6c9ef8e23130218803e6bf",
+      "bytes": 2500
+    },
+    "independent_reopen": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-independent-file-only-reopen-v1.json",
+      "sha256": "3077fa25c0edb1d36d33d80f22d7c837a672acc94488a22234f5c8155b8e1c85",
+      "bytes": 5826
+    },
+    "game_written_save34": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+      "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+      "bytes": 65536
+    },
+    "original_strict_boot_negative": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-fresh-boot-terminal-v1.json",
+      "sha256": "2e46f69f8b466fe3a5e7180166351ab985648575ba3a54a7e2ae8cb08baa0c7c",
+      "bytes": 1220
+    },
+    "final_current": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-current-Save34-fresh-accepted-v1.json",
+      "sha256": "632b527a69926f4ec1429d6b22e3d55d22ace9d24d2996e4141e472c5507b644",
+      "bytes": 11224
+    },
+    "closed_summary": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D13961-ordinary-worldSave34-20261015T1521-v1-actual-closed-summary-v1.json",
+      "sha256": "08a1cc9e685276a6ea18fa7e17d1204054fceca6e9a25a6a7f4548580c34f30b",
+      "bytes": 4992
+    }
+  },
+  "acceptance": {
+    "live_examination_69_to_6C": true,
+    "ordinary_slot1_Save34": true,
+    "fresh_null_parent_source_specific_full12_pairs": true,
+    "canonical_all7_exact": true,
+    "original_strict_reload_pass": false,
+    "postload_nonrepeat_consumer": false,
+    "converted_lineage": false,
+    "transport_profile_expansion": false,
+    "repair_or_material_consumption": false,
+    "independent_gameplay_release": false
+  },
+  "observations": {
+    "story_before": 105,
+    "story_after": 108,
+    "exact_write_frame_verified": false,
+    "executing_script_handler_verified": false,
+    "materials": {
+      "Bent_Blade_0x0050": 1,
+      "Hilt_0x0051": 1,
+      "repaired_sword_0x0052": 0,
+      "Dreamstone_0x500D": 0
+    },
+    "world": {
+      "map": "0x1F0",
+      "tuple": [
+        87,
+        65,
+        1
+      ],
+      "world_xy": [
+        87,
+        65
+      ],
+      "field_xy_on_world_unadopted": true
+    },
+    "normal_save": {
+      "slot": 1,
+      "count_before": 33,
+      "count_after": 34,
+      "file_bytes": 65536,
+      "changed_bytes": 57,
+      "selected_checksum": {
+        "expected": 450479,
+        "actual": 450479
+      },
+      "header_exact": true,
+      "outside_selected_exact": true,
+      "slots2_and3_exact": true,
+      "selected_unassigned_deltas": [
+        [
+          3394,
+          2,
+          0
+        ],
+        [
+          3404,
+          229,
+          198
+        ],
+        [
+          3405,
+          82,
+          83
+        ],
+        [
+          3415,
+          220,
+          63
+        ],
+        [
+          3416,
+          8,
+          1
+        ],
+        [
+          8274,
+          248,
+          184
+        ],
+        [
+          8275,
+          0,
+          2
+        ],
+        [
+          8276,
+          248,
+          8
+        ],
+        [
+          8322,
+          2,
+          1
+        ],
+        [
+          8376,
+          130,
+          134
+        ],
+        [
+          8680,
+          229,
+          198
+        ],
+        [
+          8681,
+          82,
+          83
+        ]
+      ],
+      "native_timer_values": {
+        "0xd4c": {
+          "before": 21221,
+          "after": 21446,
+          "before_hex": "e5520000",
+          "after_hex": "c6530000"
+        },
+        "0x21e8": {
+          "before": 21221,
+          "after": 21446,
+          "before_hex": "e5520000",
+          "after_hex": "c6530000"
+        }
+      },
+      "unassigned_bytes_remain_unowned": true
+    },
+    "fresh_reload": {
+      "new_process": true,
+      "parent": null,
+      "boot_inputs": 13,
+      "boot_frames": 1960,
+      "original_strict_boot_exit": 2,
+      "source_specific_pair_reads": 32,
+      "source_specific_pair_bytes": 6930,
+      "status_calls": 2,
+      "observed_families": 12,
+      "canonical_characters": 7,
+      "character_buffer_literal_saved_to_live": [
+        [
+          7,
+          104,
+          0
+        ],
+        [
+          26,
+          153,
+          0
+        ],
+        [
+          27,
+          119,
+          0
+        ],
+        [
+          94,
+          104,
+          0
+        ],
+        [
+          95,
+          85,
+          0
+        ],
+        [
+          103,
+          134,
+          0
+        ],
+        [
+          122,
+          146,
+          0
+        ],
+        [
+          123,
+          23,
+          0
+        ]
+      ],
+      "every_other_observed_byte_compared_exactly": true,
+      "no_additional_field_location_exception": true,
+      "locals_runtime_only": true,
+      "working_world_root_and_fullword_leader_identity_unobserved": true
+    }
+  },
+  "retained_limits": [
+    "Eight serialized character-buffer bytes become zero on this fresh load; their meaning remains unknown. This is a source-specific prediction, not a general mask or write permission.",
+    "The original strict saved-versus-live failure and boot exit 2 are retained.",
+    "Header and outside-slot preservation concerns this one normally written file, not arbitrary save operations.",
+    "Melchior repeat behavior after this reload, converted examination transport, repair, material consumption, audio and the rest of the campaign remain unverified."
+  ],
+  "counterpart": {
+    "pull_request": "https://github.com/aurokin/chrono_trigger_transfer/pull/2",
+    "branch_revision": "53c3ff8bb8814b6f479a0fa3b30a5e15bd41ccd1",
+    "record": "data/native_melchior_examination_snes_evidence.json",
+    "paired_cross_platform_mapping_not_promoted": true
+  }
+}

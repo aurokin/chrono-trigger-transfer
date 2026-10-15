@@ -1,12 +1,28 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 15:06 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 15:45 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native DS examination Save34: 15:45 UTC
+
+The native DS 69 to 6C examination now has an ordinary world Save34 and a
+separately qualified fresh-process reload. The selected checksum is valid,
+count is 34, and all 57 file changes are inside slot 1; header, slots 2 and 3
+and all outside bytes are exact. Fresh full-width pairs retain world 1F0
+(87,65,1), story 6C and both broken parts. The original strict boot exit 2 on
+eight character-buffer bytes remains negative; a separate exact source-specific
+literal-to-zero prediction passes for all twelve observed families and all
+seven canonical characters.
+
+This supersedes the earlier Save34-persistence-open statement in this dated
+handoff. Post-load Melchior repeat behavior and both converted examination
+orders remain open. See the [bounded report](../docs/implementation/native-melchior-examination-ds-validation.md)
+and its machine-readable provenance. No converter ownership expands.
 
 ## Examination and gathering observations: 15:06 UTC
 

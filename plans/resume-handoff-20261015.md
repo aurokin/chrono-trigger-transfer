@@ -1,10 +1,52 @@
 # October 15 continuation checkpoint
 
-Checkpoints taken at 00:20 and 01:08 UTC on October 15 (October 14 in Denver).
+Checkpoints taken at 00:20, 01:08 and 02:04 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
-## Later checkpoint: 01:08 UTC
+## Latest checkpoint: 02:04 UTC
+
+The latest complete local record is
+`local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261015-0202-closed-v72.json`,
+SHA-256 `74a7953c9d4450e25494474df037a16e4d77ee2e172d5d978f7db5a2252d349f`
+(419420 bytes). Closure completed at 02:04 UTC; the filename retains the start
+time of checkpoint preparation. Its writer verified 1094 referenced files and
+exact closed journals. All covered native scopes are stopped, their allowances
+are permanently retired, and no tool handles were pending at this checkpoint.
+Check subsequent local closures before input.
+
+| Lineage | Closed frame / input count | New observation | Remaining boundary |
+|---|---|---|---|
+| A | 28983 / 659 | One NONE120 observation produced twelve matching saved-layout pairs and an image with HP/MP panels. Two separate read-only probes, at frames 28863 and 28983, each stopped at the first unpaired null pointer | The pointer's current owner and lifetime, battle phase and action readiness remain unresolved. Crono 80 HP and Lucca 88 HP remain below the current attack floor of 100 |
+| B | 22803 / 536 | Up64 then NONE1 moved paired Y from `15FF` to `11FF`; map `093`, slot `02`, X `2B80`, floor `01` and masks `3F1F` held. Both episodes closed positively and retired their two-input, 65-frame allowance | Current cell is `(43,17)`. The next route, ladder/control acceptance, award, save/reload and actual returns remain unverified |
+| D | 17323 / 608 | Three Down4/NONE1 pairs visibly moved the Inventory/Consumables highlight to Mid-Potion ×9. All twelve saved-layout regions stayed unchanged; the six-input, 15-frame allowance is retired | No recipient or item-use input occurred. Lucca remains 84 HP / 2 MP. Menu identity and selection state require their own bounded observation before use |
+| T | 1572 / 29 | Parked at the recorded post-load conversation and purchase-prompt dismissal | Field control, broader no-repeat acceptance, paired DS examination and repair remain unverified |
+| M | 12159 / 225 | Parked; unchanged journal | Remaining growth/accessory experiments |
+
+A's NONE120 changed local byte `1FC:03→00` and primary-location bytes
+`2:17→14`, `3:0E→0A`, `4:00→02`; primary RAW became `9600140A02`.
+The other ten regions held. These are retained runtime observations under an
+ANY-matching-pair post-input contract, without new location semantics or write
+ownership. The earlier 14-read source snapshot belongs to frame 28863 and was
+not refreshed by either null-pointer result. Each null result used one four-byte
+read and one status call; its seven unused reads were retired. Neither result
+qualified a pointer pair, dependent windows, battle absence or readiness.
+
+Review also found that local experiment helpers could stop correctly on a
+changed source, reader or process but fail to close the interrupted record.
+Separate metadata closure paths now retain the actual failed stage and partial
+evidence, mark source qualification unknown, and retire unused authority without
+additional native calls. Focused models cover persistent drift, failed or orphaned
+steps, and malformed logs. Requested frames remain separate from confirmed
+emulator progress; unknown counts are not reported as zero. These helper changes
+do not expand converter ownership or close a gameplay gate.
+
+The next local proposals are read-only menu identity checks, source-derived
+ascent routing, and reassessment of the unresolved summit pointer. They remain
+unissued at this checkpoint. Historical operation 256 is retained; do not reuse
+its identifier.
+
+## Earlier checkpoint: 01:08 UTC
 
 The later complete local record is
 `local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261015-0108-closed-v69.json`,

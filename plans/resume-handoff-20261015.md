@@ -1,10 +1,58 @@
 # October 15 continuation checkpoint
 
-Checkpoints taken at 00:20, 01:08 and 02:04 UTC on October 15 (October 14 in Denver).
+Checkpoints taken through 02:45 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
-## Latest checkpoint: 02:04 UTC
+## Latest checkpoint: 02:45 UTC
+
+The latest complete local record is
+`local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261015-0244-closed-v75.json`,
+SHA-256 `4b70951bb5fa571d8e6d70a360820bbbb834de788ecc908b3292c6eb498a2f7d`
+(432798 bytes). Its writer verified 1122 referenced files and exact closed
+journals. All native scopes are stopped and no tool handles remain pending.
+Check subsequent local records before input.
+
+| Lineage | Closed frame / input count | New observation | Remaining boundary |
+|---|---|---|---|
+| A | 28983 / 659 | Fourteen read-only queries returned seven matching pairs: two code signatures and a manager/vtable-header bracket. The signatures match source overlays 0/3; the header matches the source's `cField` type | These are source-compatible candidates, without current-PC, initialization, battle-phase, control or readiness proof. Earlier null-pointer results remain unpaired negatives; the attack floor remains unchanged |
+| B | 22915 / 537 | Up112 completed, but the position check failed: paired X/Y were `2B80/10E2`, versus predicted `2B80/0AFF`. All ten persistent families held; local byte `00E:12→10`. One owned image shows the cliff path without dialogue or battle UI | The following NONE1 was never emitted; its one-input, one-frame allowance is retired. The mismatch's cause, current control, further route and summit acceptance remain unresolved |
+| D | 17323 / 608 | A released read-only menu observation confirmed cursor 6, scroll 0, selection flag 0 and Mid-Potion ×9. A later preparation-test isolation failure caused an unissued saved-layout read, detailed below | No recipient, item-use, input, frame advance or image occurred during that failure. Lucca remains at the prior observed 84 HP / 2 MP; recipient opening and healing remain open |
+| T | 1572 / 29 | Parked; unchanged journal | Field control, broader no-repeat acceptance, paired DS examination and repair remain unverified |
+| M | 12159 / 225 | Parked; unchanged journal | Remaining growth/accessory experiments |
+
+B's preceding route sampler read 170 bounded spans, 280 bytes total, as 85
+immediate matching pairs on five planes. Every sampled byte matched the ROM
+default. The later actual-position mismatch remains a failed prediction;
+retained plane data does not establish lifetime, actor collision, control or
+arrival. No cause is inferred from the stopped image.
+
+Operation 261's focused model test patched the parent client but left Python
+child-process creation unrestricted. A test invocation spawned the real reader
+against the live, unchanged DS specification. It performed 30 logical / 32
+physical reads and two paused status calls at frame 17323. The recorded twelve
+saved-layout pairs matched the prior observation. It sent zero inputs, advanced
+zero frames and produced zero images or journal events.
+
+The focused driver failed with actual outer exit 1; its reader child returned 0.
+Those outcomes are retained separately. No standalone BEFORE outer receipt was
+invented. The whole preparation's zero-native claim is false. Operation 261 is
+permanently unreleasable, all four unrequested inputs / 129 frames are retired,
+and the extra read is not adopted as new current authority. Independent file
+review confirmed the unchanged journal and preserved the prior 248/253 basis.
+
+Replacement preparation must deny unexpected Python child processes and socket
+creation before model execution, with explicit exceptions only for the exact
+read-only source/process checks. A regression must demonstrate that the escaped
+child route is blocked before process creation or network access. No replacement
+input is released at this checkpoint.
+
+Remaining proposals are A's fixed-marker read-only observation, D's corrected
+recipient-opener preparation and B's source-only position diagnosis. Historical
+operation identifiers 256–259 are retained and must not be reused. No converter
+write ownership or broad gameplay gate changed.
+
+## Earlier checkpoint: 02:04 UTC
 
 The latest complete local record is
 `local-data/runtime-probe/marle-silver-earring-20261010/continuation-handoff-20261015-0202-closed-v72.json`,

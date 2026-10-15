@@ -1,10 +1,84 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 03:46 UTC on October 15 (October 14 in Denver).
+Checkpoints and observations through 04:44 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
-## Later gameplay observations: 03:46 UTC
+## Later gameplay observations: 04:44 UTC
+
+These dated observations supersede the earlier resource and battle frontiers
+below. They are not an all-sessions-stopped checkpoint: A and B are continuing,
+D has stopped its route and is preparing the encounter, and T has completed its
+new normal save and fresh reload. Consult each current journal before operating it.
+
+- Converted SNES B won the two-Free-Lancer encounter and dismissed its reward
+  screens. Paired full saved observations establish active HP **191/206/223**,
+  MP **34/38/36**, **78 EXP and 4 TP per active member**, and **250 gold**.
+  The early victory image preceded HP/EXP/TP copy-back; those are separate
+  observations. Two position reads agree on map `093`, field `(43.5,15.875)`.
+  Reward scope closed at **25868 / 581**, with unused allowance retired.
+  Local proof `source-agent-B25496-reward-copyback8x496-v1-independent-proof.json`,
+  SHA-256 `279bd9a30349b5199de3d44b5ad2d495b034a98c46a40a42dbe3f5cef18b0bf0`
+  (23056 bytes), is under the summit audit directory. A subsequent Up88 moved
+  north only 3.25 tiles, rather than the conditional ROM model's 5.5 tiles;
+  that prediction failed and the remaining proposed runs were not issued.
+- Converted DS A's actual HUD now shows both medicine effects: Crono
+  **236/262** and Lucca **250/250**, with Marle **128/228**. The first
+  Mid-Potion debit **4 → 3** was observed; the second debit still requires
+  copy-back verification. Neither medicine may be repeated merely because a
+  saved mirror or queue has not caught up. That objective closed at
+  **29859 / 681**. Local proof
+  `source-agent-A29449-MarleLucca-objective-v1-independent-fileonly-proof-v1.json`,
+  SHA-256 `3f3c1ab45dcf3fa8e6f1fbd3adc0971a7c021947b5b61588ec224ed19b0301a3`
+  (5107 bytes). The later battle remains in progress; no summit award is claimed.
+- Native DS D's ordinary route toward the south Cursed Woods exit stopped at
+  map `08C`, tile `(7,38)`, after **11 inputs / 463 frames**. Its result was
+  `nav-failed`, not arrival. The endpoint image shows an encounter transition
+  candidate. No battle command was issued by that route; unused **21 inputs /
+  737 frames** were retired at **19054 / 652**. Local summary
+  `ds-native-hilt69-D18591-woods-route-objective-20261015T0430-v1-actual-closed-summary-v1.json`,
+  SHA-256 `249d8fdeceb4459a8bd99ad5d2e98af107d8e63495151bd8eb3e7d7b05274c97`
+  (6362 bytes). Save33 and its fresh reload remain open.
+- Native SNES T exited Melchior's room normally to world `1F0 (87,65)`.
+  Paired full captures held every persistent family except location; runtime
+  locals changed separately. The world-exit proof
+  `root-T1942-world-exit-closed-20261015T0422-v1.json`, SHA-256
+  `657eb0a7f7eb33b9ae52d14536e4ee71b5d2d5ada360c2cec55e923522ccd022`
+  (4341 bytes), is under the native Melchior runtime directory. Ordinary menu
+  play then wrote slot 1 **Save35**. Its frozen file has a valid checksum,
+  unchanged other slots and no changed bytes outside slot 1 and its external
+  checksum. All ten mapped persistent families exactly match two complete
+  live captures at **2472 / 47**; locals are paired runtime evidence only.
+  Local mapped proof `root-T2472-save35-mapped-validation-20261015T0440-v1.json`,
+  SHA-256 `94e5c9a9466fbf28d8c6cbc31da30a87b68892289891c86b8d35a8d754614a8e`
+  (2113 bytes). Fresh-process reload subsequently passed all ten persistent
+  families exactly, with two further complete matching captures. Two position
+  observations agree on world `1F0 (87,65)`; field X/Y on the world are not
+  interpreted. The owned image shows the ordinary 1000 A.D. world map.
+  The child is `snes-native-exam6c-postload-save35-reload-01`, **604 / 6**,
+  PIDs **8232/8233**, on the unchanged source revision. Its explicit boot
+  sequence splits the initial NONE300 into NONE180/NONE120, retaining the same
+  604 frames. No subsequent gameplay input is granted. Closed local proof
+  `root-T604-save35-reload-closed-20261015T0443-v1.json`, SHA-256
+  `929d3957d01dc9c67ce776bfdf6ecebdb134ca339891c93db78e69ca77ee0b4a`
+  (5899 bytes). A file-only draft had wrongly expected an absolute caffeinate
+  command path; that failed assertion is retained separately. Correcting the
+  expectation to the observed command preceded the child observations.
+
+A separate D menu-close incident remains a procedural failure. Its file-only
+preflight raised `TypeError` because a helper treated a string as a `Path`, but
+the shell continued to the authorized B4/NONE30 input anyway. Those two inputs /
+34 frames completed at **18403 / 636**. Both actual outcomes were retained and
+all input stopped. A later corrected, standalone check and independent root
+reconciliation verified source, process and current journal; they do not turn
+the failed preflight into a pass. The incident summary
+`ds-native-hilt69-D18369-menu-close-field-position-20261015T0406-v1-actual-closed-incident-summary-v1.json`,
+SHA-256 `92c096ef21db41cc50d78172d69075fd46cceec86eb525b157d18c48df1a76fe`
+(6048 bytes), preserves the failure. Subsequent preflights and native commands
+run in separate tool invocations, with an observed zero exit and no pending
+handle required before input.
+
+## Later gameplay observations: 04:10 UTC
 
 The full checkpoint below remains historical. These subsequent closed operations
 do not describe later inputs; consult the current local action journals before
@@ -16,11 +90,21 @@ continuing a session.
   Every other saved byte held, including the observed locals. The owned image
   separately shows Lucca selected, 235/235 HP, 2/38 MP and stock 8. Operation 274
   closed at frame 17705 / input count 618; both inputs / 124 frames were spent
-  and the allowance retired. MP recovery, woods continuation and Save33/fresh
-  reload remain open. Independent local proof:
+  and the allowance retired. Independent local proof:
   `root-D17705-heal274-independent-reopen-v1.json`, SHA-256
   `387075fc65528ee7c998575c0e0d7cee40830627171fc9f4adaede9e28505363`
   (16616 bytes), under the summit audit directory.
+  Subsequent ordinary menu play used exactly one Mid-Ether on Lucca:
+  **MP 2 → 32/38**, stock **2 → 1**, HP **235 held**. Two full saved captures
+  confirm only the required inventory-count and MP changes against the preceding
+  heal, with every other byte held. The original built-in capture records
+  bases; pointer bytes are reconstructed and checked after capture, rather than
+  claimed as the earlier collector's immediate pointer checks. That objective
+  closed at frame 18369 / input count 634 after ten inputs / 501 frames and four
+  inspected images, with its allowance retired. Independent local proof:
+  `root-D18369-MidEther-effect-independent-reopen-v1.json`, SHA-256
+  `47aad9618a8822292409ffb0f004b9aebc525dbc2f5316f801db31551225295b`
+  (4936 bytes). Woods continuation and Save33/fresh reload remain open.
 - Converted SNES ascent B reached a visible Free Lancer battle after one
   NONE240 observation. The strict post-input collector correctly stopped on its
   first, unpaired location read: primary saved tuple `093 (33,24,11)` became
@@ -47,7 +131,19 @@ continuing a session.
   observations alone; Crono 80 HP and Lucca 88 HP remain below the attack floor.
   A subsequent Up4 completed at frame 29107 / input count 661 with all twelve
   saved-layout regions held, but its image still showed Attack highlighted.
-  The intended Item highlight was not observed; handling remains unresolved.
+  A separate NONE120 observation subsequently showed Item highlighted at frame
+  29227 / input count 662; two full saved captures held. Those observations do
+  not by themselves establish the input handler or a healing effect.
+- Native SNES Melchior continuation T completed Left16/NONE30 at frame 1618 /
+  input count 31. Two post-input position observations agree on X 39.5 and
+  Y 25.30859375 tiles, versus the preceding X 40.5 / same Y. Its owned image
+  shows the party shifted left with no dialogue or menu. Two full saved captures
+  agree: all ten persistent families held, while local byte `012:28→27`
+  changed. This establishes the bounded movement after the post-load
+  conversation; broader no-repeat, paired DS examination and repair remain open.
+  Local proof `root-T1618-field-control-closed-20261015T0406-v1.json`, SHA-256
+  `8ef64bc62bda52711f42a2d6e0405ed90ce5b401f9a9ba6ce8d6e38171cc1f93`
+  (3110 bytes), is under the native Melchior runtime directory.
 
 These are ordinary gameplay observations. They add no converter write ownership
 and close no summit, Hilt transport, campaign or independent-release gate.

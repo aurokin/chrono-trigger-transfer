@@ -15,8 +15,8 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
 | Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; outage requires fresh ascent replay |
-| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers and recorded Hilt `66 → 69` producers retained; native DS Frog no-repeat observed. Source/evidence work is isolated in draft PRs 1–2 | Curate and review those records; actual converted families and both return orders; DS healing, woods encounter and Save33 reload; exact coupled ownership remains a separate gate |
-| Masamune repair, prehistoric and Magus | Native SNES Melchior `69 → 6C`, Save34 and fresh reload recorded in draft PR 2; subsequent post-load conversation and purchase-prompt dismissal observed | Paired DS examination, broader consumer acceptance, repair `0x81` / Save52, Ayla/party changes, material accounting, portals, battle consumers and both converted orders |
+| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers and recorded Hilt `66 → 69` producers retained; native DS Frog no-repeat and Lucca's Mid-Potion/Mid-Ether recovery observed. Source/evidence work is isolated in draft PRs 1–2 | Curate and review those records; actual converted families and both return orders; DS woods encounter and Save33 reload; exact coupled ownership remains a separate gate |
+| Masamune repair, prehistoric and Magus | Native SNES Melchior `69 → 6C`, Save34 and fresh reload recorded in draft PR 2; subsequent conversation, purchase-prompt dismissal, world return and normal Save35/fresh reload observed | Paired DS examination, broader consumer acceptance, repair `0x81` / Save52, Ayla/party changes, material accounting, portals, battle consumers and both converted orders |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
 | Late quests, Black Omen and ordinary ending | Proposed packages | Optional-history contrasts, treasure upgrades and dependencies, final progression and ending consumers |
@@ -77,8 +77,13 @@ That outage record remains historical. Fresh sessions have since replayed from
 immutable normal saves, and their evidence keeps the original source and process
 bindings. The [October 15 handoff](resume-handoff-20261015.md) records the latest
 dated continuation checkpoint: both converted summit ascents still lack their
-award/save/return endpoints; the DS consumables menu is open but healing has not
-occurred; the SNES Melchior purchase prompt has been declined and dismissed.
+award/save/return endpoints; one native DS Mid-Potion restored Lucca from 84 to
+235 HP and one Mid-Ether restored MP from 2 to 32, while the later woods/save
+boundary remains open; the SNES Melchior purchase prompt has been declined and
+dismissed, followed by measured field movement, a normal world exit and Save35.
+That save passed a fresh-process reload with all ten mapped persistent regions
+exact. Converted SNES has also won and copied back its Free Lancer battle
+rewards; its summit endpoint remains pending.
 
 [Draft PR 1](https://github.com/aurokin/chrono_trigger_transfer/pull/1) and
 [draft PR 2](https://github.com/aurokin/chrono_trigger_transfer/pull/2) contain the

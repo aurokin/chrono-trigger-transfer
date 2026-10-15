@@ -77,6 +77,12 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 Exit status is 0 for success and 1 for a failed command or precondition. A 2
 means a comparison ran but found differences.
 
+Run a source/current-session preflight separately from the native command, and
+inspect its zero exit and absence of a pending handle before starting input.
+Shell commands separated by newlines can continue after a failed preflight.
+Retain both actual outcomes if that happens; a later successful check does not
+retroactively qualify the earlier input.
+
 ## Navigation
 
 DS `nav` and `route` refuse an active battle, including dry runs and requests

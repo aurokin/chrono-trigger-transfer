@@ -4,6 +4,10 @@ Checkpoints and observations through 04:44 UTC on October 15 (October 14 in Denv
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
+The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
+binds the world return, normal Save35 and strict mapped fresh reload separately
+from the earlier examination producer and later unaccepted progression.
+
 ## Later gameplay observations: 04:44 UTC
 
 These dated observations supersede the earlier resource and battle frontiers

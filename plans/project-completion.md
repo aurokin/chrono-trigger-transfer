@@ -101,11 +101,14 @@ ledger claim of a completed Frog no-repeat visit lacked supporting acceptance;
 Frog reply/revisit and the paired DS Melchior examination remain open. No
 converted family or new byte ownership follows from the native result.
 
-Native SNES reached prehistoric maps `110` and `111`, won the first five-Reptite
-battle and copied back 360 EXP / 10 TP per active member and one Petal. Marle
-and reserve Robo reached level 16. The subsequent cutscene entered another
-Reptite battle. Ayla identification/recruitment, normal saving of the newer
-state, Dreamstone, repair and the converted prehistoric family remain open.
+Native SNES reached prehistoric maps `110` and `111` and won both initial
+Reptite battles. Paired rewards record 360 EXP / 10 TP and then 288 EXP / 8 TP
+per active member, with one Petal from each battle. Marle and reserve Robo
+reached level 16 in the first reward. The introduction then accepted the
+prefilled Ayla name with one Start press and no editing. Recruitment, normal
+saving of the newer state, Dreamstone, repair and the converted prehistoric
+family remain open. Both converted gauntlet runs also qualified their later
+110 EXP / 6 TP / 330 G reward; summit award/save/return acceptance is still open.
 
 [Draft PR 1](https://github.com/aurokin/chrono_trigger_transfer/pull/1) and
 [draft PR 2](https://github.com/aurokin/chrono_trigger_transfer/pull/2) contain the

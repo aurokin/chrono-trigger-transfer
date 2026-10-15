@@ -1,12 +1,57 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 09:10 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 10:00 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 10:00 UTC
+
+These are dated, closed observations during continuing gameplay. They do not
+authorize input or identify an all-sessions-stopped checkpoint. No campaign or
+converted family gate closed.
+
+- Both converted gauntlet runs won their later three-enemy encounter and
+  recorded **110 EXP / 6 TP / 330 G**. A's paired endpoint has HP
+  **177/228/125**, MP **28/39/22**, gold **17591**, Mid-Potion **0** and
+  Shelter **5**. B's paired endpoint has HP **184/196/250**, MP **34/36/28**,
+  gold **17151**, Mid-Tonic **4** and Shelter **5**. B's latest single
+  Mid-Tonic debit is **5 → 4**; two subsequent Marle Auras account for
+  **38 → 36 MP**. Each reward observation changed only event byte
+  **1EE:50 → 43** within the event buffer. The held-event predictions remain
+  negative; the separate paired RAW observations add no cause or ownership.
+  Neither run has its summit award, normal summit save, fresh reload or
+  actual return accepted.
+- Native SNES won the second, four-Reptite battle using four Crono Lightnings
+  and two Marle Auras. Paired reward captures confirm **288 EXP / 8 TP** per
+  active member, **216 EXP** each for reserve Robo and Frog, and Petal stock
+  **1 → 2**. Gold **7810**, all levels, roster, joined state, names, techniques,
+  save count and story counter **6C** held. HP is **267/202/189**, MP
+  **22/38/40**. Event **1EE:73 → 33** and post-battle character bytes
+  **3F..40** remain uninterpreted and unowned. The local analysis's initial
+  accessory label used the helmet offset; a retained correction uses the
+  original adapter's accessory offset `2A`. No native action or read was
+  repeated because of that file-only correction.
+- The following introduction reached the actual naming prompt with **Ayla**
+  prefilled. One Start press accepted that name without character editing;
+  the next dialogue is labeled Ayla. Existing blank Crono and leading-space
+  Lucca names are documented native ancestry and remain preserved. This
+  accepts the observed default-name interaction, not recruitment, material
+  accounting, a later normal save, Dreamstone, repair or converted prehistory.
+
+Local proof identities under the summit audit or native Melchior runtime
+directories, respectively:
+
+- `source-agent-A42380-reward-copyback-v1-independent-fileonly-proof-v1.json`, SHA-256 `8358a52f5cf9f3ace93cce0812b9049a2faf68ec8ec4046bf616e0a318e06ea3` (19877 bytes).
+- `source-agent-B41238-reward-copyback24x1200-v1-strong-proof-witnessed-v2.json`, SHA-256 `05a7ea3cc9b14ebdd2944d8965333e3ed1cb67db27b7940ea5ed6aa5b1c89f70` (3333 bytes).
+- `root-T11786-Reptite-second-20261015T0910-v1-closed.json`, SHA-256 `c87a51a3bc6f8f78b1e823781cdd145ce65adc6514c606231415ddea74810ff0` (11147 bytes).
+- `root-T15438-Reptite-finish-20261015T0935-v1-closed.json`, SHA-256 `75d7fc5a5a1b121762e9b596d68ab21c36edd70c272364e6cf46f8fa8252d0ba` (3629 bytes).
+- `root-T16180-Reptite-reward-copyback-20261015T0941-v1-closed.json`, SHA-256 `fe893e2a5a4f4e434329e321a112e174530aa6378740d6d2520311a5cc330b0d` (5981 bytes).
+- `root-T16180-Reptite-reward-copyback-20261015T0941-v1-independent-fileonly-reopen.json`, SHA-256 `0f01455fc90a3dfdffcdc83bf3cbde28f13e2faa612325bcda8f490903b04348` (2944 bytes).
+- `root-T17536-Ayla-default-name-20261015T0956-v1-closed.json`, SHA-256 `7e960ed808c2d06820b4e9ab681f5a7e1edf131bde7132a34dbc1e298b58929a` (1889 bytes).
 
 ## Later gameplay observations: 09:10 UTC
 

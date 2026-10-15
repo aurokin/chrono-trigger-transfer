@@ -1,12 +1,63 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 12:15 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 13:31 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 13:31 UTC
+
+These closures supersede the corresponding earlier observations. They do not
+authorize new input or establish a completed campaign or summit contract.
+
+- Converted DS A received a separate, source-specific qualification after the
+  recovery Save53 reload. Full paired observations agree after the recorded
+  character cleanup and primary-to-tertiary field-entry copy. Its data check
+  passed; its execution protocol remains negative because the first receipt
+  path was mistyped and corrected. The original strict reload and seven-byte
+  outside-slot negatives remain unchanged. A subsequently reached summit cave
+  **097**, with paired tuple **(5,27,4)** and field **5.0/27.9961**. Its image
+  shows full **262/228/250 HP**, **36/40/40 MP**. No summit interaction or
+  award occurred. Recovery Save53 retains story **5D** and is not the final
+  game-earned story-60 world save.
+- Converted SNES B consumed one Shelter **5 → 4**, restored the same full
+  resources, and made one ordinary **51 → 52** save. All three slot checksums
+  are valid; slots 2 and 3 are byte-exact. Outside the selected slot, only its
+  documented two-byte checksum changed. The original fresh reload returned
+  exit 2 on tertiary coordinates **(60,2) → (59,10)**. A separate qualification
+  against the original field-entry copy routine passed for the complete
+  location tuple and all nine other persistent families. Both results remain
+  retained. Its later route toward `097` stopped at an encounter; summit
+  arrival, award, final save and return consumers remain open.
+- Native DS confirmed the Medina prompt and reached kitchen **024**. Event
+  **05B:00 → 01** remains unowned. Initial movement attempts failed while the
+  source-described exploration gate was zero. After one bounded neutral wait,
+  that gate read one. The following world transition stopped the field guard:
+  its fixed battle-byte address held **DD**, which is an instruction byte in
+  the world overlay. It was not accepted as a battle observation. Separate
+  source-bound world qualification and a neutral render established world
+  **1F0 (116,47)**. Melchior arrival, examination and the later save remain open.
+- Native SNES won the following bottom-mountain Runner encounter. Paired
+  rewards confirm **96 EXP / 4 TP**, Horn **1 → 2**, and **72 EXP** each for
+  reserve Robo and Frog. Gold **7810**, story **6F**, roster and joined state
+  held. Event **1EE:C0 → 30** remains unowned. Its closed reward endpoint is
+  `112`, field **8.5/41.9375**, HP **160/142/246**, MP **10/36/40**.
+  A later world-exit attempt stopped at another battle; world `1F3`, ordinary
+  Save37 and fresh reload remain unaccepted.
+
+The following local proof identities were rehashed before curation. Raw payloads
+remain ignored under the summit audit and native Melchior runtime directories:
+
+- `source-agent-A1960-recovery53-current-observation-v1-independent-fileonly-proof-v1.json`, SHA-256 `ee56eb8a809fbea7935d18616ebec2315bf2efe9dfa3f5f290a6e4f5bdde2711` (26093 bytes).
+- `source-agent-A2882-route097-v1-independent-fileonly-proof-v1.json`, SHA-256 `2fafb0aeda99fe99a211094b79a74793b56c0cd1238a9ac0d83a9d4b642807b7` (159245 bytes).
+- `source-agent-B54129-recovery095-gated-Shelter1-Save52-v1-independent-proof.json`, SHA-256 `d077aceaec827dbc327390a207e0b84076bccd403e3bda7696d931ec6d73e85e` (2520 bytes).
+- `source-agent-B-save52-child604-location-case-qualify-v1-independent-proof.json`, SHA-256 `2d971d7c1efbe8021766b433382170f74f8598fa69b97328a486017abf14e5a9` (1621 bytes).
+- `ds-native-hilt69-D10093-Medina-Yes-warp-objective-20261015T1216-v1-actual-closed-summary-v1.json`, SHA-256 `be73e813cdb94e52b12e86a611d860f4c45c927f44d9acfdee87a494111dc52b` (6611 bytes).
+- `ds-native-hilt69-D11008-world-neutral-render-20261015T1318-v1-actual-closed-summary-v1.json`, SHA-256 `8ceef33b509e78c80aa6d04709542cad959b269dd167626a6d7017cd6edf7213` (3528 bytes).
+- `root-T32684-bottomRunner-reward-copyback-20261015T1241-v1-closed.json`, SHA-256 `ac9cfcb16c40093a6c2122f50b3cc6daa35fcd7279d3c363d42b22f64722680d` (4312 bytes).
 
 ## Later gameplay observations: 12:15 UTC
 

@@ -1,12 +1,74 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 11:05 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 12:15 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 12:15 UTC
+
+These dated closures supersede only the stated frontiers below. Active gameplay
+continues separately; this is neither input authority nor a recoverable emulator
+checkpoint. No converted summit or broader campaign gate closed.
+
+- Converted DS A reached the `095` save point, consumed exactly one Shelter
+  (**5 → 4**), and restored the three active members to **262/228/250 HP**
+  and **36/40/40 MP**. One ordinary slot-1 save advanced **52 → 53** and
+  retained a valid selected checksum. Slots 2 and 3 remained byte-exact and
+  invalid. The strict outside-slot audit is **negative**: seven game-written
+  bytes changed in the known file-global backup block, including its checksum
+  and two DWORDs whose meanings remain unknown. No converter wrote these bytes.
+  A fresh process loaded the entire frozen file unchanged. The original reload
+  comparison returned exit 2; besides eight recorded character cleanup bytes,
+  tertiary position changed from `(60,2)` to `(59,10)`. Source inspection found
+  an original field-entry routine copying the primary tuple to tertiary, exactly
+  matching that change. This explains a bounded candidate for a new comparison;
+  the original strict negatives remain negative. Fresh paired qualification and
+  the later summit award/world save/returns remain separate.
+- Converted SNES B won the intervening Bellbird encounter. Paired rewards confirm
+  **81 EXP / 6 TP / 300 G**, Heal **6 → 7**, gold **17501 → 17801**,
+  Mid-Tonic **4** and Shelter **5**. Event **1EE:13 → 15** remains unowned.
+  B then reached `095` and the save-point tile, with paired field coordinates
+  **59.5625/10.0586**. One recovery Shelter and an ordinary **51 → 52** save
+  are planned separately; neither has been accepted in these closures. These
+  recovery counts must not stand in for the later summit world-save endpoint.
+- Native DS used the source-described Truce portal and reached End of Time
+  `1D0 (12,7,1)`. Full paired saved-layout captures retained character,
+  resource, inventory, event, name and technique state. A later source-bound
+  interaction opened **“Go to Medina Village, 1000 A.D.?”**, with Yes visibly
+  selected. It stopped before confirmation. A prior A4 attempt failed to open
+  the prompt; the later A16 observation does not establish the timing cause.
+  Medina arrival, Melchior examination and the later native save remain open.
+- Native SNES won the lower-mountain Runner battle: paired rewards confirm
+  **192 EXP / 8 TP**, one Horn, active Crono and Lucca **16 → 17**, and
+  **144 EXP** each for reserve Robo and Frog. The post-Ayla/route/battle
+  interval changed story **6C → 6F**, event **156:00 → 01** and
+  **1EE:33 → 0F**; no sole cause or write ownership is inferred. Roster and
+  joined state held, so this does not establish Ayla recruitment. The following
+  Kilwala battle is also won; its paired rewards confirm **84 EXP / 4 TP**,
+  Petal **2 → 3**, **63 EXP** each for Robo and Frog, unchanged gold **7810**,
+  and story **6F**. Event **156:01 → 00** and **1EE:0F → C0** remain
+  uninterpreted. HP is **160/172/156**, MP **14/37/40**. The latest closed
+  position is `112`, field **8.5/35.9375**. World arrival, Save37, fresh reload,
+  Dreamstone, repair and converted prehistory remain unaccepted.
+
+Local proof identities under the summit audit or native Melchior runtime
+directories, respectively:
+
+- `source-agent-A50694-recovery53-v1-independent-fileonly-proof-v1.json`, SHA-256 `34bdb95ebec3b6c165be23e5b0cd2e55cab436db4b921ddbc7811d39a3900ccf` (39567 bytes).
+- `source-agent-A51913-recovery53-diagnostic-reload-v1-independent-fileonly-proof-v1.json`, SHA-256 `9b5ee87cfb063ab0f5976bac9ac042271f3941ea7d71980d3c655eec333a363d` (15194 bytes).
+- `source-agent-A1960-recovery53-tertiary-source-v1.json`, SHA-256 `e560e41920433ce4aa742bef2ac91a3652ad108f01a7024b4e87daf262a01456` (28330 bytes).
+- `source-agent-B51649-reward-copyback20x900-v1-independent-proof.json`, SHA-256 `15384f0186c34da29ecb30fec9906c4e0ce47e2f7bcd0fd8de0ab2c3c0149191` (2286 bytes).
+- `source-agent-B52886-nav095-savepoint59x10-v1-independent-proof.json`, SHA-256 `9b151543f2f49f583b11a7db5619f924f8cd8492ac4c59e6fd4efe1b5d866e15` (1524 bytes).
+- `ds-native-hilt69-D8662-portal-oneactivation-objective-20261015T1114-v1-actual-closed-summary-v1.json`, SHA-256 `cd87ce68bc3637f3ade1cd397d1484e05f2703eec37e56ff8051d1ac6441f76f` (5101 bytes).
+- `ds-native-hilt69-D9957-Medina-prompt-A16-trial-20261015T1212-v1-actual-closed-summary-v1.json`, SHA-256 `0fccca01f073d46611280676afdb1e22acf3868ae3873da053cd724baec6b135` (4240 bytes).
+- `root-T21127-lowerMountain-battle-20261015T1043-v1-closed.json`, SHA-256 `d6befa212cb72acc3c07d2e6d2ac55924bb29ab3bfce784dcdd8e9f9530e4ec1` (29246 bytes).
+- `root-T26339-Runner-reward-copyback-20261015T1133-v1-closed.json`, SHA-256 `059e9332804e55ab6554cbef80ca256b1b8fbe721f0aba624240d4ffa5c5ccca` (6042 bytes).
+- `root-T27456-lowerMountain-battle-20261015T1200-v1-closed.json`, SHA-256 `d960d7f0292ba65bbffcd31ce8f24668aa176d0696f487c53306cba4c69499f1` (7435 bytes).
+- `root-T29518-Kilwala-reward-copyback-20261015T1210-v1-closed.json`, SHA-256 `c46573ef3af998eea26504e9e3bad77d4793eeaf86625b5fa8e5f18b75763028` (5209 bytes).
 
 ## Later gameplay observations: 11:05 UTC
 

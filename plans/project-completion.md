@@ -15,7 +15,7 @@ platforms, other games, GUI and blank-save synthesis remain outside this target.
 | Work | Current evidence | Remaining acceptance |
 |---|---|---|
 | Denadoro summit | Paired native `60` award/world saves, fresh loads and completed-room/sword/wind consumers qualified; separate guarded `5D/60/5D` return implemented | Both actual converted summit saves, return orders, immediate save/reload and receiving consumers; outage requires fresh ascent replay |
-| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers and recorded Hilt `66 → 69` producers retained; native DS Frog no-repeat and Lucca's Mid-Potion/Mid-Ether recovery observed. Source/evidence work is isolated in draft PRs 1–2 | Curate and review those records; actual converted families and both return orders; DS woods encounter and Save33 reload; exact coupled ownership remains a separate gate |
+| Hero Medal and Bent Hilt | Paired native `60 → 66` Medal producers and recorded Hilt `66 → 69` producers retained; native DS woods rewards, resource recovery and ordinary Save33/source-specific fresh reload qualified, with strict character equality still negative | Review the curated records; qualify Frog dialogue/no-repeat consumers, actual converted families and both return orders; exact coupled ownership remains a separate gate |
 | Masamune repair, prehistoric and Magus | Native SNES Melchior `69 → 6C`, Save34 and fresh reload recorded in draft PR 2; subsequent conversation, purchase-prompt dismissal, world return and normal Save35/fresh reload observed | Paired DS examination, broader consumer acceptance, repair `0x81` / Save52, Ayla/party changes, material accounting, portals, battle consumers and both converted orders |
 | Tyrano, Zeal and Ocean Palace | Proposed packages | Native boundaries, era metadata, vehicle/location transitions, character loss and party availability |
 | Recovery and restored travel | Proposed packages | Crono recovery, Epoch modes, recruitment/party contrasts and era/world entry qualification |
@@ -78,8 +78,7 @@ immutable normal saves, and their evidence keeps the original source and process
 bindings. The [October 15 handoff](resume-handoff-20261015.md) records the latest
 dated continuation checkpoint: both converted summit ascents still lack their
 award/save/return endpoints; one native DS Mid-Potion restored Lucca from 84 to
-235 HP and one Mid-Ether restored MP from 2 to 32, while the later woods/save
-boundary remains open; the SNES Melchior purchase prompt has been declined and
+235 HP and one Mid-Ether restored MP from 2 to 32; the SNES Melchior purchase prompt has been declined and
 dismissed, followed by measured field movement, a normal world exit and Save35.
 That save passed a fresh-process reload with all ten mapped persistent regions
 exact. Native SNES subsequently reached the End of Time and used its fountain;
@@ -88,16 +87,25 @@ other bytes held. Normal Save36 then passed selected-slot validation. Its fresh
 reload failed strict equality at three remembered location bytes; a separate
 paired observation matches the original native field-load copy while all nine
 other persistent regions remain exact. The strict negative is retained.
-By the dated 07:36 observations, both converted ascents have copied back a later
-71 EXP / 4 TP / 205 G reward and staged another encounter. Source tracing finds
-four gauntlet battles with automatic party movement between them; intermediate
-reward clearance does not establish field control. The latest individual
-medicine debits are confirmed on both converted runs and native DS. Native DS
-won its first woods encounter, but another Fangtooth battle interrupted its
-world route; Save33/fresh reload remains open. Native SNES reached prehistoric
-maps `110` and `111`, and one Lightning spent 2 MP and removed its selected
-Reptite. The battle, material/repair boundaries and converted prehistoric family
-remain open. Both converted summit award/save/return endpoints remain pending.
+By the dated 09:10 observations, converted DS A has won the next three-enemy
+gauntlet encounter; converted SNES B is still in its encounter. Source tracing
+finds four gauntlet battles with automatic party movement between them;
+intermediate reward clearance does not establish field control. Both converted
+summit award/save/return endpoints remain pending.
+
+Native DS completed both woods encounters, returned to the world and made
+ordinary Save33. Its [curated record](../docs/implementation/native-hilt-postvisit-ds-validation.md)
+qualifies the selected-slot save and source-specific fresh reload. Strict
+character equality remains negative at eight source-valued bytes. The earlier
+ledger claim of a completed Frog no-repeat visit lacked supporting acceptance;
+Frog reply/revisit and the paired DS Melchior examination remain open. No
+converted family or new byte ownership follows from the native result.
+
+Native SNES reached prehistoric maps `110` and `111`, won the first five-Reptite
+battle and copied back 360 EXP / 10 TP per active member and one Petal. Marle
+and reserve Robo reached level 16. The subsequent cutscene entered another
+Reptite battle. Ayla identification/recruitment, normal saving of the newer
+state, Dreamstone, repair and the converted prehistoric family remain open.
 
 [Draft PR 1](https://github.com/aurokin/chrono_trigger_transfer/pull/1) and
 [draft PR 2](https://github.com/aurokin/chrono_trigger_transfer/pull/2) contain the

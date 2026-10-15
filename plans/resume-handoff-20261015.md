@@ -1,12 +1,58 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 07:36 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 09:10 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 09:10 UTC
+
+These are dated observations during continuing gameplay. They do not authorize
+inputs or identify an all-sessions-stopped frontier. No converted campaign gate
+closed.
+
+- Native DS completed the second woods battle and returned to world `1F1`.
+  The [curated Save33 report](../docs/implementation/native-hilt-postvisit-ds-validation.md)
+  records one ordinary slot-1 save, count **32 → 33**, selected checksum
+  **451434**, and a fresh process. All **45** changed file bytes are inside
+  the selected slot. Header, other slots and bytes outside that slot are exact.
+  The fresh source-specific twelve-region pairs and all seven canonical
+  characters agree. The original strict comparison still fails at the eight
+  recorded character bytes; this result supplies no generic normalization mask.
+  Fresh HP is **141/137/153**, MP **16/12/32**. Frog reply/no-repeat acceptance
+  is not established by this record; an earlier ledger claim was unsupported.
+- Converted DS A won the next three-enemy gauntlet encounter and displayed
+  **110 EXP**. Its preceding single Marle Aura restored Crono **77 → 177 HP**
+  and spent **1 MP (40 → 39)**. Marle's one Mid-Potion restored her to **228 HP**;
+  an attempted ordinary Potion lookup produced no qualified item and no dose.
+  At victory, HP is **177/228/125**, MP **28/39/22**. Subsequent reward copy-back
+  is a separate operation. Converted SNES B remains in its corresponding
+  encounter. Neither converted summit award/save/return endpoint is accepted.
+- Native SNES T won its first five-Reptite battle. Paired reward observations
+  establish **360 EXP / 10 TP** for each active member, one Petal and no gold
+  award. Marle reached **level 16**; reserve Robo also reached **level 16**
+  with **270 EXP** and no TP gain. One Tonic and one Heal have recorded
+  debits **22 → 21** and **5 → 4**. The observed wake does not establish that
+  Heal caused it: an enemy hit overlapped. Post-battle HP is **156/202/142**,
+  MP **30/40/40**, and story counter **6C** held. Event **1EE:21 → 73** and
+  post-battle character bytes **3F..40** remain uninterpreted and unowned.
+  The cutscene then led into another Reptite battle, before any new offensive
+  input. Ayla identification/recruitment, a later normal save, Dreamstone,
+  repair and converted prehistoric acceptance remain open.
+
+Local proof identities under the summit audit or native Melchior runtime
+directories, respectively:
+
+- `ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-actual-closed-summary-v1.json`, SHA-256 `1105603b18ccf3c4e7e938719fc2753a62b732883da6279f15f746782295bf1b` (4907 bytes).
+- `source-agent-A41628-Marle-Aura-Crono-v1-independent-fileonly-proof-v1.json`, SHA-256 `2be1eb72440cb507232af1dd152c951496edb3e6607d6eb29a31e330d3ee11f1` (14619 bytes).
+- `source-agent-A42072-soleFreelancer-finish-v1-independent-fileonly-proof-v1.json`, SHA-256 `aee93991031f4b5d79f6869656c29c1ed82bb7223759f4893ec6865e3c43c576` (9774 bytes).
+- `root-T3014-9916-first-Reptite-victory-20261015T0829-v1.json`, SHA-256 `8c84a1c539e5614e761bcff27ff375fc9e85f02a9c25537090a2166bf50ab1d2` (4660 bytes).
+- `root-T9916-Reptite-reward-copyback-20261015T0832-v1-closed.json`, SHA-256 `1b0bcaf09bfa263bfddaaf6f1bf7c244cf727c0f34651609679acc147011944a` (3598 bytes).
+- `root-T9916-Reptite-reward-copyback-20261015T0832-v1-independent-fileonly-reopen.json`, SHA-256 `33c3bcde6e7f2c72ea7609d65bcb1e1e992f52eb9fdb647911df4b41518f7982` (571 bytes).
+- `root-T10446-prehistoric-dialogue-20261015T0855-v1-closed.json`, SHA-256 `06f6122edc1ebdbf2c06a67cf5d65034a6e038d0291ccc7e6d80c4b394fcd34d` (4285 bytes).
 
 ## Later gameplay observations: 07:36 UTC
 

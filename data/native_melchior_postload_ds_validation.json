@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "date": "2026-10-15",
+  "scope": "Native DS post-load Melchior response, declined shop, ordinary world Save35 and source-specific fresh-process reload; strict comparison remains negative.",
+  "status": "native_bounded_consumer_save_and_qualified_reload",
+  "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "prior_curated_record": "data/native_melchior_examination_ds_evidence.json",
+  "versions": {
+    "executable": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    "core": {
+      "path": "local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+      "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+      "bytes": 5433432
+    },
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "bytes": 134217728
+    }
+  },
+  "sources": {
+    "postload_response_final": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2344-postload-Melchior-consumer-20261015T1607-v1-final-v1.json",
+      "sha256": "79428e30146d13b7d8399986429a78876e0b0f0f7c61032042b181839ab4c829",
+      "bytes": 1774
+    },
+    "postload_response_independent_reopen": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2344-postload-Melchior-consumer-20261015T1607-v1-independent-file-only-reopen-v1.json",
+      "sha256": "bdf7aa1f7c7517efb9e5829a6f171a41042874405bc150c2e7f696111cc9fecb",
+      "bytes": 1627
+    },
+    "postload_response_paired_regions": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2344-postload-Melchior-consumer-20261015T1607-v1-capture-pair-qualified-v1.json",
+      "sha256": "05e874a25e62342f28d9aee5a82fe979e018e1e4f5d89220374ccf26fafd6226",
+      "bytes": 4532
+    },
+    "shop_decline_final": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2604-shop-decline-20261015T1613-v1-final-v1.json",
+      "sha256": "f6bcdf5c569548f8f5848addf9bfa8c48640ab11740e64c7bd90416b4961d095",
+      "bytes": 1702
+    },
+    "shop_decline_independent_reopen": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2604-shop-decline-20261015T1613-v1-independent-file-only-reopen-v1.json",
+      "sha256": "e408ac4ddb5eeca1618a345ad3e50160cc03ea52a71daf3ef46434b534fcef79",
+      "bytes": 1578
+    },
+    "shop_decline_paired_regions": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2604-shop-decline-20261015T1613-v1-capture-pair-qualified-v1.json",
+      "sha256": "cd19eb573a016bdd47bea628d1ea97c7308f4a6d9f0f4bd033b540d1a9a65b15",
+      "bytes": 4643
+    },
+    "save35_data": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-nativeSave35-DATA-v1.json",
+      "sha256": "2ec730a6c099acd52e1470d6d548e8823a2c5289d622162c2e29f8b645ec4431",
+      "bytes": 20016
+    },
+    "strict_persistent_negative": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-strict-persistent10-fullbyte-NEGATIVE-v1.json",
+      "sha256": "26b569b307858277d00a512ad6b54aff1d54a9c0deafc879119fc84cd4c972ed",
+      "bytes": 1593
+    },
+    "game_written_save35": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+      "sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+      "bytes": 65536
+    },
+    "source_contract": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D1960-postload-Melchior-consumer-SOURCE-20261015T1547-v1-sourcecard-v2.json",
+      "sha256": "99290da77696cbadc7f3355856edd553a684c53539903a2bff83f1d46251db89",
+      "bytes": 23860
+    },
+    "fresh_qualification": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-fresh-read-postqualified-v1.json",
+      "sha256": "2830ec8623c92f6405b4138063bd676bc788634aeb62f642f5ebaa4afb32a2cd",
+      "bytes": 2421
+    },
+    "original_strict_boot_negative": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-fresh-boot-terminal-v1.json",
+      "sha256": "e2be71ded74946ee5b4b993b77b2c0ebadfc3e3109347d1603a1c39b64e301be",
+      "bytes": 1227
+    },
+    "fresh_final": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-fresh-final-v1.json",
+      "sha256": "8a0352cc5c5c52a4b21716f6c8ff16f8c9125855b9423fefc272f34fedd16d2d",
+      "bytes": 6817
+    },
+    "fresh_current": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-fresh-current-Save35-fresh-accepted-v1.json",
+      "sha256": "16f458b845e6e59e95d4ca46938d3c7b88693477df33203e04d1c38546c6b4e0",
+      "bytes": 12538
+    },
+    "fresh_independent_reopen": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt6C-D2989-ordinary-worldSave35-20261015T1626-v1-fresh-independent-file-only-reopen-v1.json",
+      "sha256": "ed5d7cad3cbdf304c29467d16b7bc1f5aa715ca8d48ceb78e0b600399f85e5ce",
+      "bytes": 7939
+    }
+  },
+  "acceptance": {
+    "distinct_postload_response": true,
+    "shop_declined_to_ordinary_field": true,
+    "full12_paired_regions_held": true,
+    "normal_slot1_Save35": true,
+    "fresh_null_parent_qualified_reload": true,
+    "original_strict_reload_pass": false,
+    "converted_lineage": false,
+    "repair_or_material_consumption": false,
+    "transport_write_expansion": false
+  },
+  "observations": {
+    "postload_consumer": {
+      "story": "0x6C",
+      "response": "Offers to repair Masamune if the needed material is found; asks whether to buy something.",
+      "source_branch": "Atel0421: story6C..7D branch0459, choiceNo skips0460 shop call; executing VM PC not observed.",
+      "choice": "Actual Yes/No prompt, No selected and confirmed.",
+      "end_map": "0x028",
+      "all512_events_held": true,
+      "all_inventory_characters_resources_held": true,
+      "runtime_locals_unowned": true,
+      "fullword_leader_identity": "unknown"
+    },
+    "materials": {
+      "Bent_Blade_0x0050": 1,
+      "Hilt_0x0051": 1,
+      "repaired_sword_0x0052": 0,
+      "Dreamstone_0x500D": 0
+    },
+    "world": {
+      "map": "0x1F0",
+      "tuple": [
+        87,
+        65,
+        1
+      ],
+      "field_xy_on_world_unadopted": true
+    },
+    "normal_save": {
+      "slot": 1,
+      "count_before": 34,
+      "count_after": 35,
+      "file_bytes": 65536,
+      "checksum": {
+        "expected": 450561,
+        "actual": 450561
+      },
+      "changed_bytes": 6,
+      "raw_changed_bytes": [
+        [
+          40,
+          175,
+          1
+        ],
+        [
+          41,
+          223,
+          224
+        ],
+        [
+          590,
+          3,
+          0
+        ],
+        [
+          3440,
+          34,
+          35
+        ],
+        [
+          3444,
+          198,
+          240
+        ],
+        [
+          8720,
+          198,
+          240
+        ]
+      ],
+      "header_exact": true,
+      "outside_selected_exact": true,
+      "slots2_and3_exact": true,
+      "native_timers": {
+        "0xd4c": {
+          "before": 21446,
+          "after": 21488,
+          "before_hex": "c6530000",
+          "after_hex": "f0530000"
+        },
+        "0x21e8": {
+          "before": 21446,
+          "after": 21488,
+          "before_hex": "c6530000",
+          "after_hex": "f0530000"
+        }
+      },
+      "selected_other_unassigned_deltas": [
+        [
+          3404,
+          198,
+          240
+        ],
+        [
+          8680,
+          198,
+          240
+        ]
+      ],
+      "all7_canonical_exact": true,
+      "opaque8_serialized_literals": [
+        [
+          7,
+          104,
+          0
+        ],
+        [
+          26,
+          153,
+          0
+        ],
+        [
+          27,
+          119,
+          0
+        ],
+        [
+          94,
+          104,
+          0
+        ],
+        [
+          95,
+          85,
+          0
+        ],
+        [
+          103,
+          134,
+          0
+        ],
+        [
+          122,
+          146,
+          0
+        ],
+        [
+          123,
+          23,
+          0
+        ]
+      ]
+    },
+    "fresh_reload": {
+      "new_process": true,
+      "parent": null,
+      "boot_inputs": 13,
+      "boot_frames": 1960,
+      "original_strict_boot_exit": 2,
+      "paired_reads": 32,
+      "paired_bytes": 6930,
+      "status_calls": 2,
+      "observed_families": 12,
+      "canonical_characters": 7,
+      "source_specific_eight_literal_to_zero_only": true,
+      "every_other_observed_byte_exact": true,
+      "additional_field_cleanup_exception": false,
+      "world_tuple": [
+        87,
+        65,
+        1
+      ],
+      "post_reload_gameplay_not_tested": true
+    }
+  },
+  "limitations": [
+    "One native DS consumer; converted receiving families and repair remain unverified.",
+    "Exact serialized eight-byte character prediction is source-specific; meanings remain unknown and no general mask is adopted.",
+    "Original strict full-byte negative retained.",
+    "Audio, later campaign progression and independent release reproduction remain unverified."
+  ],
+  "payload_policy": "Only derived findings and provenance; raw saves, ROMs, screenshots and traces remain ignored local data."
+}

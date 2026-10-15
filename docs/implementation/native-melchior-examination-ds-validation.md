@@ -5,8 +5,9 @@ preserves both broken Masamune parts, and survives a normal Save34 through a
 separately qualified fresh-process load. The original strict reload comparison
 fails on eight recorded character-buffer bytes and remains a negative result.
 
-This accepts one native save/reload boundary. Post-load Melchior repeat behavior,
-converted-family transport, repair and material consumption remain open. No
+This accepts one native save/reload boundary. The [post-load consumer](native-melchior-postload-ds-validation.md)
+separately confirms a different response, a declined shop and normal Save35.
+Converted-family transport, repair and material consumption remain open. No
 converter write ownership changes.
 
 ## Observed boundary
@@ -44,8 +45,8 @@ A separate prediction bound to this exact saved file expects those eight literal
 values to become zero. Paired full-width observations match that prediction in
 all twelve observed families and compare every other byte exactly. All seven
 canonical character records match. No additional field-location exception was
-needed. The later endpoint image confirms the visible world; post-load control
-and Melchior repeat behavior require their own consumer.
+needed. The later endpoint image confirms the visible world. Post-load control
+and Melchior behavior are accepted only by the separate follow-up consumer.
 
 The character-buffer offsets and serialized values are:
 
@@ -72,7 +73,7 @@ Only derived findings and provenance are committed; local payloads remain ignore
 
 The [separate SNES examination record](https://github.com/aurokin/chrono_trigger_transfer/pull/2)
 and [later SNES post-load record](../../data/native_melchior_postload_snes_validation.json)
-do not establish DS receiving behavior. Native DS post-load Melchior dialogue,
-a converted crossing in each order, actual receiving consumers, repair and later
-campaign progression still need evidence. Audio and independent release
+do not establish DS receiving behavior. The native DS follow-up is recorded separately.
+A converted crossing in each order, converted receiving consumers, repair and
+later campaign progression still need evidence. Audio and independent release
 reproduction were not checked here.

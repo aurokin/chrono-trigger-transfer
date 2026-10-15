@@ -1,12 +1,48 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 15:45 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 16:48 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native DS post-load consumer and Save35: 16:48 UTC
+
+The native DS Save34 follow-up now gives a distinct Melchior response, asks
+whether to buy something, and returns to workshop 028 after an observed No
+selection and confirmation. Story 6C, both broken parts, all event bytes,
+inventory, character state and resources hold. Repaired sword and Dreamstone
+are absent. All twelve observed regions match between the choice and field.
+
+The ordinary world return (1F0,87,65,1) produced one normal slot-1 Save35:
+checksum 450561, SHA-256 145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3.
+Only six file bytes changed; header, other slots and outside bytes are exact.
+A null-parent process loaded it once. The original strict boot exit 2 remains
+negative on the eight previously predicted character bytes; separate full-width
+pairs match the exact source-specific prediction for all twelve families and
+all seven canonical characters. No additional cleanup exception was needed.
+The later endpoint world image is accepted; no gameplay after this second load
+was attempted. See the [post-load report](../docs/implementation/native-melchior-postload-ds-validation.md)
+and its [provenance](../data/native_melchior_postload_ds_validation.json).
+
+This supersedes the DS-post-load-open statement below. Converted receiving
+families, repair, material consumption, audio and independent release remain
+open. The SNES and DS native observations do not promote a transport profile.
+
+Converted DS A completed the first summit phase and reached the combined boss.
+Its initial full-width working observation matches the HUD: party HP
+228/168/205, combined enemy candidate 3600/3600. Actual final summit award,
+world save, transport return and receiving consumers remain open. Converted
+SNES B reached the first Masa/Mune fight and is still playing that phase.
+
+Native SNES gathering 118 needed a second Marle conversation after her dance.
+Actual text and paired local observations show global0A changing 0 to 1;
+Ayla then offered the red-rock challenge. Ordinary bounded A-button pulses
+ended when the race activity flag cleared; actual result dialogue says the
+player won. Dreamstone inventory, final scene state and a later normal save
+have not yet been qualified. These are dated observations, never input authority.
 
 ## Native DS examination Save34: 15:45 UTC
 

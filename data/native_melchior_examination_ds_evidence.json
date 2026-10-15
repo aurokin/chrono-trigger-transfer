@@ -74,7 +74,6 @@
     "fresh_null_parent_source_specific_full12_pairs": true,
     "canonical_all7_exact": true,
     "original_strict_reload_pass": false,
-    "postload_nonrepeat_consumer": false,
     "converted_lineage": false,
     "transport_profile_expansion": false,
     "repair_or_material_consumption": false,
@@ -258,12 +257,13 @@
     "Eight serialized character-buffer bytes become zero on this fresh load; their meaning remains unknown. This is a source-specific prediction, not a general mask or write permission.",
     "The original strict saved-versus-live failure and boot exit 2 are retained.",
     "Header and outside-slot preservation concerns this one normally written file, not arbitrary save operations.",
-    "Melchior repeat behavior after this reload, converted examination transport, repair, material consumption, audio and the rest of the campaign remain unverified."
+    "The native DS post-load consumer and Save35 are recorded separately; converted examination transport, repair, material consumption, audio and the rest of the campaign remain unverified."
   ],
   "counterpart": {
     "pull_request": "https://github.com/aurokin/chrono_trigger_transfer/pull/2",
     "branch_revision": "53c3ff8bb8814b6f479a0fa3b30a5e15bd41ccd1",
     "record": "data/native_melchior_examination_snes_evidence.json",
     "paired_cross_platform_mapping_not_promoted": true
-  }
+  },
+  "follow_up_record": "data/native_melchior_postload_ds_validation.json"
 }

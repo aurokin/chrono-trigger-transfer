@@ -1,12 +1,49 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 05:54 UTC on October 15 (October 14 in Denver).
+Checkpoints and observations through 06:32 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 06:32 UTC
+
+These are dated observations while later gameplay remains active. They do not
+authorize inputs or identify the current live frontier.
+
+- Converted DS A's one battle Mid-Potion restored Marle **65 → 228 HP**.
+  Converted SNES B's one Mid-Tonic restored Crono **123 → 262 HP**.
+  Native DS D's one Mid-Potion restored Marle **109 → 228 HP**.
+  These effects are visible on the actual HUD. Their latest individual stock
+  debits remain unknown; the SNES saved mirror still showed its old HP and stock
+  after the visible heal. A held saved mirror does not permit another dose.
+- Native SNES T wrote ordinary **Save36** after the fountain recovery. The
+  frozen selected slot has a valid checksum; other slots and bytes outside the
+  selected slot plus its external checksum held. Its ten mapped regions matched
+  two live captures before reloading.
+- The distinct fresh Save36 process failed the original strict comparison:
+  location offsets **12–14** changed from **14,8,1** to **24,22,2**. The other
+  nine persistent regions were exact. The original load routine copies location
+  bytes **0–4 → 10–14** and clears byte **15**. Two separately scoped fresh
+  captures agree with that native rule, and two position reads agree on End of
+  Time `1D0`, field **(24.5,22.99609375)**. This is a separately qualified native
+  reload result; the strict negative remains failed. No converter ownership or
+  instruction-level execution trace is inferred.
+- Leaving the save point subsequently cleared event **1CF:80 → 00**, with other
+  non-location persistent state held. The original save-point script contains
+  `66 87 CF`, whose handler clears that exact bit. This source-compatible native
+  change also remains unowned. Prehistoric travel is still unaccepted.
+
+Local proof identities for these observations:
+
+- `source-agent-A32925-battle-Marle-MidPotion-objective-v1-independent-fileonly-proof-v1.json`, SHA-256 `ae61bc082769b48cb31d1a7395dc5c20973db0492346226943f1d3f49aea1b97` (46900 bytes).
+- `source-agent-B28800-nextencounter-Crono-MidTonic40x2400-v1-independent-proof.json`, SHA-256 `7b649c10d524a6cd4bfab924495b6e50ae5146f28214c9f2f90c0d990631c8b0` (35933 bytes).
+- `ds-native-hilt69-D21118-Marle-battle-MidPotion-objective-20261015T0603-v1-actual-closed-summary-v1.json`, SHA-256 `d241c0408a226aef0c5652abf5c79b69f3b44bdccc208ea61ddc251e927977cc` (4968 bytes).
+- `root-T3966-save36-closed-20261015T0608-v1.json`, SHA-256 `6c0400033df7667653ec16fc84e77656d27ed1b9ad7f2e84e07473a469140acd` (3085 bytes).
+- `root-T604-save36-location-qualified-readonly-20261015T0619-v2-closed.json`, SHA-256 `32dda8ab9f508d2b876cd0300fab56a7ace2cabfdda2b6ff663cca285385ab6d` (4367 bytes).
+- `root-T930-savepoint-latch-source-20261015T0626-v1.json`, SHA-256 `2799f62818f6394b76f2554ebb504da58b0ff4a82f7e63a8bbe23b88f9fab24f` (1106 bytes).
 
 ## Later gameplay observations: 05:54 UTC
 

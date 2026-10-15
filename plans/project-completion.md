@@ -88,12 +88,16 @@ other bytes held. Normal Save36 then passed selected-slot validation. Its fresh
 reload failed strict equality at three remembered location bytes; a separate
 paired observation matches the original native field-load copy while all nine
 other persistent regions remain exact. The strict negative is retained.
-Converted SNES has won and copied back its Free Lancer rewards
-and later reached its Ogan/Goblin reward screen. Converted DS has won one Ogan
-encounter and qualified its copied-back resources; another encounter is staging,
-with Marle subsequently healed by one Mid-Potion. Converted SNES Crono and
-native DS Marle have also shown one battle medicine's HP effect. Those latest
-individual stock debits remain unknown. Both summit endpoints remain pending.
+By the dated 07:36 observations, both converted ascents have copied back a later
+71 EXP / 4 TP / 205 G reward and staged another encounter. Source tracing finds
+four gauntlet battles with automatic party movement between them; intermediate
+reward clearance does not establish field control. The latest individual
+medicine debits are confirmed on both converted runs and native DS. Native DS
+won its first woods encounter, but another Fangtooth battle interrupted its
+world route; Save33/fresh reload remains open. Native SNES reached prehistoric
+maps `110` and `111`, and one Lightning spent 2 MP and removed its selected
+Reptite. The battle, material/repair boundaries and converted prehistoric family
+remain open. Both converted summit award/save/return endpoints remain pending.
 
 [Draft PR 1](https://github.com/aurokin/chrono_trigger_transfer/pull/1) and
 [draft PR 2](https://github.com/aurokin/chrono_trigger_transfer/pull/2) contain the

@@ -1,12 +1,59 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 06:32 UTC on October 15 (October 14 in Denver).
+Checkpoints and observations through 07:36 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 07:36 UTC
+
+These are dated observations during continuing gameplay, not current input
+authorization or a stopped-session checkpoint. No new campaign gate closed.
+
+- The later reward observations resolve the three medicine debits that were
+  unknown at 06:32: converted DS A's Mid-Potion stock **2 → 1**, converted
+  SNES B's Mid-Tonic stock **6 → 5**, and native DS D's Mid-Potion stock
+  **8 → 7**. Each follows the already observed individual heal; no extra dose
+  was used to compensate for a held saved mirror.
+- Converted A and B each copied back a later **71 EXP / 4 TP / 205 G** reward.
+  The corresponding saved HP was **170/152/216** on A and **209/136/200** on B.
+  These are historical reward endpoints, not their later battle HP. The earlier
+  B value **133** for Marle was a transcription error; reinspection establishes
+  **136**. Its original observations and correction remain retained.
+- Original map `096` / event `094` has four battle calls with scripted party
+  movement between them; the paired DS event body matches. A field image or
+  reward clearance between these waves therefore does not establish control.
+  A's attempted route to `090` stopped before arrival and remains negative.
+  Both converted runs subsequently staged another gauntlet encounter. Neither
+  has reached the summit award, ordinary Save53, fresh reload or actual return.
+- Native DS D copied back its woods victory **52 EXP / 2 TP / 60 G**, with
+  HP **141/151/153**, MP **16/12/32** and Mid-Potion stock **7**. Its following
+  conditional route did not reach world `1F1`; another battle interrupted it.
+  The new actual target preview identifies two **Fangtooths**, with one selected
+  at **210/210 HP**. World Save33 and its fresh reload remain open.
+- Native SNES T accepted the actual prehistoric travel prompt, reached Mystic
+  Mountain `110`, then entered `111` through its automatic scene. The earlier
+  route's input-cap failure remains negative even though that later native scene
+  reached `111`. The first battle has five Reptites. One source-qualified Crono
+  **Lightning** spent **2 MP (38 → 36)** and the selected Reptite disappeared;
+  exact damage was not established. At the closed action boundary, four remain,
+  HP is **277/204/265** and MP **36/40/42**. Battle completion, Dreamstone,
+  repair and converted prehistoric acceptance remain open.
+
+Local proof identities, under the summit audit or native Melchior runtime
+directories respectively:
+
+- `source-agent-A35337-reward-copyback-v1-independent-fileonly-proof-v1.json`, SHA-256 `5a30c4b313d46ad95aa5ecd1b08cca2e20c379c366c3e5b9706dc377832968e9` (6732 bytes).
+- `source-agent-B32484-reward-copyback20x900-v1-copyback-assessment-v2.json`, SHA-256 `2738bd0aa26540b447ba4f0e10d74ba51be14b95401c15b68d70490ff1e9c6b8` (17433 bytes).
+- `source-agent-A35628-gauntlet-source-assessment-v1.json`, SHA-256 `9e5bd0550e60255c546a9ed0d067796e254a5e31f1e5b5345c92e5b0ba545ea6` (33080 bytes).
+- `ds-native-hilt69-D26430-reward-copyback-objective-20261015T0657-v1-actual-closed-summary-v1.json`, SHA-256 `f51f9077a2d64b33d2f9c1b525180e9c906e3b98ee10d2445c81ee451432c87c` (9132 bytes).
+- `ds-native-hilt69-D27148-newbattle-preview-objective-20261015T0727-v1-actual-closed-summary-v1.json`, SHA-256 `7332b744b755106d9f4823ceb12f7a56bee28b6f2a13bb5045dc6693bb0e712e` (5062 bytes).
+- `root-T1434-MysticMountain-confirm-20261015T0643-v1-closed.json`, SHA-256 `913b07af020ac06dba4534df97c851263f9e2f8009d81522760398fabc74ff86` (3521 bytes).
+- `root-T2526-first-Reptite-battle-approach-20261015T0702-v1-closed.json`, SHA-256 `e1802855a220b0e0cb9a8f2504c3bfb9bc2fc762fa3ccbd7da1e9f7d2dc1ed88` (1603 bytes).
+- `root-T3014-Reptite-one-Lightning-20261015T0724-v1-closed.json`, SHA-256 `957787989eae1b51d451a89bc1a70fa1db0c73748f825969154034fd7048aa9b` (2224 bytes).
 
 ## Later gameplay observations: 06:32 UTC
 

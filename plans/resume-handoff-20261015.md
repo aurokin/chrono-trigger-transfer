@@ -1,12 +1,54 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 16:48 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 18:20 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native SNES festival/Ayla Save38: 18:20 UTC
+
+The festival win, Dreamstone receipt and Gate Key loss are now qualified by
+full-width pairs. Daytime story72 advanced through waking story75 to Ayla's
+recruitment at story78. The default party selector closed with Crono/Ayla/Marle;
+ordinary play returned to world1F3(60,63,1). Character records, gold, names and
+techs hold from Save37. The inherited irregular names were not repaired.
+
+One normal slot-1 Save38, titled Footsteps! Follow!, has valid selected checksum
+6585 and SHA-256 961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2.
+Twenty-six file bytes changed; slots2/3 hold and only1FF0/1FF1 change outside
+slot1. Auxiliary589 and5AD changes remain unowned. A distinct, before-boot
+qualified process loaded the frozen bytes using the original6inputs604frames.
+All ten mapped saved regions pass the original strict comparison without an
+exception. Its world image is accepted; later gameplay after that load is not.
+See the [report](../docs/implementation/native-prehistory-ayla-snes-validation.md)
+and [machine record](../data/native_prehistory_ayla_snes_validation.json).
+
+Blocked doorway and slow interaction trials remain negative. Live object and
+interaction-latch observations, matched against original source, guided the
+successful ordinary-input continuation. This supersedes the earlier native
+SNES Dreamstone/recruitment/persistence-open statements below. No profile,
+mask, repair or converted prehistoric acceptance follows.
+
+Converted SNES B has also won the first summit phase: actual400EXP/4TP/400G
+rewards, Crono's level15→16, and a full paired interphase endpoint retain
+story5D. Its one Mid Tonic changes4→3; event1EE4E→C0 remains unowned. The
+healing audit retains a corrected early HUD misread and three post-heal waits
+that missed their stopping boundary. Combined activation and final award are
+still unverified. Converted DS A is still fighting the combined boss; no final
+award or final summit world save has been accepted.
+
+Native DS D reached the Mystic Mountains prompt and confirmed the observed Yes.
+Its scene reached readable narrative and a battle-like panel. The first strict
+active-battle probe at5028 stopped on119A7A=00 before reading W or party data;
+the failure is retained. Its primary map111 pair is accepted, but current
+story6F, enemies, command readiness and any offense were not adopted from that
+failed probe. Later staging work and its separately granted conditional probe
+remain unaccepted at this dated checkpoint. These are observations, not input
+authority. DS counterpart, Reptites, Gate Key recovery, repair, actual converted
+returns and independent release remain open.
 
 ## Native DS post-load consumer and Save35: 16:48 UTC
 

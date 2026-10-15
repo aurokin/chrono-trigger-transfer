@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "date": "2026-10-15",
+  "observed_through_UTC": "2026-10-15 18:18:18 UTC",
+  "scope": "Native SNES festival win, Dreamstone/Gate Key exchange, Ayla recruitment, ordinary world Save38 and strict fresh-process reload.",
+  "status": "native_bounded_producer_save_and_exact_reload",
+  "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "baseline": {
+    "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+    "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
+    "bytes": 8192
+  },
+  "frozen_save38": {
+    "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+    "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+    "bytes": 8192
+  },
+  "versions": {
+    "executable": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    "core": {
+      "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+      "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+      "bytes": 2915160
+    },
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "bytes": 4194304
+    }
+  },
+  "sources": {
+    "festival_win": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T11795-festival-result-dialogue-20261015T1647-v1-closed.json",
+      "sha256": "d74b531ea83a036ee6adf049e085eeafd4deb9c46f6a7b836cfa1d19ce2ac730",
+      "bytes": 5034
+    },
+    "daytime_story72_material_pair": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T12895-daytime-gathering-observe-20261015T1653-v1-closed.json",
+      "sha256": "6494582aca1bbe268c4302d08374ddea752a1bf7dad9fe1d1682abed2324ed2a",
+      "bytes": 4106
+    },
+    "waking_to_chief75": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T13255-daytime-waking-dialogue-20261015T1700-v1-closed.json",
+      "sha256": "497d7e44894bcc2554c84294599f37b49a99d0dfb1d1df9a8ad870ee89b78498",
+      "bytes": 8114
+    },
+    "blocked_exit_negative": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15348-Chief75-left-column-exit-20261015T1725-v1-closed.json",
+      "sha256": "8f2123c401204ce5eda4e5f9b0dbbc59aeeefe2f37657f34f49e4f4e523df71d",
+      "bytes": 3748
+    },
+    "door_collision": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15361-Chief75-door-collision-20261015T1733-v1-closed.json",
+      "sha256": "7e4311f4e24c94233e42d53a278f5178cc987e8fd7947fc1602cfdfc0cd73fd0",
+      "bytes": 2132
+    },
+    "door_objects": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15361-Chief75-door-objects-20261015T1734-v1-closed.json",
+      "sha256": "8dbebe37d91403c077e0a94c3cbc1ed8bcf1828db9a5161eb7f86d90f81d8f6d",
+      "bytes": 2348
+    },
+    "interaction_context": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15721-Chief75-interaction-context-20261015T1742-v1-closed.json",
+      "sha256": "25146a55cbd9b45dd8be9f0d197aff302740bab234514574685206cdc6ad44da",
+      "bytes": 1966
+    },
+    "double_press_wakeup": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15721-Chief75-wake-doubleA-20261015T1745-v1-closed.json",
+      "sha256": "bd46848994ddbedae63306266fb48edc990056e5089f3762f0daa11cea283d7d",
+      "bytes": 2930
+    },
+    "party_selector": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T16033-Chief75-Ayla-dialogue-20261015T1748-v1-closed.json",
+      "sha256": "92d1b8dd810a1366a7c0819093a7857fe68216c61c40c4bc0262cfc975581108",
+      "bytes": 5778
+    },
+    "world_pair": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17441-Ayla-world-render-20261015T1758-v1-closed.json",
+      "sha256": "214eecce6d07c99ef53aad916612a8c7dd8823760154b78b0c037c0bbf350f0f",
+      "bytes": 4455
+    },
+    "world_pair_RAW_qualification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17441-Ayla-world-render-20261015T1758-v1-paired-capture-qualified.json",
+      "sha256": "09198fd8a93a0e1fa0e3739c98cf362ac02be4b035a4fe258d709db57fb88993",
+      "bytes": 1683
+    },
+    "normal_save38": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17561-Ayla-world-Save38-20261015T1803-v1-closed.json",
+      "sha256": "8bdb3e09cd2a30a96ea5213ad09a53854443a38e8f342879a0bbc0c66a417ef6",
+      "bytes": 6699
+    },
+    "normal_save38_full_file_audit": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17561-Ayla-world-Save38-20261015T1803-v1-whole-file-analysis.json",
+      "sha256": "99978fd70f725f059acb3e8f83ef449e15f175ef966978e5fd8bc1b811bead78",
+      "bytes": 3044
+    },
+    "normal_save38_independent_file_reopen": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17561-Ayla-world-Save38-20261015T1803-v1-independent-fileonly-reopen.json",
+      "sha256": "8fb9168732bbb542b78d397737ce1e9071cdc2d61a0f0d77ca4a24a35b93e1a9",
+      "bytes": 6378
+    },
+    "fresh_strict_reload": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T18339-Ayla-world-Save38-reload-20261015T1812-v1-closed.json",
+      "sha256": "d87b27048a3d029f65c04bc8191a8dff4447a18679fc5b74513ac285ecdd92f0",
+      "bytes": 3005
+    },
+    "fresh_beforeboot_binding": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T18339-Ayla-world-Save38-reload-20261015T1812-v1-fresh-child-beforeboot-bindings.json",
+      "sha256": "6c34218d15f2c51d32cf7f1b27639d57590725dbde507b225951977f5c5d220b",
+      "bytes": 6225
+    },
+    "fresh_full_source_qualification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T18339-Ayla-world-Save38-reload-20261015T1812-v1-fresh-child-qualified-v1.json",
+      "sha256": "76fe1acb63cfde352a04a617c7bdc445783e2041b60e017c8996b64f82d61850",
+      "bytes": 7122
+    },
+    "fresh_world_image": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-Ayla-Save38-world-image-20261015T1818-v1-closed.json",
+      "sha256": "c35afa57e740c0269b7614627b2c0edd50ab34ff086856518f96c23e201643ed",
+      "bytes": 1823
+    }
+  },
+  "acceptance": {
+    "actual_festival_win": true,
+    "paired_story72_Dreamstone_received_and_GateKey_absent": true,
+    "actual_wakeup_and_party_selection": true,
+    "world_story78_all11_full_RAW_pairs": true,
+    "one_normal_slot1_Save38": true,
+    "selected_checksum_valid": true,
+    "other_two_slots_byte_exact": true,
+    "all10_saved_regions_match_frozen": true,
+    "fresh_child_qualified_before_first_boot_input": true,
+    "strict_fresh_reload_all10_regions_exact": true,
+    "fresh_world_image": true,
+    "postreload_gameplay_consumer": false,
+    "converted_boundary": false,
+    "write_ownership_expanded": false
+  },
+  "native_transition": {
+    "story": [
+      "6F",
+      "72",
+      "75",
+      "78"
+    ],
+    "world_endpoint": {
+      "map": "1F3",
+      "tuple": [
+        60,
+        63,
+        1
+      ]
+    },
+    "inventory_only_saved_change": {
+      "slot_offset": "009",
+      "before_item": "D7",
+      "after_item": "DC",
+      "held_quantity": 1,
+      "meaning": "Gate Key absent; Dreamstone present once.",
+      "all_other_inventory_bytes_held": true
+    },
+    "active_party": [
+      "Crono",
+      "Ayla",
+      "Marle"
+    ],
+    "roster_before_hex": "000102828103808080",
+    "roster_after_hex": "000501028103808080",
+    "joined_before_hex": "F8",
+    "joined_after_hex": "FC",
+    "saved_event_changes": [
+      {
+        "offset": "000",
+        "before": "6F",
+        "after": "78"
+      },
+      {
+        "offset": "160",
+        "before": "00",
+        "after": "03"
+      },
+      {
+        "offset": "1DF",
+        "before": "80",
+        "after": "84"
+      }
+    ],
+    "characters_gold_names_techs_held_from_Save37": true,
+    "inherited_name_irregularities": "Name bytes held exactly; blank Crono and shortened Lucca were present in the input. No name repair or origin claim."
+  },
+  "persistence": {
+    "save_count": [
+      37,
+      38
+    ],
+    "selected_checksum": 6585,
+    "whole_file_changed_bytes": 26,
+    "selected_slot_changed_bytes": 24,
+    "outside_selected_changes": [
+      {
+        "offset": "1FF0",
+        "before": "CE",
+        "after": "B9"
+      },
+      {
+        "offset": "1FF1",
+        "before": "9E",
+        "after": "19"
+      }
+    ],
+    "clock_before_hex": "04240502050000",
+    "clock_after_hex": "1B160003050000",
+    "decoded_clock_seconds": [
+      19536,
+      19822
+    ],
+    "unassigned_native_changes": [
+      {
+        "offset": "589",
+        "before": "12",
+        "after": "00"
+      },
+      {
+        "offset": "5AD",
+        "before": "15",
+        "after": "17"
+      }
+    ],
+    "unassigned_status": "Unowned; no generalized mask or converter write permission.",
+    "other_slots_checksum_status": "Empty slots retain their original checksum state; only the selected slot is claimed valid.",
+    "post_save_all11_paired_regions": "Only save count differs from the pre-save live capture.",
+    "fresh_reload": {
+      "original_boot_inputs": 6,
+      "frames": 604,
+      "automatic_reads": 11,
+      "read_bytes": 2218,
+      "saved_regions_exact": 10,
+      "comparison_exit_code": 0,
+      "source_specific_cleanup_exceptions": 0
+    }
+  },
+  "retained_limits": [
+    "Blocked doorway trials and two ineffective slow Ayla interaction trials are retained; a source-matched solid object and interaction latch guided the successful continuation.",
+    "Original world-route arrival preceded a black image; normal save was attempted only after a recognized world image and full paired observations.",
+    "Native event and auxiliary byte changes remain observations, not newly owned transport fields.",
+    "No Reptite continuation, Gate Key recovery, repair, material consumption, DS counterpart, either converted prehistoric return, audio or independent release reproduction is accepted.",
+    "No gameplay after the fresh Save38 load beyond its owned world image."
+  ]
+}

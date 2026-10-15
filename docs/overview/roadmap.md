@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 9, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 15, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -14,6 +14,12 @@ within their recorded scope. The active transport block is the
 [separate guarded summit return](../research/story-summit-return-contract.md):
 earn a normal `60` save from each actual converted Tata family, return it onto
 its original `5D` template, and qualify the receiving consumers in both orders.
+
+Later native controls have also reached the SNES festival/Ayla story-78 world
+checkpoint, with a normal Save38 and strict fresh reload
+([evidence](../implementation/native-prehistory-ayla-snes-validation.md)). Its DS
+counterpart, Reptite continuation, repair and both converted prehistoric routes
+remain open. Native controls do not close the active summit transport gate.
 
 ## Next work blocks
 

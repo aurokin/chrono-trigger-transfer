@@ -53,6 +53,7 @@ and dated evidence have separate homes.
 - [Native DS Hilt postvisit Save33](implementation/native-hilt-postvisit-ds-validation.md): ordinary selected-slot save and source-specific fresh reload, with the strict eight-byte character negative retained; Frog dialogue and converted families remain unqualified.
 - [Native DS Melchior examination](implementation/native-melchior-examination-ds-validation.md): story 69 to 6C, normal Save34 and source-specific fresh reload; strict cleanup failure retained and post-load consumer pending.
 - [Native DS post-load Melchior](implementation/native-melchior-postload-ds-validation.md): different response, declined shop, normal Save35 and source-specific fresh load; strict character-byte negative retained.
+- [Native SNES festival and Ayla](implementation/native-prehistory-ayla-snes-validation.md): Dreamstone, Gate Key loss, recruitment, ordinary world Save38 and strict ten-region fresh load; converted continuation remains open.
 - [Separate summit return contract](research/story-summit-return-contract.md): implemented strict sidecar-backed `5D/60/5D` unit; converted gameplay remains pending.
 - [DS world flag read classification](implementation/ds-world-mode-read-validation.md): exact `00/02` reads, fresh static/working observation and unchanged write boundaries.
 - [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.

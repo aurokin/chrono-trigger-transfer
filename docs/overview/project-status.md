@@ -1,10 +1,16 @@
 # Project status
 
-Updated October 9, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 15, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
 slot in either direction. Most progression still comes from the template.
+
+The [October 15 continuation checkpoint](../../plans/resume-handoff-20261015.md)
+records resumed converted ascents and native Hilt/Melchior work. Its paired RAW
+observations and screenshots add no story write ownership or completed campaign
+gate. Converted summit saves, actual returns and independent release acceptance
+remain open.
 
 ## Implemented capabilities
 

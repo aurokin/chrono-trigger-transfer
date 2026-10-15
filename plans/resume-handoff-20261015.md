@@ -1,8 +1,56 @@
 # October 15 continuation checkpoint
 
-Checkpoints taken through 02:45 UTC on October 15 (October 14 in Denver).
+Checkpoints and observations through 03:46 UTC on October 15 (October 14 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
+
+## Later gameplay observations: 03:46 UTC
+
+The full checkpoint below remains historical. These subsequent closed operations
+do not describe later inputs; consult the current local action journals before
+continuing a session.
+
+- Native DS Hilt continuation D used one Mid-Potion on Lucca. Two complete
+  saved-layout observations, each containing twelve matching pairs, establish
+  HP **84 → 235/235**, Mid-Potion stock **9 → 8**, and MP unchanged at **2/38**.
+  Every other saved byte held, including the observed locals. The owned image
+  separately shows Lucca selected, 235/235 HP, 2/38 MP and stock 8. Operation 274
+  closed at frame 17705 / input count 618; both inputs / 124 frames were spent
+  and the allowance retired. MP recovery, woods continuation and Save33/fresh
+  reload remain open. Independent local proof:
+  `root-D17705-heal274-independent-reopen-v1.json`, SHA-256
+  `387075fc65528ee7c998575c0e0d7cee40830627171fc9f4adaede9e28505363`
+  (16616 bytes), under the summit audit directory.
+- Converted SNES ascent B reached a visible Free Lancer battle after one
+  NONE240 observation. The strict post-input collector correctly stopped on its
+  first, unpaired location read: primary saved tuple `093 (33,24,11)` became
+  `093 (43,15,1)`. It did not read the remaining post-input state or live X/Y.
+  Preserve that negative result; it is not a measured movement delta or complete
+  state comparison. The sole owned image shows battle UI and full party HP.
+  Operation 275 closed at frame 23287 / input count 541; its one-input,
+  240-frame allowance is spent and retired. Independent local proof:
+  `root-B23287-observe275-root-reopen-v1.json`, SHA-256
+  `6995e6ef91d0c664b62d3727c16e38ac6840afb8584ab2e03ca4db36387f1b6c`
+  (9021 bytes). A subsequent, separate read-only acquisition returned all eleven
+  saved-layout pairs and six header pairs at the same frame. It confirms the
+  new saved location and one changed local byte; the other nine families held.
+  Header X/Y and map masks read zero during battle and have no current field
+  navigation interpretation. This later acquisition does not change the original
+  strict collector's failure. Battle resolution, summit award, save/reload and
+  returns remain open.
+- Converted DS ascent A reached readable Attack/Tech/Item cards. A separate
+  read-only observation returned ten reads with matching context, readiness and
+  queue windows. Its fixed-slot readiness interpretation corrects the earlier
+  invalid `index < count` assumption. Queue bits do not prove that an item took
+  effect, and the saved inventory mirror need not equal the native battle bag
+  before copy-back. No further item debit or attack is justified by those
+  observations alone; Crono 80 HP and Lucca 88 HP remain below the attack floor.
+  A subsequent Up4 completed at frame 29107 / input count 661 with all twelve
+  saved-layout regions held, but its image still showed Attack highlighted.
+  The intended Item highlight was not observed; handling remains unresolved.
+
+These are ordinary gameplay observations. They add no converter write ownership
+and close no summit, Hilt transport, campaign or independent-release gate.
 
 ## Latest checkpoint: 02:45 UTC
 

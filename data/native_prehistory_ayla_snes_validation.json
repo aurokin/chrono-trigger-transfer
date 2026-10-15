@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-10-15",
-  "observed_through_UTC": "2026-10-15 18:18:18 UTC",
-  "scope": "Native SNES festival win, Dreamstone/Gate Key exchange, Ayla recruitment, ordinary world Save38 and strict fresh-process reload.",
+  "observed_through_UTC": "2026-10-15 20:12:31 UTC",
+  "scope": "Native SNES festival, Dreamstone/Gate Key exchange, Ayla recruitment and Kino scene, ordinary world Saves38/39 and strict fresh-process reloads.",
   "status": "native_bounded_producer_save_and_exact_reload",
   "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
   "baseline": {
@@ -136,9 +136,10 @@
     "fresh_child_qualified_before_first_boot_input": true,
     "strict_fresh_reload_all10_regions_exact": true,
     "fresh_world_image": true,
-    "postreload_gameplay_consumer": false,
+    "postreload_gameplay_consumer": true,
     "converted_boundary": false,
-    "write_ownership_expanded": false
+    "write_ownership_expanded": false,
+    "Kino_story7B_Save39_strict_reload": true
   },
   "native_transition": {
     "story": [
@@ -247,7 +248,198 @@
     "Blocked doorway trials and two ineffective slow Ayla interaction trials are retained; a source-matched solid object and interaction latch guided the successful continuation.",
     "Original world-route arrival preceded a black image; normal save was attempted only after a recognized world image and full paired observations.",
     "Native event and auxiliary byte changes remain observations, not newly owned transport fields.",
-    "No Reptite continuation, Gate Key recovery, repair, material consumption, DS counterpart, either converted prehistoric return, audio or independent release reproduction is accepted.",
-    "No gameplay after the fresh Save38 load beyond its owned world image."
-  ]
+    "Kino is a native Save38 post-load consumer. Reptite battles, Gate Key recovery, repair/material consumption, the DS counterpart, both converted prehistoric families, audio and independent release remain open.",
+    "Save39 strict reload passes; no subsequent image or gameplay from that fresh process is accepted yet."
+  ],
+  "Kino_continuation": {
+    "sources": {
+      "Shelter_rest": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1084-Save38-Shelter-party-confirmation-20261015T1846-v1-closed.json",
+        "sha256": "de37dcf44449a06ef6925fe9285d04acda3de466373366aa66fddbac4e856ef4",
+        "bytes": 8577
+      },
+      "Kino_original_source": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2276-forest-Kino-dialogue-20261015T1915-v1-source.json",
+        "sha256": "1106ae9661e9af7abf882959200bf9865a4cbe9370a0678ceee85279648d1183",
+        "bytes": 5268
+      },
+      "interim_full_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2276-forest-Kino-dialogue-20261015T1915-v1-capture-pair-qualified.json",
+        "sha256": "1d84c15d2899e8eeb89d4ce8fa573b7fe4e47e854c92a5c3b4405cfd8239a9dc",
+        "bytes": 106
+      },
+      "interim_endpoint_correction": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2276-forest-Kino-dialogue-20261015T1915-v1-endpoint-correction.json",
+        "sha256": "817b57d63d421e4719f68d338584db89e617ba1ae8f6397363dd63f42c78059a",
+        "bytes": 819
+      },
+      "interim_navigation_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5228-Kino7B-north-world-exit-20261015T1953-v1-closed.json",
+        "sha256": "6cfd9c1e6de30582ddf9c69cbc238b2522d430c405a78893426b52d970cd4262",
+        "bytes": 2811
+      },
+      "dialogue_tail": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5370-Kino-dialogue-tail-20261015T1955-v1-closed.json",
+        "sha256": "9eb482f6878deb5bb483063c41fcc8f4cfd347b11b82452a8390dc8aa462b3f7",
+        "bytes": 6530
+      },
+      "tail_full_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5370-Kino-dialogue-tail-20261015T1955-v1-capture-pair-qualified.json",
+        "sha256": "f58ae52583a83190b89d190071b1eda9a03a07adb6eafa0c35d462725434d155",
+        "bytes": 447
+      },
+      "ordinary_world_return": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5742-Kino-tail-north-world-exit-20261015T1958-v1-closed.json",
+        "sha256": "b5dacd8550c639e82845befb9095b8ed79703b22e3024788a0ec5891ae480c62",
+        "bytes": 7530
+      },
+      "world_full_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5742-Kino-tail-north-world-exit-20261015T1958-v1-capture-pair-qualified.json",
+        "sha256": "ac39227f446b3583cd459f085eb7357639c0fd12e311c1f6b760287cf4788728",
+        "bytes": 1052
+      },
+      "ordinary_Save39": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6026-Kino-world-Save39-20261015T2002-v1-closed.json",
+        "sha256": "aa17cb60d3b4178f823489e36ec136287621075e0ffd35c7c47d6652d2d944c2",
+        "bytes": 10422
+      },
+      "wholefile_Save39": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6026-Kino-world-Save39-20261015T2002-v1-wholefile-analysis.json",
+        "sha256": "17a4e1b50b7068b57a31b57670874673caeb859c69787ea652ccff35e859d03a",
+        "bytes": 4015
+      },
+      "fresh_Save39_reload": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6804-Kino-world-Save39-reload-20261015T2011-v1-closed.json",
+        "sha256": "99811e7bf01eea02c210780e3c5a109617415d11eb7e0db70dc30693957b5ee8",
+        "bytes": 3313
+      },
+      "fresh_Save39_beforeboot": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6804-Kino-world-Save39-reload-20261015T2011-v1-fresh-child-beforeboot-bindings.json",
+        "sha256": "d86755fdd2c0c392140888e104ad10c4fd8270db32eff49088901f0d03cee73e",
+        "bytes": 6224
+      },
+      "fresh_Save39_qualification": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6804-Kino-world-Save39-reload-20261015T2011-v1-fresh-child-qualified-v1.json",
+        "sha256": "71506730b92e1c606d6f89344b3b31d46fb71505d90c41a2669f31f6fc0d6c82",
+        "bytes": 7148
+      }
+    },
+    "frozen_Save39": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+      "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
+      "bytes": 8192
+    },
+    "baseline_Save38": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+      "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+      "bytes": 8192
+    },
+    "story": [
+      "78",
+      "7B"
+    ],
+    "source_event": {
+      "map": "11A",
+      "event": "1EA",
+      "setter": "object19 activate/touch 5A7B",
+      "control_return": "source DA00; ordinary movement and world exit verified separately"
+    },
+    "rest": {
+      "item": "Shelter",
+      "quantity": [
+        3,
+        2
+      ],
+      "active_HP_MP_after": {
+        "Crono": [
+          292,
+          40
+        ],
+        "Ayla": [
+          335,
+          38
+        ],
+        "Marle": [
+          242,
+          42
+        ]
+      },
+      "all_other_saved_regions_held": true
+    },
+    "post_rest_event_delta": [
+      {
+        "offset": "000",
+        "before": "78",
+        "after": "7B"
+      }
+    ],
+    "other_511_event_bytes_held": true,
+    "post_rest_inventory_characters_roster_joined_gold_names_techs_count_held": true,
+    "tail_locals_delta": [
+      {
+        "offset": "1FE",
+        "before": "00",
+        "after": "03"
+      }
+    ],
+    "tail_locals_unowned": true,
+    "world_endpoint": {
+      "map": "1F3",
+      "tuple": [
+        68,
+        88,
+        4
+      ]
+    },
+    "persistence": {
+      "save_count": [
+        38,
+        39
+      ],
+      "selected_checksum": 27372,
+      "whole_file_changed_bytes": 25,
+      "selected_slot_changed_bytes": 23,
+      "other_two_slots_whole_exact": true,
+      "outside_selected_changes": [
+        {
+          "offset": "1FF0",
+          "before": "B9",
+          "after": "EC"
+        },
+        {
+          "offset": "1FF1",
+          "before": "19",
+          "after": "6A"
+        }
+      ],
+      "all10_saved_regions_match_live_pair": true,
+      "clock_before_hex": "1b160003050000",
+      "clock_after_hex": "373a0103050000",
+      "unassigned_change": {
+        "offset": "5AE",
+        "before": "0B",
+        "after": "04",
+        "ownership": "unowned"
+      },
+      "strict_fresh_reload": {
+        "inputs": 6,
+        "frames": 604,
+        "reads": 11,
+        "bytes": 2218,
+        "all10_saved_regions_exact": true,
+        "cleanup_exceptions": 0,
+        "fresh_child_qualified_before_first_input": true
+      }
+    },
+    "retained_negatives": [
+      "First Shelter A opened its party panel without consumption; a separate confirmation consumed exactly one.",
+      "The first closed Kino textbox was an interim transition; navigation remained blocked and another actual line appeared. The completion claim was corrected before the final dialogue and successful ordinary exit.",
+      "First metadata-only closure builder had a missing separator in a capture path; corrected without additional RPC."
+    ],
+    "Gate_Key_recovered": false,
+    "Reptite_battle_or_repair_accepted": false,
+    "DS_counterpart_or_converted_boundary_accepted": false,
+    "new_write_ownership": false,
+    "fresh_Save39_image_or_later_gameplay_accepted": false
+  }
 }

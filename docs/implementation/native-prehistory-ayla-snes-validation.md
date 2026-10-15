@@ -1,9 +1,10 @@
-# Native SNES festival and Ayla checkpoint
+# Native SNES festival, Ayla and Kino checkpoints
 
 Recorded October 15, 2026. Ordinary play from the qualified prehistoric Save37
 reached story **78**, acquired Dreamstone, lost the Gate Key and recruited Ayla.
-One normal world **Save38** passes a strict fresh-process comparison for all ten
-mapped saved regions. This is a native control; converted continuation is open.
+Normal world **Save38** passes a strict fresh-process comparison for all ten
+mapped saved regions. A later native Kino consumer reaches **7B**, normal
+**Save39** and another exact fresh reload. Converted continuation remains open.
 
 ## Observed story and party changes
 
@@ -58,16 +59,48 @@ post-save live capture exactly.
 A distinct process, qualified before its first boot input, loaded only these
 frozen bytes. The unchanged six-input, 604-frame boot and eleven full-width
 reads returned exit 0: all ten mapped saved regions are exact, with no cleanup
-exception. Its owned image shows the prehistoric world. No gameplay beyond that
-fresh-load image is accepted here.
+exception. Its owned image shows the prehistoric world. The Kino continuation
+below now qualifies a separate post-load consumer.
+
+## Kino consumer and Save39
+
+After the fresh Save38 load, one ordinary world Shelter restores the active
+party and changes stock 3→2. Paired source fields show Crono 292 HP/40 MP,
+Ayla 335/38 and Marle 242/42. The first A only opened the party panel; a separate
+confirmation consumed the item. No other saved family changed during the rest.
+
+The native-enabled forest entrance leads to map 11A. Ordinary movement starts
+Kino's scene. The original event has the 5A7B story setter; full paired
+observations confirm 78→7B, with the other 511 event bytes and every non-location
+saved family held against the rested state. Inventory still contains Dreamstone
+and lacks the Gate Key. The scene does not recover the stolen belongings.
+
+An initial closed textbox was an interim transition. The attempted walk did not
+move the party, and another actual Ayla line appeared. That failed completion
+interpretation is retained and corrected. After the remaining dialogue, Kino
+and the other scene actors disappear/merge. Full saved regions hold; local
+byte 1FE changes 00→03 and remains unowned. A separate ordinary walk then exits
+north to world 1F3 (68,88,4), verifying actual field control.
+
+One normal slot-1 Save39 has SHA-256
+**7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc**
+and valid selected checksum **27372**. Twenty-five file bytes change from
+Save38: 23 in slot 1 and the selected external checksum at 1FF0/1FF1. The other
+two slots remain byte-exact. This includes the earlier Shelter effects, story
+7B, location, clock and an unowned auxiliary change at 5AE:0B→04. The full saved
+regions match the live pair; only save count changes across the actual save.
+A new process, qualified before boot, restores all ten mapped saved regions
+exactly using the original six-input/604-frame load, without an exception.
+No later image or gameplay from that fresh Save39 process is accepted yet.
 
 ## Evidence and remaining work
 
 [The machine-readable record](../../data/native_prehistory_ayla_snes_validation.json)
-binds 18 rehashed proof references, the original runtime assets, retained failed
-attempts, full paired observations, whole-file audit and fresh-load qualification.
+binds the original 18 proof references and the separately rehashed Kino, Shelter
+and Save39 records. It includes runtime assets, retained failed attempts, full
+paired observations, whole-file audits and fresh-load qualifications.
 Raw payloads remain ignored under local-data.
 
-Reptite continuation, Gate Key recovery, repair, material consumption, the paired
+Reptite battles, Gate Key recovery, repair, material consumption, the paired
 DS checkpoint, both converted prehistoric continuations, audio and independent
 release reproduction remain unverified. No profile, mask or planner changes.

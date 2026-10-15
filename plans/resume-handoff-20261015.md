@@ -1,12 +1,41 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 18:20 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 20:12 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Native SNES Kino Save39: 20:12 UTC
+
+The fresh Save38 continuation now has an accepted native Kino consumer.
+One ordinary Shelter changes3→2 and restores Crono/Ayla/Marle to292/335/242HP
+and40/38/42MP. The forest11A scene advances78→7B; all other511eventbytes and
+non-location saved families hold against the rested state. Dreamstone remains,
+and the Gate Key is still absent. A first closed textbox was interim: movement
+failed and more dialogue appeared. The erroneous completion interpretation is
+retained and corrected. After the final dialogue, local1FE00→03 remains unowned;
+ordinary movement exits to world1F3(68,88,4), proving control.
+
+Normal slot1Save39 has checksum27372 and SHA-256
+7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc.
+Twenty-five file bytes change fromSave38, with only1FF0/1FF1outside slot1;
+slots2/3hold. Auxiliary5AE0B→04 is unowned. All10savedregions match the live
+pair and the original strict fresh reload, without cleanup exceptions. The
+fresh process is paused at604frames; no later image or gameplay is accepted.
+See the [report](../docs/implementation/native-prehistory-ayla-snes-validation.md)
+and [record](../data/native_prehistory_ayla_snes_validation.json).
+
+Converted DS A and SNES B remain in the combined summit encounter. Both retain
+Crono-KO stopping boundaries and failed all-three-HP-floor scopes. Separate
+prospective continuations require both living members above the offensive floor;
+no final boss award, world Save60, actual transport return or receiving consumer
+has been accepted. A missing revival item is not inferred from a partial bag view.
+Native DS D continues the first Reptite encounter; healing and Lightning use do
+not establish victory, story6F persistence or a normal save. These current runtime
+observations are not conversion ownership or completed campaign gates.
 
 ## Native SNES festival/Ayla Save38: 18:20 UTC
 

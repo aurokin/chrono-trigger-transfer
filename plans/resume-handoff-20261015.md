@@ -1,12 +1,62 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 10:00 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 11:05 UTC on October 15 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Later gameplay observations: 11:05 UTC
+
+These closed observations were recorded during continuing gameplay. They are
+not input authorization or a recoverable game checkpoint. All broader campaign,
+converted-family and release gates remain open.
+
+- Both converted runs won the next Denadoro encounter and confirmed **105 EXP /
+  6 TP / 350 G**. DS A gained one Panacea, with HP **179/186/174**, MP
+  **28/37/22**, gold **17941** and Shelter **5**. SNES B gained one Heal, with
+  HP **117/156/250**, MP **34/36/28**, gold **17501**, Mid-Tonic **4** and
+  Shelter **5**. Each event buffer changed only **1EE:43 → 13**. The
+  held-event predictions remain negative; paired RAW equality supplies no
+  interpretation or write ownership.
+- Converted B reached **094**, with paired field position **30.5/24.9961**.
+  Its next route toward **095** stopped on **094** at an encounter-like scene;
+  the endpoint location reads were not run. Converted A remained on **090**
+  at paired position **39.875/7.8125** after the unchanged route engine's
+  bounded replans stopped. Menu access had passed. Neither a blocking cause
+  nor a current NPC identity was established. Earlier failed route attempts
+  remain negative. Neither run has a summit award, recovery save, summit world
+  save, fresh reload or actual return accepted.
+- Native DS won two Truce Canyon battles after Save33. The second reward
+  confirms **11 EXP / 3 TP / 59 G**, Ether **2 → 3** and Potion **3 → 4**;
+  repeated Potion text was not counted as a second item. HP is
+  **132/137/153**, MP **16/12/32**, gold **11182**. It then reached **071**,
+  rendered the field, and matched two original location reads at
+  **3.5/8.9961**. The actual low-byte object selector **04** determines the
+  original reader's address; an inherited hardcoded **02** qualifier failed
+  and remains retained. This supplies no character identity or full-word
+  interpretation. The route to End of Time was not run: the original exit
+  table has no `071 → 1D0` edge. Portal activation and Melchior remain separate.
+- Native SNES completed the post-Ayla invitation dialogue, opened and closed
+  the actual field menu, and reached lower Mystic Mountain **112**, confirmed
+  by paired original location reads. Its attempted world exit stopped at
+  another actual battle. World **1F3**, ordinary Save37, fresh reload,
+  recruitment, Dreamstone and repair remain unaccepted.
+
+Local proof identities under the summit audit or native Melchior runtime
+directories, respectively:
+
+- `source-agent-A47981-reward-route094-v1-independent-fileonly-proof-v1.json`, SHA-256 `f069bbdcaa81e833fa465bfbdcc431862790f6f011eb5c014a942dc7e0ef328a` (26919 bytes).
+- `source-agent-B45794-reward-copyback20x900-v1-independent-proof.json`, SHA-256 `5b3847825ca6adf7a3240342187d0f34d2b28342a6f652f788722ecaad8a2b42` (2285 bytes).
+- `source-agent-A49377-menu-route094-v1-independent-fileonly-proof-v1.json`, SHA-256 `987226069930a2aaad678fff12c84f0527ee075635cb0b9d60bd2128966ef5f6` (21719 bytes).
+- `source-agent-B46204-control-route094-originalreplan-v1-independent-proof.json`, SHA-256 `317887fee88e9331354d6bdd6cd1807cb5f475449065e202e27f6a15dd6bb480` (1717 bytes).
+- `source-agent-B47275-route095-originalreplan-v1-independent-proof.json`, SHA-256 `36606b54f84f56a257c57d62e89376dcdd2c03a739faf0708def059917ba09af` (1718 bytes).
+- `ds-native-hilt69-D6556-Truce-onebattle-onehop-chain-20261015T1022-v1-actual-closed-summary-v1.json`, SHA-256 `f237fe73dadbd46f9a71e3e8d70f24bd43b4b5c394f5a44dc5d6eb511f1f355b` (6108 bytes).
+- `ds-native-hilt69-D8500-gate071-EndTime1D0-20261015T1049-v1-actual-closed-summary-v1.json`, SHA-256 `5ef01d2cce5ddc44342ae7105f253833258653ad93abee933d5e4589e00960dc` (4051 bytes).
+- `root-T20008-prehistory-field-control-20261015T1026-v1-closed.json`, SHA-256 `457e2ba2f491f73b0cdf710014ae4c5f84a3669fa56fad31ebe6e7371c3a391e` (3274 bytes).
+- `root-T20256-prehistory-route112-20261015T1036-v1-closed.json`, SHA-256 `799e22c27f2ecaa108441ef7fbe7d4739a9b33bc529840641ccf3cba8a19b72f` (3340 bytes).
 
 ## Later gameplay observations: 10:00 UTC
 

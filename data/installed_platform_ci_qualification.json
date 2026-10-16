@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "date_utc": "2026-10-11T01:34:53.873210+00:00",
+  "task": "CT-024",
+  "scope": "GitHub Actions software qualification at an exact source revision; no emulator/gameplay acceptance",
+  "source_commit": "73c6401d6de57dc315c3a1d3532b1d768ce0aec9",
+  "workflow_sha256": "669126a798eb1c27bc4a6b982060910bc0a193a2e9aa4ec34dbbf9a5f747471d",
+  "pull_request": "https://github.com/aurokin/chrono_trigger_transfer/pull/1",
+  "run_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102072695",
+  "run": {
+    "path": "local-data/reports/continuation-audit-20261011/ci-run-completed-v2.json",
+    "sha256": "b1d39a0b13dd7580242e952f02822d8445702e4d9947a058c2f0834eb063c7d5",
+    "bytes": 10967
+  },
+  "jobs": [
+    {
+      "platform": "windows",
+      "job_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102072695/job/114359879823",
+      "runner_image": "windows-2025-vs2026",
+      "python": "3.13.15",
+      "uv": "0.13.0",
+      "pytest": "9.0.3",
+      "conclusion": "success",
+      "tests_passed": 68,
+      "tests_skipped": 0,
+      "log": {
+        "path": "local-data/reports/continuation-audit-20261011/windows-ci-completed-v2.log",
+        "sha256": "aa212c7cb449e4bc4bf772e6af700a94f87d6bf123d696d298a0be4222d01d1d",
+        "bytes": 52812
+      }
+    },
+    {
+      "platform": "macos",
+      "job_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102072695/job/114359879675",
+      "runner_image": "macos-26-arm64",
+      "python": "3.13.15",
+      "uv": "0.13.0",
+      "pytest": "9.0.3",
+      "conclusion": "success",
+      "tests_passed": 68,
+      "tests_skipped": 0,
+      "log": {
+        "path": "local-data/reports/continuation-audit-20261011/macos-ci-completed-v2.log",
+        "sha256": "0b10654faaf96c5a0848e3e1af1e8d6ff9a157b6faf642c94705da1e22903c81",
+        "bytes": 50097
+      }
+    },
+    {
+      "platform": "linux-quality",
+      "job_url": "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/38102072695/job/114359879828",
+      "runner_image": "ubuntu-24.04",
+      "python": "3.13.16",
+      "uv": "0.13.0",
+      "pytest": "9.0.3",
+      "conclusion": "success",
+      "tests_passed": 3287,
+      "tests_skipped": 208,
+      "log": {
+        "path": "local-data/reports/continuation-audit-20261011/linux-quality-ci-completed-v2.log",
+        "sha256": "3b0946d59976d311259295d2234ec75f74544ac86b841b890567188f77cac7ec",
+        "bytes": 88372
+      }
+    }
+  ],
+  "installed_platform_checks": "Source distribution then wheel; no-install-project development environment; installed console CLI starts outside checkout with PYTHONPATH removed; conversion and sidecar tests pass against installed package.",
+  "linux_quality_checks": [
+    "sdist-built wheel/installed CLI startup",
+    "Ruff",
+    "Basedpyright zero errors/warnings",
+    "Xenon",
+    "3287 software tests/100% statement+branch coverage"
+  ],
+  "limitations": [
+    "Linux skips 208 optional retained-save checks because raw local payloads are absent; the corresponding local run passes 3,495 with zero skips.",
+    "No actual gameplay or advertised-scenario reproduction on Windows/macOS hosted runners.",
+    "Remote wheel SHA and explicit import-origin hash were not captured; the separate local navigation-wheel audit does capture installed-reader identity.",
+    "Other operating-system/Python/core/game versions remain unqualified; CT-024 remains open."
+  ],
+  "write_ownership_changed": false
+}

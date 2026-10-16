@@ -56,6 +56,7 @@ DOOR = ["################", "#....D........E#", "################"]
 SEALED = ["#####", "#...#", "#####"]
 WORLD = 0x1F0
 DS_GAME = 0x100000  # the fake DS game object (pointer at 0x708D4); location at +0x18
+DS_LEVEL_BASE = 0x1B0000
 
 
 @dataclass
@@ -92,6 +93,8 @@ class FakeEmu:
     def __post_init__(self) -> None:
         if self.ds:
             self.put(0x708D4, (0x2000000 + DS_GAME).to_bytes(4, "little"))
+            self.put(live.DS_WALK_LEVEL_POINTER, (0x2000000 + DS_LEVEL_BASE).to_bytes(4, "little"))
+            self.put(DS_LEVEL_BASE + live.DS_WALK_LEVEL_OFFSET, b"\x01")
 
     @property
     def layout(self) -> live.Layout:
@@ -529,7 +532,7 @@ def test_objects_are_solid_and_a_blocked_passage_is_waited_out(
     assert walk.navigate(driver, (13, 1), max_replans=0)["result"] == "unreachable"
 
 
-def test_ds_grid_defaults_masks_ignores_chests_and_derives_levels(
+def test_ds_grid_defaults_masks_and_ignores_chests(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     emu = _emu(ROOM, ds=True)
@@ -539,10 +542,79 @@ def test_ds_grid_defaults_masks_ignores_chests_and_derives_levels(
     grid = driver.grid()
     assert (grid.mask_x, grid.mask_y, grid.speed) == (0x3F, 0x3F, 0x20)
     assert not grid.hard_block(0x380, 0x80) and grid.objects == ()
+
+
+@pytest.mark.parametrize("level", [0, 1, 2, 3, 0xFE])
+def test_ds_state_reads_native_retained_level_independent_of_terrain(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, level: int
+) -> None:
+    emu = _emu(ROOM, ds=True)
     emu.put(live.DS.block_rows + 256 + 1 + 0x40, b"\x02")
-    assert driver.state()[3] == 2
+    emu.put(DS_LEVEL_BASE + live.DS_WALK_LEVEL_OFFSET, bytes([level]))
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    assert driver.state()[3] == level
     emu.place(0xFF00, 0xFF00)
+    assert driver.state()[3] == level
+
+
+def test_ds_state_follows_relocated_level_pointer_and_refreshes_each_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    emu = _emu(ROOM, ds=True)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    assert driver.state()[3] == 1
+    base = 0x180000
+    emu.put(live.DS_WALK_LEVEL_POINTER, (0x2000000 + base).to_bytes(4, "little"))
+    emu.put(base + live.DS_WALK_LEVEL_OFFSET, b"\x03")
+    assert driver.state()[3] == 3
+    emu.put(base + live.DS_WALK_LEVEL_OFFSET, b"\x02")
     assert driver.state()[3] == 2
+
+
+@pytest.mark.parametrize("pointer", [0, 0x1FFFFFF, 0x21B0001, 0x23FFFFC, 0x2400000])
+def test_ds_level_refuses_invalid_pointer_without_pointed_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, pointer: int
+) -> None:
+    emu = _emu(ROOM, ds=True)
+    emu.put(live.DS_WALK_LEVEL_POINTER, pointer.to_bytes(4, "little"))
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    reads: list[tuple[int, int]] = []
+    original = driver.read
+
+    def record(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        return original(address, size)
+
+    monkeypatch.setattr(driver, "read", record)
+    with pytest.raises(NavigationError, match="walk level pointer"):
+        driver.state()
+    assert reads[-1] == (live.DS_WALK_LEVEL_POINTER, 4)
+    assert len(reads) == 5
+
+
+@pytest.mark.parametrize("short_pointer", [True, False])
+def test_ds_level_refuses_incomplete_reads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, short_pointer: bool
+) -> None:
+    emu = _emu(ROOM, ds=True)
+    driver, _ = _driver(tmp_path, monkeypatch, emu)
+    reads: list[tuple[int, int]] = []
+    original = driver.read
+
+    def incomplete(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        raw = original(address, size)
+        target = (
+            live.DS_WALK_LEVEL_POINTER
+            if short_pointer
+            else DS_LEVEL_BASE + live.DS_WALK_LEVEL_OFFSET
+        )
+        return raw[:-1] if address == target else raw
+
+    monkeypatch.setattr(driver, "read", incomplete)
+    with pytest.raises(NavigationError, match=r"walk level.*incomplete"):
+        driver.state()
+    assert len(reads) == (5 if short_pointer else 6)
 
 
 def test_ds_map_and_tuple_come_from_the_game_object_not_the_stale_mirror(
@@ -553,6 +625,60 @@ def test_ds_map_and_tuple_come_from_the_game_object_not_the_stale_mirror(
     emu.put(0x1DE100, bytes([0x74, 0, 14, 28]))
     driver, _ = _driver(tmp_path, monkeypatch, emu)
     assert driver.map_id() == 0x10 and driver.arrival_tile() == (3, 3)
+
+
+@pytest.mark.parametrize(
+    "raw_pointer",
+    [
+        b"",
+        b"\x00" * 3,
+        (0x1FFFFFF).to_bytes(4, "little"),
+        (0x2400000).to_bytes(4, "little"),
+        (0x23FFFE7).to_bytes(4, "little"),
+    ],
+)
+@pytest.mark.parametrize("read_location", [live.Driver.map_id, live.Driver.arrival_tile])
+def test_ds_location_refuses_invalid_pointer_before_dependent_read(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    raw_pointer: bytes,
+    read_location: Callable[[live.Driver], object],
+) -> None:
+    driver, _ = _driver(tmp_path, monkeypatch, _emu(ROOM, ds=True))
+    reads: list[tuple[int, int]] = []
+
+    def pointer_only(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        assert (address, size) == (live.DS.location_base, 4)
+        return raw_pointer
+
+    monkeypatch.setattr(driver, "read", pointer_only)
+    with pytest.raises(NavigationError, match="location pointer"):
+        read_location(driver)
+    assert reads == [(live.DS.location_base, 4)]
+
+
+def test_ds_location_accepts_complete_span_at_ram_end_and_refreshes_pointer(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    driver, _ = _driver(tmp_path, monkeypatch, _emu(ROOM, ds=True))
+    pointer = harness.DS_POINTER_WINDOW.stop - live.DS.map_word - 4
+    reads: list[tuple[int, int]] = []
+
+    def location(address: int, size: int) -> bytes:
+        reads.append((address, size))
+        if address == live.DS.location_base:
+            return pointer.to_bytes(4, "little")
+        offset = pointer - harness.DS_POINTER_WINDOW.start + live.DS.map_word
+        assert address in (offset, offset + 2)
+        return b"\xf1\x01" if address == offset else b"\x1f\x5f"
+
+    monkeypatch.setattr(driver, "read", location)
+    assert driver.map_id() == 0x1F1
+    assert driver.arrival_tile() == (31, 95)
+    pointer = harness.DS_POINTER_WINDOW.start
+    assert driver.arrival_tile() == (31, 95)
+    assert reads[4:] == [(live.DS.location_base, 4), (live.DS.map_word + 2, 2)]
 
 
 def test_settle_waits_out_transitions_and_gives_up(

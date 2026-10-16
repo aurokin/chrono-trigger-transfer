@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 9, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
+Updated October 13, 2026. [Current status](project-status.md) · [Task board](../../plans/task-board.yaml)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation, with explicit
 handling of platform differences. We are building confidence in bounded scenarios
@@ -14,16 +14,28 @@ within their recorded scope. The active transport block is the
 [separate guarded summit return](../research/story-summit-return-contract.md):
 earn a normal `60` save from each actual converted Tata family, return it onto
 its original `5D` template, and qualify the receiving consumers in both orders.
+Paired [native Hero Medal controls](../implementation/native-hero-medal-validation.md)
+and the [native SNES Hilt control](../implementation/native-bent-hilt-snes-validation.md)
+are qualified separately. The [Hero Medal return contract](../research/story-hero-medal-return-contract.md)
+is implemented experimentally; native DS Hilt and all converted quest-item
+families remain open.
+
+The [native SNES Melchior examination](../implementation/native-melchior-examination-snes-validation.md)
+passes the observed `69 → 6C` path, game-written world Save34 and a fresh-process
+reload with ten persisted regions exact. Continue with matched DS evidence,
+no-repeat consumers and separate repair/material accounting before expanding
+conversion ownership; the completed SNES examination does not need replay.
 
 ## Next work blocks
 
 | Priority | Deliverable | Acceptance before calling the block complete |
 |---|---|---|
+| Active — Summit and quest items | Finish the converted summit lineages and native DS Hilt control | Actual summit60 game-written saves and returns in both orders with receiving consumers; paired native Hilt award/save/reload/no-repeat/world-return evidence before new ownership |
 | 1 — Character behavior, CT-023 | A scenario reachable from the current native saves: a later threshold, a knocked-out member, a third character's equipment exchange, or tech use after conversion (Marle's first threshold and technique and the Power Glove exchange are done) | Native controls, both conversions, actual game-written returns, normal saves and fresh reloads for the declared behavior |
 | 2 — Remaining fair/household boundary, CT-021 | Native pairing, count 3, the empty bowl and cat loss are observed, and converted households are accepted for the recorded families. Remaining: first prizes, the Clone exchange, population 16 and endings | Paired native controls and traced consumers; any new ownership needs guarded plans and converted acceptance. Preserve fields if evidence is insufficient |
 | 3 — Independent limited release, CT-024 | A reproducible set of advertised scenarios with exact support/exclusion statements | Independent saves, declared game/core versions, clean installation, clear loss reports and output/recovery checks |
 
-The first row is a recommended next experiment, not an already executed protocol.
+The character-behavior row is a recommended next experiment, not an already executed protocol.
 It follows the completed early-party and permanent-strength blocks. Choose its
 exact behavior, native starting saves and stopping point before running it.
 Both native campaigns reached the Silver Earring, and the HP-accessory block is
@@ -76,7 +88,9 @@ research dependency sketch, not a verified walkthrough or automatic classifier.
    and [SNES revisit](../implementation/native-denadoro-summit-snes-consumer-validation.md)
    are qualified. The [separate summit return contract](../research/story-summit-return-contract.md)
    is implemented; finish both actual converted orders and their receiving
-   consumers. Hero Medal and Bent Hilt remain separate transport families.
+   consumers. The [Hero Medal return](../research/story-hero-medal-return-contract.md)
+   is implemented experimentally with converted acceptance pending. Bent Hilt
+   requires paired native controls before a separate transport contract.
 3. Investigate the Masamune/prehistoric/Magus, Zeal/Ocean Palace and restored-travel
    packages through matched native before/after controls.
 4. Cover contrasting optional quests, treasure and recruitment histories before

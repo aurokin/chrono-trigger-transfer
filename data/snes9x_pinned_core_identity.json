@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "date": "2026-10-10",
+  "scope": "Static identity of the exact hash-pinned arm64 core; no emulator RPC, library loading, game execution or gameplay acceptance.",
+  "core": {
+    "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+    "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+    "bytes": 2915160
+  },
+  "library_name": {
+    "virtual_address": "0x00247531",
+    "file_offset": 2389297,
+    "value": "Snes9x"
+  },
+  "library_version": {
+    "virtual_address": "0x00247538",
+    "file_offset": 2389304,
+    "value": "1.63 fae2fea"
+  },
+  "binary_consumer": {
+    "symbol": "_retro_get_system_info",
+    "start_virtual_address": "0x000fb570",
+    "return_virtual_address": "0x000fb594",
+    "instruction_count": 10,
+    "finding": "Stores library_name and library_version as the first two pointers in retro_system_info.",
+    "derived_listing": {
+      "path": "local-data/reports/snes9x-pinned-core-identity-20261010/retro_get_system_info.txt",
+      "sha256": "d42644c394ddcbdecd1d07b732451da6f436b0b3797ce83071c2cf17b40836c3",
+      "bytes": 475
+    }
+  },
+  "abi_header": {
+    "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/build-v2/libretro-common/include/libretro.h",
+    "sha256": "4dd7690b6e83a236cd073b6f1a00006bac5182f1c22b612d816cbe6556bda66d",
+    "bytes": 290219
+  },
+  "runtime_hash_bindings": [
+    {
+      "path": "local-data/runtime-probe/harness-qualification-20260929/snes-confirm/session.json",
+      "sha256": "ba6074f245d58d495d698d1193ca4194f9a9cd69b777a1eaa695ed6da621477b",
+      "bytes": 1372
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-summit-B-prepared-ascent-01/session.json",
+      "sha256": "2c78801676fefe6c25b4f8aafca41df4584535f49f3bdcc131ff4d053f7585be",
+      "bytes": 1399
+    }
+  ],
+  "qualifications": [
+    "Version is embedded self-identification; fae2fea is not independently verified as the source checkout of this binary.",
+    "September28-29 logs still contain no Snes9x version string; this later static examination resolves the pinned binary version without modifying historical observations.",
+    "Historical frontend Git-line and unsigned/re-signed exception hash gaps remain; no additional emulator versions are qualified."
+  ],
+  "source_identifier_corroboration": {
+    "commit_sha": "fae2fea08f74180759ef540ee94259213f503480",
+    "commit_tree_sha": "0b80b926eb73b10417d02e878bfb6e98272e2fbc",
+    "commit_url": "https://github.com/libretro/snes9x/commit/fae2fea08f74180759ef540ee94259213f503480",
+    "source_version": "1.63",
+    "source_git_suffix": " fae2fea",
+    "source_constructor": "VERSION concatenated with Makefile short-HEAD GIT_VERSION",
+    "source_lines": {
+      "snes9x.h": [
+        10,
+        12
+      ],
+      "libretro/Makefile": [
+        51,
+        54
+      ],
+      "libretro/libretro.cpp": [
+        1077,
+        1086
+      ]
+    },
+    "evidence": {
+      "path": "local-data/reports/snes9x-pinned-core-identity-20261010/source-prefix-corroboration-v1.json",
+      "sha256": "6a022af7f704a6b31363972783f0ef9aabdf96f0b91330f6c4b8bd7fae037252",
+      "bytes": 2850
+    },
+    "compiled_binary_provenance_verified": false
+  }
+}

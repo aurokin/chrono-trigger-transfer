@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "updated": "2026-10-10",
+  "scope": "Native SNES saved Medal66 to Hilt69 role census only; no transport ownership or paired DS acceptance",
+  "sources": [
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hero66-01/frozen/native-hero66-world-01.srm",
+      "sha256": "966c28618022c8f6b5649c9e878651f4caee054cd62aec5935d46dd359660aa5",
+      "bytes": 8192,
+      "slot": 1
+    },
+    {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-recovery-01/frozen/native-hilt69-world-count32-v1.srm",
+      "sha256": "7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea",
+      "bytes": 8192,
+      "slot": 1
+    }
+  ],
+  "comparison": {
+    "normalized_event_delta": [
+      {
+        "index": 0,
+        "before": 102,
+        "after": 105
+      },
+      {
+        "index": 243,
+        "before": 32,
+        "after": 48
+      },
+      {
+        "index": 255,
+        "before": 22,
+        "after": 150
+      }
+    ],
+    "excluded_raw_event_delta": [
+      {
+        "index": 494,
+        "before": 8,
+        "after": 156,
+        "meaning": "unknown; target-owned scratch"
+      }
+    ],
+    "location_tuples": [
+      [
+        [
+          497,
+          51,
+          110,
+          0
+        ],
+        [
+          152,
+          41,
+          46,
+          0
+        ],
+        [
+          152,
+          42,
+          44,
+          4
+        ]
+      ],
+      [
+        [
+          497,
+          31,
+          95,
+          1
+        ],
+        [
+          140,
+          7,
+          47,
+          0
+        ],
+        [
+          140,
+          9,
+          4,
+          4
+        ]
+      ]
+    ],
+    "roster_joined_keys_held": true,
+    "inventory_ordinary_delta": [
+      {
+        "item_id": 81,
+        "before": 0,
+        "after": 1
+      }
+    ],
+    "sword50_one_before_after": true,
+    "medalB3_one_before_after": true,
+    "optional_history007": [
+      0,
+      0
+    ],
+    "optional_history074": [
+      3,
+      3
+    ]
+  },
+  "limits": [
+    "Two complete normal saved endpoints; not an isolated award-handler delta.",
+    "Native reveal flags and battle processing between endpoints have separate evidence.",
+    "DS saved counterpart and both converted Hilt orders remain open.",
+    "Event1EE is excluded from normalized story comparison and remains opaque target-owned.",
+    "Static masked F3|10 and FF|80 candidates are not an implemented write contract."
+  ]
+}

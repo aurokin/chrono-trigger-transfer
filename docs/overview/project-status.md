@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 9, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 13, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
@@ -61,6 +61,7 @@ feature family or campaign is complete.
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Tata actual returns | Both platform orders carry normally played `5D` state back onto their original `5A` templates; first load, immediate save/fresh reload, Tata non-repeat, free owner clue and western `087` request/ordinary exit pass. Original `086`, audio and later progression remain open. | [Tata transport](../implementation/story-tata-transport-validation.md) |
 | Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. The narrow return is implemented; its converted evidence is separately bounded to three reachable consumers. | [Native Tata](../implementation/native-tata-validation.md) |
+| Native SNES Melchior examination | Observed `69 → 6C`, ordinary world Save34, checksum and owned-change validation, then a fresh-process reload with ten persisted regions exact; runtime locals compared separately. This is one native SNES route. | [Melchior examination](../implementation/native-melchior-examination-snes-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
@@ -81,6 +82,7 @@ feature family or campaign is complete.
 | Story history stage 1a | First story bytes carried across a switch: a chest opened and a Truce Inn NPC flag set on the other platform survive the return in both directions; returned chests read as open with no second pickup; ten negative controls reject | [Story history](../implementation/story-history-validation.md) |
 | Slash use after conversion | Crono's learned Slash used in battle for 2 MP with 55 (SNES) / 53 (DS) damage on native controls, both direct routes and both actual returns; spent MP survives unhealed reloads | [Tech use](../implementation/tech-use-validation.md) |
 | Silver Earring (HP accessory) | Naturally acquired at Denadoro on both platforms; equip, healing, removal clamping, growth while equipped on native controls; both direct routes and both actual returns keep effective max = base + base/4 | [HP accessory](../implementation/hp-accessory-validation.md) |
+| Marle Silver Earring, second wearer | Equip/healing/removal/re-equip on both native controls, both direct routes and both actual game-written returns; native Save32 receiving reloads at SNES604 and DS2030 retain healed equipped state | [Marle Silver Earring](../implementation/native-marle-silver-observation.md) |
 | Power Glove accessory exchange | Chest-acquired Power Glove moved Crono → Marle → Crono with recomputed power, speed, hit and attack; native controls, both direct routes and both actual returns, 16 save/reload pairs | [Accessory](../implementation/accessory-effect-validation.md) |
 | Marle growth and first technique | Marle level 5 → 6 with Aura and Aura Whirl; native controls, both direct routes and both actual returns, 21 save/reload pairs | [Marle growth](../implementation/marle-growth-validation.md) |
 
@@ -116,7 +118,23 @@ as a played loop confirmed.
   pass. The [separate summit return contract](../research/story-summit-return-contract.md)
   is implemented; converted summit saves and both actual return orders remain
   pending. The October 9 outage ended the unsaved converted ascents; immutable
-  Tata source files remain intact and fresh replay is required. The integrated
+  Tata source files remain intact and fresh recovery is in progress. The
+  [qualified native SNES Hilt control](../implementation/native-bent-hilt-snes-validation.md)
+  now passes its `69` award, Save32/fresh reload, Frog no-repeat, ordinary
+  world return and Save33/exact fresh reload. Paired
+  [native Hero Medal controls](../implementation/native-hero-medal-validation.md)
+  pass `60 → 66`, normal saves/reloads and Tata no-repeat. Their
+  [separate return contract](../research/story-hero-medal-return-contract.md) is
+  implemented experimentally; the converted family remains open. The [native DS Hilt control](../implementation/native-bent-hilt-ds-validation.md)
+  now reaches the ordinary `69` award and world Save32 with a source-specific
+  fresh reload. The strict eight-byte RAM/file audit and original boot comparison
+  remain negative; independent full mapped/all-seven-character reload checks pass.
+  DS Frog/receiving consumers and both converted Hilt families remain open.
+  The [native SNES Melchior examination](../implementation/native-melchior-examination-snes-validation.md)
+  now passes its observed `69 → 6C` path, ordinary world Save34 and fresh-process
+  reload of ten persisted regions. Matched DS examination, no-repeat consumers,
+  repair/material accounting and converted examination routes remain open.
+  The integrated
   [DS world reader](../implementation/ds-world-exit-reader-validation.md) and
   [native flag classification](../implementation/ds-world-mode-read-validation.md)
   add no further story ownership.
@@ -125,6 +143,59 @@ as a played loop confirmed.
   Packaging and output-safety work are implemented; these do not close the gate.
 
 ## Engineering baseline and confidence
+
+The October 11 navigation update also refuses incomplete DS game-object pointers
+and locations whose full map/arrival record crosses main RAM. Focused tests prove
+refusal before dependent reads and pointer refresh at the exact RAM boundary.
+The full suite passes 3,495 tests with zero skips and 100% statement/branch
+coverage; lint, type, complexity checks and read-only review pass. A separate
+[read-only native DS check](../../data/ds_runtime_pointer_live_validation.json)
+also exercises the new capture and navigation readers at one paused world point:
+both full twelve-region captures match the independently recorded endpoint,
+with zero frame advance or gameplay inputs. Invalid-pointer refusal remains a
+software-test result. Active campaign sessions retain their earlier source
+revision. A fresh installed wheel also passes all 86 navigation tests outside
+the macOS checkout, with the installed reader hash matched to source.
+
+The [October 11 hosted CI run](../../data/installed_platform_ci_qualification.json)
+passes 68 installed conversion/sidecar tests each on Windows Server 2025 x64
+and macOS 26 arm64 under Python 3.13.15. Linux under Python 3.13.16 passes 3,287
+tests with 208 optional private-save checks skipped and full statement/branch
+coverage. The [subsequent installed-identity run](../../data/installed_package_identity_qualification.json)
+also verifies each platform's isolated import origin and all 108 installed package
+files against its own wheel. Each installation matches its built artifact;
+cross-platform wheel archive equality is not claimed. These qualify software
+on the recorded environments; hosted-runner gameplay and independent release
+acceptance remain open.
+
+The October 10 process-recovery follow-up adds a portable abrupt-exit regression
+and [nine macOS SIGKILL checks](../../data/process_kill_recovery_qualification.json).
+The full suite passes 3,484 tests with zero skips and 100% statement/branch
+coverage; lint, type, complexity checks and read-only review pass. The installed
+wheel passes 68 conversion/sidecar tests outside the checkout, including the new
+regression. Windows was unrun at that point; the later hosted CI result above
+supersedes that software limitation. Filesystem power-loss durability and
+independent gameplay release acceptance remain unverified.
+
+The isolated October 10 DS capture-reader update rejects object, event and local
+spans crossing main RAM before dependent reads, while accepting an exact end at
+the RAM boundary. Its full suite passes 3,483 tests with zero skips and 100%
+statement/branch coverage; lint, type, complexity checks and read-only review pass.
+The active gameplay sessions remain pinned to their earlier source revision;
+the later read-only check above qualifies one valid native endpoint separately.
+
+On October 10, after the native DS retained-floor reader and separate Hero Medal
+return implementation, 3,478 tests passed with zero skips and 100%
+statement/branch coverage. Lint, type and complexity checks passed; the final
+implementation-commit review found no actionable issues. An isolated installation
+of that committed wheel passed four synthetic CLI cases covering both return
+directions, DS raw and DSV-prefix inputs, selected-slot preservation and reports
+that explicitly keep gameplay acceptance pending. The forward DSV case preserves
+the template footer; reverse conversion still reads the raw prefix without
+validating the wrapper. These checks do not establish converted Medal gameplay
+or independent release acceptance.
+The frozen offline runner also passes 67 manifests and 1,030 cases, with no
+unavailable payloads, after adding the two native SNES Hilt reload comparisons.
 
 On October 9, after summit-contract and release-inventory integration, 3,357
 tests passed with zero skips and 100% statement/branch coverage. Lint, type and

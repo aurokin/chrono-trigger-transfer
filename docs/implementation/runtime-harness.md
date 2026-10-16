@@ -66,7 +66,7 @@ rt stop local-data/runtime-probe/<exp>/ds-native-reload
 | `read` | Reads core memory, taking a hex address and a size of at most 2,048 bytes (a 4,096-byte DS read was never answered). It does not change state. |
 | `where` | Reads the map ID, saved location tuple, field position (tiles, field maps only) and live world position (world tiles, world maps only). DS world coordinates come from `01DE283`/`01DE285`, the mirror of the SNES world-exit matcher's `$0283`/`$0285`. They tracked walks on world 0x1F1 (toolkit `ds-world600` save) and 0x1F0 (household save; see [household pairing](household-native-pairing-validation.md)), where the member record at `01DEE04` read before was 0. The value fills in some frames after arrival and is exact only on the 8 px grid; a raw 0/0 prints `world_xy: null`. |
 | `replay` | Steps the completed frame-exact steps of an action log (a harness `actions.jsonl` or an earlier step log), starting at `--first`, for `--count` steps, with screenshots after indexes in `--shot-range A:B`. Failed and non-step records are skipped. |
-| `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live and checked against main RAM. |
+| `capture` | Writes every platform region to `captures/LABEL/`, with addresses and hashes. DS pointers are resolved live; the full object, event and local spans must fit main RAM before dependent reads. |
 | `freeze` | Flushes the save. Keeps a copy only if the selected slot's checksum is valid, its save count advanced by exactly one since the previous freeze (or since the input), the other slots are unchanged, and the file is stable. |
 | `compare` | Compares a capture with a save slot using the offline reload checker, with no expected differences. |
 | `reload` | Stops the parent and starts a child session from the frozen bytes. The child records its parent, then launches and boots (also accepting `--boot-tokens`). |
@@ -91,6 +91,14 @@ platforms; an inactive DS actor can otherwise read `(255,255)`.
 
 `nav`, `route` and `grid` plan on the game's own collision planes and walk with
 ordinary frame-exact d-pad steps, logged like `press`. They read memory only.
+The DS game-object pointer must be a complete four-byte read, and the full map
+and arrival-coordinate record must fit main RAM before navigation dereferences it.
+DS field state reads the retained walk level through the native USA getter's
+pointer (`*[020773B4] + 2E155`), with alignment, main-RAM bounds and exact-read
+checks. It does not infer the current level from the tile under the leader.
+This getter finding does not validate the navigation model's DS speed, input
+timing, object filtering or slope handling; those still need measured gameplay
+evidence. See [Native DS walk level](ds-native-walk-level-validation.md).
 Each needs the SNES (USA) ROM, verified by hash: `--rom PATH`, else `nav_rom` in
 `session.json`, else an SNES session's own ROM. DS sessions therefore need
 `--rom` or `new --nav-rom`. Exit tables, map planes and slope tables are decoded

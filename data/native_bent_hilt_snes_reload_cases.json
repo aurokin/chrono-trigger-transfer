@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "native-hilt-snes-save32-freshload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-recovery-01/frozen/native-hilt69-world-count32-v1.srm",
+        "sha256": "7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/location.bin",
+            "sha256": "932a8834947ebd808f0e6b3967c9fbc3c3853daf8f984c65c6f3ad7abd12f0be"
+          }
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "ee22a102182afd9240dd30f54a5db9aedd171f2c309d889e8cd9f2a2693495f5"
+          }
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/characters.bin",
+            "sha256": "aead384cbe0e9fc8e9cb187a9c3181ce6afbc2ada21a349a0077a32f11fa54dc"
+          }
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          }
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          }
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/events.bin",
+            "sha256": "b223a16b20f8a444214f2ff1dc59a8c8d5056da0f3e1d10a59e4108f3b76c7a0"
+          }
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/gold.bin",
+            "sha256": "490f4a05494d6109f29466daf0d9586e67c219fa88f2c774066b3c2f51bdaac7"
+          }
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          }
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/techs.bin",
+            "sha256": "c27c031c9caa1489dd5c6d5c375d8e24db2dee3213387a7a6bf740861aee202f"
+          }
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/captures/boot-0/save_count.bin",
+            "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          }
+        }
+      ],
+      "evidence": {
+        "session": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01",
+        "capture": "boot-0",
+        "recorded_comparison": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/comparisons/boot-0-vs-7de0341d4fd2-slot1.json",
+          "sha256": "4edb6745b9811d0e676f3a6fe7b898fd2ade269e253e4297aba9c7ffeb48ac72"
+        },
+        "scope": "Exact ten-region frozen saved/runtime comparison only; native gameplay qualifications remain in native-bent-hilt-snes-validation.md",
+        "converted_or_DS_acceptance": false
+      }
+    },
+    {
+      "id": "native-hilt-snes-revisit-save33-freshload",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/frozen/native-hilt69-revisit-world-count33-v1.srm",
+        "sha256": "6d5d8d812120abeee172aa5b93dc47fcb66f075ff7ad7383bfce705b1ffbe074",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/location.bin",
+            "sha256": "932a8834947ebd808f0e6b3967c9fbc3c3853daf8f984c65c6f3ad7abd12f0be"
+          }
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/inventory.bin",
+            "sha256": "ee22a102182afd9240dd30f54a5db9aedd171f2c309d889e8cd9f2a2693495f5"
+          }
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/characters.bin",
+            "sha256": "8a13cf16c435ceefbbae57d2fe790ac9cc6e3017acf39f3d13e603efd36c5776"
+          }
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          }
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          }
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/events.bin",
+            "sha256": "b223a16b20f8a444214f2ff1dc59a8c8d5056da0f3e1d10a59e4108f3b76c7a0"
+          }
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/gold.bin",
+            "sha256": "22b4727b156ccb1f91ad59861cebb74adcaa9ef12a47381b9353d9b705fd4fef"
+          }
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/names.bin",
+            "sha256": "2e54a216ab0198b019e01c3cdff5b886d8e0644473321b8a4cfd84cd3b97891f"
+          }
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/techs.bin",
+            "sha256": "4c58a4fbc768e4b364921447f12130815aca542ea85b40050db56d157ece6b87"
+          }
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "expected_differences": [],
+          "artifact": {
+            "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/captures/boot-0/save_count.bin",
+            "sha256": "bb7208bc9b5d7c04f1236a82a0093a5e33f40423d5ba8d4266f7092c3ba43b62"
+          }
+        }
+      ],
+      "evidence": {
+        "session": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01",
+        "capture": "boot-0",
+        "recorded_comparison": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-revisit-count33-reload-01/comparisons/boot-0-vs-6d5d8d812120-slot1.json",
+          "sha256": "85d06adaae8bc61609e298fdc74e48900380ec8b0cff815ff74cc4969149a4e4"
+        },
+        "scope": "Exact ten-region frozen saved/runtime comparison only; native gameplay qualifications remain in native-bent-hilt-snes-validation.md",
+        "converted_or_DS_acceptance": false
+      }
+    }
+  ]
+}

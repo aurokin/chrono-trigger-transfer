@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any, cast
 
@@ -476,3 +478,72 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
     assert code == 0
     frog = 2 * SNES_SLOT_SIZE + NAME_AREA_OFFSET + 4 * NAME_ENTRY_SIZE
     assert back.read_bytes()[frog : frog + NAME_ENTRY_SIZE] == bytes.fromhex("F1F1F1F10000")
+
+
+def test_abrupt_exit_keeps_previous_artifacts_and_allows_fresh_recovery(tmp_path: Path) -> None:
+    source = _ds_save(tmp_path / "source.sav", frog=FULL_WIDTH_FROG, gold=12_345)
+    template = _snes_save(tmp_path / "template.srm")
+
+    def arguments(output: Path) -> list[str]:
+        return [
+            "ds-to-snes", "--ds", str(source), "--ds-slot", "1",
+            "--snes-template", str(template), "--snes-slot", "2",
+            "--out", str(output), "--json-report", str(output.with_suffix(".report.json")),
+        ]
+
+    interrupted = tmp_path / "interrupted.srm"
+    assert main(arguments(interrupted)) == 0
+    previous_paths = (
+        interrupted,
+        interrupted.with_name(interrupted.name + ".saveconv.sidecar.json"),
+        interrupted.with_suffix(".report.json"),
+    )
+    previous = {path: path.read_bytes() for path in previous_paths}
+    _ds_save(source, frog=FULL_WIDTH_FROG, gold=20_000_000)
+    inputs = {path: path.read_bytes() for path in (source, template)}
+    expected = tmp_path / "expected.srm"
+    assert main(arguments(expected)) == 0
+
+    # Exit after publishing the new save, before publishing its sidecar/report.
+    # os._exit bypasses rollback on every supported platform.
+    child = """
+import os, sys
+from pathlib import Path
+import saveconv.cli as cli
+destination = Path(sys.argv[1])
+replace = cli.os.replace
+def interrupted_replace(source, target):
+    replace(source, target)
+    if Path(target) == destination:
+        os._exit(91)
+cli.os.replace = interrupted_replace
+raise SystemExit(cli.main(sys.argv[2:]))
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", child, str(interrupted), *arguments(interrupted)],
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 91, result.stderr.decode()
+    assert interrupted.read_bytes() == expected.read_bytes()
+    assert not previous_paths[1].exists()
+    assert not previous_paths[2].exists()
+    for path, payload in previous.items():
+        backups = tuple(
+            backup for backup in tmp_path.glob(f".{path.name}.*.bak")
+            if backup.read_bytes() == payload
+        )
+        assert len(backups) == 1
+
+    recovered = tmp_path / "recovered.srm"
+    assert main(arguments(recovered)) == 0
+    assert recovered.read_bytes() == expected.read_bytes()
+    recovered_sidecar = recovered.with_name(recovered.name + ".saveconv.sidecar.json")
+    expected_sidecar = expected.with_name(expected.name + ".saveconv.sidecar.json")
+    assert recovered_sidecar.read_bytes() == expected_sidecar.read_bytes()
+    report = _json(recovered.with_suffix(".report.json"))
+    assert report["sidecar_written"] is True
+    assert report["sidecar"]["output_path"] == str(recovered_sidecar)
+    expected_report = _json(expected.with_suffix(".report.json"))
+    assert report["sidecar"]["captures"] == expected_report["sidecar"]["captures"]
+    assert all(path.read_bytes() == payload for path, payload in inputs.items())

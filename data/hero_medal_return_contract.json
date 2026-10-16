@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "updated": "2026-10-10",
+  "id": "separate-sidecar-60-66-60",
+  "status": "implemented_experimental_gameplay_pending",
+  "grants_write_ownership": true,
+  "converted_gameplay_accepted": false,
+  "profile_suffix": ".story_crossing_experimental",
+  "roles": {
+    "ancestor_origin_template": {
+      "counter": 96,
+      "locations": [
+        [
+          497,
+          49,
+          74,
+          1
+        ],
+        [
+          151,
+          8,
+          0,
+          1
+        ],
+        [
+          151,
+          5,
+          27,
+          4
+        ]
+      ]
+    },
+    "source_output": {
+      "counter": 102,
+      "locations": [
+        [
+          497,
+          51,
+          110,
+          0
+        ],
+        [
+          152,
+          41,
+          46,
+          0
+        ],
+        [
+          152,
+          42,
+          44,
+          4
+        ]
+      ]
+    }
+  },
+  "normalized_event_changes": [
+    {
+      "index": 0,
+      "before": 96,
+      "after": 102
+    }
+  ],
+  "all_other_normalized_events_hold": true,
+  "zero_optional_history_bytes": [
+    7
+  ],
+  "excluded_target_owned_events": [
+    332,
+    492,
+    494
+  ],
+  "ordinary_awards": [
+    {
+      "name": "Hero Medal",
+      "canonical_id": 179,
+      "ds_native_id": 12319,
+      "template_count": 0,
+      "source_output_count": 1,
+      "equipped_allowed": false
+    },
+    {
+      "name": "Bent Sword",
+      "canonical_id": 80,
+      "ds_native_id": 80,
+      "template_count": 1,
+      "source_output_count": 1,
+      "equipped_allowed": false
+    }
+  ],
+  "prerequisites": [
+    "Readable sidecar and export context bind game, opposite direction, both slots and profiles",
+    "Ancestor story agrees with origin and original target",
+    "Original target story and settled-slot hash match recorded origin",
+    "All roles are valid world saves with unambiguous inventory",
+    "Roster, joined mask and stable keys hold across all roles",
+    "Complete loss-free player transfer passes",
+    "Output ordinary inventory equals source exactly",
+    "Complete explicit event/location/DS entrance unit has no missing, duplicate, overlapping or extra story writes",
+    "Resolved output preserves target DS modes and excluded events"
+  ],
+  "evidence": [
+    "native_hero_medal_validation.json"
+  ],
+  "contract_document": "../docs/research/story-hero-medal-return-contract.md",
+  "remaining_gates": [
+    "Both game-written converted producers",
+    "Both actual return orders",
+    "Immediate receiving save and fresh reload",
+    "Tata postaward response without a second Medal"
+  ],
+  "implementation": {
+    "planner": "../src/saveconv/games/chrono_trigger/planners/medal_return.py",
+    "shared_return_guards": "../src/saveconv/games/chrono_trigger/planners/return_guards.py",
+    "dispatch": "../src/saveconv/games/chrono_trigger/planners/story_history.py",
+    "tests": "../tests/games/chrono_trigger/planners/test_medal_return.py"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "scope": "One native USA DS world-map point, paused2030; read-only production pointer qualification.",
+  "status": "bounded_complete",
+  "reader_source_commit": "8b282ac",
+  "runtime_metadata_commit": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "ROM_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+  "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+  "result": {
+    "production_cli_captures": 2,
+    "direct_navigation_reader_processes": 1,
+    "all_processes_exit_zero": true,
+    "frames_advanced": 0,
+    "gameplay_inputs": 0,
+    "full12_regions_both_captures_equal_independent_prior": true,
+    "all_source_input_working_bytes_unchanged": true,
+    "game_object_cpu": "02072088",
+    "events_cpu": "021C0000",
+    "locals_cpu": "021C0200",
+    "map_hex": "1F1",
+    "arrival_tile": [
+      53,
+      73
+    ],
+    "walk_level_pointer_cpu": "021B0000",
+    "walk_level_cpu": "021DE155",
+    "walk_level_unsigned": 0,
+    "journal_additions": "two capture rows only"
+  },
+  "evidence": {
+    "path": "local-data/reports/continuation-audit-20261011/navigation-pointer-live2030-closed-v2.json",
+    "sha256": "0e4b78fb1447db1daeb54a3e5bcfc72301849913a6c458ff6e77c07b9c54d4b4",
+    "bytes": 14274
+  },
+  "independent_prior": {
+    "path": "local-data/runtime-probe/marle-silver-earring-20261010/native-ds-marle-save30-fresh-reload2030-closed-v1.json",
+    "sha256": "ff84d4d17a36360e1ccd5909a0cb5b701cdd3998c5c0f649354c3e51e3d95205",
+    "bytes": 18139
+  },
+  "software": {
+    "full_suite_passed": 3495,
+    "skipped": 0,
+    "statement_and_branch_coverage_percent": 100,
+    "log": {
+      "path": "local-data/reports/continuation-audit-20261011/navigation-pointer-full-pytest-v1.log",
+      "sha256": "452a05e6d3749ca11232c19071fdfb0f32dbbbfcddc72547220396bd8e3e289d",
+      "bytes": 14814
+    },
+    "review_findings": 0,
+    "review": {
+      "path": "local-data/reports/continuation-audit-20261011/navigation-pointer-review-v1.json",
+      "sha256": "453bcfc62ebc3129b5f8c8197d8d0bfd108d0909c3f5daa48f83c15a9a4432d6",
+      "bytes": 6408
+    },
+    "installed_navigation_wheel": {
+      "platform": "macOSarm64",
+      "python": "3.13.13",
+      "passed": 86,
+      "skipped": 0,
+      "CLI_outside_checkout": "PASS",
+      "installed_module_matches_reader_source": true,
+      "PYTHONPATH_and_PYTHONHOME_absent": true,
+      "evidence": {
+        "path": "local-data/reports/navigation-installed-wheel-20261011-0125/validation-v1.json",
+        "sha256": "01f1615c94a07ee3013f36927d57c4680a88e292d691f368390a5d535783c3cb",
+        "bytes": 2181
+      },
+      "limits": "Focused navigation software checks; no gameplay or Windows execution."
+    }
+  },
+  "limits": [
+    "Valid pointer reads only; invalid and truncated pointer refusal is exercised by focused software tests, without emulator RAM mutation.",
+    "No movement, timing, slope, collision or campaign acceptance; no new save ownership.",
+    "World walk level00 is an observed unsigned value, without terrain inference or enum assignment.",
+    "Runtime session retains its original metadata revision; new Python reader source is bound separately.",
+    "The first probe draft failed an offline filename check before any emulator RPC; that failure is retained."
+  ]
+}

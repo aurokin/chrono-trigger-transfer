@@ -62,6 +62,10 @@ contain the publishable map and expectations.
   the recorded story boundaries from the 2300 A.D. arrival through Zombor.
   Immutable normal saves link the hops; isolated receiving checks, failed
   attempts and limits on exact input replay remain explicit.
+- [Native Marle Silver Earring observation](native-marle-silver-observation.md):
+  second-wearer equip/healing cycles on native controls, both direct conversions
+  and both actual game-written returns, each normally saved and freshly reloaded.
+  Original failures are retained; growth, Gold Earring and caps remain open.
 - [Silver Earring HP accessory](hp-accessory-validation.md): native Silver
   Earring controls on both platforms, both direct conversions and both actual
   returns, separating base, effective and current HP through equip, healing,
@@ -72,6 +76,8 @@ contain the publishable map and expectations.
 - [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.
+- [Native SNES Bent Hilt](native-bent-hilt-snes-validation.md): `66 → 69` award, world save/fresh reload, Frog no-repeat and unsaved world return, with retained harness and visual-protocol qualifications.
+- [Native SNES Melchior examination](native-melchior-examination-snes-validation.md): observed `69 → 6C`, game-written world Save34 and fresh-process reload with ten persisted regions exact. Runtime locals remain separate; DS, no-repeat, repair and converted consumers are unverified.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
   flags unchanged. These native controls grant no conversion ownership.

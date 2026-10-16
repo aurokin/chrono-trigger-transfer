@@ -32,16 +32,87 @@ jobs:
 
       - name: Check installed CLI outside the checkout
         working-directory: ${{ runner.temp }}
-        run: '"$GITHUB_WORKSPACE/.venv/bin/ct-convert" --help'
+        run: |
+          "$GITHUB_WORKSPACE/.venv/bin/python" -I "$GITHUB_WORKSPACE/.github/scripts/verify_installed_package.py" "$RUNNER_TEMP/saveconv-dist/"*.whl
+          "$GITHUB_WORKSPACE/.venv/bin/ct-convert" --help
 
       - name: Lint
-        run: uv run --no-sync ruff check src tests docs
+        run: uv run --no-sync ruff check src tests docs .github/scripts
 
       - name: Type check
-        run: uv run --no-sync basedpyright
+        run: |
+          uv run --no-sync basedpyright
+          uv run --no-sync basedpyright .github/scripts
 
       - name: Complexity
-        run: uv run --no-sync xenon --max-absolute C --max-modules B --max-average A src tests
+        run: uv run --no-sync xenon --max-absolute C --max-modules B --max-average A src tests .github/scripts
 
       - name: Test
         run: uv run --no-sync pytest -q
+
+  installed-platforms:
+    name: Installed CLI (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync development environment
+        run: uv sync --dev --no-install-project
+
+      - name: Build and install the distribution
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import subprocess
+
+          dist = Path(os.environ["RUNNER_TEMP"]) / "saveconv-dist"
+          interpreter = Path(".venv") / (
+              "Scripts/python.exe" if os.name == "nt" else "bin/python"
+          )
+          subprocess.run(["uv", "build", "--out-dir", str(dist)], check=True)
+          wheel, = dist.glob("*.whl")
+          subprocess.run(
+              ["uv", "pip", "install", "--python", str(interpreter), str(wheel)],
+              check=True,
+          )
+
+      - name: Check installed CLI outside the checkout
+        working-directory: ${{ runner.temp }}
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import subprocess
+
+          scripts = Path(os.environ["GITHUB_WORKSPACE"]) / ".venv" / (
+              "Scripts" if os.name == "nt" else "bin"
+          )
+          executable = scripts / ("ct-convert.exe" if os.name == "nt" else "ct-convert")
+          interpreter = scripts / ("python.exe" if os.name == "nt" else "python")
+          verifier = Path(os.environ["GITHUB_WORKSPACE"]) / ".github/scripts/verify_installed_package.py"
+          wheel, = (Path(os.environ["RUNNER_TEMP"]) / "saveconv-dist").glob("*.whl")
+          env = dict(os.environ)
+          env.pop("PYTHONPATH", None)
+          subprocess.run(
+              [str(interpreter), "-I", str(verifier), str(wheel)], check=True, env=env
+          )
+          subprocess.run([str(executable), "--help"], check=True, env=env)
+
+      - name: Check installed conversion and sidecar behavior
+        run: >-
+          uv run --no-sync pytest --no-cov -q
+          tests/test_cli_convert.py tests/test_cli_sidecar.py

@@ -443,6 +443,18 @@ Tata tail and packaged window masks unchanged. Converted summit gameplay and
 both actual return orders remain pending; native producer/consumer evidence
 does not close that gate.
 
+The [separate Hero Medal return contract](../research/story-hero-medal-return-contract.md)
+is implemented for exact sidecar-backed `60/66/60` roles. It owns only event
+`000:60→66`, the three recorded source location tuples and existing DS entrance
+coupling. All other normalized events hold, `007` is entirely zero, and excluded
+events and DS world modes remain target-owned. The source/output bag must have
+one unequipped Medal `B3` (DS native `301F`), the original target none, and both
+retain one unequipped Bent Sword `50`. Exact origin/export/slot/fork guards,
+unchanged roster/joined/keys and complete loss-free player transfer are required.
+Explicit write-unit completeness and overlaps, resolved output and source-exact
+ordinary inventory are checked. Packaged window masks remain unchanged. Both
+converted producers, actual return orders and receiving consumers remain open.
+
 The 2300 A.D. band (labelled 2b before 3b) runs from the Bike Key boundary (2a) through
 Robo's join: 2300 A.D. world saves (map `0x1F2`) at counter `0x33`, `0x34`,
 `0x37` or `0x3C`:

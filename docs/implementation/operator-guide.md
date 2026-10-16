@@ -117,6 +117,40 @@ planning entry. Reverse reports also protect their decisions file. Offline
 transport validation rejects reports that alias its manifest or input saves.
 Sidecar paths below join the same alias check and staged commit.
 
+### Recover after an interrupted write
+
+A power loss can leave the save, report and sidecar from different attempts.
+An existing output alone does not prove that the conversion finished.
+
+1. Copy the original inputs, template, output, report, sidecar and any hidden
+   backup files into a separate recovery directory before another conversion
+   or emulator save overwrites them.
+2. A handled rollback failure prints the paths it could not restore. Backups
+   use `.<destination name>.<random suffix>.bak` beside each destination, for
+   example `.result.sav.<random suffix>.bak`. A backup may contain the previous
+   destination; identify it using your retained hashes or original copies.
+   Do not assume the newest backup is the right save or rename an unidentified
+   file over your only copy.
+3. Prefer rerunning from the preserved source and template with new output,
+   report and sidecar names. Preview the same slots and profile first. If you
+   restore a known previous result instead, restore its matching report and
+   sidecar together; a sidecar from the interrupted attempt may describe a
+   different exported save.
+4. Review the source/template paths and slots, losses and sidecar binding in
+   the new report. Load the selected slot in the destination game, make a normal
+   save and reload it before continuing play.
+
+Handled write/rollback failures have automated checks. A separate
+[process-kill qualification](../../data/process_kill_recovery_qualification.json)
+interrupts synthetic conversions with SIGKILL after nine completed file-replacement
+boundaries on macOS. Existing artifacts remain recoverable by hash, and rerunning
+the preserved inputs into fresh filenames reproduces the output, sidecar and
+report. A portable abrupt-exit regression also passes against the installed
+wheel. Interrupted destinations can be absent or incomplete, so the files must
+still be checked together. Filesystem power-loss durability, interruption inside
+a rename and concurrent writers remain unverified. The converter does not restore
+unsaved emulator memory; resume from a preserved normal save.
+
 ## Restoration sidecars
 
 `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` keep values the destination

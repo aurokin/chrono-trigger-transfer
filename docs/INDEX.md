@@ -40,8 +40,10 @@ and dated evidence have separate homes.
 - [Task board](../plans/task-board.yaml): canonical task status and acceptance criteria.
 - [Campaign work plan](../plans/campaign-transport.md): reusable acceptance protocol and work-block links.
 - [Completion execution ledger](../plans/project-completion.md): shared-campaign work remaining and the active native summit block.
+- [October 12 continuation handoff](../plans/resume-handoff-20261012.md): current summit reward/field, native Hilt Item and SNES gate checkpoints, with original failures and unfinished acceptance retained.
 - [Campaign evidence map](../data/campaign_progression_map.json): observed boundaries versus proposed later research.
 - [Character behavior matrix](../data/character_behavior_matrix.json): remaining families and measurable experiments.
+- [Marle Silver Earring observation](implementation/native-marle-silver-observation.md): native, both direct converted and both actual-return gear/healing cycles complete normal saves and fresh reloads. Growth, Gold Earring, caps and other wearers remain open.
 - [Evidence guide](implementation/evidence-guide.md): runtime reports, machine-readable results and completed protocols.
 - [Nine-hop story chain](implementation/story-chain-validation.md): the resumed SNES-first progression through Zombor, source ancestry and retained failures.
 - [Native Tata controls](implementation/native-tata-validation.md): paired native `5A` → `5D` world saves and exact reload contracts.
@@ -49,7 +51,14 @@ and dated evidence have separate homes.
 - [Native SNES Denadoro summit](implementation/native-denadoro-summit-snes-validation.md): paired native award/save and strict ten-region fresh reload, with checksum-tail accounting.
 - [Native DS summit revisit](implementation/native-denadoro-summit-ds-consumer-validation.md): completed chamber and sword-area non-repeat, native wind return and retained prompt-navigation failure.
 - [Native SNES summit revisit](implementation/native-denadoro-summit-snes-consumer-validation.md): completed chamber, former sword area and ordinary wind return; ascent changes and guard failures retained.
+- [Native SNES Bent Hilt control](implementation/native-bent-hilt-snes-validation.md): award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact reload; DS/converted work and protocol qualifications remain open.
+- [Native DS Bent Hilt control](implementation/native-bent-hilt-ds-validation.md): award, normal world Save32 and source-specific fresh reload; strict failures retained, Frog/Save33 and converted acceptance open.
+- [Native SNES Melchior examination](implementation/native-melchior-examination-snes-validation.md): observed `69 → 6C`, ordinary world Save34 and fresh-process reload of ten persisted regions; DS, no-repeat, repair and converted acceptance remain open.
+- [Native Hero Medal controls](implementation/native-hero-medal-validation.md): paired `60 → 66` awards, world saves, fresh reloads and Tata no-repeat consumers; converted transport remains open.
 - [Separate summit return contract](research/story-summit-return-contract.md): implemented strict sidecar-backed `5D/60/5D` unit; converted gameplay remains pending.
+- [Separate Hero Medal return contract](research/story-hero-medal-return-contract.md): implemented exact sidecar-backed `60/66/60` roles and refusal boundaries; converted gameplay remains pending.
+- [Post-Hilt boundary candidates](research/post-hilt-boundary-candidates.md): separate examination and repair paths, corrected DS removal-opcode width and remaining native controls; static research only.
+- [Converted summit source names](research/converted-summit-source-names.md): exact blank Crono and shortened Lucca ancestry, with bounded recipient-identification requirements.
 - [DS world flag read classification](implementation/ds-world-mode-read-validation.md): exact `00/02` reads, fresh static/working observation and unchanged write boundaries.
 - [Tata actual returns](implementation/story-tata-transport-validation.md): both orders, immediate saves/reloads and three reachable consumers; original `086` gate remains open.
 - [Tata counter-tail plan](research/story-tata-counter-plan.md): ancestry/event guards, original gate and bounded receiving-scope amendment.
@@ -57,6 +66,7 @@ and dated evidence have separate homes.
 - [Native DS world entries](implementation/ds-world-exit-native-validation.md): original-source `1F0` and `1F2` entrance/return controls, complete native tables and retained walking-model refusal.
 - [DS world reader qualification](implementation/ds-world-exit-reader-validation.md): integrated reader with two qualified native entrances and returns; other entrances remain unverified.
 - [Runtime harness](implementation/runtime-harness.md): owned emulator sessions for new gameplay evidence, with or without computer use.
+- [Native DS walk level](implementation/ds-native-walk-level-validation.md): native retained-level getter, guarded live reads and remaining movement-model limits.
 - [Open research questions](implementation/open-questions-and-experiments.md): unresolved meanings and dependencies.
 - [Deferred extensions](future/phases-and-architecture.md): work outside the active SNES ↔ DS goal.
 

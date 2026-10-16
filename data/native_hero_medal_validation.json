@@ -1,0 +1,505 @@
+{
+  "version": 2,
+  "updated": "2026-10-11",
+  "scope": "Independent native Hero Medal 60\u219266 producers, one world save and fresh reload per platform, and unsaved postaward Tata no-repeat consumers. No converted family acceptance or new write ownership.",
+  "platforms": {
+    "snes": {
+      "source": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/frozen/native-summit-60-world-agent-01.srm",
+        "sha256": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+        "bytes": 8192
+      },
+      "endpoint": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hero66-01/frozen/native-hero66-world-01.srm",
+        "sha256": "966c28618022c8f6b5649c9e878651f4caee054cd62aec5935d46dd359660aa5",
+        "bytes": 8192
+      },
+      "selected_slot": 1,
+      "counter_before_after": [
+        96,
+        102
+      ],
+      "award": {
+        "native_id_hex": "B3",
+        "quantity_before_after": [
+          0,
+          1
+        ],
+        "ordinary_sword_id_hex": "50",
+        "ordinary_sword_quantity": 1
+      },
+      "first_closed_award_frame": 2008,
+      "selected_save_count_before_after": [
+        30,
+        31
+      ],
+      "selected_checksum": 10210,
+      "whole_file_changed_byte_count": 22,
+      "raw512_event_deltas": [
+        [
+          0,
+          96,
+          102
+        ]
+      ],
+      "all7_saved_character_bytes_held": 560,
+      "unselected_slots_and_original_checksum_bytes_held": true,
+      "world_save_and_reload_primary": [
+        497,
+        51,
+        110,
+        0
+      ],
+      "frozen_location_tuples": [
+        [
+          497,
+          51,
+          110,
+          0
+        ],
+        [
+          152,
+          41,
+          46,
+          0
+        ],
+        [
+          152,
+          42,
+          44,
+          4
+        ]
+      ],
+      "consumer_final_location_tuples": [
+        [
+          497,
+          51,
+          110,
+          0
+        ],
+        [
+          152,
+          42,
+          46,
+          0
+        ],
+        [
+          152,
+          42,
+          44,
+          4
+        ]
+      ],
+      "normal_save_count": 1,
+      "receiving_reload": {
+        "frame": 604,
+        "raw_cli_passed": true,
+        "source_specific_review_passed": true,
+        "mapped_region_count": 10,
+        "exceptions": []
+      },
+      "no_repeat_consumer": {
+        "postaward_reply_seen": true,
+        "medal_quantity": 1,
+        "counter": 102,
+        "normal_save_performed": false,
+        "final_world_standing_frames": [
+          1346,
+          1376
+        ],
+        "final_owned_process_cleanup_complete": true,
+        "final_world_HPMP_HUD_present": [
+          false,
+          false
+        ]
+      },
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-producer-closed-field-result-v2.json",
+          "sha256": "737618f35bb8011159805a155cc0a26ed757d1358c03f07101285e82b5fbfcd3",
+          "bytes": 11800
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-endpoint-and-freshboot-result-v1.json",
+          "sha256": "16accf20d309d4db68955d4f708c5863135b2af1b33ca2900574d521aff5b25e",
+          "bytes": 23313
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-endpoint-freshboot-root-acceptance-v1.json",
+          "sha256": "a252422f2299b60214232690f6fb60c517278d1bd5b14aafcafbe206178f7360",
+          "bytes": 1257
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-worldreturn-qualified-result-v1.json",
+          "sha256": "179caf8662945640c6e4477c2a2fbae3b22fb1e22fbbccf90f219b57bc9755a6",
+          "bytes": 5110
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-worldreturn-root-acceptance-v1.json",
+          "sha256": "2306b81f5682a8b7f457d8e829fe9ba95d4db0308591fd5947d7c7fae24ab03b",
+          "bytes": 2064
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-endpoint-and-freshboot-ledger-v1.json",
+          "sha256": "995a366fb505f41867f08bed75bb16ab141a9c8cc1440b1f7c92992fb450c44f",
+          "bytes": 182512
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-post10-closed-result-v1.json",
+          "sha256": "0b95964c4f5e9470fb80a7111928d4e4ee29dc3fa65c2bc29cf5c7882eed297f",
+          "bytes": 16157
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-worldreturn-qualified-artifact-ledger-v1.json",
+          "sha256": "faf0d3f4b71eee3c755fe91bef098c480afad6f4361e7fef06f93a659b790ef1",
+          "bytes": 160082
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-stopped-result-v1.json",
+          "sha256": "5c3cd88501837036c67f41c484606e1dc424f5873eb1ff1f3e58c8a9f815ef06",
+          "bytes": 5318
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-stopped-artifact-ledger-v1.json",
+          "sha256": "9ef32169a02576654c10d475752b133da122c08de3cf1e018054d09529387192",
+          "bytes": 162400
+        }
+      ],
+      "selected_native_save_residuals": [
+        [
+          1417,
+          146,
+          0
+        ],
+        [
+          1453,
+          164,
+          23
+        ],
+        [
+          1454,
+          34,
+          2
+        ]
+      ],
+      "active_hp_mp": {
+        "Crono": [
+          259,
+          26
+        ],
+        "Marle": [
+          44,
+          24
+        ],
+        "Lucca": [
+          250,
+          12
+        ]
+      }
+    },
+    "ds": {
+      "source": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+        "bytes": 65536
+      },
+      "endpoint": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+        "bytes": 65536
+      },
+      "selected_slot": 1,
+      "counter_before_after": [
+        96,
+        102
+      ],
+      "award": {
+        "native_id_hex": "301F",
+        "quantity_before_after": [
+          0,
+          1
+        ],
+        "ordinary_sword_id_hex": "0050",
+        "ordinary_sword_quantity": 1
+      },
+      "first_closed_award_frame": 3844,
+      "selected_save_count_before_after": [
+        30,
+        31
+      ],
+      "selected_checksum": 450465,
+      "whole_file_changed_byte_count": 38,
+      "raw512_event_deltas": [
+        [
+          0,
+          96,
+          102
+        ]
+      ],
+      "all7_saved_character_bytes_held": 672,
+      "unselected_slots_and_original_checksum_bytes_held": true,
+      "world_save_and_reload_primary": [
+        497,
+        51,
+        110,
+        0
+      ],
+      "frozen_location_tuples": [
+        [
+          497,
+          51,
+          110,
+          0
+        ],
+        [
+          152,
+          41,
+          46,
+          0
+        ],
+        [
+          152,
+          42,
+          44,
+          4
+        ]
+      ],
+      "consumer_final_location_tuples": [
+        [
+          497,
+          51,
+          110,
+          0
+        ],
+        [
+          152,
+          42,
+          46,
+          0
+        ],
+        [
+          152,
+          42,
+          44,
+          4
+        ]
+      ],
+      "normal_save_count": 1,
+      "receiving_reload": {
+        "frame": 1960,
+        "raw_cli_passed": false,
+        "source_specific_review_passed": true,
+        "mapped_region_count": 11,
+        "exceptions": [
+          {
+            "offset": 7,
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "offset": 26,
+            "saved": 153,
+            "runtime": 0
+          },
+          {
+            "offset": 27,
+            "saved": 119,
+            "runtime": 0
+          },
+          {
+            "offset": 94,
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "offset": 95,
+            "saved": 85,
+            "runtime": 0
+          },
+          {
+            "offset": 103,
+            "saved": 134,
+            "runtime": 0
+          },
+          {
+            "offset": 122,
+            "saved": 146,
+            "runtime": 0
+          },
+          {
+            "offset": 123,
+            "saved": 23,
+            "runtime": 0
+          }
+        ],
+        "raw_cli_exit": 2,
+        "raw_formal_comparison_passed": false,
+        "exception_scope": "Exactly the recorded e1bd Save31 source and eight literal saved\u2192runtime triples; no generic opaque-byte mask."
+      },
+      "no_repeat_consumer": {
+        "postaward_reply_seen": true,
+        "medal_quantity": 1,
+        "counter": 102,
+        "normal_save_performed": false,
+        "final_world_standing_frames": [
+          2803,
+          2833
+        ],
+        "final_owned_process_cleanup_complete": true,
+        "final_world_HPMP_HUD_present": [
+          true,
+          false
+        ],
+        "original_both_HUD_claim_superseded_only_by_image_qualification": true
+      },
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-producer-closed-field-result-v1.json",
+          "sha256": "933c0e97a11219597b46c541b39c1b9a0b6083f4803c82af55e3997c59db5301",
+          "bytes": 8328
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-endpoint-and-reload-result-v1.json",
+          "sha256": "7a93de19f456ac9dffb420b8c0f4db16a2a36f3fe26efbb7f78c9aab84d9161c",
+          "bytes": 8618
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-endpoint-freshboot-root-acceptance-v1.json",
+          "sha256": "9f6910d0c1f2b5877451445dace840e6ebf18a3553464c22989ed5be124da97a",
+          "bytes": 1011
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-consumer-stopped-result-v1.json",
+          "sha256": "37effe785dc72ee92a74b65c1935f066211c2b6a6a85c1fc9ab98b38020c5f7d",
+          "bytes": 12294
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-consumer-root-acceptance-v1.json",
+          "sha256": "85d50569169546f4070ae1f6b96e5278167a4a9dd464d0b1069084bfdfb87c68",
+          "bytes": 1483
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-reload-boot-reviewed-v1.json",
+          "sha256": "d057d10ce9493ac6d606a811ff106650b5ef2593ee437ae4f43b417200a5f335",
+          "bytes": 2359
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-consumer-image-qualification-v2.json",
+          "sha256": "1bb5d23dd2117f88f118372a4175cae678b93537538e9998c26d8fc3dd9edccb",
+          "bytes": 2981
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-endpoint-bindings-v1.json",
+          "sha256": "657b51562a83b53bbbfbb9847ab241edc3ea432962b43b6d5368e9a49de95ebf",
+          "bytes": 213454
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-consumer-stopped-bindings-v1.json",
+          "sha256": "8b39940caf0e8e4ef4373fd419bff89414fbfe3699b99966dec3aa5f6d97a200",
+          "bytes": 130325
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-consumer-stopped-binding-review-v1.json",
+          "sha256": "423339e6ebff401351b4ed4900ff7dde0ec369eb1f7c9695b95cfd57f15e9d22",
+          "bytes": 340
+        },
+        {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hero66-consumer-stopped-result-v2.md",
+          "sha256": "89976cb176363edc9ca29ce03b05e2233162b98f2e28d23f54363c3a8fa78960",
+          "bytes": 2588
+        }
+      ],
+      "selected_native_save_residuals": [
+        [
+          3394,
+          146,
+          0
+        ],
+        [
+          8351,
+          135,
+          199
+        ],
+        [
+          8422,
+          0,
+          128
+        ]
+      ],
+      "active_hp_mp": {
+        "Crono": [
+          247,
+          18
+        ],
+        "Marle": [
+          214,
+          20
+        ],
+        "Lucca": [
+          144,
+          2
+        ]
+      },
+      "native_mode2050_before_after": [
+        2,
+        0
+      ],
+      "serialized_music_request_D58_before_after": [
+        34,
+        2
+      ]
+    }
+  },
+  "qualifications": [
+    "Native controls use different earned player states; their resources are not cross-platform equality evidence.",
+    "Both first observations of counter66 and medal-one occur together; no intermediate counter-before-item frame was captured.",
+    "Save residuals remain native observations with unknown current cause; they do not add conversion masks or ownership.",
+    "SNES selected checksum lives outside the selected 0A00-byte slot; exactly its 1FF0/1FF1 bytes are accounted separately.",
+    "Original DS CLI reload failure is retained. Its reviewed exception contract is exactly eight predeclared value-specific opaque bytes, not a generic mask.",
+    "Consumer previous-location x42 differs from frozen x41; ordinary travel carried the native value without repair.",
+    "Black/fade images are excluded from standing proof. Both final SNES consumer images lack the HP/MP HUD; DS final image2803 has it and2833 does not. Resources are byte-verified.",
+    "Unselected unused/invalid checksums were preserved. No checksum repair, audio, exact-input replay, Hilt progression or whole-campaign acceptance is established."
+  ],
+  "remaining": [
+    "Validate the implemented lineage-bound Hero Medal transport contract and its coupled counter, inventory, location and refusal boundaries in actual converted gameplay.",
+    "Play and save both actual converted producer families; complete actual return orders and receiving save/reload/no-repeat consumers."
+  ],
+  "file_only_integrity_review_20261011": {
+    "scope": "Rehash of required immutable result/ledger contracts plus existing curated map; no new runtime observation, input, conversion or ownership.",
+    "unique_reference_contracts_checked": 2630,
+    "unique_paths_checked": 2597,
+    "current_matching_contracts": 2628,
+    "historical_log_contracts_time_qualified": 2,
+    "unqualified_mismatches": 0,
+    "ledger_counts": {
+      "ds_endpoint": 1094,
+      "ds_stopped_consumer": 664,
+      "snes_endpoint": 624,
+      "snes_worldreturn": 525,
+      "snes_stopped_consumer": 533
+    },
+    "historical_log_qualification_source": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/snes-native-hero66-consumer-stopped-result-v1.json",
+      "sha256": "5c3cd88501837036c67f41c484606e1dc424f5873eb1ff1f3e58c8a9f815ef06",
+      "bytes": 5318
+    },
+    "logs": [
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hero66-reload-01/logs/runtime-0.log",
+        "historical_before_sha256": "d07065d3086ab930bf60e782944f560a3ad0986331a325ad14390ef4e8d08660",
+        "historical_before_bytes": 4013,
+        "current_after_sha256": "6feab35a18bf97c93ed952ccd9977e9ae0ce9f1285164c26c3f36f93b906bdb1",
+        "current_after_bytes": 4229,
+        "historical_prefix_exact": true
+      },
+      {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hero66-reload-01/logs/stdout-0.log",
+        "historical_before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical_before_bytes": 0,
+        "current_after_sha256": "331a793bba47a8bb0f17913eaf36e452d1f09cc52e5ab3ef7224031a5eb0cf55",
+        "current_after_bytes": 4096
+      }
+    ],
+    "qualification": "Two pre-stop log identities are preserved as historical facts, not current equality. The final stopped ledger independently binds their current bytes; every other required identity holds. No generic mutable-path waiver."
+  }
+}

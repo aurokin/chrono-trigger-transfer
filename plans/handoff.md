@@ -17,7 +17,9 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next, in order
 
-1. **M5 load smoke (T2).** Script with the runtime harness
+1. **M5 load smoke (T2).** First smoke passed (SNES `6C` → DS pre-fair template:
+   exact load, world render, movement; see the differential record). Script the rest
+   with the runtime harness
    (`docs/implementation/runtime-harness.md`): boot each converted corpus output,
    load the slot, wait for field control, save, fresh-reload, compare. Start with
    five points (`12`, `3C`, `5A`, `66`, `6C`) in both directions. Budget: 2 hours per

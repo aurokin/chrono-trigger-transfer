@@ -42,9 +42,28 @@ All 201 checks pass. Sources past `6C` are refused until paired saves extend the
 - SNES bag order is not preserved; the item multiset is. The existing
   source-inventory profile already sorted the bag this way.
 
+## First load smoke (T2)
+
+One converted output was booted on October 16. The source was the native SNES
+Melchior world save (`6C`, Save34) and the template was the native DS pre-fair
+save (`03`), so the template is 105 story steps behind. The harness session
+`local-data/runtime-probe/t2-smoke-20261016/ds-mel6C` used the qualified melonDS
+DS core.
+
+- Boot and load succeeded. Events, all three locations, roster/joined mask,
+  inventory, gold, names, techs and locals matched RAM exactly after load.
+- The character buffer differed only at eight opaque saved bytes that became
+  zero. Native DS reloads show the same eight-byte pattern
+  ([native DS Hilt](native-bent-hilt-ds-validation.md#fresh-reload-and-actual-scene)).
+- The 1000 A.D. world map rendered with the source party, and a left press moved
+  the party from world x 87 to 84.
+
+No in-game save, fresh reload or story consumer was exercised. That is the rest
+of M5.
+
 ## Not verified
 
-- Gameplay: no converted output has been booted (T2, milestone M5).
+- Gameplay beyond the single load smoke above (M5).
 - Field and save-point saves: they are refused (M6).
 - Anything past `6C`: there are no paired saves there yet, so such sources are
   refused (M2).

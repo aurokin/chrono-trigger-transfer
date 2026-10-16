@@ -348,6 +348,7 @@ def test_available_target_profiles_excludes_non_ds_targets() -> None:
         "chrono_trigger.ds.household_experimental",
         "chrono_trigger.ds.story_history_experimental",
         "chrono_trigger.ds.story_crossing_experimental",
+        "chrono_trigger.ds.campaign_experimental",
     ]
 
 

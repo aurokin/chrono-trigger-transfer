@@ -54,11 +54,13 @@ from saveconv.games.chrono_trigger.story_state import (
     settled_slot_sha256,
 )
 
-type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a", "2e", "3b"]
+type StoryStage = Literal[0, "1a", "2a", "2b", "2c", "2d", "3a", "2e", "3b", "campaign"]
 
 STAGE_WRITES: Final[str] = "none (stage 0)"
-# Planners whose writes the report lists: story-history event bytes and crossing writes.
-STORY_PLANNERS: Final[tuple[str, ...]] = ("story_history", "story_crossing")
+# Planners whose writes the report lists: story-history event bytes, crossing writes and the
+# campaign story's event, location, party, key and DS-derived writes.
+STORY_PLANNERS: Final[tuple[str, ...]] = ("story_history", "story_crossing", "campaign_story")
+_EVENT_FIELD: Final[str] = "canonical.progress.story_state.events["
 _STORY_COUNTER: Final[int] = 0x000
 
 
@@ -439,10 +441,19 @@ def compute_delta(
 
 
 def story_stage(profile: CapabilityProfile) -> StoryStage:
-    """The story stage of a profile without ``story_crossing``: 1a for story history, else 0.
-    Crossing reports name the hop's window (``planners/story_crossing.report_stage``)."""
+    """The story stage of a profile without ``story_crossing``: campaign for the campaign
+    story, 1a for story history, else 0. Crossing reports name the hop's window
+    (``planners/story_crossing.report_stage``)."""
 
+    if profile.can_write("campaign_story"):
+        return "campaign"
     return "1a" if profile.can_write("story_history") else 0
+
+
+def _event_write(write: PatchWrite) -> bool:
+    if write.planner == "story_history":
+        return True
+    return write.planner == "campaign_story" and write.field.startswith(_EVENT_FIELD)
 
 
 def _written(
@@ -460,7 +471,7 @@ def _written(
             {
                 "field": write.field,
                 "offset": f"0x{write.offset:03X}",
-                "index": _event(write.offset - base) if write.planner == "story_history" else None,
+                "index": _event(write.offset - base) if _event_write(write) else None,
                 "template": f"0x{current:0{digits}X}",
                 "written": f"0x{value:0{digits}X}",
             }

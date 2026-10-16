@@ -642,6 +642,27 @@ Time at `0x48` to `0x4B`, a source inside the Factory (the B1 save point), and
 the Crane Room console or a crane code (`0x058&60`); `0x42`/`0x45` world saves
 are no window pair.
 
+## Experimental campaign story
+
+`chrono_trigger.ds.campaign_experimental` and `chrono_trigger.snes.campaign_experimental`
+extend the source-inventory profiles with the `campaign_story` group
+(`planners/campaign_story.py`). They cannot be combined with the story-history,
+story-crossing, checkpoint, Silver Points or household groups.
+
+| State | Owner | Rule |
+|---|---|---|
+| Event buffer (SNES `0x603`, DS `0x228`, 512 B) | source | Every byte except `0x14C`, `0x1EC`, `0x1EE` (template-owned). Magic access `0x1E0` travels with the tech unit, which follows the story here |
+| Location tuples | source | All three tuples; DS world copies `0x2052..0x2055` = primary × 8; DS modes `0x204A/0x2050/0x2129` = `5/0/00` |
+| Roster, joined mask | source | The party planner's reorder-only writes are replaced |
+| Key items | source | DS key list rewritten in source order (flags byte 0); SNES bag rebuilt with ordinary items in ID order, then keys in source order |
+| DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC` | derived | Whole bytes: bit-reversed joined mask under masks `1F/03/1F/08`; `0xD5A` also has bit 2 set |
+| DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0, except the era bytes |
+| DS era bytes `0x2138 0x2166` | derived | 600 A.D. bits from `12`, 2300 A.D. from `33`, cleared at or before `08`/`2E`; template between; other bits 0. `0x2138&01` = `0x0A8&40` |
+| DS tech registry | derived | Re-derived from the written joined mask and tech state |
+| DS-only history, SNES `0x803..0x815`, opaque bytes | template | Unchanged |
+
+Only world-save sources at counters up to `6C` (the paired corpus) are admitted. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
+
 ## DS → SNES boundary
 
 `ds-to-snes` has a real template writer using `chrono_trigger.snes.default`.

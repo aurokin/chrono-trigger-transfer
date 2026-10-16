@@ -1,0 +1,732 @@
+{
+  "version": 1,
+  "updated": "2026-10-16",
+  "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based.",
+  "points": [
+    {
+      "id": "fair_pre",
+      "counter": "0x03",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "slot": 1,
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "fair_check_first",
+      "counter": "0x08",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+        "slot": 1,
+        "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "slot": 1,
+        "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "fair_silver_cap",
+      "counter": "0x08",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+        "slot": 1,
+        "sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "slot": 1,
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "fair_silver_spent",
+      "counter": "0x08",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+        "slot": 1,
+        "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "slot": 1,
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "fair_household_entry",
+      "counter": "0x08",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm",
+        "slot": 1,
+        "sha256": "c8ce697d245981bee13e1c1fbb9be79d78468ebbce5091e12438d9454c3f0506",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+        "slot": 1,
+        "sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "pre_frog_templates",
+      "counter": "0x12",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+        "slot": 2,
+        "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "slot": 1,
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "post_lucca",
+      "counter": "0x12",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm",
+        "slot": 1,
+        "sha256": "39b69a2f8c77b141e1a28c27ffe3ce1bffa83e3ca74ba6b76965c7e72abfb5f9",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+        "slot": 1,
+        "sha256": "ff8b029a6730a7b7f26e90fdf741d5389cb5fb3fbb805aa992002fd46cd2a7ea",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "lucca_l4",
+      "counter": "0x12",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm",
+        "slot": 1,
+        "sha256": "97d9f0070eb91c005a48d7f567f6767c4070f95e0c7336c38a2e0389b7a11faf",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+        "slot": 1,
+        "sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "post_organ",
+      "counter": "0x15",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+        "slot": 1,
+        "sha256": "c78a664287a3bc64958dc5628f44307325f326b5c9058533f415354e6e093250",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "slot": 1,
+        "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "post_organ_older",
+      "counter": "0x15",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+        "slot": 2,
+        "sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "slot": 1,
+        "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "post_rescue",
+      "counter": "0x1C",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+        "slot": 1,
+        "sha256": "6819eb7f22e9bfb87858fb3ad544aacbcb76e75ef918772240f00af8f675f73d",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "slot": 1,
+        "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "post_rescue_older",
+      "counter": "0x1C",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+        "slot": 2,
+        "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "slot": 1,
+        "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "post_marle",
+      "counter": "0x21",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+        "slot": 1,
+        "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "slot": 1,
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "ko_growth_start",
+      "counter": "0x21",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm",
+        "slot": 1,
+        "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+        "slot": 1,
+        "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "return_1000",
+      "counter": "0x27",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm",
+        "slot": 1,
+        "sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "slot": 1,
+        "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "prison_before_parcel",
+      "counter": "0x2D",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+        "slot": 1,
+        "sha256": "c158177a8a17141cc4511a5bf9c3fe92f90e92a15151711bc0e332e23bc04dfc",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "slot": 1,
+        "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "prison_after_parcel",
+      "counter": "0x2D",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+        "slot": 1,
+        "sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "slot": 1,
+        "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "office_l5_l6",
+      "counter": "0x2E",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm",
+        "slot": 1,
+        "sha256": "335d30f053fa63f4ab9502932a3a19aa100133e48310c42dc3246098079443fc",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "slot": 1,
+        "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "office_l7_l6",
+      "counter": "0x2E",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm",
+        "slot": 1,
+        "sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "slot": 1,
+        "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "future_arrival",
+      "counter": "0x33",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+        "slot": 1,
+        "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "slot": 1,
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "arris_pre_guardian",
+      "counter": "0x34",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+        "slot": 1,
+        "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "slot": 1,
+        "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "arris_pre_guardian_ds2",
+      "counter": "0x34",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+        "slot": 1,
+        "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "slot": 1,
+        "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "bikekey",
+      "counter": "0x37",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s05/frozen/arris-bikekey.srm",
+        "slot": 1,
+        "sha256": "f17f5495ed5543380fcd8cb0588fa4d329204563800315df05bdf882b74b08b3",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "slot": 1,
+        "sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "robo",
+      "counter": "0x3C",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+        "slot": 1,
+        "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "slot": 1,
+        "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "factory_b1",
+      "counter": "0x3C",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+        "slot": 1,
+        "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "slot": 1,
+        "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "factory_grind",
+      "counter": "0x3C",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+        "slot": 1,
+        "sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "slot": 1,
+        "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "eot_magic",
+      "counter": "0x4D",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+        "slot": 1,
+        "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "slot": 1,
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "heckran_pre",
+      "counter": "0x4E",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+        "slot": 1,
+        "sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "slot": 1,
+        "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "heckran",
+      "counter": "0x51",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+        "slot": 1,
+        "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "slot": 1,
+        "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "zenan_pre",
+      "counter": "0x57",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm",
+        "slot": 1,
+        "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "slot": 1,
+        "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "zombor",
+      "counter": "0x5A",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+        "slot": 1,
+        "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "slot": 1,
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "earring",
+      "counter": "0x5D",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s19/frozen/silver-earring.srm",
+        "slot": 1,
+        "sha256": "1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "slot": 1,
+        "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "tata5D",
+      "counter": "0x5D",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world.srm",
+        "slot": 1,
+        "sha256": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "slot": 1,
+        "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "summit60",
+      "counter": "0x60",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/frozen/native-summit-60-world-agent-01.srm",
+        "slot": 1,
+        "sha256": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "slot": 1,
+        "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "medal66",
+      "counter": "0x66",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hero66-01/frozen/native-hero66-world-01.srm",
+        "slot": 1,
+        "sha256": "966c28618022c8f6b5649c9e878651f4caee054cd62aec5935d46dd359660aa5",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "slot": 1,
+        "sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "hilt69",
+      "counter": "0x69",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-recovery-01/frozen/native-hilt69-world-count32-v1.srm",
+        "slot": 1,
+        "sha256": "7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+        "slot": 1,
+        "sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "hilt69b",
+      "counter": "0x69",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/frozen/native-hilt69-revisit-world-count33-v1.srm",
+        "slot": 1,
+        "sha256": "6d5d8d812120abeee172aa5b93dc47fcb66f075ff7ad7383bfce705b1ffbe074",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+        "slot": 1,
+        "sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "mel6C",
+      "counter": "0x6C",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+        "slot": 1,
+        "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "slot": 1,
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "mel6Cpost",
+      "counter": "0x6C",
+      "provenance": "native control record (docs/implementation/native-*-validation.md)",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/frozen/Melchior-postload-world-save35-20261015T0440.srm",
+        "slot": 1,
+        "sha256": "07c8417f255daea693d902761231a86c5965dd977e0efe8bdfb92ad9efed1133",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+        "slot": 1,
+        "sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+        "save_kind": "world"
+      }
+    }
+  ],
+  "unpaired": [
+    {
+      "id": "snes_save35_6C",
+      "counter": "0x6C",
+      "platform": "snes-raw",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/frozen/Melchior-postload-world-save35-20261015T0440.srm",
+      "slot": 1,
+      "sha256": "07c8417f255daea693d902761231a86c5965dd977e0efe8bdfb92ad9efed1133",
+      "save_kind": "world"
+    },
+    {
+      "id": "snes_save37_prehistory",
+      "counter": "0x6F",
+      "platform": "snes-raw",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+      "slot": 1,
+      "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
+      "save_kind": "world"
+    },
+    {
+      "id": "snes_save38_ayla",
+      "counter": "0x78",
+      "platform": "snes-raw",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+      "slot": 1,
+      "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+      "save_kind": "world"
+    },
+    {
+      "id": "snes_save39_kino",
+      "counter": "0x7B",
+      "platform": "snes-raw",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+      "slot": 1,
+      "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
+      "save_kind": "world"
+    },
+    {
+      "id": "snes_save40_forest",
+      "counter": "0x7B",
+      "platform": "snes-raw",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-save39-reload-01/frozen/native-Kino-forest-world-Save40-v1.srm",
+      "slot": 1,
+      "sha256": "a78786b8ee4c48bfd7af1de3aa697ec43df465e6d1c74a69f83f1e7fae582471",
+      "save_kind": "world"
+    },
+    {
+      "id": "snes_save41_forest_south",
+      "counter": "0x7B",
+      "platform": "snes-raw",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-forest-save40-reload-01/frozen/native-Kino-forest-south-world-Save41-v1.srm",
+      "slot": 1,
+      "sha256": "b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8",
+      "save_kind": "world"
+    }
+  ]
+}

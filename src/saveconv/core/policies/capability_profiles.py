@@ -328,6 +328,29 @@ CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL = replace(
 )
 
 
+CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.ds.campaign_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
+    | {"campaign_story"},
+    description=(
+        "Experimental campaign story transport: the source world save's whole event buffer, "
+        "location tuples, roster, joined mask and key items replace the template's, with "
+        "complete player transfer. Battle scratch and the Proto Dome counter stay "
+        "template-owned. On DS output the world copies and mode bytes, the join and era "
+        "bytes and the tech registry are derived. Field and save-point sources are refused. "
+        "Validated offline against paired native saves; gameplay acceptance pending."
+    ),
+)
+
+CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
+    profile_id="chrono_trigger.snes.campaign_experimental",
+    write_enabled_field_groups=CHRONO_TRIGGER_SNES_SOURCE_INVENTORY.write_enabled_field_groups
+    | {"campaign_story"},
+    description=CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL.description,
+)
+
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
 
@@ -343,6 +366,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
         CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
@@ -353,5 +377,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

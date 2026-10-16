@@ -6,40 +6,36 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## State
 
-- Master holds all agent work. PRs #1–#3 are merged; PR #4's evidence records
-  were imported and its handoff archived. No other branch carries unmerged code.
-- 3,502 tests pass; ruff, basedpyright and xenon are clean.
-- No emulator sessions are running. Earlier converted summit ascents were
-  abandoned mid-play; they will not be resumed (superseded by M4).
+- Master holds all work; PRs #1–#4 merged or closed. No emulator sessions running.
+- Campaign story transport (`planners/campaign_story.py`, profiles
+  `chrono_trigger.{ds,snes}.campaign_experimental`) carries the whole story state of
+  any world save. T1 passes on all 27 paired native world saves through `6C`, in both
+  directions, onto earliest and latest templates, with exact round trips
+  ([record](../docs/implementation/campaign-differential-validation.md)).
+- Corpus manifest: `data/sample_corpus.json` (39 pairs, 6 SNES-only to `7B`).
+- Milestones: M1 and M3 done; M2 and M4 in progress (corpus stops at `6C`).
 
-## Current milestone: M2 corpus → M3 differential harness
+## Next, in order
 
-1. Write `data/sample_corpus.json` from the native world saves already on disk.
-   Paired saves exist at counters `03 08 12 15 1C 21 27 2D`
-   (`local-data/runtime-probe/early-arc-20260928/`, `fair-history*/`), `2E`–`5A`
-   (`campaign-denadoro-20260930/{snes-agent/sNN,ds-agent/dNN}/frozen/`), `5D`
-   (`native-tata-control-20261007/`), `60`, `66`, `69`
-   (`native-denadoro-summit-20261008/`) and `6C`. SNES-only: `4C`, `6D`–`7B`
-   (`native-melchior-exam-20261011/`). Unpaired public DS: `7E 84 8D 9F A2 D2
-   D5 D6` under `local-data/saves/`. Beware: `saves/melonDS DS/*.srm` are DS files.
-2. Late SNES saves: FantasyAnime SRM packs (ctsaves-srm.htm, ctsaves-enhasa.htm)
-   cover the whole game. Download into `local-data/corpus/incoming/<source>/`.
-3. Late DS saves: none public across the story. Options are TASVideos DS WIP
-   movies (DeSmuME 0.9.9, stop points Zombor through Lost Sanctum) or one fast
-   playthrough. Decide after M3 shows how much the DS-only block matters.
-4. M3: for each pair, convert onto an older template of the other platform and
-   diff the result against the native counterpart. Classify every difference.
+1. **M5 load smoke (T2).** Script with the runtime harness
+   (`docs/implementation/runtime-harness.md`): boot each converted corpus output,
+   load the slot, wait for field control, save, fresh-reload, compare. Start with
+   five points (`12`, `3C`, `5A`, `66`, `6C`) in both directions. Budget: 2 hours per
+   blocker, then write it down and move on.
+2. **M2 corpus past `6C`.** SNES: download the FantasyAnime SRM packs
+   (ctsaves-srm.htm, ctsaves-enhasa.htm) into `local-data/corpus/incoming/<source>/`,
+   parse them only with the adapters, and add world saves to the manifest as unpaired.
+   DS: produce saves with TASVideos DS WIP movies (DeSmuME 0.9.9, stop points from
+   Zombor to Lost Sanctum) or one fast playthrough. Each new DS pair extends
+   `DERIVED_THROUGH` and the era-bit table in `campaign_story.py`.
+3. **M6 field and save-point saves**, then **M7** retire the per-step planners
+   (story_crossing windows, Tata/summit/Medal returns) once the campaign profile
+   covers their cases.
 
-## Design inputs for M4
+## Known gaps to watch
 
-- Event buffer: SNES `0x603`, DS `0x228`, 512 B, same indices. Excluded:
-  `0x14C 0x1EC 0x1EE`. Scene bytes `0x1CF&80 0x1ED 0x197 0x0F3&08 0x058&18
-  0x05C&0F` are pinned by save kind (`src/saveconv/data/story_admission_table.json`).
-- Locations: SNES `0x5F3/0x5F8/0x5FD` stride 5; DS `0x428/0x42E/0x434` stride 6.
-- Roster/joined: SNES `0x580`/`0x5AF`, DS `0xD38`/`0xD41`. Keys map by ID.
-- DS-only: world copies `0x2052..0x2055`, modes `0x204A 0x2050 0x2129`, era mask
-  `0x2138`, script flags `0x2166`, join bytes `0xD5A 0x20AE`, tech registry.
-- Overlaps: tech planner owns `0x1E0`; household/currency planners own
-  `0x052..0x05F`. Campaign profiles must take over or exclude those groups.
-- Reuse: `return_guards.output_story_failures`, `story_crossing.crossing_plan`,
-  `transport_validation.py`, census `delta_simulation`.
+- DS era bits past 2300 A.D. (prehistory, Dark Ages, …) are template-owned until
+  paired DS saves exist. 0x2166 bits 3–5 are unexplained.
+- SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
+- DS-exclusive key items or events in a DS source are refused as ambiguous
+  inventory; late DS content will need a policy (M8).

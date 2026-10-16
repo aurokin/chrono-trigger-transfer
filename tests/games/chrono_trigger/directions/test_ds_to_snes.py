@@ -89,6 +89,7 @@ def test_get_default_target_profile_returns_reverse_report_profile() -> None:
         "chrono_trigger.snes.household_experimental",
         "chrono_trigger.snes.story_history_experimental",
         "chrono_trigger.snes.story_crossing_experimental",
+        "chrono_trigger.snes.campaign_experimental",
         "chrono_trigger.snes.report_v1",
     ]
     assert get_write_target_profile().profile_id == "chrono_trigger.snes.default"

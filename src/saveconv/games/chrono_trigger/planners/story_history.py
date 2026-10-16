@@ -38,6 +38,10 @@ from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.sidecars.document import SidecarExport, SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners import medal_return, summit_return
+from saveconv.games.chrono_trigger.planners.campaign_story import (
+    CAMPAIGN_GROUP,
+    apply_campaign_story,
+)
 from saveconv.games.chrono_trigger.planners.player_state_guard import player_transfer_failure
 from saveconv.games.chrono_trigger.planners.spekkio_unit import (
     grant_failures,
@@ -128,6 +132,17 @@ def apply_story_history(
     tech unit.
     """
 
+    if profile.can_write(CAMPAIGN_GROUP):
+        return apply_campaign_story(
+            plan,
+            source_slot=source_slot,
+            source_format=source_format,
+            source_ir=source_ir,
+            template_slot=template_slot,
+            template_format=template_format,
+            target=target,
+            profile=profile,
+        )
     if not profile.can_write(_GROUP):
         return _foreign_return_warning(
             plan, source_slot, source_format, template_slot, template_format, baseline

@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "date": "2026-10-16",
+  "milestone": "M3 (plans/process.md tier T1)",
+  "corpus": "data/sample_corpus.json",
+  "method": "For every paired native point, the event-buffer indices where the SNES and DS saves differ (excluded events read as 0). The pairs come from independent playthroughs, so differences are their own route history. A platform-specific event encoding would appear as a difference at every point after its first transition; none does. tests/games/chrono_trigger/test_campaign_differential.py reproduces these sets and runs the campaign profiles over every world-save pair.",
+  "finding": "From 0x5A through 0x6C every pair differs at the same 8 indices, all set by early route choices; the Tata, summit, Hero Medal, Bent Hilt and Melchior transitions add none. Every difference is classified history, pickup or scene in the admission table, except the route choices listed in route_story_entries.",
+  "route_story_entries": {
+    "0x058": "Factory console route (0x20 Crane Room)",
+    "0x05C": "Factory toggles",
+    "0x0A4": "Arris Dome console route",
+    "0x0FF": "older Cathedral route",
+    "0x150": "Proto Dome: who stays behind"
+  },
+  "points": [
+    {
+      "id": "fair_pre",
+      "counter": "0x03",
+      "native_event_differences": []
+    },
+    {
+      "id": "fair_check_first",
+      "counter": "0x08",
+      "native_event_differences": []
+    },
+    {
+      "id": "fair_silver_cap",
+      "counter": "0x08",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "fair_silver_spent",
+      "counter": "0x08",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "fair_household_entry",
+      "counter": "0x08",
+      "native_event_differences": [
+        "0x055",
+        "0x05F",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "pre_frog_templates",
+      "counter": "0x12",
+      "native_event_differences": [
+        "0x004",
+        "0x01E",
+        "0x052",
+        "0x055",
+        "0x056",
+        "0x144",
+        "0x1D3"
+      ]
+    },
+    {
+      "id": "post_lucca",
+      "counter": "0x12",
+      "native_event_differences": [
+        "0x054",
+        "0x055"
+      ]
+    },
+    {
+      "id": "lucca_l4",
+      "counter": "0x12",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "post_organ",
+      "counter": "0x15",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "post_organ_older",
+      "counter": "0x15",
+      "native_event_differences": [
+        "0x004",
+        "0x01E",
+        "0x052",
+        "0x055",
+        "0x056",
+        "0x0FF",
+        "0x144",
+        "0x1D3"
+      ]
+    },
+    {
+      "id": "post_rescue",
+      "counter": "0x1C",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "post_rescue_older",
+      "counter": "0x1C",
+      "native_event_differences": [
+        "0x004",
+        "0x01E",
+        "0x052",
+        "0x055",
+        "0x056",
+        "0x0F3",
+        "0x144",
+        "0x1D3"
+      ]
+    },
+    {
+      "id": "post_marle",
+      "counter": "0x21",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "ko_growth_start",
+      "counter": "0x21",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "return_1000",
+      "counter": "0x27",
+      "native_event_differences": [
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "prison_before_parcel",
+      "counter": "0x2D",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "prison_after_parcel",
+      "counter": "0x2D",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C",
+        "0x197"
+      ]
+    },
+    {
+      "id": "office_l5_l6",
+      "counter": "0x2E",
+      "native_event_differences": [
+        "0x002",
+        "0x004",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C",
+        "0x190",
+        "0x191",
+        "0x199"
+      ]
+    },
+    {
+      "id": "office_l7_l6",
+      "counter": "0x2E",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "future_arrival",
+      "counter": "0x33",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "arris_pre_guardian",
+      "counter": "0x34",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "arris_pre_guardian_ds2",
+      "counter": "0x34",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "bikekey",
+      "counter": "0x37",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x0A4",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C",
+        "0x1CF",
+        "0x1ED"
+      ]
+    },
+    {
+      "id": "robo",
+      "counter": "0x3C",
+      "native_event_differences": [
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x0A4",
+        "0x150",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "factory_b1",
+      "counter": "0x3C",
+      "native_event_differences": [
+        "0x010",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x05C",
+        "0x0A4",
+        "0x150",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "factory_grind",
+      "counter": "0x3C",
+      "native_event_differences": [
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4",
+        "0x150",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "eot_magic",
+      "counter": "0x4D",
+      "native_event_differences": [
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "heckran_pre",
+      "counter": "0x4E",
+      "native_event_differences": [
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "heckran",
+      "counter": "0x51",
+      "native_event_differences": [
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4",
+        "0x166",
+        "0x168",
+        "0x16A",
+        "0x16C"
+      ]
+    },
+    {
+      "id": "zenan_pre",
+      "counter": "0x57",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "zombor",
+      "counter": "0x5A",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "earring",
+      "counter": "0x5D",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4",
+        "0x1CF"
+      ]
+    },
+    {
+      "id": "tata5D",
+      "counter": "0x5D",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "summit60",
+      "counter": "0x60",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "medal66",
+      "counter": "0x66",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "hilt69",
+      "counter": "0x69",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "hilt69b",
+      "counter": "0x69",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "mel6C",
+      "counter": "0x6C",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    },
+    {
+      "id": "mel6Cpost",
+      "counter": "0x6C",
+      "native_event_differences": [
+        "0x004",
+        "0x011",
+        "0x013",
+        "0x051",
+        "0x054",
+        "0x055",
+        "0x058",
+        "0x0A4"
+      ]
+    }
+  ]
+}

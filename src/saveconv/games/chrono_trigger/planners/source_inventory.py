@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -83,10 +84,11 @@ class SourceInventoryPlanner:
                 ),
             )
         counts = {item["item_id"]: item["count"] for item in source_state["ordinary"]}
+        key_indices = {item["index"] for item in target_state["keys"]}
         writes = (
             _ds_writes(counts)
             if profile.target_format == "ds-raw"
-            else _snes_writes(counts, {item["index"] for item in target_state["keys"]})
+            else snes_bag_writes(sorted(counts.items()), key_indices)
         )
         return ConversionPlan(
             meta=meta,
@@ -142,13 +144,17 @@ def _ds_writes(counts: dict[int, int]) -> tuple[PatchWrite, ...]:
     return tuple(writes)
 
 
-def _snes_writes(counts: dict[int, int], key_indices: set[int]) -> tuple[PatchWrite, ...]:
-    entries = iter(sorted(counts.items()))
+def snes_bag_writes(
+    entries: Iterable[tuple[int, int]], key_indices: set[int]
+) -> tuple[PatchWrite, ...]:
+    """All 256 SNES bag entries filled in ``entries`` order, skipping ``key_indices``."""
+
+    remaining = iter(entries)
     writes: list[PatchWrite] = []
     for index in range(256):
         if index in key_indices:
             continue
-        item_id, count = next(entries, (0, 0))
+        item_id, count = next(remaining, (0, 0))
         field = f"canonical.inventory.native_items[{index}]"
         writes.extend(
             (

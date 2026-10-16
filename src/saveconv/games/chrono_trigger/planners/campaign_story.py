@@ -1,0 +1,450 @@
+"""Campaign story transport: the source playthrough's whole story state onto any template.
+
+The 512-byte event buffer is index-aligned on both platforms (``story_state``), and paired
+native world saves from 0x03 through 0x6C differ only in route history and scene bytes
+(``data/campaign_differential.json``). The source playthrough is therefore authoritative:
+its events, location tuples, roster, joined mask and key items replace the template's.
+Battle scratch and the Proto Dome counter (``EXCLUDED_EVENTS``) stay template-owned. On DS
+output the join and era bytes the DS adds outside the buffer are derived from the written
+state, and the tech registry is re-derived from the written joined mask.
+
+Only world saves are admitted (milestone M4); field and save-point saves are refused until
+their kind bytes are qualified (M6). The template contributes only bytes nothing here owns:
+DS-only history, opaque state and the other slots.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import replace
+from typing import Final
+
+from saveconv.core.plans.conversion_plan import (
+    BlockedFieldGroup,
+    ConversionPlan,
+    PatchWrite,
+    PlanIssue,
+    PreservedTargetFeature,
+)
+from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
+from saveconv.games.chrono_trigger.inventory_layout import (
+    INVENTORY_ENTRY_SIZE,
+    KEY_ITEMS_MAX,
+    KEY_ITEMS_OFFSET,
+)
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
+from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.party_state import MEMBERSHIP_REASON
+from saveconv.games.chrono_trigger.planners.player_state_guard import (
+    CHARACTER_FIELDS,
+    player_transfer_failure,
+)
+from saveconv.games.chrono_trigger.planners.source_inventory import (
+    KEY_LOSS_REASON,
+    snes_bag_writes,
+)
+from saveconv.games.chrono_trigger.planners.spekkio_unit import story_magic_tech_plan
+from saveconv.games.chrono_trigger.planners.tech_registry import apply_tech_registry
+from saveconv.games.chrono_trigger.story_state import (
+    DS_ENTRANCE_OFFSET,
+    DS_MODE_BYTES,
+    EVENT_COUNT,
+    EVENTS_OFFSET,
+    EXCLUDED_EVENTS,
+    JOINED_OFFSET,
+    LOCATION_OFFSETS,
+    ROSTER_OFFSET,
+    StoryFormat,
+    StoryRecord,
+    extract_story_record,
+    world_save_problems,
+)
+from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME
+
+CAMPAIGN_GROUP: Final[str] = "campaign_story"
+_STORY: Final[str] = "canonical.progress.story_state"
+_PARTY: Final[str] = "canonical.party.active"
+_KEYS: Final[str] = "canonical.inventory.key_item"
+_EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
+    "story_history",
+    "story_crossing",
+    "checkpoint",
+    "fair_history",
+    "silver_points",
+    "household",
+)
+_LENGTHS: Final[dict[str, int]] = {"u8": 1, "u16le": 2}
+_COUNTER: Final[int] = 0x000
+
+# DS join bytes: in every paired native save through DERIVED_THROUGH each byte equals the
+# bit-reversed joined mask (bit i is character ID i) under the mask below, plus constant bits;
+# no other bit is ever set. The name-entry mask 0xD5A also holds Lucca's bit from the opening;
+# 0xD5B holds only Crono's and Marle's bits; 0x20AC gains bit 3 with Robo's join.
+# (offset, report field, joined-character bits it follows, bits always set)
+_DS_JOIN_BYTES: Final[tuple[tuple[int, str, int, int], ...]] = (
+    (0xD5A, "canonical.party.ds_name_entry_mask", 0x1F, 0x04),
+    (0xD5B, "canonical.party.ds_name_entry_mask_high", 0x03, 0x00),
+    (0x20AE, "canonical.party.ds_extras_unlock[0]", 0x1F, 0x00),
+    (0x20AC, "canonical.party.ds_join_extra", 0x08, 0x00),
+)
+
+# The DS-only script block 0x2129..0x2178 and the engine bytes 0x43A/0x43B are zero in every
+# paired native world save through DERIVED_THROUGH, except the era bytes 0x2138 and 0x2166:
+# per bit, the counter from which every paired native save holds it and the counter up to
+# which none does. Between the two the template's bit stays. 0x2138 bit 0 instead follows
+# the End of Time arrival flag 0x0A8&40 exactly. 0x2129 is a world mode byte (DS_MODE_BYTES).
+_DS_SCRIPT_BLOCK: Final[range] = range(0x2129, 0x2179)
+_DS_ENGINE_BYTES: Final[tuple[int, ...]] = (0x43A, 0x43B)
+_DS_ERA_MASK: Final[int] = 0x2138
+_DS_SCRIPT_FLAGS: Final[int] = 0x2166
+_END_OF_TIME_ARRIVAL: Final[tuple[int, int]] = (0x0A8, 0x40)
+_ERA_BITS: Final[tuple[tuple[int, int, int, int], ...]] = (
+    # (offset, bit, last counter observed clear, first counter observed set)
+    (_DS_ERA_MASK, 0x02, 0x08, 0x12),  # 600 A.D. reached
+    (_DS_ERA_MASK, 0x04, 0x2E, 0x33),  # 2300 A.D. reached
+    (_DS_SCRIPT_FLAGS, 0x01, 0x08, 0x12),
+    (_DS_SCRIPT_FLAGS, 0x06, 0x2E, 0x33),
+)
+# The highest story counter the paired native corpus covers; later sources are refused until
+# paired saves check the DS-only bytes and events beyond it (plans/project-completion.md M2).
+DERIVED_THROUGH: Final[int] = 0x6C
+
+RULE: Final[str] = (
+    "Experimental campaign story transport: the source world save's events, locations, "
+    "roster, joined mask and key items replace the template's; excluded events and DS-only "
+    "history stay template-owned; DS join, era and tech-registry bytes are derived."
+)
+
+
+def apply_campaign_story(
+    plan: ConversionPlan,
+    *,
+    source_slot: bytes,
+    source_format: StoryFormat,
+    source_ir: ChronoTriggerIr,
+    template_slot: bytes,
+    template_format: StoryFormat,
+    target: ChronoTriggerIr,
+    profile: CapabilityProfile,
+) -> ConversionPlan:
+    """Carry the source's story state, or block the story group with every reason."""
+
+    source = extract_story_record(source_slot, source_format)
+    template = extract_story_record(template_slot, template_format)
+    reasons = _input_failures(source, template, profile)
+    if reasons:
+        return rejected(plan, reasons)
+    # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
+    carried, magic_failures = story_magic_tech_plan(plan, source_ir, target)
+    carried = _without_replaced_losses(carried)
+    player = player_transfer_failure(carried, target, profile, "Campaign story")
+    reasons = [*magic_failures, *([] if player is None else [player])]
+    reasons.extend(_new_member_failures(carried, source, template))
+    if reasons:
+        return rejected(plan, reasons)
+    owned = {write.offset for write in carried.writes}
+    writes = [
+        *_event_writes(source, template, owned),
+        *_location_writes(source, template_format),
+        *_party_writes(source, template_format),
+    ]
+    if template_format == "ds-raw":
+        writes.extend(_ds_derived_writes(source, template_slot))
+    planned = _with_story(carried, writes, source_slot, template_format)
+    planned = apply_tech_registry(planned, target=target)
+    reasons = output_failures(planned, source, template_slot, template_format)
+    if reasons:
+        return rejected(plan, reasons)
+    return planned
+
+
+def _input_failures(
+    source: StoryRecord, template: StoryRecord, profile: CapabilityProfile
+) -> list[str]:
+    reasons: list[str] = []
+    if profile.checkpoint_policy != "none" or any(map(profile.can_write, _EXCLUSIVE_GROUPS)):
+        reasons.append(
+            "campaign story cannot be combined with checkpoint, story-history, story-crossing, "
+            "Silver Points or household transfer"
+        )
+    reasons.extend(f"campaign source is not a world save: {p}" for p in world_save_problems(source))
+    if source.events[_COUNTER] > DERIVED_THROUGH:
+        reasons.append(
+            f"campaign source counter 0x{source.events[_COUNTER]:02X} is past the paired native "
+            f"corpus (through 0x{DERIVED_THROUGH:02X})"
+        )
+    for label, record in (("source", source), ("template", template)):
+        reasons.extend(
+            f"campaign {label} inventory is ambiguous: {error}" for error in record.inventory_errors
+        )
+    return reasons
+
+
+def _without_replaced_losses(plan: ConversionPlan) -> ConversionPlan:
+    """Drop the key and party-membership losses this plan replaces with its own writes."""
+
+    replaced = (KEY_LOSS_REASON, MEMBERSHIP_REASON)
+    return replace(plan, losses=tuple(loss for loss in plan.losses if loss.reason not in replaced))
+
+
+def _new_member_failures(
+    plan: ConversionPlan, source: StoryRecord, template: StoryRecord
+) -> list[str]:
+    """Every member the source makes active must travel with complete character writes."""
+
+    fields = {write.field for write in plan.writes}
+    return [
+        f"campaign story needs complete character writes for new active member {name}"
+        for name in sorted(set(_active_names(source)) - set(_active_names(template)))
+        if not {f"canonical.characters.{name}.{field}" for field in CHARACTER_FIELDS} <= fields
+    ]
+
+
+def _active_names(record: StoryRecord) -> list[str]:
+    return [PARTY_ID_TO_NAME[member] for member in record.roster[:3] if member in PARTY_ID_TO_NAME]
+
+
+def _write(field: str, offset: int, encoding: str, value: int) -> PatchWrite:
+    return PatchWrite("slot", field, offset, _LENGTHS[encoding], encoding, CAMPAIGN_GROUP, value)
+
+
+def _event_writes(source: StoryRecord, template: StoryRecord, owned: set[int]) -> list[PatchWrite]:
+    """Every differing event except the excluded ones and bytes another planner writes
+    (the tech unit's magic access 0x1E0); ``output_failures`` checks those agree."""
+
+    base = EVENTS_OFFSET[template.format_id]
+    return [
+        _write(f"{_STORY}.events[0x{index:03X}]", base + index, "u8", source.events[index])
+        for index in range(EVENT_COUNT)
+        if index not in EXCLUDED_EVENTS
+        and base + index not in owned
+        and source.events[index] != template.events[index]
+    ]
+
+
+def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[PatchWrite]:
+    """The three source tuples and, on DS output, the world copies and world mode bytes."""
+
+    writes: list[PatchWrite] = []
+    for number, (offset, location) in enumerate(
+        zip(LOCATION_OFFSETS[template_format], source.locations, strict=True)
+    ):
+        field = f"canonical.progress.locations[{number}]"
+        writes.extend(
+            (
+                _write(f"{field}.map_id", offset, "u16le", location.map_id),
+                _write(f"{field}.x", offset + 2, "u8", location.x),
+                _write(f"{field}.y", offset + 3, "u8", location.y),
+                _write(f"{field}.facing", offset + 4, "u8", location.facing),
+            )
+        )
+    if template_format == "ds-raw":
+        world = "canonical.progress.ds_world"
+        primary = source.locations[0]
+        writes.extend(
+            (
+                _write(f"{world}.entrance_x8", DS_ENTRANCE_OFFSET, "u16le", primary.x * 8),
+                _write(f"{world}.entrance_y8", DS_ENTRANCE_OFFSET + 2, "u16le", primary.y * 8),
+                *(
+                    _write(f"{world}.mode[0x{offset:X}]", offset, "u8", allowed[0])
+                    for offset, allowed in DS_MODE_BYTES
+                ),
+            )
+        )
+    return writes
+
+
+def _party_writes(source: StoryRecord, template_format: StoryFormat) -> list[PatchWrite]:
+    roster = ROSTER_OFFSET[template_format]
+    return [
+        *(
+            _write(f"canonical.party.roster[{index}]", roster + index, "u8", value)
+            for index, value in enumerate(source.roster)
+        ),
+        _write("canonical.party.joined_mask", JOINED_OFFSET[template_format], "u8", source.joined),
+    ]
+
+
+def reversed_joined(joined: int) -> int:
+    """The joined mask (bit 7 is character ID 0) in character-ID bit order."""
+
+    return int(f"{joined:08b}"[::-1], 2)
+
+
+def _ds_derived_writes(source: StoryRecord, template_slot: bytes) -> list[PatchWrite]:
+    members = reversed_joined(source.joined)
+    values = {offset: (members & follows) | always for offset, _, follows, always in _DS_JOIN_BYTES}
+    values.update(dict.fromkeys((*_DS_SCRIPT_BLOCK[1:], *_DS_ENGINE_BYTES), 0))
+    values.update(era_bytes(source, template_slot))
+    names = {offset: field for offset, field, _, _ in _DS_JOIN_BYTES}
+    return [
+        _write(
+            names.get(offset, f"canonical.progress.ds_script_block[0x{offset:X}]"),
+            offset,
+            "u8",
+            value,
+        )
+        for offset, value in values.items()
+        if value != template_slot[offset]
+    ]
+
+
+def era_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
+    """DS 0x2138 and 0x2166 for the source's progress. Bits outside ``_ERA_BITS`` are 0, and a
+    bit whose counter lies between its observed clear and set counters keeps the template's."""
+
+    counter = source.events[_COUNTER]
+    known = {_DS_ERA_MASK: 0x01, _DS_SCRIPT_FLAGS: 0x00}
+    for offset, bit, _, _ in _ERA_BITS:
+        known[offset] |= bit
+    values = {offset: template_slot[offset] & bits for offset, bits in known.items()}
+    for offset, bit, clear_through, set_from in _ERA_BITS:
+        if counter >= set_from:
+            values[offset] |= bit
+        elif counter <= clear_through:
+            values[offset] &= ~bit & 0xFF
+    index, mask = _END_OF_TIME_ARRIVAL
+    arrived = source.events[index] & mask
+    values[_DS_ERA_MASK] = (values[_DS_ERA_MASK] & ~0x01 & 0xFF) | (0x01 if arrived else 0)
+    return values
+
+
+def _ds_key_writes(source_slot: bytes) -> list[PatchWrite]:
+    """The whole DS key list from the SNES source's keys, in source bag order."""
+
+    keys = inspect_inventory(source_slot, "snes-raw")["keys"]
+    writes: list[PatchWrite] = []
+    for index in range(KEY_ITEMS_MAX):
+        offset = KEY_ITEMS_OFFSET + index * INVENTORY_ENTRY_SIZE
+        if index < len(keys):
+            mapped = snes_to_ds_item(keys[index]["item_id"])
+            assert mapped is not None  # inspect_inventory keeps only crosswalked keys
+            item_id, count = mapped.ds_id, keys[index]["count"]
+        else:
+            item_id, count = 0, 0
+        field = f"{_KEYS}[{index}]"
+        # The fourth byte is 0 in every corpus key entry; writing it keeps a template byte
+        # from attaching to a different key.
+        writes.extend(
+            (
+                _write(f"{field}.ds_id", offset, "u16le", item_id),
+                _write(f"{field}.count", offset + 2, "u8", count),
+                _write(f"{field}.flags", offset + 3, "u8", 0),
+            )
+        )
+    return writes
+
+
+def _snes_bag(source_slot: bytes) -> list[PatchWrite]:
+    """The whole SNES bag: the source's ordinary items in ID order (as the source-inventory
+    planner writes them), then its keys in the DS source's list order."""
+
+    inventory = inspect_inventory(source_slot, "ds-raw")
+    entries = sorted((item["item_id"], item["count"]) for item in inventory["ordinary"])
+    for key in inventory["keys"]:
+        mapped = ds_to_snes_shared_item(key["item_id"])
+        assert mapped is not None  # inspect_inventory keeps only crosswalked keys
+        entries.append((mapped.ds_id, key["count"]))
+    return list(snes_bag_writes(entries, set()))
+
+
+def _with_story(
+    plan: ConversionPlan,
+    writes: Iterable[PatchWrite],
+    source_slot: bytes,
+    template_format: StoryFormat,
+) -> ConversionPlan:
+    """Replace the party and key handling of the player plan with the campaign writes."""
+
+    if template_format == "ds-raw":
+        inventory = _ds_key_writes(source_slot)
+        kept = [w for w in plan.writes if w.planner != "party"]
+    else:
+        inventory = _snes_bag(source_slot)
+        kept = [w for w in plan.writes if w.planner not in ("party", "inventory")]
+    dropped = (_STORY, _PARTY, _KEYS)
+    return replace(
+        plan,
+        owned_field_groups=(*plan.owned_field_groups, CAMPAIGN_GROUP),
+        writes=(*kept, *writes, *inventory),
+        issues=tuple(issue for issue in plan.issues if issue.field not in dropped),
+        preserved_target_features=(
+            *(f for f in plan.preserved_target_features if f.field not in dropped),
+            PreservedTargetFeature(
+                field=f"{_STORY}.excluded_events",
+                class_="preserve_target",
+                reason="Battle scratch 0x1EC/0x1EE and the Proto Dome counter 0x14C stay "
+                "template-owned; DS-only history (minimap, registries, bestiary) is kept",
+            ),
+        ),
+        warnings=(*plan.warnings, _warning(template_format)),
+    )
+
+
+def _warning(target_format: StoryFormat) -> str:
+    if target_format != "ds-raw":
+        return RULE + " Gameplay acceptance pending."
+    return (
+        RULE + f" DS-only bytes are checked against native saves through 0x{DERIVED_THROUGH:02X}."
+        " Gameplay acceptance pending."
+    )
+
+
+def output_failures(
+    plan: ConversionPlan, source: StoryRecord, template_slot: bytes, template_format: StoryFormat
+) -> list[str]:
+    """Apply every planned write to the template and require the source's story record."""
+
+    output = bytearray(template_slot)
+    for write in plan.writes:
+        if isinstance(write.value_preview, int):
+            output[write.offset : write.offset + write.length] = write.value_preview.to_bytes(
+                write.length, "little"
+            )
+    record = extract_story_record(bytes(output), template_format)
+    reasons: list[str] = []
+    differing = [
+        index
+        for index in range(EVENT_COUNT)
+        if index not in EXCLUDED_EVENTS and record.events[index] != source.events[index]
+    ]
+    # The tech unit keeps the template's magic-access bit 7; only bits 0-6 must match.
+    magic = 0x1E0
+    if magic in differing and (record.events[magic] ^ source.events[magic]) & 0x7F == 0:
+        differing.remove(magic)
+    if differing:
+        listed = ", ".join(f"0x{index:03X}" for index in differing)
+        reasons.append(f"campaign output events differ from the source at {listed}")
+    for label, actual, expected in (
+        ("locations", record.locations, source.locations),
+        ("roster", record.roster, source.roster),
+        ("joined mask", record.joined, source.joined),
+        ("key items", record.keys, source.keys),
+    ):
+        if actual != expected:
+            reasons.append(f"campaign output {label} differ from the source")
+    reasons.extend(f"campaign output is not a world save: {p}" for p in world_save_problems(record))
+    return reasons
+
+
+def rejected(plan: ConversionPlan, reasons: list[str]) -> ConversionPlan:
+    reason = "; ".join(dict.fromkeys(reasons))
+    return replace(
+        plan,
+        blocked_field_groups=(
+            *plan.blocked_field_groups,
+            BlockedFieldGroup(group=CAMPAIGN_GROUP, reason=reason),
+        ),
+        issues=(
+            *plan.issues,
+            PlanIssue(
+                field_group=CAMPAIGN_GROUP,
+                field=_STORY,
+                classification="blocked",
+                severity="error",
+                message=reason,
+                default_action="blocked",
+            ),
+        ),
+    )

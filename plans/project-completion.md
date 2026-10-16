@@ -15,17 +15,21 @@ M8 policy, not by full gameplay acceptance.
   replaced by [process.md](process.md); dated handoffs archived. (October 16)
 - [ ] **M2 Sample corpus.** `data/sample_corpus.json` manifest with paired native
   SNES/DS world saves at ≥12 story points spread across the campaign, plus
-  unpaired late saves. Existing native pairs cover counters `03`–`6C`. Late SNES
-  saves are available publicly; late DS saves must be produced (TAS playback or
-  one fast playthrough).
-- [ ] **M3 Differential harness (T1).** Convert each corpus save and classify every
-  difference against the other platform's native save at the same point. Runs in
-  `pytest` when the private corpus is present.
+  unpaired late saves. *Progress (Oct 16):* manifest written with 39 pairs
+  (27 world pairs) from `03` to `6C` and 6 SNES-only saves to `7B`. Still needed:
+  paired saves past `6C` through the ending. Late SNES saves are public; late DS
+  saves must be produced (TAS playback or one fast playthrough).
+- [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
+  every corpus world pair both ways and checks the result against the native
+  counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
+  (October 16)
 - [ ] **M4 Campaign story transport, world saves.** One planner that carries the
   whole event buffer, locations, roster/joined mask and keys from the source,
   derives DS world/era bytes, and keeps excluded, scene and DS-only bytes
   template-owned or sidecar-restored. Exposed as `*.campaign_experimental`
   profiles. T1 green on every world-save sample in both directions.
+  *Progress (Oct 16):* implemented (`planners/campaign_story.py`); T1 passes on
+  all 27 world pairs through `6C`. Closes when the corpus reaches the ending.
 - [ ] **M5 Load smoke (T2).** Automated boot/load/field-control/save/fresh-reload
   over the corpus for both directions, via the runtime harness. No manual play.
 - [ ] **M6 Save-point and field saves.** Extend M4 to End of Time and field save

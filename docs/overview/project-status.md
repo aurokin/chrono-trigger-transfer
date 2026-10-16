@@ -36,7 +36,10 @@ also implemented with counter-only story scope and zero optional-history bytes;
 [both actual return orders](../implementation/story-tata-transport-validation.md)
 pass the three reachable receiving checks. The original `086` bridge predicate
 remains pending.
-None admits arbitrary saves at the same chapter or map.
+None admits arbitrary saves at the same chapter or map. The new `campaign_experimental`
+profiles do: they carry the whole story state of any world save, and pass the T1
+[differential](../implementation/campaign-differential-validation.md) on all 27 paired native
+world saves through `6C`. Gameplay of their outputs is not yet verified (M5).
 
 Lossy real writes now emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds

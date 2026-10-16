@@ -203,25 +203,20 @@ def grant_write_failures(writes: Sequence[PatchWrite], members: Iterable[int]) -
     return reasons
 
 
-def spekkio_tech_plan(
-    plan: ConversionPlan,
-    source: StoryRecord,
-    source_ir: ChronoTriggerIr,
-    target: ChronoTriggerIr,
-) -> tuple[ConversionPlan, bool, list[str]]:
-    """O1: the plan with the tech unit re-emitted from the source, whether the override
-    applied, and its rejections.
+def _reemitted_tech_plan(
+    plan: ConversionPlan, source_ir: ChronoTriggerIr, target: ChronoTriggerIr, unit: str
+) -> tuple[ConversionPlan, tuple[PatchWrite, ...] | None, list[str]]:
+    """The plan with the tech unit re-emitted from the source with magic access following the
+    story, the re-emitted writes (None when nothing applied) and the rejections.
 
-    Call only on a return across Spekkio's grant whose ``grant_failures`` are empty. It
-    applies only when the tech plan kept the template's techs for the ``magic_access`` code
-    alone; the plan comes back unchanged otherwise, so the player guard and W5' still reject.
-    When the re-emit still preserves, the hop rejects and the plan stays unchanged; O1 never
-    writes part of the unit.
+    It applies only when the tech plan kept the template's techs for the ``magic_access`` code
+    alone; the plan comes back unchanged otherwise. When the re-emit still preserves, the plan
+    stays unchanged and the reasons say why; the unit is never written in part.
     """
 
     codes = [f.code for f in plan.preserved_target_features if isinstance(f, TechPreservedFeature)]
     if codes != ["magic_access"]:
-        return plan, False, []
+        return plan, None, []
     writes: list[PatchWrite] = []
     issues: list[PlanIssue] = []
     losses: list[PlanLoss] = []
@@ -242,8 +237,8 @@ def spekkio_tech_plan(
         kept = [issue.message for issue in issues] or ["the re-plan reported a loss"]
         return (
             plan,
-            False,
-            [f"{UNIT}the tech plan still keeps the target's techs: {r}" for r in kept],
+            None,
+            [f"{unit}the tech plan still keeps the target's techs: {r}" for r in kept],
         )
     reason = TECH_PRESERVATION_REASONS["magic_access"]
     replanned = replace(
@@ -259,11 +254,39 @@ def spekkio_tech_plan(
             f for f in plan.preserved_target_features if not isinstance(f, TechPreservedFeature)
         ),
     )
-    return (
-        apply_tech_registry(replanned, target=target),
-        True,
-        grant_write_failures(writes, granted(source)),
-    )
+    return apply_tech_registry(replanned, target=target), tuple(writes), []
+
+
+def story_magic_tech_plan(
+    plan: ConversionPlan, source_ir: ChronoTriggerIr, target: ChronoTriggerIr
+) -> tuple[ConversionPlan, list[str]]:
+    """The plan with the tech unit carried from the source when only magic access kept it,
+    for transports whose story owns the magic-access flags; plus any rejections."""
+
+    replanned, _, reasons = _reemitted_tech_plan(plan, source_ir, target, "campaign story: ")
+    return replanned, reasons
+
+
+def spekkio_tech_plan(
+    plan: ConversionPlan,
+    source: StoryRecord,
+    source_ir: ChronoTriggerIr,
+    target: ChronoTriggerIr,
+) -> tuple[ConversionPlan, bool, list[str]]:
+    """O1: the plan with the tech unit re-emitted from the source, whether the override
+    applied, and its rejections.
+
+    Call only on a return across Spekkio's grant whose ``grant_failures`` are empty. It
+    applies only when the tech plan kept the template's techs for the ``magic_access`` code
+    alone; the plan comes back unchanged otherwise, so the player guard and W5' still reject.
+    When the re-emit still preserves, the hop rejects and the plan stays unchanged; O1 never
+    writes part of the unit.
+    """
+
+    replanned, writes, reasons = _reemitted_tech_plan(plan, source_ir, target, UNIT)
+    if writes is None:
+        return replanned, False, reasons
+    return replanned, True, grant_write_failures(writes, granted(source))
 
 
 def _m1_failures(magic: int, counts: Sequence[int]) -> list[str]:

@@ -1,0 +1,231 @@
+"""Tier T1 (plans/process.md): campaign story conversions of the native sample corpus.
+
+Every paired world-save point converts in both directions onto the earliest and the latest
+native template of the other platform. The output must carry the source's story record and,
+on DS, hold the DS-only join and era bytes the native DS save at the same point holds. Round
+trips restore the source. Points skip when their private saves are absent; a present file
+whose hash drifts from ``data/sample_corpus.json`` fails.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from collections import Counter
+from pathlib import Path
+from typing import Literal, cast
+
+import pytest
+
+from saveconv.core.plans.conversion_plan import ConversionPlan
+from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.corpus import CorpusPoint, CorpusSave, load_corpus
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
+    DsToSnesDirection,
+    get_write_target_profile,
+)
+from saveconv.games.chrono_trigger.directions.snes_to_ds import (
+    SnesToDsDirection,
+    get_target_profile,
+)
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
+from saveconv.games.chrono_trigger.story_state import (
+    EXCLUDED_EVENTS,
+    StoryRecord,
+    extract_story_record,
+    world_save_problems,
+)
+
+_REPO = Path(__file__).resolve().parents[3]
+_LOCAL_DATA = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
+_CORPUS = load_corpus(_REPO / "data/sample_corpus.json")
+_DIFFERENTIAL = cast(
+    dict[str, object],
+    json.loads((_REPO / "data/campaign_differential.json").read_text(encoding="utf-8")),
+)
+_RECORDED = {
+    str(point["id"]): point["native_event_differences"]
+    for point in cast(list[dict[str, object]], _DIFFERENTIAL["points"])
+}
+_WORLD = [point for point in _CORPUS.points if point.world_pair]
+# DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.
+_DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166)
+_MAGIC = 0x1E0
+_DS_KEYS = slice(0xBB4, 0xBB4 + 45 * 4)  # key list: ID u16, count, flags
+type _Template = Literal["earliest", "latest"]
+
+
+def _file(save: CorpusSave) -> bytes:
+    raw = save.file(_LOCAL_DATA)
+    if raw is None:
+        pytest.skip(f"local data absent: {save.path}")
+    return raw
+
+
+def _all_slots(raw: bytes, slot: int) -> bytes:
+    """The SNES writer needs every slot checksum-valid: copy ``slot`` into all three."""
+
+    data = snes.extract_slots(raw)[slot].data
+    filled = bytearray(raw)
+    for index in range(snes.SLOT_COUNT):
+        filled[index * snes.SLOT_SIZE : (index + 1) * snes.SLOT_SIZE] = data
+    return snes.write_snes_checksums(bytes(filled))
+
+
+def _errors(plan: ConversionPlan) -> list[str]:
+    return [issue.message for issue in plan.issues if issue.severity == "error"]
+
+
+def _to_ds(
+    source: CorpusSave, source_raw: bytes, template: CorpusSave, template_raw: bytes
+) -> bytes:
+    execution = SnesToDsDirection().execute_conversion(
+        source_bytes=source_raw,
+        source_slot=source.slot - 1,
+        target_bytes=template_raw,
+        target_slot=template.slot - 1,
+        profile=get_target_profile("chrono_trigger.ds.campaign_experimental"),
+        policy=compatible_policy(),
+        output_wrapper="raw",
+        input_wrapper_hint="ds-raw",
+    )
+    assert _errors(execution.plan) == []
+    assert execution.output_bytes is not None
+    return execution.output_bytes
+
+
+def _to_snes(
+    source: CorpusSave, source_raw: bytes, template: CorpusSave, template_raw: bytes
+) -> bytes:
+    execution = DsToSnesDirection().execute_conversion(
+        source_bytes=source_raw,
+        source_slot=source.slot - 1,
+        target_bytes=_all_slots(template_raw, template.slot - 1),
+        target_slot=template.slot - 1,
+        profile=get_write_target_profile("chrono_trigger.snes.campaign_experimental"),
+        policy=compatible_policy(),
+    )
+    assert _errors(execution.plan) == []
+    assert execution.output_bytes is not None
+    return execution.output_bytes
+
+
+def _assert_carries(output: StoryRecord, source: StoryRecord) -> None:
+    differing = [
+        index
+        for index in range(512)
+        if index not in EXCLUDED_EVENTS and output.events[index] != source.events[index]
+    ]
+    # The tech unit keeps the template's magic-access bit 7.
+    if _MAGIC in differing and not (output.events[_MAGIC] ^ source.events[_MAGIC]) & 0x7F:
+        differing.remove(_MAGIC)
+    assert differing == []
+    assert (output.locations, output.roster, output.joined, output.keys) == (
+        source.locations,
+        source.roster,
+        source.joined,
+        source.keys,
+    )
+    assert world_save_problems(output) == ()
+
+
+def _template(platform: Literal["snes", "ds"], which: _Template) -> CorpusSave:
+    point = _WORLD[0] if which == "earliest" else _WORLD[-1]
+    return point.snes if platform == "snes" else point.ds
+
+
+@pytest.mark.parametrize("point", _CORPUS.points, ids=lambda point: point.id)
+def test_native_pair_differences_match_the_recorded_differential(point: CorpusPoint) -> None:
+    snes_record = extract_story_record(point.snes.slot_bytes(_file(point.snes)), "snes-raw")
+    ds_record = extract_story_record(point.ds.slot_bytes(_file(point.ds)), "ds-raw")
+
+    assert snes_record.events[0] == ds_record.events[0] == point.counter
+    assert [
+        f"0x{index:03X}"
+        for index in range(512)
+        if snes_record.events[index] != ds_record.events[index]
+    ] == _RECORDED[point.id]
+
+
+@pytest.mark.parametrize("which", ["earliest", "latest"])
+@pytest.mark.parametrize("point", _WORLD, ids=lambda point: point.id)
+def test_snes_world_save_converts_to_ds_with_native_derived_bytes(
+    point: CorpusPoint, which: _Template
+) -> None:
+    template = _template("ds", which)
+    source_raw, native = _file(point.snes), point.ds.slot_bytes(_file(point.ds))
+
+    output = ds.extract_slots(_to_ds(point.snes, source_raw, template, _file(template)))
+    slot = output[template.slot - 1].data
+
+    _assert_carries(
+        extract_story_record(slot, "ds-raw"),
+        extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
+    )
+    assert {offset: slot[offset] for offset in _DS_DERIVED} == {
+        offset: native[offset] for offset in _DS_DERIVED
+    }
+
+
+@pytest.mark.parametrize("which", ["earliest", "latest"])
+@pytest.mark.parametrize("point", _WORLD, ids=lambda point: point.id)
+def test_ds_world_save_converts_to_snes(point: CorpusPoint, which: _Template) -> None:
+    template = _template("snes", which)
+    source_raw = _file(point.ds)
+
+    output = snes.extract_slots(_to_snes(point.ds, source_raw, template, _file(template)))
+
+    _assert_carries(
+        extract_story_record(output[template.slot - 1].data, "snes-raw"),
+        extract_story_record(point.ds.slot_bytes(source_raw), "ds-raw"),
+    )
+
+
+def _bag(slot: bytes, fmt: Literal["snes-raw", "ds-raw"]) -> Counter[tuple[int, int]]:
+    inventory = inspect_inventory(slot, fmt)
+    return Counter((item["item_id"], item["count"]) for item in inventory["ordinary"])
+
+
+@pytest.mark.parametrize("point", _WORLD, ids=lambda point: point.id)
+def test_snes_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> None:
+    source_raw = _file(point.snes)
+    early = _template("ds", "earliest")
+    forward = _to_ds(point.snes, source_raw, early, _file(early))
+    returned = _to_snes(
+        CorpusSave("ds-raw", "local-data/forward", early.slot, "", "world"),
+        forward,
+        point.snes,
+        source_raw,
+    )
+    original = point.snes.slot_bytes(source_raw)
+    back = snes.extract_slots(returned)[point.snes.slot - 1].data
+
+    _assert_carries(
+        extract_story_record(back, "snes-raw"), extract_story_record(original, "snes-raw")
+    )
+    assert _bag(back, "snes-raw") == _bag(original, "snes-raw")
+    assert snes.decode_character_stats(back) == snes.decode_character_stats(original)
+
+
+@pytest.mark.parametrize("point", _WORLD, ids=lambda point: point.id)
+def test_ds_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> None:
+    source_raw = _file(point.ds)
+    early = _template("snes", "earliest")
+    reverse = _to_snes(point.ds, source_raw, early, _file(early))
+    returned = _to_ds(
+        CorpusSave("snes-raw", "local-data/reverse", early.slot, "", "world"),
+        reverse,
+        point.ds,
+        source_raw,
+    )
+    original = point.ds.slot_bytes(source_raw)
+    back = ds.extract_slots(returned)[point.ds.slot - 1].data
+
+    _assert_carries(extract_story_record(back, "ds-raw"), extract_story_record(original, "ds-raw"))
+    assert _bag(back, "ds-raw") == _bag(original, "ds-raw")
+    assert ds.decode_character_status_blocks(back) == ds.decode_character_status_blocks(original)
+    assert {offset: back[offset] for offset in _DS_DERIVED} == {
+        offset: original[offset] for offset in _DS_DERIVED
+    }
+    assert back[_DS_KEYS] == original[_DS_KEYS]

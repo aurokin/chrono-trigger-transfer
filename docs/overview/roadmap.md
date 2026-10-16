@@ -16,8 +16,8 @@ earn a normal `60` save from each actual converted Tata family, return it onto
 its original `5D` template, and qualify the receiving consumers in both orders.
 
 Later native controls have also reached the SNES festival/Ayla story-78 world
-checkpoint, Kino story-7B consumer and a post-load forest battle, with normal
-Saves38/39/40 and strict fresh reloads
+checkpoint, Kino story-7B consumer and two post-load forest battles, including
+the southern world exit, with normal Saves38/39/40/41 and strict fresh reloads
 ([evidence](../implementation/native-prehistory-ayla-snes-validation.md)). Its DS
 festival/Ayla counterpart, Reptite Lair, Gate Key recovery, repair and both
 converted prehistoric routes remain open. The native DS route has separately

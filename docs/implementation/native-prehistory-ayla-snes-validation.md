@@ -5,7 +5,9 @@ reached story **78**, acquired Dreamstone, lost the Gate Key and recruited Ayla.
 Normal world **Save38** passes a strict fresh-process comparison for all ten
 mapped saved regions. A later native Kino consumer reaches **7B**, normal
 **Save39** and another exact fresh reload. Its forest battle consumer now has
-normal **Save40** and an exact fresh reload. Converted continuation remains open.
+normal **Save40** and an exact fresh reload. A fresh Save40 consumer clears a
+second forest battle and the southern exit, with normal **Save41** and another
+strict fresh reload. Converted continuation remains open.
 
 ## Observed story and party changes
 
@@ -124,14 +126,56 @@ changed across the save operation.
 A distinct process, qualified before its first boot input, loads only the frozen
 Save40 bytes. The original six-input/604-frame boot and eleven full-width reads
 pass the strict comparison for all ten saved regions, without exceptions. Its
-owned image shows the prehistoric world. Gameplay after this fresh Save40 load
-is not yet accepted.
+owned image shows the prehistoric world. The separately bounded consumer below
+now verifies later gameplay from that fresh load.
+
+## Southern forest consumer and Save41
+
+The fresh Save40 process clears a second forest battle. Actual named selectors
+identify Kilwala and Winged Ape; enemy numeric HP and record slots remain unknown.
+Eight ordinary physical attacks and one Marle Aura are committed. Aura restores
+Ayla **138→335 HP** and debits Marle **41→40 MP**; Marle's own command menu returns
+before any repeat would be eligible. All three party members survive. The reward
+panels report **165 EXP / 4 TP / one Petal / one Fang**.
+
+Paired observations at frame 8152 agree across all eleven full-width regions.
+The active members gain 165 EXP / 4 TP; reserve Lucca, Robo and Frog gain 123 EXP each.
+Petal D0 increases 4→5 and Fang D1 increases 0→1. Story **7B**, gold **7810**, roster,
+joined state, names and tech bytes hold against the fresh Save40 baseline.
+Event **1EE:0A→60** is the only changed event byte and remains unowned. Unexplained
+character bytes and runtime locals gain no transport interpretation.
+
+Two earlier southward walks stopped and remain negative. A new postbattle walk
+uses the unchanged navigator and takes the southern exit to world **1F3** at
+**(68,95,1)**. Its first image is black; a separate neutral wait renders the world,
+and separate left/right taps verify ordinary directional control. Another full
+paired capture confirms that the non-location saved regions held across that
+world return. Unsaved local changes remain runtime-only evidence.
+
+One normal slot-1 Save41 has SHA-256
+**b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8**
+and valid selected checksum **33845**. Forty-three file bytes change from Save40:
+41 inside slot 1 and only the selected checksum bytes at 1FF0/1FF1. The other two
+slots and their checksum entries are unchanged. All ten saved regions match the
+post-save live pair. Active HP/MP are **Crono 237/40, Ayla 229/38, Marle 213/40**.
+
+The pre-save world pair also bounds the menu/save interval. In addition to
+count 40→41, nine raw character bytes change at region offsets 03D/03F/040,
+08D/08F/090 and 1CD/1CF/1D0. Their interpretation and cause remain unknown; this
+record grants no ownership or effective-stat meaning to them. The other nine
+captured regions hold.
+
+A distinct process is qualified before its first boot input and loads only the
+frozen Save41 bytes. The original six-input/604-frame boot and eleven full-width
+reads pass the strict ten-region comparison with **no cleanup exception**. Its
+owned image shows the Forest Maze world entrance. Gameplay after that fresh
+Save41 load is not yet accepted; Reptite Lair and Gate Key recovery remain open.
 
 ## Evidence and remaining work
 
 [The machine-readable record](../../data/native_prehistory_ayla_snes_validation.json)
 binds the original 18 proof references and the separately rehashed Kino, Shelter
-and Save39/40 records. It includes runtime assets, retained failed attempts, full
+and Save39/40/41 records. It includes runtime assets, retained failed attempts, full
 paired observations, whole-file audits and fresh-load qualifications.
 Raw payloads remain ignored under local-data.
 

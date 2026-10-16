@@ -1,12 +1,58 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 22:50 UTC on October 15 (October 15 in Denver).
+Checkpoints and observations through 00:01 UTC on October 16 (October 15 in Denver).
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
 The [curated SNES Melchior post-load record](../data/native_melchior_postload_snes_validation.json)
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
+
+## Latest continuation through 00:01 UTC October 16
+
+Native SNES now has a strict fresh **Save41** at the southern Forest Maze world
+entrance, **1F3(68,95,1)**. The fresh Save40 consumer wins the Kilwala/Winged Ape
+battle, earns 165 EXP / 4 TP / Petal / Fang, exits south, renders the world and
+demonstrates left/right control. Normal Save41 checksum 33845 and all ten mapped saved regions
+pass both live-pair and fresh-process checks with no cleanup exception. The fresh
+owned world image passes; no input follows that image yet. Reptite Lair, Gate Key
+recovery and repair remain open. See the [curated record](../data/native_prehistory_ayla_snes_validation.json)
+and [validation](../docs/implementation/native-prehistory-ayla-snes-validation.md).
+
+The durable file is
+`local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-forest-save40-reload-01/frozen/native-Kino-forest-south-world-Save41-v1.srm`
+(SHA-256 b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8).
+The new session is `snes-native-forest-south-save41-reload-01`, port 55431,
+PIDs 88657/88658 at 604/c6 as of this snapshot. Its source qualification is
+`root-T9580-forest-south-world-Save41-reload-20261015T2356-v1-fresh-child-qualified-v2.json`;
+use the archived beforeboot prefix, not the explicitly historical live-path alias.
+
+The converted SNES run clears its 094 Bellbird battle after two normal Heal uses
+(stock 7→6→5), one self-Aura 193→228 HP / 40→39 MP, then earns 81 EXP / 6 TP /
+300G / Heal and a Marle level-up. Its full 11-region pair at 7982 holds story 5D; event 1CF 80→00 remains unowned.
+It reaches 090 at 8326, then its 090→096 attempt returns NAV-FAILED on 090 at 9001/c239.
+A separate zero-input image shows the receiving scene, without a control or battle
+claim. The retreat chain is stopped for source/observer diagnosis; no 096 arrival.
+
+The converted DS run uses exactly two Panaceas, one on Marle and one on Lucca,
+with working stock 7→6→5 and each recipient's own Main observed separately. The
+last closed cancel scope is 5926/c167 on Lucca Main; all HP are full and Marle's
+second item action remains pending until her own Main. A new finite Bellbird
+battle scope is running. Recover its current journal and actor locks before input.
+
+Native DS reaches 112 after its 6F scene, then stops its world-exit attempt at a new
+battle (26982). An ordinary confirm initially opens Tech from a visually misread
+Combo row; that negative is retained. Cancel plus a fresh source-bound diagnostic
+qualifies Main Crono row Combo. A new prospective Up→Attack path and named selector
+identify **Crested Sprinter 196/196** at 27054, with no offense yet. Its UI-only finite
+battle plan was released; later actions belong to their own current journals.
+World Save36/reload, DS festival/Ayla and all converted prehistoric acceptance remain open.
+
+All earlier scopes below are historical. Unused allowances from closed scopes
+are retired.
+The live sessions may have advanced after this snapshot: read their current
+journals, closures and pending locks before further input. No campaign gate,
+profile, mask, converter ownership or independent-release claim is added here.
 
 ## Native DS paired scene endpoint 6F
 

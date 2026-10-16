@@ -110,6 +110,11 @@ rt nav $S 10 21 [--rect 1 2] [--adjacent] [--dry-run] [--max-replans 8]
 rt route $S 0x47 [--tile 3 10] [--dry-run] [--max-hops 12]
 ```
 
+`nav --dry-run` and `route --dry-run` use the current snapshot without pressing
+input or advancing frames, including neutral waits for objects or transitions.
+They may report no path while an object blocks it; routing refuses an unwalkable
+snapshot instead of waiting for it to settle.
+
 - **Coordinates** are ROM tiles: the tile holding the leader's centre, as in the
   exit tables (`where` field_xy floored). On world maps they are 8 px world tiles
   (`where` world_xy), and `nav` walks without entering.

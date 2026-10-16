@@ -532,6 +532,21 @@ def test_objects_are_solid_and_a_blocked_passage_is_waited_out(
     assert walk.navigate(driver, (13, 1), max_replans=0)["result"] == "unreachable"
 
 
+def test_dry_run_does_not_wait_for_a_blocking_object(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    emu = _emu(HALL)
+    _snes_object(emu, (5, 1))
+    driver, session = _driver(tmp_path, monkeypatch, emu)
+    actions, memory = session.actions.read_bytes(), bytes(emu.memory)
+
+    result = walk.navigate(driver, (9, 1), dry_run=True)
+
+    assert result["result"] == "unreachable"
+    assert emu.frame == 0 and driver.log == []
+    assert session.actions.read_bytes() == actions and bytes(emu.memory) == memory
+
+
 def test_ds_grid_defaults_masks_and_ignores_chests(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -951,6 +966,31 @@ def test_route_dry_run_plans_the_first_hop(tmp_path: Path, monkeypatch: pytest.M
     assert route_module.Router(driver, b"").route(0x12, tile=(5, 1), dry_run=True)["result"] == (
         "arrived"
     )
+
+
+@pytest.mark.parametrize("ds", [False, True])
+@pytest.mark.parametrize("snapshot", ["no-exits", "cleared", "unplaced"])
+def test_route_dry_run_never_settles_an_empty_live_flood(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ds: bool, snapshot: str
+) -> None:
+    _tables(monkeypatch)
+    emu = _emu(SEALED, ds)
+    if snapshot == "cleared":
+        emu.write_grid(Grid(15, 15, bytes(0x1000), bytes(0x1000), SLOPES))
+    elif snapshot == "unplaced":
+        emu.place(0xFF00, 0xFF00)
+    driver, session = _driver(tmp_path, monkeypatch, emu)
+    actions, memory = session.actions.read_bytes(), bytes(emu.memory)
+    router = route_module.Router(driver, b"")
+
+    if snapshot == "no-exits":
+        assert router.route(0x12, dry_run=True)["result"] == "no-route"
+    else:
+        with pytest.raises(NavigationError, match=r"snapshot.*dry run"):
+            router.route(0x12, dry_run=True)
+
+    assert emu.frame == 0 and driver.log == []
+    assert session.actions.read_bytes() == actions and bytes(emu.memory) == memory
 
 
 def test_route_reports_failures(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

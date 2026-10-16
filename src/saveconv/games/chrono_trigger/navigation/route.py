@@ -259,10 +259,16 @@ class Router:
             summary["inputs"] = self.driver.log
         return summary
 
-    def _flood_live(self, position: Position) -> tuple[Grid, Position, Room]:
+    def _flood_live(
+        self, position: Position, *, dry_run: bool = False
+    ) -> tuple[Grid, Position, Room]:
         grid = self.driver.grid()
         reach = explore(grid, position[1:])
-        if not reach:  # probably read mid-transition: wait and retry once
+        if dry_run:
+            _, x, y, level = position
+            if not grid.inside(x, y) or grid.passes(x, y, grid.level_at(x, y, level or 1)) is None:
+                raise NavigationError("field snapshot is not walkable; dry run cannot settle it")
+        elif not reach:  # probably read mid-transition: wait and retry once
             self.driver.press("none:30")
             position = settle(self.driver)
             grid = self.driver.grid()
@@ -270,9 +276,15 @@ class Router:
         return grid, position, reach
 
     def _field_chain(
-        self, position: Position, arrival: Tile | None, dest: int, tile: Tile | None
+        self,
+        position: Position,
+        arrival: Tile | None,
+        dest: int,
+        tile: Tile | None,
+        *,
+        dry_run: bool = False,
     ) -> tuple[list[Hop] | None, Room]:
-        grid, position, reach = self._flood_live(position)
+        grid, position, reach = self._flood_live(position, dry_run=dry_run)
         m = position[0]
         if reach:  # an empty flood is a bad read; never remember it
             key = arrival or (position[1] >> 8, position[2] >> 8)
@@ -292,7 +304,7 @@ class Router:
         dry_run: bool,
     ) -> tuple[dict[str, object], Tile | None]:
         m = position[0]
-        chain, reach = self._field_chain(position, arrival, dest, tile)
+        chain, reach = self._field_chain(position, arrival, dest, tile, dry_run=dry_run)
         if chain is None:
             return {"result": "no-route", "map": hex(m), "reachable_exits": sorted(reach)}, None
         index = chain[0][1]

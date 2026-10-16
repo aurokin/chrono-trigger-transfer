@@ -204,7 +204,7 @@ class FieldWalk:
                 _, x, y, level = position
                 if grid.passes(x, y, grid.level_at(x, y, level or 1)) is None:
                     return self.report("stopped", position, hint=CLEARED_HINT)
-                if self._wait_for_objects(grid, position):
+                if self._wait_for_objects(grid, position, dry_run=dry_run):
                     continue
                 return self.report("unreachable", position)
             if dry_run:
@@ -229,9 +229,9 @@ class FieldWalk:
             moves = plan(grid, position[1:], self.goals, blocked=blocked)
         return grid, moves
 
-    def _wait_for_objects(self, grid: Grid, position: Position) -> bool:
+    def _wait_for_objects(self, grid: Grid, position: Position, *, dry_run: bool = False) -> bool:
         """A path without objects exists: an NPC may block the passage, so wait once."""
-        if self.replans >= self.max_replans:
+        if dry_run or self.replans >= self.max_replans:
             return False
         if plan(replace(grid, objects=()), position[1:], self.goals) is None:
             return False

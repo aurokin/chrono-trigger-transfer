@@ -2,13 +2,13 @@
 
 The implementation remains partial. The scoped Marle Silver Earring transport
 and receiving return cycles are complete in
-[the observation record](../docs/implementation/native-marle-silver-observation.md).
+[the observation record](../../docs/implementation/native-marle-silver-observation.md).
 The native DS Hilt world Save32 is preserved with a valid checksum; its strict
 RAM/file audit remains negative on eight opaque character bytes. Its isolated
 fresh reload independently passes all twelve mapped regions and all seven
 characters under the literal save-specific eight-byte load prediction. Converted Denadoro summit returns and the remaining campaign
 gates are still open. The
-[completion ledger](project-completion.md) defines the full target.
+[completion ledger](../project-completion.md) defines the full target.
 
 ## Retained continuation checkpoints
 
@@ -52,7 +52,7 @@ The full file has130 differences from Save31, all within the selected slot;
 all unassigned triples are retained without granting write ownership.
 The fresh reload closure is SHA256
 `e748c05b6543203d25e6e65f92aa327b17f91f1801dca9763ab0c37206fa3135`;
-the [native DS Hilt record](../docs/implementation/native-bent-hilt-ds-validation.md)
+the [native DS Hilt record](../../docs/implementation/native-bent-hilt-ds-validation.md)
 keeps the original freeze and boot negatives separate from the independent read.
 They retain the original local16, native HP and world-mirror negative closures;
 the newer read-only qualifications do not rewrite those failures.

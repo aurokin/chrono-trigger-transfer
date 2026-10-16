@@ -7,18 +7,19 @@
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
 - Default profiles preserve story/location progression and party availability.
-- Experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md` for exact story bands, masks, location rules and coupled writes.
-- Story window 3b covers the recorded 2300 A.D. to Zombor boundaries and the exact sidecar-backed `5A -> 5D` Tata world return; entire optional-history bytes `007` and `074` must be zero for that tail.
-- Both actual Tata return orders pass three reachable consumers; original map `086`, audio and later progression remain unverified. See `docs/implementation/story-tata-transport-validation.md` and `plans/resume-handoff-20261007.md`.
+- Experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md` for exact story bands, masks, location rules and coupled writes. Story transport is implemented through Zombor (`5A`), the Tata return (`5D`), and guarded summit (`60`) and Hero Medal (`66`) returns.
+- Active direction: replace per-step story planners with one campaign planner validated against a paired native save corpus. Milestones are in `plans/project-completion.md`.
 - Keep multi-game support out of scope.
 
 ## First Read
 
+- `plans/process.md` (how work is done and validated; binding for runtime work)
+- `plans/handoff.md`
+- `plans/project-completion.md`
 - `README.md`
 - `docs/INDEX.md`
 - `docs/overview/project-status.md`
 - `docs/overview/roadmap.md`
-- `plans/task-board.yaml`
 
 ## Read On Demand
 
@@ -43,6 +44,13 @@
 - Keep adapters, planners, writers, and direction orchestration separate.
 - Apply only explicit conversion-plan writes.
 - Use `schemas/` and `data/` as the machine-readable source of truth when possible.
+
+## Process Rules
+
+- Follow `plans/process.md`: T0 checks on every commit; T1/T2 before runtime play; T3 gameplay only for a written question, time-boxed to 2 hours.
+- Do not hand-play the campaign or narrate battles. Evidence per milestone is one page of Markdown plus JSON in `data/`.
+- Overwrite `plans/handoff.md` (under 80 lines) at the end of a session; do not add dated handoffs.
+- Work on master or same-day branches; push master at session end. Close emulator processes when done.
 
 ## Useful Commands
 

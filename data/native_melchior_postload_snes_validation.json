@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "date": "2026-10-15",
+  "scope": "Bounded native SNES post-load Melchior consumer, world return and normal Save35 fresh reload. No converted-family or repair acceptance.",
+  "status": "native_bounded_observation",
+  "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "prior_curated_record": {
+    "path": "data/native_melchior_examination_snes_evidence.json",
+    "branch_revision": "53c3ff8bb8814b6f479a0fa3b30a5e15bd41ccd1",
+    "pull_request": "https://github.com/aurokin/chrono_trigger_transfer/pull/2"
+  },
+  "versions": {
+    "executable": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+    },
+    "core": {
+      "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+      "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6"
+    },
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    }
+  },
+  "sources": {
+    "input_save34": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/input.save",
+      "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+      "bytes": 8192
+    },
+    "game_written_save35": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/frozen/Melchior-postload-world-save35-20261015T0440.srm",
+      "sha256": "07c8417f255daea693d902761231a86c5965dd977e0efe8bdfb92ad9efed1133",
+      "bytes": 8192
+    },
+    "postload_field_move": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1618-field-control-closed-20261015T0406-v1.json",
+      "sha256": "8ef64bc62bda52711f42a2d6e0405ed90ce5b401f9a9ba6ce8d6e38171cc1f93",
+      "bytes": 3110
+    },
+    "world_exit": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1942-world-exit-closed-20261015T0422-v1.json",
+      "sha256": "657eb0a7f7eb33b9ae52d14536e4ee71b5d2d5ada360c2cec55e923522ccd022",
+      "bytes": 4341
+    },
+    "raw_save_validation": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2472-save35-raw-validation-20261015T0440-v1.json",
+      "sha256": "5b21134ab43325c513e0b163bc4d77e97a95fd7c6a98ef10c25e63be036d6490",
+      "bytes": 1302
+    },
+    "pre_reload_mapped": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2472-save35-mapped-validation-20261015T0440-v1.json",
+      "sha256": "94e5c9a9466fbf28d8c6cbc31da30a87b68892289891c86b8d35a8d754614a8e",
+      "bytes": 2113
+    },
+    "reload_actual": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T-save35-reload-actual-20261015T0442-v1.json",
+      "sha256": "a2fe40e298169845ee9bc70613400e75ebffd7ca612af4258a5609bee8907e65",
+      "bytes": 928
+    },
+    "final_closed": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-save35-reload-closed-20261015T0443-v1.json",
+      "sha256": "929d3957d01dc9c67ce776bfdf6ecebdb134ca339891c93db78e69ca77ee0b4a",
+      "bytes": 5899
+    }
+  },
+  "observations": {
+    "world": {
+      "map": "0x1F0",
+      "xy": [
+        87,
+        65
+      ],
+      "paired_where": true,
+      "field_xy_on_world_not_interpreted": true
+    },
+    "normal_save": {
+      "slot": 1,
+      "count_before": 34,
+      "count_after": 35,
+      "valid_checksum": true,
+      "other_slots_exact": true,
+      "all_changes_inside_selected_slot_or_selected_checksum": true,
+      "raw_changed_bytes": [
+        {
+          "offset": 1436,
+          "before": 34,
+          "after": 35
+        },
+        {
+          "offset": 1453,
+          "before": 82,
+          "after": 23
+        },
+        {
+          "offset": 1507,
+          "before": 16,
+          "after": 54
+        },
+        {
+          "offset": 1508,
+          "before": 23,
+          "after": 52
+        },
+        {
+          "offset": 1530,
+          "before": 36,
+          "after": 35
+        },
+        {
+          "offset": 8176,
+          "before": 97,
+          "after": 126
+        },
+        {
+          "offset": 8177,
+          "before": 252,
+          "after": 231
+        }
+      ],
+      "unmapped_changes_retained_without_new_ownership": true
+    },
+    "menu": {
+      "actual_inputs": 10,
+      "actual_frames": 530,
+      "images": 5,
+      "unused_inputs_retired": 14,
+      "unused_frames_retired": 370
+    },
+    "fresh_reload": {
+      "new_process": true,
+      "boot_tokens": [
+        "none:180",
+        "none:120",
+        "start:2",
+        "none:120",
+        "a:2",
+        "none:180"
+      ],
+      "actual_inputs": 6,
+      "actual_frames": 604,
+      "full_paired_regions": 11,
+      "mapped_persistent_regions": 10,
+      "all_mapped_exact": true,
+      "region_results": [
+        {
+          "name": "location",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "inventory",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "characters",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "roster",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "joined",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "events",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "gold",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "names",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "techs",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "save_count",
+          "paired": true,
+          "mapped_exact": true,
+          "pre_reload_raw_delta_count": 0,
+          "locals_runtime_only": false
+        },
+        {
+          "name": "locals",
+          "paired": true,
+          "mapped_exact": null,
+          "pre_reload_raw_delta_count": 3,
+          "locals_runtime_only": true
+        }
+      ],
+      "locals_runtime_only": true,
+      "owned_world_image": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-postload-save35-reload-01/screenshots/0000-game-261014-224243.png",
+        "sha256": "1b1c918aae5df5b1ae6693f0963edc4205da6b51b8e1500097ef9eb064707027",
+        "bytes": 50381
+      }
+    }
+  },
+  "retained_negative": {
+    "kind": "file_only_process_command_expectation",
+    "actual_exit_code": 1,
+    "RPC": 0,
+    "record": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-child-qualification-draft-negative-20261015T0442-v1.json",
+      "sha256": "2a4407a5c25603314897ed3ca14a32c48b01faf3c2e4b8825332021c55462209",
+      "bytes": 342
+    },
+    "correction": "Expected caffeinate command exactly as process reports it, before subsequent child-native observations. The failed draft remains failed."
+  },
+  "limitations": [
+    "No paired DS examination or converted order accepted.",
+    "No Masamune repair, Dreamstone consumption, award0x81, later party restoration or later progression accepted.",
+    "No broader no-repeat claim follows from the bounded post-load conversation and world return.",
+    "Mapped equality does not establish timer or other unlisted runtime reload semantics.",
+    "No converter write ownership or unknown-byte normalization introduced.",
+    "The two pre-existing invalid other-slot checksums remain unchanged; they are not described as valid slots."
+  ],
+  "payload_policy": "Raw ROMs, saves, screenshots, states and tool binaries stay ignored under local-data; this file contains derived findings and identities only."
+}

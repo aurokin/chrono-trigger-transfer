@@ -3,7 +3,7 @@
 This is a dated recovery of the interrupted work, based on the Claude parent and
 capstone transcripts, the repository, and preserved Claude/Codex evidence. It
 records the recovery point before resumed execution. The completed continuation
-is now documented in [story-chain validation](../docs/implementation/story-chain-validation.md);
+is now documented in [story-chain validation](../../docs/implementation/story-chain-validation.md);
 the historical findings below remain preserved.
 
 ## Current resume point after execution
@@ -18,7 +18,7 @@ Runtime fixes now follow the active DS actor, refuse navigation during live
 DS battles, lock reload children throughout boot, and identify the loaded
 source checkout in provenance. They add no conversion ownership.
 
-Independent [native Tata controls](../docs/implementation/native-tata-validation.md)
+Independent [native Tata controls](../../docs/implementation/native-tata-validation.md)
 now complete `5A` → `5D` on both platforms, without the Gauntlet or Silver
 Earring chest. Both normal world saves are count 29 at `1F1 (53,73,1)`:
 SNES SHA-256 `2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995`,
@@ -27,7 +27,7 @@ Fresh reloads match all mapped regions, with only the eight predeclared DS
 character cleanup triples. All emulator sessions are stopped.
 
 The exact sidecar-backed `5A -> 5D` tail is implemented, and [both actual return
-orders](../docs/implementation/story-tata-transport-validation.md) pass normal
+orders](../../docs/implementation/story-tata-transport-validation.md) pass normal
 saves, fresh reloads and three reachable consumers: Tata non-repeat, the free
 Sandorino owner clue and western `087` request `02`/ordinary exit. Original `086`,
 eastern `087`, audible playback, later Denadoro history and full exact gameplay
@@ -62,7 +62,7 @@ shape. Further story transport needs a new native producer/consumer contract and
 guarded admission; these sidecars do not authorize a later counter. The next
 campaign work is a separately declared later Denadoro producer/consumer package.
 
-[Live world-exit routing](../docs/implementation/live-world-navigation-validation.md)
+[Live world-exit routing](../../docs/implementation/live-world-navigation-validation.md)
 is implemented at `09d5fa9` and exercised from both immutable continuation saves
 above. Its unsaved branches reach western `087` through native-enabled record `2`
 and return normally without changing their working saves. All processes are
@@ -248,10 +248,10 @@ separate extension. Neither should replace finishing H7–H9.
   `chrono-handoff-evidence.json`.
 - Existing `continuation.json` has obsolete remaining-task entries and live
   process IDs. Frozen saves, hashes and action logs establish the recovered state.
-- [Stage 3b gameplay evidence](../docs/implementation/story-crossing-3b-validation.md),
-  [runtime harness](../docs/implementation/runtime-harness.md),
-  [operator guide](../docs/implementation/operator-guide.md),
-  [campaign protocol](campaign-transport.md).
+- [Stage 3b gameplay evidence](../../docs/implementation/story-crossing-3b-validation.md),
+  [runtime harness](../../docs/implementation/runtime-harness.md),
+  [operator guide](../../docs/implementation/operator-guide.md),
+  [campaign protocol](../campaign-transport.md).
 
 The original pre-resume audit did not verify new emulator launches, route replay,
 the remaining H7 gameplay checks, H8/H9 or continuous-chain acceptance. Resumed

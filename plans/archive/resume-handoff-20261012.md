@@ -2,8 +2,8 @@
 
 Complete shared-campaign transport remains open. This handoff records continued
 work after the interruption; it does not expand conversion ownership or close a
-campaign gate. The [completion ledger](project-completion.md) and
-[task board](task-board.yaml) retain the acceptance requirements. The
+campaign gate. The [completion ledger](../project-completion.md) and
+[task board](../task-board.yaml) retain the acceptance requirements. The
 [October 11 handoff](resume-handoff-20261011.md) remains historical evidence.
 
 ## Checkpoints and next work
@@ -245,5 +245,5 @@ packages, character and fair-history families, and independent gameplay release
 acceptance remain open.
 
 The existing software baseline and hosted installation results remain dated in
-the [completion ledger](project-completion.md). This continuation adds runtime
+the [completion ledger](../project-completion.md). This continuation adds runtime
 observations and documentation; it does not requalify actual power-loss recovery.

@@ -26172,7 +26172,7 @@
     {
       "id": "original-H6-interruption",
       "session": "local-data/runtime-probe/story-chain-20261003/snes-L6c",
-      "source": "plans/resume-handoff-20261007.md",
+      "source": "plans/archive/resume-handoff-20261007.md",
       "description": "Original Claude attempt stopped during Heckran Cave play after H6. No durable progressed save in this session. Later Codex resumed original H6 immediate normal save in a new session.",
       "impact": "Only the original H6 immediate save and later Codex normal saves belong to continuing ancestry."
     },
@@ -26186,7 +26186,7 @@
     {
       "id": "H7-old-check-interruption",
       "session": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7b-codex",
-      "source": "plans/resume-handoff-20261007.md",
+      "source": "plans/archive/resume-handoff-20261007.md",
       "description": "Unsaved H7 check branch reached End of Time, but receiving cave checks remained unfinished when controller work was interrupted.",
       "impact": "Next continuing source must restart H7 immediate normal save; no acceptance claimed for unfinished branch."
     },

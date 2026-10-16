@@ -1,5 +1,9 @@
 # Campaign transport work plan
 
+> **Superseded October 16, 2026** by [process.md](process.md). This per-scene
+> protocol is kept because existing validation records cite it. Do not use it
+> for new work.
+
 Updated October 8, 2026. This is the work-block index and reusable acceptance
 protocol for the inspected US SNES and DS games. Start with the
 [current status](../docs/overview/project-status.md) for results and limits, or the

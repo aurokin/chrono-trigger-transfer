@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "date": "2026-10-15",
+  "scope": "Native DS Hilt69 postvisit continuation, ordinary selected-slot Save33 and fresh-process reload. No converted-family acceptance.",
+  "status": "native_Save33_and_source_specific_fresh_reload_qualified_strict_fullbyte_negative_retained",
+  "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "versions": [
+    {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    {
+      "path": "local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+      "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+      "bytes": 5433432
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "bytes": 134217728
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "bytes": 4194304
+    },
+    {
+      "path": "src/saveconv/core/retroarch_session.py",
+      "sha256": "e014f79272306c409180c8ed142be987cfc8dd602affabb559d5bf03b3f33f7b",
+      "bytes": 25890
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/runtime_harness.py",
+      "sha256": "0c4647f0f95a03a4a1fce90b4be17bd1d1f311d9a72e355ad13aad16ba13c009",
+      "bytes": 16835
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/adapters/ds.py",
+      "sha256": "f1696abbb40ee8068e61e64a2791ffe337afad6b6b39a54b2178e6fd8d6a0d74",
+      "bytes": 28428
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/runtime_cli.py",
+      "sha256": "99dac5735800a5ce44568a74edd043f4e9fa088f11d188e6f47971f7435b0a9f",
+      "bytes": 11489
+    },
+    {
+      "role": "request_timeout_sitecustomize",
+      "path_alias": "qualified_timeout_shim/sitecustomize.py",
+      "sha256": "541070e6a4e81d4a6da30c6e7f0d7050afcdc1ad048c2bb82132099c6889cce5",
+      "bytes": 671
+    }
+  ],
+  "environment": {
+    "python_version": "3.13.13",
+    "python": "project .venv/bin/python",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH_roles": [
+      "main checkout src",
+      "hash-bound request-timeout shim"
+    ],
+    "loaded_source_and_timeout_shim_hashes_bound": true,
+    "main_worktree_source_unchanged": true
+  },
+  "sources": {
+    "input_Save32": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+      "sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+      "bytes": 65536
+    },
+    "game_written_Save33": {
+      "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+      "sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+      "bytes": 65536
+    },
+    "native_context": {
+      "source32_native_DATA": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world32-DATA-report-v2.json",
+        "sha256": "daae350fc60bc474cb1a2b99901d5bade90f577637d7187a57c32aa07ee78b46",
+        "bytes": 45741
+      },
+      "source32_fresh_reload": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world32-fresh-whole-v1.json",
+        "sha256": "e748c05b6543203d25e6e65f92aa327b17f91f1801dca9763ab0c37206fa3135",
+        "bytes": 10861
+      },
+      "Lucca_MidPotion": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/root-D17705-heal274-independent-reopen-v1.json",
+        "sha256": "387075fc65528ee7c998575c0e0d7cee40830627171fc9f4adaede9e28505363",
+        "bytes": 16616
+      },
+      "Lucca_MidEther": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-D17868-MidEther-Lucca-objective-20261015T0355-v1-actual-closed-summary-v1.json",
+        "sha256": "c138ee0d8e59da1d0e091a4e1bcb7e48cbc4d05cdecebfa732144515d97f0bb1",
+        "bytes": 19566
+      },
+      "Marle_battle_MidPotion": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-D21118-Marle-battle-MidPotion-objective-20261015T0603-v1-actual-closed-summary-v1.json",
+        "sha256": "d241c0408a226aef0c5652abf5c79b69f3b44bdccc208ea61ddc251e927977cc",
+        "bytes": 4968
+      },
+      "EdibleFrog_reward_copyback": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-D26430-reward-copyback-objective-20261015T0657-v1-actual-closed-summary-v1.json",
+        "sha256": "f51f9077a2d64b33d2f9c1b525180e9c906e3b98ee10d2445c81ee451432c87c",
+        "bytes": 9132
+      },
+      "Fangtooth_reward_copyback": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-D28974-reward-copyback-objective-20261015T0747-v1-actual-closed-summary-v1.json",
+        "sha256": "3af562de87eb7df18e05694e064e32261ac501dc282a48a772ec6be6fab3d714",
+        "bytes": 9253
+      },
+      "world_render_and_position": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-D29503-world-render-prerequisite-20261015T0803-v1-actual-closed-summary-v1.json",
+        "sha256": "2bd922e5cdce6abc7073e44c66bb26443e4f3b611245af16b64303f2c586b687",
+        "bytes": 8347
+      }
+    },
+    "proofs": {
+      "task_plan": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-plan-v1.json",
+        "sha256": "723f5e2f6059f0aa6fe319ed77c8c42eab3e61df726d4f4b3b78a3d2000ac51d",
+        "bytes": 32394
+      },
+      "normal_save_DATA": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-nativeSave33-DATA-v1.json",
+        "sha256": "31f528cc832dd34aa69689bba6d2eb226482d49e471c975e6be3493865a0e26d",
+        "bytes": 14988
+      },
+      "strict_full10_negative": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-strict-persistent10-fullbyte-NEGATIVE-v1.json",
+        "sha256": "5327fde15910af9a54c6637a1e9397cdb15ab1eef218ceb39b1937534238bce5",
+        "bytes": 9317
+      },
+      "postSave_capture_pair": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-postSave-capture-pair-qualified-v1.json",
+        "sha256": "381ce86215fc1eed7ea79f44adfbb5f840520f2b7dc118c784abbff8fe465b07",
+        "bytes": 2935
+      },
+      "fresh_read_qualification": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-fresh-read-qualification-v1.json",
+        "sha256": "c4d895da44743a80f7c8e7ebb01ff35b422718def303507f372e3db8b95fa760",
+        "bytes": 1078
+      },
+      "fresh_source_prediction": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-fresh-DATA-source-prediction-v1.json",
+        "sha256": "5c13fc1918244c7199bf60751f03560c21c09d5e3a8048f0ce44e2f114da520c",
+        "bytes": 17101
+      },
+      "fresh_read_footprint_amendment": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-fresh-read-footprint-amendment-v1.json",
+        "sha256": "802b4ae664f445d5530b7d94b1f85cbca0ef0029a8db2891f2bbd814bed32273",
+        "bytes": 2027
+      },
+      "fresh_spec": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-fresh-spec-v1.json",
+        "sha256": "7e6e7c68797b41cb91c350aadfd24fc1408a2b599dd018bb2d31557efd4c4643",
+        "bytes": 16369
+      },
+      "fresh_helper": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-fresh-helper-v1.py",
+        "sha256": "9f8bdc90b47e31305186016e3c07eed3878d1db7b40d76e27e9d7e1daea9055e",
+        "bytes": 10808
+      },
+      "personal_world_review": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-fresh-personal-world-IMAGEONLY-v1.json",
+        "sha256": "a3afd53e07f15ad5718566e4a2d04bce21b0b9ac58e4bcad12b8157cd692bafc",
+        "bytes": 981
+      },
+      "whole": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-whole-v1.json",
+        "sha256": "aac079422b3e5a694429e0ced36a5149d67589537d68e580641324907e6141ea",
+        "bytes": 16424
+      },
+      "external": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-external-v1.json",
+        "sha256": "b252e8b5b6cf02d7eb911d9e604d444a2f984bbd5ffa7eb5518b745812656078",
+        "bytes": 98360
+      },
+      "final_actual": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-final-actual-tool-result-v1.json",
+        "sha256": "f869f7a8f9df0890de64f1db08968270fab0e023789fc9481f7cfe2703b9cee0",
+        "bytes": 1538
+      },
+      "final_FIRST_outer": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-final-actual-outer-v1.json",
+        "sha256": "046ebcc3a70367fd2d2f196c06e594bb03c848daf66657390d8dc9ac216b946c",
+        "bytes": 920
+      },
+      "worker_file_only_reopen": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-file-only-reopen-v1.json",
+        "sha256": "016d02271f26969f8aa5f25b7d482c54b28c12cec66fb8142e30ae9595b730d5",
+        "bytes": 2861
+      },
+      "current": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-current-Save33-fresh-accepted-v1.json",
+        "sha256": "e8919a5b899b6ef139252b595185476582f0417b9e353fe8e62dad21ed2cefdf",
+        "bytes": 14096
+      },
+      "retired": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-retired-v1.json",
+        "sha256": "085c5506889186b15e20a2f86fa4bc704ecbe2227b43f3d243033f8079544a91",
+        "bytes": 1098
+      },
+      "summary": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/audit/ds-native-hilt69-world33-ordinary-save-reload-TASK-20261015T0815-v1-actual-closed-summary-v1.json",
+        "sha256": "1105603b18ccf3c4e7e938719fc2753a62b732883da6279f15f746782295bf1b",
+        "bytes": 4907
+      }
+    }
+  },
+  "observations": {
+    "source_ancestry": "Independent original native DS control; no converted save or transport ancestry asserted.",
+    "native_context": {
+      "description": "Continues the original native Hilt69 source32 branch through ordinary field healing and two observed woods battles. These bindings retain their individual scopes. No Frog dialogue completion, no-repeat visit or repair is qualified.",
+      "source32_count": 32,
+      "pre_Save33_resources": {
+        "HP": [
+          141,
+          137,
+          153
+        ],
+        "MP": [
+          16,
+          12,
+          32
+        ],
+        "gold": 11059,
+        "MidPotion": 7,
+        "MidEther": 1,
+        "Ether": 2
+      },
+      "Fangtooth_rewards": {
+        "EXP": 52,
+        "TP": 4,
+        "gold": 600
+      },
+      "incidental_flags": "Observed changes retained; no converter ownership inferred."
+    },
+    "world": {
+      "map": "0x1F1",
+      "tuple": [
+        31,
+        95,
+        1
+      ],
+      "paired_world_WORD_coordinates": [
+        31,
+        95
+      ],
+      "fresh_owned_world_image": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/screenshots/0000-game-261015-023819.png",
+        "sha256": "ae04f7bb94964a33f4c073a1a03b0817539e29ceba197e501b399147eae707c4",
+        "bytes": 83492
+      },
+      "field_XY_on_world": "unadopted",
+      "full_leader_identity": "unknown"
+    },
+    "normal_save": {
+      "slot": 1,
+      "count_before": 32,
+      "count_after": 33,
+      "checksum_expected": 451434,
+      "checksum_actual": 451434,
+      "selected_checksum_valid": true,
+      "other_slots_2_3_exact": true,
+      "header_exact": true,
+      "outside_selected_changed_bytes": 0,
+      "wholefile_changed_bytes": 45,
+      "postSave_full_live_pairs": 12,
+      "postSave_pair_reads": 30,
+      "postSave_pair_bytes": 6922,
+      "postSave_pair_pause_status_capture_each": 2,
+      "all12_held_vs_preSave_world29623": true,
+      "all7_canonical_exact_live": true,
+      "all_other11_mapped_regions_exact_live": true,
+      "timers": {
+        "slot_offsets": [
+          "0xD4C",
+          "0x21E8"
+        ],
+        "before_raw": 20735,
+        "after_raw": 21221,
+        "unit": "native raw ticks; seconds not established"
+      },
+      "opaque_changes_retained_without_writeownership": true
+    },
+    "strict_negative": {
+      "persistent_families": 10,
+      "PASS": false,
+      "failed_families": [
+        "characters"
+      ],
+      "original_boot_CLI_exit": 2,
+      "original_boot_comparison_passed": false,
+      "characters_region_bytes": 672,
+      "eight_character_relative_saved_to_runtime_triples": [
+        [
+          7,
+          104,
+          0
+        ],
+        [
+          26,
+          153,
+          0
+        ],
+        [
+          27,
+          119,
+          0
+        ],
+        [
+          94,
+          104,
+          0
+        ],
+        [
+          95,
+          85,
+          0
+        ],
+        [
+          103,
+          134,
+          0
+        ],
+        [
+          122,
+          146,
+          0
+        ],
+        [
+          123,
+          23,
+          0
+        ]
+      ],
+      "generic_mask": false,
+      "negative_relabelled": false
+    },
+    "fresh_reload": {
+      "session": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1",
+      "parent": null,
+      "new_owned_process": true,
+      "old_owned_process_and_caffeinate_exited": true,
+      "old_cartridge_SHA_after_stop_equals_frozen33": true,
+      "input_and_working_SHA_equal_frozen33": true,
+      "port": 55418,
+      "PIDs": [
+        74659,
+        74660
+      ],
+      "frame": 1960,
+      "boot_inputs": 13,
+      "boot_frames": 1960,
+      "boot_tokens": [
+        "none:780",
+        "a:30",
+        "none:360",
+        "a:10",
+        "none:120",
+        "a:10",
+        "none:120",
+        "a:5",
+        "none:90",
+        "left:5",
+        "none:5",
+        "a:5",
+        "none:420"
+      ],
+      "original_boot_capture_reads": 15,
+      "original_boot_capture_bytes": 3461,
+      "paired_observer_reads": 32,
+      "paired_observer_bytes": 6930,
+      "paired_observer_status_calls": 2,
+      "full_paired_regions": 12,
+      "all12_match_source_specific_prediction": true,
+      "all7_canonical_exact": true,
+      "keys180_alias_inventory_verified": true,
+      "source_valued_eight_only": true,
+      "paused_before_after_equal": true,
+      "endpoint_images": 1,
+      "personally_viewed_world": true,
+      "source_predicate_or_cause_not_inferred": true
+    },
+    "accounting": {
+      "ordinary_menu": {
+        "inputs": 16,
+        "frames": 468,
+        "images": 8,
+        "NONE_frames": 430,
+        "direction_frames": 16,
+        "A_edges": 3,
+        "A_held_frames": 18,
+        "X_edges": 1,
+        "X_held_frames": 4,
+        "final_Save": 1
+      },
+      "fresh_boot": {
+        "inputs": 13,
+        "frames": 1960,
+        "images": 1,
+        "NONE_frames": 1895,
+        "direction_frames": 5,
+        "A_edges": 5,
+        "A_held_frames": 60
+      },
+      "task": {
+        "inputs": 29,
+        "frames": 2428,
+        "images": 9,
+        "known_saved_reads": 77,
+        "known_saved_bytes": 17313
+      },
+      "old_archived_frame": 30091,
+      "old_archived_native_prefix_steps": 566,
+      "new_current_native_prefix_steps": 13,
+      "historical_carry": 862,
+      "legacy_cumulative": [
+        862,
+        44800,
+        2581,
+        207
+      ],
+      "legacy_tuple_meaning": [
+        "input actions",
+        "NONE frames",
+        "direction frames",
+        "A input edges"
+      ],
+      "X_separately_known": {
+        "input_edges": 1,
+        "held_frames": 4
+      },
+      "all_actual_step_starts_matched": true,
+      "all_scoped_native_terminals_have_truthful_FIRST_outer": true,
+      "fully_drained_boot_handle": 33234,
+      "ordinary_unused_retired": {
+        "inputs": 16,
+        "frames": 1332,
+        "images": 8
+      },
+      "remaining_authority": 0,
+      "original_internal_status_query_total": "unknown",
+      "superseded_fresh_44read_endpoint_unrun": true
+    }
+  },
+  "limitations": [
+    "Native control only; no converted-family gate, transport fidelity, planner admission or converter write ownership follows.",
+    "No Frog reply, revisit acceptance or repair is established. A historical consumer filename is not completion evidence.",
+    "Strict persistent10 full-byte equality remains negative. The separate source-specific eight-byte zero prediction is not a normalization rule or explanation of those bytes.",
+    "Mapped comparison covers the captured states. It does not establish every-frame invariance, arbitrary save layouts, unknown-byte semantics or an exact-input replay.",
+    "All three location regions, locals and incidental events are retained as observations; no semantic ownership expansion follows.",
+    "Fresh world position is paired and visually corroborated; retained field XY, full leader identity, current handler and general navigation geometry remain unverified.",
+    "The original boot CLI exit2 and strict negative remain preserved even though source-specific paired reload qualification passed.",
+    "Original CLI internal status/query totals not explicitly counted remain unknown. The 77/17313 total counts only the three declared saved-state read phases.",
+    "Selected-slot checksum validity does not assert validity of unchanged unused-slot checksums.",
+    "Fresh process remains paused and owned; no follow-up gameplay, second Save or lifecycle authority remains."
+  ],
+  "payload_policy": "Raw ROMs, saves, images, buffers and tools remain ignored under local-data; this record contains derived observations, hashes and relative provenance only."
+}

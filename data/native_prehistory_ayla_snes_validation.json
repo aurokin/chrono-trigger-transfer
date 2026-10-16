@@ -1,0 +1,1195 @@
+{
+  "version": 1,
+  "date": "2026-10-15",
+  "observed_through_UTC": "2026-10-16 01:14:01 UTC",
+  "scope": "Native SNES festival, Dreamstone/Gate Key exchange, Ayla recruitment, Kino and two post-load forest battles; normal world Saves38/39/40/41 and strict fresh-process reloads.",
+  "status": "native_bounded_producer_save_and_exact_reload",
+  "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
+  "baseline": {
+    "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+    "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
+    "bytes": 8192
+  },
+  "frozen_save38": {
+    "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+    "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+    "bytes": 8192
+  },
+  "versions": {
+    "executable": {
+      "path": "local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "bytes": 15936112
+    },
+    "core": {
+      "path": "local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+      "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+      "bytes": 2915160
+    },
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "bytes": 4194304
+    }
+  },
+  "sources": {
+    "festival_win": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T11795-festival-result-dialogue-20261015T1647-v1-closed.json",
+      "sha256": "d74b531ea83a036ee6adf049e085eeafd4deb9c46f6a7b836cfa1d19ce2ac730",
+      "bytes": 5034
+    },
+    "daytime_story72_material_pair": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T12895-daytime-gathering-observe-20261015T1653-v1-closed.json",
+      "sha256": "6494582aca1bbe268c4302d08374ddea752a1bf7dad9fe1d1682abed2324ed2a",
+      "bytes": 4106
+    },
+    "waking_to_chief75": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T13255-daytime-waking-dialogue-20261015T1700-v1-closed.json",
+      "sha256": "497d7e44894bcc2554c84294599f37b49a99d0dfb1d1df9a8ad870ee89b78498",
+      "bytes": 8114
+    },
+    "blocked_exit_negative": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15348-Chief75-left-column-exit-20261015T1725-v1-closed.json",
+      "sha256": "8f2123c401204ce5eda4e5f9b0dbbc59aeeefe2f37657f34f49e4f4e523df71d",
+      "bytes": 3748
+    },
+    "door_collision": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15361-Chief75-door-collision-20261015T1733-v1-closed.json",
+      "sha256": "7e4311f4e24c94233e42d53a278f5178cc987e8fd7947fc1602cfdfc0cd73fd0",
+      "bytes": 2132
+    },
+    "door_objects": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15361-Chief75-door-objects-20261015T1734-v1-closed.json",
+      "sha256": "8dbebe37d91403c077e0a94c3cbc1ed8bcf1828db9a5161eb7f86d90f81d8f6d",
+      "bytes": 2348
+    },
+    "interaction_context": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15721-Chief75-interaction-context-20261015T1742-v1-closed.json",
+      "sha256": "25146a55cbd9b45dd8be9f0d197aff302740bab234514574685206cdc6ad44da",
+      "bytes": 1966
+    },
+    "double_press_wakeup": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T15721-Chief75-wake-doubleA-20261015T1745-v1-closed.json",
+      "sha256": "bd46848994ddbedae63306266fb48edc990056e5089f3762f0daa11cea283d7d",
+      "bytes": 2930
+    },
+    "party_selector": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T16033-Chief75-Ayla-dialogue-20261015T1748-v1-closed.json",
+      "sha256": "92d1b8dd810a1366a7c0819093a7857fe68216c61c40c4bc0262cfc975581108",
+      "bytes": 5778
+    },
+    "world_pair": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17441-Ayla-world-render-20261015T1758-v1-closed.json",
+      "sha256": "214eecce6d07c99ef53aad916612a8c7dd8823760154b78b0c037c0bbf350f0f",
+      "bytes": 4455
+    },
+    "world_pair_RAW_qualification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17441-Ayla-world-render-20261015T1758-v1-paired-capture-qualified.json",
+      "sha256": "09198fd8a93a0e1fa0e3739c98cf362ac02be4b035a4fe258d709db57fb88993",
+      "bytes": 1683
+    },
+    "normal_save38": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17561-Ayla-world-Save38-20261015T1803-v1-closed.json",
+      "sha256": "8bdb3e09cd2a30a96ea5213ad09a53854443a38e8f342879a0bbc0c66a417ef6",
+      "bytes": 6699
+    },
+    "normal_save38_full_file_audit": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17561-Ayla-world-Save38-20261015T1803-v1-whole-file-analysis.json",
+      "sha256": "99978fd70f725f059acb3e8f83ef449e15f175ef966978e5fd8bc1b811bead78",
+      "bytes": 3044
+    },
+    "normal_save38_independent_file_reopen": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T17561-Ayla-world-Save38-20261015T1803-v1-independent-fileonly-reopen.json",
+      "sha256": "8fb9168732bbb542b78d397737ce1e9071cdc2d61a0f0d77ca4a24a35b93e1a9",
+      "bytes": 6378
+    },
+    "fresh_strict_reload": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T18339-Ayla-world-Save38-reload-20261015T1812-v1-closed.json",
+      "sha256": "d87b27048a3d029f65c04bc8191a8dff4447a18679fc5b74513ac285ecdd92f0",
+      "bytes": 3005
+    },
+    "fresh_beforeboot_binding": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T18339-Ayla-world-Save38-reload-20261015T1812-v1-fresh-child-beforeboot-bindings.json",
+      "sha256": "6c34218d15f2c51d32cf7f1b27639d57590725dbde507b225951977f5c5d220b",
+      "bytes": 6225
+    },
+    "fresh_full_source_qualification": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T18339-Ayla-world-Save38-reload-20261015T1812-v1-fresh-child-qualified-v1.json",
+      "sha256": "76fe1acb63cfde352a04a617c7bdc445783e2041b60e017c8996b64f82d61850",
+      "bytes": 7122
+    },
+    "fresh_world_image": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-Ayla-Save38-world-image-20261015T1818-v1-closed.json",
+      "sha256": "c35afa57e740c0269b7614627b2c0edd50ab34ff086856518f96c23e201643ed",
+      "bytes": 1823
+    }
+  },
+  "acceptance": {
+    "actual_festival_win": true,
+    "paired_story72_Dreamstone_received_and_GateKey_absent": true,
+    "actual_wakeup_and_party_selection": true,
+    "world_story78_all11_full_RAW_pairs": true,
+    "one_normal_slot1_Save38": true,
+    "selected_checksum_valid": true,
+    "other_two_slots_byte_exact": true,
+    "all10_saved_regions_match_frozen": true,
+    "fresh_child_qualified_before_first_boot_input": true,
+    "strict_fresh_reload_all10_regions_exact": true,
+    "fresh_world_image": true,
+    "postreload_gameplay_consumer": true,
+    "converted_boundary": false,
+    "write_ownership_expanded": false,
+    "Kino_story7B_Save39_strict_reload": true,
+    "Save39_forest_victory_Save40_strict_reload": true
+  },
+  "native_transition": {
+    "story": [
+      "6F",
+      "72",
+      "75",
+      "78"
+    ],
+    "world_endpoint": {
+      "map": "1F3",
+      "tuple": [
+        60,
+        63,
+        1
+      ]
+    },
+    "inventory_only_saved_change": {
+      "slot_offset": "009",
+      "before_item": "D7",
+      "after_item": "DC",
+      "held_quantity": 1,
+      "meaning": "Gate Key absent; Dreamstone present once.",
+      "all_other_inventory_bytes_held": true
+    },
+    "active_party": [
+      "Crono",
+      "Ayla",
+      "Marle"
+    ],
+    "roster_before_hex": "000102828103808080",
+    "roster_after_hex": "000501028103808080",
+    "joined_before_hex": "F8",
+    "joined_after_hex": "FC",
+    "saved_event_changes": [
+      {
+        "offset": "000",
+        "before": "6F",
+        "after": "78"
+      },
+      {
+        "offset": "160",
+        "before": "00",
+        "after": "03"
+      },
+      {
+        "offset": "1DF",
+        "before": "80",
+        "after": "84"
+      }
+    ],
+    "characters_gold_names_techs_held_from_Save37": true,
+    "inherited_name_irregularities": "Name bytes held exactly; blank Crono and shortened Lucca were present in the input. No name repair or origin claim."
+  },
+  "persistence": {
+    "save_count": [
+      37,
+      38
+    ],
+    "selected_checksum": 6585,
+    "whole_file_changed_bytes": 26,
+    "selected_slot_changed_bytes": 24,
+    "outside_selected_changes": [
+      {
+        "offset": "1FF0",
+        "before": "CE",
+        "after": "B9"
+      },
+      {
+        "offset": "1FF1",
+        "before": "9E",
+        "after": "19"
+      }
+    ],
+    "clock_before_hex": "04240502050000",
+    "clock_after_hex": "1B160003050000",
+    "decoded_clock_seconds": [
+      19536,
+      19822
+    ],
+    "unassigned_native_changes": [
+      {
+        "offset": "589",
+        "before": "12",
+        "after": "00"
+      },
+      {
+        "offset": "5AD",
+        "before": "15",
+        "after": "17"
+      }
+    ],
+    "unassigned_status": "Unowned; no generalized mask or converter write permission.",
+    "other_slots_checksum_status": "Empty slots retain their original checksum state; only the selected slot is claimed valid.",
+    "post_save_all11_paired_regions": "Only save count differs from the pre-save live capture.",
+    "fresh_reload": {
+      "original_boot_inputs": 6,
+      "frames": 604,
+      "automatic_reads": 11,
+      "read_bytes": 2218,
+      "saved_regions_exact": 10,
+      "comparison_exit_code": 0,
+      "source_specific_cleanup_exceptions": 0
+    }
+  },
+  "retained_limits": [
+    "Blocked doorway trials and two ineffective slow Ayla interaction trials are retained; a source-matched solid object and interaction latch guided the successful continuation.",
+    "Original world-route arrival preceded a black image; normal save was attempted only after a recognized world image and full paired observations.",
+    "Native event and auxiliary byte changes remain observations, not newly owned transport fields.",
+    "Kino is a native Save38 post-load consumer. Reptite Lair, Gate Key recovery, repair/material consumption, the DS counterpart, both converted prehistoric families, audio and independent release remain open.",
+    "The fresh Save40 consumer clears a second forest battle, exits south and persists through normal Save41 and a strict fresh reload. Reptite Lair, Gate Key recovery, repair/material consumption, DS festival/Ayla counterpart, converted prehistoric families, audio and independent release remain open."
+  ],
+  "Kino_continuation": {
+    "sources": {
+      "Shelter_rest": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1084-Save38-Shelter-party-confirmation-20261015T1846-v1-closed.json",
+        "sha256": "de37dcf44449a06ef6925fe9285d04acda3de466373366aa66fddbac4e856ef4",
+        "bytes": 8577
+      },
+      "Kino_original_source": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2276-forest-Kino-dialogue-20261015T1915-v1-source.json",
+        "sha256": "1106ae9661e9af7abf882959200bf9865a4cbe9370a0678ceee85279648d1183",
+        "bytes": 5268
+      },
+      "interim_full_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2276-forest-Kino-dialogue-20261015T1915-v1-capture-pair-qualified.json",
+        "sha256": "1d84c15d2899e8eeb89d4ce8fa573b7fe4e47e854c92a5c3b4405cfd8239a9dc",
+        "bytes": 106
+      },
+      "interim_endpoint_correction": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2276-forest-Kino-dialogue-20261015T1915-v1-endpoint-correction.json",
+        "sha256": "817b57d63d421e4719f68d338584db89e617ba1ae8f6397363dd63f42c78059a",
+        "bytes": 819
+      },
+      "interim_navigation_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5228-Kino7B-north-world-exit-20261015T1953-v1-closed.json",
+        "sha256": "6cfd9c1e6de30582ddf9c69cbc238b2522d430c405a78893426b52d970cd4262",
+        "bytes": 2811
+      },
+      "dialogue_tail": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5370-Kino-dialogue-tail-20261015T1955-v1-closed.json",
+        "sha256": "9eb482f6878deb5bb483063c41fcc8f4cfd347b11b82452a8390dc8aa462b3f7",
+        "bytes": 6530
+      },
+      "tail_full_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5370-Kino-dialogue-tail-20261015T1955-v1-capture-pair-qualified.json",
+        "sha256": "f58ae52583a83190b89d190071b1eda9a03a07adb6eafa0c35d462725434d155",
+        "bytes": 447
+      },
+      "ordinary_world_return": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5742-Kino-tail-north-world-exit-20261015T1958-v1-closed.json",
+        "sha256": "b5dacd8550c639e82845befb9095b8ed79703b22e3024788a0ec5891ae480c62",
+        "bytes": 7530
+      },
+      "world_full_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5742-Kino-tail-north-world-exit-20261015T1958-v1-capture-pair-qualified.json",
+        "sha256": "ac39227f446b3583cd459f085eb7357639c0fd12e311c1f6b760287cf4788728",
+        "bytes": 1052
+      },
+      "ordinary_Save39": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6026-Kino-world-Save39-20261015T2002-v1-closed.json",
+        "sha256": "aa17cb60d3b4178f823489e36ec136287621075e0ffd35c7c47d6652d2d944c2",
+        "bytes": 10422
+      },
+      "wholefile_Save39": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6026-Kino-world-Save39-20261015T2002-v1-wholefile-analysis.json",
+        "sha256": "17a4e1b50b7068b57a31b57670874673caeb859c69787ea652ccff35e859d03a",
+        "bytes": 4015
+      },
+      "fresh_Save39_reload": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6804-Kino-world-Save39-reload-20261015T2011-v1-closed.json",
+        "sha256": "99811e7bf01eea02c210780e3c5a109617415d11eb7e0db70dc30693957b5ee8",
+        "bytes": 3313
+      },
+      "fresh_Save39_beforeboot": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6804-Kino-world-Save39-reload-20261015T2011-v1-fresh-child-beforeboot-bindings.json",
+        "sha256": "d86755fdd2c0c392140888e104ad10c4fd8270db32eff49088901f0d03cee73e",
+        "bytes": 6224
+      },
+      "fresh_Save39_qualification": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6804-Kino-world-Save39-reload-20261015T2011-v1-fresh-child-qualified-v1.json",
+        "sha256": "71506730b92e1c606d6f89344b3b31d46fb71505d90c41a2669f31f6fc0d6c82",
+        "bytes": 7148
+      }
+    },
+    "frozen_Save39": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+      "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
+      "bytes": 8192
+    },
+    "baseline_Save38": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+      "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+      "bytes": 8192
+    },
+    "story": [
+      "78",
+      "7B"
+    ],
+    "source_event": {
+      "map": "11A",
+      "event": "1EA",
+      "setter": "object19 activate/touch 5A7B",
+      "control_return": "source DA00; ordinary movement and world exit verified separately"
+    },
+    "rest": {
+      "item": "Shelter",
+      "quantity": [
+        3,
+        2
+      ],
+      "active_HP_MP_after": {
+        "Crono": [
+          292,
+          40
+        ],
+        "Ayla": [
+          335,
+          38
+        ],
+        "Marle": [
+          242,
+          42
+        ]
+      },
+      "all_other_saved_regions_held": true
+    },
+    "post_rest_event_delta": [
+      {
+        "offset": "000",
+        "before": "78",
+        "after": "7B"
+      }
+    ],
+    "other_511_event_bytes_held": true,
+    "post_rest_inventory_characters_roster_joined_gold_names_techs_count_held": true,
+    "tail_locals_delta": [
+      {
+        "offset": "1FE",
+        "before": "00",
+        "after": "03"
+      }
+    ],
+    "tail_locals_unowned": true,
+    "world_endpoint": {
+      "map": "1F3",
+      "tuple": [
+        68,
+        88,
+        4
+      ]
+    },
+    "persistence": {
+      "save_count": [
+        38,
+        39
+      ],
+      "selected_checksum": 27372,
+      "whole_file_changed_bytes": 25,
+      "selected_slot_changed_bytes": 23,
+      "other_two_slots_whole_exact": true,
+      "outside_selected_changes": [
+        {
+          "offset": "1FF0",
+          "before": "B9",
+          "after": "EC"
+        },
+        {
+          "offset": "1FF1",
+          "before": "19",
+          "after": "6A"
+        }
+      ],
+      "all10_saved_regions_match_live_pair": true,
+      "clock_before_hex": "1b160003050000",
+      "clock_after_hex": "373a0103050000",
+      "unassigned_change": {
+        "offset": "5AE",
+        "before": "0B",
+        "after": "04",
+        "ownership": "unowned"
+      },
+      "strict_fresh_reload": {
+        "inputs": 6,
+        "frames": 604,
+        "reads": 11,
+        "bytes": 2218,
+        "all10_saved_regions_exact": true,
+        "cleanup_exceptions": 0,
+        "fresh_child_qualified_before_first_input": true
+      }
+    },
+    "retained_negatives": [
+      "First Shelter A opened its party panel without consumption; a separate confirmation consumed exactly one.",
+      "The first closed Kino textbox was an interim transition; navigation remained blocked and another actual line appeared. The completion claim was corrected before the final dialogue and successful ordinary exit.",
+      "First metadata-only closure builder had a missing separator in a capture path; corrected without additional RPC."
+    ],
+    "Gate_Key_recovered": false,
+    "Reptite_battle_or_repair_accepted": false,
+    "DS_counterpart_or_converted_boundary_accepted": false,
+    "new_write_ownership": false,
+    "fresh_Save39_image_or_later_gameplay_accepted": true
+  },
+  "forest_Save40_consumer": {
+    "sources": {
+      "initial_battle_protocol_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1593-native-SNES-GoldEaglets-battle-20261015T2047-v1-closed.json",
+        "sha256": "8d41b34e25d3a7077eac1d203a57d8f76ddb40e99f6abcbcf5c500ae79c30be5",
+        "bytes": 7981
+      },
+      "new_form_boundary": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2913-forest-battle-continuation-20261015T2103-v1-closed.json",
+        "sha256": "2c7137d45b7e29d8c632fbb004f55286e0a216403062a7ea6d0397506fe91204",
+        "bytes": 8999
+      },
+      "unclear_sprite_scope_no_offense": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4165-forest-RedEaglet-continuation-20261015T2114-v1-closed.json",
+        "sha256": "6e8dd3d5938baac1bba2a0bfd11769b80c1492cc550411ec3a9b29ab2dac7986",
+        "bytes": 4784
+      },
+      "actual_UI_target_policy": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4825-forest-UI-target-battle-20261015T2122-v1-plan.json",
+        "sha256": "87ec76973818245350271bb8ffe0cec513d811379fc1defe59ef958bbfc4a2d9",
+        "bytes": 29825
+      },
+      "victory": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4825-forest-UI-target-battle-20261015T2122-v1-closed.json",
+        "sha256": "f51a85db2cd34783c6fe643d784c04ea0bac410670cd79d870f04911ee75c498",
+        "bytes": 4267
+      },
+      "Aura_effect": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4165-forest-RedEaglet-continuation-20261015T2114-v1-Aura01-effect-confirmed.json",
+        "sha256": "72c0708d35403257164382047a69f980e49e72b1740f03403bac6fa3727a1b46",
+        "bytes": 184
+      },
+      "rewards": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5837-forest-rewards-20261015T2128-v1-closed.json",
+        "sha256": "e612e20b3cd07f5ff4f1b41e55ecd885463d8475cc181eff179848ce82c6d1ff",
+        "bytes": 3205
+      },
+      "postbattle_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T5837-forest-rewards-20261015T2128-v1-capture-pair-qualified.json",
+        "sha256": "8d4776b59ca8271f359b4ca65dda847a5ebe82c0560bb2a382a1251f16d75ce3",
+        "bytes": 6290
+      },
+      "ordinary_north_world_exit": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6329-forest-north-world-exit-20261015T2135-v1-closed.json",
+        "sha256": "41dbe036f7828ba0ce59a8a0b53ef3eae3063be440fb6c80bdb6050981295046",
+        "bytes": 4155
+      },
+      "normal_Save40": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6908-forest-world-Save40-20261015T2140-v1-closed.json",
+        "sha256": "ae4c43b5b8b8b4150d5738271e82fa467b9448b8f5e727e74a4526a445902adf",
+        "bytes": 4565
+      },
+      "wholefile_Save40": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T6908-forest-world-Save40-20261015T2140-v1-wholefile-analysis.json",
+        "sha256": "eeb4de2f212d61b9e852f5fbfb93b33920a64abdf786492945005e4cf99e8d17",
+        "bytes": 4599
+      },
+      "fresh_Save40_reload": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7686-forest-world-Save40-reload-20261015T2147-v1-closed.json",
+        "sha256": "d293771e12b602c67484105dc3f17ac5c605a7432305c173c19326d132ed4970",
+        "bytes": 893
+      },
+      "fresh_Save40_beforeboot": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7686-forest-world-Save40-reload-20261015T2147-v1-fresh-child-beforeboot-bindings.json",
+        "sha256": "6fa9b780212aa12586c41bdbf92cabfe5a147d8ce29da5b8aedbb02df7c2101a",
+        "bytes": 6301
+      },
+      "fresh_Save40_qualification": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7686-forest-world-Save40-reload-20261015T2147-v1-fresh-child-qualified-v1.json",
+        "sha256": "675320e033160f6c22edf130eb349ef06127d0979a9d88b0d4f70606cfd2b20a",
+        "bytes": 6584
+      },
+      "fresh_Save40_world_image": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-Save40-fresh-world-image-20261015T2150-v1-closed.json",
+        "sha256": "2366f4602033c7bda5cc388e45aa177347e93cbe6749c21e6e1491f26c6fce68",
+        "bytes": 1379
+      }
+    },
+    "frozen_Save40": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-save39-reload-01/frozen/native-Kino-forest-world-Save40-v1.srm",
+      "sha256": "a78786b8ee4c48bfd7af1de3aa697ec43df465e6d1c74a69f83f1e7fae582471",
+      "bytes": 8192
+    },
+    "baseline_Save39": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+      "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
+      "bytes": 8192
+    },
+    "actual_battle": {
+      "initial_target_name": "Gold Eaglet",
+      "later_target_name": "Red Eaglet",
+      "numeric_enemy_HP_and_slots": "UNKNOWN; ordinary commands used actual named selectors",
+      "party": [
+        "Crono",
+        "Ayla",
+        "Marle"
+      ],
+      "all_survived": true,
+      "rewards": {
+        "EXP": 126,
+        "TP": 4,
+        "Feather": 1
+      },
+      "Aura": {
+        "caster": "Marle",
+        "recipient": "Marle",
+        "HP": [
+          130,
+          242
+        ],
+        "MP": [
+          42,
+          41
+        ]
+      }
+    },
+    "postbattle": {
+      "frame": 6329,
+      "whole11_RAW_pairs_exact": true,
+      "story_held": "7B",
+      "gold_held": 7810,
+      "roster_joined_names_techs_held": true,
+      "inventory_delta": {
+        "index": 26,
+        "item_id": "D3",
+        "quantity": [
+          0,
+          1
+        ],
+        "actual_reward_name": "Feather"
+      },
+      "event_delta": {
+        "offset": "1EE",
+        "before": "0F",
+        "after": "0A",
+        "ownership": "unowned"
+      },
+      "character_raw_deltas_recorded": true,
+      "unknown_character_scratch_fields_NOT_adopted": true
+    },
+    "ordinary_world_return": {
+      "map": "1F3",
+      "XY": [
+        68,
+        88
+      ],
+      "original_result": "exit-taken",
+      "field_control_consumer": true
+    },
+    "persistence": {
+      "save_count": [
+        39,
+        40
+      ],
+      "selected_checksum": 43080,
+      "whole_file_changed_bytes": 73,
+      "selected_slot_changed_bytes": 71,
+      "other_two_slots_whole_exact": true,
+      "other_checksum_entries_unchanged": true,
+      "outside_selected_changes": [
+        {
+          "offset": "1FF0",
+          "before": "EC",
+          "after": "48"
+        },
+        {
+          "offset": "1FF1",
+          "before": "6A",
+          "after": "A8"
+        }
+      ],
+      "all10_saved_regions_match_live_pair": true,
+      "active_HP_MP": {
+        "Crono": [
+          237,
+          40
+        ],
+        "Ayla": [
+          294,
+          38
+        ],
+        "Marle": [
+          213,
+          41
+        ]
+      },
+      "clock_before_hex": "00001d00000000",
+      "clock_after_hex": "00001d00000000",
+      "strict_fresh_reload": {
+        "inputs": 6,
+        "frames": 604,
+        "reads": 11,
+        "bytes": 2218,
+        "all10_saved_regions_exact": true,
+        "cleanup_exceptions": 0,
+        "fresh_child_qualified_before_first_input": true
+      },
+      "fresh_world_image": true,
+      "gameplay_after_Save40_reload": true
+    },
+    "retained_negatives": [
+      "The initial battle scope used final A4/N8 batches where its physical-policy text said N120; whole protocol PASS remains false. Later scopes declared their timing prospectively.",
+      "A possible new form stopped offense. The actual selector later identified Red Eaglet. An unclear sprite/glove association scope closed without a physical final; a new prospective ordinary-UI policy accepted the actual named selector while leaving enemy numeric HP/slot unknown.",
+      "Early forest waypoint, entrance-index and interim-activation candidates failed and remain recorded; original live navigation determined later progress.",
+      "Metadata-only count, baseline-span, stale-view and timestamp mistakes were corrected additively before dependent native work; original failures remain retained."
+    ],
+    "Reptite_Lair_or_Gate_Key_recovery": false,
+    "repair_or_material_consumption": false,
+    "converted_boundary": false,
+    "new_write_ownership": false
+  },
+  "forest_south_Save41_consumer": {
+    "sources": {
+      "earlier_south_stall": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T850-Save40-forest-south-20261015T2208-v1-closed.json",
+        "sha256": "99f28fddff2d6da94983c8b6ba58c8026b26ba18942b7819ff2764892e3b44fe",
+        "bytes": 5669
+      },
+      "earlier_south_replan_stop": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2532-Save40-forest-south-replan-20261015T2213-v1-closed.json",
+        "sha256": "d015efd074c9a1a26c8656b52cbfc834d176ce7672b3c5c692da29169d106dfa",
+        "bytes": 3956
+      },
+      "battle": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4620-native-forest-Kilwala-WingedApe-battle-20261015T2224-v1-closed.json",
+        "sha256": "78ef7fa52b249eee9c03d3480ced2381fba3851225a5dbbafdcee99103a8bc2b",
+        "bytes": 123976
+      },
+      "battle_retired": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4620-native-forest-Kilwala-WingedApe-battle-20261015T2224-v1-retired.json",
+        "sha256": "9a87559a9b02f899beb315fac04629981359a124b8e9085eb519c9d19f69c5c2",
+        "bytes": 530
+      },
+      "battle_reopen": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4620-native-forest-Kilwala-WingedApe-battle-20261015T2224-v1-independent-fileonly-reopen.json",
+        "sha256": "292f0f7b527f1d780da2f0d79413a3ddee2e5b2d958551ccbcbaa053627a0e05",
+        "bytes": 775
+      },
+      "first_reward": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7504-forest-victory-reward-render-20261015T2325-v1-closed.json",
+        "sha256": "e314cc6cfcca0835516ccbf5ac794bccd897135c380d69e7872f55884e5fe05a",
+        "bytes": 3785
+      },
+      "rewards": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T7624-forest-rewards-20261015T2326-v1-closed.json",
+        "sha256": "e7673f815884dd23e9a1e1a89025e27dd047e6e87c7292b277ab4d20c339ebb4",
+        "bytes": 18029
+      },
+      "postbattle_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8152-forest-postbattle-RAW-20261015T2332-v1-capture2-qualified.json",
+        "sha256": "32f91a6526ee306b764aaa9fffea892314ae69f9c8955fff6a3b05e4537c022f",
+        "bytes": 5687
+      },
+      "postbattle_analysis": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8152-forest-postbattle-RAW-20261015T2332-v1-vs-Save40-analysis.json",
+        "sha256": "fd26b3ae70ec97014ed8b08bdd9ad4f20262a41b2bcf41c3852061a79ff8bb23",
+        "bytes": 10806
+      },
+      "postbattle_closed": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8152-forest-postbattle-RAW-20261015T2332-v1-closed.json",
+        "sha256": "3b02db5b06e44886a25e924ec3e53d504002033cb521d1e3ac7d2ec3aeb8fcc4",
+        "bytes": 1952
+      },
+      "south_exit": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8152-forest-south-after-victory-20261015T2336-v1-closed.json",
+        "sha256": "90f73003ac55894074a25b76cd88a7a80b461657aef789db8b0ca4aa853faca3",
+        "bytes": 3960
+      },
+      "world_render": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8522-forest-south-world-render-20261015T2340-v1-closed.json",
+        "sha256": "9ac040be356e0ba190ea10ec9ec65f85564bdf1d8b31fb50ea814e19dedd6c74",
+        "bytes": 3752
+      },
+      "world_control": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8642-forest-south-world-control-20261015T2341-v1-closed.json",
+        "sha256": "c5e9cf6666f866057176b1f622d49577fd7f0b08f4677aace1ef780ac98ecd27",
+        "bytes": 5048
+      },
+      "preSave_world_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8666-forest-south-world-RAW-20261015T2343-v1-capture2-qualified.json",
+        "sha256": "7d4d3eec37045a40a77505e40e5a0496f30d0d52b71125420fb81bad4b795f23",
+        "bytes": 5702
+      },
+      "preSave_world_analysis": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8666-forest-south-world-RAW-20261015T2343-v1-vs-field-analysis.json",
+        "sha256": "51595452755326a505720863a95ab2fca429f29bb4f6834b845442fea6e2b022",
+        "bytes": 2024
+      },
+      "normal_Save41": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8666-forest-south-world-Save41-20261015T2346-v1-closed.json",
+        "sha256": "4528bd29eee0c2ac39a757474b284cd0a127ea044ff7fa0e8343cd454fd2b5b7",
+        "bytes": 18711
+      },
+      "Save41_reopen": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8666-forest-south-world-Save41-20261015T2346-v1-independent-fileonly-reopen.json",
+        "sha256": "d08f925018f57eb65110648373e79759c1ae31db532cd4906b65504d934d2f07",
+        "bytes": 718
+      },
+      "postSave_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8666-forest-south-world-Save41-20261015T2346-v1-capture2-qualified.json",
+        "sha256": "a2f8a12228d9f59a216f737621ae5fc9fdb303943a48d7c8e42d86e57096553f",
+        "bytes": 5855
+      },
+      "wholefile_Save41": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T8666-forest-south-world-Save41-20261015T2346-v1-wholefile-analysis.json",
+        "sha256": "e429ecc95f011b868d02d06858ae0011f3ba60204a9a974ce00de565ed9e75fb",
+        "bytes": 6818
+      },
+      "fresh_reload": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T9580-forest-south-world-Save41-reload-20261015T2356-v1-closed-v2.json",
+        "sha256": "c7902550562db5f9a8b1657f8404d537e40cbd38a57f1c66097fb7aacdb95ffc",
+        "bytes": 1828
+      },
+      "fresh_beforeboot": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T9580-forest-south-world-Save41-reload-20261015T2356-v1-fresh-child-beforeboot-bindings.json",
+        "sha256": "bcaccacc23171da05fc853cf31a0fd08781e6f6d951a86f18da7f8df86fab002",
+        "bytes": 6599
+      },
+      "fresh_qualification": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T9580-forest-south-world-Save41-reload-20261015T2356-v1-fresh-child-qualified-v2.json",
+        "sha256": "9fedd45f56d043794a677e2cea440edc4149c6841cd94fece2a4ef8395efbb94",
+        "bytes": 9169
+      },
+      "fresh_reopen": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T9580-forest-south-world-Save41-reload-20261015T2356-v1-independent-fileonly-reopen-v2.json",
+        "sha256": "865cc2b3ea5a79b928dcbbe9772e5805f5d641f23e90ea28d0ee429604177ef3",
+        "bytes": 1414
+      },
+      "fresh_world_image": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-Save41-fresh-world-image-20261015T2359-v1-closed.json",
+        "sha256": "3419bbbb75dfa3436d651dc49a0cc3fe73003055316cb66eb4495215afbeec04",
+        "bytes": 1441
+      },
+      "fresh_image_reopen": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T604-Save41-fresh-world-image-20261015T2359-v1-independent-fileonly-reopen.json",
+        "sha256": "dc6a601afc37d2fa0f4cfdb1fb14d3404ae191fbea66126bec0d31fbe17bd6ef",
+        "bytes": 674
+      }
+    },
+    "baseline_Save40": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-save39-reload-01/frozen/native-Kino-forest-world-Save40-v1.srm",
+      "sha256": "a78786b8ee4c48bfd7af1de3aa697ec43df465e6d1c74a69f83f1e7fae582471",
+      "bytes": 8192
+    },
+    "frozen_Save41": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-forest-save40-reload-01/frozen/native-Kino-forest-south-world-Save41-v1.srm",
+      "sha256": "b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8",
+      "bytes": 8192
+    },
+    "actual_battle": {
+      "named_enemies": [
+        "Kilwala",
+        "Winged Ape"
+      ],
+      "enemy_numeric_HP_and_record_slots": "UNKNOWN; ordinary UI named selectors only",
+      "party": [
+        "Crono",
+        "Ayla",
+        "Marle"
+      ],
+      "all_survived": true,
+      "physical_finals": 8,
+      "SingleAura_finals": 1,
+      "scope_inputs": 77,
+      "scope_frames": 2884,
+      "scope_images": 56,
+      "rewards": {
+        "EXP": 165,
+        "TP": 4,
+        "Petal": 1,
+        "Fang": 1
+      },
+      "Aura": {
+        "caster": "Marle",
+        "recipient": "Ayla",
+        "HP": [
+          138,
+          335
+        ],
+        "MP": [
+          41,
+          40
+        ],
+        "same_Marle_own_Main_return_observed": true
+      }
+    },
+    "postbattle": {
+      "frame": 8152,
+      "whole11_RAW_pairs_exact": true,
+      "story_held": "7B",
+      "gold_held": 7810,
+      "roster_joined_names_techs_held": true,
+      "inventory_deltas": [
+        {
+          "item_id": "D0",
+          "actual_reward_name": "Petal",
+          "quantity": [
+            4,
+            5
+          ]
+        },
+        {
+          "item_id": "D1",
+          "actual_reward_name": "Fang",
+          "quantity": [
+            0,
+            1
+          ]
+        }
+      ],
+      "active_EXP_TP_delta": {
+        "EXP": 165,
+        "TP": 4
+      },
+      "reserve_EXP_delta": {
+        "Lucca": 123,
+        "Robo": 123,
+        "Frog": 123
+      },
+      "event_delta": {
+        "offset": "1EE",
+        "before": "0A",
+        "after": "60",
+        "ownership": "unowned"
+      },
+      "other511_event_bytes_held": true,
+      "unknown_character_bytes_not_adopted": true
+    },
+    "ordinary_south_world_return": {
+      "map": "1F3",
+      "saved_primary_tuple": [
+        68,
+        95,
+        1
+      ],
+      "original_result": "exit-taken",
+      "route_inputs": 20,
+      "route_frames": 370,
+      "original_replans": 1,
+      "render_and_bidirectional_control_verified_separately": true,
+      "preSave_world_full11_pair_exact": true,
+      "non_location_saved_regions_held_against_postbattle_pair": true,
+      "locals_runtime_only": true
+    },
+    "persistence": {
+      "save_count": [
+        40,
+        41
+      ],
+      "selected_checksum": 33845,
+      "whole_file_changed_bytes": 43,
+      "selected_slot_changed_bytes": 41,
+      "other_two_slots_whole_exact": true,
+      "other_checksum_entries_unchanged": true,
+      "outside_selected_changes": [
+        {
+          "offset": "1FF0",
+          "before": "48",
+          "after": "35"
+        },
+        {
+          "offset": "1FF1",
+          "before": "A8",
+          "after": "84"
+        }
+      ],
+      "all10_saved_regions_match_live_pair": true,
+      "active_HP_MP": {
+        "Crono": [
+          237,
+          40
+        ],
+        "Ayla": [
+          229,
+          38
+        ],
+        "Marle": [
+          213,
+          40
+        ]
+      },
+      "preSave_to_postSave": {
+        "save_count": [
+          40,
+          41
+        ],
+        "nine_character_raw_bytes_also_changed": true,
+        "character_region_offsets": [
+          "03D",
+          "03F",
+          "040",
+          "08D",
+          "08F",
+          "090",
+          "1CD",
+          "1CF",
+          "1D0"
+        ],
+        "interpretation_and_cause": "UNKNOWN; observed across the menu/save interval, no new field or write ownership",
+        "other_nine_captured_regions_held": true
+      },
+      "strict_fresh_reload": {
+        "inputs": 6,
+        "frames": 604,
+        "reads": 11,
+        "bytes": 2218,
+        "all10_saved_regions_exact": true,
+        "cleanup_exceptions": 0,
+        "fresh_child_qualified_before_first_input": true
+      },
+      "fresh_world_image": true,
+      "gameplay_after_Save41_reload": true
+    },
+    "retained_negatives": [
+      "Two original southward navigation windows stopped before the battle; neither was retroactively accepted. A new postbattle scope took the south exit.",
+      "Structured south-world arrival first produced a black image. A separate neutral render scope and bidirectional movement check established the receiving world.",
+      "An intent note used a developer clock reminder in a timestamp field; its separate actual clock correction is retained.",
+      "Fresh-reload metadata initially labeled a historical live-journal reference as a reusable beforeboot prefix. Additive v2 archives the exact original prefix bytes and preserves the v1 metadata negative, with no additional RPC or acceptance exception."
+    ],
+    "Reptite_Lair_or_Gate_Key_recovery": false,
+    "repair_or_material_consumption": false,
+    "converted_boundary": false,
+    "new_write_ownership": false
+  },
+  "fresh_Save41_cave_consumer": {
+    "sources": {
+      "first_entry_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T772-world11B-entry-20261016T0017-v1-closed.json",
+        "sha256": "4375101e0041084e86582852c75757430570bd58789c7605e34b345147b29ea6",
+        "bytes": 3124
+      },
+      "neighbor_approach": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T928-world-neighbor11-approach-20261016T0019-v1-closed.json",
+        "sha256": "ba550ebe1e91a6cecf80ce2de267f99ed21ccd58189cf63223ab0e249e5f511f",
+        "bytes": 1982
+      },
+      "entry_cap_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T976-world11B-neighbor11-entry-20261016T0022-v1-closed.json",
+        "sha256": "9f96b34aed7e07fd93e3ba86dac1cf5b988d92d3d2925ee5f2c7930eba36496a",
+        "bytes": 2720
+      },
+      "cave_render": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1262-entry-black-render-20261016T0024-v1-closed.json",
+        "sha256": "d59ff0ecedcbcaee9dab2958e491d4890b7a64daba324a0e69449397cba34337",
+        "bytes": 3062
+      },
+      "cave_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave-entry-RAW-20261016T0026-v1-capture2-qualified.json",
+        "sha256": "42e01581a3b0a1bdfe54208b09929b79271f0dcb5d091b8bf334d63340933eec",
+        "bytes": 5594
+      },
+      "cave_analysis": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave-entry-RAW-20261016T0026-v1-vs-Save41-analysis.json",
+        "sha256": "e8d32853d2d7088aa99aeb5db9ba8a358d0454342c429687e031f1cfc90da48b",
+        "bytes": 3372
+      },
+      "cave_pair_closed": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave-entry-RAW-20261016T0026-v1-closed.json",
+        "sha256": "c169d6b105a16bad55bcbcfc92a4c31308c4c8a96e7089facb53c7eb048d9877",
+        "bytes": 1701
+      },
+      "inner_map_walk": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave11B-exit11C-20261016T0028-v1-closed.json",
+        "sha256": "e6a757823cb60cfa3f2c6529084f9b5548d7c9f673469ae6c665057fa0c4a80a",
+        "bytes": 3363
+      },
+      "inner_waypoint": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1744-map11C-inner-waypoint-20261016T0033-v1-closed.json",
+        "sha256": "3e21c29d938d3cd30756dfe9080d137a60e8992aa06f7f820747d9a283b18264",
+        "bytes": 2442
+      },
+      "no_visible_mound_observation": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1900-map11C-burrow-observation-20261016T0036-v1-closed.json",
+        "sha256": "278c73d69815f3a6c6056b8869819dfcb3c8517e74830a14511dae2691c5d985",
+        "bytes": 16417
+      },
+      "mound_observation": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2620-map11C-long-burrow-observation-20261016T0051-v1-closed.json",
+        "sha256": "58d2718677a8d697b81db5e803f52b14c663cd8a726823cb9e3da5e2cec94458",
+        "bytes": 5108
+      },
+      "mound_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3580-map11C-mound-RAW-20261016T0055-v1-capture2-qualified.json",
+        "sha256": "69b5002095c77a806a961d23218d8a854009d2a42b59f237728144f18044bff9",
+        "bytes": 5624
+      },
+      "mound_source_compatibility": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3580-map11C-mound-north-approach-20261016T0059-v1-source.json",
+        "sha256": "a91e9ca5f9225efe9be095d898caf165fa882edcc8508f6cd10570aa66e2c025",
+        "bytes": 1625
+      },
+      "farther_interaction_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3613-mound-single-interaction-20261016T0107-v1-closed.json",
+        "sha256": "b3fd7a62edc7adcd149b9b060c7e2a0521d3dc6f4ec980fde0a0c0b8a02ad4de",
+        "bytes": 3117
+      },
+      "contact_approach": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3737-mound-contact-approach-20261016T0108-v1-closed.json",
+        "sha256": "c0ac106b3a8e8bca47465cff9ac58e323db233cf003f57092ba8778dc9030957",
+        "bytes": 2036
+      },
+      "contact_image": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3757-mound-contact-SHOT-20261016T0109-v1-closed.json",
+        "sha256": "43e53a0a566d4837453e6f083269c4dc8daa24fb67661a723d528647a63f1ecc",
+        "bytes": 1370
+      },
+      "contact_interaction": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3757-mound-contact-interaction-20261016T0109-v1-closed.json",
+        "sha256": "ebbd23df8dd4961f36d0e680005c481c1e80a35ef3194f07158d462ee6055f9c",
+        "bytes": 3126
+      },
+      "lower_cave_render": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3881-mound-fall-black-render-20261016T0110-v1-closed.json",
+        "sha256": "4fad4656a25723d8a74725724df714734acd417dcacb0ccff33512cc114ed678",
+        "bytes": 3108
+      },
+      "lower_cave_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-capture2-qualified.json",
+        "sha256": "0450ee7b67397fac5159ca74f0661b40f816bab48dcd7bb6312850629e4d8c28",
+        "bytes": 5595
+      },
+      "lower_cave_analysis": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-vs-Save41-and-mound-analysis.json",
+        "sha256": "21e4618d146ca127101a64e594c15732ba7c3475ff9ab57187ebf59cf7aebe7a",
+        "bytes": 8257
+      },
+      "lower_cave_closed": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-closed.json",
+        "sha256": "901a388afef5be8eb7dd17fd96879949000a3128b8e47ab1dce7d4f6d5621767",
+        "bytes": 2024
+      },
+      "lower_cave_retired": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-retired.json",
+        "sha256": "dfed577dc8741488f7cbbdb62bc4ef3543d1d7b7edd2ce3656ef538fb07dad71",
+        "bytes": 447
+      },
+      "lower_cave_reopen": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-independent-fileonly-reopen.json",
+        "sha256": "577739c627bf31a3c695ef1b070b647b7a8b6f19519602708998017b7033f6a9",
+        "bytes": 669
+      },
+      "capture_journal_audit_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-closure-journal-negative.json",
+        "sha256": "4c920494db6ee94e5147682c4d344972b7922fbc7eaf97dcf607cd77467f0886",
+        "bytes": 337
+      },
+      "contact_closer_filename_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3737-mound-contact-approach-20261016T0108-v1-closer-filename-negative.json",
+        "sha256": "7de3fbe5f412b155f8313c64ee235bf2bb49a6f31c96a32399d15a459eb1c6a0",
+        "bytes": 262
+      }
+    },
+    "origin_frozen_Save41": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-forest-save40-reload-01/frozen/native-Kino-forest-south-world-Save41-v1.srm",
+      "sha256": "b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8",
+      "bytes": 8192
+    },
+    "session": "snes-native-forest-south-save41-reload-01",
+    "snapshot": {
+      "frame": 4001,
+      "inputs": 139,
+      "all_owned_handles_terminal": true
+    },
+    "native_only": true,
+    "entrance": {
+      "original_neighbor_record": 11,
+      "actual_selected_match_before_A": true,
+      "A6_attempts": 1,
+      "original_entry_scope": "NEGATIVE: finite input cap before arrival acceptance",
+      "separate_render_and_pair_qualify_map": "11B",
+      "paired_primary": [
+        6,
+        7,
+        5
+      ],
+      "nine_non_location_saved_regions_exact_Save41": true,
+      "location_changed_bytes": 10
+    },
+    "interior": {
+      "original_navigation_11B_to_11C": "exit-taken",
+      "original_inputs": 26,
+      "original_frames": 242,
+      "coarse_arrival": [
+        23,
+        10
+      ],
+      "new_mound_observed": true,
+      "mound_coords_source_and_full_pair": [
+        26,
+        17
+      ],
+      "source_compatibility_only": "Object16 interaction function invokes Object13 fall chain; source alone did not prove invocation or current control.",
+      "no_visible_mound_in_first_six_N120_images": true,
+      "farther_north_A4_N120": "NEGATIVE: no visible transition",
+      "new_contact_approach": {
+        "map": "11C",
+        "tile": [
+          26,
+          17
+        ],
+        "xy": [
+          26.562,
+          17.059
+        ],
+        "inputs": 3,
+        "frames": 20,
+        "replans": 0
+      }
+    },
+    "lower_cave": {
+      "interaction": "One new A4/N120 from closer pose; black image followed by separate N120 render",
+      "actual_primary_map": "11D",
+      "actual_saved_primary": [
+        20,
+        35,
+        1
+      ],
+      "whole11_RAW_pairs_exact": true,
+      "pair_frame": 4001,
+      "reads": 22,
+      "bytes": 4436,
+      "explicit_status": 2,
+      "pause": 2,
+      "story_held": "7B",
+      "location_changed_bytes_vs_Save41": 10,
+      "nine_other_saved_regions_exact_Save41": true,
+      "owned_image": "Party and blue creature in new lower cave room; no readable dialogue, menu or battle HUD",
+      "actual_map_name": "UNKNOWN",
+      "postarrival_control": "UNVERIFIED",
+      "new_normal_save": false,
+      "paired_capture_inputs_frames_images": {
+        "inputs": 0,
+        "frames": 0,
+        "images": 0
+      }
+    },
+    "retained_negatives": [
+      "Initial record-10 entry attempt did not match an entrance and emitted no A.",
+      "Neighbor record-11 entry emitted one guarded A but its original scope hit the input cap; later rendering and paired location qualify the cave separately.",
+      "Six bounded N120 observations showed no visible mound in the current camera; the later changed terrain is a separate observation, with off-camera history unknown.",
+      "The first mound A from a farther-north pose produced no transition; a new closer approach preceded the successful interaction.",
+      "File-only closure initially rejected the two original capture journal entries; the failure is retained and the corrected audit permits exactly those capture records, with no input or image.",
+      "The route closer initially expected another receipt filename. Exact byte aliases were added file-only; original receipts and the failed closure remain."
+    ],
+    "Gate_Key_recovered": false,
+    "repair_or_material_consumption": false,
+    "converted_boundary": false,
+    "new_write_ownership": false
+  }
+}

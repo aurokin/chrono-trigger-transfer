@@ -1,13 +1,14 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
-updated: '2026-10-13'
+updated: '2026-10-16'
 navigation:
   current_status: docs/overview/project-status.md
   future_priorities: docs/overview/roadmap.md
   experiment_contract: plans/campaign-transport.md
   campaign_evidence_map: data/campaign_progression_map.json
   completion_execution: plans/project-completion.md
+  process: plans/process.md
 progress:
   completed:
     - CT-000
@@ -37,29 +38,17 @@ progress:
     - CT-012
     - CT-021
   next_up:
-    - CT-023
-    - CT-021
-    - CT-024
+    - CT-026
+    - CT-027
+    - CT-028
+    - CT-029
   deferred:
     - CT-015
   notes:
-    - October 13 native SNES Melchior examination69->6C, ordinary world Save34 and fresh-process reload pass ten persisted regions exactly; runtime locals are paired observations only. Save34 checksum/selected-slot ownership and unchanged other slots pass. Historical Save33 preview gold7751 remains valid; current Save34/reload gold7810. Matched DS examination, no-repeat, repair/material and converted consumers remain open; no conversion ownership expands. See docs/implementation/native-melchior-examination-snes-validation.md and data/native_melchior_examination_snes_evidence.json.
-    - This board is the durable task and release-gate ledger. Read the linked project status for progress and roadmap for the next work; completed tasks retain their original bounded acceptance criteria.
-    - CT-023 is active, followed by CT-021 and CT-024. CT-011 and CT-012 are umbrella fidelity tasks, not two small remaining fixes.
-    - Both directions implement partial template-based player-state transfer. Default profiles preserve story, location and party availability; parser/template agreement does not establish gameplay fidelity.
-    - September 29 early-party and permanent-strength blocks are complete within their recorded scope; all eleven broad character behavior families remain open. The September 29 Lucca growth and two-character armor exchange block is complete within its scope. Native campaigns reached Denadoro and the Silver Earring scenario is complete on native controls, both direct conversions and both actual returns.
-    - CT-022 is complete only for the exact reviewed post-Marle travel/trial/parcel families; CT-021 remains partial. Native food-cap acceptance is complete on both platforms; native population pairing and converted households for the recorded families are accepted in play, while population 16, further prize dependencies and endings remain open; the empty-bowl and cat-loss observations are complete.
-    - Source-exact inventory and bounded experimental profiles have separate ownership contracts; consult docs/overview/mapping-matrix.md and docs/implementation/operator-guide.md before selecting a profile.
-    - October 7 nine-hop story-chain continuation is complete for one SNES-first family through Zombor, with immutable normal saves linking the hops and separate receiving checks. Failed attempts and exact-input-replay limits remain in docs/implementation/story-chain-validation.md. A DS-first story chain remains unverified.
-    - October 7 paired native Tata controls isolate 0x5A to 0x5D from Gauntlet and chest history; both count29 world saves pass fresh reloads, with only the eight predeclared DS character triples. October 8 implements the exact sidecar-backed counter tail with full-byte optional-history guards and actual-output checks; both actual return orders now pass normal saves/fresh reloads and three reachable consumers. Original086, eastern087, audio and later progression remain open; the original four-predicate gate is not closed. See docs/implementation/story-tata-transport-validation.md and docs/research/story-tata-counter-plan.md.
-    - October 8 runtime maintenance reads validated live world-exit flags and the exact selected matcher before every A. Both preserved USA world 1F1 saves pass western 087 entry and ordinary return; other DS world entries and unvisited-world lookahead remain limited. No conversion ownership is added; see docs/implementation/live-world-navigation-validation.md.
-    - October 8 paired native Denadoro summit controls pass ordinary60 award, count29->30 world saves and fresh loads (SNES ten exact regions, DS eleven with original exacteight cleanuptriples). DS completed-room/sword-area/wind-return revisit passes without repeat; SNES revisit and guarded summit transport remain pending. The integrated DS1F0/1F2 reader qualifies two selected native entrances/returns; exact2050 values00/02 pass world reads without new writes or story ownership. Combined3173 tests pass with zero skips/full coverage. See plans/project-completion.md and the separate producer/consumer/flag records.
-    - October 9 supersedes the pending native SNES revisit above with its completed bounded consumer record. The separate sidecar-backed5D/60/5D summit contract is implemented with exact event/location/item/player and origin/export guards; packaged window masks remain unchanged. Both actual converted summit saves, return orders and receivers remain pending. A power outage ended both unsaved converted ascents; original Tata sources/input/working saves remain exact and require fresh replay. See docs/research/story-summit-return-contract.md and plans/project-completion.md.
-    - October 10 recovery closes the qualified native SNES Bent Hilt66->69 award, Save32/fresh reload, Frog no-repeat, ordinary world return and Save33/exact fresh reload. Unknown event1EE, native residuals and visual ordering/JSON guard failures remain explicit. Native DS and converted summit/Hilt families remain open; no ownership expands. See docs/implementation/native-bent-hilt-snes-validation.md.
-    - October 10 isolated work implements the separate sidecar-backed60/66/60 Hero Medal return with exact origin/export/slot/fork, event/location, unequipped Medal and Sword, loss-free player and resolved-output guards. Paired native controls establish the saved tuples; both converted producers/return orders/receiving consumers remain pending. Packaged masks remain unchanged. See docs/research/story-hero-medal-return-contract.md.
-    - October 11 native DS Bent Hilt66->69 award, ordinary world Save32 and source-specific isolated fresh reload now pass within the recorded scope. The strict RAM/file opaque8 refusal and original boot comparisonFalse/exit2 remain negative; independent paired12/all7 and world1F1(31,95,1) checks pass. Frog no-repeat, revisit Save33/receivers, both converted Hilt families and coupled write ownership remain open. See docs/implementation/native-bent-hilt-ds-validation.md and data/native_bent_hilt_ds_runtime_validation.json.
-    - Archive evidence and failed hypotheses remain in the field-specific validation records and docs/research. Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
-    - October 11 hosted CI at 73c6401 passes 68 installed-package conversion/sidecar tests each on Windows Server 2025 x64 and macOS 26 arm64 under Python 3.13.15; Linux under Python 3.13.16 passes 3,287 tests, with 208 optional private-save checks skipped and full coverage. The local retained-fixture run passes 3,495 without skips. This supersedes earlier Windows-unrun statements for this software scope; no hosted-runner gameplay or CT-024 completion claim. See data/installed_platform_ci_qualification.json.
+    - October 16 process change (plans/process.md) - story progress moves to one campaign planner validated on a paired native save corpus (CT-026..CT-029). Per-scene native/converted playthrough protocols are retired; their records remain valid evidence.
+    - Milestones and the definition of done live in plans/project-completion.md. Per-task notes record decisions, not session narratives.
+    - CT-011 and CT-012 stay partial until CT-028 and CT-029 pass; CT-023, CT-021 and CT-024 follow.
+    - Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
   - id: CT-000
     title: Establish core repository boundaries and contracts
@@ -554,6 +543,50 @@ tasks:
       - Broad tests retain their assertions in focused helpers and field cases. Full suite passes with 100 percent statement and branch coverage.
       - Independent semantic review found no regressions; 5000 seeded report-normalization mutations matched the previous implementation, including exception behavior.
       - Native gameplay acceptance remains separate; this refactor does not expand write ownership or certify campaign transport.
+    sources: []
+
+
+  - id: CT-026
+    title: Build the paired native sample corpus (M2)
+    priority: P0
+    depends_on: []
+    done_when:
+      - data/sample_corpus.json lists every corpus save with hash, platform, story counter, save kind, provenance and pairing
+      - Paired native SNES/DS world saves exist at 12 or more story points spread across the shared campaign
+      - Raw saves stay under ignored local-data/corpus/
+    notes: []
+    sources: []
+
+  - id: CT-027
+    title: Differential harness over the corpus (M3, tier T1)
+    priority: P0
+    depends_on: [CT-026]
+    done_when:
+      - Each conversion of a corpus save is diffed against the other platform's native save at the same point
+      - Every residual difference is classified (player variance, DS-only, excluded/scene, known encoding) or reported as unexplained
+      - Runs under pytest when the private corpus is present and skips cleanly otherwise
+    notes: []
+    sources: []
+
+  - id: CT-028
+    title: Campaign story planner for world saves (M4)
+    priority: P0
+    depends_on: [CT-027]
+    done_when:
+      - One planner owns the event buffer, locations, roster/joined mask and keys from the source, with excluded/scene/DS-only bytes template-owned, derived or sidecar-restored
+      - Exposed as chrono_trigger.{ds,snes}.campaign_experimental profiles; defaults unchanged
+      - T1 passes on every world-save corpus point in both directions with no unexplained differences
+    notes: []
+    sources: []
+
+  - id: CT-029
+    title: Automated load smoke over the corpus (M5, tier T2)
+    priority: P0
+    depends_on: [CT-028]
+    done_when:
+      - Each converted corpus output boots, loads, reaches field control, saves and fresh-reloads without manual play
+      - Both directions pass at every corpus point; failures become planner changes or documented exclusions
+    notes: []
     sources: []
 
 release_gates:

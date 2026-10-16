@@ -78,6 +78,8 @@ contain the publishable map and expectations.
   seven story boundaries.
 - [Native SNES Bent Hilt](native-bent-hilt-snes-validation.md): `66 → 69` award, world save/fresh reload, Frog no-repeat and unsaved world return, with retained harness and visual-protocol qualifications.
 - [Native SNES Melchior examination](native-melchior-examination-snes-validation.md): observed `69 → 6C`, game-written world Save34 and fresh-process reload with ten persisted regions exact. Runtime locals remain separate; DS, no-repeat, repair and converted consumers are unverified.
+- [Native DS Hilt revisit](native-hilt-postvisit-ds-validation.md), [native DS Melchior examination](native-melchior-examination-ds-validation.md) and [DS post-load](native-melchior-postload-ds-validation.md): DS world Save33/Save34/Save35 with fresh reloads, reaching story `6F`.
+- [Native SNES prehistory and Ayla](native-prehistory-ayla-snes-validation.md): SNES world saves Save38–Save41 at story `78`–`7B` with strict fresh reloads. These are corpus inputs (M2), not conversion ownership.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
   flags unchanged. These native controls grant no conversion ownership.

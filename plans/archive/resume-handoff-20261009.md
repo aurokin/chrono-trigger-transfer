@@ -71,7 +71,7 @@ require new reviewed revision/source/config bindings.
    ordinary summit saves and fresh reloads before either summit return.
 6. Validate both summit return orders and receivers, then implement and validate
    separate Medal/Hilt transport families. Later campaign and independent release
-   gates remain in [the completion ledger](project-completion.md).
+   gates remain in [the completion ledger](../project-completion.md).
 
 Gameplay, original map `086`, audio, later story, full exact replay and whole
 campaign acceptance remain separate. A software check does not close them.

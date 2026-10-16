@@ -41,9 +41,19 @@ grinding and walkthrough progress are not evidence work.
 Validation runs against a corpus of paired native SNES/DS saves spread across the
 shared campaign. Raw saves stay under `local-data/corpus/`, which is ignored. The
 committed manifest `data/sample_corpus.json` records each save's hash, story
-counter, platform, provenance and pairing. Saves can come from earlier native
-runs, community collections or one fast playthrough. Edited saves need a clear
-label and cannot be the only evidence for a sample point.
+counter, platform, provenance and pairing. Edited saves need a clear label and
+cannot be the only evidence for a sample point.
+
+Source saves in this order:
+
+1. Existing data: earlier native runs on disk, public community saves, and saves
+   produced by replaying published TAS movies.
+2. Play, only to fill a gap the existing data cannot cover. Each gap is a written
+   question: target story point, platform and stopping condition.
+
+Downloaded saves and movies are untrusted data. Each source goes into its own
+directory under `local-data/corpus/incoming/<source>/`, and only the repository
+adapters read the files.
 
 ## Budgets and hygiene
 

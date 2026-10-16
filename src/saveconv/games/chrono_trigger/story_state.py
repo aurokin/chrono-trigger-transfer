@@ -236,8 +236,11 @@ def settled_slot_sha256(slot: bytes, format_id: StoryFormat) -> str:
     return sha256(settled).hexdigest()
 
 
-def world_save_problems(record: StoryRecord) -> tuple[str, ...]:
-    """Return why a record fails the per-platform world-save test (empty when it passes)."""
+def world_save_problems(
+    record: StoryRecord, zero_events: tuple[int, ...] = WORLD_SAVE_ZERO_EVENTS
+) -> tuple[str, ...]:
+    """Return why a record fails the per-platform world-save test (empty when it passes).
+    ``zero_events`` are the events a world save must hold at 0."""
 
     primary = record.locations[0]
     problems: list[str] = []
@@ -245,7 +248,7 @@ def world_save_problems(record: StoryRecord) -> tuple[str, ...]:
         problems.append(f"primary map 0x{primary.map_id:03X} is not a world map (0x1F0..0x1FF)")
     problems.extend(
         f"event 0x{index:03X} is 0x{record.events[index]:02X}, not 0"
-        for index in WORLD_SAVE_ZERO_EVENTS
+        for index in zero_events
         if record.events[index]
     )
     world = record.ds_world

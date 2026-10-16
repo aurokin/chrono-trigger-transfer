@@ -106,6 +106,11 @@ _ERA_BITS: Final[tuple[tuple[int, int, int, int], ...]] = (
     (_DS_SCRIPT_FLAGS, 0x01, 0x08, 0x12),
     (_DS_SCRIPT_FLAGS, 0x06, 0x2E, 0x33),
 )
+# Events a campaign world save must hold at 0: the save-point and song latches. The prison
+# countdown 0x197, which the stricter WORLD_SAVE_ZERO_EVENTS also pins, is route residue: it
+# stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
+# through 0xD5, data/sample_corpus.json), so the campaign carries it like any other event.
+CAMPAIGN_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED)
 # The highest story counter the paired native corpus covers; later sources are refused until
 # paired saves check the DS-only bytes and events beyond it (plans/project-completion.md M2).
 DERIVED_THROUGH: Final[int] = 0x6C
@@ -168,7 +173,10 @@ def _input_failures(
             "campaign story cannot be combined with checkpoint, story-history, story-crossing, "
             "Silver Points or household transfer"
         )
-    reasons.extend(f"campaign source is not a world save: {p}" for p in world_save_problems(source))
+    reasons.extend(
+        f"campaign source is not a world save: {p}"
+        for p in world_save_problems(source, CAMPAIGN_ZERO_EVENTS)
+    )
     if source.events[_COUNTER] > DERIVED_THROUGH:
         reasons.append(
             f"campaign source counter 0x{source.events[_COUNTER]:02X} is past the paired native "
@@ -424,7 +432,10 @@ def output_failures(
     ):
         if actual != expected:
             reasons.append(f"campaign output {label} differ from the source")
-    reasons.extend(f"campaign output is not a world save: {p}" for p in world_save_problems(record))
+    reasons.extend(
+        f"campaign output is not a world save: {p}"
+        for p in world_save_problems(record, CAMPAIGN_ZERO_EVENTS)
+    )
     return reasons
 
 

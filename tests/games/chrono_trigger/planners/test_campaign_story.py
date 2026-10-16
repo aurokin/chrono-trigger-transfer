@@ -300,3 +300,18 @@ def test_campaign_zeroes_the_ds_script_block_engine_bytes_and_key_flags() -> Non
     slot = ds.extract_slots(output)[TEMPLATE_SLOT].data
 
     assert (slot[0x2140], slot[0x43A], slot[0xBB7]) == (0, 0, 0)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_campaign_carries_a_residual_prison_countdown_but_refuses_a_save_latch(
+    fmt: StoryFormat,
+) -> None:
+    source, template = _pair(fmt)
+    base = EVENTS_OFFSET[source.fmt]
+
+    output = write_checked(_plan(_patch(source, {base + 0x197: 0x01}), template), template)
+    extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
+    assert extract(output)[TEMPLATE_SLOT].data[EVENTS_OFFSET[fmt] + 0x197] == 0x01
+
+    latched = _plan(_patch(source, {base + 0x1CF: 0x80}), template)
+    assert "event 0x1CF is 0x80, not 0" in _error(latched)

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "updated": "2026-10-16",
-  "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based.",
+  "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based. save_kind uses the campaign world-save rule (planners/campaign_story.py CAMPAIGN_ZERO_EVENTS).",
   "points": [
     {
       "id": "fair_pre",
@@ -669,6 +669,246 @@
   ],
   "unpaired": [
     {
+      "id": "enhasa_finalbattle_s3",
+      "counter": "0x08",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie27-FinalBattle/27 - The Final Battle.srm",
+      "slot": 3,
+      "sha256": "346cce14de951da21e62fc438de00b0cf8be8ff60e9ed16b79625c83767fa0be",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_millennialfair_s1",
+      "counter": "0x08",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie01-MillennialFair/01 - The Millennial Fair.srm",
+      "slot": 1,
+      "sha256": "4cdcd05ec521404f8310cf268e3658185c445f7dd092d1e020c930db041da833",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_queenreturns_s1",
+      "counter": "0x0C",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie02-QueenReturns/02 - The Queen Returns.srm",
+      "slot": 1,
+      "sha256": "0a3b9ef03cc0ba5fc2c04726668f6355aaa64033c3e80cbdbb4330524c49b7c3",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_kidnapping_s1",
+      "counter": "0x0C",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave01-kidnapping/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_queengone_s1",
+      "counter": "0x12",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie03-QueenGone/03 - The Queen is Gone.srm",
+      "slot": 1,
+      "sha256": "02f093232f0222545412eed90b3eb66105f4d4bfe149e49109e14abd0f8f8914",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_kidnapping_s2",
+      "counter": "0x12",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave01-kidnapping/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_wereback_s1",
+      "counter": "0x27",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie04-WereBack/04 - We're Back!.srm",
+      "slot": 1,
+      "sha256": "5f900f6a05378f18efecbc53b506a336bf482e7ddaefa2678b668ca792ec3357",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_thetrial_s1",
+      "counter": "0x2D",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie05-TheTrial/05 - The Trial.srm",
+      "slot": 1,
+      "sha256": "e589547aa631116ed68793d95eb3cad603be381543e187e00791f1f373bf3eb3",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_kidnapping_s3",
+      "counter": "0x2D",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave01-kidnapping/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_future_s1",
+      "counter": "0x2E",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave02-future/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "f0c389d7d68cafacffc8d80c6232866f957fa4031945627a0932fbd0b880cae4",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_beyondruins_s1",
+      "counter": "0x33",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie06-BeyondRuins/06 - Beyond the Ruins.srm",
+      "slot": 1,
+      "sha256": "98be5940d6024fffe03ec1d962f2ab3e66e2d7771a5e4ec7d1cc0d4ec129a349",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_future_s2",
+      "counter": "0x33",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave02-future/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "f0c389d7d68cafacffc8d80c6232866f957fa4031945627a0932fbd0b880cae4",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_future_s3",
+      "counter": "0x35",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave02-future/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "f0c389d7d68cafacffc8d80c6232866f957fa4031945627a0932fbd0b880cae4",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_future_more_s1",
+      "counter": "0x37",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave03-future_more/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "ac1153fd3fe7fa5b310636c135d5fd2e0fb2b86de154ef5e152aaa22f6a6980b",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_factoryruins_s1",
+      "counter": "0x3C",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie07-FactoryRuins/07 - The Factory Ruins.srm",
+      "slot": 1,
+      "sha256": "f111d3478a5c0ce20636ccf6d9388ce4be350baaf2b7f3529c09018eafad06a8",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_future_more_s2",
+      "counter": "0x3C",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave03-future_more/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "ac1153fd3fe7fa5b310636c135d5fd2e0fb2b86de154ef5e152aaa22f6a6980b",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_endoftime_s1",
+      "counter": "0x49",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie08-EndofTime/08 - The End of Time.srm",
+      "slot": 1,
+      "sha256": "9c2fc1a763f304112e0cfff2b84397f82df080e321454f7a8b335264d623802c",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_future_more_s3",
+      "counter": "0x4D",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave03-future_more/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "ac1153fd3fe7fa5b310636c135d5fd2e0fb2b86de154ef5e152aaa22f6a6980b",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_villageofmagic_s1",
+      "counter": "0x4E",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie09-VillageofMagic/09 - The Village of Magic.srm",
+      "slot": 1,
+      "sha256": "3cfe327b2853e06e4f83c97d10df955f676a14dca45335cd7b6e71f8c848a723",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_heroappears_s1",
+      "counter": "0x54",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie10-HeroAppears/10 - The Hero Appears.srm",
+      "slot": 1,
+      "sha256": "7ec4a380ae076e93ab8612fbd988bafd4a150257e5c6bed1a6ccbb664774328e",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_masamune_s1",
+      "counter": "0x54",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave04-masamune/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "9cb1008cbeef332f08fc01b5914673afa18f5a0f45ab549d7ab5f9efb98a1c57",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_masamune_s2",
+      "counter": "0x5A",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave04-masamune/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "9cb1008cbeef332f08fc01b5914673afa18f5a0f45ab549d7ab5f9efb98a1c57",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_tatandfrog_s1",
+      "counter": "0x5D",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie11-TatandFrog/11 - Tata and the Frog.srm",
+      "slot": 1,
+      "sha256": "a869744b866137aced06f62cbc19dff445c3bd7f42a86b7446a06a3f48cdfe6f",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_rareredrock_s1",
+      "counter": "0x6C",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie12-RareRedRock/12 - The Rare Red Rock.srm",
+      "slot": 1,
+      "sha256": "6a98e05f18ebb817c6e03ea93b7cb111f72c93b024f3992a1acf060687288daf",
+      "save_kind": "field"
+    },
+    {
       "id": "snes_save35_6C",
       "counter": "0x6C",
       "platform": "snes-raw",
@@ -677,6 +917,16 @@
       "slot": 1,
       "sha256": "07c8417f255daea693d902761231a86c5965dd977e0efe8bdfb92ad9efed1133",
       "save_kind": "world"
+    },
+    {
+      "id": "srm_masamune_s3",
+      "counter": "0x6C",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave04-masamune/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "9cb1008cbeef332f08fc01b5914673afa18f5a0f45ab549d7ab5f9efb98a1c57",
+      "save_kind": "field"
     },
     {
       "id": "snes_save37_prehistory",
@@ -689,6 +939,16 @@
       "save_kind": "world"
     },
     {
+      "id": "enhasa_footstepsfollow_s1",
+      "counter": "0x78",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie13-FootstepsFollow/13 - Footsteps! Follow!.srm",
+      "slot": 1,
+      "sha256": "7b75789f008e001c06090d0100ec80217f877cc00114de5f922b20140f8c3e91",
+      "save_kind": "world"
+    },
+    {
       "id": "snes_save38_ayla",
       "counter": "0x78",
       "platform": "snes-raw",
@@ -696,6 +956,16 @@
       "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
       "slot": 1,
       "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_prehistoric_s1",
+      "counter": "0x78",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "47a70b58b8ff06a36d242c0543a321c7ba51ee0d4824da4e7bfa7d1836b0c69c",
       "save_kind": "world"
     },
     {
@@ -727,6 +997,496 @@
       "slot": 1,
       "sha256": "b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8",
       "save_kind": "world"
+    },
+    {
+      "id": "srm_prehistoric_s2",
+      "counter": "0x7B",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "47a70b58b8ff06a36d242c0543a321c7ba51ee0d4824da4e7bfa7d1836b0c69c",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_masamune_s1",
+      "counter": "0x7E",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie14-Masamune/14 - The Masamune!.srm",
+      "slot": 1,
+      "sha256": "89576a0583c0b42eb69b8e97681f1443ade95950451a52645a8ecb4c6f45ce90",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_prehistoric_s3",
+      "counter": "0x7E",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "47a70b58b8ff06a36d242c0543a321c7ba51ee0d4824da4e7bfa7d1836b0c69c",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_magus_castle_s1",
+      "counter": "0x84",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave06-magus_castle/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "be9d3a826a5e5a1ded1cbf67c79697e92d80113c5fea32ecd7b0880bf882b2f2",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_magus_castle_s2",
+      "counter": "0x87",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave06-magus_castle/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "be9d3a826a5e5a1ded1cbf67c79697e92d80113c5fea32ecd7b0880bf882b2f2",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_maguscastle_s1",
+      "counter": "0x88",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie15-MagusCastle/15 - Magus' Castle.srm",
+      "slot": 1,
+      "sha256": "2a813bb839e688fa1dd86edc66ad923672cde684bb80da1c578b4f7d70433e59",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_magus_castle_s3",
+      "counter": "0x88",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave06-magus_castle/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "be9d3a826a5e5a1ded1cbf67c79697e92d80113c5fea32ecd7b0880bf882b2f2",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_azala_s1",
+      "counter": "0x89",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave07-azala/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "54940340fbaa8679c168c54c68a02a3070b6051242552787b3efa68917ff6ce6",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_forwardtopast_s1",
+      "counter": "0x8D",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie16-ForwardtoPast/16 - Forward to the Past.srm",
+      "slot": 1,
+      "sha256": "afaa7b37b21d5f217824e79fbee754feee78aa0f25b1e6ee464a9a81ef148584",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_azala_s2",
+      "counter": "0x8E",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave07-azala/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "54940340fbaa8679c168c54c68a02a3070b6051242552787b3efa68917ff6ce6",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_unnaturalsel_s1",
+      "counter": "0x93",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie17-UnnaturalSel/17 - Unnatural Selection.srm",
+      "slot": 1,
+      "sha256": "703caca493074e9f9bf53f24e074c1a12d0929632c2c1ed1366fb1b41410dc1f",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_azala_s3",
+      "counter": "0x93",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave07-azala/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "54940340fbaa8679c168c54c68a02a3070b6051242552787b3efa68917ff6ce6",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_zeal_s1",
+      "counter": "0x98",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave08-zeal/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "26882898207d8f8e186ff02cc264b0baf882629b158a1bee4ff3f492f55f8bf0",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_magickingdom_s1",
+      "counter": "0x9F",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie18-MagicKingdom/18 - The Magic Kingdom.srm",
+      "slot": 1,
+      "sha256": "78854f621179d2980692df5e9632b42e56f44203ec15afba5214c3b5fc9af387",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_zeal_s2",
+      "counter": "0x9F",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave08-zeal/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "26882898207d8f8e186ff02cc264b0baf882629b158a1bee4ff3f492f55f8bf0",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_breaktheseal_s1",
+      "counter": "0xAB",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie19-BreaktheSeal/19 - Break the Seal!.srm",
+      "slot": 1,
+      "sha256": "00a85ee0d38f89233e5786a53bd7ea388e379aa44ddbdf3f11554a2c2b788f51",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_epoch_s1",
+      "counter": "0xAB",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave09-epoch/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "880c10cdc6319c52aef8deab3d030e957cfae5389a0f000acb6ed84b7e7c0ae9",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_zeal_s3",
+      "counter": "0xAB",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave08-zeal/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "26882898207d8f8e186ff02cc264b0baf882629b158a1bee4ff3f492f55f8bf0",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_epoch_s2",
+      "counter": "0xAE",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave09-epoch/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "880c10cdc6319c52aef8deab3d030e957cfae5389a0f000acb6ed84b7e7c0ae9",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_guruonmtwoe_s1",
+      "counter": "0xB4",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie20-GuruonMtWoe/20 - The Guru on Mt.Woe.srm",
+      "slot": 1,
+      "sha256": "24ab7e74ca00afc712e1113609d44869be6211d9e3335fc842d98f6d6b14bcb5",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_epoch_s3",
+      "counter": "0xB4",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave09-epoch/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "880c10cdc6319c52aef8deab3d030e957cfae5389a0f000acb6ed84b7e7c0ae9",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_whatliesbeyond_s1",
+      "counter": "0xBB",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie21-WhatLiesBeyond/21 - What Lies Beyond.srm",
+      "slot": 1,
+      "sha256": "42af0a4746005c3a8147f810fa22b02e03e24da24322cbad0fd9b5be4ac8ad9d",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_lavosbeckons_s1",
+      "counter": "0xBD",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie22-LavosBeckons/22 - Lavos Beckons.srm",
+      "slot": 1,
+      "sha256": "ec914d50dde61764c67c0f4fc122cfbfbb008ba0f9063e083417a3e83869eb58",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_ocean_palace_s1",
+      "counter": "0xBD",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "e170e5142c3e9e45151a4b0a88d50eae18236089c7ba6edc118fab3aee598f8a",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_ocean_palace_s2",
+      "counter": "0xC6",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "e170e5142c3e9e45151a4b0a88d50eae18236089c7ba6edc118fab3aee598f8a",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_ocean_palace_s3",
+      "counter": "0xC6",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "e170e5142c3e9e45151a4b0a88d50eae18236089c7ba6edc118fab3aee598f8a",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_thenewking_s1",
+      "counter": "0xCF",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie23-TheNewKing/23 - The New King.srm",
+      "slot": 1,
+      "sha256": "92498dee527385b8c9712d1d0447d04368f55b882b241f80365bb90ac9fe1912",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_crono_gone_s1",
+      "counter": "0xCF",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_crono_gone_s2",
+      "counter": "0xD2",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_thetimeegg_s1",
+      "counter": "0xD3",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie24-TheTimeEgg/24 - The Time Egg.srm",
+      "slot": 1,
+      "sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_crono_gone_s3",
+      "counter": "0xD4",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests1_s1",
+      "counter": "0xD4",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave12-side_quests1/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "f0f5c466f73b6c1ff53446e19d7db744460fe4542a436221ade8e13623945860",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_fatedhour_s1_1",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie25-FatedHour/25 - The Fated Hour.srm",
+      "slot": 1,
+      "sha256": "e1b89fe15199436644c77774b40f0b2039b486a09f4044765d16e31f6851f6fb",
+      "save_kind": "field"
+    },
+    {
+      "id": "enhasa_fatedhour_s1_2",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie26-FatedHour/26 - The Fated Hour.srm",
+      "slot": 1,
+      "sha256": "aa12bf7feb06bceb51591c76f5615c27820110e53f2135e9cb8caa19522337e2",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_black_omen_s1",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave15-black_omen/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "7cb213e6348d299da7ace4889511f0a6f782c111e5c758176ade402f10d5baec",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_black_omen_s2",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave15-black_omen/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "7cb213e6348d299da7ace4889511f0a6f782c111e5c758176ade402f10d5baec",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_black_omen_s3",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave15-black_omen/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "7cb213e6348d299da7ace4889511f0a6f782c111e5c758176ade402f10d5baec",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_lavos_s2",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_lavos_s3",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_side_quests1_s2",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave12-side_quests1/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "f0f5c466f73b6c1ff53446e19d7db744460fe4542a436221ade8e13623945860",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_side_quests1_s3",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave12-side_quests1/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "f0f5c466f73b6c1ff53446e19d7db744460fe4542a436221ade8e13623945860",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests2_s1",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave13-side_quests2/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "76f5a9833edbc86599b675f6881703439950105ee41d72d34ccb4a8bfb7a397a",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests2_s2",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave13-side_quests2/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "76f5a9833edbc86599b675f6881703439950105ee41d72d34ccb4a8bfb7a397a",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests2_s3",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave13-side_quests2/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "76f5a9833edbc86599b675f6881703439950105ee41d72d34ccb4a8bfb7a397a",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests3_s1",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave14-side_quests3/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "a343f232a6e70a50016f7a4c5990bca2ddbb4eacacd5c1ce9eaaba0419a69df7",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests3_s2",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave14-side_quests3/chrono_trigger.srm",
+      "slot": 2,
+      "sha256": "a343f232a6e70a50016f7a4c5990bca2ddbb4eacacd5c1ce9eaaba0419a69df7",
+      "save_kind": "world"
+    },
+    {
+      "id": "srm_side_quests3_s3",
+      "counter": "0xD5",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave14-side_quests3/chrono_trigger.srm",
+      "slot": 3,
+      "sha256": "a343f232a6e70a50016f7a4c5990bca2ddbb4eacacd5c1ce9eaaba0419a69df7",
+      "save_kind": "world"
+    },
+    {
+      "id": "enhasa_finalbattle_s1",
+      "counter": "0xD6",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
+      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie27-FinalBattle/27 - The Final Battle.srm",
+      "slot": 1,
+      "sha256": "346cce14de951da21e62fc438de00b0cf8be8ff60e9ed16b79625c83767fa0be",
+      "save_kind": "field"
+    },
+    {
+      "id": "srm_lavos_s1",
+      "counter": "0xD6",
+      "platform": "snes-raw",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
+      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+      "slot": 1,
+      "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+      "save_kind": "field"
     }
   ]
 }

@@ -661,7 +661,7 @@ story-crossing, checkpoint, Silver Points or household groups.
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | DS-only history, SNES `0x803..0x815`, opaque bytes | template | Unchanged |
 
-Only world-save sources at counters up to `6C` (the paired corpus) are admitted. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
+Only world-save sources at counters up to `6C` (the paired corpus) are admitted. A campaign world save must hold `0x1CF` and `0x1ED` at 0; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 
 ## DS → SNES boundary
 

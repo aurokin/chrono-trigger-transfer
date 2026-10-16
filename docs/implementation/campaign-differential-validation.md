@@ -42,6 +42,19 @@ All 201 checks pass. Sources past `6C` are refused until paired saves extend the
 - SNES bag order is not preserved; the item multiset is. The existing
   source-inventory profile already sorted the bag this way.
 
+## Public SNES saves
+
+Two public SNES collections from fantasyanime.com were added as unpaired corpus
+entries: 76 non-empty slots at 42 story counters from `08` through `D6`, the final
+battle. 47 are campaign world saves. They pair with DS saves at the same counters
+as those arrive (M2). Every unpaired SNES world save up to `6C` converts to DS and
+carries its story record; later ones are refused by the counter gate.
+
+One playthrough keeps the prison countdown `0x197` at `01` on all 22 of its
+world-map saves from `33` to `D5`. The campaign world-save rule therefore pins only
+the save-point and song latches (`0x1CF`, `0x1ED`) and carries `0x197` like any other
+event. The story-crossing profiles keep their stricter rule.
+
 ## First load smoke (T2)
 
 One converted output was booted on October 16. The source was the native SNES

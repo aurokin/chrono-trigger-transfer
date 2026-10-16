@@ -18,8 +18,10 @@ its original `5D` template, and qualify the receiving consumers in both orders.
 Later native controls have also reached the SNES festival/Ayla story-78 world
 checkpoint, Kino story-7B consumer and two post-load forest battles, including
 the southern world exit, with normal Saves38/39/40/41 and strict fresh reloads
-([evidence](../implementation/native-prehistory-ayla-snes-validation.md)). Its DS
-festival/Ayla counterpart, Reptite Lair, Gate Key recovery, repair and both
+([evidence](../implementation/native-prehistory-ayla-snes-validation.md)). Fresh
+Save41 play reaches paired cave map 11D through an observed mound interaction;
+post-arrival control and a new normal save remain open. Its DS
+festival/Ayla counterpart, Gate Key recovery, repair and both
 converted prehistoric routes remain open. The native DS route has separately
 reached paired story6F after both introductory scripted battles; its normal
 Save36 and fresh reload remain open

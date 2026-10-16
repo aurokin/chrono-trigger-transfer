@@ -26,9 +26,12 @@ advances 78→7B and returns to ordinary world control. A fresh Save39 forest ba
 consumer earns 126 EXP / 4 TP / one Feather, returns to the world and persists through
 Save40 and a strict reload. Its fresh Save40 consumer clears a second forest
 battle (165 EXP / 4 TP / Petal / Fang), exits south and passes normal Save41 plus
-another strict ten-region fresh reload. Reptite Lair and Gate Key recovery remain
-open. The DS festival/Ayla counterpart and
-converted prehistoric families remain unverified; no transport ownership expands.
+another strict ten-region fresh reload. Its fresh Save41 consumer reaches cave
+maps 11B/11C and falls through a source-compatible mound to paired map 11D
+(20,35,1); all nine non-location saved regions hold against Save41. Post-arrival
+control, a new normal save, Gate Key recovery and repair remain open. The DS
+festival/Ayla counterpart and converted prehistoric families remain unverified;
+no transport ownership expands.
 
 ## Implemented capabilities
 

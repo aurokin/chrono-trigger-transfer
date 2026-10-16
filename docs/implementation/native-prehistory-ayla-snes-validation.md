@@ -168,8 +168,39 @@ captured regions hold.
 A distinct process is qualified before its first boot input and loads only the
 frozen Save41 bytes. The original six-input/604-frame boot and eleven full-width
 reads pass the strict ten-region comparison with **no cleanup exception**. Its
-owned image shows the Forest Maze world entrance. Gameplay after that fresh
-Save41 load is not yet accepted; Reptite Lair and Gate Key recovery remain open.
+owned image shows the Forest Maze world entrance. The separately qualified cave
+consumer below now establishes gameplay after that fresh load; Gate Key recovery
+and repair remain open.
+
+## Fresh Save41 cave consumer
+
+Ordinary play from the strict fresh Save41 process reaches cave map **11B**,
+then takes the original navigated exit into **11C**. The entrance evidence retains
+two negatives: an initial unmatched world-entry attempt emitted no A, and the
+next guarded entrance attempt hit its finite cap after one matched A. A separate
+neutral render and full paired capture establish 11B (6,7,5). Only ten location
+bytes differ from Save41; all nine other saved regions hold exactly.
+
+In 11C, six bounded neutral observations show no mound in the current camera.
+A later, separately declared observation shows a new mound. Full paired locals
+agree with the source interaction coordinates (26,17); this compatibility alone
+does not establish script invocation. The first A from a farther-north position
+produces no transition and remains negative. A new original three-input approach
+reaches (26.562,17.059). One new A interaction produces black, and a separate
+neutral render shows a lower cave room with the party and a blue creature.
+
+At frame **4001**, two original eleven-region captures agree byte-for-byte.
+Their current primary tuple is **11D (20,35,1)**, consistent with the source fall
+branch. Story **7B**, inventory, characters, roster, joined state, events, gold,
+names, techs and count **41** remain exact against frozen Save41; only ten
+location bytes differ. Runtime locals remain unowned. The file-only audit retains
+its initial incorrect unchanged-journal assertion and separately verifies exactly
+the two original capture records, with zero input or image during the pair.
+
+The receiving map name and post-arrival control are unverified. No normal save
+after the fall, Gate Key recovery, repair, material consumption or converted
+prehistoric acceptance is claimed. All new scopes are closed, unused allowances
+retired, and the final paired record independently reopened.
 
 ## Evidence and remaining work
 

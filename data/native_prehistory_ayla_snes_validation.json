@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-10-15",
-  "observed_through_UTC": "2026-10-16 00:00:19 UTC",
+  "observed_through_UTC": "2026-10-16 01:14:01 UTC",
   "scope": "Native SNES festival, Dreamstone/Gate Key exchange, Ayla recruitment, Kino and two post-load forest battles; normal world Saves38/39/40/41 and strict fresh-process reloads.",
   "status": "native_bounded_producer_save_and_exact_reload",
   "source_revision": "2af3dddeeb2af940ffe4ea13ec465de42cda0a77",
@@ -954,7 +954,7 @@
         "fresh_child_qualified_before_first_input": true
       },
       "fresh_world_image": true,
-      "gameplay_after_Save41_reload": false
+      "gameplay_after_Save41_reload": true
     },
     "retained_negatives": [
       "Two original southward navigation windows stopped before the battle; neither was retroactively accepted. A new postbattle scope took the south exit.",
@@ -963,6 +963,231 @@
       "Fresh-reload metadata initially labeled a historical live-journal reference as a reusable beforeboot prefix. Additive v2 archives the exact original prefix bytes and preserves the v1 metadata negative, with no additional RPC or acceptance exception."
     ],
     "Reptite_Lair_or_Gate_Key_recovery": false,
+    "repair_or_material_consumption": false,
+    "converted_boundary": false,
+    "new_write_ownership": false
+  },
+  "fresh_Save41_cave_consumer": {
+    "sources": {
+      "first_entry_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T772-world11B-entry-20261016T0017-v1-closed.json",
+        "sha256": "4375101e0041084e86582852c75757430570bd58789c7605e34b345147b29ea6",
+        "bytes": 3124
+      },
+      "neighbor_approach": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T928-world-neighbor11-approach-20261016T0019-v1-closed.json",
+        "sha256": "ba550ebe1e91a6cecf80ce2de267f99ed21ccd58189cf63223ab0e249e5f511f",
+        "bytes": 1982
+      },
+      "entry_cap_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T976-world11B-neighbor11-entry-20261016T0022-v1-closed.json",
+        "sha256": "9f96b34aed7e07fd93e3ba86dac1cf5b988d92d3d2925ee5f2c7930eba36496a",
+        "bytes": 2720
+      },
+      "cave_render": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1262-entry-black-render-20261016T0024-v1-closed.json",
+        "sha256": "d59ff0ecedcbcaee9dab2958e491d4890b7a64daba324a0e69449397cba34337",
+        "bytes": 3062
+      },
+      "cave_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave-entry-RAW-20261016T0026-v1-capture2-qualified.json",
+        "sha256": "42e01581a3b0a1bdfe54208b09929b79271f0dcb5d091b8bf334d63340933eec",
+        "bytes": 5594
+      },
+      "cave_analysis": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave-entry-RAW-20261016T0026-v1-vs-Save41-analysis.json",
+        "sha256": "e8d32853d2d7088aa99aeb5db9ba8a358d0454342c429687e031f1cfc90da48b",
+        "bytes": 3372
+      },
+      "cave_pair_closed": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave-entry-RAW-20261016T0026-v1-closed.json",
+        "sha256": "c169d6b105a16bad55bcbcfc92a4c31308c4c8a96e7089facb53c7eb048d9877",
+        "bytes": 1701
+      },
+      "inner_map_walk": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1382-cave11B-exit11C-20261016T0028-v1-closed.json",
+        "sha256": "e6a757823cb60cfa3f2c6529084f9b5548d7c9f673469ae6c665057fa0c4a80a",
+        "bytes": 3363
+      },
+      "inner_waypoint": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1744-map11C-inner-waypoint-20261016T0033-v1-closed.json",
+        "sha256": "3e21c29d938d3cd30756dfe9080d137a60e8992aa06f7f820747d9a283b18264",
+        "bytes": 2442
+      },
+      "no_visible_mound_observation": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T1900-map11C-burrow-observation-20261016T0036-v1-closed.json",
+        "sha256": "278c73d69815f3a6c6056b8869819dfcb3c8517e74830a14511dae2691c5d985",
+        "bytes": 16417
+      },
+      "mound_observation": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T2620-map11C-long-burrow-observation-20261016T0051-v1-closed.json",
+        "sha256": "58d2718677a8d697b81db5e803f52b14c663cd8a726823cb9e3da5e2cec94458",
+        "bytes": 5108
+      },
+      "mound_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3580-map11C-mound-RAW-20261016T0055-v1-capture2-qualified.json",
+        "sha256": "69b5002095c77a806a961d23218d8a854009d2a42b59f237728144f18044bff9",
+        "bytes": 5624
+      },
+      "mound_source_compatibility": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3580-map11C-mound-north-approach-20261016T0059-v1-source.json",
+        "sha256": "a91e9ca5f9225efe9be095d898caf165fa882edcc8508f6cd10570aa66e2c025",
+        "bytes": 1625
+      },
+      "farther_interaction_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3613-mound-single-interaction-20261016T0107-v1-closed.json",
+        "sha256": "b3fd7a62edc7adcd149b9b060c7e2a0521d3dc6f4ec980fde0a0c0b8a02ad4de",
+        "bytes": 3117
+      },
+      "contact_approach": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3737-mound-contact-approach-20261016T0108-v1-closed.json",
+        "sha256": "c0ac106b3a8e8bca47465cff9ac58e323db233cf003f57092ba8778dc9030957",
+        "bytes": 2036
+      },
+      "contact_image": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3757-mound-contact-SHOT-20261016T0109-v1-closed.json",
+        "sha256": "43e53a0a566d4837453e6f083269c4dc8daa24fb67661a723d528647a63f1ecc",
+        "bytes": 1370
+      },
+      "contact_interaction": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3757-mound-contact-interaction-20261016T0109-v1-closed.json",
+        "sha256": "ebbd23df8dd4961f36d0e680005c481c1e80a35ef3194f07158d462ee6055f9c",
+        "bytes": 3126
+      },
+      "lower_cave_render": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3881-mound-fall-black-render-20261016T0110-v1-closed.json",
+        "sha256": "4fad4656a25723d8a74725724df714734acd417dcacb0ccff33512cc114ed678",
+        "bytes": 3108
+      },
+      "lower_cave_pair": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-capture2-qualified.json",
+        "sha256": "0450ee7b67397fac5159ca74f0661b40f816bab48dcd7bb6312850629e4d8c28",
+        "bytes": 5595
+      },
+      "lower_cave_analysis": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-vs-Save41-and-mound-analysis.json",
+        "sha256": "21e4618d146ca127101a64e594c15732ba7c3475ff9ab57187ebf59cf7aebe7a",
+        "bytes": 8257
+      },
+      "lower_cave_closed": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-closed.json",
+        "sha256": "901a388afef5be8eb7dd17fd96879949000a3128b8e47ab1dce7d4f6d5621767",
+        "bytes": 2024
+      },
+      "lower_cave_retired": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-retired.json",
+        "sha256": "dfed577dc8741488f7cbbdb62bc4ef3543d1d7b7edd2ce3656ef538fb07dad71",
+        "bytes": 447
+      },
+      "lower_cave_reopen": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-independent-fileonly-reopen.json",
+        "sha256": "577739c627bf31a3c695ef1b070b647b7a8b6f19519602708998017b7033f6a9",
+        "bytes": 669
+      },
+      "capture_journal_audit_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T4001-mound-fall-RAW-20261016T0111-v1-closure-journal-negative.json",
+        "sha256": "4c920494db6ee94e5147682c4d344972b7922fbc7eaf97dcf607cd77467f0886",
+        "bytes": 337
+      },
+      "contact_closer_filename_negative": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/root-T3737-mound-contact-approach-20261016T0108-v1-closer-filename-negative.json",
+        "sha256": "7de3fbe5f412b155f8313c64ee235bf2bb49a6f31c96a32399d15a459eb1c6a0",
+        "bytes": 262
+      }
+    },
+    "origin_frozen_Save41": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Kino-forest-save40-reload-01/frozen/native-Kino-forest-south-world-Save41-v1.srm",
+      "sha256": "b5b89bb21e3fae630496fbbd78d45eb7816451017e7313af64d90c7899f6a5c8",
+      "bytes": 8192
+    },
+    "session": "snes-native-forest-south-save41-reload-01",
+    "snapshot": {
+      "frame": 4001,
+      "inputs": 139,
+      "all_owned_handles_terminal": true
+    },
+    "native_only": true,
+    "entrance": {
+      "original_neighbor_record": 11,
+      "actual_selected_match_before_A": true,
+      "A6_attempts": 1,
+      "original_entry_scope": "NEGATIVE: finite input cap before arrival acceptance",
+      "separate_render_and_pair_qualify_map": "11B",
+      "paired_primary": [
+        6,
+        7,
+        5
+      ],
+      "nine_non_location_saved_regions_exact_Save41": true,
+      "location_changed_bytes": 10
+    },
+    "interior": {
+      "original_navigation_11B_to_11C": "exit-taken",
+      "original_inputs": 26,
+      "original_frames": 242,
+      "coarse_arrival": [
+        23,
+        10
+      ],
+      "new_mound_observed": true,
+      "mound_coords_source_and_full_pair": [
+        26,
+        17
+      ],
+      "source_compatibility_only": "Object16 interaction function invokes Object13 fall chain; source alone did not prove invocation or current control.",
+      "no_visible_mound_in_first_six_N120_images": true,
+      "farther_north_A4_N120": "NEGATIVE: no visible transition",
+      "new_contact_approach": {
+        "map": "11C",
+        "tile": [
+          26,
+          17
+        ],
+        "xy": [
+          26.562,
+          17.059
+        ],
+        "inputs": 3,
+        "frames": 20,
+        "replans": 0
+      }
+    },
+    "lower_cave": {
+      "interaction": "One new A4/N120 from closer pose; black image followed by separate N120 render",
+      "actual_primary_map": "11D",
+      "actual_saved_primary": [
+        20,
+        35,
+        1
+      ],
+      "whole11_RAW_pairs_exact": true,
+      "pair_frame": 4001,
+      "reads": 22,
+      "bytes": 4436,
+      "explicit_status": 2,
+      "pause": 2,
+      "story_held": "7B",
+      "location_changed_bytes_vs_Save41": 10,
+      "nine_other_saved_regions_exact_Save41": true,
+      "owned_image": "Party and blue creature in new lower cave room; no readable dialogue, menu or battle HUD",
+      "actual_map_name": "UNKNOWN",
+      "postarrival_control": "UNVERIFIED",
+      "new_normal_save": false,
+      "paired_capture_inputs_frames_images": {
+        "inputs": 0,
+        "frames": 0,
+        "images": 0
+      }
+    },
+    "retained_negatives": [
+      "Initial record-10 entry attempt did not match an entrance and emitted no A.",
+      "Neighbor record-11 entry emitted one guarded A but its original scope hit the input cap; later rendering and paired location qualify the cave separately.",
+      "Six bounded N120 observations showed no visible mound in the current camera; the later changed terrain is a separate observation, with off-camera history unknown.",
+      "The first mound A from a farther-north pose produced no transition; a new closer approach preceded the successful interaction.",
+      "File-only closure initially rejected the two original capture journal entries; the failure is retained and the corrected audit permits exactly those capture records, with no input or image.",
+      "The route closer initially expected another receipt filename. Exact byte aliases were added file-only; original receipts and the failed closure remain."
+    ],
+    "Gate_Key_recovered": false,
     "repair_or_material_consumption": false,
     "converted_boundary": false,
     "new_write_ownership": false

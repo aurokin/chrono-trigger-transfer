@@ -1,6 +1,7 @@
 # October 15 continuation checkpoint
 
-Checkpoints and observations through 00:01 UTC on October 16 (October 15 in Denver).
+SNES cave checkpoint through 01:14 UTC on October 16 (October 15 in Denver).
+Other lineages below retain their explicitly dated historical snapshots.
 The project remains a partial transport. No campaign, character-family or
 independent-release gate closed during this checkpoint round.
 
@@ -8,7 +9,26 @@ The [curated SNES Melchior post-load record](../data/native_melchior_postload_sn
 binds the world return, normal Save35 and strict mapped fresh reload separately
 from the earlier examination producer and later unaccepted progression.
 
-## Latest continuation through 00:01 UTC October 16
+## Fresh Save41 cave checkpoint: 01:14 UTC October 16
+
+The strict fresh Save41 process now reaches 11B, takes the original exit into
+11C and interacts with an observed mound. The first farther-north interaction
+is negative; a new closer approach and one A produce a black transition. A
+separate render and full eleven-region pair establish **11D(20,35,1)** at
+**4001/c139**, with no pending native handle. All nine non-location saved regions
+hold against Save41, including story7B, Dreamstone/Gate Key state and count41.
+No normal Save42, post-fall control, named-map acceptance, Gate Key recovery or
+repair is claimed. The original entry-cap negative and file-only audit negatives
+remain in the [record](../data/native_prehistory_ayla_snes_validation.json).
+
+Current session: `snes-native-forest-south-save41-reload-01`, port 55431,
+PIDs 88657/88658, unchanged source HEAD 2af3ddd. Final closure/reopen:
+`root-T4001-mound-fall-RAW-20261016T0111-v1-closed.json` and
+`root-T4001-mound-fall-RAW-20261016T0111-v1-independent-fileonly-reopen.json`.
+Check the live journal before further input; later scopes can supersede this
+snapshot. No converter ownership or project-level gate closes.
+
+## Historical continuation through 00:01 UTC October 16
 
 Native SNES now has a strict fresh **Save41** at the southern Forest Maze world
 entrance, **1F3(68,95,1)**. The fresh Save40 consumer wins the Kilwala/Winged Ape

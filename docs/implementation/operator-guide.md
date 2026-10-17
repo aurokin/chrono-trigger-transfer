@@ -8,6 +8,8 @@ For planned work, see the [roadmap](../overview/roadmap.md).
 
 Read in order for a first conversion, or jump to:
 
+- [Continue a playthrough on the other platform](#continue-a-playthrough-on-the-other-platform):
+  the campaign profiles, which carry story progress as well as player state.
 - [Preview and write](#preview-and-write): inputs, profiles and both directions.
 - [Read the report](#report-shape): losses, preservation and continuation labels.
 - [Restoration sidecars](#restoration-sidecars): lost values across return trips.
@@ -17,6 +19,39 @@ Read in order for a first conversion, or jump to:
   [experimental checkpoints](#opt-in-cathedral-checkpoint-profiles): narrower contracts.
   The per-step story profiles are [retired](#retired-story-history-and-crossing-profiles).
 - [Research and validation](#offline-inventory-fixture-validation): fixture checks and developer tools.
+
+## Continue a playthrough on the other platform
+
+To pick up the source game where you left off, use the experimental campaign profiles.
+They carry the whole story state of the source save (events, location, party and key
+items) together with the player state. Any save of the destination game works as the
+template; it supplies only DS-only history (DS minimap, bestiary, DS-exclusive dungeon
+progress) and the other slots.
+
+```sh
+uv run ct-convert snes-to-ds \
+  --snes source.srm --snes-slot 1 \
+  --ds-template my-ds-save.sav --ds-slot 1 \
+  --target-profile chrono_trigger.ds.campaign_experimental \
+  --out continued.sav --json-report forward.report.json
+
+uv run ct-convert ds-to-snes \
+  --ds source.sav --ds-slot 1 \
+  --snes-template my-snes-save.srm --snes-slot 1 \
+  --target-profile chrono_trigger.snes.campaign_experimental \
+  --out continued.srm --json-report reverse.report.json
+```
+
+- The source must be saved on the world map or on a save point, at any point up to
+  the final battle. Saves taken during the Blackbird confiscation are refused.
+- The report's `story.stage` is `campaign`, and `story.writes` lists every story write.
+  SNES save counts above 99 clamp to the DS maximum and are reported as a loss; the
+  restoration sidecar written next to `--out` restores them on a later return.
+- A few locations behave as they do natively after loading: a save recorded one tile
+  off its save point loads off the tile, and the DS hides the Tyranno Lair save point
+  until its floor switch is pressed.
+- What is verified, and how, is in the
+  [campaign validation record](campaign-differential-validation.md).
 
 ## Preview and write
 

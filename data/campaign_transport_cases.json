@@ -1,0 +1,2025 @@
+{
+ "version": 1,
+ "purpose": "Campaign profile outputs frozen for release_check; T1 tests verify them.",
+ "cases": [
+  {
+   "id": "campaign-snes-to-ds-fair_pre",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+    "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "3c8ebdbb72f87c0829e2b85105a9e3922b929b9149664b9905892bc2b8787e32"
+  },
+  {
+   "id": "campaign-ds-to-snes-fair_pre",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "9108b864eff8a7be55c12af80ca5778f575c9c17cbf7481c7d1f56e0bc9092a3"
+  },
+  {
+   "id": "campaign-snes-to-ds-fair_check_first",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/fair-history-next-20260927/snes-runtime/check-first.srm",
+    "sha256": "dae89b636c30591c3795270e53eaf4c0ab6c7fbfc0139b9ac1cfe1d1d1fa5ad1",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "b9a9179d0606380a1f28c3b0f617e80c074c1989b1759a7dede9c5a45f49e16f"
+  },
+  {
+   "id": "campaign-ds-to-snes-fair_check_first",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+    "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "a5a1d6f7a99c784ab6ebbd9f19e97199afbfc24a32041dc363d3324693c66a7b"
+  },
+  {
+   "id": "campaign-snes-to-ds-fair_silver_cap",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-cap-game-saved.srm",
+    "sha256": "4b183dea45a5d184c0a621d61d45dc80de3d896ee336aa192a1d279d1fe712eb",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "f3829cff7f624bc12d9c21ecd229ded5a00a3e021a21485f3de2a9ebbf43b12d"
+  },
+  {
+   "id": "campaign-ds-to-snes-fair_silver_cap",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+    "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "cb6603789d917dc2f72ae5eb79fe4612c005406f950b92f1f36eecab1546e0c0"
+  },
+  {
+   "id": "campaign-snes-to-ds-fair_silver_spent",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/snes/silver-spent-confirmed.srm",
+    "sha256": "b53b138a48bae78437a4542f0f5ebac919ba7ee2040577d5a3082abebd2042ee",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "04c8c74ddb5d7598b017cf40831eb6c1a7388c21b850710110e6f7f53fab3b9d"
+  },
+  {
+   "id": "campaign-ds-to-snes-fair_silver_spent",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+    "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {},
+   "expected_output_sha256": "3b217f9a7d6ec8f75b17ba7fc0ca46eeb18ee7f862f8d9d79bd077aa1129083f"
+  },
+  {
+   "id": "campaign-snes-to-ds-fair_household_entry",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/ct021-native-pairing-20260930/snes-03/frozen/snes-entry2-saved.srm",
+    "sha256": "c8ce697d245981bee13e1c1fbb9be79d78468ebbce5091e12438d9454c3f0506",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1
+   },
+   "expected_output_sha256": "99d1722c64d483cbfce3ecee59ae75a0321d52b7f196cdaeb4cf327a33f7bdec"
+  },
+  {
+   "id": "campaign-ds-to-snes-fair_household_entry",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+    "sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1
+   },
+   "expected_output_sha256": "f46f70c33e1a565b3abf42f1a68bbdbbdef535a549e05b23ca8c241b27628a73"
+  },
+  {
+   "id": "campaign-snes-to-ds-pre_frog_templates",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-before.srm",
+    "sha256": "d1c79c29342ad3328e25123356bf19385219a1865ae3ef5705ab22d2fdd03f1e",
+    "slot": 2
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "31": 1,
+    "149": 1,
+    "189": 21,
+    "198": 7
+   },
+   "expected_output_sha256": "70d3e8fec61283e660b5ce01a4a40462a8e6d3ea4dca130b1aa7ddac3d52878e"
+  },
+  {
+   "id": "campaign-ds-to-snes-pre_frog_templates",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+    "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "151": 1,
+    "189": 2
+   },
+   "expected_output_sha256": "3aad0827e69642d7555670e3caca0d80cfb6533471f9d7342c6317ea00c2d5e8"
+  },
+  {
+   "id": "campaign-snes-to-ds-post_lucca",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/lucca-world.srm",
+    "sha256": "39b69a2f8c77b141e1a28c27ffe3ce1bffa83e3ca74ba6b76965c7e72abfb5f9",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 1
+   },
+   "expected_output_sha256": "78dc7af117a976b20925591fd3ac31726ff6d71bb5f391b48d9260eb9f327dd5"
+  },
+  {
+   "id": "campaign-ds-to-snes-post_lucca",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+    "sha256": "ff8b029a6730a7b7f26e90fdf741d5389cb5fb3fbb805aa992002fd46cd2a7ea",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "189": 18
+   },
+   "expected_output_sha256": "fec387b8985f8797dc8bdc55c6c0658b3fd1126b1d734c426c5eceee8189ac8c"
+  },
+  {
+   "id": "campaign-snes-to-ds-lucca_l4",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/snes-native-l4.srm",
+    "sha256": "97d9f0070eb91c005a48d7f567f6767c4070f95e0c7336c38a2e0389b7a11faf",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 6
+   },
+   "expected_output_sha256": "e73a028ae3b57cf808041d728466b0144b2d44135275a8931ab755a2f8867a6f"
+  },
+  {
+   "id": "campaign-ds-to-snes-lucca_l4",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+    "sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 24
+   },
+   "expected_output_sha256": "63d97600032f21f9154b0e5f0d9f28df7d618a963db49ff26b18de0794af8748"
+  },
+  {
+   "id": "campaign-snes-to-ds-post_organ",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+    "sha256": "c78a664287a3bc64958dc5628f44307325f326b5c9058533f415354e6e093250",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 12
+   },
+   "expected_output_sha256": "1e554c3bbccde3b4a4104c84359b734363dbf4a9fd71256feec282ca69e24d33"
+  },
+  {
+   "id": "campaign-ds-to-snes-post_organ",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+    "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 18
+   },
+   "expected_output_sha256": "c88a5fd3ebfcb84f046d048dccb038d4e3524797e34de75209ed81c4888108c1"
+  },
+  {
+   "id": "campaign-snes-to-ds-post_organ_older",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/character-fidelity-20260921/story-snes-after.srm",
+    "sha256": "3228411f36abea0dcfc71905e4a0eb442927b2e21fed36bc14d5989330c809fa",
+    "slot": 2
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "31": 1,
+    "149": 1,
+    "189": 21,
+    "198": 7
+   },
+   "expected_output_sha256": "9ba3938c59a0727e15e3cf7511613983b7a36dfe68bde4c60d6451aabeba8d51"
+  },
+  {
+   "id": "campaign-ds-to-snes-post_organ_older",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+    "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "151": 1,
+    "189": 18,
+    "200": 2
+   },
+   "expected_output_sha256": "8b68f00c0b1c742ce3e97515e61ee3adfe92eaf930cb1f63eaf98d9b37cae546"
+  },
+  {
+   "id": "campaign-snes-to-ds-post_rescue",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/rescue-world.srm",
+    "sha256": "6819eb7f22e9bfb87858fb3ad544aacbcb76e75ef918772240f00af8f675f73d",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 1,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "4ee82bb5c1dd182f9d125c8888b198c913584f83d5244b6fd50963a23933a4fb"
+  },
+  {
+   "id": "campaign-ds-to-snes-post_rescue",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+    "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 4,
+    "199": 3
+   },
+   "expected_output_sha256": "9d5883bf2db6ed62502369920ba6a2bc0f208563dbc8e89dd9121d6962233b4a"
+  },
+  {
+   "id": "campaign-snes-to-ds-post_rescue_older",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/snes-post-rescue.srm",
+    "sha256": "28d0121636232da9aab0b02d58be8ed3c9decd0cf381409ce5574ed3551bdb08",
+    "slot": 2
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "31": 1,
+    "149": 1,
+    "151": 1,
+    "189": 7,
+    "198": 7,
+    "199": 2
+   },
+   "expected_output_sha256": "d230047d3b16249795160700a980dda4a1ffb6d9fd0f75333700c40cc748e926"
+  },
+  {
+   "id": "campaign-ds-to-snes-post_rescue_older",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+    "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "151": 1,
+    "189": 2,
+    "199": 2,
+    "200": 1
+   },
+   "expected_output_sha256": "290b0247432eb20f48d19df4afd23d19cc177c1633d7ffcb141f15e8c29fd1ee"
+  },
+  {
+   "id": "campaign-snes-to-ds-post_marle",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/marle-world.srm",
+    "sha256": "677a2b39471ebf35b2b3bbd162c4504baa8ad1f9ce82e13393be7b838e78448f",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 1,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "629335824269d5c1b6af18c778d4e7792b6d1e00f4ac265a0b5d34d7027734be"
+  },
+  {
+   "id": "campaign-ds-to-snes-post_marle",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+    "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 4,
+    "199": 3
+   },
+   "expected_output_sha256": "0bd3a7a18be839a966d1d32cb9ec9e1ffd51a4546238bb928c676861a3db45e5"
+  },
+  {
+   "id": "campaign-snes-to-ds-ko_growth_start",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/ko-growth-20260930/inputs/snes-native-start.srm",
+    "sha256": "cf4faee0b372a0e01f29fd5349bc0b9227d7807b2231666c1eb48e643ba4f489",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "088084f4a0e1291784b252790813352a84ae60b4830b530324a564b37ef73604"
+  },
+  {
+   "id": "campaign-ds-to-snes-ko_growth_start",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+    "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 1,
+    "199": 3
+   },
+   "expected_output_sha256": "2ea70ad38c2c72399916a124b9b76a89468d1c4a8544b05ab0cb77cc5ab8e6be"
+  },
+  {
+   "id": "campaign-snes-to-ds-return_1000",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/return-1000-world.srm",
+    "sha256": "99d8913c1902159bf35a45bcd4cebade86da4dd18dbf9a1379de4cc245019e57",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 3,
+    "192": 1,
+    "199": 3
+   },
+   "expected_output_sha256": "36805f7a95096f934a67deb140862454ef52a191422132d7d2c60d5092c48259"
+  },
+  {
+   "id": "campaign-ds-to-snes-return_1000",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+    "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 4,
+    "199": 3
+   },
+   "expected_output_sha256": "07a38d65df8e944fffb96fc68e6c8f4d5fc62dad9d0c4d04b2e14e8a893ef6c1"
+  },
+  {
+   "id": "campaign-snes-to-ds-prison_before_parcel",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-before-parcel.srm",
+    "sha256": "c158177a8a17141cc4511a5bf9c3fe92f90e92a15151711bc0e332e23bc04dfc",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 3,
+    "192": 1,
+    "199": 3
+   },
+   "expected_output_sha256": "dcaa60632862c51f8610f2e06cb8c517b4a55c439133e5bbe1f3726eb110e0ff"
+  },
+  {
+   "id": "campaign-ds-to-snes-prison_before_parcel",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+    "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 4,
+    "199": 3
+   },
+   "expected_output_sha256": "3be454571b04627f1261072647b3d137a6339f42f5b27359a47ffa9123895cb0"
+  },
+  {
+   "id": "campaign-snes-to-ds-prison_after_parcel",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/snes-runtime/prison-after-parcel.srm",
+    "sha256": "451c3d0473896655707dd0ec97d6bbfa97e566ea3d1cacff6a10812ea95356c2",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 3,
+    "192": 4,
+    "199": 3
+   },
+   "expected_output_sha256": "c3d1e5463d41ef8ecc59503650fb3d3ae548a639823efe67ab42d3bff6c1828f"
+  },
+  {
+   "id": "campaign-ds-to-snes-prison_after_parcel",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+    "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 4,
+    "192": 1,
+    "199": 3
+   },
+   "expected_output_sha256": "7ba1e301e9eb029a78148e7778ad41e72a5cdfccd626b020fe8c987a542a7598"
+  },
+  {
+   "id": "campaign-snes-to-ds-office_l5_l6",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-01/frozen/office.srm",
+    "sha256": "335d30f053fa63f4ab9502932a3a19aa100133e48310c42dc3246098079443fc",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "189": 7,
+    "190": 5,
+    "192": 4,
+    "199": 3
+   },
+   "expected_output_sha256": "370bc4264bd8dca95e5dfa4dbfed2a2fd689392e35fe8895cf76ffe132be3019"
+  },
+  {
+   "id": "campaign-ds-to-snes-office_l5_l6",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+    "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "91": 1,
+    "189": 6,
+    "190": 5,
+    "192": 1,
+    "199": 3
+   },
+   "expected_output_sha256": "1535ebcd0531a9b2b8960e5ffdc3888a4422515442def83b4e6cc63d01690c17"
+  },
+  {
+   "id": "campaign-snes-to-ds-office_l7_l6",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s02/frozen/office-l7.srm",
+    "sha256": "5e1bd9a26c32d25862c59a4e7e10e2e2c22c4eb7e1d4406637c185aa9ffb4bab",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "91": 1,
+    "189": 7,
+    "190": 6,
+    "192": 5,
+    "199": 2
+   },
+   "expected_output_sha256": "273b396fae61958a14a0f51cd0894af95bbf626cdf29b8314a6607e0684a11e2"
+  },
+  {
+   "id": "campaign-ds-to-snes-office_l7_l6",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+    "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "91": 1,
+    "189": 10,
+    "190": 5,
+    "192": 2,
+    "199": 3
+   },
+   "expected_output_sha256": "ddb73c577b17e3b47dc35ce645d3f64235e69f10834ed06aecb55621a1f6219a"
+  },
+  {
+   "id": "campaign-snes-to-ds-future_arrival",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s03/frozen/future-arrival.srm",
+    "sha256": "c553e5592618c52f60cf6878bf34ce8203f892dc1226acc6bd02180ccfd8263d",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "91": 1,
+    "189": 3,
+    "192": 5,
+    "199": 2,
+    "200": 1
+   },
+   "expected_output_sha256": "fa9dce251fc111e8128803581f0f6e28303981f46476568d80bba24f94d7c6b6"
+  },
+  {
+   "id": "campaign-ds-to-snes-future_arrival",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+    "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "91": 1,
+    "189": 4,
+    "192": 2,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "a9043df2f245fa48513c2fdd6b2253b43371b988f55c50773c62af1cdce58f8f"
+  },
+  {
+   "id": "campaign-snes-to-ds-arris_pre_guardian",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+    "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "91": 2,
+    "93": 1,
+    "124": 3,
+    "171": 1,
+    "190": 15,
+    "192": 7,
+    "199": 2,
+    "200": 2
+   },
+   "expected_output_sha256": "2be78112540bec5bd0864fab678193f2f888b8e5ac835b63e6a76a9e410b6175"
+  },
+  {
+   "id": "campaign-ds-to-snes-arris_pre_guardian",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+    "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "19": 1,
+    "91": 2,
+    "92": 1,
+    "124": 3,
+    "171": 1,
+    "190": 7,
+    "192": 3,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "f04cccbb11ba0da6119aa19ad170dfb78641ad1fdd730b372188349907334427"
+  },
+  {
+   "id": "campaign-snes-to-ds-arris_pre_guardian_ds2",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s04/frozen/arris-pre-guardian.srm",
+    "sha256": "a734a570184f65ba7548ddc66798b8e7a30490c3bebc66a113e85fec868b3d8e",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "91": 2,
+    "93": 1,
+    "124": 3,
+    "171": 1,
+    "190": 15,
+    "192": 7,
+    "199": 2,
+    "200": 2
+   },
+   "expected_output_sha256": "2be78112540bec5bd0864fab678193f2f888b8e5ac835b63e6a76a9e410b6175"
+  },
+  {
+   "id": "campaign-ds-to-snes-arris_pre_guardian_ds2",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+    "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "19": 1,
+    "91": 2,
+    "92": 1,
+    "124": 3,
+    "171": 1,
+    "190": 7,
+    "192": 3,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "2d81511695074bf6a32f1b667502ea07b035524ff2d77435d7d6490d51ac04a9"
+  },
+  {
+   "id": "campaign-snes-to-ds-robo",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s06/frozen/robo-joined.srm",
+    "sha256": "1d3658766ab8daab26b22441d57522cb463fc63f16fac666b2aaefd921606b87",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "91": 2,
+    "93": 1,
+    "124": 3,
+    "171": 1,
+    "189": 26,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "200": 3
+   },
+   "expected_output_sha256": "b466d5fc8471cc9aede508ff3501a4813bb7ffcae4fd831a709e30ebbb3b9ec6"
+  },
+  {
+   "id": "campaign-ds-to-snes-robo",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+    "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "19": 1,
+    "91": 2,
+    "92": 1,
+    "124": 3,
+    "171": 1,
+    "192": 3,
+    "193": 1,
+    "198": 2,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "7419dba5e4cea17ccc82c5a62f2acb36a7d7010d98ecbef2e9dd6faa62c8b384"
+  },
+  {
+   "id": "campaign-snes-to-ds-factory_b1",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s07/frozen/factory-b1.srm",
+    "sha256": "967eb7e6b3868007d9b79db3583405ed0ac8856b8c9cfcc4020903647ba3826f",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "171": 1,
+    "189": 26,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "200": 3
+   },
+   "expected_output_sha256": "0b212eed888acf5788bf19da67e141c85f67afdef43b404d264a633a68ef96f9"
+  },
+  {
+   "id": "campaign-ds-to-snes-factory_b1",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+    "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "19": 1,
+    "91": 2,
+    "92": 1,
+    "124": 3,
+    "171": 1,
+    "192": 3,
+    "193": 1,
+    "198": 2,
+    "199": 3,
+    "200": 1
+   },
+   "expected_output_sha256": "68b7238465de1d998904562a8dd3e4a4b0ba9567793fc99aa16e8391c6ecb5f7"
+  },
+  {
+   "id": "campaign-snes-to-ds-factory_grind",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s09/frozen/factory-b1-l13.srm",
+    "sha256": "c11679940f252cd4a3e2006483f8352739fc7ae90b9ee5d6e248a33cb7c75de4",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "171": 1,
+    "189": 11,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "200": 2
+   },
+   "expected_output_sha256": "eeb4fdf8c2419bf9b6fd8becbf709a10f072c2ade2cc24efda7e3a91b52abe8b"
+  },
+  {
+   "id": "campaign-ds-to-snes-factory_grind",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+    "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "124": 3,
+    "171": 1,
+    "192": 3,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 2
+   },
+   "expected_output_sha256": "0abbbb5f50514de941f5818f1d9579882dfd2ab8d2e3533fcc0518726882c700"
+  },
+  {
+   "id": "campaign-snes-to-ds-eot_magic",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s12/frozen/end-of-time-spekkio.srm",
+    "sha256": "ea8a722b60f857ebc13f27a6080f88db9c11cd222a2611b934d90a158efab456",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "171": 1,
+    "189": 6,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "200": 2
+   },
+   "expected_output_sha256": "43d5a00e0c69a2ef2d1de4232f921769f3672c9c949874e30f1b97476cc65688"
+  },
+  {
+   "id": "campaign-ds-to-snes-eot_magic",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+    "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "124": 3,
+    "171": 1,
+    "192": 3,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 2
+   },
+   "expected_output_sha256": "c7940ad6e7cd918faca749d02ff8ab4b225fe0dcb1d17e23d12b081eefc665fe"
+  },
+  {
+   "id": "campaign-snes-to-ds-heckran_pre",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s13/frozen/heckran-pre.srm",
+    "sha256": "5cb77cd34c09bb78765d3ee587e6b1e831372eb4c1832661c6a7c82a7b0bf86b",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "171": 1,
+    "189": 6,
+    "190": 21,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "200": 3
+   },
+   "expected_output_sha256": "98bcad8e819a4625e6d5745e16cafd85a2e22a670eb2abaf2f4c2ac67e247e45"
+  },
+  {
+   "id": "campaign-ds-to-snes-heckran_pre",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+    "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "171": 1,
+    "189": 2,
+    "190": 24,
+    "192": 3,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 3
+   },
+   "expected_output_sha256": "a02c3094b4e3845135fa4f85441b5fc8c395ceae29f02bdc828d8861e3fa5847"
+  },
+  {
+   "id": "campaign-snes-to-ds-heckran",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s15/frozen/heckran-done.srm",
+    "sha256": "ec9484568ca2c75c4f6d374fb7cd51d8d3995eecd8a3ae61d014133bda75d689",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "171": 1,
+    "189": 6,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "200": 3
+   },
+   "expected_output_sha256": "34712c1b4000be1400a6df6791300459e4591843a4c8dd45616e3d9a0c289217"
+  },
+  {
+   "id": "campaign-ds-to-snes-heckran",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+    "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "171": 1,
+    "189": 2,
+    "190": 20,
+    "192": 3,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 3
+   },
+   "expected_output_sha256": "5b0225c6af6686a4c0e810788b6b65214fa5bf57445e9d14a75d1baba9fdcf63"
+  },
+  {
+   "id": "campaign-snes-to-ds-zenan_pre",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s16/frozen/zenan-pre.srm",
+    "sha256": "1f8b40b2cfbe753349861212d012faa71a8e1ff532d59f8f205938aec219c9d6",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "189": 47,
+    "192": 7,
+    "193": 1,
+    "198": 2,
+    "199": 5,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "75f763d5198fca04a67e8f0dff8e997868836e0e3ab92db956fc155fad8dd2db"
+  },
+  {
+   "id": "campaign-ds-to-snes-zenan_pre",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+    "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "189": 2,
+    "190": 20,
+    "192": 4,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "69847da6187a0e539825237f0377f8bd5c79625d261d57dd98dcc53a0676c0c5"
+  },
+  {
+   "id": "campaign-snes-to-ds-zombor",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/snes-agent/s17/frozen/zombor-done.srm",
+    "sha256": "d1f03bbd2e4cfc7d3d43371dce90d6be32b3c0f630c9197e93585047616bae20",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "189": 21,
+    "190": 39,
+    "192": 3,
+    "193": 1,
+    "198": 2,
+    "199": 3,
+    "200": 5,
+    "205": 1
+   },
+   "expected_output_sha256": "b15d8449df8216db280104b115ab95cafa6842cba1859bae5f4f06c23a1dd7a3"
+  },
+  {
+   "id": "campaign-ds-to-snes-zombor",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+    "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "189": 2,
+    "190": 17,
+    "192": 3,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "ff03cbf9c8cc741b4736c7537df7e33fa4c37dfb6d66b926aaebabd3f53f5fe9"
+  },
+  {
+   "id": "campaign-snes-to-ds-tata5D",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-tata-control-20261007/snes-tata-01/frozen/native-tata-5d-world.srm",
+    "sha256": "2a5ae43871089855358f189261d88d368d691b1ec62ceba07d403dd8f6391995",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "189": 21,
+    "190": 39,
+    "192": 3,
+    "193": 1,
+    "198": 3,
+    "199": 3,
+    "200": 5,
+    "205": 1
+   },
+   "expected_output_sha256": "08da7e0554354dd84972fc2c70a384dd8a0265240f003eab924e8f7869b4fac6"
+  },
+  {
+   "id": "campaign-ds-to-snes-tata5D",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+    "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "189": 2,
+    "190": 17,
+    "192": 3,
+    "193": 2,
+    "198": 6,
+    "199": 3,
+    "200": 2,
+    "205": 1
+   },
+   "expected_output_sha256": "06575f587e2135479d3aa9a290068a2c15067d734715ba2f5147dfec5ffea2c9"
+  },
+  {
+   "id": "campaign-snes-to-ds-summit60",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-01/frozen/native-summit-60-world-agent-01.srm",
+    "sha256": "5e0e9b356a580b1dab96f38dc1492330a36b000df8ab0dcb808a500bd78542f3",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "80": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "189": 21,
+    "190": 39,
+    "192": 3,
+    "193": 1,
+    "198": 5,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "ce32954aadf38de1b03ecf43c67fcbc330feb22b67e29c33e04826e8d4a9ec66"
+  },
+  {
+   "id": "campaign-ds-to-snes-summit60",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+    "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "80": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "189": 2,
+    "190": 11,
+    "192": 3,
+    "193": 2,
+    "198": 7,
+    "199": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "ebef8a1d5f941499870aaf268968eaf79c6fd937ff8e4cd1e76112bc46475d7c"
+  },
+  {
+   "id": "campaign-snes-to-ds-medal66",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hero66-01/frozen/native-hero66-world-01.srm",
+    "sha256": "966c28618022c8f6b5649c9e878651f4caee054cd62aec5935d46dd359660aa5",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "80": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "179": 1,
+    "189": 21,
+    "190": 39,
+    "192": 3,
+    "193": 1,
+    "198": 5,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "9946d89302d9b0caa48caa9162d7c5e5841fc7c8364cc0588909e91a951f6ca8"
+  },
+  {
+   "id": "campaign-ds-to-snes-medal66",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+    "sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "80": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "179": 1,
+    "189": 2,
+    "190": 11,
+    "192": 3,
+    "193": 2,
+    "198": 7,
+    "199": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "845e1a2d744191deeb6133538bd2b01ab39c71fdf2a29522787e57f37e74f1fd"
+  },
+  {
+   "id": "campaign-snes-to-ds-hilt69",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-recovery-01/frozen/native-hilt69-world-count32-v1.srm",
+    "sha256": "7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "179": 1,
+    "189": 21,
+    "190": 39,
+    "192": 3,
+    "193": 1,
+    "198": 5,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "be7f80d9734ae10a4eece9e5a222380f3f15c1f2cc57fabff49693a60d0b1f30"
+  },
+  {
+   "id": "campaign-ds-to-snes-hilt69",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+    "sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "179": 1,
+    "189": 2,
+    "190": 11,
+    "192": 2,
+    "193": 2,
+    "198": 7,
+    "199": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "49bb5946dfa8e371bc5fcdc67d1d072be91aab829183251adcd73ea66e35cd3f"
+  },
+  {
+   "id": "campaign-snes-to-ds-hilt69b",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/snes-native-hilt69-reload-01/frozen/native-hilt69-revisit-world-count33-v1.srm",
+    "sha256": "6d5d8d812120abeee172aa5b93dc47fcb66f075ff7ad7383bfce705b1ffbe074",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "179": 1,
+    "189": 21,
+    "190": 39,
+    "192": 3,
+    "193": 1,
+    "198": 5,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "e6962cc3c0f1ad47e771e52bc18f235089db2e5981a7ab18a3c4a0b7598be439"
+  },
+  {
+   "id": "campaign-ds-to-snes-hilt69b",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+    "sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "179": 1,
+    "189": 2,
+    "190": 7,
+    "192": 2,
+    "193": 1,
+    "198": 7,
+    "199": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "6dea36a449ad30832108760dc9f60b2856628e9b2f791a6ffca95ff573c52a71"
+  },
+  {
+   "id": "campaign-snes-to-ds-mel6C",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+    "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "179": 1,
+    "189": 22,
+    "190": 39,
+    "192": 4,
+    "193": 1,
+    "198": 5,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "25558d183e860589913d1e883eab12eb849d3fc502ca0fcefa72fd100eda4b70"
+  },
+  {
+   "id": "campaign-ds-to-snes-mel6C",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+    "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "179": 1,
+    "189": 4,
+    "190": 7,
+    "192": 3,
+    "193": 1,
+    "198": 7,
+    "199": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "ae5833387a1851776eb269b66350159ed610730e506987f5d890dff9760eb32b"
+  },
+  {
+   "id": "campaign-snes-to-ds-mel6Cpost",
+   "direction": "snes-to-ds",
+   "source": {
+    "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-save34-reload-01/frozen/Melchior-postload-world-save35-20261015T0440.srm",
+    "sha256": "07c8417f255daea693d902761231a86c5965dd977e0efe8bdfb92ad9efed1133",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+    "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.ds.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "17": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "93": 1,
+    "95": 1,
+    "124": 3,
+    "128": 1,
+    "171": 1,
+    "179": 1,
+    "189": 22,
+    "190": 39,
+    "192": 4,
+    "193": 1,
+    "198": 5,
+    "199": 3,
+    "200": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "52282b2c41231b3e9b3a2a885dcd4d6cf3a3dbc359f6dd5654bab30bf6cc80cf"
+  },
+  {
+   "id": "campaign-ds-to-snes-mel6Cpost",
+   "direction": "ds-to-snes",
+   "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+    "sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+    "slot": 1
+   },
+   "template": {
+    "path": "local-data/corpus/templates/baseline-allslots.srm",
+    "sha256": "bb3091da87a837ee267c58d3538a2da5a9b1de4a3c1e36c8608b8c441d0de5b7",
+    "slot": 1
+   },
+   "profile": "chrono_trigger.snes.campaign_experimental",
+   "expected_ordinary_counts": {
+    "1": 1,
+    "2": 1,
+    "4": 1,
+    "19": 1,
+    "46": 1,
+    "80": 1,
+    "81": 1,
+    "91": 2,
+    "92": 1,
+    "93": 1,
+    "95": 2,
+    "124": 3,
+    "126": 1,
+    "171": 1,
+    "179": 1,
+    "189": 4,
+    "190": 7,
+    "192": 3,
+    "193": 1,
+    "198": 7,
+    "199": 3,
+    "205": 1
+   },
+   "expected_output_sha256": "1bc7258760002cc67853f9b514fd8a3c23dad4e1a9ca91fb1ecdcc069fe93fd1"
+  }
+ ]
+}

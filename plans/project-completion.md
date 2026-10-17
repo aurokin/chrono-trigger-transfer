@@ -62,6 +62,9 @@ M8 policy, not by full gameplay acceptance.
   `0x1BB..0x1C6` needs per-platform translation.
 - [ ] **M10 Release (CT-024).** Default-profile decision, operator guide,
   declared versions/cores, independent reproduction of the advertised scope.
+  *Progress (Oct 17):* the campaign profile is in the release catalog with 74 frozen
+  cases (`data/campaign_transport_cases.json`, `scripts/build_campaign_manifest.py`)
+  that `release_check` reproduces.
 
 ## Evidence already earned
 

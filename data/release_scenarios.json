@@ -796,6 +796,50 @@
           "data/fair_resources_reload_cases.json"
         ]
       }
+    },
+    {
+      "id": "campaign-story",
+      "evidence_level": "experimental campaign transport; T1 offline differential on native and public saves; T2 automated load, save and reload; story consumers not yet played",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+        "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+      },
+      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle); not saves taken during the Blackbird confiscation.",
+      "transfers": [
+        "complete loss-free source-exact player state (a save count clamped to the DS maximum of 99 is a reported loss)",
+        "the whole story event buffer except battle scratch, the Proto Dome counter and DS-only event bits",
+        "all three location tuples, the roster and joined mask, and every key item",
+        "DS output: world copies and mode bytes of the save kind, join and era bytes, tech registry"
+      ],
+      "template_owned": [
+        "events 0x14C, 0x1EC, 0x1EE and the DS-only event bits 0x021-0x02B, 0x1FA&09, 0x1FB",
+        "DS-only history (minimap, registries, bestiary), DS world copies of script-only field areas",
+        "SNES 0x803-0x815 (undecoded Epoch state), other slots and unknown bytes"
+      ],
+      "known_losses": [
+        "SNES save counts above 99 clamp to 99 on DS (sidecar-captured)",
+        "SNES bag order follows item ID; the item multiset is exact"
+      ],
+      "qualifications": [
+        "Cannot be combined with checkpoint, cat/candy, Silver Points or household profiles.",
+        "Story consumers beyond load, movement, save and reload are not yet played.",
+        "Late DS-only bytes are checked against public DS field saves, not native DS world saves."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/campaign-differential-validation.md"
+        ],
+        "data": [
+          "data/sample_corpus.json",
+          "data/campaign_differential.json",
+          "data/campaign_smoke_results.json",
+          "data/ds_only_event_bits.json",
+          "data/save_points.json"
+        ],
+        "offline_manifests": [
+          "data/campaign_transport_cases.json"
+        ]
+      }
     }
   ],
   "retired_scenarios": [

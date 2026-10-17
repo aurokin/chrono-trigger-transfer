@@ -89,6 +89,7 @@ writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupt
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
+| Campaign story | `ds.campaign_experimental` / `snes.campaign_experimental` | World and save-point field saves through `D6`; not during the Blackbird confiscation | Whole story buffer, locations, party, keys, derived DS bytes | DS save count above 99 clamps | [Campaign](campaign-differential-validation.md) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
 profile also requires complete, loss-free source-exact player state; they cannot

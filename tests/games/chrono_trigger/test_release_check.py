@@ -310,14 +310,33 @@ def test_manifest_without_cases_cannot_claim_completion(tmp_path: Path, kind: st
     assert summary["totals"]["manifests"] == {"pass": 0, "fail": 1, "unavailable": 0}
 
 
-def test_scenario_catalog_references_existing_files_and_every_manifest() -> None:
+def _scenario_catalog() -> tuple[Path, dict[str, object]]:
     root = Path(__file__).resolve().parents[3]
     catalog = cast(
         dict[str, object], json.loads((root / "data" / "release_scenarios.json").read_text())
     )
-    entries = cast(list[dict[str, object]], catalog["scenarios"]) + cast(
-        list[dict[str, object]], catalog["native_only_records"]
-    )
+    return root, catalog
+
+
+def test_retired_scenarios_name_removed_profiles_and_existing_successors() -> None:
+    _, catalog = _scenario_catalog()
+    profile_ids = {profile.profile_id for profile in default_profiles()}
+    retired = cast(list[dict[str, object]], catalog["retired_scenarios"])
+
+    assert retired
+    for entry in retired:
+        superseded = cast(dict[str, dict[str, str]], entry["retired"])["superseded_by"]
+        assert set(superseded.values()) <= profile_ids
+        assert not set(cast(dict[str, str], entry["profiles"]).values()) & profile_ids
+
+
+def test_scenario_catalog_references_existing_files_and_every_manifest() -> None:
+    root, catalog = _scenario_catalog()
+    entries = [
+        *cast(list[dict[str, object]], catalog["scenarios"]),
+        *cast(list[dict[str, object]], catalog["retired_scenarios"]),
+        *cast(list[dict[str, object]], catalog["native_only_records"]),
+    ]
     referenced: set[str] = set()
     for entry in entries:
         evidence = cast(dict[str, list[str]], entry.get("evidence", entry))
@@ -335,5 +354,8 @@ def test_scenario_catalog_references_existing_files_and_every_manifest() -> None
     for boundary in cast(list[dict[str, object]], catalog["excluded_boundaries"]):
         for path in cast(list[str], boundary["sources"]):
             assert (root / path).is_file(), path
+    # Archived manifests stay on record but release_check reruns only those directly in data/.
+    archived = {path for path in referenced if path.startswith("data/archive/")}
+    assert all((root / path).is_file() for path in archived)
     discovered = {f"data/{path.name}" for path, _ in release_check.discover(root / "data")}
-    assert referenced == discovered
+    assert referenced - archived == discovered

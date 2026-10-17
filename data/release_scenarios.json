@@ -760,6 +760,46 @@
       }
     },
     {
+      "id": "silver-points",
+      "evidence_level": "bounded experimental currency exchange",
+      "profiles": {
+        "snes-to-ds": "chrono_trigger.ds.silver_points_experimental",
+        "ds-to-snes": "chrono_trigger.snes.silver_points_experimental"
+      },
+      "admitted_saves": "Reviewed ordinary world-save families at story 08, world map 1F0, with a 0-200 balance and matching household bytes; suspended-scene saves are excluded.",
+      "transfers": [
+        "complete loss-free source-exact player state",
+        "the Silver Points byte (SNES 0x655 / DS 0x027A)"
+      ],
+      "template_owned": [
+        "trial choices (reported), Cat Food, cat population, prizes, keys, story and location"
+      ],
+      "known_losses": [
+        "none accepted: reported losses reject output"
+      ],
+      "qualifications": [
+        "Cannot be combined with cat/candy or checkpoint profiles.",
+        "Arbitrary fair saves, suspended scenes and later campaign states are outside the contract."
+      ],
+      "evidence": {
+        "docs": [
+          "docs/implementation/silver-points-transport-validation.md"
+        ],
+        "data": [
+          "data/silver_points_transport_model.json",
+          "data/silver_points_transport_validation.json",
+          "data/fair_resources_reload_validation.json",
+          "data/fair_resources_native_controls.json"
+        ],
+        "offline_manifests": [
+          "data/silver_points_transport_cases.json",
+          "data/fair_resources_reload_cases.json"
+        ]
+      }
+    }
+  ],
+  "retired_scenarios": [
+    {
       "id": "story-history-1a",
       "evidence_level": "bounded experimental story-history exchange",
       "profiles": {
@@ -793,9 +833,17 @@
           "data/story_stage1_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/story_history_transport_cases.json",
+          "data/archive/story_history_transport_cases.json",
           "data/story_history_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -835,9 +883,17 @@
           "data/story_stage2_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_transport_cases.json",
+          "data/archive/story_crossing_transport_cases.json",
           "data/story_crossing_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -877,9 +933,17 @@
           "data/story_stage2b_native_rosters.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_2b_transport_cases.json",
+          "data/archive/story_crossing_2b_transport_cases.json",
           "data/story_crossing_2b_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -919,9 +983,17 @@
           "data/story_stage2c_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_2c_transport_cases.json",
+          "data/archive/story_crossing_2c_transport_cases.json",
           "data/story_crossing_2c_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -964,9 +1036,17 @@
           "data/story_stage2d_admission_evidence.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_2d_transport_cases.json",
+          "data/archive/story_crossing_2d_transport_cases.json",
           "data/story_crossing_2d_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -1009,11 +1089,19 @@
           "data/story_stage3_ds_probe.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_3a_transport_cases.json",
+          "data/archive/story_crossing_3a_transport_cases.json",
           "data/story_crossing_3a_reload_cases.json"
         ]
       },
-      "also_change": "story-crossing-2d qualifications: replace 'it is unplayed until its gameplay gate (docs/research/story-stage3-plan.md section 4) and is not part of this or any scenario' with a pointer to the story-crossing-3a scenario"
+      "also_change": "story-crossing-2d qualifications: replace 'it is unplayed until its gameplay gate (docs/research/story-stage3-plan.md section 4) and is not part of this or any scenario' with a pointer to the story-crossing-3a scenario",
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
+      }
     },
     {
       "id": "story-crossing-2e",
@@ -1054,9 +1142,17 @@
           "data/story_stage2e_step0.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_2e_transport_cases.json",
+          "data/archive/story_crossing_2e_transport_cases.json",
           "data/story_crossing_2e_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -1098,9 +1194,17 @@
           "data/story_stage3b_s0.json"
         ],
         "offline_manifests": [
-          "data/story_crossing_3b_transport_cases.json",
+          "data/archive/story_crossing_3b_transport_cases.json",
           "data/story_crossing_3b_reload_cases.json"
         ]
+      },
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     },
     {
@@ -1130,7 +1234,7 @@
           "data/story_chain_reload_validation.json"
         ],
         "offline_manifests": [
-          "data/story_chain_transport_cases.json",
+          "data/archive/story_chain_transport_cases.json",
           "data/story_chain_reload_cases.json"
         ]
       },
@@ -1140,7 +1244,15 @@
       ],
       "template_owned": [
         "all bytes outside explicit conversion plans; DS-only opaque state, locals and per-band exclusions retain their existing contracts"
-      ]
+      ],
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
+      }
     },
     {
       "id": "story-tata-counter-return",
@@ -1177,47 +1289,17 @@
           "data/story_tata_reload_validation.json"
         ],
         "offline_manifests": [
-          "data/story_tata_transport_cases.json",
+          "data/archive/story_tata_transport_cases.json",
           "data/story_tata_reload_cases.json"
         ]
-      }
-    },
-    {
-      "id": "silver-points",
-      "evidence_level": "bounded experimental currency exchange",
-      "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.silver_points_experimental",
-        "ds-to-snes": "chrono_trigger.snes.silver_points_experimental"
       },
-      "admitted_saves": "Reviewed ordinary world-save families at story 08, world map 1F0, with a 0-200 balance and matching household bytes; suspended-scene saves are excluded.",
-      "transfers": [
-        "complete loss-free source-exact player state",
-        "the Silver Points byte (SNES 0x655 / DS 0x027A)"
-      ],
-      "template_owned": [
-        "trial choices (reported), Cat Food, cat population, prizes, keys, story and location"
-      ],
-      "known_losses": [
-        "none accepted: reported losses reject output"
-      ],
-      "qualifications": [
-        "Cannot be combined with cat/candy or checkpoint profiles.",
-        "Arbitrary fair saves, suspended scenes and later campaign states are outside the contract."
-      ],
-      "evidence": {
-        "docs": [
-          "docs/implementation/silver-points-transport-validation.md"
-        ],
-        "data": [
-          "data/silver_points_transport_model.json",
-          "data/silver_points_transport_validation.json",
-          "data/fair_resources_reload_validation.json",
-          "data/fair_resources_native_controls.json"
-        ],
-        "offline_manifests": [
-          "data/silver_points_transport_cases.json",
-          "data/fair_resources_reload_cases.json"
-        ]
+      "retired": {
+        "date": "2026-10-17",
+        "superseded_by": {
+          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
+          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        },
+        "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
     }
   ],
@@ -1271,7 +1353,7 @@
     },
     {
       "id": "native-bent-hilt-snes",
-      "note": "Qualified native SNES 66→69 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
+      "note": "Qualified native SNES 66\u219269 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
       "offline_manifests": [
         "data/native_bent_hilt_snes_reload_cases.json"
       ],
@@ -1317,7 +1399,7 @@
     },
     {
       "id": "later-campaign",
-      "description": "Later story/recruitment/travel beyond the recorded Zombor and narrow Tata return, optional histories and repeated switches through an ending. Existing staged story boundaries and separate character scenarios retain their own bounded acceptance.",
+      "description": "Later story/recruitment/travel as an advertised scenario, optional histories and repeated switches through an ending. The experimental campaign profiles carry story state offline but hold no gameplay acceptance; the retired staged story scenarios keep only their historical records, and separate character scenarios retain their own bounded acceptance.",
       "sources": [
         "docs/overview/project-status.md",
         "data/campaign_progression_map.json",
@@ -1399,7 +1481,7 @@
     },
     {
       "id": "unplayed-summit-medal-and-hilt",
-      "description": "Separate exact sidecar-backed summit and Hero Medal return planners are implemented, but both converted producer/return orders and receiving consumers remain unverified. Native SNES Hilt control is qualified; native DS Hilt, a paired Hilt transport contract and converted Hilt acceptance remain open.",
+      "description": "The separate summit and Hero Medal return planners were retired on 2026-10-17 without converted acceptance; the campaign profile now carries those story points offline only. Native SNES Hilt control is qualified; native DS Hilt, a paired Hilt transport contract and converted Hilt acceptance remain open.",
       "sources": [
         "docs/research/story-summit-return-contract.md",
         "docs/research/story-hero-medal-return-contract.md",

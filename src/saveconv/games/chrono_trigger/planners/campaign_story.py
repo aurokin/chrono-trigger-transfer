@@ -375,6 +375,9 @@ def _ds_world_writes(source: StoryRecord) -> list[PatchWrite]:
     else:
         entrance = world_entrance(primary.map_id)
         modes = _END_OF_TIME_MODES if primary.map_id == _END_OF_TIME else _FIELD_MODES
+    # 0x2129 bit 0 copies the New Game+ bit 0x1CF&10 in all 58 native DS corpus saves.
+    new_game_plus = (source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS) >> 4
+    modes = (*modes[:2], modes[2] | new_game_plus)
     writes = [
         _write(f"{world}.mode[0x{offset:X}]", offset, "u8", value)
         for (offset, _), value in zip(DS_MODE_BYTES, modes, strict=True)
@@ -565,7 +568,8 @@ def _with_story(
     else:
         inventory = _snes_bag(source_slot)
         kept = [w for w in plan.writes if w.planner not in ("party", "inventory")]
-    dropped = (_STORY, _PARTY, _KEYS)
+    # The campaign writes every location tuple, so the progress planner's position note goes.
+    dropped = (_STORY, _PARTY, _KEYS, "canonical.progress.position")
     return replace(
         plan,
         owned_field_groups=(*plan.owned_field_groups, CAMPAIGN_GROUP),

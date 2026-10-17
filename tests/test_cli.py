@@ -3,6 +3,7 @@ from __future__ import annotations
 # pyright: reportPrivateUsage=false
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, cast
 
@@ -19,7 +20,7 @@ from saveconv.cli import (
 from saveconv.cli_sidecar import SidecarInput, SidecarPaths
 from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import _raise_for_existing_alias
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanMeta
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanMeta
 from saveconv.core.plans.report import ConversionReport
 from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -2523,3 +2524,30 @@ def test_main_probe_fixture_returns_error_for_missing_input(
 
     assert main(["probe-fixture", str(missing_path)]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_finalize_dry_run_names_why_a_real_write_would_refuse(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    execution = _mock_execution(output_bytes=None)
+    refusal = PlanIssue(
+        field_group="campaign_story",
+        field="canonical.progress.story_state",
+        classification="blocked",
+        severity="error",
+        message="campaign source: counter 0xE0 is past the corpus",
+        default_action="preserve_target",
+    )
+    execution = replace(execution, plan=replace(execution.plan, issues=(refusal,)))
+
+    status = _finalize_execution_output(
+        execution,
+        output_path=None,
+        report_path=None,
+        dry_run=True,
+        sidecar_paths=SidecarPaths(mode=SidecarMode.AUTO),
+        sidecar_input=SidecarInput(),
+    )
+
+    assert status == 2
+    assert "a real write would refuse: campaign source: counter 0xE0" in capsys.readouterr().err

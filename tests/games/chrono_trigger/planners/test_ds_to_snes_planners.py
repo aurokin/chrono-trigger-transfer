@@ -392,7 +392,14 @@ def test_reverse_inventory_replaces_shared_bag_preserves_keys_and_reports_losses
     assert [values[0x100 + i] for i in range(5)] == [3, 99, 1, 5, 0]
     assert values[0xFF] == values[0x1FF] == 0
     assert len(plan.losses) == 3
-    assert plan.losses[0].source_value == {"ds_id": 0x0060, "count": 2}
+    # A DS-only weapon is reported and captured for the return trip.
+    assert (plan.losses[0].field, plan.losses[0].source_value) == (
+        "canonical.inventory.ds_only[0x0060]",
+        2,
+    )
+    assert [(c.field, c.original_value) for c in plan.sidecar_captures] == [
+        ("canonical.inventory.ds_only[0x0060]", 2)
+    ]
     assert plan.losses[1].written_value == 0
     assert plan.losses[2].source_value == 110
     assert plan.losses[2].written_value == 99

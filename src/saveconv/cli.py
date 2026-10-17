@@ -248,6 +248,11 @@ def _finalize_execution_output(
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
             _commit_staged_writes(pending_writes)
         print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
+        errors = [issue.message for issue in plan.issues if issue.severity == "error"]
+        if errors:
+            # The real write would refuse; say why here too, with the same exit status.
+            print("error: a real write would refuse: " + "; ".join(errors), file=sys.stderr)
+            return 2
         return 0
     if output_path is None:
         raise SaveconvError("--out is required unless --dry-run is used")
@@ -270,6 +275,8 @@ def _finalize_execution_output(
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
     print(str(output_path))
+    if sidecar is not None:
+        print(f"restoration sidecar: {sidecar[0]} (keep it with the output)", file=sys.stderr)
     return 0
 
 

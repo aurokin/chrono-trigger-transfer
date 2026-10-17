@@ -230,6 +230,12 @@ def main(argv: list[str] | None = None) -> int:
     except OSError as exc:
         print(f"cannot write release summary: {exc}")
         return 1
+    cases = cast(dict[str, dict[str, int]], summary["totals"])["cases"]
+    print(
+        f"passed={summary['passed']} complete={summary['complete']}: "
+        f"{cases['pass']} cases pass, {cases['fail']} fail, {cases['unavailable']} unavailable "
+        f"(details in {output})"
+    )
     return 0 if summary["passed"] else 1
 
 

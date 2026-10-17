@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+
+import jsonschema
 
 from saveconv.core.plans.conversion_plan import SidecarCapture
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_DEFAULT
@@ -317,3 +320,31 @@ def test_ds_only_history_travels_in_the_sidecar_and_merges_back() -> None:
     assert returned.output_bytes[bestiary + 2 * SLOT_SIZE] == 0x80
     restorations = {item.field: item.status for item in returned.report.sidecar_restorations}
     assert restorations["canonical.ds_history.bestiary"] == "restored"
+
+
+def _schema(name: str) -> dict[str, object]:
+    path = Path(__file__).resolve().parents[4] / f"schemas/{name}.schema.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_reports_and_sidecars_match_their_schemas() -> None:
+    schema = _schema("conversion-report")
+    ds_source = bytearray(_ds_save())
+    ds_source[SLOT_BASE + 0x20FD] = 0x80
+    reverse = DsToSnesDirection().execute_conversion(
+        source_bytes=write_ds_slot_checksum(bytes(ds_source), 0),
+        source_slot=0,
+        target_bytes=_snes_save(),
+        target_slot=1,
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
+        policy=compatible_policy(),
+    )
+    assert reverse.output_bytes is not None
+    forward = _return_to_ds(reverse.output_bytes, reverse.report.sidecar_captures)
+
+    for report in (reverse.report, forward.report):
+        jsonschema.validate(json.loads(json.dumps(report.to_dict())), schema)
+    document = build_sidecar_document(
+        reverse.report.meta, reverse.report.sidecar_captures, reverse.export_lineage
+    )
+    jsonschema.validate(json.loads(json.dumps(document.to_dict())), _schema("conversion-sidecar"))

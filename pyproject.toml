@@ -19,6 +19,7 @@ ct-convert = "saveconv.cli:main"
 dev = [
   "basedpyright>=1.31.0",
   "hypothesis>=6.136.0",
+  "jsonschema>=4.23",
   "pre-commit>=4.2.0",
   "pytest>=8.4.1",
   "pytest-cov>=7.0.0",

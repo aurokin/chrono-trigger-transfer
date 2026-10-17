@@ -684,6 +684,13 @@
       },
       "additionalProperties": false
     },
+    "runtime_crosswalk_validation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "DS runtime crosswalk check of the written output (SNES -> DS writes only)."
+    },
     "story": {
       "description": "Story-transport checks (docs/research/story-transport-design.md). Present on snes-to-ds, auto-snes-to-ds and ds-to-snes runs, dry runs included. Nothing here adds a plan write: default profiles report stage 0 and campaign_experimental profiles report stage campaign with the campaign story's writes. The story_history_experimental and story_crossing_experimental profiles, retired on 2026-10-17, reported stages 1a through 3b.",
       "type": [

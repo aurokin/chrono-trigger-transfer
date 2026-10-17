@@ -31,8 +31,8 @@ WORLD_SAVE_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED, 0x197)
 WORLD_MAP_IDS: Final[range] = range(0x1F0, 0x200)
 # DS world working copies (entrance X*8, Y*8 as u16le) and mode bytes with the values a
 # world save may hold; the entrance copies follow the primary tile. 0x2129 has bit 7 set at
-# field saves; census world saves hold 0x00 and public-corpus world saves 0x01
-# (story_stage2_prereq_findings), so exactly those two values pass.
+# field saves, and bit 0 in New Game+ saves (it follows event 0x1CF&10); first-cycle world
+# saves hold 0x00 and New Game+ world saves 0x01, so exactly those two values pass.
 # 0x2050 holds native world flags: bit 0 refreshes coordinates and bit 1 suppresses
 # matcher reset. The native summit world endpoint 25ea7b4e and two fresh reloads qualify
 # 0x02 alongside the census 0x00. Keep 0 first: the field -> world writer uses it.

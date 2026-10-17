@@ -11,6 +11,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
@@ -25,8 +26,11 @@ from saveconv.games.chrono_trigger.crosswalk import (
     snes_to_ds_item,
 )
 from saveconv.games.chrono_trigger.inventory_merge import CATEGORIES
+from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
+from saveconv.games.chrono_trigger.planners.ds_bag import DS_CATEGORIES
+from saveconv.games.chrono_trigger.planners.source_inventory import DS_ONLY_REASON, ds_only_field
 
 
 class ReverseInventoryPlanner:
@@ -83,6 +87,11 @@ class ReverseInventoryPlanner:
             )
 
         entries, losses = _translate_items(source_items, target_items)
+        captures = tuple(
+            SidecarCapture(loss.field, cast(int, loss.source_value), 0, DS_ONLY_REASON)
+            for loss in losses
+            if loss.reason == DS_ONLY_REASON
+        )
         if len(entries) > INVENTORY_SIZE:
             return blocked_plan(
                 meta,
@@ -93,6 +102,7 @@ class ReverseInventoryPlanner:
         return ConversionPlan(
             meta=meta,
             owned_field_groups=(self.field_group,),
+            sidecar_captures=captures,
             writes=_inventory_writes(entries, planner=self.field_group),
             losses=tuple(losses),
             issues=tuple(
@@ -173,6 +183,29 @@ def _read_items(
     return items
 
 
+def _unshared_loss(ds_id: int, count: int, template_keys: int | None) -> PlanLoss | None:
+    """The loss for a source stack the shared bag does not take: a DS-only item (restorable
+    on the way back, like the source-inventory profiles'), an item without a confirmed SNES
+    equivalent, or a key count that differs from the template's (``template_keys``)."""
+
+    if template_keys is None and ds_exclusive(ds_id, DS_CATEGORIES[ds_id >> 12]):
+        return PlanLoss(ds_only_field(ds_id), "lossy", DS_ONLY_REASON, count, 0, "warning")
+    if template_keys is None:
+        reason = "DS item has no confirmed SNES equivalent; omitted from SNES inventory"
+    elif template_keys != count:
+        reason = "key items follow preserved SNES template story state"
+    else:
+        return None
+    return PlanLoss(
+        field=f"canonical.inventory.native_items[0x{ds_id:04X}]",
+        class_="lossy",
+        reason=reason,
+        source_value={"ds_id": ds_id, "count": count},
+        written_value=template_keys,
+        severity="warning",
+    )
+
+
 def _translate_items(
     source_items: list[tuple[int, int]],
     target_items: list[tuple[int, int]],
@@ -192,27 +225,12 @@ def _translate_items(
 
     for ds_id, count in source_items:
         shared = ds_to_snes_shared_item(ds_id)
-        reason = None
-        written_value: int | None = None
-        if shared is None:
-            reason = "DS item has no confirmed SNES equivalent; omitted from SNES inventory"
-        elif shared.category == "key_item":
-            written_value = target_keys[shared.ds_id]
-            if written_value != count:
-                reason = "key items follow preserved SNES template story state"
-        else:
+        if shared is not None and shared.category != "key_item":
             counts[shared.ds_id] += count
-        if reason is not None:
-            losses.append(
-                PlanLoss(
-                    field=f"canonical.inventory.native_items[0x{ds_id:04X}]",
-                    class_="lossy",
-                    reason=reason,
-                    source_value={"ds_id": ds_id, "count": count},
-                    written_value=written_value,
-                    severity="warning",
-                )
-            )
+            continue
+        loss = _unshared_loss(ds_id, count, None if shared is None else target_keys[shared.ds_id])
+        if loss is not None:
+            losses.append(loss)
 
     entries: list[tuple[int, int]] = []
     for snes_id, count in sorted(counts.items()):

@@ -331,7 +331,10 @@ def test_campaign_carries_a_new_game_plus_world_save(fmt: StoryFormat) -> None:
     output = write_checked(_plan(new_game_plus, template), template)
 
     extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
-    assert extract(output)[TEMPLATE_SLOT].data[EVENTS_OFFSET[fmt] + 0x1CF] == 0x10
+    slot = extract(output)[TEMPLATE_SLOT].data
+    assert slot[EVENTS_OFFSET[fmt] + 0x1CF] == 0x10
+    if fmt == "ds-raw":
+        assert slot[0x2129] == 0x01  # the DS copy of the New Game+ bit
 
 
 @pytest.mark.parametrize(

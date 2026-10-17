@@ -410,6 +410,8 @@ def _written(
         end = write.offset + write.length
         digits = 2 * write.length
         current = int.from_bytes(template_slot[write.offset : end], "little")
+        if current == value:
+            continue  # a write that leaves the template's value is not a story change
         payload.append(
             {
                 "field": write.field,

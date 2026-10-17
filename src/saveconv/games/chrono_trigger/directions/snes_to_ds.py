@@ -53,6 +53,7 @@ from saveconv.games.chrono_trigger.story_report import (
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
     RankedTemplateCandidate,
+    TemplateCompatibility,
     extract_active_party_shape,
     infer_progression_band,
     rank_template_candidates,
@@ -290,6 +291,37 @@ def _target_progression_band_payload(band: ProgressionBand) -> TargetTemplateCom
     return cast(TargetTemplateCompatibilityBand, payload)
 
 
+def _with_return_trip(
+    plan: ConversionPlan,
+    source_ir: ChronoTriggerIr,
+    template: LoadedDsTemplate,
+    target_slot: int,
+    profile: CapabilityProfile,
+    sidecar_entries: tuple[SidecarCapture, ...],
+) -> ConversionPlan:
+    """Merge bound DS-only history, restore other bound sidecar values, then move DS-only gear
+    the source's loadouts replace into the bag (after restoration, so nothing doubles)."""
+
+    history = tuple(entry for entry in sidecar_entries if ds_history.is_history(entry))
+    if history and profile.can_write(ds_history.HISTORY_GROUP):
+        template_slot = template.raw_save.slots[target_slot].data
+        plan = ds_history.merge(plan, template_slot, history)
+        sidecar_entries = tuple(e for e in sidecar_entries if not ds_history.is_history(e))
+    if sidecar_entries:
+        plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
+    return keep_displaced_gear(plan, template.target_ir)
+
+
+def _template_fit(
+    plan: ConversionPlan, source_ir: ChronoTriggerIr, template: LoadedDsTemplate
+) -> TemplateCompatibility | None:
+    """The template's story fit, unless the campaign wrote the source's story over it."""
+
+    if CAMPAIGN_GROUP in plan.owned_field_groups:
+        return None
+    return score_template_compatibility(source=source_ir, target=template.target_ir)
+
+
 def _build_template_band_validation(
     *,
     source: ChronoTriggerIr,
@@ -485,13 +517,7 @@ class SnesToDsDirection:
                 target=template.target_ir,
                 profile=profile,
             )
-        history = tuple(entry for entry in sidecar_entries if ds_history.is_history(entry))
-        if history and profile.can_write(ds_history.HISTORY_GROUP):
-            plan = ds_history.merge(plan, template_slot_bytes, history)
-            sidecar_entries = tuple(e for e in sidecar_entries if not ds_history.is_history(e))
-        if sidecar_entries:
-            plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
-        plan = keep_displaced_gear(plan, template.target_ir)
+        plan = _with_return_trip(plan, source_ir, template, target_slot, profile, sidecar_entries)
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,
@@ -507,10 +533,7 @@ class SnesToDsDirection:
             stage=story_stage(profile),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
         )
-        template_compatibility = score_template_compatibility(
-            source=source_ir,
-            target=template.target_ir,
-        )
+        template_compatibility = _template_fit(resolved, source_ir, template)
         output_format = _resolve_output_format(template, output_wrapper)
         report_meta = replace(resolved.meta, target_format=output_format)
         self._writer.validate_template(template.raw_bytes, target_slot=target_slot)
@@ -558,10 +581,14 @@ class SnesToDsDirection:
                 comparison_space = "raw"
         output_save = self._ds_adapter.parse(output_raw)
         output_ir = self._ds_adapter.extract_ir(output_save, target_slot)
-        template_band_validation = _build_template_band_validation(
-            source=source_ir,
-            selected_template_band=template_compatibility.target_band,
-            output=output_ir,
+        template_band_validation = (
+            None
+            if template_compatibility is None
+            else _build_template_band_validation(
+                source=source_ir,
+                selected_template_band=template_compatibility.target_band,
+                output=output_ir,
+            )
         )
         runtime_crosswalk_validation = build_ds_runtime_crosswalk_report_from_bytes(
             output_raw,

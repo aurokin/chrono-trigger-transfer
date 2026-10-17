@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import pairwise
 
 from saveconv.core.errors import PlanResolutionError, SaveconvError
@@ -29,6 +29,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners import ds_history
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     apply_campaign_story,
@@ -313,6 +314,9 @@ class DsToSnesDirection:
             )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
+        plan = replace(
+            plan, sidecar_captures=plan.sidecar_captures + ds_history.capture(source_slot_bytes)
+        )
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,

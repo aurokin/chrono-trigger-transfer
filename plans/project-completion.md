@@ -54,8 +54,10 @@ M8 policy, not by full gameplay acceptance.
   DS-only event bits identified from both ROMs and kept template-owned; DS join and
   era bytes derived; save count clamped. *(Oct 17):* DS-only items and gear are left
   off SNES (gear unequipped, stats recomputed from ROM formulas), reported and
-  sidecar-restored on return. Remaining: `0x2056..0x205D`, the late script block,
-  registries and Extras.
+  sidecar-restored on return. DS-only history (minimap, registries, Extras bits, DS-only
+  events) travels in the sidecar and merges back by OR
+  ([record](../docs/implementation/ds-history-validation.md)). Remaining: locate Arena of
+  the Ages state; the late script block content past `A2`.
 - [ ] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.

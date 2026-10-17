@@ -303,3 +303,17 @@ def test_lineage_omits_markers_the_slot_does_not_decode() -> None:
 
     assert "canonical.progress.timer" not in markers
     assert markers["canonical.characters.Magus.exp"] == 0
+
+
+def test_ds_only_history_travels_in_the_sidecar_and_merges_back() -> None:
+    bestiary = SLOT_BASE + 0x20FD
+    ds_source = bytearray(_ds_save())
+    ds_source[bestiary] = 0x80
+    snes_bytes, entries = _export_to_snes(write_ds_slot_checksum(bytes(ds_source), 0))
+
+    returned = _return_to_ds(snes_bytes, entries)
+
+    assert returned.output_bytes is not None
+    assert returned.output_bytes[bestiary + 2 * SLOT_SIZE] == 0x80
+    restorations = {item.field: item.status for item in returned.report.sidecar_restorations}
+    assert restorations["canonical.ds_history.bestiary"] == "restored"

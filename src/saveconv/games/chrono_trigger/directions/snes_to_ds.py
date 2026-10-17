@@ -35,6 +35,7 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
     build_ds_runtime_crosswalk_report_from_bytes,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners import ds_history
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     apply_campaign_story,
@@ -484,6 +485,10 @@ class SnesToDsDirection:
                 target=template.target_ir,
                 profile=profile,
             )
+        history = tuple(entry for entry in sidecar_entries if ds_history.is_history(entry))
+        if history and profile.can_write(ds_history.HISTORY_GROUP):
+            plan = ds_history.merge(plan, template_slot_bytes, history)
+            sidecar_entries = tuple(e for e in sidecar_entries if not ds_history.is_history(e))
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
         plan = keep_displaced_gear(plan, template.target_ir)

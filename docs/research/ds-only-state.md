@@ -10,6 +10,11 @@ spans. It holds no payloads. Later the same day the tech-list registry was
 implemented as an SNES → DS planner write and checked in game
 ([update](#tech-list-update)). The other regions still have no write owner.
 
+**Update, October 17, 2026:** the recommendation below is implemented for every history
+region, plus the Extras unlock and endings bits and the DS-only event bits; a static scan
+confirmed the regions are only ever ORed in play, except that a New Game+ cycle clears the
+minimap and area registry. See [DS-only history](../implementation/ds-history-validation.md).
+
 ## Answers first
 
 In the [DS-origin chain](../implementation/ds-switch-chain-validation.md),

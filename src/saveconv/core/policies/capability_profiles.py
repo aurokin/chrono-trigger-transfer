@@ -62,6 +62,7 @@ CHRONO_TRIGGER_DS_DEFAULT = CapabilityProfile(
             "characters",
             "inventory",
             "progress",
+            "ds_history",
         }
     ),
     description=(

@@ -371,6 +371,15 @@ Silver Points or household groups.
 
 Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1CF` and `0x1ED` at 0; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 
+## DS-only history
+
+Minimap discovery, the visited-area, music, tech-list, item and bestiary registries, the
+Extras unlock and endings bits and the DS-only event bits have no SNES home. DS → SNES
+captures them in the restoration sidecar; SNES → DS ORs a bound capture into the output
+(group `ds_history`, every DS profile). The minimap and area registry merge only within one
+New Game+ cycle. Without a sidecar they stay the template's. Rules and evidence:
+[DS-only history](../implementation/ds-history-validation.md).
+
 ## DS → SNES boundary
 
 `ds-to-snes` has a real template writer using `chrono_trigger.snes.default`.

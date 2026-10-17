@@ -95,42 +95,23 @@ _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
 _LENGTHS: Final[dict[str, int]] = {"u8": 1, "u16le": 2}
 _COUNTER: Final[int] = 0x000
 
-# DS-only story bytes, derived per bit from paired native saves through 0x6C and from public
-# native DS saves through 0xD6 (field saves under local-data/saves/chrono-trigger-ds/
-# public-candidates; one GameFAQs pack holds fully set Extras bytes from 0x08, so its 0x20AE
-# and 0x20AC are not used).
+# DS-only story bytes, derived per bit from the condition under which the DS ROM sets it
+# (docs/implementation/campaign-differential-validation.md, "Derived DS bytes"). Every rule
+# reads state the SNES save also holds: the story counter, the joined mask, shared events and
+# the primary map. They match all 58 native DS corpus saves.
 #
-# Join bytes follow the bit-reversed joined mask (bit i is character ID i) under ``follows``,
-# plus ``always`` bits; ``keep`` bits stay the template's. The name-entry mask 0xD5A holds
-# Lucca's bit from the opening and gains Ayla's (0x7E) and Magus's (0xD6) bits with their
-# joins; 0xD5B holds only Crono's and Marle's; 0x20AE and 0x20AC are confirmed only for the
-# first five members and Robo's bit 3 respectively.
-# (offset, report field, follows, always, keep)
-_DS_JOIN_BYTES: Final[tuple[tuple[int, str, int, int, int], ...]] = (
-    (0xD5A, "canonical.party.ds_name_entry_mask", 0x7F, 0x04, 0x00),
-    (0xD5B, "canonical.party.ds_name_entry_mask_high", 0x03, 0x00, 0x00),
-    (0x20AE, "canonical.party.ds_extras_unlock[0]", 0x1F, 0x00, 0xE0),
-    (0x20AC, "canonical.party.ds_join_extra", 0x08, 0x00, 0xF7),
+# 0xD5A/0xD5B: the name-entry mask; 0x20AE: the Extras character unlocks the join path sets
+# (bit 7 untraced, the template's); 0x20AC: the movie bitmap, of which only Robo's revival
+# movie (bit 3) follows shared state. (offset, report field)
+_DS_JOIN_BYTES: Final[tuple[tuple[int, str], ...]] = (
+    (0xD5A, "canonical.party.ds_name_entry_mask"),
+    (0xD5B, "canonical.party.ds_name_entry_mask_high"),
+    (0x20AE, "canonical.party.ds_extras_unlock[0]"),
+    (0x20AC, "canonical.party.ds_join_extra"),
 )
 _DS_ERA_MASK: Final[int] = 0x2138
 _DS_SCRIPT_FLAGS: Final[int] = 0x2166
-# Bits that step with story progress: (offset, bit, last counter observed clear, first
-# counter observed set). Between the two the template's bit stays.
-_BANDS: Final[tuple[tuple[int, int, int, int], ...]] = (
-    (_DS_ERA_MASK, 0x02, 0x08, 0x12),  # 600 A.D. reached
-    (_DS_ERA_MASK, 0x04, 0x2E, 0x33),  # 2300 A.D. reached
-    (_DS_ERA_MASK, 0x08, 0x6C, 0x7E),  # 65,000,000 B.C. reached
-    (_DS_ERA_MASK, 0x10, 0x8D, 0x9F),  # 12,000 B.C. reached
-    (_DS_SCRIPT_FLAGS, 0x01, 0x08, 0x12),
-    (_DS_SCRIPT_FLAGS, 0x06, 0x2E, 0x33),
-    (_DS_SCRIPT_FLAGS, 0x08, 0x9F, 0xA2),
-    (_DS_SCRIPT_FLAGS, 0x10, 0xA2, 0xD2),
-    (_DS_SCRIPT_FLAGS, 0x20, 0xD5, 0xD6),
-    (0xD5A, 0x80, 0xA2, 0xD2),
-)
-# 0x2138 bit 0 follows the End of Time arrival flag 0x0A8&40 exactly; no other bit of the
-# two era bytes was ever observed set.
-_END_OF_TIME_ARRIVAL: Final[tuple[int, int]] = (0x0A8, 0x40)
+_PREHISTORY_WORLD: Final[int] = 0x1F3
 # The rest of the DS-only script block 0x2129..0x2178 and the engine bytes 0x43A/0x43B are
 # zero in every native world save through 0xA2; later saves hold DS-only content state there,
 # which stays the template's. 0x2129 is a world mode byte (DS_MODE_BYTES).
@@ -433,24 +414,83 @@ def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int
     """The DS-only join, era, script-block and engine bytes for the source's progress."""
 
     counter = source.events[_COUNTER]
-    members = reversed_joined(source.joined)
-    values = {
-        offset: (template_slot[offset] & keep) | (members & follows) | always
-        for offset, _, follows, always, keep in _DS_JOIN_BYTES
-    }
+    values = _join_bytes(source, template_slot)
     if counter <= _SCRIPT_ZERO_THROUGH:
         values.update(dict.fromkeys((*_DS_SCRIPT_BLOCK[1:], *_DS_ENGINE_BYTES), 0))
-    values.update(dict.fromkeys((_DS_ERA_MASK, _DS_SCRIPT_FLAGS), 0))
-    index, mask = _END_OF_TIME_ARRIVAL
-    values[_DS_ERA_MASK] |= 0x01 if source.events[index] & mask else 0
-    for offset, bit, clear_through, set_from in _BANDS:
-        if counter >= set_from:
-            values[offset] |= bit
-        elif counter > clear_through:
-            values[offset] = (values[offset] & ~bit & 0xFF) | (template_slot[offset] & bit)
-        else:
-            values[offset] &= ~bit & 0xFF
+    values[_DS_ERA_MASK] = _era_mask(source, template_slot[_DS_ERA_MASK])
+    values[_DS_SCRIPT_FLAGS] = _script_flags(source, template_slot[_DS_SCRIPT_FLAGS])
     return values
+
+
+def _bits(*pairs: tuple[int, bool]) -> int:
+    value = 0
+    for bit, condition in pairs:
+        value |= bit if condition else 0
+    return value
+
+
+def _join_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
+    """Names are entered as members join (Lucca's in the opening, Marle's in the scene that
+    sets counter 08, Ayla's in the meeting that ends at 6F, the Epoch's with 0x0EE&80); the
+    join path unlocks each member's Extras entry; Robo's revival plays movie 3."""
+
+    counter, events = source.events[_COUNTER], source.events
+    members = reversed_joined(source.joined)  # bit i is character ID i
+    marle = counter >= 0x08
+    return {
+        0xD5A: 0x05
+        | (members & 0x58)
+        | _bits(
+            (0x02, marle),
+            (0x20, counter >= 0x6F or bool(members & 0x20)),
+            (0x80, bool(events[0x0EE] & 0x80)),
+        ),
+        0xD5B: 0x01 | _bits((0x02, marle)),
+        0x20AE: (template_slot[0x20AE] & 0x80) | (members & 0x7F),
+        0x20AC: (template_slot[0x20AC] & 0xF7) | (members & 0x08),
+    }
+
+
+def _era_mask(source: StoryRecord, template: int) -> int:
+    """0x2138: an era's bit is set by its arrival map (End of Time 0x1D0, 600 A.D. 0x071,
+    2300 A.D. 0x0D0, Mystic Mountains 0x111, 12,000 B.C. 0x15F), each in the scene that sets
+    the counter used here. At 6C the party may or may not have reached prehistory yet."""
+
+    counter, events = source.events[_COUNTER], source.events
+    value = _bits(
+        (0x01, counter >= 0x48 or bool(events[0x0A8] & 0x40)),
+        (0x02, counter >= 0x0C),
+        (0x04, counter >= 0x33),
+        (0x08, counter >= 0x6D),
+        (0x10, counter >= 0x9F),
+    )
+    primary = source.locations[0].map_id
+    if counter == 0x6C and primary == _PREHISTORY_WORLD:
+        value |= 0x08
+    elif counter == 0x6C and primary not in WORLD_MAP_IDS:
+        value |= template & 0x08
+    return value
+
+
+def _script_flags(source: StoryRecord, template: int) -> int:
+    """0x2166: menu reveal bits. Bits 0, 1 and 3 are set by the world minimap loader for
+    worlds 0x1F1, 0x1F2 and 0x1F4; bits 2, 4 and 5 by the scenes that set 0x199&04 (or the
+    Gaspar talk 0x0A8&40), 0x0AF&20 and 0x1A3&80. A save at 9F off world 0x1F4 keeps the
+    template's bit 3."""
+
+    counter, events = source.events[_COUNTER], source.events
+    primary = source.locations[0].map_id
+    value = _bits(
+        (0x01, counter >= 0x0C or primary == 0x1F1),
+        (0x02, counter >= 0x33 or primary == 0x1F2),
+        (0x04, bool(events[0x199] & 0x04 or events[0x0A8] & 0x40)),
+        (0x08, counter >= 0xA2 or primary == 0x1F4),
+        (0x10, bool(events[0x0AF] & 0x20)),
+        (0x20, bool(events[0x1A3] & 0x80)),
+    )
+    if counter == 0x9F and not value & 0x08:
+        value |= template & 0x08
+    return value
 
 
 def _ds_derived_writes(
@@ -459,7 +499,7 @@ def _ds_derived_writes(
     """Derived DS bytes; the stash's script-block bytes come from ``_stash_writes``."""
 
     values = ds_derived_bytes(source, template_slot) | stash_block
-    names = {offset: field for offset, field, _, _, _ in _DS_JOIN_BYTES}
+    names: dict[int, str] = dict(_DS_JOIN_BYTES)
     return [
         _write(
             names.get(offset, f"canonical.progress.ds_script_block[0x{offset:X}]"),

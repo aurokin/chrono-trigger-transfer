@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "date": "2026-10-17",
+  "description": "Writers and exact set conditions of the DS-only bytes the campaign planner derives (0xD5A, 0xD5B, 0x20AC, 0x20AE, 0x2138, 0x2166), from static analysis of the US DS ROM (arm9, overlays and a decoder over every Atel script). Implemented in planners/campaign_story.py (ds_derived_bytes); record: docs/implementation/campaign-differential-validation.md#derived-ds-bytes.",
+  "slot_to_runtime": {
+    "0xD5A..0xD5B": "game+0x118A u16 name-entered mask (struct game+0x10C8 +0xC2)",
+    "0x20AC..0x20AD": "game+0x2486 movie-seen bits",
+    "0x20AE..0x20B1": "game+0x2488 Extras bits",
+    "0x2129..0x2178": "game+0x2503 script ext[] (0x2138=ext[0F], 0x2166=ext[3D])"
+  },
+  "writers": {
+    "name_mask_setter": "arm9 0x0202A994 (|=1<<i) called only from overlay12 (name entry) 0x021229D0..0x02122A08: bit n; n==0 also bit 8; n==1 also bit 9",
+    "name_mask_reader": "arm9 0x0202A640 resets name i to default when bit i clear (callers ov7, ov12)",
+    "name_entry_scripts": {
+      "C0 Crono": "map 0x000",
+      "C1 Marle": "map 0x1B7 obj03.fn1 (counter=0x08)",
+      "C2 Lucca": "map 0x001 obj0F.fn0",
+      "C3 Robo": "map 0x0E2 obj08.fn5 (counter=0x3C)",
+      "C4 Frog": "map 0x081 obj04.fn3",
+      "C5 Ayla": "map 0x111 obj06.fn4 (then counter=0x6F)",
+      "C6 Magus": "map 0x1AC obj09.fn2",
+      "C7 Epoch": "map 0x0F3 obj0C.fn1 after set ev[0x0EE]&0x80; rename at 0x0F1 obj0E.fn1 if ev[0x0EC]&4",
+      "rename NPC": "map 0x124 obj0D.fn1 C0..C6"
+    },
+    "x20AE": "arm9 0x0202DC5C called by join 0x0202A70C (bit = char id, only when joined bit newly set and game+0x2545==0); ov6 ending sets bits 0x0F..0x1E; ov9 Extras",
+    "x20AC": "arm9 0x0202DBB0 called by movie player 0x02045C3C(id; id>=10 -> id-9); triggers: ov0 tables 0x021151B4 (map,val@game+0x50,movie): 0x0E2/0x21->3, 0x111/0x03|0x04->4, 0x0A3/0xC6->5, 0x0AC/0x55->6, 0x1A7/0xC3->9; 0x021151A8 (map, game+0x36): 0x127/0x1F3->7, 0x0F3/0x1B0->8; ending ov6 movies 0xA,0xB -> bits 1,2; movie 0 at new game (then cleared)",
+    "x2138": {
+      "bit0": "map 0x1D0 obj00.fn1 every entry",
+      "bit1": "map 0x071 obj00.fn0 (600 AD gate area)",
+      "bit2": "map 0x0D0 obj00.fn0 (2300 AD Bangor Dome gate)",
+      "bit3": "map 0x111 obj00.fn0 (65M BC Mystic Mts)",
+      "bit4": "map 0x15F obj00.fn0 (12000 BC arrival, sets counter 0x9F)",
+      "bits5-7": "no writer"
+    },
+    "x2138_reader": "arm9 0x0204DEF0 maps bits 1..4 into another flag byte",
+    "x2166": {
+      "bit0": "ov16 0x0219D118 world minimap loader for map 0x1F1",
+      "bit1": "ov16 0x0219D12C for 0x1F2",
+      "bit2": "map 0x01C obj03.fn4 (with ev[0x199]&4) and map 0x1D0 obj1C.fn1 (Gaspar, with ev[0x0A8]&0x40, counter=0x49)",
+      "bit3": "ov16 0x0219D18C for 0x1F4",
+      "bit4": "map 0x16E obj01.fn0 (with ev[0x0AF]&0x20 set, &0x08 cleared)",
+      "bit5": "map 0x03F obj09.fn2 (scene obj08.fn1 sets ev[0x1A3]&0x80 first)",
+      "bits6-7": "no writer",
+      "reader": "ov12 0x02150660.. menu items locked (0x5D) when bit clear"
+    }
+  },
+  "predicates": {
+    "0xD5A": "0x05 | (0x02 if counter>=0x08) | (J & 0x58) | (0x20 if counter>=0x6F or J&0x20) | (0x80 if ev[0x0EE]&0x80)",
+    "0xD5B": "0x01 | (0x02 if D5A&0x02)",
+    "0x20AE": "(template & 0x80) | (rev(J) & 0x7F)  [optionally | template&0x7F for Extras carried from earlier cycles]",
+    "0x20AC": "bit3 = Robo revival movie (counter>=0x3C / Robo joined); later movies approx: bit4 counter>=0x6F, bit5 >=0x87, bit6 >=0x8A, bit7 >=0x90..0x93, bit8 >=0xAE, bit9 movie at 0x1A7 (counter CB); bits0-2 never before the ending",
+    "0x2138": "bit0 counter>=0x48; bit1 counter>=0x0C; bit2 counter>=0x33; bit3 counter>=0x6F (0x6C: set iff located in 65M BC); bit4 counter>=0x9F; bits5-7 0",
+    "0x2166": "bit0 counter>=0x0C or on world 0x1F1; bit1 counter>=0x33 or on 0x1F2; bit2 ev[0x199]&0x04 or ev[0x0A8]&0x40; bit3 counter>=0xA2 or on world 0x1F4 (0x9F otherwise ambiguous); bit4 ev[0x0AF]&0x20; bit5 ev[0x1A3]&0x80; bits6-7 0"
+  },
+  "native_corpus_check": {
+    "scope": "data/sample_corpus.json DS saves: 39 first-cycle native saves through 0x6C and 19 public New Game+ saves through 0xD6 (0x20AC/0x20AE checked on first-cycle saves only)",
+    "match_counts": {
+      "x2138": {
+        "match": 58,
+        "mismatch": 0
+      },
+      "x2166": {
+        "match": 58,
+        "mismatch": 0
+      },
+      "d5a": {
+        "match": 58,
+        "mismatch": 0
+      },
+      "d5b": {
+        "match": 58,
+        "mismatch": 0
+      },
+      "x20ae": {
+        "match": 39,
+        "mismatch": 0
+      },
+      "x20ac": {
+        "match": 39,
+        "mismatch": 0
+      }
+    }
+  },
+  "session_check": {
+    "scope": "472 distinct emulator-session slots (frozen saves and their input saves); every mismatch is a converter-produced input or the game's re-save of one, where the old counter bands kept a wrong bit",
+    "match_counts": {
+      "x2138": {
+        "match": 456,
+        "mismatch": 16
+      },
+      "x2166": {
+        "match": 466,
+        "mismatch": 6
+      },
+      "d5a": {
+        "match": 452,
+        "mismatch": 20
+      },
+      "d5b": {
+        "match": 472,
+        "mismatch": 0
+      },
+      "x20ae": {
+        "match": 372,
+        "mismatch": 100
+      },
+      "x20ac": {
+        "match": 413,
+        "mismatch": 59
+      }
+    }
+  }
+}

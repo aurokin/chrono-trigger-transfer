@@ -237,27 +237,81 @@ def test_output_failures_name_each_differing_record_part() -> None:
     assert "campaign output: field save off a save point (0x1CF&80 is clear)" in reasons
 
 
+def _derived(
+    counter: int,
+    events: dict[int, int] | None = None,
+    *,
+    map_id: int = 0x1F1,
+    joined: int = 0xE8,
+) -> dict[int, int]:
+    """The derived DS bytes for a SNES source at ``counter`` onto a template whose derived
+    bytes are all set, so every cleared bit shows the rule overriding the template."""
+
+    source = save(
+        "snes-raw", SOURCE_SLOT, {0x000: counter, **(events or {})}, map_id=map_id, joined=joined
+    ).slot
+    template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
+    for offset in (0xD5A, 0xD5B, 0x20AC, 0x20AE, 0x2138, 0x2166):
+        template[offset] = 0xFF
+    return ds_derived_bytes(extract_story_record(source, "snes-raw"), bytes(template))
+
+
 @pytest.mark.parametrize(
-    ("counter", "template_bits", "expected"),
+    ("counter", "events", "map_id", "expected"),
     [
-        (0x08, 0x06, 0x00),  # before 600 A.D.: both era bits cleared
-        (0x10, 0x02, 0x02),  # inside the unobserved 600 A.D. band: the template's bit stays
-        (0x10, 0x00, 0x00),
-        (0x30, 0x04, 0x06),  # 600 A.D. set, 2300 A.D. band keeps the template's bit
-        (0x33, 0x00, 0x06),
-        (0x70, 0x08, 0x0E),  # inside the prehistory band: the template's bit stays
-        (0x7E, 0x00, 0x0E),
-        (0x9F, 0xE0, 0x1E),  # bits never observed set are cleared
+        (0x0B, {}, 0x1F0, 0x00),
+        (0x0C, {}, 0x1F0, 0x02),  # 600 A.D. reached through the gate (map 0x071)
+        (0x33, {}, 0x1F0, 0x06),  # 2300 A.D. (map 0x0D0)
+        (0x47, {0x0A8: 0x40}, 0x1F0, 0x07),  # the Gaspar talk implies the End of Time
+        (0x48, {}, 0x1F0, 0x07),
+        (0x6C, {}, 0x1F0, 0x07),  # 6C in 1000 A.D.: prehistory not reached yet
+        (0x6C, {}, 0x1F3, 0x0F),  # 6C on the prehistory world
+        (0x6C, {}, 0x111, 0x0F),  # 6C in a field: the template's bit
+        (0x6D, {}, 0x1F0, 0x0F),
+        (0x9F, {}, 0x1F0, 0x1F),  # 12,000 B.C. (map 0x15F); bits 5-7 never set
     ],
 )
-def test_era_bytes_follow_observed_bands(counter: int, template_bits: int, expected: int) -> None:
-    source = extract_story_record(save("snes-raw", SOURCE_SLOT, {0x000: counter}).slot, "snes-raw")
-    template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
-    template[0x2138] = template_bits | 0x01  # End of Time bit follows 0x0A8&40 instead
+def test_era_bits_follow_their_arrival_scenes(
+    counter: int, events: dict[int, int], map_id: int, expected: int
+) -> None:
+    assert _derived(counter, events, map_id=map_id)[0x2138] == expected
 
-    values = ds_derived_bytes(source, bytes(template))
 
-    assert values[0x2138] == expected
+@pytest.mark.parametrize(
+    ("counter", "events", "map_id", "expected"),
+    [
+        (0x0B, {}, 0x1F0, 0x00),
+        (0x0B, {}, 0x1F1, 0x01),  # the minimap loader sets a world's bit on that world
+        (0x33, {}, 0x1F0, 0x03),
+        (0x33, {0x199: 0x04}, 0x1F0, 0x07),
+        (0x49, {0x0A8: 0x40}, 0x1F0, 0x07),
+        (0x9F, {}, 0x1F0, 0x0B),  # 9F off world 0x1F4: the template's bit 3
+        (0x9F, {}, 0x1F4, 0x0B),
+        (0xA2, {0x0AF: 0x20, 0x1A3: 0x80}, 0x1F0, 0x3B),
+    ],
+)
+def test_script_flags_follow_worlds_and_their_setting_scenes(
+    counter: int, events: dict[int, int], map_id: int, expected: int
+) -> None:
+    assert _derived(counter, events, map_id=map_id)[0x2166] == expected
+
+
+@pytest.mark.parametrize(
+    ("counter", "joined", "events", "expected"),
+    [
+        # (0xD5A, 0xD5B, 0x20AE, 0x20AC)
+        (0x03, 0xA0, {}, (0x05, 0x01, 0x85, 0xF7)),  # Crono and Lucca; before Marle's name
+        (0x3C, 0xF0, {}, (0x0F | 0x08, 0x03, 0x8F, 0xFF)),  # Robo joined: movie 3
+        (0x6F, 0xF8, {}, (0x3F, 0x03, 0x9F, 0xFF)),  # Ayla named in the meeting before joining
+        (0xCF, 0xFE, {0x0EE: 0x80}, (0xFF, 0x03, 0xFF, 0xFF)),  # Epoch named, Magus joined
+    ],
+)
+def test_join_bytes_follow_names_and_joins(
+    counter: int, joined: int, events: dict[int, int], expected: tuple[int, int, int, int]
+) -> None:
+    values = _derived(counter, events, joined=joined)
+
+    assert (values[0xD5A], values[0xD5B], values[0x20AE], values[0x20AC]) == expected
 
 
 def test_reversed_joined_puts_character_id_order_in_the_low_bits() -> None:
@@ -337,29 +391,12 @@ def test_campaign_carries_a_new_game_plus_world_save(fmt: StoryFormat) -> None:
         assert slot[0x2129] == 0x01  # the DS copy of the New Game+ bit
 
 
-@pytest.mark.parametrize(
-    ("counter", "joined", "template_script", "expected"),
-    [
-        # (D5A, script byte 0x2140, 0x2166)
-        (0xA2, 0xFC, 0x33, (0x3F, 0x00, 0x0F)),  # script block zero through 0xA2
-        (0xD2, 0xFC, 0x33, (0xBF, 0x33, 0x1F)),  # later DS-only content state stays
-        (0xD6, 0xFE, 0x00, (0xFF, 0x00, 0x3F)),  # Magus joined at the final battle
-    ],
-)
-def test_late_ds_bytes_follow_public_native_saves(
-    counter: int, joined: int, template_script: int, expected: tuple[int, int, int]
-) -> None:
-    source = extract_story_record(
-        save("snes-raw", SOURCE_SLOT, {0x000: counter, 0x0A8: 0x40}, joined=joined).slot,
-        "snes-raw",
-    )
-    template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
-    template[0x2140] = template_script
-    template[0xD5A] = 0x00
+def test_the_script_block_is_zero_through_a2_and_the_templates_later() -> None:
+    early = _derived(0xA2)
+    late = _derived(0xD2)
 
-    values = ds_derived_bytes(source, bytes(template))
-
-    assert (values[0xD5A], values.get(0x2140, template[0x2140]), values[0x2166]) == expected
+    assert early[0x2140] == 0x00
+    assert 0x2140 not in late
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

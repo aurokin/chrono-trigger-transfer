@@ -94,12 +94,8 @@ boss stays defeated, that a door stays open) are not exercised by T2.
 There are no paired native DS world saves past `6C` yet, so late-game support rests
 on three other sources of evidence:
 
-- **DS-only bytes from public native DS saves** (field saves, through `D6`). `0xD5A`
-  gains Ayla's bit by `7E`, its bit 7 by `D2` and Magus's bit at `D6`. `0x2138` gains
-  prehistory by `7E` and 12,000 B.C. by `9F`. `0x2166` steps at `A2`, `D2` and `D6`.
-  The planner derives these as per-bit bands; between a band's last-clear and
-  first-set counters the template's bit stays. One GameFAQs pack has fully set
-  Extras bytes from `08`, so its `0x20AE`/`0x20AC` are not used.
+- **The derived DS bytes from the DS ROM** (see [Derived DS bytes](#derived-ds-bytes)):
+  every bit's writer and set condition, checked against all native DS saves.
 - **DS-only event bits from both ROMs**
   ([data](../../data/ds_only_event_bits.json)). Only the DS-only dungeon chests
   `0x021..0x02B`, the ending and New Game+ marker `0x1FB`, and `0x1FA&09` are
@@ -116,6 +112,38 @@ restoration sidecar. The harness freeze accepts a capped count when the slot was
 rewritten.
 
 The counter gate (`SUPPORTED_THROUGH`) is now `D6`, the final battle.
+
+## Derived DS bytes
+
+The DS keeps six bytes the SNES save has no equivalent for, and the campaign must produce
+them on DS output: the name-entry mask `0xD5A`/`0xD5B`, the Extras character unlocks
+`0x20AE`, the movie bitmap `0x20AC`, the era mask `0x2138` and the menu reveal byte `0x2166`.
+They were first derived with per-bit counter bands fitted to native saves. A static analysis
+of the DS ROM then found every writer of every bit
+([rules](../../data/ds_derived_byte_rules.json)), and the planner now uses the exact
+conditions:
+
+| Byte | Rule (counter = event `0x000`; J = joined mask in character-ID order) |
+|---|---|
+| `0xD5A` | `05`, plus Marle's bit from `08`, Robo, Frog and Magus with their joins, Ayla's from `6F` (named in the meeting) or her join, the Epoch's with `0x0EE&80` |
+| `0xD5B` | `01`, plus `02` from `08` |
+| `0x20AE` | J bits 0–6 (the join path unlocks each member); bit 7 untraced, the template's |
+| `0x20AC` | Robo's revival movie (bit 3) with Robo's join; other movies the template's |
+| `0x2138` | End of Time from `48` or `0x0A8&40`; 600 A.D. from `0C`; 2300 A.D. from `33`; prehistory from `6D` (at `6C` on world `1F3`; a `6C` field save keeps the template's); 12,000 B.C. from `9F` |
+| `0x2166` | Bits 0, 1, 3 from `0C`, `33`, `A2` or on worlds `1F1`, `1F2`, `1F4` (the minimap loader; `9F` off `1F4` keeps the template's); bit 2 with `0x199&04` or `0x0A8&40`; bit 4 with `0x0AF&20`; bit 5 with `0x1A3&80` |
+
+- **Native check:** the rules reproduce every one of these bytes in all 58 native DS corpus
+  saves (39 first-cycle saves through `6C`, 19 public New Game+ saves through `D6`; the
+  Extras and movie bytes on first-cycle saves only, because New Game+ keeps them).
+- **What the bands got wrong:** Ayla's and Magus's Extras unlocks were never set; the
+  prehistory bit stayed clear on saves just after the Ayla meeting; the Epoch-named bit
+  was clear on late saves. 472 emulator-session saves agree with the rules except converter
+  outputs from before this change, at exactly those bits.
+- **One dynamic confirmation:** two converted inputs at `9F` on world `1F4` held `0x2166 = 07`;
+  the DS game's own re-save read `0F`, as the minimap-loader rule predicts.
+- **Assumed, not tested:** that no save exists at the instant between a counter step and the
+  scene that sets the bit (each pair is in one script); the SNES side of the shared events
+  used (`0x199`, `0x0A8`, `0x0AF`, `0x1A3`, `0x0EE`) has the same setters.
 
 ## Save-point field saves (M6)
 
@@ -242,10 +270,7 @@ behaviour itself is outside the acceptance scope.
 ## Not verified
 
 - Story consumers beyond load, movement, save and reload.
-- No native DS *world* saves past `6C`: late DS-only bytes are checked only against
-  public field saves, and DS-native late sources (rather than DS saves written
-  after a conversion) are untested.
-- DS `0x2056..0x205D` holds a second set of world coordinates that changes at
-  Heckran and the summit. It is template-owned and unexplained (M8).
+- No first-cycle native DS saves past `6C`. The late derived DS bytes rest on the ROM's
+  writers and on public New Game+ saves.
 - SNES `0x803..0x815` (Epoch state) is template-owned and undecoded. It will
   matter once the Epoch is obtained.

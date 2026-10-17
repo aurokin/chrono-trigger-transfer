@@ -35,6 +35,6 @@ under 80 lines. Dated handoffs from before the process change are in
 
 - Late DS-only bytes are checked against public field saves, not native world saves.
 - SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
-- A DS-only item in the Blackbird stash still refuses the conversion.
+- A DS-only item in the Blackbird stash is handled from synthetic tests only (no save has one).
 - DS-only consumable and key ID ranges have no upper bound; equipment ranges do.
 - Gold Earring and Third Eye stat handling is from ROM code only (no save has them).

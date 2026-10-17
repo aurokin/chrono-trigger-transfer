@@ -173,7 +173,11 @@ and bit 7 the restore. The two platforms encode the stash differently:
 Emptied equipment is the per-category placeholder on SNES (`00/5A/7B/94`) and the
 category prefix with index 0 on DS (`0000/1000/2000/3000`; both ROMs' party op `0x0A`).
 The crosswalk maps both. Whenever the stash has been written, the campaign translates
-it in both directions. A stashed DS-only item cannot go to SNES and is refused.
+it in both directions. The stash bytes stay behind after the restore, so a stashed DS-only
+item would otherwise block every later save. On SNES it becomes the empty placeholder,
+reported and captured in the sidecar; on the return to DS it goes back into the stash while
+the SNES stash still holds that piece empty. No save with a DS-only stashed item exists, so
+this is covered by synthetic tests only.
 
 - **T1:** every public SNES save from `CF` on (the stash is written, live or left
   behind) converts to DS with the stash in the DS encoding and returns byte-exact.
@@ -221,7 +225,7 @@ matched 1696 SNES records and every native DS record, including 96 wearing DS-on
 - **Displaced gear:** a public SNES save at `D6` converted onto that DS save moves the
   18 DS-only pieces its characters wore into the DS bag; the template's DS-only bag items
   all stay.
-- **Not covered:** a DS-only item in the Blackbird stash still refuses. Gold Earring and Third Eye appear in no save; their handling comes
+- **Not covered:** Gold Earring and Third Eye appear in no save; their handling comes
   from the code alone.
 
 ## Not verified

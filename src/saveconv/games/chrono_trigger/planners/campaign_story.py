@@ -27,10 +27,16 @@ from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
     PlanIssue,
+    PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
-from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
+from saveconv.games.chrono_trigger.crosswalk import (
+    EMPTY_EQUIPMENT,
+    ds_to_snes_shared_item,
+    snes_to_ds_item,
+)
 from saveconv.games.chrono_trigger.inventory_layout import (
     INVENTORY_ENTRY_SIZE,
     KEY_ITEMS_MAX,
@@ -75,6 +81,9 @@ _PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
 _SAVE_COUNT: Final[str] = "canonical.resources.save_count"
 _DS_KEY_PREFIX: Final[int] = 0x5
+STASH_DS_ONLY_REASON: Final[str] = (
+    "DS-only gear in the Blackbird stash left empty on SNES; kept in the restoration sidecar"
+)
 # Reported, sidecar-captured losses of things the target platform cannot hold.
 _PLATFORM_LIMIT_REASONS: Final[frozenset[str]] = frozenset({DS_ONLY_REASON, DS_ONLY_GEAR_REASON})
 _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
@@ -182,18 +191,17 @@ def apply_campaign_story(
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
     reasons = _input_failures(source, template, profile)
-    stash_events: dict[int, int] = {}
-    stash_block: dict[int, int] = {}
+    stash = confiscation_stash.Translation()
     if confiscation_stash.written(source):
         translated = confiscation_stash.translate(source, source_slot, template_format)
         if isinstance(translated, str):
             reasons.append(f"campaign source: Blackbird stash: {translated}")
         else:
-            stash_events, stash_block = translated
+            stash = translated
     if reasons:
         return rejected(plan, reasons)
     # The story the output must hold: the source's, with the stash in the target encoding.
-    expected = _with_events(source, stash_events)
+    expected = _with_events(source, stash.events)
     # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
     carried, magic_failures = story_magic_tech_plan(plan, source_ir, target)
     carried = _without_replaced_losses(carried)
@@ -213,17 +221,21 @@ def apply_campaign_story(
     reasons.extend(_new_member_failures(carried, source, template))
     if reasons:
         return rejected(plan, reasons)
+    stash_writes = _stash_writes(stash)
     owned = {write.offset for write in carried.writes}
+    owned.update(offset for write in stash_writes for offset in (write.offset, write.offset + 1))
     writes = [
         *_event_writes(expected, template, owned),
         *_location_writes(source, template_format),
         *_party_writes(source, template_format),
+        *stash_writes,
     ]
     if template_format == "ds-raw":
-        writes.extend(_ds_derived_writes(source, template_slot, stash_block))
+        writes.extend(_ds_derived_writes(source, template_slot, stash.block))
     planned = _with_story(
         carried, writes, (source_slot, template_slot), template_format, source.locations[0].map_id
     )
+    planned = _with_dropped_stash(planned, stash)
     planned = apply_tech_registry(planned, target=target)
     reasons = output_failures(planned, expected, template_slot, template_format)
     if reasons:
@@ -434,6 +446,8 @@ def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int
 def _ds_derived_writes(
     source: StoryRecord, template_slot: bytes, stash_block: dict[int, int]
 ) -> list[PatchWrite]:
+    """Derived DS bytes; the stash's script-block bytes come from ``_stash_writes``."""
+
     values = ds_derived_bytes(source, template_slot) | stash_block
     names = {offset: field for offset, field, _, _, _ in _DS_JOIN_BYTES}
     return [
@@ -444,8 +458,43 @@ def _ds_derived_writes(
             value,
         )
         for offset, value in values.items()
-        if value != template_slot[offset]
+        if value != template_slot[offset] and offset not in stash_block
     ]
+
+
+def _stash_writes(stash: confiscation_stash.Translation) -> list[PatchWrite]:
+    """Every DS stash piece as one named u16 write, so sidecar restoration can return a
+    DS-only piece that SNES left empty."""
+
+    events_base = EVENTS_OFFSET["ds-raw"]
+    return [
+        _write(
+            confiscation_stash.stash_field(party, part),
+            confiscation_stash.ds_offsets(party, events_base)[part],
+            "u16le",
+            value,
+        )
+        for (party, part), value in stash.pieces.items()
+    ]
+
+
+def _with_dropped_stash(
+    plan: ConversionPlan, stash: confiscation_stash.Translation
+) -> ConversionPlan:
+    """Report each DS-only stash piece SNES output leaves empty and keep it in the sidecar."""
+
+    losses: list[PlanLoss] = []
+    captures: list[SidecarCapture] = []
+    for (party, part), item in stash.dropped.items():
+        field = confiscation_stash.stash_field(party, part)
+        empty = EMPTY_EQUIPMENT[part][0]
+        losses.append(PlanLoss(field, "lossy", STASH_DS_ONLY_REASON, item, empty))
+        captures.append(SidecarCapture(field, item, empty, STASH_DS_ONLY_REASON))
+    return replace(
+        plan,
+        losses=plan.losses + tuple(losses),
+        sidecar_captures=plan.sidecar_captures + tuple(captures),
+    )
 
 
 def _ds_key_writes(source_slot: bytes, template_slot: bytes) -> list[PatchWrite]:

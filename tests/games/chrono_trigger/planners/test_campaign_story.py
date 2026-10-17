@@ -453,10 +453,30 @@ def test_campaign_refuses_a_stashed_item_without_an_equivalent() -> None:
     assert "stashed weapon of party slot 0 has no DS equivalent" in _error(_plan(stashed, template))
 
 
-def test_campaign_refuses_a_ds_only_stashed_item_on_snes() -> None:
+def test_campaign_leaves_a_ds_only_stashed_item_empty_on_snes_and_captures_it() -> None:
     source, template = _pair("snes-raw")
     events = EVENTS_OFFSET["ds-raw"]
-    stashed = patch(source, {events + 0x0BA: 0x01, 0x216D: 0x5D})  # DS-only weapon 005D
+    ds_stash = {events + 0x0BA: 0x01, events + 0x0BB: 0x00, events + 0x0BC: 0x20}
+    ds_stash |= {events + 0x0BD: 0x00, events + 0x0BE: 0x10}  # helmet and armor empty
+    ds_stash |= {0x216D: 0x5D, 0x216E: 0x00, 0x216F: 0x00, 0x2170: 0x30}  # DS-only weapon 005D
+    ds_stash |= dict.fromkeys(range(0x2171, 0x2179), 0)  # party slots 1 and 2 stashed nothing
+    stashed = patch(source, ds_stash)
+
+    plan = _plan(stashed, template)
+    slot = snes.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
+
+    assert slot[EVENTS_OFFSET["snes-raw"] + 0x0BD] == 0x00  # the empty weapon placeholder
+    field = "canonical.progress.blackbird_stash[0].weapon"
+    assert [(c.field, c.original_value, c.exported_value) for c in plan.sidecar_captures] == [
+        (field, 0x5D, 0x00)
+    ]
+    assert any(loss.field == field for loss in plan.losses)
+
+
+def test_campaign_refuses_an_unused_stashed_item_on_snes() -> None:
+    source, template = _pair("snes-raw")
+    events = EVENTS_OFFSET["ds-raw"]
+    stashed = patch(source, {events + 0x0BA: 0x01, 0x216D: 0x56})  # unused weapon ID 0056
 
     assert "has no SNES equivalent" in _error(_plan(stashed, template))
 

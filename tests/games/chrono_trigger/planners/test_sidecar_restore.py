@@ -254,3 +254,28 @@ def test_unknown_gear_fields_are_not_restorable(field: str) -> None:
     plan = apply_sidecar_restoration(_plan(), source=_source(), entries=(entry,))
 
     assert plan.sidecar_restorations[0].status == "unsupported_field"
+
+
+_STASH = "canonical.progress.blackbird_stash[0].weapon"
+_STASH_ENTRY = SidecarCapture(_STASH, 0x005D, 0x00, "DS-only stash piece")
+
+
+@pytest.mark.parametrize(
+    ("returning", "status", "value"),
+    [(0x0000, "restored", 0x005D), (0x0001, "played_value_kept", 0x0001)],
+)
+def test_a_ds_only_stash_piece_returns_while_the_stash_still_holds_it_empty(
+    returning: int, status: str, value: int
+) -> None:
+    plan = apply_sidecar_restoration(
+        _plan(_write(_STASH, "u16le", 2, returning)), source=_source(), entries=(_STASH_ENTRY,)
+    )
+
+    assert _values(plan)[_STASH] == value
+    assert plan.sidecar_restorations[0].status == status
+
+
+def test_a_ds_only_stash_piece_is_not_restored_when_the_stash_is_not_written() -> None:
+    plan = apply_sidecar_restoration(_plan(), source=_source(), entries=(_STASH_ENTRY,))
+
+    assert plan.sidecar_restorations[0].status == "not_written"

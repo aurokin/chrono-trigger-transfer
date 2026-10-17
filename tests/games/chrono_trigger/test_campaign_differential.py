@@ -346,10 +346,9 @@ def test_blackbird_stash_round_trips(unpaired: tuple[str, int, CorpusSave]) -> N
     ds_slot = ds.extract_slots(forward)[early.slot - 1].data
     translated = confiscation_stash.translate(source, save.slot_bytes(source_raw), "ds-raw")
     assert not isinstance(translated, str)
-    events, block = translated
     ds_record = extract_story_record(ds_slot, "ds-raw")
-    assert {index: ds_record.events[index] for index in events} == events
-    assert {offset: ds_slot[offset] for offset in block} == block
+    assert {i: ds_record.events[i] for i in translated.events} == translated.events
+    assert {offset: ds_slot[offset] for offset in translated.block} == translated.block
 
     returned = _to_snes(
         CorpusSave("ds-raw", "local-data/forward", early.slot, "", "world"),

@@ -26,6 +26,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     SnesAdapterError,
     encode_snes_name,
 )
+from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT
 from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place
@@ -172,6 +173,31 @@ def _restore_gear(
     return writes, "restored", returning, "DS-only gear re-equipped; derived stats recomputed"
 
 
+_STASH_PREFIX = "canonical.progress.blackbird_stash["
+
+
+def _restore_stash(
+    plan: ConversionPlan, entry: SidecarCapture
+) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, object, str]:
+    """Return a DS-only Blackbird stash piece that SNES left empty, while the returning
+    plan still writes that piece as empty."""
+
+    part = entry.field.rpartition(".")[2]
+    targets = [write for write in plan.writes if write.field == entry.field]
+    if not targets:
+        return plan.writes, "not_written", None, "the returning plan does not write the stash"
+    returning = targets[0].value_preview
+    if returning != EMPTY_EQUIPMENT[part][1]:
+        return plan.writes, "played_value_kept", returning, (
+            "the stash piece changed on the other platform; the played value wins"
+        )
+    writes = tuple(
+        replace(write, value_preview=entry.original_value) if write.field == entry.field else write
+        for write in plan.writes
+    )
+    return writes, "restored", returning, "DS-only stash piece returned to the Blackbird stash"
+
+
 def _restore_entry(
     plan: ConversionPlan,
     source: ChronoTriggerIr,
@@ -192,6 +218,9 @@ def _restore_entry(
     if entry.field.startswith(_DS_ONLY_PREFIX):
         writes, status, reason = _restore_ds_only(plan, entry)
         return writes, outcome(status, 0, reason)
+    if entry.field.startswith(_STASH_PREFIX):
+        writes, status, returning, reason = _restore_stash(plan, entry)
+        return writes, outcome(status, returning, reason)
     if gear := _gear_field(entry.field):
         writes, status, returning, reason = _restore_gear(plan, source, entry, *gear)
         return writes, outcome(status, returning, reason)

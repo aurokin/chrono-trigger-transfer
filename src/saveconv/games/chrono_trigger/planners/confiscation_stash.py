@@ -11,12 +11,15 @@ the static traces under docs/implementation/campaign-differential-validation.md.
 
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Final
 
 from saveconv.games.chrono_trigger.crosswalk import (
+    EMPTY_EQUIPMENT,
     ds_slot_equipment_to_snes,
     snes_slot_equipment_to_ds,
 )
+from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.story_state import StoryFormat, StoryRecord
 
 STASH_EVENTS: Final[range] = range(0x0BB, 0x0C7)
@@ -25,6 +28,30 @@ _FLAGS: Final[tuple[int, int]] = (0x0BA, 0x81)  # bit 0 while live, bit 7 after 
 _PARTY_SLOTS: Final[int] = 3
 # SNES byte order of one party slot's stash entry.
 _SNES_ORDER: Final[tuple[str, ...]] = ("helmet", "armor", "weapon", "accessory")
+
+
+def stash_field(party: int, part: str) -> str:
+    return f"canonical.progress.blackbird_stash[{party}].{part}"
+
+
+def ds_offsets(party: int, events_base: int) -> dict[str, int]:
+    """Slot offsets of one party slot's DS stash pieces (u16 each)."""
+
+    base = events_base + STASH_EVENTS.start + 4 * party
+    block = DS_STASH_BLOCK + 4 * party
+    return {"helmet": base, "armor": base + 2, "weapon": block, "accessory": block + 2}
+
+
+@dataclass(frozen=True)
+class Translation:
+    """The stash in the target encoding: event bytes by index and, on DS output, DS-only
+    script-block bytes by slot offset. ``pieces`` holds every DS stash piece by (party slot,
+    part) on DS output; ``dropped`` the DS-only pieces SNES output leaves empty."""
+
+    events: dict[int, int] = field(default_factory=dict[int, int])
+    block: dict[int, int] = field(default_factory=dict[int, int])
+    pieces: dict[tuple[int, str], int] = field(default_factory=dict[tuple[int, str], int])
+    dropped: dict[tuple[int, str], int] = field(default_factory=dict[tuple[int, str], int])
 
 
 def written(record: StoryRecord) -> bool:
@@ -49,51 +76,73 @@ def _empty_entry(source: StoryRecord, source_slot: bytes, party: int) -> bool:
 
 def translate(
     source: StoryRecord, source_slot: bytes, target_format: StoryFormat
-) -> tuple[dict[int, int], dict[int, int]] | str:
-    """The stash in the target encoding: event bytes by index and, on DS output, DS-only
-    script-block bytes by slot offset; or why an item cannot be carried."""
+) -> Translation | str:
+    """The stash in the target encoding, or why an item cannot be carried. A DS-only piece
+    becomes the SNES empty placeholder and is listed in ``dropped``."""
 
-    events: dict[int, int] = {}
-    block: dict[int, int] = {}
+    result = Translation()
     for party in range(_PARTY_SLOTS):
         base = STASH_EVENTS.start + 4 * party
         if _empty_entry(source, source_slot, party):
             # Nothing was stashed for this party slot: zeros on both platforms.
-            events.update(dict.fromkeys(range(base, base + 4), 0))
+            result.events.update(dict.fromkeys(range(base, base + 4), 0))
             if target_format == "ds-raw":
+                result.pieces.update({(party, part): 0 for part in _SNES_ORDER})
                 start = DS_STASH_BLOCK + 4 * party
-                block.update(dict.fromkeys(range(start, start + 4), 0))
+                result.block.update(dict.fromkeys(range(start, start + 4), 0))
             continue
-        if target_format == "ds-raw":
-            snes = dict(zip(_SNES_ORDER, source.events[base : base + 4], strict=True))
-            ds = {part: snes_slot_equipment_to_ds(part, item) for part, item in snes.items()}
-            missing = [part for part, item in ds.items() if item is None]
-            if missing:
-                return f"stashed {', '.join(missing)} of party slot {party} has no DS equivalent"
-            for offset, part, target in (
-                (base, "helmet", events),
-                (base + 2, "armor", events),
-                (DS_STASH_BLOCK + 4 * party, "weapon", block),
-                (DS_STASH_BLOCK + 4 * party + 2, "accessory", block),
-            ):
-                value = ds[part]
-                assert value is not None
-                target.update({offset: value & 0xFF, offset + 1: value >> 8})
+        failure = (
+            _to_ds(source, party, result)
+            if target_format == "ds-raw"
+            else _to_snes(source, source_slot, party, result)
+        )
+        if failure is not None:
+            return failure
+    return result
+
+
+def _to_ds(source: StoryRecord, party: int, result: Translation) -> str | None:
+    base = STASH_EVENTS.start + 4 * party
+    snes = dict(zip(_SNES_ORDER, source.events[base : base + 4], strict=True))
+    ds = {part: snes_slot_equipment_to_ds(part, item) for part, item in snes.items()}
+    missing = [part for part, item in ds.items() if item is None]
+    if missing:
+        return f"stashed {', '.join(missing)} of party slot {party} has no DS equivalent"
+    for offset, part, target in (
+        (base, "helmet", result.events),
+        (base + 2, "armor", result.events),
+        (DS_STASH_BLOCK + 4 * party, "weapon", result.block),
+        (DS_STASH_BLOCK + 4 * party + 2, "accessory", result.block),
+    ):
+        value = ds[part]
+        assert value is not None
+        target.update({offset: value & 0xFF, offset + 1: value >> 8})
+        result.pieces[(party, part)] = value
+    return None
+
+
+def _to_snes(
+    source: StoryRecord, source_slot: bytes, party: int, result: Translation
+) -> str | None:
+    base = STASH_EVENTS.start + 4 * party
+    ds_values = {
+        "helmet": _u16(source.events, base),
+        "armor": _u16(source.events, base + 2),
+        "weapon": _u16(source_slot, DS_STASH_BLOCK + 4 * party),
+        "accessory": _u16(source_slot, DS_STASH_BLOCK + 4 * party + 2),
+    }
+    snes: dict[str, int | None] = {}
+    for part, item in ds_values.items():
+        if ds_exclusive(item, part):
+            result.dropped[(party, part)] = item
+            snes[part] = EMPTY_EQUIPMENT[part][0]
         else:
-            ds_values = {
-                "helmet": _u16(source.events, base),
-                "armor": _u16(source.events, base + 2),
-                "weapon": _u16(source_slot, DS_STASH_BLOCK + 4 * party),
-                "accessory": _u16(source_slot, DS_STASH_BLOCK + 4 * party + 2),
-            }
-            snes = {part: ds_slot_equipment_to_snes(part, item) for part, item in ds_values.items()}
-            missing = [part for part, item in snes.items() if item is None]
-            if missing:
-                return (
-                    f"stashed {', '.join(missing)} of party slot {party} has no SNES equivalent"
-                )
-            for position, part in enumerate(_SNES_ORDER):
-                value = snes[part]
-                assert value is not None
-                events[base + position] = value
-    return events, block
+            snes[part] = ds_slot_equipment_to_snes(part, item)
+    missing = [part for part, item in snes.items() if item is None]
+    if missing:
+        return f"stashed {', '.join(missing)} of party slot {party} has no SNES equivalent"
+    for position, part in enumerate(_SNES_ORDER):
+        value = snes[part]
+        assert value is not None
+        result.events[base + position] = value
+    return None

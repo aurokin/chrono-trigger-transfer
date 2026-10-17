@@ -71,12 +71,27 @@ DS core.
 - The 1000 A.D. world map rendered with the source party, and a left press moved
   the party from world x 87 to 84.
 
-No in-game save, fresh reload or story consumer was exercised. That is the rest
-of M5.
+No in-game save or fresh reload was exercised in that first run.
+
+## Load smoke across the corpus (T2)
+
+[`scripts/campaign_smoke.py`](../../scripts/campaign_smoke.py) then ran every distinct
+corpus world-save point (17 counters, `03` to `6C`) in both directions onto the
+earliest template. All 34 cases pass
+([results](../../data/campaign_smoke_results.json)):
+
+- the loaded RAM matches the converted slot in every region (DS: only the eight
+  load-zeroed opaque character bytes differ, as on native saves);
+- the party moves on the world map;
+- the in-game save writes the slot;
+- a fresh-process reload matches the saved slot in every region.
+
+On SNES every region is exact at boot and after reload. Story consumers (that a
+boss stays defeated, that a door stays open) are not exercised by T2.
 
 ## Not verified
 
-- Gameplay beyond the single load smoke above (M5).
+- Story consumers beyond load, movement, save and reload.
 - Field and save-point saves: they are refused (M6).
 - Anything past `6C`: there are no paired saves there yet, so such sources are
   refused (M2).

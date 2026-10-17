@@ -32,6 +32,8 @@ M8 policy, not by full gameplay acceptance.
   all 27 world pairs through `6C`. Closes when the corpus reaches the ending.
 - [ ] **M5 Load smoke (T2).** Automated boot/load/field-control/save/fresh-reload
   over the corpus for both directions, via the runtime harness. No manual play.
+  *Progress (Oct 16):* `scripts/campaign_smoke.py` passes all 34 cases (17 points
+  `03`–`6C`, both directions). Closes when the corpus reaches the ending.
 - [ ] **M6 Save-point and field saves.** Extend M4 to End of Time and field save
   kinds (DS world copies, `0x1CF` latch, modes).
 - [ ] **M7 Retire per-step planners.** Replace the story-crossing windows and the

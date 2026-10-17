@@ -36,9 +36,11 @@ class SnesSlotWriter:
             validate_slot_index(target_slot)
         except SaveconvError as exc:
             raise SnesSlotWriterError("invalid SNES target template") from exc
+        # Only the target slot must hold a valid save; unused or invalid slots stay
+        # byte-identical, as the DS writer leaves them.
         checksum_status = validate_snes_checksums(raw_bytes)
-        if not checksum_status.is_valid():
-            raise SnesSlotWriterError("SNES target template must be checksum-valid in all slots")
+        if checksum_status.expected[target_slot] != checksum_status.actual[target_slot]:
+            raise SnesSlotWriterError("SNES target slot must be checksum-valid")
 
     def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
         """Patch one SNES slot using only explicit plan writes, then refresh its checksum."""

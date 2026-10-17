@@ -11,7 +11,7 @@
   "common_preconditions": [
     "US game versions only; slots are 1-based (1-3); raw SNES .srm and DS .sav inputs; a DeSmuME .dsv wrapper is accepted only as a forward template.",
     "The selected DS destination slot must have a valid checksum.",
-    "The SNES destination template must have valid checksums in all three slots.",
+    "The selected destination slot must have a valid checksum; other slots stay byte-identical whatever their state.",
     "Story, location, key items and party availability come from the destination template unless an experimental profile explicitly owns a recorded transition.",
     "Real writes can emit bound restoration or story sidecars; sidecar_written records whether a file was written. sidecar_recommendation alone does not establish emission. Keep sidecars with their outputs."
   ],

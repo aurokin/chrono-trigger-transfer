@@ -233,10 +233,10 @@ def test_execute_conversion_rejects_invalid_target_checksum(tmp_path: Path) -> N
     _write_ds_raw_fixture(raw_path)
     _write_snes_fixture(template_path)
     raw = bytearray(template_path.read_bytes())
-    raw[SNES_SLOT_SIZE * 2] ^= 0xFF
+    raw[SNES_SLOT_SIZE * 1 + 0x700] ^= 0xFF
     template_path.write_bytes(bytes(raw))
 
-    with pytest.raises(SaveconvError, match="checksum-valid"):
+    with pytest.raises(SaveconvError, match="target slot must be checksum-valid"):
         DsToSnesDirection().execute_conversion(
             source_bytes=raw_path.read_bytes(),
             source_slot=0,
@@ -245,6 +245,29 @@ def test_execute_conversion_rejects_invalid_target_checksum(tmp_path: Path) -> N
             profile=get_write_target_profile(),
             policy=compatible_policy(),
         )
+
+
+def test_execute_conversion_keeps_an_invalid_unused_slot_byte_identical(tmp_path: Path) -> None:
+    raw_path = tmp_path / "fixture.sav"
+    template_path = tmp_path / "template.srm"
+    _write_ds_raw_fixture(raw_path)
+    _write_snes_fixture(template_path)
+    raw = bytearray(template_path.read_bytes())
+    raw[SNES_SLOT_SIZE * 2 : SNES_SLOT_SIZE * 3] = b"\xff" * SNES_SLOT_SIZE  # an unused slot
+    template_path.write_bytes(bytes(raw))
+
+    execution = DsToSnesDirection().execute_conversion(
+        source_bytes=raw_path.read_bytes(),
+        source_slot=0,
+        target_bytes=bytes(raw),
+        target_slot=1,
+        profile=get_write_target_profile(),
+        policy=compatible_policy(),
+    )
+
+    assert execution.output_bytes is not None
+    unused = slice(SNES_SLOT_SIZE * 2, SNES_SLOT_SIZE * 3)
+    assert execution.output_bytes[unused] == bytes(raw)[unused]
 
 
 def test_build_plan_from_bytes_rejects_invalid_source_checksum(tmp_path: Path) -> None:

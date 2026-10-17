@@ -59,8 +59,8 @@ writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupt
 - Slots are 1-based. Inputs are raw `.srm` and `.sav` files; a `.dsv` wrapper is
   supported only as a forward template. Reverse conversion does not detect a
   wrapper; it reads the raw image at the start of the file.
-- The selected DS slot must have a valid checksum. The SNES template needs valid
-  checksums in all three slots.
+- The selected destination slot must have a valid checksum; other slots stay
+  byte-identical whatever their state.
 - Story, location, keys and party availability come from the template unless an
   experimental profile owns a recorded transition. Real writes can emit bound
   restoration or story sidecars; the report's `sidecar_written` field records

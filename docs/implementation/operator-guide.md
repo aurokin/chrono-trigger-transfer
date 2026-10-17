@@ -127,11 +127,10 @@ the registry alone. Under the default profiles, story/location progression comes
 default forward inventory merging also retains template-only items. The opt-in
 source inventory policy below removes ordinary items absent from the source.
 
-The selected DS destination slot must have a valid checksum. Non-target empty
-or invalid DS slots stay byte-identical; the writer does not repair them. The
-SNES destination writer requires valid checksums in **all three template slots**
-even though it patches only one. An unused invalid SNES slot can therefore block
-reverse output; use a template with valid normal saves in every slot.
+The selected destination slot must have a valid checksum on either platform.
+Non-target empty or invalid slots stay byte-identical; the writers do not repair
+them. (Until October 17, 2026 the SNES writer also required the other two slots
+to be valid.)
 `template_band_validation` is parser/classification evidence, not proof of
 battling, event advancement, or an in-game save/reload round trip.
 

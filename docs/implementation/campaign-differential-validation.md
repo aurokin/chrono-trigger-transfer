@@ -141,6 +141,10 @@ conditions:
   outputs from before this change, at exactly those bits.
 - **One dynamic confirmation:** two converted inputs at `9F` on world `1F4` held `0x2166 = 07`;
   the DS game's own re-save read `0F`, as the minimap-loader rule predicts.
+- **T2:** late SNES world saves at `6F`, `7B`, `AB` and `D5` convert to DS under these rules,
+  load, move, save in game and reload, and the DS game's own save returns to SNES and does
+  the same: 8 of 8 pass. The DS game kept all six derived bytes when it saved
+  ([results](../../data/campaign_smoke_results.json), `exact_ds_bytes`).
 - **Assumed, not tested:** that no save exists at the instant between a counter step and the
   scene that sets the bit (each pair is in one script); the SNES side of the shared events
   used (`0x199`, `0x0A8`, `0x0AF`, `0x1A3`, `0x0EE`) has the same setters.
@@ -272,5 +276,7 @@ behaviour itself is outside the acceptance scope.
 - Story consumers beyond load, movement, save and reload.
 - No first-cycle native DS saves past `6C`. The late derived DS bytes rest on the ROM's
   writers and on public New Game+ saves.
+- DS-native late sources are public New Game+ saves: six of them (`7E` to `D6`) convert to
+  SNES and pass T2 ([results](../../data/campaign_smoke_results.json), `ds_native_late`).
 - SNES `0x803..0x815` (Epoch state) is template-owned and undecoded. It will
   matter once the Epoch is obtained.

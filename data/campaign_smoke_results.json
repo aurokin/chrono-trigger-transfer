@@ -4883,5 +4883,115 @@
         "characters_after_in_game_save": "identical"
       }
     ]
+  },
+  "exact_ds_bytes": {
+    "sessions": "local-data/runtime-probe/t2-exact-ds-bytes-20261017/",
+    "note": "Late SNES world saves after the derived DS bytes moved to the ROM writers' exact rules; each converts to DS, then the DS game's own save returns to SNES. The DS game kept all six derived bytes (0xD5A, 0xD5B, 0x20AC, 0x20AE, 0x2138, 0x2166) when it saved.",
+    "cases": [
+      {
+        "point": "snes_save37_prehistory",
+        "counter": "0x6F",
+        "direction": "snes-to-ds",
+        "passed": true,
+        "moved": "up:24"
+      },
+      {
+        "point": "snes_save37_prehistory",
+        "counter": "0x6F",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "down:24"
+      },
+      {
+        "point": "srm_prehistoric_s2",
+        "counter": "0x7B",
+        "direction": "snes-to-ds",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "srm_prehistoric_s2",
+        "counter": "0x7B",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "srm_epoch_s1",
+        "counter": "0xAB",
+        "direction": "snes-to-ds",
+        "passed": true,
+        "moved": "up:24"
+      },
+      {
+        "point": "srm_epoch_s1",
+        "counter": "0xAB",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "down:24"
+      },
+      {
+        "point": "srm_side_quests2_s1",
+        "counter": "0xD5",
+        "direction": "snes-to-ds",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "srm_side_quests2_s1",
+        "counter": "0xD5",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "right:24"
+      }
+    ]
+  },
+  "ds_native_late": {
+    "sessions": "local-data/runtime-probe/t2-ds-native-late-20261017/",
+    "note": "Native late DS sources (public GameFAQs saves, New Game+ cycle) converted DS -> SNES onto the earliest native SNES template: load, move, in-game save and fresh reload.",
+    "cases": [
+      {
+        "point": "gamefaqs18485_s3",
+        "counter": "0x7E",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "gamefaqs18486_s2",
+        "counter": "0x8D",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "gamefaqs18490_s1",
+        "counter": "0xA2",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "gamefaqs18490_s2",
+        "counter": "0xD2",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "down:24"
+      },
+      {
+        "point": "gamefaqs22851_s1",
+        "counter": "0xD6",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "gamefaqs22851_s2",
+        "counter": "0xD2",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      }
+    ]
   }
 }

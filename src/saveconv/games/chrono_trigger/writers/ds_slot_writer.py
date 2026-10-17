@@ -5,7 +5,7 @@ from __future__ import annotations
 from itertools import pairwise
 
 from saveconv.core.errors import SaveconvError
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, error_summary
 from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_OFFSET,
     CHECKSUM_SIZE,
@@ -72,15 +72,10 @@ class DsSlotWriter:
             raise DsSlotWriterError("DS slot writer requires plan.meta.target_slot")
         if plan.decision_requests:
             raise DsSlotWriterError("cannot apply unresolved conversion plan")
-        errors = [
-            f"{issue.field or issue.field_group}: {issue.message}"
-            for issue in plan.issues
-            if issue.severity == "error"
-        ]
-        if errors:
-            raise DsSlotWriterError(
-                "cannot apply conversion plan with error-level issues: " + "; ".join(errors)
-            )
+        errors = error_summary(plan)
+        if errors is not None:
+            message = f"cannot apply conversion plan with error-level issues: {errors}"
+            raise DsSlotWriterError(message)
         for write in plan.writes:
             self._validate_write(write)
         self._validate_non_overlapping_writes(plan.writes)

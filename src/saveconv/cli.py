@@ -30,7 +30,7 @@ from saveconv.core.fixtures import (
     validate_fixture_manifest,
 )
 from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
-from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
+from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, error_summary
 from saveconv.core.plans.report import ConversionReport, TemplateSelectionPayload
 from saveconv.core.policies.decisions import (
     DecisionOverride,
@@ -248,10 +248,10 @@ def _finalize_execution_output(
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
             _commit_staged_writes(pending_writes)
         print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
-        errors = [issue.message for issue in plan.issues if issue.severity == "error"]
-        if errors:
+        errors = error_summary(plan)
+        if errors is not None:
             # The real write would refuse; say why here too, with the same exit status.
-            print("error: a real write would refuse: " + "; ".join(errors), file=sys.stderr)
+            print(f"error: a real write would refuse: {errors}", file=sys.stderr)
             return 2
         return 0
     if output_path is None:

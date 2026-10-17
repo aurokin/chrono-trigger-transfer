@@ -87,3 +87,48 @@ def test_minimap_and_areas_merge_only_within_one_new_game_plus_cycle() -> None:
     assert statuses["minimap"][0] == statuses["area_registry"][0] == "not_written"
     assert "New Game+" in statuses["minimap"][1]
     assert 0x0D8A in {w.offset for w in within.writes}
+
+
+def _u32_at(offset: int, value: int) -> dict[str, int]:
+    return {f"o{offset + i:X}": b for i, b in enumerate(value.to_bytes(4, "little"))}
+
+
+def test_ds_only_progress_is_restored_exactly_with_the_arena_clock_moved() -> None:
+    # Source: a monster training from play time 1000 to 1600 (timer 1200 at the export),
+    # Arena rank 2 and an Arena once-flag; a Vortex stage counter of 3.
+    source = _slot(
+        o217C=0x05,
+        o2136=0x02,
+        o2137=0x04,
+        o2151=0x03,
+        **_u32_at(0x21E0, 1000),
+        **_u32_at(0x21E4, 1600),
+        **_u32_at(0xD4C, 1200),
+    )
+    # Template: another monster, a higher Vortex counter and the inside-Arena bit 0x02.
+    template = _slot(o217C=0x09, o2151=0x07, o2137=0x02)
+    timer = PatchWrite("slot", "canonical.progress.timer", 0xD4C, 4, "u32le", "t", 1500)
+
+    plan = ds_history.merge(_plan(timer), template, ds_history.capture(source))
+
+    values = {w.offset: w.value_preview for w in plan.writes if isinstance(w.value_preview, int)}
+    assert (values[0x217C], values[0x2151], values[0x2136]) == (0x05, 0x03, 0x02)
+    assert values[0x2137] == 0x06  # Arena bit restored, the template's scratch bit kept
+    start = bytes(values.get(0x21E0 + i, 0) for i in range(4))
+    end = bytes(values.get(0x21E4 + i, 0) for i in range(4))
+    # 300 seconds were played on SNES, so training moves by 300.
+    assert (int.from_bytes(start, "little"), int.from_bytes(end, "little")) == (1300, 1900)
+
+
+def test_progress_from_another_cycle_and_a_missing_clock_are_handled() -> None:
+    source = _slot(o217C=0x05, **_u32_at(0x21E0, 10))
+    captures = tuple(c for c in ds_history.capture(source) if "clock" not in c.field)
+
+    within = ds_history.merge(_plan(), _slot(), captures)
+    across = ds_history.merge(_plan(), _slot(o423=0x45), ds_history.capture(source))
+
+    values = {w.offset: w.value_preview for w in within.writes}
+    assert (values[0x217C], values[0x21E0]) == (0x05, 10)  # no clock: times unchanged
+    assert [(r.field, r.status) for r in across.sidecar_restorations] == [
+        ("canonical.ds_history.arena", "not_written")
+    ]

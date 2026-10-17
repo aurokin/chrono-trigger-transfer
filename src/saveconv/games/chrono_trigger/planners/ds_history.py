@@ -1,4 +1,4 @@
-"""DS-only history that a SNES leg cannot hold, merged back on the return (M8).
+"""DS-only history and progress that a SNES leg cannot hold, put back on the return (M8).
 
 The DS records history the SNES version has no room for: minimap discovery, the
 visited-area, music-request, tech-list, item and bestiary registries and the unlock and
@@ -9,7 +9,12 @@ restoration sidecar; SNES -> DS ORs the captured bits into what the template and
 already hold and never clears a bit. Every key is a fixed ROM-table index, so the SNES leg
 cannot change what a captured bit means. A static scan of the DS ROM found only bit-setting
 writers in play; the minimap and area registry are cleared when a New Game+ cycle starts.
-Evidence: docs/research/ds-only-state.md and data/ds_only_state_findings.json.
+
+DS-only progress that rises and falls (the Arena of the Ages monster and its script bytes,
+and the DS-only areas' flags and counters in the script block) is restored exactly instead,
+also within one cycle only: a New Game+ start resets the Arena and clears the block. Arena
+training times count play-time seconds, so they move by the play time spent on SNES.
+Evidence: docs/implementation/ds-history-validation.md.
 """
 
 from __future__ import annotations
@@ -23,6 +28,7 @@ from saveconv.core.plans.conversion_plan import (
     SidecarCapture,
     SidecarRestoration,
 )
+from saveconv.games.chrono_trigger.adapters.ds import TIMER_OFFSET
 from saveconv.games.chrono_trigger.planners.campaign_story import DS_ONLY_EVENT_BITS
 from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET
 
@@ -43,11 +49,30 @@ _REGIONS: Final[dict[str, tuple[int, int]]] = {
     "extras_endings": (0x20F6, 0x3),
 }
 _EVENTS: Final[str] = "ds_only_events"
-# The game clears the minimap and the area registry when a New Game+ cycle starts (ARM9
-# 0x02029C28, and the full init the ending runs); the other bitsets carry over. Event 0x1FB
+# DS-only progress restored exactly: byte -> owned bits. The Arena record 0x217C..0x21EF
+# (its play-time mirror 0x21E8 is the converter's timer mirror) with the Arena script bytes
+# 0x2134..0x2136 and 0x2137&0C; the DS-only areas' stage counter 0x2133, flags and counters
+# 0x2139..0x215A (the era byte 0x2138 is derived) and the flag byte 0x2167.
+_PROGRESS: Final[dict[str, dict[int, int]]] = {
+    "arena": {
+        **dict.fromkeys(range(0x2134, 0x2137), 0xFF),
+        0x2137: 0x0C,
+        **dict.fromkeys(range(0x217C, 0x21E8), 0xFF),
+        **dict.fromkeys(range(0x21EC, 0x21F0), 0xFF),
+    },
+    "ds_areas": {0x2133: 0xFF, **dict.fromkeys(range(0x2139, 0x215B), 0xFF), 0x2167: 0xFF},
+}
+# The source's play time, which the Arena training start and end (u32 seconds) count from.
+_ARENA_CLOCK: Final[str] = "arena_clock"
+_ARENA_TRAINING: Final[tuple[int, ...]] = (0x21E0, 0x21E4)
+# The game clears the minimap, the area registry and the DS-only progress when a New Game+
+# cycle starts (ARM9 0x02029C28, and the full init the ending runs); the other bitsets
+# carry over. Event 0x1FB
 # takes 0x45 at that start and at the ending, so a captured region merges only into a
 # template of the same cycle.
-_CLEARED_PER_CYCLE: Final[frozenset[str]] = frozenset({"minimap", "area_registry"})
+_CLEARED_PER_CYCLE: Final[frozenset[str]] = frozenset(
+    {"minimap", "area_registry", *_PROGRESS}
+)
 _CYCLE_EVENT: Final[tuple[int, int]] = (0x1FB, 0x45)
 
 
@@ -59,9 +84,13 @@ def _masks() -> dict[str, dict[int, int]]:
         for name, (start, length) in _REGIONS.items()
     }
     events = EVENTS_OFFSET["ds-raw"]
-    return regions | {
+    return regions | _PROGRESS | {
         _EVENTS: {events + index: mask for index, mask in sorted(DS_ONLY_EVENT_BITS.items())}
     }
+
+
+def _u32(data: bytes | bytearray, offset: int) -> int:
+    return int.from_bytes(data[offset : offset + 4], "little")
 
 
 def capture(source_slot: bytes) -> tuple[SidecarCapture, ...]:
@@ -70,36 +99,49 @@ def capture(source_slot: bytes) -> tuple[SidecarCapture, ...]:
     captures: list[SidecarCapture] = []
     for name, masks in _masks().items():
         held = bytes(source_slot[offset] & mask for offset, mask in masks.items())
+        # A region the source never used captures nothing, so a DS destination keeps its own,
+        # as it keeps its own DS-only items.
         if any(held):
             captures.append(SidecarCapture(f"{FIELD_PREFIX}{name}", held.hex(), "", REASON))
+    if any(c.field == f"{FIELD_PREFIX}arena" for c in captures):
+        clock = _u32(source_slot, TIMER_OFFSET)
+        captures.append(SidecarCapture(f"{FIELD_PREFIX}{_ARENA_CLOCK}", clock, "", REASON))
     return tuple(captures)
 
 
 def merge(
     plan: ConversionPlan, template_slot: bytes, entries: tuple[SidecarCapture, ...]
 ) -> ConversionPlan:
-    """OR each bound history capture into the output: into the plan's own u8 write of a
-    byte where there is one, otherwise as a new write where the template lacks a bit."""
+    """Put each bound capture into the output, OR-merging history and replacing progress:
+    into the plan's own u8 write of a byte where there is one, otherwise as a new write."""
 
     masks = _masks()
     writes = list(plan.writes)
     by_offset = {write.offset: i for i, write in enumerate(writes) if write.length == 1}
     restorations: list[SidecarRestoration] = []
     same_cycle = _cycle(entries, masks) == template_slot[_cycle_offset()] & _CYCLE_EVENT[1]
+    clock = _arena_shift(plan, template_slot, entries)
     for entry in entries:
         name = entry.field.removeprefix(FIELD_PREFIX)
+        if name == _ARENA_CLOCK:
+            continue
         if name in _CLEARED_PER_CYCLE and not same_cycle:
             restorations.append(
                 _restoration(entry, 0, "captured in another New Game+ cycle, which clears it")
             )
             continue
-        captured = bytes.fromhex(str(entry.original_value))
+        captured = bytearray.fromhex(str(entry.original_value))
+        if name == "arena":
+            _shift_training(captured, list(masks[name]), clock)
         added = 0
         for (offset, mask), bits in zip(masks[name].items(), captured, strict=True):
             index = by_offset.get(offset)
             current = writes[index].value_preview if index is not None else template_slot[offset]
             assert isinstance(current, int)
-            merged = current | (bits & mask)
+            if name in _PROGRESS:
+                merged = (current & ~mask & 0xFF) | (bits & mask)
+            else:
+                merged = current | (bits & mask)
             if merged == current:
                 continue
             added += 1
@@ -114,6 +156,31 @@ def merge(
         writes=tuple(writes),
         sidecar_restorations=plan.sidecar_restorations + tuple(restorations),
     )
+
+
+def _arena_shift(
+    plan: ConversionPlan, template_slot: bytes, entries: tuple[SidecarCapture, ...]
+) -> int:
+    """Play time gained since the capture: the output's timer minus the captured one."""
+
+    captured = next(
+        (e.original_value for e in entries if e.field == f"{FIELD_PREFIX}{_ARENA_CLOCK}"), None
+    )
+    if not isinstance(captured, int):
+        return 0
+    written = next((w.value_preview for w in plan.writes if w.offset == TIMER_OFFSET), None)
+    output = written if isinstance(written, int) else _u32(template_slot, TIMER_OFFSET)
+    return output - captured
+
+
+def _shift_training(captured: bytearray, offsets: list[int], shift: int) -> None:
+    """Move a set Arena training start and end by ``shift`` play-time seconds."""
+
+    for offset in _ARENA_TRAINING:
+        at = offsets.index(offset)
+        value = _u32(captured, at)
+        if value:
+            captured[at : at + 4] = max(0, value + shift).to_bytes(4, "little")
 
 
 def _cycle_offset() -> int:
@@ -135,9 +202,9 @@ def _restoration(entry: SidecarCapture, added: int, skipped: str | None) -> Side
     if skipped is not None:
         reason = skipped
     elif added:
-        reason = f"merged {added} history byte(s) by OR"
+        reason = f"put back {added} byte(s) of DS-only history or progress"
     else:
-        reason = "the destination already holds every captured history bit"
+        reason = "the destination already holds every captured byte"
     return SidecarRestoration(
         field=entry.field,
         status="restored" if added else "not_written",
@@ -151,5 +218,7 @@ def _restoration(entry: SidecarCapture, added: int, skipped: str | None) -> Side
 def is_history(entry: SidecarCapture) -> bool:
     return entry.field.startswith(FIELD_PREFIX) and entry.field.removeprefix(FIELD_PREFIX) in (
         *_REGIONS,
+        *_PROGRESS,
         _EVENTS,
+        _ARENA_CLOCK,
     )

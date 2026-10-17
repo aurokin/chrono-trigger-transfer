@@ -20,7 +20,7 @@ from saveconv.cli import (
 from saveconv.cli_sidecar import SidecarInput, SidecarPaths
 from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import _raise_for_existing_alias
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanMeta
+from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanMeta, error_summary
 from saveconv.core.plans.report import ConversionReport
 from saveconv.core.policies.mismatch_policy import SidecarMode
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -2550,4 +2550,22 @@ def test_finalize_dry_run_names_why_a_real_write_would_refuse(
     )
 
     assert status == 2
-    assert "a real write would refuse: campaign source: counter 0xE0" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "a real write would refuse: canonical.progress.story_state: campaign source" in err
+
+
+def test_error_summary_spells_out_only_the_first_errors() -> None:
+    issue = PlanIssue(
+        field_group="inventory",
+        field="canonical.inventory",
+        classification="blocked",
+        severity="error",
+        message="bad entry",
+        default_action="preserve_target",
+    )
+    plan = replace(_mock_execution(output_bytes=None).plan, issues=(issue,) * 7)
+
+    summary = error_summary(plan)
+
+    assert summary is not None
+    assert summary.count("bad entry") == 5 and summary.endswith("and 2 more (see the report)")

@@ -250,3 +250,18 @@ def empty_plan(meta: PlanMeta) -> ConversionPlan:
     """Create an empty plan for dry-run orchestration or blocked planners."""
 
     return ConversionPlan(meta=meta)
+
+
+def error_summary(plan: ConversionPlan, limit: int = 5) -> str | None:
+    """The plan's error-level issues as one line, or None when there are none. Only the
+    first ``limit`` are spelled out; the report lists them all."""
+
+    errors = [
+        f"{issue.field or issue.field_group}: {issue.message}"
+        for issue in plan.issues
+        if issue.severity == "error"
+    ]
+    if not errors:
+        return None
+    rest = len(errors) - limit
+    return "; ".join(errors[:limit]) + (f"; and {rest} more (see the report)" if rest > 0 else "")

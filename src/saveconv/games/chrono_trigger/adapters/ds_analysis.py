@@ -34,6 +34,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     TIMER_OFFSET,
     DsSaveAdapter,
 )
+from saveconv.games.chrono_trigger.slot_summary import inventory_summary, story_summary
 
 CHECKSUM_LOCAL_OFFSETS: Final[frozenset[int]] = frozenset(
     range(CHECKSUM_OFFSET, CHECKSUM_OFFSET + CHECKSUM_SIZE)
@@ -382,8 +383,13 @@ def build_ds_raw_inspection_report(path: Path) -> dict[str, object]:
                 "canonical.progress.story_state": confidence["canonical.progress.story_state"],
             },
         }
+        slot_state = classify_ds_slot_state(slot_summary)
+        data = save_file.slots[slot_index].data
+        live = slot_state == "valid"
+        slot_summary["story"] = story_summary(data, "ds-raw") if live else None
+        slot_summary["inventory"] = inventory_summary(data, "ds-raw") if live else None
         slot_summary["exploration"] = {
-            "slot_state": classify_ds_slot_state(slot_summary),
+            "slot_state": slot_state,
             "slot_state_note": SLOT_STATE_NOTE,
             "character_status_blocks": format_specific["character_status_blocks"],
             "character_status_blocks_note": (

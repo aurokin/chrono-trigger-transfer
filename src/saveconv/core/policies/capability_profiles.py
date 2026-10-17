@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import Literal
+from typing import Final, Literal
 
 from saveconv.core.types import GameId
 
@@ -293,6 +293,14 @@ CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL = replace(
     profile_id="chrono_trigger.snes.campaign_experimental",
     description="Compatibility alias of chrono_trigger.snes.campaign.",
 )
+
+# Profiles removed from the package, with the profile that replaced each one. The per-step
+# story profiles were retired on 2026-10-17; the campaign profiles carry story progress.
+RETIRED_PROFILES: Final[dict[str, str]] = {
+    f"chrono_trigger.{platform}.{name}": f"chrono_trigger.{platform}.campaign"
+    for platform in ("ds", "snes")
+    for name in ("story_history_experimental", "story_crossing_experimental")
+}
 
 
 def default_profiles() -> tuple[CapabilityProfile, ...]:

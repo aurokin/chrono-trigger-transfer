@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter
+from saveconv.games.chrono_trigger.slot_summary import inventory_summary, story_summary
 
 
 def default_snapshot_path(path: Path) -> Path:
@@ -47,6 +48,8 @@ def build_snes_raw_inspection_report(path: Path) -> dict[str, object]:
             empty_slots.append(slot_number)
         else:
             occupied_slots.append(slot_number)
+        data = save_file.slots[slot_index].data
+        live = bool(meta["checksum_valid"]) and not format_specific["is_empty_slot"]
         slots.append(
             {
                 "slot_index": slot_index,
@@ -66,6 +69,8 @@ def build_snes_raw_inspection_report(path: Path) -> dict[str, object]:
                     "timer": format_specific["timer_bytes"],
                     "world_raw": format_specific["world_raw"],
                 },
+                "story": story_summary(data, "snes-raw") if live else None,
+                "inventory": inventory_summary(data, "snes-raw") if live else None,
             }
         )
     return {

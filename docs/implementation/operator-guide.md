@@ -901,6 +901,15 @@ uv run ct-convert summarize-ds-compare-reports local-data/**/*.compare.json
 uv run ct-convert index-fixture-corpus local-data/saves
 ```
 
+To check a save before converting it, `inspect-ds-raw` and `inspect-snes-raw` show
+each live slot's `story` and `inventory`. `story` gives the story counter, the map, whether it
+is a world or field save, New Game+, who has joined, the active and reserve party, and
+whether the campaign profile accepts the slot as a source (`campaign_source`, with
+`campaign_problems` explaining a refusal). `inventory` lists shared items in SNES item IDs
+on both platforms, so two inspections compare directly. It lists key items and DS-only
+items in the platform's own IDs, plus any bag entry the converter would refuse. Empty and
+checksum-invalid slots show `null` for both.
+
 Treat `exploration` output as heuristic research support, not a stable semantic contract.
 The corrected DS status subset, including MP and accuracy/evasion, appears in
 `slots[].characters`, including total EXP, remaining EXP, growth baselines,

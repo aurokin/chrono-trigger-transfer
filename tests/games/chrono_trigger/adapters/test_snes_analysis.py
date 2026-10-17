@@ -86,6 +86,20 @@ def test_build_snes_raw_inspection_report_reports_slots_and_checksums(tmp_path: 
     assert slot2["party_active"] == []
 
 
+def test_inspection_report_summarizes_story_and_inventory_of_live_slots_only(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "fixture.srm"
+    _write_snes_fixture(path)
+
+    slots = cast(list[dict[str, Any]], build_snes_raw_inspection_report(path)["slots"])
+
+    assert cast(dict[str, Any], slots[0]["story"])["active"] == ["Crono", "Marle", "Lucca"]
+    assert cast(dict[str, Any], slots[0]["inventory"])["errors"] == []
+    assert slots[2]["story"] is None
+    assert slots[2]["inventory"] is None
+
+
 def test_default_snapshot_path_uses_inspect_suffix(tmp_path: Path) -> None:
     path = tmp_path / "fixture.srm"
 

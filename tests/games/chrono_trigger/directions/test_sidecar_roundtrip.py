@@ -327,7 +327,7 @@ def _schema(name: str) -> dict[str, object]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_reports_and_sidecars_match_their_schemas() -> None:
+def test_plans_reports_and_sidecars_match_their_schemas() -> None:
     schema = _schema("conversion-report")
     ds_source = bytearray(_ds_save())
     ds_source[SLOT_BASE + 0x20FD] = 0x80
@@ -342,8 +342,11 @@ def test_reports_and_sidecars_match_their_schemas() -> None:
     assert reverse.output_bytes is not None
     forward = _return_to_ds(reverse.output_bytes, reverse.report.sidecar_captures)
 
-    for report in (reverse.report, forward.report):
-        jsonschema.validate(json.loads(json.dumps(report.to_dict())), schema)
+    for execution in (reverse, forward):
+        jsonschema.validate(json.loads(json.dumps(execution.report.to_dict())), schema)
+        plan = json.loads(json.dumps(execution.plan.to_dict()))
+        jsonschema.validate(plan, _schema("conversion-plan"))
+    assert reverse.plan.losses
     document = build_sidecar_document(
         reverse.report.meta, reverse.report.sidecar_captures, reverse.export_lineage
     )

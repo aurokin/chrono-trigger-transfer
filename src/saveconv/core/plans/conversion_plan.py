@@ -102,7 +102,8 @@ class PlanLoss:
     reason: str
     source_value: object = None
     written_value: object = None
-    severity: str | None = None
+    # A loss drops or changes source state, so it warns unless its planner says otherwise.
+    severity: str | None = "warning"
 
     def to_dict(self) -> dict[str, object]:
         """Serialize using the schema's ``class`` field name."""

@@ -363,6 +363,33 @@ def test_cli_version_flag_prints_version(capsys: pytest.CaptureFixture[str]) -> 
     assert f"ct-convert {__version__}" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize(
+    ("command", "retired", "replacement"),
+    [
+        (
+            ["snes-to-ds", "--snes", "a", "--snes-slot", "1", "--ds-template", "b"],
+            "chrono_trigger.ds.story_crossing_experimental",
+            "chrono_trigger.ds.campaign",
+        ),
+        (
+            ["ds-to-snes", "--ds", "a", "--ds-slot", "1", "--snes-template", "b"],
+            "chrono_trigger.snes.story_history_experimental",
+            "chrono_trigger.snes.campaign",
+        ),
+    ],
+)
+def test_retired_profile_ids_name_their_replacement(
+    command: list[str], retired: str, replacement: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    slot = "--ds-slot" if command[0] == "snes-to-ds" else "--snes-slot"
+
+    with pytest.raises(SystemExit) as excinfo:
+        build_parser().parse_args([*command, slot, "1", "--target-profile", retired])
+
+    assert excinfo.value.code == 2
+    assert f"{retired} was retired on 2026-10-17; use {replacement}" in capsys.readouterr().err
+
+
 def test_main_returns_usage_error_for_empty_args(
     capsys: pytest.CaptureFixture[str],
 ) -> None:

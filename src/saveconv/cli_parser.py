@@ -6,6 +6,7 @@ import argparse
 from collections.abc import Callable, Mapping
 
 from saveconv import __version__
+from saveconv.core.policies.capability_profiles import RETIRED_PROFILES
 from saveconv.core.policies.mismatch_policy import (
     AmbiguousBehavior,
     LossyBehavior,
@@ -16,6 +17,18 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     available_target_profiles as available_reverse_target_profiles,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import available_target_profiles
+
+
+def _profile_id(value: str) -> str:
+    """A --target-profile value; a retired id fails with its replacement named."""
+
+    replacement = RETIRED_PROFILES.get(value)
+    if replacement is not None:
+        raise argparse.ArgumentTypeError(
+            f"{value} was retired on 2026-10-17; use {replacement}, which carries story "
+            "progress (the default)"
+        )
+    return value
 
 
 def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentParser:
@@ -133,6 +146,7 @@ def build_parser(
     )
     snes_to_ds.add_argument(
         "--target-profile",
+        type=_profile_id,
         choices=[profile.profile_id for profile in available_target_profiles()],
         help=(
             "Capability profile. Defaults to chrono_trigger.ds.campaign, which continues the "
@@ -210,6 +224,7 @@ def build_parser(
     )
     ds_to_snes.add_argument(
         "--target-profile",
+        type=_profile_id,
         choices=[
             profile.profile_id
             for profile in available_reverse_target_profiles()
@@ -258,6 +273,7 @@ def build_parser(
     )
     ds_to_snes_report.add_argument(
         "--target-profile",
+        type=_profile_id,
         choices=[profile.profile_id for profile in available_reverse_target_profiles()],
         help=(
             "Reverse dry-run capability-profile override. Defaults to "
@@ -339,6 +355,7 @@ def build_parser(
     )
     batch_auto.add_argument(
         "--target-profile",
+        type=_profile_id,
         choices=_auto_profile_ids(),
         help=(
             "Capability-profile override. Defaults to chrono_trigger.ds.campaign, which "
@@ -384,6 +401,7 @@ def build_parser(
     )
     auto_snes_to_ds.add_argument(
         "--target-profile",
+        type=_profile_id,
         choices=_auto_profile_ids(),
         help=(
             "Capability-profile override. Defaults to chrono_trigger.ds.campaign, which "

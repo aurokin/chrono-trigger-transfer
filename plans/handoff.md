@@ -30,6 +30,9 @@ under 80 lines. Dated handoffs from before the process change are in
   Codex task folder. Rebuilt from the Oct 7 archive (`~/Documents/ChronoTrigger-Archives`)
   and copies in `local-data`: 570 of 1001 files. Eight retired story-chain reload cases
   stay unavailable for good; the old symlink is kept as `*.dead-symlink`.
+- The review's minor UX items are fixed: inspect shows story and inventory, retired
+  profile ids name their replacement, losses default to `warning` (the plan schema
+  rejected `null`); the long `.dsv` error was already capped by `error_summary`.
 - No emulators running. Master pushed.
 
 ## Next, in order
@@ -40,9 +43,6 @@ Every milestone in `project-completion.md` is closed (M2 by user decision: pairs
 1. **Release (user's call):** not published.
 2. **T3 only for a written question**, time-boxed: e.g. a story consumer, DS-only content
    or New Game+ behaviour after a round trip, if a user report or a T1/T2 finding raises one.
-3. Minor UX left from the independent review: inspect commands show no story or
-   inventory; a malformed `.dsv` gives a huge error; retired profile ids get a generic
-   argparse message; campaign losses carry `severity: null`.
 
 ## Known gaps to watch
 

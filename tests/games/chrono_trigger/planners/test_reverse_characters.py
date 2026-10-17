@@ -270,6 +270,7 @@ def test_ds_only_gear_is_unequipped_with_stats_recomputed_and_captured() -> None
     assert values["current_hp"] == expected["max_hp"] == 120
     loss = next(loss for loss in plan.losses if loss.field == f"{prefix}equipment.armor")
     assert loss.reason == DS_ONLY_GEAR_REASON
+    assert loss.severity == "warning"
     assert [(c.field, c.original_value, c.exported_value) for c in plan.sidecar_captures] == [
         (f"{prefix}equipment.armor", 0x1021, 0x5A)
     ]

@@ -27,6 +27,25 @@ to the return template's. Now:
 | Bestiary | `0x20F9..0x2128` | OR |
 | DS-only event bits (DS dungeon chests `0x021..0x02B`, `0x1FA&09`, `0x1FB`) | events | OR |
 
+## DS-only progress (restored exactly)
+
+Progress in DS-only content goes up and down, so it is replaced instead of ORed, again only
+within one New Game+ cycle (the New Game+ start resets the Arena and clears the script
+block). A region the source never used is not captured, so a DS destination keeps its own,
+as it keeps its own DS-only items.
+
+| Region | Slot bytes | Notes |
+|---|---|---|
+| Arena of the Ages monster | `0x217C..0x21E7`, `0x21EC..0x21EF` | Species, form, state, wins and losses, nine stat records, training item, abilities, pending prize, training start and end, status message. `0x21E8` is the play-time mirror the converter already writes |
+| Arena script bytes | `0x2134..0x2136`, `0x2137&0C` | Egg choice or form, Arena flags, rank, once-flags |
+| DS-only areas | `0x2133`, `0x2139..0x215A`, `0x2167` | Stage counter, and flags and counters on the DS-only maps (probably the Lost Sanctum and the Dimensional Vortex) |
+
+Arena training start and end count play-time seconds, so they move by the play time spent
+on SNES (the output's timer minus the captured one). The script block's other bytes are
+unused, scratch or derived (`0x2138`, `0x2166`, and the Blackbird stash `0x216D..0x2178`)
+and keep their current rules. `0x2056..0x205D` mirrors a world-map struct that only
+scripted warps change; nothing reads it after load, so it stays the template's.
+
 ## Why OR is safe
 
 A static scan of the DS ROM found every writer to these regions. In play each one only sets
@@ -58,8 +77,19 @@ endings bytes gained some.
   (GameFAQs `18484` slot 1, also New Game+), the minimap and area registry merged: 642 and 23
   bits came back.
 
+- **Arena round trip:** the GameFAQs DS save `22851` slot 1 holds a monster mid-training
+  (start 113747, end 114347, play time 113770). Sent to SNES and back onto `18490` slot 3
+  (same cycle, no monster), every Arena and DS-area byte equals the source's, the training
+  times included.
+- **How the regions were found:** a static analysis of the DS serializer, the Arena code
+  (overlay 13, map `0x29B`) and every DS script (a decoder that aligns 99.8% of script
+  bytes), checked against 736 distinct DS slots and 350 emulator parent → child pairs.
+
 ## Not covered
 
-- Arena of the Ages state is not located; it stays template-owned.
-- The DS script block `0x212A..0x2178` past counter `A2` keeps the template's content.
+- None of the DS-only content was played after a round trip.
+- The meaning of individual Lost Sanctum and Vortex bytes is not decoded; they are restored
+  as a unit.
+- `0x2137` bit 7 (Blackbird confiscation active) stays the template's; the DS game set it
+  itself on load in both Blackbird smoke sessions.
 - The cycle marker is inferred from the engine's writes; no save crosses an ending.

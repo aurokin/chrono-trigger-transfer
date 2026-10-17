@@ -361,7 +361,7 @@ Silver Points or household groups.
 | Roster, joined mask | source | The party planner's reorder-only writes are replaced |
 | Key items | source | DS key list rewritten in source order (flags byte 0); SNES bag rebuilt with ordinary items in ID order, then keys in source order |
 | DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC` | derived | Bit-reversed joined mask under `7F/03/1F/08`; `0xD5A` bit 2 always set and bit 7 from `D2`; unconfirmed `0x20AE`/`0x20AC` bits stay the template's |
-| DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0 through `A2`, except the era bytes; later sources keep the template's DS-only content state |
+| DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0 through `A2`, except the era bytes; later sources keep the template's. A bound sidecar restores DS-only area and Arena bytes exactly ([DS-only history](#ds-only-history)) |
 | DS era bytes `0x2138 0x2166` | derived | Per-bit bands from native and public DS saves (600 A.D. `12`, 2300 A.D. `33`, prehistory `7E`, 12,000 B.C. `9F`; `0x2166` also `A2`, `D2`, `D6`); template between a band's ends; other bits 0. `0x2138&01` = `0x0A8&40` |
 | Blackbird stash (events `0x0BB..0x0C6`, DS `0x216D..0x2178`) | source, translated | Per-platform encodings mapped item by item once `0x0BA&81` is set; a stashed DS-only item becomes the SNES empty placeholder, a reported, sidecar-captured loss restored on return |
 | Save count | source, clamped | DS stops at 99; larger SNES counts clamp with a reported, sidecar-captured loss |
@@ -376,8 +376,11 @@ Sources must be world saves or field saves made on a save point (`0x1CF&80`), at
 Minimap discovery, the visited-area, music, tech-list, item and bestiary registries, the
 Extras unlock and endings bits and the DS-only event bits have no SNES home. DS → SNES
 captures them in the restoration sidecar; SNES → DS ORs a bound capture into the output
-(group `ds_history`, every DS profile). The minimap and area registry merge only within one
-New Game+ cycle. Without a sidecar they stay the template's. Rules and evidence:
+(group `ds_history`, every DS profile). DS-only progress (the Arena of the Ages monster and
+the DS-only areas' script bytes) is captured the same way and restored exactly, with Arena
+training times moved by the play time spent on SNES. The minimap, area registry and
+progress return only within one New Game+ cycle. Without a sidecar they stay the
+template's. Rules and evidence:
 [DS-only history](../implementation/ds-history-validation.md).
 
 ## DS → SNES boundary

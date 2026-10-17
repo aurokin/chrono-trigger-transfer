@@ -48,7 +48,7 @@ M8 policy, not by full gameplay acceptance.
   100 available legacy inputs under the campaign profiles; the story-history and
   story-crossing planners, profiles and tests are deleted and their transport
   manifests archived under `data/archive/`.
-- [ ] **M8 DS-only policy.** Explicit preserve/derive/restore rule for every
+- [x] **M8 DS-only policy.** Explicit preserve/derive/restore rule for every
   DS-only region (`0x2138` era mask, `0x2166`, registries, Extras, Arena,
   DS-exclusive dungeons), each with a sidecar round-trip test. *Progress (Oct 16):*
   DS-only event bits identified from both ROMs and kept template-owned; DS join and
@@ -56,8 +56,9 @@ M8 policy, not by full gameplay acceptance.
   off SNES (gear unequipped, stats recomputed from ROM formulas), reported and
   sidecar-restored on return. DS-only history (minimap, registries, Extras bits, DS-only
   events) travels in the sidecar and merges back by OR
-  ([record](../docs/implementation/ds-history-validation.md)). Remaining: locate Arena of
-  the Ages state; the late script block content past `A2`.
+  ([record](../docs/implementation/ds-history-validation.md)). *Done (Oct 17):* the Arena
+  of the Ages monster and the DS-only areas' script bytes are restored exactly within one
+  cycle; every other DS-only byte has a stated rule (derived, scratch or template).
 - [x] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.

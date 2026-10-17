@@ -209,7 +209,8 @@ for SNES), DS gold and time above the SNES limits, SNES save counts above the DS
 of 99, DS-only items (bag and
 key items left out on SNES and gear unequipped there), and DS-only history: minimap,
 area, music, item, tech and bestiary registries, Extras unlocks and DS-only event bits,
-merged back by OR ([rules](ds-history-validation.md)). Sub-second SNES time
+merged back by OR, and the Arena of the Ages monster and DS-only area progress, restored
+exactly ([rules](ds-history-validation.md)). Sub-second SNES time
 and other reported losses are not restorable.
 
 - A real write with such values also writes `<--out name>.saveconv.sidecar.json`,

@@ -86,7 +86,8 @@ class Platform:
         return int.from_bytes(slot[ds.SAVE_COUNT_OFFSET : ds.SAVE_COUNT_OFFSET + 4], "little")
 
     def next_save_count(self, count: int) -> int:
-        return (count + 1) & 0xFF if self.name == "snes" else count + 1
+        # The SNES byte wraps; the DS count stops at ds.SAVE_COUNT_MAX.
+        return (count + 1) & 0xFF if self.name == "snes" else min(count + 1, ds.SAVE_COUNT_MAX)
 
 
 # Region maps and boot inputs come from the September 29 character-boost reload
@@ -360,8 +361,11 @@ def freeze(session: Session, label: str, slot: int) -> dict[str, object]:
     data, valid = after[index]
     if not valid:
         raise SessionError(f"slot {slot} checksum is invalid")
-    expected_count = platform.next_save_count(platform.save_count(before[index][0]))
-    if platform.save_count(data) != expected_count:
+    baseline_count = platform.save_count(before[index][0])
+    expected_count = platform.next_save_count(baseline_count)
+    # At the DS cap the count cannot advance; the rewritten slot (timer, state) proves the save.
+    capped_unchanged = expected_count == baseline_count and data == before[index][0]
+    if platform.save_count(data) != expected_count or capped_unchanged:
         raise SessionError(
             f"slot {slot} save count is {platform.save_count(data)}, expected {expected_count};"
             " the game has not saved this slot since the baseline"

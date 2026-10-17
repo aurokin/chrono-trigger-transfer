@@ -472,11 +472,16 @@ def test_ds_resource_and_timer_roundtrip_saturates_once_with_explicit_losses(
         )
         if field not in expected_losses
     )
-    returned, _ = _convert_fields(snes, _field_fixture(ds_format=True), target_ds=True)
-    for raw, ds_format in ((snes, False), (returned, True)):
+    returned, back = _convert_fields(snes, _field_fixture(ds_format=True), target_ds=True)
+    # The DS count stops at 99; a SNES count above it clamps again, explicitly.
+    returned_count = min(expected_count, 99)
+    back_losses = {loss.field: (loss.source_value, loss.written_value) for loss in back.losses}
+    if returned_count != expected_count:
+        assert back_losses["canonical.resources.save_count"] == (expected_count, returned_count)
+    for raw, ds_format, count in ((snes, False, expected_count), (returned, True, returned_count)):
         canonical = _decoded_fields(raw, ds_format=ds_format).canonical
         assert canonical["resources"]["gold"] == expected_gold
-        assert canonical["resources"]["save_count"] == expected_count
+        assert canonical["resources"]["save_count"] == count
         assert canonical["progress"]["timer"] == {"seconds": expected_seconds}
     assert int.from_bytes(returned[0x28 + 0xD4C : 0x28 + 0xD50], "little") == expected_seconds
     assert returned[0x28 + 0xD4C : 0x28 + 0xD50] == returned[0x28 + 0x21E8 : 0x28 + 0x21EC]
@@ -494,7 +499,11 @@ def test_snes_whole_seconds_and_resource_limits_survive_while_frames_are_explici
     returned, reverse = _convert_fields(ds, _field_fixture(ds_format=False), target_ds=False)
     result = _decoded_fields(returned, ds_format=False).canonical
     assert result["resources"]["gold"] == 0xFFFFFF
-    assert result["resources"]["save_count"] == 255
+    # The DS count stops at 99: the forward clamp is an explicit, sidecar-captured loss.
+    assert result["resources"]["save_count"] == 99
+    clamp = next(loss for loss in forward.losses if loss.field == "canonical.resources.save_count")
+    assert (clamp.source_value, clamp.written_value) == (255, 99)
+    assert any(c.field == "canonical.resources.save_count" for c in forward.sidecar_captures)
     assert result["progress"]["timer"] == {"seconds": seconds}
     assert returned[0x5E3] == returned[0x5E9] == 0
     assert returned[0x5E4:0x5E9] == source[0x5E4:0x5E9]

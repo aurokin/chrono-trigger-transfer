@@ -39,7 +39,9 @@ remains pending.
 None admits arbitrary saves at the same chapter or map. The new `campaign_experimental`
 profiles do: they carry the whole story state of any world save, and pass the T1
 [differential](../implementation/campaign-differential-validation.md) on all 27 paired native
-world saves through `6C`. Gameplay of their outputs is not yet verified (M5).
+world saves through `6C`. Converted outputs pass automated load, save and reload in
+both directions at 17 paired points and 15 late public points through `D5`
+([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.
 
 Lossy real writes now emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "date": "2026-10-16",
+  "milestone": "M8 (plans/project-completion.md)",
+  "method": "Every event-memory opcode in all 489 SNES and 645 DS event scripts (decoders from the earlier household and stage-2 static audits), both treasure tables (DS overlay 4 file offset 0x1FE9C; the 0x200 shared locations match SNES exactly) and DS ARM9/overlay stores through the event pointer 0x020708D4, cross-checked against the sample corpus and public DS saves. Absence from SNES means no script, chest or long-address access was found; computed engine access cannot be ruled out statically.",
+  "ds_only": [
+    {
+      "index": "0x021",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 256-263 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x214, 0x215, 0x218; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x022",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 264-271 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x218, 0x219, 0x21c, 0x21d; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x023",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 272-279 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x220, 0x222; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x024",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 280-287 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x222, 0x224, 0x229, 0x22f, 0x23a, 0x240; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x025",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 288-295 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x240, 0x241; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x026",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 296-303 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x241, 0x242, 0x245; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x027",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 304-311 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x24b, 0x24d; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x028",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 312-319 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x24d, 0x254, 0x256, 0x25a; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x029",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 320-327 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x25a, 0x25b, 0x25d, 0x25e; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x02A",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 328-335 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x264, 0x266, 0x267, 0x26d, 0x288; SNES table has 249 records (0x001-0x020 only)"
+    },
+    {
+      "index": "0x02B",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS treasure records 336-343 (flag = 1+(rec>>3), bit rec&7; DS table at overlay 4 file offset 0x1FE9C, location index 0x1F424) on DS-only maps 0x288, 0x289, 0x28a; SNES table has 249 records (0x001-0x020 only); bit 7 = treasure record 343, present in the table but bound to no location (never set in any DS save; SNES never uses 0x021+)"
+    },
+    {
+      "index": "0x1FB",
+      "mask": "0xFF",
+      "confidence": "high",
+      "evidence": "DS engine writes the whole byte = 0x45: ARM9 0x02029D68 (new-game init that clears the event buffer, used for the cleared-game/NG+ start) and overlay 6 (ending/clear) 0x021234EC; DS-modified script 0x128 (map 0x1DD, Black Omen emergence) tests &08 at 0x423. Bits &02/&08 appear by counter 0xD5; their setter was not located. No SNES script access, no 7F01FB long operand in the SNES ROM, SNES NG+ save (counter 0x08) holds 0x00. Observed DS values 0x45, 0x4F."
+    },
+    {
+      "index": "0x1FA",
+      "mask": "0x09",
+      "confidence": "high",
+      "evidence": "&08: SetEventBit in DS script 0x128 obj10 fn4 (0x4EA, then ChangeLocation to 0x1F3), guarded by the 0x1FB&08 test; &01: overlay 6 (ending) ORs it at 0x02124924. No SNES script or long-address access. Never nonzero in any native save seen."
+    }
+  ],
+  "not_ds_only": "0x060&01 is set by DS New Game+ initialisation but tested by shared scripts 0x17, 0x45 and 0x46 on both platforms, so it is carried. Every other bit seen only in DS saves (0x0A0-0x0FD, 0x130-0x143, 0x1A4-0x1A9, 0x1D1&20, 0x160&04, 0x1E0&08, 0x191&02, 0x1A2&02, 0x064&06, 0x071&01, low chest bits) has the same setter in the same SNES script; those are route and progress differences.",
+  "notes": "DS-only scripts 0x24F and 0x280 also write shared bits (0x05B, 0x0A6&40, 0x1A4&10, 0x1A0&30); those bits are carried because SNES scripts give them meaning."
+}

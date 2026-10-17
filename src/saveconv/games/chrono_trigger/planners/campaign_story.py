@@ -66,6 +66,7 @@ CAMPAIGN_GROUP: Final[str] = "campaign_story"
 _STORY: Final[str] = "canonical.progress.story_state"
 _PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
+_SAVE_COUNT: Final[str] = "canonical.resources.save_count"
 _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
     "story_history",
     "story_crossing",
@@ -77,43 +78,68 @@ _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
 _LENGTHS: Final[dict[str, int]] = {"u8": 1, "u16le": 2}
 _COUNTER: Final[int] = 0x000
 
-# DS join bytes: in every paired native save through DERIVED_THROUGH each byte equals the
-# bit-reversed joined mask (bit i is character ID i) under the mask below, plus constant bits;
-# no other bit is ever set. The name-entry mask 0xD5A also holds Lucca's bit from the opening;
-# 0xD5B holds only Crono's and Marle's bits; 0x20AC gains bit 3 with Robo's join.
-# (offset, report field, joined-character bits it follows, bits always set)
-_DS_JOIN_BYTES: Final[tuple[tuple[int, str, int, int], ...]] = (
-    (0xD5A, "canonical.party.ds_name_entry_mask", 0x1F, 0x04),
-    (0xD5B, "canonical.party.ds_name_entry_mask_high", 0x03, 0x00),
-    (0x20AE, "canonical.party.ds_extras_unlock[0]", 0x1F, 0x00),
-    (0x20AC, "canonical.party.ds_join_extra", 0x08, 0x00),
+# DS-only story bytes, derived per bit from paired native saves through 0x6C and from public
+# native DS saves through 0xD6 (field saves under local-data/saves/chrono-trigger-ds/
+# public-candidates; one GameFAQs pack holds fully set Extras bytes from 0x08, so its 0x20AE
+# and 0x20AC are not used).
+#
+# Join bytes follow the bit-reversed joined mask (bit i is character ID i) under ``follows``,
+# plus ``always`` bits; ``keep`` bits stay the template's. The name-entry mask 0xD5A holds
+# Lucca's bit from the opening and gains Ayla's (0x7E) and Magus's (0xD6) bits with their
+# joins; 0xD5B holds only Crono's and Marle's; 0x20AE and 0x20AC are confirmed only for the
+# first five members and Robo's bit 3 respectively.
+# (offset, report field, follows, always, keep)
+_DS_JOIN_BYTES: Final[tuple[tuple[int, str, int, int, int], ...]] = (
+    (0xD5A, "canonical.party.ds_name_entry_mask", 0x7F, 0x04, 0x00),
+    (0xD5B, "canonical.party.ds_name_entry_mask_high", 0x03, 0x00, 0x00),
+    (0x20AE, "canonical.party.ds_extras_unlock[0]", 0x1F, 0x00, 0xE0),
+    (0x20AC, "canonical.party.ds_join_extra", 0x08, 0x00, 0xF7),
 )
-
-# The DS-only script block 0x2129..0x2178 and the engine bytes 0x43A/0x43B are zero in every
-# paired native world save through DERIVED_THROUGH, except the era bytes 0x2138 and 0x2166:
-# per bit, the counter from which every paired native save holds it and the counter up to
-# which none does. Between the two the template's bit stays. 0x2138 bit 0 instead follows
-# the End of Time arrival flag 0x0A8&40 exactly. 0x2129 is a world mode byte (DS_MODE_BYTES).
-_DS_SCRIPT_BLOCK: Final[range] = range(0x2129, 0x2179)
-_DS_ENGINE_BYTES: Final[tuple[int, ...]] = (0x43A, 0x43B)
 _DS_ERA_MASK: Final[int] = 0x2138
 _DS_SCRIPT_FLAGS: Final[int] = 0x2166
-_END_OF_TIME_ARRIVAL: Final[tuple[int, int]] = (0x0A8, 0x40)
-_ERA_BITS: Final[tuple[tuple[int, int, int, int], ...]] = (
-    # (offset, bit, last counter observed clear, first counter observed set)
+# Bits that step with story progress: (offset, bit, last counter observed clear, first
+# counter observed set). Between the two the template's bit stays.
+_BANDS: Final[tuple[tuple[int, int, int, int], ...]] = (
     (_DS_ERA_MASK, 0x02, 0x08, 0x12),  # 600 A.D. reached
     (_DS_ERA_MASK, 0x04, 0x2E, 0x33),  # 2300 A.D. reached
+    (_DS_ERA_MASK, 0x08, 0x6C, 0x7E),  # 65,000,000 B.C. reached
+    (_DS_ERA_MASK, 0x10, 0x8D, 0x9F),  # 12,000 B.C. reached
     (_DS_SCRIPT_FLAGS, 0x01, 0x08, 0x12),
     (_DS_SCRIPT_FLAGS, 0x06, 0x2E, 0x33),
+    (_DS_SCRIPT_FLAGS, 0x08, 0x9F, 0xA2),
+    (_DS_SCRIPT_FLAGS, 0x10, 0xA2, 0xD2),
+    (_DS_SCRIPT_FLAGS, 0x20, 0xD5, 0xD6),
+    (0xD5A, 0x80, 0xA2, 0xD2),
 )
+# 0x2138 bit 0 follows the End of Time arrival flag 0x0A8&40 exactly; no other bit of the
+# two era bytes was ever observed set.
+_END_OF_TIME_ARRIVAL: Final[tuple[int, int]] = (0x0A8, 0x40)
+# The rest of the DS-only script block 0x2129..0x2178 and the engine bytes 0x43A/0x43B are
+# zero in every native world save through 0xA2; later saves hold DS-only content state there,
+# which stays the template's. 0x2129 is a world mode byte (DS_MODE_BYTES).
+_DS_SCRIPT_BLOCK: Final[range] = range(0x2129, 0x2179)
+_DS_ENGINE_BYTES: Final[tuple[int, ...]] = (0x43A, 0x43B)
+_SCRIPT_ZERO_THROUGH: Final[int] = 0xA2
+# Event bits only DS-exclusive content uses (data/ds_only_event_bits.json, from both ROMs'
+# event scripts, chest tables and DS engine stores): the chests of the DS-only dungeons
+# 0x021..0x02B, the DS ending and New Game+ marker 0x1FB and the DS Black Omen and ending
+# bits 0x1FA&09. No SNES script reads or writes them. They stay the template's in both
+# directions, so a DS save keeps its own DS-only progress across a return.
+DS_ONLY_EVENT_BITS: Final[dict[int, int]] = {
+    **dict.fromkeys(range(0x021, 0x02C), 0xFF),
+    0x1FA: 0x09,
+    0x1FB: 0xFF,
+}
+_MAGIC_ACCESS: Final[int] = 0x1E0
+
 # Events a campaign world save must hold at 0: the save-point and song latches. The prison
 # countdown 0x197, which the stricter WORLD_SAVE_ZERO_EVENTS also pins, is route residue: it
 # stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
 # through 0xD5, data/sample_corpus.json), so the campaign carries it like any other event.
 CAMPAIGN_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED)
-# The highest story counter the paired native corpus covers; later sources are refused until
-# paired saves check the DS-only bytes and events beyond it (plans/project-completion.md M2).
-DERIVED_THROUGH: Final[int] = 0x6C
+# The highest story counter with corpus evidence (T1 pairs through 0x6C; public DS
+# observations and T2 smoke through 0xD6, the final battle). Later sources are refused.
+SUPPORTED_THROUGH: Final[int] = 0xD6
 
 RULE: Final[str] = (
     "Experimental campaign story transport: the source world save's events, locations, "
@@ -143,7 +169,12 @@ def apply_campaign_story(
     # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
     carried, magic_failures = story_magic_tech_plan(plan, source_ir, target)
     carried = _without_replaced_losses(carried)
-    player = player_transfer_failure(carried, target, profile, "Campaign story")
+    # A save count clamped to the DS maximum stays a reported, sidecar-captured loss; it is a
+    # counter, not played state, so it does not block the story.
+    guarded = replace(
+        carried, losses=tuple(loss for loss in carried.losses if loss.field != _SAVE_COUNT)
+    )
+    player = player_transfer_failure(guarded, target, profile, "Campaign story")
     reasons = [*magic_failures, *([] if player is None else [player])]
     reasons.extend(_new_member_failures(carried, source, template))
     if reasons:
@@ -177,10 +208,10 @@ def _input_failures(
         f"campaign source is not a world save: {p}"
         for p in world_save_problems(source, CAMPAIGN_ZERO_EVENTS)
     )
-    if source.events[_COUNTER] > DERIVED_THROUGH:
+    if source.events[_COUNTER] > SUPPORTED_THROUGH:
         reasons.append(
-            f"campaign source counter 0x{source.events[_COUNTER]:02X} is past the paired native "
-            f"corpus (through 0x{DERIVED_THROUGH:02X})"
+            f"campaign source counter 0x{source.events[_COUNTER]:02X} is past the corpus "
+            f"evidence (through 0x{SUPPORTED_THROUGH:02X})"
         )
     for label, record in (("source", source), ("template", template)):
         reasons.extend(
@@ -217,18 +248,26 @@ def _write(field: str, offset: int, encoding: str, value: int) -> PatchWrite:
     return PatchWrite("slot", field, offset, _LENGTHS[encoding], encoding, CAMPAIGN_GROUP, value)
 
 
+def carried_mask(index: int) -> int:
+    """The bits of event ``index`` the campaign carries from the source."""
+
+    return 0xFF & ~DS_ONLY_EVENT_BITS.get(index, 0)
+
+
 def _event_writes(source: StoryRecord, template: StoryRecord, owned: set[int]) -> list[PatchWrite]:
-    """Every differing event except the excluded ones and bytes another planner writes
-    (the tech unit's magic access 0x1E0); ``output_failures`` checks those agree."""
+    """Every event whose carried bits differ, except the excluded ones and bytes another
+    planner writes (the tech unit's magic access 0x1E0); ``output_failures`` checks those."""
 
     base = EVENTS_OFFSET[template.format_id]
-    return [
-        _write(f"{_STORY}.events[0x{index:03X}]", base + index, "u8", source.events[index])
-        for index in range(EVENT_COUNT)
-        if index not in EXCLUDED_EVENTS
-        and base + index not in owned
-        and source.events[index] != template.events[index]
-    ]
+    writes: list[PatchWrite] = []
+    for index in range(EVENT_COUNT):
+        if index in EXCLUDED_EVENTS or base + index in owned:
+            continue
+        carried = carried_mask(index)
+        value = (source.events[index] & carried) | (template.events[index] & ~carried & 0xFF)
+        if value != template.events[index]:
+            writes.append(_write(f"{_STORY}.events[0x{index:03X}]", base + index, "u8", value))
+    return writes
 
 
 def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[PatchWrite]:
@@ -280,12 +319,33 @@ def reversed_joined(joined: int) -> int:
     return int(f"{joined:08b}"[::-1], 2)
 
 
-def _ds_derived_writes(source: StoryRecord, template_slot: bytes) -> list[PatchWrite]:
+def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
+    """The DS-only join, era, script-block and engine bytes for the source's progress."""
+
+    counter = source.events[_COUNTER]
     members = reversed_joined(source.joined)
-    values = {offset: (members & follows) | always for offset, _, follows, always in _DS_JOIN_BYTES}
-    values.update(dict.fromkeys((*_DS_SCRIPT_BLOCK[1:], *_DS_ENGINE_BYTES), 0))
-    values.update(era_bytes(source, template_slot))
-    names = {offset: field for offset, field, _, _ in _DS_JOIN_BYTES}
+    values = {
+        offset: (template_slot[offset] & keep) | (members & follows) | always
+        for offset, _, follows, always, keep in _DS_JOIN_BYTES
+    }
+    if counter <= _SCRIPT_ZERO_THROUGH:
+        values.update(dict.fromkeys((*_DS_SCRIPT_BLOCK[1:], *_DS_ENGINE_BYTES), 0))
+    values.update(dict.fromkeys((_DS_ERA_MASK, _DS_SCRIPT_FLAGS), 0))
+    index, mask = _END_OF_TIME_ARRIVAL
+    values[_DS_ERA_MASK] |= 0x01 if source.events[index] & mask else 0
+    for offset, bit, clear_through, set_from in _BANDS:
+        if counter >= set_from:
+            values[offset] |= bit
+        elif counter > clear_through:
+            values[offset] = (values[offset] & ~bit & 0xFF) | (template_slot[offset] & bit)
+        else:
+            values[offset] &= ~bit & 0xFF
+    return values
+
+
+def _ds_derived_writes(source: StoryRecord, template_slot: bytes) -> list[PatchWrite]:
+    values = ds_derived_bytes(source, template_slot)
+    names = {offset: field for offset, field, _, _, _ in _DS_JOIN_BYTES}
     return [
         _write(
             names.get(offset, f"canonical.progress.ds_script_block[0x{offset:X}]"),
@@ -296,26 +356,6 @@ def _ds_derived_writes(source: StoryRecord, template_slot: bytes) -> list[PatchW
         for offset, value in values.items()
         if value != template_slot[offset]
     ]
-
-
-def era_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
-    """DS 0x2138 and 0x2166 for the source's progress. Bits outside ``_ERA_BITS`` are 0, and a
-    bit whose counter lies between its observed clear and set counters keeps the template's."""
-
-    counter = source.events[_COUNTER]
-    known = {_DS_ERA_MASK: 0x01, _DS_SCRIPT_FLAGS: 0x00}
-    for offset, bit, _, _ in _ERA_BITS:
-        known[offset] |= bit
-    values = {offset: template_slot[offset] & bits for offset, bits in known.items()}
-    for offset, bit, clear_through, set_from in _ERA_BITS:
-        if counter >= set_from:
-            values[offset] |= bit
-        elif counter <= clear_through:
-            values[offset] &= ~bit & 0xFF
-    index, mask = _END_OF_TIME_ARRIVAL
-    arrived = source.events[index] & mask
-    values[_DS_ERA_MASK] = (values[_DS_ERA_MASK] & ~0x01 & 0xFF) | (0x01 if arrived else 0)
-    return values
 
 
 def _ds_key_writes(source_slot: bytes) -> list[PatchWrite]:
@@ -382,8 +422,9 @@ def _with_story(
             PreservedTargetFeature(
                 field=f"{_STORY}.excluded_events",
                 class_="preserve_target",
-                reason="Battle scratch 0x1EC/0x1EE and the Proto Dome counter 0x14C stay "
-                "template-owned; DS-only history (minimap, registries, bestiary) is kept",
+                reason="Battle scratch 0x1EC/0x1EE, the Proto Dome counter 0x14C and the "
+                "DS-only event bits stay template-owned; DS-only history (minimap, registries, "
+                "bestiary) is kept",
             ),
         ),
         warnings=(*plan.warnings, _warning(template_format)),
@@ -394,7 +435,8 @@ def _warning(target_format: StoryFormat) -> str:
     if target_format != "ds-raw":
         return RULE + " Gameplay acceptance pending."
     return (
-        RULE + f" DS-only bytes are checked against native saves through 0x{DERIVED_THROUGH:02X}."
+        RULE + " DS-only bytes are checked against paired native saves through 0x6C and "
+        f"public native DS saves through 0x{SUPPORTED_THROUGH:02X}."
         " Gameplay acceptance pending."
     )
 
@@ -412,15 +454,15 @@ def output_failures(
             )
     record = extract_story_record(bytes(output), template_format)
     reasons: list[str] = []
+    # The tech unit keeps the template's magic-access bit 7; only bits 0-6 must match.
     differing = [
         index
         for index in range(EVENT_COUNT)
-        if index not in EXCLUDED_EVENTS and record.events[index] != source.events[index]
+        if index not in EXCLUDED_EVENTS
+        and (record.events[index] ^ source.events[index])
+        & carried_mask(index)
+        & (0x7F if index == _MAGIC_ACCESS else 0xFF)
     ]
-    # The tech unit keeps the template's magic-access bit 7; only bits 0-6 must match.
-    magic = 0x1E0
-    if magic in differing and (record.events[magic] ^ source.events[magic]) & 0x7F == 0:
-        differing.remove(magic)
     if differing:
         listed = ", ".join(f"0x{index:03X}" for index in differing)
         reasons.append(f"campaign output events differ from the source at {listed}")

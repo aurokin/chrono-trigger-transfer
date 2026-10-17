@@ -124,7 +124,7 @@ def test_platform_slot_views(platform: harness.Platform, build: Callable[[int], 
     slots = platform.slots(save)
     assert len(slots) == 3 and all(valid for _data, valid in slots)
     assert platform.save_count(slots[0][0]) == 255
-    assert platform.next_save_count(255) == (0 if platform.name == "snes" else 256)
+    assert platform.next_save_count(255) == (0 if platform.name == "snes" else 99)
 
 
 @pytest.mark.parametrize("name,build", [("snes", _snes_save), ("ds", _ds_save)])
@@ -254,6 +254,18 @@ def test_freeze_keeps_only_a_new_game_write_of_the_selected_slot(
     game.written = _snes_save(1, other=9)
     with pytest.raises(SessionError, match=r"other slots changed: \[2\]"):
         harness.freeze(session, "third", 1)
+
+
+def test_freeze_at_the_ds_save_count_cap_requires_a_rewritten_slot(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    session = _session(tmp_path, "ds", _ds_save(99))
+    game = FakeGame(bytearray(), save_file=session.save_file, written=_ds_save(99))
+    _use(monkeypatch, game)
+    with pytest.raises(SessionError, match="has not saved this slot"):
+        harness.freeze(session, "unchanged", 1)
+    game.written = _ds_save(99, gold=5)
+    assert harness.freeze(session, "rewritten", 1)["save_count"] == 99
 
 
 def test_freeze_rejects_invalid_or_unsettled_saves(

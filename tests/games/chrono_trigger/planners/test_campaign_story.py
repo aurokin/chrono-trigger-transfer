@@ -27,7 +27,7 @@ from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     RULE,
-    era_bytes,
+    ds_derived_bytes,
     output_failures,
     reversed_joined,
 )
@@ -242,6 +242,9 @@ def test_output_failures_name_each_differing_record_part() -> None:
         (0x10, 0x00, 0x00),
         (0x30, 0x04, 0x06),  # 600 A.D. set, 2300 A.D. band keeps the template's bit
         (0x33, 0x00, 0x06),
+        (0x70, 0x08, 0x0E),  # inside the prehistory band: the template's bit stays
+        (0x7E, 0x00, 0x0E),
+        (0x9F, 0xE0, 0x1E),  # bits never observed set are cleared
     ],
 )
 def test_era_bytes_follow_observed_bands(counter: int, template_bits: int, expected: int) -> None:
@@ -249,7 +252,7 @@ def test_era_bytes_follow_observed_bands(counter: int, template_bits: int, expec
     template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
     template[0x2138] = template_bits | 0x01  # End of Time bit follows 0x0A8&40 instead
 
-    values = era_bytes(source, bytes(template))
+    values = ds_derived_bytes(source, bytes(template))
 
     assert values[0x2138] == expected
 
@@ -285,11 +288,11 @@ def test_story_report_names_the_campaign_stage_and_lists_its_writes(fmt: StoryFo
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-def test_campaign_refuses_a_source_past_the_paired_corpus(fmt: StoryFormat) -> None:
+def test_campaign_refuses_a_source_past_the_corpus_evidence(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
-    late = _patch(source, {EVENTS_OFFSET[source.fmt]: 0x6D})
+    late = _patch(source, {EVENTS_OFFSET[source.fmt]: 0xD7})
 
-    assert "counter 0x6D is past the paired native corpus" in _error(_plan(late, template))
+    assert "counter 0xD7 is past the corpus evidence" in _error(_plan(late, template))
 
 
 def test_campaign_zeroes_the_ds_script_block_engine_bytes_and_key_flags() -> None:
@@ -315,3 +318,56 @@ def test_campaign_carries_a_residual_prison_countdown_but_refuses_a_save_latch(
 
     latched = _plan(_patch(source, {base + 0x1CF: 0x80}), template)
     assert "event 0x1CF is 0x80, not 0" in _error(latched)
+
+
+@pytest.mark.parametrize(
+    ("counter", "joined", "template_script", "expected"),
+    [
+        # (D5A, script byte 0x2140, 0x2166)
+        (0xA2, 0xFC, 0x33, (0x3F, 0x00, 0x0F)),  # script block zero through 0xA2
+        (0xD2, 0xFC, 0x33, (0xBF, 0x33, 0x1F)),  # later DS-only content state stays
+        (0xD6, 0xFE, 0x00, (0xFF, 0x00, 0x3F)),  # Magus joined at the final battle
+    ],
+)
+def test_late_ds_bytes_follow_public_native_saves(
+    counter: int, joined: int, template_script: int, expected: tuple[int, int, int]
+) -> None:
+    source = extract_story_record(
+        save("snes-raw", SOURCE_SLOT, {0x000: counter, 0x0A8: 0x40}, joined=joined).slot,
+        "snes-raw",
+    )
+    template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
+    template[0x2140] = template_script
+    template[0xD5A] = 0x00
+
+    values = ds_derived_bytes(source, bytes(template))
+
+    assert (values[0xD5A], values.get(0x2140, template[0x2140]), values[0x2166]) == expected
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_campaign_keeps_the_templates_ds_only_event_bits(fmt: StoryFormat) -> None:
+    source, template = _pair(fmt)
+    source_base, base = EVENTS_OFFSET[source.fmt], EVENTS_OFFSET[fmt]
+    source = _patch(source, {source_base + 0x1FA: 0x02})
+    template = _patch(template, {base + 0x021: 0xFF, base + 0x1FA: 0x09, base + 0x1FB: 0x45})
+
+    output = write_checked(_plan(source, template), template)
+
+    extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
+    slot = extract(output)[TEMPLATE_SLOT].data
+    # The carried 0x1FA&02 joins the template's DS-only 0x1FA&09.
+    assert (slot[base + 0x021], slot[base + 0x1FA], slot[base + 0x1FB]) == (0xFF, 0x0B, 0x45)
+
+
+def test_campaign_carries_a_save_count_clamped_to_the_ds_maximum() -> None:
+    source, template = _pair("ds-raw")
+    counted = _patch(source, {snes.SAVE_COUNT_OFFSET: 150})
+
+    plan = _plan(counted, template)
+    output = write_checked(plan, template)
+
+    slot = ds.extract_slots(output)[TEMPLATE_SLOT].data
+    assert int.from_bytes(slot[ds.SAVE_COUNT_OFFSET : ds.SAVE_COUNT_OFFSET + 4], "little") == 99
+    clamp = [loss for loss in plan.losses if loss.field == "canonical.resources.save_count"]
+    assert [(loss.source_value, loss.written_value) for loss in clamp] == [(150, 99)]

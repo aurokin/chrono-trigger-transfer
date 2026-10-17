@@ -48,6 +48,12 @@ _SAVE_TOKENS = {
     "snes": "x:2 none:60 left:2 none:20 a:2 none:60 a:2 none:30 a:2 none:180 b:2 none:30 "
     "b:2 none:90",
 }
+# Confirm inputs from the file-select screen, retried when a slower menu (a full late-game
+# party) left the first presses unconsumed.
+_CONFIRM_TOKENS = {
+    "ds": "a:6 none:120 left:6 none:6 a:6 none:240",
+    "snes": "a:2 none:30 a:2 none:180 b:2 none:30 b:2 none:90",
+}
 _MOVES = ("left:24", "right:24", "up:24", "down:24")
 _DS_OPAQUE_ZEROED = 8
 
@@ -157,6 +163,12 @@ def _smoke(
         raise RuntimeError(f"party did not move from world {before}")
     _rt("press", str(session), *_SAVE_TOKENS[platform].split(), "shot")
     code, frozen = _rt("freeze", str(session), "smoke-save", "--slot", str(slot))
+    retries = 0
+    while code and retries < 2:
+        retries += 1
+        _rt("press", str(session), *_CONFIRM_TOKENS[platform].split(), "shot")
+        code, frozen = _rt("freeze", str(session), "smoke-save", "--slot", str(slot))
+    result.steps["save_confirm_retries"] = retries
     result.steps["freeze"] = "kept" if code == 0 else frozen
     if code:
         raise RuntimeError("the game did not write the slot")
@@ -169,51 +181,94 @@ def _smoke(
         raise RuntimeError(f"fresh reload differs from the saved slot (exit {code})")
 
 
+def _case(
+    out: Path, name: str, counter: int, direction: str, source: CorpusSave, template: CorpusSave,
+    port: int,
+) -> tuple[Result, Path]:
+    """Convert and smoke one case; returns the result and the case's session directory."""
+
+    platform: Platform = "ds" if direction == "snes-to-ds" else "snes"
+    result = Result(name, direction, f"0x{counter:02X}")
+    case = out / f"{name}-{direction}"
+    case.mkdir(exist_ok=True)
+    converted = case / ("converted.sav" if platform == "ds" else "converted.srm")
+    session = case / "session"
+    failure = _convert(source, template, converted)
+    if failure is not None:
+        result.failure = f"conversion: {failure}"
+        return result, session
+    try:
+        _smoke(result, session, platform, converted, port, template.slot)
+        result.passed = True
+    except RuntimeError as error:
+        result.failure = str(error)
+    finally:
+        _rt("stop", str(session))
+    return result, session
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--points", default="12,3C,5A,66,6C")
+    parser.add_argument(
+        "--late",
+        action="store_true",
+        help="smoke unpaired SNES world saves past 0x6C, then return each DS save the game "
+        "wrote to SNES",
+    )
+    parser.add_argument("--only", default="", help="comma-separated corpus ids to run")
     parser.add_argument("--port", type=int, default=55600)
     args = parser.parse_args()
+    only = {value for value in args.only.split(",") if value}
     corpus = load_corpus(_REPO / "data/sample_corpus.json")
     world = [point for point in corpus.points if point.world_pair]
     earliest = world[0]
-    wanted = {int(value, 16) for value in args.points.split(",")}
-    chosen = {}
-    for point in world:
-        chosen.setdefault(point.counter, point)
     out: Path = args.out
     out.mkdir(parents=True, exist_ok=True)
     results: list[Result] = []
     port = args.port
+
+    def record(result: Result) -> None:
+        results.append(result)
+        print(json.dumps(asdict(result)), flush=True)
+        (out / "results.json").write_text(
+            json.dumps([asdict(item) for item in results], indent=2) + "\n", encoding="utf-8"
+        )
+
+    if args.late:
+        for name, counter, save in corpus.unpaired:
+            if save.platform != "snes-raw" or save.kind != "world" or counter <= 0x6C:
+                continue
+            if only and name not in only:
+                continue
+            forward, session = _case(out, name, counter, "snes-to-ds", save, earliest.ds, port)
+            record(forward)
+            if forward.passed:
+                written = session / "frozen/smoke-save.sav"
+                game_save = CorpusSave(
+                    "ds-raw", str(written.relative_to(_REPO)) if written.is_absolute()
+                    else str(written), earliest.ds.slot, "", "world",
+                )
+                back, _ = _case(
+                    out, name, counter, "ds-to-snes", game_save, earliest.snes, port + 1
+                )
+                record(back)
+            port += 2
+        return
+    wanted = {int(value, 16) for value in args.points.split(",")}
+    chosen = {}
+    for point in world:
+        chosen.setdefault(point.counter, point)
     for counter in sorted(wanted & set(chosen)):
         point = chosen[counter]
-        for direction, source, template, platform in (
-            ("snes-to-ds", point.snes, earliest.ds, "ds"),
-            ("ds-to-snes", point.ds, earliest.snes, "snes"),
+        for direction, source, template in (
+            ("snes-to-ds", point.snes, earliest.ds),
+            ("ds-to-snes", point.ds, earliest.snes),
         ):
-            result = Result(point.id, direction, f"0x{counter:02X}")
-            case = out / f"{point.id}-{direction}"
-            case.mkdir(exist_ok=True)
-            converted = case / ("converted.sav" if platform == "ds" else "converted.srm")
-            failure = _convert(source, template, converted)
-            if failure is not None:
-                result.failure = f"conversion: {failure}"
-            else:
-                session = case / "session"
-                try:
-                    _smoke(result, session, platform, converted, port, template.slot)
-                    result.passed = True
-                except RuntimeError as error:
-                    result.failure = str(error)
-                finally:
-                    _rt("stop", str(session))
+            result, _ = _case(out, point.id, counter, direction, source, template, port)
+            record(result)
             port += 1
-            results.append(result)
-            print(json.dumps(asdict(result)), flush=True)
-            (out / "results.json").write_text(
-                json.dumps([asdict(item) for item in results], indent=2) + "\n", encoding="utf-8"
-            )
 
 
 if __name__ == "__main__":

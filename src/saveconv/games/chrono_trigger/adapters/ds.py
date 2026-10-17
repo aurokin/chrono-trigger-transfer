@@ -110,6 +110,9 @@ PARTY_OFFSET: Final[int] = 0x0D38
 PARTY_SIZE: Final[int] = 3
 MONEY_OFFSET: Final[int] = 0x0D44
 SAVE_COUNT_OFFSET: Final[int] = 0x0D48
+# The game stops counting saves at 99: a save at 99 writes 99 again, and late public native
+# saves hold exactly 99 (data/campaign_smoke_results.json, public DS corpus).
+SAVE_COUNT_MAX: Final[int] = 99
 TIMER_OFFSET: Final[int] = 0x0D4C
 TIMER_MIRROR_OFFSET: Final[int] = 0x21E8
 MAP_ID_OFFSET: Final[int] = 0x0428

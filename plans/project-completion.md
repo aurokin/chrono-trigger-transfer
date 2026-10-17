@@ -16,9 +16,9 @@ M8 policy, not by full gameplay acceptance.
 - [ ] **M2 Sample corpus.** `data/sample_corpus.json` manifest with paired native
   SNES/DS world saves at ≥12 story points spread across the campaign, plus
   unpaired late saves. *Progress (Oct 16):* manifest written with 39 pairs
-  (27 world pairs) from `03` to `6C` and 6 SNES-only saves to `7B`. Still needed:
-  paired saves past `6C` through the ending. Late SNES saves are public; late DS
-  saves must be produced (TAS playback or one fast playthrough).
+  (27 world pairs) from `03` to `6C`; 82 unpaired SNES saves (42 counters, `08`–`D6`,
+  public and native). Still needed: native DS world saves past `6C`. Public DS saves
+  are late field saves only; TAS playback desyncs on this Mac's arm64 DeSmuME build.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -29,11 +29,13 @@ M8 policy, not by full gameplay acceptance.
   template-owned or sidecar-restored. Exposed as `*.campaign_experimental`
   profiles. T1 green on every world-save sample in both directions.
   *Progress (Oct 16):* implemented (`planners/campaign_story.py`); T1 passes on
-  all 27 world pairs through `6C`. Closes when the corpus reaches the ending.
+  all 27 world pairs through `6C`; supported through `D6` on public DS evidence and
+  late T2. Closes when native DS world saves past `6C` confirm the late DS bytes.
 - [ ] **M5 Load smoke (T2).** Automated boot/load/field-control/save/fresh-reload
   over the corpus for both directions, via the runtime harness. No manual play.
-  *Progress (Oct 16):* `scripts/campaign_smoke.py` passes all 34 cases (17 points
-  `03`–`6C`, both directions). Closes when the corpus reaches the ending.
+  *Progress (Oct 16):* `scripts/campaign_smoke.py` passes all 34 paired cases (17
+  points `03`–`6C`) and all 60 late cases (15 points `6F`–`D5`: SNES → DS, then the
+  DS game's own save → SNES). Remaining: native DS late sources.
 - [ ] **M6 Save-point and field saves.** Extend M4 to End of Time and field save
   kinds (DS world copies, `0x1CF` latch, modes).
 - [ ] **M7 Retire per-step planners.** Replace the story-crossing windows and the
@@ -41,7 +43,10 @@ M8 policy, not by full gameplay acceptance.
   regression tests.
 - [ ] **M8 DS-only policy.** Explicit preserve/derive/restore rule for every
   DS-only region (`0x2138` era mask, `0x2166`, registries, Extras, Arena,
-  DS-exclusive dungeons), each with a sidecar round-trip test.
+  DS-exclusive dungeons), each with a sidecar round-trip test. *Progress (Oct 16):*
+  DS-only event bits identified from both ROMs and kept template-owned; DS join and
+  era bytes derived; save count clamped. Remaining: `0x2056..0x205D`, the late
+  script block, registries and Extras.
 - [ ] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.

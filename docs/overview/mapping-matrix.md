@@ -651,17 +651,18 @@ story-crossing, checkpoint, Silver Points or household groups.
 
 | State | Owner | Rule |
 |---|---|---|
-| Event buffer (SNES `0x603`, DS `0x228`, 512 B) | source | Every byte except `0x14C`, `0x1EC`, `0x1EE` (template-owned). Magic access `0x1E0` travels with the tech unit, which follows the story here |
+| Event buffer (SNES `0x603`, DS `0x228`, 512 B) | source | Every byte except `0x14C`, `0x1EC`, `0x1EE` and the DS-only bits `0x021..0x02B`, `0x1FA&09`, `0x1FB` (template-owned; [evidence](../../data/ds_only_event_bits.json)). Magic access `0x1E0` travels with the tech unit, which follows the story here |
 | Location tuples | source | All three tuples; DS world copies `0x2052..0x2055` = primary × 8; DS modes `0x204A/0x2050/0x2129` = `5/0/00` |
 | Roster, joined mask | source | The party planner's reorder-only writes are replaced |
 | Key items | source | DS key list rewritten in source order (flags byte 0); SNES bag rebuilt with ordinary items in ID order, then keys in source order |
-| DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC` | derived | Whole bytes: bit-reversed joined mask under masks `1F/03/1F/08`; `0xD5A` also has bit 2 set |
-| DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0, except the era bytes |
-| DS era bytes `0x2138 0x2166` | derived | 600 A.D. bits from `12`, 2300 A.D. from `33`, cleared at or before `08`/`2E`; template between; other bits 0. `0x2138&01` = `0x0A8&40` |
+| DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC` | derived | Bit-reversed joined mask under `7F/03/1F/08`; `0xD5A` bit 2 always set and bit 7 from `D2`; unconfirmed `0x20AE`/`0x20AC` bits stay the template's |
+| DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0 through `A2`, except the era bytes; later sources keep the template's DS-only content state |
+| DS era bytes `0x2138 0x2166` | derived | Per-bit bands from native and public DS saves (600 A.D. `12`, 2300 A.D. `33`, prehistory `7E`, 12,000 B.C. `9F`; `0x2166` also `A2`, `D2`, `D6`); template between a band's ends; other bits 0. `0x2138&01` = `0x0A8&40` |
+| Save count | source, clamped | DS stops at 99; larger SNES counts clamp with a reported, sidecar-captured loss |
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | DS-only history, SNES `0x803..0x815`, opaque bytes | template | Unchanged |
 
-Only world-save sources at counters up to `6C` (the paired corpus) are admitted. A campaign world save must hold `0x1CF` and `0x1ED` at 0; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
+Only world-save sources at counters up to `D6` (the corpus evidence) are admitted. A campaign world save must hold `0x1CF` and `0x1ED` at 0; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 
 ## DS → SNES boundary
 

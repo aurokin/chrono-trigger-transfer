@@ -32,7 +32,8 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_ZERO_EVENTS,
-    DERIVED_THROUGH,
+    SUPPORTED_THROUGH,
+    carried_mask,
 )
 from saveconv.games.chrono_trigger.story_state import (
     EXCLUDED_EVENTS,
@@ -137,14 +138,15 @@ def _to_snes(
 
 
 def _assert_carries(output: StoryRecord, source: StoryRecord) -> None:
+    # DS-only event bits stay the template's; the tech unit keeps magic-access bit 7.
     differing = [
         index
         for index in range(512)
-        if index not in EXCLUDED_EVENTS and output.events[index] != source.events[index]
+        if index not in EXCLUDED_EVENTS
+        and (output.events[index] ^ source.events[index])
+        & carried_mask(index)
+        & (0x7F if index == _MAGIC else 0xFF)
     ]
-    # The tech unit keeps the template's magic-access bit 7.
-    if _MAGIC in differing and not (output.events[_MAGIC] ^ source.events[_MAGIC]) & 0x7F:
-        differing.remove(_MAGIC)
     assert differing == []
     assert (output.locations, output.roster, output.joined, output.keys) == (
         source.locations,
@@ -266,9 +268,9 @@ def test_unpaired_snes_world_save_converts_inside_the_corpus_range_only(
     source_raw = _file(save)
     early = _template("ds", "earliest")
 
-    if counter > DERIVED_THROUGH:
+    if counter > SUPPORTED_THROUGH:
         errors = _errors(_snes_to_ds(save, source_raw, early, _file(early)))
-        assert any(f"counter 0x{counter:02X} is past the paired native corpus" in e for e in errors)
+        assert any(f"counter 0x{counter:02X} is past the corpus evidence" in e for e in errors)
         return
     output = ds.extract_slots(_to_ds(save, source_raw, early, _file(early)))[early.slot - 1].data
     _assert_carries(

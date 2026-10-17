@@ -89,12 +89,41 @@ earliest template. All 34 cases pass
 On SNES every region is exact at boot and after reload. Story consumers (that a
 boss stays defeated, that a door stays open) are not exercised by T2.
 
+## Late game (counters past `6C`)
+
+There are no paired native DS world saves past `6C` yet, so late-game support rests
+on three other sources of evidence:
+
+- **DS-only bytes from public native DS saves** (field saves, through `D6`). `0xD5A`
+  gains Ayla's bit by `7E`, its bit 7 by `D2` and Magus's bit at `D6`. `0x2138` gains
+  prehistory by `7E` and 12,000 B.C. by `9F`. `0x2166` steps at `A2`, `D2` and `D6`.
+  The planner derives these as per-bit bands; between a band's last-clear and
+  first-set counters the template's bit stays. One GameFAQs pack has fully set
+  Extras bytes from `08`, so its `0x20AE`/`0x20AC` are not used.
+- **DS-only event bits from both ROMs**
+  ([data](../../data/ds_only_event_bits.json)). Only the DS-only dungeon chests
+  `0x021..0x02B`, the ending and New Game+ marker `0x1FB`, and `0x1FA&09` are
+  DS-exclusive. They stay the template's in both directions. Every other bit seen
+  only in DS saves has the same setter in the same SNES script.
+- **T2 on 15 late public SNES world saves** (`6F` to `D5`). Each one converts to DS,
+  boots, moves and saves in game. The DS save the game writes then converts back to
+  SNES and passes the same smoke. All 60 cases pass
+  ([results](../../data/campaign_smoke_results.json), `late`).
+
+The DS stops counting saves at 99, and late public DS saves hold exactly 99. SNES
+counts above 99 now clamp on the way to DS, as a reported loss captured in the
+restoration sidecar. The harness freeze accepts a capped count when the slot was
+rewritten.
+
+The counter gate (`SUPPORTED_THROUGH`) is now `D6`, the final battle.
+
 ## Not verified
 
 - Story consumers beyond load, movement, save and reload.
 - Field and save-point saves: they are refused (M6).
-- Anything past `6C`: there are no paired saves there yet, so such sources are
-  refused (M2).
+- No native DS *world* saves past `6C`: late DS-only bytes are checked only against
+  public field saves, and DS-native late sources (rather than DS saves written
+  after a conversion) are untested.
 - DS `0x2056..0x205D` holds a second set of world coordinates that changes at
   Heckran and the summit. It is template-owned and unexplained (M8).
 - SNES `0x803..0x815` (Epoch state) is template-owned and undecoded. It will

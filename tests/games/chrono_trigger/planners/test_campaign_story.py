@@ -323,6 +323,17 @@ def test_campaign_carries_a_residual_prison_countdown_but_refuses_a_save_latch(
     assert "event 0x1CF is 0x80, not 0" in _error(latched)
 
 
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_campaign_carries_a_new_game_plus_world_save(fmt: StoryFormat) -> None:
+    source, template = _pair(fmt)
+    new_game_plus = patch(source, {EVENTS_OFFSET[source.fmt] + 0x1CF: 0x10})
+
+    output = write_checked(_plan(new_game_plus, template), template)
+
+    extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
+    assert extract(output)[TEMPLATE_SLOT].data[EVENTS_OFFSET[fmt] + 0x1CF] == 0x10
+
+
 @pytest.mark.parametrize(
     ("counter", "joined", "template_script", "expected"),
     [

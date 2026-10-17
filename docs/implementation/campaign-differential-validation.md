@@ -228,6 +228,17 @@ matched 1696 SNES records and every native DS record, including 96 wearing DS-on
 - **Not covered:** Gold Earring and Third Eye appear in no save; their handling comes
   from the code alone.
 
+## New Game+ saves
+
+Bit `0x10` of event `0x1CF` appears only in New Game+ saves: 15 of the 17 public DS saves with
+the DS cycle marker (`0x1FB & 0x45`) hold it (the other two are End of Time saves at `D6`), and
+so does the one SNES New Game+ save. No first-cycle save in the corpus holds it. A world save
+may now hold that bit. Before, the world-save rule pinned all of `0x1CF` to 0 and
+refused New Game+ world saves, while New Game+ field saves already passed. The DS-only cycle
+marker `0x1FB` stays the template's (or merges back from a sidecar), so a SNES New Game+ save
+converted onto a first-cycle DS template is not marked as a new cycle on DS. New Game+
+behaviour itself is outside the acceptance scope.
+
 ## Not verified
 
 - Story consumers beyond load, movement, save and reload.

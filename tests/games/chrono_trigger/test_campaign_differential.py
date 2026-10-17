@@ -56,9 +56,12 @@ _RECORDED = {
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
 _FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
 _UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
-# One public save holds Ayla with eight techs counted but an empty tech mask, which the
-# tech validator rejects.
-_REFUSED = {"enhasa_finalbattle_s1": "loss-free player transfer"}
+# One public file holds Ayla with eight techs counted but an empty tech mask in two slots,
+# which the tech validator rejects (slot 3 is a New Game+ world save).
+_REFUSED = {
+    "enhasa_finalbattle_s1": "loss-free player transfer",
+    "enhasa_finalbattle_s3": "loss-free player transfer",
+}
 # Native prison save whose 0x2129 is 00 where every other native field save holds 80.
 _MODE_OUTLIERS = frozenset({"prison_before_parcel"})
 # DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.

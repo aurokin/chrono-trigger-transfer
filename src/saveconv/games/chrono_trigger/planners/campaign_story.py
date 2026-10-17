@@ -154,6 +154,10 @@ _MAGIC_ACCESS: Final[int] = 0x1E0
 # save but one prison save with 0x2129 = 00, and the world copies of the area's entrance
 # (saveconv/data/ds_world_entrances.json, scripts/derive_world_entrances.py).
 _SAVE_POINT_LATCH: Final[int] = 0x1CF
+# Bit 0x10 of the same event appears only in New Game+ saves on both platforms (most DS saves
+# with the 0x1FB cycle marker and the SNES New Game+ save; no first-cycle save). A world save
+# may hold it; the event's other bits must be clear.
+_NEW_GAME_PLUS: Final[int] = 0x10
 _END_OF_TIME: Final[int] = 0x1D0
 _FIELD_MODES: Final[tuple[int, ...]] = (3, 2, 0x80)
 _END_OF_TIME_MODES: Final[tuple[int, ...]] = (2, 0, 0x80)
@@ -256,7 +260,10 @@ def save_kind_problems(record: StoryRecord) -> tuple[str, ...]:
     """Why a record is neither a campaign world save nor a save-point field save."""
 
     if record.locations[0].map_id in WORLD_MAP_IDS:
-        return world_save_problems(record, CAMPAIGN_ZERO_EVENTS)
+        latch = record.events[_SAVE_POINT_LATCH] & ~_NEW_GAME_PLUS & 0xFF
+        return world_save_problems(
+            _with_events(record, {_SAVE_POINT_LATCH: latch}), CAMPAIGN_ZERO_EVENTS
+        )
     if not record.events[_SAVE_POINT_LATCH] & 0x80:
         return (f"field save off a save point (0x{_SAVE_POINT_LATCH:03X}&80 is clear)",)
     return ()

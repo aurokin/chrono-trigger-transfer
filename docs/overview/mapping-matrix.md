@@ -369,7 +369,7 @@ Silver Points or household groups.
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | DS-only history, SNES `0x803..0x815`, opaque bytes | template | Unchanged |
 
-Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1CF` and `0x1ED` at 0; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
+Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1ED` at 0 and `0x1CF` at 0 apart from its New Game+ bit `0x10`; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 
 ## DS-only history
 

@@ -55,13 +55,13 @@ _RECORDED = {
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
 _FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
 _UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
-# Public saves the player-state planners refuse (plans/handoff.md, M9): empty gear slots
-# during the Blackbird confiscation have no confirmed DS encoding, and one save holds Ayla
-# with eight techs counted but an empty tech mask, which the tech validator rightly rejects.
-_PLAYER_STATE_GAPS = {
-    "enhasa_thenewking_s1": "empty gear slots",
-    "srm_crono_gone_s1": "empty gear slots",
-    "enhasa_finalbattle_s1": "inconsistent Ayla tech count and mask in the source",
+# Public saves the campaign refuses with the expected reason: two are taken during the
+# Blackbird confiscation, whose gear stash is encoded differently per platform, and one holds
+# Ayla with eight techs counted but an empty tech mask, which the tech validator rejects.
+_REFUSED = {
+    "enhasa_thenewking_s1": "Blackbird confiscation",
+    "srm_crono_gone_s1": "Blackbird confiscation",
+    "enhasa_finalbattle_s1": "loss-free player transfer",
 }
 # Native prison save whose 0x2129 is 00 where every other native field save holds 80.
 _MODE_OUTLIERS = frozenset({"prison_before_parcel"})
@@ -275,15 +275,15 @@ def test_unpaired_snes_save_converts_inside_the_corpus_range_only(
     source = extract_story_record(save.slot_bytes(source_raw), "snes-raw")
     early = _template("ds", "earliest")
     problems = save_kind_problems(source)
-    gap = name in _PLAYER_STATE_GAPS
+    refused = _REFUSED.get(name)
 
-    if counter > SUPPORTED_THROUGH or problems or gap:
+    if counter > SUPPORTED_THROUGH or problems or refused:
         errors = _errors(_snes_to_ds(save, source_raw, early, _file(early)))
         expected = (
             problems[0]
             if problems
-            else "loss-free player transfer"
-            if gap
+            else refused
+            if refused
             else f"counter 0x{counter:02X} is past the corpus"
         )
         assert any(expected in error for error in errors)

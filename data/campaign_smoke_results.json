@@ -3212,7 +3212,7 @@
           "save_count": "exact"
         },
         "reload_regions": null,
-        "note": "Loads; the DS save stands at (38,10), one tile from the SNES save point the native SNES save used (38,9), so the SNES game clears the latch and offers no Save until the party steps onto it."
+        "note": "Loads. The native DS source was recorded one tile off the save point (38,10 vs the shared save-point tile 38,9); it loads off the tile on DS as well, so Save needs one step on either platform. Faithful, not a conversion difference."
       },
       {
         "point": "factory_b1",
@@ -3684,7 +3684,7 @@
           "techs": "exact"
         },
         "reload_regions": null,
-        "note": "Load exact. Save is greyed out after load: the SNES save-point tile at Tyranno Lair is not the DS one, so the party stands one step off the DS save point (as at Arris Dome)."
+        "note": "Load exact. At Tyranno Lair 0x12F the DS script hides the save point and clears the latch on every load until the floor switch is pressed again (SNES keeps the latch); native DS behaviour, not a conversion difference."
       },
       {
         "point": "srm_epoch_s2",
@@ -4100,7 +4100,7 @@
         "moved": null,
         "boot_regions": null,
         "reload_regions": null,
-        "note": "Refused: empty gear slots (Blackbird confiscation) have no confirmed DS encoding (M9)."
+        "note": "Refused: taken during the Blackbird confiscation; the gear stash in events 0x1BB..0x1C6 is encoded differently per platform and is not translated."
       },
       {
         "point": "srm_crono_gone_s1",
@@ -4110,7 +4110,7 @@
         "moved": null,
         "boot_regions": null,
         "reload_regions": null,
-        "note": "Refused: empty gear slots (Blackbird confiscation) have no confirmed DS encoding (M9)."
+        "note": "Refused: taken during the Blackbird confiscation; the gear stash in events 0x1BB..0x1C6 is encoded differently per platform and is not translated."
       },
       {
         "point": "srm_crono_gone_s2",

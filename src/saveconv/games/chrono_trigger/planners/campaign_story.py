@@ -30,6 +30,7 @@ from saveconv.core.plans.conversion_plan import (
     PreservedTargetFeature,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.inventory_layout import (
     INVENTORY_ENTRY_SIZE,
@@ -145,6 +146,16 @@ _END_OF_TIME: Final[int] = 0x1D0
 _FIELD_MODES: Final[tuple[int, ...]] = (3, 2, 0x80)
 _END_OF_TIME_MODES: Final[tuple[int, ...]] = (2, 0, 0x80)
 
+# The Blackbird confiscation empties every joined member's armor, helmet and accessory (and
+# weapons, except Ayla's fists): SNES placeholders 5A/7B/94, DS category prefixes with index 0
+# (both ROMs' party op 0x0A). It stashes the gear in events 0x1BB..0x1C6, which the two
+# platforms encode differently (SNES bytes; DS u16 helmet/armor plus a DS-only opcode
+# store), so a save taken during the confiscation is refused until that stash is translated.
+_EMPTY_GEAR: Final[dict[StoryFormat, frozenset[int]]] = {
+    "snes-raw": frozenset((0x5A, 0x7B, 0x94)),
+    "ds-raw": frozenset((0x1000, 0x2000, 0x3000)),
+}
+
 # Events a campaign world save must hold at 0: the save-point and song latches. The prison
 # countdown 0x197, which the stricter WORLD_SAVE_ZERO_EVENTS also pins, is route residue: it
 # stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
@@ -177,7 +188,7 @@ def apply_campaign_story(
 
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
-    reasons = _input_failures(source, template, profile)
+    reasons = [*_input_failures(source, template, profile), *_confiscation(source_slot, source)]
     if reasons:
         return rejected(plan, reasons)
     # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
@@ -241,6 +252,29 @@ def _input_failures(
             f"campaign {label} inventory is ambiguous: {error}" for error in record.inventory_errors
         )
     return reasons
+
+
+def _confiscation(source_slot: bytes, source: StoryRecord) -> list[str]:
+    decode = (
+        ds.decode_character_status_blocks
+        if source.format_id == "ds-raw"
+        else snes.decode_character_stats
+    )
+    empty = _EMPTY_GEAR[source.format_id]
+    names = [
+        name
+        for index, (name, character) in enumerate(decode(source_slot).items())
+        if source.joined & (0x80 >> index)
+        and character.equipment is not None
+        and any(character.equipment[part] in empty for part in ("armor", "helmet", "accessory"))
+    ]
+    if not names:
+        return []
+    return [
+        f"campaign source: {', '.join(names)} hold emptied gear slots (the Blackbird "
+        "confiscation); its stash in events 0x1BB..0x1C6 is encoded differently per platform "
+        "and is not translated"
+    ]
 
 
 def _without_replaced_losses(plan: ConversionPlan) -> ConversionPlan:

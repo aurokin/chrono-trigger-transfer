@@ -407,3 +407,19 @@ def test_campaign_carries_a_save_point_field_save_to_snes() -> None:
 
     record = extract_story_record(slot, "snes-raw")
     assert (record.locations[0].map_id, record.events[0x1CF]) == (0x031, 0x80)
+
+
+
+@pytest.mark.parametrize(("fmt", "armor"), [("ds-raw", 0x5A), ("snes-raw", 0x1000)])
+def test_campaign_refuses_a_save_during_the_blackbird_confiscation(
+    fmt: StoryFormat, armor: int
+) -> None:
+    source, template = _pair(fmt)
+    # Crono's armor field holds the source platform's empty placeholder.
+    if source.fmt == "snes-raw":
+        emptied = _patch(source, {snes.CHARACTER_BLOCK_OFFSET + 0x28: armor})
+    else:
+        offset = ds.STATUS_BLOCK_OFFSET + 0x34
+        emptied = _patch(source, {offset: armor & 0xFF, offset + 1: armor >> 8})
+
+    assert "Blackbird confiscation" in _error(_plan(emptied, template))

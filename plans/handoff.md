@@ -28,17 +28,16 @@ under 80 lines. Dated handoffs from before the process change are in
    - a DS world save at `7E` with Ayla joined (checks `0xD5A` bit 5, `0x2138` bit 3);
    - a DS save during the Blackbird with confiscated gear (empty-gear encoding, M9);
    - a DS save after `D2` (late DS-only bytes on a native world save).
-2. **M9 gap:** empty gear slots (DS encoding being researched from the ROMs).
+2. **M9 gap:** Blackbird confiscation saves are refused; translating the gear stash in
+   events `0x1BB..0x1C6` (SNES bytes vs DS u16 + DS-only opcode 78/74) would admit them.
 3. **M6:** answered — leaving a field area ignores the DS world copies (T3 at `D2`).
 4. **M7:** retire the per-step planners; keep their recorded cases as regression
    tests.
-5. **M6 save-point tiles:** Arris Dome and Tyranno Lair save points sit on different
-   tiles per platform; converted saves load one step off. Derive a tile table from
-   both ROMs' map objects and remap the primary tuple.
+5. **M6 done:** save-point tiles are shared (`data/save_points.json`); the Arris and
+   Tyranno Lair load differences are native behaviour.
 
 ## Known gaps to watch
 
 - Late DS-only bytes are checked against public field saves, not native world saves.
 - SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
 - DS sources holding DS-exclusive items are refused as ambiguous inventory.
-- Arris Dome, Tyranno Lair: save-point tiles differ by platform; converted saves need a step.

@@ -131,20 +131,23 @@ native recorded values. Script-only areas keep the template's copies, with a war
 - **T1:** all 10 native field pairs pass in both directions. The DS entrance and
   mode bytes equal the native DS save's (the one native prison save with
   `0x2129 = 00` excepted).
-- **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads, but the DS save
-  stands one tile off the SNES save point, so Save needs one step first.
+- **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads off the save-point
+  tile because the native DS source was itself recorded one tile off it; it loads the
+  same way on DS. Both ROMs test the same save-point tile at all 35 shared save points
+  ([table](../../data/save_points.json)).
 - **T2, late public:** 42 of 47 cases pass at 13 counters from `7E` to `D6`,
   including script-only areas whose copies stay the template's. Of the five that
   don't pass:
   - Ocean Palace: the map's load script makes a change that a native SNES load
     makes identically.
-  - Tyranno Lair (`98`): after loading, the Save option is greyed out. The SNES
-    save-point tile is not the DS save-point tile there, as at Arris Dome; one step
-    onto the save point restores Save.
-  - Three are refused by the player-state planners: two hold empty gear slots
-    during the Blackbird confiscation (no confirmed DS encoding yet), and one public
-    save has Ayla with eight techs counted but an empty tech mask, which is invalid
-    source data.
+  - Tyranno Lair (`98`): the DS script hides that save point on every load until
+    its floor switch is pressed again; SNES keeps it. Native DS behaviour.
+  - Three are refused. Two were taken during the Blackbird confiscation: DS
+    stores emptied gear as the category prefix with index 0, but the confiscated
+    gear is stashed in events `0x1BB..0x1C6`, which the platforms encode differently,
+    so the campaign refuses such saves until the stash is translated. One public save
+    has Ayla with eight techs counted but an empty tech mask, which is invalid source
+    data.
 
 **T3 question: does the DS use the world copies when the party leaves a field area?**
 No, at least for a direct exit. A SNES save at `D2` on map `1A9` was converted to DS

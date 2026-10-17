@@ -1,0 +1,966 @@
+{
+ "version": 1,
+ "date": "2026-10-17",
+ "method": "Every save-point object script on both ROMs compares the leader's tile for equality with fixed values and sets or clears the latch 0x1CF&80 every frame. Scripts were matched to maps through the SNES location table and the DS map table (arm9 0x59E04).",
+ "finding": "All 35 shared save points test the same tile(s) on SNES and DS. Only the 19 DS-only maps 0x214-0x29B have save points without a SNES counterpart. Native saves on both platforms are sometimes recorded one tile off the save point in the facing direction (latch still set); such a save loads off the tile on its own platform too.",
+ "save_points": [
+  {
+   "location": "0x01D",
+   "name": "Prison Supervisor's Office",
+   "snes": [
+    [
+     13,
+     10
+    ]
+   ],
+   "ds": [
+    [
+     13,
+     10
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x031",
+   "name": "Heckran Cave Underground River",
+   "snes": [
+    [
+     22,
+     37
+    ]
+   ],
+   "ds": [
+    [
+     22,
+     37
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x047",
+   "name": "Prison Cells",
+   "snes": [
+    [
+     17,
+     32
+    ]
+   ],
+   "ds": [
+    [
+     17,
+     32
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x06D",
+   "name": "Ancient Tyrano Lair",
+   "snes": [
+    [
+     61,
+     21
+    ]
+   ],
+   "ds": [
+    [
+     61,
+     21
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x06E",
+   "name": "Ancient Tyrano Lair Traps",
+   "snes": [
+    [
+     7,
+     21
+    ]
+   ],
+   "ds": [
+    [
+     7,
+     21
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "DS init clears 0x1CF&80 on map load; SNES does not"
+   ]
+  },
+  {
+   "location": "0x083",
+   "name": "Manoria Headquarters",
+   "snes": [
+    [
+     17,
+     41
+    ]
+   ],
+   "ds": [
+    [
+     17,
+     41
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x084",
+   "name": "Manoria Royal Guard Hall",
+   "snes": [
+    [
+     3,
+     39
+    ]
+   ],
+   "ds": [
+    [
+     3,
+     39
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x095",
+   "name": "Denadoro West Face",
+   "snes": [
+    [
+     59,
+     10
+    ]
+   ],
+   "ds": [
+    [
+     59,
+     10
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x0A9",
+   "name": "Castle Magus Throne of Strength",
+   "snes": [
+    [
+     8,
+     35
+    ]
+   ],
+   "ds": [
+    [
+     8,
+     35
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x0AE",
+   "name": "Castle Magus Throne of Defense",
+   "snes": [
+    [
+     56,
+     52
+    ]
+   ],
+   "ds": [
+    [
+     56,
+     52
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x0D6",
+   "name": "Arris Dome",
+   "snes": [
+    [
+     38,
+     9
+    ]
+   ],
+   "ds": [
+    [
+     38,
+     9
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x0E5",
+   "name": "Factory Ruins Auxiliary Console",
+   "snes": [
+    [
+     32,
+     22
+    ]
+   ],
+   "ds": [
+    [
+     32,
+     22
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x0F6",
+   "name": "Death Peak Southeast Face",
+   "snes": [
+    [
+     53,
+     27
+    ]
+   ],
+   "ds": [
+    [
+     53,
+     27
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x10C",
+   "name": "Geno Dome Mainframe",
+   "snes": [
+    [
+     44,
+     35
+    ]
+   ],
+   "ds": [
+    [
+     44,
+     35
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x120",
+   "name": "Reptite Lair Tunnel",
+   "snes": [
+    [
+     13,
+     28
+    ]
+   ],
+   "ds": [
+    [
+     13,
+     28
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x12F",
+   "name": "Tyrano Lair Storage",
+   "snes": [
+    [
+     8,
+     22
+    ]
+   ],
+   "ds": [
+    [
+     8,
+     22
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it",
+    "DS init clears 0x1CF&80 on map load; SNES does not"
+   ]
+  },
+  {
+   "location": "0x130",
+   "name": "Tyrano Lair Nizbel's Room",
+   "snes": [
+    [
+     7,
+     16
+    ]
+   ],
+   "ds": [
+    [
+     7,
+     16
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x135",
+   "name": "Black Omen 1F Walkway",
+   "snes": [
+    [
+     14,
+     17
+    ]
+   ],
+   "ds": [
+    [
+     14,
+     17
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x13B",
+   "name": "Black Omen (TBD)",
+   "snes": [
+    [
+     4,
+     17
+    ]
+   ],
+   "ds": [
+    [
+     4,
+     17
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x143",
+   "name": "Black Omen (TBD)",
+   "snes": [
+    [
+     38,
+     44
+    ]
+   ],
+   "ds": [
+    [
+     38,
+     44
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x145",
+   "name": "Black Omen (TBD)",
+   "snes": [
+    [
+     2,
+     23
+    ]
+   ],
+   "ds": [
+    [
+     2,
+     23
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x149",
+   "name": "Zeal Palace Regal Hall",
+   "snes": [
+    [
+     6,
+     27
+    ]
+   ],
+   "ds": [
+    [
+     6,
+     27
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x173",
+   "name": "Blackbird Cell",
+   "snes": [
+    [
+     21,
+     10
+    ]
+   ],
+   "ds": [
+    [
+     21,
+     10
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x17C",
+   "name": "Algetty",
+   "snes": [
+    [
+     42,
+     42
+    ]
+   ],
+   "ds": [
+    [
+     42,
+     42
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x188",
+   "name": "Mt. Woe Western Face",
+   "snes": [
+    [
+     34,
+     27
+    ]
+   ],
+   "ds": [
+    [
+     34,
+     27
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x189",
+   "name": "Mt. Woe Lower Eastern Face",
+   "snes": [
+    [
+     27,
+     7
+    ]
+   ],
+   "ds": [
+    [
+     27,
+     7
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x194",
+   "name": "Ocean Palace Entrance",
+   "snes": [
+    [
+     10,
+     23
+    ]
+   ],
+   "ds": [
+    [
+     10,
+     23
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x19A",
+   "name": "Ocean Palace B20 Landing",
+   "snes": [
+    [
+     3,
+     10
+    ]
+   ],
+   "ds": [
+    [
+     3,
+     10
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x19D",
+   "name": "Ocean Palace Security Esplanade",
+   "snes": [
+    [
+     13,
+     6
+    ]
+   ],
+   "ds": [
+    [
+     13,
+     6
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x1A9",
+   "name": "Last Village Empty Hut",
+   "snes": [
+    [
+     21,
+     27
+    ]
+   ],
+   "ds": [
+    [
+     21,
+     27
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x1C2",
+   "name": "Black Omen Omega Defense",
+   "snes": [
+    [
+     3,
+     9
+    ]
+   ],
+   "ds": [
+    [
+     3,
+     9
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x1D0",
+   "name": "End of Time",
+   "snes": [
+    [
+     24,
+     22
+    ]
+   ],
+   "ds": [
+    [
+     24,
+     22
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x1D7",
+   "name": "Castle Magus Dungeon",
+   "snes": [
+    [
+     15,
+     7
+    ],
+    [
+     30,
+     16
+    ],
+    [
+     15,
+     29
+    ],
+    [
+     1,
+     16
+    ]
+   ],
+   "ds": [
+    [
+     15,
+     7
+    ],
+    [
+     30,
+     16
+    ],
+    [
+     15,
+     29
+    ],
+    [
+     1,
+     16
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x1DA",
+   "name": "Lavos Tunnel",
+   "snes": [
+    [
+     11,
+     60
+    ]
+   ],
+   "ds": [
+    [
+     11,
+     60
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": [
+    "save-point object hidden at load unless a condition/script shows it"
+   ]
+  },
+  {
+   "location": "0x1EF",
+   "name": "Death Peak Guardian Spawn",
+   "snes": [
+    [
+     6,
+     39
+    ]
+   ],
+   "ds": [
+    [
+     6,
+     39
+    ]
+   ],
+   "tiles_differ": false,
+   "notes": []
+  },
+  {
+   "location": "0x214",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     29,
+     3
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x216",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     9,
+     7
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x218",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     29,
+     3
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x21A",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     9,
+     25
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x21C",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     4,
+     26
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x223",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     24,
+     9
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x22A",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     11,
+     47
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x22F",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     4,
+     18
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x234",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     21,
+     6
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x23E",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     9,
+     7
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x247",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     30,
+     5
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x249",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     30,
+     5
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x259",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     29,
+     20
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x270",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     24,
+     41
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x297",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     29,
+     20
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x298",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     29,
+     20
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x299",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     24,
+     41
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x29A",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     24,
+     41
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  },
+  {
+   "location": "0x29B",
+   "name": "?",
+   "snes": [],
+   "ds": [
+    [
+     30,
+     15
+    ]
+   ],
+   "tiles_differ": true,
+   "notes": [
+    "DS-only map"
+   ]
+  }
+ ]
+}

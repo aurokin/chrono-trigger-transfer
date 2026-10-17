@@ -345,10 +345,12 @@ stage plans under `docs/research/` and their gameplay records in the
 [evidence guide](../implementation/evidence-guide.md); their transport manifests are archived
 under `data/archive/`.
 
-## Experimental campaign story
+<a id="experimental-campaign-story"></a>
 
-`chrono_trigger.ds.campaign_experimental` and `chrono_trigger.snes.campaign_experimental`
-extend the source-inventory profiles with the `campaign_story` group
+## Campaign story (default)
+
+`chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign` (the defaults since
+October 17, 2026; `*.campaign_experimental` are aliases) extend the source-inventory profiles with the `campaign_story` group
 (`planners/campaign_story.py`). They cannot be combined with the checkpoint, cat/candy,
 Silver Points or household groups.
 

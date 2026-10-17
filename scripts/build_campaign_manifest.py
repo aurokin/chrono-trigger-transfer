@@ -57,8 +57,8 @@ def main() -> None:
         if point.snes.kind != point.ds.kind:
             continue
         for direction, source, template, profile in (
-            ("snes-to-ds", point.snes, ds_template, "chrono_trigger.ds.campaign_experimental"),
-            ("ds-to-snes", point.ds, snes_template, "chrono_trigger.snes.campaign_experimental"),
+            ("snes-to-ds", point.snes, ds_template, "chrono_trigger.ds.campaign"),
+            ("ds-to-snes", point.ds, snes_template, "chrono_trigger.snes.campaign"),
         ):
             cases.append(
                 {

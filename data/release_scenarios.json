@@ -801,8 +801,8 @@
       "id": "campaign-story",
       "evidence_level": "experimental campaign transport; T1 offline differential on native and public saves; T2 automated load, save and reload; story consumers not yet played",
       "profiles": {
-        "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-        "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+        "snes-to-ds": "chrono_trigger.ds.campaign",
+        "ds-to-snes": "chrono_trigger.snes.campaign"
       },
       "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle). The Blackbird gear stash is translated; a stashed DS-only item cannot go to SNES.",
       "transfers": [
@@ -884,8 +884,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -934,8 +934,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -984,8 +984,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1034,8 +1034,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1087,8 +1087,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1141,8 +1141,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1193,8 +1193,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1245,8 +1245,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1292,8 +1292,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }
@@ -1340,8 +1340,8 @@
       "retired": {
         "date": "2026-10-17",
         "superseded_by": {
-          "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
-          "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
+          "snes-to-ds": "chrono_trigger.ds.campaign",
+          "ds-to-snes": "chrono_trigger.snes.campaign"
         },
         "note": "The per-step story profiles and planners were retired with milestone M7. Every recorded input of this scenario converts under the campaign profile (tests/games/chrono_trigger/test_campaign_legacy_cases.py). The transport manifest moved to data/archive/ and is no longer rerun by release_check; reload manifests check recorded save bytes and still run. The evidence below is historical."
       }

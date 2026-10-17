@@ -89,7 +89,7 @@ writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupt
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
-| Campaign story | `ds.campaign_experimental` / `snes.campaign_experimental` | World and save-point field saves through `D6` | Whole story buffer, locations, party, keys, derived DS bytes | DS save count above 99 clamps | [Campaign](campaign-differential-validation.md) |
+| Campaign story | `ds.campaign` / `snes.campaign` (defaults) | World and save-point field saves through `D6` | Whole story buffer, locations, party, keys, derived DS bytes | DS save count above 99 clamps | [Campaign](campaign-differential-validation.md) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
 profile also requires complete, loss-free source-exact player state; they cannot
@@ -126,7 +126,7 @@ Not advertised:
   party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
-- `ds.campaign_experimental` / `snes.campaign_experimental` carry the source's whole
+- `ds.campaign` / `snes.campaign` (defaults) carry the source's whole
   story state offline ([campaign differential](campaign-differential-validation.md));
   gameplay acceptance is pending.
 - The native SNES Hilt control adds two frozen reload cases, but native DS and
@@ -136,7 +136,7 @@ Not advertised:
 
 The story-history and story-crossing profiles behind these scenarios were retired on
 October 17, 2026 (milestone M7) and the CLI no longer accepts them. The experimental
-campaign profiles `ds.campaign_experimental` / `snes.campaign_experimental` supersede
+campaign profiles `ds.campaign` / `snes.campaign` (defaults) supersede
 them: every recorded input below converts under the campaign profile of its direction
 (`tests/games/chrono_trigger/test_campaign_legacy_cases.py`), but the campaign profiles
 hold no gameplay acceptance yet and are not advertised. The rows and qualifications are
@@ -214,9 +214,9 @@ Qualifications recorded for these scenarios:
 
 ## Excluded boundaries
 
-- General story, key, event and location transport as an advertised scenario,
-  including the experimental campaign profiles' whole event-buffer copies;
-  arbitrary roster, chapter or map writes.
+- Story transport outside the campaign scenario's admitted saves (off-save-point
+  field states, counters past `D6`, New Game+); arbitrary roster, chapter or map writes
+  by any other profile.
 - Saves that merely share a chapter, map or story counter with an admitted family.
 - Later story, recruitment and travel as an advertised scenario; optional
   histories and repeated switches through an ending. Character scenarios retain

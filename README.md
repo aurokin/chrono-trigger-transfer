@@ -2,8 +2,9 @@
 
 Move a Chrono Trigger playthrough between SNES and Nintendo DS. The CLI converts
 in both directions, but **complete playthrough transport is still unfinished**.
-It patches one slot in a destination save template; default profiles retain
-that template's story, location, key items and party availability. Keep originals.
+By default it continues the source playthrough: it patches one slot of a destination
+save so that slot holds the source's story, location, party, key items and player state.
+Keep originals; the inputs are never modified.
 
 ## Where the project stands
 
@@ -15,12 +16,14 @@ techniques, equipment, the Silver Earring, a knocked-out member) on native
 controls, both conversions and actual return trips, plus six-switch chains in
 each starting direction.
 
-The experimental campaign profiles, `chrono_trigger.ds.campaign_experimental` and
-`chrono_trigger.snes.campaign_experimental`, carry the whole story state of a world or
-save-point save across platforms. They pass a paired
+The campaign profiles, `chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign`,
+are the defaults since October 17, 2026. They carry the whole story state of a world or
+save-point save across platforms, up to the final battle. They pass a paired
 [differential](docs/implementation/campaign-differential-validation.md) against native
-saves and automated load, save and reload checks at sampled points through `D5`, but
-have no gameplay acceptance yet. Default profiles still keep the template's story.
+saves and automated load, save and reload checks at sampled points through `D6`; no
+story event has yet been played after a conversion. To move player state into a
+destination save while keeping *its* story, choose `chrono_trigger.ds.default` or
+`chrono_trigger.snes.default`.
 
 The campaign profiles replaced the per-step story profiles, retired on October 17, 2026.
 Those had been played in game from the 2300 A.D. arrival through Robo's join, the
@@ -49,16 +52,17 @@ uv run ct-convert --help
 
 uv run ct-convert snes-to-ds \
   --snes local-data/source.srm --snes-slot 1 \
-  --ds-template local-data/template.sav --ds-slot 1 \
-  --target-profile chrono_trigger.ds.default --dry-run
+  --ds-template local-data/my-ds-save.sav --ds-slot 1 \
+  --dry-run
 ```
 
 Review the plan, then replace `--dry-run` with
 `--out local-data/converted.sav --json-report local-data/converted.report.json`.
-The manual forward command defaults to the narrower `chrono_trigger.ds.safe_v1`;
-the example explicitly selects the broader profile. Its ordinary inventory
-**merges** with the template. Use a `source_inventory` profile for exact shared
-ordinary bag counts; key items still remain template-owned.
+The destination save can be any save of the other platform; it supplies only
+DS-only history and the other slots. The source must be saved on the world map or on
+a save point. If a save is refused, the error names the reason and the
+`--target-profile chrono_trigger.ds.default` fallback, which keeps the destination's
+story and merges player state into it.
 
 Reverse conversion uses a SNES template:
 

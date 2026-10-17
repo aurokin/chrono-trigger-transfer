@@ -6,8 +6,8 @@
 - Goal: faithful Chrono Trigger SNES <-> DS transport; both directions currently transfer partial state.
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
-- Default profiles preserve story/location progression and party availability.
-- Story progress travels through the campaign profiles (`*.campaign_experimental`, `planners/campaign_story.py`): world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`). The per-step story-history/crossing profiles were retired on 2026-10-17. Other experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md`.
+- The `*.default` profiles preserve the template's story/location progression and party availability.
+- The default profiles are the campaign profiles (`chrono_trigger.{ds,snes}.campaign`, `planners/campaign_story.py`); story progress travels through them: world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`). The per-step story-history/crossing profiles were retired on 2026-10-17. Other experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md`.
 - Milestones and the definition of done are in `plans/project-completion.md`.
 - Keep multi-game support out of scope.
 

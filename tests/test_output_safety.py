@@ -32,6 +32,8 @@ def _conversion_inputs(tmp_path: Path) -> tuple[Path, Path]:
 def _conversion_args(source: Path, template: Path, output: Path, report: Path) -> list[str]:
     return [
         "snes-to-ds",
+        "--target-profile",
+        "chrono_trigger.ds.safe_v1",
         "--snes",
         str(source),
         "--snes-slot",
@@ -115,6 +117,8 @@ def test_batch_dry_run_preserves_ds_fixture_even_without_snes_entries(
         cli.main(
             [
                 "batch-auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--manifest",
                 str(manifest),
                 "--dry-run",
@@ -152,6 +156,8 @@ def test_batch_dry_run_preserves_catalog_template_outside_manifest(
         cli.main(
             [
                 "batch-auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--manifest",
                 str(manifest),
                 "--dry-run",

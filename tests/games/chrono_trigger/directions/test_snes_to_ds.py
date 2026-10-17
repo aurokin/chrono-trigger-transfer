@@ -12,7 +12,10 @@ from saveconv.core.plans.conversion_plan import (
     PatchWrite,
     PlanMeta,
 )
-from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_SAFE_V1
+from saveconv.core.policies.capability_profiles import (
+    CHRONO_TRIGGER_DS_CAMPAIGN,
+    CHRONO_TRIGGER_DS_SAFE_V1,
+)
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_OFFSET,
@@ -331,8 +334,8 @@ def _allowed_offsets_from_writes(
     return allowed_offsets
 
 
-def test_get_default_target_profile_returns_safe_v1() -> None:
-    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
+def test_get_default_target_profile_continues_the_playthrough() -> None:
+    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_CAMPAIGN.profile_id
 
 
 def test_available_target_profiles_excludes_non_ds_targets() -> None:
@@ -346,6 +349,7 @@ def test_available_target_profiles_excludes_non_ds_targets() -> None:
         "chrono_trigger.ds.cat_candy_experimental",
         "chrono_trigger.ds.silver_points_experimental",
         "chrono_trigger.ds.household_experimental",
+        "chrono_trigger.ds.campaign",
         "chrono_trigger.ds.campaign_experimental",
     ]
 
@@ -364,15 +368,15 @@ def test_get_default_target_profile_skips_nonmatching_profile(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     alternate = replace(
-        CHRONO_TRIGGER_DS_SAFE_V1,
+        CHRONO_TRIGGER_DS_CAMPAIGN,
         profile_id="chrono_trigger.ds.other",
     )
     monkeypatch.setattr(
         "saveconv.games.chrono_trigger.directions.snes_to_ds.default_profiles",
-        lambda: (alternate, CHRONO_TRIGGER_DS_SAFE_V1),
+        lambda: (alternate, CHRONO_TRIGGER_DS_CAMPAIGN),
     )
 
-    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_SAFE_V1.profile_id
+    assert get_default_target_profile().profile_id == CHRONO_TRIGGER_DS_CAMPAIGN.profile_id
 
 
 def test_get_target_profile_returns_requested_safe_v2() -> None:

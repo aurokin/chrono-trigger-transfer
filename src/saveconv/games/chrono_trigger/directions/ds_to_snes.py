@@ -108,7 +108,7 @@ def get_target_profile(profile_id: str | None = None) -> CapabilityProfile:
 def get_write_target_profile(profile_id: str | None = None) -> CapabilityProfile:
     """Return one reverse-write SNES target profile by id."""
 
-    selected_profile_id = "chrono_trigger.snes.default" if profile_id is None else profile_id
+    selected_profile_id = "chrono_trigger.snes.campaign" if profile_id is None else profile_id
     for profile in available_target_profiles():
         if profile.profile_id == selected_profile_id:
             return profile

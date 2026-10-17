@@ -135,10 +135,10 @@ def build_parser(
         "--target-profile",
         choices=[profile.profile_id for profile in available_target_profiles()],
         help=(
-            "Maintenance/debug capability-profile override. Defaults to "
-            "chrono_trigger.ds.safe_v1 on the manual path so hand-picked templates "
-            "stay conservative by default. Use chrono_trigger.ds.default or "
-            "safe_v2 explicitly when you need the broader migration write surface."
+            "Capability profile. Defaults to chrono_trigger.ds.campaign, which continues the "
+            "source playthrough: its story, location, party and key items replace the "
+            "template's. Use chrono_trigger.ds.default to keep the template's story and move "
+            "player state only, or chrono_trigger.ds.safe_v1 for names, gold and party order."
         ),
     )
     snes_to_ds.add_argument(
@@ -216,7 +216,9 @@ def build_parser(
             if profile.profile_id != "chrono_trigger.snes.report_v1"
         ],
         help=(
-            "Reverse write capability-profile override. Defaults to chrono_trigger.snes.default."
+            "Capability profile. Defaults to chrono_trigger.snes.campaign, which continues the "
+            "source playthrough. Use chrono_trigger.snes.default to keep the template's story "
+            "and move player state only."
         ),
     )
     ds_to_snes.add_argument(
@@ -339,8 +341,8 @@ def build_parser(
         "--target-profile",
         choices=_auto_profile_ids(),
         help=(
-            "Capability-profile override. Defaults to chrono_trigger.ds.default, "
-            "matching the standard auto migration surface."
+            "Capability-profile override. Defaults to chrono_trigger.ds.campaign, which "
+            "continues the source playthrough; chrono_trigger.ds.default keeps template story."
         ),
     )
     batch_auto.add_argument(
@@ -384,10 +386,10 @@ def build_parser(
         "--target-profile",
         choices=_auto_profile_ids(),
         help=(
-            "Maintenance/debug capability-profile override. Defaults to "
-            "chrono_trigger.ds.default, which uses the standard migration write "
-            "surface behind auto template-selection policy gates. Legacy "
-            "safe_v1/safe_v2 ids remain available for compatibility and debugging."
+            "Capability-profile override. Defaults to chrono_trigger.ds.campaign, which "
+            "continues the source playthrough on the selected template. "
+            "chrono_trigger.ds.default keeps the template's story; legacy safe_v1/safe_v2 "
+            "ids remain available for compatibility and debugging."
         ),
     )
     auto_snes_to_ds.add_argument(

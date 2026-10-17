@@ -98,6 +98,8 @@ def _export(tmp_path: Path, *extra: str) -> tuple[int, Path]:
     code = main(
         [
             "ds-to-snes",
+            "--target-profile",
+            "chrono_trigger.snes.default",
             "--ds", str(source), "--ds-slot", "1",
             "--snes-template", str(template), "--snes-slot", "2",
             "--out", str(out),
@@ -114,6 +116,8 @@ def _return(tmp_path: Path, snes: Path, snes_slot: str, *extra: str) -> tuple[in
     code = main(
         [
             "snes-to-ds",
+            "--target-profile",
+            "chrono_trigger.ds.safe_v1",
             "--snes", str(snes), "--snes-slot", snes_slot,
             "--ds-template", str(template), "--ds-slot", "1",
             "--out", str(out), "--json-report", str(report),
@@ -431,6 +435,8 @@ def test_auto_snes_to_ds_restores_from_a_discovered_sidecar(
     code = main(
         [
             "auto-snes-to-ds",
+            "--target-profile",
+            "chrono_trigger.ds.default",
             "--snes", str(played), "--snes-slot", "2",
             "--allow-untrusted-template",
             "--out", str(out), "--json-report", str(report_path),
@@ -451,6 +457,8 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
     code = main(
         [
             "snes-to-ds",
+            "--target-profile",
+            "chrono_trigger.ds.safe_v1",
             "--snes", str(source), "--snes-slot", "1",
             "--ds-template", str(dsv_template), "--ds-slot", "1",
             "--out", str(exported),
@@ -467,6 +475,8 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
     code = main(
         [
             "ds-to-snes",
+            "--target-profile",
+            "chrono_trigger.snes.default",
             "--ds", str(raw), "--ds-slot", "1",
             "--snes-template", str(_snes_save(tmp_path / "snes-template.srm")),
             "--snes-slot", "3",
@@ -486,7 +496,8 @@ def test_abrupt_exit_keeps_previous_artifacts_and_allows_fresh_recovery(tmp_path
 
     def arguments(output: Path) -> list[str]:
         return [
-            "ds-to-snes", "--ds", str(source), "--ds-slot", "1",
+            "ds-to-snes", "--target-profile", "chrono_trigger.snes.default",
+            "--ds", str(source), "--ds-slot", "1",
             "--snes-template", str(template), "--snes-slot", "2",
             "--out", str(output), "--json-report", str(output.with_suffix(".report.json")),
         ]

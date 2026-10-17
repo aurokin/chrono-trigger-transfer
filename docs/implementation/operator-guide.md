@@ -22,25 +22,29 @@ Read in order for a first conversion, or jump to:
 
 ## Continue a playthrough on the other platform
 
-To pick up the source game where you left off, use the experimental campaign profiles.
-They carry the whole story state of the source save (events, location, party and key
-items) together with the player state. Any save of the destination game works as the
-template; it supplies only DS-only history (DS minimap, bestiary, DS-exclusive dungeon
-progress) and the other slots.
+This is the default. `snes-to-ds`, `ds-to-snes` and `auto-snes-to-ds` use the campaign
+profiles (`chrono_trigger.ds.campaign`, `chrono_trigger.snes.campaign`) unless
+`--target-profile` says otherwise. They carry the whole story state of the source save
+(events, location, party and key items) together with the player state. Any save of the
+destination game works as the template; it supplies only DS-only history (DS minimap,
+bestiary, DS-exclusive dungeon progress) and the other slots.
 
 ```sh
 uv run ct-convert snes-to-ds \
   --snes source.srm --snes-slot 1 \
   --ds-template my-ds-save.sav --ds-slot 1 \
-  --target-profile chrono_trigger.ds.campaign_experimental \
   --out continued.sav --json-report forward.report.json
 
 uv run ct-convert ds-to-snes \
   --ds source.sav --ds-slot 1 \
   --snes-template my-snes-save.srm --snes-slot 1 \
-  --target-profile chrono_trigger.snes.campaign_experimental \
   --out continued.srm --json-report reverse.report.json
 ```
+
+To keep the destination save's own story and move player state into it instead, pass
+`--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`. A refused
+campaign conversion names that fallback in its error. The ids
+`*.campaign_experimental` remain as aliases.
 
 - The source must be saved on the world map or on a save point, at any point up to
   the final battle. During the Blackbird confiscation the stashed gear is translated
@@ -91,10 +95,10 @@ Successful parsing alone does not establish that gameplay continues correctly.
 
 | Command or profile | Behavior |
 |---|---|
-| Manual `snes-to-ds` without `--target-profile` | Uses `chrono_trigger.ds.safe_v1`: names, gold/save count and guarded party order only. |
-| `chrono_trigger.ds.default` | Adds confirmed characters/techs, time and ordinary inventory merging. `chrono_trigger.ds.safe_v2` is a compatibility alias. |
-| `ds-to-snes` without `--target-profile` | Uses `chrono_trigger.snes.default`: confirmed shared player state and replacement of shared ordinary inventory, with template keys preserved. |
-| `auto-snes-to-ds` | Uses `chrono_trigger.ds.default` and chooses a curated template subject to selection policy; requires local catalog save payloads. |
+| `snes-to-ds` / `ds-to-snes` without `--target-profile` | Use the campaign profiles: the source's story, location, party, key items and complete player state ([above](#continue-a-playthrough-on-the-other-platform)). |
+| `chrono_trigger.ds.default` / `chrono_trigger.snes.default` | Keep the template's story; transfer confirmed characters/techs, time and ordinary inventory (forward merges, reverse replaces shared counts). `chrono_trigger.ds.safe_v2` is a compatibility alias. |
+| `chrono_trigger.ds.safe_v1` | Names, gold/save count and guarded party order only (the manual forward default before October 17, 2026). |
+| `auto-snes-to-ds` | Uses the campaign profile and chooses a curated template subject to selection policy; requires local catalog save payloads. |
 | Either `source_inventory` profile | Source-exact ordinary quantities, including zero; stricter inventory rejection rules below. |
 | `*_experimental` profiles | Only exact admitted save families and their documented coupled writes; never a general progression switch. |
 
@@ -115,7 +119,7 @@ the same magic access. Spekkio grants magic together with the story counter,
 which stays with the template, so a source on the other side of Spekkio keeps the
 template's whole tech unit and reports each skipped field as a loss
 ([probe](../research/magic-access-default-risk.md)). The only exception is the
-experimental campaign profiles, which carry the counter and magic access with the
+campaign profiles (the defaults), which carry the counter and magic access with the
 event buffer and re-plan the tech unit from the source
 ([campaign story](../overview/mapping-matrix.md#experimental-campaign-story)). When SNES → DS conversion transfers them, it also
 owns the DS Extras (Dojo) tech-list registry (slot `0x20BB`, 15 bytes). It writes
@@ -761,8 +765,8 @@ The `chrono_trigger.ds.story_history_experimental`,
 `chrono_trigger.snes.story_crossing_experimental` profiles were retired on October 17,
 2026, together with their stage 1a to 3b windows, the exact Tata counter return and the
 separate summit and Hero Medal returns. The CLI now rejects those profile IDs. Use the
-experimental campaign profiles `chrono_trigger.ds.campaign_experimental` and
-`chrono_trigger.snes.campaign_experimental` instead
+campaign profiles `chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign`, the
+defaults, instead
 ([ownership](../overview/mapping-matrix.md#experimental-campaign-story)). They carry the
 source's whole story state from a world or save-point save, need no story sidecar, and
 convert every input the retired profiles were validated on

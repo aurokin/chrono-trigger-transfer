@@ -183,6 +183,7 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
         "chrono_trigger.ds.cat_candy_experimental",
         "chrono_trigger.ds.silver_points_experimental",
         "chrono_trigger.ds.household_experimental",
+        "chrono_trigger.ds.campaign",
         "chrono_trigger.ds.campaign_experimental",
         "chrono_trigger.snes.default",
         "chrono_trigger.snes.safe_v1",
@@ -192,6 +193,7 @@ def test_capability_profiles_expose_safe_v1_defaults() -> None:
         "chrono_trigger.snes.cat_candy_experimental",
         "chrono_trigger.snes.silver_points_experimental",
         "chrono_trigger.snes.household_experimental",
+        "chrono_trigger.snes.campaign",
         "chrono_trigger.snes.campaign_experimental",
         "chrono_trigger.snes.report_v1",
     ]
@@ -737,7 +739,7 @@ def test_direction_registry_contains_both_scaffolded_directions() -> None:
         "chrono_trigger.snes_to_ds",
     )
     assert registry.get("chrono_trigger.snes_to_ds").default_target_profile == (
-        "chrono_trigger.ds.safe_v1"
+        "chrono_trigger.ds.campaign"
     )
     assert get_default_registry().get("chrono_trigger.ds_to_snes").target_format == "snes-raw"
 

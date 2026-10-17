@@ -13,7 +13,11 @@ gameplay interaction has been tested. See the [mapping matrix](mapping-matrix.md
 for offsets and guards, and the [operator guide](../implementation/operator-guide.md)
 for exact profile selection.
 
-| State | Default SNES → DS | Default DS → SNES |
+Since October 17, 2026 the default profiles are the campaign profiles, which continue the
+source playthrough. The table below describes the `*.default` profiles, which keep the
+template's story; the campaign profiles add the last two rows' source state.
+
+| State | `ds.default` (SNES → DS) | `snes.default` (DS → SNES) |
 |---|---|---|
 | Character/Epoch names, money, save count | Transfer with explicit representability/range handling | Same principle; smaller native limits apply |
 | Level, EXP/countdowns, HP/MP, growth inputs, stats and shared gear | Confirmed subset transfers | Transfers when representable |
@@ -21,7 +25,7 @@ for exact profile selection.
 | Ordinary inventory | Merge; destination-only items can remain | Replace shared ordinary counts; preserve target keys/opaque IDs |
 | Active party | Reorder the same unique active members only | Same guard |
 | Time | Transfer whole seconds; sub-second precision lost | Transfer within SNES range |
-| Story, location, keys and party availability | Preserve template | Preserve template |
+| Story, location, keys and party availability | Preserve template (campaign: from the source) | Preserve template (campaign: from the source) |
 | Silver Points / Cat Food | Readable; preserve template | Same default policy |
 
 Both `source_inventory` profiles replace shared ordinary bag counts exactly,
@@ -30,7 +34,7 @@ not transport key/event history. Experimental profiles add only fingerprint-boun
 Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
 Points, or recorded fair-household families (converted households accepted in play
 for those families). None admits arbitrary saves at the same chapter or map. The
-`campaign_experimental` profiles do: they carry the whole story state of any world save, and pass the T1
+campaign profiles (the defaults) do: they carry the whole story state of any world or save-point save, and pass the T1
 [differential](../implementation/campaign-differential-validation.md) on all 27 paired native
 world saves through `6C`. Converted outputs pass automated load, save and reload in
 both directions at 17 paired points and 15 late public points through `D5`

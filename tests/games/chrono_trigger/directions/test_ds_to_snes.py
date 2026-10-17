@@ -87,10 +87,15 @@ def test_get_default_target_profile_returns_reverse_report_profile() -> None:
         "chrono_trigger.snes.cat_candy_experimental",
         "chrono_trigger.snes.silver_points_experimental",
         "chrono_trigger.snes.household_experimental",
+        "chrono_trigger.snes.campaign",
         "chrono_trigger.snes.campaign_experimental",
         "chrono_trigger.snes.report_v1",
     ]
-    assert get_write_target_profile().profile_id == "chrono_trigger.snes.default"
+    # Writes continue the source playthrough unless a profile is chosen.
+    assert get_write_target_profile().profile_id == "chrono_trigger.snes.campaign"
+    assert get_write_target_profile("chrono_trigger.snes.default").profile_id == (
+        "chrono_trigger.snes.default"
+    )
     assert get_write_target_profile("chrono_trigger.snes.safe_v1").profile_id == (
         "chrono_trigger.snes.safe_v1"
     )
@@ -178,7 +183,7 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
         source_slot=0,
         target_bytes=template_path.read_bytes(),
         target_slot=1,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
 
@@ -242,7 +247,7 @@ def test_execute_conversion_rejects_invalid_target_checksum(tmp_path: Path) -> N
             source_slot=0,
             target_bytes=template_path.read_bytes(),
             target_slot=1,
-            profile=get_write_target_profile(),
+            profile=get_write_target_profile("chrono_trigger.snes.default"),
             policy=compatible_policy(),
         )
 
@@ -261,7 +266,7 @@ def test_execute_conversion_keeps_an_invalid_unused_slot_byte_identical(tmp_path
         source_slot=0,
         target_bytes=bytes(raw),
         target_slot=1,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
 
@@ -367,7 +372,7 @@ def test_execute_conversion_rejects_unresolved_reverse_plan(
             source_slot=0,
             target_bytes=template_path.read_bytes(),
             target_slot=1,
-            profile=get_write_target_profile(),
+            profile=get_write_target_profile("chrono_trigger.snes.default"),
             policy=compatible_policy(),
         )
 
@@ -385,7 +390,7 @@ def test_execute_protocol_wrapper_requires_slots_and_returns_bytes(tmp_path: Pat
             source_slot=None,
             target_bytes=template_path.read_bytes(),
             target_slot=1,
-            profile=get_write_target_profile(),
+            profile=get_write_target_profile("chrono_trigger.snes.default"),
             policy=compatible_policy(),
         )
 
@@ -394,7 +399,7 @@ def test_execute_protocol_wrapper_requires_slots_and_returns_bytes(tmp_path: Pat
         source_slot=0,
         target_bytes=template_path.read_bytes(),
         target_slot=1,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
 
@@ -418,7 +423,7 @@ def test_reverse_inventory_writes_shared_items_and_keeps_template_key_items(tmp_
         source_slot=0,
         target_bytes=target,
         target_slot=1,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
     output = execution.output_bytes
@@ -444,7 +449,7 @@ def test_reverse_rejects_empty_selected_snes_template(tmp_path: Path, dry_run: b
             source_slot=0,
             target_bytes=write_snes_checksums(bytes(SNES_FILE_SIZE)),
             target_slot=2,
-            profile=get_write_target_profile(),
+            profile=get_write_target_profile("chrono_trigger.snes.default"),
             policy=compatible_policy(),
             dry_run=dry_run,
         )

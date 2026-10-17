@@ -102,7 +102,7 @@ def _export_to_snes(ds_source: bytes) -> tuple[bytes, tuple[SidecarCapture, ...]
         source_slot=0,
         target_bytes=_snes_save(),
         target_slot=1,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
     assert execution.output_bytes is not None
@@ -226,7 +226,7 @@ def test_snes_ds_snes_restores_name_the_ds_cannot_hold() -> None:
         source_slot=0,
         target_bytes=_snes_save(),
         target_slot=2,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
         sidecar_entries=forward.report.sidecar_captures,
     )
@@ -247,7 +247,7 @@ def test_timer_restoration_respects_snes_timer_capacity() -> None:
         source_slot=0,
         target_bytes=snes_source,
         target_slot=0,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
         sidecar_entries=(entry,),
     )
@@ -281,7 +281,7 @@ def test_restored_field_is_not_recaptured_with_a_contradictory_export() -> None:
         source_slot=0,
         target_bytes=_snes_save(),
         target_slot=0,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
         sidecar_entries=forward.report.sidecar_captures,
     )

@@ -64,7 +64,7 @@ def test_shared_fields_roundtrip_preserves_unowned_return_template_bytes(return_
         source_slot=2,
         target_bytes=return_template,
         target_slot=return_slot,
-        profile=get_write_target_profile(),
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
     assert reverse.output_bytes is not None

@@ -254,30 +254,45 @@ CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL = replace(
 )
 
 
-CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL = replace(
+CHRONO_TRIGGER_DS_CAMPAIGN = replace(
     CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
-    profile_id="chrono_trigger.ds.campaign_experimental",
+    profile_id="chrono_trigger.ds.campaign",
     write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
     | {"campaign_story"},
     description=(
-        "Experimental campaign story transport: the whole event buffer, location tuples, "
-        "roster, joined mask and key items of a world save or a save-point field save "
-        "(counter up to 0xD6) replace the template's, with complete player transfer. "
+        "Default: continue the source playthrough. The whole event buffer, location "
+        "tuples, roster, joined mask and key items of a world save or a save-point field "
+        "save (counter up to 0xD6) replace the template's, with complete player transfer. "
         "Battle scratch, the Proto Dome counter and DS-only event bits stay template-owned. "
         "On DS output the world copies and mode bytes, the join and era bytes and the tech "
         "registry are derived. The Blackbird gear stash is translated between encodings. "
         "Validated against native and public saves offline (T1) and by automated load, save "
-        "and reload (T2); story consumers are not yet played."
+        "and reload (T2); story consumers are not yet played. To keep the template's story "
+        "and move player state only, choose the default migration profile instead."
     ),
 )
 
-CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL = replace(
+CHRONO_TRIGGER_SNES_CAMPAIGN = replace(
     CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
-    profile_id="chrono_trigger.snes.campaign_experimental",
+    profile_id="chrono_trigger.snes.campaign",
     write_enabled_field_groups=CHRONO_TRIGGER_SNES_SOURCE_INVENTORY.write_enabled_field_groups
     | {"campaign_story"},
-    description=CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL.description,
+    description=CHRONO_TRIGGER_DS_CAMPAIGN.description,
 )
+
+# Compatibility aliases from before the campaign became the default (October 17, 2026).
+CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_DS_CAMPAIGN,
+    profile_id="chrono_trigger.ds.campaign_experimental",
+    description="Compatibility alias of chrono_trigger.ds.campaign.",
+)
+
+CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL = replace(
+    CHRONO_TRIGGER_SNES_CAMPAIGN,
+    profile_id="chrono_trigger.snes.campaign_experimental",
+    description="Compatibility alias of chrono_trigger.snes.campaign.",
+)
+
 
 def default_profiles() -> tuple[CapabilityProfile, ...]:
     """Return the built-in capability profiles shipped by the package."""
@@ -292,6 +307,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
+        CHRONO_TRIGGER_DS_CAMPAIGN,
         CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
@@ -301,6 +317,7 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_SNES_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL,
+        CHRONO_TRIGGER_SNES_CAMPAIGN,
         CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

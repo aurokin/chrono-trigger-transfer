@@ -628,7 +628,7 @@ def run_batch_auto_snes_to_ds(args: argparse.Namespace) -> int:
             manifest_path=Path(args.manifest),
             profile=get_target_profile(
                 getattr(args, "target_profile", None),
-                default_profile_id="chrono_trigger.ds.default",
+                default_profile_id="chrono_trigger.ds.campaign",
             ),
             policy=build_policy_from_args(args),
             include_supporting_only=not args.exclude_supporting_only,
@@ -842,7 +842,7 @@ def _prepare_auto_snes_to_ds_execution(
         target_slot=selected.candidate.slot_number - 1,
         profile=get_target_profile(
             getattr(args, "target_profile", None),
-            default_profile_id="chrono_trigger.ds.default",
+            default_profile_id="chrono_trigger.ds.campaign",
         ),
         policy=policy,
         supplied_decisions=file_decisions,

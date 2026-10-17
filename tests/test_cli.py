@@ -769,6 +769,8 @@ def test_main_batch_auto_snes_to_ds_requires_dry_run(
         main(
             [
                 "batch-auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--manifest",
                 str(tmp_path / "fixtures.json"),
                 "--out-report",
@@ -814,6 +816,8 @@ def test_main_batch_auto_snes_to_ds_writes_report(
         main(
             [
                 "batch-auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--manifest",
                 str(manifest_path),
                 "--dry-run",
@@ -861,6 +865,8 @@ def test_main_batch_auto_snes_to_ds_returns_one_for_entry_errors(
         main(
             [
                 "batch-auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--manifest",
                 str(tmp_path / "fixtures.json"),
                 "--dry-run",
@@ -896,6 +902,8 @@ def test_main_batch_auto_snes_to_ds_returns_error_for_invalid_manifest(
         main(
             [
                 "batch-auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--manifest",
                 str(tmp_path / "fixtures.json"),
                 "--dry-run",
@@ -986,6 +994,8 @@ def test_main_auto_snes_to_ds_skips_template_summary_when_report_lacks_template_
         main(
             [
                 "auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--snes",
                 str(snes_path),
                 "--snes-slot",
@@ -1114,6 +1124,8 @@ def test_main_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
         main(
             [
                 "snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.safe_v1",
                 "--snes",
                 str(snes_path),
                 "--snes-slot",
@@ -1166,6 +1178,8 @@ def test_main_auto_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
         main(
             [
                 "auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--snes",
                 str(snes_path),
                 "--snes-slot",
@@ -1240,6 +1254,8 @@ def test_main_auto_snes_to_ds_returns_error_when_finalize_fails(
         main(
             [
                 "auto-snes-to-ds",
+                "--target-profile",
+                "chrono_trigger.ds.default",
                 "--snes",
                 str(snes_path),
                 "--snes-slot",
@@ -1361,6 +1377,8 @@ def test_main_ds_to_snes_writes_output_and_report(
         main(
             [
                 "ds-to-snes",
+                "--target-profile",
+                "chrono_trigger.snes.default",
                 "--ds",
                 str(raw_path),
                 "--ds-slot",
@@ -1414,6 +1432,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         main(
             [
                 "ds-to-snes",
+                "--target-profile",
+                "chrono_trigger.snes.default",
                 "--ds",
                 str(raw_path),
                 "--ds-slot",
@@ -1438,6 +1458,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         main(
             [
                 "ds-to-snes",
+                "--target-profile",
+                "chrono_trigger.snes.default",
                 "--ds",
                 str(raw_path),
                 "--ds-slot",
@@ -1456,6 +1478,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         main(
             [
                 "ds-to-snes",
+                "--target-profile",
+                "chrono_trigger.snes.default",
                 "--ds",
                 str(raw_path),
                 "--ds-slot",
@@ -1493,6 +1517,8 @@ def test_main_ds_to_snes_skips_outcome_summary_when_helper_returns_none(
         main(
             [
                 "ds-to-snes",
+                "--target-profile",
+                "chrono_trigger.snes.default",
                 "--ds",
                 str(raw_path),
                 "--ds-slot",
@@ -1533,6 +1559,8 @@ def test_main_ds_to_snes_returns_error_when_finalize_fails(
         main(
             [
                 "ds-to-snes",
+                "--target-profile",
+                "chrono_trigger.snes.default",
                 "--ds",
                 str(raw_path),
                 "--ds-slot",

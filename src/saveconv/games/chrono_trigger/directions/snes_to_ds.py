@@ -76,7 +76,7 @@ class SnesToDsDirectionSpec:
     direction_id: str = "chrono_trigger.snes_to_ds"
     source_format: str = "snes-raw"
     target_format: str = "ds-raw"
-    default_target_profile: str = "chrono_trigger.ds.safe_v1"
+    default_target_profile: str = "chrono_trigger.ds.campaign"
 
 
 @dataclass(frozen=True, slots=True)

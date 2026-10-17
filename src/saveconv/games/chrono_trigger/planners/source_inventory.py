@@ -12,12 +12,13 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
-from saveconv.games.chrono_trigger.inventory_state import InventoryState
+from saveconv.games.chrono_trigger.inventory_state import InventoryItem, InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import planner_meta
 
@@ -65,6 +66,9 @@ class SourceInventoryPlanner:
             )
         ):
             errors.append("source-exact inventory requires the matching cross-platform profile")
+        counts = {item["item_id"]: item["count"] for item in source_state["ordinary"]}
+        if profile.target_format == "ds-raw" and not errors:
+            errors.extend(_ds_overflow(counts, _ds_only(target_state)))
         if errors:
             return ConversionPlan(
                 meta=meta,
@@ -83,18 +87,22 @@ class SourceInventoryPlanner:
                     for error in errors
                 ),
             )
-        counts = {item["item_id"]: item["count"] for item in source_state["ordinary"]}
         key_indices = {item["index"] for item in target_state["keys"]}
         writes = (
-            _ds_writes(counts)
+            _ds_writes(counts, _ds_only(target_state))
             if profile.target_format == "ds-raw"
             else snes_bag_writes(sorted(counts.items()), key_indices)
         )
+        dropped = _ds_only(source_state) if expected_source == "ds-raw" else []
         return ConversionPlan(
             meta=meta,
             owned_field_groups=("inventory",),
             writes=writes,
-            losses=_key_losses(source_state, target_state, expected_source),
+            losses=(
+                *_key_losses(source_state, target_state, expected_source),
+                *(_ds_only_loss(item) for item in dropped),
+            ),
+            sidecar_captures=tuple(_ds_only_capture(item) for item in dropped),
             preserved_target_features=(
                 PreservedTargetFeature(
                     field="canonical.inventory.key_item",
@@ -106,8 +114,40 @@ class SourceInventoryPlanner:
         )
 
 
+_DS_CATEGORY_BY_PREFIX = ("weapon", "armor", "helmet", "accessory", "consumable", "key_item")
+
+# DS-only items cannot exist on SNES. Going to SNES they are left out, reported and kept in
+# the restoration sidecar; a DS destination keeps its own DS-only items, as it keeps its
+# DS-only event bits.
+DS_ONLY_FIELD = "canonical.inventory.ds_only"
+DS_ONLY_REASON = "DS-only item has no SNES equivalent; kept in the restoration sidecar"
+
+
+def _ds_only(state: InventoryState) -> list[InventoryItem]:
+    return list(state.get("ds_only", []))
+
+
+def ds_only_field(item_id: int) -> str:
+    return f"{DS_ONLY_FIELD}[0x{item_id:04X}]"
+
+
+def _ds_only_loss(item: InventoryItem) -> PlanLoss:
+    return PlanLoss(
+        field=ds_only_field(item["item_id"]),
+        class_="lossy",
+        reason=DS_ONLY_REASON,
+        source_value=item["count"],
+        written_value=0,
+        severity="warning",
+    )
+
+
+def _ds_only_capture(item: InventoryItem) -> SidecarCapture:
+    return SidecarCapture(ds_only_field(item["item_id"]), item["count"], 0, DS_ONLY_REASON)
+
+
 def _validated_state(ir: object, role: str) -> tuple[InventoryState, list[str]]:
-    empty: InventoryState = {"errors": [], "ordinary": [], "keys": []}
+    empty: InventoryState = {"errors": [], "ordinary": [], "keys": [], "ds_only": []}
     if not isinstance(ir, ChronoTriggerIr) or ir.meta["checksum_valid"] is not True:
         return empty, [f"{role} inventory requires a checksum-valid decoded save"]
     value = ir.native["source"]["format_specific"].get("inventory_validation")
@@ -117,12 +157,38 @@ def _validated_state(ir: object, role: str) -> tuple[InventoryState, list[str]]:
     return state, [f"{role}: {error}" for error in state["errors"]]
 
 
-def _ds_writes(counts: dict[int, int]) -> tuple[PatchWrite, ...]:
+def _ds_overflow(counts: dict[int, int], kept: list[InventoryItem]) -> list[str]:
+    """Categories whose source items plus the template's DS-only items do not fit."""
+
+    entries = _ds_entries(counts, kept)
+    return [
+        f"DS {category} list cannot hold {len(entries.get(category, []))} items (capacity "
+        f"{capacity}) with the template's DS-only items"
+        for category, _, capacity in INVENTORY_LAYOUT
+        if len(entries.get(category, [])) > capacity
+    ]
+
+
+def _ds_entries(
+    counts: dict[int, int], kept: list[InventoryItem]
+) -> dict[str, list[tuple[int, int]]]:
     by_category: dict[str, list[tuple[int, int]]] = {}
     for item_id, count in sorted(counts.items()):
         mapped = snes_to_ds_item(item_id)
         assert mapped is not None  # Raw validation admits only shared ordinary IDs.
         by_category.setdefault(mapped.category, []).append((mapped.ds_id, count))
+    for item in kept:
+        category = _DS_CATEGORY_BY_PREFIX[item["item_id"] >> 12]
+        if category != "key_item":
+            by_category.setdefault(category, []).append((item["item_id"], item["count"]))
+    return by_category
+
+
+def _ds_writes(counts: dict[int, int], kept: list[InventoryItem]) -> tuple[PatchWrite, ...]:
+    """Every DS ordinary entry: the source's shared items, then the template's own DS-only
+    items of each category (``_ds_overflow`` has checked they fit)."""
+
+    by_category = _ds_entries(counts, kept)
     writes: list[PatchWrite] = []
     for category, base, capacity in INVENTORY_LAYOUT:
         if category == "key_item":

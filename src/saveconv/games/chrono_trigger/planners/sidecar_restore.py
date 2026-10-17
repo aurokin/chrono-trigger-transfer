@@ -96,6 +96,47 @@ def _fits(write: PatchWrite, value: SidecarValue) -> bool:
     return limit is not None and 0 <= value <= limit
 
 
+_DS_ONLY_PREFIX = "canonical.inventory.ds_only["
+_DS_CATEGORIES = ("weapon", "armor", "helmet", "accessory", "consumable", "key_item")
+
+
+def _restore_ds_only(
+    plan: ConversionPlan, entry: SidecarCapture
+) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, str]:
+    """Put a DS-only item left out on SNES back into the first empty entry of its category.
+
+    The SNES save can never hold the item, so the binding is always intact. The return plan
+    already writes every entry of the category; restoration only changes an empty pair."""
+
+    item_id = int(entry.field[len(_DS_ONLY_PREFIX) : -1], 16)
+    category = _DS_CATEGORIES[item_id >> 12]
+    entries: dict[int, dict[str, PatchWrite]] = {}
+    for write in plan.writes:
+        head, _, part = write.field.rpartition(".")
+        if head.startswith(f"canonical.inventory.{category}[") and part in ("ds_id", "count"):
+            index = int(head[head.index("[") + 1 : -1])
+            entries.setdefault(index, {})[part] = write
+    if not entries:
+        return plan.writes, "not_written", "the returning plan does not write this inventory"
+    held = [pair["ds_id"].value_preview for pair in entries.values() if "ds_id" in pair]
+    if item_id in held:
+        return plan.writes, "not_written", "the destination already holds this DS-only item"
+    free = [
+        index
+        for index, pair in sorted(entries.items())
+        if len(pair) == 2 and pair["ds_id"].value_preview == 0 and pair["count"].value_preview == 0
+    ]
+    if not free:
+        return plan.writes, "unrepresentable", "no free entry in the item's DS category"
+    pair = entries[free[0]]
+    values = {pair["ds_id"].field: item_id, pair["count"].field: entry.original_value}
+    writes = tuple(
+        replace(write, value_preview=values[write.field]) if write.field in values else write
+        for write in plan.writes
+    )
+    return writes, "restored", "DS-only item returned to the first free entry of its category"
+
+
 def _restore_entry(
     plan: ConversionPlan,
     source: ChronoTriggerIr,
@@ -113,6 +154,9 @@ def _restore_entry(
             reason=reason,
         )
 
+    if entry.field.startswith(_DS_ONLY_PREFIX):
+        writes, status, reason = _restore_ds_only(plan, entry)
+        return writes, outcome(status, 0, reason)
     restorable = _RESTORABLE.get(entry.field)
     if restorable is None:
         return plan.writes, outcome("unsupported_field", None, "field is not restorable")

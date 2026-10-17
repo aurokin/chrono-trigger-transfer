@@ -249,7 +249,7 @@ def test_raw_inventory_faults_block_entire_write(fmt: str, side: str, fault: str
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
-@pytest.mark.parametrize("fault", ["exclusive", "wrong_category", "opaque"])
+@pytest.mark.parametrize("fault", ["wrong_category", "opaque"])
 def test_ds_uncertain_inventory_blocks_forward_and_reverse(fmt: str, fault: str) -> None:
     source_fmt = "snes-raw" if fmt == "ds-raw" else "ds-raw"
     source_raw, source = _fixture(source_fmt, source=True)
@@ -258,7 +258,6 @@ def test_ds_uncertain_inventory_blocks_forward_and_reverse(fmt: str, fault: str)
     base = _base("ds-raw", slot)
     changed = bytearray(template if fmt == "ds-raw" else source_raw)
     changed[base + 0xB20 : base + 0xB24] = {
-        "exclusive": bytes.fromhex("20 40 01 00"),
         "wrong_category": bytes.fromhex("01 10 01 00"),
         "opaque": bytes.fromhex("00 00 00 A5"),
     }[fault]
@@ -331,3 +330,58 @@ def test_source_key_mismatch_is_reported_without_altering_template_story_keys(fm
     assert plan.losses[0].source_value == 2
     assert plan.losses[0].written_value == 1
     assert plan.preserved_target_features[0].field == "canonical.inventory.key_item"
+
+
+def _with_ds_entries(fmt_slot: int, raw: bytes, entries: list[tuple[int, int, int]]) -> bytes:
+    changed = bytearray(raw)
+    base = _base("ds-raw", fmt_slot)
+    for offset, item_id, count in entries:
+        changed[base + offset : base + offset + 3] = item_id.to_bytes(2, "little") + bytes((count,))
+    return bytes(changed)
+
+
+def test_ds_only_source_items_are_left_out_on_snes_reported_and_captured() -> None:
+    source_raw, _ = _fixture("ds-raw", source=True)
+    # A DS-only consumable (index 0x20, past the 19 shared ones) and a DS-only key item.
+    raw = _with_ds_entries(0, source_raw, [(0xB20, 0x4020, 3), (0xBC0, 0x5020, 1)])
+    _, source = _decode(raw, "ds-raw", 0)
+    template, target = _fixture("snes-raw", source=False)
+
+    plan = _plan(source, target, _profile("snes-raw"))
+    output = SnesSlotWriter().apply_plan(template, plan)
+
+    assert not [issue for issue in plan.issues if issue.severity == "error"]
+    assert {(loss.field, loss.source_value) for loss in plan.losses} >= {
+        ("canonical.inventory.ds_only[0x4020]", 3),
+        ("canonical.inventory.ds_only[0x5020]", 1),
+    }
+    assert {(c.field, c.original_value, c.exported_value) for c in plan.sidecar_captures} == {
+        ("canonical.inventory.ds_only[0x4020]", 3, 0),
+        ("canonical.inventory.ds_only[0x5020]", 1, 0),
+    }
+    snes_slot = snes.extract_slots(output)[2].data
+    assert not inspect_inventory(snes_slot, "snes-raw")["errors"]
+
+
+def test_a_ds_destination_keeps_its_own_ds_only_items() -> None:
+    _, source = _fixture("snes-raw", source=True)
+    template_raw, _ = _fixture("ds-raw", source=False)
+    template = _with_ds_entries(2, template_raw, [(0xB20, 0x4020, 3)])
+    template, target = _decode(template, "ds-raw", 2)
+
+    output = DsSlotWriter().apply_plan(template, _plan(source, target, _profile("ds-raw")))
+
+    state = inspect_inventory(ds.extract_slots(output)[2].data, "ds-raw")
+    assert {(item["item_id"], item["count"]) for item in state["ds_only"]} == {(0x4020, 3)}
+
+
+def test_a_ds_category_that_cannot_hold_the_kept_ds_only_items_refuses() -> None:
+    _, source = _fixture("snes-raw", source=True)
+    template_raw, _ = _fixture("ds-raw", source=False)
+    full = [(0xB08 + 4 * index, 0x4014 + index, 1) for index in range(43)]
+    template, target = _decode(_with_ds_entries(2, template_raw, full), "ds-raw", 2)
+
+    plan = _plan(source, target, _profile("ds-raw"))
+
+    _assert_rejected(plan, template, "ds-raw")
+    assert any("consumable list cannot hold" in issue.message for issue in plan.issues)

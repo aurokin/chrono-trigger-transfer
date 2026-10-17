@@ -526,3 +526,28 @@ def test_directions_run_the_campaign_story_and_report_its_stage(fmt: StoryFormat
     assert any(write.planner == CAMPAIGN_GROUP for write in execution.plan.writes)
     story = execution.report.story
     assert story is not None and story["stage"] == "campaign"
+
+
+def test_campaign_carries_a_ds_save_with_ds_only_items_to_snes() -> None:
+    source, template = _pair("snes-raw")
+    # A DS-only consumable and a DS-only key item in the DS source.
+    ds_only = {0xB20: 0x20, 0xB21: 0x40, 0xB22: 3, 0xBB8: 0x20, 0xBB9: 0x50, 0xBBA: 1}
+    with_ds_only = patch(source, ds_only)
+
+    plan = _plan(with_ds_only, template)
+    write_checked(plan, template)
+
+    assert {c.field for c in plan.sidecar_captures} >= {
+        "canonical.inventory.ds_only[0x4020]",
+        "canonical.inventory.ds_only[0x5020]",
+    }
+
+
+def test_campaign_keeps_the_ds_templates_own_ds_only_keys() -> None:
+    source, template = _pair("ds-raw")
+    template = patch(template, {0xBB8: 0x20, 0xBB9: 0x50, 0xBBA: 1})
+
+    slot = ds.extract_slots(write_checked(_plan(source, template), template))[TEMPLATE_SLOT].data
+
+    keys = [int.from_bytes(slot[0xBB4 + 4 * i : 0xBB6 + 4 * i], "little") for i in range(4)]
+    assert 0x5020 in keys

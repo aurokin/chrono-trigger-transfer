@@ -134,3 +134,55 @@ def test_snes_text_restoration_accepts_encodable_name() -> None:
     )
 
     assert plan.writes[0].value_preview == "A..."
+
+
+def _entry_pair(category: str, index: int, item_id: int, count: int) -> tuple[PatchWrite, ...]:
+    return (
+        _write(f"canonical.inventory.{category}[{index}].ds_id", "u16le", 2, item_id),
+        _write(f"canonical.inventory.{category}[{index}].count", "u8", 1, count),
+    )
+
+
+def _ds_only(item_id: int, count: int) -> SidecarCapture:
+    return SidecarCapture(f"canonical.inventory.ds_only[0x{item_id:04X}]", count, 0, "DS-only")
+
+
+def _values(plan: ConversionPlan) -> dict[str, object]:
+    return {write.field: write.value_preview for write in plan.writes}
+
+
+def test_a_ds_only_item_returns_to_the_first_free_entry_of_its_category() -> None:
+    writes = (
+        _write(_FROG, "snes_text", 6, "Frog"),
+        *_entry_pair("consumable", 0, 0x4001, 7),
+        *_entry_pair("consumable", 1, 0, 0),
+    )
+
+    plan = apply_sidecar_restoration(
+        _plan(*writes), source=_source(), entries=(_ds_only(0x4020, 3),)
+    )
+
+    values = _values(plan)
+    entry = "canonical.inventory.consumable[1]"
+    assert (values[f"{entry}.ds_id"], values[f"{entry}.count"]) == (0x4020, 3)
+    assert plan.sidecar_restorations[0].status == "restored"
+
+
+@pytest.mark.parametrize(
+    ("writes", "status", "reason"),
+    [
+        ((), "not_written", "does not write this inventory"),
+        (_entry_pair("key_item", 0, 0x5020, 1), "not_written", "already holds"),
+        (_entry_pair("key_item", 0, 0x5001, 1), "unrepresentable", "no free entry"),
+    ],
+)
+def test_a_ds_only_item_that_cannot_return_is_reported(
+    writes: tuple[PatchWrite, ...], status: str, reason: str
+) -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*writes), source=_source(), entries=(_ds_only(0x5020, 1),)
+    )
+
+    restoration = plan.sidecar_restorations[0]
+    assert restoration.status == status and reason in restoration.reason
+    assert plan.writes == writes

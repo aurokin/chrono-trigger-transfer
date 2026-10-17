@@ -70,7 +70,6 @@ def test_invalid_snes_inventory_is_rejected_without_normalizing_away_evidence(
         ([(0xB08, 0x4001, 100, 0)], "count 1..99"),
         ([(0xB08, 0xFFFF, 1, 0)], "unsupported"),
         ([(0x6FC, 0x1B, 1, 0)], "unsupported"),
-        ([(0xB08, 0x4020, 1, 0)], "unsupported"),
         ([(0xB08, 0x1001, 1, 0)], "wrong category"),
         ([(0xB08, 0x4001, 1, 1)], "nonzero DS inventory byte"),
         ([(0xB08, 0, 0, 1)], "nonzero DS inventory byte"),
@@ -114,3 +113,23 @@ def test_ds_mask_preserves_entire_key_array_and_unowned_bytes() -> None:
         changed = bytearray(before)
         changed[offset] ^= 1
         assert _masked(bytes(changed), "ds-raw") != masked
+
+
+def test_ds_only_items_are_classified_apart_from_errors() -> None:
+    # A DS-only consumable past the 19 shared ones and a weapon past SNES weapon 0x55.
+    slot = _ds_slot([(0xB08, 0x4020, 2, 0), (0x6FC, 0x0061, 1, 0)])
+
+    state = inspect_inventory(slot, "ds-raw")
+
+    assert state["errors"] == []
+    assert [(item["item_id"], item["count"]) for item in state["ds_only"]] == [
+        (0x0061, 1),
+        (0x4020, 2),
+    ]
+    assert _masked(slot, "ds-raw") == slot  # checkpoint hashing keeps such slots exact
+
+
+def test_duplicate_ds_only_items_are_errors() -> None:
+    state = inspect_inventory(_ds_slot([(0xB08, 0x4020, 1, 0), (0xB0C, 0x4020, 1, 0)]), "ds-raw")
+
+    assert any("duplicate" in error for error in state["errors"])

@@ -45,6 +45,7 @@ from saveconv.games.chrono_trigger.planners.player_state_guard import (
     player_transfer_failure,
 )
 from saveconv.games.chrono_trigger.planners.source_inventory import (
+    DS_ONLY_REASON,
     KEY_LOSS_REASON,
     snes_bag_writes,
 )
@@ -72,6 +73,7 @@ _STORY: Final[str] = "canonical.progress.story_state"
 _PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
 _SAVE_COUNT: Final[str] = "canonical.resources.save_count"
+_DS_KEY_PREFIX: Final[int] = 0x5
 _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
     "checkpoint",
     "fair_history",
@@ -192,10 +194,15 @@ def apply_campaign_story(
     # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
     carried, magic_failures = story_magic_tech_plan(plan, source_ir, target)
     carried = _without_replaced_losses(carried)
-    # A save count clamped to the DS maximum stays a reported, sidecar-captured loss; it is a
-    # counter, not played state, so it does not block the story.
+    # A save count clamped to the DS maximum and DS-only items left out on SNES stay reported,
+    # sidecar-captured losses; the platform cannot hold them, so they do not block the story.
     guarded = replace(
-        carried, losses=tuple(loss for loss in carried.losses if loss.field != _SAVE_COUNT)
+        carried,
+        losses=tuple(
+            loss
+            for loss in carried.losses
+            if loss.field != _SAVE_COUNT and loss.reason != DS_ONLY_REASON
+        ),
     )
     player = player_transfer_failure(guarded, target, profile, "Campaign story")
     reasons = [*magic_failures, *([] if player is None else [player])]
@@ -211,7 +218,7 @@ def apply_campaign_story(
     if template_format == "ds-raw":
         writes.extend(_ds_derived_writes(source, template_slot, stash_block))
     planned = _with_story(
-        carried, writes, source_slot, template_format, source.locations[0].map_id
+        carried, writes, (source_slot, template_slot), template_format, source.locations[0].map_id
     )
     planned = apply_tech_registry(planned, target=target)
     reasons = output_failures(planned, expected, template_slot, template_format)
@@ -437,19 +444,24 @@ def _ds_derived_writes(
     ]
 
 
-def _ds_key_writes(source_slot: bytes) -> list[PatchWrite]:
-    """The whole DS key list from the SNES source's keys, in source bag order."""
+def _ds_key_writes(source_slot: bytes, template_slot: bytes) -> list[PatchWrite]:
+    """The whole DS key list: the SNES source's keys in source bag order, then the template's
+    own DS-only keys."""
 
-    keys = inspect_inventory(source_slot, "snes-raw")["keys"]
+    entries: list[tuple[int, int]] = []
+    for key in inspect_inventory(source_slot, "snes-raw")["keys"]:
+        mapped = snes_to_ds_item(key["item_id"])
+        assert mapped is not None  # inspect_inventory keeps only crosswalked keys
+        entries.append((mapped.ds_id, key["count"]))
+    entries.extend(
+        (item["item_id"], item["count"])
+        for item in inspect_inventory(template_slot, "ds-raw")["ds_only"]
+        if item["item_id"] >> 12 == _DS_KEY_PREFIX
+    )
     writes: list[PatchWrite] = []
     for index in range(KEY_ITEMS_MAX):
         offset = KEY_ITEMS_OFFSET + index * INVENTORY_ENTRY_SIZE
-        if index < len(keys):
-            mapped = snes_to_ds_item(keys[index]["item_id"])
-            assert mapped is not None  # inspect_inventory keeps only crosswalked keys
-            item_id, count = mapped.ds_id, keys[index]["count"]
-        else:
-            item_id, count = 0, 0
+        item_id, count = entries[index] if index < len(entries) else (0, 0)
         field = f"{_KEYS}[{index}]"
         # The fourth byte is 0 in every corpus key entry; writing it keeps a template byte
         # from attaching to a different key.
@@ -479,14 +491,16 @@ def _snes_bag(source_slot: bytes) -> list[PatchWrite]:
 def _with_story(
     plan: ConversionPlan,
     writes: Iterable[PatchWrite],
-    source_slot: bytes,
+    slots: tuple[bytes, bytes],
     template_format: StoryFormat,
     source_map: int,
 ) -> ConversionPlan:
     """Replace the party and key handling of the player plan with the campaign writes."""
 
+    source_slot, template_slot = slots
+
     if template_format == "ds-raw":
-        inventory = _ds_key_writes(source_slot)
+        inventory = _ds_key_writes(source_slot, template_slot)
         kept = [w for w in plan.writes if w.planner != "party"]
     else:
         inventory = _snes_bag(source_slot)

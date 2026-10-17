@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-10",
+  "date": "2026-10-17",
   "task": "CT-024",
   "status": "groundwork; not a release claim",
   "scope": "Catalog of currently implemented, evidence-backed transport scenarios and explicitly excluded boundaries, derived from existing docs and data only. CT-024 independent reproduction remains open; the supported_checkpoint_release gate is not satisfied.",
@@ -799,12 +799,12 @@
     },
     {
       "id": "campaign-story",
-      "evidence_level": "experimental campaign transport; T1 offline differential on native and public saves; T2 automated load, save and reload; story consumers not yet played",
+      "evidence_level": "default profile; T1 offline differential on native and public saves; T2 automated load, move, save and reload; character state by ROM parity and the corpus state check; story consumers rest on the carried event buffer, not on play",
       "profiles": {
         "snes-to-ds": "chrono_trigger.ds.campaign",
         "ds-to-snes": "chrono_trigger.snes.campaign"
       },
-      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle). The Blackbird gear stash is translated; a stashed DS-only item cannot go to SNES.",
+      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle), New Game+ saves included. The Blackbird gear stash is translated; a stashed DS-only piece is left empty on SNES and restored on the return.",
       "transfers": [
         "complete loss-free source-exact player state (a save count clamped to the DS maximum of 99 is a reported loss)",
         "the whole story event buffer except battle scratch, the Proto Dome counter and DS-only event bits",
@@ -1267,7 +1267,7 @@
         "Original receiving observations reused from byte-identical accepted routes are identified separately from newly played branches. H2 chest and H3 battle Cure Beam supplements are unsaved and excluded as continuing inputs.",
         "H5 retains the independently observed magic selections, damage and wipe; execution of every individually queued spell and post-wipe restoration was not independently captured.",
         "All ordinary save/reload comparisons have explicit per-case differences. The interrupted original L2c action log cannot be replayed frame-exactly; the overlapping failed H9 reload is excluded, with a fresh immutable-input retry accepted.",
-        "The nine-hop chain adds no conversion ownership and ends at 5A. The exact Tata 5A\u21925D return has separate scoped evidence; later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
+        "The nine-hop chain adds no conversion ownership and ends at 5A. The exact Tata 5A→5D return has separate scoped evidence; later campaign windows, Robo-active End of Time rosters and independent release acceptance remain unverified."
       ],
       "evidence": {
         "docs": [
@@ -1397,7 +1397,7 @@
     },
     {
       "id": "native-bent-hilt-snes",
-      "note": "Qualified native SNES 66\u219269 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
+      "note": "Qualified native SNES 66→69 award, normal Save32 and Save33 with exact ten-region fresh reloads, Frog non-repeat and ordinary world return. Native DS and all converted Hilt families remain open; no transport ownership expands.",
       "offline_manifests": [
         "data/native_bent_hilt_snes_reload_cases.json"
       ],
@@ -1427,7 +1427,7 @@
   "excluded_boundaries": [
     {
       "id": "arbitrary-campaign-transport",
-      "description": "General story/key/event/location transport as an advertised scenario, including the experimental campaign profiles' whole event-buffer copies, and arbitrary roster/chapter/map writes.",
+      "description": "Story transport outside the campaign profiles' admitted saves (off-save-point field states, counters past 0xD6), and arbitrary roster/chapter/map writes by other profiles.",
       "sources": [
         "docs/overview/mapping-matrix.md",
         "plans/task-board.yaml"
@@ -1443,7 +1443,7 @@
     },
     {
       "id": "later-campaign",
-      "description": "Later story/recruitment/travel as an advertised scenario, optional histories and repeated switches through an ending. The experimental campaign profiles carry story state offline but hold no gameplay acceptance; the retired staged story scenarios keep only their historical records, and separate character scenarios retain their own bounded acceptance.",
+      "description": "Repeated switches through an ending. The campaign profiles carry later story, recruitment and travel; the retired staged story scenarios keep only their historical records.",
       "sources": [
         "docs/overview/project-status.md",
         "data/campaign_progression_map.json",
@@ -1476,7 +1476,7 @@
     },
     {
       "id": "ng-plus-endings-ds-exclusive",
-      "description": "NG+, alternative endings and DS-exclusive persistence or restoration; DS-only features are reported as losses.",
+      "description": "New Game+ cycles, alternative endings and DS-exclusive content (DS dungeons, Arena) as gameplay. New Game+ saves convert and DS-only items and history return through the sidecar, but none of this was played.",
       "sources": [
         "docs/overview/roadmap.md",
         "plans/task-board.yaml"
@@ -1484,7 +1484,7 @@
     },
     {
       "id": "sidecar-restoration",
-      "description": "Restoration beyond bound character/Epoch names and DS gold/save count/time above SNES limits. DS-only items, sub-second SNES time and other reported losses are not restorable; foreign, stale or changed exported values do not receive unconditional restoration.",
+      "description": "Restoration beyond bound character/Epoch names, DS gold and time above SNES limits, SNES save counts above the DS cap, DS-only items and DS-only history. Sub-second SNES time and other reported losses are not restorable; foreign, stale or changed exported values do not receive unconditional restoration.",
       "sources": [
         "docs/implementation/operator-guide.md",
         "docs/overview/conversion-strategy.md",

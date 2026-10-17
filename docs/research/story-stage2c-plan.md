@@ -97,7 +97,7 @@ structure, evidence standard and guard style.
 - **What blocks 2c:**
   - the 2a gameplay gate, which is in progress;
   - change S0 and its gate;
-  - the code in [section 2](#2-stage-2c-implementation-plan);
+  - the code in [section 2](#2-implementation-plan);
   - step 0 of the gate.
 
 ## 1. Evidence

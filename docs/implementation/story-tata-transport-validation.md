@@ -2,7 +2,7 @@
 
 Both actual platform orders completed ordinary Tata gameplay, a sidecar-backed 5D return, immediate normal save/fresh reload, and stopped receiving checks for **three reachable consumers**: Tata `091` non-repeat, the free OWNER `08A` Denadoro sword clue, and western Zenan `087` request `02`/ordinary exit. The original four-predicate gate remains pending because map `086` was not executed. East `087`, audio playback, later story, complete dynamic consumer closure and full exact-input replay remain unverified.
 
-The [runtime record](../../data/story_tata_runtime_validation.json) binds source ancestry, frozen saves, sessions, protocol, helpers, independent reviews and retained failures. [Three conversion cases](../../data/story_tata_transport_cases.json) and [nine boot cases](../../data/story_tata_reload_cases.json) pass their [conversion](../../data/story_tata_transport_validation.json) and [reload](../../data/story_tata_reload_validation.json) reports. These offline passes establish byte contracts; gameplay observations are recorded separately. The final SNES-first consumer result and independent consumer review are complete for the same three reachable checks.
+The [runtime record](../../data/story_tata_runtime_validation.json) binds source ancestry, frozen saves, sessions, protocol, helpers, independent reviews and retained failures. [Three conversion cases](../../data/archive/story_tata_transport_cases.json) and [nine boot cases](../../data/story_tata_reload_cases.json) pass their [conversion](../../data/story_tata_transport_validation.json) and [reload](../../data/story_tata_reload_validation.json) reports. These offline passes establish byte contracts; gameplay observations are recorded separately. The final SNES-first consumer result and independent consumer review are complete for the same three reachable checks.
 
 | Order | Actual ancestry, abbreviated hashes | Normal saved `5D` source |
 |---|---|---|
@@ -40,7 +40,7 @@ Independent native producer/consumer controls remain references, not extra conve
 Reproduce the published byte checks from the repository root:
 
 ```sh
-uv run python -m saveconv.games.chrono_trigger.transport_validation data/story_tata_transport_cases.json --output data/story_tata_transport_validation.json
+uv run python -m saveconv.games.chrono_trigger.transport_validation data/archive/story_tata_transport_cases.json --output data/story_tata_transport_validation.json
 uv run python -m saveconv.games.chrono_trigger.runtime_validation data/story_tata_reload_cases.json --output data/story_tata_reload_validation.json
 ```
 

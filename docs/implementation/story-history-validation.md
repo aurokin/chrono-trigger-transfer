@@ -114,7 +114,7 @@ Notes on three controls:
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_history_transport_cases.json):
+- **Transport.** [Transport cases](../../data/archive/story_history_transport_cases.json):
   2 anchors and 2 returns. Each return declares its anchor sidecar. All pass,
   and `expected_output_sha256` equals the played file. The checker does not run
   the CLI's mandatory-sidecar rules (C1–C3). N5b, N6 and N9 cover those rules

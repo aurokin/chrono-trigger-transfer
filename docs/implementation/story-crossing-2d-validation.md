@@ -255,7 +255,7 @@ A3 hop onto it was accepted. The fork for N10 therefore spent one Ether.
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_2d_transport_cases.json)
+- **Transport.** [Transport cases](../../data/archive/story_crossing_2d_transport_cases.json)
   holds 12 cases:
   - the R1 and leg anchors;
   - the three leg returns;

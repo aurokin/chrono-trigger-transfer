@@ -243,7 +243,7 @@ are in the route record.
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_3b_transport_cases.json)
+- **Transport.** [Transport cases](../../data/archive/story_crossing_3b_transport_cases.json)
   holds 8 cases:
   - the four arrive returns;
   - the two continuation hops;

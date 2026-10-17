@@ -1,8 +1,10 @@
 # Operator Guide
 
 Use this guide to preview and write one selected save slot in either direction.
-The converter transfers partial player state into an existing destination save;
-story and location normally come from that template. For what has actually been
+The converter writes one source slot into an existing destination save. By default
+(the campaign profiles) the source's story, location, party and player state replace the
+destination's; the `*.default` profiles keep the destination's story and move player state
+only. For what has actually been
 played and validated, start with [project status](../overview/project-status.md).
 For planned work, see the [roadmap](../overview/roadmap.md).
 
@@ -203,7 +205,8 @@ unsaved emulator memory; resume from a preserved normal save.
 `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` keep values the destination
 cannot hold, so the return trip can put them back. Restorable values are
 character and Epoch names (unrepresentable names, and DS full-width text narrowed
-for SNES), DS gold, save count and time above the SNES limits, DS-only items (bag and
+for SNES), DS gold and time above the SNES limits, SNES save counts above the DS cap
+of 99, DS-only items (bag and
 key items left out on SNES and gear unequipped there), and DS-only history: minimap,
 area, music, item, tech and bestiary registries, Extras unlocks and DS-only event bits,
 merged back by OR ([rules](ds-history-validation.md)). Sub-second SNES time
@@ -256,9 +259,9 @@ included, has a `story` object. It is stage 0 of the
 [story-transport design](../research/story-transport-design.md#stages): checks
 are computed and printed, and **nothing is written**. `writes` is
 `none (stage 0)`, the plan gains no write, and output saves are byte-identical to
-a run without the section. Story, keys, roster and location still come from the
-template. Under the [campaign profiles](../overview/mapping-matrix.md#experimental-campaign-story)
-`stage` is `campaign` and `writes` lists every campaign-story write: event, location,
+a run without the section. Under the `*.default` profiles story, keys, roster and
+location come from the template. Under the [campaign profiles](../overview/mapping-matrix.md#experimental-campaign-story)
+`stage` is `campaign` and `writes` lists every campaign-story write that changes a byte: event, location,
 roster, joined-mask, DS key-list and DS-derived bytes. Each entry has `field`, slot
 `offset`, event `index` (`null` for writes that are not event bytes), and the `template`
 and `written` values. Reports written before October 17, 2026 by the
@@ -383,7 +386,7 @@ High-value fields:
 
 For default forward migration runs, pay special attention to:
 
-- `meta.target_profile`: usually `chrono_trigger.ds.default`
+- `meta.target_profile`: `chrono_trigger.ds.campaign` unless another profile was chosen
 - `outcome_summary`: the first thing an operator or UI should read
 - `outcome_summary.resolution_status`: `resolved` or `needs_decision`
 - `outcome_summary.preservation_posture`: why preserved fields stayed on the
@@ -603,8 +606,9 @@ uv run ct-convert ds-to-snes \
 ```
 
 Replace `--out ...` with `--dry-run` to inspect first. Both selected slots must
-have valid checksums and clean raw inventories; SNES destination templates also
-need valid checksums in their other slots. Unknown/dummy/DS-only IDs,
+have valid checksums and clean raw inventories; the destination's other slots may be
+in any state. DS-only items are left out on SNES, reported and kept in the restoration
+sidecar. Unknown/dummy IDs,
 duplicates, half-empty ID/count pairs, wrong DS categories, counts above 99, or
 nonzero DS ordinary fourth bytes prevent output. The strict policy does not
 clamp counts or retain uncertain ordinary entries. Key IDs/counts stay at their

@@ -1,10 +1,11 @@
 # Project status
 
-Updated October 16, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 17, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
 
 **Working partial transport; complete playthrough fidelity and independent release
 acceptance remain unfinished.** The implementation patches a selected template
-slot in either direction. Most progression still comes from the template.
+slot in either direction. By default the campaign profiles carry the source's story,
+location and party with the player state; the `*.default` profiles keep the template's.
 
 ## Implemented capabilities
 
@@ -114,14 +115,15 @@ as a played loop confirmed.
 [Milestones](../../plans/project-completion.md) track the remaining work. The
 [process](../../plans/process.md) moved from per-scene playthroughs to one campaign story
 planner, validated against paired native saves across the whole game (M2–M5).
-Character families (CT-023), fair/household (CT-021), DS-only policy and the
-independent release (CT-024) follow.
+Character families (CT-023) and fair/household history (CT-021) closed on October 17
+([record](../implementation/character-parity-validation.md)); the DS-only policy (M8),
+late native DS evidence (M2/M4/M5) and the independent release (CT-024) remain.
 
 ## Engineering baseline
 
-On October 16, after merging the Hero Medal return, CI install checks, process-kill
-recovery checks and DS navigation fixes, 3,502 tests pass with 100% statement and
-branch coverage. Ruff, basedpyright and Xenon pass. Hosted CI also installs the
+On October 17, 3,108 tests pass with 100% statement and branch coverage (2,205
+pass without the private saves, which skip the rest). The count fell from 3,502 when the
+per-step story planners and their tests were retired. Ruff, basedpyright and Xenon pass. Hosted CI also installs the
 wheel on Windows and macOS and runs the conversion/sidecar tests outside the checkout
 ([record](../../data/installed_platform_ci_qualification.json)). Process-kill recovery
 is qualified on synthetic fixtures ([record](../../data/process_kill_recovery_qualification.json)).

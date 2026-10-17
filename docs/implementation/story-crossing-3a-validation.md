@@ -212,7 +212,7 @@ Each control exited with status 2 and wrote no output.
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_3a_transport_cases.json)
+- **Transport.** [Transport cases](../../data/archive/story_crossing_3a_transport_cases.json)
   holds 8 cases:
   - the two R1 anchors;
   - the two leg anchors;

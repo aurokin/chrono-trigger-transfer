@@ -281,7 +281,7 @@ Each control exited with status 2, wrote no output and named the reason.
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_2c_transport_cases.json)
+- **Transport.** [Transport cases](../../data/archive/story_crossing_2c_transport_cases.json)
   holds 12 cases:
   - 3 anchors;
   - 4 played returns;

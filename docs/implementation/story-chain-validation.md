@@ -1,6 +1,6 @@
 # Continuous story-switch validation — October 7, 2026
 
-[Evidence guide](evidence-guide.md) · [Runtime record](../../data/story_chain_runtime_validation.json) · [Transport cases](../../data/story_chain_transport_cases.json) · [Reload cases](../../data/story_chain_reload_cases.json) · [Reload results](../../data/story_chain_reload_validation.json)
+[Evidence guide](evidence-guide.md) · [Runtime record](../../data/story_chain_runtime_validation.json) · [Transport cases](../../data/archive/story_chain_transport_cases.json) · [Reload cases](../../data/story_chain_reload_cases.json) · [Reload results](../../data/story_chain_reload_validation.json)
 
 Nine alternating SNES/DS conversions carry one ordinary-save lineage from the 2300 A.D. arrival through Zombor. The reviewed receiving checks are complete; all nine frozen conversion cases and 50 accepted full-region reload comparisons pass. Supplemental receiving checks are separate unsaved branches; one isolated H8 era-check resave is explicitly excluded from the continuing lineage.
 

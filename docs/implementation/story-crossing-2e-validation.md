@@ -198,7 +198,7 @@ lists seven problems where the synthetic one lists four.
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_2e_transport_cases.json)
+- **Transport.** [Transport cases](../../data/archive/story_crossing_2e_transport_cases.json)
   holds 6 cases:
   - the two field→world returns;
   - the two continuation hops;

@@ -92,6 +92,14 @@ uv run xenon --max-absolute C --max-modules B --max-average A src tests
 uv run pytest -q
 ```
 
+Tests that need the private saves (the sample corpus and recorded conversions) read them
+from `local-data/`, or from the directory in `SAVECONV_LOCAL_DATA`, and skip when they are
+absent. From another checkout, point it at the main one, e.g.
+`SAVECONV_LOCAL_DATA=/path/to/chrono_trigger_transfer/local-data uv run pytest -q`. The
+offline release check is
+`uv run python -m saveconv.games.chrono_trigger.release_check --output report.json`; read
+`passed` and `complete` in the JSON.
+
 `src/saveconv/core/` holds plans, policies and reports; the game-specific adapters,
 planners and writers live in `src/saveconv/games/chrono_trigger/`. Schemas and
 curated evidence live in `schemas/` and `data/`; packaged runtime JSON lives in

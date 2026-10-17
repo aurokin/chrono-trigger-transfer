@@ -273,7 +273,7 @@ the stage 1a profile and the B1 sidecar, passes. It writes exactly `0x00F`
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_2b_transport_cases.json)
+- **Transport.** [Transport cases](../../data/archive/story_crossing_2b_transport_cases.json)
   holds 12 cases:
   - 2 anchors;
   - 4 played returns (2 race hops and 2 join hops);

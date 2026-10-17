@@ -60,5 +60,5 @@
 - Lint: `uv run ruff check src tests docs`
 - Typecheck: `uv run basedpyright`
 - Complexity: `uv run xenon --max-absolute C --max-modules B --max-average A src tests`
-- Test: `uv run pytest -q`
+- Test: `uv run pytest -q` (private-save tests read `local-data/` or `SAVECONV_LOCAL_DATA`; check coverage with `SAVECONV_LOCAL_DATA=/nonexistent` too)
 - Runtime sessions: `uv run python -m saveconv.games.chrono_trigger.runtime_cli --help`; see `docs/implementation/runtime-harness.md`

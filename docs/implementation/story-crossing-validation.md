@@ -157,7 +157,7 @@ reason.
 
 ## Checks
 
-- **Transport.** [Transport cases](../../data/story_crossing_transport_cases.json):
+- **Transport.** [Transport cases](../../data/archive/story_crossing_transport_cases.json):
   2 anchors, 2 played returns and 2 continuation hops. Each return declares its
   sidecar. All pass, and `expected_output_sha256` equals the played file.
 - **Reloads.** The [reload manifest](../../data/story_crossing_reload_cases.json)

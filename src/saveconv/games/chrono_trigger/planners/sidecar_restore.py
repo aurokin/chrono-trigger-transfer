@@ -28,6 +28,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place
 
 _IrGetter = Callable[[ChronoTriggerIr], object]
 
@@ -98,7 +99,13 @@ def _fits(write: PatchWrite, value: SidecarValue) -> bool:
 
 
 _DS_ONLY_PREFIX = "canonical.inventory.ds_only["
-_DS_CATEGORIES = ("weapon", "armor", "helmet", "accessory", "consumable", "key_item")
+_DS_ONLY_OUTCOMES: dict[Placement, tuple[SidecarRestorationStatus, str]] = {
+    "placed": ("restored", "DS-only item returned to the first free entry of its category"),
+    "stacked": ("restored", "DS-only item returned to the first free entry of its category"),
+    "held": ("not_written", "the destination already holds this DS-only item"),
+    "full": ("unrepresentable", "no free entry in the item's DS category"),
+    "not_written": ("not_written", "the returning plan does not write this inventory"),
+}
 
 
 def _restore_ds_only(
@@ -110,32 +117,9 @@ def _restore_ds_only(
     already writes every entry of the category; restoration only changes an empty pair."""
 
     item_id = int(entry.field[len(_DS_ONLY_PREFIX) : -1], 16)
-    category = _DS_CATEGORIES[item_id >> 12]
-    entries: dict[int, dict[str, PatchWrite]] = {}
-    for write in plan.writes:
-        head, _, part = write.field.rpartition(".")
-        if head.startswith(f"canonical.inventory.{category}[") and part in ("ds_id", "count"):
-            index = int(head[head.index("[") + 1 : -1])
-            entries.setdefault(index, {})[part] = write
-    if not entries:
-        return plan.writes, "not_written", "the returning plan does not write this inventory"
-    held = [pair["ds_id"].value_preview for pair in entries.values() if "ds_id" in pair]
-    if item_id in held:
-        return plan.writes, "not_written", "the destination already holds this DS-only item"
-    free = [
-        index
-        for index, pair in sorted(entries.items())
-        if len(pair) == 2 and pair["ds_id"].value_preview == 0 and pair["count"].value_preview == 0
-    ]
-    if not free:
-        return plan.writes, "unrepresentable", "no free entry in the item's DS category"
-    pair = entries[free[0]]
-    values = {pair["ds_id"].field: item_id, pair["count"].field: entry.original_value}
-    writes = tuple(
-        replace(write, value_preview=values[write.field]) if write.field in values else write
-        for write in plan.writes
-    )
-    return writes, "restored", "DS-only item returned to the first free entry of its category"
+    writes, placement = place(plan.writes, item_id, cast(int, entry.original_value), stack=False)
+    status, reason = _DS_ONLY_OUTCOMES[placement]
+    return writes, status, reason
 
 
 _GEAR_SLOTS = ("weapon", "armor", "helmet", "accessory")

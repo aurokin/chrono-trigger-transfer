@@ -39,6 +39,7 @@ from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     apply_campaign_story,
 )
+from saveconv.games.chrono_trigger.planners.displaced_gear import keep_displaced_gear
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
@@ -485,6 +486,7 @@ class SnesToDsDirection:
             )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
+        plan = keep_displaced_gear(plan, template.target_ir)
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,

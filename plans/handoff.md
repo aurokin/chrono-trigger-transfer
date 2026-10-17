@@ -16,7 +16,8 @@ under 80 lines. Dated handoffs from before the process change are in
   key items are left out and gear is unequipped with stats recomputed
   (`equipment_stats.py`, `data/equipment_stats.json`, ROM formulas matching every
   corpus save). Each item is a reported, sidecar-captured loss, restored on the return
-  to DS. A DS destination keeps its own DS-only bag and key items.
+  to DS. A DS destination keeps its own DS-only bag and key items, and DS-only gear
+  its characters wore moves into its bag.
 - TAS route dropped. No emulators running. Master pushed.
 
 ## Next, in order
@@ -35,7 +36,5 @@ under 80 lines. Dated handoffs from before the process change are in
 - Late DS-only bytes are checked against public field saves, not native world saves.
 - SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
 - A DS-only item in the Blackbird stash still refuses the conversion.
-- SNES → DS overwrites DS-only gear worn by the template's characters unless a sidecar
-  re-equips it (could move it into the DS bag instead).
 - DS-only consumable and key ID ranges have no upper bound; equipment ranges do.
 - Gold Earring and Third Eye stat handling is from ROM code only (no save has them).

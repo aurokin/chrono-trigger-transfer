@@ -54,7 +54,8 @@ campaign conversion names that fallback in its error. The ids
   that is left (as the SNES menu would). The report lists each item as a loss, and the
   sidecar keeps it: converting the SNES save back to DS re-equips the gear if that slot
   is still empty and puts bag items in the first free entry of their category. A DS
-  destination keeps its own DS-only bag and key items.
+  destination keeps its own DS-only bag and key items, and DS-only gear its characters
+  wore moves into its bag when the SNES loadout replaces it.
 - The report's `story.stage` is `campaign`, and `story.writes` lists every story write.
   SNES save counts above 99 clamp to the DS maximum and are reported as a loss; the
   restoration sidecar written next to `--out` restores them on a later return.

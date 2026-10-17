@@ -196,7 +196,9 @@ Going to SNES:
   attack, defense and max HP are recomputed for the remaining gear, and current HP is
   lowered to the new max. On the way back the gear is re-equipped if the SNES slot is
   still empty, and the DS stats are recomputed with it.
-- A DS destination keeps its own DS-only bag and key items.
+- A DS destination keeps its own DS-only bag and key items. DS-only gear its characters
+  wore moves into its bag when the SNES loadout replaces it (after sidecar restoration,
+  so re-equipped gear is not duplicated).
 
 The recompute follows the menu routines of both ROMs (SNES `C2916E`, DS `0x0202B5E8`):
 base stats plus every item's stat bonus, with speed capped at 16 and other stats at 99;
@@ -216,9 +218,10 @@ matched 1696 SNES records and every native DS record, including 96 wearing DS-on
   reload ([results](../../data/campaign_smoke_results.json), `ds_only_gear`). Saving opens
   the SNES menu, which recomputes every character's stats; the character records the game
   saved equal the converted ones byte for byte.
-- **Not covered:** a DS-only item in the Blackbird stash still refuses. Converting a SNES
-  save onto a DS template whose characters wear DS-only gear overwrites that gear unless a
-  sidecar re-equips it. Gold Earring and Third Eye appear in no save; their handling comes
+- **Displaced gear:** a public SNES save at `D6` converted onto that DS save moves the
+  18 DS-only pieces its characters wore into the DS bag; the template's DS-only bag items
+  all stay.
+- **Not covered:** a DS-only item in the Blackbird stash still refuses. Gold Earring and Third Eye appear in no save; their handling comes
   from the code alone.
 
 ## Not verified

@@ -29,19 +29,16 @@ including removing consumed items, and reject uncertain raw inventory. They do
 not transport key/event history. Experimental profiles add only fingerprint-bound
 Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
 Points, or recorded fair-household families (converted households accepted in play
-for those families). Story-crossing profiles also admit the recorded Bike Key,
-Robo, Factory/End of Time, magic-grant, Medina, Heckran and Zenan/Zombor boundaries
-through counter `5A`. An exact sidecar-backed `5A → 5D` Tata world return is
-also implemented with counter-only story scope and zero optional-history bytes;
-[both actual return orders](../implementation/story-tata-transport-validation.md)
-pass the three reachable receiving checks. The original `086` bridge predicate
-remains pending.
-None admits arbitrary saves at the same chapter or map. The new `campaign_experimental`
-profiles do: they carry the whole story state of any world save, and pass the T1
+for those families). None admits arbitrary saves at the same chapter or map. The
+`campaign_experimental` profiles do: they carry the whole story state of any world save, and pass the T1
 [differential](../implementation/campaign-differential-validation.md) on all 27 paired native
 world saves through `6C`. Converted outputs pass automated load, save and reload in
 both directions at 17 paired points and 15 late public points through `D5`
 ([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.
+They replaced the story-history and story-crossing profiles, retired on October 17, 2026,
+which admitted only the recorded boundaries from the Bike Key through Zombor (`5A`) and
+an exact `5A → 5D` Tata return; every input those profiles were validated on converts
+under the campaign profiles.
 
 Lossy real writes now emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds
@@ -66,7 +63,7 @@ feature family or campaign is complete.
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
 | Tata actual returns | Both platform orders carry normally played `5D` state back onto their original `5A` templates; first load, immediate save/fresh reload, Tata non-repeat, free owner clue and western `087` request/ordinary exit pass. Original `086`, audio and later progression remain open. | [Tata transport](../implementation/story-tata-transport-validation.md) |
 | Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. The narrow return is implemented; its converted evidence is separately bounded to three reachable consumers. | [Native Tata](../implementation/native-tata-validation.md) |
-| Native Denadoro, Hero Medal and Bent Hilt | Paired native world saves with fresh reloads at `60` (summit), `66` (Medal) and `69` (Hilt) on both platforms; completed-room and no-repeat consumers. The summit and Medal returns are implemented as guarded experimental contracts; converted gameplay for them was not finished and is superseded by the campaign planner (M4) | [Summit](../implementation/native-denadoro-summit-snes-validation.md), [Medal](../implementation/native-hero-medal-validation.md), [Hilt](../implementation/native-bent-hilt-snes-validation.md) |
+| Native Denadoro, Hero Medal and Bent Hilt | Paired native world saves with fresh reloads at `60` (summit), `66` (Medal) and `69` (Hilt) on both platforms; completed-room and no-repeat consumers. The summit and Medal return contracts were retired on October 17, 2026 without converted gameplay, superseded by the campaign planner (M4) | [Summit](../implementation/native-denadoro-summit-snes-validation.md), [Medal](../implementation/native-hero-medal-validation.md), [Hilt](../implementation/native-bent-hilt-snes-validation.md) |
 | Native SNES Melchior examination | Observed `69 → 6C`, ordinary world Save34, checksum and owned-change validation, then a fresh-process reload with ten persisted regions exact; runtime locals compared separately. This is one native SNES route. | [Melchior examination](../implementation/native-melchior-examination-snes-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
@@ -91,6 +88,10 @@ feature family or campaign is complete.
 | Marle Silver Earring, second wearer | Equip/healing/removal/re-equip on both native controls, both direct routes and both actual game-written returns; native Save32 receiving reloads at SNES604 and DS2030 retain healed equipped state | [Marle Silver Earring](../implementation/native-marle-silver-observation.md) |
 | Power Glove accessory exchange | Chest-acquired Power Glove moved Crono → Marle → Crono with recomputed power, speed, hit and attack; native controls, both direct routes and both actual returns, 16 save/reload pairs | [Accessory](../implementation/accessory-effect-validation.md) |
 | Marle growth and first technique | Marle level 5 → 6 with Aura and Aura Whirl; native controls, both direct routes and both actual returns, 21 save/reload pairs | [Marle growth](../implementation/marle-growth-validation.md) |
+
+The story history, story crossing, nine-hop chain and Tata return blocks were played
+under the per-step story profiles retired on October 17, 2026; their records stand as
+history, and the campaign profiles have no gameplay acceptance yet.
 
 The early-party direct SNES Cyclone announcement and the native DS theft menu,
 both missing from their original runs, were later captured by frame-exact

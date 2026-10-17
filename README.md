@@ -15,32 +15,22 @@ techniques, equipment, the Silver Earring, a knocked-out member) on native
 controls, both conversions and actual return trips, plus six-switch chains in
 each starting direction.
 
-Opt-in experimental story profiles now carry story progress itself across
-platforms, played in game from the 2300 A.D. arrival through the Bike Key,
-Robo's join, the Factory, Spekkio's magic, Medina and Heckran's Cave to Zombor.
-They accept only recorded story points and reject anything else. Default
-profiles still keep the template's story.
+The experimental campaign profiles, `chrono_trigger.ds.campaign_experimental` and
+`chrono_trigger.snes.campaign_experimental`, carry the whole story state of a world or
+save-point save across platforms. They pass a paired
+[differential](docs/implementation/campaign-differential-validation.md) against native
+saves and automated load, save and reload checks at sampled points through `D5`, but
+have no gameplay acceptance yet. Default profiles still keep the template's story.
 
-A [nine-hop story chain](docs/implementation/story-chain-validation.md) now
-continues one SNES-first save family through that route, using normal
-game-written saves as the next conversion inputs. Other starting orders and
-later campaign progression remain unverified.
+The campaign profiles replaced the per-step story profiles, retired on October 17, 2026.
+Those had been played in game from the 2300 A.D. arrival through Robo's join, the
+Factory, Spekkio's magic, Medina and Heckran's Cave to Zombor, in a
+[nine-hop story chain](docs/implementation/story-chain-validation.md) and in
+[Tata returns](docs/implementation/story-tata-transport-validation.md); every input they
+were validated on converts under the campaign profiles. Their records remain as history.
 
-[Paired native Tata controls](docs/implementation/native-tata-validation.md)
-now isolate the next `5A` → `5D` boundary and pass normal world-save reloads.
-The experimental profiles implement a [guarded counter tail](docs/research/story-tata-counter-plan.md)
-for an exact sidecar-backed `5A → 5D` return. [Both actual return orders](docs/implementation/story-tata-transport-validation.md)
-now pass normal saves, fresh reloads and three reachable receiving consumers.
-The original `086` bridge predicate remains pending; this is a bounded Tata result.
-
-Separate experimental [summit](docs/research/story-summit-return-contract.md)
-and [Hero Medal](docs/research/story-hero-medal-return-contract.md) return planners
-are implemented with exact sidecar, state and item guards. Paired native controls
-are recorded, but both actual converted families and their receiving consumers
-still need gameplay acceptance. Bent Hilt transport remains pending.
-
-Later campaign progression after the Tata entrance, several character behavior families
-and independent release acceptance remain open. Passing file checks or loading a
+Gameplay acceptance of campaign transport, several character behavior families and
+independent release acceptance remain open. Passing file checks or loading a
 save does not establish a faithful continuation.
 
 - [Current status](docs/overview/project-status.md): what works, what was played, and what remains unverified.

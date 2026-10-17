@@ -1,6 +1,6 @@
 # Release scenario catalog
 
-Updated October 11, 2026. CT-024 groundwork, **not a release claim**. The
+Updated October 17, 2026 (story scenarios retired). CT-024 groundwork, **not a release claim**. The
 `supported_checkpoint_release` gate on the [task board](../../plans/task-board.yaml)
 is unsatisfied until advertised scenarios are independently reproduced.
 
@@ -88,16 +88,6 @@ writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupt
 | Rescue checkpoint | `ds.rescue_experimental` / `snes.rescue_experimental` | Recorded post-farewell, pre-Marle `0x1C` sources at `(35,26)`; original pre-Frog targets | Counter `0x1C`, farewell/latch/conveyor/puzzle bits, pickups, roster, joined mask, X/Y | None accepted | [Rescue](rescue-progression-evidence.md) |
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
-| Story crossing (stage 2a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the 2300 A.D. window (counter 33/34/37) returning onto the same original save, bound to a story sidecar | Story counter, Arris Dome and rat-password bits, the Bike Key and location across the Bike Key boundary, plus the stage 1a history | None accepted; out-of-window, regression, fork, partial crossing or foreign sidecar rejects | [Story crossing](story-crossing-validation.md) |
-| Story crossing (stage 2b) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | A 0x3C world save returning a join from 0x37, bound to a story sidecar, with a recorded roster layout | Robo's join: counter, Proto Dome/Lab 32 bits, roster and joined mask, DS join bits and tech registry | None accepted; unrecorded layouts, partial joins and route bans reject | [Story crossing 2b](story-crossing-2b-validation.md) |
-| Story crossing (stage 3b) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | An End of Time save-point save at 0x4C (Crono, Marle, Lucca active) returning onto a 2300 A.D. world save at 0x3C, bound to a story sidecar | The Factory and R-Series stretch: the counter, Factory and arrival bits, the opened Factory chests, the source's location and roster, the save-point latch and DS world/mode bytes | None accepted; Factory saves, early End of Time saves, Robo-active rosters and the join or grant in the same conversion reject | [Story crossing 3b](story-crossing-3b-validation.md) |
-| Story crossing (stage 2e) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | A 1000 A.D. world save at 0x4E or 0x51 returning onto an End of Time save-point origin at 0x4D, bound to a story sidecar | The Medina arrival bits and the move from the End of Time save point to the world map (tuples, DS copies, `0x1CF`, DS mode bytes); the template keeps locals and song | None accepted; leaving with a 0x4C ancestor, reaching 600 A.D. in one hop or an End of Time save after Medina reject | [Story crossing 2e](story-crossing-2e-validation.md) |
-| Story crossing (stage 3a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | End of Time save-point saves before and after Spekkio's grant (counter 0x4C/0x4D) onto a target at the same save point, bound to a story sidecar | Spekkio's grant: the counter, `0x0E1&02` and the whole tech unit with magic access; the target keeps every field byte | None accepted; a Robo grant, a won Spekkio fight, a save off the save point or play past the grant reject | [Story crossing 3a](story-crossing-3a-validation.md) |
-| Story crossing (stage 2d) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves from Medina (counter 0x4E) through Zombor returning onto the same original save, bound to a story sidecar | The Heckran Cave stretch (Melchior's hut, cave entry and ambushes, the vortex) plus the 2c Zenan and Zombor steps across the era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2d](story-crossing-2d-validation.md) |
-| Story crossing (stage 2c) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the Heckran-Zenan-Zombor window (counter 0x51/0x57/0x5A) returning onto the same original save, bound to a story sidecar | Story counter, the Truce Canyon pillar, Jerky chain and Zenan Bridge bits, and location across the 1000 A.D. to 600 A.D. era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2c](story-crossing-2c-validation.md) |
-| Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
-| Nine-hop story chain through Zombor | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | One recorded SNES-first family; immutable game-written sources and bound story sidecars at every return | Existing admitted player/story/location units exercised consecutively through `5A` | None accepted in the recorded conversions; existing whole-second time rule applies | [Story chain](story-chain-validation.md) |
-| Tata counter tail | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | Exact sidecar-bound ancestor5A/source5D/originaltemplate5A, all world1F1; entire007/074 zero | Counter000 plus existing coupled player/three-location writes; both actual return orders pass immediate saves/reloads and three reachable consumers | No losses accepted in recorded cases; original086, eastern087, audio and later history remain unverified | [Tata actual returns](story-tata-transport-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
@@ -108,16 +98,71 @@ part of each claim. Examples:
 - The only default-profile gameplay record is historical and used a manually
   prepared position fixture.
 - The strength boost covers low-stat Crono only.
-- The nine-hop story chain covers one SNES-first family and adds no write
-  ownership. Its H2 chest and H3 battle Cure Beam supplements are discarded
-  receiving branches. H5 does not independently prove execution of every queued
-  spell or post-wipe restoration. Failed inputs and the nonexact original L2c
-  replay remain disclosed in the report.
 - Lucca's block covers one armor exchange and one level threshold.
 - Marle's block covers one level threshold and her first technique.
 - The accessory block covers one chest-acquired accessory between two characters.
 - The KO block never saves 0 HP: ordinary battles leave a KO'd member at 1 HP.
 - A later `0x21` rescue output is not an admitted source.
+The rescue 11-case offline report under local data is the checker output of
+`repeatable_transport_cases.json`. Its IDs, inputs and expected counts match
+that manifest exactly, and the manifest now records each report output hash.
+The release check therefore reruns the report byte for byte. Only the copied
+conversion plans stay local.
+
+`default_profile_transport_cases.json` runs both default profiles over three
+recorded pairs: Lucca native, post-Marle native, and a post-rescue source onto
+the pre-Frog template. Expected counts follow the documented rule: forward
+merges into the template bag and reverse replaces it. Each output hash was
+recorded only after an independent diff was checked against
+`confirmed_*_offsets.json`. That diff placed every change in a default-owned
+region and left story, location, key items and party membership
+template-exact. The reverse default re-sorts the SNES bag, so key items keep
+their IDs and counts but not their positions.
+
+Not advertised:
+
+- `ds.safe_v1` is the manual forward default. It owns only names, resources and
+  party.
+- `snes.safe_v1` is a no-write scaffold.
+- `snes.report_v1` is the write-free report profile.
+- `ds.campaign_experimental` / `snes.campaign_experimental` carry the source's whole
+  story state offline ([campaign differential](campaign-differential-validation.md));
+  gameplay acceptance is pending.
+- The native SNES Hilt control adds two frozen reload cases, but native DS and
+  converted Hilt acceptance remain open.
+
+## Retired scenarios
+
+The story-history and story-crossing profiles behind these scenarios were retired on
+October 17, 2026 (milestone M7) and the CLI no longer accepts them. The experimental
+campaign profiles `ds.campaign_experimental` / `snes.campaign_experimental` supersede
+them: every recorded input below converts under the campaign profile of its direction
+(`tests/games/chrono_trigger/test_campaign_legacy_cases.py`), but the campaign profiles
+hold no gameplay acceptance yet and are not advertised. The rows and qualifications are
+kept as history. Their transport manifests moved to `data/archive/`, so the release
+check no longer reruns them; their reload manifests check recorded save bytes and still
+run. The separate summit and Hero Medal returns were retired with them.
+
+| Scenario | Profiles (forward / reverse) | Admitted saves | Adds beyond the template | Known losses | Evidence |
+|---|---|---|---|---|---|
+| Story crossing (stage 2a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the 2300 A.D. window (counter 33/34/37) returning onto the same original save, bound to a story sidecar | Story counter, Arris Dome and rat-password bits, the Bike Key and location across the Bike Key boundary, plus the stage 1a history | None accepted; out-of-window, regression, fork, partial crossing or foreign sidecar rejects | [Story crossing](story-crossing-validation.md) |
+| Story crossing (stage 2b) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | A 0x3C world save returning a join from 0x37, bound to a story sidecar, with a recorded roster layout | Robo's join: counter, Proto Dome/Lab 32 bits, roster and joined mask, DS join bits and tech registry | None accepted; unrecorded layouts, partial joins and route bans reject | [Story crossing 2b](story-crossing-2b-validation.md) |
+| Story crossing (stage 3b) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | An End of Time save-point save at 0x4C (Crono, Marle, Lucca active) returning onto a 2300 A.D. world save at 0x3C, bound to a story sidecar | The Factory and R-Series stretch: the counter, Factory and arrival bits, the opened Factory chests, the source's location and roster, the save-point latch and DS world/mode bytes | None accepted; Factory saves, early End of Time saves, Robo-active rosters and the join or grant in the same conversion reject | [Story crossing 3b](story-crossing-3b-validation.md) |
+| Story crossing (stage 2e) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | A 1000 A.D. world save at 0x4E or 0x51 returning onto an End of Time save-point origin at 0x4D, bound to a story sidecar | The Medina arrival bits and the move from the End of Time save point to the world map (tuples, DS copies, `0x1CF`, DS mode bytes); the template keeps locals and song | None accepted; leaving with a 0x4C ancestor, reaching 600 A.D. in one hop or an End of Time save after Medina reject | [Story crossing 2e](story-crossing-2e-validation.md) |
+| Story crossing (stage 3a) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | End of Time save-point saves before and after Spekkio's grant (counter 0x4C/0x4D) onto a target at the same save point, bound to a story sidecar | Spekkio's grant: the counter, `0x0E1&02` and the whole tech unit with magic access; the target keeps every field byte | None accepted; a Robo grant, a won Spekkio fight, a save off the save point or play past the grant reject | [Story crossing 3a](story-crossing-3a-validation.md) |
+| Story crossing (stage 2d) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves from Medina (counter 0x4E) through Zombor returning onto the same original save, bound to a story sidecar | The Heckran Cave stretch (Melchior's hut, cave entry and ambushes, the vortex) plus the 2c Zenan and Zombor steps across the era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2d](story-crossing-2d-validation.md) |
+| Story crossing (stage 2c) | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | World saves in the Heckran-Zenan-Zombor window (counter 0x51/0x57/0x5A) returning onto the same original save, bound to a story sidecar | Story counter, the Truce Canyon pillar, Jerky chain and Zenan Bridge bits, and location across the 1000 A.D. to 600 A.D. era change | None accepted; route bans, out-of-window, fork or foreign sidecar reject | [Story crossing 2c](story-crossing-2c-validation.md) |
+| Story history (stage 1a) | `ds.story_history_experimental` / `snes.story_history_experimental` | A world-save return onto the same original save, bound to a sidecar written by the story-history first hop | Admitted chest bits and Truce Inn NPC flags set on the other platform; no story byte on the first hop | None accepted; any other story change, cleared bit, fork or foreign sidecar rejects | [Story history](story-history-validation.md) |
+| Nine-hop story chain through Zombor | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | One recorded SNES-first family; immutable game-written sources and bound story sidecars at every return | Existing admitted player/story/location units exercised consecutively through `5A` | None accepted in the recorded conversions; existing whole-second time rule applies | [Story chain](story-chain-validation.md) |
+| Tata counter tail | `ds.story_crossing_experimental` / `snes.story_crossing_experimental` | Exact sidecar-bound ancestor5A/source5D/originaltemplate5A, all world1F1; entire007/074 zero | Counter000 plus existing coupled player/three-location writes; both actual return orders pass immediate saves/reloads and three reachable consumers | No losses accepted in recorded cases; original086, eastern087, audio and later history remain unverified | [Tata actual returns](story-tata-transport-validation.md) |
+
+Qualifications recorded for these scenarios:
+
+- The nine-hop story chain covers one SNES-first family and adds no write
+  ownership. Its H2 chest and H3 battle Cure Beam supplements are discarded
+  receiving branches. H5 does not independently prove execution of every queued
+  spell or post-wipe restoration. Failed inputs and the nonexact original L2c
+  replay remain disclosed in the report.
 - The stage 2c window (Heckran to Zombor) refuses its route bans (a skipped
   Gold Helm, an inn rest, Guardia Kitchen chest 31); the fallback is an
   earlier world save or a default profile. Since change S2 a Proto Dome Portal
@@ -166,45 +211,15 @@ part of each claim. Examples:
   racing or winning the race, the Bike Key and the join in one conversion); the
   fallback is an earlier world save or a default profile.
 
-The rescue 11-case offline report under local data is the checker output of
-`repeatable_transport_cases.json`. Its IDs, inputs and expected counts match
-that manifest exactly, and the manifest now records each report output hash.
-The release check therefore reruns the report byte for byte. Only the copied
-conversion plans stay local.
-
-`default_profile_transport_cases.json` runs both default profiles over three
-recorded pairs: Lucca native, post-Marle native, and a post-rescue source onto
-the pre-Frog template. Expected counts follow the documented rule: forward
-merges into the template bag and reverse replaces it. Each output hash was
-recorded only after an independent diff was checked against
-`confirmed_*_offsets.json`. That diff placed every change in a default-owned
-region and left story, location, key items and party membership
-template-exact. The reverse default re-sorts the SNES bag, so key items keep
-their IDs and counts but not their positions.
-
-Not advertised:
-
-- `ds.safe_v1` is the manual forward default. It owns only names, resources and
-  party.
-- `snes.safe_v1` is a no-write scaffold.
-- `snes.report_v1` is the write-free report profile.
-- The separate summit and Hero Medal returns are implemented experimentally;
-  both actual converted families and their receiving consumers remain pending.
-  The native SNES Hilt control adds two frozen reload cases, but native DS and
-  converted Hilt acceptance remain open.
-
 ## Excluded boundaries
 
-- General story, key, event and location transport (beyond the stage 2a
-  crossings, the stage 2c/2d window, the stage 3a window, the stage 2e return
-  from the End of Time to the world map and the stage 3b arrive hop
-  from 2300 A.D. to the End of Time); whole
-  event-buffer copies;
+- General story, key, event and location transport as an advertised scenario,
+  including the experimental campaign profiles' whole event-buffer copies;
   arbitrary roster, chapter or map writes.
 - Saves that merely share a chapter, map or story counter with an admitted family.
-- Later story, recruitment and travel beyond the recorded Zombor and bounded
-  Tata families; optional histories and repeated switches through an ending.
-  Earlier staged crossings and character scenarios retain their recorded scope.
+- Later story, recruitment and travel as an advertised scenario; optional
+  histories and repeated switches through an ending. Character scenarios retain
+  their recorded scope.
 - Cat Food, cat population, prizes and other household writes outside the
   household profiles' recorded families.
 - All eleven broad character behavior families remain open. The Silver Earring
@@ -232,8 +247,8 @@ uv run python -m saveconv.games.chrono_trigger.release_check \
   --output local-data/reports/release-check.json
 ```
 
-The runner reruns every frozen transport and reload manifest in `data/` and
-reports each as `pass`, `fail` or `unavailable`. Missing local payloads are
+The runner reruns every frozen transport and reload manifest in `data/` (not
+`data/archive/`) and reports each as `pass`, `fail` or `unavailable`. Missing local payloads are
 `unavailable`, not failures. See the
 [operator guide](operator-guide.md#release-qualification-summary).
 

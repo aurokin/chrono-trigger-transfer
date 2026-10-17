@@ -254,92 +254,20 @@ CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL = replace(
 )
 
 
-CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL = replace(
-    CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
-    profile_id="chrono_trigger.ds.story_history_experimental",
-    write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
-    | {"story_history"},
-    description=(
-        "Experimental story history, stage 1a: on a return with its story sidecar, "
-        "carries admitted chest bits and Truce Inn NPC flags opened on the other platform. "
-        "The first hop writes no story. Counter, roster, keys, location, inn, fair and "
-        "other events stay target-owned. Gameplay acceptance pending."
-    ),
-)
-
-CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL = replace(
-    CHRONO_TRIGGER_SNES_SOURCE_INVENTORY,
-    profile_id="chrono_trigger.snes.story_history_experimental",
-    write_enabled_field_groups=CHRONO_TRIGGER_SNES_SOURCE_INVENTORY.write_enabled_field_groups
-    | {"story_history"},
-    description=CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL.description,
-)
-
-
-CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL = replace(
-    CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
-    profile_id="chrono_trigger.ds.story_crossing_experimental",
-    write_enabled_field_groups=(
-        CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL.write_enabled_field_groups
-        | {"story_crossing"}
-    ),
-    description=(
-        "Experimental story crossing, stage 3b: story history plus one window with two "
-        "bands. The 2300 A.D. band runs from the Bike Key through Robo's join (counter 0x33, "
-        "0x34, 0x37, 0x3C on the 2300 A.D. map): a return with its story sidecar carries the "
-        "counter, the admitted Arris Dome, Proto Dome and Lab 32 race bits, the Bike Key "
-        "gain and the world-map location; a return from 0x37 to 0x3C also carries Robo's "
-        "join (the recorded roster, the joined mask and, on DS, Robo's name-entry and Extras "
-        "bits). The later band runs from the End of Time save point (counter 0x4C and 0x4D on "
-        "map 0x1D0) through Medina to Zombor (0x4E and 0x51 on the 1000 A.D. map, 0x57 and "
-        "0x5A on the 600 A.D. map): a return carries the counter, Spekkio's flag 0x0E1&02, the "
-        "Medina arrival, Heckran Cave, vortex, Truce Canyon pillar, Jerky chain and Zenan "
-        "Bridge bits, and from 0x4C to 0x4D the tech unit with magic access when the source "
-        "holds exactly the grant to its active party. Each hop may change only its band's "
-        "story bits, except the arrive hop from a 2300 A.D. world save at 0x3C to the End of "
-        "Time save point at 0x4C, which carries the Factory and End of Time arrival bits, the "
-        "source's location and recorded End of Time roster, sets the save-point latch and, on "
-        "DS, writes the save point's world copies, mode bytes and 0x2138. A source and template "
-        "on the save point keep the template's location; any other return takes the source's, "
-        "which may change the era, and a return from the save point to the 1000 A.D. world "
-        "(0x4D to 0x4E or 0x51) also clears the save-point latch and, on DS, writes the world "
-        "mode bytes. Every save of a hop must be a window save (world saves, or save-point "
-        "saves at 0x4C and 0x4D); outside Robo's join and the arrive hop the roster and "
-        "joined mask stay target-owned. The arrive hop also carries the Factory chests "
-        "121-123, 125, 128-131, 147 and 148, and no other hop does. Gameplay acceptance "
-        "pending; the arrive hop is unplayed. Not supported: "
-        "a save inside the Factory or at the End of Time before Spekkio's first talk, Robo's "
-        "join or Spekkio's grant in the same conversion as the arrival, crossing the End of "
-        "Time on the world map, the Crane Room console or a crane code, Spekkio's grant and "
-        "leaving the End of Time in one conversion, leaving the End of Time for 600 A.D. in "
-        "one conversion, an End of Time save after Medina, Robo's Spekkio grant or talk and a "
-        "won Spekkio fight."
-    ),
-)
-
-CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL = replace(
-    CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
-    profile_id="chrono_trigger.snes.story_crossing_experimental",
-    write_enabled_field_groups=(
-        CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL.write_enabled_field_groups
-        | {"story_crossing"}
-    ),
-    description=CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL.description,
-)
-
-
 CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL = replace(
     CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
     profile_id="chrono_trigger.ds.campaign_experimental",
     write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
     | {"campaign_story"},
     description=(
-        "Experimental campaign story transport: the source world save's whole event buffer, "
-        "location tuples, roster, joined mask and key items replace the template's, with "
-        "complete player transfer. Battle scratch and the Proto Dome counter stay "
-        "template-owned. On DS output the world copies and mode bytes, the join and era "
-        "bytes and the tech registry are derived. Field and save-point sources are refused. "
-        "Validated offline against paired native saves; gameplay acceptance pending."
+        "Experimental campaign story transport: the whole event buffer, location tuples, "
+        "roster, joined mask and key items of a world save or a save-point field save "
+        "(counter up to 0xD6) replace the template's, with complete player transfer. "
+        "Battle scratch, the Proto Dome counter and DS-only event bits stay template-owned. "
+        "On DS output the world copies and mode bytes, the join and era bytes and the tech "
+        "registry are derived. Saves taken during the Blackbird confiscation are refused. "
+        "Validated against native and public saves offline (T1) and by automated load, save "
+        "and reload (T2); story consumers are not yet played."
     ),
 )
 
@@ -364,8 +292,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_DS_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
-        CHRONO_TRIGGER_DS_STORY_HISTORY_EXPERIMENTAL,
-        CHRONO_TRIGGER_DS_STORY_CROSSING_EXPERIMENTAL,
         CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_DEFAULT,
         CHRONO_TRIGGER_SNES_SAFE_V1,
@@ -375,8 +301,6 @@ def default_profiles() -> tuple[CapabilityProfile, ...]:
         CHRONO_TRIGGER_SNES_CAT_CANDY_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_SILVER_POINTS_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_HOUSEHOLD_EXPERIMENTAL,
-        CHRONO_TRIGGER_SNES_STORY_HISTORY_EXPERIMENTAL,
-        CHRONO_TRIGGER_SNES_STORY_CROSSING_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
         CHRONO_TRIGGER_SNES_REPORT_V1,
     )

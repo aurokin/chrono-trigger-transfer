@@ -10,12 +10,12 @@ from story_saves import (
     SOURCE_SLOT,
     TEMPLATE_SLOT,
     Save,
+    ordinary_plan,
     other,
+    patch,
     save,
     write_checked,
 )
-from test_story_crossing import _ordinary  # pyright: ignore[reportPrivateUsage]
-from test_summit_return import _patch  # pyright: ignore[reportPrivateUsage]
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanLoss
 from saveconv.core.policies.capability_profiles import (
@@ -23,15 +23,19 @@ from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
     CapabilityProfile,
 )
+from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.directions.ds_to_snes import DsToSnesDirection
+from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirection
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     RULE,
+    apply_campaign_story,
     ds_derived_bytes,
     output_failures,
     reversed_joined,
 )
-from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
+from saveconv.games.chrono_trigger.planners.techs import TechPreservedFeature
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_report,
@@ -60,15 +64,14 @@ def _plan(
     ordinary: ConversionPlan | None = None,
 ) -> ConversionPlan:
     chosen = profile or _CAMPAIGN[template.fmt]
-    return apply_story_history(
-        ordinary or _ordinary(source, template, chosen),
+    return apply_campaign_story(
+        ordinary or ordinary_plan(source, template, chosen),
         source_slot=source.slot,
         source_format=source.fmt,
         source_ir=source.ir,
         template_slot=template.slot,
         template_format=template.fmt,
         target=template.ir,
-        baseline=None,
         profile=chosen,
     )
 
@@ -94,7 +97,7 @@ def _pair(fmt: StoryFormat, map_id: int = 0x1F0) -> tuple[Save, Save]:
     if fmt == "ds-raw":
         # The DS join and era bytes of a native pre-fair save.
         pre_fair = {0xD5A: 0x05, 0xD5B: 0x01, 0x20AE: 0x01, 0x20AC: 0, 0x2138: 0, 0x2166: 0}
-        template = _patch(template, pre_fair)
+        template = patch(template, pre_fair)
     return source, template
 
 
@@ -140,7 +143,7 @@ def test_campaign_refuses_an_ambiguous_bag(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
     duplicate = {0xBB8: 7, 0xBB9: 0x50, 0xBBA: 1} if source.fmt == "ds-raw" else {1: 0xD6, 0x101: 1}
 
-    message = _error(_plan(_patch(source, duplicate), template))
+    message = _error(_plan(patch(source, duplicate), template))
 
     assert "campaign source inventory is ambiguous" in message
 
@@ -161,7 +164,7 @@ def test_campaign_refuses_other_history_groups(fmt: StoryFormat) -> None:
 @pytest.mark.parametrize("fmt", FORMATS)
 def test_campaign_requires_a_loss_free_player_plan(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
-    ordinary = _ordinary(source, template, _CAMPAIGN[fmt])
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[fmt])
     loss = PlanLoss("canonical.resources.gold", "lossy", "clamped", 1, 0, "warning")
 
     lossy = replace(ordinary, losses=(*ordinary.losses, loss))
@@ -177,7 +180,7 @@ def test_campaign_requires_a_loss_free_player_plan(fmt: StoryFormat) -> None:
 @pytest.mark.parametrize("fmt", FORMATS)
 def test_campaign_requires_character_writes_for_a_new_member(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
-    ordinary = _ordinary(source, template, _CAMPAIGN[fmt])
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[fmt])
     without_robo = replace(
         ordinary,
         writes=tuple(
@@ -193,7 +196,7 @@ def test_campaign_requires_character_writes_for_a_new_member(fmt: StoryFormat) -
 @pytest.mark.parametrize("fmt", FORMATS)
 def test_campaign_refuses_an_output_that_another_planner_changes(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
-    ordinary = _ordinary(source, template, _CAMPAIGN[fmt])
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[fmt])
     offset = EVENTS_OFFSET[fmt] + 0x011
     foreign = PatchWrite("slot", "other", offset, 1, "u8", "household", 0x01)
 
@@ -210,7 +213,7 @@ def test_output_failures_accept_only_the_magic_access_flag_bit_7() -> None:
     record = extract_story_record(source.slot, "snes-raw")
     magic = EVENTS_OFFSET["ds-raw"] + 0x1E0
 
-    plan = _ordinary(source, template, _CAMPAIGN["ds-raw"])
+    plan = ordinary_plan(source, template, _CAMPAIGN["ds-raw"])
 
     def failures(value: int) -> list[str]:
         write = PatchWrite("slot", "magic", magic, 1, "u8", "techs", value)
@@ -225,7 +228,7 @@ def test_output_failures_name_each_differing_record_part() -> None:
     source = save("snes-raw", SOURCE_SLOT, map_id=0x1F0, joined=0xF8, key_count=2)
     template = save("ds-raw", TEMPLATE_SLOT, map_id=0x050)
     record = extract_story_record(source.slot, "snes-raw")
-    empty = replace(_ordinary(source, template, _CAMPAIGN["ds-raw"]), writes=())
+    empty = replace(ordinary_plan(source, template, _CAMPAIGN["ds-raw"]), writes=())
 
     reasons = output_failures(empty, record, template.slot, "ds-raw")
 
@@ -290,14 +293,14 @@ def test_story_report_names_the_campaign_stage_and_lists_its_writes(fmt: StoryFo
 @pytest.mark.parametrize("fmt", FORMATS)
 def test_campaign_refuses_a_source_past_the_corpus_evidence(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
-    late = _patch(source, {EVENTS_OFFSET[source.fmt]: 0xD7})
+    late = patch(source, {EVENTS_OFFSET[source.fmt]: 0xD7})
 
     assert "counter 0xD7 is past the corpus evidence" in _error(_plan(late, template))
 
 
 def test_campaign_zeroes_the_ds_script_block_engine_bytes_and_key_flags() -> None:
     source, template = _pair("ds-raw")
-    noisy = _patch(template, {0x2140: 0x33, 0x43A: 0x01, 0xBB7: 0x09})
+    noisy = patch(template, {0x2140: 0x33, 0x43A: 0x01, 0xBB7: 0x09})
 
     output = write_checked(_plan(source, noisy), noisy)
     slot = ds.extract_slots(output)[TEMPLATE_SLOT].data
@@ -312,11 +315,11 @@ def test_campaign_carries_a_residual_prison_countdown_but_refuses_a_save_latch(
     source, template = _pair(fmt)
     base = EVENTS_OFFSET[source.fmt]
 
-    output = write_checked(_plan(_patch(source, {base + 0x197: 0x01}), template), template)
+    output = write_checked(_plan(patch(source, {base + 0x197: 0x01}), template), template)
     extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
     assert extract(output)[TEMPLATE_SLOT].data[EVENTS_OFFSET[fmt] + 0x197] == 0x01
 
-    latched = _plan(_patch(source, {base + 0x1CF: 0x80}), template)
+    latched = _plan(patch(source, {base + 0x1CF: 0x80}), template)
     assert "event 0x1CF is 0x80, not 0" in _error(latched)
 
 
@@ -349,8 +352,8 @@ def test_late_ds_bytes_follow_public_native_saves(
 def test_campaign_keeps_the_templates_ds_only_event_bits(fmt: StoryFormat) -> None:
     source, template = _pair(fmt)
     source_base, base = EVENTS_OFFSET[source.fmt], EVENTS_OFFSET[fmt]
-    source = _patch(source, {source_base + 0x1FA: 0x02})
-    template = _patch(template, {base + 0x021: 0xFF, base + 0x1FA: 0x09, base + 0x1FB: 0x45})
+    source = patch(source, {source_base + 0x1FA: 0x02})
+    template = patch(template, {base + 0x021: 0xFF, base + 0x1FA: 0x09, base + 0x1FB: 0x45})
 
     output = write_checked(_plan(source, template), template)
 
@@ -362,7 +365,7 @@ def test_campaign_keeps_the_templates_ds_only_event_bits(fmt: StoryFormat) -> No
 
 def test_campaign_carries_a_save_count_clamped_to_the_ds_maximum() -> None:
     source, template = _pair("ds-raw")
-    counted = _patch(source, {snes.SAVE_COUNT_OFFSET: 150})
+    counted = patch(source, {snes.SAVE_COUNT_OFFSET: 150})
 
     plan = _plan(counted, template)
     output = write_checked(plan, template)
@@ -386,7 +389,7 @@ def test_campaign_carries_a_save_point_field_save_to_ds(
     map_id: int, modes: tuple[int, int, int], copies: tuple[int, int], warned: bool
 ) -> None:
     source, template = _pair("ds-raw", map_id=map_id)
-    source = _patch(source, {EVENTS_OFFSET["snes-raw"] + 0x1CF: 0x80})
+    source = patch(source, {EVENTS_OFFSET["snes-raw"] + 0x1CF: 0x80})
 
     plan = _plan(source, template)
     slot = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
@@ -401,7 +404,7 @@ def test_campaign_carries_a_save_point_field_save_to_ds(
 
 def test_campaign_carries_a_save_point_field_save_to_snes() -> None:
     source, template = _pair("snes-raw", map_id=0x031)
-    source = _patch(source, {EVENTS_OFFSET["ds-raw"] + 0x1CF: 0x80})
+    source = patch(source, {EVENTS_OFFSET["ds-raw"] + 0x1CF: 0x80})
 
     slot = snes.extract_slots(write_checked(_plan(source, template), template))[TEMPLATE_SLOT].data
 
@@ -417,9 +420,75 @@ def test_campaign_refuses_a_save_during_the_blackbird_confiscation(
     source, template = _pair(fmt)
     # Crono's armor field holds the source platform's empty placeholder.
     if source.fmt == "snes-raw":
-        emptied = _patch(source, {snes.CHARACTER_BLOCK_OFFSET + 0x28: armor})
+        emptied = patch(source, {snes.CHARACTER_BLOCK_OFFSET + 0x28: armor})
     else:
         offset = ds.STATUS_BLOCK_OFFSET + 0x34
-        emptied = _patch(source, {offset: armor & 0xFF, offset + 1: armor >> 8})
+        emptied = patch(source, {offset: armor & 0xFF, offset + 1: armor >> 8})
 
     assert "Blackbird confiscation" in _error(_plan(emptied, template))
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_campaign_refuses_a_tech_re_plan_that_still_keeps_the_target_techs(
+    fmt: StoryFormat,
+) -> None:
+    """Magic access hides the TP check on the first plan; the re-plan with magic access
+    following the story runs it, and unconfirmed TP keeps the unit, so the story refuses."""
+
+    source, template = _pair(fmt)
+    source = patch(source, {EVENTS_OFFSET[source.fmt] + 0x1E0: 0x47})
+    source.ir.confidence["canonical.characters.Crono.next_tech_tp"] = "unknown"
+
+    message = _error(_plan(source, template))
+
+    assert message.startswith(
+        "campaign story: the tech plan still keeps the target's techs: "
+        "Source TP totals or next-tech countdowns are unconfirmed or out of range"
+    )
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_campaign_re_plans_the_tech_unit_when_only_magic_access_kept_it(fmt: StoryFormat) -> None:
+    source, template = _pair(fmt)
+    source = patch(source, {EVENTS_OFFSET[source.fmt] + 0x1E0: 0x47})
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[fmt])
+    kept = ordinary.preserved_target_features
+    assert [f.code for f in kept if isinstance(f, TechPreservedFeature)] == ["magic_access"]
+
+    output = write_checked(_plan(source, template, ordinary=ordinary), template)
+
+    extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
+    slot = extract(output)[TEMPLATE_SLOT].data
+    assert slot[EVENTS_OFFSET[fmt] + 0x1E0] & 0x7F == 0x47
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+def test_directions_run_the_campaign_story_and_report_its_stage(fmt: StoryFormat) -> None:
+    source, template = _pair(fmt)
+
+    if fmt == "ds-raw":
+        execution = SnesToDsDirection().execute_conversion(
+            source_bytes=source.raw,
+            source_slot=SOURCE_SLOT,
+            target_bytes=template.raw,
+            target_slot=TEMPLATE_SLOT,
+            profile=_CAMPAIGN[fmt],
+            policy=compatible_policy(),
+            output_wrapper="raw",
+            input_wrapper_hint="ds-raw",
+            dry_run=True,
+        )
+    else:
+        execution = DsToSnesDirection().execute_conversion(
+            source_bytes=source.raw,
+            source_slot=SOURCE_SLOT,
+            target_bytes=template.raw,
+            target_slot=TEMPLATE_SLOT,
+            profile=_CAMPAIGN[fmt],
+            policy=compatible_policy(),
+            dry_run=True,
+        )
+
+    assert any(write.planner == CAMPAIGN_GROUP for write in execution.plan.writes)
+    story = execution.report.story
+    assert story is not None and story["stage"] == "campaign"

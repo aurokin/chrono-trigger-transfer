@@ -5,7 +5,7 @@ Each recorded transport case of a legacy profile (story history and crossing, th
 summit and Hero Medal returns, Cathedral and rescue checkpoints, cat/candy, Silver Points
 and household) converts under the campaign profile of its direction. The output carries the
 source's story record and the case's recorded ordinary counts. Cases skip when their private
-payloads are absent.
+payloads are absent. The manifests of the retired story profiles live in ``data/archive/``.
 """
 
 from __future__ import annotations
@@ -43,7 +43,11 @@ _MAGIC = 0x1E0
 
 def _cases() -> list[dict[str, object]]:
     cases: list[dict[str, object]] = []
-    for manifest in sorted((_REPO / "data").glob("*_transport_cases.json")):
+    manifests = [
+        *(_REPO / "data").glob("*_transport_cases.json"),
+        *(_REPO / "data/archive").glob("*_transport_cases.json"),
+    ]
+    for manifest in sorted(manifests, key=lambda path: path.name):
         document = cast(dict[str, list[dict[str, object]]], json.loads(manifest.read_text()))
         cases.extend(
             case

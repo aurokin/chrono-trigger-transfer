@@ -9,7 +9,6 @@ from typing import cast
 
 import pytest
 
-from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
@@ -743,37 +742,3 @@ def test_story_export_records_the_written_ancestor_and_the_source_origin() -> No
     assert story.origin == record_regions(extract_story_record(source, "ds-raw"))
     assert story.origin_settled_sha256 == settled_slot_sha256(source, "ds-raw")
     assert story.profile_id == "chrono_trigger.snes.default"
-
-
-def test_stage_1a_report_lists_story_history_writes_against_the_template() -> None:
-    template = _ds_slot(events={0x004: 0x01})
-    write = PatchWrite(
-        space="slot",
-        field="canonical.progress.story_state.events[0x004]",
-        offset=0x228 + 0x004,
-        length=1,
-        encoding="u8",
-        planner="story_history",
-        value_preview=0x11,
-    )
-
-    report = build_story_report(
-        source_slot=_snes_slot(events={0x004: 0x11}),
-        source_format="snes-raw",
-        template_slot=template,
-        template_format="ds-raw",
-        baseline=None,
-        stage="1a",
-        writes=(write,),
-    )
-
-    assert report["stage"] == "1a"
-    assert report["writes"] == [
-        {
-            "field": "canonical.progress.story_state.events[0x004]",
-            "offset": "0x22C",
-            "index": "0x004",
-            "template": "0x01",
-            "written": "0x11",
-        }
-    ]

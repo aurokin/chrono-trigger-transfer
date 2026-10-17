@@ -72,9 +72,9 @@ def apply_tech_registry(plan: ConversionPlan, *, target: object) -> ConversionPl
     Runs last in ``build_profiled_plan``, after the checkpoint and household
     passes, so a checkpoint's joined mask counts. Sidecar restoration runs later
     in the direction and writes neither the masks nor the joined mask ``0x0D41``.
-    The story crossing writes the joined mask on Robo's join and re-runs this: a
-    re-run drops the registry writes of an earlier run before deriving, so it is
-    idempotent. Plans that preserve the template's techs are returned unchanged.
+    The campaign story writes the joined mask and re-runs this: a re-run drops the
+    registry writes of an earlier run before deriving, so it is idempotent. Plans
+    that preserve the template's techs are returned unchanged.
     """
 
     if plan.meta.target_format != "ds-raw":

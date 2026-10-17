@@ -1,25 +1,17 @@
-"""Synthetic, checksum-valid story saves and plan checks shared by the story planner tests.
-
-Moved from test_story_history.py so that the stage-2a crossing tests reuse the same slots.
-"""
+"""Synthetic, checksum-valid story saves and plan checks shared by the story planner tests."""
 
 from __future__ import annotations
 
-from dataclasses import replace
-
-import pytest
-
 from saveconv.core.plans.conversion_plan import ConversionPlan
-from saveconv.core.sidecars.document import SidecarStory
+from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.checkpoint_state import CATHEDRAL_CHECKPOINT_LAYOUTS
-from saveconv.games.chrono_trigger.story_report import build_story_export
+from saveconv.games.chrono_trigger.planners.ds_to_snes import build_ds_to_snes_plan
+from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.story_state import StoryFormat
-from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter, DsSlotWriterError
-from saveconv.games.chrono_trigger.writers.snes_slot_writer import (
-    SnesSlotWriter,
-    SnesSlotWriterError,
-)
+from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
+from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 FORMATS: tuple[StoryFormat, ...] = ("ds-raw", "snes-raw")
 ROSTER = bytes.fromhex("00 02 01 84 81 80 80 80 80")
@@ -139,43 +131,30 @@ def save(
     return Save(bytes(raw), fmt, slot)
 
 
-def story_baseline(
-    origin: Save,
-    ancestor: Save,
-    profile_id: str | None = "chrono_trigger.x.story_history_experimental",
-) -> SidecarStory:
-    """The sidecar story a story_history hop from ``origin`` to ``ancestor`` would write."""
+def patch(original: Save, changes: dict[int, int]) -> Save:
+    """A copy of ``original`` with slot-relative byte ``changes`` and fresh checksums."""
 
-    story = build_story_export(
-        source_slot=origin.slot,
-        source_format=origin.fmt,
-        output_slot=ancestor.slot,
-        output_format=ancestor.fmt,
-        profile_id="unused",
+    data = bytearray(original.raw)
+    index = original.ir.meta["source"]["slot"]
+    assert index is not None
+    base = slot_base(original.fmt, index)
+    for offset, value in changes.items():
+        data[base + offset] = value
+    return Save(bytes(data), original.fmt, index)
+
+
+def ordinary_plan(source: Save, template: Save, profile: CapabilityProfile) -> ConversionPlan:
+    """The profile's player-state plan, before any story planner runs."""
+
+    build = build_profiled_plan if template.fmt == "ds-raw" else build_ds_to_snes_plan
+    return build(
+        source=source.ir,
+        source_slot=SOURCE_SLOT,
+        target=template.ir,
+        target_slot=TEMPLATE_SLOT,
+        profile=profile,
+        policy=compatible_policy(),
     )
-    return replace(story, profile_id=profile_id)
-
-
-def story_error(plan: ConversionPlan) -> str:
-    issues = [i for i in plan.issues if i.field_group == "story_history" and i.severity == "error"]
-    assert len(issues) == 1
-    assert [b.reason for b in plan.blocked_field_groups if b.group == "story_history"] == [
-        issues[0].message
-    ]
-    return issues[0].message
-
-
-def assert_rejected(plan: ConversionPlan, template: Save, *expected: str) -> None:
-    message = story_error(plan)
-    for reason in expected:
-        assert reason in message
-    assert not any(write.planner == "story_history" for write in plan.writes)
-    if template.fmt == "ds-raw":
-        with pytest.raises(DsSlotWriterError, match="error-level"):
-            DsSlotWriter().apply_plan(template.raw, plan)
-    else:
-        with pytest.raises(SnesSlotWriterError, match="error-level"):
-            SnesSlotWriter().apply_plan(template.raw, plan)
 
 
 def write_checked(plan: ConversionPlan, template: Save) -> bytes:

@@ -32,7 +32,6 @@ from saveconv.core.fixtures import (
 from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan
 from saveconv.core.plans.report import ConversionReport, TemplateSelectionPayload
-from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.decisions import (
     DecisionOverride,
     load_decision_bundle,
@@ -230,33 +229,6 @@ def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_Pending
     return tuple(pending_writes)
 
 
-def _story_sidecar_required(
-    profile: CapabilityProfile, mode: SidecarMode, sidecar_input: SidecarInput
-) -> bool:
-    """Apply the story_history sidecar rules; return whether a real write must emit one.
-
-    A story_history return needs the story ancestor of the located sidecar, and a
-    first hop must leave one for the return, so ``--sidecar off`` is refused and a
-    located sidecar that is ignored or has no story record is an error.
-    """
-
-    if not profile.can_write("story_history"):
-        return False
-    if mode is SidecarMode.OFF:
-        raise SaveconvError(
-            f"--sidecar off cannot be used with {profile.profile_id}; it reads and writes "
-            "the story sidecar"
-        )
-    located = sidecar_input.report
-    if located is not None and (located["status"] == "ignored" or sidecar_input.story is None):
-        reason = located["reason"] or "the sidecar records no story"
-        raise SaveconvError(
-            "story_history needs the located sidecar to bind with a story ancestor: "
-            f"{located['path']}: {reason}"
-        )
-    return True
-
-
 def _finalize_execution_output(
     execution: object,
     *,
@@ -265,7 +237,6 @@ def _finalize_execution_output(
     dry_run: bool,
     sidecar_paths: SidecarPaths,
     sidecar_input: SidecarInput,
-    require_story: bool = False,
 ) -> int:
     dynamic_execution = cast(Any, execution)
     plan = cast(ConversionPlan, dynamic_execution.plan)
@@ -285,9 +256,7 @@ def _finalize_execution_output(
     staged_items: list[tuple[Path, bytes]] = [(output_path, output_bytes)]
     export_lineage = cast(dict[str, int], dynamic_execution.export_lineage)
     export_story = cast(SidecarStory | None, dynamic_execution.export_story)
-    sidecar = sidecar_file(
-        sidecar_paths, report, export_lineage, export_story, require_story=require_story
-    )
+    sidecar = sidecar_file(sidecar_paths, report, export_lineage, export_story)
     if sidecar is not None:
         staged_items.append(sidecar)
     report = annotate_report(
@@ -462,7 +431,6 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
         )
         profile = get_target_profile(getattr(args, "target_profile", None))
-        require_story = _story_sidecar_required(profile, policy.sidecar, sidecar_input)
         execution = direction.execute_conversion(
             source_bytes=source_bytes,
             source_slot=args.snes_slot - 1,
@@ -477,7 +445,6 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             input_wrapper_hint=_selected_input_wrapper_hint(args),
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
-            sidecar_export=sidecar_input.export,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -490,7 +457,6 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_paths=sidecar_paths,
             sidecar_input=sidecar_input,
-            require_story=require_story,
         )
         summary = _report_outcome_summary(execution)
         if result == 0 and summary is not None:
@@ -545,7 +511,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             source_lineage=lambda: direction.source_lineage(source_bytes, args.ds_slot - 1),
         )
         profile = get_write_target_profile(getattr(args, "target_profile", None))
-        require_story = _story_sidecar_required(profile, policy.sidecar, sidecar_input)
         execution = direction.execute_conversion(
             source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
@@ -558,7 +523,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
-            sidecar_export=sidecar_input.export,
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -571,7 +535,6 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_paths=sidecar_paths,
             sidecar_input=sidecar_input,
-            require_story=require_story,
         )
         summary = _report_outcome_summary(execution)
         if result == 0 and summary is not None:
@@ -893,7 +856,6 @@ def _prepare_auto_snes_to_ds_execution(
         ),
         sidecar_entries=sidecar_input.entries,
         sidecar_story=sidecar_input.story,
-        sidecar_export=sidecar_input.export,
     )
     return execution, output_path, report_path, sidecar_paths, sidecar_input
 

@@ -7,8 +7,8 @@
 - Patch only one selected slot in a target template; preserve unowned bytes.
 - Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
 - Default profiles preserve story/location progression and party availability.
-- Experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md` for exact story bands, masks, location rules and coupled writes. Story transport is implemented through Zombor (`5A`), the Tata return (`5D`), and guarded summit (`60`) and Hero Medal (`66`) returns.
-- Active direction: replace per-step story planners with one campaign planner validated against a paired native save corpus. Milestones are in `plans/project-completion.md`.
+- Story progress travels through the campaign profiles (`*.campaign_experimental`, `planners/campaign_story.py`): world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`). The per-step story-history/crossing profiles were retired on 2026-10-17. Other experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md`.
+- Milestones and the definition of done are in `plans/project-completion.md`.
 - Keep multi-game support out of scope.
 
 ## First Read

@@ -31,8 +31,9 @@ admits the Factory and End of Time arrival bits ``0x058&05`` (story value, obser
 ``0x1D0&01`` and ``0x1D0&02`` (story bitfields); nominates the Crane Room console
 ``0x058&20``; and lists the toggles ``0x058&18`` and ``0x05C&0F`` as scene bytes. The Factory
 chests stay nominated here: change S3 admits them in the 3b window's arrive hop only.
-The table holds admission and evidence only; which window may change a story entry is set by the
-window list in ``planners/story_crossing.py``.
+The table holds admission and evidence only. The per-window story planners that wrote admitted
+entries were retired on 2026-10-17 in favour of the campaign story; the table now feeds only the
+story report's join and delta.
 """
 
 from __future__ import annotations

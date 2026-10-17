@@ -68,9 +68,9 @@ def emit_tech_state(
     Rock triples depend on accessories. A rejected loadout therefore prevents
     global tech transport, even when the ordinary character stats can transfer.
     Instruction and table comparisons live in character_runtime_static_evidence.json.
-    ``magic_follows_story`` skips only the magic-access check, for the story crossing's
-    Spekkio override, which has checked the grant against the story; every other check,
-    the TP confirmation included, still runs.
+    ``magic_follows_story`` skips only the magic-access check, for the campaign story,
+    which carries the magic-access flags with the event buffer; every other check, the TP
+    confirmation included, still runs.
     """
 
     source_techs = source.canonical.get("techs")

@@ -4760,7 +4760,7 @@
         "moved": null,
         "boot_regions": null,
         "reload_regions": null,
-        "note": "Refused: the tech validator rejects the complete endgame tech set (M9)."
+        "note": "Refused: the source holds Ayla with eight techs counted but an empty single-tech mask; the tech validator rejects inconsistent source data."
       },
       {
         "point": "srm_lavos_s1",

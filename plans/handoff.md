@@ -28,7 +28,7 @@ under 80 lines. Dated handoffs from before the process change are in
    - a DS world save at `7E` with Ayla joined (checks `0xD5A` bit 5, `0x2138` bit 3);
    - a DS save during the Blackbird with confiscated gear (empty-gear encoding, M9);
    - a DS save after `D2` (late DS-only bytes on a native world save).
-2. **M9 gaps:** empty gear slots; the tech validator's rejection of the full set.
+2. **M9 gap:** empty gear slots (DS encoding being researched from the ROMs).
 3. **M6 open question:** does the DS use the world copies when leaving a field area?
    The Arris Dome walk stalled at (41,11); pick an area with a short exit path.
 4. **M7:** retire the per-step planners; keep their recorded cases as regression

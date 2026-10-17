@@ -54,7 +54,8 @@ M8 policy, not by full gameplay acceptance.
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.
   *Known gaps (Oct 16):* empty gear slots (Blackbird confiscation) lack a DS
-  encoding; the tech validator rejects the complete endgame tech set.
+  encoding. (One public final-battle save is refused for inconsistent Ayla tech data;
+  that is invalid source data, not a converter gap.)
 - [ ] **M10 Release (CT-024).** Default-profile decision, operator guide,
   declared versions/cores, independent reproduction of the advertised scope.
 

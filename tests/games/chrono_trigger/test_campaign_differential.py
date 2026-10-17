@@ -55,13 +55,13 @@ _RECORDED = {
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
 _FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
 _UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
-# Public saves the player-state planners cannot carry yet (plans/handoff.md, M9): empty gear
-# slots during the Blackbird confiscation have no confirmed DS encoding, and the tech
-# validator rejects the complete endgame tech set.
+# Public saves the player-state planners refuse (plans/handoff.md, M9): empty gear slots
+# during the Blackbird confiscation have no confirmed DS encoding, and one save holds Ayla
+# with eight techs counted but an empty tech mask, which the tech validator rightly rejects.
 _PLAYER_STATE_GAPS = {
     "enhasa_thenewking_s1": "empty gear slots",
     "srm_crono_gone_s1": "empty gear slots",
-    "enhasa_finalbattle_s1": "complete tech set",
+    "enhasa_finalbattle_s1": "inconsistent Ayla tech count and mask in the source",
 }
 # Native prison save whose 0x2129 is 00 where every other native field save holds 80.
 _MODE_OUTLIERS = frozenset({"prison_before_parcel"})

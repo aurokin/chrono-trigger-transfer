@@ -139,8 +139,10 @@ native recorded values. Script-only areas keep the template's copies, with a war
   - Ocean Palace: the map's load script makes a change that a native SNES load
     makes identically.
   - Zeal: the runner's DS save inputs hit the Party option.
-  - Three are refused for known player-state gaps: empty gear slots during the
-    Blackbird confiscation, and the complete endgame tech set.
+  - Three are refused by the player-state planners: two hold empty gear slots
+    during the Blackbird confiscation (no confirmed DS encoding yet), and one public
+    save has Ayla with eight techs counted but an empty tech mask, which is invalid
+    source data.
 
 A field load copies the primary tuple into the tertiary one and recomputes the
 save-point latch; on DS it also rewrites scene locals. A native DS reload shows the

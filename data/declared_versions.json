@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "date": "2026-10-17",
+  "scope": "Game and emulator versions the release evidence covers (M10). The converter reads save files only; it never reads a ROM. Other regions, revisions and emulators are unverified.",
+  "games": [
+    {"platform": "snes", "title": "Chrono Trigger (USA)", "file": "Chrono Trigger (USA) [SNES].sfc", "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"},
+    {"platform": "ds", "title": "Chrono Trigger (USA) (En,Fr)", "file": "Chrono Trigger (USA) (En,Fr) [NDS].nds", "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"}
+  ],
+  "emulators": [
+    {"role": "frontend", "name": "RetroArch", "version": "1.22.2 (built September 27, 2026)", "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"},
+    {"role": "ds core", "name": "melonDS DS", "version": "1.2.0", "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2"},
+    {"role": "snes core", "name": "Snes9x", "version": "1.63 fae2fea", "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6", "identity": "data/snes9x_pinned_core_identity.json"}
+  ],
+  "save_formats": ["SNES raw .srm (8 KB, 3 slots)", "DS raw .sav", "DS .dsv wrapper (forward template only)"],
+  "evidence": [
+    "docs/implementation/campaign-differential-validation.md (T1 and T2 with exactly these files, October 16-17)",
+    "data/runtime_harness_qualification.json"
+  ]
+}

@@ -36,10 +36,26 @@ the complete conversion. Interrupted destinations can be absent or incomplete;
 this does not establish filesystem power-loss durability or atomic multi-file
 writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupted-write).
 
+## Declared versions
+
+The evidence covers these files only ([data](../../data/declared_versions.json)). The
+converter reads save files and never a ROM; other regions, revisions and emulators are
+unverified.
+
+| Item | Version | SHA-256 |
+|---|---|---|
+| SNES game | Chrono Trigger (USA) | `06d1c2b0…` |
+| DS game | Chrono Trigger (USA) (En,Fr) | `46df8e72…` |
+| Frontend | RetroArch 1.22.2, built September 27, 2026 | `31936a0b…` |
+| DS core | melonDS DS 1.2.0 | `74ba0dcd…` |
+| SNES core | Snes9x 1.63 fae2fea | `8ed333ac…` |
+
+The campaign T1/T2 runs (October 16–17) used exactly these files.
+
 ## Common preconditions
 
 - Evidence covers the inspected US games only. ROM hashes and emulator builds
-  are recorded in [runtime harness qualification](../../data/runtime_harness_qualification.json),
+  are recorded above and in [runtime harness qualification](../../data/runtime_harness_qualification.json),
   [converted gameplay validation](converted-gameplay-validation.md) and
   [runtime validation](retroarch-runtime-validation.md).
 - September 28–29 blocks ran RetroArch 1.22.2 built September 27 (SHA-256
@@ -61,7 +77,8 @@ writes. Follow the [recovery steps](operator-guide.md#recover-after-an-interrupt
   wrapper; it reads the raw image at the start of the file.
 - The selected destination slot must have a valid checksum; other slots stay
   byte-identical whatever their state.
-- Story, location, keys and party availability come from the template unless an
+- Under the default campaign profiles, story, locations, keys and party availability
+  come from the source. Under `*.default` they come from the template unless an
   experimental profile owns a recorded transition. Real writes can emit bound
   restoration or story sidecars; the report's `sidecar_written` field records
   whether a file was written. Keep those files with their outputs.

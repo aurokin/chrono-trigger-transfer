@@ -80,8 +80,8 @@ time in a restoration sidecar beside the output. A later return trip uses it
 only if the source's play time, save count and EXP have not fallen below the
 exported values, restores each value only into a write it already plans, and
 only while the returning save still holds the exported value; a value changed
-in play wins. DS-only items and
-other state remain lost. See the [operator guide](../implementation/operator-guide.md#restoration-sidecars)
+in play wins. DS-only items left out or unequipped on SNES return the same way;
+other state remains lost. See the [operator guide](../implementation/operator-guide.md#restoration-sidecars)
 and [reverse representability](../implementation/reverse-representability.md).
 
 ## Preservation and validation

@@ -17,6 +17,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     encode_snes_name,
     write_snes_checksums,
 )
+from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, STATS
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 
@@ -186,3 +187,70 @@ def test_a_ds_only_item_that_cannot_return_is_reported(
     restoration = plan.sidecar_restorations[0]
     assert restoration.status == status and reason in restoration.reason
     assert plan.writes == writes
+
+
+_CRONO = "canonical.characters.Crono."
+_ARMOR = SidecarCapture(f"{_CRONO}equipment.armor", 0x1021, 0x5A, "DS-only gear")
+
+
+def _gear_source(armor: int) -> ChronoTriggerIr:
+    source = _source()
+    character = source.canonical["characters"]["Crono"]
+    character["equipment"] = {**character.get("equipment", {}), "armor": armor}
+    return source
+
+
+def _character_writes() -> tuple[PatchWrite, ...]:
+    values = {
+        **{f"stats.base_{stat}": 10 for stat in STATS},
+        **{field: 0 for field in DERIVED_FIELDS},
+        "level": 20,
+        "base_max_hp": 300,
+        "current_hp": 250,
+        "equipment.weapon": 0x0002,
+        "equipment.armor": 0x1000,
+        "equipment.helmet": 0x2000,
+        "equipment.accessory": 0x3000,
+    }
+    return tuple(_write(f"{_CRONO}{field}", "u16le", 2, value) for field, value in values.items())
+
+
+def test_ds_only_gear_is_re_equipped_with_ds_stats_when_the_slot_stayed_empty() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*_character_writes()), source=_gear_source(0x5A), entries=(_ARMOR,)
+    )
+
+    values = {k.removeprefix(_CRONO): v for k, v in _values(plan).items()}
+    assert values["equipment.armor"] == 0x1021
+    assert values["stats.current_power"] == 20  # base 10, armor power +10
+    assert values["stats.current_defense"] == 10 + 83
+    assert (values["max_hp"], values["current_hp"]) == (300, 250)
+    assert plan.sidecar_restorations[0].status == "restored"
+
+
+@pytest.mark.parametrize(
+    ("armor", "writes", "status"),
+    [
+        (0x5B, _character_writes(), "played_value_kept"),
+        (0x5A, _character_writes()[1:], "not_written"),
+    ],
+)
+def test_ds_only_gear_that_cannot_return_is_reported(
+    armor: int, writes: tuple[PatchWrite, ...], status: str
+) -> None:
+    plan = apply_sidecar_restoration(_plan(*writes), source=_gear_source(armor), entries=(_ARMOR,))
+
+    assert plan.writes == writes
+    assert plan.sidecar_restorations[0].status == status
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["canonical.characters.Crono.equipment.cape", "canonical.characters.Nobody.equipment.armor"],
+)
+def test_unknown_gear_fields_are_not_restorable(field: str) -> None:
+    entry = SidecarCapture(field, 0x1021, 0x5A, "r")
+
+    plan = apply_sidecar_restoration(_plan(), source=_source(), entries=(entry,))
+
+    assert plan.sidecar_restorations[0].status == "unsupported_field"

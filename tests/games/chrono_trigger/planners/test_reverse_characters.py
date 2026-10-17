@@ -13,8 +13,12 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     write_ds_slot_checksum,
 )
 from saveconv.games.chrono_trigger.adapters.snes import write_snes_checksums
+from saveconv.games.chrono_trigger.equipment_stats import derive
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
+from saveconv.games.chrono_trigger.planners.reverse_characters import (
+    DS_ONLY_GEAR_REASON,
+    ReverseCharactersPlanner,
+)
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
 
@@ -225,7 +229,7 @@ def test_blocked_character_reports_all_suppressed_source_values() -> None:
     character = source.canonical["characters"]["Crono"]
     equipment = character.get("equipment")
     assert equipment is not None
-    equipment["accessory"] = 0x3030
+    equipment["accessory"] = 0x3031  # unused DS ID
 
     losses = {loss.field: loss.source_value for loss in _plan(source).losses}
 
@@ -233,3 +237,52 @@ def test_blocked_character_reports_all_suppressed_source_values() -> None:
     assert losses["canonical.characters.Crono.level"] == 8
     assert losses["canonical.characters.Crono.stats.current_attack"] == 0
     assert losses["canonical.characters.Crono.current_hp"] == 100
+
+
+def _with_ds_only_armor() -> ChronoTriggerIr:
+    source = _source()
+    character = source.canonical["characters"]["Crono"]
+    equipment = character.get("equipment")
+    assert equipment is not None
+    equipment["armor"] = 0x1021  # DS-only: defense 83, power +10
+    character["current_hp"] = 130
+    return source
+
+
+def test_ds_only_gear_is_unequipped_with_stats_recomputed_and_captured() -> None:
+    source = _with_ds_only_armor()
+    character = source.canonical["characters"]["Crono"]
+    prefix = "canonical.characters.Crono."
+
+    plan = _plan(source)
+
+    values = {w.field.removeprefix(prefix): w.value_preview for w in plan.writes}
+    inputs = {
+        "level": 8,
+        "base_max_hp": 120,
+        **{f"stats.{k}": v for k, v in character.get("stats", {}).items() if v is not None},
+        **{f"equipment.{k}": v for k, v in character.get("equipment", {}).items() if v},
+        "equipment.armor": 0x1000,
+    }
+    expected = derive("Crono", inputs, "snes")
+    assert values["equipment.armor"] == 0x5A
+    assert {field: values[field] for field in expected} == expected
+    assert values["current_hp"] == expected["max_hp"] == 120
+    loss = next(loss for loss in plan.losses if loss.field == f"{prefix}equipment.armor")
+    assert loss.reason == DS_ONLY_GEAR_REASON
+    assert [(c.field, c.original_value, c.exported_value) for c in plan.sidecar_captures] == [
+        (f"{prefix}equipment.armor", 0x1021, 0x5A)
+    ]
+
+
+def test_ds_only_gear_preserves_the_character_when_stats_cannot_be_recomputed() -> None:
+    source = _with_ds_only_armor()
+    source.confidence["canonical.characters.Crono.stats.base_power"] = "unknown"
+
+    plan = _plan(source)
+
+    assert not any(write.field.startswith("canonical.characters.Crono.") for write in plan.writes)
+    assert plan.sidecar_captures == ()
+    assert any(
+        feature.field == "canonical.characters.Crono" for feature in plan.preserved_target_features
+    )

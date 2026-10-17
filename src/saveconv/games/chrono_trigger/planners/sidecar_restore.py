@@ -26,7 +26,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     SnesAdapterError,
     encode_snes_name,
 )
-from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
+from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 
 _IrGetter = Callable[[ChronoTriggerIr], object]
 
@@ -137,6 +138,56 @@ def _restore_ds_only(
     return writes, "restored", "DS-only item returned to the first free entry of its category"
 
 
+_GEAR_SLOTS = ("weapon", "armor", "helmet", "accessory")
+
+
+def _gear_field(field: str) -> tuple[str, str] | None:
+    """The character and slot of a ``canonical.characters.<name>.equipment.<slot>`` field."""
+
+    parts = field.split(".")
+    if len(parts) != 5 or parts[:2] != ["canonical", "characters"] or parts[3] != "equipment":
+        return None
+    name, slot = parts[2], parts[4]
+    return (name, slot) if name in CHARACTER_NAMES and slot in _GEAR_SLOTS else None
+
+
+def _restore_gear(
+    plan: ConversionPlan, source: ChronoTriggerIr, entry: SidecarCapture, name: str, slot: str
+) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, object, str]:
+    """Re-equip DS-only gear unequipped on SNES, if the slot is still empty there, and
+    recompute the character's menu-derived stats as the DS equip routine does."""
+
+    character = cast(CharacterCanonicalDict, source.canonical["characters"][name])
+    returning = character.get("equipment", {}).get(slot)
+    if returning != entry.exported_value:
+        return plan.writes, "played_value_kept", returning, (
+            "the slot was re-equipped on the other platform; the played value wins"
+        )
+    prefix = f"canonical.characters.{name}."
+    values = {
+        field: write.value_preview
+        for write in plan.writes
+        if (field := write.field.removeprefix(prefix)) != write.field
+    }
+    needed = (*INPUT_FIELDS, *DERIVED_FIELDS, "current_hp")
+    if not all(isinstance(values.get(field), int) for field in needed):
+        return plan.writes, "not_written", returning, (
+            "the returning plan does not write this character's gear and stats"
+        )
+    inputs = {field: cast(int, values[field]) for field in needed}
+    inputs[f"equipment.{slot}"] = cast(int, entry.original_value)
+    derived: dict[str, int] = derive(name, inputs, "ds")
+    derived["current_hp"] = min(inputs["current_hp"], derived["max_hp"])
+    derived[f"equipment.{slot}"] = inputs[f"equipment.{slot}"]
+    writes = tuple(
+        replace(write, value_preview=derived[field])
+        if (field := write.field.removeprefix(prefix)) in derived and field != write.field
+        else write
+        for write in plan.writes
+    )
+    return writes, "restored", returning, "DS-only gear re-equipped; derived stats recomputed"
+
+
 def _restore_entry(
     plan: ConversionPlan,
     source: ChronoTriggerIr,
@@ -157,6 +208,9 @@ def _restore_entry(
     if entry.field.startswith(_DS_ONLY_PREFIX):
         writes, status, reason = _restore_ds_only(plan, entry)
         return writes, outcome(status, 0, reason)
+    if gear := _gear_field(entry.field):
+        writes, status, returning, reason = _restore_gear(plan, source, entry, *gear)
+        return writes, outcome(status, returning, reason)
     restorable = _RESTORABLE.get(entry.field)
     if restorable is None:
         return plan.writes, outcome("unsupported_field", None, "field is not restorable")

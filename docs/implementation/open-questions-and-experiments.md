@@ -30,8 +30,9 @@ These should not reappear as first-priority offset hunts:
 
 - **Shared item IDs:** the crosswalk and ordinary-inventory writers exist in
   both directions. DS entries are `u16 id + u8 count + one opaque byte`.
-  Shared mapping does not make DS-exclusive items representable on SNES or
-  grant ordinary profiles ownership of key progression. See the
+  Shared mapping does not make DS-exclusive items representable on SNES (they
+  are left out and sidecar-restored) or grant ordinary profiles ownership of key
+  progression. See the
   [inventory contract](inventory-merge-design.md).
 - **Character status:** HP/MP, level, EXP, next-level distance, growth baselines
   and combat fields are mapped. The old status/MP/EXP archive interpretations

@@ -182,6 +182,45 @@ it in both directions. A stashed DS-only item cannot go to SNES and is refused.
 - **Not played:** recovering the gear on the converted platform (the consumer of the
   stash).
 
+## DS-only items (M8)
+
+A DS save can hold items the SNES version lacks. The DS item tables list 31 DS-only
+equippable items (weapons `0x5A..0x64`, armor `0x1021..0x1027`, helmets `0x2019..0x201C`,
+accessories `0x3028..0x3030`); weapons `0x56..0x59` and the IDs past each range are unused.
+Going to SNES:
+
+- DS-only bag and key items are left out, each reported as a loss and captured in the
+  restoration sidecar. On the way back the return plan puts each one in the first free
+  entry of its category, unless the destination already holds it.
+- DS-only gear is unequipped to the SNES placeholder. The character's current stats,
+  attack, defense and max HP are recomputed for the remaining gear, and current HP is
+  lowered to the new max. On the way back the gear is re-equipped if the SNES slot is
+  still empty, and the DS stats are recomputed with it.
+- A DS destination keeps its own DS-only bag and key items.
+
+The recompute follows the menu routines of both ROMs (SNES `C2916E`, DS `0x0202B5E8`):
+base stats plus every item's stat bonus, with speed capped at 16 and other stats at 99;
+attack by character (Ayla's from a level table); defense from stamina plus armor and helmet;
+max HP with the earring bonuses. Item contributions are in
+`src/saveconv/data/equipment_stats.json`. The formula reproduces the stored derived stats of
+every character in all 159 corpus saves on both platforms
+([test](../../tests/games/chrono_trigger/test_equipment_stats.py)); a wider static check
+matched 1696 SNES records and every native DS record, including 96 wearing DS-only gear.
+
+- **T1:** the public GameFAQs DS save `18486` (three save-point field saves, every
+  character in DS-only gear, 35 DS-only bag items) converts to SNES under the default
+  campaign profile in all three slots. Converted back onto the original DS save, and onto
+  a native DS template at `6C`, every character's gear, stats and HP and the whole bag equal
+  the original.
+- **T2:** slots 1 and 2 of that save, converted to SNES, load, move, save in game and
+  reload ([results](../../data/campaign_smoke_results.json), `ds_only_gear`). Saving opens
+  the SNES menu, which recomputes every character's stats; the character records the game
+  saved equal the converted ones byte for byte.
+- **Not covered:** a DS-only item in the Blackbird stash still refuses. Converting a SNES
+  save onto a DS template whose characters wear DS-only gear overwrites that gear unless a
+  sidecar re-equips it. Gold Earring and Third Eye appear in no save; their handling comes
+  from the code alone.
+
 ## Not verified
 
 - Story consumers beyond load, movement, save and reload.

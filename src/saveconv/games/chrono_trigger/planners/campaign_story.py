@@ -44,6 +44,7 @@ from saveconv.games.chrono_trigger.planners.player_state_guard import (
     CHARACTER_FIELDS,
     player_transfer_failure,
 )
+from saveconv.games.chrono_trigger.planners.reverse_characters import DS_ONLY_GEAR_REASON
 from saveconv.games.chrono_trigger.planners.source_inventory import (
     DS_ONLY_REASON,
     KEY_LOSS_REASON,
@@ -74,6 +75,8 @@ _PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
 _SAVE_COUNT: Final[str] = "canonical.resources.save_count"
 _DS_KEY_PREFIX: Final[int] = 0x5
+# Reported, sidecar-captured losses of things the target platform cannot hold.
+_PLATFORM_LIMIT_REASONS: Final[frozenset[str]] = frozenset({DS_ONLY_REASON, DS_ONLY_GEAR_REASON})
 _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
     "checkpoint",
     "fair_history",
@@ -194,14 +197,15 @@ def apply_campaign_story(
     # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
     carried, magic_failures = story_magic_tech_plan(plan, source_ir, target)
     carried = _without_replaced_losses(carried)
-    # A save count clamped to the DS maximum and DS-only items left out on SNES stay reported,
-    # sidecar-captured losses; the platform cannot hold them, so they do not block the story.
+    # A save count clamped to the DS maximum and DS-only items left out or unequipped on SNES
+    # stay reported, sidecar-captured losses; the platform cannot hold them, so they do not
+    # block the story.
     guarded = replace(
         carried,
         losses=tuple(
             loss
             for loss in carried.losses
-            if loss.field != _SAVE_COUNT and loss.reason != DS_ONLY_REASON
+            if loss.field != _SAVE_COUNT and loss.reason not in _PLATFORM_LIMIT_REASONS
         ),
     )
     player = player_transfer_failure(guarded, target, profile, "Campaign story")

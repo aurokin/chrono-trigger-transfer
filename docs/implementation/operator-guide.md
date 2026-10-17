@@ -49,6 +49,12 @@ campaign conversion names that fallback in its error. The ids
 - The source must be saved on the world map or on a save point, at any point up to
   the final battle. During the Blackbird confiscation the stashed gear is translated
   between the platforms' encodings; a stashed DS-only item cannot go to SNES.
+- DS-only items cannot exist on SNES. Going to SNES they are left out of the bag,
+  and DS-only gear is unequipped with the character's stats recomputed for the gear
+  that is left (as the SNES menu would). The report lists each item as a loss, and the
+  sidecar keeps it: converting the SNES save back to DS re-equips the gear if that slot
+  is still empty and puts bag items in the first free entry of their category. A DS
+  destination keeps its own DS-only bag and key items.
 - The report's `story.stage` is `campaign`, and `story.writes` lists every story write.
   SNES save counts above 99 clamp to the DS maximum and are reported as a loss; the
   restoration sidecar written next to `--out` restores them on a later return.
@@ -195,8 +201,9 @@ unsaved emulator memory; resume from a preserved normal save.
 `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` keep values the destination
 cannot hold, so the return trip can put them back. Restorable values are
 character and Epoch names (unrepresentable names, and DS full-width text narrowed
-for SNES), plus DS gold, save count and time above the SNES limits. DS-only items,
-sub-second SNES time and other reported losses are not restorable.
+for SNES), DS gold, save count and time above the SNES limits, and DS-only items:
+bag and key items left out on SNES and gear unequipped there. Sub-second SNES time
+and other reported losses are not restorable.
 
 - A real write with such values also writes `<--out name>.saveconv.sidecar.json`,
   e.g. `result.srm.saveconv.sidecar.json`

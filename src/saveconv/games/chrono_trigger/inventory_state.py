@@ -14,7 +14,6 @@ from saveconv.games.chrono_trigger.crosswalk import (
     CONSUMABLE_SHARED_COUNT,
     HELMET_SHARED_COUNT,
     KEY_ITEM_SHARED_COUNT,
-    WEAPON_RANGE,
     categorize_snes_id,
     ds_to_snes_shared_item,
     snes_to_ds_item,
@@ -93,25 +92,28 @@ def _inspect_entry(
 
 
 # DS inventory IDs carry their category in the top nibble (crosswalk DS_*_PREFIX) and an
-# index in the low byte; indices past the shared range are items the SNES version lacks.
-_DS_SHARED_LAST: dict[str, tuple[int, int]] = {
-    "weapon": (0x0, WEAPON_RANGE[1]),
-    "armor": (0x1, ARMOR_SHARED_COUNT),
-    "helmet": (0x2, HELMET_SHARED_COUNT),
-    "accessory": (0x3, ACCESSORY_SHARED_COUNT),
-    "consumable": (0x4, CONSUMABLE_SHARED_COUNT),
-    "key_item": (0x5, KEY_ITEM_SHARED_COUNT),
+# index in the low byte. Per category: the prefix, the last index the SNES version shares or
+# leaves unused, and the last DS-only index. The DS-only equipment ranges come from the DS
+# ROM's item tables (saveconv/data/equipment_stats.json); weapons 0x56..0x59 and the entries
+# past each equipment range are unused. Consumable and key ranges have no upper bound yet.
+_DS_ONLY_RANGE: dict[str, tuple[int, int, int]] = {
+    "weapon": (0x0, 0x59, 0x64),
+    "armor": (0x1, ARMOR_SHARED_COUNT, 0x27),
+    "helmet": (0x2, HELMET_SHARED_COUNT, 0x1C),
+    "accessory": (0x3, ACCESSORY_SHARED_COUNT, 0x30),
+    "consumable": (0x4, CONSUMABLE_SHARED_COUNT, 0xFF),
+    "key_item": (0x5, KEY_ITEM_SHARED_COUNT, 0xFF),
 }
 
 
 def ds_exclusive(item_id: int, category: str | None) -> bool:
-    """Whether a DS item ID lies past the SNES-shared range of its own category. IDs inside
-    the range without an SNES equivalent (dummy slots) are not counted as DS-exclusive."""
+    """Whether a DS item ID is one of the items only the DS version has. IDs inside the shared
+    range without an SNES equivalent (dummy slots) and unused IDs are not DS-exclusive."""
 
-    if category not in _DS_SHARED_LAST or item_id & 0x0F00:
+    if category not in _DS_ONLY_RANGE or item_id & 0x0F00:
         return False
-    prefix, last = _DS_SHARED_LAST[category]
-    return item_id >> 12 == prefix and (item_id & 0xFF) > last
+    prefix, shared_last, last = _DS_ONLY_RANGE[category]
+    return item_id >> 12 == prefix and shared_last < (item_id & 0xFF) <= last
 
 
 def mask_ordinary_inventory(

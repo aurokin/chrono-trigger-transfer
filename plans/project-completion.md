@@ -1,6 +1,6 @@
 # Completion milestones
 
-Updated October 16, 2026. [Process](process.md) · [Handoff](handoff.md) ·
+Updated October 17, 2026. [Process](process.md) · [Handoff](handoff.md) ·
 [Status](../docs/overview/project-status.md) · [Task board](task-board.yaml)
 
 The target is ordinary SNES ↔ DS continuation of the shared campaign, from the
@@ -52,8 +52,10 @@ M8 policy, not by full gameplay acceptance.
   DS-only region (`0x2138` era mask, `0x2166`, registries, Extras, Arena,
   DS-exclusive dungeons), each with a sidecar round-trip test. *Progress (Oct 16):*
   DS-only event bits identified from both ROMs and kept template-owned; DS join and
-  era bytes derived; save count clamped. Remaining: `0x2056..0x205D`, the late
-  script block, registries and Extras.
+  era bytes derived; save count clamped. *(Oct 17):* DS-only items and gear are left
+  off SNES (gear unequipped, stats recomputed from ROM formulas), reported and
+  sidecar-restored on return. Remaining: `0x2056..0x205D`, the late script block,
+  registries and Extras.
 - [ ] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.

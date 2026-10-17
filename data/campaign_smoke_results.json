@@ -4860,5 +4860,28 @@
         "moved": "left:24"
       }
     ]
+  },
+  "ds_only_gear": {
+    "sessions": "local-data/runtime-probe/t2-dsonly-gear-20261017/",
+    "source": "public GameFAQs DS save 18486 (save-point field saves, every character in DS-only gear)",
+    "note": "After the in-game save (which opens the menu and recomputes stats), the saved character records equal the converted ones byte for byte.",
+    "cases": [
+      {
+        "point": "gamefaqs18486_s1",
+        "direction": "ds-to-snes",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "characters_after_in_game_save": "identical"
+      },
+      {
+        "point": "gamefaqs18486_s2",
+        "direction": "ds-to-snes",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "characters_after_in_game_save": "identical"
+      }
+    ]
   }
 }

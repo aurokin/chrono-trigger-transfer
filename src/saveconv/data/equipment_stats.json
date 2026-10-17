@@ -1,0 +1,734 @@
+{
+ "description": "Menu stat contributions of equipment, keyed by DS item ID (SNES items map through the crosswalk; shared items are identical on both ROMs). Derived from the US ROMs: SNES compute routine C2916E, DS 0x0202B5E8; boost table SNES CC29D7 / DS 0x0205FB94. Reproduces the stored derived stats of every native save in local-data on both platforms. Items absent from 'items' contribute nothing.",
+ "stat_caps": {
+  "power": 99,
+  "speed": 16,
+  "stamina": 99,
+  "hit": 99,
+  "evade": 99,
+  "magic": 99,
+  "magdef": 99
+ },
+ "ayla_attack_by_level": [
+  0,
+  0,
+  0,
+  1,
+  3,
+  5,
+  7,
+  9,
+  12,
+  16,
+  20,
+  24,
+  28,
+  33,
+  39,
+  45,
+  51,
+  57,
+  64,
+  72,
+  80,
+  88,
+  96,
+  105,
+  115,
+  125,
+  135,
+  145,
+  156,
+  168,
+  180,
+  192,
+  204,
+  217,
+  231,
+  245,
+  259,
+  273,
+  288,
+  304,
+  320,
+  336,
+  352,
+  369,
+  387,
+  405,
+  423,
+  441,
+  460,
+  480,
+  500,
+  520,
+  540,
+  561,
+  583,
+  605,
+  627,
+  649,
+  672,
+  696,
+  720,
+  744,
+  768,
+  793,
+  819,
+  845,
+  871,
+  897,
+  924,
+  952,
+  980,
+  1008,
+  1036,
+  1065,
+  1095,
+  1125,
+  1155,
+  1185,
+  1216,
+  1248,
+  1280,
+  1312,
+  1344,
+  1377,
+  1411,
+  1445,
+  1479,
+  1513,
+  1548,
+  1584,
+  1620,
+  1656,
+  1692,
+  1729,
+  1767,
+  1805,
+  1843,
+  1881,
+  1920,
+  1960
+ ],
+ "max_hp_bonus_shift": {
+  "0x300C": 2,
+  "0x300D": 1
+ },
+ "third_eye": "0x3014",
+ "items": {
+  "0x0001": {
+   "attack": 3
+  },
+  "0x0002": {
+   "attack": 7
+  },
+  "0x0003": {
+   "attack": 15
+  },
+  "0x0004": {
+   "attack": 20
+  },
+  "0x0005": {
+   "attack": 30,
+   "bonus": {
+    "magic": 2
+   }
+  },
+  "0x0006": {
+   "attack": 40
+  },
+  "0x0007": {
+   "attack": 50
+  },
+  "0x0008": {
+   "attack": 70
+  },
+  "0x0009": {
+   "attack": 90
+  },
+  "0x000A": {
+   "attack": 110
+  },
+  "0x000B": {
+   "attack": 125
+  },
+  "0x000C": {
+   "attack": 135
+  },
+  "0x000D": {
+   "attack": 150
+  },
+  "0x000E": {
+   "attack": 170
+  },
+  "0x000F": {
+   "attack": 25
+  },
+  "0x0010": {
+   "attack": 43,
+   "bonus": {
+    "speed": 2
+   }
+  },
+  "0x0011": {
+   "attack": 3
+  },
+  "0x0012": {
+   "attack": 15
+  },
+  "0x0013": {
+   "attack": 20
+  },
+  "0x0014": {
+   "attack": 25
+  },
+  "0x0015": {
+   "attack": 40
+  },
+  "0x0016": {
+   "attack": 60
+  },
+  "0x0017": {
+   "attack": 80
+  },
+  "0x0018": {
+   "attack": 100
+  },
+  "0x0019": {
+   "attack": 180
+  },
+  "0x001A": {
+   "attack": 140
+  },
+  "0x001F": {
+   "attack": 5
+  },
+  "0x0020": {
+   "attack": 7
+  },
+  "0x0021": {
+   "attack": 15
+  },
+  "0x0022": {
+   "attack": 20
+  },
+  "0x0023": {
+   "attack": 25
+  },
+  "0x0024": {
+   "attack": 40
+  },
+  "0x0025": {
+   "attack": 60
+  },
+  "0x0026": {
+   "attack": 80
+  },
+  "0x0027": {
+   "attack": 110
+  },
+  "0x0028": {
+   "attack": 250
+  },
+  "0x0029": {
+   "attack": 60
+  },
+  "0x002E": {
+   "attack": 20
+  },
+  "0x002F": {
+   "attack": 25
+  },
+  "0x0030": {
+   "attack": 30
+  },
+  "0x0031": {
+   "attack": 40
+  },
+  "0x0032": {
+   "attack": 50
+  },
+  "0x0033": {
+   "attack": 70
+  },
+  "0x0034": {
+   "attack": 90
+  },
+  "0x0035": {
+   "attack": 105
+  },
+  "0x0036": {
+   "attack": 120
+  },
+  "0x0037": {
+   "attack": 135
+  },
+  "0x0038": {
+   "attack": 150
+  },
+  "0x0039": {
+   "attack": 1
+  },
+  "0x003B": {
+   "attack": 6
+  },
+  "0x003C": {
+   "attack": 10
+  },
+  "0x003D": {
+   "attack": 75
+  },
+  "0x003E": {
+   "attack": 90
+  },
+  "0x003F": {
+   "attack": 105
+  },
+  "0x0040": {
+   "attack": 120,
+   "bonus": {
+    "magic": 4
+   }
+  },
+  "0x0041": {
+   "attack": 135
+  },
+  "0x0042": {
+   "attack": 200
+  },
+  "0x0043": {
+   "attack": 120
+  },
+  "0x0044": {},
+  "0x0045": {},
+  "0x0046": {},
+  "0x0047": {},
+  "0x0048": {},
+  "0x004B": {
+   "attack": 120
+  },
+  "0x004C": {
+   "attack": 135
+  },
+  "0x004D": {
+   "attack": 150
+  },
+  "0x004E": {
+   "attack": 160
+  },
+  "0x004F": {
+   "attack": 1
+  },
+  "0x0053": {
+   "attack": 145,
+   "bonus": {
+    "speed": 3
+   }
+  },
+  "0x0054": {
+   "attack": 155
+  },
+  "0x0055": {
+   "attack": 220
+  },
+  "0x005A": {
+   "attack": 160
+  },
+  "0x005B": {
+   "attack": 150
+  },
+  "0x005C": {
+   "attack": 140,
+   "bonus": {
+    "speed": 3
+   }
+  },
+  "0x005D": {
+   "attack": 160,
+   "bonus": {
+    "power": 5
+   }
+  },
+  "0x005E": {
+   "attack": 170
+  },
+  "0x005F": {
+   "attack": 155
+  },
+  "0x0060": {
+   "attack": 240
+  },
+  "0x0061": {},
+  "0x0062": {},
+  "0x0063": {},
+  "0x0064": {
+   "attack": 180
+  },
+  "0x1001": {
+   "defense": 5
+  },
+  "0x1002": {
+   "defense": 10
+  },
+  "0x1003": {
+   "defense": 16
+  },
+  "0x1004": {
+   "defense": 18
+  },
+  "0x1005": {
+   "defense": 25
+  },
+  "0x1006": {
+   "defense": 32
+  },
+  "0x1007": {
+   "defense": 39
+  },
+  "0x1008": {
+   "defense": 45
+  },
+  "0x1009": {
+   "defense": 45,
+   "bonus": {
+    "magdef": 5
+   }
+  },
+  "0x100A": {
+   "defense": 54
+  },
+  "0x100B": {
+   "defense": 52
+  },
+  "0x100C": {
+   "defense": 63,
+   "bonus": {
+    "magdef": 5
+   }
+  },
+  "0x100D": {
+   "defense": 64
+  },
+  "0x100E": {
+   "defense": 71
+  },
+  "0x100F": {
+   "defense": 75
+  },
+  "0x1010": {
+   "defense": 80,
+   "bonus": {
+    "magdef": 10
+   }
+  },
+  "0x1011": {
+   "defense": 82
+  },
+  "0x1012": {
+   "defense": 99
+  },
+  "0x1013": {
+   "defense": 85,
+   "bonus": {
+    "magdef": 10
+   }
+  },
+  "0x1014": {
+   "defense": 78
+  },
+  "0x1015": {
+   "defense": 76
+  },
+  "0x1016": {
+   "defense": 84
+  },
+  "0x1017": {
+   "defense": 70
+  },
+  "0x1018": {
+   "defense": 70
+  },
+  "0x1019": {
+   "defense": 70
+  },
+  "0x101A": {
+   "defense": 70
+  },
+  "0x101B": {
+   "defense": 45
+  },
+  "0x101C": {
+   "defense": 45
+  },
+  "0x101D": {
+   "defense": 45
+  },
+  "0x101E": {
+   "defense": 45
+  },
+  "0x101F": {
+   "defense": 33,
+   "bonus": {
+    "speed": 2
+   }
+  },
+  "0x1020": {
+   "defense": 79,
+   "bonus": {
+    "speed": 3
+   }
+  },
+  "0x1021": {
+   "defense": 83,
+   "bonus": {
+    "power": 10
+   }
+  },
+  "0x1022": {
+   "defense": 82,
+   "bonus": {
+    "magic": 10
+   }
+  },
+  "0x1023": {
+   "defense": 88,
+   "bonus": {
+    "power": 3,
+    "speed": 3
+   }
+  },
+  "0x1024": {
+   "defense": 88,
+   "bonus": {
+    "stamina": 10,
+    "magdef": 10
+   }
+  },
+  "0x1025": {
+   "defense": 90
+  },
+  "0x1026": {
+   "defense": 92
+  },
+  "0x1027": {
+   "defense": 90,
+   "bonus": {
+    "magdef": 20
+   }
+  },
+  "0x2001": {
+   "defense": 3
+  },
+  "0x2002": {
+   "defense": 8
+  },
+  "0x2003": {
+   "defense": 14
+  },
+  "0x2004": {
+   "defense": 17
+  },
+  "0x2005": {
+   "defense": 18
+  },
+  "0x2006": {
+   "defense": 20
+  },
+  "0x2007": {
+   "defense": 23
+  },
+  "0x2008": {
+   "defense": 25
+  },
+  "0x2009": {
+   "defense": 29
+  },
+  "0x200A": {
+   "defense": 33
+  },
+  "0x200B": {
+   "defense": 40,
+   "bonus": {
+    "magdef": 9
+   }
+  },
+  "0x200C": {
+   "defense": 29
+  },
+  "0x200D": {
+   "defense": 35
+  },
+  "0x200E": {
+   "defense": 42,
+   "bonus": {
+    "speed": 1
+   }
+  },
+  "0x200F": {
+   "defense": 38
+  },
+  "0x2010": {
+   "defense": 24,
+   "bonus": {
+    "magdef": 10
+   }
+  },
+  "0x2011": {
+   "defense": 30
+  },
+  "0x2012": {
+   "defense": 30
+  },
+  "0x2013": {
+   "defense": 30
+  },
+  "0x2014": {
+   "defense": 36
+  },
+  "0x2015": {
+   "defense": 45
+  },
+  "0x2016": {
+   "defense": 35
+  },
+  "0x2017": {
+   "defense": 35
+  },
+  "0x2018": {
+   "defense": 35
+  },
+  "0x2019": {
+   "defense": 36,
+   "bonus": {
+    "power": 5
+   }
+  },
+  "0x201A": {
+   "defense": 35,
+   "bonus": {
+    "magic": 5
+   }
+  },
+  "0x201B": {
+   "defense": 40
+  },
+  "0x201C": {
+   "defense": 36
+  },
+  "0x3001": {
+   "bonus": {
+    "speed": 1
+   }
+  },
+  "0x3002": {
+   "bonus": {
+    "hit": 2
+   }
+  },
+  "0x3003": {
+   "bonus": {
+    "power": 2
+   }
+  },
+  "0x3004": {
+   "bonus": {
+    "stamina": 2
+   }
+  },
+  "0x3005": {
+   "bonus": {
+    "magic": 2
+   }
+  },
+  "0x3006": {},
+  "0x3007": {
+   "bonus": {
+    "speed": 3
+   }
+  },
+  "0x3008": {
+   "bonus": {
+    "hit": 10
+   }
+  },
+  "0x3009": {
+   "bonus": {
+    "power": 6
+   }
+  },
+  "0x300A": {
+   "bonus": {
+    "magic": 6
+   }
+  },
+  "0x300B": {
+   "bonus": {
+    "magdef": 10
+   }
+  },
+  "0x300C": {},
+  "0x300D": {},
+  "0x300E": {},
+  "0x300F": {},
+  "0x3010": {},
+  "0x3011": {},
+  "0x3012": {},
+  "0x3013": {},
+  "0x3014": {},
+  "0x3015": {},
+  "0x3016": {},
+  "0x3017": {},
+  "0x3018": {
+   "bonus": {
+    "power": 4
+   }
+  },
+  "0x3019": {
+   "bonus": {
+    "speed": 2
+   }
+  },
+  "0x301A": {},
+  "0x301B": {},
+  "0x301C": {},
+  "0x301D": {},
+  "0x301E": {},
+  "0x301F": {},
+  "0x3020": {
+   "bonus": {
+    "stamina": 6
+   }
+  },
+  "0x3021": {
+   "bonus": {
+    "magdef": 12
+   }
+  },
+  "0x3022": {
+   "bonus": {
+    "magic": 5,
+    "magdef": 5
+   }
+  },
+  "0x3023": {
+   "bonus": {
+    "power": 10,
+    "stamina": 10
+   }
+  },
+  "0x3024": {},
+  "0x3025": {},
+  "0x3026": {},
+  "0x3027": {},
+  "0x3028": {},
+  "0x3029": {},
+  "0x302A": {},
+  "0x302B": {},
+  "0x302C": {},
+  "0x302D": {},
+  "0x302E": {},
+  "0x302F": {},
+  "0x3030": {}
+ }
+}

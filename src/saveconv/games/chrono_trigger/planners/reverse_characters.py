@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import cast
+from dataclasses import replace
+from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
@@ -10,6 +11,7 @@ from saveconv.core.plans.conversion_plan import (
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
+    SidecarCapture,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
@@ -18,7 +20,9 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     CHARACTER_BLOCK_SIZE,
     CHARACTER_NAMES,
 )
-from saveconv.games.chrono_trigger.crosswalk import ds_slot_equipment_to_snes
+from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT, ds_slot_equipment_to_snes
+from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
+from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
     character_preservation_losses,
@@ -28,6 +32,9 @@ from saveconv.games.chrono_trigger.planners.character_fields import (
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
 from saveconv.games.chrono_trigger.planners.techs import emit_tech_state
 
+DS_ONLY_GEAR_REASON: Final[str] = (
+    "DS-only gear unequipped on SNES; kept in the restoration sidecar"
+)
 _EQUIPMENT_OFFSETS = {"helmet": 0x27, "armor": 0x28, "weapon": 0x29, "accessory": 0x2A}
 _STAT_OFFSETS = {
     "base_power": 0x0B,
@@ -91,6 +98,7 @@ class ReverseCharactersPlanner:
         losses: list[PlanLoss] = []
         issues: list[PlanIssue] = []
         preserved: list[PreservedTargetFeature] = []
+        captures: list[SidecarCapture] = []
         loadouts_safe = True
         for index, name in enumerate(CHARACTER_NAMES):
             character = cast(CharacterCanonicalDict, source.canonical["characters"][name])
@@ -98,7 +106,13 @@ class ReverseCharactersPlanner:
                 loadouts_safe = False
                 continue
             block = CHARACTER_BLOCK_OFFSET + index * CHARACTER_BLOCK_SIZE
-            equipment_writes, equipment_losses = _map_equipment(source, name, character, block)
+            equipment_writes, equipment_losses, unequipped = _map_equipment(
+                source, name, character, block
+            )
+            if unequipped and not _derivable(source, name, character):
+                equipment_losses.extend(
+                    _equipment_loss(name, slot, value) for slot, value in unequipped.items()
+                )
             equipment_losses.extend(_invalid_exp_losses(source, name, character))
             reason = progression_preservation_reason(source, name, character)
             if equipment_losses or reason is not None:
@@ -131,8 +145,13 @@ class ReverseCharactersPlanner:
                     )
                 )
                 continue
-            writes.extend(equipment_writes)
-            _append_confirmed_fields(source, name, character, block, writes, preserved)
+            character_writes = list(equipment_writes)
+            _append_confirmed_fields(source, name, character, block, character_writes, preserved)
+            if unequipped:
+                character_writes = _rederived(name, character, unequipped, character_writes)
+                losses.extend(_unequipped_losses(name, unequipped))
+                captures.extend(_unequipped_captures(name, unequipped))
+            writes.extend(character_writes)
 
         emit_tech_state(
             source=source,
@@ -152,6 +171,7 @@ class ReverseCharactersPlanner:
             losses=tuple(losses),
             issues=tuple(issues),
             preserved_target_features=tuple(preserved),
+            sidecar_captures=tuple(captures),
         )
 
 
@@ -173,33 +193,44 @@ def _invalid_exp_losses(
     ]
 
 
+def _equipment_loss(name: str, slot: str, value: int | None) -> PlanLoss:
+    return PlanLoss(
+        field=f"canonical.characters.{name}.equipment.{slot}",
+        class_="lossy",
+        reason="equipment lacks a confirmed same-category SNES equivalent",
+        source_value=value,
+    )
+
+
 def _map_equipment(
     source: ChronoTriggerIr,
     name: str,
     character: CharacterCanonicalDict,
     block: int,
-) -> tuple[list[PatchWrite], list[PlanLoss]]:
+) -> tuple[list[PatchWrite], list[PlanLoss], dict[str, int]]:
+    """SNES equipment writes, the losses, and the DS-only gear (by slot) left unequipped:
+    a DS-only item becomes the slot's SNES placeholder."""
+
     equipment = character.get("equipment", {})
     writes: list[PatchWrite] = []
     losses: list[PlanLoss] = []
+    unequipped: dict[str, int] = {}
     for slot, offset in _EQUIPMENT_OFFSETS.items():
         value = equipment.get(slot)
-        snes_id = (
-            None
-            if value is None
-            else 0
-            if value == 0
-            else ds_slot_equipment_to_snes(slot, value)
-        )
-        if not field_is_confirmed(source, name, f"equipment.{slot}") or snes_id is None:
-            losses.append(
-                PlanLoss(
-                    field=f"canonical.characters.{name}.equipment.{slot}",
-                    class_="lossy",
-                    reason="equipment lacks a confirmed same-category SNES equivalent",
-                    source_value=value,
-                )
+        confirmed = field_is_confirmed(source, name, f"equipment.{slot}")
+        if confirmed and value is not None and ds_exclusive(value, slot):
+            unequipped[slot] = value
+            snes_id = EMPTY_EQUIPMENT[slot][0]
+        else:
+            snes_id = (
+                None
+                if value is None
+                else 0
+                if value == 0
+                else ds_slot_equipment_to_snes(slot, value)
             )
+        if not confirmed or snes_id is None:
+            losses.append(_equipment_loss(name, slot, value))
             continue
         writes.append(
             PatchWrite(
@@ -212,7 +243,78 @@ def _map_equipment(
                 value_preview=snes_id,
             )
         )
-    return writes, losses
+    return writes, losses, unequipped
+
+
+def _values(character: CharacterCanonicalDict) -> dict[str, int | None]:
+    """A character's fields by path relative to ``canonical.characters.<name>``."""
+
+    values: dict[str, int | None] = {
+        "level": character.get("level"),
+        "base_max_hp": character.get("base_max_hp"),
+        "max_hp": character.get("max_hp"),
+        "current_hp": character.get("current_hp"),
+    }
+    values.update({f"stats.{k}": v for k, v in character.get("stats", {}).items()})
+    values.update({f"equipment.{k}": v for k, v in character.get("equipment", {}).items()})
+    return values
+
+
+def _derivable(source: ChronoTriggerIr, name: str, character: CharacterCanonicalDict) -> bool:
+    """Whether every input and output of the stat recompute is confirmed in the source."""
+
+    values = _values(character)
+    return all(
+        values.get(field) is not None and field_is_confirmed(source, name, field)
+        for field in (*INPUT_FIELDS, *DERIVED_FIELDS, "current_hp")
+    )
+
+
+def _rederived(
+    name: str,
+    character: CharacterCanonicalDict,
+    unequipped: dict[str, int],
+    writes: list[PatchWrite],
+) -> list[PatchWrite]:
+    """Recompute the menu-derived stats for the gear left after unequipping, as the SNES
+    menu would, and lower current HP to the new max HP."""
+
+    values = {field: value for field, value in _values(character).items() if value is not None}
+    values.update({f"equipment.{slot}": EMPTY_EQUIPMENT[slot][1] for slot in unequipped})
+    derived = derive(name, values, "snes")
+    derived["current_hp"] = min(values["current_hp"], derived["max_hp"])
+    prefix = f"canonical.characters.{name}."
+    return [
+        replace(write, value_preview=derived[field])
+        if (field := write.field.removeprefix(prefix)) in derived
+        else write
+        for write in writes
+    ]
+
+
+def _unequipped_losses(name: str, unequipped: dict[str, int]) -> list[PlanLoss]:
+    return [
+        PlanLoss(
+            field=f"canonical.characters.{name}.equipment.{slot}",
+            class_="lossy",
+            reason=DS_ONLY_GEAR_REASON,
+            source_value=value,
+            written_value=EMPTY_EQUIPMENT[slot][0],
+        )
+        for slot, value in unequipped.items()
+    ]
+
+
+def _unequipped_captures(name: str, unequipped: dict[str, int]) -> list[SidecarCapture]:
+    return [
+        SidecarCapture(
+            field=f"canonical.characters.{name}.equipment.{slot}",
+            original_value=value,
+            exported_value=EMPTY_EQUIPMENT[slot][0],
+            reason=DS_ONLY_GEAR_REASON,
+        )
+        for slot, value in unequipped.items()
+    ]
 
 
 def _append_confirmed_fields(

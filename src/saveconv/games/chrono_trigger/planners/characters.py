@@ -46,7 +46,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     STATUS_BLOCK_SIZE,
 )
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
-from saveconv.games.chrono_trigger.crosswalk import snes_to_ds_item
+from saveconv.games.chrono_trigger.crosswalk import snes_slot_equipment_to_ds
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
     character_preservation_losses,
@@ -335,14 +335,10 @@ def _equipment_writes(
         value = equipment.get(slot)
         if value is None or not field_is_confirmed(source, name, f"equipment.{slot}"):
             return None
-        mapped = snes_to_ds_item(value) if value else None
-        if value != 0 and (mapped is None or mapped.category != slot):
+        mapped = 0 if value == 0 else snes_slot_equipment_to_ds(slot, value)
+        if mapped is None:
             return None
         writes.append(
-            _u16_write(
-                f"canonical.characters.{name}.equipment.{slot}",
-                block_base + offset,
-                0 if mapped is None else mapped.ds_id,
-            )
+            _u16_write(f"canonical.characters.{name}.equipment.{slot}", block_base + offset, mapped)
         )
     return writes

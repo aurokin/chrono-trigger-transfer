@@ -804,7 +804,7 @@
         "snes-to-ds": "chrono_trigger.ds.campaign_experimental",
         "ds-to-snes": "chrono_trigger.snes.campaign_experimental"
       },
-      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle); not saves taken during the Blackbird confiscation.",
+      "admitted_saves": "World saves and save-point field saves through story counter 0xD6 (the final battle). The Blackbird gear stash is translated; a stashed DS-only item cannot go to SNES.",
       "transfers": [
         "complete loss-free source-exact player state (a save count clamped to the DS maximum of 99 is a reported loss)",
         "the whole story event buffer except battle scratch, the Proto Dome counter and DS-only event bits",

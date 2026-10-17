@@ -18,7 +18,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     CHARACTER_BLOCK_SIZE,
     CHARACTER_NAMES,
 )
-from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item
+from saveconv.games.chrono_trigger.crosswalk import ds_slot_equipment_to_snes
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
     character_preservation_losses,
@@ -184,12 +184,14 @@ def _map_equipment(
     losses: list[PlanLoss] = []
     for slot, offset in _EQUIPMENT_OFFSETS.items():
         value = equipment.get(slot)
-        mapped = ds_to_snes_shared_item(value) if isinstance(value, int) and value else None
-        if (
-            not field_is_confirmed(source, name, f"equipment.{slot}")
-            or value is None
-            or (value != 0 and (mapped is None or mapped.category != slot))
-        ):
+        snes_id = (
+            None
+            if value is None
+            else 0
+            if value == 0
+            else ds_slot_equipment_to_snes(slot, value)
+        )
+        if not field_is_confirmed(source, name, f"equipment.{slot}") or snes_id is None:
             losses.append(
                 PlanLoss(
                     field=f"canonical.characters.{name}.equipment.{slot}",
@@ -199,7 +201,6 @@ def _map_equipment(
                 )
             )
             continue
-        snes_id = 0 if mapped is None else mapped.ds_id
         writes.append(
             PatchWrite(
                 space="slot",

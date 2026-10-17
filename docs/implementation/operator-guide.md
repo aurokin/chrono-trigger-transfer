@@ -43,7 +43,8 @@ uv run ct-convert ds-to-snes \
 ```
 
 - The source must be saved on the world map or on a save point, at any point up to
-  the final battle. Saves taken during the Blackbird confiscation are refused.
+  the final battle. During the Blackbird confiscation the stashed gear is translated
+  between the platforms' encodings; a stashed DS-only item cannot go to SNES.
 - The report's `story.stage` is `campaign`, and `story.writes` lists every story write.
   SNES save counts above 99 clamp to the DS maximum and are reported as a loss; the
   restoration sidecar written next to `--out` restores them on a later return.

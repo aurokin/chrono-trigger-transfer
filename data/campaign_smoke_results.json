@@ -4100,7 +4100,7 @@
         "moved": null,
         "boot_regions": null,
         "reload_regions": null,
-        "note": "Refused: taken during the Blackbird confiscation; the gear stash in events 0x1BB..0x1C6 is encoded differently per platform and is not translated."
+        "note": "Refused at the time of this run; passes since the stash translation (see blackbird)."
       },
       {
         "point": "srm_crono_gone_s1",
@@ -4110,7 +4110,7 @@
         "moved": null,
         "boot_regions": null,
         "reload_regions": null,
-        "note": "Refused: taken during the Blackbird confiscation; the gear stash in events 0x1BB..0x1C6 is encoded differently per platform and is not translated."
+        "note": "Refused at the time of this run; passes since the stash translation (see blackbird)."
       },
       {
         "point": "srm_crono_gone_s2",
@@ -4825,6 +4825,39 @@
           "techs": "exact",
           "save_count": "exact"
         }
+      }
+    ]
+  },
+  "blackbird": {
+    "sessions": "local-data/runtime-probe/t2-campaign-20261016/blackbird/",
+    "cases": [
+      {
+        "point": "enhasa_thenewking_s1",
+        "counter": "0xCF",
+        "direction": "snes-to-ds",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "enhasa_thenewking_s1",
+        "counter": "0xCF",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "srm_crono_gone_s1",
+        "counter": "0xCF",
+        "direction": "snes-to-ds",
+        "passed": true,
+        "moved": "left:24"
+      },
+      {
+        "point": "srm_crono_gone_s1",
+        "counter": "0xCF",
+        "direction": "ds-to-snes",
+        "passed": true,
+        "moved": "left:24"
       }
     ]
   }

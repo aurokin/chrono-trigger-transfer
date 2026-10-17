@@ -361,6 +361,7 @@ Silver Points or household groups.
 | DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC` | derived | Bit-reversed joined mask under `7F/03/1F/08`; `0xD5A` bit 2 always set and bit 7 from `D2`; unconfirmed `0x20AE`/`0x20AC` bits stay the template's |
 | DS script block `0x212A..0x2178`, engine bytes `0x43A/0x43B` | derived | 0 through `A2`, except the era bytes; later sources keep the template's DS-only content state |
 | DS era bytes `0x2138 0x2166` | derived | Per-bit bands from native and public DS saves (600 A.D. `12`, 2300 A.D. `33`, prehistory `7E`, 12,000 B.C. `9F`; `0x2166` also `A2`, `D2`, `D6`); template between a band's ends; other bits 0. `0x2138&01` = `0x0A8&40` |
+| Blackbird stash (events `0x0BB..0x0C6`, DS `0x216D..0x2178`) | source, translated | Per-platform encodings mapped item by item once `0x0BA&81` is set; a stashed DS-only item refuses |
 | Save count | source, clamped | DS stops at 99; larger SNES counts clamp with a reported, sidecar-captured loss |
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | DS-only history, SNES `0x803..0x815`, opaque bytes | template | Unchanged |

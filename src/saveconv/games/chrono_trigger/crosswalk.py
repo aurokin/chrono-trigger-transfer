@@ -18,6 +18,16 @@ WEAPON_DUMMIES: Final[frozenset[int]] = frozenset(
     {0x1B, 0x1C, 0x1D, 0x1E, 0x2A, 0x2B, 0x2C, 0x2D, 0x3A, 0x49, 0x4A}
 )
 
+# Empty equipment per category: the SNES placeholder and the DS category prefix with index 0.
+# Both ROMs' party op 0x0A writes these when it unequips (the Blackbird confiscation), and
+# the DS equip path and legacy-ID converter treat them as "nothing equipped".
+EMPTY_EQUIPMENT: Final[dict[str, tuple[int, int]]] = {
+    "weapon": (0x00, 0x0000),
+    "armor": (0x5A, 0x1000),
+    "helmet": (0x7B, 0x2000),
+    "accessory": (0x94, 0x3000),
+}
+
 # DS category prefixes
 DS_WEAPON_PREFIX: Final[int] = 0x0000
 DS_ARMOR_PREFIX: Final[int] = 0x1000
@@ -106,6 +116,28 @@ def snes_equipment_to_ds(snes_id: int) -> int | None:
     if result is None:
         return None
     return result.ds_id
+
+
+def snes_slot_equipment_to_ds(slot: Category, snes_id: int) -> int | None:
+    """One SNES equipment value of ``slot`` as DS, including the empty placeholder; None when
+    the item has no same-category DS equivalent."""
+
+    empty_snes, empty_ds = EMPTY_EQUIPMENT[slot]
+    if snes_id == empty_snes:
+        return empty_ds
+    mapped = snes_to_ds_item(snes_id)
+    return mapped.ds_id if mapped is not None and mapped.category == slot else None
+
+
+def ds_slot_equipment_to_snes(slot: Category, ds_id: int) -> int | None:
+    """One DS equipment value of ``slot`` as SNES, including the empty value; None when the
+    item has no same-category SNES equivalent."""
+
+    empty_snes, empty_ds = EMPTY_EQUIPMENT[slot]
+    if ds_id == empty_ds:
+        return empty_snes
+    mapped = ds_to_snes_shared_item(ds_id)
+    return mapped.ds_id if mapped is not None and mapped.category == slot else None
 
 
 def _shared_prefixed_ds_to_snes(

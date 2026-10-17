@@ -142,12 +142,9 @@ native recorded values. Script-only areas keep the template's copies, with a war
     makes identically.
   - Tyranno Lair (`98`): the DS script hides that save point on every load until
     its floor switch is pressed again; SNES keeps it. Native DS behaviour.
-  - Three are refused. Two were taken during the Blackbird confiscation: DS
-    stores emptied gear as the category prefix with index 0, but the confiscated
-    gear is stashed in events `0x1BB..0x1C6`, which the platforms encode differently,
-    so the campaign refuses such saves until the stash is translated. One public save
-    has Ayla with eight techs counted but an empty tech mask, which is invalid source
-    data.
+  - Three were refused at first. Two were taken during the Blackbird confiscation
+    and now pass (see below). One public save has Ayla with eight techs counted but an
+    empty tech mask, which is invalid source data.
 
 **T3 question: does the DS use the world copies when the party leaves a field area?**
 No, at least for a direct exit. A SNES save at `D2` on map `1A9` was converted to DS
@@ -159,6 +156,31 @@ script-only areas do not misplace the party on exit.
 A field load copies the primary tuple into the tertiary one and recomputes the
 save-point latch; on DS it also rewrites scene locals. A native DS reload shows the
 same, so T2 accepts those rewrites for field saves.
+
+## The Blackbird confiscation (M9)
+
+Dalton's confiscation (script `0x10D`, location `0x173`, both ROMs) unequips the party
+and stashes its gear in events `0x0BB..0x0C6`; `0x0BA` bit 0 marks the live window
+and bit 7 the restore. The two platforms encode the stash differently:
+
+| Party slot k | SNES | DS |
+|---|---|---|
+| helmet | event `0x0BB+4k` (byte) | event `0x0BB+4k` (u16) |
+| armor | event `0x0BC+4k` | event `0x0BD+4k` (u16) |
+| weapon | event `0x0BD+4k` | DS-only slot `0x216D+4k` (u16; opcodes 78/74) |
+| accessory | event `0x0BE+4k` | DS-only slot `0x216F+4k` (u16) |
+
+Emptied equipment is the per-category placeholder on SNES (`00/5A/7B/94`) and the
+category prefix with index 0 on DS (`0000/1000/2000/3000`; both ROMs' party op `0x0A`).
+The crosswalk maps both. Whenever the stash has been written, the campaign translates
+it in both directions. A stashed DS-only item cannot go to SNES and is refused.
+
+- **T1:** every public SNES save from `CF` on (the stash is written, live or left
+  behind) converts to DS with the stash in the DS encoding and returns byte-exact.
+- **T2:** both live-window saves (`CF`) load, save and reload on DS, and the DS game's
+  own save returns to SNES and does the same.
+- **Not played:** recovering the gear on the converted platform (the consumer of the
+  stash).
 
 ## Not verified
 

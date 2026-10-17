@@ -19,10 +19,10 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next, in order
 
-1. **M9:** translate the Blackbird gear stash (events `0x1BB..0x1C6`: SNES bytes vs DS
-   u16 + DS-only opcode 78/74 store) to admit confiscation-window saves; then the
-   remaining character-matrix items via T1 diffs.
-2. **M8 remainder:** DS `0x2056..0x205D`, late script block content, registries/Extras.
+1. **M9:** Blackbird stash translation is done (T1/T2). Optional T3: recover the gear
+   on DS from a converted `CF` save. Then the character-matrix items via T1 diffs.
+2. **M8 remainder:** late script block content, registries/Extras (`0x2056..0x205D`
+   is inert world-actor scratch: template-owned, nothing reads it).
 3. **M10:** default-profile decision (make campaign the recommended story path?),
    operator guide for the campaign profile, declared versions/cores.
 4. **Native DS play (written questions, time-boxed)** only if a band or byte matters:

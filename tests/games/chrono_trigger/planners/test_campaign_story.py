@@ -413,19 +413,53 @@ def test_campaign_carries_a_save_point_field_save_to_snes() -> None:
 
 
 
-@pytest.mark.parametrize(("fmt", "armor"), [("ds-raw", 0x5A), ("snes-raw", 0x1000)])
-def test_campaign_refuses_a_save_during_the_blackbird_confiscation(
-    fmt: StoryFormat, armor: int
-) -> None:
-    source, template = _pair(fmt)
-    # Crono's armor field holds the source platform's empty placeholder.
-    if source.fmt == "snes-raw":
-        emptied = patch(source, {snes.CHARACTER_BLOCK_OFFSET + 0x28: armor})
-    else:
-        offset = ds.STATUS_BLOCK_OFFSET + 0x34
-        emptied = patch(source, {offset: armor & 0xFF, offset + 1: armor >> 8})
+# One party slot's stash: SNES helmet Iron Helm 7C, armor Hide Tunic 5B, weapon Wood Sword 01,
+# accessory Bandana 95; DS helmet 2001, armor 1001 (u16 events), weapon 0001, accessory 3001
+# (DS-only block 0x216D).
+_SNES_STASH = {0x0BA: 0x01, 0x0BB: 0x7C, 0x0BC: 0x5B, 0x0BD: 0x01, 0x0BE: 0x95}
 
-    assert "Blackbird confiscation" in _error(_plan(emptied, template))
+
+def test_campaign_translates_the_blackbird_stash_to_ds() -> None:
+    source, template = _pair("ds-raw")
+    stashed = patch(source, {EVENTS_OFFSET["snes-raw"] + i: v for i, v in _SNES_STASH.items()})
+
+    slot = ds.extract_slots(write_checked(_plan(stashed, template), template))[TEMPLATE_SLOT].data
+
+    events = EVENTS_OFFSET["ds-raw"]
+    assert slot[events + 0x0BB : events + 0x0BF] == bytes((0x01, 0x20, 0x01, 0x10))
+    assert slot[0x216D:0x2171] == bytes((0x01, 0x00, 0x01, 0x30))
+
+
+def test_campaign_translates_the_blackbird_stash_to_snes() -> None:
+    source, template = _pair("snes-raw")
+    events = EVENTS_OFFSET["ds-raw"]
+    ds_stash = {events + 0x0BA: 0x80, events + 0x0BB: 0x01, events + 0x0BC: 0x20}
+    ds_stash |= {events + 0x0BD: 0x00, events + 0x0BE: 0x10}  # armor empty
+    ds_stash |= {0x216D: 0x01, 0x216E: 0x00, 0x216F: 0x00, 0x2170: 0x30}  # accessory empty
+    ds_stash |= dict.fromkeys(range(0x2171, 0x2179), 0)  # party slots 1 and 2 stashed nothing
+    stashed = patch(source, ds_stash)
+
+    slot = snes.extract_slots(write_checked(_plan(stashed, template), template))[TEMPLATE_SLOT].data
+
+    base = EVENTS_OFFSET["snes-raw"]
+    assert slot[base + 0x0BB : base + 0x0BF] == bytes((0x7C, 0x5A, 0x01, 0x94))
+
+
+def test_campaign_refuses_a_stashed_item_without_an_equivalent() -> None:
+    source, template = _pair("ds-raw")
+    stashed = patch(source, {EVENTS_OFFSET["snes-raw"] + i: v for i, v in _SNES_STASH.items()})
+    stashed = patch(stashed, {EVENTS_OFFSET["snes-raw"] + 0x0BD: 0x1B})  # a dummy weapon
+
+    assert "stashed weapon of party slot 0 has no DS equivalent" in _error(_plan(stashed, template))
+
+
+def test_campaign_refuses_a_ds_only_stashed_item_on_snes() -> None:
+    source, template = _pair("snes-raw")
+    events = EVENTS_OFFSET["ds-raw"]
+    stashed = patch(source, {events + 0x0BA: 0x01, 0x216D: 0x5D})  # DS-only weapon 005D
+
+    assert "has no SNES equivalent" in _error(_plan(stashed, template))
+
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

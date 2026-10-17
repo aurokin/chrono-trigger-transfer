@@ -30,7 +30,6 @@ from saveconv.core.plans.conversion_plan import (
     PreservedTargetFeature,
 )
 from saveconv.core.policies.capability_profiles import CapabilityProfile
-from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes_to_ds_item
 from saveconv.games.chrono_trigger.inventory_layout import (
     INVENTORY_ENTRY_SIZE,
@@ -39,6 +38,7 @@ from saveconv.games.chrono_trigger.inventory_layout import (
 )
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners import confiscation_stash
 from saveconv.games.chrono_trigger.planners.party_state import MEMBERSHIP_REASON
 from saveconv.games.chrono_trigger.planners.player_state_guard import (
     CHARACTER_FIELDS,
@@ -144,16 +144,6 @@ _END_OF_TIME: Final[int] = 0x1D0
 _FIELD_MODES: Final[tuple[int, ...]] = (3, 2, 0x80)
 _END_OF_TIME_MODES: Final[tuple[int, ...]] = (2, 0, 0x80)
 
-# The Blackbird confiscation empties every joined member's armor, helmet and accessory (and
-# weapons, except Ayla's fists): SNES placeholders 5A/7B/94, DS category prefixes with index 0
-# (both ROMs' party op 0x0A). It stashes the gear in events 0x1BB..0x1C6, which the two
-# platforms encode differently (SNES bytes; DS u16 helmet/armor plus a DS-only opcode
-# store), so a save taken during the confiscation is refused until that stash is translated.
-_EMPTY_GEAR: Final[dict[StoryFormat, frozenset[int]]] = {
-    "snes-raw": frozenset((0x5A, 0x7B, 0x94)),
-    "ds-raw": frozenset((0x1000, 0x2000, 0x3000)),
-}
-
 # Events a campaign world save must hold at 0: the save-point and song latches. The prison
 # countdown 0x197, which the stricter WORLD_SAVE_ZERO_EVENTS also pins, is route residue: it
 # stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
@@ -186,9 +176,19 @@ def apply_campaign_story(
 
     source = extract_story_record(source_slot, source_format)
     template = extract_story_record(template_slot, template_format)
-    reasons = [*_input_failures(source, template, profile), *_confiscation(source_slot, source)]
+    reasons = _input_failures(source, template, profile)
+    stash_events: dict[int, int] = {}
+    stash_block: dict[int, int] = {}
+    if confiscation_stash.written(source):
+        translated = confiscation_stash.translate(source, source_slot, template_format)
+        if isinstance(translated, str):
+            reasons.append(f"campaign source: Blackbird stash: {translated}")
+        else:
+            stash_events, stash_block = translated
     if reasons:
         return rejected(plan, reasons)
+    # The story the output must hold: the source's, with the stash in the target encoding.
+    expected = _with_events(source, stash_events)
     # A refusal returns the incoming plan, so no tech re-plan or stripped loss survives it.
     carried, magic_failures = story_magic_tech_plan(plan, source_ir, target)
     carried = _without_replaced_losses(carried)
@@ -204,20 +204,29 @@ def apply_campaign_story(
         return rejected(plan, reasons)
     owned = {write.offset for write in carried.writes}
     writes = [
-        *_event_writes(source, template, owned),
+        *_event_writes(expected, template, owned),
         *_location_writes(source, template_format),
         *_party_writes(source, template_format),
     ]
     if template_format == "ds-raw":
-        writes.extend(_ds_derived_writes(source, template_slot))
+        writes.extend(_ds_derived_writes(source, template_slot, stash_block))
     planned = _with_story(
         carried, writes, source_slot, template_format, source.locations[0].map_id
     )
     planned = apply_tech_registry(planned, target=target)
-    reasons = output_failures(planned, source, template_slot, template_format)
+    reasons = output_failures(planned, expected, template_slot, template_format)
     if reasons:
         return rejected(plan, reasons)
     return planned
+
+
+def _with_events(record: StoryRecord, changes: dict[int, int]) -> StoryRecord:
+    if not changes:
+        return record
+    events = bytearray(record.events)
+    for index, value in changes.items():
+        events[index] = value
+    return replace(record, events=bytes(events))
 
 
 def save_kind_problems(record: StoryRecord) -> tuple[str, ...]:
@@ -250,29 +259,6 @@ def _input_failures(
             f"campaign {label} inventory is ambiguous: {error}" for error in record.inventory_errors
         )
     return reasons
-
-
-def _confiscation(source_slot: bytes, source: StoryRecord) -> list[str]:
-    decode = (
-        ds.decode_character_status_blocks
-        if source.format_id == "ds-raw"
-        else snes.decode_character_stats
-    )
-    empty = _EMPTY_GEAR[source.format_id]
-    names = [
-        name
-        for index, (name, character) in enumerate(decode(source_slot).items())
-        if source.joined & (0x80 >> index)
-        and character.equipment is not None
-        and any(character.equipment[part] in empty for part in ("armor", "helmet", "accessory"))
-    ]
-    if not names:
-        return []
-    return [
-        f"campaign source: {', '.join(names)} hold emptied gear slots (the Blackbird "
-        "confiscation); its stash in events 0x1BB..0x1C6 is encoded differently per platform "
-        "and is not translated"
-    ]
 
 
 def _without_replaced_losses(plan: ConversionPlan) -> ConversionPlan:
@@ -434,8 +420,10 @@ def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int
     return values
 
 
-def _ds_derived_writes(source: StoryRecord, template_slot: bytes) -> list[PatchWrite]:
-    values = ds_derived_bytes(source, template_slot)
+def _ds_derived_writes(
+    source: StoryRecord, template_slot: bytes, stash_block: dict[int, int]
+) -> list[PatchWrite]:
+    values = ds_derived_bytes(source, template_slot) | stash_block
     names = {offset: field for offset, field, _, _, _ in _DS_JOIN_BYTES}
     return [
         _write(

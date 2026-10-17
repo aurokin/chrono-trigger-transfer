@@ -16,8 +16,10 @@ from saveconv.games.chrono_trigger.crosswalk import (
     KEY_ITEM_SHARED_COUNT,
     CrosswalkResult,
     categorize_snes_id,
+    ds_slot_equipment_to_snes,
     ds_to_snes_shared_item,
     snes_equipment_to_ds,
+    snes_slot_equipment_to_ds,
     snes_to_ds_item,
 )
 
@@ -99,3 +101,26 @@ def test_rom_confirmed_barter_and_pendant_boundary() -> None:
         assert snes_to_ds_item(snes_id) == CrosswalkResult(ds_id, "key_item")
         assert ds_to_snes_shared_item(ds_id) == CrosswalkResult(snes_id, "key_item")
     assert snes_to_ds_item(0xD6) == CrosswalkResult(0x5007, "key_item")
+
+
+@pytest.mark.parametrize(
+    ("slot", "snes_id", "ds_id"),
+    [
+        ("weapon", 0x00, 0x0000),
+        ("armor", 0x5A, 0x1000),
+        ("helmet", 0x7B, 0x2000),
+        ("accessory", 0x94, 0x3000),
+        ("armor", 0x5B, 0x1001),
+        ("accessory", 0x95, 0x3001),
+    ],
+)
+def test_slot_equipment_maps_empty_placeholders_and_items_both_ways(
+    slot: str, snes_id: int, ds_id: int
+) -> None:
+    assert snes_slot_equipment_to_ds(slot, snes_id) == ds_id
+    assert ds_slot_equipment_to_snes(slot, ds_id) == snes_id
+
+
+def test_slot_equipment_refuses_another_category() -> None:
+    assert snes_slot_equipment_to_ds("helmet", 0x5B) is None  # an armor ID
+    assert ds_slot_equipment_to_snes("weapon", 0x1001) is None

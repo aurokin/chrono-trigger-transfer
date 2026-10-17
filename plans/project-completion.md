@@ -57,9 +57,9 @@ M8 policy, not by full gameplay acceptance.
 - [ ] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.
-  *Known gap:* saves taken during the Blackbird confiscation are refused; DS empty
-  gear is the category prefix with index 0, but the confiscated-gear stash in events
-  `0x1BB..0x1C6` needs per-platform translation.
+  *Progress (Oct 17):* the Blackbird confiscation stash (events `0x0BB..0x0C6` plus
+  DS `0x216D..0x2178`) and emptied gear are translated; T1 round trips and T2 pass.
+  Recovering the gear on the converted platform is not yet played.
 - [ ] **M10 Release (CT-024).** Default-profile decision, operator guide,
   declared versions/cores, independent reproduction of the advertised scope.
   *Progress (Oct 17):* the campaign profile is in the release catalog with 74 frozen

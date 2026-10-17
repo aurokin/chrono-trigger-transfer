@@ -265,7 +265,7 @@ CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL = replace(
         "(counter up to 0xD6) replace the template's, with complete player transfer. "
         "Battle scratch, the Proto Dome counter and DS-only event bits stay template-owned. "
         "On DS output the world copies and mode bytes, the join and era bytes and the tech "
-        "registry are derived. Saves taken during the Blackbird confiscation are refused. "
+        "registry are derived. The Blackbird gear stash is translated between encodings. "
         "Validated against native and public saves offline (T1) and by automated load, save "
         "and reload (T2); story consumers are not yet played."
     ),

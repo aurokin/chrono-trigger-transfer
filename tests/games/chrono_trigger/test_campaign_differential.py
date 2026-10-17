@@ -30,6 +30,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     get_target_profile,
 )
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
+from saveconv.games.chrono_trigger.planners import confiscation_stash
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     SUPPORTED_THROUGH,
     carried_mask,
@@ -55,14 +56,9 @@ _RECORDED = {
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
 _FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
 _UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
-# Public saves the campaign refuses with the expected reason: two are taken during the
-# Blackbird confiscation, whose gear stash is encoded differently per platform, and one holds
-# Ayla with eight techs counted but an empty tech mask, which the tech validator rejects.
-_REFUSED = {
-    "enhasa_thenewking_s1": "Blackbird confiscation",
-    "srm_crono_gone_s1": "Blackbird confiscation",
-    "enhasa_finalbattle_s1": "loss-free player transfer",
-}
+# One public save holds Ayla with eight techs counted but an empty tech mask, which the
+# tech validator rejects.
+_REFUSED = {"enhasa_finalbattle_s1": "loss-free player transfer"}
 # Native prison save whose 0x2129 is 00 where every other native field save holds 80.
 _MODE_OUTLIERS = frozenset({"prison_before_parcel"})
 # DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.
@@ -144,11 +140,14 @@ def _to_snes(
 
 
 def _assert_carries(output: StoryRecord, source: StoryRecord) -> None:
-    # DS-only event bits stay the template's; the tech unit keeps magic-access bit 7.
+    # DS-only event bits stay the template's; the tech unit keeps magic-access bit 7. Across
+    # platforms the Blackbird stash changes encoding (test_blackbird_stash_round_trips).
+    translated = output.format_id != source.format_id and confiscation_stash.written(source)
     differing = [
         index
         for index in range(512)
         if index not in EXCLUDED_EVENTS
+        and not (translated and index in confiscation_stash.STASH_EVENTS)
         and (output.events[index] ^ source.events[index])
         & carried_mask(index)
         & (0x7F if index == _MAGIC else 0xFF)
@@ -326,3 +325,38 @@ def test_ds_field_save_converts_to_snes(point: CorpusPoint) -> None:
         extract_story_record(output[template.slot - 1].data, "snes-raw"),
         extract_story_record(point.ds.slot_bytes(source_raw), "ds-raw"),
     )
+
+
+_STASHED = [item for item in _UNPAIRED_SNES if item[1] >= 0xCF and item[2].kind == "world"] + [
+    item for item in _UNPAIRED_SNES if item[0] in ("enhasa_thenewking_s1", "srm_crono_gone_s1")
+]
+
+
+@pytest.mark.parametrize("unpaired", _STASHED, ids=[name for name, _, _ in _STASHED])
+def test_blackbird_stash_round_trips(unpaired: tuple[str, int, CorpusSave]) -> None:
+    """The stash takes the DS encoding on DS output and comes back byte-exact on SNES."""
+
+    _, _, save = unpaired
+    source_raw = _file(save)
+    source = extract_story_record(save.slot_bytes(source_raw), "snes-raw")
+    if not confiscation_stash.written(source):
+        pytest.skip("no stash in this save")
+    early = _template("ds", "earliest")
+    forward = _to_ds(save, source_raw, early, _file(early))
+    ds_slot = ds.extract_slots(forward)[early.slot - 1].data
+    translated = confiscation_stash.translate(source, save.slot_bytes(source_raw), "ds-raw")
+    assert not isinstance(translated, str)
+    events, block = translated
+    ds_record = extract_story_record(ds_slot, "ds-raw")
+    assert {index: ds_record.events[index] for index in events} == events
+    assert {offset: ds_slot[offset] for offset in block} == block
+
+    returned = _to_snes(
+        CorpusSave("ds-raw", "local-data/forward", early.slot, "", "world"),
+        forward,
+        save,
+        source_raw,
+    )
+    back = extract_story_record(snes.extract_slots(returned)[save.slot - 1].data, "snes-raw")
+    stash = confiscation_stash.STASH_EVENTS
+    assert back.events[stash.start : stash.stop] == source.events[stash.start : stash.stop]

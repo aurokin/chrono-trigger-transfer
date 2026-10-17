@@ -3684,7 +3684,7 @@
           "techs": "exact"
         },
         "reload_regions": null,
-        "note": "Load exact; the recorded DS save inputs open the Party option that appears at save points with a large roster. Runner input limitation, not conversion."
+        "note": "Load exact. Save is greyed out after load: the SNES save-point tile at Tyranno Lair is not the DS one, so the party stands one step off the DS save point (as at Arris Dome)."
       },
       {
         "point": "srm_epoch_s2",

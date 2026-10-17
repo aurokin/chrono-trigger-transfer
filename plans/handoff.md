@@ -32,11 +32,13 @@ under 80 lines. Dated handoffs from before the process change are in
 3. **M6:** answered — leaving a field area ignores the DS world copies (T3 at `D2`).
 4. **M7:** retire the per-step planners; keep their recorded cases as regression
    tests.
-5. **Runner:** DS save inputs at save points with a large roster open Party (Zeal).
+5. **M6 save-point tiles:** Arris Dome and Tyranno Lair save points sit on different
+   tiles per platform; converted saves load one step off. Derive a tile table from
+   both ROMs' map objects and remap the primary tuple.
 
 ## Known gaps to watch
 
 - Late DS-only bytes are checked against public field saves, not native world saves.
 - SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
 - DS sources holding DS-exclusive items are refused as ambiguous inventory.
-- Arris Dome: DS and SNES save-point tiles differ by one; converted SNES needs a step.
+- Arris Dome, Tyranno Lair: save-point tiles differ by platform; converted saves need a step.

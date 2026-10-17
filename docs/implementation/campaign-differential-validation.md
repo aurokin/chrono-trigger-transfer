@@ -138,7 +138,9 @@ native recorded values. Script-only areas keep the template's copies, with a war
   don't pass:
   - Ocean Palace: the map's load script makes a change that a native SNES load
     makes identically.
-  - Zeal: the runner's DS save inputs hit the Party option.
+  - Tyranno Lair (`98`): after loading, the Save option is greyed out. The SNES
+    save-point tile is not the DS save-point tile there, as at Arris Dome; one step
+    onto the save point restores Save.
   - Three are refused by the player-state planners: two hold empty gear slots
     during the Blackbird confiscation (no confirmed DS encoding yet), and one public
     save has Ayla with eight techs counted but an empty tech mask, which is invalid

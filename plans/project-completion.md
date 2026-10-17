@@ -40,7 +40,9 @@ M8 policy, not by full gameplay acceptance.
   kinds (DS world copies, `0x1CF` latch, modes). *Progress (Oct 16):* implemented
   with a ROM-derived entrance table; T1 10/10 native field pairs; T2 11/12 paired and
   42/47 late (all failures explained). Leaving an area ignores the copies (T3,
-  `D2`/`1A9`). Remaining: the Arris save-point tile.
+  `D2`/`1A9`). Remaining: save-point tiles differ by
+  platform at some save points (Arris Dome, Tyranno Lair); a converted save loads one
+  step off the save point there. Needs a per-platform save-point tile table.
 - [ ] **M7 Retire per-step planners.** Replace the story-crossing windows and the
   Tata/summit/Medal return contracts with M4. Keep their recorded cases as
   regression tests.

@@ -19,7 +19,7 @@ from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
-from saveconv.core.sidecars.document import SidecarExport, SidecarStory, UnreadableSidecarStory
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import DsSaveAdapter, DsSaveFile
 from saveconv.games.chrono_trigger.adapters.ds_dsv import (
     DsDsvAdapter,
@@ -35,29 +35,22 @@ from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
     build_ds_runtime_crosswalk_report_from_bytes,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.medal_return import (
-    annotate_report as annotate_medal_report,
+from saveconv.games.chrono_trigger.planners.campaign_story import (
+    CAMPAIGN_GROUP,
+    apply_campaign_story,
 )
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
-from saveconv.games.chrono_trigger.planners.story_crossing import (
-    CROSSING_GROUP,
-    report_location_owned,
-    report_save_points,
-    report_stage,
-)
-from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
-from saveconv.games.chrono_trigger.planners.summit_return import annotate_report
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
     build_story_report,
+    story_stage,
 )
 from saveconv.games.chrono_trigger.template_compatibility import (
     ProgressionBand,
     RankedTemplateCandidate,
-    TemplateCompatibility,
     extract_active_party_shape,
     infer_progression_band,
     rank_template_candidates,
@@ -70,8 +63,6 @@ InputWrapperHint = Literal["ds-raw", "ds-dsv"] | None
 _TARGET_OUTPUT_BAND_IDS = frozenset(
     {"early_present", "late_open_hub", "final_approach", "present_secondary", "unknown"}
 )
-# The story crossing's primary-map write: the return owns the output's location.
-_CROSSING_MAP_FIELD = "canonical.progress.locations[0].map_id"
 
 
 class SnesToDsDirectionError(SaveconvError):
@@ -340,33 +331,6 @@ def _build_template_band_validation(
     }
 
 
-def _crossed_compatibility(
-    compatibility: TemplateCompatibility,
-    plan: ConversionPlan,
-    *,
-    source: ChronoTriggerIr,
-    output: ChronoTriggerIr,
-) -> TemplateCompatibility:
-    """Report-only (stage 2e plan, section 3): when a story-crossing return writes the
-    location, the template's progression band no longer describes the output, so the source
-    is scored against the output instead and the template band is named as replaced."""
-
-    if not any(
-        write.planner == CROSSING_GROUP and write.field == _CROSSING_MAP_FIELD
-        for write in plan.writes
-    ):
-        return compatibility
-    crossed = score_template_compatibility(source=source, target=output)
-    return replace(
-        crossed,
-        reasons=(
-            *crossed.reasons,
-            "the story crossing wrote the source's location, replacing the template band "
-            f"({compatibility.target_band.label}) with the output band",
-        ),
-    )
-
-
 class SnesToDsDirection:
     """Build and execute the shipping SNES-to-DS conversion path."""
 
@@ -481,17 +445,13 @@ class SnesToDsDirection:
         template_selection: TemplateSelectionPayload | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
-        sidecar_export: SidecarExport | None = None,
     ) -> SnesToDsExecution:
         """Run SNES-to-DS planning, resolution, and optional patch execution.
 
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
-        ``sidecar_story`` from the same sidecar feeds the ``story`` report section
-        and, for story_history profiles only, the story-history delta planner
-        (with the stage-2b and 2d crossings for story_crossing profiles).
-        Separate summit and Hero Medal returns additionally require ``sidecar_export``
-        from that document; its direction and both slot identities are checked by the planner.
+        ``sidecar_story`` from the same sidecar feeds the ``story`` report section only;
+        campaign profiles carry the source's story without an ancestor.
         """
 
         source_ir = _load_source_ir(self._snes_adapter, source_bytes, source_slot)
@@ -511,18 +471,18 @@ class SnesToDsDirection:
             profile=profile,
             policy=policy,
         )
-        plan = apply_story_history(
-            plan,
-            source_slot=source_slot_bytes,
-            source_format="snes-raw",
-            source_ir=source_ir,
-            template_slot=template.raw_save.slots[target_slot].data,
-            template_format="ds-raw",
-            target=template.target_ir,
-            baseline=sidecar_story,
-            profile=profile,
-            sidecar_export=sidecar_export,
-        )
+        template_slot_bytes = template.raw_save.slots[target_slot].data
+        if profile.can_write(CAMPAIGN_GROUP):
+            plan = apply_campaign_story(
+                plan,
+                source_slot=source_slot_bytes,
+                source_format="snes-raw",
+                source_ir=source_ir,
+                template_slot=template_slot_bytes,
+                template_format="ds-raw",
+                target=template.target_ir,
+                profile=profile,
+            )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
         resolved = resolve_conversion_plan(
@@ -531,38 +491,15 @@ class SnesToDsDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
-        template_slot_bytes = template.raw_save.slots[target_slot].data
         story = build_story_report(
             source_slot=source_slot_bytes,
             source_format="snes-raw",
             template_slot=template_slot_bytes,
             template_format="ds-raw",
             baseline=sidecar_story,
-            stage=report_stage(
-                profile,
-                source_slot=source_slot_bytes,
-                source_format="snes-raw",
-                template_slot=template_slot_bytes,
-                template_format="ds-raw",
-                baseline=sidecar_story,
-            ),
+            stage=story_stage(profile),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
-            save_points=report_save_points(
-                profile,
-                source_slot=source_slot_bytes,
-                source_format="snes-raw",
-                template_slot=template_slot_bytes,
-                template_format="ds-raw",
-            ),
-            location_owned=report_location_owned(
-                profile,
-                source_slot=source_slot_bytes,
-                source_format="snes-raw",
-                baseline=sidecar_story,
-            ),
         )
-        story = annotate_report(story, resolved)
-        story = annotate_medal_report(story, resolved)
         template_compatibility = score_template_compatibility(
             source=source_ir,
             target=template.target_ir,
@@ -618,9 +555,6 @@ class SnesToDsDirection:
             source=source_ir,
             selected_template_band=template_compatibility.target_band,
             output=output_ir,
-        )
-        template_compatibility = _crossed_compatibility(
-            template_compatibility, resolved, source=source_ir, output=output_ir
         )
         runtime_crosswalk_validation = build_ds_runtime_crosswalk_report_from_bytes(
             output_raw,

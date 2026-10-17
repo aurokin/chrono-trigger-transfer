@@ -71,14 +71,9 @@ def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentPar
 
 
 def _auto_profile_ids() -> list[str]:
-    """Forward profiles for catalog-selected templates. Story-history profiles need a
-    chosen template and its sidecar, so auto and batch commands never offer them."""
+    """Forward profiles for catalog-selected templates."""
 
-    return [
-        profile.profile_id
-        for profile in available_target_profiles()
-        if not profile.can_write("story_history")
-    ]
+    return [profile.profile_id for profile in available_target_profiles()]
 
 
 def _add_sidecar_in_arg(parser: argparse.ArgumentParser) -> None:

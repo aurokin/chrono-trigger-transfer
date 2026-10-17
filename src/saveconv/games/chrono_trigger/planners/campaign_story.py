@@ -72,8 +72,6 @@ _PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
 _SAVE_COUNT: Final[str] = "canonical.resources.save_count"
 _EXCLUSIVE_GROUPS: Final[tuple[str, ...]] = (
-    "story_history",
-    "story_crossing",
     "checkpoint",
     "fair_history",
     "silver_points",
@@ -227,8 +225,8 @@ def _input_failures(
     reasons: list[str] = []
     if profile.checkpoint_policy != "none" or any(map(profile.can_write, _EXCLUSIVE_GROUPS)):
         reasons.append(
-            "campaign story cannot be combined with checkpoint, story-history, story-crossing, "
-            "Silver Points or household transfer"
+            "campaign story cannot be combined with checkpoint, cat/candy, Silver Points or "
+            "household transfer"
         )
     reasons.extend(f"campaign source: {problem}" for problem in save_kind_problems(source))
     if source.events[_COUNTER] > SUPPORTED_THROUGH:

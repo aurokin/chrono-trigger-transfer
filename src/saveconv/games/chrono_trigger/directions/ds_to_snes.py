@@ -12,7 +12,7 @@ from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
 from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
-from saveconv.core.sidecars.document import SidecarExport, SidecarStory, UnreadableSidecarStory
+from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
     DsSaveFile,
@@ -29,25 +29,20 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.campaign_story import (
+    CAMPAIGN_GROUP,
+    apply_campaign_story,
+)
 from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
-from saveconv.games.chrono_trigger.planners.medal_return import (
-    annotate_report as annotate_medal_report,
-)
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
-from saveconv.games.chrono_trigger.planners.story_crossing import (
-    report_location_owned,
-    report_save_points,
-    report_stage,
-)
-from saveconv.games.chrono_trigger.planners.story_history import apply_story_history
-from saveconv.games.chrono_trigger.planners.summit_return import annotate_report
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
     build_story_report,
+    story_stage,
 )
 from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWriter
 
@@ -279,17 +274,13 @@ class DsToSnesDirection:
         dry_run: bool = False,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
-        sidecar_export: SidecarExport | None = None,
     ) -> DsToSnesExecution:
         """Run DS->SNES planning, resolution, and optional patch execution.
 
         ``sidecar_entries`` must come from a sidecar already bound to this
         return trip; each entry is restored only into an existing planned write.
-        ``sidecar_story`` from the same sidecar feeds the ``story`` report section
-        and, for story_history profiles only, the story-history delta planner
-        (with the stage-2b and 2d crossings for story_crossing profiles).
-        Separate summit and Hero Medal returns additionally require ``sidecar_export``
-        from that document; its direction and both slot identities are checked by the planner.
+        ``sidecar_story`` from the same sidecar feeds the ``story`` report section only;
+        campaign profiles carry the source's story without an ancestor.
         """
 
         validate_snes_slot_index(target_slot)
@@ -308,18 +299,18 @@ class DsToSnesDirection:
             profile=profile,
             policy=policy,
         )
-        plan = apply_story_history(
-            plan,
-            source_slot=source_slot_bytes,
-            source_format="ds-raw",
-            source_ir=source_ir,
-            template_slot=target_file.slots[target_slot].data,
-            template_format="snes-raw",
-            target=target_ir,
-            baseline=sidecar_story,
-            profile=profile,
-            sidecar_export=sidecar_export,
-        )
+        template_slot_bytes = target_file.slots[target_slot].data
+        if profile.can_write(CAMPAIGN_GROUP):
+            plan = apply_campaign_story(
+                plan,
+                source_slot=source_slot_bytes,
+                source_format="ds-raw",
+                source_ir=source_ir,
+                template_slot=template_slot_bytes,
+                template_format="snes-raw",
+                target=target_ir,
+                profile=profile,
+            )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
         resolved = resolve_conversion_plan(
@@ -328,38 +319,15 @@ class DsToSnesDirection:
             supplied_decisions=supplied_decisions,
             cli_overrides=cli_overrides,
         )
-        template_slot_bytes = target_file.slots[target_slot].data
         story = build_story_report(
             source_slot=source_slot_bytes,
             source_format="ds-raw",
             template_slot=template_slot_bytes,
             template_format="snes-raw",
             baseline=sidecar_story,
-            stage=report_stage(
-                profile,
-                source_slot=source_slot_bytes,
-                source_format="ds-raw",
-                template_slot=template_slot_bytes,
-                template_format="snes-raw",
-                baseline=sidecar_story,
-            ),
+            stage=story_stage(profile),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
-            save_points=report_save_points(
-                profile,
-                source_slot=source_slot_bytes,
-                source_format="ds-raw",
-                template_slot=template_slot_bytes,
-                template_format="snes-raw",
-            ),
-            location_owned=report_location_owned(
-                profile,
-                source_slot=source_slot_bytes,
-                source_format="ds-raw",
-                baseline=sidecar_story,
-            ),
         )
-        story = annotate_report(story, resolved)
-        story = annotate_medal_report(story, resolved)
         if dry_run:
             return DsToSnesExecution(
                 plan=resolved,

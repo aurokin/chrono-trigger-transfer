@@ -3,7 +3,7 @@
 Defined in docs/research/story-transport-design.md (section 5) from the offsets in
 data/story_transport_census.json. The event buffers are index-aligned: SNES slot
 ``0x603+i`` and DS slot ``0x228+i`` hold event ``i``. Reading a record grants no
-write ownership; only the story_history planner writes, and only admitted bits.
+write ownership; only the campaign story planner writes story state.
 """
 
 from __future__ import annotations
@@ -43,29 +43,6 @@ DS_MODE_BYTES: Final[tuple[tuple[int, tuple[int, ...]], ...]] = (
     (0x2129, (0x00, 0x01)),
 )
 DS_WORLD_SIZE: Final[int] = 4 + len(DS_MODE_BYTES)
-# A save-point save holds the save-point object's "standing on me" latch 0x1CF&80, a clear song
-# latch and a clear prison countdown (docs/research/story-stage3-plan.md, G3'b).
-SAVE_POINT_EVENTS: Final[tuple[tuple[int, int], ...]] = (
-    (0x1CF, 0x80),
-    (0x1ED, 0x00),
-    (0x197, 0x00),
-)
-
-
-class SavePoint(NamedTuple):
-    """A field save point: its primary map and tile (the facing is free); per
-    ``DS_MODE_BYTES`` offset, the DS mode values a save made on it holds, the first of each
-    being the one a native save writes; and ``world_entry``, the world tile whose copies
-    (``0x2052..0x2055``, times 8) every native DS save on it holds."""
-
-    name: str
-    map_id: int
-    x: int
-    y: int
-    ds_modes: tuple[tuple[int, ...], ...]
-    world_entry: tuple[int, int]
-
-
 class _Layout(NamedTuple):
     events: int
     locations: tuple[int, int, int]
@@ -268,45 +245,6 @@ def world_save_problems(
         if actual not in allowed
     )
     return tuple(problems)
-
-
-def save_point_problems(record: StoryRecord, point: SavePoint) -> tuple[str, ...]:
-    """Return why a record fails the save-point test of ``point`` (empty when it passes);
-    it replaces the world-save test for records on a crossing window's save point."""
-
-    primary = record.locations[0]
-    problems: list[str] = []
-    if (primary.map_id, primary.x, primary.y) != (point.map_id, point.x, point.y):
-        problems.append(
-            f"primary 0x{primary.map_id:03X} ({primary.x},{primary.y}) is not {point.name} "
-            f"0x{point.map_id:03X} ({point.x},{point.y})"
-        )
-    problems.extend(
-        f"event 0x{index:03X} is 0x{record.events[index]:02X}, not 0x{value:02X}"
-        for index, value in SAVE_POINT_EVENTS
-        if record.events[index] != value
-    )
-    if record.ds_world is not None:
-        # Allowed values are named in ascending order; ``ds_modes`` lists the native one first.
-        problems.extend(
-            f"DS 0x{offset:X} is {actual}, not {' or '.join(map(str, sorted(allowed)))}"
-            for (offset, _), actual, allowed in zip(
-                DS_MODE_BYTES, record.ds_world.modes, point.ds_modes, strict=True
-            )
-            if actual not in allowed
-        )
-    return tuple(problems)
-
-
-def save_test(
-    record: StoryRecord, point: SavePoint | None
-) -> tuple[Literal["world-save", "save-point"], tuple[str, ...]]:
-    """The test a record takes, named, with its problems: the save-point test of ``point``
-    when one is given, else the world-save test."""
-
-    if point is None:
-        return "world-save", world_save_problems(record)
-    return "save-point", save_point_problems(record, point)
 
 
 def record_regions(record: StoryRecord) -> dict[str, bytes]:

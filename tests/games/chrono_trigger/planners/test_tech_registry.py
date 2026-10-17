@@ -116,13 +116,13 @@ def _joined_write(
         offset=offset,
         length=length,
         encoding="u8" if length == 1 else "u16le",
-        planner="story_crossing",
+        planner="campaign_story",
         value_preview=value,
     )
 
 
 def test_a_rerun_is_idempotent_and_takes_a_later_joined_write() -> None:
-    """The story crossing writes the joined mask after the first run and re-runs this: the
+    """The campaign story writes the joined mask after the first run and re-runs this: the
     re-run replaces the earlier registry writes, as if the joined write had come first."""
 
     target, plan = _target(bytes(15), 0x80)

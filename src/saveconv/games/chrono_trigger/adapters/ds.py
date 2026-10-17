@@ -97,6 +97,8 @@ TECH_TRIPLE_MASKS_OFFSET: Final[int] = 0x0C85
 MAGIC_ACCESS_OFFSET: Final[int] = 0x0408
 CHAR_TOTAL_TP_OFFSET: Final[int] = 0x20
 CHAR_NEXT_TECH_TP_OFFSET: Final[int] = 0x3C
+# 0x80, plus 0x10 once all eight single techs are learned; the same byte as SNES +0x02.
+CHAR_TECH_FLAGS_OFFSET: Final[int] = 0x06
 # Extras (Dojo) tech-list registry and joined-member mask: data/ds_only_state_findings.json.
 TECH_REGISTRY_OFFSET: Final[int] = 0x20BB
 TECH_REGISTRY_SIZE: Final[int] = 15
@@ -389,6 +391,8 @@ class DsSaveAdapter:
             "unknown_regions": [],
         }
 
+        # Fields only a valid slot checksum confirms.
+        checked = "confirmed" if checksum_valid else "unknown"
         return ChronoTriggerIr(
             meta=meta,
             canonical=canonical,
@@ -409,15 +413,16 @@ class DsSaveAdapter:
                 "canonical.characters.max_mp": "confirmed",
                 "canonical.characters.exp": "confirmed",
                 "canonical.characters.next_level_exp": "confirmed",
-                "canonical.characters.total_tp": "confirmed" if checksum_valid else "unknown",
-                "canonical.characters.next_tech_tp": "confirmed" if checksum_valid else "unknown",
-                "canonical.techs": "confirmed" if checksum_valid else "unknown",
+                "canonical.characters.total_tp": checked,
+                "canonical.characters.next_tech_tp": checked,
+                "canonical.characters.tech_flags": checked,
+                "canonical.techs": checked,
                 "canonical.characters.stats": "confirmed",
                 "canonical.characters.equipment": "confirmed",
                 "canonical.inventory": "unknown",
-                "canonical.progress.timer": "confirmed" if checksum_valid else "unknown",
-                "canonical.progress.world": "confirmed" if checksum_valid else "unknown",
-                "canonical.progress.position": "confirmed" if checksum_valid else "unknown",
+                "canonical.progress.timer": checked,
+                "canonical.progress.world": checked,
+                "canonical.progress.position": checked,
                 "canonical.progress.story_state": "unknown",
             },
             opaque=opaque,
@@ -600,6 +605,7 @@ def decode_character_status_blocks(slot_bytes: bytes) -> dict[str, CharacterCano
             next_level_exp=read_u16le(block, CHAR_NEXT_LEVEL_EXP_OFFSET),
             total_tp=read_u32le(block, CHAR_TOTAL_TP_OFFSET),
             next_tech_tp=read_u16le(block, CHAR_NEXT_TECH_TP_OFFSET),
+            tech_flags=block[CHAR_TECH_FLAGS_OFFSET],
             current_mp=read_u16le(block, CHAR_MP_OFFSET),
             max_mp=read_u16le(block, CHAR_MAX_MP_OFFSET),
             current_hp=read_u16le(block, CHAR_HP_OFFSET),

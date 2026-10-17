@@ -306,6 +306,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true
@@ -390,6 +398,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true
@@ -474,6 +490,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true
@@ -558,6 +582,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true
@@ -642,6 +674,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true
@@ -726,6 +766,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true
@@ -810,6 +858,14 @@
                   ],
                   "minimum": 0,
                   "maximum": 65535
+                },
+                "tech_flags": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 255
                 }
               },
               "additionalProperties": true

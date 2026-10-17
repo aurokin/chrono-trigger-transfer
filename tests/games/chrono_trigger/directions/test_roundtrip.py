@@ -148,7 +148,7 @@ def _assert_roundtrip_preserves_unowned_bytes(
         allowed.update(range(return_slot * 0xA00 + start, return_slot * 0xA00 + start + length))
     allowed.update(range(base + 0x430, base + 0x45C))
     allowed.add(base + 0x7E3)
-    character_ranges = ((3, 22), (0x27, 10), (0x32, 15))
+    character_ranges = ((2, 1), (3, 22), (0x27, 10), (0x32, 15))
     for index in range(7):
         for start, length in character_ranges:
             base = return_slot * 0xA00 + 0x200 + index * 0x50 + start

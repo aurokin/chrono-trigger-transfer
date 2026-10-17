@@ -142,6 +142,16 @@ def emit_tech_state(
                 ),
             )
         )
+        # Bit 0x10 (all eight singles learned) stops TP awards, so it follows the techs.
+        flags = cast(CharacterCanonicalDict, source.canonical["characters"][name]).get("tech_flags")
+        if isinstance(flags, int) and field_is_confirmed(source, name, "tech_flags"):
+            writes.append(
+                _write(
+                    f"canonical.characters.{name}.tech_flags",
+                    base + adapter.CHAR_TECH_FLAGS_OFFSET,
+                    flags,
+                )
+            )
 
 
 def _preservation_losses(

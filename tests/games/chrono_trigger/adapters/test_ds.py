@@ -452,6 +452,7 @@ def test_adapter_extracts_core_ir_fields() -> None:
     assert crono == {
         "total_tp": 0,
         "next_tech_tp": 0,
+        "tech_flags": 0,
         "level": 10,
         "exp": 1000,
         "next_level_exp": 0,
@@ -656,6 +657,7 @@ def test_decode_character_status_blocks_returns_known_field_values() -> None:
     assert characters["Crono"].to_dict() == {
         "total_tp": 0,
         "next_tech_tp": 0,
+        "tech_flags": 0,
         "level": 10,
         "exp": 1000,
         "next_level_exp": 0,

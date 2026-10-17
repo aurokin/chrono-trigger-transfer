@@ -396,6 +396,7 @@ def test_main_inspect_ds_raw_prints_json(
     assert report["slots"][0]["characters"]["Crono"] == {
         "total_tp": 0,
         "next_tech_tp": 0,
+        "tech_flags": 0,
         "level": 10,
         "exp": 1000,
         "next_level_exp": 0,

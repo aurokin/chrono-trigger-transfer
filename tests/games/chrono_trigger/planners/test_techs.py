@@ -407,3 +407,17 @@ def test_unsupported_native_format_is_rejected() -> None:
     target.meta["source"]["format"] = "unsupported-native"
     with pytest.raises(ValueError, match="unsupported tech target format"):
         _plan(source, target)
+
+
+def test_the_all_singles_flag_follows_the_techs_unless_unconfirmed() -> None:
+    _, source = _fixture("ds-raw", source=True)
+    _, target = _fixture("snes-raw", source=False)
+    source.canonical["characters"]["Magus"]["tech_flags"] = 0x90  # eight techs learned
+
+    writes = _plan(source, target).writes
+    flags = {w.field: w.value_preview for w in writes if "tech_flags" in w.field}
+    source.confidence["canonical.characters.tech_flags"] = "unknown"
+    unconfirmed = [w for w in _plan(source, target).writes if "tech_flags" in w.field]
+
+    assert flags["canonical.characters.Magus.tech_flags"] == 0x90
+    assert unconfirmed == []

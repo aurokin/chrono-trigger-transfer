@@ -14,6 +14,7 @@ class CharacterCanonicalDict(TypedDict, total=False):
     next_level_exp: int | None
     total_tp: int | None
     next_tech_tp: int | None
+    tech_flags: int | None
     current_hp: int | None
     max_hp: int | None
     base_max_hp: int | None
@@ -181,6 +182,7 @@ class CharacterCanonical:
     next_level_exp: int | None = None
     total_tp: int | None = None
     next_tech_tp: int | None = None
+    tech_flags: int | None = None
     current_hp: int | None = None
     max_hp: int | None = None
     base_max_hp: int | None = None
@@ -198,6 +200,7 @@ class CharacterCanonical:
             "next_level_exp": self.next_level_exp,
             "total_tp": self.total_tp,
             "next_tech_tp": self.next_tech_tp,
+            "tech_flags": self.tech_flags,
             "current_hp": self.current_hp,
             "max_hp": self.max_hp,
             "base_max_hp": self.base_max_hp,
@@ -210,6 +213,7 @@ class CharacterCanonical:
             "next_level_exp",
             "total_tp",
             "next_tech_tp",
+            "tech_flags",
             "current_hp",
             "max_hp",
             "base_max_hp",

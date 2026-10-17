@@ -1,0 +1,560 @@
+{
+ "version": 1,
+ "date": "2026-10-17",
+ "description": "Character rules both US ROMs apply to saved character state (M9). Derived from code and tables read in each ROM; the SNES and DS tables are identical except where 'differences' says. Used by tests/games/chrono_trigger/test_character_invariants.py.",
+ "table_comparison": {
+  "xp_to_next": {
+   "snes": "CC2632 (100 x u16)",
+   "ds": "0205540C (arm9, 100 x u16)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "stat_growth": {
+   "snes": "CC25FA (7 x 7 B)",
+   "ds": "0205513D (arm9, 7 x 7 B)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "hp_growth": {
+   "snes": "CC258A (7 x 4 [maxlvl,gain])",
+   "ds": "0205516E (arm9)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "mp_growth": {
+   "snes": "CC25C2 (7 x 4 [maxlvl,gain])",
+   "ds": "020551DE (arm9)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "tp_to_next": {
+   "snes": "CC26FA (7 x 8 u16)",
+   "ds": "02190D08 (overlay 3, 7 x 8 u16)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "tech_mp": {
+   "snes": "CC253B+id",
+   "ds": "02060EF4+id (arm9)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "tech_records": {
+   "snes": "CC1BEB (124 x 11 B)",
+   "ds": "02061420 (arm9, 124 x 15 B; first 11 B compared)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "tech_props": {
+   "snes": "CC213F (0x45 x 12 B)",
+   "ds": "020610C0 (arm9)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "combo_groups": {
+   "snes": "CC2778 (26 x 5 B, ptr16 into CC27FA)",
+   "ds": "02114528 (overlay 0, 26 x 6 B, u16 byte offset)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "combo_reqs": {
+   "snes": "CC27FA (75 x 3 B)",
+   "ds": "021145C4 (overlay 0)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "rock_masks": {
+   "snes": "CC2983 (5 B)",
+   "ds": "020582C8 (arm9)",
+   "identical": true,
+   "diff_indices": []
+  },
+  "rock_reqs": {
+   "snes": "CC2953 (5 x 3 tech#)",
+   "ds": "020582CD (arm9)",
+   "identical": true,
+   "diff_indices": []
+  }
+ },
+ "verdicts": {
+  "exp_level_up": "identical",
+  "stat_growth": "identical",
+  "stat_tabs": "differs (gate only)",
+  "techs": "identical",
+  "equipment_effect_tables": "identical for shared items except Ayla fist flag byte",
+  "character_records": "mapped"
+ },
+ "rules": {
+  "level_up": {
+   "next_exp_field": "SNES +2B / DS +3A: EXP remaining; battle EXP is subtracted; on level-up level+=1 (cap 99) and field = XP[new level] (overflow carried to next step); 0 at level 99. SNES C1F7B9, DS 0202BE8C/0202BEE0.",
+   "total_exp_field": "SNES +13 u24 / DS +1C u32: added and capped at 9,999,999, never read by the level-up code (display only).",
+   "hp_mp_gain": "per level reached L: first [maxlvl, gain] bracket with maxlvl >= L; HP cap 999, MP cap 99 (SNES C1F871, DS 0202BF50).",
+   "stats": "after level-up: base[s] = min(99, (baseline[s] + growth[c][s]*(L-1)//100) & 0xFF) for power, stamina, hit, evade, magic, magdef; speed untouched (SNES C1F630 also clamps base speed to 50). DS 0202B9A8.",
+   "ayla_fist": "SNES writes weapon 0x44 + L//24 into battle work at battle start (C1FAC1..C1FB03); DS writes it into the block at level-up (0202BB34). Both are derived."
+  },
+  "stat_tabs": {
+   "items": {
+    "Power Tab": [
+     "SNES 0xCD",
+     "DS 0x4011"
+    ],
+    "Magic Tab": [
+     "SNES 0xCE",
+     "DS 0x4012"
+    ],
+    "Speed Tab": [
+     "SNES 0xCF",
+     "DS 0x4013"
+    ]
+   },
+   "effect": "base stat +1 and baseline +1 (baseline capped at 99) for power/magic; speed: base +1 and SNES-only counter +0x31 +1",
+   "snes_gate": "usable only if BASE stat < cap (power 99, speed 16, magic 99): C2B28E reads $9A9B+off (record copy +0B..) vs FFCF33 caps",
+   "ds_gate": "usable only if CURRENT (equipment-adjusted) stat < cap: ovl12 021445D8 (+44 power vs 99), 0214466C (+47 magic vs 99), 02144700 (+46 speed vs 16)"
+  },
+  "techs": {
+   "learn": "after battle, per surviving member without +02 bit 0x10: while next tech exists: if it is magic (tech record byte0 bit7) and event flag 0x1E0 bit (1<<char) is clear, stop (TP only added to total); else consume next-TP; on learn set mask bit, count+=1, next = TP[c][count] - surplus. SNES C1F39A/C1F45F/C1F4DF; DS ovl3 0212FA50/0212FBEC/0212FD18.",
+   "count_mask": "mask = top `count` bits (MSB-first).",
+   "combo_learn": "dual/triple bits set when the participants are in the battle party and each knows the listed single techs (CC2778/CC27FA vs ovl0 02114528/021145C4).",
+   "rock_triples": "groups 10..14 of the triple masks are cleared and recomputed on menu exit/tech screen: set if ANY roster record wears the rock (SNES 0xAE..0xB2, DS 0x301A..0x301E) and the 3 participants are in the party and know the required singles (SNES C282E1 + FFF958, DS 02044880). Rock order: Black, Blue, Silver, White, Gold.",
+   "mp": "tech MP cost table identical (CC253B vs 02060EF4 indexed by tech id)."
+  }
+ },
+ "differences": [
+  "Stat tabs: SNES allows a tab while the base stat is under its cap; DS checks the current, equipment-raised stat. With gear already at the cap, SNES allows the tab and DS refuses it.",
+  "SNES record +0x31 counts speed tabs and is never read; DS has no such byte.",
+  "Ayla's fists (weapons 0x44..0x48) differ in one primary-record byte (SNES 00, DS 14); their stat records match."
+ ],
+ "xp_to_next_by_level": [
+  0,
+  20,
+  40,
+  70,
+  110,
+  160,
+  220,
+  300,
+  400,
+  520,
+  650,
+  790,
+  940,
+  1100,
+  1270,
+  1450,
+  1640,
+  1840,
+  2050,
+  2270,
+  2500,
+  2740,
+  2990,
+  3250,
+  3520,
+  3800,
+  4090,
+  4390,
+  4700,
+  5020,
+  5350,
+  5690,
+  6040,
+  6400,
+  6770,
+  7150,
+  7540,
+  7940,
+  8350,
+  8770,
+  9200,
+  9640,
+  10090,
+  10550,
+  11020,
+  11500,
+  11990,
+  12490,
+  13000,
+  13520,
+  14050,
+  14590,
+  15140,
+  15700,
+  16270,
+  16850,
+  17440,
+  18040,
+  18650,
+  19270,
+  19900,
+  20540,
+  21190,
+  21850,
+  22520,
+  23200,
+  23890,
+  24590,
+  25300,
+  26020,
+  26750,
+  27490,
+  28240,
+  29000,
+  29770,
+  30550,
+  31340,
+  32140,
+  32950,
+  33770,
+  34600,
+  35440,
+  36290,
+  37150,
+  38020,
+  38900,
+  39790,
+  40690,
+  41600,
+  42520,
+  43450,
+  44390,
+  45340,
+  46300,
+  47270,
+  48250,
+  49240,
+  50240,
+  51250,
+  0
+ ],
+ "stat_growth_x100": {
+  "Crono": {
+   "power": 140,
+   "stamina": 165,
+   "speed": 0,
+   "hit": 30,
+   "evade": 38,
+   "magic": 42,
+   "magdef": 160
+  },
+  "Marle": {
+   "power": 30,
+   "stamina": 70,
+   "speed": 0,
+   "hit": 30,
+   "evade": 36,
+   "magic": 90,
+   "magdef": 172
+  },
+  "Lucca": {
+   "power": 28,
+   "stamina": 80,
+   "speed": 0,
+   "hit": 42,
+   "evade": 32,
+   "magic": 100,
+   "magdef": 168
+  },
+  "Robo": {
+   "power": 160,
+   "stamina": 178,
+   "speed": 0,
+   "hit": 42,
+   "evade": 30,
+   "magic": 52,
+   "magdef": 130
+  },
+  "Frog": {
+   "power": 130,
+   "stamina": 160,
+   "speed": 0,
+   "hit": 32,
+   "evade": 42,
+   "magic": 52,
+   "magdef": 163
+  },
+  "Ayla": {
+   "power": 150,
+   "stamina": 172,
+   "speed": 0,
+   "hit": 72,
+   "evade": 80,
+   "magic": 30,
+   "magdef": 152
+  },
+  "Magus": {
+   "power": 120,
+   "stamina": 100,
+   "speed": 0,
+   "hit": 78,
+   "evade": 66,
+   "magic": 113,
+   "magdef": 175
+  }
+ },
+ "single_techs": {
+  "Crono": {
+   "tp_per_tech": [
+    5,
+    90,
+    0,
+    200,
+    500,
+    400,
+    800,
+    1000
+   ],
+   "magic_gated": [
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  "Marle": {
+   "tp_per_tech": [
+    10,
+    50,
+    0,
+    150,
+    250,
+    400,
+    600,
+    900
+   ],
+   "magic_gated": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "Lucca": {
+   "tp_per_tech": [
+    10,
+    60,
+    0,
+    160,
+    250,
+    400,
+    600,
+    1000
+   ],
+   "magic_gated": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "Robo": {
+   "tp_per_tech": [
+    0,
+    0,
+    5,
+    150,
+    400,
+    600,
+    800,
+    1000
+   ],
+   "magic_gated": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "Frog": {
+   "tp_per_tech": [
+    10,
+    15,
+    0,
+    160,
+    250,
+    400,
+    600,
+    1000
+   ],
+   "magic_gated": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false
+   ]
+  },
+  "Ayla": {
+   "tp_per_tech": [
+    10,
+    60,
+    100,
+    200,
+    400,
+    600,
+    800,
+    1000
+   ],
+   "magic_gated": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "Magus": {
+   "tp_per_tech": [
+    0,
+    0,
+    0,
+    400,
+    400,
+    400,
+    900,
+    900
+   ],
+   "magic_gated": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "save_cross_check": {
+  "snes": {
+   "counts": {
+    "ayla_fist_eq_0x44_plus_L_div_24": 91,
+    "ayla_records": 104,
+    "exp_next_join_template": 3,
+    "exp_next_ok": 1669,
+    "exp_total_ge_cum_to_level": 1672,
+    "flag10_0_count8_0": 1479,
+    "flag10_0_count8_1": 81,
+    "flag10_1_count8_1": 112,
+    "hp_char_levels": 271,
+    "hp_level_delta_checked": 201,
+    "hp_level_delta_ok": 201,
+    "hp_single_value_per_char_level": 271,
+    "magic_tab_records": 219,
+    "magic_tab_records_formula_ok": 219,
+    "mp_char_levels": 271,
+    "mp_level_delta_checked": 201,
+    "mp_level_delta_ok": 201,
+    "mp_single_value_per_char_level": 271,
+    "power_tab_records": 252,
+    "power_tab_records_formula_ok": 252,
+    "records": 1672,
+    "speed_eq_join_plus_0x31": 1596,
+    "stat_formula_join_template": 24,
+    "stat_formula_ok": 1648,
+    "tech_mask_matches_count": 1670,
+    "tp_count8": 193,
+    "tp_gated": 447,
+    "tp_gated_next0": 447,
+    "tp_open": 1032,
+    "tp_open_ok": 1032
+   },
+   "failure_counts": {
+    "speed_vs_0x31": 76,
+    "tech_mask": 2
+   }
+  },
+  "ds": {
+   "counts": {
+    "ayla_fist_eq_0x44_plus_L_div_24": 55,
+    "ayla_records": 61,
+    "exp_next_join_template": 3,
+    "exp_next_ok": 1311,
+    "exp_total_ge_cum_to_level": 1314,
+    "flag10_0_count8_0": 1126,
+    "flag10_0_count8_1": 68,
+    "flag10_1_count8_1": 120,
+    "hp_char_levels": 265,
+    "hp_level_delta_checked": 171,
+    "hp_level_delta_ok": 171,
+    "hp_single_value_per_char_level": 265,
+    "magic_tab_records": 185,
+    "magic_tab_records_formula_ok": 185,
+    "mp_char_levels": 265,
+    "mp_level_delta_checked": 171,
+    "mp_level_delta_ok": 171,
+    "mp_single_value_per_char_level": 265,
+    "power_tab_records": 202,
+    "power_tab_records_formula_ok": 202,
+    "records": 1314,
+    "stat_formula_join_template": 25,
+    "stat_formula_ok": 1289,
+    "tech_mask_matches_count": 1313,
+    "tp_count8": 188,
+    "tp_gated": 371,
+    "tp_gated_next0": 371,
+    "tp_open": 755,
+    "tp_open_ok": 755
+   },
+   "failure_counts": {
+    "tech_mask": 1
+   }
+  },
+  "scope": "every checksum-valid native save under local-data on each platform (1672 SNES records, 1314 DS blocks)"
+ },
+ "join_records": {
+  "source": "SNES join templates at CC0000 + 0x50 per character (record +0x12 level, +0x2B EXP to next); the DS join records hold the same values",
+  "characters": {
+   "Crono": {
+    "level": 1,
+    "next_level_exp": 20
+   },
+   "Marle": {
+    "level": 1,
+    "next_level_exp": 20
+   },
+   "Lucca": {
+    "level": 2,
+    "next_level_exp": 40
+   },
+   "Robo": {
+    "level": 10,
+    "next_level_exp": 650
+   },
+   "Frog": {
+    "level": 5,
+    "next_level_exp": 160
+   },
+   "Ayla": {
+    "level": 18,
+    "next_level_exp": 2050
+   },
+   "Magus": {
+    "level": 37,
+    "next_level_exp": 9200
+   }
+  }
+ }
+}

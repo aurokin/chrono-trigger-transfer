@@ -16,9 +16,9 @@ The [task board](task-board.yaml) is the task-status ledger.
 |---|---|---|
 | CT-019 — Reproducible reload checks | Complete | [Offline comparison runner](../docs/implementation/runtime-reload-validation.md) checks frozen captures and explicit differences; it does not replay gameplay |
 | CT-020 — Campaign evidence map | Map reconciled through narrow Tata return | [Evidence map](../data/campaign_progression_map.json) separates observed transport, native-only references and proposed later packages |
-| CT-021 — Retained fair history | Partial | [Fair and household evidence](../docs/implementation/fair-history-validation.md); bounded cat/candy, Silver Points and recorded household families are accepted in play |
+| CT-021 — Retained fair history | Complete (campaign) | [Fair and household evidence](../docs/implementation/fair-history-validation.md); the campaign carries the whole event buffer and both scripts match ([M9](../docs/implementation/character-parity-validation.md#fair-and-household-history-ct-021)); bounded cat/candy, Silver Points and recorded household families are accepted in play |
 | CT-022 — First return through time | Complete for recorded families | [Cat/candy acceptance](../docs/implementation/cat-candy-transport-validation.md) covers return travel, trial and first parcel; both actual return orders are played |
-| CT-023 — Character behavior | Open | [Eleven-family matrix](../data/character_behavior_matrix.json); recorded growth, KO, technique, equipment and Silver Earring scenarios complete, all broad families still open |
+| CT-023 — Character behavior | Complete (T1) | [Eleven-family matrix](../data/character_behavior_matrix.json) closed by ROM parity and the corpus state check ([record](../docs/implementation/character-parity-validation.md)) |
 | CT-024 — Independent limited release | Open | Independent reproduction of advertised scenarios, declared versions and explicit exclusions; packaging checks alone do not close acceptance |
 | CT-025 — Complexity gate | Complete | Report, adapter and planner responsibilities were separated; complexity limits are enforced in CI |
 

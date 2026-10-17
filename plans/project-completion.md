@@ -17,8 +17,8 @@ M8 policy, not by full gameplay acceptance.
   SNES/DS world saves at ≥12 story points spread across the campaign, plus
   unpaired late saves. *Progress (Oct 16):* manifest written with 39 pairs
   (27 world pairs) from `03` to `6C`; 82 unpaired SNES saves (42 counters, `08`–`D6`,
-  public and native). Still needed: native DS world saves past `6C`. Public DS saves
-  are late field saves only; TAS playback desyncs on this Mac's arm64 DeSmuME build.
+  public and native) and 19 public DS slots (`08`–`D6`). Still needed: native DS world
+  saves past `6C` beyond the two public ones at `D2`; TAS playback desyncs on this Mac.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -58,12 +58,15 @@ M8 policy, not by full gameplay acceptance.
   events) travels in the sidecar and merges back by OR
   ([record](../docs/implementation/ds-history-validation.md)). Remaining: locate Arena of
   the Ages state; the late script block content past `A2`.
-- [ ] **M9 Character and household families.** Close the remaining
+- [x] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.
-  *Progress (Oct 17):* the Blackbird confiscation stash (events `0x0BB..0x0C6` plus
-  DS `0x216D..0x2178`) and emptied gear are translated; T1 round trips and T2 pass.
-  Recovering the gear on the converted platform is not yet played.
+  *Done (Oct 17):* both ROMs apply identical rules to character state
+  ([rules](../data/character_rules.json)); all 179 corpus conversions carry the true state
+  and obey the target's formulas; the tech flags byte now travels with the techs; fair and
+  household history rides in the carried event buffer
+  ([record](../docs/implementation/character-parity-validation.md)). The Blackbird stash is
+  translated (T1/T2); recovering the gear in play is not played (no unexplained residual).
 - [ ] **M10 Release (CT-024).** Default-profile decision, operator guide,
   declared versions/cores, independent reproduction of the advertised scope.
   *Progress (Oct 17):* the campaign profile is in the release catalog with 74 frozen

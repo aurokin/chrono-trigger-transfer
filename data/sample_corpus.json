@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-16",
+  "updated": "2026-10-17",
   "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based. save_kind uses the campaign world-save rule (planners/campaign_story.py CAMPAIGN_ZERO_EVENTS).",
   "points": [
     {
@@ -1486,6 +1486,196 @@
       "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
       "slot": 1,
       "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18311_s1",
+      "counter": "0xD6",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18311 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18311.raw.sav",
+      "slot": 1,
+      "sha256": "239da647131928b7b99a7dfa3a5667c1a9c55bf67748193795048929a8fadd1b",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18394_s1",
+      "counter": "0xD6",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18394 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+      "slot": 1,
+      "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18394_s2",
+      "counter": "0xD6",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18394 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+      "slot": 2,
+      "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18394_s3",
+      "counter": "0xD6",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18394 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+      "slot": 3,
+      "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18484_s1",
+      "counter": "0x08",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18484 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+      "slot": 1,
+      "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+      "save_kind": "world"
+    },
+    {
+      "id": "gamefaqs18484_s2",
+      "counter": "0x27",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18484 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+      "slot": 2,
+      "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+      "save_kind": "world"
+    },
+    {
+      "id": "gamefaqs18484_s3",
+      "counter": "0x4D",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18484 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+      "slot": 3,
+      "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18485_s1",
+      "counter": "0x54",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18485 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+      "slot": 1,
+      "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18485_s2",
+      "counter": "0x69",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18485 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+      "slot": 2,
+      "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18485_s3",
+      "counter": "0x7E",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18485 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+      "slot": 3,
+      "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18486_s1",
+      "counter": "0x84",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18486 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+      "slot": 1,
+      "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18486_s2",
+      "counter": "0x8D",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18486 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+      "slot": 2,
+      "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18486_s3",
+      "counter": "0x9F",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18486 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+      "slot": 3,
+      "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18490_s1",
+      "counter": "0xA2",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18490 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+      "slot": 1,
+      "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs18490_s2",
+      "counter": "0xD2",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18490 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+      "slot": 2,
+      "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+      "save_kind": "world"
+    },
+    {
+      "id": "gamefaqs18490_s3",
+      "counter": "0xD5",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 18490 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+      "slot": 3,
+      "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs22851_s1",
+      "counter": "0xD6",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 22851 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+      "slot": 1,
+      "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+      "save_kind": "field"
+    },
+    {
+      "id": "gamefaqs22851_s2",
+      "counter": "0xD2",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 22851 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+      "slot": 2,
+      "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+      "save_kind": "world"
+    },
+    {
+      "id": "gamefaqs22851_s3",
+      "counter": "0xD5",
+      "platform": "ds-raw",
+      "provenance": "public: GameFAQs Chrono Trigger DS save 22851 (raw save extracted from the download)",
+      "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+      "slot": 3,
+      "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
       "save_kind": "field"
     }
   ]

@@ -54,6 +54,8 @@ TECH_TRIPLE_MASKS_OFFSET: Final[int] = 0x044D
 MAGIC_ACCESS_OFFSET: Final[int] = 0x07E3
 CHAR_TOTAL_TP_OFFSET: Final[int] = 0x16
 CHAR_NEXT_TECH_TP_OFFSET: Final[int] = 0x2D
+# 0x80, plus 0x10 once all eight single techs are learned (TP awards stop); = DS +0x06.
+CHAR_TECH_FLAGS_OFFSET: Final[int] = 0x02
 
 ITEM_TYPE_OFFSET: Final[int] = 0x000
 ITEM_COUNT_OFFSET: Final[int] = 0x100
@@ -379,6 +381,7 @@ def _slot_confidence(
         "canonical.characters.next_level_exp": character_field_confidence,
         "canonical.characters.total_tp": character_field_confidence,
         "canonical.characters.next_tech_tp": character_field_confidence,
+        "canonical.characters.tech_flags": character_field_confidence,
         "canonical.techs": character_field_confidence,
         "canonical.characters.current_hp": character_field_confidence,
         "canonical.characters.max_hp": character_field_confidence,
@@ -622,6 +625,7 @@ def decode_character_stats(slot_bytes: bytes) -> dict[str, CharacterCanonical]:
             next_level_exp=read_u16le(block, 0x2B),
             total_tp=read_u24le(block, CHAR_TOTAL_TP_OFFSET),
             next_tech_tp=read_u16le(block, CHAR_NEXT_TECH_TP_OFFSET),
+            tech_flags=block[CHAR_TECH_FLAGS_OFFSET],
             current_hp=read_u16le(block, 0x03),
             base_max_hp=read_u16le(block, 0x05),
             max_hp=read_u16le(block, 0x3F),

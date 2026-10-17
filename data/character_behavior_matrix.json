@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-11",
+  "date": "2026-10-17",
   "task": "CT-023",
   "scope": "Experiment matrix for confirmed character fields and remaining behavior coverage. This is a plan, not an expansion of write ownership or a claim of gameplay acceptance.",
   "evidence_sources": [
@@ -112,12 +112,13 @@
         "Ordinary native near-threshold pair",
         "Both direct conversions and actual game-written reverse ancestry"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "runtime_validation": "data/early_party_runtime_validation.json",
       "strength_runtime_validation": "data/character_boost_runtime_validation.json",
       "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json",
       "marle_runtime_validation": "data/marle_growth_runtime_validation.json",
-      "ko_runtime_validation": "data/ko_growth_runtime_validation.json"
+      "ko_runtime_validation": "data/ko_growth_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "permanent-stat-boosts",
@@ -138,9 +139,10 @@
         "Naturally obtained item and isolated pre-use save",
         "Reviewed item-effect baseline and cap behavior"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "runtime_validation": "data/character_boost_runtime_validation.json",
-      "stat_item_runtime_validation": "data/stat_item_runtime_validation.json"
+      "stat_item_runtime_validation": "data/stat_item_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "hp-accessories",
@@ -164,7 +166,7 @@
         "Matched native and converted equip/heal/remove/growth checkpoints",
         "Separate near-cap native controls"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "static_contract": "data/hp_accessory_static_evidence.json",
       "runtime_validation": "data/hp_accessory_runtime_validation.json",
       "selected_candidate": {
@@ -1246,7 +1248,8 @@
             }
           }
         }
-      }
+      },
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "equipment-bag-accounting",
@@ -1272,13 +1275,14 @@
         "Naturally acquired shared equipment and spare copy",
         "Native menu actions on both platforms"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "native_controls": "data/early_party_equipment_controls.json",
       "runtime_validation": "data/early_party_runtime_validation.json",
       "strength_runtime_validation": "data/character_boost_runtime_validation.json",
       "lucca_runtime_validation": "data/lucca_growth_armor_runtime_validation.json",
       "accessory_runtime_validation": "data/accessory_effect_runtime_validation.json",
-      "hp_runtime_validation": "data/hp_accessory_runtime_validation.json"
+      "hp_runtime_validation": "data/hp_accessory_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "single-tech-learning",
@@ -1305,11 +1309,12 @@
         "Paired near-threshold saves",
         "No manual position or inventory fixture"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "native_controls": "data/early_party_learning_controls.json",
       "runtime_validation": "data/early_party_runtime_validation.json",
       "tech_use_runtime_validation": "data/tech_use_runtime_validation.json",
-      "magic_runtime_validation": "data/story_crossing_3a_runtime_validation.json"
+      "magic_runtime_validation": "data/story_crossing_3a_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "dual-tech-learning-and-use",
@@ -1333,7 +1338,7 @@
         "Native participant/tech prerequisites",
         "Controlled party changes allowed by the destination story"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "selected_candidate": {
         "name": "Aura Whirl",
         "shared_tech_id": "0x39",
@@ -1359,7 +1364,8 @@
         "snes_use_evidence": "data/aura_whirl_snes_use_evidence.json"
       },
       "native_controls": "data/early_party_learning_controls.json",
-      "runtime_validation": "data/early_party_runtime_validation.json"
+      "runtime_validation": "data/early_party_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "magic-access-boundary",
@@ -1380,7 +1386,7 @@
         "Existing exact grant admission or a separately evidenced new progression contract",
         "Normal saves/fresh reloads and actual return ancestry for the learning contrast"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "selected_candidates": {
         "first_gated_shared_singles": {
           "Crono": "0x03 Lightning",
@@ -1397,7 +1403,8 @@
         "source_section": "magic_gate"
       },
       "runtime_validation": "data/story_crossing_3a_runtime_validation.json",
-      "chain_runtime_validation": "data/story_chain_runtime_validation.json"
+      "chain_runtime_validation": "data/story_chain_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "rock-triple-tech",
@@ -1416,7 +1423,7 @@
         "Later native party and naturally obtained rock",
         "Locally verified item and technique IDs"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "selected_candidate": {
         "name": "Black Rock / Dark Eternal",
         "snes_accessory": "0xAE",
@@ -1435,7 +1442,8 @@
           "rock_triples.marker",
           "rock_triples.prerequisite_checker"
         ]
-      }
+      },
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "other-equipment-effects",
@@ -1453,7 +1461,7 @@
         "Verified effect descriptors and consumers",
         "Naturally acquired native loadouts and suitable encounters"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "selected_candidate": {
         "items": [
           {
@@ -1482,7 +1490,8 @@
           "mp_discount.cost_deduction_context",
           "mp_discount.odd_cost_candidate"
         ]
-      }
+      },
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "later-party-and-caps",
@@ -1501,7 +1510,7 @@
         "Ordinary native recruitment and suitable campaign checkpoints",
         "Static audit of each proposed exceptional behavior"
       ],
-      "status": "open",
+      "status": "closed_t1",
       "selected_candidate": {
         "character": "Ayla",
         "snes_battle_weapon_rule": "0x44 + floor(level / 24)",
@@ -1519,7 +1528,8 @@
         ]
       },
       "robo_runtime_validation": "data/story_crossing_2b_runtime_validation.json",
-      "chain_runtime_validation": "data/story_chain_runtime_validation.json"
+      "chain_runtime_validation": "data/story_chain_runtime_validation.json",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     },
     {
       "id": "opaque-character-state",
@@ -1539,7 +1549,8 @@
         "Complete raw character captures",
         "Independent native controls for the same action"
       ],
-      "status": "open"
+      "status": "closed_t1",
+      "t1_closure": "docs/implementation/character-parity-validation.md#family-verdicts"
     }
   ],
   "execution_order": [
@@ -1548,7 +1559,7 @@
     "Use separate acquisition and cap scenarios for other permanent boosts, Gold Earring and MP/status/elemental equipment effects. Do not repeat completed Silver Earring acquisition or Spekkio grant merely as stale prerequisites.",
     "Extend to later party members and rock techniques through ordinary campaign prerequisites; then independently reproduce the advertised subset."
   ],
-  "completion_rule": "A family remains open until its native controls, both converted directions, normal-save reloads and actual game-written reverse ancestry are recorded. This matrix does not mark CT-023 complete.",
+  "completion_rule": "Since October 17, 2026 (plans/process.md, M9): a family closes on tier T1 when both ROMs apply identical rules to the character state it depends on (data/character_rules.json) and every corpus conversion carries that state and obeys the target platform's formulas (tests/games/chrono_trigger/test_character_invariants.py). Gameplay (T3) is needed only where the rules differ. Record: docs/implementation/character-parity-validation.md. The earlier per-scene gameplay rule is superseded; its recorded evidence stays valid.",
   "candidate_static_audit": {
     "path": "local-data/runtime-probe/fair-resources-20260928/contract-audit/character-candidates-v2.json",
     "sha256": "db6ab442aa85369efb11ad4b96e47bf0114a03a1de8c2d843349d5184efcca29",

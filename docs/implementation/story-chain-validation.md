@@ -50,3 +50,12 @@ The main `a03adee` harness live battle guard was verified on the H3 supplement: 
 - The original H1/H2 receiving route is byte-identical to accepted stage2a control checkpoints. Reused observations are named explicitly; report assembly did not replay the game. New H2/H3 supplemental branches are separately recorded.
 
 Raw saves, ROMs, captured bytes, screenshots and input/process logs remain ignored under `local-data/`. The curated runtime record names the exact reviewed artifacts, source qualifications, gameplay checks and failure facts. Common offline checkers prove the declared hash-bound comparisons; observed gameplay is reviewed separately.
+
+## Local data loss (October 17, 2026)
+
+The session folder `codex-story-chain-20261007` lived in a Codex task folder that was later
+deleted. It was rebuilt from an archive made on the morning of October 7 and from copies
+elsewhere in `local-data` (570 of 1,001 recorded files, each matched by SHA-256). The later
+resume sessions are lost, so eight reload cases in
+[`story_chain_reload_cases.json`](../../data/story_chain_reload_cases.json) stay unavailable
+to the release check. The scenario is retired; the recorded results above stand as history.

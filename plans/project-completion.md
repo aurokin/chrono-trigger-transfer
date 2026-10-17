@@ -13,15 +13,14 @@ M8 policy, not by full gameplay acceptance.
 
 - [x] **M1 Consolidate.** All agent branches merged or retired; per-scene protocol
   replaced by [process.md](process.md); dated handoffs archived. (October 16)
-- [ ] **M2 Sample corpus.** `data/sample_corpus.json` manifest with paired native
+- [x] **M2 Sample corpus.** `data/sample_corpus.json` manifest with paired native
   SNES/DS world saves at ≥12 story points spread across the campaign, plus
   unpaired late saves. *Progress (Oct 16):* manifest written with 39 pairs
   (27 world pairs) from `03` to `6C`; 82 unpaired SNES saves (42 counters, `08`–`D6`,
-  public and native) and 19 public DS slots (`08`–`D6`). *Status (Oct 17):* the count is
-  met (17 paired points), the spread is not: pairs end at `6C`, because no first-cycle
-  native DS saves past `6C` exist publicly. Nothing depends on it any more (M4 settled the
-  late DS bytes from the ROM); closing it needs native DS play or a decision to accept the
-  unpaired late coverage.
+  public and native) and 19 public DS slots (`08`–`D6`). *Done (Oct 17, user decision):*
+  17 paired points through `6C`; late coverage stays unpaired (public SNES saves through
+  `D6`, public New Game+ DS saves), since no first-cycle native DS saves past `6C` exist
+  publicly. Targeted T3 play only when a specific question needs it.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).

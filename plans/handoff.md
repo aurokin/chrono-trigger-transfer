@@ -25,18 +25,22 @@ under 80 lines. Dated handoffs from before the process change are in
     sources to SNES 6/6.
 - Corpus: 39 pairs, 82 unpaired SNES, 19 public DS slots (`08`–`D6`). The DS world saves
   past `6C` are New Game+, so they do not count for M2/M4.
-- T0 green at 100% coverage with and without private data; release check 1005 pass.
+- T0 green at 100% coverage with and without private data; release check 1016 pass.
+- `local-data/runtime-probe/codex-story-chain-20261007` was a dead symlink into a deleted
+  Codex task folder. Rebuilt from the Oct 7 archive (`~/Documents/ChronoTrigger-Archives`)
+  and copies in `local-data`: 570 of 1001 files. Eight retired story-chain reload cases
+  stay unavailable for good; the old symlink is kept as `*.dead-symlink`.
 - No emulators running. Master pushed.
 
 ## Next, in order
 
-1. **M2 decision (user):** pairs end at `6C`; no first-cycle native DS saves past `6C` exist
-   publicly. Accept the unpaired late coverage, or play the DS version to late world saves.
-   Nothing else depends on it.
-2. **Release (user's call):** every other milestone is closed; publishing is not done.
-3. `local-data/runtime-probe/codex-story-chain-20261007` is a dead symlink (19 release
-   cases unavailable); the user may be able to restore it.
-4. Minor UX left from the independent review: inspect commands show no story or
+Every milestone in `project-completion.md` is closed (M2 by user decision: pairs end at
+`6C`, late coverage unpaired).
+
+1. **Release (user's call):** not published.
+2. **T3 only for a written question**, time-boxed: e.g. a story consumer, DS-only content
+   or New Game+ behaviour after a round trip, if a user report or a T1/T2 finding raises one.
+3. Minor UX left from the independent review: inspect commands show no story or
    inventory; a malformed `.dsv` gives a huge error; retired profile ids get a generic
    argparse message; campaign losses carry `severity: null`.
 

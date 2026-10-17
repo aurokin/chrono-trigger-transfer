@@ -115,10 +115,10 @@ as a played loop confirmed.
 [Milestones](../../plans/project-completion.md) track the remaining work. The
 [process](../../plans/process.md) moved from per-scene playthroughs to one campaign story
 planner, validated against paired native saves across the whole game (M2–M5).
-As of October 17 every milestone except M2 is closed: characters and fair/household history
-(M9), the DS-only policy (M8), the late DS bytes from the DS ROM (M4), load smoke including
-native late DS sources (M5) and the release checks (M10). M2's corpus pairs end at `6C`;
-closing it needs native DS play or acceptance of the unpaired late coverage.
+As of October 17 every milestone is closed: characters and fair/household history (M9), the
+DS-only policy (M8), the late DS bytes from the DS ROM (M4), load smoke including native
+late DS sources (M5), the release checks (M10), and the corpus (M2), whose pairs end at `6C`
+with unpaired late coverage by decision. Gameplay (T3) is reserved for specific questions.
 
 ## Engineering baseline
 

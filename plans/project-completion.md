@@ -39,8 +39,8 @@ M8 policy, not by full gameplay acceptance.
 - [ ] **M6 Save-point and field saves.** Extend M4 to End of Time and field save
   kinds (DS world copies, `0x1CF` latch, modes). *Progress (Oct 16):* implemented
   with a ROM-derived entrance table; T1 10/10 native field pairs; T2 11/12 paired and
-  42/47 late (all failures explained). Remaining: whether DS uses the world copies
-  on area exit, and the Arris save-point tile.
+  42/47 late (all failures explained). Leaving an area ignores the copies (T3,
+  `D2`/`1A9`). Remaining: the Arris save-point tile.
 - [ ] **M7 Retire per-step planners.** Replace the story-crossing windows and the
   Tata/summit/Medal return contracts with M4. Keep their recorded cases as
   regression tests.

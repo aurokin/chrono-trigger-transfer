@@ -144,6 +144,13 @@ native recorded values. Script-only areas keep the template's copies, with a war
     save has Ayla with eight techs counted but an empty tech mask, which is invalid
     source data.
 
+**T3 question: does the DS use the world copies when the party leaves a field area?**
+No, at least for a direct exit. A SNES save at `D2` on map `1A9` was converted to DS
+twice: once with the derived entrance (141,50), and once with the copies patched to
+(10,10). In both sessions the walk out through the area's exit landed on world `1F6`
+at (141,51), the exit table's arrival. So copies kept from the template in
+script-only areas do not misplace the party on exit.
+
 A field load copies the primary tuple into the tertiary one and recomputes the
 save-point latch; on DS it also rewrites scene locals. A native DS reload shows the
 same, so T2 accepts those rewrites for field saves.
@@ -151,8 +158,6 @@ same, so T2 accepts those rewrites for field saves.
 ## Not verified
 
 - Story consumers beyond load, movement, save and reload.
-- What the DS does with the world copies when leaving a field area: an attempt to walk
-  out of Arris Dome with wrong copies stalled on the walker (T3, open).
 - No native DS *world* saves past `6C`: late DS-only bytes are checked only against
   public field saves, and DS-native late sources (rather than DS saves written
   after a conversion) are untested.

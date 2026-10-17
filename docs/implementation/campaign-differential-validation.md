@@ -117,10 +117,40 @@ rewritten.
 
 The counter gate (`SUPPORTED_THROUGH`) is now `D6`, the final battle.
 
+## Save-point field saves (M6)
+
+The campaign now also carries field saves made on a save point (latch `0x1CF&80`).
+On DS output it writes the field mode bytes (`3/2/80`, End of Time `2/0/80`) and the
+world copies of the area's entrance. On every native DS field save those copies are
+the tile north of the arrival of the area's exit chain to the world map.
+[`scripts/derive_world_entrances.py`](../../scripts/derive_world_entrances.py) derives
+that from the ROM for 268 field maps
+(`src/saveconv/data/ds_world_entrances.json`). The End of Time and the Factory use
+native recorded values. Script-only areas keep the template's copies, with a warning.
+
+- **T1:** all 10 native field pairs pass in both directions. The DS entrance and
+  mode bytes equal the native DS save's (the one native prison save with
+  `0x2129 = 00` excepted).
+- **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads, but the DS save
+  stands one tile off the SNES save point, so Save needs one step first.
+- **T2, late public:** 42 of 47 cases pass at 13 counters from `7E` to `D6`,
+  including script-only areas whose copies stay the template's. Of the five that
+  don't pass:
+  - Ocean Palace: the map's load script makes a change that a native SNES load
+    makes identically.
+  - Zeal: the runner's DS save inputs hit the Party option.
+  - Three are refused for known player-state gaps: empty gear slots during the
+    Blackbird confiscation, and the complete endgame tech set.
+
+A field load copies the primary tuple into the tertiary one and recomputes the
+save-point latch; on DS it also rewrites scene locals. A native DS reload shows the
+same, so T2 accepts those rewrites for field saves.
+
 ## Not verified
 
 - Story consumers beyond load, movement, save and reload.
-- Field and save-point saves: they are refused (M6).
+- What the DS does with the world copies when leaving a field area: an attempt to walk
+  out of Arris Dome with wrong copies stalled on the walker (T3, open).
 - No native DS *world* saves past `6C`: late DS-only bytes are checked only against
   public field saves, and DS-native late sources (rather than DS saves written
   after a conversion) are untested.

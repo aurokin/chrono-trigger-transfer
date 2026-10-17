@@ -37,7 +37,10 @@ M8 policy, not by full gameplay acceptance.
   points `03`–`6C`) and all 60 late cases (15 points `6F`–`D5`: SNES → DS, then the
   DS game's own save → SNES). Remaining: native DS late sources.
 - [ ] **M6 Save-point and field saves.** Extend M4 to End of Time and field save
-  kinds (DS world copies, `0x1CF` latch, modes).
+  kinds (DS world copies, `0x1CF` latch, modes). *Progress (Oct 16):* implemented
+  with a ROM-derived entrance table; T1 10/10 native field pairs; T2 11/12 paired and
+  42/47 late (all failures explained). Remaining: whether DS uses the world copies
+  on area exit, and the Arris save-point tile.
 - [ ] **M7 Retire per-step planners.** Replace the story-crossing windows and the
   Tata/summit/Medal return contracts with M4. Keep their recorded cases as
   regression tests.
@@ -50,6 +53,8 @@ M8 policy, not by full gameplay acceptance.
 - [ ] **M9 Character and household families.** Close the remaining
   [character matrix](../data/character_behavior_matrix.json) and CT-021 items
   using T1 diffs across the corpus first; T3 only for unexplained residuals.
+  *Known gaps (Oct 16):* empty gear slots (Blackbird confiscation) lack a DS
+  encoding; the tech validator rejects the complete endgame tech set.
 - [ ] **M10 Release (CT-024).** Default-profile decision, operator guide,
   declared versions/cores, independent reproduction of the advertised scope.
 

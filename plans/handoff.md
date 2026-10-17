@@ -7,35 +7,37 @@ under 80 lines. Dated handoffs from before the process change are in
 ## State
 
 - Campaign story transport (`planners/campaign_story.py`, profiles
-  `chrono_trigger.{ds,snes}.campaign_experimental`) admits world saves through `D6`.
-- T1: all 27 paired native world points (`03`–`6C`) both directions, with exact round
-  trips ([record](../docs/implementation/campaign-differential-validation.md)).
-- T2 (`scripts/campaign_smoke.py`): 34/34 paired cases and 60/60 late cases
-  (15 public SNES points `6F`–`D5`, SNES → DS, then the DS game's own save → SNES)
-  ([results](../data/campaign_smoke_results.json)).
-- DS-only event bits come from both ROMs (`data/ds_only_event_bits.json`) and stay
-  template-owned. The DS save count stops at 99; the converter and harness know it.
-- Corpus: 39 native pairs plus 82 unpaired SNES saves (42 counters to `D6`).
+  `chrono_trigger.{ds,snes}.campaign_experimental`) admits world saves and save-point
+  field saves through `D6`.
+- T1: 27 native world pairs and 10 native field pairs, both directions
+  ([record](../docs/implementation/campaign-differential-validation.md)).
+- T2 (`scripts/campaign_smoke.py`, [results](../data/campaign_smoke_results.json)):
+  world 34/34 paired + 60/60 late; field 11/12 paired + 42/47 late (all failures
+  explained there).
+- DS-only event bits from both ROMs stay template-owned; DS save count caps at 99;
+  DS field entrances come from `saveconv/data/ds_world_entrances.json`.
+- Rosetta 2 is installed. The DS TAS route still desyncs at the first time gate on
+  both arm64 and x86_64 DeSmuME 0.9.9 builds. Homebrew Wine casks are disabled
+  (Gatekeeper); the reference Windows build would need a Gatekeeper bypass or a VM,
+  which needs the user's approval.
 - No emulator sessions running. Master pushed.
 
 ## Next, in order
 
-1. **Native DS world saves past `6C` (M2).** Public DS saves are late field saves
-   with DS-only items; the TAS route desyncs on this Mac's arm64 DeSmuME 0.9.9 build
-   (`local-data/tools/desmume/`, `local-data/corpus/incoming/tasvideos/`). Options:
-   - Install Rosetta (needs the user's approval) and retry the x86_64 build, or run
-     the Windows build under Wine.
-   - Fill gaps with play: written questions only, e.g. "DS world save at counter
-     `7E` with Ayla joined", time-boxed per process.md.
-2. **M6 field and save-point saves.** Most public SNES saves are field saves; the
-   campaign planner refuses them today.
-3. **M7** retire the per-step planners once the campaign profile covers their cases;
-   keep their recorded cases as regression tests.
-4. **M8 remainder:** DS `0x2056..0x205D` (second world coordinates), the late
-   script block, registries and Extras.
+1. **Native DS late saves by play (M2):** written questions, time-boxed. First ones:
+   - a DS world save at `7E` with Ayla joined (checks `0xD5A` bit 5, `0x2138` bit 3);
+   - a DS save during the Blackbird with confiscated gear (empty-gear encoding, M9);
+   - a DS save after `D2` (late DS-only bytes on a native world save).
+2. **M9 gaps:** empty gear slots; the tech validator's rejection of the full set.
+3. **M6 open question:** does the DS use the world copies when leaving a field area?
+   The Arris Dome walk stalled at (41,11); pick an area with a short exit path.
+4. **M7:** retire the per-step planners; keep their recorded cases as regression
+   tests.
+5. **Runner:** DS save inputs at save points with a large roster open Party (Zeal).
 
 ## Known gaps to watch
 
 - Late DS-only bytes are checked against public field saves, not native world saves.
 - SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
 - DS sources holding DS-exclusive items are refused as ambiguous inventory.
+- Arris Dome: DS and SNES save-point tiles differ by one; converted SNES needs a step.

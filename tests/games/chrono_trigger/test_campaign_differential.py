@@ -31,15 +31,14 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 )
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners.campaign_story import (
-    CAMPAIGN_ZERO_EVENTS,
     SUPPORTED_THROUGH,
     carried_mask,
+    save_kind_problems,
 )
 from saveconv.games.chrono_trigger.story_state import (
     EXCLUDED_EVENTS,
     StoryRecord,
     extract_story_record,
-    world_save_problems,
 )
 
 _REPO = Path(__file__).resolve().parents[3]
@@ -54,11 +53,18 @@ _RECORDED = {
     for point in cast(list[dict[str, object]], _DIFFERENTIAL["points"])
 }
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
-_UNPAIRED_SNES_WORLD = [
-    (name, counter, save)
-    for name, counter, save in _CORPUS.unpaired
-    if save.platform == "snes-raw" and save.kind == "world"
-]
+_FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
+_UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
+# Public saves the player-state planners cannot carry yet (plans/handoff.md, M9): empty gear
+# slots during the Blackbird confiscation have no confirmed DS encoding, and the tech
+# validator rejects the complete endgame tech set.
+_PLAYER_STATE_GAPS = {
+    "enhasa_thenewking_s1": "empty gear slots",
+    "srm_crono_gone_s1": "empty gear slots",
+    "enhasa_finalbattle_s1": "complete tech set",
+}
+# Native prison save whose 0x2129 is 00 where every other native field save holds 80.
+_MODE_OUTLIERS = frozenset({"prison_before_parcel"})
 # DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.
 _DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166)
 _MAGIC = 0x1E0
@@ -154,7 +160,7 @@ def _assert_carries(output: StoryRecord, source: StoryRecord) -> None:
         source.joined,
         source.keys,
     )
-    assert world_save_problems(output, CAMPAIGN_ZERO_EVENTS) == ()
+    assert save_kind_problems(output) == ()
 
 
 def _template(platform: Literal["snes", "ds"], which: _Template) -> CorpusSave:
@@ -259,21 +265,64 @@ def test_ds_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> 
 
 
 @pytest.mark.parametrize(
-    "unpaired", _UNPAIRED_SNES_WORLD, ids=[name for name, _, _ in _UNPAIRED_SNES_WORLD]
+    "unpaired", _UNPAIRED_SNES, ids=[name for name, _, _ in _UNPAIRED_SNES]
 )
-def test_unpaired_snes_world_save_converts_inside_the_corpus_range_only(
+def test_unpaired_snes_save_converts_inside_the_corpus_range_only(
     unpaired: tuple[str, int, CorpusSave],
 ) -> None:
-    _, counter, save = unpaired
+    name, counter, save = unpaired
     source_raw = _file(save)
+    source = extract_story_record(save.slot_bytes(source_raw), "snes-raw")
     early = _template("ds", "earliest")
+    problems = save_kind_problems(source)
+    gap = name in _PLAYER_STATE_GAPS
 
-    if counter > SUPPORTED_THROUGH:
+    if counter > SUPPORTED_THROUGH or problems or gap:
         errors = _errors(_snes_to_ds(save, source_raw, early, _file(early)))
-        assert any(f"counter 0x{counter:02X} is past the corpus evidence" in e for e in errors)
+        expected = (
+            problems[0]
+            if problems
+            else "loss-free player transfer"
+            if gap
+            else f"counter 0x{counter:02X} is past the corpus"
+        )
+        assert any(expected in error for error in errors)
         return
     output = ds.extract_slots(_to_ds(save, source_raw, early, _file(early)))[early.slot - 1].data
+    _assert_carries(extract_story_record(output, "ds-raw"), source)
+
+
+@pytest.mark.parametrize("which", ["earliest", "latest"])
+@pytest.mark.parametrize("point", _FIELD, ids=lambda point: point.id)
+def test_snes_field_save_converts_to_ds_with_native_world_bytes(
+    point: CorpusPoint, which: _Template
+) -> None:
+    template = _template("ds", which)
+    source_raw, native = _file(point.snes), point.ds.slot_bytes(_file(point.ds))
+
+    output = ds.extract_slots(_to_ds(point.snes, source_raw, template, _file(template)))
+    slot = output[template.slot - 1].data
+
     _assert_carries(
-        extract_story_record(output, "ds-raw"),
-        extract_story_record(save.slot_bytes(source_raw), "snes-raw"),
+        extract_story_record(slot, "ds-raw"),
+        extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
+    )
+    checked = (*_DS_DERIVED, 0x2052, 0x2053, 0x2054, 0x2055, 0x204A, 0x2050)
+    if point.id not in _MODE_OUTLIERS:
+        checked = (*checked, 0x2129)
+    assert {offset: slot[offset] for offset in checked} == {
+        offset: native[offset] for offset in checked
+    }
+
+
+@pytest.mark.parametrize("point", _FIELD, ids=lambda point: point.id)
+def test_ds_field_save_converts_to_snes(point: CorpusPoint) -> None:
+    template = _template("snes", "earliest")
+    source_raw = _file(point.ds)
+
+    output = snes.extract_slots(_to_snes(point.ds, source_raw, template, _file(template)))
+
+    _assert_carries(
+        extract_story_record(output[template.slot - 1].data, "snes-raw"),
+        extract_story_record(point.ds.slot_bytes(source_raw), "ds-raw"),
     )

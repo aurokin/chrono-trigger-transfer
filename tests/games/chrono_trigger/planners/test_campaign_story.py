@@ -129,10 +129,10 @@ def test_campaign_carries_the_source_story_and_keeps_excluded_events(fmt: StoryF
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
-def test_campaign_refuses_a_field_source(fmt: StoryFormat) -> None:
+def test_campaign_refuses_a_field_source_off_a_save_point(fmt: StoryFormat) -> None:
     source, template = _pair(fmt, map_id=0x050)
 
-    assert "campaign source is not a world save" in _error(_plan(source, template))
+    assert "field save off a save point" in _error(_plan(source, template))
 
 
 @pytest.mark.parametrize("fmt", FORMATS)
@@ -231,7 +231,7 @@ def test_output_failures_name_each_differing_record_part() -> None:
 
     for part in ("locations", "joined mask", "key items"):
         assert f"campaign output {part} differ from the source" in reasons
-    assert any(reason.startswith("campaign output is not a world save") for reason in reasons)
+    assert "campaign output: field save off a save point (0x1CF&80 is clear)" in reasons
 
 
 @pytest.mark.parametrize(
@@ -371,3 +371,39 @@ def test_campaign_carries_a_save_count_clamped_to_the_ds_maximum() -> None:
     assert int.from_bytes(slot[ds.SAVE_COUNT_OFFSET : ds.SAVE_COUNT_OFFSET + 4], "little") == 99
     clamp = [loss for loss in plan.losses if loss.field == "canonical.resources.save_count"]
     assert [(loss.source_value, loss.written_value) for loss in clamp] == [(150, 99)]
+
+
+
+@pytest.mark.parametrize(
+    ("map_id", "modes", "copies", "warned"),
+    [
+        (0x047, (3, 2, 0x80), (35 * 8, 25 * 8), False),  # derived from the castle's world exit
+        (0x1D0, (2, 0, 0x80), (54 * 8, 24 * 8), False),  # recorded End of Time entrance
+        (0x194, (3, 2, 0x80), (35 * 8, 26 * 8), True),  # script-only area: template copies
+    ],
+)
+def test_campaign_carries_a_save_point_field_save_to_ds(
+    map_id: int, modes: tuple[int, int, int], copies: tuple[int, int], warned: bool
+) -> None:
+    source, template = _pair("ds-raw", map_id=map_id)
+    source = _patch(source, {EVENTS_OFFSET["snes-raw"] + 0x1CF: 0x80})
+
+    plan = _plan(source, template)
+    slot = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
+
+    assert (slot[0x204A], slot[0x2050], slot[0x2129]) == modes
+    x8, y8 = (int.from_bytes(slot[offset : offset + 2], "little") for offset in (0x2052, 0x2054))
+    assert (x8, y8) == copies
+    assert any("No recorded world entrance" in warning for warning in plan.warnings) == warned
+    record = extract_story_record(slot, "ds-raw")
+    assert record.locations[0].map_id == map_id and record.events[0x1CF] == 0x80
+
+
+def test_campaign_carries_a_save_point_field_save_to_snes() -> None:
+    source, template = _pair("snes-raw", map_id=0x031)
+    source = _patch(source, {EVENTS_OFFSET["ds-raw"] + 0x1CF: 0x80})
+
+    slot = snes.extract_slots(write_checked(_plan(source, template), template))[TEMPLATE_SLOT].data
+
+    record = extract_story_record(slot, "snes-raw")
+    assert (record.locations[0].map_id, record.events[0x1CF]) == (0x031, 0x80)

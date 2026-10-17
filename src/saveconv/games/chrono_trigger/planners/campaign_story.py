@@ -15,9 +15,12 @@ DS-only history, opaque state and the other slots.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from dataclasses import replace
-from typing import Final
+from functools import cache
+from importlib.resources import files
+from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import (
     BlockedFieldGroup,
@@ -55,6 +58,7 @@ from saveconv.games.chrono_trigger.story_state import (
     JOINED_OFFSET,
     LOCATION_OFFSETS,
     ROSTER_OFFSET,
+    WORLD_MAP_IDS,
     StoryFormat,
     StoryRecord,
     extract_story_record,
@@ -132,6 +136,15 @@ DS_ONLY_EVENT_BITS: Final[dict[int, int]] = {
 }
 _MAGIC_ACCESS: Final[int] = 0x1E0
 
+# A field save is made on a save point, whose latch 0x1CF&80 the save keeps. DS field saves
+# hold mode bytes 0x204A/0x2050/0x2129 = 3/2/80 (End of Time 2/0/80) in every native field
+# save but one prison save with 0x2129 = 00, and the world copies of the area's entrance
+# (saveconv/data/ds_world_entrances.json, scripts/derive_world_entrances.py).
+_SAVE_POINT_LATCH: Final[int] = 0x1CF
+_END_OF_TIME: Final[int] = 0x1D0
+_FIELD_MODES: Final[tuple[int, ...]] = (3, 2, 0x80)
+_END_OF_TIME_MODES: Final[tuple[int, ...]] = (2, 0, 0x80)
+
 # Events a campaign world save must hold at 0: the save-point and song latches. The prison
 # countdown 0x197, which the stricter WORLD_SAVE_ZERO_EVENTS also pins, is route residue: it
 # stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
@@ -142,9 +155,10 @@ CAMPAIGN_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED)
 SUPPORTED_THROUGH: Final[int] = 0xD6
 
 RULE: Final[str] = (
-    "Experimental campaign story transport: the source world save's events, locations, "
-    "roster, joined mask and key items replace the template's; excluded events and DS-only "
-    "history stay template-owned; DS join, era and tech-registry bytes are derived."
+    "Experimental campaign story transport: the events, locations, roster, joined mask and "
+    "key items of the source world or save-point save replace the template's; excluded "
+    "events and DS-only history stay template-owned; DS join, era, world and tech-registry "
+    "bytes are derived."
 )
 
 
@@ -187,12 +201,24 @@ def apply_campaign_story(
     ]
     if template_format == "ds-raw":
         writes.extend(_ds_derived_writes(source, template_slot))
-    planned = _with_story(carried, writes, source_slot, template_format)
+    planned = _with_story(
+        carried, writes, source_slot, template_format, source.locations[0].map_id
+    )
     planned = apply_tech_registry(planned, target=target)
     reasons = output_failures(planned, source, template_slot, template_format)
     if reasons:
         return rejected(plan, reasons)
     return planned
+
+
+def save_kind_problems(record: StoryRecord) -> tuple[str, ...]:
+    """Why a record is neither a campaign world save nor a save-point field save."""
+
+    if record.locations[0].map_id in WORLD_MAP_IDS:
+        return world_save_problems(record, CAMPAIGN_ZERO_EVENTS)
+    if not record.events[_SAVE_POINT_LATCH] & 0x80:
+        return (f"field save off a save point (0x{_SAVE_POINT_LATCH:03X}&80 is clear)",)
+    return ()
 
 
 def _input_failures(
@@ -204,10 +230,7 @@ def _input_failures(
             "campaign story cannot be combined with checkpoint, story-history, story-crossing, "
             "Silver Points or household transfer"
         )
-    reasons.extend(
-        f"campaign source is not a world save: {p}"
-        for p in world_save_problems(source, CAMPAIGN_ZERO_EVENTS)
-    )
+    reasons.extend(f"campaign source: {problem}" for problem in save_kind_problems(source))
     if source.events[_COUNTER] > SUPPORTED_THROUGH:
         reasons.append(
             f"campaign source counter 0x{source.events[_COUNTER]:02X} is past the corpus "
@@ -287,19 +310,55 @@ def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[
             )
         )
     if template_format == "ds-raw":
-        world = "canonical.progress.ds_world"
-        primary = source.locations[0]
+        writes.extend(_ds_world_writes(source))
+    return writes
+
+
+def _ds_world_writes(source: StoryRecord) -> list[PatchWrite]:
+    """The DS world copies and mode bytes of the source's save kind. A world save copies its
+    primary tile; a field save uses its area's entrance, or keeps the template's copies when
+    the area has none (a script-only area)."""
+
+    world = "canonical.progress.ds_world"
+    primary = source.locations[0]
+    if primary.map_id in WORLD_MAP_IDS:
+        entrance: tuple[int, int] | None = (primary.x, primary.y)
+        modes = tuple(allowed[0] for _, allowed in DS_MODE_BYTES)
+    else:
+        entrance = world_entrance(primary.map_id)
+        modes = _END_OF_TIME_MODES if primary.map_id == _END_OF_TIME else _FIELD_MODES
+    writes = [
+        _write(f"{world}.mode[0x{offset:X}]", offset, "u8", value)
+        for (offset, _), value in zip(DS_MODE_BYTES, modes, strict=True)
+    ]
+    if entrance is not None:
+        x, y = entrance
         writes.extend(
             (
-                _write(f"{world}.entrance_x8", DS_ENTRANCE_OFFSET, "u16le", primary.x * 8),
-                _write(f"{world}.entrance_y8", DS_ENTRANCE_OFFSET + 2, "u16le", primary.y * 8),
-                *(
-                    _write(f"{world}.mode[0x{offset:X}]", offset, "u8", allowed[0])
-                    for offset, allowed in DS_MODE_BYTES
-                ),
+                _write(f"{world}.entrance_x8", DS_ENTRANCE_OFFSET, "u16le", x * 8),
+                _write(f"{world}.entrance_y8", DS_ENTRANCE_OFFSET + 2, "u16le", y * 8),
             )
         )
     return writes
+
+
+@cache
+def _entrances() -> dict[int, tuple[int, int]]:
+    document = cast(
+        dict[str, dict[str, list[int]]],
+        json.loads(files("saveconv.data").joinpath("ds_world_entrances.json").read_text("utf-8")),
+    )
+    return {
+        int(location, 16): (tile[0], tile[1])
+        for table in ("derived", "recorded")
+        for location, tile in document[table].items()
+    }
+
+
+def world_entrance(location: int) -> tuple[int, int] | None:
+    """The world tile a DS field save at ``location`` records as its entrance, if known."""
+
+    return _entrances().get(location)
 
 
 def _party_writes(source: StoryRecord, template_format: StoryFormat) -> list[PatchWrite]:
@@ -402,6 +461,7 @@ def _with_story(
     writes: Iterable[PatchWrite],
     source_slot: bytes,
     template_format: StoryFormat,
+    source_map: int,
 ) -> ConversionPlan:
     """Replace the party and key handling of the player plan with the campaign writes."""
 
@@ -427,13 +487,26 @@ def _with_story(
                 "bestiary) is kept",
             ),
         ),
-        warnings=(*plan.warnings, _warning(template_format)),
+        warnings=(*plan.warnings, *_warnings(template_format, source_map)),
     )
 
 
-def _warning(target_format: StoryFormat) -> str:
+def _warnings(target_format: StoryFormat, source_map: int) -> tuple[str, ...]:
     if target_format != "ds-raw":
-        return RULE + " Gameplay acceptance pending."
+        return (RULE + " Gameplay acceptance pending.",)
+    unknown = source_map not in WORLD_MAP_IDS and world_entrance(source_map) is None
+    entrance = (
+        (
+            f"No recorded world entrance for field map 0x{source_map:03X}; the DS world copies "
+            "stay the template's",
+        )
+        if unknown
+        else ()
+    )
+    return (_ds_rule(), *entrance)
+
+
+def _ds_rule() -> str:
     return (
         RULE + " DS-only bytes are checked against paired native saves through 0x6C and "
         f"public native DS saves through 0x{SUPPORTED_THROUGH:02X}."
@@ -474,10 +547,7 @@ def output_failures(
     ):
         if actual != expected:
             reasons.append(f"campaign output {label} differ from the source")
-    reasons.extend(
-        f"campaign output is not a world save: {p}"
-        for p in world_save_problems(record, CAMPAIGN_ZERO_EVENTS)
-    )
+    reasons.extend(f"campaign output: {problem}" for problem in save_kind_problems(record))
     return reasons
 
 

@@ -83,7 +83,9 @@ contain the publishable map and expectations.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
   flags unchanged. These native controls grant no conversion ownership.
-- [Tata actual returns](story-tata-transport-validation.md): both sidecar-backed
+- [Tata actual returns](story-tata-transport-validation.md) and the story
+  crossing and history records below were made under the per-step story profiles
+  retired on October 17, 2026; they stand as history. Tata: both sidecar-backed
   orders at the exact `5A → 5D` tail, with normal saves, all mapped reload regions
   and three reachable consumers. Original `086`, audio and later progression
   remain unverified; raw512 and learned-tech guards are reported separately.

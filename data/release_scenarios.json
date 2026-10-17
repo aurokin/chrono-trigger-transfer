@@ -1383,7 +1383,7 @@
   "excluded_boundaries": [
     {
       "id": "arbitrary-campaign-transport",
-      "description": "General story/key/event/location transport, whole event-buffer copies and arbitrary roster/chapter/map writes.",
+      "description": "General story/key/event/location transport as an advertised scenario, including the experimental campaign profiles' whole event-buffer copies, and arbitrary roster/chapter/map writes.",
       "sources": [
         "docs/overview/mapping-matrix.md",
         "plans/task-board.yaml"

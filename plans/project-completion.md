@@ -41,9 +41,12 @@ M8 policy, not by full gameplay acceptance.
   with a ROM-derived entrance table; T1 10/10 native field pairs; T2 11/12 paired and
   42/47 late (all failures explained). Remaining: whether DS uses the world copies
   on area exit, and the Arris save-point tile.
-- [ ] **M7 Retire per-step planners.** Replace the story-crossing windows and the
+- [x] **M7 Retire per-step planners.** Replace the story-crossing windows and the
   Tata/summit/Medal return contracts with M4. Keep their recorded cases as
-  regression tests.
+  regression tests. *Done (Oct 17):* `test_campaign_legacy_cases.py` converts all
+  100 available legacy inputs under the campaign profiles; the story-history and
+  story-crossing planners, profiles and tests are deleted and their transport
+  manifests archived under `data/archive/`.
 - [ ] **M8 DS-only policy.** Explicit preserve/derive/restore rule for every
   DS-only region (`0x2138` era mask, `0x2166`, registries, Extras, Arena,
   DS-exclusive dungeons), each with a sidecar round-trip test. *Progress (Oct 16):*

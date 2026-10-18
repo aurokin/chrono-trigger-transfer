@@ -1,8 +1,8 @@
 # Repeatable early-game transport milestone
 
 **Completed historical protocol — September 25, 2026.** The
-[result report](../docs/implementation/repeatable-transport-validation.md) defines
-the accepted routes and exclusions. Use the [current roadmap](../docs/overview/roadmap.md)
+[result report](../../docs/implementation/repeatable-transport-validation.md) defines
+the accepted routes and exclusions. Use the [current roadmap](../../docs/overview/roadmap.md)
 for new work; the sequence and test counts below belong to this block.
 
 Started September 25, 2026. The acceptance target is repeated SNES ↔ DS
@@ -51,7 +51,7 @@ than the first Cathedral round trip, but is not general story transport.
   exact observed return reference.
 - Strict inventory and checkpoint unit tests, four-hop all-item round trips,
   and the offline fixture runner pass. Runtime acceptance is complete for the
-  recorded US saves; see the [validation record](../docs/implementation/repeatable-transport-validation.md).
+  recorded US saves; see the [validation record](../../docs/implementation/repeatable-transport-validation.md).
 - DS Potion use and a normal game save confirm count 21 → 20. Apparent Cathedral
   confinement was navigation: align with its center door and walk south through
   the narrow clearing exit before heading east. Ordinary road traversal works.

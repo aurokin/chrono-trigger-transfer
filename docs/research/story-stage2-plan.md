@@ -1,6 +1,6 @@
 # Story transport stage 2: boundary crossings in the 2300 A.D. window
 
-[Research index](README.md) · [Design](story-transport-design.md#stages) · [Evidence data](../../data/story_stage2_admission_evidence.json) · [Prerequisites](story-stage2-prereqs.md) · [Stage 1a plan](story-stage1-plan.md) · [Stage 1a gate](../implementation/story-history-validation.md)
+[Research index](README.md) · [Design](story-transport-design.md#stages) · [Evidence data](../../data/story_stage2_admission_evidence.json) · [Prerequisites](../archive/story-stage2-prereqs.md) · [Stage 1a plan](story-stage1-plan.md) · [Stage 1a gate](../implementation/story-history-validation.md)
 
 Status: research and plan, September 30, 2026, revised after the plan
 review. Offline only. No emulator was run, no tracked source changed and no

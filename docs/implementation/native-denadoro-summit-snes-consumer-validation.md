@@ -93,5 +93,5 @@ module files held at stop.
 The held-state consumer check does not establish whole-ascent or source-to-final
 player invariance. Audio, full replay, every possible external input, ordinary
 lower cave exit, converted receiving behavior and later campaign progression
-are outside this record. The [standalone producer protocol](../research/native-denadoro-summit-plan.md)
+are outside this record. The [standalone producer protocol](../archive/native-denadoro-summit-plan.md)
 and native endpoints remain separate from any transport admission.

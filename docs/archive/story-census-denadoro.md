@@ -1,10 +1,10 @@
 # Story census: extension to Denadoro
 
-[Research index](README.md) · [Story transport design](story-transport-design.md) · [Base census data](../../data/story_transport_census.json) · [Extension data](../../data/story_transport_census_denadoro.json) · [Stage 2 plan](story-stage2-plan.md) · [Stage 2 prerequisites](story-stage2-prereqs.md)
+[Research index](../research/README.md) · [Story transport design](../research/story-transport-design.md) · [Base census data](../../data/story_transport_census.json) · [Extension data](../../data/story_transport_census_denadoro.json) · [Stage 2 plan](../research/story-stage2-plan.md) · [Stage 2 prerequisites](story-stage2-prereqs.md)
 
 Status: research finding, October 1, 2026. Offline only: no emulator was run,
 no tracked source changed and no write ownership changed. This extends the
-[base census](story-transport-design.md#2-census) with the matched native
+[base census](../research/story-transport-design.md#2-census) with the matched native
 saves of the [SNES](../implementation/native-campaign-snes.md) and
 [DS](../implementation/native-campaign-ds.md) campaigns from Arris Dome to the
 Denadoro Silver Earring. It uses the same decoders, classes, comparisons and

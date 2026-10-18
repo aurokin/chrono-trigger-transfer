@@ -46,7 +46,7 @@ and dated evidence have separate homes.
 - [Story chain](implementation/story-chain-validation.md) and [Tata returns](implementation/story-tata-transport-validation.md): the latest accepted story transport.
 - [Campaign evidence map](../data/campaign_progression_map.json) and [character behavior matrix](../data/character_behavior_matrix.json).
 - [Runtime harness](implementation/runtime-harness.md): owned emulator sessions for T2/T3 work.
-- [Campaign work plan](../plans/campaign-transport.md): the superseded per-scene protocol, kept for the records that cite it.
+- [Campaign work plan](../plans/archive/campaign-transport.md): the superseded per-scene protocol, kept for the records that cite it.
 - [Open research questions](implementation/open-questions-and-experiments.md) and [deferred extensions](future/phases-and-architecture.md).
 
 ## Keeping documentation current

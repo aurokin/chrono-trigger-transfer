@@ -1,6 +1,6 @@
 # Story transport stage 2c: Heckran to Zombor, across the era change
 
-[Research index](README.md) · [Evidence data](../../data/story_stage2c_admission_evidence.json) · [Stage 2a plan](story-stage2-plan.md) · [Denadoro census](story-census-denadoro.md) · [Stage 2 prerequisites](story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
+[Research index](README.md) · [Evidence data](../../data/story_stage2c_admission_evidence.json) · [Stage 2a plan](story-stage2-plan.md) · [Denadoro census](../archive/story-census-denadoro.md) · [Stage 2 prerequisites](../archive/story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
 
 Status: research and plan, October 1, 2026, revised after the plan review.
 Offline only. No emulator was run, no tracked source changed and no write

@@ -1,6 +1,6 @@
 # Story transport stage 2b: Robo's join in the 2300 A.D. window
 
-[Research index](README.md) · [Evidence data](../../data/story_stage2b_admission_evidence.json) · [Stage 2a plan](story-stage2-plan.md) · [Stage 2c plan](story-stage2c-plan.md) · [Denadoro census](story-census-denadoro.md) · [Stage 2a gate](../implementation/story-crossing-validation.md)
+[Research index](README.md) · [Evidence data](../../data/story_stage2b_admission_evidence.json) · [Stage 2a plan](story-stage2-plan.md) · [Stage 2c plan](story-stage2c-plan.md) · [Denadoro census](../archive/story-census-denadoro.md) · [Stage 2a gate](../implementation/story-crossing-validation.md)
 
 Status: research and plan, October 1, 2026, revised after the plan review.
 Offline only. No emulator was run, no tracked source changed and no write

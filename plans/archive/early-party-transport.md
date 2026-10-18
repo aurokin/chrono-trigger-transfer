@@ -1,9 +1,9 @@
 # Early-party converted behavior block
 
 **Completed historical protocol.** The
-[result report](../docs/implementation/early-party-runtime-validation.md) records
+[result report](../../docs/implementation/early-party-runtime-validation.md) records
 actual acceptance and deviations from this protocol. Use the
-[current roadmap](../docs/overview/roadmap.md) for new work.
+[current roadmap](../../docs/overview/roadmap.md) for new work.
 
 Completed September 29, 2026, with recorded evidence qualifications. This is a bounded CT-023 acceptance block for the
 inspected US games, using ordinary native saves and the existing
@@ -19,7 +19,7 @@ inspected US games, using ordinary native saves and the existing
 | SNES | DS pre-Aura | 9 / 9 | Sword 01 equipped; no spare |
 
 The source files and previously checked conversions are recorded in
-[the learning conversion cases](../data/early_party_learning_transport_cases.json).
+[the learning conversion cases](../../data/early_party_learning_transport_cases.json).
 The execution froze its manifests, CLI plans, reports and outputs under
 ignored `local-data/runtime-probe/early-party-20260929/`.
 
@@ -83,7 +83,7 @@ The Aura return legs also check the imported bag/equipment exchange.
 ## Completion
 
 All four direct routes, all four actual return legs and both new native controls
-are complete. The [results and qualifications](../docs/implementation/early-party-runtime-validation.md)
+are complete. The [results and qualifications](../../docs/implementation/early-party-runtime-validation.md)
 record 34 normal-save/fresh-reload pairs, five supplemental initial-load
 comparisons, independent reviews and the missing direct SNES Cyclone announcement
 image. The behavior matrix retains the broader open families. Owned runtimes

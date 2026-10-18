@@ -7,7 +7,7 @@ Capsule on Crono survives weapon recomputation, growth through levels 3 and 4,
 both direct conversions and both actual game-written return trips. The 32
 normal-save/fresh-reload pairs passed with the fixed DS exceptions described
 below. No converter code or write ownership changed. The
-[plan](../../plans/character-boost-transport.md) bounds the four-hour block;
+[plan](../../plans/archive/character-boost-transport.md) bounds the four-hour block;
 [static evidence](../../data/character_boost_static_evidence.json) fixes the
 expectations before consumption. The [runtime evidence map](../../data/character_boost_runtime_validation.json)
 separates file checks, native controls, route checkpoints and independent reviews.

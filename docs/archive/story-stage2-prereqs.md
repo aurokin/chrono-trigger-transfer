@@ -1,6 +1,6 @@
 # Story stage 2 prerequisites: the undecoded tails
 
-[Research index](README.md) · [Story transport design](story-transport-design.md) · [Findings data](../../data/story_stage2_prereq_findings.json)
+[Research index](../research/README.md) · [Story transport design](../research/story-transport-design.md) · [Findings data](../../data/story_stage2_prereq_findings.json)
 
 Status: research finding, September 30, 2026. Offline only: the pinned SNES
 and DS ROMs, the census saves, the Denadoro campaign saves and the public DS
@@ -8,7 +8,7 @@ corpus. No emulator was run, no tracked source changed and no write ownership
 changed. The data file records offsets, values, hashes, 26 verified
 instruction or table spans and 12 script sites. It holds no payloads.
 
-The [design](story-transport-design.md#stages) makes this decode the gate for
+The [design](../research/story-transport-design.md#stages) makes this decode the gate for
 stage 2: SNES `0x816..0x833`, DS `0x43A..0x45B`, DS `0x2138` and DS `0x2166`.
 This note also explains the DS `0x43F` divergence and looks again at the
 Arris Dome secondary-Y anomaly.

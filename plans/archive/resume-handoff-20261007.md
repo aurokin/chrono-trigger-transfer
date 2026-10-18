@@ -251,7 +251,7 @@ separate extension. Neither should replace finishing H7–H9.
 - [Stage 3b gameplay evidence](../../docs/implementation/story-crossing-3b-validation.md),
   [runtime harness](../../docs/implementation/runtime-harness.md),
   [operator guide](../../docs/implementation/operator-guide.md),
-  [campaign protocol](../campaign-transport.md).
+  [campaign protocol](campaign-transport.md).
 
 The original pre-resume audit did not verify new emulator launches, route replay,
 the remaining H7 gameplay checks, H8/H9 or continuous-chain acceptance. Resumed

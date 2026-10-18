@@ -2,7 +2,7 @@
 
 Adopted October 16, 2026; the gameplay limits were lifted on October 17 (user decision).
 This replaces the per-scene evidence protocol in
-[campaign-transport.md](campaign-transport.md) for all new work. Older
+[campaign-transport.md](archive/campaign-transport.md) for all new work. Older
 validation records stay valid; nothing needs to be replayed.
 
 ## Why it changed

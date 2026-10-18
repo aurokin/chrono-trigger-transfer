@@ -6,7 +6,7 @@ This qualifies the native producer and captured persistence. Summit revisit,
 paired SNES completion and receiving conversions remain separate pending gates.
 
 The [curated record](../../data/native_denadoro_summit_ds_validation.json)
-binds the [prospective protocol](../research/native-denadoro-summit-plan.md),
+binds the [prospective protocol](../archive/native-denadoro-summit-plan.md),
 independent combined-battle and award/reload reviews, native flag traces,
 runtime sources, exact captures, screenshots and journal cutoffs. All payloads
 remain under ignored `local-data/runtime-probe/native-denadoro-summit-20261008/`.

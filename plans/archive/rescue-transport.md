@@ -1,16 +1,16 @@
 # Rescue progression and round-trip invariants
 
 **Completed historical protocol — September 26, 2026.** The
-[result report](../docs/implementation/rescue-progression-evidence.md) defines
+[result report](../../docs/implementation/rescue-progression-evidence.md) defines
 the accepted checkpoint and exclusions. Dated pending steps and test counts
 below preserve the investigation's state at that time. Use the
-[current roadmap](../docs/overview/roadmap.md) for new work.
+[current roadmap](../../docs/overview/roadmap.md) for new work.
 
 Started September 25, 2026, after the repeated ordinary-inventory milestone.
 This block implements a second bounded story-transition family with explicit
 event, roster, and return-location ownership in both directions. Earlier dated
 sections preserve the investigation history; current acceptance is recorded in
-[data/rescue_transport_validation.json](../data/rescue_transport_validation.json).
+[data/rescue_transport_validation.json](../../data/rescue_transport_validation.json).
 
 ## Work sequence
 
@@ -164,11 +164,11 @@ lint, type checks and eleven offline conversion cases. Independent boundary and
 final code reviews found no additional ownership defect. Diffwarden was
 unavailable because its configured model was unsupported by the local account.
 Hashes, item use, battle rewards, reload comparisons and limits are recorded in
-[data/rescue_transport_validation.json](../data/rescue_transport_validation.json).
+[data/rescue_transport_validation.json](../../data/rescue_transport_validation.json).
 
 Subsequent work established bounded
-[cat/candy-history](../docs/implementation/cat-candy-transport-validation.md) and
-[Silver Points](../docs/implementation/silver-points-transport-validation.md)
+[cat/candy-history](../../docs/implementation/cat-candy-transport-validation.md) and
+[Silver Points](../../docs/implementation/silver-points-transport-validation.md)
 profiles, plus selected early-party and strength behavior. Those are separate
 contracts and do not widen this rescue family. General location transport and
 an entire converter-only playthrough remain unverified.

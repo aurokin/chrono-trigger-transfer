@@ -1,7 +1,7 @@
 # Character boost and growth validation block
 
 **Completed historical protocol.** Use the
-[current roadmap](../docs/overview/roadmap.md) for new work. This bounded CT-023
+[current roadmap](../../docs/overview/roadmap.md) for new work. This bounded CT-023
 experiment on the inspected US games started September 29, 2026 at 15:14 UTC.
 Its four-hour budget reserved the last hour for evidence review, corrections,
 checks and publication.
@@ -9,7 +9,7 @@ checks and publication.
 The planned runtime block and adopted second threshold are complete. Both
 native sibling pairs and all four converted routes passed, with 32 normal-save/
 fresh-reload pairs and eight existing-source loads counted separately. See the
-[results and qualifications](../docs/implementation/character-boost-validation.md).
+[results and qualifications](../../docs/implementation/character-boost-validation.md).
 The broader character families remain open.
 
 ## Target behavior
@@ -97,7 +97,7 @@ each played boundary to its originating native boosted control and the matched
 unboosted sibling. Keep the measured transition and reward ledger separate from
 stat-projection equality.
 
-The [static contract](../data/character_boost_static_evidence.json) records the
+The [static contract](../../data/character_boost_static_evidence.json) records the
 item-effect and growth expectations reviewed before consumption. Immutable
 method reviews separately record each checker's scope. Baseline 5 versus 6 predicts
 strength 6/7 at level 2, 7/8 at level 3 and 9/10 at level 4. Normal sword02 attack

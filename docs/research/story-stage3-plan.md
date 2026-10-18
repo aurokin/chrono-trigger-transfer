@@ -1,6 +1,6 @@
 # Story transport stage 3: save-point saves and the Spekkio hop
 
-[Research index](README.md) · [Evidence data](../../data/story_stage3_admission_evidence.json) · [Stage 2d plan](story-stage2d-plan.md) · [Stage 2c plan](story-stage2c-plan.md) · [Magic access](magic-access-default-risk.md) · [Stage 2 prerequisites](story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
+[Research index](README.md) · [Evidence data](../../data/story_stage3_admission_evidence.json) · [Stage 2d plan](story-stage2d-plan.md) · [Stage 2c plan](story-stage2c-plan.md) · [Magic access](magic-access-default-risk.md) · [Stage 2 prerequisites](../archive/story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
 
 Status: feasibility study and plan, October 2, 2026. Offline only. No emulator
 was run, no tracked source changed and no write ownership changed. It follows

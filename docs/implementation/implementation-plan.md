@@ -58,7 +58,7 @@ The [mapping matrix](../overview/mapping-matrix.md),
 7. Publish the achieved scope and limitations, then update status and acceptance
    criteria. A failed runtime step remains failed even if offline checks pass.
 
-The [campaign protocol](../../plans/campaign-transport.md#gate-for-every-new-progression-family)
+The [campaign protocol](../../plans/archive/campaign-transport.md#gate-for-every-new-progression-family)
 expands the gameplay gate. The [runtime method](retroarch-runtime-validation.md)
 and [reload checker](runtime-reload-validation.md) separate observation from
 reproducible byte comparison. Template ranking and parser agreement do not

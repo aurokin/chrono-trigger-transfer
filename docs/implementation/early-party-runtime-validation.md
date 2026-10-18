@@ -5,7 +5,7 @@
 This bounded CT-023 block tests ordinary early-party learning, technique use,
 single-character weapon exchange and actual game-written return trips on the
 inspected US SNES and DS games. The
-[execution plan](../../plans/early-party-transport.md) defines its acceptance
+[execution plan](../../plans/archive/early-party-transport.md) defines its acceptance
 requirements. The broader [character behavior matrix](../../data/character_behavior_matrix.json)
 remains open.
 

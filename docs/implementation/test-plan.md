@@ -4,7 +4,7 @@ Both directions implement partial transport into a selected target slot. Tests
 must prove their declared writes and preservation boundaries. Passing unit tests,
 coverage and static checks does not establish successful gameplay continuation.
 The [mapping matrix](../overview/mapping-matrix.md) defines current ownership;
-[campaign acceptance](../../plans/campaign-transport.md) tracks the missing proof.
+[campaign acceptance](../../plans/archive/campaign-transport.md) tracks the missing proof.
 
 ## Repository checks
 

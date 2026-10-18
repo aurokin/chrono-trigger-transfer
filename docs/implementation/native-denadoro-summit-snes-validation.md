@@ -7,7 +7,7 @@ passed its bounded consumer checks; transported ancestry remains a separate gate
 
 The [curated record](../../data/native_denadoro_summit_snes_validation.json)
 binds the ignored captures, journals, independent combined-battle review and
-endpoint audits. It follows the [producer protocol](../research/native-denadoro-summit-plan.md);
+endpoint audits. It follows the [producer protocol](../archive/native-denadoro-summit-plan.md);
 the [DS producer report](native-denadoro-summit-ds-validation.md) records the other
 native control. Payloads remain under ignored
 `local-data/runtime-probe/native-denadoro-summit-20261008/`.

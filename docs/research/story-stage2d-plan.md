@@ -1,6 +1,6 @@
 # Story transport stage 2d: Medina to Heckran, and the gap to the End of Time
 
-[Research index](README.md) · [Evidence data](../../data/story_stage2d_admission_evidence.json) · [Stage 2c plan](story-stage2c-plan.md) · [Stage 2b plan](story-stage2b-plan.md) · [Denadoro census](story-census-denadoro.md) · [Stage 2 prerequisites](story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
+[Research index](README.md) · [Evidence data](../../data/story_stage2d_admission_evidence.json) · [Stage 2c plan](story-stage2c-plan.md) · [Stage 2b plan](story-stage2b-plan.md) · [Denadoro census](../archive/story-census-denadoro.md) · [Stage 2 prerequisites](../archive/story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
 
 Status: feasibility study and plan, October 2, 2026. Offline only. No emulator
 was run, no tracked source changed and no write ownership changed. It follows

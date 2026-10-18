@@ -238,10 +238,10 @@ contain the publishable map and expectations.
 These preserve the experiment design and execution history. They are not active
 instructions to repeat the work or launch runtimes.
 
-- [Repeated inventory](../../plans/repeatable-transport.md)
-- [Rescue](../../plans/rescue-transport.md)
-- [Early party](../../plans/early-party-transport.md)
-- [Permanent strength](../../plans/character-boost-transport.md)
+- [Repeated inventory](../../plans/archive/repeatable-transport.md)
+- [Rescue](../../plans/archive/rescue-transport.md)
+- [Early party](../../plans/archive/early-party-transport.md)
+- [Permanent strength](../../plans/archive/character-boost-transport.md)
 
 The [research guide](../research/README.md) covers ROM/corpus investigations and
 deferred Steam work. [Fixture provenance](fixture-provenance.md) describes local

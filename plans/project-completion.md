@@ -116,8 +116,13 @@ that the converter reads, never an emulator state.
 - [ ] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
   the final battle, saving at the SNES corpus points, so the paired differential (T1)
   covers `6C`–`D6` on first-cycle saves.
-- [ ] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
+- [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
+  *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three
+  systems (the macOS-only emulator harness is skipped on Windows); Hypothesis property tests
+  damage saves, `.dsv` wrappers and file sizes. Four bugs fixed: an existing directory given
+  as `--out` was silently replaced, piped JSON crashed on Windows code pages, malformed or
+  deeply nested JSON inputs raised tracebacks, and two test IDs exceeded Windows limits.
 - [ ] **M17 Independent review.** A fresh adversarial review of the whole converter after
   M11–M16, and its findings fixed.
 

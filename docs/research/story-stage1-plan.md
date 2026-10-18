@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Design](story-transport-design.md) · [Evidence data](../../data/story_stage1_admission_evidence.json) · [Census](../../data/story_transport_census.json)
 
+Retired on October 17, 2026 (M7): the story-history profiles of stage 1a were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: research and plan, September 30, 2026, revised after the plan review.
 Offline only. No emulator was run, no tracked source changed and no write
 ownership changed. The traces read the local ROMs, the extracted DS overlays
@@ -399,11 +402,6 @@ N4-fallback controls (`d06`) and of a story fork (`s04`). Results are under
 
 ## 5. What blocks stage 1a
 
-- **Code before gameplay.** The files listed above must change before any
-  gameplay run. No converted gameplay has exercised a story-history write.
-- **N4 isolation.** It needs a save point reachable on the B platform
-  without a story change. None was established statically.
-- **N6 on real files.** It depends on a non-story hop actually writing a
-  sidecar.
-- **Widening to the full chest rule** (1b, not 1a) needs a runtime write
-  trace at `C303D7..C304D3` or an explicit risk acceptance.
+Met for stage 1a: the code landed and the gate passed on September 30, 2026
+([validation](../implementation/story-history-validation.md)).
+Stage 1b was not built before the retirement.

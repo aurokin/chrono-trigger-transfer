@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Design](story-transport-design.md#stages) · [Evidence data](../../data/story_stage2_admission_evidence.json) · [Prerequisites](../archive/story-stage2-prereqs.md) · [Stage 1a plan](story-stage1-plan.md) · [Stage 1a gate](../implementation/story-history-validation.md)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 2a were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: research and plan, September 30, 2026, revised after the plan
 review. Offline only. No emulator was run, no tracked source changed and no
 write ownership changed.
@@ -517,6 +520,9 @@ Each control must exit with status 2, write no output, and name its reason.
 
 ## 3. Stage 2b: held, open items
 
+The [stage 2b plan](story-stage2b-plan.md) took these up; its gate passed on
+October 2, 2026. The Factory moved to [stage 3b](story-stage3b-plan.md).
+
 2b adds the counter `0x3C`, roster and joined mask (`E8 → F8`), `0x150`,
 `0x148`, `0x154`, chest 119, the DS join bytes, and the Factory (`0x058&25`,
 `0x05C&20`, chests 121–123). The evidence is in section 1 and in the data
@@ -596,8 +602,5 @@ file. Before 2b may be admitted, these must close:
 
 ## 6. What blocks 2a
 
-- The code listed in section 2.
-- Whether a world save while holding the Seed is reachable. N3 decides this;
-  either result is acceptable, but it must be recorded.
-- N6 is long, because it needs grinding. If it is not run, W2's regression
-  branch is covered only by unit test 1.
+Met: the code landed and the 2a gate passed on October 1, 2026
+([validation](../implementation/story-crossing-validation.md)).

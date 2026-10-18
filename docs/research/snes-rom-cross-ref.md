@@ -25,8 +25,9 @@ what the converter owns.
 These remain research leads, not writable mappings:
 
 - SNES slot `0x5F3` and DS `0x0428` have current-map serializer/loader
-  evidence. Defaults still preserve destination map; broader cross-map,
-  vehicle and era transport requires coherent spawn and event-state evidence.
+  evidence. The campaign profiles (the defaults) now carry the location tuples
+  of world and save-point saves and the Epoch block with the story; the
+  `*.default` profiles preserve the destination map.
 - DS `0x204A` had archive values `2`, `3`, and `5` and was proposed as an era
   candidate. Neither those values nor similarly labeled SNES locations prove
   that interpretation.

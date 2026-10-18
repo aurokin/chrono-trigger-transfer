@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage2b_admission_evidence.json) · [Stage 2a plan](story-stage2-plan.md) · [Stage 2c plan](story-stage2c-plan.md) · [Denadoro census](../archive/story-census-denadoro.md) · [Stage 2a gate](../implementation/story-crossing-validation.md)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 2b were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: research and plan, October 1, 2026, revised after the plan review.
 Offline only. No emulator was run, no tracked source changed and no write
 ownership changed. It follows the [stage 2a plan](story-stage2-plan.md) and
@@ -566,11 +569,10 @@ Each must exit with status 2, write nothing, and name its reason.
 
 ## 11. What stays blocked
 
-- **Order.** Land after the 2c gate passes; S1 lands separately.
-- **Step 0's two layouts.** Until they are recorded, J8 rejects a SNES
-  Marle join onto DS and a DS Lucca join onto SNES (including P0).
-- **The Factory, multi-boundary joins, a won race, `0x154 = 01`, and the End
-  of Time crossing.**
+Step 0 recorded both layouts (below) and the gate passed on October 2, 2026
+([validation](../implementation/story-crossing-2b-validation.md)). The Factory and the
+End of Time crossing came later in stages 3b and 2e; multi-boundary joins, a won
+race and `0x154 = 01` stayed outside the window until the retirement.
 
 
 ## Gate step 0 results (October 1)

@@ -58,10 +58,10 @@ for rejection behavior.
 
 `canonical.party.active` lists decoded active members; it is not a raw
 three-byte roster and need not have three entries. Native roster positions and
-inactive identities remain available separately. Default planning can reorder
-only the same unique active members. Recruitment, reserve membership and story
-availability remain template-owned except for explicitly guarded checkpoint
-profiles.
+inactive identities remain available separately. The `*.default` profiles can
+reorder only the same unique active members; recruitment, reserve membership and
+story availability stay with the template there. The campaign profiles (the
+defaults) write the source's roster and joined mask with its story.
 
 ### Inventory and progress
 
@@ -72,9 +72,13 @@ count policy happen during planning. The [inventory contract](../implementation/
 is authoritative for these rules.
 
 Both adapters expose decoded timer, map and position where supported.
-`progress.story_state` remains null; bounded checkpoint fingerprints and event
-facts live in adapter-specific native metadata. Silver Points and Cat Food are
-readable resources, but default profiles preserve their destination values.
+`progress.story_state` remains null; the campaign planner reads the event
+buffer, locations, roster and keys straight from the slot
+([story state](../../src/saveconv/games/chrono_trigger/story_state.py)), and bounded
+checkpoint fingerprints and event facts live in adapter-specific native metadata.
+Silver Points and Cat Food are readable resources; the campaign profiles carry
+them with the event buffer, and the `*.default` profiles preserve their
+destination values.
 Use the mapping matrix for explicit profile exceptions.
 
 ## Planning and writing contract

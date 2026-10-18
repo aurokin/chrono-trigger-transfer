@@ -234,11 +234,13 @@ to overlay consumers and controlled post-load samples.
 
 The later joined-mask evidence supersedes the coarse gate interpretation of
 DS `0x0D41`. The extras/unlock region still does not follow a uniform verbatim
-RAM mirror. Secondary location state, ending metadata and DS-only systems
-remain outside general write ownership.
+RAM mirror. Secondary location state now travels with the campaign profiles;
+DS-only systems and ending metadata follow the
+[DS-only history](../implementation/ds-history-validation.md) rules.
 
 Cat Food has a shared SNES counterpart; its former DS-only classification was
-wrong. Every current profile preserves it. Separate cat/candy-history and Silver
+wrong. The campaign profiles carry it with the event buffer; the `*.default`
+profiles preserve it. Separate cat/candy-history and Silver
 Points capabilities have their own [evidence](../implementation/fair-history-validation.md).
 Do not infer household or ending compatibility from the old overlay survey.
 

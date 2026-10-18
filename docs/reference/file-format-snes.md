@@ -46,11 +46,13 @@ Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the fol
 
 Silver Points and Cat Food are confirmed by independent SNES/DS script and
 interpreter traces in the [fair-history audit](../implementation/fair-history-validation.md).
-Normal reward paths cap both at 200. The adapters expose their raw byte values;
-default profiles preserve both target fields. Separate guarded
+Normal reward paths cap both at 200. The adapters expose their raw byte values.
+Both bytes lie in the event buffer (`0x603..0x802`), so the campaign profiles
+(the defaults) carry them with the story; the `*.default` profiles preserve both
+target fields. Separate guarded
 [Silver Points profiles](../implementation/silver-points-transport-validation.md)
-transfer the balance between reviewed early-fair families; Cat Food and broader
-household state remain target-owned. Cat Food is not DS-exclusive.
+transfer the balance between reviewed early-fair families. Cat Food is not
+DS-exclusive.
 
 ## Inventory semantics
 
@@ -209,9 +211,9 @@ see the [roster consumer evidence](../../data/story_roster_static_evidence.json)
 
 Adapters omit valid inactive entries from the active-name list but retain all
 native bytes and positions, including inactive holes and repeated inactive
-identities. `0x87..0xFF` remain unknown. Ordinary conversion reorders only the
-same active members at the template's active positions; it never changes `0x84`
-into `0x80`. [Rescue evidence](../implementation/rescue-progression-evidence.md)
+identities. `0x87..0xFF` remain unknown. The `*.default` profiles reorder only the
+same active members at the template's active positions; they never change `0x84`
+into `0x80`. The campaign profiles write the source's whole roster. [Rescue evidence](../implementation/rescue-progression-evidence.md)
 records native departure save/reload on both platforms and separate bounded
 converted acceptance. The encoding alone does not authorize membership changes.
 

@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage2e_admission_evidence.json) · [Stage 3 plan](story-stage3-plan.md) · [Stage 2d plan](story-stage2d-plan.md) · [3a gate](../implementation/story-crossing-3a-validation.md) · [2d gate](../implementation/story-crossing-2d-validation.md) · [Design](story-transport-design.md#stages)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 2e were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: implemented (23c5bd7); the gameplay gate passed on October 3, 2026
 ([validation](../implementation/story-crossing-2e-validation.md)). The plan text below
 was written offline: No emulator was run, no tracked
@@ -61,7 +64,7 @@ Review fixes: every 2d story mask is pinned clear at `4C`/`4D` (W11), so a
 save-point return still refuses later story bits as the 3a window did; the
 report's general-rule `delta` leaves the location-owned latch out of `events`;
 L2 also checks that the written tuples are the source's. Step 0 passed
-([below](#step-0-result-october-3)); the gameplay legs have not run.
+([below](#step-0-result-october-3)); the gameplay legs ran later (status above).
 
 ## Answers first
 
@@ -607,9 +610,8 @@ texts.
 
 ## 7. What blocks 2e
 
-- The code and tests of section 3.
-- Step 0 (S0-1 to S0-3), then Legs E and F with their chains, and the
-  controls.
+Met: step 0 passed (below) and the gate passed on October 3, 2026
+([validation](../implementation/story-crossing-2e-validation.md)).
 
 ## Limits
 

@@ -33,8 +33,9 @@ source save + selected slot       destination template + selected slot
 The CLI protects input/output paths and stages artifact writes after conversion.
 A planner can decode more than its profile permits it to write. Error-level
 issues or unresolved decisions prevent writer application; a successful write
-still does not prove gameplay continuation. Default story and location remain
-with the destination template.
+still does not prove gameplay continuation. The campaign profiles (the defaults)
+carry the source's story and location; the `*.default` profiles leave both with
+the destination template.
 
 ## Source of truth by operation
 

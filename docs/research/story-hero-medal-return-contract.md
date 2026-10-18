@@ -1,5 +1,9 @@
 # Separate Hero Medal return contract
 
+Retired on October 17, 2026 (M7) with the story-crossing profiles and replaced by
+the campaign profiles, which convert its available recorded inputs. Its converted
+gameplay gate was still open at retirement.
+
 Implemented October 10, 2026 for the existing story-crossing experimental
 profiles. The [paired native controls](../implementation/native-hero-medal-validation.md)
 establish the normal saved `60 → 66` award on both platforms. Converted summit
@@ -65,7 +69,7 @@ forks and slot/profile mismatches; any additional event delta; each location
 tuple mismatch; ambiguous, absent, duplicate or equipped awards; player loss;
 missing coupled writes; extra story writes; and corruption of the resolved
 output. Synthetic tests establish guard behavior, not converted acceptance.
-Reports identify this separate contract and leave gameplay pending.
+Reports identified this separate contract and left gameplay pending.
 
 The October 10 isolated implementation passes 3,478 tests with zero skips and
 100% statement/branch coverage, lint, type and complexity checks. Diffwarden

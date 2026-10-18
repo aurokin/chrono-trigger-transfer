@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage2c_admission_evidence.json) · [Stage 2a plan](story-stage2-plan.md) · [Denadoro census](../archive/story-census-denadoro.md) · [Stage 2 prerequisites](../archive/story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 2c were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: research and plan, October 1, 2026, revised after the plan review.
 Offline only. No emulator was run, no tracked source changed and no write
 ownership changed. It follows the [stage 2a plan](story-stage2-plan.md) in
@@ -876,7 +879,5 @@ applies.
 
 ## 5. What blocks 2c
 
-- The 2a gameplay gate. It must pass before this code lands.
-- Change S0 and its control P1.
-- The code in section 2.
-- Gate step 0: R1, R2 and an aligned SNES Heckran save that joins `d19`.
+Met: change S0 and the code landed and the gate passed on October 1, 2026, with
+one half-leg blocked at Zombor ([validation](../implementation/story-crossing-2c-validation.md)).

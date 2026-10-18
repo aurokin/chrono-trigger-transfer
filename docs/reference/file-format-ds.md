@@ -144,16 +144,17 @@ scans all three active positions without stopping at an inactive byte; lookup
 
 Adapters preserve native positions and bytes while omitting valid inactive IDs
 from the active-name list. An inactive identity may duplicate another roster
-entry. `0x87..0xFF` remain unknown. Ordinary conversion writes only the template's
-active positions, preserving inactive holes and retained identities. The [rescue validation](../implementation/rescue-progression-evidence.md) records
+entry. `0x87..0xFF` remain unknown. The `*.default` profiles write only the template's
+active positions, preserving inactive holes and retained identities; the campaign
+profiles write the source's whole roster. The [rescue validation](../implementation/rescue-progression-evidence.md) records
 native departure and bounded checkpoint save/reload evidence. This encoding
 contract alone does not authorize broader party or progression transport.
 
 Silver Points and Cat Food also exist on SNES at slot `0x655` and `0x662`.
-Default profiles preserve both. Separate guarded
+Both lie in the event buffer (`0x228..0x427`), so the campaign profiles carry
+them with the story; the `*.default` profiles preserve both. Separate guarded
 [Silver Points profiles](../implementation/silver-points-transport-validation.md)
-transfer only the balance between reviewed early-fair families; Cat Food remains
-target-owned. The [fair-history audit](../implementation/fair-history-validation.md)
+transfer only the balance between reviewed early-fair families. The [fair-history audit](../implementation/fair-history-validation.md)
 records shared mechanics and unresolved household coupling.
 
 ## Confirmed character-name and inventory ranges
@@ -265,12 +266,12 @@ default merge/reverse policy remains as described in the
 - item-category block ranges
 - per-item entry size and count field size
 - corrected status subset above, forward item crosswalk, and timer plus mirror
-- map and packed position on the read side; only the recorded checkpoint profiles own bounded progression writes
+- map and packed position on the read side; the campaign profiles copy the location tuples of world and save-point saves
 
 ### Not confirmed enough for production mapping
 - complete semantics of the status blocks at `0x045C + i*96`
-- general DS-native story/event semantics beyond the recorded checkpoint/history profiles
-- cross-version world/era/story mapping and location write safety
+- general DS-native story/event semantics outside the shared event buffer and the DS bytes the campaign profiles derive
+- location write safety outside the world and save-point saves the campaign profiles admit
 - exact meaning of all bytes before absolute `0x28`
 - exact meaning of any bytes beyond the 3 visible slot blocks
 - complete treatment of DS-only item/equipment state beyond explicit reverse losses
@@ -295,7 +296,7 @@ applies the explicit plan.
 
 ## Capability-profile ownership
 
-The conservative manual default `chrono_trigger.ds.safe_v1` owns:
+The conservative compatibility profile `chrono_trigger.ds.safe_v1` owns:
 - target slot checksum
 - target slot character names
 - target slot Epoch name
@@ -308,4 +309,6 @@ character subset, template-aware inventory merging, and timer plus mirror.
 Confirmed learned-tech state, TP totals/countdowns, and magic access transfer
 together when all loadouts are representable; opaque bits remain preserved.
 Story, map/era/position, party availability, and unmapped bytes remain preserved.
-See the [mapping matrix](../overview/mapping-matrix.md) for the full boundary.
+The campaign profiles, the defaults since October 17, 2026, also carry the source's
+event buffer, location tuples, roster, joined mask, key items and Epoch state, and
+derive the DS join and era bytes. See the [mapping matrix](../overview/mapping-matrix.md) for the full boundary.

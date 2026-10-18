@@ -1,6 +1,10 @@
 # Separate summit return contract
 
-Implemented October 9, 2026. Converted gameplay acceptance remains pending.
+Retired on October 17, 2026 (M7) with the story-crossing profiles and replaced by
+the campaign profiles, which convert its available recorded inputs.
+
+Implemented October 9, 2026. Converted gameplay acceptance was still pending at
+retirement.
 The [native SNES producer](../implementation/native-denadoro-summit-snes-validation.md)
 and [native DS producer](../implementation/native-denadoro-summit-ds-validation.md)
 establish independent summit endpoints. Their completed-room consumers are
@@ -54,8 +58,9 @@ the separate contract and retain a warning that converted gameplay is pending.
 
 ## Gameplay still required
 
-Both actual converted Tata return families must earn the summit award by
-ordinary play, make a normal world save and pass fresh reloads. Those immutable
+This gate was not completed before retirement. Both actual converted Tata
+return families must earn the summit award by ordinary play, make a normal
+world save and pass fresh reloads. Those immutable
 game-written `60` saves must return onto their original `5D` templates with the
 matching sidecars. Each receiving platform must pass immediate save/reload,
 completed-room and former-sword non-repeat checks, and ordinary wind return.

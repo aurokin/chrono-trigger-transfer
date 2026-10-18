@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage2d_admission_evidence.json) · [Stage 2c plan](story-stage2c-plan.md) · [Stage 2b plan](story-stage2b-plan.md) · [Denadoro census](../archive/story-census-denadoro.md) · [Stage 2 prerequisites](../archive/story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 2d were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: feasibility study and plan, October 2, 2026. Offline only. No emulator
 was run, no tracked source changed and no write ownership changed. It follows
 the [stage 2b](story-stage2b-plan.md) and [stage 2c](story-stage2c-plan.md)
@@ -15,7 +18,7 @@ with their full reason sets. One change from the plan (review finding F1):
 not global history, so stage 1a and the stage 0 join judge them as before
 version 7. N9 therefore also lists `0x19A` and `0x1AE`, and N14 rejects on A1
 (`events differ outside history entries: 0x19A`) instead of A2. Step 0 and the
-gameplay gate have not run.
+gameplay gate later passed ([validation](../implementation/story-crossing-2d-validation.md)).
 
 - **Script traces** use the ct021 decoders under
   `local-data/runtime-probe/ct021-household-static-20260930/`.
@@ -783,12 +786,8 @@ An outline of "2e", for after 2d and the 2b gate's play-on findings:
 
 ## 9. What blocks 2d
 
-- The 2c gate's Leg B half-leg (blocked at Zombor) does not block 2d, but 2d
-  relabels the window that gate validated.
-- Change S2 and its tests.
-- Step 0's runs R1–R3.
-- The code in [section 4](#4-stage-2d-plan).
-- The gameplay gate in [section 5](#5-gameplay-gate-2d).
+Met: the gate passed on October 2, 2026
+([validation](../implementation/story-crossing-2d-validation.md)).
 
 ## Limits
 

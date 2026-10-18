@@ -4,7 +4,10 @@
 
 Status: research finding, October 2, 2026. It is based on the code at commit
 `252a681`, an offline scan of every recorded transport case and four new
-harness sessions. No tracked source changed. The fix below is a proposal.
+harness sessions. No tracked source changed. The fix below was a proposal; it
+was later implemented in `planners/techs.py` (a magic-access difference keeps the
+template's tech unit), and the campaign profiles, now the defaults, carry magic
+access with the event buffer. The code facts below describe commit `252a681`.
 
 ## Answers first
 

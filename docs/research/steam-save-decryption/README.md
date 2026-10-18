@@ -1,7 +1,9 @@
 # Steam Archive Research — Deferred
 
 Steam is a supporting research corpus, not a supported conversion format or an
-active delivery track. The current product is SNES ↔ DS transport; see the
+active delivery track. The current product is SNES ↔ DS transport; the PC (Steam)
+release is a candidate for later work under
+[more versions](../../../plans/project-completion.md#later-more-versions). See the
 [roadmap](../../overview/roadmap.md) and [deferred extensions](../../future/phases-and-architecture.md).
 
 ## What was established

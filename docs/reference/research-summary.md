@@ -14,7 +14,7 @@ the [roadmap](../overview/roadmap.md) for priorities.
 | DeSmuME `.dsv` wraps a raw DS payload | Handle the wrapper separately from game state | [Conversion strategy](../overview/conversion-strategy.md) |
 | Shared names, character fields, tech state and item IDs have corroborated mappings | Both writers transfer their confirmed, representable subsets with guards | [Mapping matrix](../overview/mapping-matrix.md) |
 | Archive correlation alone misidentified HP/MP, level and combat fields | Runtime and ROM evidence supersede the old status interpretation | [Runtime corrections](../implementation/runtime-mapping-corrections.md), [character validation](../implementation/character-fidelity-validation.md) |
-| Controlled native scenes identify bounded story, roster and pickup transitions | Experimental profiles transport only recognized checkpoint families | [Cathedral validation](../implementation/cathedral-checkpoint-validation.md), [rescue evidence](../implementation/rescue-progression-evidence.md) |
+| Controlled native scenes identify bounded story, roster and pickup transitions | Experimental profiles transport recognized checkpoint families; the campaign profiles (the defaults) carry the whole event buffer | [Cathedral validation](../implementation/cathedral-checkpoint-validation.md), [rescue evidence](../implementation/rescue-progression-evidence.md) |
 | Fair choices and resources affect later consumers | Validate event history and resource behavior separately, including converted continuations | [Fair-history validation](../implementation/fair-history-validation.md) |
 | Unknown and DS-only state remains | Preserve all bytes outside explicit plan ownership | [Mismatch policy](../implementation/mismatch-policy.md) |
 
@@ -56,8 +56,10 @@ checkouts remain ignored under `local-data/`; their public availability does
 not authorize committing them. Commit curated findings, hashes and provenance.
 
 Steam archive decryption succeeded and produced structural leads. Steam
-conversion remains outside the active product, and its inner layout is not
-semantically complete. See the [deferred Steam record](../research/steam-save-decryption/README.md).
+conversion is later work (more game versions, in
+[project completion](../../plans/project-completion.md#later-more-versions)), and its
+inner layout is not semantically complete. See the
+[deferred Steam record](../research/steam-save-decryption/README.md).
 
 ## What no longer directs the work
 

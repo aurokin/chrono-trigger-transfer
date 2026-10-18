@@ -49,6 +49,7 @@ inputs so a later pass does not repeat them.
 ## Promotion boundary
 
 Corroboration can inform SNES/DS mappings only after independent verification.
-Steam read/write support would require a separately scoped product decision,
+Steam read/write support is later work under
+[more versions](../../../plans/project-completion.md#later-more-versions). It requires
 complete container/integrity ownership, focused tests and gameplay evidence.
 A decryptable file or similar byte pattern is insufficient.

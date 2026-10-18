@@ -8,7 +8,8 @@ and 18). The SNES ROM's enemy-name table names the bestiary identities. The
 data file records offsets, values, hashes and 33 verified instruction or table
 spans. It holds no payloads. Later the same day the tech-list registry was
 implemented as an SNES → DS planner write and checked in game
-([update](#tech-list-update)). The other regions still have no write owner.
+([update](#tech-list-update)). The other regions had no write owner until the
+October 17 update below.
 
 **Update, October 17, 2026:** the recommendation below is implemented for every history
 region, plus the Extras unlock and endings bits and the DS-only event bits; a static scan
@@ -216,11 +217,10 @@ tech-registry inconsistency remains either way.
   established.
 - No setter has exhaustive caller coverage. The overlay 9 registry readers are
   located by call site only.
-- No history bitset was merged or played back; only the tech-list derivation
-  was implemented and checked in game. A merge profile would need the usual
-  [promotion evidence](README.md#promotion-boundary): focused preservation
-  checks and a native reload showing the merged bits in the minimap, Extras
-  and bestiary screens.
+- This research merged and played back no history bitset; only the tech-list
+  derivation was implemented and checked in game. The merge landed on
+  October 17, 2026 ([DS-only history](../implementation/ds-history-validation.md));
+  playing DS-only content after a round trip is milestone M14.
 - The builder, `local-data/runtime-probe/ds-only-state-20260930/build_findings.py`,
   and its disassembly helpers stay under ignored `local-data/`. They need the
   local ROMs. The builder's hand-written text predates the tech-list update,

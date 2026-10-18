@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage3_admission_evidence.json) · [Stage 2d plan](story-stage2d-plan.md) · [Stage 2c plan](story-stage2c-plan.md) · [Magic access](magic-access-default-risk.md) · [Stage 2 prerequisites](../archive/story-stage2-prereqs.md) · [Design](story-transport-design.md#stages)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 3a were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: feasibility study and plan, October 2, 2026. Offline only. No emulator
 was run, no tracked source changed and no write ownership changed. It follows
 the [stage 2c](story-stage2c-plan.md) and [stage 2d](story-stage2d-plan.md)
@@ -21,7 +24,7 @@ same-lineage grant at the same tile) equals `s12`, apart from bookkeeping,
 legs are synthetic (route bits aligned, the grant copied in), as in the
 prototype; no native SNES pair on the A9/B7 lineage exists yet. One reason differs from the N1 row: as L1′ specifies, the output
 check names the template's map (`… counter 0x4E on map 0x1D0 …`), not the
-source's. Step 0 and the gameplay gate have not run.
+source's. Step 0 and the gameplay gate later passed ([validation](../implementation/story-crossing-3a-validation.md)).
 
 - **Save scans** read every SNES and DS slot under `local-data/` with the
   repository's adapters and `story_state` (913 distinct slots, 148 not world
@@ -670,10 +673,8 @@ behavior).
 
 ## 6. What blocks 3a
 
-- P0 (DS probe), then step 0 R1 (D-4C, with its checkpoint) and R2. R3 is
-  optional.
-- The code in [section 3](#3-stage-3a-plan) and its tests.
-- The gameplay gate in [section 4](#4-gameplay-gate-3a).
+Met: P0 ran on October 2 (below) and the gate passed on October 3, 2026
+([validation](../implementation/story-crossing-3a-validation.md)).
 
 **A larger alternative.** The 2d gate's step 0 now holds `0x4D` world saves on
 `0x1F2` on both platforms:

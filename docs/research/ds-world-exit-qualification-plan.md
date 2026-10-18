@@ -3,7 +3,8 @@
 Declared October 8, 2026, before controller input. This is independent native
 navigation evidence for USA worlds `1F0` and `1F2`; no shipping reader or converter
 admission changes. Raw evidence stays under ignored
-`local-data/runtime-probe/world-exit-qualification-20261008/`.
+`local-data/runtime-probe/world-exit-qualification-20261008/`. The protocol ran;
+see the [result](../implementation/ds-world-exit-native-validation.md).
 
 | World | Original native source | SHA256 | Start | Selected shared record |
 |---|---|---|---|---|

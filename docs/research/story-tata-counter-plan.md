@@ -2,10 +2,13 @@
 
 [Native controls](../implementation/native-tata-validation.md) · [Admission table](../../src/saveconv/data/story_admission_table.json) · [Story chain](../implementation/story-chain-validation.md)
 
+Retired on October 17, 2026 (M7) with the story-crossing profiles and replaced by
+the campaign profiles, which convert its available recorded inputs.
+
 October 8, 2026: the narrow return is implemented for the experimental story-crossing
 profiles, under admission table version 11. [Both actual return orders](../implementation/story-tata-transport-validation.md)
 pass normal saves/reloads and the three reachable receiving consumers. The original
-four-predicate gate remains pending at `086`.
+four-predicate gate was still pending at `086` at retirement.
 The existing window and report stage remain `3b`; this extends one return shape rather
 than admitting arbitrary saves at counter `5D`.
 

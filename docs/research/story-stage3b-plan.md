@@ -2,6 +2,9 @@
 
 [Research index](README.md) · [Evidence data](../../data/story_stage3b_admission_evidence.json) · [Stage 2e plan](story-stage2e-plan.md) · [Stage 3 plan](story-stage3-plan.md) · [Stage 2b plan](story-stage2b-plan.md) · [2b gate](../implementation/story-crossing-2b-validation.md) · [3a gate](../implementation/story-crossing-3a-validation.md) · [2e gate](../implementation/story-crossing-2e-validation.md)
 
+Retired on October 17, 2026 (M7): the story-crossing profiles of stage 3b were
+replaced by the campaign profiles, which convert every available recorded input.
+
 Status: implemented (7212748); the gameplay gate passed on October 3, 2026
 ([validation](../implementation/story-crossing-3b-validation.md)). The plan text below
 was written offline: No emulator was run,
@@ -593,11 +596,8 @@ files. During the legs, also play:
 
 ## 7. What blocks 3b, in order
 
-1. **S0-0** (the DS boot of QB, F1 and F1+F2 against D-4C), before any merge
-   code. Its result fixes the arrive write set.
-2. **The code and tests of section 3**, with the decided variant, after review.
-3. **S0-1, then S0-3** (Robo-active natives).
-4. **Legs G, H and I** with their K and chain hops, and the controls.
+Met: S0-0 ran first (below) and the gate passed on October 3, 2026
+([validation](../implementation/story-crossing-3b-validation.md)).
 
 ## Limits
 

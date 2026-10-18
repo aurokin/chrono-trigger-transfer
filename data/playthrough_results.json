@@ -5,13 +5,20 @@
     {
       "question": "M12 #3",
       "date": "2026-10-17",
-      "source": {"corpus": "post_marle:snes-raw", "counter": "0x21"},
+      "source": {
+        "corpus": "post_marle:snes-raw",
+        "counter": "0x21"
+      },
       "direction": "snes-to-ds",
       "template": "fair_pre:ds-raw",
       "profile": "chrono_trigger.ds.campaign",
       "session": "local-data/runtime-probe/t3-story-20261017/p03/ds",
       "played": "600 A.D. Truce Canyon gate, return to 1000 A.D. (Lucca leaves), Guardia Castle arrest, the trial with default answers, the prison cell; saved in game on the cell save point",
-      "result_save": {"path": "local-data/runtime-probe/t3-story-20261017/p03/ds/frozen/prison-save.sav", "counter": "0x2D", "map": "0x047"},
+      "result_save": {
+        "path": "local-data/runtime-probe/t3-story-20261017/p03/ds/frozen/prison-save.sav",
+        "counter": "0x2D",
+        "map": "0x047"
+      },
       "checks": {
         "trial": "answers 0x50=00, guilty votes 0x51=01, phase 0x59=10: the juror predicates (fair-history-validation.md) predict 1 for this save (0x54=0D lunch eaten, 0x55=84) and these answers; the native SNES trial from the same source recorded the same three values",
         "return_to_snes": "the DS save converts back (campaign) and its story record equals the native SNES prison save from the same source (prison_before_parcel:snes-raw) in locations, roster, joined mask, key items and all events but 0x004",
@@ -19,6 +26,36 @@
       },
       "passed": true,
       "wall_time_minutes": 25
+    },
+    {
+      "question": "M11",
+      "date": "2026-10-17",
+      "profile": "campaign (both directions)",
+      "cases": [
+        {
+          "source": "enhasa_whatliesbeyond_s1 (SNES, BB, world 0x1F4; Epoch present, no wings)",
+          "direction": "snes-to-ds onto fair_pre:ds-raw (no Epoch)",
+          "session": "local-data/runtime-probe/t3-story-20261017/m11-ds",
+          "observed": "Epoch parked at the source position (78,75); boarding opens the time-travel dial; warp to 600 A.D.; live block shows location 0x1F1; walked off, saved in game, fresh reload shows the Epoch parked; that save converted DS -> SNES onto baseline.srm (no Epoch): SNES boot shows the Epoch beside the party, boarding opens the dial, warp to 12,000 B.C. (0x1F4)",
+          "passed": true
+        },
+        {
+          "source": "gamefaqs22851_s2 (DS, D2, world 0x1F6; Epoch with wings)",
+          "direction": "ds-to-snes onto baseline.srm",
+          "session": "local-data/runtime-probe/t3-story-20261017/m11-snes",
+          "observed": "SNES live block present with wings on 0x1F6; boarding shows the cockpit; trying to fly plays 'Marle: Crono's gotta be somewhere! I'll find him!!' and returns the party to the world map. The native DS control (the same slot, same inputs, session m11-snes/ds-native2) does exactly the same: the story does not allow flight at D2",
+          "passed": true
+        },
+        {
+          "source": "srm_side_quests3_s3 (SNES, D5, world 0x1F2; Epoch with wings)",
+          "direction": "snes-to-ds onto fair_pre:ds-raw, then back to SNES",
+          "session": "local-data/runtime-probe/t3-story-20261017/m11-fly",
+          "observed": "DS: boarded straight into flight (state 02/02, flags E3), flew from (0x470,0x2F0) to (0x560,0x368) and back, landed (state 00, flags A0) at (0x470,0x300), saved; converted back to SNES onto baseline.srm: block 70 04 00 03 a0 ... f2 01, the Epoch drawn at the landing spot, boarded and flew (X 0x470 -> 0x4E8, flags E3)",
+          "passed": true
+        }
+      ],
+      "passed": true,
+      "wall_time_minutes": 20
     }
   ]
 }

@@ -54,9 +54,17 @@ directions; the default profiles keep the template's story and its block togethe
   Epoch.
 - **Unit:** [`test_vehicles.py`](../../tests/games/chrono_trigger/planners/test_vehicles.py).
 
-## Not yet verified
+- **T3 (played):** [results](../../data/playthrough_results.json), all onto templates from
+  before the Epoch:
+  - SNES `BB` (no wings) → DS: the Epoch is parked at the source position, its dial warps
+    to 600 A.D., and a saved, freshly reloaded game keeps it there. That save → SNES: the
+    Epoch is beside the party and warps to 12,000 B.C.
+  - SNES `D5` (wings) → DS: the Epoch flies and lands; the saved game → SNES shows it at
+    the landing spot, and it flies.
+  - DS `D2` (wings) → SNES: the Epoch boards; the story allows no flight yet, and the
+    cockpit line that says so plays exactly as in a native DS control run.
 
-- T3: flying the Epoch after a conversion in both directions ([questions](../../plans/playthroughs.md#m11-epoch)).
+## Not verified
 - What `7E:028F` holds after a SNES load, for a save made mid-boarding; native SNES saves
   already have this gap.
 - The meaning of DS `0x2056..0x205D` and `0x2074..0x2079`, which stay the template's.

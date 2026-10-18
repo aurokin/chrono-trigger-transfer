@@ -41,10 +41,19 @@ M1–M11 and M16 are closed; gameplay limits were lifted (user decision, Oct 17)
 real defect: the Epoch/Dactyl block was template-owned and is now carried. Play method:
 `docs/implementation/playthrough-guide.md`; results: `data/playthrough_results.json`.
 
-1. **Play (Oct 18):** M12 #1, #3, #7–#10, #16 passed (`data/playthrough_results.json`).
-   Running four agents at a time to stay inside session limits: #2/#4, M13, M14, M15 now;
-   then #5/#6, #11/#12, #13–#15 (their emulator sessions are left paused for them). Work
-   lives under `local-data/runtime-probe/t3-story-20261017/` and `m15-native-ds/`.
+1. **Paused (Oct 18, user request).** Results: `data/playthrough_results.json`; each question's
+   `result.json` under `local-data/runtime-probe/t3-story-20261017/<q>/` has resume steps.
+   - M12 passed: #1, #2, #3, #5, #7–#10, #16. Paused: #4 (reload `p04/snes office-l6`, then
+     the Dragon Tank), #6 (no save in reach; replay the session, ~3.5 h). Not resumed after
+     the session limit: #11/#12 and #13–#15; their emulator sessions are left paused
+     (p11/ds2, p12/snes-native, p12/ds2, p13/ds2, p15/ds).
+   - M13: case 1 beat Lavos on DS and saved clear data; the DS writes `0x1FB`=45 at that save
+     (update ds-history docs after case 3). Case 2 lost; case 3 not started.
+   - M14: passed apart from the Vortex dungeons. M15: frozen 6F, 78, 7B; resume from
+     `m15-7B` (Nizbel needs full MP; notes in `m15-native-ds/progress.json`).
+   - Open finding: SNES -> DS -> SNES turns Lucca's leading name bytes FF into EF (#7).
+   - Play-tool notes: DS party battle HP at 0x119A83 (stride 0x80); `play.py fight` can
+     keep pressing after a battle ends.
 2. **M15 follow-up:** add the native DS late saves to the corpus as pairs; extend T1.
 3. **M17:** an independent adversarial review after M12–M15.
 4. **Later:** more game versions, working from battery saves only.

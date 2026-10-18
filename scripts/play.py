@@ -92,7 +92,7 @@ def save(session: Session, label: str, slot: int) -> dict[str, object]:
     if _ds(session):
         # The DS stays on its file list after saving; close it and the menu so a later A
         # press does not offer to overwrite the slot.
-        for token in "b:6 none:30 b:6 none:30 b:6 none:60".split():
+        for token in ("b:6", "none:30", "b:6", "none:30", "b:6", "none:60"):
             step(session, token)
     return {"shot": str(screenshot(session)), "freeze": harness.freeze(session, label, slot)}
 

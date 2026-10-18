@@ -6,6 +6,7 @@ on:
       - master
       - main
   pull_request:
+  workflow_dispatch:
 
 jobs:
   quality:
@@ -50,13 +51,13 @@ jobs:
       - name: Test
         run: uv run --no-sync pytest -q
 
-  installed-platforms:
-    name: Installed CLI (${{ matrix.os }})
+  platforms:
+    name: Installed package and tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -112,7 +113,5 @@ jobs:
           )
           subprocess.run([str(executable), "--help"], check=True, env=env)
 
-      - name: Check installed conversion and sidecar behavior
-        run: >-
-          uv run --no-sync pytest --no-cov -q
-          tests/test_cli_convert.py tests/test_cli_sidecar.py
+      - name: Test the installed package
+        run: uv run --no-sync pytest -q

@@ -89,7 +89,7 @@
       "checks": {
         "magic": "0x1E0=47 and tech counts and masks carried; magic casts in battle",
         "return_to_snes": "the DS save converted back differs from the source only in 0x0E1 bit 08 and a dual-tech bit, both written by the won fight exactly as in the native DS control, and the saved facing",
-        "name_round_trip": "after SNES -> DS -> SNES Lucca's leading name bytes change from FF to EF; the name looks the same on the SNES Tech screen (dialogue not checked); open finding"
+        "name_round_trip": "after SNES -> DS -> SNES Lucca's leading blank bytes came back as 0xEF instead of 0xFF (both read as a space); fixed on Oct 18: the SNES writer keeps a name field's bytes when they already read as the planned text, and #7's round trip now returns every name byte for byte"
       },
       "passed": true,
       "wall_time_minutes": 40

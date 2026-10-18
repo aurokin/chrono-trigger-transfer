@@ -77,7 +77,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "63f1e4e05c6ec0f9078467665f4abe954c6a164d0ad77c4e9de5ed8568b730e2",
+      "expected_output_sha256": "b6d88bfe8e68afde255699e8cf6f7844efde9837725a38f56ffd4c7de3b5e804",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg1-snes-to-ds",
@@ -167,7 +167,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "8fe3ec84c07135026d930883350e2e429f8ba82d5e6ed4907e674f380cf723e1",
+      "expected_output_sha256": "bf078c594e3dea5f643c1afd2b3e62e6615b61604dcbc5a79f768e044588c9a1",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg3-snes-to-ds",
@@ -257,7 +257,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "789cf48409c45e3cebd8299ea7a9b6bab1afbf5942174e57a806268aac212074",
+      "expected_output_sha256": "934b5d9bcc37400e0bc32ef0f446b1607ed0f021a0a8df151ba9eb554dfe663c",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg5-snes-to-ds",

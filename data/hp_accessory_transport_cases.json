@@ -191,7 +191,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "1ca02b0a241d17cd015ae3d057378c7016e01eb4e7785a23eedc9499a6012fcd",
+      "expected_output_sha256": "de7e86289a2d71d6d5e78e8bac3cfe341fda3f532f876545b98b2328f79c1b87",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "hp-accessory-native-snes-equip-to-ds",

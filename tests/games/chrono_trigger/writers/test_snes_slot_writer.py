@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from saveconv.core.plans.conversion_plan import (
@@ -623,3 +625,30 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
                 ),
             ),
         )
+
+
+def test_a_name_that_already_reads_as_the_planned_text_keeps_its_bytes() -> None:
+    """SNES blanks 0xFF (backspace) and 0xEF (space) read the same; a returning save keeps
+    its own spelling instead of the encoder's 0xEF."""
+
+    raw = bytearray(_make_raw_file())
+    lucca = SLOT_SIZE + NAME_AREA_OFFSET + 2 * NAME_ENTRY_SIZE
+    original = bytes((0xFF, 0xFF, 0xFF, 0xBC, 0xBA, 0x00))
+    raw[lucca : lucca + NAME_ENTRY_SIZE] = original
+    template = write_snes_checksums(bytes(raw))
+    write = PatchWrite(
+        space="slot",
+        field="canonical.names.characters.Lucca",
+        offset=NAME_AREA_OFFSET + 2 * NAME_ENTRY_SIZE,
+        length=NAME_ENTRY_SIZE,
+        encoding="snes_text",
+        planner="names",
+        value_preview="   ca",
+    )
+
+    def apply(name: str) -> bytes:
+        plan = replace(_make_plan(), writes=(replace(write, value_preview=name),))
+        return SnesSlotWriter().apply_plan(template, plan)[lucca : lucca + NAME_ENTRY_SIZE]
+
+    assert apply("   ca") == original
+    assert apply("Luc") == bytes((0xAB, 0xCE, 0xBC, 0, 0, 0))

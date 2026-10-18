@@ -135,7 +135,7 @@
         "source_item_quantity": 0,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "0d5bb15438443a1d2ff6d03dc1add78efd40b1c05a04c11f6091f1ca01b6441a",
+      "expected_output_sha256": "903c2df4c31e01cc5f87e9d56bbe384b4720f056c516e8988900e903c20544d5",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "stat-item-native-snes-to-ds",

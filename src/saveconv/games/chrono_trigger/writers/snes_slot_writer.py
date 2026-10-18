@@ -10,6 +10,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     NAME_ENTRY_SIZE,
     SLOT_SIZE,
     TIME_SIZE,
+    decode_snes_name,
     encode_snes_name,
     encode_timer_seconds,
     validate_file_size,
@@ -53,9 +54,14 @@ class SnesSlotWriter:
         out = bytearray(raw_bytes)
         slot_base = target_slot * SLOT_SIZE
         for write in plan.writes:
-            encoded = self._encode_write(write)
             start = slot_base + write.offset
-            out[start : start + write.length] = encoded
+            current = bytes(out[start : start + write.length])
+            # A name field that already reads as the planned text keeps its bytes: SNES has
+            # two blanks (0xEF and 0xFF) that read the same, and re-encoding would rewrite a
+            # returning save's original spelling.
+            if write.encoding == "snes_text" and decode_snes_name(current) == write.value_preview:
+                continue
+            out[start : start + write.length] = self._encode_write(write)
         return write_snes_slot_checksum(bytes(out), target_slot)
 
     def _validate_plan(self, plan: ConversionPlan) -> None:

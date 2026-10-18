@@ -107,7 +107,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "0c70eede63c7b318f4dfe263db41304630bb193de21d232d1f5cfa89cb3e1159",
+      "expected_output_sha256": "a1fe713df1387d4e87a284da7f5cb66d47a9c90ef98fdd4ed69d2a3aa66ff3c8",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "ko-growth-native-snes-to-ds",

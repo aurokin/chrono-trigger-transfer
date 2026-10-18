@@ -51,7 +51,6 @@ real defect: the Epoch/Dactyl block was template-owned and is now carried. Play 
      (update ds-history docs after case 3). Case 2 lost; case 3 not started.
    - M14: passed apart from the Vortex dungeons. M15: frozen 6F, 78, 7B; resume from
      `m15-7B` (Nizbel needs full MP; notes in `m15-native-ds/progress.json`).
-   - Open finding: SNES -> DS -> SNES turns Lucca's leading name bytes FF into EF (#7).
    - Play-tool notes: DS party battle HP at 0x119A83 (stride 0x80); `play.py fight` can
      keep pressing after a battle ends.
 2. **M15 follow-up:** add the native DS late saves to the corpus as pairs; extend T1.

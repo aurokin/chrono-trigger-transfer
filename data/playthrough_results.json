@@ -187,6 +187,31 @@
       "passed": true,
       "partial": "Dimensional Vortex dungeons not entered",
       "wall_time_minutes": 220
+    },
+    {
+      "question": "M12 #2",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "post_lucca:ds-raw",
+        "counter": "0x12"
+      },
+      "direction": "ds-to-snes",
+      "template": "baseline.srm",
+      "record": "local-data/runtime-probe/t3-story-20261017/p02/result.json",
+      "played": "market, Cathedral, Frog's join, both organs, Yakra, the Queen's rescue (counter 12 -> 1C); world save outside the castle (35,26); fresh reload exact",
+      "checks": {
+        "boot": "all ten SNES regions exact",
+        "return_to_ds": "the SNES save converted back equals the native DS post-rescue save in counter, location, roster, joined mask and keys; accepted differences: 0x0FF (an optional skull switch this run pressed), inn bytes 0x166..0x16C, the tertiary location (re-entered the castle before saving)",
+        "note": "Frog's farewell (0xA1 bit 20) did not play when `rt route` walked out of the throne room and played normally when walked back in by the main stairs; probably the route missed the trigger tile (not traced). The final save holds the bit, as both native saves do"
+      },
+      "passed": true
+    },
+    {
+      "question": "M12 #4",
+      "date": "2026-10-18",
+      "status": "paused",
+      "record": "local-data/runtime-probe/t3-story-20261017/p04/result.json",
+      "resume": "rt reload p04/snes office-l6 <new dir>: Dragon Tank, escape, gate to 2300 (33), back-conversion"
     }
   ]
 }

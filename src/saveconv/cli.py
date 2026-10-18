@@ -1092,7 +1092,8 @@ def _use_utf8_stdout() -> None:
 
     reconfigure = getattr(sys.stdout, "reconfigure", None)
     if reconfigure is not None:
-        reconfigure(encoding="utf-8")
+        # Keep the stream's error handler; reconfigure would otherwise reset it to strict.
+        reconfigure(encoding="utf-8", errors=sys.stdout.errors)
 
 
 def main(argv: Sequence[str] | None = None) -> int:

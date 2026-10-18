@@ -266,10 +266,11 @@ CHRONO_TRIGGER_DS_CAMPAIGN = replace(
         "save (counter up to 0xD6) replace the template's, with complete player transfer. "
         "Battle scratch, the Proto Dome counter and DS-only event bits stay template-owned. "
         "On DS output the world copies and mode bytes, the join and era bytes and the tech "
-        "registry are derived. The Blackbird gear stash is translated between encodings. "
-        "Validated against native and public saves offline (T1) and by automated load, save "
-        "and reload (T2); story consumers are not yet played. To keep the template's story "
-        "and move player state only, choose the default migration profile instead."
+        "registry are derived. The Blackbird gear stash is translated between encodings, and "
+        "the Epoch and Dactyl state travels with the story. Validated against native and "
+        "public saves offline (T1), by automated load, save and reload (T2), and by play "
+        "after conversion (T3). To keep the template's story and move player state only, "
+        "choose the default migration profile instead."
     ),
 )
 

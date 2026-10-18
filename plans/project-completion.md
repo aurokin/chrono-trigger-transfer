@@ -140,8 +140,9 @@ formats are not yet known to match either.
 
 Older validation records stay valid and are not replayed:
 
-- Story transport through Zombor (`5A`), Tata return (`5D`) in both orders,
-  guarded summit (`60`) and Hero Medal (`66`) returns.
+- Story transport played through Zombor (`5A`) and the Tata return (`5D`) in both orders.
+  The guarded summit (`60`) and Hero Medal (`66`) returns were converted and reloaded, but
+  their converted gameplay was not finished before the per-step profiles retired.
 - Native world saves on both platforms at `5D`, `60`, `66`, `69` and `6C`; SNES-only
   native saves at `6D`–`7B` (prehistory, Ayla, Kino). These join the M2 corpus.
 - Character, inventory, household and sidecar blocks listed in

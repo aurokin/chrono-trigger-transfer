@@ -13,7 +13,7 @@
     "limits": "Identical menu thresholds establish counter scale only, not event, key, party or location equivalence."
   },
   "planning_order_limit": "Dependencies below order investigation packages; they do not encode a complete game route or prove prerequisites. End of Time and other map anchors can occur in multiple chapters.",
-  "common_acceptance_gate": "plans/campaign-transport.md#gate-for-every-new-progression-family",
+  "common_acceptance_gate": "plans/archive/campaign-transport.md#gate-for-every-new-progression-family",
   "packages": [
     {
       "id": "opening_rescue",

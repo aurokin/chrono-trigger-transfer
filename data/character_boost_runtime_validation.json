@@ -4,7 +4,7 @@
   "task": "CT-023",
   "status": "complete-bounded-block",
   "scope": "One naturally acquired low-stat strength boost on Crono through equipment recomputation, measured level growth, strict player-state transport and actual game-written returns. Broader character families and story ownership remain open.",
-  "protocol": "plans/character-boost-transport.md",
+  "protocol": "plans/archive/character-boost-transport.md",
   "static_contract": {
     "path": "data/character_boost_static_evidence.json",
     "sha256": "4852a59d3efdba78797e08da5af07d818307ee0d561f1a8685bacce13f6d525e"

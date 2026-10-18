@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "Native DS summit producer, ordinary one-save endpoint and two exact mapped fresh loads; R2 post-boot consumers excluded.",
   "status": "native producer and mapped persistence qualified; original world-predicate failure retained; transport pending",
-  "protocol": "docs/research/native-denadoro-summit-plan.md",
+  "protocol": "docs/archive/native-denadoro-summit-plan.md",
   "source_sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
   "endpoint_sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
   "save_count": {
@@ -302,7 +302,7 @@
     "Current recorded creation commits and separately hash-bound loaded files are provenance evidence, not an assertion of universal runtime-version equivalence."
   ],
   "bindings": {
-    "docs/research/native-denadoro-summit-plan.md": {
+    "docs/archive/native-denadoro-summit-plan.md": {
       "sha256": "5cd16bcf23899950bd145e124cf8c9f680d2b2e8c13c3a3b95dfc5d57cf82905",
       "bytes": 6318
     },

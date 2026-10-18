@@ -4,7 +4,7 @@
   "task": "CT-023",
   "status": "complete-with-recorded-qualifications",
   "scope": "Bounded converted Cyclone/Aura/Aura Whirl learning and use, ordinary single-character sword exchange, and actual game-written return legs. This does not close the broader character behavior families or expand event ownership.",
-  "protocol": "plans/early-party-transport.md",
+  "protocol": "plans/archive/early-party-transport.md",
   "conversions": [
     {
       "id": "native-snes-equipped-pre-cyclone-to-ds",

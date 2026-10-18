@@ -5,9 +5,8 @@
     uv run python scripts/play.py save SESSION LABEL [--slot 1]
 
 `fight` confirms the default command and target: Attack on the first enemy, which wins
-ordinary fights. On DS it watches the battle flag and stops after a screenshot once the
-flag has stayed clear for two seconds; the SNES battle flag is not confirmed, so on SNES it
-presses `--max-presses` times and the caller checks the screenshot. A fight that needs
+ordinary fights. It watches the battle flag and stops after a screenshot once the flag has
+stayed clear for two seconds. A fight that needs
 items or techs is played by hand with `runtime_cli press`. `talk` advances dialogue with A.
 `save` opens the menu where the party stands (on the world map or a save point), saves to
 the slot and freezes the save. Every input goes through the harness, so it is logged in
@@ -23,6 +22,10 @@ from pathlib import Path
 from saveconv.core.retroarch_session import Session, screenshot, session_lock, step
 from saveconv.games.chrono_trigger import runtime_harness as harness
 from saveconv.games.chrono_trigger.navigation.live import DS_BATTLE_ACTIVE
+
+# SNES 7E:0117 is 1 during battle and 0 on the field and in the menu (three battles and the
+# field and menu observed on October 17, 2026; not traced in code).
+SNES_BATTLE_ACTIVE = 0x0117
 
 # Settled frames after the battle flag clears before the fight counts as over.
 _CLEAR_FRAMES = 120
@@ -43,7 +46,8 @@ def _ds(session: Session) -> bool:
 
 
 def _in_battle(session: Session) -> bool:
-    return session.client().read_memory(DS_BATTLE_ACTIVE, 1)[0] == 1
+    address = DS_BATTLE_ACTIVE if _ds(session) else SNES_BATTLE_ACTIVE
+    return session.client().read_memory(address, 1)[0] == 1
 
 
 def _press_attack(session: Session) -> None:
@@ -52,12 +56,8 @@ def _press_attack(session: Session) -> None:
 
 
 def fight(session: Session, max_presses: int) -> dict[str, object]:
-    """The DS battle flag rises only after the opening animation, so wait for it first."""
+    """The battle flag rises only after the opening animation, so wait for it first."""
 
-    if not _ds(session):
-        for _ in range(max_presses):
-            _press_attack(session)
-        return {"result": "pressed", "presses": max_presses, "shot": str(screenshot(session))}
     presses, clear, waited = 0, 0, 0
     started = False
     while presses < max_presses and clear < _CLEAR_FRAMES and waited < _START_FRAMES:

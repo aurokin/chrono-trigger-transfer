@@ -2,7 +2,7 @@
  "schema_version": 1,
  "date": "2026-09-30",
  "scope": "Stage-2 prerequisite for story transport (docs/research/story-transport-design.md, Stages and section 6): static decode of SNES 0x816..0x833, DS 0x43A..0x45B, DS 0x2138 and DS 0x2166, plus the DS 0x43F divergence and the Arris Dome secondary-Y anomaly. Offline: pinned ROMs and frozen native saves. Derived offsets, values, hashes and script byte patterns only; no payloads. Grants no write ownership.",
- "design_doc": "docs/research/story-stage2-prereqs.md",
+ "design_doc": "docs/archive/story-stage2-prereqs.md",
  "address_convention": "Slot offsets are relative to the selected slot. DS game object = 0x02072088 (US); [0x020708D4] holds that pointer. ext = the DS 0x50-byte block game+0x2503, serialized to slot 0x2129..0x2178, so slot 0x2129+i = ext[i]. SNES addresses are CPU addresses; ROM offset = address - 0xC00000.",
  "method": "Decoded the SNES save-region table and followed each region's RAM through the reference disassembly (local-data/references/dscotton-ct-disassembly, labels unverified), checking every cited instruction span against the pinned ROM. Mapped each DS slot byte through the serializer 0x0202CCA0 and loader 0x0202D7A0, then followed producers and consumers with Capstone 5.0.7. Found DS script writers by scanning all PS_BIN/Atel scripts for the DS-only opcodes and reading each hit in context. Correlated values across 33 census and campaign rows (27 distinct SNES and 26 distinct DS slots) and 26 distinct public-corpus DS slots.",
  "sources": {

@@ -3,7 +3,7 @@
  "date": "2026-10-01",
  "purpose": "Extension of data/story_transport_census.json from Arris Dome to the Denadoro Silver Earring, using the completed native SNES and DS campaigns. New findings only: pairs, chains, transitions and delta simulations that the base census does not hold, plus the DS-only script block, SNES 0x803..0x815 and the DS join bytes. Derived findings, hashes and paths only; no payloads. Not write authorization.",
  "extends": "data/story_transport_census.json",
- "doc": "docs/research/story-census-denadoro.md",
+ "doc": "docs/archive/story-census-denadoro.md",
  "sources": {
   "snes_campaign": "data/native_campaign_snes_runtime_validation.json",
   "ds_campaign": "data/native_campaign_ds_runtime_validation.json",

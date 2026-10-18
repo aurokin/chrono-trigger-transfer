@@ -22,6 +22,19 @@ behavior and plausible regressions, rather than to inflate counts. Broad pipelin
 tests can use focused assertion helpers, but must retain their end-to-end call
 paths and checks on bytes outside the owned regions.
 
+CI also builds and installs the wheel and runs the suite on Linux, macOS and
+Windows. Windows skips the POSIX-only RetroArch harness tests (see
+`tests/conftest.py`) and so runs without the coverage gate. Keep parametrized test
+IDs short: pytest exports each node ID as an environment variable, which Windows
+caps at 32767 characters, so parametrize whole saves with explicit `ids`.
+
+`tests/test_corrupted_inputs.py` holds the property tests for damaged input: each
+conversion, inspect call or CLI run must refuse with `SaveconvError` (exit 2 and
+one `error:` line at the CLI) or write only the target slot with a valid checksum
+and a schema-valid plan. The default Hypothesis profile is small and
+derandomized; `uv run pytest --no-cov --hypothesis-profile=deep
+tests/test_corrupted_inputs.py` runs a longer random search.
+
 ## Contracts to preserve
 
 | Layer | Required behavior | Tests |

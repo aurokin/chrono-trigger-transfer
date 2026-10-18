@@ -21,6 +21,7 @@ def test_read_json_accepts_a_utf8_byte_order_mark(tmp_path: Path) -> None:
         (b'{"game": "\xff"}', "not UTF-8 text"),
         (b"[" * 100_000, "nesting is too deep"),
     ],
+    ids=["syntax", "latin1", "deep"],
 )
 def test_read_json_reports_unreadable_content_as_one_error_type(
     tmp_path: Path, payload: bytes, reason: str

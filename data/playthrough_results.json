@@ -237,6 +237,18 @@
       "status": "paused",
       "record": "local-data/runtime-probe/t3-story-20261017/p06/result.json",
       "resume": "no in-game save in reach: rebuild by replaying the session (steps in result.json), then the Factory switches, R-Series and the End of Time"
+    },
+    {
+      "question": "M13",
+      "date": "2026-10-18",
+      "status": "in progress (paused)",
+      "record": "local-data/runtime-probe/t3-story-20261017/m13/result.json",
+      "cases": {
+        "1_snes_to_ds": "srm_lavos_s1 (SNES, D6) -> DS: Lavos beaten on DS, ending 'Beyond Time' (No. 01, clear count 01), game-clear data saved to slot 1 (frozen c1-ds2/clear-data.sav). That save holds counter D6, 0x1CF C0, 0x1FA 00, 0x1FB 45, DS 0x2129 80, endings byte 0x20F6 01; the minimap was already empty and the area registry unchanged. The DS game itself wrote 0x1FB = 45 at the game-clear save, before any New Game+ start (the docs inferred it from the New Game+ start code). Converted back to SNES: story record equals the source; the sidecar keeps 0x1FB and the ending bit. Next: start New Game+ from the clear data, save, convert",
+        "2_ds_to_snes": "gamefaqs22851_s1 -> SNES: boots, the End of Time bucket leads to the Day of Lavos; the fight was lost (Freeze/Stop); nothing saved. Next: save at the 0x1DA save point before retrying",
+        "3_native_ds_control": "not started"
+      },
+      "converter_defects": "none found so far"
     }
   ]
 }

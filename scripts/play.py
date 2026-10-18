@@ -89,6 +89,11 @@ def save(session: Session, label: str, slot: int) -> dict[str, object]:
         raise SystemExit("save presses the slot-1 menu inputs; save other slots by hand")
     for token in _SAVE_TOKENS["ds" if _ds(session) else "snes"].split():
         step(session, token)
+    if _ds(session):
+        # The DS stays on its file list after saving; close it and the menu so a later A
+        # press does not offer to overwrite the slot.
+        for token in "b:6 none:30 b:6 none:30 b:6 none:60".split():
+            step(session, token)
     return {"shot": str(screenshot(session)), "freeze": harness.freeze(session, label, slot)}
 
 

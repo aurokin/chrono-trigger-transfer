@@ -111,6 +111,56 @@
       },
       "passed": true,
       "wall_time_minutes": 70
+    },
+    {
+      "question": "M12 #8",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "zenan_pre:ds-raw",
+        "counter": "0x57"
+      },
+      "direction": "ds-to-snes",
+      "template": "baseline.srm",
+      "record": "local-data/runtime-probe/t3-story-20261017/p08/result.json",
+      "played": "Zenan Bridge on SNES: both Ozzie battles, the bridge scene, Zombor; world save at 0x1F1 (31,65); fresh reload exact",
+      "checks": {
+        "boot": "all ten SNES regions exact",
+        "return_to_ds": "the SNES save converted back equals the native DS zombor save in every event, roster, joined mask, keys and primary location (bridge-exit row aside); against the native SNES zombor save only the eight events the two native sources already differ in (0x004, 0x011, 0x013, 0x051, 0x054, 0x055, 0x058, 0x0A4)"
+      },
+      "passed": true
+    },
+    {
+      "question": "M12 #9",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "hilt69:snes-raw",
+        "counter": "0x69"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "record": "local-data/runtime-probe/t3-story-20261017/p09/result.json",
+      "played": "Truce Canyon gate, End of Time, Medina, Melchior's examination of the blade (counter 69 -> 6C, the corpus's 6C: the Dreamstone is still needed); world save at 0x1F0 (87,65)",
+      "checks": {
+        "return_to_snes": "the DS save converted back equals the native SNES mel6C save exactly: every event, all three locations, roster, joined mask and key items"
+      },
+      "passed": true
+    },
+    {
+      "question": "M12 #10",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "snes_save39_kino",
+        "counter": "0x7B"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "record": "local-data/runtime-probe/t3-story-20261017/p10/result.json",
+      "played": "Forest Maze, Reptite Lair (entered by hand), Azala and Nizbel, the farewell in the chief's hut (7B -> 7C -> 7D; Ayla leaves the party, Lucca returns); world save at 0x1F3 (60,63). 7E is set later at the Mystic Mountains gate, not played",
+      "checks": {
+        "return_to_snes": "the save converts back; against the source only the counter (7D), event 0x158 (00 -> 01), the party, the returned Gate Key and battle drops change; the native 7E saves hold the same 0x158, keys and (one of them) the same party",
+        "not_verified": "no native recording of the lair exists; dialogue checked against the known story only"
+      },
+      "passed": true
     }
   ]
 }

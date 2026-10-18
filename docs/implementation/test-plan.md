@@ -8,7 +8,8 @@ The [mapping matrix](../overview/mapping-matrix.md) defines current ownership;
 
 ## Repository checks
 
-Run the same checks as CI from the repository root:
+Run these checks locally from the repository root before every commit. The GitHub
+workflow is disabled and manual-only, to save Actions minutes:
 
 ```sh
 uv run ruff check src tests docs
@@ -22,8 +23,8 @@ behavior and plausible regressions, rather than to inflate counts. Broad pipelin
 tests can use focused assertion helpers, but must retain their end-to-end call
 paths and checks on bytes outside the owned regions.
 
-CI also builds and installs the wheel and runs the suite on Linux, macOS and
-Windows. Windows skips the POSIX-only RetroArch harness tests (see
+The manual workflow (`.github/workflows/ci.yml`) also builds and installs the wheel
+and runs the suite on Linux, macOS and Windows. Windows skips the POSIX-only RetroArch harness tests (see
 `tests/conftest.py`) and so runs without the coverage gate. Keep parametrized test
 IDs short: pytest exports each node ID as an environment variable, which Windows
 caps at 32767 characters, so parametrize whole saves with explicit `ids`.

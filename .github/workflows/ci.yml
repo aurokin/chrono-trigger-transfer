@@ -1,11 +1,8 @@
 name: CI
 
+# Checks run locally (docs/implementation/test-plan.md). The GitHub workflow is disabled
+# and manual-only to save Actions minutes (user decision, October 2026).
 on:
-  push:
-    branches:
-      - master
-      - main
-  pull_request:
   workflow_dispatch:
 
 jobs:

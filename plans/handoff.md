@@ -37,17 +37,18 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next, in order
 
-M1–M10 are closed. The reliability phase (M11–M17 in `project-completion.md`) is open;
-gameplay limits were lifted (user decision, Oct 17). Questions are in `playthroughs.md`.
+M1–M11 and M16 are closed; gameplay limits were lifted (user decision, Oct 17). M11 fixed a
+real defect: the Epoch/Dactyl block was template-owned and is now carried. Play method:
+`docs/implementation/playthrough-guide.md`; results: `data/playthrough_results.json`.
 
-1. **M11 Epoch state:** decode SNES `0x803..0x815` and its DS counterpart, carry it, fly
-   the Epoch after conversion. Likely a real bug on late DS → SNES conversions.
-2. **M12–M14 play:** story continuation (16 points), ending and New Game+, DS-only
-   content after a round trip. Agents play, battles included.
-3. **M15:** native first-cycle DS run from `6C` to the final battle (agent-played).
-4. **M16/M17:** cross-platform tests, package install, fuzzing; independent review.
-5. **Later:** more game versions, working from battery saves only.
-6. **Release:** the user's call.
+1. **In flight (Oct 17, agents):** M12 #1,2,4 / #5,6,7 / #8,9,10 / #11,12 / #13–16, M13 ending
+   and New Game+, M14 DS-only content, M15 native DS late game (`local-data/runtime-probe/
+   m15-native-ds/progress.json`). Each writes `result.json` under
+   `local-data/runtime-probe/t3-story-20261017/<question>/`; record them in the data file.
+2. **M15 follow-up:** add the native DS late saves to the corpus as pairs; extend T1.
+3. **M17:** an independent adversarial review after M12–M15.
+4. **Later:** more game versions, working from battery saves only.
+5. **Release:** the user's call.
 
 ## Known gaps to watch
 

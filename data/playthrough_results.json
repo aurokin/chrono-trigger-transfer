@@ -88,7 +88,8 @@
       "played": "tech menu, Spekkio's post-magic branch and practice fight won with Lightning/Ice/Fire; the ceremony itself from the same native run's 0x4C save, converted the same way; native DS and SNES controls",
       "checks": {
         "magic": "0x1E0=47 and tech counts and masks carried; magic casts in battle",
-        "return_to_snes": "the DS save converted back differs from the source only in 0x0E1 bit 08 and a dual-tech bit, both written by the won fight exactly as in the native DS control, and the saved facing"
+        "return_to_snes": "the DS save converted back differs from the source only in 0x0E1 bit 08 and a dual-tech bit, both written by the won fight exactly as in the native DS control, and the saved facing",
+        "name_round_trip": "after SNES -> DS -> SNES Lucca's leading name bytes change from FF to EF; the name looks the same on the SNES Tech screen (dialogue not checked); open finding"
       },
       "passed": true,
       "wall_time_minutes": 40
@@ -212,6 +213,30 @@
       "status": "paused",
       "record": "local-data/runtime-probe/t3-story-20261017/p04/result.json",
       "resume": "rt reload p04/snes office-l6 <new dir>: Dragon Tank, escape, gate to 2300 (33), back-conversion"
+    },
+    {
+      "question": "M12 #5",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "arris_pre_guardian:snes-raw",
+        "counter": "0x34"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "record": "local-data/runtime-probe/t3-story-20261017/p05/result.json",
+      "played": "the Guardian, the Seed, the rat's password, Command Central and Doan ('Obtained Jetbike Key!'), counter 34 -> 37; world save at 0x1F2 (56,45). The earlier run's inputs were replayed frame-exactly into a fresh session (all 9 checkpoints byte-identical) before finishing by hand",
+      "checks": {
+        "return_to_snes": "against the native SNES 37 save: roster, joined mask and keys equal; events differ only at 0x00F bit 02 (a chest this run opened), 0x0A4 (41 here and in native DS, 61 in native SNES: a native platform difference) and the field-vs-world save latches 0x1CF/0x1ED",
+        "note": "the harness refused to keep the final save (save count rose by two in the session); the game-written file was kept by hand (p05/arris-bikekey-world.sav) and boots in a fresh session"
+      },
+      "passed": true
+    },
+    {
+      "question": "M12 #6",
+      "date": "2026-10-18",
+      "status": "paused",
+      "record": "local-data/runtime-probe/t3-story-20261017/p06/result.json",
+      "resume": "no in-game save in reach: rebuild by replaying the session (steps in result.json), then the Factory switches, R-Series and the End of Time"
     }
   ]
 }

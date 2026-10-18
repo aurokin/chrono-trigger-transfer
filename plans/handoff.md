@@ -41,10 +41,11 @@ M1–M11 and M16 are closed; gameplay limits were lifted (user decision, Oct 17)
 real defect: the Epoch/Dactyl block was template-owned and is now carried. Play method:
 `docs/implementation/playthrough-guide.md`; results: `data/playthrough_results.json`.
 
-1. **In flight (Oct 17, agents):** M12 #1,2,4 / #5,6,7 / #8,9,10 / #11,12 / #13–16, M13 ending
-   and New Game+, M14 DS-only content, M15 native DS late game (`local-data/runtime-probe/
-   m15-native-ds/progress.json`). Each writes `result.json` under
-   `local-data/runtime-probe/t3-story-20261017/<question>/`; record them in the data file.
+1. **Paused (Oct 17, user request):** all play agents and emulators stopped. Partial work
+   under `local-data/runtime-probe/t3-story-20261017/`: `result.json` passed for M12 #1, #7
+   and #16 (not yet in `data/playthrough_results.json`); frozen mid-question saves for #2,
+   #5, #8, #9, #10, #11, M14; M15 reached `6F`, `78`, `7B`
+   (`m15-native-ds/progress.json`). Resume each question from its last frozen save.
 2. **M15 follow-up:** add the native DS late saves to the corpus as pairs; extend T1.
 3. **M17:** an independent adversarial review after M12–M15.
 4. **Later:** more game versions, working from battery saves only.

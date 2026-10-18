@@ -212,7 +212,7 @@ def apply_campaign_story(
     owned.update(offset for write in stash_writes for offset in (write.offset, write.offset + 1))
     writes = [
         *_event_writes(expected, template, owned),
-        *_location_writes(source, template_format),
+        *_location_writes(source, template),
         *_party_writes(source, template_format),
         *stash_writes,
         *vehicle_writes(source_slot, source_format, template_slot, template_format, CAMPAIGN_GROUP),
@@ -324,9 +324,10 @@ def _event_writes(source: StoryRecord, template: StoryRecord, owned: set[int]) -
     return writes
 
 
-def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[PatchWrite]:
+def _location_writes(source: StoryRecord, template: StoryRecord) -> list[PatchWrite]:
     """The three source tuples and, on DS output, the world copies and world mode bytes."""
 
+    template_format = template.format_id
     writes: list[PatchWrite] = []
     for number, (offset, location) in enumerate(
         zip(LOCATION_OFFSETS[template_format], source.locations, strict=True)
@@ -340,9 +341,22 @@ def _location_writes(source: StoryRecord, template_format: StoryFormat) -> list[
                 _write(f"{field}.facing", offset + 4, "u8", location.facing),
             )
         )
-    if template_format == "ds-raw":
+    if template_format == "ds-raw" and not _same_ds_save_spot(source, template):
         writes.extend(_ds_world_writes(source))
     return writes
+
+
+def _same_ds_save_spot(source: StoryRecord, template: StoryRecord) -> bool:
+    """A DS template saved on the source's own tile and cycle (a return to the save the source
+    came from) already holds the game's world copies and mode bytes for that spot. They are
+    kept: two native field saves hold 0x2129 = 00 where the derivation writes 80, and a
+    script-placed entrance copy can differ from the recorded one; both load the same."""
+
+    here, there = source.locations[0], template.locations[0]
+    if template.ds_world is None or here[:3] != there[:3]:
+        return False
+    new_game_plus = (source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS) >> 4
+    return template.ds_world.modes[2] & 1 == new_game_plus
 
 
 def _ds_world_writes(source: StoryRecord) -> list[PatchWrite]:

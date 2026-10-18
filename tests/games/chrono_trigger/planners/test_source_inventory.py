@@ -385,3 +385,29 @@ def test_a_ds_category_that_cannot_hold_the_kept_ds_only_items_refuses() -> None
 
     _assert_rejected(plan, template, "ds-raw")
     assert any("consumable list cannot hold" in issue.message for issue in plan.issues)
+
+
+def test_bag_order_follows_the_source_and_survives_a_round_trip() -> None:
+    """The player's arrangement travels: a DS bag with Mid Tonic (0x400B) before Tonic
+    (0x4001) lands on SNES in that order, and comes back to DS in that order."""
+
+    source_raw, _ = _fixture("ds-raw", source=True)
+    reordered = _with_ds_entries(0, source_raw, [(0xB08, 0x400B, 3), (0xB0C, 0x4001, 7)])
+    _, source = _decode(reordered, "ds-raw", 0)
+    snes_template, snes_target = _fixture("snes-raw", source=False)
+
+    snes_out = SnesSlotWriter().apply_plan(
+        snes_template, _plan(source, snes_target, _profile("snes-raw"))
+    )
+    snes_state = inspect_inventory(snes.extract_slots(snes_out)[2].data, "snes-raw")
+    assert [item["item_id"] for item in snes_state["ordinary"]] == [1, 0xC7, 0xBD]
+
+    _, back_source = _decode(snes_out, "snes-raw", 2)
+    ds_template, ds_target = _fixture("ds-raw", source=False)
+    ds_out = DsSlotWriter().apply_plan(
+        ds_template, _plan(back_source, ds_target, _profile("ds-raw"))
+    )
+    ds_state = inspect_inventory(ds.extract_slots(ds_out)[2].data, "ds-raw")
+    assert [item["item_id"] for item in ds_state["ordinary"]] == [1, 0xC7, 0xBD]
+    consumables = ds.extract_slots(ds_out)[2].data[0xB08:0xB10]
+    assert (consumables[0:2], consumables[4:6]) == (b"\x0b\x40", b"\x01\x40")

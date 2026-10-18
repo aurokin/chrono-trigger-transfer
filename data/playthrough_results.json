@@ -161,6 +161,32 @@
         "not_verified": "no native recording of the lair exists; dialogue checked against the known story only"
       },
       "passed": true
+    },
+    {
+      "question": "M14",
+      "date": "2026-10-18",
+      "source": {
+        "save": "gamefaqs22851_s1 (DS, D6, first cycle, End of Time field save)"
+      },
+      "direction": "ds-to-snes-to-ds with the restoration sidecar (campaign)",
+      "record": "local-data/runtime-probe/t3-story-20261017/m14/result.json",
+      "legs": {
+        "a": "back onto the original slot",
+        "b": "back after about 306 s of SNES play",
+        "c": "back onto a slot with different DS-only content"
+      },
+      "checks": {
+        "arena": "monster, stats, item and status screens pixel-identical; training finishes at the same moment with the same stat gains; after SNES play the start/end move by the SNES play time (+306 s)",
+        "times_eclipse": "the Magus opening scene plays and the stage byte goes 2 -> 4 as natively",
+        "lost_sanctum": "600 A.D. minimap and quest-dependent NPC lines identical",
+        "dimensional_vortex": "the 1000 A.D. swirl is present; the dungeons were not entered",
+        "replays": "212 screenshots per frame-exact replay of the native inputs: legs a and c identical, leg b differs only in play-time digits",
+        "bytes": "every DS-only region equals the source after leg a; leg c keeps extra template bits by the OR rule",
+        "found": "the return leg rewrote the End of Time field save's 0x2129 (00 -> 80) and entrance copy; fixed (a return onto the source's own save spot keeps the template's world bytes). The round trip also re-sorted the bag by item ID; fixed (bag order now follows the source)"
+      },
+      "passed": true,
+      "partial": "Dimensional Vortex dungeons not entered",
+      "wall_time_minutes": 220
     }
   ]
 }

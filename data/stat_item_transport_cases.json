@@ -45,7 +45,7 @@
         "source_item_quantity": 1,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "c3e31c0acffdb10b774ef2d3c8275e51a9637a1e38f15427af8cd57fee590fac"
+      "expected_output_sha256": "f08656e498524bd769a5c4b12047bdbd25c62b158a926b2f65579049ca5e554a"
     },
     {
       "id": "stat-item-native-ds-to-snes",
@@ -90,7 +90,7 @@
         "source_item_quantity": 1,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "182aedc94b03eaecb2415b010dde09be8f9d5484c994f34f1b3792a3f2d7b8a7"
+      "expected_output_sha256": "e1bf45e10d63ac0ec831ca64dbee970ea46357ef30e8aea7a0bf934f0e8bd665"
     },
     {
       "id": "stat-item-played-ds-return-to-snes",

@@ -91,7 +91,7 @@ class SourceInventoryPlanner:
         writes = (
             _ds_writes(counts, _ds_only(target_state))
             if profile.target_format == "ds-raw"
-            else snes_bag_writes(sorted(counts.items()), key_indices)
+            else snes_bag_writes(counts.items(), key_indices)
         )
         dropped = _ds_only(source_state) if expected_source == "ds-raw" else []
         return ConversionPlan(
@@ -173,7 +173,9 @@ def _ds_entries(
     counts: dict[int, int], kept: list[InventoryItem]
 ) -> dict[str, list[tuple[int, int]]]:
     by_category: dict[str, list[tuple[int, int]]] = {}
-    for item_id, count in sorted(counts.items()):
+    # Source bag order (the player's arrangement): SNES bag index, or DS category then index,
+    # so a return trip restores the original order.
+    for item_id, count in counts.items():
         mapped = snes_to_ds_item(item_id)
         assert mapped is not None  # Raw validation admits only shared ordinary IDs.
         by_category.setdefault(mapped.category, []).append((mapped.ds_id, count))

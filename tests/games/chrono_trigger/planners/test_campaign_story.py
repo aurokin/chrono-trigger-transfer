@@ -453,6 +453,27 @@ def test_campaign_carries_a_save_point_field_save_to_ds(
     assert record.locations[0].map_id == map_id and record.events[0x1CF] == 0x80
 
 
+@pytest.mark.parametrize(("new_game_plus", "kept"), [(False, True), (True, False)])
+def test_a_return_to_the_ds_save_spot_keeps_its_world_bytes(
+    new_game_plus: bool, kept: bool
+) -> None:
+    """A native End of Time save holds 0x2129 = 00 and a script-placed entrance copy; a return
+    onto that save keeps them, unless the source's New Game+ bit no longer matches."""
+
+    source, _ = _pair("ds-raw", map_id=0x1D0)
+    latch = 0x90 if new_game_plus else 0x80
+    source = patch(source, {EVENTS_OFFSET["snes-raw"] + 0x1CF: latch})
+    native = {0x204A: 2, 0x2050: 0, 0x2129: 0, 0x2052: 0xA0, 0x2053: 0x01, 0x2054: 0x10}
+    template = patch(save("ds-raw", TEMPLATE_SLOT, {0x14C: 0x05}, map_id=0x1D0), native)
+
+    slot = ds.extract_slots(write_checked(_plan(source, template), template))[TEMPLATE_SLOT].data
+
+    held = {offset: slot[offset] for offset in native}
+    assert (held == native) == kept
+    if not kept:
+        assert (slot[0x204A], slot[0x2050], slot[0x2129]) == (2, 0, 0x81)
+
+
 def test_campaign_carries_a_save_point_field_save_to_snes() -> None:
     source, template = _pair("snes-raw", map_id=0x031)
     source = patch(source, {EVENTS_OFFSET["ds-raw"] + 0x1CF: 0x80})

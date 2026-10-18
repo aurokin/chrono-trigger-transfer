@@ -36,7 +36,7 @@
         "200": 4,
         "205": 1
       },
-      "expected_output_sha256": "9677bef3125b858314d64e8871fb4c6871d6cb71681b5d203c61e44d3f102ef8"
+      "expected_output_sha256": "7fdd53938f3ced618900e6216fbd24dae31ac35b95c4e4a99d4244c5772c2611"
     },
     {
       "id": "hp-accessory-native-snes-restored-to-ds",
@@ -73,7 +73,7 @@
         "200": 3,
         "205": 1
       },
-      "expected_output_sha256": "7a321ada113de4a791244849b02fb588332d6576b3adb3a6a096a0172f7ea51e"
+      "expected_output_sha256": "d49ee89216029476ca83409e55b3a7708d1e4c340783f6c295f4082bd00b424c"
     },
     {
       "id": "hp-accessory-native-ds-equip-to-snes",
@@ -113,7 +113,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "79aafed7948d45159a9481ba93f256e3774608c62b15744a6df1f15e6f03829a"
+      "expected_output_sha256": "4847f28397b82356f7b62fa79f524a2cf6a571de72c9ec16ec1ebbae1012a9f4"
     },
     {
       "id": "hp-accessory-native-ds-restored-to-snes",
@@ -153,7 +153,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "f2054e00fe9766f060ec8670ce0d80c16609727913c2060529cb078c6313dae6"
+      "expected_output_sha256": "60d20137b4ba59d85795d5d093eca36efb5bf72e1f4d01336c8c5dcaa4683d9f"
     },
     {
       "id": "hp-accessory-played-ds-return-to-snes",
@@ -191,7 +191,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "8becd5ca23e621268e10a31feeeae53a7580284c1124dd9097efb947cebbb9a7",
+      "expected_output_sha256": "1ca02b0a241d17cd015ae3d057378c7016e01eb4e7785a23eedc9499a6012fcd",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "hp-accessory-native-snes-equip-to-ds",

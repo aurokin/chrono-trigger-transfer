@@ -35,7 +35,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "f516cc9c44e4b4b1dd6b0264eab3e20ee08486526c37d49c3eef69231f0cdfee"
+      "expected_output_sha256": "1100055913418876eea56016a0d620b4c14b6254d7015c96c626d7798c8a3523"
     },
     {
       "id": "ko-growth-native-ds-to-snes",

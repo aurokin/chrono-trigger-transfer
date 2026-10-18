@@ -114,7 +114,10 @@ that the converter reads, never an emulator state.
   cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.
 - [ ] **M14 DS-only content after a round trip.** A DS save with Arena, Lost Sanctum and
   Dimensional Vortex progress goes to SNES and back; play each on DS and confirm the
-  progress is intact.
+  progress is intact. *Progress (Oct 18):* Arena (monster and training timer), Time's Eclipse
+  and the Lost Sanctum pass on three return legs; the Dimensional Vortex dungeons are not yet
+  entered. Two round-trip fixes came out of it: a return onto the source's own DS save spot
+  keeps its world bytes, and bag order now follows the source.
 - [ ] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
   the final battle, saving at the SNES corpus points, so the paired differential (T1)
   covers `6C`–`D6` on first-cycle saves.

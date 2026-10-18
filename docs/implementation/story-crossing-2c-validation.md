@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 2c plan](../research/story-stage2c-plan.md#3-gameplay-gate-2c) · [Operator guide](operator-guide.md#stage-2d-window-medina-to-zombor) · [Stage 2a gate](story-crossing-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed for Legs A and C and for every reachable control, with two
 amendments and one blocked half-leg:
 

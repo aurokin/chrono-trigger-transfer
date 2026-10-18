@@ -2,8 +2,9 @@
 
 Two original native DS USA branches independently passed the declared shared
 entrance and ordinary return on October 8, 2026. This qualifies the observed
-native behavior for worlds `1F0` and `1F2`. The shipping reader still refuses
-automatic entry on these worlds; no converter, admission rule or runtime source
+native behavior for worlds `1F0` and `1F2`. The shipping reader then refused
+automatic entry on these worlds; the [production reader extension](ds-world-exit-reader-validation.md)
+later admitted them. No converter, admission rule or runtime source
 was changed for this experiment.
 
 The [curated record](../../data/ds_world_exit_native_validation.json) binds the
@@ -86,5 +87,4 @@ extras 20–23 were checked for identity only. They remain validation-only and
 were never taken or admitted. Historical `1F0` RAM lacks its own complete
 paused bracket and is not retrospectively certified. Fully generalized worlds,
 complete dynamic closure, audible playback, later story, normal-save
-persistence and receiving conversion behavior remain unverified. Root review
-is required before any production-reader expansion.
+persistence and receiving conversion behavior remain unverified.

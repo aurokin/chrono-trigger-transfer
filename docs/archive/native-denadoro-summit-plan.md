@@ -1,7 +1,10 @@
 # Native Denadoro summit protocol
 
 Declared October 8, 2026, before new controller input. This protocol adds no
-conversion ownership. [Execution ledger](../../plans/project-completion.md) ·
+conversion ownership. It ran; see the
+[SNES](../implementation/native-denadoro-summit-snes-validation.md) and
+[DS](../implementation/native-denadoro-summit-ds-validation.md) results.
+[Execution ledger](../../plans/project-completion.md) ·
 [Native Tata controls](../implementation/native-tata-validation.md)
 
 ## Start and stop
@@ -98,6 +101,7 @@ producer. If the route is unavailable, record that fact and retain the consumer
 gate as pending; do not declare it passed from static predicates alone.
 
 Publish hashes, ancestry, failures, input continuity, native state deltas and
-exact reload contracts. Native success precedes a separate transport contract
-and both actual return orders. Original Tata `086`, eastern `087`, audible
-music, later progression and whole-campaign fidelity remain independent gates.
+exact reload contracts. The separate transport contract that followed was retired
+with the story-crossing profiles on October 17, 2026. Original Tata `086`, eastern
+`087`, audible music, later progression and whole-campaign fidelity remain
+independent gates.

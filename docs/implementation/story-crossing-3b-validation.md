@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 3b plan](../research/story-stage3b-plan.md#5-gameplay-gate-3b) · [Operator guide](operator-guide.md#stage-3b-from-robos-join-to-the-end-of-time) · [S0-0](../../data/story_stage3b_s0.json) · [Stage 3a gate](story-crossing-3a-validation.md) · [Stage 2e gate](story-crossing-2e-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed for S0-1, S0-3 and all three legs, with four amendments and
 eight plan misses. It is the first played return from a 2300 A.D. world save
 to the End of Time save point. With it, story transport is played from the
@@ -79,10 +82,9 @@ pillar talk, `0x4A`, Gaspar, Spekkio's first talk, and a save at the save
 point. A fresh reload followed.
 
 **The Robo-active roster finding.** Robo-active choices save a different
-layout at `0x4C`, the same on both platforms. J9 refuses all four saves today
-(played Y5). Admitting them needs a later J9 extension, and native saves now
-exist for both layouts on both platforms. A single Marle → Robo swap
-(Crono, Robo, Lucca) was not recorded.
+layout at `0x4C`, the same on both platforms. J9 refused all four saves
+(played Y5). Native saves exist for both layouts on both platforms. A single
+Marle → Robo swap (Crono, Robo, Lucca) was not recorded.
 
 ## Amendments
 
@@ -212,7 +214,7 @@ are in the route record.
   S3 to the arrive hop. Every planned reason is present.
 - **The SNES `0x49` save.** The End of Time save point saves at `0x49` when
   the leader stands on the exact tile, so the B7 refusal was positional. The
-  converter still calls `0x49` never observed natively.
+  story-crossing planner called `0x49` never observed natively.
 - **Two swaps.** The plan's Crono, Lucca, Robo layout needs two Party-screen
   swaps.
 - **S0-2.** No `0x42` world save on either platform.
@@ -260,12 +262,12 @@ are in the route record.
     regenerated, following `story-crossing-2b-ds-A9e`.
 - **Release check.** `release_check` passes: 61 manifests and 953 cases.
 - **Catalog test.** `test_scenario_catalog_references_existing_files_and_every_manifest`
-  fails until `data/release_scenarios.json` references the two new manifests.
+  failed until `data/release_scenarios.json` referenced the two new manifests.
 
 ## Limits
 
 - **Audio** was never heard. The song checks rest on save bytes.
-- **Robo-active rosters** are recorded but still refused.
+- **Robo-active rosters** were recorded but refused by the 3b window.
 - **Factory chests** 124–130, 147 and 148 are not covered by play.
 - **Leg I** started at Factory B1 saves, not at a fresh `0x3C` world output.
 - **Local data.** Raw saves, captures and screenshots remain ignored under

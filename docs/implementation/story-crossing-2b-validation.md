@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 2b plan](../research/story-stage2b-plan.md#9-gameplay-gate-2b) · [Operator guide](operator-guide.md#stage-2b-robos-join) · [Stage 2a gate](story-crossing-validation.md) · [Stage 2c gate](story-crossing-2c-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed for both legs, every reachable control and both play-ons, with
 two amendments and one plan miss in the equipment step:
 
@@ -292,7 +295,7 @@ the stage 1a profile and the B1 sidecar, passes. It writes exactly `0x00F`
     locals bytes, which have no native precedent.
 - **Release check.** `release_check` passes: 53 manifests and 779 cases.
 - **Catalog test.** `test_scenario_catalog_references_existing_files_and_every_manifest`
-  fails until `data/release_scenarios.json` references the two new manifests.
+  failed until `data/release_scenarios.json` referenced the two new manifests.
 
 ## Limits
 

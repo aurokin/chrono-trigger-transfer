@@ -113,8 +113,8 @@ carry 862 is a separate counter. Its exact final prefix hash is
 
 All task authority is permanently retired. The file-only closure and reopen
 checked evidence bodies and source/current bindings twice. No further
-gameplay or lifecycle action follows from this record. The process remains
-paused and owned.
+gameplay or lifecycle action followed from this record. The process was left
+paused and owned at closure.
 
 Captured-state equality does not establish every-frame invariance, unknown
 byte semantics, audible playback, arbitrary reloads, current handler identity

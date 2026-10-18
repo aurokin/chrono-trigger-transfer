@@ -3,8 +3,10 @@
 Updated October 11, 2026. The native DS control completed the `66 → 69`
 Hilt award, an ordinary world Save32 and a fresh reload of that immutable file.
 The recorded native award and persistence are qualified. Frog's postaward
-reply, a revisit Save33, receiving consumers and converted Hilt acceptance
-remain open; no converter ownership is added.
+reply and receiving consumers were not checked; the revisit Save33 is in the
+[postvisit record](native-hilt-postvisit-ds-validation.md). No converter ownership
+is added. The per-step converted Hilt families were superseded by the campaign
+profiles (October 17, 2026).
 
 The [machine-readable record](../../data/native_bent_hilt_ds_runtime_validation.json)
 binds the saved-file census, retained strict failures, independent paired reload
@@ -70,6 +72,5 @@ run; they do not claim equivalence across runtime versions or exact input replay
 
 The original strict save refusal and boot comparison failure remain unchanged.
 No RAM patch, converter write, field-control restoration, executed-PC claim or
-universal opaque-byte exception is inferred. Frog's reply, a normal revisit
-Save33, receiving consumers and both converted Hilt families still require
-separate runtime evidence.
+universal opaque-byte exception is inferred. Frog's reply and receiving
+consumers are not established by this record.

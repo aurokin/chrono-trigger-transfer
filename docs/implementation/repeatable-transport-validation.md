@@ -129,8 +129,9 @@ the ordinary inventory profile and a deliberately chosen post-organ template.
   values, but its return to gameplay was not observed.
 - This iteration performed item use and a purchase, not another battle. Earlier
   runtime evidence supplies the starting earned Revive.
-- Key items and progression remain template-owned. The corrected Pendant
-  crosswalk does not authorize key/event transfer.
+- Key items and progression remain template-owned under these profiles; the
+  campaign profiles (the defaults since October 17, 2026) carry them. The
+  corrected Pendant crosswalk does not authorize key/event transfer.
 - One repeated ordinary-inventory trajectory does not establish arbitrary
   checkpoint recognition, every item effect, other regions, or a full faithful
   playthrough. See the [inventory contract](inventory-merge-design.md) for the

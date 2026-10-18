@@ -3,8 +3,9 @@
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
 
 CT-012 has confirmed save layouts and bounded Cathedral and rescue checkpoint
-profiles for recorded save families. Default
-conversion still preserves story, location, and party availability.
+profiles for recorded save families. Since October 17, 2026 the default campaign
+profiles carry story, location and party availability from the source; the
+`*.default` profiles preserve the template's ([campaign story](../overview/mapping-matrix.md#experimental-campaign-story)).
 Read-side confidence, bounded runtime evidence, and general write ownership are separate.
 
 ## Current evidence
@@ -42,10 +43,15 @@ All offsets are slot-local. Confirmed layouts do not authorize arbitrary writes.
 | Joined characters | `0x5AF`, upper seven bits | `0xD41`, upper seven bits | Experimental profile writes recorded mask; defaults preserve |
 | Organ flag | `0x702`, bit `0x10` | `0x327`, bit `0x10` | Experimental profile transports recorded open/closed state; defaults preserve |
 
+In this table "defaults" means the `*.default` profiles. The campaign profiles, the
+defaults since October 17, 2026, carry all three location tuples, the event buffer
+(story counter and organ flag included), the roster and the joined mask.
+
 The first event-buffer byte is a shared story counter, corroborated by save-menu
 chapter consumers and native Cathedral progression. It is not a complete story
 signature. The 512-byte event buffers also contain platform differences and
-scratch data; copying them wholesale is unsafe.
+scratch data, so the campaign profiles carry the buffer except its excluded and
+DS-only bits.
 
 SNES map `0x1F1` selects an overworld descriptor. The observed Cathedral checkpoint
 is on the 600 AD overworld outside the building, not the Cathedral interior.
@@ -64,8 +70,9 @@ that a nonzero adjacent byte cannot inflate the candidate value.
 Its meaning as an era remains unconfirmed. Earlier corpus associations between
 values 2, 3, and 5 and particular locations were correlations, not a complete era
 crosswalk. The static trace leaves overworld/action-state semantics plausible.
-Do not use this candidate to select or write an era. The existing report key is
-retained for compatibility; both bytes remain unowned.
+It is not used to select an era. The campaign profiles write it as a save-mode
+byte (`5` world, `3` field, `2` End of Time). The existing report key is retained
+for compatibility.
 
 ## Cathedral checkpoint boundary
 
@@ -112,11 +119,10 @@ the explicitly recorded families are rejected. See the
 [checkpoint model](../../data/cathedral_checkpoint_model.json) and
 [runtime validation](cathedral-checkpoint-validation.md).
 
-Next, broaden only with independent fixtures and consumer evidence. General
-chapter mapping, vehicle/return-location state, and
-other regions remain unresolved.
+The campaign profiles (M4, October 17, 2026) now carry general story and location
+state; they carry the Epoch block since M11.
 
 The [controlled-fixture method](progress-map-vs-story-controlled-fixture.md)
-remains useful for later locations. The older public archive was insufficient to
+is kept as history. The older public archive was insufficient to
 isolate these meanings; the controlled native pairs and ROM traces supersede the
 previous recommendation to rely solely on progression-band template selection.

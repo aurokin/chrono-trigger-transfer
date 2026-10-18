@@ -4,7 +4,8 @@
 
 Status: native cap/spending controls, both direct converted continuations and
 actual game-written returns in both platform orders pass for the reviewed references.
-Default profiles preserve both Silver Points and Cat Food.
+The `*.default` profiles preserve both Silver Points and Cat Food; the campaign
+profiles (the defaults since October 17, 2026) carry both with the event buffer.
 
 The experimental capability exchanges Silver Points between exact early-fair world
 saves. It transfers confirmed player state alongside the balance while retaining

@@ -3,9 +3,11 @@
 [Evidence guide](evidence-guide.md) · [Current project status](../overview/project-status.md)
 
 Started September 27, 2026; includes subsequent native food-cap and population
-controls. CT-021 remains partial. Independent US SNES and DS ROM
-traces establish the shared resources and direct jury rules below. They do not
-establish safe campaign transport or authorize additional event writes.
+controls. CT-021 was closed under M9 (October 17, 2026): the campaign profiles
+carry this history with the whole event buffer
+([character parity](character-parity-validation.md#fair-and-household-history-ct-021)).
+Independent US SNES and DS ROM traces establish the shared resources and direct
+jury rules below; on their own they authorize no event writes.
 
 The curated [evidence record](../../data/fair_history_evidence.json) contains
 source hashes, script/function coordinates, interpreter bindings and limits.
@@ -22,7 +24,7 @@ correction; their historical snapshots remain unchanged.
 
 Offsets are hexadecimal. These are single-byte values; normal reward paths
 cap them at 200. Adapters expose raw bytes; this read mapping does not validate
-values above 200. Default profiles in both conversion directions preserve target
+values above 200. The `*.default` profiles in both directions preserve target
 values and say why. Cat Food is not DS-exclusive and no longer receives a
 false DS-only loss/sidecar recommendation.
 
@@ -353,7 +355,8 @@ Later native pairing and converted-household blocks are recorded in
 
 ## Remaining acceptance
 
-Complete household growth and indirect story dependencies. The
+Household growth and indirect story dependencies were not closed per family;
+the campaign profiles carry these event bytes whole (M9). The
 [native trial record](../../data/native_trial_controls.json) now confirms all
 seven votes on both platforms: SNES has one guilty vote and gains three Ether;
 DS has three guilty votes and gains one Ether. Both deny a repeated parcel grant

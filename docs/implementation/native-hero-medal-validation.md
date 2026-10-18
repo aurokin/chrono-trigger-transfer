@@ -3,8 +3,8 @@
 Updated October 11, 2026. The independent SNES and DS controls completed the
 Hero Medal award, one ordinary world save, a fresh-process reload and an unsaved
 Tata revisit without a second award. This closes the native `60 → 66` control
-block. Actual converted producers and return orders remain open; this evidence
-adds no converter write ownership.
+block. This evidence adds no converter write ownership. The Medal return
+contract was retired on October 17, 2026; the campaign profiles carry counter `66`.
 
 The machine-readable record is
 [`data/native_hero_medal_validation.json`](../../data/native_hero_medal_validation.json).
@@ -93,10 +93,8 @@ retained; audio acceptance remains open.
 
 ## Remaining acceptance
 
-The implemented lineage-bound Medal return planner still needs actual converted
-gameplay validation of the coupled counter, inventory and location writes,
-ancestor/template identity and refusal boundaries. Both actual converted producer
-families, game-written return orders, immediate save/fresh reload and receiving
-no-repeat consumers remain
-unverified. Bent Hilt progression, audio, exact-input replay and whole-campaign
+The lineage-bound Medal return planner was retired on October 17, 2026 (M7) with
+its converted gameplay gate still open; the campaign profiles replaced it. Converted
+Medal producers, return orders and receiving no-repeat consumers were not played.
+Bent Hilt progression, audio, exact-input replay and whole-campaign
 acceptance are outside this native control block.

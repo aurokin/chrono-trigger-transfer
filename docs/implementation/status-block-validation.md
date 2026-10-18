@@ -183,13 +183,8 @@ evidence class.
 
 ## Remaining CT-011 Work
 
-To close `CT-011` fully, we still need:
-
-- a confirmed MP offset
-- either controlled fixtures that narrow EXP enough for ownership, or an explicit
-  long-term decision to keep EXP preserve-target
-- a documented decision on whether bytes `+0x16` / `+0x17` are writable or must
-  remain permanently preserved
+Superseded by the corrections in the note at the top: MP is `+0x0C`/`+0x0E`, and
+character validation confirmed EXP and next-level distance.
 
 ## Current Working Decision
 

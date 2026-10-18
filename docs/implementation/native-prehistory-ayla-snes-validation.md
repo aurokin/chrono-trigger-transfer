@@ -7,7 +7,8 @@ mapped saved regions. A later native Kino consumer reaches **7B**, normal
 **Save39** and another exact fresh reload. Its forest battle consumer now has
 normal **Save40** and an exact fresh reload. A fresh Save40 consumer clears a
 second forest battle and the southern exit, with normal **Save41** and another
-strict fresh reload. Converted continuation remains open.
+strict fresh reload. Converted continuation was not part of this block; these
+saves later joined the [sample corpus](../../data/sample_corpus.json) (M2).
 
 ## Observed story and party changes
 

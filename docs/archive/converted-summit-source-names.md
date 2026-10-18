@@ -1,5 +1,8 @@
 # Converted summit source names
 
+Part of the converted summit return work. The summit contract and the story-crossing
+profiles were retired on October 17, 2026 and replaced by the campaign profiles.
+
 October 10, 2026. Offline ancestry findings and a stopped DS menu observation;
 no name repair, converter change or gameplay acceptance.
 

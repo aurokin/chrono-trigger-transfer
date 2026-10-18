@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 1a plan](../research/story-stage1-plan.md#3-gameplay-gate-the-entry-to-1b-and-stage-2) · [Operator guide](operator-guide.md#experimental-story-history-stage-1a)
 
+Status: the story-history profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed. It ran both legs and all ten negative controls. Every
 admitted bit that was set by ordinary play on one platform arrived on the other
 platform, and the game read it there:
@@ -127,7 +130,7 @@ Notes on three controls:
   the secondary tuple, as the campaign recorded for save-point saves.
 - **Release check.** `release_check` passes: 43 manifests and 537 cases.
 - **Catalog test.** `test_scenario_catalog_references_existing_files_and_every_manifest`
-  fails until `data/release_scenarios.json` references the two new manifests.
+  failed until `data/release_scenarios.json` referenced the two new manifests.
 
 ## Failed attempts
 

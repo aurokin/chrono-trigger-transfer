@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Runtime record](../../data/story_chain_runtime_validation.json) · [Transport cases](../../data/archive/story_chain_transport_cases.json) · [Reload cases](../../data/story_chain_reload_cases.json) · [Reload results](../../data/story_chain_reload_validation.json)
 
+Status: the story-crossing profiles used here were retired on October 17, 2026 and replaced
+by the campaign profiles (M7). This record stands as history.
+
 Nine alternating SNES/DS conversions carry one ordinary-save lineage from the 2300 A.D. arrival through Zombor. The reviewed receiving checks are complete; all nine frozen conversion cases and 50 accepted full-region reload comparisons pass. Supplemental receiving checks are separate unsaved branches; one isolated H8 era-check resave is explicitly excluded from the continuing lineage.
 
 The recorded conversions ran from checkout `539d56d`. No write ownership or profile capability changed. Native gameplay produced the progression, player state and normal saves; the reports compare preserved hashes and bytes.

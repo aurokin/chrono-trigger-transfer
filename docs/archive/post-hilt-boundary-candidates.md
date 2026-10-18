@@ -1,6 +1,6 @@
 # Post-Hilt boundary candidates
 
-October 10, 2026. Static research only. The active work remains the converted
+October 10, 2026. Static research only. The active work then was the converted
 summit returns and native DS Hilt control; this record adds no write ownership
 or gameplay acceptance. [Machine-readable findings](../../data/post_hilt_static_candidates.json).
 
@@ -44,9 +44,6 @@ binding, equipment relationships and saved native effects remain unverified.
 The retained audit covers seven spans, 210 instructions and 25 literal pairs.
 No product code, runtime state or write ownership changes.
 
-Before implementing a later family, independently qualify ordinary native
-sources, the examination scene, material acquisition, repair handoff and award,
-all item counts and party availability, normal saves and fresh reloads, and
-reachable no-repeat/receiving consumers. The broad counter census retains 43
-decoder errors and cannot establish a complete campaign route. Default story,
-key and party-availability ownership remains unchanged.
+The broad counter census retains 43 decoder errors and cannot establish a
+complete campaign route. No per-family contract followed: the campaign profiles
+(M4, October 17, 2026) carry this span with the whole event buffer.

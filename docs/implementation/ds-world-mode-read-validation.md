@@ -47,14 +47,17 @@ held `25ea…b7d4`. Raw payloads remain ignored under `local-data/`.
 ## Read and write boundaries
 
 Otherwise-valid experimental history and crossing world anchors or returns
-may now pass this flag check. All other map, latch, copy, mode, counter,
-optional-history, player, sidecar and fork guards still apply. Counter `60` remains
-outside the accepted crossing families.
+could then pass this flag check (those profiles were retired on October 17, 2026).
+All other map, latch, copy, mode, counter, optional-history, player, sidecar and
+fork guards still applied. Counter `60` remained outside the accepted crossing
+families.
 
-World-to-world output leaves `2050` with the template. DS source `02` gains no
-copy rule. Field-to-world and savepoint arrival writes remain `00`; savepoint
-`02` remains rejected. No normalization, settled-origin hash exemption, schema
-change or default-profile ownership change follows.
+World-to-world output left `2050` with the template. DS source `02` gained no
+copy rule. Field-to-world and savepoint arrival writes stayed `00`; savepoint
+`02` was rejected. No normalization, settled-origin hash exemption, schema
+change or default-profile ownership change followed. The campaign profiles later
+took over save-point field saves and write the native field mode bytes
+([M6](campaign-differential-validation.md#save-point-field-saves-m6)).
 
 The isolated fix passed 3061 tests with zero skips, full statement/branch
 coverage, Ruff, basedpyright and Xenon. Tests cover exact accepted/rejected

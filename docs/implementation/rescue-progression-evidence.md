@@ -177,8 +177,8 @@ Both branches saved normally and passed fresh-process gameplay reload. The only
 event change across each Cathedral trip was `F3:08→00`; inventory, keys/roster
 and character state stayed unchanged. Equal story counters
 alone do not establish equivalent progression. All unowned event, key and opaque
-state stays bound; whole event-buffer copying and general location transport
-remain unsupported.
+state stays bound; the rescue profiles do not copy the whole event buffer or
+transport general location (the campaign profiles do).
 
 The DS exit audit independently found the overworld destination handler at
 `0x02103970` regenerating secondary history, and the field initializer at

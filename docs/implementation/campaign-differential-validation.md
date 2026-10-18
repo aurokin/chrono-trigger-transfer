@@ -24,7 +24,8 @@ runs the `campaign_experimental` profiles through the real conversion pipeline:
 - the native pairs' own event differences must match the recorded
   [differential](../../data/campaign_differential.json).
 
-All 201 checks pass. Sources past `6C` are refused until paired saves extend the corpus.
+All 201 checks pass. Sources past `6C` were refused at first; the gate later moved to `D6`
+(see [Late game](#late-game-counters-past-6c)).
 
 ## Findings
 
@@ -38,7 +39,7 @@ All 201 checks pass. Sources past `6C` are refused until paired saves extend the
   Robo's.
 - `0x2138` bits 1 and 2 (600 A.D. and 2300 A.D. reached) and `0x2166` bits 0–2
   step at counters `12` and `33`. `0x2138` bit 0 follows the End of Time arrival
-  flag `0x0A8&40`. Bits for later eras have no paired DS evidence yet.
+  flag `0x0A8&40`. Later eras: see [Derived DS bytes](#derived-ds-bytes).
 - SNES bag order is not preserved; the item multiset is. The existing
   source-inventory profile already sorted the bag this way.
 
@@ -48,12 +49,12 @@ Two public SNES collections from fantasyanime.com were added as unpaired corpus
 entries: 76 non-empty slots at 42 story counters from `08` through `D6`, the final
 battle. 47 are campaign world saves. They pair with DS saves at the same counters
 as those arrive (M2). Every unpaired SNES world save up to `6C` converts to DS and
-carries its story record; later ones are refused by the counter gate.
+carries its story record; later ones were refused by the counter gate until it moved to `D6`.
 
 One playthrough keeps the prison countdown `0x197` at `01` on all 22 of its
 world-map saves from `33` to `D5`. The campaign world-save rule therefore pins only
 the save-point and song latches (`0x1CF`, `0x1ED`) and carries `0x197` like any other
-event. The story-crossing profiles keep their stricter rule.
+event. The story-crossing profiles (retired on October 17, 2026) kept a stricter rule.
 
 ## First load smoke (T2)
 
@@ -268,15 +269,17 @@ so does the one SNES New Game+ save. No first-cycle save in the corpus holds it.
 may now hold that bit. Before, the world-save rule pinned all of `0x1CF` to 0 and
 refused New Game+ world saves, while New Game+ field saves already passed. The DS-only cycle
 marker `0x1FB` stays the template's (or merges back from a sidecar), so a SNES New Game+ save
-converted onto a first-cycle DS template is not marked as a new cycle on DS. New Game+
-behaviour itself is outside the acceptance scope.
+converted onto a first-cycle DS template is not marked as a new cycle on DS. Playing the
+ending and New Game+ is milestone M13, in progress.
 
 ## Not verified
 
-- Story consumers beyond load, movement, save and reload.
+- Story consumers beyond load, movement, save and reload, except those played since:
+  the Epoch (M11) and M12 #3 (SNES `21` → DS). The other M12–M15 plays are in progress.
 - No first-cycle native DS saves past `6C`. The late derived DS bytes rest on the ROM's
   writers and on public New Game+ saves.
 - DS-native late sources are public New Game+ saves: six of them (`7E` to `D6`) convert to
   SNES and pass T2 ([results](../../data/campaign_smoke_results.json), `ds_native_late`).
 - The Epoch and Dactyl block (SNES `0x803..0x815`) travels with the story since M11
-  ([Epoch state](epoch-state-validation.md)); flying it after a conversion is not yet played.
+  ([Epoch state](epoch-state-validation.md)) and was flown after a conversion in both
+  directions.

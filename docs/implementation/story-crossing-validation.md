@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 2a plan](../research/story-stage2-plan.md#gameplay-gate-2a) · [Operator guide](operator-guide.md#experimental-story-crossing-stages-2a-and-2b) · [Stage 1a gate](story-history-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed with one plan miss about the Arris Dome passages. Both legs played
 the counter from `0x33` to `0x37` on one platform and returned it in one
 conversion. The other platform read the carried state:
@@ -169,7 +172,7 @@ reason.
     differ by design.
 - **Release check.** `release_check` passes: 49 manifests and 651 cases.
 - **Catalog test.** `test_scenario_catalog_references_existing_files_and_every_manifest`
-  fails until `data/release_scenarios.json` references the two new manifests.
+  failed until `data/release_scenarios.json` referenced the two new manifests.
 
 ## Failed attempts
 

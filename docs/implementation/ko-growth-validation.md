@@ -124,7 +124,7 @@ used.
 ## Limits
 
 - One KO of one member, with no in-battle revival. Revive items, KOs at game
-  over, escapes and scripted battles remain open.
+  over, escapes and scripted battles were not played.
 - Neither platform's save ever held 0 HP after an ordinary battle, so an HP-0
   field state, and SNES handling of a converted 0, were not exercised.
 - One threshold per member (level 6 to 7) in one encounter. Current HP/MP after

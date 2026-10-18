@@ -6,10 +6,11 @@ This note preserves a reusable controlled-fixture method for CT-012; it is not
 the active work queue. Use the [roadmap](../overview/roadmap.md) to choose a new block.
 The [current progress evidence](progress-validation.md) now includes native
 Cathedral pairs and ROM tracing; use that note for the latest ownership boundary.
+Story and location state are now carried by the campaign profiles (M4, October 17,
+2026), so this method is history.
 
 It exists because the archive-only pass narrowed useful watch regions but did
-not isolate story-only bytes. Small, deliberate DS save pairs remain useful for
-later locations, alongside independent ROM consumer evidence.
+not isolate story-only bytes.
 
 Read this together with:
 
@@ -110,8 +111,8 @@ These slot-local windows should be checked first in every compare artifact:
 - `0x1818..0x18AB`
   Recurring staged-pair cluster from the archive-only pass
 - `0x204A..0x2138`
-  Historical candidate neighborhood; `0x204A` is a byte of unconfirmed meaning,
-  not an established era field
+  Historical candidate neighborhood; the campaign profiles now treat `0x204A`
+  as a save-mode byte, not an era field
 
 ## Naming Convention
 

@@ -5,7 +5,9 @@
 Historical archive-only research. Later [progress validation](progress-validation.md)
 establishes location layouts and bounded checkpoint ownership. The candidate
 hotspots and priorities below describe this earlier pass, not the current map
-or work queue. In particular, DS `0x204A` remains unconfirmed in meaning.
+or work queue. Story state is now carried whole by the campaign profiles (M4,
+October 17, 2026). They treat DS `0x204A` as a save-mode byte (`5` world, `3`
+field, `2` End of Time), not as an era field.
 
 This note records the first Phase 1 archive-only pass on the highest-priority
 reverse-engineering stream: separating DS location/progression bytes from

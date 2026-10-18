@@ -267,7 +267,7 @@ The machine-readable record retains report/save hashes and screenshots for the
 completed stages. Converted inputs and later in-game saves remain distinct
 artifacts so later writes do not erase the initial checkpoint.
 
-The default profiles preserve template story, location, key items, and party
+The `*.default` profiles preserve template story, location, key items, and party
 availability. Active-party writes only reorder the same unique members. Equal
 story counters do not establish equivalent checkpoints. A successful source-side
 recruitment is therefore not evidence that Frog or its associated event state

@@ -3,8 +3,9 @@
 The native SNES examination path observed story counter `69 → 6C`, returned to
 1000 A.D. world map `1F0`, made ordinary Save 34 in slot 1, and passed an
 independent fresh-process load with all ten persisted regions exact. This is a
-native SNES producer record. DS pairing, converted lineage, examination
-no-repeat behavior, Masamune repair and later progression remain unverified.
+native SNES producer record; the [DS examination](native-melchior-examination-ds-validation.md)
+is recorded separately. Converted lineage, examination no-repeat behavior,
+Masamune repair and later progression are not verified here.
 
 The [curated record](../../data/native_melchior_examination_snes_evidence.json)
 binds the immutable ledgers, source qualification, saved files, core/ROM hashes,
@@ -81,8 +82,8 @@ The child journal contains exactly launch, five paired step-start/step records,
 boot capture and one separately inspected screenshot: 13 events. The parent
 adds exactly one stop event. All native stages and whole/external/final closures
 have explicit child and outer terminal receipts. Parent PID 9677 and caffeinate
-9678 are stopped; fresh child PID 34767/caffeinate 34768 remain parked at 604.
-The record authorizes no further input or lifecycle action.
+9678 are stopped; fresh child PID 34767/caffeinate 34768 were left parked at 604.
+The record authorized no further input or lifecycle action.
 
 ## Gold authority and retained failures
 
@@ -124,8 +125,7 @@ paired DS behavior, a converted receiving consumer, any expanded transport
 family, examination no-repeat behavior, repair at `81`, material consumption,
 all later story branches, audible playback or full replay.
 
-The curated map records hashes and derived findings; payloads remain ignored. Any further native consumer requires a separate
-bounded source/current/owned-process qualification from the actual parked child.
-The existing dialogue caps and stale field/menu interpretations remain retired.
+The curated map records hashes and derived findings; payloads remain ignored.
+The block's dialogue caps and stale field/menu interpretations were retired with it.
 The root 21:54 UTC checkpoint is a dated all-session snapshot; it is not authority
 for other agents' subsequent state.

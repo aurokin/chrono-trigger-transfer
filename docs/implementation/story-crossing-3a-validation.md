@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 3 plan](../research/story-stage3-plan.md#4-gameplay-gate-3a) · [Operator guide](operator-guide.md#stage-3a-spekkios-grant-at-the-end-of-time) · [DS probe](../../data/story_stage3_ds_probe.json) · [Stage 2d gate](story-crossing-2d-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed for step 0, both legs and both continuation hops, with three
 amendments and seven plan misses. It is the first converted play of a
 save-point save and of a cross-platform magic grant.
@@ -229,7 +232,7 @@ Each control exited with status 2 and wrote no output.
     triples. No locals difference occurred.
 - **Release check.** `release_check` passes: 57 manifests and 879 cases.
 - **Catalog test.** `test_scenario_catalog_references_existing_files_and_every_manifest`
-  fails until `data/release_scenarios.json` references the two new manifests.
+  failed until `data/release_scenarios.json` referenced the two new manifests.
 
 ## Limits
 

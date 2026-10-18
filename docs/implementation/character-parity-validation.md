@@ -17,7 +17,7 @@ eleven behaviour families close on two checks instead of per-scene gameplay:
    must hold the source's true state, and every field the game recomputes must obey the
    target platform's formula.
 
-Gameplay (T3) is needed only where the platforms' rules differ.
+Gameplay (T3) was needed only where the platforms' rules differ.
 
 ## ROM parity
 

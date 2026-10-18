@@ -7,7 +7,7 @@ single-character weapon exchange and actual game-written return trips on the
 inspected US SNES and DS games. The
 [execution plan](../../plans/archive/early-party-transport.md) defines its acceptance
 requirements. The broader [character behavior matrix](../../data/character_behavior_matrix.json)
-remains open.
+was later closed on ROM parity and T1 (M9, [character parity](character-parity-validation.md)).
 
 The [evidence manifest](../../data/early_party_runtime_validation.json) separates
 file conversion checks, runtime observations, native comparisons and independent

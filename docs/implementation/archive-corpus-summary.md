@@ -19,9 +19,7 @@ Primary inputs:
 - `uv run ct-convert summarize-ds-compare-reports ...`
 
 This run predates the newer compare-report aggregate fields for
-`watch_window_hit_counts` and `status_candidate_family_hit_counts`. Refresh the
-summary after the next controlled-pair intake if you need corpus-level counts
-for those newer diagnostics.
+`watch_window_hit_counts` and `status_candidate_family_hit_counts`.
 
 This is the preserved aggregate view for that archive-only run. Per-family
 notes like `status-mp-archive-pass.md` and
@@ -160,8 +158,8 @@ The original run established the need for controlled fixtures rather than more
 undirected archive mining. Its MP-discovery blocker is closed by runtime
 observations; its EXP analysis must be re-evaluated with the corrected level
 field. Progression, tech state, combat caches, and remaining name/metadata
-semantics subsequently gained bounded evidence, with broader behavior still
-open. Current progress and active priorities are in the
+semantics were later settled by the campaign and character milestones (M4–M9).
+Current progress and active priorities are in the
 [project status](../overview/project-status.md) and [roadmap](../overview/roadmap.md).
 
 ## Preserved local evidence index

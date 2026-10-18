@@ -11,7 +11,7 @@ also require strict ordinary inventory transport under model version 2; its
 implementation, regression checks, and bounded follow-up runtime are complete.
 Normal item use, purchase, reverse transfer, SNES consumption/save/reload, and
 a further DS conversion/save/fresh reload retained the expected ordinary bag.
-Default profiles preserve story, location, and party availability.
+The `*.default` profiles preserve story, location, and party availability.
 
 The September 26 treasure audit found that those original templates disagree on
 two already-collected castle chests. Checkpoint plans now carry these two source
@@ -182,9 +182,9 @@ guard; the successful ordinary inventory profile preserves template progression
 and return position. This does not widen story/location ownership. See the
 [inventory contract](inventory-merge-design.md) for the implemented policy.
 
-General story mapping, faithful key/event transport, vehicle and return-location
-state, other regions, and arbitrary party changes remain open. Broaden
-recognition only with independent fixtures and consumer evidence; do not turn
+General story mapping, key/event transport, vehicle and location state and party
+changes are carried by the campaign profiles (the defaults since October 17, 2026),
+not by this checkpoint profile. Broaden its recognition only with independent fixtures and consumer evidence; do not turn
 unknown event bytes into wildcards.
 
 ## Earlier reverse recruitment experiment

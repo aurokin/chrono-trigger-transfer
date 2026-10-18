@@ -158,8 +158,10 @@ Every conversion ran at commit `a1b96bf`. The leg 6 play sessions recorded
 - Only name and Epoch captures were exercised. Sidecar restoration of DS gold,
   save count and time, and played-value precedence after a rename, were not
   played.
-- DS-only slot bytes are lost at every round trip by design. Their meanings are
-  not established here.
+- DS-only slot bytes were lost at every round trip in this block. Their meanings
+  are not established here. Since M8 the DS-only history regions travel in the
+  sidecar and merge back ([DS-only history](ds-history-validation.md)); this chain
+  was not replayed.
 - Player-state profiles only. Events, location, keys and availability revert
   to the template at every conversion.
 - Damage, drop probability and the reserve EXP and countdown rules are

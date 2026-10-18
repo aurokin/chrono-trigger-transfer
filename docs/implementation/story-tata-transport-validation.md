@@ -1,6 +1,9 @@
 # Tata transport validation
 
-Both actual platform orders completed ordinary Tata gameplay, a sidecar-backed 5D return, immediate normal save/fresh reload, and stopped receiving checks for **three reachable consumers**: Tata `091` non-repeat, the free OWNER `08A` Denadoro sword clue, and western Zenan `087` request `02`/ordinary exit. The original four-predicate gate remains pending because map `086` was not executed. East `087`, audio playback, later story, complete dynamic consumer closure and full exact-input replay remain unverified.
+Status: the exact Tata counter return was retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
+Both actual platform orders completed ordinary Tata gameplay, a sidecar-backed 5D return, immediate normal save/fresh reload, and stopped receiving checks for **three reachable consumers**: Tata `091` non-repeat, the free OWNER `08A` Denadoro sword clue, and western Zenan `087` request `02`/ordinary exit. The original four-predicate gate was not completed because map `086` was not executed. East `087`, audio playback, later story, complete dynamic consumer closure and full exact-input replay remain unverified.
 
 The [runtime record](../../data/story_tata_runtime_validation.json) binds source ancestry, frozen saves, sessions, protocol, helpers, independent reviews and retained failures. [Three conversion cases](../../data/archive/story_tata_transport_cases.json) and [nine boot cases](../../data/story_tata_reload_cases.json) pass their [conversion](../../data/story_tata_transport_validation.json) and [reload](../../data/story_tata_reload_validation.json) reports. These offline passes establish byte contracts; gameplay observations are recorded separately. The final SNES-first consumer result and independent consumer review are complete for the same three reachable checks.
 
@@ -37,7 +40,9 @@ Both played-save helpers initially claimed success despite unchanged counts; fre
 
 Independent native producer/consumer controls remain references, not extra converted cases or repeated chain gameplay. Their corresponding three checks are complete; native SNES approach rewards / raw `1EE` changes also require a post-approach invariance baseline. The static `086` inbound census found no literal inbound in inspected structures, but it does not prove global dynamic impossibility. Ordinary matched `(31,64)` entry supersedes the earlier parity heuristic; no warp or patch was used to reach a gate.
 
-Reproduce the published byte checks from the repository root:
+The published byte checks came from these commands. The transport check needs the retired
+profile and no longer runs; its inputs convert under the campaign profiles in
+`test_campaign_legacy_cases.py`. The reload check still runs:
 
 ```sh
 uv run python -m saveconv.games.chrono_trigger.transport_validation data/archive/story_tata_transport_cases.json --output data/story_tata_transport_validation.json

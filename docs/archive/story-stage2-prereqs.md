@@ -205,17 +205,15 @@ unknown.
 
 ## What still blocks stage 2
 
-- A derive-or-reject rule for the DS-only block outside the window. A
-  derivation needs native DS saves at the End of Time, 65,000,000 B.C. and
-  12,000 B.C.
-- The DS world-save test correction for `0x2129`.
-- SNES `0x803..0x815`, RAM `00:027E` and `00:0290..02A0`. Unverified
-  reference labels call it Epoch and Dactyl state. It is constant in every
-  SNES save through the End of Time, but it needs a decode before stage 2
-  reaches the Epoch.
-- The stage-2 gameplay protocol itself. This audit is static.
+Superseded. Stages 2a–3b ran and were retired on October 17, 2026. The campaign
+profiles derive the DS-only era and join bytes from the written state (M4) and
+carry SNES `0x803..0x815`, decoded as the Epoch and Dactyl block
+([Epoch record](../implementation/epoch-state-validation.md), M11).
 
 ## Next native pairs
+
+Historical list. The sample corpus (`data/sample_corpus.json`, M2) now pairs
+native world saves from `03` to `6C`.
 
 1. **DS End of Time with Spekkio's magic**, to pair SNES `s10`/`s12`. It sets
    `0x2138` bit 0 and exercises the `0x1E0` tech overlap.

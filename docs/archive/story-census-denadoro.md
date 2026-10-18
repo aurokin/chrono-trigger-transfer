@@ -240,6 +240,8 @@ joined mask stays `F8`, which persists to `0x5D`. The rules must read:
 
 ## 6. Recommended next window
 
+Stage 2c followed this recommendation ([plan](../research/story-stage2c-plan.md)).
+
 **Stage 2c: Heckran world (`0x51`) → Zenan Bridge world (`0x57`) → Zombor
 world (`0x5A`).**
 

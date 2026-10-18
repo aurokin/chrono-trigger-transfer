@@ -118,7 +118,8 @@ The DS canyon enemies did not engage.
 ## Limits
 
 - One accessory with one stat effect (power +2), moved between two characters.
-  Lucca, other accessories, stat caps and earrings remain open.
+  Lucca, other accessories, stat caps and earrings were not played here; M9 later
+  closed those families on ROM parity and T1 ([character parity](character-parity-validation.md)).
 - Battle use of the added power is not measured.
 - The accessory comes from a chest. No purchase path exists.
 - Player-state profiles preserve destination progression, location, keys and

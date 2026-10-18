@@ -2,8 +2,9 @@
 
 An independent fresh load of the native DS summit save reached the completed
 `097` chamber, the former sword area and the native wind return. No boss or
-Bent Sword award repeated. This is native receiving evidence; summit transport
-and actual converted ancestry remain pending.
+Bent Sword award repeated. This is native receiving evidence. The summit return
+contract that was pending here was retired on October 17, 2026; the campaign
+profiles carry counter `60`.
 
 The [machine record](../../data/native_denadoro_summit_ds_consumer_validation.json)
 binds three independent reviews and the retained protocols, corrections and

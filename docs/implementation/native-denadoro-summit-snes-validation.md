@@ -3,7 +3,8 @@
 The native SNES control completed both summit battles, received the ordinary
 broken Masamune, made one world save at counter `60`, and passed a strict fresh
 load. The later [native summit revisit](native-denadoro-summit-snes-consumer-validation.md)
-passed its bounded consumer checks; transported ancestry remains a separate gate.
+passed its bounded consumer checks. The summit return contract was retired on
+October 17, 2026; the campaign profiles carry counter `60`.
 
 The [curated record](../../data/native_denadoro_summit_snes_validation.json)
 binds the ignored captures, journals, independent combined-battle review and

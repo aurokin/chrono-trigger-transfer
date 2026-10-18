@@ -7,8 +7,8 @@ fails on eight recorded character-buffer bytes and remains a negative result.
 
 This accepts one native save/reload boundary. The [post-load consumer](native-melchior-postload-ds-validation.md)
 separately confirms a different response, a declined shop and normal Save35.
-Converted-family transport, repair and material consumption remain open. No
-converter write ownership changes.
+Repair and material consumption were not reached. No converter write ownership
+changes.
 
 ## Observed boundary
 
@@ -71,9 +71,9 @@ binds the source revision, emulator/core/ROM hashes, ordinary saved-file audit,
 strict negative, source-specific qualification and independent file-only reopen.
 Only derived findings and provenance are committed; local payloads remain ignored.
 
-The [separate SNES examination record](https://github.com/aurokin/chrono_trigger_transfer/pull/2)
+The [separate SNES examination record](native-melchior-examination-snes-validation.md)
 and [later SNES post-load record](../../data/native_melchior_postload_snes_validation.json)
 do not establish DS receiving behavior. The native DS follow-up is recorded separately.
-A converted crossing in each order, converted receiving consumers, repair and
-later campaign progression still need evidence. Audio and independent release
-reproduction were not checked here.
+The per-step converted crossing was superseded by the campaign profiles (October 17,
+2026), which carry `6C`. Converted receiving consumers, repair, later campaign
+progression, audio and independent release reproduction were not checked here.

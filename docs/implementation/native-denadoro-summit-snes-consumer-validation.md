@@ -2,8 +2,9 @@
 
 An independent fresh load of the native SNES summit endpoint reached the completed
 `097` chamber, former sword area and ordinary wind return. No boss or second
-broken Masamune award repeated. This is native consumer evidence; converted
-ancestry and summit transport remain separate gates.
+broken Masamune award repeated. This is native consumer evidence. The summit
+return contract was retired on October 17, 2026; the campaign profiles carry
+counter `60`.
 
 The [machine record](../../data/native_denadoro_summit_snes_consumer_validation.json)
 binds the protocols, captures, corrections, journal and owned stop. Its source is

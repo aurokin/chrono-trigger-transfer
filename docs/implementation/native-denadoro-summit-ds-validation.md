@@ -2,8 +2,9 @@
 
 The native DS control produced the ordinary broken Masamune award at story
 counter `60`, made one ordinary world save, and passed two fresh mapped loads.
-This qualifies the native producer and captured persistence. Summit revisit,
-paired SNES completion and receiving conversions remain separate pending gates.
+This qualifies the native producer and captured persistence. The summit revisit
+and paired SNES producer have separate records; the receiving-conversion gate was
+retired with the summit return contract on October 17, 2026 (campaign profiles).
 
 The [curated record](../../data/native_denadoro_summit_ds_validation.json)
 binds the [prospective protocol](../archive/native-denadoro-summit-plan.md),

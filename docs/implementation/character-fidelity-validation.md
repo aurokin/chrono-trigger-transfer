@@ -4,7 +4,8 @@
 
 The initial mapping findings below date to September 21. The behavior section
 includes the completed September 29 early-party and permanent-strength blocks.
-These are selected scenarios within eleven still-open character behavior families.
+These are selected scenarios within the eleven character behavior families, which
+M9 later closed on ROM parity and T1 ([character parity](character-parity-validation.md)).
 
 Controlled DS battles and ROM code analysis resolve the earlier EXP and HP
 ambiguities and identify state needed for later character growth. This note
@@ -125,8 +126,9 @@ DS-specific runtime behavior or a complete converted learning trajectory.
 
 ## What remains unproven or preserved
 
-Default profiles preserve unknown character bits, joined/reserve party state,
-key-item/event coupling, and story/era/location state. Separate experimental
+The `*.default` profiles preserve unknown character bits, joined/reserve party state,
+key-item/event coupling, and story/era/location state; the campaign profiles (the
+defaults since October 17, 2026) carry story, location, roster and keys. Separate experimental
 checkpoint profiles have their own bounded ownership and acceptance records.
 Active-party changes only reorder the same unique members; a different active
 membership is reported as loss and left from the template. Equal story counters
@@ -202,7 +204,7 @@ bag-plus-equipped quantities through separately saved reloads. The
 [curated runtime evidence](../../data/early_party_runtime_validation.json)
 retains source ancestry, incidental changes, capture limitations and independent
 reviews. Broader learning trajectories, participant changes and equipment
-effects remain open beyond this selected block.
+effects are outside this selected block.
 
 The [permanent strength block](character-boost-validation.md) now records one
 ordinary Power Tab / Strength Capsule consumption on Crono in each native
@@ -211,7 +213,7 @@ both direct conversions and both actual game-written returns. All 32 normal
 save/reload pairs pass their declared expectations; boosted native and converted
 checkpoints retain baseline strength 6 and consumed-item absence. Matched
 native stat comparisons establish this low-stat scenario; other items,
-characters, accessories and caps remain open.
+characters, accessories and caps are outside it.
 
 Other naturally obtained stat items and earrings can extend retained-boost,
 HP recomputation and unequip evidence. Silver/Gold Studs provide an explicit
@@ -227,15 +229,13 @@ status exception. Complete readiness/status handling and discounted
 battle behavior remain unverified; the bounded native ordinary-cost action above
 does not establish either.
 
-Later campaign controls must establish magic access, rock-tech prerequisites
-and the remaining characters. The inspected magic-learning predicate marks
+Magic access, rock-tech prerequisites and the later characters were settled by
+the M9 ROM parity check. The inspected magic-learning predicate marks
 single techniques for Crono, Marle, Lucca and Frog; Robo, Ayla and Magus do not
 have single descriptors with that gate bit. Rock menu prerequisites and battle
 availability are separate consumers. Ayla's inspected SNES battle initialization
 also selects a weapon tier from her level, making a level `23 → 24` transition a
 specific future test; DS equivalence is not yet established.
 
-Each family needs native controls, both converted directions, immediate and
-post-action normal-save reloads, and actual game-written reverse ancestry.
-Menu visibility, static descriptor equality and a prepared fixture each answer
-narrower questions. Completing the matrix is not completing CT-023.
+M9 closed all eleven families on ROM parity and the T1 state check instead of
+per-family native and converted play; see [character parity](character-parity-validation.md).

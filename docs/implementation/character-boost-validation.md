@@ -11,7 +11,8 @@ below. No converter code or write ownership changed. The
 [static evidence](../../data/character_boost_static_evidence.json) fixes the
 expectations before consumption. The [runtime evidence map](../../data/character_boost_runtime_validation.json)
 separates file checks, native controls, route checkpoints and independent reviews.
-Broader character behavior remains open.
+Broader character behavior was later closed on ROM parity and T1
+(M9, [character parity](character-parity-validation.md)).
 
 ## What the item must preserve
 

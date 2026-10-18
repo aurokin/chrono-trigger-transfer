@@ -160,13 +160,13 @@ has EXP 440 and distance 180. DS attack / defense / magic defense remain
 9 / 17 / 3, while the source's cached values are 23 / 34 / 10. The in-game
 save does **not** automatically repair these mismatches.
 
-The planner therefore warns explicitly about preserved EXP and combat state.
-Do not describe this result as a faithful playable migration or a successful
+The planner at the time therefore warned explicitly about preserved EXP and
+combat state. This result is not a faithful playable migration or a successful
 full-state roundtrip. Reverse character/inventory transfer, learned techs,
-story events, era, and location remain incomplete. A battle, level-up, and
-story-event continuation of the converted save have not been validated.
+story events, era, and location were incomplete at the time. A battle, level-up,
+and story-event continuation of the converted save were not validated here.
 
-Next, capture one controlled battle and level-up with before/after saves to
-validate total EXP, next-level distance, tech progression, and combat caches
-together. Previous claims that EXP varies wildly at the same level must be
-re-evaluated using actual level `+0x19`; the old comparisons grouped by MP.
+The controlled battles and level-ups this called for are recorded in
+[character fidelity validation](character-fidelity-validation.md), which
+resolved the EXP and HP questions. The old same-level EXP comparisons grouped
+by MP, not by the actual level `+0x19`.

@@ -4,7 +4,8 @@
 
 Status: bounded acceptance complete for both converted directions and both
 actual game-written round-trip orders, SNES → DS → SNES and DS → SNES → DS.
-Default profiles preserve fair history.
+The `*.default` profiles preserve fair history; the campaign profiles (the
+defaults since October 17, 2026) carry it with the event buffer.
 
 The experiment exchanges two choices between exact native post-Marle saves at
 600 AD world `(35,26)`. It does not advance the story or move the party to another

@@ -7,7 +7,7 @@ both direct converted cycles and both actual game-written return orders,
 including gear, healing, normal saves and fresh-process reloads. The DS receiving
 Save32/fresh reload at2030 closes the last receiving checkpoint. The original
 freeze-after audit failure remains negative; no freeze or save was replayed.
-Growth under the accessory, Gold Earring, caps and other wearers remain open.
+Growth under the accessory, Gold Earring, caps and other wearers were not played.
 
 The native source is slot1 of `snes-native-start.srm`, SHA-256
 `1be3030e52cc2da7c88500c0f921fa99c8b8d38e69cae1deee5ce9ec02f36c42`.
@@ -368,5 +368,6 @@ it does not establish growth, battle effects or general story continuation.
 
 The matrix binds immutable paths, full hashes and byte sizes for these closures
 and the static preflight. Growth, Gold Earring, near-cap bases and other wearers
-remain open; all eleven families stay open, with no new default progression or
-write ownership.
+were not played here, and this block added no default progression or write
+ownership. M9 later closed the character families on ROM parity and corpus checks
+([character parity](character-parity-validation.md), October 17, 2026).

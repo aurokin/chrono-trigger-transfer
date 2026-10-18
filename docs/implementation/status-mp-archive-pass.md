@@ -106,7 +106,7 @@ This question should now be treated as blocked on a different evidence class.
 
 ## Shipping Consequence
 
-The current planner behavior remains correct:
+At the time, this pass judged the planner behavior correct:
 
 - preserve target/template MP
 - do not widen DS status-block write ownership
@@ -114,11 +114,5 @@ The current planner behavior remains correct:
 
 ## Evidence That Would Actually Help Next
 
-The next useful evidence must be one of:
-
-1. a controlled fixture where only MP changes between the before/after saves
-2. runtime or emulator probing while MP changes live
-3. a stronger external source that binds the DS status-block layout directly
-
-Until one of those exists, the repo should stop spending archive-only time on
-MP candidate hunting.
+Superseded: runtime cartridge-load checks found max/current MP at
+`+0x0C`/`+0x0E` ([runtime mapping corrections](runtime-mapping-corrections.md)).

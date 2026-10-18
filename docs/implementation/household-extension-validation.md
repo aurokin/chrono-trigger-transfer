@@ -125,6 +125,7 @@ second fresh reloads of the DS count-3 and SNES count-2 saves (`ds-03`,
   observed. Both bowls went straight from 1 or 2 to 0.
 - Count 4 and above, count 16, a fall from count 1 to 0 and the consumers of
   the normal ending.
-- Converted household saves played through an update (protocols B and C).
+- Converted household saves played through an update: covered by
+  [household transport](household-transport-validation.md) (protocols B and C).
 - The DS counter behind the reseed.
 - Raw saves, captures, screenshots and tools remain ignored under `local-data/`.

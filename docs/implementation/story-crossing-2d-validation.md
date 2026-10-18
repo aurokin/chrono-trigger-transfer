@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 2d plan](../research/story-stage2d-plan.md#5-gameplay-gate-2d) · [Operator guide](operator-guide.md#stage-2d-window-medina-to-zombor) · [Stage 2c gate](story-crossing-2c-validation.md) · [Stage 2b gate](story-crossing-2b-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed for all three legs, P1, the continuation hops and every
 reachable control, with three amendments and four plan misses:
 
@@ -275,8 +278,8 @@ A3 hop onto it was accepted. The fork for N10 therefore spent one Ether.
 
 - **Audio** was never heard. The music check rests on RAM and save bytes.
 - **Admission.** `0x1AE&08` and `&40` are now observed on both platforms. They
-  stay banned until a code change admits them.
-- **The declined vortex** is recorded natively on DS. W11 still pins
+  stayed banned in the 2d window.
+- **The declined vortex** is recorded natively on DS. W11 pinned
   `0x1F0&01 = 01` from `0x51` on.
 - **Local data.** Raw saves, captures and screenshots remain ignored under
   `local-data/runtime-probe/story-crossing-2d-20261002/`.

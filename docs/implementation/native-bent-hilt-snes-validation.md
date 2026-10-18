@@ -4,8 +4,9 @@ Updated October 10, 2026. The native SNES control completed the `66 → 69`
 Hilt award, one normal world save, a fresh reload, Frog's postaward reply without
 a repeat, the ordinary return to world `1F1 (31,95)`, and a second normal save/fresh
 reload that preserves the revisit. This closes that
-recorded native control. Native DS and converted Hilt families remain open;
-no converter ownership is added.
+recorded native control. The [native DS control](native-bent-hilt-ds-validation.md)
+is recorded separately; the per-step converted Hilt families were superseded by
+the campaign profiles (October 17, 2026). No converter ownership is added.
 
 The [machine-readable record](../../data/native_bent_hilt_snes_validation.json)
 binds the producer, saved-file audit and separate qualification, reload
@@ -30,7 +31,7 @@ bag changes only by adding one Hilt `51`; Sword `50` and Medal `B3` remain
 one each, and roster, joined members and keys hold. Optional-history byte
 `007` remains zero, while `074` remains `03`. These saved endpoints include
 the reveal and intervening battle processing; they do not isolate the award
-handler or admit a transport mask. A paired DS endpoint is still required.
+handler or admit a transport mask. The paired DS endpoint is in the DS record.
 
 One normal save advances count 31 to 32. Its frozen SHA-256 is
 `7de0341d4fd2e26157ed335e532943803de8cc98a025e8268b124717a79a34ea`;
@@ -99,7 +100,7 @@ input replay. A field read also failed before movement because an in-memory
 tuple was compared with its JSON list representation; a distinct reader fixed
 the comparison, with the original failure and complete matching bytes retained.
 
-The native DS control, both actual converted orders, their game-written returns
-and receiving consumers still require proof. This block establishes no event
+Converted orders, their game-written returns and receiving consumers are not
+established by this block. It establishes no event
 mask, general Hilt transport, original `086` predicate, audio or later campaign
 acceptance.

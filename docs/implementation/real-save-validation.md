@@ -151,8 +151,8 @@ Completed since the original adapter gate:
 
 Current status after later follow-on work:
 - `CT-010` is integrated for the item crosswalk
-- `CT-011` remains partial: HP/MP, level/EXP, growth baselines, supported gear and guarded learned-tech/TP state are implemented. Selected early-party and permanent-strength routes have runtime acceptance; broader behavior remains open. See [character validation](character-fidelity-validation.md).
-- `CT-012` remains partial: timer transport and location reads are implemented, with separate fingerprint-bound Cathedral/rescue profiles. General story/location and era transport remain unresolved. See [progress validation](progress-validation.md).
+- `CT-011`: HP/MP, level/EXP, growth baselines, supported gear and guarded learned-tech/TP state are implemented. Selected early-party and permanent-strength routes have runtime acceptance. M9 closed the character families on October 17, 2026 ([character parity](character-parity-validation.md)). See [character validation](character-fidelity-validation.md).
+- `CT-012`: timer transport and location reads are implemented, with separate fingerprint-bound Cathedral/rescue profiles. Since October 17, 2026 the default campaign profiles carry story, locations and the derived DS world/era bytes of world and save-point saves. See [progress validation](progress-validation.md).
 
 Dedicated follow-on validation notes now exist for the partially integrated work:
 - [character-fidelity-validation.md](character-fidelity-validation.md)

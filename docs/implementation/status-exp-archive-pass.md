@@ -91,7 +91,7 @@ This is an explicit decision, not just a lack of progress.
 
 ## Shipping Consequence
 
-The current planner behavior remains correct:
+At the time, this pass judged the planner behavior correct:
 
 - preserve target/template EXP on SNES -> DS
 - do not widen the reverse-mode MVP to include EXP
@@ -99,11 +99,6 @@ The current planner behavior remains correct:
 
 ## What Would Reopen The Question
 
-Only reopen EXP ownership if one of these appears:
-
-1. a controlled EXP-only fixture family that separates EXP gain from level-up
-2. a reliable DS level-curve model strong enough to validate same-level values
-3. source-backed DS editor/game evidence that proves the field semantics beyond
-   the current noisy public corpus
-
-Until then, EXP should stay off the critical path.
+Superseded: controlled battles and ROM analysis in
+[character validation](character-fidelity-validation.md) confirmed EXP and
+next-level distance.

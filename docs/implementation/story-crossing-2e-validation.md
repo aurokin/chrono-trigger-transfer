@@ -2,6 +2,9 @@
 
 [Evidence guide](evidence-guide.md) · [Stage 2e plan](../research/story-stage2e-plan.md#5-gameplay-gate-2e) · [Operator guide](operator-guide.md#stage-2e-from-the-end-of-time-to-medina) · [Step 0](../../data/story_stage2e_step0.json) · [Stage 3a gate](story-crossing-3a-validation.md) · [Stage 2d gate](story-crossing-2d-validation.md)
 
+Status: the story-crossing profiles were retired on October 17, 2026 and replaced by the
+campaign profiles (M7). This record stands as history.
+
 The gate passed for both legs, their continuation hops and their chains to
 Heckran, with two amendments and five plan misses. It is the first played
 return from the End of Time save point to the 1000 A.D. world map.
@@ -217,12 +220,12 @@ lists seven problems where the synthetic one lists four.
     `story-crossing-2b-ds-A9e` does.
 - **Release check.** `release_check` passes: 59 manifests and 910 cases.
 - **Catalog test.** `test_scenario_catalog_references_existing_files_and_every_manifest`
-  fails until `data/release_scenarios.json` references the two new manifests.
+  failed until `data/release_scenarios.json` referenced the two new manifests.
 
 ## Limits
 
 - **Audio** was never heard. The music check rests on RAM and save bytes.
-- **Leg G**, `4D → 51` in one hop, was not run. `4D → 57/5A` stays banned.
+- **Leg G**, `4D → 51` in one hop, was not run. `4D → 57/5A` stayed banned in the 2e window.
 - **Medina NPCs.** The house Imp's ordinary dialogue on SNES was not reached.
 - **Local data.** Raw saves, captures and screenshots remain ignored under
   `local-data/runtime-probe/story-crossing-2e-20261003/`.

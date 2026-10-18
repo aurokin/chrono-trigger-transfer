@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,6 +9,7 @@ from typing import Literal, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.core.fixtures import validate_fixture_manifest
+from saveconv.core.json_input import JsonInputError, read_json
 from saveconv.core.plans.report import TemplateSelectionPayload
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
@@ -75,9 +75,9 @@ class BatchAutoReport:
 
 def _load_batch_report(path: Path) -> dict[str, object]:
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
+        payload = read_json(path)
+    except JsonInputError as exc:
+        raise SaveconvError(f"{path} is not valid JSON: {exc}") from exc
     if not isinstance(payload, dict):
         raise SaveconvError(f"{path} must contain a top-level JSON object")
     return cast(dict[str, object], payload)

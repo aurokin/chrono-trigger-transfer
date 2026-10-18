@@ -48,7 +48,9 @@ def _cases() -> list[dict[str, object]]:
         *(_REPO / "data/archive").glob("*_transport_cases.json"),
     ]
     for manifest in sorted(manifests, key=lambda path: path.name):
-        document = cast(dict[str, list[dict[str, object]]], json.loads(manifest.read_text()))
+        document = cast(
+            dict[str, list[dict[str, object]]], json.loads(manifest.read_text(encoding="utf-8"))
+        )
         cases.extend(
             case
             for case in document["cases"]

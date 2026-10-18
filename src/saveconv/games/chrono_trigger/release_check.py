@@ -141,7 +141,7 @@ def _run_case(case: Case) -> dict[str, object]:
 
 
 def _field_report(path: Path, kind: Kind) -> dict[str, list[str]]:
-    document = cast(dict[str, object], json.loads(path.read_text()))
+    document = cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
     cases = cast(list[dict[str, object]], document["cases"])
     fields = {key for case in cases for key in case} - CHECKED_FIELDS[kind]
     return {
@@ -226,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(summary, indent=2) + "\n")
+        output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     except OSError as exc:
         print(f"cannot write release summary: {exc}")
         return 1

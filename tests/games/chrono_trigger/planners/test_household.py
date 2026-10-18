@@ -370,7 +370,7 @@ def test_family_fingerprint_ignores_only_the_owned_household_bytes(fmt: str) -> 
 
 def test_registered_families_match_recorded_model() -> None:
     path = Path(__file__).resolve().parents[4] / "data/household_transport_model.json"
-    model = cast(dict[str, object], json.loads(path.read_text()))
+    model = cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
     references = cast(list[dict[str, object]], model["references"])
     for fmt, registered in HOUSEHOLD_REFERENCES.items():
         assert registered == {

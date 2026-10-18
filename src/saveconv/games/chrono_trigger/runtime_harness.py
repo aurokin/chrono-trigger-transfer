@@ -252,7 +252,7 @@ def capture(session: Session, label: str) -> dict[str, object]:
         "bases": {name: hex(value) for name, value in bases.items()},
         "regions": regions,
     }
-    (directory / "capture.json").write_text(json.dumps(record, indent=2) + "\n")
+    (directory / "capture.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     append_record(session.actions, {"epoch": time.time(), "event": "capture", "label": label})
     return record
 
@@ -262,7 +262,9 @@ def compare(session: Session, label: str, save: Path, slot: int) -> dict[str, ob
     platform = platform_of(session)
     record = cast(
         dict[str, object],
-        json.loads((session.root / "captures" / label / "capture.json").read_text()),
+        json.loads(
+            (session.root / "captures" / label / "capture.json").read_text(encoding="utf-8")
+        ),
     )
     regions: list[RuntimeRegion] = []
     for name, raw in cast(dict[str, dict[str, object]], record["regions"]).items():
@@ -291,7 +293,7 @@ def compare(session: Session, label: str, save: Path, slot: int) -> dict[str, ob
     report = run_case(case)
     output = session.root / "comparisons" / f"{label}-vs-{save_sha256[:12]}-slot{slot}.json"
     output.parent.mkdir(exist_ok=True)
-    output.write_text(json.dumps(report, indent=2) + "\n")
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
 
@@ -325,7 +327,7 @@ def boot(
 
 def _baseline(session: Session) -> tuple[Path, str]:
     records = [
-        cast(dict[str, object], json.loads(path.read_text()))
+        cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
         for path in (session.root / "frozen").glob("*.json")
     ]
     if not records:
@@ -393,7 +395,7 @@ def freeze(session: Session, label: str, slot: int) -> dict[str, object]:
         "status": client.status(),
         "inputs": str(inputs),
     }
-    output.with_suffix(".json").write_text(json.dumps(record, indent=2) + "\n")
+    output.with_suffix(".json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     append_record(session.actions, {"epoch": time.time(), "event": "freeze", "label": label})
     return record
 
@@ -428,7 +430,9 @@ def new_session(
     shutil.copyfile(save, session.root / "input.save")
     if nav_rom is not None:
         session.record["nav_rom"] = str(nav_rom.resolve())
-        (session.root / SESSION_FILE).write_text(json.dumps(session.record, indent=2) + "\n")
+        (session.root / SESSION_FILE).write_text(
+            json.dumps(session.record, indent=2) + "\n", encoding="utf-8"
+        )
     return session
 
 
@@ -442,7 +446,9 @@ def reload(
     """Stop the parent, then load its frozen save in a new session and process."""
     platform = platform_of(parent)
     frozen = parent.root / "frozen" / f"{label}{platform.save_suffix}"
-    record = cast(dict[str, object], json.loads(frozen.with_suffix(".json").read_text()))
+    record = cast(
+        dict[str, object], json.loads(frozen.with_suffix(".json").read_text(encoding="utf-8"))
+    )
     if sha256_file(frozen) != record["sha256"]:
         raise SessionError(f"frozen save {label} no longer matches its recorded hash")
     if process_state(parent)["record"] is not None:

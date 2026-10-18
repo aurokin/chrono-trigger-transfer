@@ -88,7 +88,7 @@ def _fixture_manifest(path: Path, save: Path) -> None:
         "usage": ["regression"],
         "notes": [],
     }
-    path.write_text(json.dumps({"version": 1, "fixtures": [fixture]}))
+    path.write_text(json.dumps({"version": 1, "fixtures": [fixture]}), encoding="utf-8")
 
 
 def _alias(target: Path, path: Path, kind: str) -> Path:
@@ -334,7 +334,7 @@ def _transport_manifest(path: Path, source: Path, template: Path) -> None:
                     }
                 ],
             }
-        )
+        ), encoding="utf-8"
     )
 
 
@@ -354,3 +354,22 @@ def test_transport_report_rejects_hardlink_to_any_input(
 
     assert "overwrite" in capsys.readouterr().out
     assert {name: path.read_bytes() for name, path in paths.items()} == originals
+
+
+@pytest.mark.parametrize("occupied", ["output", "report"])
+def test_conversion_refuses_a_directory_in_place_of_an_output_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], occupied: str
+) -> None:
+    source, template = _conversion_inputs(tmp_path)
+    output, report = tmp_path / "result.sav", tmp_path / "report.json"
+    directory = output if occupied == "output" else report
+    directory.mkdir()
+    (directory / "keep.txt").write_bytes(b"kept")
+
+    assert cli.main(_conversion_args(source, template, output, report)) == 2
+
+    assert capsys.readouterr().err == f"error: output path is a directory: {directory}\n"
+    assert (directory / "keep.txt").read_bytes() == b"kept"
+    assert sorted(path.name for path in tmp_path.iterdir()) == sorted(
+        ["source.srm", "template.sav", directory.name]
+    )

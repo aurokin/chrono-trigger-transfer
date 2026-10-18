@@ -63,7 +63,7 @@ def _region(document: dict[str, object]) -> dict[str, object]:
 
 def _write(tmp_path: Path, document: object) -> Path:
     path = tmp_path / "cases.json"
-    path.write_text(json.dumps(document))
+    path.write_text(json.dumps(document), encoding="utf-8")
     return path
 
 
@@ -77,7 +77,7 @@ def test_full_region_comparison_and_only_selected_checksum(tmp_path: Path, forma
     manifest = _write(tmp_path, document)
     output = tmp_path / "reports" / "result.json"
     assert validation.main([str(manifest), "--output", str(output)]) == 0
-    report = cast(dict[str, object], json.loads(output.read_text()))
+    report = cast(dict[str, object], json.loads(output.read_text(encoding="utf-8")))
     assert report["passed"] is True
     result = cast(list[dict[str, object]], report["cases"])[0]
     assert result["selected_checksum_valid"] is True

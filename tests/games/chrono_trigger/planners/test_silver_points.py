@@ -390,7 +390,7 @@ def test_silver_points_state_reuses_strict_slot_validation() -> None:
 
 def test_registered_families_match_reviewed_reference_metadata() -> None:
     path = Path(__file__).resolve().parents[4] / "data/silver_points_transport_model.json"
-    model = cast(dict[str, object], json.loads(path.read_text()))
+    model = cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
     references = cast(list[dict[str, object]], model["references"])
     assert {reference["format"] for reference in references} == set(SILVER_POINTS_REFERENCES)
     for fmt, registered in SILVER_POINTS_REFERENCES.items():

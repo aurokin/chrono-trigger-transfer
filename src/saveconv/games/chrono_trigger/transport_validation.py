@@ -233,7 +233,7 @@ def _case(raw: dict[str, object]) -> TransportCase:
 
 def load_cases(path: Path) -> tuple[TransportCase, ...]:
     """Validate the manifest before touching any fixture payloads."""
-    document = _object(json.loads(path.read_text()))
+    document = _object(json.loads(path.read_text(encoding="utf-8")))
     if type(document.get("version")) is not int or document["version"] != 1:
         raise ValueError("manifest version must be 1")
     raw_cases = document.get("cases")
@@ -566,7 +566,7 @@ def main(argv: list[str] | None = None) -> int:
         report.update(passed=False, error=str(exc))
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, indent=2) + "\n")
+        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     except OSError as exc:
         print(f"cannot write validation report: {exc}")
         return 1

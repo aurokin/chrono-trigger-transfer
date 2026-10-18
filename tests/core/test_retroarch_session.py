@@ -107,7 +107,9 @@ def owned_process(tmp_path: Path) -> Iterator[tuple[Session, subprocess.Popen[by
     )
     helper = subprocess.Popen(["/bin/sh", "-c", "exit 0"])
     helper.wait()
-    session.process_file.write_text(json.dumps({"pid": child.pid, "caffeinate_pid": helper.pid}))
+    session.process_file.write_text(
+        json.dumps({"pid": child.pid, "caffeinate_pid": helper.pid}), encoding="utf-8"
+    )
     yield session, child
     if child.poll() is None:
         child.kill()
@@ -174,7 +176,7 @@ def harness_source(tmp_path: Path) -> Path:
     root = tmp_path / "source-checkout"
     module = root / "src/saveconv/core/retroarch_session.py"
     module.parent.mkdir(parents=True)
-    module.write_text("source harness\n")
+    module.write_text("source harness\n", encoding="utf-8")
     subprocess.run(["git", "init", str(root)], capture_output=True, check=True)
     subprocess.run(["git", "add", str(module)], cwd=root, capture_output=True, check=True)
     subprocess.run(
@@ -209,7 +211,7 @@ def test_harness_revision_follows_loaded_source_instead_of_caller_cwd(
         ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=True
     ).stdout.strip()
     assert rs._harness_revision() == {"commit": commit, "dirty": False}  # pyright: ignore[reportPrivateUsage]
-    harness_source.write_text("changed source harness\n")
+    harness_source.write_text("changed source harness\n", encoding="utf-8")
     assert rs._harness_revision() == {"commit": commit, "dirty": True}  # pyright: ignore[reportPrivateUsage]
 
 
@@ -222,7 +224,7 @@ def test_harness_revision_refuses_copies_without_source_checkout_identity(
     if location == "installed":
         module = root / ".venv/lib/python3.13/site-packages/saveconv/core/retroarch_session.py"
         module.parent.mkdir(parents=True)
-        module.write_text("installed harness\n")
+        module.write_text("installed harness\n", encoding="utf-8")
     elif location == "untracked":
         subprocess.run(["git", "rm", "--cached", str(harness_source)], cwd=root, check=True)
         module = harness_source
@@ -320,8 +322,8 @@ def test_launch_waits_for_frame_zero_and_records_process(
     assert launched[0][1] == "--start-paused" and launched[0][-1] == str(session.content)
     assert launched[1][:3] == ["caffeinate", "-dimsu", "-w"] and launched[1][3] == "1001"
     assert record["pid"] == 1001 and str(record["ready_status"]).endswith("frame=0")
-    assert json.loads(session.process_file.read_text())["caffeinate_pid"] == 1002
-    assert "launch" in session.actions.read_text()
+    assert json.loads(session.process_file.read_text(encoding="utf-8"))["caffeinate_pid"] == 1002
+    assert "launch" in session.actions.read_text(encoding="utf-8")
     with pytest.raises(SessionError, match="process record exists"):
         rs.launch(session, popen=popen)
 
@@ -367,7 +369,7 @@ def test_step_logs_exact_frames_and_failures(
     client.step_error = RuntimeControlError("timed out")
     with pytest.raises(RuntimeControlError, match="timed out"):
         rs.step(session, "b:1")
-    logged = [json.loads(line) for line in session.actions.read_text().splitlines()]
+    logged = [json.loads(line) for line in session.actions.read_text(encoding="utf-8").splitlines()]
     steps = [entry for entry in logged if entry["event"] == "step"]
     assert [entry.get("error") for entry in steps] == [None, None, "timed out"]
     assert [entry["event"] for entry in logged[:2]] == ["step-start", "step"]
@@ -406,7 +408,9 @@ def test_stop_terminates_only_the_owned_process(
     assert outcome["control_failures_before_stop"] == ["no reply"]
     assert client.calls[:2] == ["save_files", "pause"]
     assert not session.process_file.exists()
-    assert "save_sha256_after_stop" in (session.root / "logs" / "processes.jsonl").read_text()
+    assert "save_sha256_after_stop" in (session.root / "logs" / "processes.jsonl").read_text(
+        encoding="utf-8"
+    )
     assert rs.process_state(session)["record"] is None
     with pytest.raises(SessionError, match="no process record"):
         rs.stop(session)
@@ -417,14 +421,16 @@ def test_client_refuses_a_session_without_its_own_live_process(
 ) -> None:
     session, child = owned_process
     # A refused launch leaves no record, while another session may hold the port.
-    record = session.process_file.read_text()
+    record = session.process_file.read_text(encoding="utf-8")
     session.process_file.unlink()
     with pytest.raises(SessionError, match="has no running process"):
         session.client()
-    session.process_file.write_text(json.dumps({"pid": os.getpid(), "caffeinate_pid": 1}))
+    session.process_file.write_text(
+        json.dumps({"pid": os.getpid(), "caffeinate_pid": 1}), encoding="utf-8"
+    )
     with pytest.raises(SessionError, match="is not session's RetroArch"):
         session.client()
-    session.process_file.write_text(record)
+    session.process_file.write_text(record, encoding="utf-8")
     assert session.client().port == session.port
     assert session.client().port == session.port  # ownership is confirmed once per pid
     child.kill()
@@ -437,7 +443,9 @@ def test_client_refuses_a_session_without_its_own_live_process(
 
 def test_stop_refuses_a_foreign_live_pid(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     session = _session(tmp_path)
-    session.process_file.write_text(json.dumps({"pid": os.getpid(), "caffeinate_pid": 1}))
+    session.process_file.write_text(
+        json.dumps({"pid": os.getpid(), "caffeinate_pid": 1}), encoding="utf-8"
+    )
     with pytest.raises(SessionError, match="not this session"):
         rs.stop(session)
 
@@ -503,7 +511,7 @@ def test_recorded_steps_accepts_harness_and_earlier_logs(tmp_path: Path) -> None
         {"action": "up:8", "mask": 16, "frames": 8},
         {"utc_epoch": 1.0, "action": "shot"},
     ]
-    log.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    log.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     assert rs.recorded_steps(log) == ["a:6", "l+r:600", "up:8"]
     assert rs.mask_token(0, 30) == "none:30"
     with pytest.raises(ValueError, match="outside the known buttons"):
@@ -511,7 +519,7 @@ def test_recorded_steps_accepts_harness_and_earlier_logs(tmp_path: Path) -> None
 
 
 def _write_log(path: Path, rows: list[dict[str, object]]) -> Path:
-    path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     return path
 
 

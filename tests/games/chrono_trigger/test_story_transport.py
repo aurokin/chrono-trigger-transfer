@@ -109,6 +109,7 @@ def test_slot_size_is_checked() -> None:
 @pytest.mark.parametrize(
     ("format_id", "slot"),
     [("snes-raw", _snes_slot(events={1: 2})), ("ds-raw", _ds_slot(events={1: 2}))],
+    ids=["snes-raw", "ds-raw"],
 )
 def test_record_regions_round_trip(format_id: StoryFormat, slot: bytes) -> None:
     record = extract_story_record(slot, format_id)
@@ -216,6 +217,7 @@ def test_ds_world_flag_two_keeps_the_coupled_checkpoint_guards(
         ("snes-raw", _snes_slot(), (0x59C, 0x5AD, 0x5E3, 0x5E9), 0x5E0),
         ("ds-raw", _ds_slot(), (0x0, 0x3, 0xD48, 0xD4C, 0xD57, 0x21E8), 0xD44),
     ],
+    ids=["snes-raw", "ds-raw"],
 )
 def test_settled_hash_ignores_only_re_save_fields(
     format_id: StoryFormat, slot: bytes, resave_offsets: tuple[int, ...], story_offset: int

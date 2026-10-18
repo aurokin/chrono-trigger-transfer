@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import os
 from collections import Counter
 from dataclasses import dataclass
@@ -11,6 +10,7 @@ from pathlib import Path
 from typing import Final, Literal, Never, Protocol, cast
 
 from saveconv.core.errors import FixtureManifestError, SaveconvError
+from saveconv.core.json_input import JsonInputError, read_json
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     EPOCH_NAME_OFFSET,
@@ -139,9 +139,9 @@ def _load_json_object(path: Path) -> dict[str, object]:
     """Load one UTF-8 JSON object from disk."""
 
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise FixtureManifestError(f"{path} is not valid JSON: {exc.msg}") from exc
+        payload = read_json(path)
+    except JsonInputError as exc:
+        raise FixtureManifestError(f"{path} is not valid JSON: {exc}") from exc
     if not isinstance(payload, dict):
         raise FixtureManifestError(f"{path} must contain a top-level JSON object")
     return cast(dict[str, object], payload)

@@ -195,6 +195,9 @@ class _PendingFileWrite:
 def _stage_file_write(path: Path, payload: bytes) -> _PendingFileWrite:
     """Write payload bytes to one temporary file beside the final path."""
 
+    if path.is_dir():
+        # Committing would rename the directory aside as a backup and put a file in its place.
+        raise SaveconvError(f"output path is a directory: {path}")
     file_descriptor, temp_name = tempfile.mkstemp(
         prefix=f".{path.name}.",
         suffix=".tmp",
@@ -1080,9 +1083,23 @@ def run_validate_fixture_manifest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _use_utf8_stdout() -> None:
+    """Emit JSON reports as UTF-8 even when stdout is a pipe in a legacy code page.
+
+    Windows encodes redirected stdout with the ANSI code page, which cannot represent
+    Japanese or full-width save names and would crash ``print`` mid-report.
+    """
+
+    reconfigure = getattr(sys.stdout, "reconfigure", None)
+    if reconfigure is not None:
+        # Keep the stream's error handler; reconfigure would otherwise reset it to strict.
+        reconfigure(encoding="utf-8", errors=sys.stdout.errors)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return an exit code."""
 
+    _use_utf8_stdout()
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     handler = getattr(args, "handler", None)

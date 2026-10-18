@@ -82,7 +82,9 @@ def test_commands_dispatch_under_the_session_lock(
 
     monkeypatch.setattr(cli, "replay", fake_replay)
     log = tmp_path / "log.jsonl"
-    log.write_text("".join(json.dumps({"mask": m, "frames": 2}) + "\n" for m in (0, 256, 1)))
+    log.write_text(
+        "".join(json.dumps({"mask": m, "frames": 2}) + "\n" for m in (0, 256, 1)), encoding="utf-8"
+    )
     commands = [
         ["launch", root],
         ["boot", root, "--slot", "2"],

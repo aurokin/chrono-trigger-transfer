@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "date": "2026-10-17",
+  "scope": "Epoch and Dactyl world-map vehicle state in both save formats (M11). Static reading of both US ROMs, checked against every native corpus slot; values are offsets, meanings and code addresses only.",
+  "summary": "SNES slot 0x803..0x815 is a raw copy of 7E:027E..027F and 7E:0290..02A0. DS stores the same WRAM bytes in struct S (0x020FCBD8), serialized to slot 0x204A..0x209B with u16 alignment. All 19 SNES bytes have a DS home; coordinates and map ids are the same values on both platforms.",
+  "address_convention": "SNES offsets are slot-relative (slot N at N*0xA00). DS offsets are slot-relative (absolute = 0x28 + slot*0x2800 + offset). SNES code addresses are CPU HiROM addresses. DS addresses are ARM9/overlay RAM addresses; DS scripts are PS_BIN/Atel/Atel_NNNN.dat offsets.",
+  "block": [
+    {
+      "snes_offset": "0x803",
+      "ds_offset": "0x204C",
+      "size": 1,
+      "wram": "7E:027E",
+      "ds_struct": "S+0x02",
+      "meaning": "World-map vehicle state: 0 walking, 1 no action, 2 riding Epoch, 3 riding Dactyl, 4 boarding (party walks in), 5 disembarking. Survives on field maps until the next world-map frame.",
+      "rule": "copy",
+      "evidence": [
+        "SNES loader table FF:FA7B (used by FF:FAA3 load / FF:F9FB save): slot 0x803..0x804 <-> 00:027E (2 bytes), 0x805..0x815 <-> 00:0290 (0x11 bytes)",
+        "state machine C2:309E (jump table C2:30C1; 0->30CD, 2->31B4, 3->31C2, 4->31D0, 5->321C)",
+        "player dispatch C2:3425 (table C2:342D)",
+        "Epoch object C2:43CB sets flags bit6 when 027E==2",
+        "DS script page 0x15 -> S+0x02 (ov4 table 0x02143E74); ov4 0x4A handler 0x021252F6 mirrors to W+0x27E",
+        "DS serializer 0x0202CCA0 -> 0x0202D22C(slot+0x204A, S=0x020FCBD8); loader 0x0202D8F4 uses the same routine; W->S copy ov2 0x02101370, S->W copy ov2 0x0210173C (W = *[0x0207B520], an image of SNES 7E:0000)"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": "0x804",
+      "ds_offset": "0x204D",
+      "size": 1,
+      "wram": "7E:027F",
+      "ds_struct": "S+0x03",
+      "meaning": "Previous-frame copy of 027E (C2:30B5); compared with 027E to reset the player sprite sub-state (C2:340E, C2:3AF1). Transient.",
+      "rule": "copy",
+      "evidence": [
+        "SNES loader table FF:FA7B (used by FF:FAA3 load / FF:F9FB save): slot 0x803..0x804 <-> 00:027E (2 bytes), 0x805..0x815 <-> 00:0290 (0x11 bytes)",
+        "C2:30B2..30B5 copy",
+        "C2:340E, C2:3AF1 compare",
+        "DS page 0x16 -> S+0x03; 0x4A handler 0x02125302 mirrors to W+0x27F",
+        "DS serializer 0x0202CCA0 -> 0x0202D22C(slot+0x204A, S=0x020FCBD8); loader 0x0202D8F4 uses the same routine; W->S copy ov2 0x02101370, S->W copy ov2 0x0210173C (W = *[0x0207B520], an image of SNES 7E:0000)"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": null,
+      "ds_offset": "0x205E",
+      "size": 1,
+      "wram": "7E:028F",
+      "ds_struct": "S+0x14",
+      "meaning": "Vehicle selector used by states 4/5 (2 Epoch, 3 Dactyl, 0 none). Not saved on SNES.",
+      "rule": "derived from X: DS 0x205E = SNES 0x803 if it is 2 or 3, else 0. DS->SNES: drop.",
+      "evidence": [
+        "writers C2:3128 (=2), C2:319E (=3), C2:3235/3247 (=0); scripts set 0/2/3 (DS pages 0x17/0x18)",
+        "readers C2:31EA, C2:321C, C2:349B, C2:3AB2",
+        "not in SNES loader table",
+        "rule holds on all 58 DS corpus slots (rulecheck.py)"
+      ],
+      "confidence": "medium",
+      "source": "code (meaning); corpus (rule)"
+    },
+    {
+      "snes_offset": "0x805",
+      "ds_offset": "0x2060",
+      "size": 2,
+      "wram": "7E:0290",
+      "ds_struct": "S+0x16",
+      "meaning": "Epoch X, u16 world-map pixel coordinate (same space as player 7E:0283; tile*8).",
+      "rule": "copy",
+      "evidence": [
+        "SNES loader table FF:FA7B (used by FF:FAA3 load / FF:F9FB save): slot 0x803..0x804 <-> 00:027E (2 bytes), 0x805..0x815 <-> 00:0290 (0x11 bytes)",
+        "C2:3103 proximity test, C2:346D player=Epoch while riding, C2:46C1/4812/4878 Epoch sprite -> 0290, C2:685F",
+        "DS ov2 0x02118070 places the world-map Epoch from W+0x290",
+        "scripts write tile*8 constants identical on both platforms (e.g. 0x0270 with arrival tile 0x4E)"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": "0x807",
+      "ds_offset": "0x2062",
+      "size": 2,
+      "wram": "7E:0292",
+      "ds_struct": "S+0x18",
+      "meaning": "Epoch Y, u16 world-map pixel coordinate.",
+      "rule": "copy",
+      "evidence": [
+        "SNES loader table FF:FA7B (used by FF:FAA3 load / FF:F9FB save): slot 0x803..0x804 <-> 00:027E (2 bytes), 0x805..0x815 <-> 00:0290 (0x11 bytes)",
+        "C2:3108, C2:3473, C2:46C7, C2:4818, C2:487E",
+        "DS ov2 0x021180A8"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": "0x809",
+      "ds_offset": "0x2064",
+      "size": 1,
+      "wram": "7E:0294",
+      "ds_struct": "S+0x1A (low byte)",
+      "meaning": "Epoch flags. bit7 present on world map 029F; bit6 party aboard; bit5 wings (can fly; clear = boarding opens time travel); bit4 time-warp arrival pending; bit3 hovering over the Black Omen; bit2 docking/docked in the Black Omen (cleared at world-map init); bits0-1 members aboard.",
+      "rule": "copy",
+      "evidence": [
+        "bit7: C2:30EF, C2:48EA; DS ov2 0x021200AC (minimap)",
+        "bit6: C2:31B4, C2:43D9 set, C2:4742/4836 clear; menu predicate C2:CEDC / DS arm9 0x0203F3C8",
+        "bit5: C2:4330, C2:43E1 (no wings -> 027C=8), C2:47A4",
+        "bit4: C2:43E7, C2:45CB set, C2:4348 arrival, C2:482A clear",
+        "bit3: C2:4A0C/4A1D, used at C2:4512",
+        "bit2: C2:4524 set, C2:2C59 and C2:4368 clear",
+        "bits0-1: C2:3AC3 inc, C2:34C8 dec, compared at C2:31FC",
+        "scripts: Keeper's Dome 0x0F3 =0x80 then 0xF3/0xD3; cockpit 0x1B0/0x1D8 |=0xD3; EoT dock 0x1D9 |=0x53 / &=0xA0; EoT 0x1D0 &=0xA0; wings scene 0x179 |=0x63; Black Omen 0x1C1/0x200 clear bit6, clear bits2-3 set bit6"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": null,
+      "ds_offset": "0x2065",
+      "size": 1,
+      "wram": null,
+      "ds_struct": "S+0x1B",
+      "meaning": "High byte of the DS u16 slot for 0294; never written by the W->S copy (byte store).",
+      "rule": "constant 0 (ds_only)",
+      "evidence": [
+        "ov2 0x02101444 strb only",
+        "serializer/loader copy it as u16",
+        "always 0 in corpus"
+      ],
+      "confidence": "high",
+      "source": "code+corpus"
+    },
+    {
+      "snes_offset": "0x80A",
+      "ds_offset": "0x2066",
+      "size": 2,
+      "wram": "7E:0295",
+      "ds_struct": "S+0x1C",
+      "meaning": "Third vehicle record X (unused: no script page alias, no world-map code). Always 0.",
+      "rule": "copy",
+      "evidence": [
+        "no C2 reference; DS page table has no alias",
+        "zero in all corpus slots"
+      ],
+      "confidence": "medium",
+      "source": "code+corpus"
+    },
+    {
+      "snes_offset": "0x80C",
+      "ds_offset": "0x2068",
+      "size": 2,
+      "wram": "7E:0297",
+      "ds_struct": "S+0x1E",
+      "meaning": "Third vehicle record Y (unused). Always 0.",
+      "rule": "copy",
+      "evidence": [
+        "as 0x80A"
+      ],
+      "confidence": "medium",
+      "source": "code+corpus"
+    },
+    {
+      "snes_offset": "0x80E",
+      "ds_offset": "0x206A",
+      "size": 1,
+      "wram": "7E:0299",
+      "ds_struct": "S+0x20",
+      "meaning": "Third vehicle record flags; only read by the menu predicate (bit6). Always 0.",
+      "rule": "copy",
+      "evidence": [
+        "C2:CEE2; DS arm9 0x0203F3F4"
+      ],
+      "confidence": "medium",
+      "source": "code+corpus"
+    },
+    {
+      "snes_offset": null,
+      "ds_offset": "0x206B",
+      "size": 1,
+      "wram": null,
+      "ds_struct": "S+0x21",
+      "meaning": "High byte pad of 0299 slot.",
+      "rule": "constant 0 (ds_only)",
+      "evidence": [
+        "byte store only in W->S copy; 0 in corpus"
+      ],
+      "confidence": "high",
+      "source": "code+corpus"
+    },
+    {
+      "snes_offset": "0x80F",
+      "ds_offset": "0x206C",
+      "size": 2,
+      "wram": "7E:029A",
+      "ds_struct": "S+0x22",
+      "meaning": "Dactyl X, u16 pixel coordinate on the 65M BC world map (0x1F3 is hard-coded, C2:3163).",
+      "rule": "copy",
+      "evidence": [
+        "C2:3168, C2:347B, C2:4FCA writes",
+        "scripts map 0x105/0x133 X=0x03B8, map 0x127 X=0x01F8"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": "0x811",
+      "ds_offset": "0x206E",
+      "size": 2,
+      "wram": "7E:029C",
+      "ds_struct": "S+0x24",
+      "meaning": "Dactyl Y.",
+      "rule": "copy",
+      "evidence": [
+        "C2:316D, C2:3481, C2:4FD0"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": "0x813",
+      "ds_offset": "0x2070",
+      "size": 1,
+      "wram": "7E:029E",
+      "ds_struct": "S+0x26 (low byte)",
+      "meaning": "Dactyl flags: bit7 present, bit6 aboard, bits0-1 members aboard (same layout as Epoch).",
+      "rule": "copy",
+      "evidence": [
+        "C2:3159 bit7, C2:31C2/C2:4D45 bit6, C2:320C/C2:3AC7 count",
+        "scripts 0x105/0x133 =0x80, 0x127 =0xC3 (16-bit write)"
+      ],
+      "confidence": "high",
+      "source": "code"
+    },
+    {
+      "snes_offset": null,
+      "ds_offset": "0x2071",
+      "size": 1,
+      "wram": null,
+      "ds_struct": "S+0x27",
+      "meaning": "High byte pad of 029E slot.",
+      "rule": "constant 0 (ds_only)",
+      "evidence": [
+        "0 in corpus; map 0x127 script writes 0x00C3 as u16 here (guess: effect on 029F low byte, harmless before the Epoch exists)"
+      ],
+      "confidence": "medium",
+      "source": "code+corpus"
+    },
+    {
+      "snes_offset": "0x814",
+      "ds_offset": "0x2072",
+      "size": 2,
+      "wram": "7E:029F",
+      "ds_struct": "S+0x28",
+      "meaning": "Epoch location: world-map id 0x1F0..0x1F7 where it is parked; 0x01D9 docked at the End of Time (cockpit/dock scripts); 0x10D0 written by the End of Time map 0x1D0 script. The Epoch is drawn and boardable only if flags bit7 and (current location & 0x1FF [DS 0x3FF]) == this u16, so 0x01D9/0x10D0/0 hide it everywhere.",
+      "rule": "copy",
+      "evidence": [
+        "C2:30FC, C2:48F4, C2:4973, C2:684C compare with 7E:0100",
+        "world-map script bytes C2:4B71/C2:4C80 copy 029F into 0100 (inferred)",
+        "DS ov2 0x02118000, 0x02120100 (mask 0x3FF)",
+        "DS Atel_0283 (map 0x1D0) obj00.fn3 @0x6F1 / fn8 @0x8D2 write 0x10D0; Atel_0276/0291/0292/0163 write 0x1F0..0x1F7/0x1D9"
+      ],
+      "confidence": "high",
+      "source": "code"
+    }
+  ],
+  "ds_only": [
+    {
+      "ds_offset": "0x204A",
+      "size": 1,
+      "wram": "7E:027C",
+      "meaning": "World-map mode (0,1 normal; 7 scripted; 8 time-travel menu). Not saved on SNES.",
+      "rule": "ds_only (keep template)",
+      "evidence": [
+        "C2:2FDA, C2:309E, C2:43EC, C2:4471"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "ds_offset": "0x204B",
+      "size": 1,
+      "wram": "7E:027D",
+      "meaning": "Unknown world-map byte.",
+      "rule": "ds_only (keep template)",
+      "evidence": [
+        "ov2 0x02101386"
+      ],
+      "confidence": "low"
+    },
+    {
+      "ds_offset": "0x204E..0x2050",
+      "size": 3,
+      "wram": "7E:0280..0282",
+      "meaning": "World-map sub-state (0280/0281 current/previous, 0282 bit1 = over Black Omen prompt).",
+      "rule": "ds_only (keep template)",
+      "evidence": [
+        "C2:30AB, C2:3419, C2:4A16/4A25"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "ds_offset": "0x2051, 0x205F, 0x2075, 0x2083",
+      "size": 1,
+      "wram": null,
+      "meaning": "Struct padding (S+0x07, 0x15, 0x2B, 0x39): never written by the serializer nor read by the loader; file residue (0x44/0x43/0x22/0x42 seen).",
+      "rule": "ds_only (leave template bytes)",
+      "evidence": [
+        "0x0202D22C copies only the listed fields"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ds_offset": "0x2052..0x2055",
+      "size": 4,
+      "wram": "7E:0283, 0285",
+      "meaning": "Player world-map pixel X/Y (working copies).",
+      "rule": "ds_only (location tuple, owned elsewhere)",
+      "evidence": [
+        "C2:2FEE, C2:3470"
+      ],
+      "confidence": "high"
+    },
+    {
+      "ds_offset": "0x2056..0x205D",
+      "size": 8,
+      "wram": "7E:0287..028E",
+      "meaning": "Two x,y pairs; prior note: changed only by scripted warps, not read after load.",
+      "rule": "ds_only (keep template)",
+      "evidence": [
+        "ds-2056 notes (wtrack-287.txt)"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "ds_offset": "0x2074, 0x2076, 0x2078",
+      "size": 5,
+      "wram": "7E:02A1, 02A2, 02A4",
+      "meaning": "Not vehicle state; 02A1 is zeroed by many map-entry scripts (page 0x20). Meaning unknown.",
+      "rule": "ds_only (keep template)",
+      "evidence": [
+        "DS page 0x20 writers; ov3 0x02172E88"
+      ],
+      "confidence": "low"
+    },
+    {
+      "ds_offset": "0x2084",
+      "size": 2,
+      "wram": "7E:02AF",
+      "meaning": "Era chosen in the time-travel menu; read by cockpit scripts right after the menu writes it. Transient.",
+      "rule": "ds_only (keep template)",
+      "evidence": [
+        "ov12 0x0212D41C/0x0212D508 write; Atel_0163/0276/0291/0292 read (0x49 page 0x21)",
+        "SNES C2:43F9 clears it"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "related_event_flags": [
+    {
+      "snes_offset": "0x6BD bit7",
+      "ds_offset": "0x2E2 bit7",
+      "flag": "7F00BA bit7",
+      "meaning": "Epoch has wings (story flag). Set by the wings scene (map 0x179, Atel_0275 @0xA58) together with Epoch flags |= 0x63; read by Keeper's Dome and cockpit scripts to choose 0xF3 vs 0xD3.",
+      "confidence": "high"
+    },
+    {
+      "snes_offset": "0x6AE bit7",
+      "ds_offset": "0x2D3 bit7",
+      "flag": "7F00AB bit7",
+      "meaning": "Epoch docked at the End of Time. Set by maps 0x1AD, 0x1D3, 0x1DA, 0x1D0; cleared by 0x1D0 and by map 0x09E (which also moves the Epoch to 600 AD, X=0x198 Y=0x2B8 map 0x1F1). Gates the End of Time script that writes 0x10D0.",
+      "confidence": "medium"
+    }
+  ]
+}

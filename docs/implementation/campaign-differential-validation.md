@@ -278,5 +278,5 @@ behaviour itself is outside the acceptance scope.
   writers and on public New Game+ saves.
 - DS-native late sources are public New Game+ saves: six of them (`7E` to `D6`) convert to
   SNES and pass T2 ([results](../../data/campaign_smoke_results.json), `ds_native_late`).
-- SNES `0x803..0x815` (Epoch state) is template-owned and undecoded. It will
-  matter once the Epoch is obtained.
+- The Epoch and Dactyl block (SNES `0x803..0x815`) travels with the story since M11
+  ([Epoch state](epoch-state-validation.md)); flying it after a conversion is not yet played.

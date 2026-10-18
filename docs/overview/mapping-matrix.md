@@ -367,7 +367,8 @@ Silver Points or household groups.
 | Save count | source, clamped | DS stops at 99; larger SNES counts clamp with a reported, sidecar-captured loss |
 | DS-only items and gear | source → sidecar (to SNES); template (to DS) | To SNES: left out of the bag, gear unequipped to the SNES placeholder with derived stats recomputed; each a reported, sidecar-captured loss restored on return. To DS: the template's DS-only bag and key items stay, and DS-only gear the source's loadout replaces moves into the DS bag (`planners/displaced_gear.py`) |
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
-| DS-only history, SNES `0x803..0x815`, opaque bytes | template | Unchanged |
+| Epoch and Dactyls (SNES `0x803..0x815`, DS `0x204C`/`0x204D`, `0x205E..0x2073`) | source | Copied field by field; a vehicle's position only while it is present; DS `0x205E` derived from the vehicle state ([Epoch state](../implementation/epoch-state-validation.md)) |
+| DS-only history, opaque bytes | template | Unchanged |
 
 Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1ED` at 0 and `0x1CF` at 0 apart from its New Game+ bit `0x10`; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 

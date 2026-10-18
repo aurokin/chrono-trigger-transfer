@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "scope": "Reliability-phase gameplay (M11-M15): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/.",
+  "results": [
+    {
+      "question": "M12 #3",
+      "date": "2026-10-17",
+      "source": {"corpus": "post_marle:snes-raw", "counter": "0x21"},
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "session": "local-data/runtime-probe/t3-story-20261017/p03/ds",
+      "played": "600 A.D. Truce Canyon gate, return to 1000 A.D. (Lucca leaves), Guardia Castle arrest, the trial with default answers, the prison cell; saved in game on the cell save point",
+      "result_save": {"path": "local-data/runtime-probe/t3-story-20261017/p03/ds/frozen/prison-save.sav", "counter": "0x2D", "map": "0x047"},
+      "checks": {
+        "trial": "answers 0x50=00, guilty votes 0x51=01, phase 0x59=10: the juror predicates (fair-history-validation.md) predict 1 for this save (0x54=0D lunch eaten, 0x55=84) and these answers; the native SNES trial from the same source recorded the same three values",
+        "return_to_snes": "the DS save converts back (campaign) and its story record equals the native SNES prison save from the same source (prison_before_parcel:snes-raw) in locations, roster, joined mask, key items and all events but 0x004",
+        "event_0x004": "8 after the DS play, 0 in the native runs; 0x004 is route state that native pairs differ in (58/18, 01/81), set during this run's different walk (probably the Truce Canyon north scene, which the native runs did not visit; not traced)"
+      },
+      "passed": true,
+      "wall_time_minutes": 25
+    }
+  ]
+}

@@ -52,7 +52,6 @@ gameplay limits were lifted (user decision, Oct 17). Questions are in `playthrou
 ## Known gaps to watch
 
 - Late DS bytes rest on the ROM's writers and public New Game+ saves, not first-cycle saves.
-- SNES `0x803..0x815` (Epoch state) is undecoded and template-owned.
 - DS-only Blackbird stash pieces are covered by synthetic tests only.
 - DS-only consumable and key ID ranges have no upper bound; equipment ranges do.
 - Gold Earring and Third Eye stat handling is from ROM code only.

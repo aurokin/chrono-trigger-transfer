@@ -95,12 +95,15 @@ that the converter reads, never an emulator state.
 - [ ] **M11 Epoch state.** SNES `0x803..0x815` is template-owned and undecoded, so a
   late DS → SNES conversion keeps the template's Epoch. Decode it from the SNES ROM and
   saves, find the DS counterpart, carry it under the campaign profiles (T0/T1), then fly
-  the Epoch after a conversion in both directions (T3).
+  the Epoch after a conversion in both directions (T3). *Progress (Oct 17):* decoded from
+  both ROMs ([record](../docs/implementation/epoch-state-validation.md)); the campaign now
+  carries the block both ways (T0/T1 on every late corpus save). The flight (T3) is next.
 - [ ] **M12 Story continuation.** 12–15 points across the campaign, each just before a
   scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
   ways and play on the target platform to the next story milestone and a save; one point
   as a full round trip. Pass: the scene plays as it does natively and the new save
-  converts back.
+  converts back. *Progress (Oct 17):* #3 passed (SNES `21` → DS, through the trial to the
+  prison; [results](../data/playthrough_results.json)).
 - [ ] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
   on the target, reach the ending and start New Game+, then save and convert the new
   cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.

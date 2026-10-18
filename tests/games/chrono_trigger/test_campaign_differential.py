@@ -17,6 +17,7 @@ from typing import Literal, cast
 
 import pytest
 
+from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -165,6 +166,28 @@ def _assert_carries(output: StoryRecord, source: StoryRecord) -> None:
     assert save_kind_problems(output) == ()
 
 
+# The vehicle block (planners/vehicles.py): SNES offset, DS offset, size, and the flags byte
+# whose presence bit makes the field meaningful.
+_VEHICLES = (
+    (0x803, 0x204C, 2, None),
+    (0x805, 0x2060, 4, 0x809),
+    (0x809, 0x2064, 1, None),
+    (0x80F, 0x206C, 4, 0x813),
+    (0x813, 0x2070, 1, None),
+    (0x814, 0x2072, 2, 0x809),
+)
+
+
+def _assert_vehicles(snes_slot: bytes, ds_slot: bytes) -> None:
+    """Both slots hold the same Epoch and Dactyls (positions only where present)."""
+
+    for snes_offset, ds_offset, size, flags in _VEHICLES:
+        if flags is None or snes_slot[flags] & 0x80:
+            assert snes_slot[snes_offset : snes_offset + size] == ds_slot[
+                ds_offset : ds_offset + size
+            ], f"SNES 0x{snes_offset:X} / DS 0x{ds_offset:X}"
+
+
 def _template(platform: Literal["snes", "ds"], which: _Template) -> CorpusSave:
     point = _WORLD[0] if which == "earliest" else _WORLD[-1]
     return point.snes if platform == "snes" else point.ds
@@ -292,6 +315,31 @@ def test_unpaired_snes_save_converts_inside_the_corpus_range_only(
         return
     output = ds.extract_slots(_to_ds(save, source_raw, early, _file(early)))[early.slot - 1].data
     _assert_carries(extract_story_record(output, "ds-raw"), source)
+    _assert_vehicles(save.slot_bytes(source_raw), output)
+
+
+_UNPAIRED_DS = [item for item in _CORPUS.unpaired if item[2].platform == "ds-raw"]
+# Frog with two techs and a full tech mask, which the tech validator rejects.
+_REFUSED_DS = {"gamefaqs18311_s1": "loss-free player transfer"}
+
+
+@pytest.mark.parametrize("unpaired", _UNPAIRED_DS, ids=[name for name, _, _ in _UNPAIRED_DS])
+def test_unpaired_ds_save_carries_its_epoch_to_snes(unpaired: tuple[str, int, CorpusSave]) -> None:
+    """The public DS saves (New Game+ past 6C) reach the Epoch and the Dactyls."""
+
+    name, _, save = unpaired
+    source_raw = _file(save)
+    source = extract_story_record(save.slot_bytes(source_raw), "ds-raw")
+    if save_kind_problems(source) or source.inventory_errors:
+        pytest.skip(f"{name} is not a campaign source")
+    early = _template("snes", "earliest")
+    if name in _REFUSED_DS:
+        with pytest.raises(SaveconvError, match=_REFUSED_DS[name]):
+            _to_snes(save, source_raw, early, _file(early))
+        return
+    output = snes.extract_slots(_to_snes(save, source_raw, early, _file(early)))[early.slot - 1]
+    _assert_carries(extract_story_record(output.data, "snes-raw"), source)
+    _assert_vehicles(output.data, save.slot_bytes(source_raw))
 
 
 @pytest.mark.parametrize("which", ["earliest", "latest"])

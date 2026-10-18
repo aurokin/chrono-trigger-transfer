@@ -58,6 +58,7 @@ from saveconv.games.chrono_trigger.planners.source_inventory import (
 )
 from saveconv.games.chrono_trigger.planners.spekkio_unit import story_magic_tech_plan
 from saveconv.games.chrono_trigger.planners.tech_registry import apply_tech_registry
+from saveconv.games.chrono_trigger.planners.vehicles import vehicle_writes
 from saveconv.games.chrono_trigger.story_state import (
     DS_ENTRANCE_OFFSET,
     DS_MODE_BYTES,
@@ -214,6 +215,7 @@ def apply_campaign_story(
         *_location_writes(source, template_format),
         *_party_writes(source, template_format),
         *stash_writes,
+        *vehicle_writes(source_slot, source_format, template_slot, template_format, CAMPAIGN_GROUP),
     ]
     if template_format == "ds-raw":
         writes.extend(_ds_derived_writes(source, template_slot, stash.block))

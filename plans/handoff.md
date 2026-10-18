@@ -37,12 +37,17 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next, in order
 
-Every milestone in `project-completion.md` is closed (M2 by user decision: pairs end at
-`6C`, late coverage unpaired).
+M1–M10 are closed. The reliability phase (M11–M17 in `project-completion.md`) is open;
+gameplay limits were lifted (user decision, Oct 17). Questions are in `playthroughs.md`.
 
-1. **Release (user's call):** not published.
-2. **T3 only for a written question**, time-boxed: e.g. a story consumer, DS-only content
-   or New Game+ behaviour after a round trip, if a user report or a T1/T2 finding raises one.
+1. **M11 Epoch state:** decode SNES `0x803..0x815` and its DS counterpart, carry it, fly
+   the Epoch after conversion. Likely a real bug on late DS → SNES conversions.
+2. **M12–M14 play:** story continuation (16 points), ending and New Game+, DS-only
+   content after a round trip. Agents play, battles included.
+3. **M15:** native first-cycle DS run from `6C` to the final battle (agent-played).
+4. **M16/M17:** cross-platform tests, package install, fuzzing; independent review.
+5. **Later:** more game versions, working from battery saves only.
+6. **Release:** the user's call.
 
 ## Known gaps to watch
 

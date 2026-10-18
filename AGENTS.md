@@ -47,8 +47,8 @@
 
 ## Process Rules
 
-- Follow `plans/process.md`: T0 checks on every commit; T1/T2 before runtime play; T3 gameplay only for a written question, time-boxed to 2 hours.
-- Do not hand-play the campaign or narrate battles. Evidence per milestone is one page of Markdown plus JSON in `data/`.
+- Follow `plans/process.md`: T0 checks on every commit; T1/T2 before runtime play; T3 gameplay (any length, battles included) starts from a written question.
+- Evidence per milestone is one page of Markdown plus JSON in `data/`.
 - Overwrite `plans/handoff.md` (under 80 lines) at the end of a session; do not add dated handoffs.
 - Work on master or same-day branches; push master at session end. Close emulator processes when done.
 

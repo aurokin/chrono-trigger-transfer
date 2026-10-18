@@ -6,8 +6,10 @@ Updated October 17, 2026. [Process](process.md) · [Handoff](handoff.md) ·
 The target is ordinary SNES ↔ DS continuation of the shared campaign, from the
 opening through the ending, in both directions. The project is done when every
 box below is checked. [process.md](process.md) defines the tiers (T0–T3) and
-the budgets. NG+, alternate endings and DS-exclusive gameplay are covered by
-M8 policy, not by full gameplay acceptance.
+the budgets. M1–M10 closed the shared campaign on static, differential and load
+evidence. The reliability phase (M11–M17) plays what that evidence could not reach:
+story consumers after a conversion, the ending and New Game+, DS-only content, and a
+native first-cycle DS run of the late game.
 
 ## Milestones
 
@@ -82,6 +84,46 @@ M8 policy, not by full gameplay acceptance.
   reproduced the advertised scope from the docs alone (every documented command worked;
   its doc and behaviour findings are fixed). The release check reproduces 74 frozen campaign
   cases. Publishing a release is the user's call.
+
+## Reliability phase (from October 17)
+
+Gameplay has no time limit in this phase (user decision); agents play, battles included.
+Each play session starts from a written question in [playthroughs.md](playthroughs.md).
+Evidence stays save files: play uses the emulator, but every result is an in-game save
+that the converter reads, never an emulator state.
+
+- [ ] **M11 Epoch state.** SNES `0x803..0x815` is template-owned and undecoded, so a
+  late DS → SNES conversion keeps the template's Epoch. Decode it from the SNES ROM and
+  saves, find the DS counterpart, carry it under the campaign profiles (T0/T1), then fly
+  the Epoch after a conversion in both directions (T3).
+- [ ] **M12 Story continuation.** 12–15 points across the campaign, each just before a
+  scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
+  ways and play on the target platform to the next story milestone and a save; one point
+  as a full round trip. Pass: the scene plays as it does natively and the new save
+  converts back.
+- [ ] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
+  on the target, reach the ending and start New Game+, then save and convert the new
+  cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.
+- [ ] **M14 DS-only content after a round trip.** A DS save with Arena, Lost Sanctum and
+  Dimensional Vortex progress goes to SNES and back; play each on DS and confirm the
+  progress is intact.
+- [ ] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
+  the final battle, saving at the SNES corpus points, so the paired differential (T1)
+  covers `6C`–`D6` on first-cycle saves.
+- [ ] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
+  package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
+- [ ] **M17 Independent review.** A fresh adversarial review of the whole converter after
+  M11–M16, and its findings fixed.
+
+## Later: more versions
+
+The long-term goal is more game versions. The converter works on battery save files, not
+emulator states, so any emulator, flash cart or dump that writes the standard save is
+covered once its version is. Each new version needs its slot layout, checksum and item
+and text tables confirmed from its ROM and native saves, then the corpus, differential
+and smoke for that version. Candidates: Japanese SNES, Japanese and European DS
+(European DS is multilingual), and the PC (Steam) and mobile releases, whose save
+formats are not yet known to match either.
 
 ## Evidence already earned
 

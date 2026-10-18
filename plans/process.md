@@ -1,6 +1,7 @@
 # Working process
 
-Adopted October 16, 2026. This replaces the per-scene evidence protocol in
+Adopted October 16, 2026; the gameplay limits were lifted on October 17 (user decision).
+This replaces the per-scene evidence protocol in
 [campaign-transport.md](campaign-transport.md) for all new work. Older
 validation records stay valid; nothing needs to be replayed.
 
@@ -30,11 +31,12 @@ tests in one or a few commits.
 | T0 | Unit tests, lint, types, complexity, byte invariants (unselected slots, checksums, unowned bytes exact) | seconds | every commit |
 | T1 | Paired differential: convert a native save at a sample point and diff it against the other platform's native save at the same point. Every residual difference must fall in a classified bucket (player variance, DS-only, known encoding) | seconds per pair | every planner change; runs in `pytest` when the private corpus is present |
 | T2 | Automated load smoke: boot the converted output, load the slot, reach field control, save, fresh-reload, compare | minutes per sample | each milestone, across the whole corpus, both directions |
-| T3 | Targeted gameplay: one consumer at a point where T1 or T2 left an unexplained difference | time-boxed, 2 hours max per question | only when T1/T2 flag something |
+| T3 | Gameplay: play converted or native saves in the emulator, including battles and long stretches of the campaign | as long as the question needs | to answer a written question (a T1/T2 finding, a story consumer, an ending, a native save the corpus lacks) |
 
 A T3 session starts with a written question and ends with an answer: a planner
-change, a classified bucket, or a documented exclusion. Hand-played battles,
-grinding and walkthrough progress are not evidence work.
+change, a classified bucket, a new corpus save, or a documented exclusion. Agents
+may play any part of the game, battles included; the game is turn-based, so the
+harness's input and RAM tools are enough.
 
 ## Sample corpus
 
@@ -48,7 +50,7 @@ Source saves in this order:
 
 1. Existing data: earlier native runs on disk, public community saves, and saves
    produced by replaying published TAS movies.
-2. Play, only to fill a gap the existing data cannot cover. Each gap is a written
+2. Play, to fill a gap the existing data cannot cover. Each gap is a written
    question: target story point, platform and stopping condition.
 
 Downloaded saves and movies are untrusted data. Each source goes into its own
@@ -57,10 +59,11 @@ adapters read the files.
 
 ## Budgets and hygiene
 
-- No runtime session runs longer than 2 hours without a commit or a written stop.
+- Long runtime sessions commit or write a stop note at least every few hours, so a lost
+  session costs little.
 - Close emulator processes when a session ends (`pkill -f MacOS/RetroArch`).
 - Evidence for a milestone is one page of Markdown at most, plus machine-readable
-  JSON in `data/`. Do not narrate individual battles or frames.
+  JSON in `data/`. Record what a play session established, not a log of it.
 - Keep one rolling handoff, [handoff.md](handoff.md), under 80 lines. Overwrite
   it; do not create dated copies. Old handoffs live in `plans/archive/`.
 - Work on master or a branch merged the same day. Push master at the end of each

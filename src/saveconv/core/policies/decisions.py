@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from saveconv.core.errors import DecisionInputError
+from saveconv.core.json_input import JsonInputError, read_json
 from saveconv.core.plans.conversion_plan import AppliedDecision, AppliedDecisionSource
 
 
@@ -43,8 +44,8 @@ def parse_cli_decision(text: str) -> DecisionOverride:
 
 def _load_decision_payload(path: Path) -> dict[str, Any]:
     try:
-        raw_payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        raw_payload = read_json(path)
+    except JsonInputError as exc:
         raise DecisionInputError(f"invalid decisions file JSON: {path}") from exc
     if not isinstance(raw_payload, dict):
         raise DecisionInputError("decisions file must contain a top-level object")

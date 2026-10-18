@@ -133,7 +133,7 @@ def _regions(value: object, slot_size: int) -> tuple[RuntimeRegion, ...]:
 
 def load_cases(path: Path) -> tuple[RuntimeCase, ...]:
     """Validate the complete manifest before opening any save or capture payload."""
-    document = _object(json.loads(path.read_text()))
+    document = _object(json.loads(path.read_text(encoding="utf-8")))
     _integer(document.get("version"), 1, 1)
     cases: list[RuntimeCase] = []
     ids: set[str] = set()
@@ -267,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     try:
         output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, indent=2) + "\n")
+        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     except OSError as exc:
         print(f"cannot write validation report: {exc}")
         return 1

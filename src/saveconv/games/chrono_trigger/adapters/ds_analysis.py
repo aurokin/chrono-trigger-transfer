@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Final, cast
 
 from saveconv.core.errors import SaveconvError
+from saveconv.core.json_input import JsonInputError, read_json
 from saveconv.games.chrono_trigger.adapters.ds import (
     CAT_FOOD_OFFSET,
     CHECKSUM_OFFSET,
@@ -519,11 +520,11 @@ def _load_ds_compare_report(path: Path) -> dict[str, object]:
     """Load one saved ``compare-ds-raw`` JSON report from disk."""
 
     try:
-        payload_obj = json.loads(path.read_text(encoding="utf-8"))
+        payload_obj = read_json(path)
     except OSError as exc:
         raise SaveconvError(f"{path} could not be read: {exc.strerror or exc}") from exc
-    except json.JSONDecodeError as exc:
-        raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
+    except JsonInputError as exc:
+        raise SaveconvError(f"{path} is not valid JSON: {exc}") from exc
     payload = _as_object_mapping(payload_obj)
     if payload is None:
         raise SaveconvError(f"{path} must contain a top-level JSON object")
@@ -836,11 +837,11 @@ def _load_ds_inspection_report(path: Path) -> dict[str, object]:
     """Load one saved ``inspect-ds-raw`` or ``snapshot-ds-raw`` JSON report."""
 
     try:
-        payload_obj = json.loads(path.read_text(encoding="utf-8"))
+        payload_obj = read_json(path)
     except OSError as exc:
         raise SaveconvError(f"{path} could not be read: {exc.strerror or exc}") from exc
-    except json.JSONDecodeError as exc:
-        raise SaveconvError(f"{path} is not valid JSON: {exc.msg}") from exc
+    except JsonInputError as exc:
+        raise SaveconvError(f"{path} is not valid JSON: {exc}") from exc
     payload = _as_object_mapping(payload_obj)
     if payload is None:
         raise SaveconvError(f"{path} must contain a top-level JSON object")

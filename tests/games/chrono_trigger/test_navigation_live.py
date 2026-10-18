@@ -285,7 +285,7 @@ def test_nav_walks_to_the_goal_with_logged_frame_exact_steps(
     result = walk.navigate(driver, (10, 1))
     assert result["result"] == "arrived" and result["tile"] == [10, 1]
     assert result["map"] == "0x10" and result["level"] == 1
-    rows = [json.loads(line) for line in session.actions.read_text().splitlines()]
+    rows = [json.loads(line) for line in session.actions.read_text(encoding="utf-8").splitlines()]
     logged = [row["token"] for row in rows if row["event"] == "step"]
     assert logged == result["inputs"]
     assert ("none:1" in logged) is ds
@@ -347,7 +347,7 @@ def test_ds_route_stops_input_when_a_battle_starts(
     else:
         assert emu.position() != before and not driver.log[-1].startswith("none")
     assert emu.frame == sum(int(token.split(":")[1]) for token in driver.log)
-    rows = [json.loads(line) for line in session.actions.read_text().splitlines()]
+    rows = [json.loads(line) for line in session.actions.read_text(encoding="utf-8").splitlines()]
     assert [row["token"] for row in rows if row["event"] == "step"] == driver.log
 
 

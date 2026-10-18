@@ -207,7 +207,7 @@ def test_checkpoint_fingerprint_rejects_unknown_format() -> None:
 
 def test_curated_model_agrees_with_runtime_constants_and_masks() -> None:
     path = Path(__file__).resolve().parents[3] / "data" / "cathedral_checkpoint_model.json"
-    model = cast(dict[str, object], json.loads(path.read_text()))
+    model = cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
     formats = cast(dict[str, dict[str, object]], model["formats"])
     for format_id, layout in CATHEDRAL_CHECKPOINT_LAYOUTS.items():
         entry = formats[format_id]

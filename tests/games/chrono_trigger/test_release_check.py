@@ -50,7 +50,7 @@ class Layout:
 
     def manifest(self, name: str, cases: list[dict[str, object]]) -> Path:
         path = self.data / name
-        path.write_text(json.dumps({"version": 1, "cases": cases}))
+        path.write_text(json.dumps({"version": 1, "cases": cases}), encoding="utf-8")
         return path
 
     def transport(
@@ -140,7 +140,7 @@ def test_statuses_distinguish_failures_from_unavailable_payloads(tmp_path: Path)
     output = tmp_path / "out" / "summary.json"
     args = ["--output", str(output), "--data", str(layout.data), "--local-data", str(layout.local)]
     assert release_check.main(args) == 1
-    summary = cast(dict[str, object], json.loads(output.read_text()))
+    summary = cast(dict[str, object], json.loads(output.read_text(encoding="utf-8")))
     assert summary["passed"] is False
     assert summary["complete"] is False
     assert summary["totals"] == {
@@ -183,7 +183,7 @@ def test_missing_payloads_alone_do_not_fail_the_run(tmp_path: Path) -> None:
     output = tmp_path / "summary.json"
     args = ["--output", str(output), "--data", str(layout.data), "--local-data", str(layout.local)]
     assert release_check.main(args) == 0
-    summary = cast(dict[str, object], json.loads(output.read_text()))
+    summary = cast(dict[str, object], json.loads(output.read_text(encoding="utf-8")))
     assert summary["passed"] is True
     assert summary["complete"] is False
     assert summary["totals"] == {
@@ -232,7 +232,7 @@ def test_unwritable_summary_is_reported(tmp_path: Path) -> None:
     layout = Layout(tmp_path)
     layout.manifest("absent_reload_cases.json", [layout.reload("absent", write=False)])
     blocker = tmp_path / "blocker"
-    blocker.write_text("")
+    blocker.write_text("", encoding="utf-8")
     args = [
         "--output",
         str(blocker / "summary.json"),
@@ -254,17 +254,17 @@ def test_invalid_data_directory_refuses_without_writing(
 ) -> None:
     data = tmp_path / "data"
     if kind == "file":
-        data.write_text("not a directory")
+        data.write_text("not a directory", encoding="utf-8")
     elif kind in {"empty", "unrecognized"}:
         data.mkdir()
         if kind == "unrecognized":
-            (data / "notes.json").write_text('{"cases": []}')
+            (data / "notes.json").write_text('{"cases": []}', encoding="utf-8")
     payload = tmp_path / "payload.txt"
-    payload.write_text("untouched payload sentinel")
+    payload.write_text("untouched payload sentinel", encoding="utf-8")
     output = tmp_path / "out" / "summary.json"
     if existing_output:
         output.parent.mkdir()
-        output.write_text("untouched summary sentinel")
+        output.write_text("untouched summary sentinel", encoding="utf-8")
     before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
 
     with pytest.raises(ValueError, match="data directory"):
@@ -303,7 +303,7 @@ def test_manifest_without_cases_cannot_claim_completion(tmp_path: Path, kind: st
     layout.manifest(f"empty_{kind}_cases.json", [])
     output = tmp_path / "summary.json"
     assert release_check.main(["--data", str(layout.data), "--output", str(output)]) == 1
-    summary = json.loads(output.read_text())
+    summary = json.loads(output.read_text(encoding="utf-8"))
     assert summary["passed"] is False
     assert summary["complete"] is False
     assert summary["totals"]["cases"] == {"pass": 0, "fail": 0, "unavailable": 0}
@@ -313,7 +313,8 @@ def test_manifest_without_cases_cannot_claim_completion(tmp_path: Path, kind: st
 def _scenario_catalog() -> tuple[Path, dict[str, object]]:
     root = Path(__file__).resolve().parents[3]
     catalog = cast(
-        dict[str, object], json.loads((root / "data" / "release_scenarios.json").read_text())
+        dict[str, object],
+        json.loads((root / "data" / "release_scenarios.json").read_text(encoding="utf-8")),
     )
     return root, catalog
 

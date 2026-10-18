@@ -139,7 +139,9 @@ def test_boot_steps_captures_and_proves_slot_identity(
     result = harness.boot(session)
     assert result["passed"] is True and result["capture"] == "boot-0"
     assert set(cast(dict[str, str], result["regions"]).values()) == {"exact"}
-    capture = json.loads((session.root / "captures" / "boot-0" / "capture.json").read_text())
+    capture = json.loads(
+        (session.root / "captures" / "boot-0" / "capture.json").read_text(encoding="utf-8")
+    )
     assert capture["frame"] == sum(int(token.split(":")[1]) for token in platform.boot)
     assert len(capture["regions"]) == len(platform.regions)
     with pytest.raises(SessionError, match="already used"):
@@ -387,8 +389,10 @@ def test_reload_releases_child_lock_after_boot_failure(
 
 def test_load_rejects_unknown_platforms(tmp_path: Path) -> None:
     session = _session(tmp_path, "snes", _snes_save(1))
-    record = json.loads((session.root / "session.json").read_text())
-    (session.root / "session.json").write_text(json.dumps({**record, "platform": "gba"}))
+    record = json.loads((session.root / "session.json").read_text(encoding="utf-8"))
+    (session.root / "session.json").write_text(
+        json.dumps({**record, "platform": "gba"}), encoding="utf-8"
+    )
     with pytest.raises(SessionError, match="unsupported platform"):
         harness.load(session.root)
 
@@ -400,7 +404,9 @@ def test_boot_can_replay_recorded_title_inputs(
     session = _session(tmp_path, "snes", save)
     _use(monkeypatch, FakeGame(_memory(harness.SNES, save)))
     harness.boot(session, 1, ("none:7", "a:2"))
-    capture = json.loads((session.root / "captures" / "boot-0" / "capture.json").read_text())
+    capture = json.loads(
+        (session.root / "captures" / "boot-0" / "capture.json").read_text(encoding="utf-8")
+    )
     assert capture["frame"] == 9
 
 

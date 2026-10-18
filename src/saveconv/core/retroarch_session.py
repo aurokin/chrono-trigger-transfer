@@ -284,8 +284,8 @@ def create_session(
     (root / save_file).parent.mkdir(parents=True)
     shutil.copyfile(save, root / save_file)
     config = render_config(root, port)
-    (root / "config" / "retroarch.cfg").write_text(config)
-    (root / "config" / "core-options.cfg").write_text("")
+    (root / "config" / "retroarch.cfg").write_text(config, encoding="utf-8")
+    (root / "config" / "core-options.cfg").write_text("", encoding="utf-8")
     (root / "actions.jsonl").touch()
     record: dict[str, object] = {
         "version": 1,
@@ -307,7 +307,7 @@ def create_session(
         "parent": parent,
         "harness": _harness_revision(),
     }
-    (root / SESSION_FILE).write_text(json.dumps(record, indent=2) + "\n")
+    (root / SESSION_FILE).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return Session(root, record)
 
 
@@ -315,14 +315,14 @@ def load_session(root: Path) -> Session:
     path = root / SESSION_FILE
     if not path.is_file():
         raise SessionError(f"not a session directory: {root}")
-    record = cast(dict[str, object], json.loads(path.read_text()))
+    record = cast(dict[str, object], json.loads(path.read_text(encoding="utf-8")))
     return Session(root.resolve(), record)
 
 
 @contextmanager
 def session_lock(session: Session) -> Iterator[None]:
     """Hold an exclusive lock so two controllers never share one command port."""
-    with (session.root / ".lock").open("a") as handle:
+    with (session.root / ".lock").open("a", encoding="utf-8") as handle:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as error:
@@ -331,7 +331,7 @@ def session_lock(session: Session) -> Iterator[None]:
 
 
 def append_record(path: Path, record: dict[str, object]) -> None:
-    with path.open("a") as handle:
+    with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record) + "\n")
 
 
@@ -382,7 +382,7 @@ def _wait_exit(pid: int, timeout: float) -> bool:
 def _process_record(session: Session) -> dict[str, object] | None:
     if not session.process_file.is_file():
         return None
-    return cast(dict[str, object], json.loads(session.process_file.read_text()))
+    return cast(dict[str, object], json.loads(session.process_file.read_text(encoding="utf-8")))
 
 
 def owns_process(session: Session, pid: int) -> bool:
@@ -487,7 +487,7 @@ def launch(
         "save_sha256_at_launch": save_sha256,
         "fast_forward": "never enabled; hotkeys unbound",
     }
-    session.process_file.write_text(json.dumps(record, indent=2) + "\n")
+    session.process_file.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     client = session.client()
     deadline = time.monotonic() + ready_timeout
     while True:
@@ -501,7 +501,7 @@ def launch(
             raise SessionError("runtime never reported PAUSED at frame 0; stop it before retrying")
         time.sleep(0.1)
     record["ready_status"] = status
-    session.process_file.write_text(json.dumps(record, indent=2) + "\n")
+    session.process_file.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     append_record(session.actions, {"epoch": time.time(), "event": "launch", "status": status})
     return record
 
@@ -561,7 +561,7 @@ def recorded_steps(path: Path) -> list[str]:
     tokens: list[str] = []
     last_after: int | None = None
     started: dict[str, object] | None = None
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         row = cast(dict[str, object], json.loads(line))
         event = row.get("event", "step")
         if event == "step-start":

@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Literal
 
 from saveconv.core.errors import SaveconvError
+from saveconv.core.json_input import read_json
 from saveconv.core.plans.conversion_plan import PlanMeta, SidecarCapture
 from saveconv.core.plans.report import ConversionReport, SidecarInputPayload
 from saveconv.core.policies.mismatch_policy import SidecarMode
@@ -93,7 +94,7 @@ def locate_sidecars(
 
 def _read_document(path: Path) -> SidecarDocument:
     try:
-        return parse_sidecar_document(json.loads(path.read_text(encoding="utf-8")))
+        return parse_sidecar_document(read_json(path))
     except (OSError, ValueError) as exc:
         raise SidecarError(str(exc)) from exc
 

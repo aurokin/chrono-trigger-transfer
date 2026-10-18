@@ -124,11 +124,13 @@ def _manifest(case: validation.TransportCase) -> dict[str, object]:
 def test_both_directions_check_counts_bytes_and_selected_checksums(tmp_path: Path) -> None:
     cases = _cases(tmp_path)
     manifest = tmp_path / "cases.json"
-    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case) for case in cases]}))
+    manifest.write_text(
+        json.dumps({"version": 1, "cases": [_manifest(case) for case in cases]}), encoding="utf-8"
+    )
     assert validation.load_cases(manifest) == cases
     output = tmp_path / "reports" / "result.json"
     assert validation.main([str(manifest), "--output", str(output)]) == 0
-    report = cast(dict[str, object], json.loads(output.read_text()))
+    report = cast(dict[str, object], json.loads(output.read_text(encoding="utf-8")))
     assert report["passed"] is True
     for result in cast(list[dict[str, object]], report["cases"]):
         assert result["passed"] is True
@@ -247,10 +249,10 @@ def test_output_validation_catches_writer_regressions(tmp_path: Path, mutation: 
 )
 def test_rejects_bad_manifest(tmp_path: Path, replacement: object, message: str) -> None:
     path = tmp_path / "cases.json"
-    path.write_text(json.dumps(replacement))
+    path.write_text(json.dumps(replacement), encoding="utf-8")
     report = tmp_path / "report.json"
     assert validation.main([str(path), "--output", str(report)]) == 1
-    assert message in report.read_text()
+    assert message in report.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(
@@ -311,7 +313,7 @@ def test_rejects_invalid_case_fields(
     case = _manifest(_cases(tmp_path)[0])
     case[key] = value
     path = tmp_path / "cases.json"
-    path.write_text(json.dumps({"version": 1, "cases": [case]}))
+    path.write_text(json.dumps({"version": 1, "cases": [case]}), encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         validation.load_cases(path)
 
@@ -321,7 +323,7 @@ def test_duplicate_case_and_unwritable_report(
 ) -> None:
     case = _manifest(_cases(tmp_path)[0])
     manifest = tmp_path / "cases.json"
-    manifest.write_text(json.dumps({"version": 1, "cases": [case, case]}))
+    manifest.write_text(json.dumps({"version": 1, "cases": [case, case]}), encoding="utf-8")
     with pytest.raises(ValueError, match="duplicate case ID"):
         validation.load_cases(manifest)
     assert validation.main([str(manifest), "--output", str(tmp_path)]) == 1
@@ -337,7 +339,7 @@ def test_report_cannot_overwrite_inputs(
     case = replace(_cases(tmp_path)[1], sidecar=_sidecar(tmp_path), ancestry=None)
     assert case.sidecar is not None
     manifest = tmp_path / "cases.json"
-    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}))
+    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}), encoding="utf-8")
     target = {
         "manifest": manifest,
         "source": case.source.path,
@@ -363,11 +365,11 @@ def test_case_failure_returns_nonzero_and_continues_other_cases(tmp_path: Path) 
                     _manifest(reverse),
                 ],
             }
-        )
+        ), encoding="utf-8"
     )
     report_path = tmp_path / "result.json"
     assert validation.main([str(manifest), "--output", str(report_path)]) == 1
-    report = cast(dict[str, object], json.loads(report_path.read_text()))
+    report = cast(dict[str, object], json.loads(report_path.read_text(encoding="utf-8")))
     results = cast(list[dict[str, object]], report["cases"])
     assert [result["passed"] for result in results] == [False, True]
 
@@ -473,7 +475,7 @@ def test_declared_sidecar_is_bound_and_applied(tmp_path: Path) -> None:
     reverse = _cases(tmp_path)[1]
     case = replace(reverse, sidecar=_sidecar(tmp_path), ancestry=None)
     manifest = tmp_path / "cases.json"
-    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}))
+    manifest.write_text(json.dumps({"version": 1, "cases": [_manifest(case)]}), encoding="utf-8")
     assert validation.load_cases(manifest) == (case,)
     result = validation.run_case(case)
     assert result["passed"] is True

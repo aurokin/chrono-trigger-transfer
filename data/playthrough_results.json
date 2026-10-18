@@ -56,6 +56,61 @@
       ],
       "passed": true,
       "wall_time_minutes": 20
+    },
+    {
+      "question": "M12 #1",
+      "date": "2026-10-17",
+      "source": {
+        "corpus": "fair_check_first:snes-raw",
+        "counter": "0x08"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "record": "local-data/runtime-probe/t3-story-20261017/p01/result.json",
+      "played": "Leene Square fair (readiness gate, vendor announcement, candy scene), Lucca's telepod demos, Marle's disappearance, Crono through the gate, 600 A.D. Truce Canyon fights, world save at 0x1F1 (55,27)",
+      "checks": {
+        "play": "every scene as in the native route notes; arrival capture equals the native DS arrival from the same lineage apart from fair history the native run played (0x52/0x54/0x55/0x5B) and battle scratch",
+        "return_to_snes": "the DS save converted back equals the native SNES save at 0C from the same source in counter, locations, roster, joined mask, keys and events, except route-dependent fair history 0x052/0x054 and one secondary-location tile"
+      },
+      "passed": true,
+      "wall_time_minutes": 25
+    },
+    {
+      "question": "M12 #7",
+      "date": "2026-10-17",
+      "source": {
+        "corpus": "eot_magic:snes-raw",
+        "counter": "0x4D"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "record": "local-data/runtime-probe/t3-story-20261017/p07/result.json",
+      "played": "tech menu, Spekkio's post-magic branch and practice fight won with Lightning/Ice/Fire; the ceremony itself from the same native run's 0x4C save, converted the same way; native DS and SNES controls",
+      "checks": {
+        "magic": "0x1E0=47 and tech counts and masks carried; magic casts in battle",
+        "return_to_snes": "the DS save converted back differs from the source only in 0x0E1 bit 08 and a dual-tech bit, both written by the won fight exactly as in the native DS control, and the saved facing"
+      },
+      "passed": true,
+      "wall_time_minutes": 40
+    },
+    {
+      "question": "M12 #16",
+      "date": "2026-10-17",
+      "source": {
+        "corpus": "post_marle:ds-raw",
+        "counter": "0x21"
+      },
+      "direction": "ds-to-snes-to-ds with the restoration sidecar",
+      "template": "baseline.srm / fair_pre:ds-raw",
+      "record": "local-data/runtime-probe/t3-story-20261017/p16/result.json",
+      "played": "the M12 #3 route on the round-tripped DS save: canyon, gate, telepod return, arrest, trial with default answers, prison cell, saved",
+      "checks": {
+        "round_trip_bytes": "25 slot bytes differ from the original DS slot, all template-owned (scene locals, battle scratch, unmapped bytes, an empty bag entry packed); names, minimap, bestiary and DS history came back from the sidecar",
+        "trial": "0x50=00, 0x51=03, 0x59=10, exactly the native DS trial from the same source",
+        "native_compare": "the prison save equals the native DS prison_before_parcel save from the same source in all 512 events, roster, joined mask 0xE8, keys and locations (facing aside)"
+      },
+      "passed": true,
+      "wall_time_minutes": 70
     }
   ]
 }

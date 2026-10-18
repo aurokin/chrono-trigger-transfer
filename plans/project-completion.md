@@ -105,8 +105,9 @@ that the converter reads, never an emulator state.
   scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
   ways and play on the target platform to the next story milestone and a save; one point
   as a full round trip. Pass: the scene plays as it does natively and the new save
-  converts back. *Progress (Oct 17):* #3 passed (SNES `21` → DS, through the trial to the
-  prison; [results](../data/playthrough_results.json)).
+  converts back. *Progress (Oct 18):* #1, #3, #7 and #16 passed, #16 being the round trip
+  whose prison save equals the native DS one in every event
+  ([results](../data/playthrough_results.json)); the rest are being played.
 - [ ] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
   on the target, reach the ending and start New Game+, then save and convert the new
   cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.

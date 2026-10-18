@@ -174,21 +174,25 @@ Keep original saves for the full source state.
 
 ### SNES -> DS
 
-- DS-only extra-content state: `preserve_target` or `defaulted` from a clean template, then report it.
+- DS-only state: derived where a DS ROM writer fixes it (join and era bytes), else
+  `preserve_target` from the template, or restored from a bound sidecar; reported.
 - Names: usually `derived` through encoding conversion.
 - Shared ordinary inventory and confirmed equipment/stats: implemented under
   profile-specific rules, with losses and guards rather than guessed mappings.
-- General story/location: target-preserved; only recorded experimental profiles
-  own their narrow checkpoint/history changes.
+- Story/location: carried from the source by the campaign profiles (the defaults);
+  target-preserved by the `*.default` profiles; the other experimental profiles own
+  only their narrow checkpoint/history changes.
 
 ### DS -> SNES
 
-- Lost Sanctum, Arena, Dimensional Vortex and other DS-only state: `lossy`;
-  a sidecar does not make it representable or restore it later.
+- DS-only items, gear and history (Arena, Lost Sanctum, Dimensional Vortex,
+  registries, Extras): `lossy` on SNES and reported. The sidecar keeps them, and a
+  return to DS restores them by its rules
+  ([DS-only history](ds-history-validation.md)).
 - Unrepresentable DS names: preserve each individual target name and report the
   loss. Policy options do not authorize truncation in the name planner. A
   sidecar can restore the DS name on return while the retained name is unchanged.
-- Unverified story/progress mapping: `blocked`.
+- Story/progress outside the campaign planner's mapping: `blocked`.
 
 ## Working Rule For Agents
 

@@ -52,9 +52,8 @@ window from `0x000000` through `0x3fffff`. DS bus addresses such as
 Do not use savestates for cartridge-save validation. Savestates can restore
 emulator state without proving that melonDS DS accepted the `.srm` file.
 
-The current validation path should use only simple controller input: D-pad, A,
-B, Start, and Select. Touch/R3 input is not part of the save-porting validation
-workflow.
+Input is RetroPad buttons only (the harness's `press` tokens); the harness does not
+drive touch input.
 
 With a recognized cartridge save, the repeatable title-menu sequence is:
 

@@ -1,11 +1,11 @@
 version: 3
 project: chrono-trigger-conversion
 focus: Faithful Chrono Trigger SNES <=> DS playthrough transport
-updated: '2026-10-16'
+updated: '2026-10-17'
 navigation:
   current_status: docs/overview/project-status.md
   future_priorities: docs/overview/roadmap.md
-  experiment_contract: plans/archive/campaign-transport.md
+  playthroughs: plans/playthroughs.md
   campaign_evidence_map: data/campaign_progression_map.json
   completion_execution: plans/project-completion.md
   process: plans/process.md
@@ -24,6 +24,8 @@ progress:
     - CT-008
     - CT-009
     - CT-010
+    - CT-011
+    - CT-012
     - CT-013
     - CT-014
     - CT-016
@@ -31,23 +33,23 @@ progress:
     - CT-018
     - CT-019
     - CT-020
-    - CT-022
-    - CT-025
-  partial:
-    - CT-011
-    - CT-012
     - CT-021
-  next_up:
+    - CT-022
+    - CT-023
+    - CT-024
+    - CT-025
     - CT-026
     - CT-027
     - CT-028
     - CT-029
+  partial: []
+  next_up: []
   deferred:
     - CT-015
   notes:
-    - October 16 process change (plans/process.md) - story progress moves to one campaign planner validated on a paired native save corpus (CT-026..CT-029). Per-scene native/converted playthrough protocols are retired; their records remain valid evidence.
-    - Milestones and the definition of done live in plans/project-completion.md. Per-task notes record decisions, not session narratives.
-    - CT-011 and CT-012 stay partial until CT-028 and CT-029 pass; CT-023, CT-021 and CT-024 follow.
+    - Status lives in plans/project-completion.md (milestones M1-M17). This board keeps the per-task decision record; it gains no new tasks.
+    - October 17 - CT-011, CT-012, CT-021, CT-023, CT-024 and CT-026..CT-029 closed with milestones M2-M10 (campaign story transport, character parity, release checks). The reliability phase (M11-M15, gameplay after conversion) and the independent review (M17) are tracked in project-completion.md.
+    - October 16 process change (plans/process.md) - story progress moved to one campaign planner validated on a paired native save corpus. October 17 - gameplay limits lifted; gameplay is ordinary evidence. Older per-scene records remain valid evidence.
     - Raw runtime payloads remain ignored under local-data; commit only derived findings and provenance.
 tasks:
   - id: CT-000
@@ -236,6 +238,7 @@ tasks:
       - At least one stat fixture per field exists
       - Mapping documented and tested
     notes:
+      - Closed October 17 with M9 - both ROMs apply identical rules to character state and every corpus conversion carries it (docs/implementation/character-parity-validation.md). The notes below are the earlier record.
       - Partially completed. DS character block is 96 bytes at slot-local 0x045C + i*96.
       - Character ID byte at +0x00 is now corroborated as the stable roster index on populated slots; erased slots use 0xFF and corrupted slots can carry garbage.
       - Corrected write-owned fields include level, EXP/next-level distance, current/base/effective HP, MP, 6 growth baselines, 7 base stats, 9 current stats, and shared equipment.
@@ -256,6 +259,7 @@ tasks:
       - Location/map/coordinate fields are identified
       - DS-only feature interaction risks are documented
     notes:
+      - Closed October 17 with M4-M6 - the campaign profiles carry story, location, roster, joined mask and keys of world and save-point saves through D6, and the Epoch since M11. The notes below are the earlier record.
       - Partially completed. Timer mapped to DS u32le seconds at 0x0D4C + mirror at 0x21E8.
       - DS adapter / inspection now decode timer, map ID, and packed position into canonical progress fields on checksum-valid slots while leaving era under exploration for corpus validation.
       - Map ID and packed position are corroborated on DS read-side; default location writes remain blocked, with opt-in exact Cathedral and rescue coordinate exceptions.
@@ -425,6 +429,7 @@ tasks:
       - All relevant differences have explicit ownership or rejection rules with keys and resources coupled
       - Any implemented writes pass independent boundary review and both converted continuation and save/reload checks
     notes:
+      - Closed October 17 with M9 - the campaign carries fair and household history in the event buffer and both scripts match (docs/implementation/character-parity-validation.md#fair-and-household-history-ct-021). The notes below are the earlier record.
       - Partial. docs/implementation/fair-history-validation.md is the evidence overview; general fair-history and household ownership are not closed by the bounded profiles.
       - data/fair_history_evidence.json and data/trial_prison_evidence.json trace both ROMs, all seven direct jury predicates, replay phases and first prison rewards. Broader indirect dependency closure remains open; attempted-sale replay can affect household state and RNG.
       - Native control milestones cover both Pendant orders, lunch, Gato, exchange, contrasting cat/candy choices, Telepod departure, refusal/attempted sale and first parcel repeats. data/fair_milestone_native_controls.json and data/early_arc_native_controls.json retain exact provenance, incidental changes and reload qualifications; the later DS 600 AD reload closes the historical stalled capture only.
@@ -465,6 +470,7 @@ tasks:
       - Each supported behavior agrees between native and converted controls through subsequent normal save/reload
       - Unknown character flags have proven preservation boundaries or explicit mappings
     notes:
+      - Closed October 17 with M9 (T1 and ROM parity); the eleven-family matrix is closed. The notes below are the earlier per-scene record.
       - Active; feeds CT-011. Use plans/archive/campaign-transport.md acceptance gates and advance one effect or technique family per experiment. Static descriptor equality alone does not certify later gameplay.
       - data/character_behavior_matrix.json defines eleven broad families with evidence, prerequisites and acceptance criteria. All eleven remain open despite completed individual scenarios; later characters, magic access, rock techniques, participant changes, discounted costs and opaque state still need controls.
       - The September 28 native-learning milestone is retained in data/early_party_learning_controls.json: Cyclone, Aura/Aura Whirl, measured action/MP behavior and ten file-only conversions. data/early_party_equipment_controls.json retains Iron Blade purchase/equip, bag accounting and the independent merchant trial-history change. Those historical packages alone did not establish converted learning/use or isolated equipment reload.
@@ -516,6 +522,7 @@ tasks:
       - Installation and documented commands reproduce in a clean environment
       - Release claims exclude all untested campaign, NG+ and DS-exclusive boundaries
     notes:
+      - Closed October 17 with M10 - declared versions, operator guide, and an independent session reproduced the advertised scope from the docs alone. Publishing a release is the user's call. The notes below are the earlier record.
       - A limited release does not satisfy the faithful_roundtrip gate or imply the whole campaign is supported.
       - Later campaign experiments are split in data/campaign_progression_map.json before promotion into implementation tasks.
       - Clean-wheel testing exposed missing runtime JSON resources. These now ship in saveconv.data and load through package resources; CI builds from the source distribution and tests the installed wheel, including CLI startup outside the checkout. This closes packaging reproducibility, not independent gameplay release acceptance.
@@ -554,7 +561,8 @@ tasks:
       - data/sample_corpus.json lists every corpus save with hash, platform, story counter, save kind, provenance and pairing
       - Paired native SNES/DS world saves exist at 12 or more story points spread across the shared campaign
       - Raw saves stay under ignored local-data/corpus/
-    notes: []
+    notes:
+      - Done October 17 (M2) - 39 pairs (17 paired points through 6C), 82 unpaired SNES and 19 public DS slots through D6; late coverage stays unpaired by user decision.
     sources: []
 
   - id: CT-027
@@ -565,7 +573,8 @@ tasks:
       - Each conversion of a corpus save is diffed against the other platform's native save at the same point
       - Every residual difference is classified (player variance, DS-only, excluded/scene, known encoding) or reported as unexplained
       - Runs under pytest when the private corpus is present and skips cleanly otherwise
-    notes: []
+    notes:
+      - Done October 16 (M3) - tests/games/chrono_trigger/test_campaign_differential.py; see docs/implementation/campaign-differential-validation.md.
     sources: []
 
   - id: CT-028
@@ -576,7 +585,8 @@ tasks:
       - One planner owns the event buffer, locations, roster/joined mask and keys from the source, with excluded/scene/DS-only bytes template-owned, derived or sidecar-restored
       - Exposed as chrono_trigger.{ds,snes}.campaign_experimental profiles; defaults unchanged
       - T1 passes on every world-save corpus point in both directions with no unexplained differences
-    notes: []
+    notes:
+      - Done October 17 (M4, M6) - planners/campaign_story.py; the campaign profiles became the defaults (user decision), with *.campaign_experimental kept as aliases. Save-point field saves are covered too.
     sources: []
 
   - id: CT-029
@@ -586,7 +596,8 @@ tasks:
     done_when:
       - Each converted corpus output boots, loads, reaches field control, saves and fresh-reloads without manual play
       - Both directions pass at every corpus point; failures become planner changes or documented exclusions
-    notes: []
+    notes:
+      - Done October 17 (M5) - scripts/campaign_smoke.py passes every paired and late case in both directions; results in data/campaign_smoke_results.json.
     sources: []
 
 release_gates:
@@ -598,7 +609,7 @@ release_gates:
       - arbitrary_campaign_transport_claim
       - treating_offline_byte_equality_as_gameplay_certification
     notes:
-      - Not satisfied until independent release acceptance CT-024 is complete.
+      - Satisfied October 17 (M10) for the advertised scope in docs/implementation/release-scenarios.md.
   default_migration:
     requires: [CT-000, CT-001, CT-002, CT-003, CT-004, CT-005, CT-005A, CT-006, CT-007, CT-008, CT-010]
     permits:
@@ -613,9 +624,9 @@ release_gates:
       - map_era_position_write
     notes:
       - Describes the implemented chrono_trigger.ds.default surface, not a gameplay certification.
-      - Manual snes-to-ds defaults to safe_v1; auto-snes-to-ds defaults to this broader surface.
+      - Since October 17 snes-to-ds, ds-to-snes and auto-snes-to-ds default to the campaign profiles; this surface is chrono_trigger.ds.default.
       - safe_v2 is a compatibility alias for the default DS surface, not a separate future release.
-      - CT-011 and CT-012 remain partial; their unknown fields stay preserved.
+      - Unknown fields stay preserved.
   reverse_migration:
     requires: [CT-013]
     permits:
@@ -646,7 +657,7 @@ release_gates:
       - Model version 2 uses explicit reference fingerprints, including the corrected game-written DS return; validated ordinary counts and proven scratch/RNG may vary, while ordered SNES keys, full DS key bytes, secondary locations, and opaque state remain bound.
       - Complete loss-free and preservation-free coupled character/name/tech and strict ordinary inventory writes are required; target key preservation is explicit.
       - CT-017 bounded repeated-inventory acceptance is complete, including normal saves and fresh-process gameplay reloads in SNES and the final DS leg. Ordinary inventory profiles still preserve template progression.
-      - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures; CT-011 and CT-012 remain partial and general faithful transport is unproven.
+      - CT-016 and CT-017 bounded runtime acceptance is complete for the recorded US fixtures.
   rescue_experimental:
     requires: [CT-014, CT-016, CT-017, CT-018]
     permits:
@@ -670,5 +681,5 @@ release_gates:
       - Story, location, and party-availability consistency across the chosen transition
       - No unreported substitution of destination-template progression for source progression
     notes:
-      - Not currently satisfied; implemented field transfer is not faithful playthrough transport.
+      - Not yet satisfied; the reliability phase (M12-M15 in plans/project-completion.md) plays story scenes, the ending and New Game+, and DS-only content after conversion.
       - One successful runtime fixture establishes only that fixture's supported scope.

@@ -1,10 +1,11 @@
 # Controlled Research Methods
 
-Use the [roadmap](../overview/roadmap.md) and
-[task board](../../plans/task-board.yaml) for work order and status, and the
+Use the [milestones](../../plans/project-completion.md) for work order and status,
+the [process](../../plans/process.md) for evidence tiers, and the
 [implementation plan](implementation-plan.md) for architecture. This document
-preserves reusable experiment methods; it is not a second roadmap. Both
-conversion directions already have real writers.
+preserves reusable experiment methods; it is not a second roadmap. Static ROM
+analysis, save comparison and gameplay are all available; pick the one that answers
+the question most directly.
 
 ## Evidence discipline
 
@@ -26,7 +27,7 @@ churn. Do not describe a contaminated pair as a single-variable experiment.
 
 MP location is solved: DS max/current MP are `+0x0C/+0x0E`; level is `u8 +0x19`.
 The [runtime corrections](runtime-mapping-corrections.md) supersede the old
-archive status interpretation. Remaining work concerns faithful behavior:
+archive status interpretation. A save-comparison method for character behavior:
 
 1. Record visible total EXP, next-level distance, level, HP/MP, learned techs,
    and attack/defense/magic defense before a battle.
@@ -43,7 +44,8 @@ The old EXP analysis grouped by MP instead of level. If those comparisons are
 needed again, use corrected level `+0x19`. [Character validation](character-fidelity-validation.md)
 has since established EXP/next-level semantics and combat fields. The earlier
 in-game save did not repair mismatches automatically, so transferred fields
-need explicit mapping and later gameplay checks.
+need explicit mapping. M9 later closed the character families on ROM parity and the
+corpus state check ([record](character-parity-validation.md)).
 
 ## Map, era, and story
 
@@ -56,11 +58,11 @@ Use the detailed [map/story fixture design](progress-map-vs-story-controlled-fix
 4. Compare corresponding SNES and DS transitions, including party availability,
    key items, era, position, and spawn validity.
 
-DS `0x204A` remains an unconfirmed one-byte era candidate; map `474` appeared
-with both `2` and `3` in the archive. DS `0x0D41` upper seven bits now have
-joined-character-mask evidence and bounded checkpoint ownership. Late
-`0x2056..0x20D2` region hypotheses remain leads, not a write contract. A
-matching progression band does not prove event-state compatibility.
+DS `0x204A` is a save-mode byte (5 world, 3 field, 2 End of Time in native saves),
+not an era; the campaign planner writes it with the location. DS `0x0D41` upper seven
+bits are the joined-character mask. Late `0x2056..0x20D2` region hypotheses remain
+leads, not a write contract. A matching progression band does not prove event-state
+compatibility.
 
 ## Names and adjacent metadata
 

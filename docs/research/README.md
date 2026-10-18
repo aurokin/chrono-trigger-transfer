@@ -2,33 +2,51 @@
 
 These notes explain how mappings were investigated. For what works now, start
 with [project status](../overview/project-status.md) and the
-[mapping matrix](../overview/mapping-matrix.md). The [roadmap](../overview/roadmap.md)
-and [task board](../../plans/task-board.yaml) set priorities; this directory
-contains no separate active work queue.
+[mapping matrix](../overview/mapping-matrix.md). The
+[milestones](../../plans/project-completion.md) set priorities; this directory
+contains no separate work queue.
+
+## Inputs to the campaign planner
+
+| Read when you need… | Record | Boundary |
+|---|---|---|
+| The boundary census behind whole-buffer story transport, and the stage-0 story report | [Story transport design](story-transport-design.md) | Offline census of 13 matched native boundaries; its staged per-window proposal was superseded by the campaign planner (M4) |
+| Meanings of DS-only bytes lost across SNES legs | [DS-only state](ds-only-state.md) | Static and save evidence; its OR-merge recommendation is implemented ([M8 record](../implementation/ds-history-validation.md)) |
+| Whether tech transfer can give or remove Spekkio's magic (`0x1E0`) against the template's story | [Magic access in the default profiles](magic-access-default-risk.md) | The guard is implemented: `*.default` keeps the template's tech unit when magic access differs; the campaign re-plans it from the source |
 
 ## Reusable evidence
 
 | Read when you need… | Record | Boundary |
 |---|---|---|
-| Exact Tata `5A → 5D` return guards and receiving gate | [Tata counter-tail plan](story-tata-counter-plan.md) | Paired native controls support the implemented table-version-11 tail; converted gameplay remains pending |
 | RAM-to-save comparison anchors | [DS runtime RAM crosswalk](ds-runtime-ram-crosswalk.md) | Recorded exact-copy regions after a normal load; not a whole-slot mirror |
 | Source-side corroboration | [SNES ROM cross-reference](snes-rom-cross-ref.md) | Links current inventory, character and location evidence |
 | Named RAM search seeds | [Action Replay code findings](action-replay-codes.md) | Historical US-code labels; ROM/runtime findings take precedence |
 | Early overlay addresses and unsuccessful searches | [NDS ROM investigation](nds-rom-analysis.md) | Historical findings; later character and story evidence supersedes its discovery questions |
-| Stage 1a story-history plan and admission traces | [Stage 1 plan](story-stage1-plan.md) | Reviewed plan for chest bits and Truce Inn NPC flags; not implemented |
-| Story/event transport census and proposed design | [Story transport design](story-transport-design.md) | Offline census of 13 matched native boundaries and a reviewed proposal; no story transport is implemented |
-| Story census from Arris Dome to the Denadoro Silver Earring, DS-only block derivability, and the next stage-2 window | [Story census: extension to Denadoro](../archive/story-census-denadoro.md) | Offline census of 9 more matched native boundaries; one derived DS bit, nothing implemented |
-| Meanings of DS-only bytes lost across SNES legs, and whether to carry them | [DS-only state](ds-only-state.md) | Static and save evidence from one chain; recommends an OR merge, nothing implemented |
-| Stage-2 prerequisite: what the undecoded SNES/DS tails and DS `0x2138`/`0x2166` are, and whether story transport must carry them | [Story stage 2 prerequisites](../archive/story-stage2-prereqs.md) | Static decode plus native saves; per-region verdicts, nothing implemented |
-| Stage-2 story plan: stage 2a (Bike Key boundary) entries, guards, code and gate, and stage 2b (Robo, Factory) open items | [Story stage 2 plan](story-stage2-plan.md) | Offline plan with both-ROM traces and whole-slot simulations; nothing implemented |
-| Stage-2c story plan: Heckran → Zenan Bridge → Zombor across the 1000 → 600 A.D. era change, the window-list guards, the `0x1EC` exclusion and its gate | [Story stage 2c plan](story-stage2c-plan.md) | Offline plan with both-ROM traces and whole-slot simulations; change S0 and the 2c window are implemented (unadvertised); its gameplay gate, which follows the 2a gate, has not run |
-| Stage-2b story plan: Robo's join (`0x37 → 0x3C`) in the extended 2300 A.D. window, pinned per-platform roster layouts, exact party-loss stripping, DS join bytes from the traced routines, and its gate | [Story stage 2b plan](story-stage2b-plan.md) | Offline plan with both-ROM traces and dry-run plans; gate step 0 recorded the same-choice rosters on both platforms; implemented in the story-crossing profiles (gameplay gate not run); the Factory stays excluded |
-| Stage-2d feasibility and plan: the story gap from Robo's join (`0x3C`) to Heckran (`0x51`), what Spekkio changes in magic access `0x1E0` and the tech plan, a window extending 2c down to `0x4E` world saves, and the smallest stage-3 step (the Spekkio hop at the End of Time save point) | [Story stage 2d plan](story-stage2d-plan.md) | Change S2 (`0x14C` template-owned) and the 2d window (`0x4E` on the 1000 A.D. map) are implemented; no native `0x4E` world save exists yet, so step 0 and the gameplay gate have not run |
-| Stage-3 feasibility and plan: which save-point (field) bytes regenerate on load, why only same-save-point hops are safe, and stage 3a, the Spekkio hop (`0x4C → 0x4D`) at the End of Time save point with the Spekkio unit, the `de1e3d1` override and the DS `0x2138` rule | [Story stage 3 plan](story-stage3-plan.md) | The DS field-state probe P0 passed; stage 3a is implemented in the story-crossing profiles (admission table version 8), unplayed; the rest of its gate needs a DS `0x4C` End of Time save aligned with B7p2 |
-| Stage-2e plan: whether a save-point template can become a world save (End of Time → Medina), why the reverse cannot arise yet, the minimal merged window (3a + 2d) with its field→world rule, and its gate | [Story stage 2e plan](story-stage2e-plan.md) | Offline plan with same-lineage native diffs, 304 DS locals boots and an in-process prototype (50/50 recorded crossing cases unchanged); implemented in the story-crossing profiles (admission table version 9), step 0 passed; its gameplay legs have not run |
-| Stage-3b census and plan: the `0x3C → 0x4C` gap (Factory, R-Series, Proto Dome rejoin, gate, End of Time before Spekkio), why only the Factory B1 and End of Time save points hold saves, and the minimal merged window (2b + 2e) with its world → save-point "arrive" rule, admission table version 10 and its gate | [Story stage 3b plan](story-stage3b-plan.md) | Offline plan, revised after review: same-lineage native diffs, live captures and an in-process prototype with per-band story masks and the Factory chests (S3). 56/56 recorded crossing cases and 81/81 replayed gate controls unchanged; both played arrive hops pass. The DS boot S0-0 passed with no fallback; implemented in the story-crossing profiles (admission table version 10, reports name stage 3b); its gameplay legs have not run |
-| Whether the default profiles' tech transfer can give or remove Spekkio's magic (`0x1E0`) against the template's story, its recorded reach and a proposed guard | [Magic access in the default profiles](magic-access-default-risk.md) | Code facts, an offline scan of 136 transport cases (none affected) and four harness sessions (magic shown before Spekkio; DS revisit restores removed magic); fix proposed, not implemented |
+| Native DS world-exit protocol for worlds `1F0` and `1F2` | [World-exit qualification protocol](ds-world-exit-qualification-plan.md) | Completed; results in the [native record](../implementation/ds-world-exit-native-validation.md) |
 | The origin of an old progression hypothesis | [DS/Steam gate alignment](ds-steam-gate-alignment.md) | Historical correlation; DS `0x0D41` now has joined-mask evidence |
+
+## Retired story profiles (history)
+
+The per-step story-history and story-crossing profiles these plans designed were retired
+on October 17, 2026, replaced by the campaign profiles. The plans stay here because the
+stage-0 story report's admission table and its code cite them.
+
+| Window | Plan |
+|---|---|
+| Stage 1a: chest bits and Truce Inn NPC flags | [Stage 1 plan](story-stage1-plan.md) |
+| Stage 2a: the Bike Key boundary | [Stage 2 plan](story-stage2-plan.md) |
+| Stage 2b: Robo's join (`0x37 → 0x3C`) | [Stage 2b plan](story-stage2b-plan.md) |
+| Stage 2c: Heckran → Zenan Bridge → Zombor | [Stage 2c plan](story-stage2c-plan.md) |
+| Stage 2d: `0x3C` → Heckran, magic at Spekkio, change S2 | [Stage 2d plan](story-stage2d-plan.md) |
+| Stage 3a: save-point bytes and the Spekkio hop | [Stage 3 plan](story-stage3-plan.md) |
+| Stage 2e: End of Time → Medina | [Stage 2e plan](story-stage2e-plan.md) |
+| Stage 3b: the `0x3C → 0x4C` gap | [Stage 3b plan](story-stage3b-plan.md) |
+| Tata `5A → 5D` return | [Tata counter-tail plan](story-tata-counter-plan.md) |
+| Summit (`60`) and Hero Medal (`66`) returns | [Summit contract](story-summit-return-contract.md), [Medal contract](story-hero-medal-return-contract.md) |
+
+Earlier research for these windows (the stage 2 prerequisites, the census to Denadoro,
+the native summit protocol, post-Hilt candidates, summit source names) is in
+[docs/archive](../archive/).
 
 Current character interpretation lives in
 [character validation](../implementation/character-fidelity-validation.md),
@@ -49,8 +67,8 @@ records an earlier intake/triage checkpoint and its then-current open questions.
   ranking unknown regions. There is no completed statistical result claimed
   here, and an archive-wide sweep is not a prerequisite for controlled fixtures.
 - [Steam archive research](steam-save-decryption/README.md) records successful
-  outer decryption and unresolved inner structures. Steam conversion is outside
-  the active SNES ↔ DS product.
+  outer decryption and unresolved inner structures. The PC release is later work
+  ([more versions](../future/phases-and-architecture.md#more-versions-of-this-game)).
 - [Deferred extensions](../future/phases-and-architecture.md) states the boundary
   for other platforms, games, savestates and blank-save synthesis.
 
@@ -58,7 +76,7 @@ records an earlier intake/triage checkpoint and its then-current open questions.
 
 A research lead is not permission to write a field. Promotion requires
 independent semantic evidence, explicit planner/profile ownership, focused
-preservation checks and gameplay validation where interpretation affects play.
+preservation checks and gameplay where interpretation affects play.
 Use the [controlled research methods](../implementation/reverse-engineering-plan.md)
 and [open-question catalog](../implementation/open-questions-and-experiments.md).
 

@@ -3,32 +3,30 @@
 ## Project State
 
 - Python package managed with `uv`; CLI entry point is `ct-convert`.
-- Goal: faithful Chrono Trigger SNES <-> DS transport; both directions currently transfer partial state.
+- Goal: faithful Chrono Trigger SNES <-> DS continuation of the shared campaign, in both directions.
 - Patch only one selected slot in a target template; preserve unowned bytes.
-- Both directions transfer confirmed characters, guarded tech state, inventory, names, resources, and time; default party writes only reorder the same active members.
-- The `*.default` profiles preserve the template's story/location progression and party availability.
-- The default profiles are the campaign profiles (`chrono_trigger.{ds,snes}.campaign`, `planners/campaign_story.py`); story progress travels through them: world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`). The per-step story-history/crossing profiles were retired on 2026-10-17. Other experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md`.
-- Milestones and the definition of done are in `plans/project-completion.md`.
+- The default profiles are the campaign profiles (`chrono_trigger.{ds,snes}.campaign`, `planners/campaign_story.py`). They carry the source's whole story state with the player state: world saves and save-point field saves through counter `D6`, validated on the sample corpus (`data/sample_corpus.json`).
+- The `*.default` profiles keep the template's story, location and party availability and move player state only; their party writes only reorder the same active members.
+- The per-step story-history/crossing profiles were retired on 2026-10-17. Other experimental profiles own recorded families only; see `docs/overview/mapping-matrix.md`.
+- Milestones and the definition of done are in `plans/project-completion.md`; the reliability phase (M12–M15) is played now.
 - Keep multi-game support out of scope.
 
 ## First Read
 
-- `plans/process.md` (how work is done and validated; binding for runtime work)
+- `plans/process.md` (how work is done and validated; binding)
 - `plans/handoff.md`
 - `plans/project-completion.md`
 - `README.md`
 - `docs/INDEX.md`
-- `docs/overview/project-status.md`
-- `docs/overview/roadmap.md`
 
 ## Read On Demand
 
-- Architecture and ownership: `docs/overview/conversion-strategy.md`, `docs/overview/mapping-matrix.md`
-- Runtime evidence and completed protocols: `docs/implementation/evidence-guide.md`
+- Status and architecture: `docs/overview/project-status.md`, `docs/overview/conversion-strategy.md`, `docs/overview/mapping-matrix.md`
+- Playing the game: `docs/implementation/playthrough-guide.md`, `docs/implementation/runtime-harness.md`
+- Evidence records: `docs/implementation/evidence-guide.md`
 - Format details: `docs/reference/file-format-snes.md`, `docs/reference/file-format-ds.md`
 - Data model: `docs/reference/canonical-ir.md`, `schemas/`
 - Implementation contracts: `docs/implementation/implementation-plan.md`, `docs/implementation/test-plan.md`, `docs/implementation/mismatch-policy.md`
-- Future-only work: `docs/future/`
 
 ## Local Data Boundary
 
@@ -47,7 +45,8 @@
 
 ## Process Rules
 
-- Follow `plans/process.md`: T0 checks on every commit; T1/T2 before runtime play; T3 gameplay (any length, battles included) starts from a written question.
+- Follow `plans/process.md`. Run the T0 checks below before every commit.
+- Gameplay (T3) is ordinary evidence: play any part of the game, battles included, from a written question in `plans/playthroughs.md`. Runtime sessions are evidence and are never deleted.
 - Evidence per milestone is one page of Markdown plus JSON in `data/`.
 - Overwrite `plans/handoff.md` (under 80 lines) at the end of a session; do not add dated handoffs.
 - Work on master or same-day branches; push master at session end. Close emulator processes when done.
@@ -55,10 +54,10 @@
 ## Useful Commands
 
 - Search paths/text: `rg "pattern" .`
-- Inspect repo shape: `find . -maxdepth 3 | sort`
 - Review current changes: `git status --short`
 - Lint: `uv run ruff check src tests docs`
 - Typecheck: `uv run basedpyright`
 - Complexity: `uv run xenon --max-absolute C --max-modules B --max-average A src tests`
 - Test: `uv run pytest -q` (private-save tests read `local-data/` or `SAVECONV_LOCAL_DATA`; check coverage with `SAVECONV_LOCAL_DATA=/nonexistent` too)
+- GitHub CI is manual-only; these checks run locally.
 - Runtime sessions: `uv run python -m saveconv.games.chrono_trigger.runtime_cli --help`; see `docs/implementation/runtime-harness.md`

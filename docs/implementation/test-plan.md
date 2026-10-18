@@ -1,10 +1,10 @@
 # Test plan
 
-Both directions implement partial transport into a selected target slot. Tests
-must prove their declared writes and preservation boundaries. Passing unit tests,
-coverage and static checks does not establish successful gameplay continuation.
-The [mapping matrix](../overview/mapping-matrix.md) defines current ownership;
-[campaign acceptance](../../plans/archive/campaign-transport.md) tracks the missing proof.
+Tests must prove each conversion's declared writes and preservation boundaries.
+Passing unit tests, coverage and static checks does not establish successful gameplay
+continuation; the [process](../../plans/process.md) defines the other tiers (paired
+differential, load smoke, gameplay). The [mapping matrix](../overview/mapping-matrix.md)
+defines current ownership.
 
 ## Repository checks
 
@@ -88,20 +88,21 @@ results against recorded fixture expectations. Neither operates an emulator or
 proves capture origin, process freshness or gameplay success. Missing capture
 bytes must not be reconstructed from a save.
 
-## Gameplay acceptance
+## Gameplay
 
-Follow the [isolated runtime protocol](retroarch-runtime-validation.md). For each
-new supported checkpoint, record the native controls, conversion, independent
-byte-boundary review, target gameplay action, normal game save and fresh-process
-reload. Record both directions and the exact game/core/input versions.
+Play converted saves with the [playthrough guide](playthrough-guide.md) and the
+[runtime harness](runtime-harness.md); the [runtime validation record](retroarch-runtime-validation.md)
+qualifies the emulator build. A played result records the source and template, the
+conversion, what was played, a normal game save and a fresh-process reload, the
+conversion back where the question asks for it, and the exact game, core and input
+versions.
 
 A visible slot or successful load alone is insufficient. Exercise the relevant
-party, inventory, combat, story or reward behavior; compare all captured bytes
-and investigate differences. Keep fixture-specific observed differences separate
-from exact equality, and do not promote them into blanket acceptance masks.
+party, inventory, combat, story or reward behavior; compare captured bytes and
+investigate differences. When something differs from the native game, play the native
+source with the same inputs as a control. Keep fixture-specific observed differences
+separate from exact equality, and do not promote them into blanket acceptance masks.
 
-Current bounded results are linked from the [evidence guide](evidence-guide.md).
-The recorded first-return/trial/parcel block is complete; remaining household,
-broader character and later campaign acceptance stay on the
-[task board](../../plans/task-board.yaml). No unit-test or emulator result
-establishes arbitrary campaign transport.
+Results are recorded in `data/playthrough_results.json` and linked from the
+[evidence guide](evidence-guide.md); remaining questions are in the
+[milestones](../../plans/project-completion.md).

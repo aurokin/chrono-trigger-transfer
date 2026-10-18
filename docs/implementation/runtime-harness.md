@@ -1,6 +1,6 @@
 # Runtime harness
 
-[Evidence guide](evidence-guide.md) · [Runtime control contract](retroarch-runtime-validation.md) · [Reload checker](runtime-reload-validation.md)
+[Playthrough guide](playthrough-guide.md) · [Evidence guide](evidence-guide.md) · [Runtime control contract](retroarch-runtime-validation.md) · [Reload checker](runtime-reload-validation.md)
 
 The harness runs owned, isolated RetroArch sessions for gameplay evidence from an
 ordinary shell. It replaces the per-experiment launch, boot, capture, save and
@@ -10,8 +10,11 @@ PNG files that an agent or reviewer can open directly. An agent with computer us
 may watch the window, but it must not type into it; every keyboard hotkey is
 unbound.
 
-The harness records what happened. It does not decide whether a scenario passed.
-Route inputs, expectations and acceptance remain each experiment's responsibility.
+The harness records what happened. It does not decide whether a scenario passed;
+the question being played sets the route and the pass rule. For playing the game
+(battles, dialogue, in-game saves), use the [playthrough guide](playthrough-guide.md)
+and `scripts/play.py` on top of these commands. Several sessions can run at once,
+each in its own directory with its own port.
 
 Commands hold the controlled session's lock. A reload holds both the parent
 lock and the new child's lock through launch and boot, so another command cannot

@@ -1,19 +1,19 @@
 # Evidence guide
 
-[Current status](../overview/project-status.md) summarizes acceptance;
-[this catalog](#character-behavior-and-learning) leads to the supporting detail.
-Use the [roadmap](../overview/roadmap.md) for future priority, not the next-step
-sections of a dated experiment.
+[Current status](../overview/project-status.md) summarizes acceptance; this catalog
+leads to the supporting records. [Milestones](../../plans/project-completion.md) set
+priority, not the next-step sections of a dated record.
 
 ## How to read the records
 
 | Evidence | What it establishes | What it does not establish |
 |---|---|---|
 | Code tests and schemas | Declared software contracts and rejection/preservation behavior | Native game interpretation |
-| ROM/script traces | Bounded producers, consumers and semantics on inspected versions | Successful converted gameplay |
+| ROM/script traces | Producers, consumers and semantics on inspected versions | Successful converted gameplay by itself |
+| Paired differential and load smoke | Conversions match native saves at corpus points; outputs load, save and reload | Scenes played after the conversion |
 | Offline conversion/reload checks | Reproducible hashed inputs and byte comparisons | Capture origin, process freshness or actions being played |
 | Native controls | Ordinary game behavior on recorded histories | Converted behavior |
-| Converted continuations and actual returns | Observed behavior and save/reload on the recorded route | Arbitrary saves, versions, characters or campaign coverage |
+| Converted continuations and actual returns | Observed behavior and save/reload on the recorded route | Arbitrary saves, versions or routes |
 
 Reports retain failed attempts and qualifications. Older status/MP/EXP hypotheses
 are superseded by character/runtime evidence; their historical measurements are
@@ -22,6 +22,22 @@ local snapshot, not a promise that a linked living Markdown page never changes.
 Raw payloads stay under ignored `local-data/`; machine-readable records in `data/`
 contain the publishable map and expectations.
 
+## Campaign transport
+
+- [Campaign differential and load smoke](campaign-differential-validation.md): T1 on
+  every corpus pair, T2 through `D6`, save-point saves and the derived DS bytes
+  (M3–M6). Data: [sample corpus](../../data/sample_corpus.json),
+  [smoke results](../../data/campaign_smoke_results.json).
+- [DS-only history](ds-history-validation.md): what the sidecar carries across a SNES
+  leg and how it merges back (M8).
+- [Character parity](character-parity-validation.md): both ROMs apply the same rules to
+  character state, and every corpus conversion carries the true state (M9).
+- [Epoch state](epoch-state-validation.md): the Epoch/Dactyl block decoded and carried,
+  then flown after conversion in both directions (M11).
+- [Playthrough results](../../data/playthrough_results.json): reliability-phase play
+  after conversion (M11–M15), one record per question in
+  [playthroughs.md](../../plans/playthroughs.md); method in the
+  [playthrough guide](playthrough-guide.md).
 
 ## Character behavior and learning
 
@@ -29,9 +45,9 @@ contain the publishable map and expectations.
   historical Cathedral experiment, completed bounded stages and manual-fixture limitations.
 - [Character fidelity validation](character-fidelity-validation.md):
   current EXP, level-growth, base/effective HP, combat stats, and inventory evidence.
-- [Character behavior matrix](../../data/character_behavior_matrix.json): eleven
-  planned effect and progression families, qualified existing evidence, native
-  prerequisites and measurable converted acceptance gates.
+- [Character behavior matrix](../../data/character_behavior_matrix.json): the eleven
+  effect and progression families, closed by M9 on ROM parity and the corpus state
+  check ([record](character-parity-validation.md)).
 - [Early-party runtime validation](early-party-runtime-validation.md):
   converted Cyclone/Aura/Aura Whirl learning and use, native sword controls,
   saved weapon exchanges and actual game-written return trips.
@@ -58,37 +74,62 @@ contain the publishable map and expectations.
 - [DS-first six-switch chain](ds-switch-chain-validation.md): six switches
   starting on DS; the sidecar restores full-width names on every return hop and
   player state never drifts.
-- [Nine-hop story chain](story-chain-validation.md): one SNES-first family carries
-  the recorded story boundaries from the 2300 A.D. arrival through Zombor.
-  Immutable normal saves link the hops; isolated receiving checks, failed
-  attempts and limits on exact input replay remain explicit.
 - [Native Marle Silver Earring observation](native-marle-silver-observation.md):
   second-wearer equip/healing cycles on native controls, both direct conversions
   and both actual game-written returns, each normally saved and freshly reloaded.
-  Original failures are retained; growth, Gold Earring and caps remain open.
+  Original failures are retained; growth, Gold Earring and caps were settled later by M9 from ROM code.
 - [Silver Earring HP accessory](hp-accessory-validation.md): native Silver
   Earring controls on both platforms, both direct conversions and both actual
   returns, separating base, effective and current HP through equip, healing,
   removal clamping and growth.
+- [Slash use after conversion](tech-use-validation.md): a learned but unused
+  damage technique used in battle on every route, with declared MP cost and
+  damage.
+- [Power Glove accessory exchange](accessory-effect-validation.md): a
+  chest-acquired accessory moved between Crono and Marle on every route, with
+  recomputed stats; no accessory is sold on SNES.
+- [Marle growth and first technique](marle-growth-validation.md): Marle level
+  5 → 6 with Aura and Aura Whirl on every route. It confirms that the saved EXP
+  countdown, not total EXP, decides a level, and that a learning battle deducts
+  its TP award twice.
+- [Name-codec validation](name-codec-validation.md): blank-name
+  dialogue failures, platform-specific encoding and corrected runtime gates.
+
+## Native controls and corpus inputs
+
+Native play on each platform, kept as corpus inputs and controls. None grants
+conversion ownership by itself.
+
 - [Native DS campaign](native-campaign-ds.md): ordinary play from the prison to
   the Denadoro Silver Earring with frozen, freshly reloaded saves at all seven
   story boundaries.
 - [Native SNES campaign](native-campaign-snes.md): ordinary play from the prison
   to the Denadoro Silver Earring with a frozen, freshly reloaded save at each of
   seven story boundaries.
+- [Native SNES Denadoro summit](native-denadoro-summit-snes-validation.md) and [DS summit](native-denadoro-summit-ds-validation.md), with completed-summit revisits on [SNES](native-denadoro-summit-snes-consumer-validation.md) and [DS](native-denadoro-summit-ds-consumer-validation.md): counter `60`.
+- [Native Hero Medal controls](native-hero-medal-validation.md): `60 → 66` on both platforms.
 - [Native SNES Bent Hilt](native-bent-hilt-snes-validation.md): `66 → 69` award, world save/fresh reload, Frog no-repeat and unsaved world return, with retained harness and visual-protocol qualifications.
+- [Native DS Bent Hilt](native-bent-hilt-ds-validation.md): `66 → 69` award, world Save32 and fresh reload.
 - [Native SNES Melchior examination](native-melchior-examination-snes-validation.md): observed `69 → 6C`, game-written world Save34 and fresh-process reload with ten persisted regions exact. Runtime locals remain separate; DS, no-repeat, repair and converted consumers are unverified.
 - [Native DS Hilt revisit](native-hilt-postvisit-ds-validation.md), [native DS Melchior examination](native-melchior-examination-ds-validation.md) and [DS post-load](native-melchior-postload-ds-validation.md): DS world Save33/Save34/Save35 with fresh reloads, reaching story `6F`.
 - [Native SNES prehistory and Ayla](native-prehistory-ayla-snes-validation.md): SNES world saves Save38–Save41 at story `78`–`7B` with strict fresh reloads. These are corpus inputs (M2), not conversion ownership.
 - [Native Tata controls](native-tata-validation.md): independent SNES and DS
   `5A` → `5D` scene chains, world saves and fresh reloads, with chest/Gauntlet
   flags unchanged. These native controls grant no conversion ownership.
-- [Tata actual returns](story-tata-transport-validation.md) and the story
-  crossing and history records below were made under the per-step story profiles
-  retired on October 17, 2026; they stand as history. Tata: both sidecar-backed
+
+## Retired story profiles (history)
+
+These were played under the per-step story-history and story-crossing profiles,
+retired on October 17, 2026; every input they were validated on converts under the
+campaign profiles. Research behind them is in the [research guide](../research/README.md).
+
+- [Nine-hop story chain](story-chain-validation.md): one SNES-first family carries
+  the recorded story boundaries from the 2300 A.D. arrival through Zombor.
+  Immutable normal saves link the hops; isolated receiving checks, failed
+  attempts and limits on exact input replay remain explicit.
+- [Tata actual returns](story-tata-transport-validation.md): both sidecar-backed
   orders at the exact `5A → 5D` tail, with normal saves, all mapped reload regions
-  and three reachable consumers. Original `086`, audio and later progression
-  remain unverified; raw512 and learned-tech guards are reported separately.
+  and three reachable consumers.
 - [Story crossing stage 2b](story-crossing-2b-validation.md): Robo's join
   carried across platforms in both directions, with in-game party, battle,
   swap and play-on checks.
@@ -112,23 +153,13 @@ contain the publishable map and expectations.
 - [Story history stage 1a](story-history-validation.md): chest and NPC-flag
   history carried across a switch and back in both directions, with no second
   pickup and all ten negative controls rejected.
-- [Slash use after conversion](tech-use-validation.md): a learned but unused
-  damage technique used in battle on every route, with declared MP cost and
-  damage.
-- [Power Glove accessory exchange](accessory-effect-validation.md): a
-  chest-acquired accessory moved between Crono and Marle on every route, with
-  recomputed stats; no accessory is sold on SNES.
-- [Marle growth and first technique](marle-growth-validation.md): Marle level
-  5 → 6 with Aura and Aura Whirl on every route. It confirms that the saved EXP
-  countdown, not total EXP, decides a level, and that a learning battle deducts
-  its TP award twice.
-- [Name-codec validation](name-codec-validation.md): blank-name
-  dialogue failures, platform-specific encoding and corrected runtime gates.
 
 ## Runtime methods and foundational checks
 
-- [Live world-exit routing](live-world-navigation-validation.md): current native flags and exact selected matcher, exercised on preserved SNES/DS USA world `1F1` saves. Other DS worlds and unvisited-world lookahead remain limited; this adds no save ownership.
-
+- [Live world-exit routing](live-world-navigation-validation.md): current native flags and exact selected matcher, exercised on preserved SNES/DS USA world `1F1` saves.
+- [Native DS world exits](ds-world-exit-native-validation.md) and the [production reader](ds-world-exit-reader-validation.md): DS worlds `1F0` and `1F2` entry and return.
+- [Native DS world flag `02`](ds-world-mode-read-validation.md): the saved DS world flag the world-save predicate accepts.
+- [Native DS walk level](ds-native-walk-level-validation.md): the retained walk-level byte navigation reads.
 - [Runtime mapping corrections](runtime-mapping-corrections.md):
   current HP/MP/level, accuracy/evasion, and equipment evidence.
 - [Runtime validation](retroarch-runtime-validation.md): isolated
@@ -137,9 +168,10 @@ contain the publishable map and expectations.
   common SNES/DS checker for hashed saves, captured regions and exact exceptions.
 - [Reload regression results](../../data/runtime_reload_validation.json): five
   historical cases, 36 regions; offline evidence reproduction only.
-- [Real-save validation](real-save-validation.md)
+- [Real-save validation](real-save-validation.md): early real-save parsing checks.
 - [Historical status-block validation](status-block-validation.md):
   superseded interpretations retained for provenance.
+
 ## Checkpoints, inventory and retained history
 
 - [Cathedral checkpoint validation](cathedral-checkpoint-validation.md):
@@ -152,8 +184,8 @@ contain the publishable map and expectations.
   11 offline cases, immediate save/reload and castle/Marle/battle acceptance in both
   directions, including completed converted Cathedral revisits.
 - [Fair and trial history](fair-history-validation.md):
-  shared resource read mappings, independently traced jury rules, and remaining
-  native-control and transport gates.
+  shared resource read mappings and independently traced jury rules; the campaign
+  carries this history with the event buffer (M9).
 - [Native fair controls](../../data/fair_history_native_controls.json): deliberate
   Pendant-order histories, ordinary saves and bounded exact reload comparisons.
 - [Expanded native fair controls](../../data/fair_milestone_native_controls.json):
@@ -168,8 +200,8 @@ contain the publishable map and expectations.
   exact-reference ownership and completed native/converted trial and parcel routes,
   including actual returns in both orders.
 - [Household update audit](../../data/household_fair_update_evidence.json):
-  shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs;
-  qualified map-entry clearing and remaining native household acceptance.
+  shared fair-map and prize-reward arithmetic, interpreter widths and bounded inputs,
+  with qualified map-entry clearing.
 - [Silver Points and household contract](silver-points-transport-validation.md):
   native currency caps, guarded conversion and actual game-written
   returns in both platform orders, scene-cache hazards and story-dependent household exclusions.
@@ -223,9 +255,11 @@ contain the publishable map and expectations.
   static evidence complemented by the separate native trial controls above.
 - [Post-Marle boundary audit](../../data/post_marle_checkpoint_audit.json):
   observed counter/party change, retained metadata and trial-history blockers.
+
 ## Progression and historical archive analysis
 
 - [Progress validation](progress-validation.md)
+- [Historical non-manual research pass](non-manual-research-pass.md)
 - [Archive corpus summary](archive-corpus-summary.md)
 - [Historical MP archive pass](status-mp-archive-pass.md)
 - [Historical EXP archive pass](status-exp-archive-pass.md)
@@ -236,8 +270,9 @@ contain the publishable map and expectations.
 ## Completed work protocols
 
 These preserve the experiment design and execution history. They are not active
-instructions to repeat the work or launch runtimes.
+instructions.
 
+- [Per-scene campaign protocol](../../plans/archive/campaign-transport.md), superseded October 16, 2026
 - [Repeated inventory](../../plans/archive/repeatable-transport.md)
 - [Rescue](../../plans/archive/rescue-transport.md)
 - [Early party](../../plans/archive/early-party-transport.md)
@@ -245,4 +280,4 @@ instructions to repeat the work or launch runtimes.
 
 The [research guide](../research/README.md) covers ROM/corpus investigations and
 deferred Steam work. [Fixture provenance](fixture-provenance.md) describes local
-inputs; [testing](test-plan.md) describes software and runtime acceptance gates.
+inputs; the [test plan](test-plan.md) describes software checks and played results.

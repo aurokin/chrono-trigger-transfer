@@ -1,45 +1,51 @@
 # Roadmap
 
-Updated October 16, 2026. [Current status](project-status.md) ·
+Updated October 17, 2026. [Current status](project-status.md) ·
 [Milestones](../../plans/project-completion.md) · [Process](../../plans/process.md)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation with explicit
-handling of platform differences.
+handling of platform differences. The [milestones](../../plans/project-completion.md)
+are the checklist; this page explains the strategy behind them.
 
 ## Strategy
 
 Story progress is transported as a whole, not one scene at a time. The event
-buffer has the same 512-byte layout on both platforms, and no
-platform-specific flag encoding has been found through Denadoro. One campaign
-planner owns that buffer, plus locations, party availability and keys. The
-work that remains is classifying the exceptions: excluded and scene bytes,
-DS-only state, and keys that map by item rather than position.
+buffer has the same 512-byte layout on both platforms. One campaign planner owns
+that buffer, plus locations, party availability, keys and the Epoch, and derives the
+DS join and era bytes from their DS ROM writers. DS-only state the SNES cannot hold
+travels in the restoration sidecar.
 
-Correctness comes from a corpus of paired native saves across the whole game:
+Evidence comes from four sources, chosen by which answers a question best:
 
-- T1: offline diffs against the native save at the same point.
-- T2: automated load smoke tests.
-- T3: targeted gameplay only where those two leave a question.
+- Static analysis of both ROMs: the writers and readers of each byte.
+- T1: offline diffs against native saves at the same story point.
+- T2: automated load, save and fresh-reload smoke tests over the corpus.
+- T3: gameplay after a conversion, battles and long stretches included.
 
-[process.md](../../plans/process.md) defines the tiers and budgets.
+[process.md](../../plans/process.md) defines the tiers.
 
 ## Order of work
 
-1. **Corpus (M2) and differential harness (M3).** Measure how far a wholesale copy
-   already is from native at each sample point before writing the planner.
-2. **Campaign planner for world saves (M4)** and **load smoke (M5)**.
-3. **Other save kinds (M6)**, then **retire the per-step planners (M7)**.
-4. **DS-only policy (M8)** and **character/household families (M9)**.
-5. **Release (M10).**
+1. **Done (M1–M11, M16).** Corpus, differential, campaign planner for world and
+   save-point saves, load smoke, retirement of the per-step planners, DS-only policy,
+   character and household families, release checks, Epoch state, and engineering
+   (installed-package, cross-platform and fuzz tests).
+2. **Reliability phase (M12–M15), in play now.** Story scenes after a conversion at
+   12–16 points, the ending and New Game+, DS-only content after a round trip, and a
+   native first-cycle DS run of the late game so that T1 covers `6C`–`D6`.
+3. **Independent review (M17)** after the reliability phase.
+4. **Later: more game versions** (Japanese SNES, Japanese and European DS, PC and
+   mobile), working from battery saves only.
 
-## What “trustworthy and complete” means
+<a id="what-trustworthy-and-complete-means"></a>
 
-| Milestone | Release claim |
+## Release claims
+
+| Stage | Claim |
 |---|---|
-| Bounded experimental tool (current) | Partial fields and recorded story steps through `66` |
-| Campaign experimental (after M5) | Story transport at any world save across the corpus, T1/T2-verified |
-| Shared-campaign completion (after M9) | All save kinds, DS-only policy, character families |
-| Release (M10) | Independently reproduced advertised scope on declared versions |
+| Now | Campaign transport at any world or save-point save through `D6`, T1/T2-verified on the corpus; Epoch flight and one story stretch played after conversion |
+| After M12–M15 | Story consumers, the ending and New Game+, and DS-only content play correctly after a conversion |
+| After M17 | An independent review's findings are fixed; publishing a release is the user's call |
 
-Other games, Steam as a shipping target, a GUI and generalized plugin architecture
-are out of scope. See [future notes](../future/phases-and-architecture.md).
+Other games, savestate conversion, a GUI and a generalized plugin architecture are
+out of scope. See [future notes](../future/phases-and-architecture.md).

@@ -39,9 +39,10 @@ Absent or unconfirmed individual source fields remain preserved. Inventory
 counts above 99 clamp with loss; malformed inventories or a combined result
 beyond 256 entries block bag writes.
 
-Transferred equipment and stats still coexist with template story and
-party-availability state. Consult [character validation](character-fidelity-validation.md)
-for runtime evidence and the [roadmap](../overview/roadmap.md) for remaining acceptance work.
+Under the `*.default` profiles, transferred equipment and stats coexist with the
+template's story and party-availability state; the campaign profiles carry the
+source's. Consult [character validation](character-fidelity-validation.md) for runtime
+evidence and the [milestones](../../plans/project-completion.md) for remaining work.
 
 ## Explicit profile exceptions
 

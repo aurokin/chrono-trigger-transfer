@@ -1,8 +1,10 @@
 # Inventory Transport Contract
 
-The default SNES → DS profile owns the five ordinary DS inventory category arrays
+The `ds.default` SNES → DS profile owns the five ordinary DS inventory category arrays
 when source and template inventories decode cleanly. The key-item array remains
-byte-identical to the template, matching its preserved story state. The conservative `safe_v1`
+byte-identical to the template, matching its preserved story state. The campaign
+profiles (the defaults) build on the source-exact profiles below and also rewrite key
+items from the source ([mapping matrix](../overview/mapping-matrix.md#experimental-campaign-story)). The conservative `safe_v1`
 profile preserves inventory. Reverse inventory uses a separate implemented policy: shared ordinary source
 items replace template ordinary items, while template key items and opaque IDs
 remain. See [reverse representability](reverse-representability.md).
@@ -140,7 +142,7 @@ repeatable playthrough or correct effects for every item.
 - Only explicit inventory writes and the selected checksum change.
 
 These tests establish merge behavior; gameplay and story consequences need
-controlled in-game evidence under the [implementation plan](implementation-plan.md).
+in-game evidence under the [implementation plan](implementation-plan.md).
 
 Strict-profile regressions additionally cover complete item depletion, preserved
 key byte positions, source and target raw anomalies, and refusal to write a

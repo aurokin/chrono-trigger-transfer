@@ -46,20 +46,22 @@ Neither a permissive policy nor a sidecar gives an unconfirmed field meaning.
 
 | Choice | Effect |
 |---|---|
-| Manual forward `safe_v1` | Narrow names/resources/party profile |
-| Broader `default` profiles | Confirmed characters, guarded tech state, ordinary inventory and time, with direction-specific policies |
+| `campaign` profiles (the defaults) | The source's whole story state (events, location, party availability, keys, Epoch) with its player state; DS-only bytes derived, template-owned or sidecar-restored |
+| `default` profiles | Confirmed characters, guarded tech state, ordinary inventory and time, with direction-specific policies; story stays with the template |
+| Forward `safe_v1` | Narrow names/resources/party profile |
 | `source_inventory` profiles | Exact shared ordinary bag counts; reject uncertain raw inventory; retain template keys |
-| Experimental profiles | Only recorded Cathedral/rescue, cat/candy or Silver Points families, under coupled guards |
+| Experimental profiles | Only recorded Cathedral/rescue, cat/candy, Silver Points or household families, under coupled guards |
 
 Default forward inventory merges, retaining destination items absent from the
 source. Default reverse inventory replaces shared ordinary counts and preserves
 template keys/opaque IDs. Equipment is separate from bag quantities; do not
 subtract equipped copies. See the [inventory contract](../implementation/inventory-merge-design.md).
 
-Default party writes reorder the same unique active members at their native
-positions, preserving inactive identities. General membership, story and
-location changes remain target-owned. The [mapping matrix](mapping-matrix.md)
-defines experimental exceptions; matching a map or counter is insufficient.
+Under the `default` profiles, party writes reorder the same unique active members
+at their native positions, preserving inactive identities, and membership, story and
+location stay with the target. The campaign profiles carry them from the source. The
+[mapping matrix](mapping-matrix.md) defines each profile's exact surface; for the
+experimental profiles, matching a map or counter is insufficient.
 
 ## Mismatches and reports
 
@@ -88,12 +90,12 @@ and [reverse representability](../implementation/reverse-representability.md).
 
 Writers preserve every byte outside their plan and the selected checksum,
 including other slots, DS headers/tails and unknown name-stride bytes. The DS
-writer validates the selected slot; the SNES writer currently validates all
-three template checksums. A native-loadable unused SNES slot may therefore need
-a separately prepared valid template. Do not silently repair or replace inputs.
+and SNES writers require a valid checksum in the selected slot only; empty or
+invalid other slots stay byte-identical. Do not silently repair or replace inputs.
 
 Tests and offline fixtures establish declared writes and preservation. Static
-traces establish bounded meanings. Native controls and converted gameplay establish
-the played scenario. Promotion to broader ownership needs the corresponding
-[evidence](../implementation/evidence-guide.md), including actual game-written
-return legs when claiming repeated transport.
+traces establish byte meanings. The paired differential and load smoke check
+conversions against native saves across the corpus. Native controls and converted
+gameplay establish the played scenario. Promotion to broader ownership needs the
+corresponding [evidence](../implementation/evidence-guide.md), including actual
+game-written return legs when claiming repeated transport.

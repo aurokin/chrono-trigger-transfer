@@ -96,9 +96,10 @@ Use `usage` to separate:
 ## Existing corpus and new experiments
 
 Public SNES raw `.srm` intake and DS archive analysis supplied the initial
-regression corpus. New experiments should follow the [roadmap](../overview/roadmap.md)
-and use controlled native actions, normal saves and fresh-process reloads.
-More uncontrolled archive files alone do not establish new write ownership.
+regression corpus. The campaign work uses the sample corpus
+(`data/sample_corpus.json`; see the [process](../../plans/process.md#sample-corpus)).
+New native saves come from controlled actions, normal saves and fresh-process
+reloads. More uncontrolled archive files alone do not establish new write ownership.
 
 The current local seed set lives at:
 - `local-data/saves/chrono-trigger-snes/public-archives/fixtures.manifest.json`

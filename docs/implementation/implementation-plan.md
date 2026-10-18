@@ -2,8 +2,8 @@
 
 This page defines the architecture and how to extend it. For completed work and
 next priorities, read [project status](../overview/project-status.md) and the
-[roadmap](../overview/roadmap.md). The [task board](../../plans/task-board.yaml)
-is the completion ledger; dated experiments are in the [evidence guide](evidence-guide.md).
+[milestones](../../plans/project-completion.md); dated experiments are in the
+[evidence guide](evidence-guide.md).
 
 ## Module responsibilities
 
@@ -27,10 +27,12 @@ under `games/chrono_trigger/`, not in generic byte utilities.
   selected-slot bytes, headers, tails and wrapper metadata.
 - Apply only explicit accepted plan writes. Writers do not infer mappings or
   choose policy. Rejection must not leave a partial conversion output.
-- Default story, location, keys and party availability remain target-owned.
-  Default party writes reorder the same unique active members only.
-- Transfer coupled character/tech state coherently. Experimental progression
-  and history profiles additionally require their complete player-state plan.
+- Story, location, keys and party availability move as a whole only under the
+  campaign profiles (the defaults); the other experimental profiles own narrow
+  recorded checkpoints. Under the `*.default` profiles they stay with the target,
+  and party writes reorder the same unique active members only.
+- Transfer coupled character/tech state coherently. Story-carrying profiles
+  additionally require their complete player-state plan.
 - Ordinary inventory follows the selected profile's policy. Exact ordinary
   counts do not establish portable key/event history.
 - Unknown bytes remain unknown. A new fingerprint reference requires evidence;
@@ -43,26 +45,25 @@ The [mapping matrix](../overview/mapping-matrix.md),
 
 ## Promote one supported behavior at a time
 
-1. Define the intended behavior and a bounded acceptance scenario. Record what
-   remains outside it and obtain native controls with known ancestry.
-2. Establish meanings using producers/consumers and controlled differences.
+1. State the intended behavior and the question that would show it works, with
+   what stays outside it.
+2. Establish meanings from both ROMs (writers and readers) and native saves.
    Account for coupled keys, events, roster, locations and effective stat caches.
-3. Independently review the ownership assumption before implementing a costly
-   new boundary. Keep rejected hypotheses and raw evidence locally.
-4. Add only the supported map/profile/planner writes. Keep adapters, planners,
+3. Add only the supported map/profile/planner writes. Keep adapters, planners,
    writers and direction orchestration separate; avoid speculative abstractions.
-5. Test meaningful mappings, failure paths, checksums and preservation outside
-   independently declared allowed regions. Review the operator report too.
-6. Perform the relevant native and converted gameplay checks, including normal
-   saving, fresh-process reload and actual game-written return ancestry.
-7. Publish the achieved scope and limitations, then update status and acceptance
-   criteria. A failed runtime step remains failed even if offline checks pass.
+4. Test meaningful mappings, failure paths, checksums and preservation outside
+   independently declared allowed regions (T0). Check the corpus differential and
+   load smoke (T1/T2) and review the operator report.
+5. Play the behavior where it affects play (T3): normal saving, fresh-process
+   reload and, for repeated transport, actual game-written returns.
+6. Publish the achieved scope and limits, then update status. A failed runtime
+   step remains failed even if offline checks pass.
 
-The [campaign protocol](../../plans/archive/campaign-transport.md#gate-for-every-new-progression-family)
-expands the gameplay gate. The [runtime method](retroarch-runtime-validation.md)
-and [reload checker](runtime-reload-validation.md) separate observation from
-reproducible byte comparison. Template ranking and parser agreement do not
-substitute for these steps.
+The [process](../../plans/process.md) defines the tiers; the
+[playthrough guide](playthrough-guide.md) and [runtime harness](runtime-harness.md)
+cover play, and the [reload checker](runtime-reload-validation.md) reproduces byte
+comparisons offline. Template ranking and parser agreement do not substitute for
+these steps.
 
 ## Verification and delivery
 

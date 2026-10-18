@@ -1,11 +1,13 @@
 # Project status
 
-Updated October 17, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md)
+Updated October 17, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
+[Milestones](../../plans/project-completion.md)
 
-**Working partial transport; complete playthrough fidelity and independent release
-acceptance remain unfinished.** The implementation patches a selected template
-slot in either direction. By default the campaign profiles carry the source's story,
-location and party with the player state; the `*.default` profiles keep the template's.
+**Campaign transport is the default and passes the paired differential and load smoke
+through `D6`; play after a conversion (M12–M15) and an independent review (M17) remain.**
+The implementation patches a selected template slot in either direction. By default the
+campaign profiles carry the source's story, location and party with the player state; the
+`*.default` profiles keep the template's.
 
 ## Implemented capabilities
 
@@ -14,9 +16,8 @@ gameplay interaction has been tested. See the [mapping matrix](mapping-matrix.md
 for offsets and guards, and the [operator guide](../implementation/operator-guide.md)
 for exact profile selection.
 
-Since October 17, 2026 the default profiles are the campaign profiles, which continue the
-source playthrough. The table below describes the `*.default` profiles, which keep the
-template's story; the campaign profiles add the last two rows' source state.
+The table describes the `*.default` profiles, which keep the template's story; the
+campaign profiles (the defaults) add the last two rows' source state.
 
 | State | `ds.default` (SNES → DS) | `snes.default` (DS → SNES) |
 |---|---|---|
@@ -34,21 +35,33 @@ including removing consumed items, and reject uncertain raw inventory. They do
 not transport key/event history. Experimental profiles add only fingerprint-bound
 Cathedral/rescue checkpoints, same-stage cat/candy choices, early-fair Silver
 Points, or recorded fair-household families (converted households accepted in play
-for those families). None admits arbitrary saves at the same chapter or map. The
-campaign profiles (the defaults) do: they carry the whole story state of any world or save-point save, and pass the T1
-[differential](../implementation/campaign-differential-validation.md) on all 27 paired native
-world saves through `6C`. Converted outputs pass automated load, save and reload in
-both directions at 17 paired points and 15 late public points through `D5`
-([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.
-They replaced the story-history and story-crossing profiles, retired on October 17, 2026,
-which admitted only the recorded boundaries from the Bike Key through Zombor (`5A`) and
-an exact `5A → 5D` Tata return; every input those profiles were validated on converts
-under the campaign profiles.
+for those families). None admits arbitrary saves at the same chapter or map.
 
-Lossy real writes now emit a restoration sidecar next to the output. A return
+The campaign profiles do: they carry the whole story state of any world or save-point
+save, including the Epoch ([record](../implementation/epoch-state-validation.md)), and
+pass the T1 [differential](../implementation/campaign-differential-validation.md) on all
+27 paired native world saves through `6C`. Converted outputs pass automated load, save and
+reload in both directions at 17 paired points and 15 late public points through `D5`
+([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.
+DS-only state follows a stated rule per byte: derived, template-owned, or carried in the
+sidecar and restored on return ([record](../implementation/ds-history-validation.md)).
+
+Lossy real writes emit a restoration sidecar next to the output. A return
 conversion restores a captured value only when the returning slot still holds
 the exported value and its play time, save count and EXP have not gone backwards;
 otherwise the played value wins and the report says why.
+
+## Campaign play after conversion
+
+The reliability phase plays the campaign profiles' output on the target platform
+([questions](../../plans/playthroughs.md), [results](../../data/playthrough_results.json)).
+As of October 17:
+
+| Question | Result |
+|---|---|
+| M11 Epoch | Passed both ways: the Epoch warps without wings, flies and lands with wings, saves, reloads and converts back; the story-gated cockpit line at `D2` matches a native DS control |
+| M12 #3 | Passed: SNES `21` → DS through the trial to the prison; the DS save converts back and matches the native SNES prison save except route event `0x004` |
+| M12 (other points), M13, M14, M15 | In play |
 
 ## Completed gameplay blocks
 
@@ -66,19 +79,43 @@ feature family or campaign is complete.
 | Silver Points | Native cap 200, extra capped award and spending; both direct conversions and actual returns in both platform orders | [Currency](../implementation/silver-points-transport-validation.md) |
 | Converted fair household | Food cap and won cat in both directions; house displays, fair-entry updates, repeat prize, actual returns, 17 save/reload pairs | [Household](../implementation/household-transport-validation.md) |
 | Native Cat Food cap | Both platforms reach 200 and retain a further capped prize through separate saves/reloads | [Fair/household](../implementation/fair-history-validation.md) |
-| Tata actual returns | Both platform orders carry normally played `5D` state back onto their original `5A` templates; first load, immediate save/fresh reload, Tata non-repeat, free owner clue and western `087` request/ordinary exit pass. Original `086`, audio and later progression remain open. | [Tata transport](../implementation/story-tata-transport-validation.md) |
-| Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. The narrow return is implemented; its converted evidence is separately bounded to three reachable consumers. | [Native Tata](../implementation/native-tata-validation.md) |
-| Native Denadoro, Hero Medal and Bent Hilt | Paired native world saves with fresh reloads at `60` (summit), `66` (Medal) and `69` (Hilt) on both platforms; completed-room and no-repeat consumers. The summit and Medal return contracts were retired on October 17, 2026 without converted gameplay, superseded by the campaign planner (M4) | [Summit](../implementation/native-denadoro-summit-snes-validation.md), [Medal](../implementation/native-hero-medal-validation.md), [Hilt](../implementation/native-bent-hilt-snes-validation.md) |
+| Native Tata boundary | Independent SNES and DS scene chains reach `5D` without Gauntlet or chest flags; normal world saves and fresh reloads retain the declared region contracts. These saves are corpus inputs; the narrow Tata return built on them is retired. | [Native Tata](../implementation/native-tata-validation.md) |
+| Native Denadoro, Hero Medal and Bent Hilt | Paired native world saves with fresh reloads at `60` (summit), `66` (Medal) and `69` (Hilt) on both platforms; completed-room and no-repeat consumers. The summit and Medal return contracts built on them were retired on October 17, 2026, superseded by the campaign planner (M4) | [Summit](../implementation/native-denadoro-summit-snes-validation.md), [Medal](../implementation/native-hero-medal-validation.md), [Hilt](../implementation/native-bent-hilt-snes-validation.md) |
 | Native SNES Melchior examination | Observed `69 → 6C`, ordinary world Save34, checksum and owned-change validation, then a fresh-process reload with ten persisted regions exact; runtime locals compared separately. This is one native SNES route. | [Melchior examination](../implementation/native-melchior-examination-snes-validation.md) |
 | Early-party techniques and swords | Cyclone/Aura/Aura Whirl learning/use, native weapon controls, four actual returns, 34 save/reload pairs | [Early party](../implementation/early-party-runtime-validation.md) |
 | Sidecar name restoration | DS full-width names survive DS → SNES → DS with a bound sidecar, two DS saves/fresh reloads, stale/wrong-slot sidecars ignored | [Sidecar round trip](../implementation/sidecar-roundtrip-validation.md) |
 | Permanent strength and growth | One Crono item, boosted/unboosted native controls, weapon recomputation, levels 3/4, both direct routes and both actual returns, 32 save/reload pairs | [Strength boost](../implementation/character-boost-validation.md) |
 | Lucca growth and armor exchange | Purchased spare, Crono/Lucca armor exchange and swap back, Lucca level 3 → 4; native controls, both direct routes and both actual returns, 18 save/reload pairs | [Lucca and armor](../implementation/lucca-growth-armor-validation.md) |
 | Knocked-out member and level 7 | Marle KO'd at battle end forfeits EXP/TP and saves at 1 HP; Crono, Lucca and Marle reach level 7; inn revival; native controls, both direct routes and both actual returns, 20 save/reload pairs | [KO and growth](../implementation/ko-growth-validation.md) |
-| 2300 A.D. arrival | First converted play past the prison escape: both directions onto the other platform's native 2300 A.D. save, one Lab 16 battle, a Trann Dome purchase and rest, and both actual returns; returns revert continuation events to the template | [Future arrival](../implementation/future-arrival-validation.md) |
+| 2300 A.D. arrival | First converted play past the prison escape: both directions onto the other platform's native 2300 A.D. save, one Lab 16 battle, a Trann Dome purchase and rest, and both actual returns; under the player-state profiles used then, returns revert continuation events to the template | [Future arrival](../implementation/future-arrival-validation.md) |
 | Power Tab under a Power Glove | An unused forest Power Tab carried through conversion and consumed on Crono wearing the glove; accessory recomputation and level 6 → 7; native controls, both direct routes and both actual returns, 22 save/reload pairs | [Stat item](../implementation/stat-item-validation.md) |
 | Six-switch chain at 2300 A.D. | Six consecutive conversions of game-written saves, alternating platforms, with battles, growth, purchases and item use on every leg; no player-state drift across any conversion; whole-second time exact | [Switch chain](../implementation/switch-chain-validation.md) |
 | DS-first six-switch chain | Six switches starting on DS with play on every leg; the default sidecar restores full-width names on every SNES → DS hop; no player-state drift; DS-only slot bytes revert to the template | [DS switch chain](../implementation/ds-switch-chain-validation.md) |
+| Slash use after conversion | Crono's learned Slash used in battle for 2 MP with 55 (SNES) / 53 (DS) damage on native controls, both direct routes and both actual returns; spent MP survives unhealed reloads | [Tech use](../implementation/tech-use-validation.md) |
+| Silver Earring (HP accessory) | Naturally acquired at Denadoro on both platforms; equip, healing, removal clamping, growth while equipped on native controls; both direct routes and both actual returns keep effective max = base + base/4 | [HP accessory](../implementation/hp-accessory-validation.md) |
+| Marle Silver Earring, second wearer | Equip/healing/removal/re-equip on both native controls, both direct routes and both actual game-written returns; native Save32 receiving reloads at SNES604 and DS2030 retain healed equipped state | [Marle Silver Earring](../implementation/native-marle-silver-observation.md) |
+| Power Glove accessory exchange | Chest-acquired Power Glove moved Crono → Marle → Crono with recomputed power, speed, hit and attack; native controls, both direct routes and both actual returns, 16 save/reload pairs | [Accessory](../implementation/accessory-effect-validation.md) |
+| Marle growth and first technique | Marle level 5 → 6 with Aura and Aura Whirl; native controls, both direct routes and both actual returns, 21 save/reload pairs | [Marle growth](../implementation/marle-growth-validation.md) |
+
+The early-party direct SNES Cyclone announcement and the native DS theft menu,
+both missing from their original runs, were later captured by frame-exact
+re-execution of the recorded inputs. The boost record covers low-stat Crono only; its unboosted controls
+intentionally retain the item. Native food-cap results do not authorize Cat Food
+writes. Native pairing shows population growth on both platforms (SNES
+count 0 → 1, DS count 1 → 2), with 20 gate-enabled updates matching the
+[formula](../implementation/household-native-pairing-validation.md). Without a sidecar,
+native full-width DS names return as ASCII after DS → SNES → DS; with the bound
+restoration sidecar they return byte-exactly, as a played loop confirmed.
+
+## Retired story profiles (history)
+
+These blocks were played under the per-step story-history and story-crossing profiles,
+retired on October 17, 2026. Every input they were validated on converts under the
+campaign profiles (`test_campaign_legacy_cases.py`); the records stand as history.
+
+| Block | Observed result | Detailed evidence |
+|---|---|---|
+| Tata actual returns | Both platform orders carry normally played `5D` state back onto their original `5A` templates; first load, immediate save/fresh reload, Tata non-repeat, free owner clue and western `087` request/ordinary exit pass. Original `086`, audio and later progression were not played. | [Tata transport](../implementation/story-tata-transport-validation.md) |
 | Nine-hop story chain | One SNES-first family alternates through Bike Key, Robo, Factory/End of Time, Spekkio, Medina, Heckran, Zenan and Zombor; each continuing input is an immutable normal game-written save, with receiving checks and exact per-case reload comparisons | [Story chain](../implementation/story-chain-validation.md) |
 | Story crossing stage 2b | Robo's join carried across platforms in both directions: Robo in the party with the source's level, HP, equipment and stats, Rocket Punch in battle, Cure Beam in the field, DS Dojo entries, no repair scene; swaps and play on through the Factory and the End of Time exchange stay native; 13 controls reject | [Story crossing 2b](../implementation/story-crossing-2b-validation.md) |
 | Story crossing stage 3b | The Factory and R-Series stretch from Robo's join to the End of Time carried across platforms in both directions; Spekkio's grant continues from each output, opened Factory chests stay empty with no second item; completes story transport from the 2300 A.D. arrival to Zombor | [Story crossing 3b](../implementation/story-crossing-3b-validation.md) |
@@ -88,48 +125,25 @@ feature family or campaign is complete.
 | Story crossing stage 2c | Story progress across the 1000 A.D. to 600 A.D. era change: Heckran to Zenan Bridge to Zombor played on one platform is live on the other (era label, minimap, no Jerky or Zombor replay, Gold Helm, captain lines); Legs A and C pass, a DS-played Zombor step is blocked; 13 controls reject | [Story crossing 2c](../implementation/story-crossing-2c-validation.md) |
 | Story crossing stage 2a | First story progress carried across platforms: the Arris Dome/Bike Key stretch played on one platform is live on the other (Bike Key usable, Doan's post-key dialogue, no Guardian replay, chests empty, party on the expected tile) in both directions; 13 controls reject | [Story crossing](../implementation/story-crossing-validation.md) |
 | Story history stage 1a | First story bytes carried across a switch: a chest opened and a Truce Inn NPC flag set on the other platform survive the return in both directions; returned chests read as open with no second pickup; ten negative controls reject | [Story history](../implementation/story-history-validation.md) |
-| Slash use after conversion | Crono's learned Slash used in battle for 2 MP with 55 (SNES) / 53 (DS) damage on native controls, both direct routes and both actual returns; spent MP survives unhealed reloads | [Tech use](../implementation/tech-use-validation.md) |
-| Silver Earring (HP accessory) | Naturally acquired at Denadoro on both platforms; equip, healing, removal clamping, growth while equipped on native controls; both direct routes and both actual returns keep effective max = base + base/4 | [HP accessory](../implementation/hp-accessory-validation.md) |
-| Marle Silver Earring, second wearer | Equip/healing/removal/re-equip on both native controls, both direct routes and both actual game-written returns; native Save32 receiving reloads at SNES604 and DS2030 retain healed equipped state | [Marle Silver Earring](../implementation/native-marle-silver-observation.md) |
-| Power Glove accessory exchange | Chest-acquired Power Glove moved Crono → Marle → Crono with recomputed power, speed, hit and attack; native controls, both direct routes and both actual returns, 16 save/reload pairs | [Accessory](../implementation/accessory-effect-validation.md) |
-| Marle growth and first technique | Marle level 5 → 6 with Aura and Aura Whirl; native controls, both direct routes and both actual returns, 21 save/reload pairs | [Marle growth](../implementation/marle-growth-validation.md) |
-
-The story history, story crossing, nine-hop chain and Tata return blocks were played
-under the per-step story profiles retired on October 17, 2026; their records stand as
-history, and the campaign profiles have no gameplay acceptance yet.
-
-The early-party direct SNES Cyclone announcement and the native DS theft menu,
-both missing from their original runs, were later captured by frame-exact
-re-execution of the recorded inputs. The boost record covers low-stat Crono only; its unboosted controls
-intentionally retain the item. Native food-cap results do not authorize Cat Food
-writes. Native pairing now shows population growth on both platforms (SNES
-count 0 → 1, DS count 1 → 2), with 20 gate-enabled updates matching the
-[formula](../implementation/household-native-pairing-validation.md); converted
-households are accepted in play for the recorded families only. Both cat/candy actual return orders
-are now played. Without a sidecar, native full-width DS names return as ASCII
-after DS → SNES → DS; with the bound restoration sidecar they return byte-exactly,
-as a played loop confirmed.
 
 ## What remains
 
-[Milestones](../../plans/project-completion.md) track the remaining work. The
-[process](../../plans/process.md) moved from per-scene playthroughs to one campaign story
-planner, validated against paired native saves across the whole game (M2–M5).
-As of October 17 every milestone is closed: characters and fair/household history (M9), the
-DS-only policy (M8), the late DS bytes from the DS ROM (M4), load smoke including native
-late DS sources (M5), the release checks (M10), and the corpus (M2), whose pairs end at `6C`
-with unpaired late coverage by decision. Gameplay (T3) is reserved for specific questions.
+[Milestones](../../plans/project-completion.md) track the remaining work. M1–M11 and
+M16 are closed. The reliability phase (M12–M15) plays story scenes, the ending and New
+Game+, DS-only content after a round trip, and the native first-cycle DS late game; M17
+is an independent review afterwards. Known gaps are listed in the
+[handoff](../../plans/handoff.md).
 
 ## Engineering baseline
 
-On October 17, 3,108 tests pass with 100% statement and branch coverage (2,205
-pass without the private saves, which skip the rest). The count fell from 3,502 when the
-per-step story planners and their tests were retired. Ruff, basedpyright and Xenon pass. Hosted CI also installs the
-wheel on Windows and macOS and runs the conversion/sidecar tests outside the checkout
-([record](../../data/installed_platform_ci_qualification.json)). Process-kill recovery
-is qualified on synthetic fixtures ([record](../../data/process_kill_recovery_qualification.json)).
-These are software results; gameplay acceptance is tracked per milestone.
+The suite requires 100% statement and branch coverage and passes with and without the
+private saves (which skip when absent). Ruff, basedpyright and Xenon pass. The GitHub
+workflow is manual-only; when run, it builds and installs the wheel and runs the suite on
+Linux, macOS and Windows (M16). Hypothesis property tests damage saves, `.dsv` wrappers
+and file sizes. Process-kill recovery is qualified on synthetic fixtures
+([record](../../data/process_kill_recovery_qualification.json)).
 
 Evidence has distinct roles: tests check code contracts, offline checks reproduce
-frozen byte comparisons, and played routes establish observed behavior. The
-[evidence guide](../implementation/evidence-guide.md) leads to the detailed records.
+frozen byte comparisons, static traces settle byte meanings, and played routes
+establish observed behavior. The [evidence guide](../implementation/evidence-guide.md)
+leads to the detailed records.

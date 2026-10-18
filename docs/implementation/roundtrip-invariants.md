@@ -1,8 +1,10 @@
 # Partial round-trip invariants
 
-These are the CT-014 software contracts for the fields currently owned by the
-converter. They describe decoded state and declared loss, not whole-save equality
-or general story transport. Both directions still patch a selected template slot.
+These are the CT-014 software contracts for the player-state fields. They describe
+decoded state and declared loss, not whole-save equality. Both directions patch a
+selected template slot. The rows on key items and party describe the `*.default` and
+`source_inventory` profiles; the campaign profiles (the defaults) carry keys, roster
+and story from the source ([mapping matrix](../overview/mapping-matrix.md#experimental-campaign-story)).
 
 The executable acceptance cases are in
 [`test_roundtrip.py`](../../tests/games/chrono_trigger/directions/test_roundtrip.py),
@@ -16,7 +18,7 @@ and
 | Names | Supported names fitting both encodings retain decoded text. Capacity is five SNES glyphs plus a terminator and ten Shift_JIS bytes; these are not interchangeable limits. | Supported text retains decoded text. Full-width ASCII and ideographic spaces become their narrow equivalents, with an explicit assumption. |
 | Unrepresentable names | Preserve the individual DS template name and report source and retained text as a loss. The return trip therefore carries the retained name. | Preserve the individual SNES template name with an explicit loss. No truncation or transliteration of unsupported glyphs is attempted. |
 | Gold | Values through `0xFFFFFF` survive unchanged. | Values above `0xFFFFFF` saturate at that storage limit, with an explicit loss; the return trip retains the saturated value. |
-| Save count | Values through 255 survive unchanged. | Values above 255 saturate at 255, with an explicit loss. |
+| Save count | Values through 99 survive unchanged. Larger values clamp to 99 on DS with an explicit loss; a bound sidecar restores them on return. | Values above 255 saturate at 255, with an explicit loss. |
 | Timer | Whole seconds through 99:59:59 survive. SNES frame precision is lost on the first hop and is reset to zero on return, with assumptions describing the loss. | Seconds through 359999 survive. Larger values saturate at 359999, with an explicit loss. Both DS timer fields receive the same seconds on return. |
 | Ordinary inventory under `source_inventory` | Shared item quantities survive repeated trips exactly, including removal of absent source items; equipped copies are not subtracted. | The same invariant applies, provided raw validation accepts both bags. DS-only or uncertain entries reject the conversion. |
 | Story key items | Each destination retains its own template key bytes and locations. | The same template ownership applies; differing source keys are reported rather than moved between stories. |

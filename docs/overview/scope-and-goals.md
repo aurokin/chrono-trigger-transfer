@@ -14,10 +14,12 @@ through a wrapper adapter. A known-good destination template is required.
 Faithful transport means more than a file that parses or loads. Character,
 inventory, learned-tech, story, location, era, and party-availability state must
 agree with the source or have an explicit, accepted loss. The
-[implementation plan](../implementation/implementation-plan.md) defines runtime
-acceptance; the [task board](../../plans/task-board.yaml) records status.
+[process](../../plans/process.md) defines how that is validated; the
+[milestones](../../plans/project-completion.md) record status.
 
-Out of scope: other games, savestate conversion, additional shipping platforms,
-blank-save synthesis, and invented values for unknown fields. See
+The current scope is the US SNES and US DS releases. Other versions of the game
+(Japanese SNES, Japanese and European DS, PC and mobile) are later work, each once its
+save layout is confirmed. Out of scope: other games, savestate conversion, blank-save
+synthesis, and invented values for unknown fields. See
 [deferred extensions](../future/phases-and-architecture.md) for the retained
 architecture boundary.

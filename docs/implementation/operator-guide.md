@@ -6,7 +6,7 @@ The converter writes one source slot into an existing destination save. By defau
 destination's; the `*.default` profiles keep the destination's story and move player state
 only. For what has actually been
 played and validated, start with [project status](../overview/project-status.md).
-For planned work, see the [roadmap](../overview/roadmap.md).
+For planned work, see the [milestones](../../plans/project-completion.md).
 
 Read in order for a first conversion, or jump to:
 
@@ -66,7 +66,8 @@ campaign conversion names that fallback in its error. The ids
   off its save point loads off the tile, and the DS hides the Tyranno Lair save point
   until its floor switch is pressed.
 - What is verified, and how, is in the
-  [campaign validation record](campaign-differential-validation.md).
+  [campaign validation record](campaign-differential-validation.md); play after a
+  conversion is recorded in `data/playthrough_results.json`.
 
 ## Preview and write
 
@@ -574,9 +575,9 @@ The experimental exceptions are described below. Reverse default JSON reports
 describe each unsupported field and DS-only loss:
 
 - DS-only/unmapped items are reported as losses.
-- Silver Points and Cat Food exist on both platforms. Their target values are
-  preserved and reported explicitly because fair and household state do not yet
-  have coherent transfer ownership; see the [fair-history audit](fair-history-validation.md).
+- Silver Points and Cat Food exist on both platforms. Under `snes.default` their
+  target values are preserved and reported explicitly; the campaign profiles carry
+  them with the event buffer. See the [fair-history audit](fair-history-validation.md).
 - Inventory counts clamp to 99 with loss; over-capacity or malformed inventories
   block bag writes. Source key-item differences are reported while template key
   items are retained.
@@ -786,8 +787,9 @@ defaults, instead
 ([ownership](../overview/mapping-matrix.md#experimental-campaign-story)). They carry the
 source's whole story state from a world or save-point save, need no story sidecar, and
 convert every input the retired profiles were validated on
-(`tests/games/chrono_trigger/test_campaign_legacy_cases.py`). They hold offline evidence
-only; gameplay acceptance is pending.
+(`tests/games/chrono_trigger/test_campaign_legacy_cases.py`). They pass the corpus
+differential and load smoke; play after a conversion has begun (M11, M12) and its results
+are in `data/playthrough_results.json`.
 
 Sidecars written by the retired profiles still load: their entries restore as usual and
 their story record feeds only the report's `delta`. The retired profiles' gameplay records

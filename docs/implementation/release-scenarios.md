@@ -1,8 +1,8 @@
 # Release scenario catalog
 
-Updated October 17, 2026 (story scenarios retired). CT-024 groundwork, **not a release claim**. The
-`supported_checkpoint_release` gate on the [task board](../../plans/task-board.yaml)
-is unsatisfied until advertised scenarios are independently reproduced.
+Updated October 17, 2026 (story scenarios retired). This catalog lists the advertised
+scope. An independent session reproduced it from the docs alone (M10, CT-024); publishing
+a release is the user's call.
 
 This catalog restates existing evidence: it gathers each scenario's profile,
 admitted saves, ownership, losses and evidence in one place. It adds no support.
@@ -11,16 +11,16 @@ a test keeps its paths and manifest list consistent with `data/`. Exact offsets
 and guards remain in the [mapping matrix](../overview/mapping-matrix.md); profile
 usage remains in the [operator guide](operator-guide.md).
 
-CI now configures installed-package checks on macOS and Windows alongside the
-Linux quality job. Each added job builds from the source distribution, starts
-the installed CLI outside the checkout, and runs the existing conversion and
-sidecar tests against the wheel. The October 11
+The GitHub workflow, manual-only since October 17, configures installed-package
+checks on macOS and Windows alongside the Linux quality job. Each job builds from
+the source distribution, starts the installed CLI outside the checkout, and runs
+the existing conversion and sidecar tests against the wheel. The October 11
 [completed CI run](../../data/installed_platform_ci_qualification.json) passes
 68 installed-package tests on each of Windows Server 2025 x64 and macOS 26
 arm64, with Python 3.13.15. Linux passes 3,287 tests and skips 208 checks whose
 private save fixtures are absent, with full statement/branch coverage. The local
-fixture-backed run passes all 3,495 without skips. These checks do not establish
-independent gameplay reproduction or satisfy CT-024.
+fixture-backed run passed all 3,495 without skips. These checks do not establish
+gameplay.
 
 A subsequent [installed-package identity check](../../data/installed_package_identity_qualification.json)
 records each runner's wheel hash and import origin, and verifies all 108 package
@@ -106,7 +106,7 @@ The campaign T1/T2 runs (October 16–17) used exactly these files.
 | Cat/candy history | `ds.cat_candy_experimental` / `snes.cat_candy_experimental` | Four exact reviewed post-Marle fingerprints, as source and as target | Two cat-history bits and the candy complaint/testimony bits | Whole-second time; DS full-width names return as ASCII unless the bound sidecar restores them; other losses reject | [Cat/candy](cat-candy-transport-validation.md) |
 | Fair household | `ds.household_experimental` / `snes.household_experimental` | Six recorded native early-fair world-save families and their immediate game-written saves | Cat count, prize dolls/won cat, clones and Cat Food (events `53/5D/5E/5F`) as one unit | None accepted; failed guards reject output | [Household](household-transport-validation.md) |
 | Silver Points | `ds.silver_points_experimental` / `snes.silver_points_experimental` | Reviewed story `08`, map `1F0` world saves; balance 0–200; matching household bytes | Silver Points byte | None accepted | [Currency](silver-points-transport-validation.md) |
-| Campaign story | `ds.campaign` / `snes.campaign` (defaults) | World and save-point field saves through `D6` | Whole story buffer, locations, party, keys, derived DS bytes, DS-only history on return | SNES save counts above 99 clamp on DS; DS-only items and gear stay off SNES (restored on return) | [Campaign](campaign-differential-validation.md) |
+| Campaign story | `ds.campaign` / `snes.campaign` (defaults) | World and save-point field saves through `D6` | Whole story buffer, locations, party, keys, Epoch, derived DS bytes, DS-only history on return | SNES save counts above 99 clamp on DS; DS-only items and gear stay off SNES (restored on return) | [Campaign](campaign-differential-validation.md), [Epoch](epoch-state-validation.md), [play](../../data/playthrough_results.json) |
 
 All profile IDs above carry the `chrono_trigger.` prefix. Every experimental
 profile also requires complete, loss-free source-exact player state; they cannot
@@ -139,12 +139,13 @@ their IDs and counts but not their positions.
 
 Not advertised:
 
-- `ds.safe_v1` is the manual forward default. It owns only names, resources and
-  party.
+- `ds.safe_v1` was the manual forward default before October 17, 2026. It owns only
+  names, resources and party.
 - `snes.safe_v1` is a no-write scaffold.
 - `snes.report_v1` is the write-free report profile.
-- The native SNES Hilt control adds two frozen reload cases, but native DS and
-  converted Hilt acceptance remain open.
+- The native SNES Hilt control adds two frozen reload cases; the native DS control
+  has its own [record](native-bent-hilt-ds-validation.md). The campaign profiles carry
+  the Hilt boundary; M12 question 9 plays it after a conversion.
 
 ## Retired scenarios
 

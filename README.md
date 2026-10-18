@@ -1,40 +1,34 @@
 # Chrono Trigger Save Transport
 
 Move a Chrono Trigger playthrough between SNES and Nintendo DS. The CLI converts
-in both directions, but **complete playthrough transport is still unfinished**.
-By default it continues the source playthrough: it patches one slot of a destination
-save so that slot holds the source's story, location, party, key items and player state.
-Keep originals; the inputs are never modified.
+in both directions. By default it continues the source playthrough: it patches one slot
+of a destination save so that slot holds the source's story, location, party, key items
+and player state. Keep originals; the inputs are never modified.
 
 ## Where the project stands
-
-Confirmed character fields, guarded techniques, names, resources, time and shared
-ordinary inventory have implemented transport. Recorded US save families also
-have narrow opt-in Cathedral, rescue, cat/candy-history, Silver Points and
-household profiles. Gameplay validation covers many character behaviors (growth,
-techniques, equipment, the Silver Earring, a knocked-out member) on native
-controls, both conversions and actual return trips, plus six-switch chains in
-each starting direction.
 
 The campaign profiles, `chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign`,
 are the defaults since October 17, 2026. They carry the whole story state of a world or
 save-point save across platforms, up to the final battle. They pass a paired
 [differential](docs/implementation/campaign-differential-validation.md) against native
-saves and automated load, save and reload checks at sampled points through `D6`; no
-story event has yet been played after a conversion. To move player state into a
-destination save while keeping *its* story, choose `chrono_trigger.ds.default` or
-`chrono_trigger.snes.default`.
+saves and automated load, save and reload checks at sampled points through `D6`. Play
+after a conversion has begun: the Epoch flies in both directions and the trial plays
+through to the prison after a SNES → DS conversion
+([results](data/playthrough_results.json)). Playing story scenes, the ending and New
+Game+, and DS-only content after a conversion is the current work (milestones M12–M15 in
+the [completion plan](plans/project-completion.md)). Passing file checks or loading a
+save does not by itself establish a faithful continuation.
 
-The campaign profiles replaced the per-step story profiles, retired on October 17, 2026.
-Those had been played in game from the 2300 A.D. arrival through Robo's join, the
-Factory, Spekkio's magic, Medina and Heckran's Cave to Zombor, in a
-[nine-hop story chain](docs/implementation/story-chain-validation.md) and in
-[Tata returns](docs/implementation/story-tata-transport-validation.md); every input they
-were validated on converts under the campaign profiles. Their records remain as history.
+To move player state into a destination save while keeping *its* story, choose
+`chrono_trigger.ds.default` or `chrono_trigger.snes.default`. Character fields, techniques,
+names, resources, time and shared ordinary inventory transfer under both kinds of
+profile, and many character behaviors (growth, techniques, equipment, a knocked-out
+member) have been played on native controls, both conversions and return trips.
 
-Gameplay acceptance of campaign transport, several character behavior families and
-independent release acceptance remain open. Passing file checks or loading a
-save does not establish a faithful continuation.
+The campaign profiles replaced the per-step story profiles, retired on October 17, 2026;
+every input those were validated on converts under the campaign profiles. Their played
+records, such as the [nine-hop story chain](docs/implementation/story-chain-validation.md),
+remain as history.
 
 - [Current status](docs/overview/project-status.md): what works, what was played, and what remains unverified.
 - [Roadmap](docs/overview/roadmap.md): next work blocks and the gates for a trustworthy release.
@@ -91,6 +85,8 @@ uv run basedpyright
 uv run xenon --max-absolute C --max-modules B --max-average A src tests
 uv run pytest -q
 ```
+
+These run locally before every commit; the GitHub workflow is manual-only.
 
 Tests that need the private saves (the sample corpus and recorded conversions) read them
 from `local-data/`, or from the directory in `SAVECONV_LOCAL_DATA`, and skip when they are

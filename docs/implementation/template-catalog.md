@@ -3,11 +3,11 @@
 This reference describes the curated DS anchors used by `rank-ds-templates` and
 `auto-snes-to-ds`. Ranking, selection policy and post-write band checks are
 implemented. They compare preserved progression anchors; they do not establish
-gameplay fidelity or transfer source story state.
+gameplay fidelity. `auto-snes-to-ds` uses the campaign profile, so the chosen
+template supplies only DS-only history and the other slots.
 
 For commands, start with the [operator guide](operator-guide.md#catalog-assisted-forward-workflow).
-For demonstrated gameplay and remaining work, see [project status](../overview/project-status.md)
-and the [roadmap](../overview/roadmap.md).
+For demonstrated gameplay and remaining work, see [project status](../overview/project-status.md).
 
 Only metadata ships in the repository. The referenced raw save files must exist
 locally under ignored `local-data/` paths. A fresh clone cannot run auto-selection
@@ -189,5 +189,4 @@ The current pool contains 25 slots across four progression bands. Expanding it
 requires provenance and corroborated map, position, party and band metadata.
 Promoting an anchor to a gameplay-supported scenario additionally requires the
 normal gameplay and fresh-reload evidence described in the
-[runtime validation contract](runtime-reload-validation.md). The campaign and
-character priorities in the roadmap remain separate from catalog ranking.
+[runtime validation contract](runtime-reload-validation.md).

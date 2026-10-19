@@ -209,10 +209,24 @@
     },
     {
       "question": "M12 #4",
-      "date": "2026-10-18",
-      "status": "paused",
+      "date": "2026-10-19",
+      "source": {
+        "corpus": "prison_after_parcel:ds-raw",
+        "counter": "0x2D"
+      },
+      "direction": "ds-to-snes",
+      "template": "baseline.srm",
+      "profile": "chrono_trigger.snes.campaign",
       "record": "local-data/runtime-probe/t3-story-20261017/p04/result.json",
-      "resume": "rt reload p04/snes office-l6 <new dir>: Dragon Tank, escape, gate to 2300 (33), back-conversion"
+      "played": "prison countdown (03 -> 00), the march, Lucca's rescue, the supervisor's Mid Tonics, the Dragon Tank at level 6, the escape (guard ring, Marle's 'Stop!' scene, forest dead end) and the gate to 2300 (2E -> 30 -> 33); world save outside Bangor Dome 0x1F2 (27,55)",
+      "checks": {
+        "boot": "all ten SNES regions exact",
+        "reload": "the 2300 world save reloads exact",
+        "return_to_ds": "against the native DS and SNES future_arrival saves: counter, locations, roster, joined mask and keys equal; event differences are three optional prison chests both native runs opened (0x002, 0x004, 0x01F, matched through the ROM treasure table), 0x190/0x191/0x199 (the office save equals the first native office save; the natives' extra bits come with their chest pickups, not traced bit by bit), fair and inn bytes inherited from the DS source, and one Bangor Dome tile"
+      },
+      "notes": "the first Dragon Tank attempt (snes-r1) failed on a battle-script fault (it read the enemy list as a command menu); replayed from the same office save",
+      "passed": true,
+      "wall_time_minutes": 600
     },
     {
       "question": "M12 #5",

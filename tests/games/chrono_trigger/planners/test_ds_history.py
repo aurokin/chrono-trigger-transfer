@@ -89,6 +89,21 @@ def test_minimap_and_areas_merge_only_within_one_new_game_plus_cycle() -> None:
     assert 0x0D8A in {w.offset for w in within.writes}
 
 
+def test_cycle_guard_reads_the_planned_marker_before_restoring_captured_events() -> None:
+    source = _slot(o0D8A=0x80, o209C=0x02, o217C=0x05, o423=0x4F)
+    marker = PatchWrite("slot", "cycle", 0x423, 1, "u8", "campaign_story", 0x45)
+    minimap = PatchWrite("slot", "minimap", 0xD8A, 1, "u8", "campaign_story", 0)
+
+    restored = ds_history.merge(_plan(marker, minimap), _slot(), ds_history.capture(source))
+    values = {w.offset: w.value_preview for w in restored.writes}
+    assert (values[0x423], values[0xD8A], values[0x209C], values[0x217C]) == (0x4F, 0x80, 2, 5)
+
+    # A first-cycle capture must not merge merely because the unpatched template matches.
+    skipped = ds_history.merge(_plan(marker), _slot(), ds_history.capture(_slot(o0D8A=0x80)))
+    assert {w.offset for w in skipped.writes} == {0x423}
+    assert skipped.sidecar_restorations[0].status == "not_written"
+
+
 def _u32_at(offset: int, value: int) -> dict[str, int]:
     return {f"o{offset + i:X}": b for i, b in enumerate(value.to_bytes(4, "little"))}
 

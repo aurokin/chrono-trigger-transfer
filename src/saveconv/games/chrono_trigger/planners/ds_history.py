@@ -30,6 +30,12 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.games.chrono_trigger.adapters.ds import TIMER_OFFSET
 from saveconv.games.chrono_trigger.planners.campaign_story import DS_ONLY_EVENT_BITS
+from saveconv.games.chrono_trigger.planners.ds_cycle import (
+    CLEARED_PER_CYCLE as _CLEARED_PER_CYCLE,
+)
+from saveconv.games.chrono_trigger.planners.ds_cycle import CYCLE_EVENT as _CYCLE_EVENT
+from saveconv.games.chrono_trigger.planners.ds_cycle import HISTORY_REGIONS
+from saveconv.games.chrono_trigger.planners.ds_cycle import PROGRESS_REGIONS as _PROGRESS
 from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET
 
 HISTORY_GROUP: Final[str] = "ds_history"
@@ -37,8 +43,7 @@ FIELD_PREFIX: Final[str] = "canonical.ds_history."
 REASON: Final[str] = "DS-only history the SNES save cannot hold; merged back on a return to DS"
 # Slot offset and length of each history bitset (data/ds_only_state_findings.json).
 _REGIONS: Final[dict[str, tuple[int, int]]] = {
-    "minimap": (0xD8A, 0x12C0),
-    "area_registry": (0x209C, 0x10),
+    **HISTORY_REGIONS,
     "music_history": (0x20B2, 0x9),
     "tech_registry": (0x20BB, 0xF),
     "item_registry": (0x20CA, 0x2C),
@@ -49,31 +54,9 @@ _REGIONS: Final[dict[str, tuple[int, int]]] = {
     "extras_endings": (0x20F6, 0x3),
 }
 _EVENTS: Final[str] = "ds_only_events"
-# DS-only progress restored exactly: byte -> owned bits. The Arena record 0x217C..0x21EF
-# (its play-time mirror 0x21E8 is the converter's timer mirror) with the Arena script bytes
-# 0x2134..0x2136 and 0x2137&0C; the DS-only areas' stage counter 0x2133, flags and counters
-# 0x2139..0x215A (the era byte 0x2138 is derived) and the flag byte 0x2167.
-_PROGRESS: Final[dict[str, dict[int, int]]] = {
-    "arena": {
-        **dict.fromkeys(range(0x2134, 0x2137), 0xFF),
-        0x2137: 0x0C,
-        **dict.fromkeys(range(0x217C, 0x21E8), 0xFF),
-        **dict.fromkeys(range(0x21EC, 0x21F0), 0xFF),
-    },
-    "ds_areas": {0x2133: 0xFF, **dict.fromkeys(range(0x2139, 0x215B), 0xFF), 0x2167: 0xFF},
-}
 # The source's play time, which the Arena training start and end (u32 seconds) count from.
 _ARENA_CLOCK: Final[str] = "arena_clock"
 _ARENA_TRAINING: Final[tuple[int, ...]] = (0x21E0, 0x21E4)
-# The game clears the minimap, the area registry and the DS-only progress when a New Game+
-# cycle starts (ARM9 0x02029C28, and the full init the ending runs); the other bitsets
-# carry over. Event 0x1FB
-# takes 0x45 at that start and at the ending, so a captured region merges only into a
-# template of the same cycle.
-_CLEARED_PER_CYCLE: Final[frozenset[str]] = frozenset(
-    {"minimap", "area_registry", *_PROGRESS}
-)
-_CYCLE_EVENT: Final[tuple[int, int]] = (0x1FB, 0x45)
 
 
 def _masks() -> dict[str, dict[int, int]]:
@@ -119,7 +102,16 @@ def merge(
     writes = list(plan.writes)
     by_offset = {write.offset: i for i, write in enumerate(writes) if write.length == 1}
     restorations: list[SidecarRestoration] = []
-    same_cycle = _cycle(entries, masks) == template_slot[_cycle_offset()] & _CYCLE_EVENT[1]
+    # Campaign cycle initialization runs first. Captured events must not change this
+    # decision: ORing them before checking would admit history from another cycle.
+    cycle_index = by_offset.get(_cycle_offset())
+    cycle = (
+        writes[cycle_index].value_preview
+        if cycle_index is not None
+        else template_slot[_cycle_offset()]
+    )
+    assert isinstance(cycle, int)
+    same_cycle = _cycle(entries, masks) == cycle & _CYCLE_EVENT[1]
     clock = _arena_shift(plan, template_slot, entries)
     for entry in entries:
         name = entry.field.removeprefix(FIELD_PREFIX)

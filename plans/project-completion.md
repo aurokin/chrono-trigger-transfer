@@ -118,7 +118,9 @@ that the converter reads, never an emulator state.
   cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.
   *Progress (Oct 19):* the ending and New Game+ play on both platforms. SNES → DS passes;
   DS → SNES → DS fails: a SNES New Game+ save keeps a first-cycle DS template's `0x1FB` (00)
-  where native New Game+ holds 45 ([results](../data/playthrough_results.json)); fix pending.
+  where native New Game+ holds 45 ([results](../data/playthrough_results.json)). Fixed in
+  conversion ([rule](../docs/implementation/ds-history-validation.md)); the fixed save is
+  not yet played.
 - [ ] **M14 DS-only content after a round trip.** A DS save with Arena, Lost Sanctum and
   Dimensional Vortex progress goes to SNES and back; play each on DS and confirm the
   progress is intact. *Progress (Oct 18):* Arena (monster and training timer), Time's Eclipse

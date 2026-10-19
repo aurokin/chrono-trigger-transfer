@@ -357,8 +357,8 @@ Silver Points or household groups.
 
 | State | Owner | Rule |
 |---|---|---|
-| Event buffer (SNES `0x603`, DS `0x228`, 512 B) | source | Every byte except `0x14C`, `0x1EC`, `0x1EE` and the DS-only bits `0x021..0x02B`, `0x1FA&09`, `0x1FB` (template-owned; [evidence](../../data/ds_only_event_bits.json)). Magic access `0x1E0` travels with the tech unit, which follows the story here |
-| Location tuples | source | All three tuples. World saves: DS world copies `0x2052..0x2055` = primary × 8, modes `0x204A/0x2050/0x2129` = `5/0/00`. Save-point field saves: copies = the area's entrance × 8 (`saveconv/data/ds_world_entrances.json`; template's when unknown), modes `3/2/80` (End of Time `2/0/80`) |
+| Event buffer (SNES `0x603`, DS `0x228`, 512 B) | source | Every byte except `0x14C`, `0x1EC`, `0x1EE` and the DS-only bits `0x021..0x02B`, `0x1FA&09`, `0x1FB` (template-owned, except DS `1FB=45` and cycle-start regions when source `1CF&10` is set and template `1FB&45 != 45`; absence of `1CF&10` proves nothing; [M13 rule](../implementation/ds-history-validation.md#snes-new-game-onto-ds-m13-fix), [event evidence](../../data/ds_only_event_bits.json)). Magic access `0x1E0` travels with the tech unit, which follows the story here |
+| Location tuples | source | All three tuples. World saves: DS world copies `0x2052..0x2055` = primary × 8, modes `0x204A/0x2050/0x2129` = `5/0/00` (last byte bit 0 follows source `1CF&10`). Save-point field saves: copies = the area's entrance × 8 (`saveconv/data/ds_world_entrances.json`; template's when unknown), modes `3/2/80` (End of Time `2/0/80`) |
 | Roster, joined mask | source | The party planner's reorder-only writes are replaced |
 | Key items | source | DS key list rewritten in source order (flags byte 0); SNES bag rebuilt with ordinary items in ID order, then keys in source order |
 | DS join bytes `0xD5A 0xD5B 0x20AE 0x20AC` | derived | From each bit's writer in the DS ROM: names entered with joins (Marle `08`, Ayla `6F`, the Epoch `0x0EE&80`), Extras unlocks with joins, Robo's revival movie; `0x20AE` bit 7 and other movies stay the template's ([rules](../implementation/campaign-differential-validation.md#derived-ds-bytes)) |
@@ -369,7 +369,7 @@ Silver Points or household groups.
 | DS-only items and gear | source → sidecar (to SNES); template (to DS) | To SNES: left out of the bag, gear unequipped to the SNES placeholder with derived stats recomputed; each a reported, sidecar-captured loss restored on return. To DS: the template's DS-only bag and key items stay, and DS-only gear the source's loadout replaces moves into the DS bag (`planners/displaced_gear.py`) |
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | Epoch and Dactyls (SNES `0x803..0x815`, DS `0x204C`/`0x204D`, `0x205E..0x2073`) | source | Copied field by field; a vehicle's position only while it is present; DS `0x205E` derived from the vehicle state ([Epoch state](../implementation/epoch-state-validation.md)) |
-| DS-only history, opaque bytes | template | Unchanged |
+| DS-only history, opaque bytes | template, qualified cycle initialization | Opaque bytes unchanged; campaign initializes the DS cycle-reset regions only under the `1FB` rule above |
 
 Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1ED` at 0 and `0x1CF` at 0 apart from its New Game+ bit `0x10`; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 
@@ -382,7 +382,8 @@ captures them in the restoration sidecar; SNES → DS ORs a bound capture into t
 the DS-only areas' script bytes) is captured the same way and restored exactly, with Arena
 training times moved by the play time spent on SNES. The minimap, area registry and
 progress return only within one New Game+ cycle. Without a sidecar they stay the
-template's. Rules and evidence:
+template's, except the campaign's qualified New Game+ cycle initialization above. The
+cycle guard reads the planned marker before captured events merge. Rules and evidence:
 [DS-only history](../implementation/ds-history-validation.md).
 
 ## DS → SNES boundary

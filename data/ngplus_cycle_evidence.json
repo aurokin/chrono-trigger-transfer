@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-19",
+  "question": "M13 SNES New Game+ onto first-cycle DS template",
+  "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+  "spans": [
+    {
+      "image": "arm9",
+      "start": "0x2029c28",
+      "end_exclusive": "0x2029df4",
+      "sha256": "0228ba1d1762d692b0f975c4b3937307dcfdbd76dcba8be28a3039c9417f03df",
+      "claim": "New Game+ start: script clear, minimap clear, area init, Arena init via 0x020299F0, marker store exactly 45"
+    },
+    {
+      "image": "arm9",
+      "start": "0x202cbe4",
+      "end_exclusive": "0x202cc4c",
+      "sha256": "4a8782a37f614317dd4e21410af078466ac1c5635e57a28dc10d667798e75467",
+      "claim": "Area registry init clears 16 bytes then sets ROM-table bits"
+    },
+    {
+      "image": "arm9",
+      "start": "0x205511c",
+      "end_exclusive": "0x2055124",
+      "sha256": "665b15d3f5771c8a82e68c56ed45474a42bc632233988c5ab433cc0491860b66",
+      "claim": "Area registry bit list 0,21,44,63,75,82,91,FF"
+    },
+    {
+      "image": "arm9",
+      "start": "0x202ce38",
+      "end_exclusive": "0x202ce7c",
+      "sha256": "5cc99a1b5bf5f4b79fc40f1aa5515534fe1ff9a09d9bfb3c3ecf1498218eb4d2",
+      "claim": "Serializer maps area registry and Arena record to slot offsets"
+    },
+    {
+      "image": "arm9",
+      "start": "0x202ce90",
+      "end_exclusive": "0x202cef4",
+      "sha256": "6e44d20a2b7463a8e0cbfd55da09c414463f5378e56bf215589e245203d6d648",
+      "claim": "Serializer maps script block and minimap to slot offsets"
+    },
+    {
+      "image": "arm9",
+      "start": "0x2029bf4",
+      "end_exclusive": "0x2029c08",
+      "sha256": "c5b8f84081b1c85bf1d840ba16448da520b74122f3e27a8d8954a4116986d2a1",
+      "claim": "Common startup init invokes Arena init"
+    },
+    {
+      "image": "arm9",
+      "start": "0x204c6f4",
+      "end_exclusive": "0x204c71c",
+      "sha256": "57063eb25360d6c77937fc97820c77f9425307e2a49ecef7a0f905e4c998f0e2",
+      "claim": "Arena init clears 0x8C bytes then sets +0x5F=2"
+    },
+    {
+      "image": "arm9",
+      "start": "0x202fcb4",
+      "end_exclusive": "0x202fcf0",
+      "sha256": "9660440885762371ef62809279ebbe8ba4e5aaa210c31ca2e45e97f2a9ef838b",
+      "claim": "New Game+ dispatcher calls init then writes event060=1"
+    },
+    {
+      "image": "arm9",
+      "start": "0x202fcf4",
+      "end_exclusive": "0x202fd40",
+      "sha256": "138a293a0029157bea4476f57a0fffc09623d9754ed5995a3b20f3be4468ba18",
+      "claim": "Load dispatcher writes event060=1 when map=0"
+    },
+    {
+      "image": "arm9",
+      "start": "0x2029bb4",
+      "end_exclusive": "0x2029bc0",
+      "sha256": "bf0db81412e624d0bdefda06fd6ce8ec311f88968e46649048d84eb5673c388f",
+      "claim": "Common init writes event060=0 before dispatcher sets it"
+    }
+  ],
+  "native_saves": [
+    {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+      "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4",
+      "marker": "0x45",
+      "area_registry": "01002000001000800008040800000000",
+      "region_matches": {
+        "minimap": true,
+        "area_registry": true,
+        "arena": true,
+        "ds_areas": true
+      },
+      "regions_sha256": {
+        "minimap": "24ddaa4710480313757f965c38d60208a334556cb244f830d5006a893edd8da7",
+        "area_registry": "662feafb0d336bf7264ef6f99f78022d8273ed7bab0e93fd134abb1c8099d482",
+        "arena": "4f55317162c859f849e2474e7934834053e6b174af7f81487205d9e6885aa2f0",
+        "ds_areas": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
+      }
+    },
+    {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds3/frozen/ngplus-world.sav",
+      "sha256": "5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167",
+      "marker": "0x45",
+      "area_registry": "01002000001000800008040800000000",
+      "region_matches": {
+        "minimap": true,
+        "area_registry": true,
+        "arena": true,
+        "ds_areas": true
+      },
+      "regions_sha256": {
+        "minimap": "24ddaa4710480313757f965c38d60208a334556cb244f830d5006a893edd8da7",
+        "area_registry": "662feafb0d336bf7264ef6f99f78022d8273ed7bab0e93fd134abb1c8099d482",
+        "arena": "4f55317162c859f849e2474e7934834053e6b174af7f81487205d9e6885aa2f0",
+        "ds_areas": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
+      }
+    }
+  ],
+  "start_values": {
+    "minimap": "zero for 0x12C0 bytes",
+    "area_registry": "01002000001000800008040800000000",
+    "arena": "owned bytes zero except slot0x21DB=02; preserve timer mirror0x21E8..21EB",
+    "ds_areas": "owned bytes and 0x2137&0C zero",
+    "event1FB": "45 exactly"
+  },
+  "comparison": {
+    "output_sha256": "958c6605d890eaf14365ccbb1fec1d59f69ee46281efb6e9c41f60d40bf9823d",
+    "marker": {
+      "actual": "0x45",
+      "native": "0x45"
+    },
+    "mode2129": {
+      "actual": "0x1",
+      "native": "0x1"
+    },
+    "history_regions": {
+      "minimap": {
+        "equal": true,
+        "actual_bits": 0,
+        "native_bits": 0
+      },
+      "area_registry": {
+        "equal": true,
+        "actual_bits": 7,
+        "native_bits": 7
+      }
+    },
+    "events_compared": 512,
+    "event_differences": [
+      {
+        "index": "0x060",
+        "actual": "00",
+        "native": "01"
+      }
+    ]
+  },
+  "scope": "No emulator boot of the fixed output; event060 carried unchanged, researched separately",
+  "event060": {
+    "classification": "Platform startup/load difference in a shared title/load control byte; not DS-only content or campaign route progress",
+    "snes": {
+      "writers": [
+        "NewGame_InitFlagsAndSettings C295BB..C295D3 clears all 512 events",
+        "Atel script 0x17 offset 0xDA writes event060=00"
+      ],
+      "readers": [
+        "script 0x17 offset 0x3C",
+        "scripts 0x45 and 0x46 offset 0x50 (title/attract branches)"
+      ]
+    },
+    "ds": {
+      "writers": [
+        "ARM9 02029BBC sets 00 during common init",
+        "ARM9 0202FCCC sets 01 immediately after New Game+ init",
+        "ARM9 0202FD2C sets 01 on load when current map=0"
+      ],
+      "readers": [
+        "script 0x17 offset 0x37",
+        "scripts 0x45 and 0x46 offset 0x4C"
+      ]
+    },
+    "recommendation": "A future qualified startup/title normalization should derive the target value, rather than classifying the byte DS-only or forcing 1 throughout a New Game+ cycle. This fix preserves current source transport; later gameplay impact was not tested.",
+    "limits": "Script census plus the named ARM engine paths; no exhaustive proof for arbitrary computed/indirect stores. Later gameplay impact untested."
+  },
+  "inputs": [
+    {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/input.save",
+      "sha256": "8c004b0a144a797598a9fe0a970da739f4edf64d6a08ca1baac8ab2fd27874ef",
+      "slot": 1
+    },
+    {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/inputs/ds-template.sav",
+      "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+      "slot": 1
+    }
+  ],
+  "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+  "snes_event_init_span": {
+    "start": "0xC295BB",
+    "end_exclusive": "0xC295D3",
+    "sha256": "679e92b564632c72b03f3caada8b4acf731cdc83bcd0df6ddb4940b07e645cb0",
+    "claim": "Clears 512 event bytes using zero seed and MVN 7F,7F"
+  }
+}

@@ -1,6 +1,6 @@
 # DS-only history across a SNES leg (M8)
 
-October 17, 2026. Milestone M8 in [project-completion.md](../../plans/project-completion.md).
+October 17, 2026; updated October 19. Milestone M8 in [project-completion.md](../../plans/project-completion.md).
 Code: [`planners/ds_history.py`](../../src/saveconv/games/chrono_trigger/planners/ds_history.py).
 Background: [DS-only state research](../research/ds-only-state.md).
 
@@ -13,7 +13,8 @@ to the return template's. Now:
   (`canonical.ds_history.<region>`), under every profile.
 - **SNES → DS** ORs the captured bits into the output when the sidecar binds (same game,
   platforms, exported slot and lineage) and the profile owns `ds_history` (every DS profile).
-  A bit the template or the plan already holds stays; no bit is ever cleared.
+  A bit the planned destination already holds stays. The campaign may first initialize a
+  New Game+ cycle as described below.
 
 | Region | Slot range | Merge |
 |---|---|---|
@@ -54,14 +55,50 @@ minimap's record ORs. The music history is filled with `FF` at the ending, which
 adds bits. Loading and saving copy the regions unchanged, and no save copies another
 save's regions.
 
-The exception is a new cycle: the New Game+ start (ARM9 `0x02029C28`) and the ending's full
-init clear the minimap and reset the area registry. The other regions are saved and restored
-around that init, so they carry over. Event `0x1FB` takes `0x45` at that point, so the minimap
-and area registry merge only when the captured save and the template agree on `0x1FB & 0x45`.
+The exception is a new cycle: the New Game+ start (ARM9 `0x02029C28`) clears the minimap
+and resets the area registry and DS-only progress. The clear-data save does not reset them.
+The other history regions carry over. M13 observed `0x1FB=45` at the first game-clear save
+and exactly `45` at each New Game+ start (`4F → 45`, clearing bits `0A`). The cycle guard
+compares the capture with the **planned destination** `0x1FB & 45`, before merging events.
+This distinguishes first-cycle from marked saves; it is not a unique cycle number.
 
 Empirical check: in 332 parent → child pairs from emulator sessions (the slot a session
 loaded and the slot the game wrote back), no region lost a bit; every region except the
 endings bytes gained some.
+
+## SNES New Game+ onto DS (M13 fix)
+
+The campaign profile writes `0x1FB=45` when the source holds `0x1CF&10` and the DS
+template does not hold all bits of `0x45` in event `0x1FB`. It also initializes every
+cycle-reset region:
+minimap all zero; area registry `01002000001000800008040800000000`; Arena and DS-area
+owned bytes zero except Arena `0x21DB=02`. Unowned bits and the timer mirror stay under
+their existing owners. A marked template keeps its marker and receives no cycle reset.
+Without the source bit, existing template ownership remains: its absence proves nothing
+(`gamefaqs22851_s1` has `1FB=4F` but `1CF&10` clear).
+
+ROM: `0x02029CE8..0x02029D00` clears the minimap and calls area init `0x0202CBE4`,
+whose table `0x0205511C` sets bits 0,21,44,63,75,82,91. The start clears the script block
+at `0x02029CCC..0x02029CDC`; common init calls Arena init `0x0204C6F4`, which clears its
+record and sets byte `+5F=02`. The marker store at `0x02029D68` replaces the whole byte.
+Every owned start byte matches both native M13 saves (`c3-ds` and `c1-ds3`). Span hashes,
+save hashes and the CLI comparison are in [the evidence](../../data/ngplus_cycle_evidence.json).
+Private outputs: `local-data/runtime-probe/t3-story-20261017/m13/fix-1fb/`.
+
+The fixed CLI output equals native case 3 in `1FB`, `2129`, minimap and area registry.
+Of all 512 events, only `060` differs (`00` versus `01`); no emulator boot was run.
+
+### Event 060 (research only)
+
+This is a shared startup/title control byte, with a platform difference at New Game+
+start. SNES init `C295BB` clears the events; script `17` explicitly writes `060=00` at
+`+DA`. DS common init `02029BBC` clears it, then the New Game+ dispatcher `0202FCCC`
+writes `01`; the load dispatcher `0202FD2C` also writes `01` when the current map is 0.
+Both ROMs read it in load script `17` (SNES `+3C`, DS `+37`) and title/attract scripts
+`45`/`46` (SNES `+50`, DS `+4C`). It is not DS-only content or campaign route progress.
+A future qualified startup/title derivation should own the target value; forcing `01`
+throughout New Game+ is not justified. This fix leaves its existing source transport;
+later gameplay effects were not tested. Listings are under the private output directory.
 
 ## Evidence
 
@@ -70,10 +107,15 @@ endings bytes gained some.
     covers capture, merge into the template and into planned writes, and the cycle guard.
   - [`test_sidecar_roundtrip.py`](../../tests/games/chrono_trigger/directions/test_sidecar_roundtrip.py)
     sends a bestiary bit through a serialized sidecar and back.
-- **Public save round trip:** the GameFAQs DS save `18486` (a New Game+ cycle save) went to
+  - [`test_ngplus_cycle.py`](../../tests/games/chrono_trigger/test_ngplus_cycle.py)
+    checks every cycle-start region against both native M13 saves; synthetic campaign
+    and history tests cover preservation and the planned-marker round trip.
+- **Historical pre-fix public save round trip:** the GameFAQs DS save `18486` (a New Game+
+  cycle save) went to
   SNES and back onto a first-cycle native DS template at `6C`. Every region except the
   minimap and area registry equals the original ORed with the template. The minimap and area
-  registry stayed the template's, as the cycle rule requires. Onto a same-cycle template
+  registry stayed the template's under the original template-marker guard. The campaign
+  now checks its planned marker instead. Onto a same-cycle template
   (GameFAQs `18484` slot 1, also New Game+), the minimap and area registry merged: 642 and 23
   bits came back.
 
@@ -92,4 +134,8 @@ endings bytes gained some.
   as a unit.
 - `0x2137` bit 7 (Blackbird confiscation active) stays the template's; the DS game set it
   itself on load in both Blackbird smoke sessions.
-- The cycle marker is inferred from the engine's writes; no save crosses an ending.
+- M13 crossed the ending and New Game+ on both platforms. Case 1 and native case 3
+  agree in all 512 New Game+ events; case 2 exposed the missing DS marker after the
+  SNES leg. The original DS sidecar correctly refused that leg after SNES New Game+
+  reset the timer. Later converted New Game+ progression remains unplayed.
+  Evidence: `local-data/runtime-probe/t3-story-20261017/m13/result.json`.

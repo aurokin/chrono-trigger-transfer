@@ -35,6 +35,7 @@ from saveconv.games.chrono_trigger.planners.campaign_story import (
     output_failures,
     reversed_joined,
 )
+from saveconv.games.chrono_trigger.planners.ds_cycle import HISTORY_REGIONS, PROGRESS_REGIONS
 from saveconv.games.chrono_trigger.planners.techs import TechPreservedFeature
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
@@ -99,6 +100,101 @@ def _pair(fmt: StoryFormat, map_id: int = 0x1F0) -> tuple[Save, Save]:
         pre_fair = {0xD5A: 0x05, 0xD5B: 0x01, 0x20AE: 0x01, 0x20AC: 0, 0x2138: 0, 0x2166: 0}
         template = patch(template, pre_fair)
     return source, template
+
+
+def _cycle_offsets() -> set[int]:
+    return {
+        offset
+        for start, length in HISTORY_REGIONS.values()
+        for offset in range(start, start + length)
+    } | {offset for masks in PROGRESS_REGIONS.values() for offset in masks}
+
+
+def _assert_cycle_start(slot: bytes) -> None:
+    assert slot[0xD8A:0x204A] == bytes(0x12C0)
+    assert slot[0x209C:0x20AC] == bytes.fromhex("01002000001000800008040800000000")
+    assert slot[0x217C:0x21DB] == bytes(0x5F)
+    assert slot[0x21DB] == 2
+    assert slot[0x21DC:0x21E8] == bytes(12)
+    assert slot[0x21EC:0x21F0] == bytes(4)
+    assert slot[0x2137] == 0xF3  # only owned Arena bits reset
+    assert all(
+        slot[offset] & mask == 0
+        for masks in PROGRESS_REGIONS.values()
+        for offset, mask in masks.items()
+        if offset != 0x21DB
+    )
+
+
+@pytest.mark.parametrize(
+    ("source_ngplus", "template_marker", "reset"),
+    [(True, 0x0A, True), (False, 0x0A, False), (True, 0x4F, False)],
+)
+def test_new_game_plus_initializes_only_a_first_cycle_ds_target(
+    source_ngplus: bool, template_marker: int, reset: bool
+) -> None:
+    source, template = _pair("ds-raw")
+    source = patch(source, {0x603: 0xB0, 0x603 + 0x1CF: 0x10 if source_ngplus else 0})
+    cycle_offsets = _cycle_offsets()
+    template = patch(template, dict.fromkeys(cycle_offsets, 0xFF) | {0x423: template_marker})
+
+    plan = _plan(source, template)
+    slot = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
+
+    assert slot[0x423] == (0x45 if reset else template_marker)
+    assert slot[0x2129] & 1 == source_ngplus
+    if reset:
+        _assert_cycle_start(slot)
+        marker_write = next(w for w in plan.writes if w.offset == 0x423)
+        assert marker_write.planner == CAMPAIGN_GROUP
+        assert marker_write.field.endswith("events[0x1FB]")
+    else:
+        assert all(slot[offset] == template.slot[offset] for offset in cycle_offsets)
+
+
+def test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template() -> None:
+    source = patch(
+        save("ds-raw", SOURCE_SLOT, {0x000: 0x03, 0x1CF: 0x10, 0x1FB: 0x4F}),
+        {0xD8A: 0x80, 0x209C: 0x03, 0x217C: 0x05, 0x2129: 1},
+    )
+    snes_template = save("snes-raw", TEMPLATE_SLOT)
+    exported = DsToSnesDirection().execute_conversion(
+        source_bytes=source.raw,
+        source_slot=SOURCE_SLOT,
+        target_bytes=snes_template.raw,
+        target_slot=TEMPLATE_SLOT,
+        profile=_CAMPAIGN["snes-raw"],
+        policy=compatible_policy(),
+    )
+    assert exported.output_bytes is not None
+    template = save("ds-raw", TEMPLATE_SLOT)
+    returned = SnesToDsDirection().execute_conversion(
+        source_bytes=exported.output_bytes,
+        source_slot=TEMPLATE_SLOT,
+        target_bytes=template.raw,
+        target_slot=TEMPLATE_SLOT,
+        profile=_CAMPAIGN["ds-raw"],
+        policy=compatible_policy(),
+        sidecar_entries=exported.report.sidecar_captures,
+    )
+    assert returned.output_bytes is not None
+    slot = ds.extract_slots(returned.output_bytes)[TEMPLATE_SLOT].data
+    assert slot[0x423] == 0x4F
+    assert (slot[0xD8A], slot[0x209C], slot[0x217C]) == (0x80, 0x03, 0x05)
+    assert not any(
+        "another New Game+ cycle" in r.reason for r in returned.plan.sidecar_restorations
+    )
+
+
+def test_cycle_reset_keeps_the_campaigns_early_script_block_clear() -> None:
+    source, template = _pair("ds-raw")
+    source = patch(source, {0x603: 0x03, 0x603 + 0x1CF: 0x10})
+    template = patch(template, {0x2137: 0xFF})
+
+    slot = ds.extract_slots(write_checked(_plan(source, template), template))[TEMPLATE_SLOT].data
+
+    assert slot[0x2137] == 0  # early campaign owns scratch bits too
+    assert slot[0x21DB] == 2
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

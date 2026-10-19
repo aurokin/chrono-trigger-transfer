@@ -44,7 +44,7 @@ from saveconv.games.chrono_trigger.inventory_layout import (
 )
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners import confiscation_stash
+from saveconv.games.chrono_trigger.planners import confiscation_stash, ds_cycle
 from saveconv.games.chrono_trigger.planners.party_state import MEMBERSHIP_REASON
 from saveconv.games.chrono_trigger.planners.player_state_guard import (
     CHARACTER_FIELDS,
@@ -123,7 +123,8 @@ _SCRIPT_ZERO_THROUGH: Final[int] = 0xA2
 # event scripts, chest tables and DS engine stores): the chests of the DS-only dungeons
 # 0x021..0x02B, the DS ending and New Game+ marker 0x1FB and the DS Black Omen and ending
 # bits 0x1FA&09. No SNES script reads or writes them. They stay the template's in both
-# directions, so a DS save keeps its own DS-only progress across a return.
+# directions, except that a proven New Game+ source initializes a first-cycle DS target's
+# 0x1FB and cycle regions (ds_cycle), before bound sidecar history is restored.
 DS_ONLY_EVENT_BITS: Final[dict[int, int]] = {
     **dict.fromkeys(range(0x021, 0x02C), 0xFF),
     0x1FA: 0x09,
@@ -137,8 +138,9 @@ _MAGIC_ACCESS: Final[int] = 0x1E0
 # (saveconv/data/ds_world_entrances.json, scripts/derive_world_entrances.py).
 _SAVE_POINT_LATCH: Final[int] = 0x1CF
 # Bit 0x10 of the same event appears only in New Game+ saves on both platforms (most DS saves
-# with the 0x1FB cycle marker and the SNES New Game+ save; no first-cycle save). A world save
-# may hold it; the event's other bits must be clear.
+# with the 0x1FB cycle marker and the SNES New Game+ save; no first-cycle save). Its absence
+# proves nothing: gamefaqs22851_s1 holds 0x1FB=4F with this bit clear. A world save may hold
+# it; the event's other bits must be clear.
 _NEW_GAME_PLUS: Final[int] = 0x10
 _END_OF_TIME: Final[int] = 0x1D0
 _FIELD_MODES: Final[tuple[int, ...]] = (3, 2, 0x80)
@@ -156,8 +158,8 @@ SUPPORTED_THROUGH: Final[int] = 0xD6
 RULE: Final[str] = (
     "Experimental campaign story transport: the events, locations, roster, joined mask and "
     "key items of the source world or save-point save replace the template's; excluded "
-    "events and DS-only history stay template-owned; DS join, era, world and tech-registry "
-    "bytes are derived."
+    "events and DS-only history stay template-owned except qualified New Game+ cycle "
+    "initialization; DS join, era, world and tech-registry bytes are derived."
 )
 
 
@@ -435,6 +437,14 @@ def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int
         values.update(dict.fromkeys((*_DS_SCRIPT_BLOCK[1:], *_DS_ENGINE_BYTES), 0))
     values[_DS_ERA_MASK] = _era_mask(source, template_slot[_DS_ERA_MASK])
     values[_DS_SCRIPT_FLAGS] = _script_flags(source, template_slot[_DS_SCRIPT_FLAGS])
+    marker, mask = ds_cycle.CYCLE_EVENT
+    if (
+        source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS
+        and template_slot[EVENTS_OFFSET["ds-raw"] + marker] & mask != mask
+    ):
+        # The ordinary derivation already owns the whole early-game script block;
+        # its zeroes must not resurrect template scratch bits through a masked reset.
+        values = ds_cycle.start_values(template_slot) | values
     return values
 
 
@@ -518,7 +528,7 @@ def _ds_derived_writes(
     names: dict[int, str] = dict(_DS_JOIN_BYTES)
     return [
         _write(
-            names.get(offset, f"canonical.progress.ds_script_block[0x{offset:X}]"),
+            names.get(offset, _ds_derived_field(offset)),
             offset,
             "u8",
             value,
@@ -526,6 +536,16 @@ def _ds_derived_writes(
         for offset, value in values.items()
         if value != template_slot[offset] and offset not in stash_block
     ]
+
+
+def _ds_derived_field(offset: int) -> str:
+    if offset == EVENTS_OFFSET["ds-raw"] + ds_cycle.CYCLE_EVENT[0]:
+        return f"{_STORY}.events[0x1FB]"
+    if offset >= 0x217C or any(
+        start <= offset < start + length for start, length in ds_cycle.HISTORY_REGIONS.values()
+    ):
+        return f"canonical.ds_history.cycle_start[0x{offset:X}]"
+    return f"canonical.progress.ds_script_block[0x{offset:X}]"
 
 
 def _stash_writes(stash: confiscation_stash.Translation) -> list[PatchWrite]:
@@ -637,8 +657,8 @@ def _with_story(
                 field=f"{_STORY}.excluded_events",
                 class_="preserve_target",
                 reason="Battle scratch 0x1EC/0x1EE, the Proto Dome counter 0x14C and the "
-                "DS-only event bits stay template-owned; DS-only history (minimap, registries, "
-                "bestiary) is kept",
+                "DS-only event bits and history stay template-owned except the campaign's "
+                "explicit New Game+ cycle-start writes; bound sidecar history can return",
             ),
         ),
         warnings=(*plan.warnings, *_warnings(template_format, source_map)),

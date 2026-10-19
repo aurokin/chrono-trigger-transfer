@@ -249,6 +249,72 @@
         "3_native_ds_control": "not started"
       },
       "converter_defects": "none found so far"
+    },
+    {
+      "question": "M12 #11",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "enhasa_maguscastle_s1:snes-raw",
+        "counter": "0x88"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-story-20261017/p11/result.json",
+      "played": "Magus's Castle: both wings, the main-hall Ozzie scene, Slash, Flea, trap floors, Ozzie (89), Magus (8A), the fall to 65,000 B.C. and the Ioka scene (8D); world save at 0x1F3 (60,63)",
+      "checks": {
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes",
+        "reload": "a fresh reload of the world save is exact the same way",
+        "castle_gate": "Slash and Flea rooms stay empty until the main-hall scene (leader at (11,9) after both wings), as in a native SNES control of the same source",
+        "return_to_snes": "against enhasa_forwardtopast_s1 (same playthrough, 8D): roster, joined mask and keys equal; 12 event bytes differ, each traced to route state (unopened chests, the skipped kids fight, an untaken pickup, which trap floors were used, a Spekkio visit)"
+      },
+      "passed": true,
+      "wall_time_minutes": 420
+    },
+    {
+      "question": "M12 #12",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "enhasa_magickingdom_s1:snes-raw",
+        "counter": "0x9F"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-story-20261017/p12/result.json",
+      "played": "Zeal skyways and mountain rooms to Zeal Palace; entering 0x148 (first Schala/Janus scene) hangs with both screens black",
+      "checks": {
+        "boot": "every region exact apart from the eight DS character bytes",
+        "hang_controls": "native SNES from the same source plays the scene; on DS it hangs after a frame-exact replay, with the two template-owned events set to the source's, onto the public native DS 9F save as template, and after visiting the neighbouring room first; with the scene's done flag set the room loads, so the hang is inside the scene",
+        "native_ds": "the unconverted public DS save gamefaqs18486 slot 3 (9F, New Game+) hangs identically at 0x148 on this emulator setup",
+        "return_to_snes": "the Zeal palace-door world save converted back matches the source in all 512 event bytes; only the location moved"
+      },
+      "passed": null,
+      "status": "blocked: the hang reproduces on an unconverted native DS save, so it is not attributed to the converter; suspected melonDS core or harness (every session logs failed_to_start_audio_driver), not traced",
+      "resume": "needs another DS emulator setup or hardware, from p12/ds3/frozen/zeal-palace-door.sav",
+      "wall_time_minutes": 240
+    },
+    {
+      "question": "M12 #14",
+      "date": "2026-10-18",
+      "source": {
+        "corpus": "enhasa_thetimeegg_s1:snes-raw",
+        "counter": "0xD3"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-story-20261017/p14/result.json",
+      "played": "Boarded the winged Epoch at the Last Village: the Black Omen scene plays as on SNES (D3 -> D4); warp to the End of Time, 'Get off' -> the game stays on the Epoch screen (0x1D9) with no input response",
+      "checks": {
+        "boot": "every region exact apart from the eight DS character bytes",
+        "controls": "native SNES from the same source with the same inputs disembarks; a native DS D5 New Game+ save disembarks after the same warp; the same source onto a late native DS template hangs the same way; no native DS save at D3/D4 exists for an exact control",
+        "events": "at 'Get off' SNES sets 0x0AB 40->C0 and 0x0CD 01->06; the converted DS sets 0x0CD 01->00 and wrote 0x1FB 00->0A during the Black Omen scene",
+        "return_to_snes": "a D4 save made after warping to 1000 A.D. instead converts back with the source's roster, joined mask and keys; events differ only by the scene's own writes"
+      },
+      "passed": false,
+      "status": "open: suspected converter defect, not yet traced (an emulator cause like #12's is not ruled out)",
+      "wall_time_minutes": 150
     }
   ]
 }

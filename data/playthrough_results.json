@@ -255,7 +255,7 @@
     {
       "question": "M13",
       "date": "2026-10-19",
-      "status": "case 2 failed on the DS cycle marker; fixed in conversion, the fixed save not yet played",
+      "status": "case 2 fixed for 0x1FB and played; the DS title still lacks 'New Game +' for the converted save",
       "record": "local-data/runtime-probe/t3-story-20261017/m13/result.json",
       "cases": {
         "1_snes_to_ds": "srm_lavos_s1 (SNES, D6) -> DS: Lavos beaten on DS, ending 'Beyond Time' (No. 01), game-clear data saved, New Game+ started and saved on world 0x1F0. All 512 events of that New Game+ save equal the native DS New Game+ save of case 3 (0x000=03, 0x1CF=10, 0x1FA=00, 0x1FB=45, DS 0x2129=01). Converted back to SNES it boots with every region exact; the sidecar keeps 0x1FB. Passed.",
@@ -269,7 +269,8 @@
         "The initial converted SNES boot differed in one location byte (12: 26 -> 18); not checked against a native SNES control."
       ],
       "passed": false,
-      "wall_time_minutes": 900
+      "wall_time_minutes": 900,
+      "fixed_save_play": "Fixed conversion of the case-2 save booted on DS (every region exact apart from the eight load-zeroed character bytes), visited the Millennial Fair, saved and reloaded: 0x1FB=45 and 0x2129=01 hold. The DS title screen lists New Game, Load Game, Extras and Arena but not 'New Game +', which a native DS New Game+ save shows. The converted slot's clear count 0xD54 is 00 (native 01/03); the cause is not isolated. Record: local-data/runtime-probe/t3-story-20261017/m13/fix-1fb-play/result.json"
     },
     {
       "question": "M12 #11",

@@ -151,6 +151,13 @@ and smoke for that version. Candidates: Japanese SNES, Japanese and European DS
 (European DS is multilingual), and the PC (Steam) and mobile releases, whose save
 formats are not yet known to match either.
 
+## Later: optional features
+
+- An opt-in flag that also unlocks the title's "New Game +" entry on the target file when
+  the source proves a finished game (DS settings byte `0x7859` with its record checksum,
+  SNES SRAM `0x1FE2`; [evidence](../data/ngplus_title_evidence.json)). It writes outside
+  the selected slot, so the default stays off (user decision, Oct 19).
+
 ## Evidence already earned
 
 Older validation records stay valid and are not replayed:

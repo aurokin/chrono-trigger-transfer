@@ -254,15 +254,22 @@
     },
     {
       "question": "M13",
-      "date": "2026-10-18",
-      "status": "in progress (paused)",
+      "date": "2026-10-19",
+      "status": "case 2 failed on the DS cycle marker; fix pending",
       "record": "local-data/runtime-probe/t3-story-20261017/m13/result.json",
       "cases": {
-        "1_snes_to_ds": "srm_lavos_s1 (SNES, D6) -> DS: Lavos beaten on DS, ending 'Beyond Time' (No. 01, clear count 01), game-clear data saved to slot 1 (frozen c1-ds2/clear-data.sav). That save holds counter D6, 0x1CF C0, 0x1FA 00, 0x1FB 45, DS 0x2129 80, endings byte 0x20F6 01; the minimap was already empty and the area registry unchanged. The DS game itself wrote 0x1FB = 45 at the game-clear save, before any New Game+ start (the docs inferred it from the New Game+ start code). Converted back to SNES: story record equals the source; the sidecar keeps 0x1FB and the ending bit. Next: start New Game+ from the clear data, save, convert",
-        "2_ds_to_snes": "gamefaqs22851_s1 -> SNES: boots, the End of Time bucket leads to the Day of Lavos; the fight was lost (Freeze/Stop); nothing saved. Next: save at the 0x1DA save point before retrying",
-        "3_native_ds_control": "not started"
+        "1_snes_to_ds": "srm_lavos_s1 (SNES, D6) -> DS: Lavos beaten on DS, ending 'Beyond Time' (No. 01), game-clear data saved, New Game+ started and saved on world 0x1F0. All 512 events of that New Game+ save equal the native DS New Game+ save of case 3 (0x000=03, 0x1CF=10, 0x1FA=00, 0x1FB=45, DS 0x2129=01). Converted back to SNES it boots with every region exact; the sidecar keeps 0x1FB. Passed.",
+        "2_ds_to_snes": "gamefaqs22851_s1 (DS, D6) -> SNES: Lavos beaten on SNES, the full Beyond Time ending watched, New Game+ started from the SNES title and saved on world 0x1F0 (0x000=03, 0x1CF=10, 0x1FA=00); fresh reload exact. Converted to DS onto a first-cycle template the New Game+ save gets 0x1FB=00 (template-owned), onto the original DS source 4F; native DS New Game+ holds 45. A DS resave keeps 00. Failed.",
+        "3_native_ds_control": "gamefaqs22851_s1 played natively on DS: Lavos, Beyond Time, clear data, New Game+. The clear-data save changed only the clear count (0x1FB stayed 4F); the New Game+ start set 0x1FB to exactly 45, cleared the minimap and reset the area registry to 7 bits."
       },
-      "converter_defects": "none found so far"
+      "findings": [
+        "Converter gap: 0x1FB is DS-only and template-owned, so a SNES New Game+ save onto a first-cycle DS template keeps the template's 00 (listed as a known gap in plans/handoff.md; now confirmed in play).",
+        "0x1FB becomes 45 at the first game-clear save (case 1) and exactly 45 at every New Game+ start (cases 1 and 3; 4F -> 45 clears bits 0A).",
+        "Event 0x060 is 00 in the SNES New Game+ save and 01 in the native DS one; unclassified.",
+        "The initial converted SNES boot differed in one location byte (12: 26 -> 18); not checked against a native SNES control."
+      ],
+      "passed": false,
+      "wall_time_minutes": 900
     },
     {
       "question": "M12 #11",

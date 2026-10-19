@@ -9,6 +9,12 @@ import pytest
 
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
+    DsToSnesDirection,
+)
+from saveconv.games.chrono_trigger.directions.ds_to_snes import (
+    get_target_profile as get_snes_profile,
+)
 from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     get_target_profile,
@@ -51,3 +57,49 @@ def test_m13_snes_ngplus_matches_native_ds_cycle_start_regions(native: str) -> N
         assert bytes(output[offset] & mask for offset, mask in masks.items()) == bytes(
             expected[offset] & mask for offset, mask in masks.items()
         )
+
+
+@pytest.mark.parametrize(
+    ("template", "gate"),
+    [("inputs/ds-template.sav", 0), ("c1-ds3/frozen/ngplus-world.sav", 1)],
+)
+def test_snes_ngplus_preserves_ds_global_title_settings_and_clear_count(
+    template: str, gate: int
+) -> None:
+    target = _read(template)
+    execution = SnesToDsDirection().execute_conversion(
+        source_bytes=_read("c2-snes10-ngplus-check/input.save"),
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_target_profile("chrono_trigger.ds.campaign"),
+        policy=compatible_policy(),
+    )
+    assert execution.output_bytes is not None
+    output = execution.output_bytes
+    # The ROM reads settings+31, outside the adventure slots, for the title gate.
+    assert output[0x7828:0x8000] == target[0x7828:0x8000]
+    assert output[0x7859] == target[0x7859] == gate
+    slot = ds.extract_slots(output)[0].data
+    assert slot[0xD54:0xD56] == ds.extract_slots(target)[0].data[0xD54:0xD56]
+    assert slot[0x3F7] & 0x10
+
+
+@pytest.mark.parametrize(
+    ("template", "gate"),
+    [("inputs/snes-template.srm", 0), ("c2-snes10-ngplus-check/input.save", 0xFF)],
+)
+def test_ds_ngplus_preserves_snes_global_title_gate(template: str, gate: int) -> None:
+    target = _read(template)
+    execution = DsToSnesDirection().execute_conversion(
+        source_bytes=_read("c1-ds3/frozen/ngplus-world.sav"),
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_snes_profile("chrono_trigger.snes.campaign"),
+        policy=compatible_policy(),
+    )
+    assert execution.output_bytes is not None
+    output = execution.output_bytes
+    assert output[0x1FE2] == target[0x1FE2] == gate
+    assert output[0x603 + 0x1CF] & 0x10

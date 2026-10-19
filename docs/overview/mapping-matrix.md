@@ -370,6 +370,7 @@ Silver Points or household groups.
 | DS tech registry | derived | Re-derived from the written joined mask and tech state |
 | Epoch and Dactyls (SNES `0x803..0x815`, DS `0x204C`/`0x204D`, `0x205E..0x2073`) | source | Copied field by field; a vehicle's position only while it is present; DS `0x205E` derived from the vehicle state ([Epoch state](../implementation/epoch-state-validation.md)) |
 | DS-only history, opaque bytes | template, qualified cycle initialization | Opaque bytes unchanged; campaign initializes the DS cycle-reset regions only under the `1FB` rule above |
+| Title New Game+ unlock (both directions) | template, file-level | DS absolute `0x7859` (settings record `0x7828 + 0x31`) and SNES SRAM `0x1FE2` gate the title independently of the selected slot. Preserved; DS slot clear count `0xD54..0xD55` is not the title gate. Source `1CF&10` proves a clear, not an ending or exact count. No outside-slot write is authorized ([ROM and native evidence](../../data/ngplus_title_evidence.json), [rule](../implementation/ds-history-validation.md#title-new-game-availability-research-only)) |
 
 Sources must be world saves or field saves made on a save point (`0x1CF&80`), at counters up to `D6`. A campaign world save must hold `0x1ED` at 0 and `0x1CF` at 0 apart from its New Game+ bit `0x10`; the prison countdown `0x197` is route residue and travels with the events. Evidence: [campaign differential](../implementation/campaign-differential-validation.md).
 

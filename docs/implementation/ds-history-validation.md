@@ -86,7 +86,43 @@ save hashes and the CLI comparison are in [the evidence](../../data/ngplus_cycle
 Private outputs: `local-data/runtime-probe/t3-story-20261017/m13/fix-1fb/`.
 
 The fixed CLI output equals native case 3 in `1FB`, `2129`, minimap and area registry.
-Of all 512 events, only `060` differs (`00` versus `01`); no emulator boot was run.
+Of all 512 events, only `060` differs (`00` versus `01`). The subsequent
+`m13/fix-1fb-play/result.json` records successful load, Fair interaction, save and fresh
+reload, but a title-menu mismatch, traced below.
+
+### Title New Game+ availability (research only)
+
+The title gate is **file-level on both platforms**, outside the selected slot. The
+October 19 trace therefore adds no converter write. Raising DS clear count `0xD54`
+would not enable the title option. Endings and event `060` retain their existing rules.
+ROM spans, hashes, native observations and the 58-save DS corpus check are in
+[title evidence](../../data/ngplus_title_evidence.json).
+
+DS title startup (overlay 7 `02122448..021225B8`) reads the file header, then settings
+record 4 at absolute `0x7828`, length `0x7D8`; it does not scan adventure slots. After
+length, checksum, type and version checks, settings byte `+0x31` (absolute `0x7859`)
+selects menu mode 2 when nonzero. Loader `0202DA2C` also copies it to game object
+`+0x1191` (`02073219`); title `02124BC0` promotes mode 2 when that byte is `01`.
+Menu builder `02127578` includes option 2, New Game+, in mode 2. The last-slot cursor
+at settings `+0x34` is separate. Slot `0xD54..0xD55` is a u16 clear count; neither
+it, the endings log nor event `060` is read by this gate path.
+
+Native M13 DS clear-data and New Game+ files have global gate `01`; the template
+and converted output have `00`. All 58 corpus observations have valid settings
+checksums: 39 first-cycle rows have gate `00`, 19 New Game+ rows have `01`.
+SNES title readers `C2E7F9`, `C2E75D` and `C2E66D` instead test global SRAM
+`$30:7FE2` (raw `0x1FE2`) for nonzero; `$30:7FE0` supplies the slot cursor separately.
+Native case 2 changes only `0x1FE2: 00→FF` after the ending, relative to its frozen
+pre-Lavos SRAM. New Game+ init `FFFBB9` writes event `1CF=10`, so that source bit
+proves at least one clear, without identifying an ending or an exact DS count.
+
+The existing reverse `outputs/c1-ngplus-back.srm` carries `1CF&10` but preserves
+global gate `00`, so its SNES title also lacks New Game+. Re-converting case 2 into
+`m13/fix-title/converted.sav` preserves every byte outside the selected DS slot and
+equals the prior played output exactly. No new boot was run: the converter is
+unchanged, and existing `fix-1fb-play` title screenshots show the missing option
+against the native control. Enabling it in either direction needs an explicit
+change to the selected-slot ownership contract, including DS settings checksums.
 
 ### Event 060 (research only)
 

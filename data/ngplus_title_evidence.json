@@ -1,0 +1,1544 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-19",
+  "question": "Do selected-slot completion bytes enable either native title New Game+ menu?",
+  "decision": "Research only: both native title gates are file-level, forbidden to write under the selected-slot policy. No clear-count, endings or event060 changes.",
+  "ds": {
+    "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "gate": {
+      "record_index": 4,
+      "record_offset": "0x7828",
+      "record_length": "0x7D8",
+      "record_relative_byte": "0x31",
+      "absolute_byte": "0x7859",
+      "test": "nonzero at startup; native value01; later exact1 also promotes mode2",
+      "runtime_byte": "0x02073219",
+      "menu_mode_byte": "0x020760E0",
+      "slot_selection": "Independent of all three adventure slots and last-saved cursor. Reads settings record, no slot scan.",
+      "clear_count": "Slot D54..D55 is u16 clear count, not the title gate",
+      "endings": "Slot20F6..20F8 and event060 are not read on this gate path"
+    },
+    "spans": [
+      {
+        "image": "arm9",
+        "start": "0x2058618",
+        "end_exclusive": "0x2058640",
+        "sha256": "53998c6affd5fd7170eebd9607448ee18fdb6205e1a519b2125ab434a46db41f",
+        "claim": "File-record offset table: index0=0, slots1..3=28/2828/5028, index4=7828; lengths 28/2800/2800/2800/7D8"
+      },
+      {
+        "image": "arm9",
+        "start": "0x2045354",
+        "end_exclusive": "0x204540c",
+        "sha256": "cad56e0028383b70f0a74d21a67a17d522a6a6ef7ea3f085e19755703ef15958",
+        "claim": "Read requested record by indexed offset/length; check length at +24, checksum and type marker"
+      },
+      {
+        "image": "arm9",
+        "start": "0x2044e74",
+        "end_exclusive": "0x2044eac",
+        "sha256": "58ed3f146f9d3bd882d15642651f15616a2809683079589b625488b2f839cade",
+        "claim": "Record checksum is u32 sum of bytes +4 through declared length, stored at +0"
+      },
+      {
+        "image": "overlay7",
+        "start": "0x2122448",
+        "end_exclusive": "0x2122510",
+        "sha256": "5fab607d28b5a3a7c1fa8f037144f1e66c16706794a3a9c6de6627ace445ff75",
+        "claim": "Title startup reads file header index0 then separate settings index4, not adventure slots"
+      },
+      {
+        "image": "overlay7",
+        "start": "0x2122510",
+        "end_exclusive": "0x21225b4",
+        "sha256": "76506774e39b729e8218ba8b7ed9c42c386db5a1a5e185fbae5671cc25e13029",
+        "claim": "Require settings version +28=0B; load settings through 202DA2C and choose title mode from +31"
+      },
+      {
+        "image": "arm9",
+        "start": "0x202da2c",
+        "end_exclusive": "0x202da70",
+        "sha256": "0ff527cee681deddb3966cf2580051801d7f15e0cc35429fc65cb868f684560b",
+        "claim": "Settings loader maps +2C..+31 to game object +118C..+1191 and +34 to last-slot cursor +11B3"
+      },
+      {
+        "image": "arm9",
+        "start": "0x202a624",
+        "end_exclusive": "0x202a640",
+        "sha256": "43c1f61bc39099a60438734b1faf3d24040a9fc7f84bb88335ae71002c17d0f4",
+        "claim": "Copy settings word plus bytes4 and5, so settings+31 becomes object+1191"
+      },
+      {
+        "image": "overlay7",
+        "start": "0x2124bbc",
+        "end_exclusive": "0x2124be8",
+        "sha256": "e3c1b430ffc3a4fcbdadc164e77f9f3372a1b59bc2e9c86ff694cb129a5c005a",
+        "claim": "Title tests object+1191 (RAM73219) ==1, then writes mode2 to RAM760E0; otherwise existing mode retained"
+      },
+      {
+        "image": "overlay7",
+        "start": "0x2127578",
+        "end_exclusive": "0x2127618",
+        "sha256": "146fcdf6778fe7dcf5d9650ce9ab9d92abaaf468ea72222c2af969de2e233b34",
+        "claim": "Menu modes:0 New Game only;1 IDs0,1,3,4;2 IDs0,1,2,3,4, where added ID2 is New Game+"
+      },
+      {
+        "image": "arm9",
+        "start": "0x202d76c",
+        "end_exclusive": "0x202d7a0",
+        "sha256": "5abf4e76f4d911afc4566a5b40e255275e07cda15af311843eb86d460b704468",
+        "claim": "Settings serializer writes version0B and copies object118C..1191 to settings2C..31; last-slot cursor separately at34"
+      },
+      {
+        "image": "overlay6",
+        "start": "0x2122f20",
+        "end_exclusive": "0x2122f2c",
+        "sha256": "0fc4ac6a863665221f4cdda2f02dafb2a3ba415abb963e956e0a8284e50e778f",
+        "claim": "Ending clear-data path writes1 to object1191 (RAM73219)"
+      },
+      {
+        "image": "arm9",
+        "start": "0x202ce10",
+        "end_exclusive": "0x202ce24",
+        "sha256": "dc29bd614697d19feb343cb309d1a8279157c6e5cb75d60d0f16acb7da987efe",
+        "claim": "Adventure serializer passes object+10C8 and slot+C98 to resource/name copier"
+      },
+      {
+        "image": "arm9",
+        "start": "0x202d14c",
+        "end_exclusive": "0x202d154",
+        "sha256": "99497827b3586b4deab7e018defa0f85d97c7e2003ce03a822fac963072c5621",
+        "claim": "Resource/name copier maps object+1184 to slot+D54 as u16"
+      },
+      {
+        "image": "arm9",
+        "start": "0x202c8fc",
+        "end_exclusive": "0x202c91c",
+        "sha256": "aba25e2c5bd2dd0ce33ee5b194f2b6b319044be7d7da3d68aef6968c02758ea3",
+        "claim": "Clear-count increment uses u16 object1184 and caps at99; distinct from global settings gate"
+      }
+    ],
+    "saves": [
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/inputs/ds-template.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "settings_sha256": "4f6ee1388819abb54c86aca230b5313af44a5c93370ed60c25bc8e5612efd649",
+        "settings_checksum_valid": true,
+        "settings_version": 11,
+        "title_gate_7859": 0,
+        "last_slot_785c": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "checksum_valid": true,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          },
+          {
+            "slot": 2,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          },
+          {
+            "slot": 3,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          }
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds2/frozen/clear-data.sav",
+        "sha256": "358db7b0fda3d20455ade32358dda5526eae2ecd3885dd0bc3380e118cf7752f",
+        "settings_sha256": "138edc4c46095f74eefa9606e25f83f925e56944d26d74c955c3549d214a4f9b",
+        "settings_checksum_valid": true,
+        "settings_version": 11,
+        "title_gate_7859": 1,
+        "last_slot_785c": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "checksum_valid": true,
+            "clear_count_D54": 1,
+            "event1CF": "0xc0",
+            "event1FB": "0x45",
+            "endings": "010000"
+          },
+          {
+            "slot": 2,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          },
+          {
+            "slot": 3,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          }
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds3/frozen/ngplus-world.sav",
+        "sha256": "5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167",
+        "settings_sha256": "5f5908d52864878831c75bd0fbbbe7f2bd452856af1b58091edbee7110c97b29",
+        "settings_checksum_valid": true,
+        "settings_version": 11,
+        "title_gate_7859": 1,
+        "last_slot_785c": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "checksum_valid": true,
+            "clear_count_D54": 1,
+            "event1CF": "0x10",
+            "event1FB": "0x45",
+            "endings": "010000"
+          },
+          {
+            "slot": 2,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          },
+          {
+            "slot": 3,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          }
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+        "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4",
+        "settings_sha256": "a586049564302356d120a56d2201fbec35a07915bae1ffe08aa2ac9b7d669aaf",
+        "settings_checksum_valid": true,
+        "settings_version": 11,
+        "title_gate_7859": 1,
+        "last_slot_785c": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "checksum_valid": true,
+            "clear_count_D54": 3,
+            "event1CF": "0x10",
+            "event1FB": "0x45",
+            "endings": "011000"
+          },
+          {
+            "slot": 2,
+            "checksum_valid": true,
+            "clear_count_D54": 12,
+            "event1CF": "0x10",
+            "event1FB": "0x45",
+            "endings": "fd1f00"
+          },
+          {
+            "slot": 3,
+            "checksum_valid": true,
+            "clear_count_D54": 13,
+            "event1CF": "0x90",
+            "event1FB": "0x4f",
+            "endings": "ff1f00"
+          }
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-1fb-play/converted.sav",
+        "sha256": "958c6605d890eaf14365ccbb1fec1d59f69ee46281efb6e9c41f60d40bf9823d",
+        "settings_sha256": "4f6ee1388819abb54c86aca230b5313af44a5c93370ed60c25bc8e5612efd649",
+        "settings_checksum_valid": true,
+        "settings_version": 11,
+        "title_gate_7859": 0,
+        "last_slot_785c": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "checksum_valid": true,
+            "clear_count_D54": 0,
+            "event1CF": "0x10",
+            "event1FB": "0x45",
+            "endings": "000000"
+          },
+          {
+            "slot": 2,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          },
+          {
+            "slot": 3,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          }
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-title/converted.sav",
+        "sha256": "958c6605d890eaf14365ccbb1fec1d59f69ee46281efb6e9c41f60d40bf9823d",
+        "settings_sha256": "4f6ee1388819abb54c86aca230b5313af44a5c93370ed60c25bc8e5612efd649",
+        "settings_checksum_valid": true,
+        "settings_version": 11,
+        "title_gate_7859": 0,
+        "last_slot_785c": 0,
+        "slots": [
+          {
+            "slot": 1,
+            "checksum_valid": true,
+            "clear_count_D54": 0,
+            "event1CF": "0x10",
+            "event1FB": "0x45",
+            "endings": "000000"
+          },
+          {
+            "slot": 2,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          },
+          {
+            "slot": 3,
+            "checksum_valid": false,
+            "clear_count_D54": 0,
+            "event1CF": "0x0",
+            "event1FB": "0x0",
+            "endings": "000000"
+          }
+        ]
+      }
+    ],
+    "corpus_observations": [
+      {
+        "id": "fair_pre",
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "fair_check_first",
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/check-first-game-saved.sav",
+        "sha256": "d0f957f802d80ad1f82cac5a6bc34ef9e711dded0a0c30934de4cbe784dc86c4",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "fair_silver_cap",
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-cap-game-saved.sav",
+        "sha256": "250197956b149d9909a6b14f6ebb19f52ed9f932af882841efbb0f79829a2ce9",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "fair_silver_spent",
+        "path": "local-data/runtime-probe/fair-resources-20260928/ds/silver-spent-game-saved.sav",
+        "sha256": "159e6060515dbccd5820b4955d019de8ff48d3add22ef83ac4e115196d41f64c",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "fair_household_entry",
+        "path": "local-data/runtime-probe/ct021-native-pairing-20260930/ds-01/frozen/ds-entry1-saved.sav",
+        "sha256": "b75399d0c826f855090c63018c1e19aaf8eb472b786224b5c8d52728a933a38a",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "pre_frog_templates",
+        "path": "local-data/runtime-probe/character-fidelity-20260921/before.sav",
+        "sha256": "68d5349d1fa925a752c7dec0b481ea3c749dbb05bd3e137479f3a8e00fc1e66a",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "post_lucca",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-lucca-game-saved.sav",
+        "sha256": "ff8b029a6730a7b7f26e90fdf741d5389cb5fb3fbb805aa992002fd46cd2a7ea",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "lucca_l4",
+        "path": "local-data/runtime-probe/lucca-growth-armor-20260929/inputs/ds-native-l4.sav",
+        "sha256": "20886c478cb768c1a33f3c6006ec6be0ea9bfd6e1aec629755108ac2d2a62183",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "post_organ",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+        "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "post_organ_older",
+        "path": "local-data/runtime-probe/rescue-transport-20260925/native-post-organ-reload/church-game-saved.sav",
+        "sha256": "c9500fbebeb30158c5ef9d1f8b32c9a08e85cdfe8aa651964b72f0733b30ce95",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "post_rescue",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-rescue-aligned-game-saved.sav",
+        "sha256": "ae252b9d53d82d252eb08187469db6f60c00d8c9e085599806128b75cd472d71",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "post_rescue_older",
+        "path": "local-data/runtime-probe/rescue-transport-20260925/ds-control/post-rescue.sav",
+        "sha256": "4d802120bfc870577c434661abcee0907c7b38bfc7b4803cf3b54cbac5f79ece",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "post_marle",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-marle-game-saved.sav",
+        "sha256": "09f564d51c75ba6ef4fc0612955a5dc0d21951516e45a49b90711edda78e6eca",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "ko_growth_start",
+        "path": "local-data/runtime-probe/ko-growth-20260930/inputs/ds-native-start.sav",
+        "sha256": "ce69db4af7f1d1e717f24da7dace609f9f7c1194bd3a7800297badf8a82bbd9b",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "return_1000",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/return-1000ad-game-saved.sav",
+        "sha256": "7087c9b98cfd0aa058291669f49a1e53aa4b855a375d581a8ba3beaf4fdaf8db",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "prison_before_parcel",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-before-parcel-game-saved.sav",
+        "sha256": "c5b376879917d33513be53a73bb409ca7a521a9c5097252fcb94f11a55d95f3c",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "prison_after_parcel",
+        "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/prison-after-parcel-game-saved.sav",
+        "sha256": "8cc40ddbd9daccc51371ad15cd72bbcd9f74f4dcc7e806948d82183424820af7",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "office_l5_l6",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d02/frozen/office.sav",
+        "sha256": "c5fb9355ec4c4a2a464e2f7b26b2407ddc08fad58c252d8640ed5c8834b1932c",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "office_l7_l6",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d04/frozen/office-l6.sav",
+        "sha256": "6233768ec7797a3110c842c0241603b1e47c14a647a2625d77f7ae93dce48afd",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "future_arrival",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d05/frozen/escape-2300.sav",
+        "sha256": "5d5b15c484ec3299ffaa3584667760a151d07869df2e651980e19991b374e3d1",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "arris_pre_guardian",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+        "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "arris_pre_guardian_ds2",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d08/frozen/arris-pre-guardian2.sav",
+        "sha256": "0b3816163a35607896e1debdb919931495bca42d0a3933d01ab5c12645484f4e",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "bikekey",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d09/frozen/arris-bikekey.sav",
+        "sha256": "0474447b0aeecb15a2ca0c248c0cbc904703d545ed2be12bae199fbdee081d7a",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "robo",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d10/frozen/robo-joined.sav",
+        "sha256": "496608448ba394e7d31d076a37e3d1da0542c6c4082f171ad560b831a54afb51",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "factory_b1",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d11/frozen/factory-b1.sav",
+        "sha256": "2d33311c57e5847642ebab2528fb382aa47a49c941c91d9229cf7b91f8ccd32c",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "factory_grind",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d12/frozen/factory-pre-core.sav",
+        "sha256": "d2ff02524fa32ea3c3125d43f0a8c5d75c3c3a7b990d0b366eebe230feb74e37",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "eot_magic",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+        "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "heckran_pre",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+        "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x80",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "heckran",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d19/frozen/heckran-done.sav",
+        "sha256": "b52abf4df1ee37b0436f1db516d5a6886b7eeae2f5844e5b8abcba988ada704a",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "zenan_pre",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d20/frozen/zenan-pre.sav",
+        "sha256": "cf04a1f847d9ece50c73d338ee2449a2ea9cc52698a09844a7d99a80bc7f4a2a",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "zombor",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d21/frozen/zombor-done.sav",
+        "sha256": "543e28216277fbeca1d17c434f3c97738015982217a5faa9f4ebc28f5e67cec6",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "earring",
+        "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "tata5D",
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "summit60",
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "medal66",
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "hilt69",
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+        "sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "hilt69b",
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+        "sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "mel6C",
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "mel6Cpost",
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+        "sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 0,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 0,
+          "event1CF": "0x0",
+          "event1FB": "0x0",
+          "endings": "000000"
+        }
+      },
+      {
+        "id": "gamefaqs18311_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18311.raw.sav",
+        "sha256": "239da647131928b7b99a7dfa3a5667c1a9c55bf67748193795048929a8fadd1b",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 2,
+          "event1CF": "0x80",
+          "event1FB": "0x4f",
+          "endings": "ffffff"
+        }
+      },
+      {
+        "id": "gamefaqs18394_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+        "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 15,
+          "event1CF": "0x90",
+          "event1FB": "0x4f",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18394_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+        "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+        "selected_slot": 2,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 2,
+          "checksum_valid": true,
+          "clear_count_D54": 15,
+          "event1CF": "0x90",
+          "event1FB": "0x4f",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18394_s3",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18394.raw.sav",
+        "sha256": "6e03a6a30c88b9d6cab32d3c796e5689a41048f0fe849cc91c8381a26ea693ca",
+        "selected_slot": 3,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 3,
+          "checksum_valid": true,
+          "clear_count_D54": 15,
+          "event1CF": "0x90",
+          "event1FB": "0x4f",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18484_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+        "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0x10",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18484_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+        "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+        "selected_slot": 2,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 2,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0x10",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18484_s3",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18484.raw.sav",
+        "sha256": "c20f80a409258ca169de25932efd14d81e247eee9b6fb91fe411a4e5684d3b50",
+        "selected_slot": 3,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 3,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18485_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+        "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18485_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+        "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+        "selected_slot": 2,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 2,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18485_s3",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18485.raw.sav",
+        "sha256": "f5172637d5511713b01d1ffd95bba9bc2d468af994053aa9da5c89b67a8eb7f7",
+        "selected_slot": 3,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 3,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18486_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+        "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18486_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+        "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+        "selected_slot": 2,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 2,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18486_s3",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18486.raw.sav",
+        "sha256": "a2a7d47787435462ed5f12cc0abad3cae922eb586270dc85a6a9e4d207e83524",
+        "selected_slot": 3,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 3,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18490_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0xd0",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18490_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "selected_slot": 2,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 2,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0x10",
+          "event1FB": "0x45",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs18490_s3",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "selected_slot": 3,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 3,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0x90",
+          "event1FB": "0x4f",
+          "endings": "ff1f00"
+        }
+      },
+      {
+        "id": "gamefaqs22851_s1",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "selected_slot": 1,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 1,
+          "checksum_valid": true,
+          "clear_count_D54": 2,
+          "event1CF": "0x80",
+          "event1FB": "0x4f",
+          "endings": "011000"
+        }
+      },
+      {
+        "id": "gamefaqs22851_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "selected_slot": 2,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 2,
+          "checksum_valid": true,
+          "clear_count_D54": 12,
+          "event1CF": "0x10",
+          "event1FB": "0x45",
+          "endings": "fd1f00"
+        }
+      },
+      {
+        "id": "gamefaqs22851_s3",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "selected_slot": 3,
+        "settings_checksum_valid": true,
+        "title_gate_7859": 1,
+        "selected": {
+          "slot": 3,
+          "checksum_valid": true,
+          "clear_count_D54": 13,
+          "event1CF": "0x90",
+          "event1FB": "0x4f",
+          "endings": "ff1f00"
+        }
+      }
+    ],
+    "settings_validation": [
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/inputs/ds-template.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "settings_checksum_stored": 159426,
+        "settings_checksum_computed": 159426,
+        "settings_length_stored": 2008,
+        "settings_magic_matches_rom": true,
+        "global_ngplus_gate": "00",
+        "slot_clear_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds2/frozen/clear-data.sav",
+        "sha256": "358db7b0fda3d20455ade32358dda5526eae2ecd3885dd0bc3380e118cf7752f",
+        "settings_checksum_stored": 108542,
+        "settings_checksum_computed": 108542,
+        "settings_length_stored": 2008,
+        "settings_magic_matches_rom": true,
+        "global_ngplus_gate": "01",
+        "slot_clear_counts": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds3/frozen/ngplus-world.sav",
+        "sha256": "5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167",
+        "settings_checksum_stored": 159427,
+        "settings_checksum_computed": 159427,
+        "settings_length_stored": 2008,
+        "settings_magic_matches_rom": true,
+        "global_ngplus_gate": "01",
+        "slot_clear_counts": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+        "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4",
+        "settings_checksum_stored": 157305,
+        "settings_checksum_computed": 157305,
+        "settings_length_stored": 2008,
+        "settings_magic_matches_rom": true,
+        "global_ngplus_gate": "01",
+        "slot_clear_counts": [
+          3,
+          12,
+          13
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/pre-lavos.sav",
+        "sha256": "dbde76fdfef99da2a48b4794848c2e71a3f9358445c7c91797ca398e15632ca9",
+        "settings_checksum_stored": 157144,
+        "settings_checksum_computed": 157144,
+        "settings_length_stored": 2008,
+        "settings_magic_matches_rom": true,
+        "global_ngplus_gate": "01",
+        "slot_clear_counts": [
+          2,
+          12,
+          13
+        ]
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-1fb-play/converted.sav",
+        "sha256": "958c6605d890eaf14365ccbb1fec1d59f69ee46281efb6e9c41f60d40bf9823d",
+        "settings_checksum_stored": 159426,
+        "settings_checksum_computed": 159426,
+        "settings_length_stored": 2008,
+        "settings_magic_matches_rom": true,
+        "global_ngplus_gate": "00",
+        "slot_clear_counts": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "snes": {
+    "question": "SNES title New Game+ gate and source completion proof",
+    "snes_rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "spans": [
+      {
+        "start": "0xc2e7f9",
+        "end_exclusive": "0xc2e805",
+        "sha256": "2f3cd044e76cc19431441c014d049030072c94e0b27775afbd608c621c00f9ff",
+        "claim": "Title/load screen reads global SRAM 307FE2; zero skips extra UI command list FFC36B, nonzero executes it."
+      },
+      {
+        "start": "0xc2e75d",
+        "end_exclusive": "0xc2e77a",
+        "sha256": "4858b5682377d1e211bd3e8fd961d1fd098416b7303ca51ae9b677969caaa3f8",
+        "claim": "Global SRAM 307FE2 nonzero allows horizontal toggle on New Game node; toggle XORs tile byte 9392 with 70."
+      },
+      {
+        "start": "0xc2e666",
+        "end_exclusive": "0xc2e683",
+        "sha256": "36d51e577afb8abb4dd87eea804e8963c91ccb2349376bd957aedea48fa3b223",
+        "claim": "New Game entry reads total-new-game byte 307FE1 separately, then requires global 307FE2 nonzero and tile 9392=78 before New Game+ file chooser."
+      },
+      {
+        "start": "0xc28d63",
+        "end_exclusive": "0xc28d6a",
+        "sha256": "75607a1673f89f06bd2b2da47a76b7f9dbec16f14860ddd4050668922c1d6d8c",
+        "claim": "Party service operation 8 writes FF to global SRAM 307FE2; caller chain from ending not proven by static scan."
+      },
+      {
+        "start": "0xc28c36",
+        "end_exclusive": "0xc28c75",
+        "sha256": "b3184360a38cf8b503e591b9e50cfc90debc971889e3c1749804a7a5c47470d6",
+        "claim": "Party dispatcher doubles operation index into pointer table C28C5B; entry 8 at C28C6B is C28D63."
+      },
+      {
+        "start": "0xc28042",
+        "end_exclusive": "0xc2805b",
+        "sha256": "b97f6ddc7e67554ec6e252a934f14d98f57a6deaf08eb2cec0d797d8a91018e5",
+        "claim": "Cold initial New Game clears global SRAM 307FE2 and total-new-game byte 307FE1."
+      },
+      {
+        "start": "0xfffaed",
+        "end_exclusive": "0xfffbd3",
+        "sha256": "b61e4ce9bb771450419cdb7ef558af98180c20ab8bbc83d99f7ea9b142a3cd77",
+        "claim": "New Game+ initializer carries player regions, strips key items, then stores event1CF=10."
+      },
+      {
+        "start": "0xfffbb9",
+        "end_exclusive": "0xfffbc1",
+        "sha256": "d5cabe21e24fdb3dfa97dd5d6cbd4e756d71174506becec371e9c8915b78fbe1",
+        "claim": "New Game+ initializer epilogue LDA #10 / STA 7F01CF / PLP / RTL."
+      },
+      {
+        "start": "0xffc36b",
+        "end_exclusive": "0xffc391",
+        "sha256": "6dc338499cf7159cc93d656f8900b9b0c228ff34286b482acc8d52f1702945b5",
+        "claim": "Extra title/load UI command list only executed when 307FE2 is nonzero."
+      }
+    ],
+    "saves": [
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes8/input.save",
+        "sha256": "308a99bf767cd843cb66330aa0ace810e0959ad0bca964847a4a6a9836ab86b7",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 1,
+        "title_ngplus_gate": "00",
+        "slot1_story": "D6",
+        "slot1_event1cf": "C0"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes8/frozen/pre-lavos-equipped.srm",
+        "sha256": "c3a0335c9fd17ecc3512e4f0da8ac5f03ff8a0503bf18c455488337f018ebf14",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 1,
+        "title_ngplus_gate": "00",
+        "slot1_story": "D6",
+        "slot1_event1cf": "C0"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes8/saves/Snes9x/game.srm",
+        "sha256": "30f2c65652065e291952774b35282bd1e00c16b97eb28f7375a5b3ab3f2019f2",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 1,
+        "title_ngplus_gate": "FF",
+        "slot1_story": "D6",
+        "slot1_event1cf": "C0"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes9-ngplus/input.save",
+        "sha256": "30f2c65652065e291952774b35282bd1e00c16b97eb28f7375a5b3ab3f2019f2",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 1,
+        "title_ngplus_gate": "FF",
+        "slot1_story": "D6",
+        "slot1_event1cf": "C0"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes9-ngplus/saves/Snes9x/game.srm",
+        "sha256": "8c004b0a144a797598a9fe0a970da739f4edf64d6a08ca1baac8ab2fd27874ef",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 2,
+        "title_ngplus_gate": "FF",
+        "slot1_story": "03",
+        "slot1_event1cf": "10"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/input.save",
+        "sha256": "8c004b0a144a797598a9fe0a970da739f4edf64d6a08ca1baac8ab2fd27874ef",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 2,
+        "title_ngplus_gate": "FF",
+        "slot1_story": "03",
+        "slot1_event1cf": "10"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/frozen/ngplus-world.srm",
+        "sha256": "872b4c59413b8ce7cf4ff34257ffd0918b6cf7eafe87f89e3f4bd89b95e82cc1",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 2,
+        "title_ngplus_gate": "FF",
+        "slot1_story": "03",
+        "slot1_event1cf": "10"
+      },
+      {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/outputs/c1-ngplus-back.srm",
+        "sha256": "860318e400de83d35261c135b09bcf05c824edf1db87bf25f0cc348c184e239a",
+        "size": 8192,
+        "last_saved_slot_raw": 0,
+        "new_games_counter": 2,
+        "title_ngplus_gate": "00",
+        "slot1_story": "03",
+        "slot1_event1cf": "10"
+      }
+    ],
+    "ending_persistence_diff": [
+      {
+        "offset": "0x1fe2",
+        "before": "00",
+        "after": "FF"
+      }
+    ],
+    "conclusions": [
+      "Title New Game+ availability is global raw SRAM offset 0x1FE2; it is not a selected-slot flag, any-slot scan, or last-saved-slot test.",
+      "The native completed-game transition changes only 0x1FE2 from 00 to FF relative to the frozen pre-Lavos SRAM; selected slot remains the pre-ending D6 save.",
+      "SNES New Game+ initializer writes event1CF=10; the native first saved New Game+ slot has this bit.",
+      "Existing reverse c1-ngplus-back.srm carries selected-slot event1CF=10 but leaves global title gate 00, so static title path does not offer New Game+.",
+      "The converter writer only permits slot-relative writes within 0xA00 and refreshes selected checksum; global 0x1FE2 is preserved. User policy forbids adding this outside-slot write."
+    ],
+    "limitations": [
+      "No emulator run in this research task; title behavior inferred from pinned native ROM paths and existing files.",
+      "No exhaustive arbitrary/indirect SRAM write census; party service op8 producer is identified, but ending caller chain was not proven.",
+      "This research establishes at least one completed game; it does not identify a specific ending from the slot or global header."
+    ]
+  },
+  "conversion": {
+    "output_sha256": "958c6605d890eaf14365ccbb1fec1d59f69ee46281efb6e9c41f60d40bf9823d",
+    "same_as_prior_fix_1fb_play": true,
+    "all_bytes_outside_selected_slot_preserved": true,
+    "title_gate_7859": 0,
+    "clear_count_D54": 0,
+    "boot": "Not run: converter unchanged; existing fix-1fb-play title screenshots show absent New Game+ and native-title shows present."
+  },
+  "limits": [
+    "No emulator boot in this investigation; ROM paths and existing native/converted save/screenshots supply title evidence.",
+    "No arbitrary/indirect ROM write census; specific readers, serializer, loader and ending setter traced.",
+    "Source proves at least one clear, not its ending or exact DS clear count."
+  ],
+  "existing_runtime_and_conversion_evidence": {
+    "converted_title": {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-1fb-play/ds/screenshots/0001-game-261019-155110.png",
+      "sha256": "0b55ac4b920f158a8a1cb8faec50989def8db7c0b392e79d1377d206c7d8060d",
+      "observed": "New Game / Load Game / Extras / Arena; no New Game +"
+    },
+    "native_title": {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-1fb-play/native-title/screenshots/0000-game-261019-155840.png",
+      "sha256": "3af2b632074a7160dab4f78208337c20ddbfd9a54c8a8c164fda04d8ec5902c1",
+      "observed": "New Game / Load Game / New Game + / Extras / Arena"
+    },
+    "prior_runtime_result": {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-1fb-play/result.json",
+      "sha256": "489302f53aa1b9d052d9cff6e5e3bec165f04b936cc28dc27293f20b63c8a16d"
+    },
+    "new_conversion_report": {
+      "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-title/conversion-report.json",
+      "sha256": "fb53dc8fe3078db8e85fced67f018a02f1c627c3958b067e8c7f313c87bfc82a"
+    }
+  }
+}

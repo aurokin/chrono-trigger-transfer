@@ -113,14 +113,15 @@ that the converter reads, never an emulator state.
   #14 is open: after the Black Omen scene the converted DS save cannot leave the Epoch at
   the End of Time, while native SNES can
   ([results](../data/playthrough_results.json)); the rest are being played.
-- [ ] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
+- [x] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
   on the target, reach the ending and start New Game+, then save and convert the new
   cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.
   *Progress (Oct 19):* the ending and New Game+ play on both platforms. SNES → DS passes;
   DS → SNES → DS fails: a SNES New Game+ save keeps a first-cycle DS template's `0x1FB` (00)
   where native New Game+ holds 45 ([results](../data/playthrough_results.json)). Fixed in
-  conversion ([rule](../docs/implementation/ds-history-validation.md)) and played; the DS
-  title still lacks "New Game +" for that save (clear count 0; being traced).
+  conversion ([rule](../docs/implementation/ds-history-validation.md)) and played. The
+  title's "New Game +" entry is gated outside the slots on both platforms, so it stays
+  the template file's.
 - [ ] **M14 DS-only content after a round trip.** A DS save with Arena, Lost Sanctum and
   Dimensional Vortex progress goes to SNES and back; play each on DS and confirm the
   progress is intact. *Progress (Oct 18):* Arena (monster and training timer), Time's Eclipse

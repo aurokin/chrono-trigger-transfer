@@ -24,6 +24,13 @@ Data Crystal also lists Chrono Trigger SNES as using `SRAM 8 KiB`. [SRC-03]
 `EpochEditor` independently uses the same file size, slot size, checksum region,
 party offsets, save-count offset, and gold offset. [SRC-17]
 
+The USA ROM's title gates New Game+ on nonzero SRAM `$30:7FE2` (raw `0x1FE2`),
+independently of the slots and last-save marker. Native completion sets `FF` there;
+New Game+ initialization separately sets slot event `0x1CF&10` (slot `0x7D2`).
+The campaign carries that event bit and preserves the global title gate. ROM spans,
+hashes and native before/after SRAM observations are in
+[title evidence](../../data/ngplus_title_evidence.json).
+
 ## Confirmed slot structure
 
 Per Data Crystal, each save slot is `0x0A00` bytes and includes at least the following fields: [SRC-04]

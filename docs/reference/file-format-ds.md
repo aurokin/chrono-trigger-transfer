@@ -51,6 +51,18 @@ The DS editor UI exposes exactly:
 
 Treat the DS save as having **three visible adventure slots** for converter purposes.
 
+## Separate settings record and title gate
+
+The USA ROM also stores a file-level settings record at absolute `0x7828`, length
+`0x7D8`, after the three adventure slots. Its checksum is the u32 byte sum of
+record bytes `[4:0x7D8]`, stored at record `+0`; stored length is at `+0x24` and
+version `0x000B` at `+0x28`. Title startup reads this record separately. Nonzero
+byte `+0x31` (absolute `0x7859`, native `01`) enables New Game+; `+0x34` is the
+last-slot cursor. Adventure-slot `0xD54..0xD55` holds a separate u16 clear count.
+The converter preserves the settings record and clear count. See
+[title-gate evidence](../../data/ngplus_title_evidence.json) and
+[the ownership rule](../implementation/ds-history-validation.md#title-new-game-availability-research-only).
+
 ## Confirmed per-slot checksum
 
 `SaveData.cs` computes a checksum for the currently selected slot by:

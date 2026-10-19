@@ -264,8 +264,12 @@ def create_session(
     save: Path,
     save_subdir: str,
     parent: dict[str, object] | None = None,
+    core_options: str = "",
 ) -> Session:
-    """Create a new session directory; never reuse or overwrite an existing one."""
+    """Create a new session directory; never reuse or overwrite an existing one.
+
+    ``core_options`` is the core's option file, recorded by hash with the session.
+    """
     if root.exists():
         raise SessionError(f"session directory already exists: {root}")
     if not 1 <= port <= 65535:
@@ -285,7 +289,7 @@ def create_session(
     shutil.copyfile(save, root / save_file)
     config = render_config(root, port)
     (root / "config" / "retroarch.cfg").write_text(config, encoding="utf-8")
-    (root / "config" / "core-options.cfg").write_text("", encoding="utf-8")
+    (root / "config" / "core-options.cfg").write_text(core_options, encoding="utf-8")
     (root / "actions.jsonl").touch()
     record: dict[str, object] = {
         "version": 1,
@@ -303,7 +307,7 @@ def create_session(
         "input_save": str(save.resolve()),
         "input_save_sha256": sha256_file(save),
         "config_sha256": hashlib.sha256(config.encode()).hexdigest(),
-        "core_options_sha256": hashlib.sha256(b"").hexdigest(),
+        "core_options_sha256": hashlib.sha256(core_options.encode()).hexdigest(),
         "parent": parent,
         "harness": _harness_revision(),
     }

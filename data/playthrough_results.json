@@ -335,9 +335,10 @@
         "events": "at 'Get off' SNES sets 0x0AB 40->C0 and 0x0CD 01->06; the converted DS sets 0x0CD 01->00 and wrote 0x1FB 00->0A during the Black Omen scene",
         "return_to_snes": "a D4 save made after warping to 1000 A.D. instead converts back with the source's roster, joined mask and keys; events differ only by the scene's own writes"
       },
-      "passed": false,
-      "status": "open: suspected converter defect, not yet traced (an emulator cause like #12's is not ruled out)",
-      "wall_time_minutes": 150
+      "passed": null,
+      "status": "emulator cause found (melonDS JIT), converter cleared; to be replayed with the JIT off",
+      "wall_time_minutes": 150,
+      "diagnosis": "Oct 19: the same converted save and the same 161 inputs freeze at 'Get off' with melonDS DS 1.2.0's JIT on and disembark to the End of Time 0x1D0 (38,22) with it off, setting 0x0CD=06 and 0x0AB&80 as native SNES does. The DS scripts for the cockpit (123), dock (124) and arrival (11B) test no byte the converter writes differently; 0x0CD 01->00 is the cockpit's own write on both platforms. With the JIT off the run went on to Gaspar's Chrono Trigger (Time Egg); no in-game save was made yet. Record: local-data/runtime-probe/t3-story-20261017/p14/diag/report.md"
     },
     {
       "question": "M12 #15",

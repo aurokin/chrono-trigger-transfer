@@ -110,8 +110,9 @@ that the converter reads, never an emulator state.
   equals the native DS one in every event; #15 is the Rainbow Shell through Rust Tyrano and the
   king). #12 is blocked by a hang at the first Zeal
   Palace scene that an unconverted native DS save reproduces (emulator setup, not traced).
-  #14 is open: after the Black Omen scene the converted DS save cannot leave the Epoch at
-  the End of Time, while native SNES can
+  #14's hang (the Epoch's "Get off" after the Black Omen scene) is the emulator's JIT: the
+  same save and inputs disembark with it off, and the scripts read nothing the converter
+  writes differently; DS sessions now run with the JIT off, and #12 is retested that way
   ([results](../data/playthrough_results.json)); the rest are being played.
 - [x] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
   on the target, reach the ending and start New Game+, then save and convert the new

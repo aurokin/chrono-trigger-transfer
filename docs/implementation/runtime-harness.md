@@ -35,6 +35,10 @@ in the experiment's provenance.
 - A ROM and raw save under ignored `local-data/`. Sessions also belong under
   `local-data/runtime-probe/<experiment>/`.
 - One free UDP port per live session. Each session owns its port exclusively.
+- DS sessions run melonDS DS with its JIT off (`melonds_jit_enable = "disabled"` in
+  `config/core-options.cfg`, hashed in `session.json`). With the JIT on, the same converted
+  save and 161 inputs froze at the Epoch's "Get off" (M12 #14); with it off they
+  disembarked as on SNES. Sessions created before October 19 ran with the JIT on.
 
 Run the commands from the repository root. In zsh, define a function; a string
 variable is not split into words:

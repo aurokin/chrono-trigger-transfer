@@ -66,6 +66,7 @@ class Platform:
     boot: tuple[str, ...]
     regions: tuple[Region, ...]
     identity: tuple[str, ...]
+    core_options: str = ""
 
     def slots(self, raw: bytes) -> tuple[tuple[bytes, bool], ...]:
         """Return each slot's bytes and whether its checksum is valid."""
@@ -150,6 +151,10 @@ DS = Platform(
         Region("techs", 0x73120, 44, 0xC68),
     ),
     identity=("names", "gold", "inventory"),
+    # melonDS DS 1.2.0's JIT hangs scripted scenes that its interpreter plays: the same
+    # save and inputs freeze at the Epoch's "Get off" with JIT and disembark without it
+    # (M12 #14, docs/implementation/runtime-harness.md).
+    core_options='melonds_jit_enable = "disabled"\n',
 )
 
 PLATFORMS: dict[str, Platform] = {"snes": SNES, "ds": DS}
@@ -426,6 +431,7 @@ def new_session(
         save=save,
         save_subdir=PLATFORMS[platform].save_subdir,
         parent=parent,
+        core_options=PLATFORMS[platform].core_options,
     )
     shutil.copyfile(save, session.root / "input.save")
     if nav_rom is not None:

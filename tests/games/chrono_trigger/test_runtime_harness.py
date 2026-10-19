@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -125,6 +126,18 @@ def test_platform_slot_views(platform: harness.Platform, build: Callable[[int], 
     assert len(slots) == 3 and all(valid for _data, valid in slots)
     assert platform.save_count(slots[0][0]) == 255
     assert platform.next_save_count(255) == (0 if platform.name == "snes" else 99)
+
+
+@pytest.mark.parametrize(
+    "name,options", [("snes", ""), ("ds", 'melonds_jit_enable = "disabled"\n')]
+)
+def test_new_session_writes_platform_core_options(
+    tmp_path: Path, name: str, options: str
+) -> None:
+    session = _session(tmp_path, name, _snes_save(1) if name == "snes" else _ds_save(1))
+    written = (session.root / "config" / "core-options.cfg").read_text(encoding="utf-8")
+    assert written == options
+    assert session.record["core_options_sha256"] == hashlib.sha256(options.encode()).hexdigest()
 
 
 @pytest.mark.parametrize("name,build", [("snes", _snes_save), ("ds", _ds_save)])

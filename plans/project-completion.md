@@ -105,9 +105,10 @@ that the converter reads, never an emulator state.
   scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
   ways and play on the target platform to the next story milestone and a save; one point
   as a full round trip. Pass: the scene plays as it does natively and the new save
-  converts back. *Progress (Oct 19):* #1–#5, #7–#11 and #16 passed (#9's save converted
+  converts back. *Progress (Oct 19):* #1–#5, #7–#11, #15 and #16 passed (#9's save converted
   back equals the native SNES `mel6C` save exactly; #16 is the round trip, whose prison save
-  equals the native DS one in every event). #12 is blocked by a hang at the first Zeal
+  equals the native DS one in every event; #15 is the Rainbow Shell through Rust Tyrano and the
+  king). #12 is blocked by a hang at the first Zeal
   Palace scene that an unconverted native DS save reproduces (emulator setup, not traced).
   #14 is open: after the Black Omen scene the converted DS save cannot leave the Epoch at
   the End of Time, while native SNES can

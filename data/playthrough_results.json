@@ -329,6 +329,28 @@
       "passed": false,
       "status": "open: suspected converter defect, not yet traced (an emulator cause like #12's is not ruled out)",
       "wall_time_minutes": 150
+    },
+    {
+      "question": "M12 #15",
+      "date": "2026-10-19",
+      "source": {
+        "corpus": "srm_side_quests2_s1:snes-raw",
+        "counter": "0xD5"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-story-20261017/p15/result.json",
+      "played": "The Rainbow Shell: Toma's Pop poured at his grave, Giant's Claw, the skull room, the lair and prison, Rust Tyrano (25,000 HP) beaten, the shell examined, the king's storage agreement in 600 A.D.; world save at 0x1F1 (35,26)",
+      "checks": {
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes; a fresh reload of the final save is exact the same way",
+        "rewards": "Rust Tyrano gave 3,800 EXP to the living party and 2,000 G with no drop, as the SNES ROM's reward table gives",
+        "return_to_snes": "against side_quests2 slot 2 (same playthrough, same quest phase): counter D5, joined mask and keys equal; the event bytes that differ are route choices (Toma's Pop and the grave, three optional chests, two capsules, Toma's note, which claw triggers were stepped on); the returned save boots on SNES with every region exact",
+        "sidecar": "converting the returned SNES save back to DS restores the story record exactly and puts back the DS-only history"
+      },
+      "passed": true,
+      "wall_time_minutes": 240,
+      "notes": "Robo was knocked out at the end of the boss fight (0 EXP, as natively for a KO'd member). The 1000 A.D. trial and the Rainbow forging were not played. The native SNES quest was not replayed side by side."
     }
   ]
 }

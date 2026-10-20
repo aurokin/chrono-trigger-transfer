@@ -152,6 +152,13 @@ that the converter reads, never an emulator state.
   deeply nested JSON inputs raised tracebacks, and two test IDs exceeded Windows limits.
 - [ ] **M17 Independent review.** A fresh adversarial review of the whole converter after
   M11–M16, and its findings fixed.
+  *Progress (Oct 20):* review done (GPT-6.1-Sol, master `3441eae`): nine confirmed
+  findings, three that lose or shift DS-only state on a return (a captured DS-only stack
+  restored at the template's lower count, a DS-only key that cannot return into an
+  equivalent key list, Arena timestamps drifting once the SNES timer saturates) and six
+  on validation, sidecar lineage, reports and the plan API. Unselected slots, unowned and
+  file-level bytes were sound across 990 profile/slot attempts and five round trips of 178
+  corpus saves. Fixes in progress.
 
 ## Later: more versions
 

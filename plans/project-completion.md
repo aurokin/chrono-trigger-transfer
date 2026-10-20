@@ -85,8 +85,8 @@ native first-cycle DS run of the late game.
   *Done (Oct 17):* campaign is the default (user decision); the operator guide covers it;
   versions and cores are declared (`data/declared_versions.json`); an independent session
   reproduced the advertised scope from the docs alone (every documented command worked;
-  its doc and behaviour findings are fixed). The release check reproduces 74 frozen campaign
-  cases. Publishing a release is the user's call.
+  its doc and behaviour findings are fixed). The release check reproduces 84 frozen campaign
+  cases (1,026 pass, 8 unavailable on Oct 20). Publishing a release is the user's call.
 
 ## Reliability phase (from October 17)
 

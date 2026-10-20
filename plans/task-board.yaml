@@ -563,7 +563,7 @@ tasks:
       - Raw saves stay under ignored local-data/corpus/
     notes:
       - Done October 17 (M2) - 39 pairs (17 paired points through 6C), 82 unpaired SNES and 19 public DS slots through D6; late coverage stays unpaired by user decision.
-      - October 20 (M15) - 44 manifest pairs through 88, 77 unpaired SNES and 19 public DS slots; five new pairs expose T1 blockers (data/m15_corpus_pairs_validation.json).
+      - October 20 (M15) - 44 manifest pairs through 88, 77 unpaired SNES and 19 public DS slots; the five new pairs pass T1 after the movie-log, End of Time and key-list fixes (data/m15_corpus_pairs_validation.json).
     sources: []
 
   - id: CT-027

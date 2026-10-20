@@ -376,6 +376,28 @@
       "passed": true,
       "wall_time_minutes": 240,
       "notes": "Robo was knocked out at the end of the boss fight (0 EXP, as natively for a KO'd member). The 1000 A.D. trial and the Rainbow forging were not played. The native SNES quest was not replayed side by side."
+    },
+    {
+      "question": "M12 #13",
+      "date": "2026-10-19",
+      "source": {
+        "corpus": "srm_ocean_palace_s1:snes-raw",
+        "counter": "0xBD"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-story-20261017/p13/result.json",
+      "played": "The Ocean Palace: side rooms, the Grand Stairwell, the lift fights and bottom switches, the Golem Twins, the Ruby Knife at the Mammon Machine, Lavos and Crono's death, Zeal's collapse, the wake-up in the Last Village hut (save at CD), Dalton and the Blackbird cell (save at CF)",
+      "checks": {
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes and the field-load rewrites of the scene locals and tertiary location, as in native DS field saves; the C9, CD and CF reloads the same way",
+        "play": "native SNES controls from the same playthrough over the same stretch: same fights, Golem rewards (2,000 EXP, 1,500 to the bench, 70 TP, 4,000 G), scene branches, party loss and exits",
+        "return_to_snes": "the CF save converted back has no losses; story record and player state equal the DS save; only slot 1 changed. Against the playthrough's own native SNES CF save (ctsave11-crono_gone): locations, roster, joined mask and keys equal; the event bytes that differ are earlier route history, the Blackbird gear and gold escrow (which hold this run's own gear and gold) and 0x14A, which a fresh native SNES run of the same route also leaves at 00",
+        "sidecar": "the returned SNES save converted back to DS restores the story exactly"
+      },
+      "passed": true,
+      "wall_time_minutes": 600,
+      "notes": "The wake-up in the hut hung with melonDS's JIT on and played normally with it off, the same emulator fault as #14. The earlier report that ally-targeted battle techs did not cast was not reproduced (Cure II and Haste worked). The returned SNES save was not played."
     }
   ]
 }

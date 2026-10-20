@@ -105,9 +105,10 @@ that the converter reads, never an emulator state.
   scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
   ways and play on the target platform to the next story milestone and a save; one point
   as a full round trip. Pass: the scene plays as it does natively and the new save
-  converts back. *Progress (Oct 19):* #1–#11, #15 and #16 passed (#9's save converted
+  converts back. *Progress (Oct 19):* #1–#11, #13, #15 and #16 passed (#9's save converted
   back equals the native SNES `mel6C` save exactly; #16 is the round trip, whose prison save
-  equals the native DS one in every event; #6 is the Factory through the End of Time; #15 is the Rainbow Shell through Rust Tyrano and the
+  equals the native DS one in every event; #6 is the Factory through the End of Time; #13 is the Ocean Palace through Crono's death
+  and the Blackbird; #15 is the Rainbow Shell through Rust Tyrano and the
   king). #12 is blocked by a hang at the first Zeal
   Palace scene that an unconverted native DS save reproduces (emulator setup, not traced).
   #14's hang (the Epoch's "Get off" after the Black Omen scene) is the emulator's JIT: the
@@ -132,6 +133,10 @@ that the converter reads, never an emulator state.
 - [ ] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
   the final battle, saving at the SNES corpus points, so the paired differential (T1)
   covers `6C`–`D6` on first-cycle saves.
+  *Progress (Oct 19):* native DS saves frozen at `6F`, `78`, `7B` and `7E` (Nizbel beaten,
+  End of Time pad as in the SNES `7E` save; a fresh reload is exact apart from the eight
+  load-zeroed character bytes) and `88` (Magus's Castle entrance, where the SNES `88` save
+  stands); `9F` onward is being played.
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

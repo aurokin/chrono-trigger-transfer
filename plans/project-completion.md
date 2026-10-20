@@ -105,15 +105,15 @@ that the converter reads, never an emulator state.
   scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
   ways and play on the target platform to the next story milestone and a save; one point
   as a full round trip. Pass: the scene plays as it does natively and the new save
-  converts back. *Progress (Oct 19):* #1–#11, #13, #15 and #16 passed (#9's save converted
+  converts back. *Progress (Oct 20):* #1–#11 and #13–#16 passed (#9's save converted
   back equals the native SNES `mel6C` save exactly; #16 is the round trip, whose prison save
   equals the native DS one in every event; #6 is the Factory through the End of Time; #13 is the Ocean Palace through Crono's death
   and the Blackbird; #15 is the Rainbow Shell through Rust Tyrano and the
   king). #12 is blocked by a hang at the first Zeal
   Palace scene that an unconverted native DS save reproduces (emulator setup, not traced).
-  #14's hang (the Epoch's "Get off" after the Black Omen scene) is the emulator's JIT: the
-  same save and inputs disembark with it off, and the scripts read nothing the converter
-  writes differently; DS sessions now run with the JIT off, and #12 is retested that way
+  #14's earlier hang (the Epoch's "Get off" after the Black Omen scene) was the emulator's
+  JIT; with it off, #14 played through Death Peak to Crono's revival. DS sessions now run
+  with the JIT off, and #12 is retested that way
   ([results](../data/playthrough_results.json)); the rest are being played.
 - [x] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
   on the target, reach the ending and start New Game+, then save and convert the new

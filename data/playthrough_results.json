@@ -334,7 +334,7 @@
     },
     {
       "question": "M12 #14",
-      "date": "2026-10-18",
+      "date": "2026-10-20",
       "source": {
         "corpus": "enhasa_thetimeegg_s1:snes-raw",
         "counter": "0xD3"
@@ -343,17 +343,17 @@
       "template": "fair_pre:ds-raw",
       "profile": "chrono_trigger.ds.campaign",
       "record": "local-data/runtime-probe/t3-story-20261017/p14/result.json",
-      "played": "Boarded the winged Epoch at the Last Village: the Black Omen scene plays as on SNES (D3 -> D4); warp to the End of Time, 'Get off' -> the game stays on the Epoch screen (0x1D9) with no input response",
+      "played": "The Black Omen rising (D4), the Epoch to the End of Time, Gaspar's Chrono Trigger (Time Egg), the Clone from Crono's house (the source had already won it at the Fair), the Nu helpers, Death Peak with its three Lavos Spawns, the summit ritual and Crono's revival (D5); in-game saves 60 and 61 after the revival",
       "checks": {
-        "boot": "every region exact apart from the eight DS character bytes",
-        "controls": "native SNES from the same source with the same inputs disembarks; a native DS D5 New Game+ save disembarks after the same warp; the same source onto a late native DS template hangs the same way; no native DS save at D3/D4 exists for an exact control",
-        "events": "at 'Get off' SNES sets 0x0AB 40->C0 and 0x0CD 01->06; the converted DS sets 0x0CD 01->00 and wrote 0x1FB 00->0A during the Black Omen scene",
-        "return_to_snes": "a D4 save made after warping to 1000 A.D. instead converts back with the source's roster, joined mask and keys; events differ only by the scene's own writes"
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes",
+        "emulator": "the earlier 'Get off' hang was melonDS's JIT (diagnosis in p14/diag/report.md); every session of this run had the JIT off",
+        "play": "the scenes, the Marle/Lucca ritual branches, the Spawn fights and rewards, the Clone exchange and the revival played as described natively; a native SNES replay of the End of Time arrival and the first Gaspar branch matched in every region; the full native Death Peak was not replayed",
+        "reload": "a fresh reload of the D5 save is exact apart from the load-zeroed character bytes and the documented field-load rewrites, and is playable",
+        "return_to_snes": "converted back onto the source with no unexplained shared-event differences; it boots on SNES at D5 with every field exact apart from the tertiary location copy native loads also make; converted back to DS again it shows no new loss. Compared with the same playthrough's next native SNES save (enhasa_fatedhour_s1) the story markers match; the other differences are explained as route choices (comparison-explanations.json)"
       },
-      "passed": null,
-      "status": "emulator cause found (melonDS JIT), converter cleared; to be replayed with the JIT off",
-      "wall_time_minutes": 150,
-      "diagnosis": "Oct 19: the same converted save and the same 161 inputs freeze at 'Get off' with melonDS DS 1.2.0's JIT on and disembark to the End of Time 0x1D0 (38,22) with it off, setting 0x0CD=06 and 0x0AB&80 as native SNES does. The DS scripts for the cockpit (123), dock (124) and arrival (11B) test no byte the converter writes differently; 0x0CD 01->00 is the cockpit's own write on both platforms. With the JIT off the run went on to Gaspar's Chrono Trigger (Time Egg); no in-game save was made yet. Record: local-data/runtime-probe/t3-story-20261017/p14/diag/report.md"
+      "passed": true,
+      "wall_time_minutes": 550,
+      "notes": "Two manual approaches to Gaspar in earlier sessions did not open his dialogue within the input budget; a recorded approach did, and no permanent stall was shown. The Silver Point Clone game was not played, because the source had already won the Clone."
     },
     {
       "question": "M12 #15",

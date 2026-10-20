@@ -1,15 +1,15 @@
 """Campaign story transport: the source playthrough's whole story state onto any template.
 
 The 512-byte event buffer is index-aligned on both platforms (``story_state``), and paired
-native world saves from 0x03 through 0x6C differ only in route history and scene bytes
+native world saves from 0x03 through 0x88 differ only in route history and scene bytes
 (``data/campaign_differential.json``). The source playthrough is therefore authoritative:
 its events, location tuples, roster, joined mask and key items replace the template's.
 Battle scratch and the Proto Dome counter (``EXCLUDED_EVENTS``) stay template-owned. On DS
 output the join and era bytes the DS adds outside the buffer are derived from the written
 state, and the tech registry is re-derived from the written joined mask.
 
-Only world saves are admitted (milestone M4); field and save-point saves are refused until
-their kind bytes are qualified (M6). The template contributes only bytes nothing here owns:
+World and save-point field saves are admitted (M4/M6). The template contributes bytes
+nothing here owns:
 DS-only history, opaque state and the other slots.
 """
 
@@ -99,11 +99,11 @@ _COUNTER: Final[int] = 0x000
 # DS-only story bytes, derived per bit from the condition under which the DS ROM sets it
 # (docs/implementation/campaign-differential-validation.md, "Derived DS bytes"). Every rule
 # reads state the SNES save also holds: the story counter, the joined mask, shared events and
-# the primary map. They match all 58 native DS corpus saves.
+# the primary map. The movie rule is checked against all 63 native DS corpus saves.
 #
 # 0xD5A/0xD5B: the name-entry mask; 0x20AE: the Extras character unlocks the join path sets
-# (bit 7 untraced, the template's); 0x20AC: the movie bitmap, of which only Robo's revival
-# movie (bit 3) follows shared state. (offset, report field)
+# (bit 7 untraced, the template's); 0x20AC: the watched-movie log, OR-merged with
+# story-proven movies (bits 3..7). (offset, report field)
 _DS_JOIN_BYTES: Final[tuple[tuple[int, str], ...]] = (
     (0xD5A, "canonical.party.ds_name_entry_mask"),
     (0xD5B, "canonical.party.ds_name_entry_mask_high"),
@@ -133,8 +133,10 @@ DS_ONLY_EVENT_BITS: Final[dict[int, int]] = {
 _MAGIC_ACCESS: Final[int] = 0x1E0
 
 # A field save is made on a save point, whose latch 0x1CF&80 the save keeps. DS field saves
-# hold mode bytes 0x204A/0x2050/0x2129 = 3/2/80 (End of Time 2/0/80) in every native field
-# save but one prison save with 0x2129 = 00, and the world copies of the area's entrance
+# use mode bytes 0x204A/0x2050/0x2129 = 3/2/80 (End of Time defaults 2/0/80), and
+# world copies of the area's entrance. End of Time copies/modes can retain route residue;
+# fresh field load overwrites them (data/ds_end_of_time_route_residue.json). Two native
+# field saves also hold 0x2129 = 00. Entrance derivation:
 # (saveconv/data/ds_world_entrances.json, scripts/derive_world_entrances.py).
 _SAVE_POINT_LATCH: Final[int] = 0x1CF
 # Bit 0x10 of the same event appears only in New Game+ saves on both platforms (most DS saves
@@ -151,7 +153,7 @@ _END_OF_TIME_MODES: Final[tuple[int, ...]] = (2, 0, 0x80)
 # stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
 # through 0xD5, data/sample_corpus.json), so the campaign carries it like any other event.
 CAMPAIGN_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED)
-# The highest story counter with corpus evidence (T1 pairs through 0x6C; public DS
+# The highest story counter with corpus evidence (T1 pairs through 0x88; public DS
 # observations and T2 smoke through 0xD6, the final battle). Later sources are refused.
 SUPPORTED_THROUGH: Final[int] = 0xD6
 
@@ -458,7 +460,7 @@ def _bits(*pairs: tuple[int, bool]) -> int:
 def _join_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
     """Names are entered as members join (Lucca's in the opening, Marle's in the scene that
     sets counter 08, Ayla's in the meeting that ends at 6F, the Epoch's with 0x0EE&80); the
-    join path unlocks each member's Extras entry; Robo's revival plays movie 3."""
+    join path unlocks each member's Extras entry; movie history only gains watched bits."""
 
     counter, events = source.events[_COUNTER], source.events
     members = reversed_joined(source.joined)  # bit i is character ID i
@@ -473,8 +475,22 @@ def _join_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
         ),
         0xD5B: 0x01 | _bits((0x02, marle)),
         0x20AE: (template_slot[0x20AE] & 0x80) | (members & 0x7F),
-        0x20AC: (template_slot[0x20AC] & 0xF7) | (members & 0x08),
+        0x20AC: template_slot[0x20AC] | _movie_bits(counter),
     }
+
+
+def _movie_bits(counter: int) -> int:
+    """Movies 3..7 are guaranteed after Robo's revival, Ayla's meeting, Magic Cave,
+    Magus and the Dactyl flight. The DS movie setter only sets bits; ending/Extras
+    movies have no shared story predicate. See data/ds_derived_byte_rules.json."""
+
+    return _bits(
+        (0x08, counter >= 0x3C),
+        (0x10, counter >= 0x6F),
+        (0x20, counter >= 0x87),
+        (0x40, counter >= 0x8A),
+        (0x80, counter >= 0x93),
+    )
 
 
 def _era_mask(source: StoryRecord, template: int) -> int:
@@ -585,7 +601,8 @@ def _with_dropped_stash(
 
 def _ds_key_writes(source_slot: bytes, template_slot: bytes) -> list[PatchWrite]:
     """The whole DS key list: the SNES source's keys in source bag order, then the template's
-    own DS-only keys."""
+    own DS-only keys. Keep a template that already reads as that ordered list, including
+    its holes and opaque flags, just as the name writer keeps equivalent glyph bytes."""
 
     entries: list[tuple[int, int]] = []
     for key in inspect_inventory(source_slot, "snes-raw")["keys"]:
@@ -597,6 +614,17 @@ def _ds_key_writes(source_slot: bytes, template_slot: bytes) -> list[PatchWrite]
         for item in inspect_inventory(template_slot, "ds-raw")["ds_only"]
         if item["item_id"] >> 12 == _DS_KEY_PREFIX
     )
+    existing = [
+        (int.from_bytes(template_slot[offset : offset + 2], "little"), template_slot[offset + 2])
+        for offset in range(
+            KEY_ITEMS_OFFSET,
+            KEY_ITEMS_OFFSET + KEY_ITEMS_MAX * INVENTORY_ENTRY_SIZE,
+            INVENTORY_ENTRY_SIZE,
+        )
+        if any(template_slot[offset : offset + 3])
+    ]
+    if existing == entries:
+        return []
     writes: list[PatchWrite] = []
     for index in range(KEY_ITEMS_MAX):
         offset = KEY_ITEMS_OFFSET + index * INVENTORY_ENTRY_SIZE

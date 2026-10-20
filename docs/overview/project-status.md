@@ -40,9 +40,9 @@ for those families). None admits arbitrary saves at the same chapter or map.
 The campaign profiles do: they carry the whole story state of any world or save-point
 save, including the Epoch ([record](../implementation/epoch-state-validation.md)), and
 pass the T1 [differential](../implementation/campaign-differential-validation.md) on all
-27 paired native world saves through `6C`. Five M15 pairs through `88` are added to
-the manifest; their T1 is blocked by movie-history equality, native End of Time mode
-variation and key-list hole compaction ([findings](../implementation/campaign-differential-validation.md#m15-first-cycle-pairs-october-20)).
+31 paired native world saves and 11 field pairs through `88`. The five M15 additions
+pass with derived movie history, End of Time route-residue classification and
+equivalent key-list preservation ([findings](../implementation/campaign-differential-validation.md#m15-first-cycle-pairs-october-20)).
 Converted outputs pass automated load, save and
 reload in both directions at 17 paired points and 15 late public points through `D5`
 ([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.

@@ -74,7 +74,7 @@ character:
   the table value, or 0 while magic-gated, and the all-singles flag implies eight techs.
 
 DS-only gear is expected as empty on SNES (the DS-only item policy). Each rule is first
-checked on the native source. All 179 pass. Two public saves hold a tech mask that is not
+checked on the native source. All 184 pass. Two public saves hold a tech mask that is not
 the top `count` bits (Ayla with eight techs and an empty mask; Frog with two techs and a
 full mask); they are excluded from the rule check as invalid source data, and their state
 must still carry.

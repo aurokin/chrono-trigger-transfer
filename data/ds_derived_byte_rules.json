@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-17",
+  "date": "2026-10-20",
   "description": "Writers and exact set conditions of the DS-only bytes the campaign planner derives (0xD5A, 0xD5B, 0x20AC, 0x20AE, 0x2138, 0x2166), from static analysis of the US DS ROM (arm9, overlays and a decoder over every Atel script). Implemented in planners/campaign_story.py (ds_derived_bytes); record: docs/implementation/campaign-differential-validation.md#derived-ds-bytes.",
   "slot_to_runtime": {
     "0xD5A..0xD5B": "game+0x118A u16 name-entered mask (struct game+0x10C8 +0xC2)",
@@ -23,7 +23,39 @@
       "rename NPC": "map 0x124 obj0D.fn1 C0..C6"
     },
     "x20AE": "arm9 0x0202DC5C called by join 0x0202A70C (bit = char id, only when joined bit newly set and game+0x2545==0); ov6 ending sets bits 0x0F..0x1E; ov9 Extras",
-    "x20AC": "arm9 0x0202DBB0 called by movie player 0x02045C3C(id; id>=10 -> id-9); triggers: ov0 tables 0x021151B4 (map,val@game+0x50,movie): 0x0E2/0x21->3, 0x111/0x03|0x04->4, 0x0A3/0xC6->5, 0x0AC/0x55->6, 0x1A7/0xC3->9; 0x021151A8 (map, game+0x36): 0x127/0x1F3->7, 0x0F3/0x1B0->8; ending ov6 movies 0xA,0xB -> bits 1,2; movie 0 at new game (then cleared)",
+    "x20AC": {
+      "setter": "arm9 0x0202DBB0..0x0202DC08: id>=10 maps to id-9, then game+0x2486[id//8] |= 1<<(id&7); movie player 0x02045C3C calls it at 0x02045CE8. No bit is cleared by this setter; history persists across cycles.",
+      "text_trigger": "ov0 0x02106084..0x02106130 compares current map game+0x18 and text id game+0x50 against seven records at 0x021151B4 (12 bytes each). On match, queues movie id at game global 0x0207B3F8 and request 1 at 0x0207B3E0. ov0 0x02105B54..0x02105B60 records it even when movies are disabled. Table text IDs are dialogue IDs, not song IDs.",
+      "transition_trigger": "ov0 0x0210614C..0x021061B8 compares current map game+0x18 and destination map game+0x36 with table 0x021151A8. ov4 Thumb 0x0212E6A2 writes the destination, 0x0212E6DA calls the matcher; matched movie id and request 2 are queued.",
+      "bit0": "Opening/title movie 0, also Extras ov9 0x02123C40. Not implied by shared campaign progress; preserve template.",
+      "bits1_2": "Title movie calls arm9 0x02030BB4..0x02030BD0 (ids 1/2); ending ov6 0x021248AC / 0x021248B8 / 0x02124BF0 (ids 10/11 -> bits 1/2); Extras ov9 0x02123604 / 0x02123624 also sets them. Ending choice/Extras are not a shared counter predicate; preserve template.",
+      "bit3": {
+        "movie": 3,
+        "trigger": "table 0x021151B4: map 0x0E2, text 0x21; Atel_0347 obj08.fn5 includes revival then counter 0x3C at 0x0E1C",
+        "predicate": "counter >= 0x3C"
+      },
+      "bit4": {
+        "movie": 4,
+        "trigger": "table 0x021151C0 and 0x021151F0: map 0x111, text 0x03 or 0x04; Atel_0364 obj02.fn4 0x0306 / obj03.fn4 0x03C1, followed by Ayla naming obj06.fn4 and obj06.fn5 counter 0x6F at 0x07DD",
+        "predicate": "counter >= 0x6F"
+      },
+      "bit5": {
+        "movie": 5,
+        "trigger": "table 0x021151CC: map 0x0A3, text 0xC6; Atel_0037 obj05.fn7 0x0558, called by obj00.fn0 0x03F7, before counter 0x87 at 0x0408 (Magic Cave opened)",
+        "predicate": "counter >= 0x87"
+      },
+      "bit6": {
+        "movie": 6,
+        "trigger": "table 0x021151D8: map 0x0AC, text 0x55; Atel_0253 obj0C.fn0 0x0846 before Magus fight; obj09.fn1 sets counter 0x8A at 0x0711 after the battle",
+        "predicate": "counter >= 0x8A (guaranteed completed scene; no save-point instant inside the battle scene qualified)"
+      },
+      "bit7": {
+        "movie": 7,
+        "trigger": "table 0x021151A8: map 0x127 -> destination 0x1F3; Atel_0382 obj01.fn2 sets counter 0x93 at 0x02E3, then E0 warp to 0x1F3 at 0x02E5 (Dactyl takeoff)",
+        "predicate": "counter >= 0x93"
+      },
+      "high_byte_0x20AD": "Movie 8: map 0x0F3 ->0x1B0 (table 0x021151AE); movie 9: map 0x1A7 text 0xC3 (table 0x021151E4). Not part of this low-byte change; preserve existing template ownership. Bits 10..15 have no scene record in these trigger tables; remain template-owned."
+    },
     "x2138": {
       "bit0": "map 0x1D0 obj00.fn1 every entry",
       "bit1": "map 0x071 obj00.fn0 (600 AD gate area)",
@@ -42,18 +74,19 @@
       "bit5": "map 0x03F obj09.fn2 (scene obj08.fn1 sets ev[0x1A3]&0x80 first)",
       "bits6-7": "no writer",
       "reader": "ov12 0x02150660.. menu items locked (0x5D) when bit clear"
-    }
+    },
+    "x20AE_bit7_audit": "No setter id 7 among join arm9 0x0202A7DC (character IDs 0..6), ending ov6 0x02122AE4/0x02122B18/0x02122B30 (bits 15..30), or Extras ov9 setters (6..14). No new shared bit derived; low seven existing join rules unchanged, bit 7 remains template-owned."
   },
   "predicates": {
     "0xD5A": "0x05 | (0x02 if counter>=0x08) | (J & 0x58) | (0x20 if counter>=0x6F or J&0x20) | (0x80 if ev[0x0EE]&0x80)",
     "0xD5B": "0x01 | (0x02 if D5A&0x02)",
     "0x20AE": "(template & 0x80) | (rev(J) & 0x7F)  [optionally | template&0x7F for Extras carried from earlier cycles]",
-    "0x20AC": "bit3 = Robo revival movie (counter>=0x3C / Robo joined); later movies approx: bit4 counter>=0x6F, bit5 >=0x87, bit6 >=0x8A, bit7 >=0x90..0x93, bit8 >=0xAE, bit9 movie at 0x1A7 (counter CB); bits0-2 never before the ending",
+    "0x20AC": "template | (0x08 if counter>=0x3C) | (0x10 if counter>=0x6F) | (0x20 if counter>=0x87) | (0x40 if counter>=0x8A) | (0x80 if counter>=0x93); OR every bit, never clear template history; bits0..2 not derived",
     "0x2138": "bit0 counter>=0x48; bit1 counter>=0x0C; bit2 counter>=0x33; bit3 counter>=0x6F (0x6C: set iff located in 65M BC); bit4 counter>=0x9F; bits5-7 0",
     "0x2166": "bit0 counter>=0x0C or on world 0x1F1; bit1 counter>=0x33 or on 0x1F2; bit2 ev[0x199]&0x04 or ev[0x0A8]&0x40; bit3 counter>=0xA2 or on world 0x1F4 (0x9F otherwise ambiguous); bit4 ev[0x0AF]&0x20; bit5 ev[0x1A3]&0x80; bits6-7 0"
   },
   "native_corpus_check": {
-    "scope": "data/sample_corpus.json DS saves: 39 first-cycle native saves through 0x6C and 19 public New Game+ saves through 0xD6 (0x20AC/0x20AE checked on first-cycle saves only)",
+    "scope": "All 63 native DS corpus entries: original 58 (39 first-cycle + 19 public New Game+) plus five M15 first-cycle saves through 0x88. Movie rule checked on every cycle: additions subset of native, and native template never changed; blank template equals native exactly on all 44 first-cycle saves. Other counts below record the original October 17 checks.",
     "match_counts": {
       "x2138": {
         "match": 58,
@@ -76,10 +109,13 @@
         "mismatch": 0
       },
       "x20ac": {
-        "match": 39,
-        "mismatch": 0
+        "match": 63,
+        "mismatch": 0,
+        "first_cycle_exact_from_blank": 44,
+        "new_game_plus_preserved": 19
       }
-    }
+    },
+    "test": "tests/games/chrono_trigger/test_campaign_differential.py::test_movie_rule_matches_all_native_ds_cycles"
   },
   "session_check": {
     "scope": "472 distinct emulator-session slots (frozen saves and their input saves); every mismatch is a converter-produced input or the game's re-save of one, where the old counter bands kept a wrong bit",
@@ -109,5 +145,11 @@
         "mismatch": 59
       }
     }
+  },
+  "rom": {
+    "platform": "DS US",
+    "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "analysis": "local-data/rom-analysis/m15-t1-fixes/ (movies.py, movies.txt, movie_refs.py, movie_refs.txt, movie_ctx.py, movie_ctx_arm.py, more.py)"
   }
 }

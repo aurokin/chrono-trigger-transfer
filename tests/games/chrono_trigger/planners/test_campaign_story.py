@@ -396,7 +396,7 @@ def test_script_flags_follow_worlds_and_their_setting_scenes(
     ("counter", "joined", "events", "expected"),
     [
         # (0xD5A, 0xD5B, 0x20AE, 0x20AC)
-        (0x03, 0xA0, {}, (0x05, 0x01, 0x85, 0xF7)),  # Crono and Lucca; before Marle's name
+        (0x03, 0xA0, {}, (0x05, 0x01, 0x85, 0xFF)),  # Crono and Lucca; before Marle's name
         (0x3C, 0xF0, {}, (0x0F | 0x08, 0x03, 0x8F, 0xFF)),  # Robo joined: movie 3
         (0x6F, 0xF8, {}, (0x3F, 0x03, 0x9F, 0xFF)),  # Ayla named in the meeting before joining
         (0xCF, 0xFE, {0x0EE: 0x80}, (0xFF, 0x03, 0xFF, 0xFF)),  # Epoch named, Magus joined
@@ -739,3 +739,53 @@ def test_campaign_keeps_the_ds_templates_own_ds_only_keys() -> None:
 
     keys = [int.from_bytes(slot[0xBB4 + 4 * i : 0xBB6 + 4 * i], "little") for i in range(4)]
     assert 0x5020 in keys
+
+
+@pytest.mark.parametrize(
+    ("counter", "expected"),
+    [
+        (0x3B, 0),
+        (0x3C, 0x08),
+        (0x6E, 0x08),
+        (0x6F, 0x18),
+        (0x86, 0x18),
+        (0x87, 0x38),
+        (0x89, 0x38),
+        (0x8A, 0x78),
+        (0x92, 0x78),
+        (0x93, 0xF8),
+    ],
+)
+@pytest.mark.parametrize("history", [0, 0x07, 0xF8, 0xFF])
+def test_movie_log_adds_only_story_proven_movies(counter: int, expected: int, history: int) -> None:
+    source = save("snes-raw", SOURCE_SLOT, {0: counter}).slot
+    template = bytearray(save("ds-raw", TEMPLATE_SLOT).slot)
+    template[0x20AC] = history
+
+    values = ds_derived_bytes(extract_story_record(source, "snes-raw"), bytes(template))
+
+    assert values[0x20AC] == history | expected
+
+
+@pytest.mark.parametrize("change", ["none", "order", "count", "key"])
+def test_ds_key_list_keeps_equivalent_holes_and_flags_else_rewrites(change: str) -> None:
+    source, template = _pair("ds-raw")
+    source = patch(source, {1: 0xD5, 0x101: 3})  # Pendant, Gate Key, in that order.
+    native = bytes.fromhex("07500209 00000007 06500306")
+    template = patch(template, {0xBB4 + i: value for i, value in enumerate(native)})
+    if change == "order":
+        template = patch(template, {0xBB4: 6, 0xBB6: 3, 0xBBC: 7, 0xBBE: 2})
+    elif change == "count":
+        template = patch(template, {0xBBE: 4})
+    elif change == "key":
+        template = patch(template, {0xBBC: 1})
+    original = template.slot[0xBB4:0xC68]
+
+    plan = _plan(source, template)
+    output = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
+
+    if change == "none":
+        assert output[0xBB4:0xC68] == original
+        assert not any(0xBB4 <= w.offset < 0xC68 for w in plan.writes)
+    else:
+        assert output[0xBB4:0xBC0] == bytes.fromhex("07500200 06500300 00000000")

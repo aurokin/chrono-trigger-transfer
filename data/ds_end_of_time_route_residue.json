@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "date": "2026-10-20",
+  "decision": "At End of Time save-point field saves (primary map 0x1D0) only, T1 classifies 0x204A, 0x2050 and 0x2052..0x2055 as route residue. Keep the converter's played 2/0 modes and recorded (54,24) entrance. Keep the 0x2129 assertion and all other location/mode comparisons.",
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "overlay2_decompressed_sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae",
+    "overlay4_decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+    "overlay5_decompressed_sha256": "58c9c1d2d5fbfc7efef8f5f0f448881f13dda776856c51ff4aff321a09c1f454",
+    "atel_0283_sha256": "cdb14f4ed8a8396cb38289e630983c7c7a4ded27a4dd4ffa927404a5df5eee41",
+    "native_7E": {
+      "path": "local-data/runtime-probe/m15-native-ds/s12/frozen/m15-7E-native-reloaded.sav",
+      "sha256": "8641674ce67bd3dac598dac3ee018a4824d052ff3aa8d34b27d591815e9f4bbc",
+      "slot": 1,
+      "modes_204A_2050_2129": [
+        3,
+        2,
+        128
+      ],
+      "entrance_tile": [
+        49,
+        88
+      ]
+    },
+    "static_trace": {
+      "path": "local-data/rom-analysis/m15-t1-eot-20261020/static-trace.txt",
+      "sha256": "922843a1a718110ccda16cf65b30b74830a2b21cdff03c48398541cd455ccfbe",
+      "bytes": 16510
+    },
+    "tools": [
+      "local-data/runtime-probe/story-stage2-prereq-20260930/trace.py",
+      "local-data/rom-analysis/ds-2056/wdis.py",
+      "local-data/rom-analysis/ds-2056/wtrack.py",
+      "local-data/rom-analysis/ds-2056/fieldscan.py",
+      "local-data/rom-analysis/ds-remaining/scripts/atel.py"
+    ],
+    "script_accesses": {
+      "path": "local-data/rom-analysis/m15-t1-eot-20261020/script-accesses.json",
+      "sha256": "b658b21f21115f9bcbc8ab5c3924bff88a731464d74a5474121affa5bfe4bcb7",
+      "bytes": 7018
+    }
+  },
+  "mapping": {
+    "serializer": "ARM9 0x0202CE5C..0x0202CE68 serializes static 0x020FCBD8 to slot+0x204A using 0x0202D22C. Loader 0x0202D8E8..0x0202D8F4 reverses the same copy.",
+    "204A": {
+      "static_cpu": "0x020FCBD8",
+      "active": "*[0x0207B520]+0x27C"
+    },
+    "2050": {
+      "static_cpu": "0x020FCBDE",
+      "active": "*[0x0207B520]+0x282"
+    },
+    "2052_2053": {
+      "static_cpu": "0x020FCBE0..0x020FCBE1",
+      "active": "*[0x0207B520]+0x283..0x284"
+    },
+    "2054_2055": {
+      "static_cpu": "0x020FCBE2..0x020FCBE3",
+      "active": "*[0x0207B520]+0x285..0x286"
+    },
+    "save_bridge": "Overlay2 Thumb 0x02101370: active+0x27C..0x282 -> static 0x020FCBD8..0x020FCBDE at 0x0210137A..0x021013A4; active entrance -> static 0x020FCBE0..0x020FCBE3 at 0x021013A6..0x021013C6.",
+    "load_bridge": "Overlay2 Thumb 0x0210173C: static mode/entrance fields -> active+0x27C/+0x282/+0x283..0x286 at 0x02101742..0x021017A4. These copies exist; the finding is that saved values are overwritten before field control, not that there are no generic readers."
+  },
+  "fresh_load": [
+    "ARM9 0x0202EC34 calls overlay2 Thumb 0x0210173C, copying saved static fields to active working state.",
+    "ARM9 0x0202EC38 calls overlay2 0x0210F530; its 0x0210F608 calls Thumb 0x020FDC98.",
+    "At 0x020FDCCA initialization calls 0x020FE728. That function reads primary coordinates from active+0x102/+0x103, keeps their low byte, multiplies each by 8 and writes active+0x283/+0x285 at 0x020FE760/0x020FE79A. It does not read the saved entrance.",
+    "At 0x020FDCD2 initialization calls 0x02100494. That function writes zero to active+0x27C at 0x021004A8 and active+0x282 at 0x021004D2.",
+    "The mode dispatch read at 0x020FDD1E comes after those unconditional overwrites. Thus an End of Time field menu or script reached after fresh load cannot consume the saved 3/2 versus converted 2/0 or saved entrance difference. Generic runtime world code can consume the new working values."
+  ],
+  "route_writers": {
+    "mode3": "Overlay5 0x021221BC loads 3 and 0x021221D0 writes active+0x27C during world transition processing.",
+    "flag2": "Overlay5 0x02137428..0x02137440 ORs mask 2 into active+0x282 through helper 0x02030718. 0x0213747C..0x02137490 clears mask 2 through 0x020306D4; 0x02122988..0x021229A4 also clears mask 2 and its alternative 0x02122964..0x02122980 ORs mask 3. These world transition writers establish engine state rather than an End of Time story value.",
+    "entrance": "Overlay5 0x02122824..0x02122888 reads world actor coordinates (+0x14/+0x18 within its indexed actor) and writes active+0x283/+0x285 through 0x0202FE80 at 0x02122854/0x02122888. The save bridge later copies this world state as a block; an End of Time script does not reconstruct a unique previous world entrance.",
+    "49_88": "The native 7E entrance matches the Mystic Mountains area (maps 0x110..0x112) entrance [49,88] in src/saveconv/data/ds_world_entrances.json; that table is derived from the ROM exit graph by scripts/derive_world_entrances.py. End of Time's prehistory pillar explicitly warps to map 0x110. Attribution of this exact native residue to the immediately preceding traversal is an inference from those writers, the route and matching coordinates, not a newly recorded runtime write watchpoint.",
+    "mode2": "Overlay2 0x02103BC8 loads 2 and 0x02103BFC writes active+0x27C after setting location fields from script operands; this is another route transition writer, not a map-0x1D0-specific invariant."
+  },
+  "end_of_time_script": {
+    "resource": "ARM9 map table at 0x02059E04 + map*20; map 0x1D0's event-resource u16 at +12 is 0x011B (Atel_0283).",
+    "decode": "Atel_0283 has 38 objects, 6836 bytes. Every distinct function segment decodes to its boundary with the existing DS opcode-length table.",
+    "reads_reviewed": "Reviewed the full decoded script's direct memory operations 0x48..0x4E, event/bit operations, conditionals and map-change commands. Its direct general-memory addresses are 0x0005,0x000C,0x0015,0x0017,0x001B,0x001F,0x002D,0x003A; none addresses the active world-state fields 0x27C/0x282/0x283/0x285. The event/extension buffers are separate mappings. No End of Time script consumer of the saved residue was found.",
+    "pillar_warps": [
+      {
+        "object": "0F",
+        "offset": "0x0F0A",
+        "opcode": "DD",
+        "map": "0x0E3",
+        "tile": [
+          24,
+          5
+        ]
+      },
+      {
+        "object": "10",
+        "offset": "0x0F71",
+        "opcode": "DD",
+        "map": "0x024",
+        "tile": [
+          7,
+          4
+        ]
+      },
+      {
+        "object": "11",
+        "offset": "0x0FD8",
+        "opcode": "DD",
+        "map": "0x110",
+        "tile": [
+          10,
+          11
+        ]
+      },
+      {
+        "object": "12",
+        "offset": "0x103F",
+        "opcode": "DD",
+        "map": "0x008",
+        "tile": [
+          8,
+          3
+        ]
+      },
+      {
+        "object": "13",
+        "offset": "0x10A6",
+        "opcode": "DD",
+        "map": "0x071",
+        "tile": [
+          8,
+          7
+        ]
+      },
+      {
+        "object": "14",
+        "offset": "0x110D",
+        "opcode": "DD",
+        "map": "0x014",
+        "tile": [
+          9,
+          10
+        ]
+      },
+      {
+        "object": "15",
+        "offset": "0x1174",
+        "opcode": "DD",
+        "map": "0x0D0",
+        "tile": [
+          7,
+          6
+        ]
+      },
+      {
+        "object": "16",
+        "offset": "0x11DB",
+        "opcode": "DD",
+        "map": "0x133",
+        "tile": [
+          8,
+          4
+        ]
+      },
+      {
+        "object": "17",
+        "offset": "0x1242",
+        "opcode": "DD",
+        "map": "0x15F",
+        "tile": [
+          7,
+          6
+        ]
+      }
+    ],
+    "bucket": "obj09.fn1 uses DD at 0x0D61 to map 0x1D2, tile (8,41); later-content branches at 0x0D23/0x0D2B use map 0x24F, tile (8,25). These destinations are explicit script operands.",
+    "warp_handler": "Overlay4 Thumb DD handler 0x0212E7B8..0x0212E822 reads map/direction/X/Y operands, masks the map with 0x03FF, and writes field location at *[0x020708D4]+0x18/+0x1C/+0x1A/+0x1B. It does not read world modes or entrance copies."
+  },
+  "limits": [
+    "Static tracing and existing played evidence only; no new emulator session, menu interaction, bucket trip or world-transition write watchpoint was recorded for this classification.",
+    "The fresh-load initialization normalizes active working fields generally. This decision deliberately changes T1 comparison for map 0x1D0 save-point field saves only; it does not establish a classification or output rule for other maps.",
+    "Generic loaders and serializers read/copy these bytes, and world engine code reads the working fields. The evidence supports absence of an End of Time semantic dependency on the saved differences, not an assertion that these bytes have no readers anywhere.",
+    "The converter keeps its existing modes and entrance writes, supported by played M12 cases 7 and 14. No new converter ownership, normalization or 0x2129 exemption follows."
+  ],
+  "related": [
+    "data/location_static_evidence.json",
+    "data/ds_world_mode_read_validation.json",
+    "data/playthrough_results.json",
+    "src/saveconv/data/ds_world_entrances.json",
+    "docs/implementation/campaign-differential-validation.md"
+  ]
+}

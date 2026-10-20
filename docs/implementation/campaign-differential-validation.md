@@ -7,8 +7,8 @@ tier T1 in [process.md](../../plans/process.md).
 
 [`data/sample_corpus.json`](../../data/sample_corpus.json) lists 44 paired native
 points (`03`–`88`): 31 world pairs, 11 field pairs and two mixed-kind pairs, plus
-77 unpaired SNES saves and 19 public DS slots. Five M15 additions are blocked in
-T1 (below). Each pair comes from two independent playthroughs.
+77 unpaired SNES saves and 19 public DS slots (63 DS entries in all). The five M15
+additions pass T1 (below). Each pair comes from two independent playthroughs.
 
 [`test_campaign_differential.py`](../../tests/games/chrono_trigger/test_campaign_differential.py)
 runs the `campaign_experimental` profiles through the real conversion pipeline:
@@ -17,15 +17,17 @@ runs the `campaign_experimental` profiles through the real conversion pipeline:
   template of the other platform (124 world conversions);
 - the output must carry the source's events (excluded events aside), location
   tuples, roster, joined mask and keys, and pass the world-save test;
-- on DS output, the derived join and era bytes `0xD5A 0xD5B 0x20AE 0x20AC 0x2138
-  0x2166` must equal the native DS save at the same story point;
+- on DS output, derived bytes `0xD5A 0xD5B 0x20AE 0x2138 0x2166` must equal native
+  exactly; movie byte `0x20AC` must equal native OR template, and native exactly on
+  the first-cycle early template;
 - round trips SNES → DS → SNES and DS → SNES → DS restore the story record, the
   ordinary item multiset and every character record;
 - the native pairs' own event differences must match the recorded
   [differential](../../data/campaign_differential.json).
 
-The original October 16 run passed all 201 checks. The October 20 run with the
-five M15 pairs has 320 passes, 47 failures and three skips. Sources past `6C` were
+The original October 16 run passed all 201 checks. The October 20 run first reproduced
+47 failures; after the M15 fixes it passes 430 checks with three existing skips,
+including 63 native movie-rule checks. Sources past `6C` were
 refused at first; the gate later moved to `D6` (see [Late game](#late-game-counters-past-6c)).
 
 ## Findings
@@ -36,8 +38,8 @@ refused at first; the gate later moved to `D6` (see [Late game](#late-game-count
   8 indices, all set early. The Tata, summit, Hero Medal, Bent Hilt and Melchior
   transitions add no platform difference.
 - The DS join bytes follow the bit-reversed joined mask. `0xD5A` also holds Lucca's
-  bit from the opening, `0xD5B` only Crono's and Marle's, and `0x20AC` only
-  Robo's.
+  bit from the opening; `0xD5B` holds Crono's and Marle's. Movie history follows
+  the traced scenes below.
 - `0x2138` bits 1 and 2 (600 A.D. and 2300 A.D. reached) and `0x2166` bits 0–2
   step at counters `12` and `33`. `0x2138` bit 0 follows the End of Time arrival
   flag `0x0A8&40`. Later eras: see [Derived DS bytes](#derived-ds-bytes).
@@ -93,8 +95,8 @@ boss stays defeated, that a door stays open) are not exercised by T2.
 
 ## Late game (counters past `6C`)
 
-M15 now supplies first-cycle DS pairs at `6F`, `78`, `7B`, `7E` and `88`, but their
-T1 checks expose unresolved differences (below). Earlier late-game support rests
+M15 now supplies passing first-cycle DS pairs at `6F`, `78`, `7B`, `7E` and `88`
+(below). Earlier late-game support rests
 on three other sources of evidence:
 
 - **The derived DS bytes from the DS ROM** (see [Derived DS bytes](#derived-ds-bytes)):
@@ -124,31 +126,37 @@ and `enhasa_maguscastle_s1` (`88`). Counter, primary map/tile, roster and joined
 match. DS uses slot 1; `7E` uses the preferred `m15-7E-native-reloaded` save and `88`
 uses `m15-88-native`. Intermediate checkpoints were excluded.
 
-Existing assertions remain unchanged. New-pair T1: 22 pass, 10 fail. Each world pair
-has five passes and two failures; the field pair has two passes and two failures.
-DS → SNES passes at all five. Three findings block completion:
+All five pairs pass: seven original checks each at `6F`, `78`, `7B` and `88`, and
+four at `7E` (32/32). DS → SNES and both parameterized round trips pass. Three fixes
+settle the initial failures ([outcomes](../../data/m15_corpus_pairs_validation.json)):
 
-- Movie byte `0x20AC`: native `6F`–`7E` holds `18`, native `88` holds `38`, but output
-  keeps template-owned movie bits (`08` on the earliest template, `38` on the latest).
-  Only bit `08` is derived. This follows the declared DS-only policy; the existing
-  full-byte native equality assertion assumed those other bits were equal. The new
-  latest template also exposes 37 failures among earlier pairs.
-- Native `7E` End of Time holds mode `3/2/80` and entrance tile `(49,88)`; conversion
-  produces recorded mode `2/0/80` and tile `(54,24)`. The primary save tile matches,
-  but the secondary/tertiary tuples differ. Native route/load state varies; a general
-  source-based rule and runtime consequences are not established here.
-- The `88` DS round trip preserves the key multiset but compacts an empty key-list
-  entry: key `5006` moves from entry 2 to entry 1. This is a converter byte-restoration
-  defect. Other round-trip assertions pass before exact key-list equality fails.
+- **Movie log `0x20AC`:** OR in movies 3–7 after counters `3C`, `6F`, `87`, `8A`,
+  `93`. The DS setter `0202DBB0` only sets bits. Overlay 0's text/transition tables
+  lead to the corresponding Robo, Ayla, Magic Cave, Magus and Dactyl scenes
+  ([per-bit ROM evidence](../../data/ds_derived_byte_rules.json)). Bits 0–2 remain
+  template-owned; `0x20AE` has no new derivation. T1 asserts exact native OR template
+  for `0x20AC` alone: a watched-movie log retains later movies already seen on the
+  template, including earlier cycles. The early template contributes no later movies,
+  so its outputs also equal native exactly. Every other byte retains full equality.
+- **End of Time, map `1D0` only:** classify `0x204A`, `0x2050` and `0x2052..55` as
+  route residue. Native `7E` retains Mystic Mountains `(49,88)` and modes `3/2`;
+  the converter keeps its played rule `(54,24)`, `2/0`. Fresh load copies the saved
+  world block, then `020FE728` overwrites the entrance and `02100494` clears the
+  modes before dispatch. Atel_0283 has no reader of those bytes; pillars and bucket
+  issue explicit map/tile warps ([ROM trace](../../data/ds_end_of_time_route_residue.json)).
+  Primary/source tuples, latch `0x2129`, and all other maps remain exact. M12 #7 and
+  #14 already played converted End of Time saves successfully
+  ([results](../../data/playthrough_results.json)); no new T2/T3 was run here.
+- **Key-list hole at `88`:** keep the template's whole key-list bytes when its
+  ordered `(ID,count)` entries, ignoring empty entries, already equal the planned
+  list (including DS-only keys). Otherwise rewrite as before. This preserves the
+  native empty entry and opaque flags without a sidecar. Focused synthetic tests
+  check preservation and rewrites for different order, count or key.
 
-The first three pairs retain exactly the eight classified `6C` route differences.
-The public SNES pairs differ at 50 (`7E`) and 67 (`88`) event indices: known chests,
-fair/trial history, inn tuples and optional magic are among them; the remaining bits
-are not individually qualified. No converter fix, assertion relaxation or T2/T3 run
-was made. Full T0: Ruff/types/complexity pass; private suite 3193 pass, 47 fail, five
-skip; no-data suite 2278 pass, 967 skip. Both reach 100% statement/branch coverage.
-Changes remain uncommitted because T1 fails. Paths, values and per-pair results:
-[evidence](../../data/m15_corpus_pairs_validation.json).
+The first three pairs retain the same eight classified `6C` event differences. The
+public SNES pairs differ at 50 (`7E`) and 67 (`88`) event indices; their complete
+bit-by-bit route classification remains unverified. Late pairs after `88`, new
+runtime checks and release-manifest regeneration were outside this change.
 
 ## Derived DS bytes
 
@@ -165,13 +173,14 @@ conditions:
 | `0xD5A` | `05`, plus Marle's bit from `08`, Robo, Frog and Magus with their joins, Ayla's from `6F` (named in the meeting) or her join, the Epoch's with `0x0EE&80` |
 | `0xD5B` | `01`, plus `02` from `08` |
 | `0x20AE` | J bits 0–6 (the join path unlocks each member); bit 7 untraced, the template's |
-| `0x20AC` | Robo's revival movie (bit 3) with Robo's join; other movies the template's |
+| `0x20AC` | Template OR movies 3–7 after counters `3C`, `6F`, `87`, `8A`, `93`; bits 0–2 stay the template's |
 | `0x2138` | End of Time from `48` or `0x0A8&40`; 600 A.D. from `0C`; 2300 A.D. from `33`; prehistory from `6D` (at `6C` on world `1F3`; a `6C` field save keeps the template's); 12,000 B.C. from `9F` |
 | `0x2166` | Bits 0, 1, 3 from `0C`, `33`, `A2` or on worlds `1F1`, `1F2`, `1F4` (the minimap loader; `9F` off `1F4` keeps the template's); bit 2 with `0x199&04` or `0x0A8&40`; bit 4 with `0x0AF&20`; bit 5 with `0x1A3&80` |
 
-- **Native check:** the rules reproduce every one of these bytes in the original 58 native DS corpus
-  saves (39 first-cycle saves through `6C`, 19 public New Game+ saves through `D6`; the
-  Extras and movie bytes on first-cycle saves only, because New Game+ keeps them).
+- **Native check:** the original October 17 rules were checked on 58 native DS saves.
+  The movie rule now passes all 63: 44 first-cycle saves equal native from a blank
+  template; all 19 New Game+ saves contain the derived bits and remain unchanged
+  when used as their own template. The other original-byte checks are unchanged.
 - **What the bands got wrong:** Ayla's and Magus's Extras unlocks were never set; the
   prehistory bit stayed clear on saves just after the Ayla meeting; the Epoch-named bit
   was clear on late saves. 472 emulator-session saves agree with the rules except converter
@@ -190,16 +199,17 @@ conditions:
 
 The campaign now also carries field saves made on a save point (latch `0x1CF&80`).
 On DS output it writes the field mode bytes (`3/2/80`, End of Time `2/0/80`) and the
-world copies of the area's entrance. On every native DS field save those copies are
-the tile north of the arrival of the area's exit chain to the world map.
+world copies of the area's entrance. Outside the End of Time, known copies are the
+tile north of the arrival of the area's exit chain to the world map; script-only
+areas can retain route residue.
 [`scripts/derive_world_entrances.py`](../../scripts/derive_world_entrances.py) derives
 that from the ROM for 268 field maps
 (`src/saveconv/data/ds_world_entrances.json`). The End of Time and the Factory use
 native recorded values. Script-only areas keep the template's copies, with a warning.
 
-- **T1:** all 10 native field pairs pass in both directions. The DS entrance and
-  mode bytes equal the native DS save's (the one native prison save with
-  `0x2129 = 00` excepted).
+- **T1:** all 11 native field pairs pass in both directions. Entrance and mode
+  bytes equal native except the six End of Time route bytes above and the existing
+  native prison `0x2129 = 00` exception.
 - **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads off the save-point
   tile because the native DS source was itself recorded one tile off it; it loads the
   same way on DS. Both ROMs test the same save-point tile at all 35 shared save points

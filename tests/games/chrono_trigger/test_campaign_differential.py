@@ -35,6 +35,7 @@ from saveconv.games.chrono_trigger.planners import confiscation_stash
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     SUPPORTED_THROUGH,
     carried_mask,
+    ds_derived_bytes,
     save_kind_problems,
 )
 from saveconv.games.chrono_trigger.story_state import (
@@ -221,9 +222,14 @@ def test_snes_world_save_converts_to_ds_with_native_derived_bytes(
         extract_story_record(slot, "ds-raw"),
         extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
     )
-    assert {offset: slot[offset] for offset in _DS_DERIVED} == {
-        offset: native[offset] for offset in _DS_DERIVED
-    }
+    expected = {offset: native[offset] for offset in _DS_DERIVED}
+    # A watched-movie log ORs history, never clears it: later template movies survive.
+    # All other derived bytes still equal native in full; early templates prove exact
+    # native movie equality when they contribute no later bits.
+    expected[0x20AC] |= template.slot_bytes(_file(template))[0x20AC]
+    assert {offset: slot[offset] for offset in _DS_DERIVED} == expected
+    if which == "earliest":
+        assert slot[0x20AC] == native[0x20AC]
 
 
 @pytest.mark.parametrize("which", ["earliest", "latest"])
@@ -357,12 +363,20 @@ def test_snes_field_save_converts_to_ds_with_native_world_bytes(
         extract_story_record(slot, "ds-raw"),
         extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
     )
-    checked = (*_DS_DERIVED, 0x2052, 0x2053, 0x2054, 0x2055, 0x204A, 0x2050)
+    checked = _DS_DERIVED
+    # Only map 1D0: these are route residue. Fresh field load overwrites the entrance
+    # (020FE728) and modes (02100494) before dispatch; Atel_0283's pillars/bucket use
+    # explicit destinations. Keep primary/source tuples, 2129 and every other byte exact.
+    # ROM trace: data/ds_end_of_time_route_residue.json; M12 #7/#14 played these outputs.
+    if extract_story_record(native, "ds-raw").locations[0].map_id != 0x1D0:
+        checked = (*checked, 0x2052, 0x2053, 0x2054, 0x2055, 0x204A, 0x2050)
     if point.id not in _MODE_OUTLIERS:
         checked = (*checked, 0x2129)
-    assert {offset: slot[offset] for offset in checked} == {
-        offset: native[offset] for offset in checked
-    }
+    expected = {offset: native[offset] for offset in checked}
+    expected[0x20AC] |= template.slot_bytes(_file(template))[0x20AC]
+    assert {offset: slot[offset] for offset in checked} == expected
+    if which == "earliest":
+        assert slot[0x20AC] == native[0x20AC]
 
 
 @pytest.mark.parametrize("point", _FIELD, ids=lambda point: point.id)
@@ -410,3 +424,22 @@ def test_blackbird_stash_round_trips(unpaired: tuple[str, int, CorpusSave]) -> N
     back = extract_story_record(snes.extract_slots(returned)[save.slot - 1].data, "snes-raw")
     stash = confiscation_stash.STASH_EVENTS
     assert back.events[stash.start : stash.stop] == source.events[stash.start : stash.stop]
+
+
+_NATIVE_DS = [(point.id, point.ds) for point in _CORPUS.points] + [
+    (name, save) for name, _, save in _CORPUS.unpaired if save.platform == "ds-raw"
+]
+
+
+@pytest.mark.parametrize(("name", "save"), _NATIVE_DS, ids=[name for name, _ in _NATIVE_DS])
+def test_movie_rule_matches_all_native_ds_cycles(name: str, save: CorpusSave) -> None:
+    """All original 58 DS saves plus the five M15 saves, including earlier-cycle history."""
+
+    native = save.slot_bytes(_file(save))
+    source = extract_story_record(native, "ds-raw")
+    derived = ds_derived_bytes(source, bytes(len(native)))[0x20AC]
+
+    assert derived & ~native[0x20AC] == 0, name
+    assert ds_derived_bytes(source, native)[0x20AC] == native[0x20AC], name
+    if source.events[0x1FB] == 0:
+        assert derived == native[0x20AC], name

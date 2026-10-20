@@ -150,7 +150,7 @@ that the converter reads, never an emulator state.
   damage saves, `.dsv` wrappers and file sizes. Four bugs fixed: an existing directory given
   as `--out` was silently replaced, piped JSON crashed on Windows code pages, malformed or
   deeply nested JSON inputs raised tracebacks, and two test IDs exceeded Windows limits.
-- [ ] **M17 Independent review.** A fresh adversarial review of the whole converter after
+- [x] **M17 Independent review.** A fresh adversarial review of the whole converter after
   M11–M16, and its findings fixed.
   *Progress (Oct 20):* review done (GPT-6.1-Sol, master `3441eae`): nine confirmed
   findings, three that lose or shift DS-only state on a return (a captured DS-only stack
@@ -160,7 +160,12 @@ that the converter reads, never an emulator state.
   file-level bytes were sound across 990 profile/slot attempts and five round trips of 178
   corpus saves. All nine fixed (`84ee44c`) with regression tests; the reviewer's
   reproductions now pass or refuse cleanly, its 2,000-input mutation sweep has no uncaught
-  exception, and the release check is unchanged. A second review round checks the fixes.
+  exception, and the release check is unchanged. *Done (Oct 20):* a second review round
+  found the nine closed (one partly) and no regression across 184 corpus and 168 public
+  slots, plus three older defects, now fixed: a bound sidecar's own `0x1FB` now decides
+  the New Game+ cycle, so a New Game+ DS save returning onto a first-cycle template keeps
+  its minimap, area registry, Arena and DS-area progress; malformed sidecar text is
+  refused cleanly; a captured name the target cannot encode is refused or skipped.
 
 ## Later: more versions
 

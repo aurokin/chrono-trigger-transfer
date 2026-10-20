@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-17",
+  "updated": "2026-10-20",
   "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based. save_kind uses the campaign world-save rule (planners/campaign_story.py CAMPAIGN_ZERO_EVENTS).",
   "points": [
     {
@@ -665,6 +665,91 @@
         "sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
         "save_kind": "world"
       }
+    },
+    {
+      "id": "snes_save37_prehistory",
+      "counter": "0x6F",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+        "slot": 1,
+        "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+        "slot": 1,
+        "sha256": "d83d1b8cda1adceb03e1f9df2e19d28af234d021449327f88d5f03b3a5ed8ab6",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "snes_save38_ayla",
+      "counter": "0x78",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+        "slot": 1,
+        "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+        "slot": 1,
+        "sha256": "b24838b8343c234adbfc4a5c1e546d571e79022682c09a4701cd88734401f4d5",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "snes_save39_kino",
+      "counter": "0x7B",
+      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+        "slot": 1,
+        "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "slot": 1,
+        "sha256": "0c994ea27ca24b5fd6671b59b26ca865864ee5aae66296580f3fabc74c2e1374",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "srm_prehistoric_s3",
+      "counter": "0x7E",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
+        "slot": 3,
+        "sha256": "47a70b58b8ff06a36d242c0543a321c7ba51ee0d4824da4e7bfa7d1836b0c69c",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s12/frozen/m15-7E-native-reloaded.sav",
+        "slot": 1,
+        "sha256": "8641674ce67bd3dac598dac3ee018a4824d052ff3aa8d34b27d591815e9f4bbc",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "enhasa_maguscastle_s1",
+      "counter": "0x88",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie15-MagusCastle/15 - Magus' Castle.srm",
+        "slot": 1,
+        "sha256": "2a813bb839e688fa1dd86edc66ad923672cde684bb80da1c578b4f7d70433e59",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "slot": 1,
+        "sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+        "save_kind": "world"
+      }
     }
   ],
   "unpaired": [
@@ -929,16 +1014,6 @@
       "save_kind": "field"
     },
     {
-      "id": "snes_save37_prehistory",
-      "counter": "0x6F",
-      "platform": "snes-raw",
-      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
-      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
-      "slot": 1,
-      "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
-      "save_kind": "world"
-    },
-    {
       "id": "enhasa_footstepsfollow_s1",
       "counter": "0x78",
       "platform": "snes-raw",
@@ -949,16 +1024,6 @@
       "save_kind": "world"
     },
     {
-      "id": "snes_save38_ayla",
-      "counter": "0x78",
-      "platform": "snes-raw",
-      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
-      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
-      "slot": 1,
-      "sha256": "961d9b7b45c7af6b67572251df52b14e49f63ab6b4329fe5da9226a7d72cc1e2",
-      "save_kind": "world"
-    },
-    {
       "id": "srm_prehistoric_s1",
       "counter": "0x78",
       "platform": "snes-raw",
@@ -966,16 +1031,6 @@
       "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
       "slot": 1,
       "sha256": "47a70b58b8ff06a36d242c0543a321c7ba51ee0d4824da4e7bfa7d1836b0c69c",
-      "save_kind": "world"
-    },
-    {
-      "id": "snes_save39_kino",
-      "counter": "0x7B",
-      "platform": "snes-raw",
-      "provenance": "native SNES prehistory record (docs/implementation/native-prehistory-ayla-snes-validation.md)",
-      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
-      "slot": 1,
-      "sha256": "7d7934b7b2ead7f9980fb1f26b5d36cfa5ccd1de5e85e465d0d02e765b32ffbc",
       "save_kind": "world"
     },
     {
@@ -1019,16 +1074,6 @@
       "save_kind": "field"
     },
     {
-      "id": "srm_prehistoric_s3",
-      "counter": "0x7E",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
-      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
-      "slot": 3,
-      "sha256": "47a70b58b8ff06a36d242c0543a321c7ba51ee0d4824da4e7bfa7d1836b0c69c",
-      "save_kind": "field"
-    },
-    {
       "id": "srm_magus_castle_s1",
       "counter": "0x84",
       "platform": "snes-raw",
@@ -1046,16 +1091,6 @@
       "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave06-magus_castle/chrono_trigger.srm",
       "slot": 2,
       "sha256": "be9d3a826a5e5a1ded1cbf67c79697e92d80113c5fea32ecd7b0880bf882b2f2",
-      "save_kind": "world"
-    },
-    {
-      "id": "enhasa_maguscastle_s1",
-      "counter": "0x88",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
-      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie15-MagusCastle/15 - Magus' Castle.srm",
-      "slot": 1,
-      "sha256": "2a813bb839e688fa1dd86edc66ad923672cde684bb80da1c578b4f7d70433e59",
       "save_kind": "world"
     },
     {

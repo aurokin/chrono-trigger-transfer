@@ -23,6 +23,9 @@ native first-cycle DS run of the late game.
   17 paired points through `6C`; late coverage stays unpaired (public SNES saves through
   `D6`, public New Game+ DS saves), since no first-cycle native DS saves past `6C` exist
   publicly. Targeted T3 play only when a specific question needs it.
+  *Progress (Oct 20):* manifest expanded to 44 pairs (31 world, 11 field, two mixed),
+  77 unpaired SNES saves and 19 public DS slots. Five M15 pairs through `88` expose
+  [T1 blockers](../docs/implementation/campaign-differential-validation.md#m15-first-cycle-pairs-october-20); assertions stay unchanged.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -134,6 +137,9 @@ that the converter reads, never an emulator state.
   End of Time pad as in the SNES `7E` save; a fresh reload is exact apart from the eight
   load-zeroed character bytes) and `88` (Magus's Castle entrance, where the SNES `88` save
   stands); `9F` onward is being played.
+  *T1 follow-up (Oct 20):* five pairs entered; new cases have 22 passes and 10 failures
+  (movie history, native End of Time mode/entrance and key-list hole compaction).
+  [Evidence](../data/m15_corpus_pairs_validation.json); no converter fix yet.
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

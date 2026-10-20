@@ -1,20 +1,20 @@
 # Campaign story transport: T1 differential
 
-October 16, 2026. Milestones M2 to M4 in [project-completion.md](../../plans/project-completion.md);
+Updated October 20, 2026. Milestones M2 to M4 in [project-completion.md](../../plans/project-completion.md);
 tier T1 in [process.md](../../plans/process.md).
 
 ## What was checked
 
-[`data/sample_corpus.json`](../../data/sample_corpus.json) lists 39 paired native
-points (counters `03` through `6C`) and 6 SNES-only saves (`6C` through `7B`). 27
-pairs are world saves on both platforms. Each pair comes from two independent
-playthroughs.
+[`data/sample_corpus.json`](../../data/sample_corpus.json) lists 44 paired native
+points (`03`–`88`): 31 world pairs, 11 field pairs and two mixed-kind pairs, plus
+77 unpaired SNES saves and 19 public DS slots. Five M15 additions are blocked in
+T1 (below). Each pair comes from two independent playthroughs.
 
 [`test_campaign_differential.py`](../../tests/games/chrono_trigger/test_campaign_differential.py)
 runs the `campaign_experimental` profiles through the real conversion pipeline:
 
 - every world pair in both directions, onto the earliest and the latest native
-  template of the other platform (108 conversions);
+  template of the other platform (124 world conversions);
 - the output must carry the source's events (excluded events aside), location
   tuples, roster, joined mask and keys, and pass the world-save test;
 - on DS output, the derived join and era bytes `0xD5A 0xD5B 0x20AE 0x20AC 0x2138
@@ -24,8 +24,9 @@ runs the `campaign_experimental` profiles through the real conversion pipeline:
 - the native pairs' own event differences must match the recorded
   [differential](../../data/campaign_differential.json).
 
-All 201 checks pass. Sources past `6C` were refused at first; the gate later moved to `D6`
-(see [Late game](#late-game-counters-past-6c)).
+The original October 16 run passed all 201 checks. The October 20 run with the
+five M15 pairs has 320 passes, 47 failures and three skips. Sources past `6C` were
+refused at first; the gate later moved to `D6` (see [Late game](#late-game-counters-past-6c)).
 
 ## Findings
 
@@ -92,7 +93,8 @@ boss stays defeated, that a door stays open) are not exercised by T2.
 
 ## Late game (counters past `6C`)
 
-There are no paired native DS world saves past `6C` yet, so late-game support rests
+M15 now supplies first-cycle DS pairs at `6F`, `78`, `7B`, `7E` and `88`, but their
+T1 checks expose unresolved differences (below). Earlier late-game support rests
 on three other sources of evidence:
 
 - **The derived DS bytes from the DS ROM** (see [Derived DS bytes](#derived-ds-bytes)):
@@ -114,6 +116,40 @@ rewritten.
 
 The counter gate (`SUPPORTED_THROUGH`) is now `D6`, the final battle.
 
+## M15 first-cycle pairs (October 20)
+
+The five targets logged at the start were paired with `snes_save37_prehistory` (`6F`),
+`snes_save38_ayla` (`78`), `snes_save39_kino` (`7B`), `srm_prehistoric_s3` (`7E`, slot 3)
+and `enhasa_maguscastle_s1` (`88`). Counter, primary map/tile, roster and joined mask
+match. DS uses slot 1; `7E` uses the preferred `m15-7E-native-reloaded` save and `88`
+uses `m15-88-native`. Intermediate checkpoints were excluded.
+
+Existing assertions remain unchanged. New-pair T1: 22 pass, 10 fail. Each world pair
+has five passes and two failures; the field pair has two passes and two failures.
+DS → SNES passes at all five. Three findings block completion:
+
+- Movie byte `0x20AC`: native `6F`–`7E` holds `18`, native `88` holds `38`, but output
+  keeps template-owned movie bits (`08` on the earliest template, `38` on the latest).
+  Only bit `08` is derived. This follows the declared DS-only policy; the existing
+  full-byte native equality assertion assumed those other bits were equal. The new
+  latest template also exposes 37 failures among earlier pairs.
+- Native `7E` End of Time holds mode `3/2/80` and entrance tile `(49,88)`; conversion
+  produces recorded mode `2/0/80` and tile `(54,24)`. The primary save tile matches,
+  but the secondary/tertiary tuples differ. Native route/load state varies; a general
+  source-based rule and runtime consequences are not established here.
+- The `88` DS round trip preserves the key multiset but compacts an empty key-list
+  entry: key `5006` moves from entry 2 to entry 1. This is a converter byte-restoration
+  defect. Other round-trip assertions pass before exact key-list equality fails.
+
+The first three pairs retain exactly the eight classified `6C` route differences.
+The public SNES pairs differ at 50 (`7E`) and 67 (`88`) event indices: known chests,
+fair/trial history, inn tuples and optional magic are among them; the remaining bits
+are not individually qualified. No converter fix, assertion relaxation or T2/T3 run
+was made. Full T0: Ruff/types/complexity pass; private suite 3193 pass, 47 fail, five
+skip; no-data suite 2278 pass, 967 skip. Both reach 100% statement/branch coverage.
+Changes remain uncommitted because T1 fails. Paths, values and per-pair results:
+[evidence](../../data/m15_corpus_pairs_validation.json).
+
 ## Derived DS bytes
 
 The DS keeps six bytes the SNES save has no equivalent for, and the campaign must produce
@@ -133,7 +169,7 @@ conditions:
 | `0x2138` | End of Time from `48` or `0x0A8&40`; 600 A.D. from `0C`; 2300 A.D. from `33`; prehistory from `6D` (at `6C` on world `1F3`; a `6C` field save keeps the template's); 12,000 B.C. from `9F` |
 | `0x2166` | Bits 0, 1, 3 from `0C`, `33`, `A2` or on worlds `1F1`, `1F2`, `1F4` (the minimap loader; `9F` off `1F4` keeps the template's); bit 2 with `0x199&04` or `0x0A8&40`; bit 4 with `0x0AF&20`; bit 5 with `0x1A3&80` |
 
-- **Native check:** the rules reproduce every one of these bytes in all 58 native DS corpus
+- **Native check:** the rules reproduce every one of these bytes in the original 58 native DS corpus
   saves (39 first-cycle saves through `6C`, 19 public New Game+ saves through `D6`; the
   Extras and movie bytes on first-cycle saves only, because New Game+ keeps them).
 - **What the bands got wrong:** Ayla's and Magus's Extras unlocks were never set; the

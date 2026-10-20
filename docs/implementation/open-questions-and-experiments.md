@@ -10,7 +10,7 @@ for experiment design. Updated October 17, 2026.
 
 | Question | What is established | What still needs evidence |
 |---|---|---|
-| Do story scenes play correctly after a conversion? | The campaign profiles carry the whole story state; T1 on 27 world pairs, T2 through `D6`; the Epoch and one trial stretch played after conversion | The reliability-phase questions in [playthroughs.md](../../plans/playthroughs.md) (M12–M15) |
+| Do story scenes play correctly after a conversion? | The campaign profiles carry the whole story state; T1 passed on 27 world pairs; five M15 pairs through `88` expose [T1 blockers](campaign-differential-validation.md#m15-first-cycle-pairs-october-20); T2 through `D6`; the Epoch and one trial stretch played after conversion | The reliability-phase questions in [playthroughs.md](../../plans/playthroughs.md) (M12–M15) |
 | Is the late DS state right on first-cycle saves? | Derived DS bytes follow their DS ROM writers and reproduce all native DS corpus saves | Native first-cycle DS saves past `6C` (M15); the DS cycle marker `0x1FB` under New Game+ (M13) |
 | Does DS-only content survive a round trip in play? | Every DS-only byte has a stated rule; sidecar restoration is tested offline | Arena, Lost Sanctum and Dimensional Vortex played after a round trip (M14) |
 | What do adjacent DS metadata and late unlock regions mean? | Specific archive patterns, RAM anchors and overlay consumers | `0x0D5C`, `0x0D70`, secondary/tail metadata, late `0x2056..0x20D2` and `0x2110` save semantics; preserve unless separately owned |

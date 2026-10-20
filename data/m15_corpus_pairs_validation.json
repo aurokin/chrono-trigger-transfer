@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "date": "2026-10-20",
+  "milestone": "M15",
+  "status": "blocked: existing T1 assertions retained; candidate corpus changes not committed",
+  "target_snapshot": {
+    "progress_path": "local-data/runtime-probe/m15-native-ds/progress.json",
+    "entries_at_start": 31,
+    "labels": [
+      "m15-6F",
+      "m15-78",
+      "m15-7B",
+      "m15-7E-native-reloaded",
+      "m15-88-native"
+    ],
+    "note": "Only targets logged when this work started; intermediate checkpoints excluded."
+  },
+  "points": [
+    {
+      "id": "snes_save37_prehistory",
+      "counter": "0x6F",
+      "snes_path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1F3",
+        "tile": [
+          49,
+          89
+        ]
+      },
+      "roster_and_joined_equal": true,
+      "native_event_values": {
+        "0x004": {
+          "snes": "0x01",
+          "ds": "0x81"
+        },
+        "0x011": {
+          "snes": "0x00",
+          "ds": "0x07"
+        },
+        "0x013": {
+          "snes": "0x00",
+          "ds": "0x18"
+        },
+        "0x051": {
+          "snes": "0x01",
+          "ds": "0x03"
+        },
+        "0x054": {
+          "snes": "0x0D",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x05",
+          "ds": "0x25"
+        },
+        "0x0A4": {
+          "snes": "0x61",
+          "ds": "0x41"
+        }
+      },
+      "native_difference_classification": "Same eight classified route-history indices as mel6C; no new event difference.",
+      "t1": {
+        "passed": 5,
+        "failed": 2,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "fail (movie history)",
+        "snes_round_trip": "pass",
+        "ds_round_trip": "pass"
+      }
+    },
+    {
+      "id": "snes_save38_ayla",
+      "counter": "0x78",
+      "snes_path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-prehistory-save37-reload-01/frozen/native-Ayla-world-Save38-v1.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1F3",
+        "tile": [
+          60,
+          63
+        ]
+      },
+      "roster_and_joined_equal": true,
+      "native_event_values": {
+        "0x004": {
+          "snes": "0x01",
+          "ds": "0x81"
+        },
+        "0x011": {
+          "snes": "0x00",
+          "ds": "0x07"
+        },
+        "0x013": {
+          "snes": "0x00",
+          "ds": "0x18"
+        },
+        "0x051": {
+          "snes": "0x01",
+          "ds": "0x03"
+        },
+        "0x054": {
+          "snes": "0x0D",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x05",
+          "ds": "0x25"
+        },
+        "0x0A4": {
+          "snes": "0x61",
+          "ds": "0x41"
+        }
+      },
+      "native_difference_classification": "Same eight classified route-history indices as mel6C; no new event difference.",
+      "t1": {
+        "passed": 5,
+        "failed": 2,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "fail (movie history)",
+        "snes_round_trip": "pass",
+        "ds_round_trip": "pass"
+      }
+    },
+    {
+      "id": "snes_save39_kino",
+      "counter": "0x7B",
+      "snes_path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-Ayla-save38-reload-01/frozen/native-Kino-world-Save39-v1.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1F3",
+        "tile": [
+          68,
+          88
+        ]
+      },
+      "roster_and_joined_equal": true,
+      "native_event_values": {
+        "0x004": {
+          "snes": "0x01",
+          "ds": "0x81"
+        },
+        "0x011": {
+          "snes": "0x00",
+          "ds": "0x07"
+        },
+        "0x013": {
+          "snes": "0x00",
+          "ds": "0x18"
+        },
+        "0x051": {
+          "snes": "0x01",
+          "ds": "0x03"
+        },
+        "0x054": {
+          "snes": "0x0D",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x05",
+          "ds": "0x25"
+        },
+        "0x0A4": {
+          "snes": "0x61",
+          "ds": "0x41"
+        }
+      },
+      "native_difference_classification": "Same eight classified route-history indices as mel6C; no new event difference.",
+      "t1": {
+        "passed": 5,
+        "failed": 2,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "fail (movie history)",
+        "snes_round_trip": "pass",
+        "ds_round_trip": "pass"
+      }
+    },
+    {
+      "id": "srm_prehistoric_s3",
+      "counter": "0x7E",
+      "snes_path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave05-prehistoric/chrono_trigger.srm",
+      "snes_slot": 3,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s12/frozen/m15-7E-native-reloaded.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1D0",
+        "tile": [
+          24,
+          22
+        ]
+      },
+      "roster_and_joined_equal": true,
+      "native_event_values": {
+        "0x002": {
+          "snes": "0xBA",
+          "ds": "0x02"
+        },
+        "0x003": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x004": {
+          "snes": "0x59",
+          "ds": "0x81"
+        },
+        "0x005": {
+          "snes": "0xFE",
+          "ds": "0x00"
+        },
+        "0x006": {
+          "snes": "0x5F",
+          "ds": "0x00"
+        },
+        "0x007": {
+          "snes": "0xF9",
+          "ds": "0x00"
+        },
+        "0x008": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x00D": {
+          "snes": "0xFE",
+          "ds": "0x00"
+        },
+        "0x00F": {
+          "snes": "0x83",
+          "ds": "0x80"
+        },
+        "0x010": {
+          "snes": "0x0F",
+          "ds": "0x0E"
+        },
+        "0x011": {
+          "snes": "0x08",
+          "ds": "0x07"
+        },
+        "0x013": {
+          "snes": "0x00",
+          "ds": "0x18"
+        },
+        "0x014": {
+          "snes": "0xE0",
+          "ds": "0x00"
+        },
+        "0x015": {
+          "snes": "0x46",
+          "ds": "0x00"
+        },
+        "0x016": {
+          "snes": "0x60",
+          "ds": "0x00"
+        },
+        "0x01E": {
+          "snes": "0x08",
+          "ds": "0x00"
+        },
+        "0x050": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x051": {
+          "snes": "0x02",
+          "ds": "0x03"
+        },
+        "0x052": {
+          "snes": "0x06",
+          "ds": "0x05"
+        },
+        "0x054": {
+          "snes": "0x0A",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x05",
+          "ds": "0x25"
+        },
+        "0x05A": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x064": {
+          "snes": "0x40",
+          "ds": "0x00"
+        },
+        "0x070": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x07A": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x0D8": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0F6": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0FE": {
+          "snes": "0x96",
+          "ds": "0x08"
+        },
+        "0x0FF": {
+          "snes": "0x9F",
+          "ds": "0x96"
+        },
+        "0x142": {
+          "snes": "0x41",
+          "ds": "0x40"
+        },
+        "0x160": {
+          "snes": "0x43",
+          "ds": "0x03"
+        },
+        "0x166": {
+          "snes": "0x0C",
+          "ds": "0x75"
+        },
+        "0x168": {
+          "snes": "0x38",
+          "ds": "0x27"
+        },
+        "0x16A": {
+          "snes": "0x08",
+          "ds": "0x0C"
+        },
+        "0x190": {
+          "snes": "0x47",
+          "ds": "0x77"
+        },
+        "0x191": {
+          "snes": "0xC8",
+          "ds": "0xCD"
+        },
+        "0x192": {
+          "snes": "0xFF",
+          "ds": "0x18"
+        },
+        "0x197": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x198": {
+          "snes": "0xAD",
+          "ds": "0x1F"
+        },
+        "0x199": {
+          "snes": "0xBE",
+          "ds": "0xAE"
+        },
+        "0x19A": {
+          "snes": "0xC7",
+          "ds": "0x47"
+        },
+        "0x19B": {
+          "snes": "0xC8",
+          "ds": "0x80"
+        },
+        "0x1A4": {
+          "snes": "0x06",
+          "ds": "0x00"
+        },
+        "0x1AE": {
+          "snes": "0xFF",
+          "ds": "0xB7"
+        },
+        "0x1D0": {
+          "snes": "0x13",
+          "ds": "0x03"
+        },
+        "0x1D1": {
+          "snes": "0x00",
+          "ds": "0x10"
+        },
+        "0x1D2": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x1D3": {
+          "snes": "0x05",
+          "ds": "0x00"
+        },
+        "0x1F3": {
+          "snes": "0x00",
+          "ds": "0x10"
+        }
+      },
+      "native_difference_classification": "Different independent public SNES route: chest pickups, fair/trial history and inn tuples are known; remaining changed bits are not individually qualified here. At 88, magic-access 0x1E0 differs by Frog bit 0x10 (SNES granted, DS not yet granted).",
+      "t1": {
+        "passed": 2,
+        "failed": 2,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "fail (movie history and field mode/entrance)",
+        "snes_round_trip": "not parameterized for field pairs",
+        "ds_round_trip": "not parameterized for field pairs"
+      }
+    },
+    {
+      "id": "enhasa_maguscastle_s1",
+      "counter": "0x88",
+      "snes_path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie15-MagusCastle/15 - Magus' Castle.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1F1",
+        "tile": [
+          84,
+          59
+        ]
+      },
+      "roster_and_joined_equal": true,
+      "native_event_values": {
+        "0x001": {
+          "snes": "0x0C",
+          "ds": "0x00"
+        },
+        "0x002": {
+          "snes": "0xFA",
+          "ds": "0x02"
+        },
+        "0x003": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x004": {
+          "snes": "0xF9",
+          "ds": "0x81"
+        },
+        "0x005": {
+          "snes": "0xFE",
+          "ds": "0x00"
+        },
+        "0x006": {
+          "snes": "0x7F",
+          "ds": "0x00"
+        },
+        "0x007": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x008": {
+          "snes": "0xDF",
+          "ds": "0x00"
+        },
+        "0x00D": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x00F": {
+          "snes": "0xC3",
+          "ds": "0x80"
+        },
+        "0x010": {
+          "snes": "0x7F",
+          "ds": "0x0E"
+        },
+        "0x011": {
+          "snes": "0x7F",
+          "ds": "0x07"
+        },
+        "0x014": {
+          "snes": "0xE0",
+          "ds": "0x00"
+        },
+        "0x015": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x016": {
+          "snes": "0x7F",
+          "ds": "0x00"
+        },
+        "0x01E": {
+          "snes": "0x08",
+          "ds": "0x00"
+        },
+        "0x01F": {
+          "snes": "0x44",
+          "ds": "0x40"
+        },
+        "0x051": {
+          "snes": "0x00",
+          "ds": "0x03"
+        },
+        "0x052": {
+          "snes": "0xC8",
+          "ds": "0x05"
+        },
+        "0x054": {
+          "snes": "0x09",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x65",
+          "ds": "0x25"
+        },
+        "0x05A": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x05D": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x05E": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x070": {
+          "snes": "0x21",
+          "ds": "0x00"
+        },
+        "0x0A0": {
+          "snes": "0x3C",
+          "ds": "0x20"
+        },
+        "0x0A1": {
+          "snes": "0x33",
+          "ds": "0x23"
+        },
+        "0x0A4": {
+          "snes": "0xC1",
+          "ds": "0x41"
+        },
+        "0x0A6": {
+          "snes": "0x03",
+          "ds": "0x01"
+        },
+        "0x0A9": {
+          "snes": "0x7E",
+          "ds": "0x1E"
+        },
+        "0x0D8": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0E1": {
+          "snes": "0x22",
+          "ds": "0x02"
+        },
+        "0x0E2": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x0EC": {
+          "snes": "0x63",
+          "ds": "0x61"
+        },
+        "0x0ED": {
+          "snes": "0x1F",
+          "ds": "0x00"
+        },
+        "0x0EE": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x0F2": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x0F3": {
+          "snes": "0xF8",
+          "ds": "0xF0"
+        },
+        "0x0F6": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0FE": {
+          "snes": "0xF6",
+          "ds": "0x08"
+        },
+        "0x0FF": {
+          "snes": "0x97",
+          "ds": "0x96"
+        },
+        "0x130": {
+          "snes": "0xD8",
+          "ds": "0x00"
+        },
+        "0x131": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x136": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x140": {
+          "snes": "0x1F",
+          "ds": "0x01"
+        },
+        "0x142": {
+          "snes": "0x51",
+          "ds": "0x40"
+        },
+        "0x144": {
+          "snes": "0x38",
+          "ds": "0x00"
+        },
+        "0x166": {
+          "snes": "0x01",
+          "ds": "0x75"
+        },
+        "0x168": {
+          "snes": "0x09",
+          "ds": "0x27"
+        },
+        "0x16A": {
+          "snes": "0x03",
+          "ds": "0x0C"
+        },
+        "0x16C": {
+          "snes": "0x03",
+          "ds": "0x01"
+        },
+        "0x190": {
+          "snes": "0x47",
+          "ds": "0x77"
+        },
+        "0x191": {
+          "snes": "0xC8",
+          "ds": "0xCD"
+        },
+        "0x192": {
+          "snes": "0xFF",
+          "ds": "0x18"
+        },
+        "0x198": {
+          "snes": "0x9F",
+          "ds": "0x1F"
+        },
+        "0x199": {
+          "snes": "0xBE",
+          "ds": "0xAE"
+        },
+        "0x19A": {
+          "snes": "0x46",
+          "ds": "0x47"
+        },
+        "0x19B": {
+          "snes": "0xC8",
+          "ds": "0x80"
+        },
+        "0x19C": {
+          "snes": "0x23",
+          "ds": "0x20"
+        },
+        "0x1A2": {
+          "snes": "0x35",
+          "ds": "0x01"
+        },
+        "0x1A4": {
+          "snes": "0x06",
+          "ds": "0x00"
+        },
+        "0x1AE": {
+          "snes": "0xFF",
+          "ds": "0xB7"
+        },
+        "0x1D1": {
+          "snes": "0x18",
+          "ds": "0x10"
+        },
+        "0x1D3": {
+          "snes": "0x0D",
+          "ds": "0x00"
+        },
+        "0x1E0": {
+          "snes": "0x57",
+          "ds": "0x47"
+        },
+        "0x1F3": {
+          "snes": "0x00",
+          "ds": "0x10"
+        }
+      },
+      "native_difference_classification": "Different independent public SNES route: chest pickups, fair/trial history and inn tuples are known; remaining changed bits are not individually qualified here. At 88, magic-access 0x1E0 differs by Frog bit 0x10 (SNES granted, DS not yet granted).",
+      "t1": {
+        "passed": 5,
+        "failed": 2,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "earliest fails movie history; latest passes",
+        "snes_round_trip": "pass",
+        "ds_round_trip": "fails exact key-list bytes (hole compacted)"
+      }
+    }
+  ],
+  "findings": {
+    "movie_history": {
+      "classification": "DS-only history; existing full-byte T1 equality conflicts with the declared preserve policy",
+      "offset": "0x20AC",
+      "derived_mask": "0x08",
+      "template_owned_mask": "0xF7",
+      "native_values": {
+        "6F": "0x18",
+        "78": "0x18",
+        "7B": "0x18",
+        "7E": "0x18",
+        "88": "0x38"
+      },
+      "converted_values": {
+        "earliest_template": "0x08",
+        "latest_template": "0x38"
+      },
+      "evidence": [
+        "data/ds_derived_byte_rules.json#/writers/x20AC",
+        "src/saveconv/games/chrono_trigger/planners/campaign_story.py: ds_derived_bytes preserves template & 0xF7",
+        "docs/implementation/ds-history-validation.md"
+      ],
+      "note": "Ayla and Frog movies set bits 0x10/0x20. No planner change made; changing this behavior needs a policy decision, and masking the test would relax its existing assertion."
+    },
+    "end_of_time_mode": {
+      "classification": "Native route/load-state variation; source-based derivation not settled",
+      "counter": "0x7E",
+      "native_mode_bytes": {
+        "0x204A": "0x03",
+        "0x2050": "0x02",
+        "0x2129": "0x80"
+      },
+      "converted_mode_bytes": {
+        "0x204A": "0x02",
+        "0x2050": "0x00",
+        "0x2129": "0x80"
+      },
+      "native_entrance_tile": [
+        49,
+        88
+      ],
+      "converted_entrance_tile": [
+        54,
+        24
+      ],
+      "note": "Native entrance is the Mystic Mountains entry tile. The current End of Time rule always uses the earlier recorded 54,24 and mode 2/0/80. Both sources match primary map 1D0 tile 24,22; secondary and tertiary tuples differ. No runtime consumer or generalized derivation verified."
+    },
+    "key_list_hole": {
+      "classification": "Converter byte-restoration defect; semantic key multiset is retained",
+      "counter": "0x88",
+      "offset": "0xBB4",
+      "native_first_entries": [
+        "07500100",
+        "00000000",
+        "06500100"
+      ],
+      "returned_first_entries": [
+        "07500100",
+        "06500100",
+        "01500f00"
+      ],
+      "note": "DS -> SNES -> DS without sidecar moves key 0x5006 from entry 2 into the empty entry 1. Story, bag, character and derived-byte assertions pass before the exact key-list check fails. No fix attempted while other T1 blockers remain."
+    }
+  },
+  "verification": {
+    "t1_all": {
+      "passed": 320,
+      "failed": 47,
+      "skipped": 3
+    },
+    "t1_new_pairs": {
+      "passed": 22,
+      "failed": 10
+    },
+    "not_verified": [
+      "T2/T3 conversions or runtime consumers",
+      "late targets after 88",
+      "complete bit-by-bit route classification for the two public SNES pairs",
+      "release-check manifest regeneration"
+    ],
+    "t0": {
+      "ruff": "pass",
+      "basedpyright": "pass (0 errors, warnings or notes)",
+      "xenon": "pass",
+      "with_local_data": {
+        "passed": 3193,
+        "failed": 47,
+        "skipped": 5,
+        "statement_and_branch_coverage": "100.00%"
+      },
+      "without_local_data": {
+        "passed": 2278,
+        "failed": 0,
+        "skipped": 967,
+        "statement_and_branch_coverage": "100.00%"
+      },
+      "note": "All 47 full-suite failures are the unchanged paired differential assertions recorded above. No commit made because T1 remains blocked."
+    }
+  }
+}

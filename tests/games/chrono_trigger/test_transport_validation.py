@@ -8,6 +8,7 @@ from typing import cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta, SidecarCapture
 from saveconv.core.sidecars.document import build_sidecar_document
 from saveconv.games.chrono_trigger import transport_validation as validation
@@ -16,7 +17,9 @@ from saveconv.games.chrono_trigger.adapters import ds, snes
 
 def _fixtures(tmp_path: Path) -> tuple[validation.Fixture, validation.Fixture]:
     snes_raw = bytearray(snes.FILE_SIZE)
+    initialize_save(snes_raw, "snes-raw")
     ds_raw = bytearray(ds.MIN_FILE_SIZE)
+    initialize_save(ds_raw, "ds-raw")
     ds_raw[
         ds.FILE_HEADER_MARKER_OFFSET : ds.FILE_HEADER_MARKER_OFFSET
         + len(ds.FILE_HEADER_MARKER_BYTES)

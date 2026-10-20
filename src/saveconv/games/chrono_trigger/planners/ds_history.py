@@ -28,6 +28,7 @@ from saveconv.core.plans.conversion_plan import (
     SidecarCapture,
     SidecarRestoration,
 )
+from saveconv.core.sidecars.document import SidecarError
 from saveconv.games.chrono_trigger.adapters.ds import TIMER_OFFSET
 from saveconv.games.chrono_trigger.planners.campaign_story import DS_ONLY_EVENT_BITS
 from saveconv.games.chrono_trigger.planners.ds_cycle import (
@@ -71,6 +72,12 @@ def _masks() -> dict[str, dict[int, int]]:
         _EVENTS: {events + index: mask for index, mask in sorted(DS_ONLY_EVENT_BITS.items())}
     }
 
+
+
+def capture_sizes() -> dict[str, int]:
+    """Exact byte lengths of serialized history/progress captures, excluding the clock."""
+
+    return {f"{FIELD_PREFIX}{name}": len(masks) for name, masks in _masks().items()}
 
 def _u32(data: bytes | bytearray, offset: int) -> int:
     return int.from_bytes(data[offset : offset + 4], "little")
@@ -172,7 +179,12 @@ def _shift_training(captured: bytearray, offsets: list[int], shift: int) -> None
         at = offsets.index(offset)
         value = _u32(captured, at)
         if value:
-            captured[at : at + 4] = max(0, value + shift).to_bytes(4, "little")
+            shifted = max(0, value + shift)
+            if shifted > 0xFFFFFFFF:
+                raise SidecarError(
+                    "Arena training timestamp exceeds the native u32 range after SNES play time"
+                )
+            captured[at : at + 4] = shifted.to_bytes(4, "little")
 
 
 def _cycle_offset() -> int:

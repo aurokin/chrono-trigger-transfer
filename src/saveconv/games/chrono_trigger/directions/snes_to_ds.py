@@ -26,7 +26,7 @@ from saveconv.games.chrono_trigger.adapters.ds_dsv import (
     DsDsvFile,
     classify_dsv_candidate,
 )
-from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter, SnesSaveFile
+from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter, SnesSaveFile, is_empty_slot
 from saveconv.games.chrono_trigger.adapters.snes import extract_slots as extract_snes_slots
 from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
@@ -44,6 +44,7 @@ from saveconv.games.chrono_trigger.planners.displaced_gear import keep_displaced
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
+from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
@@ -164,6 +165,8 @@ def _load_source_ir(
 ) -> ChronoTriggerIr:
     validate_snes_slot_index(source_slot)
     save_file: SnesSaveFile = adapter.parse(source_bytes)
+    if is_empty_slot(save_file.slots[source_slot].data):
+        raise SnesToDsDirectionError("selected SNES source slot is empty or uninitialized")
     if (
         save_file.checksum_status.expected[source_slot]
         != save_file.checksum_status.actual[source_slot]
@@ -200,6 +203,7 @@ def _load_ds_template(
         raw_bytes = target_bytes
         input_format = "ds-raw"
         raw_save = ds_adapter.parse(raw_bytes)
+    DsSlotWriter().validate_template(raw_bytes, target_slot=target_slot)
     target_ir = ds_adapter.extract_ir(raw_save, target_slot)
     return LoadedDsTemplate(
         raw_bytes=raw_bytes,
@@ -294,22 +298,32 @@ def _target_progression_band_payload(band: ProgressionBand) -> TargetTemplateCom
 def _with_return_trip(
     plan: ConversionPlan,
     source_ir: ChronoTriggerIr,
-    template: LoadedDsTemplate,
-    target_slot: int,
+    target_ir: ChronoTriggerIr,
+    template_slot: bytes | None,
     profile: CapabilityProfile,
     sidecar_entries: tuple[SidecarCapture, ...],
 ) -> ConversionPlan:
-    """Merge bound DS-only history, restore other bound sidecar values, then move DS-only gear
-    the source's loadouts replace into the bag (after restoration, so nothing doubles)."""
+    """Restore scalars before history so Arena timestamps use the final output clock.
+
+    Move displaced DS-only gear last, after captured loadouts have returned.
+    """
 
     history = tuple(entry for entry in sidecar_entries if ds_history.is_history(entry))
-    if history and profile.can_write(ds_history.HISTORY_GROUP):
-        template_slot = template.raw_save.slots[target_slot].data
-        plan = ds_history.merge(plan, template_slot, history)
+    restore_history = bool(history) and profile.can_write(ds_history.HISTORY_GROUP)
+    if restore_history:
+        if template_slot is None:
+            raise SnesToDsDirectionError(
+                "DS history restoration requires native template slot bytes"
+            )
         sidecar_entries = tuple(e for e in sidecar_entries if not ds_history.is_history(e))
     if sidecar_entries:
-        plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
-    return keep_displaced_gear(plan, template.target_ir)
+        plan = apply_sidecar_restoration(
+            plan, source=source_ir, entries=sidecar_entries,
+            key_template=template_slot,
+        )
+    if restore_history:
+        plan = ds_history.merge(plan, cast(bytes, template_slot), history)
+    return keep_displaced_gear(plan, target_ir)
 
 
 def _template_fit(
@@ -388,6 +402,9 @@ class SnesToDsDirection:
         target_slot: int | None,
         profile: CapabilityProfile,
         policy: ConversionPolicy,
+        source_slot_bytes: bytes | None = None,
+        template_slot_bytes: bytes | None = None,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
     ) -> ConversionPlan:
         """Build a field-planner-driven plan from parsed source and target IR."""
 
@@ -395,13 +412,29 @@ class SnesToDsDirection:
             raise TypeError("SNES-to-DS direction expects ChronoTriggerIr source")
         if not isinstance(target, ChronoTriggerIr):
             raise TypeError("SNES-to-DS direction expects ChronoTriggerIr target")
-        return build_profiled_plan(
+        validate_sidecar_entries(sidecar_entries, "ds-raw")
+        plan = build_profiled_plan(
             source=source,
             source_slot=source_slot,
             target=target,
             target_slot=target_slot,
             profile=profile,
             policy=policy,
+        )
+
+        if profile.can_write(CAMPAIGN_GROUP):
+            if source_slot_bytes is None or template_slot_bytes is None:
+                raise SnesToDsDirectionError(
+                    "campaign planning requires native source and template slot bytes; "
+                    "use build_plan_from_bytes or supply both slot buffers"
+                )
+            plan = apply_campaign_story(
+                plan, source_slot=source_slot_bytes, source_format="snes-raw", source_ir=source,
+                template_slot=template_slot_bytes, template_format="ds-raw", target=target,
+                profile=profile,
+            )
+        return _with_return_trip(
+            plan, source, target, template_slot_bytes, profile, sidecar_entries
         )
 
     def build_plan_from_bytes(
@@ -414,6 +447,7 @@ class SnesToDsDirection:
         profile: CapabilityProfile,
         policy: ConversionPolicy,
         input_wrapper_hint: InputWrapperHint = None,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
     ) -> ConversionPlan:
         """Parse source/template bytes and return the unresolved conversion plan."""
 
@@ -432,6 +466,9 @@ class SnesToDsDirection:
             target_slot=target_slot,
             profile=profile,
             policy=policy,
+            source_slot_bytes=extract_snes_slots(source_bytes)[source_slot].data,
+            template_slot_bytes=template.raw_save.slots[target_slot].data,
+            sidecar_entries=sidecar_entries,
         )
 
     def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
@@ -497,6 +534,7 @@ class SnesToDsDirection:
             input_wrapper_hint=input_wrapper_hint,
         )
         source_slot_bytes = extract_snes_slots(source_bytes)[source_slot].data
+        template_slot_bytes = template.raw_save.slots[target_slot].data
         plan = self.build_plan(
             source=source_ir,
             source_slot=source_slot,
@@ -504,20 +542,10 @@ class SnesToDsDirection:
             target_slot=target_slot,
             profile=profile,
             policy=policy,
+            source_slot_bytes=source_slot_bytes,
+            template_slot_bytes=template_slot_bytes,
+            sidecar_entries=sidecar_entries,
         )
-        template_slot_bytes = template.raw_save.slots[target_slot].data
-        if profile.can_write(CAMPAIGN_GROUP):
-            plan = apply_campaign_story(
-                plan,
-                source_slot=source_slot_bytes,
-                source_format="snes-raw",
-                source_ir=source_ir,
-                template_slot=template_slot_bytes,
-                template_format="ds-raw",
-                target=template.target_ir,
-                profile=profile,
-            )
-        plan = _with_return_trip(plan, source_ir, template, target_slot, profile, sidecar_entries)
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,
@@ -536,7 +564,6 @@ class SnesToDsDirection:
         template_compatibility = _template_fit(resolved, source_ir, template)
         output_format = _resolve_output_format(template, output_wrapper)
         report_meta = replace(resolved.meta, target_format=output_format)
-        self._writer.validate_template(template.raw_bytes, target_slot=target_slot)
         if dry_run:
             return SnesToDsExecution(
                 plan=resolved,

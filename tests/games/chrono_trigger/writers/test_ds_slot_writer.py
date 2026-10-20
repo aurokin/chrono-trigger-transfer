@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     DecisionRequest,
@@ -53,7 +54,7 @@ def _make_slot(
     save_count: int = 0,
     names: tuple[str, ...] | None = None,
 ) -> bytes:
-    slot = bytearray(SLOT_SIZE)
+    slot = ds_slot()
     slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text(epoch_name)
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
     slot[SAVE_COUNT_OFFSET : SAVE_COUNT_OFFSET + 4] = save_count.to_bytes(4, "little")

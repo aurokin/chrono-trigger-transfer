@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -82,6 +83,7 @@ def _slot_data(
     bag_start, bag_end = (0x6FC, 0xC68) if fmt == "ds-raw" else (0, 0x200)
     data[bag_start:bag_end] = bytes(bag_end - bag_start)
     if fmt == "ds-raw":
+        data[4:0x28] = ds_slot()[4:0x28]
         data[0xBB4:0xBB8] = bytes((7, 0x50, key_count, 0))
         if tonics:
             data[0xB08:0xB0C] = bytes((0x01, 0x40, tonics, 0))  # DS 0x4001 = SNES 0xBD

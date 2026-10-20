@@ -4,6 +4,9 @@ This document defines feature mismatch, loss, default and decision handling.
 The [operator guide](operator-guide.md) describes command options; the
 [mapping matrix](../overview/mapping-matrix.md) defines current field ownership.
 
+Invalid character levels outside the native range 1..99 refuse conversion before
+equipment-derived stats are computed.
+
 ## Core Rule
 
 Never silently invent meaning.
@@ -42,7 +45,10 @@ Each field-group planner must end every non-trivial mapping in one explicit outc
 
 - Source has no safe equivalent and preserving target/template bytes is safer than invention.
 - Keep target bytes unchanged.
-- Report the preserved target-only feature explicitly.
+- Report the preserved target-only feature explicitly. Campaign reports remove
+  player-plan preservation notes for carried story, world, keys, Silver Points
+  and Cat Food. Their excluded-event notes name only the three untouched bytes;
+  derived DS movie, join and cycle state is not reported as preserved.
 
 ### `lossy`
 
@@ -151,14 +157,23 @@ A restoration sidecar is a bound record, not a second save. Planners emit
 value and the value actually exported. On a return trip, a Chrono Trigger
 restoration step may replace the value of a write the return plan already owns
 with the captured source value, only when the returning save still holds the
-exported value. It never adds writes, so unowned bytes stay untouched; a changed
-played value wins. Each outcome is a `sidecar_restorations` plan entry.
+exported value. A changed played value wins. DS-only bag quantities restore the
+captured source count (maximum 99), replacing a different template count. Campaign
+key restoration may add explicit ID/count writes into the first free entry of an
+otherwise equivalent key list, keeping its holes, flags and other entries intact.
+Each outcome is a `sidecar_restorations` plan entry.
 
 Binding also requires lineage: monotonic progress markers recorded from the
-exported slot must not have decreased in the returning save. `auto` writes and
+exported slot must not have decreased in the returning save. SNES's one-byte save
+count wraps: a lower count is allowed when play time has not regressed, including
+at the saturated clock. Ignored discovered sidecars report their reason on stderr
+and in JSON. `auto` writes and
 reads sidecars. `required` additionally rejects any loss that no capture covers,
 an unreadable discovered sidecar, and any unusable explicit one. `off` neither
-reads nor writes them. File naming, discovery and binding rules are in the
+reads nor writes them. Entry types, DS-only ID/count ranges, native equipment
+ranges and exact history hex lengths are checked before restoration. A malformed
+discovered payload is ignored with a warning in `auto`; `required` or explicit
+input refuses it cleanly. File naming, discovery and binding rules are in the
 [operator guide](operator-guide.md#restoration-sidecars):
 
 ```text

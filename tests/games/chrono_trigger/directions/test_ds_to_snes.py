@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from games.chrono_trigger.synthetic import ds_slot, initialize_save
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import ConversionPlan, DecisionRequest, PlanMeta
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -35,7 +36,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
 
 
 def _make_ds_slot() -> bytes:
-    slot = bytearray(SLOT_SIZE)
+    slot = ds_slot()
     slot[0x027A] = 9
     slot[0x0287] = 1
     slot[0x0D08 : 0x0D08 + 10] = b"Epoch\x00\x00\x00\x00\x00"
@@ -51,6 +52,7 @@ def _make_ds_slot() -> bytes:
 
 def _write_ds_raw_fixture(path: Path) -> None:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -65,6 +67,7 @@ def _write_ds_raw_fixture(path: Path) -> None:
 
 def _write_snes_fixture(path: Path) -> None:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     for slot in range(3):
         raw[slot * SNES_SLOT_SIZE + 0x580 : slot * SNES_SLOT_SIZE + 0x583] = bytes((2, 1, 0))
         block = slot * SNES_SLOT_SIZE + 0x200

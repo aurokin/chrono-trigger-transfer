@@ -10,6 +10,7 @@ import pytest
 
 import saveconv.cli as cli_module
 import saveconv.games.chrono_trigger.template_compatibility as tc
+from games.chrono_trigger.synthetic import ds_slot, initialize_save, snes_slot
 from saveconv.cli import build_parser, main
 from saveconv.games.chrono_trigger.adapters.ds import (
     CONSUMABLES_OFFSET,
@@ -85,7 +86,7 @@ def _make_ds_slot(
     map_id: int = 496,
     position: tuple[int, int] = (53, 29),
 ) -> bytes:
-    slot = bytearray(SLOT_SIZE)
+    slot = ds_slot()
     slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text(epoch_name)
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x01\x02"
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
@@ -102,6 +103,7 @@ def _make_ds_slot(
 
 def _write_ds_raw_fixture(path: Path) -> None:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -122,6 +124,7 @@ def _write_ds_raw_fixture(path: Path) -> None:
 
 def _write_ds_late_open_fixture(path: Path) -> None:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -148,6 +151,7 @@ def _write_ds_late_open_fixture(path: Path) -> None:
 
 def _write_ds_final_approach_fixture(path: Path) -> None:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -182,7 +186,7 @@ def _make_snes_slot(
     map_id: int = 496,
     position: tuple[int, int] = (53, 29),
 ) -> bytes:
-    slot = bytearray(SNES_SLOT_SIZE)
+    slot = snes_slot()
     slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
     slot[SNES_SAVE_COUNT_OFFSET] = save_count
     slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
@@ -210,6 +214,7 @@ def _make_snes_slot(
 
 def _write_snes_fixture(path: Path) -> None:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(gold=654321, save_count=9)
     raw[SNES_SLOT_SIZE : SNES_SLOT_SIZE * 2] = _make_snes_slot(gold=111, save_count=2)
     raw[SNES_SLOT_SIZE * 2 : SNES_SLOT_SIZE * 3] = _make_snes_slot(gold=222, save_count=3)
@@ -218,6 +223,7 @@ def _write_snes_fixture(path: Path) -> None:
 
 def _write_snes_late_open_fixture(path: Path) -> None:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
         gold=654321, save_count=9, map_id=464, position=(24, 22)
     )
@@ -228,6 +234,7 @@ def _write_snes_late_open_fixture(path: Path) -> None:
 
 def _write_snes_final_approach_fixture(path: Path) -> None:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
         gold=654321, save_count=9, map_id=474, position=(11, 60)
     )
@@ -238,6 +245,7 @@ def _write_snes_final_approach_fixture(path: Path) -> None:
 
 def _write_snes_v2_inventory_fixture(path: Path) -> None:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
         gold=654321,
         save_count=9,
@@ -250,6 +258,7 @@ def _write_snes_v2_inventory_fixture(path: Path) -> None:
 
 def _write_snes_v2_inventory_late_open_fixture(path: Path) -> None:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
         gold=654321,
         save_count=9,
@@ -277,6 +286,7 @@ def _set_ds_inventory_entry(
 
 def _write_ds_v2_inventory_fixture(path: Path) -> None:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )

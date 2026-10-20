@@ -42,7 +42,9 @@ as it keeps its own DS-only items.
 | DS-only areas | `0x2133`, `0x2139..0x215A`, `0x2167` | Stage counter, and flags and counters on the DS-only maps (probably the Lost Sanctum and the Dimensional Vortex) |
 
 Arena training start and end count play-time seconds, so they move by the play time spent
-on SNES (the output's timer minus the captured one). The script block's other bytes are
+on SNES (the final restored output timer minus the captured one). Scalar clock
+restoration runs first, so a saturated SNES clock does not move training times
+on an immediate return or on repeated round trips. The script block's other bytes are
 unused, scratch or derived (`0x2138`, `0x2166`, and the Blackbird stash `0x216D..0x2178`)
 and keep their current rules. `0x2056..0x205D` mirrors a world-map struct that only
 scripted warps change; nothing reads it after load, so it stays the template's.

@@ -7,6 +7,7 @@ from typing import cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import PlanMeta
 from saveconv.core.policies.capability_profiles import default_profiles
 from saveconv.core.sidecars.document import build_sidecar_document
@@ -17,7 +18,9 @@ from saveconv.games.chrono_trigger.adapters import ds, snes
 def _saves() -> tuple[bytes, bytes]:
     """Synthetic SNES and DS saves whose default conversion keeps 7 x item 189."""
     snes_raw = bytearray(snes.FILE_SIZE)
+    initialize_save(snes_raw, "snes-raw")
     ds_raw = bytearray(ds.MIN_FILE_SIZE)
+    initialize_save(ds_raw, "ds-raw")
     marker_end = ds.FILE_HEADER_MARKER_OFFSET + len(ds.FILE_HEADER_MARKER_BYTES)
     ds_raw[ds.FILE_HEADER_MARKER_OFFSET : marker_end] = ds.FILE_HEADER_MARKER_BYTES
     for index in range(3):

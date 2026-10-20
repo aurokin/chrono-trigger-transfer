@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-20",
+  "milestone": "M17",
+  "review": "local-data/runtime-probe/m17-review/findings.json",
+  "fix_evidence": "local-data/runtime-probe/m17-fixes/results.md",
+  "scope": "Offline regression, byte-level CLI/API reproductions and seeded mutation sweep; no emulator play.",
+  "findings": [
+    {
+      "id": "M17-R1",
+      "fix": "Captured DS-only stack counts replace differing destination counts, capped at 99.",
+      "test": "test_captured_ds_only_stack_replaces_a_different_template_count",
+      "before": "Captured 99 became template 1 with not_written.",
+      "after": "99 restored; status restored, reason count replaced."
+    },
+    {
+      "id": "M17-R2",
+      "fix": "Explicit ID/count writes fill free campaign key entries while preserving equivalent list bytes.",
+      "test": "test_campaign_sidecar_restores_keys_into_equivalent_list_without_moving_bytes",
+      "before": "Bound 0x501D capture silently omitted.",
+      "after": "0x501D restored at entry 13, including required mode."
+    },
+    {
+      "id": "M17-R3",
+      "fix": "Restore scalar clock before shifting captured Arena training timestamps.",
+      "test": "test_saturated_clock_does_not_move_arena_training_over_five_round_trips",
+      "before": "399977/400577 became 359976/360576; five trips drifted to 199972/200572.",
+      "after": "Clock 400000 and training 399977/400577 unchanged through all five trips."
+    },
+    {
+      "id": "M17-R4",
+      "fix": "Allow native SNES count wrap with a nonregressed timer; warn on stderr for ignored sidecars.",
+      "test": "test_snes_save_count_wrap_requires_a_nonregressed_clock; test_stale_sidecar_beside_an_overwritten_source_is_not_restored",
+      "before": "Count 99 to 0 with timer 113770 to 133770 ignored the correct sidecar; item lost.",
+      "after": "Sidecar applied; item 0x4014 retained at count 1. Backwards clock still rejects; ignored input warning names reason."
+    },
+    {
+      "id": "M17-R5",
+      "fix": "Validate selected DS native type/length, full settings record, initialized sources on both platforms.",
+      "test": "tests/games/chrono_trigger/test_m17_record_levels.py",
+      "before": "Bad marker/length, truncated settings and empty DS source accepted.",
+      "after": "All refuse with exit 2, no output or traceback."
+    },
+    {
+      "id": "M17-R6",
+      "fix": "Validate entry types, native item/equipment ranges, count limits, exact history hex, capture orientation and Unicode; guard Arena timestamp overflow.",
+      "test": "test_sidecar_validation.py; test_malformed_discovered_payload_warns_or_refuses_by_mode; test_training_timestamp_overflow_refuses_cleanly",
+      "before": "Count 100 and armor 0xFFFF written; malformed history/ID caused tracebacks.",
+      "after": "Every reviewer malformed payload exits 2 cleanly under required/explicit input; auto discovery warns and ignores. Additional orientation, Unicode and timestamp cases refuse cleanly."
+    },
+    {
+      "id": "M17-R7",
+      "fix": "Validate levels 1..99 before progression writes or stat derivation.",
+      "test": "test_invalid_character_level_refuses_before_equipment_stat_derivation",
+      "before": "Ayla level 255 crashed; seeded sweep had 46 uncaught exceptions.",
+      "after": "Clean Ayla refusal; seeded sweep 692 converted, 1308 refused, 0 uncaught."
+    },
+    {
+      "id": "M17-R8",
+      "fix": "Remove stale campaign preservation aliases and replace broad excluded-events claim with exact preserved bytes.",
+      "test": "test_every_campaign_preservation_names_bytes_that_stay_the_templates",
+      "before": "World and Silver Points (10 to 200) falsely reported preserved.",
+      "after": "Carried fields absent from preserved list; all listed preserved bytes remain identical to template in both directions/cycles."
+    },
+    {
+      "id": "M17-R9",
+      "fix": "Share full direction planning pipeline across bytes planning, IR planning and execution; require missing native campaign context explicitly.",
+      "test": "test_plan_api.py (all profiles and native corpus campaign pairs in both directions)",
+      "before": "Plan API left counter D6/map 0x1D0/Silver 10 while execution carried 08/0x1F0/200.",
+      "after": "Plan API and execution both carry 08/0x1F0/200; full resolved plans and output bytes match."
+    }
+  ],
+  "native_item_bound_evidence": {
+    "arm9_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "accessor_span": {
+      "start": "0x0204038C",
+      "end_exclusive": "0x020403B4",
+      "sha256": "0be3e035284addab78cc54eba99d703b3b5a59fb763be1c2ba0955d4eaeda35e"
+    },
+    "row_size": 6,
+    "consumable": {
+      "table": "0x02060110",
+      "next_table": "0x02060214",
+      "rows_including_zero": 43,
+      "last_index": "0x2A"
+    },
+    "key_item": {
+      "table": "0x02060214",
+      "next_table": "0x02060324",
+      "rows_including_zero": 45,
+      "last_index": "0x2C"
+    },
+    "method": "ARM9 accessors index 6-byte primary rows; adjacent table starts leave two bytes of alignment padding after the recorded row counts. Counts match native inventory capacities. Equipment ranges retain existing ROM-derived limits."
+  },
+  "release_check": {
+    "passed": true,
+    "complete": false,
+    "pass": 1026,
+    "fail": 0,
+    "unavailable": 8,
+    "campaign_frozen_outputs": 84,
+    "campaign_changed_outputs": 0,
+    "unavailable_manifest": "story_chain_reload_cases.json"
+  },
+  "output_revisions": [],
+  "output_revision_reason": "All 84 frozen campaign output hashes match; manifest regeneration is unnecessary.",
+  "t0": {
+    "ruff": "pass",
+    "basedpyright": "0 errors, 0 warnings",
+    "xenon": "pass: absolute C, modules B, average A",
+    "with_local_data": {
+      "passed": 3486,
+      "skipped": 5,
+      "branch_coverage_percent": 100.0
+    },
+    "without_local_data": {
+      "passed": 2457,
+      "skipped": 1034,
+      "branch_coverage_percent": 100.0
+    }
+  }
+}

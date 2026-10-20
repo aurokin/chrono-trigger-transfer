@@ -125,6 +125,10 @@ def _mutated(path: tuple[str | int, ...], value: object) -> object:
         (_mutated(("entries",), {}), "entries must be a list"),
         (_mutated(("entries", 0), "gold"), r"entries\[\] must be an object"),
         (_mutated(("entries", 0, "field"), ""), "field must be a non-empty string"),
+        (_mutated(("entries", 0, "field"), "\ud800"), "valid Unicode"),
+        (_mutated(("entries", 0, "reason"), "\udfff"), "valid Unicode"),
+        (_mutated(("entries", 0, "original_value"), "\ud800"), "valid Unicode"),
+        (_mutated(("entries", 0, "exported_value"), "\udfff"), "valid Unicode"),
         (_mutated(("entries", 0, "original_value"), True), "must be a string or integer"),
         (_mutated(("entries", 0, "exported_value"), 1.5), "must be a string or integer"),
         (_mutated(("export", "target_slot"), -1), "0-based slot index"),
@@ -245,3 +249,28 @@ def test_malformed_story_keeps_the_restorable_entries(payload: object, message: 
     assert parsed.entries == (_ENTRY,)
     assert parsed.lineage == _LINEAGE
     assert parsed.to_dict()["story"] is None
+
+
+@pytest.mark.parametrize(
+    ("source_format", "exported_timer", "returning_timer", "accepted"),
+    [("snes-raw", 1000, 2000, True), ("snes-raw", 359999, 359999, True),
+     ("snes-raw", 1000, 999, False), ("snes-raw", None, None, False),
+     ("ds-raw", 1000, 2000, False)],
+)
+def test_snes_save_count_wrap_requires_a_nonregressed_clock(
+    source_format: str, exported_timer: int | None, returning_timer: int | None, accepted: bool
+) -> None:
+    marker = "canonical.resources.save_count"
+    exported = {marker: 99}
+    returning = {marker: 0}
+    if exported_timer is not None and returning_timer is not None:
+        exported[_TIMER] = exported_timer
+        returning[_TIMER] = returning_timer
+    document = build_sidecar_document(
+        replace(_META, target_format=source_format, source_format="ds-raw"), (), exported
+    )
+    problem = sidecar_binding_problem(
+        document, game="chrono-trigger", source_format=source_format,
+        target_format="ds-raw", source_slot=1, source_lineage=returning,
+    )
+    assert (problem is None) == accepted

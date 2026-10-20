@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -29,6 +30,7 @@ from saveconv.core.sidecars.document import (
     sidecar_binding_problem,
     sidecar_path_for,
 )
+from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 
 SidecarOrigin = Literal["explicit", "discovered"]
 
@@ -94,7 +96,9 @@ def locate_sidecars(
 
 def _read_document(path: Path) -> SidecarDocument:
     try:
-        return parse_sidecar_document(read_json(path))
+        document = parse_sidecar_document(read_json(path))
+        validate_sidecar_entries(document.entries, document.export.source_format)
+        return document
     except (OSError, ValueError) as exc:
         raise SidecarError(str(exc)) from exc
 
@@ -104,6 +108,11 @@ def _input_record(
 ) -> SidecarInputPayload:
     return {"path": str(path), "origin": paths.input_origin, "status": status, "reason": reason}
 
+
+
+def _ignored_input(paths: SidecarPaths, path: Path, reason: str) -> SidecarInput:
+    print(f"warning: sidecar {path} ignored: {reason}", file=sys.stderr)
+    return SidecarInput(report=_input_record(paths, path, "ignored", reason))
 
 def load_sidecar_input(
     paths: SidecarPaths,
@@ -130,7 +139,7 @@ def load_sidecar_input(
     except SidecarError as exc:
         if explicit or paths.mode is SidecarMode.REQUIRED:
             raise SaveconvError(f"sidecar {path} cannot be used: {exc}") from exc
-        return SidecarInput(report=_input_record(paths, path, "ignored", str(exc)))
+        return _ignored_input(paths, path, str(exc))
     problem = sidecar_binding_problem(
         document,
         game="chrono-trigger",
@@ -142,7 +151,7 @@ def load_sidecar_input(
     if problem is not None:
         if explicit:
             raise SaveconvError(f"sidecar {path} cannot be used: {problem}")
-        return SidecarInput(report=_input_record(paths, path, "ignored", problem))
+        return _ignored_input(paths, path, problem)
     return SidecarInput(
         entries=document.entries,
         report=_input_record(paths, path, "applied", None),

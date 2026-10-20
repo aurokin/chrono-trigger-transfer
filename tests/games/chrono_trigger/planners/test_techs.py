@@ -4,6 +4,7 @@ from typing import Literal
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
@@ -27,6 +28,7 @@ def _fixture(fmt: str, *, source: bool) -> tuple[bytes, ChronoTriggerIr]:
     if fmt == "ds-raw":
         adapter = ds
         raw = bytearray([0xA5]) * ds.MIN_FILE_SIZE
+        initialize_save(raw, "ds-raw")
         raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
         slot, base, stride, width = 0x28, 0x45C, 0x60, 4
     else:

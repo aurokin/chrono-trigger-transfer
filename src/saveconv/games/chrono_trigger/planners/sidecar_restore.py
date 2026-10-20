@@ -1,6 +1,6 @@
 """Return-trip restoration of sidecar values into already planned writes.
 
-Restoration never adds a write. It may only replace the value of a write that
+Scalar restoration only replaces the value of a write that
 the returning plan already owns, and only when the returning save still holds
 the exact value that was exported. A differing value means the player changed
 the field on the other platform, so the played value wins.
@@ -29,7 +29,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT
 from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place
+from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place, place_preserved_key
 
 _IrGetter = Callable[[ChronoTriggerIr], object]
 
@@ -103,6 +103,7 @@ _DS_ONLY_PREFIX = "canonical.inventory.ds_only["
 _DS_ONLY_OUTCOMES: dict[Placement, tuple[SidecarRestorationStatus, str]] = {
     "placed": ("restored", "DS-only item returned to the first free entry of its category"),
     "stacked": ("restored", "DS-only item returned to the first free entry of its category"),
+    "replaced": ("restored", "DS-only item count replaced with the captured source count"),
     "held": ("not_written", "the destination already holds this DS-only item"),
     "full": ("unrepresentable", "no free entry in the item's DS category"),
     "not_written": ("not_written", "the returning plan does not write this inventory"),
@@ -110,15 +111,19 @@ _DS_ONLY_OUTCOMES: dict[Placement, tuple[SidecarRestorationStatus, str]] = {
 
 
 def _restore_ds_only(
-    plan: ConversionPlan, entry: SidecarCapture
+    plan: ConversionPlan, entry: SidecarCapture, key_template: bytes | None
 ) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, str]:
     """Put a DS-only item left out on SNES back into the first empty entry of its category.
 
     The SNES save can never hold the item, so the binding is always intact. The return plan
-    already writes every entry of the category; restoration only changes an empty pair."""
+    owns the category. Campaign keys can also fill a hole in a preserved equivalent list."""
 
     item_id = int(entry.field[len(_DS_ONLY_PREFIX) : -1], 16)
     writes, placement = place(plan.writes, item_id, cast(int, entry.original_value), stack=False)
+    if placement in ("not_written", "full") and item_id >> 12 == 5 and key_template is not None:
+        writes, placement = place_preserved_key(
+            plan.writes, key_template, item_id, cast(int, entry.original_value)
+        )
     status, reason = _DS_ONLY_OUTCOMES[placement]
     return writes, status, reason
 
@@ -202,6 +207,7 @@ def _restore_entry(
     plan: ConversionPlan,
     source: ChronoTriggerIr,
     entry: SidecarCapture,
+    key_template: bytes | None,
 ) -> tuple[tuple[PatchWrite, ...], SidecarRestoration]:
     def outcome(
         status: SidecarRestorationStatus, returning: object, reason: str
@@ -216,7 +222,7 @@ def _restore_entry(
         )
 
     if entry.field.startswith(_DS_ONLY_PREFIX):
-        writes, status, reason = _restore_ds_only(plan, entry)
+        writes, status, reason = _restore_ds_only(plan, entry, key_template)
         return writes, outcome(status, 0, reason)
     if entry.field.startswith(_STASH_PREFIX):
         writes, status, returning, reason = _restore_stash(plan, entry)
@@ -266,6 +272,7 @@ def apply_sidecar_restoration(
     *,
     source: ChronoTriggerIr,
     entries: tuple[SidecarCapture, ...],
+    key_template: bytes | None = None,
 ) -> ConversionPlan:
     """Offer bound sidecar entries to a return-trip plan and record each outcome.
 
@@ -276,9 +283,12 @@ def apply_sidecar_restoration(
     are dropped; the next sidecar then reflects what was actually written.
     """
 
+    # Only campaign ownership permits adding writes to a preserved equivalent key list.
+    if "campaign_story" not in plan.owned_field_groups:
+        key_template = None
     restorations: list[SidecarRestoration] = []
     for entry in entries:
-        writes, restoration = _restore_entry(plan, source, entry)
+        writes, restoration = _restore_entry(plan, source, entry, key_template)
         plan = replace(plan, writes=writes)
         restorations.append(restoration)
     restored = {item.field for item in restorations if item.status == "restored"}

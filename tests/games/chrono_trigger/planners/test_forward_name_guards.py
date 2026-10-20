@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_DEFAULT
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -12,6 +13,7 @@ from saveconv.games.chrono_trigger.writers.ds_slot_writer import DsSlotWriter
 
 def _pair() -> tuple[ChronoTriggerIr, bytes, ChronoTriggerIr]:
     raw_snes = bytearray(snes.FILE_SIZE)
+    initialize_save(raw_snes, "snes-raw")
     for index in range(8):
         raw_snes[0x5B0 + index * 6 : 0x5B6 + index * 6] = snes.encode_snes_name("Hero")
     snes_adapter = snes.SnesSaveAdapter()
@@ -19,6 +21,7 @@ def _pair() -> tuple[ChronoTriggerIr, bytes, ChronoTriggerIr]:
         snes_adapter.parse(snes.write_snes_checksums(bytes(raw_snes))), 0
     )
     raw_ds = bytearray(ds.MIN_FILE_SIZE)
+    initialize_save(raw_ds, "ds-raw")
     raw_ds[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
     for index in range(8):
         start = 0x28 + 0xC98 + index * 16

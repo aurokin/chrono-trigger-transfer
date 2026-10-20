@@ -279,3 +279,22 @@ def test_a_ds_only_stash_piece_is_not_restored_when_the_stash_is_not_written() -
     plan = apply_sidecar_restoration(_plan(), source=_source(), entries=(_STASH_ENTRY,))
 
     assert plan.sidecar_restorations[0].status == "not_written"
+
+
+@pytest.mark.parametrize(
+    ("category", "item_id"),
+    [("weapon", 0x005D), ("armor", 0x1021), ("helmet", 0x2019),
+     ("accessory", 0x3028), ("consumable", 0x4014), ("key_item", 0x501D)],
+)
+@pytest.mark.parametrize(("held", "captured"), [(1, 99), (99, 1)])
+def test_captured_ds_only_stack_replaces_a_different_template_count(
+    category: str, item_id: int, held: int, captured: int
+) -> None:
+    writes = _entry_pair(category, 0, item_id, held)
+    plan = apply_sidecar_restoration(
+        _plan(*writes), source=_source(), entries=(_ds_only(item_id, captured),)
+    )
+    assert plan.writes[0] == writes[0]
+    assert plan.writes[1].value_preview == captured
+    assert plan.sidecar_restorations[0].status == "restored"
+    assert "count replaced" in plan.sidecar_restorations[0].reason

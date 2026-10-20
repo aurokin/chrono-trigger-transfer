@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_SNES_DEFAULT
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -24,6 +25,7 @@ from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWrite
 
 def _source() -> ChronoTriggerIr:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
     block = 0x28 + 0x45C
     raw[block + 0x08 : block + 0x0C] = bytes.fromhex("96 00 64 00")

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import cast
 
 from saveconv.core.plans.conversion_plan import PlanLoss
+from saveconv.games.chrono_trigger.equipment_stats import validate_level
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 
 
@@ -55,6 +56,9 @@ def progression_preservation_reason(
 ) -> str | None:
     """Level, cumulative EXP and the next-level countdown must move together."""
 
+    level = character.get("level")
+    if level is not None:
+        validate_level(name, level)
     for field in ("level", "exp", "next_level_exp"):
         if character.get(field) is None or not field_is_confirmed(source, name, field):
             return (

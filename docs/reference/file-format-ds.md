@@ -63,6 +63,11 @@ The converter preserves the settings record and clear count. See
 [title-gate evidence](../../data/ngplus_title_evidence.json) and
 [the ownership rule](../implementation/ds-history-validation.md#title-new-game-availability-research-only).
 
+Conversion requires the complete file through the end of the settings record
+(`0x8000` bytes). The selected adventure record must carry the native Shift_JIS
+type marker `クロノトリガーセーブデータダミー` at `+0x04..+0x23` and declare
+length `0x2800` at `+0x24`. Empty or never-written source slots are refused.
+
 ## Confirmed per-slot checksum
 
 `SaveData.cs` computes a checksum for the currently selected slot by:

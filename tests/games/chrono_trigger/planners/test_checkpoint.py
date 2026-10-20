@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanLoss, PreservedTargetFeature
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_CATHEDRAL_EXPERIMENTAL,
@@ -78,9 +79,10 @@ def _fixture(fmt: str, *, post: bool) -> tuple[bytes, ChronoTriggerIr]:
     data[layout.map_id : layout.map_id + 4] = bytes((0xF1, 1, 25, 35 if post else 34))
     data[layout.roster : layout.roster + 9] = bytes((0, 2, 4 if post else 128, 1, *([128] * 5)))
     data[layout.joined] = 0xE8 if post else 0xE0
-    raw[base : base + layout.size] = data
     if fmt == "ds-raw":
+        data[4:0x28] = ds_slot()[4:0x28]
         raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
+    raw[base : base + layout.size] = data
     return _decode(bytes(raw), fmt, slot)
 
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import jsonschema
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import SidecarCapture
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_DEFAULT
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -62,6 +63,7 @@ def _ds_save(
     seconds: int = 400_000,
 ) -> bytes:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -87,6 +89,7 @@ def _ds_save(
 
 def _snes_save(*, frog: str = "Toad", gold: int = 100) -> bytes:
     raw = bytearray(FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     for slot in range(3):
         base = slot * SNES_SLOT_SIZE
         for index, name in enumerate((*_NAMES, "Epoch")):
@@ -351,3 +354,21 @@ def test_plans_reports_and_sidecars_match_their_schemas() -> None:
         reverse.report.meta, reverse.report.sidecar_captures, reverse.export_lineage
     )
     jsonschema.validate(json.loads(json.dumps(document.to_dict())), _schema("conversion-sidecar"))
+
+
+def test_saturated_clock_does_not_move_arena_training_over_five_round_trips() -> None:
+    source = bytearray(_ds_save())
+    source[SLOT_BASE + 0x217C] = 5
+    for offset, value in ((0x21E0, 399_977), (0x21E4, 400_577)):
+        source[SLOT_BASE + offset:SLOT_BASE + offset + 4] = value.to_bytes(4, "little")
+    current = write_ds_slot_checksum(bytes(source), 0)
+    for _ in range(5):
+        snes_bytes, entries = _export_to_snes(current)
+        returned = _return_to_ds(snes_bytes, entries)
+        assert returned.output_bytes is not None
+        slot = _ds_slot(returned.output_bytes, 2)
+        for offset, expected in ((TIMER_OFFSET, 400_000), (0x21E0, 399_977), (0x21E4, 400_577)):
+            assert int.from_bytes(slot[offset:offset + 4], "little") == expected
+        raw = bytearray(returned.output_bytes)
+        raw[SLOT_BASE:SLOT_BASE + SLOT_SIZE] = slot
+        current = write_ds_slot_checksum(bytes(raw), 0)

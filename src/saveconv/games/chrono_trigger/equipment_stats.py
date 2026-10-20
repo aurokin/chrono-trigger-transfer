@@ -15,6 +15,8 @@ from functools import cache
 from importlib.resources import files
 from typing import Final, Literal, TypedDict
 
+from saveconv.core.errors import SaveconvError
+
 STATS: Final[tuple[str, ...]] = ("power", "stamina", "speed", "magic", "hit", "evade", "magdef")
 GEAR_ORDER: Final[tuple[str, ...]] = ("weapon", "armor", "helmet", "accessory")
 # Menu-derived canonical character fields, relative to canonical.characters.<name>.
@@ -63,6 +65,13 @@ def _attack(name: str, weapon_attack: int, level: int, current: Mapping[str, int
     return min(255, value)
 
 
+def validate_level(name: str, level: int) -> None:
+    """Reject damaged native progression before any level-indexed stat calculation."""
+
+    if not 1 <= level <= 99:
+        raise SaveconvError(f"{name} level must be in the native range 1..99; got {level}")
+
+
 def derive(
     name: str,
     values: Mapping[str, int],
@@ -74,6 +83,7 @@ def derive(
     Third Eye evade uncapped; DS caps per item, only the stats an item raises, and caps the
     doubled evade at 99. At ordinary values both give the same numbers."""
 
+    validate_level(name, values["level"])
     table = _table()
     caps = table["stat_caps"]
     gear = {slot: f"0x{values[f'equipment.{slot}']:04X}" for slot in GEAR_ORDER}

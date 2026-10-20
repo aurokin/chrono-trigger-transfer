@@ -18,7 +18,11 @@ from saveconv.games.chrono_trigger.crosswalk import (
     ds_to_snes_shared_item,
     snes_to_ds_item,
 )
-from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
+from saveconv.games.chrono_trigger.inventory_layout import (
+    CONSUMABLES_MAX,
+    INVENTORY_LAYOUT,
+    KEY_ITEMS_MAX,
+)
 
 
 class InventoryItem(TypedDict):
@@ -95,14 +99,16 @@ def _inspect_entry(
 # index in the low byte. Per category: the prefix, the last index the SNES version shares or
 # leaves unused, and the last DS-only index. The DS-only equipment ranges come from the DS
 # ROM's item tables (saveconv/data/equipment_stats.json); weapons 0x56..0x59 and the entries
-# past each equipment range are unused. Consumable and key ranges have no upper bound yet.
+# past each equipment range are unused. Consumable/key primary tables have 43/45 rows
+# including index zero (ARM9 accessors 0x0204038C/0x020403A0, adjacent table starts
+# 0x02060110/0x02060214/0x02060324); their last indices are 0x2A/0x2C.
 _DS_ONLY_RANGE: dict[str, tuple[int, int, int]] = {
     "weapon": (0x0, 0x59, 0x64),
     "armor": (0x1, ARMOR_SHARED_COUNT, 0x27),
     "helmet": (0x2, HELMET_SHARED_COUNT, 0x1C),
     "accessory": (0x3, ACCESSORY_SHARED_COUNT, 0x30),
-    "consumable": (0x4, CONSUMABLE_SHARED_COUNT, 0xFF),
-    "key_item": (0x5, KEY_ITEM_SHARED_COUNT, 0xFF),
+    "consumable": (0x4, CONSUMABLE_SHARED_COUNT, CONSUMABLES_MAX - 1),
+    "key_item": (0x5, KEY_ITEM_SHARED_COUNT, KEY_ITEMS_MAX - 1),
 }
 
 

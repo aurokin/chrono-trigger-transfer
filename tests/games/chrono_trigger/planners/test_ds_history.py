@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import pytest
+
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
     PlanMeta,
     SidecarCapture,
 )
+from saveconv.core.sidecars.document import SidecarError
 from saveconv.games.chrono_trigger.planners import ds_history
 
 _SLOT_SIZE = 0x2800
@@ -147,3 +150,10 @@ def test_progress_from_another_cycle_and_a_missing_clock_are_handled() -> None:
     assert [(r.field, r.status) for r in across.sidecar_restorations] == [
         ("canonical.ds_history.arena", "not_written")
     ]
+
+
+def test_training_timestamp_overflow_refuses_cleanly() -> None:
+    source = _slot(o217C=5, **_u32_at(0x21E0, 0xFFFFFFFF))
+    timer = PatchWrite("slot", "canonical.progress.timer", 0xD4C, 4, "u32le", "t", 1)
+    with pytest.raises(SidecarError, match="Arena training timestamp exceeds the native u32 range"):
+        ds_history.merge(_plan(timer), _slot(), ds_history.capture(source))

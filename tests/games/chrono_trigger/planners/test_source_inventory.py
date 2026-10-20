@@ -4,6 +4,7 @@ from dataclasses import replace
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_SOURCE_INVENTORY,
@@ -43,6 +44,7 @@ def _decode(raw: bytes, fmt: str, slot: int) -> tuple[bytes, ChronoTriggerIr]:
 def _fixture(fmt: str, *, source: bool) -> tuple[bytes, ChronoTriggerIr]:
     slot = 0 if source else 2
     raw = bytearray(ds.MIN_FILE_SIZE if fmt == "ds-raw" else snes.FILE_SIZE)
+    initialize_save(raw, fmt)
     base = _base(fmt, slot)
     if fmt == "ds-raw":
         raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
@@ -375,10 +377,19 @@ def test_a_ds_destination_keeps_its_own_ds_only_items() -> None:
     assert {(item["item_id"], item["count"]) for item in state["ds_only"]} == {(0x4020, 3)}
 
 
-def test_a_ds_category_that_cannot_hold_the_kept_ds_only_items_refuses() -> None:
+def test_a_ds_category_that_cannot_hold_the_kept_ds_only_items_refuses(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     _, source = _fixture("snes-raw", source=True)
     template_raw, _ = _fixture("ds-raw", source=False)
-    full = [(0xB08 + 4 * index, 0x4014 + index, 1) for index in range(43)]
+    # Model a capacity constraint using valid native IDs: no malformed item should hide
+    # the capacity guard before it sees the source Tonic plus the preserved DS-only item.
+    monkeypatch.setattr(
+        "saveconv.games.chrono_trigger.planners.source_inventory.INVENTORY_LAYOUT",
+        tuple((category, offset, 1 if category == "consumable" else capacity)
+              for category, offset, capacity in INVENTORY_LAYOUT),
+    )
+    full = [(0xB08, 0x4014, 1)]
     template, target = _decode(_with_ds_entries(2, template_raw, full), "ds-raw", 2)
 
     plan = _plan(source, target, _profile("ds-raw"))

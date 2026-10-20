@@ -11,10 +11,12 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     CHECKSUM_SIZE,
     SLOT_SIZE,
     ds_abs,
+    extract_slots,
     validate_ds_checksums,
     validate_file_size,
     validate_header_marker,
     validate_slot_index,
+    validate_slot_record,
     write_ds_slot_checksum,
 )
 
@@ -35,11 +37,12 @@ class DsSlotWriter:
             validate_file_size(raw_bytes)
             validate_header_marker(raw_bytes)
         except SaveconvError as exc:
-            raise DsSlotWriterError("invalid DS target template") from exc
+            raise DsSlotWriterError(f"invalid DS target template: {exc}") from exc
         try:
             validate_slot_index(target_slot)
         except SaveconvError as exc:
             raise DsSlotWriterError("DS slot writer target_slot is out of range") from exc
+        validate_slot_record(extract_slots(raw_bytes)[target_slot].data)
         checksum_status = validate_ds_checksums(raw_bytes)
         if checksum_status.expected[target_slot] != checksum_status.actual[target_slot]:
             raise DsSlotWriterError(

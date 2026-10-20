@@ -9,6 +9,7 @@ from typing import Any, cast
 import pytest
 
 import saveconv.games.chrono_trigger.template_compatibility as tc
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.cli import main
 from saveconv.core.plans.conversion_plan import PlanMeta
 from saveconv.core.sidecars.document import build_sidecar_document
@@ -57,6 +58,7 @@ ELLIPSIS_FROG = "." * 12
 
 def _ds_save(path: Path, *, frog: str, gold: int, seconds: int = 7200) -> Path:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -79,6 +81,7 @@ def _ds_save(path: Path, *, frog: str, gold: int, seconds: int = 7200) -> Path:
 
 def _snes_save(path: Path, *, frog: str = "Toad") -> Path:
     raw = bytearray(FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     for slot in range(3):
         base = slot * SNES_SLOT_SIZE
         for index, name in enumerate((*_NAMES, "Epoch")):
@@ -236,7 +239,9 @@ def test_malformed_story_still_restores_fields_and_reports_an_unreadable_delta(
     assert "SHA-256 hex digest" in delta["reason"]
 
 
-def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(tmp_path: Path) -> None:
+def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     _, played = _export(tmp_path)
     # A new playthrough replaces the exported save. Its Frog matches the exported
     # value, but its play time is lower than the exported lineage allows.
@@ -250,6 +255,9 @@ def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(tmp_path: Pa
     assert sidecar["input"]["status"] == "ignored"
     assert "canonical.progress.timer is 0, below the exported 7200" in sidecar["input"]["reason"]
     assert sidecar["restorations"] == []
+    stderr = capsys.readouterr().err
+    assert "ignored" in stderr
+    assert "canonical.progress.timer is 0, below the exported 7200" in stderr
 
 
 @pytest.mark.parametrize("mode", ["auto", "required"])
@@ -558,3 +566,31 @@ raise SystemExit(cli.main(sys.argv[2:]))
     expected_report = _json(expected.with_suffix(".report.json"))
     assert report["sidecar"]["captures"] == expected_report["sidecar"]["captures"]
     assert all(path.read_bytes() == payload for path, payload in inputs.items())
+
+
+@pytest.mark.parametrize("required", [False, True])
+def test_malformed_discovered_payload_warns_or_refuses_by_mode(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], required: bool
+) -> None:
+    code, played = _export(tmp_path)
+    assert code == 0
+    sidecar = played.with_name(played.name + ".saveconv.sidecar.json")
+    payload = _json(sidecar)
+    payload["entries"] = [{"field": "canonical.inventory.ds_only[0x4020]",
+                           "original_value": 100, "exported_value": 0, "reason": "test"}]
+    sidecar.write_text(json.dumps(payload), encoding="utf-8")
+    capsys.readouterr()
+
+    code, back, report_path = _return(
+        tmp_path, played, "2", "--sidecar", "required" if required else "auto"
+    )
+
+    assert code == (2 if required else 0)
+    assert back.exists() is not required
+    stderr = capsys.readouterr().err
+    assert "1..99" in stderr
+    if required:
+        assert "cannot be used" in stderr
+    else:
+        assert "ignored" in stderr
+        assert _json(report_path)["sidecar"]["input"]["status"] == "ignored"

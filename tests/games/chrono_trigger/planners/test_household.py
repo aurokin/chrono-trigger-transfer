@@ -7,6 +7,7 @@ from typing import TypedDict, cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanLoss
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL,
@@ -68,6 +69,7 @@ def _fixture(
         encoded = b"Hero" + bytes(6) if fmt == "ds-raw" else snes.encode_snes_name("Hero")
         data[names + index * stride : names + index * stride + name_width] = encoded
     if fmt == "ds-raw":
+        data[4:0x28] = ds_slot()[4:0x28]
         data[0xBB4:0xBB8] = bytes((7, 0x50, 1, 0))
         if clone_key:
             data[0xBB8:0xBBC] = bytes((0x13, 0x50, 1, 0))

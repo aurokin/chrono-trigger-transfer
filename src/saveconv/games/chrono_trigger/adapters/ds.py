@@ -81,7 +81,12 @@ FILE_HEADER_MARKER_BYTES: Final[bytes] = FILE_HEADER_MARKER_TEXT.encode("shift_j
 SLOT_BASE: Final[int] = 0x28
 SLOT_SIZE: Final[int] = 0x2800
 SLOT_COUNT: Final[int] = 3
-MIN_FILE_SIZE: Final[int] = SLOT_BASE + SLOT_COUNT * SLOT_SIZE
+SETTINGS_RECORD_OFFSET: Final[int] = SLOT_BASE + SLOT_COUNT * SLOT_SIZE
+SETTINGS_RECORD_SIZE: Final[int] = 0x7D8
+MIN_FILE_SIZE: Final[int] = SETTINGS_RECORD_OFFSET + SETTINGS_RECORD_SIZE
+SLOT_MARKER_OFFSET: Final[int] = 0x04
+SLOT_MARKER_BYTES: Final[bytes] = "クロノトリガーセーブデータダミー".encode("shift_jis")
+RECORD_LENGTH_OFFSET: Final[int] = 0x24
 CHECKSUM_OFFSET: Final[int] = 0x0000
 CHECKSUM_SIZE: Final[int] = 4
 SILVER_POINTS_OFFSET: Final[int] = 0x027A
@@ -430,11 +435,27 @@ class DsSaveAdapter:
 
 
 def validate_file_size(raw_bytes: bytes) -> None:
-    """Reject DS save buffers that are too short for the visible slot region."""
+    """Require the adventure slots and the complete file-level settings record."""
 
     if len(raw_bytes) < MIN_FILE_SIZE:
         raise DsAdapterError(
             f"invalid DS save size: expected at least 0x{MIN_FILE_SIZE:X}, got 0x{len(raw_bytes):X}"
+        )
+
+
+
+def validate_slot_record(slot_bytes: bytes) -> None:
+    """Match the native ARM9 adventure reader's type and declared-length checks."""
+
+    if not any(slot_bytes):
+        raise DsAdapterError("selected DS slot is empty or uninitialized")
+    if slot_bytes[SLOT_MARKER_OFFSET:RECORD_LENGTH_OFFSET] != SLOT_MARKER_BYTES:
+        raise DsAdapterError("selected DS slot has an invalid native record type marker")
+    length = read_u32le(slot_bytes, RECORD_LENGTH_OFFSET)
+    if length != SLOT_SIZE:
+        raise DsAdapterError(
+            f"selected DS slot has an invalid declared record length: 0x{length:X}; "
+            f"expected 0x{SLOT_SIZE:X}"
         )
 
 

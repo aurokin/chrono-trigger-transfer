@@ -16,6 +16,7 @@ from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
     DsSaveFile,
+    validate_slot_record,
 )
 from saveconv.games.chrono_trigger.adapters.ds import extract_slots as extract_ds_slots
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -39,6 +40,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
+from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
@@ -125,6 +127,7 @@ def _load_source_ir(
 ) -> ChronoTriggerIr:
     validate_ds_slot_index(source_slot)
     save_file: DsSaveFile = adapter.parse(source_bytes)
+    validate_slot_record(save_file.slots[source_slot].data)
     if (
         save_file.checksum_status.expected[source_slot]
         != save_file.checksum_status.actual[source_slot]
@@ -193,12 +196,16 @@ class DsToSnesDirection:
         target_slot: int | None,
         profile: CapabilityProfile,
         policy: ConversionPolicy,
+        source_slot_bytes: bytes | None = None,
+        template_slot_bytes: bytes | None = None,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
     ) -> ConversionPlan:
         """Build the reverse plan from parsed DS source IR."""
 
         if not isinstance(source, ChronoTriggerIr):
             raise TypeError("DS-to-SNES direction expects ChronoTriggerIr source")
-        return build_ds_to_snes_plan(
+        validate_sidecar_entries(sidecar_entries, "snes-raw")
+        plan = build_ds_to_snes_plan(
             source=source,
             source_slot=source_slot,
             target=target,
@@ -207,6 +214,36 @@ class DsToSnesDirection:
             policy=policy,
         )
 
+        if profile.can_write(CAMPAIGN_GROUP):
+            if (source_slot_bytes is None or template_slot_bytes is None
+                    or not isinstance(target, ChronoTriggerIr)):
+                raise DsToSnesDirectionError(
+                    "campaign planning requires native source and template slot bytes; "
+                    "use build_plan_from_bytes with target_bytes or supply both slot buffers"
+                )
+            plan = apply_campaign_story(
+                plan, source_slot=source_slot_bytes, source_format="ds-raw", source_ir=source,
+                template_slot=template_slot_bytes, template_format="snes-raw", target=target,
+                profile=profile,
+            )
+        if sidecar_entries:
+            plan = apply_sidecar_restoration(plan, source=source, entries=sidecar_entries)
+        if source_slot_bytes is not None:
+            plan = replace(
+                plan, sidecar_captures=plan.sidecar_captures + ds_history.capture(source_slot_bytes)
+            )
+        return plan
+
+    def _load_template(
+        self, target_bytes: bytes, target_slot: int
+    ) -> tuple[ChronoTriggerIr, bytes]:
+        self._writer.validate_template(target_bytes, target_slot=target_slot)
+        target_file = self._snes_adapter.parse(target_bytes)
+        slot = target_file.slots[target_slot].data
+        if is_empty_slot(slot):
+            raise DsToSnesDirectionError("selected SNES target template slot is empty")
+        return self._snes_adapter.extract_ir(target_file, target_slot), slot
+
     def build_plan_from_bytes(
         self,
         *,
@@ -214,17 +251,27 @@ class DsToSnesDirection:
         source_slot: int,
         profile: CapabilityProfile,
         policy: ConversionPolicy,
+        target_bytes: bytes | None = None,
+        target_slot: int = 1,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
     ) -> ConversionPlan:
         """Parse DS bytes and return the unresolved reverse plan."""
 
         source_ir = _load_source_ir(self._ds_adapter, source_bytes, source_slot)
+        if target_bytes is None:
+            target_ir, template_slot_bytes = None, None
+        else:
+            target_ir, template_slot_bytes = self._load_template(target_bytes, target_slot)
         return self.build_plan(
             source=source_ir,
             source_slot=source_slot,
-            target=None,
-            target_slot=1,
+            target=target_ir,
+            target_slot=target_slot,
             profile=profile,
             policy=policy,
+            source_slot_bytes=extract_ds_slots(source_bytes)[source_slot].data,
+            template_slot_bytes=template_slot_bytes,
+            sidecar_entries=sidecar_entries,
         )
 
     def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
@@ -239,6 +286,9 @@ class DsToSnesDirection:
         source_slot: int,
         profile: CapabilityProfile,
         policy: ConversionPolicy,
+        target_bytes: bytes | None = None,
+        target_slot: int = 1,
+        sidecar_entries: tuple[SidecarCapture, ...] = (),
         supplied_decisions: tuple[AppliedDecision, ...] = (),
         cli_overrides: tuple[DecisionOverride, ...] = (),
     ) -> DsToSnesExecution:
@@ -249,6 +299,9 @@ class DsToSnesDirection:
             source_slot=source_slot,
             profile=profile,
             policy=policy,
+            target_bytes=target_bytes,
+            target_slot=target_slot,
+            sidecar_entries=sidecar_entries,
         )
         resolved = resolve_conversion_plan(
             plan,
@@ -286,11 +339,7 @@ class DsToSnesDirection:
 
         validate_snes_slot_index(target_slot)
         source_ir = _load_source_ir(self._ds_adapter, source_bytes, source_slot)
-        self._writer.validate_template(target_bytes, target_slot=target_slot)
-        target_file = self._snes_adapter.parse(target_bytes)
-        if is_empty_slot(target_file.slots[target_slot].data):
-            raise DsToSnesDirectionError("selected SNES target template slot is empty")
-        target_ir = self._snes_adapter.extract_ir(target_file, target_slot)
+        target_ir, template_slot_bytes = self._load_template(target_bytes, target_slot)
         source_slot_bytes = extract_ds_slots(source_bytes)[source_slot].data
         plan = self.build_plan(
             source=source_ir,
@@ -299,23 +348,9 @@ class DsToSnesDirection:
             target_slot=target_slot,
             profile=profile,
             policy=policy,
-        )
-        template_slot_bytes = target_file.slots[target_slot].data
-        if profile.can_write(CAMPAIGN_GROUP):
-            plan = apply_campaign_story(
-                plan,
-                source_slot=source_slot_bytes,
-                source_format="ds-raw",
-                source_ir=source_ir,
-                template_slot=template_slot_bytes,
-                template_format="snes-raw",
-                target=target_ir,
-                profile=profile,
-            )
-        if sidecar_entries:
-            plan = apply_sidecar_restoration(plan, source=source_ir, entries=sidecar_entries)
-        plan = replace(
-            plan, sidecar_captures=plan.sidecar_captures + ds_history.capture(source_slot_bytes)
+            source_slot_bytes=source_slot_bytes,
+            template_slot_bytes=template_slot_bytes,
+            sidecar_entries=sidecar_entries,
         )
         resolved = resolve_conversion_plan(
             plan,

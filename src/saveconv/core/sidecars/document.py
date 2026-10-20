@@ -7,10 +7,11 @@ game planners decide field by field whether the returning save still holds the
 exported value.
 
 Lineage markers are monotonic progress counters (for example play time, save
-count and total EXP) read from the exported slot. A returning save that plays on
-from the export can only raise them, so any decrease shows the sidecar belongs
-to a different or overwritten save. This is plausibility, not cryptographic
-proof; the per-field value check still applies.
+count and total EXP) read from the exported slot. The native SNES save count
+wraps; a lower count is consistent with continuation when the clock has not
+regressed. Other counters cannot decrease during continuation, so a decrease
+shows the sidecar belongs to a different or overwritten save. This is plausibility,
+not cryptographic proof; the per-field value check still applies.
 
 Schema version 2 adds a ``story`` object: the story record exactly as written
 to the exported slot (the ancestor), the source's full story record (the
@@ -150,11 +151,21 @@ def _mapping(value: object, label: str) -> dict[str, object]:
     return cast(dict[str, object], value)
 
 
+
+def validate_sidecar_text(value: str, label: str) -> str:
+    """Reject JSON lone surrogates before a capture reaches UTF-8 report serialization."""
+
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise SidecarError(f"sidecar {label} must be valid Unicode text") from exc
+    return value
+
 def _string(mapping: dict[str, object], key: str, label: str) -> str:
     value = mapping.get(key)
     if not isinstance(value, str) or not value:
         raise SidecarError(f"sidecar {label}.{key} must be a non-empty string")
-    return value
+    return validate_sidecar_text(value, f"{label}.{key}")
 
 
 def _slot(mapping: dict[str, object], key: str) -> int:
@@ -166,7 +177,9 @@ def _slot(mapping: dict[str, object], key: str) -> int:
 
 def _value(mapping: dict[str, object], key: str) -> str | int:
     value = mapping.get(key)
-    if isinstance(value, str) or type(value) is int:
+    if isinstance(value, str):
+        return validate_sidecar_text(value, f"entries[].{key}")
+    if type(value) is int:
         return value
     raise SidecarError(f"sidecar entries[].{key} must be a string or integer")
 
@@ -296,7 +309,7 @@ def _identity_problem(
 
 
 def _lineage_problem(
-    exported: Mapping[str, int], returning: Mapping[str, int]
+    exported: Mapping[str, int], returning: Mapping[str, int], *, snes_count_wrap: bool
 ) -> str | None:
     if not exported:
         return "sidecar records no lineage markers, so descent cannot be checked"
@@ -304,13 +317,30 @@ def _lineage_problem(
         current = returning.get(marker)
         if current is None:
             return f"source lacks lineage marker {marker}"
-        if current < value:
+        if current < value and not _count_wrapped(marker, exported, returning, snes_count_wrap):
             return (
                 f"source {marker} is {current}, below the exported {value}; "
                 "the source is not a continuation of the export"
             )
     return None
 
+
+
+def _count_wrapped(
+    marker: str, exported: Mapping[str, int], returning: Mapping[str, int], allowed: bool
+) -> bool:
+    """A wrapping SNES save count is consistent with a nonregressed play clock.
+
+    Equality also admits a saturated clock, which native SNES play cannot advance.
+    """
+
+    timer = "canonical.progress.timer"
+    return (
+        allowed
+        and marker == "canonical.resources.save_count"
+        and timer in exported
+        and returning.get(timer, -1) >= exported[timer]
+    )
 
 def sidecar_binding_problem(
     document: SidecarDocument,
@@ -334,4 +364,7 @@ def sidecar_binding_problem(
         source_format=source_format,
         target_format=target_format,
         source_slot=source_slot,
-    ) or _lineage_problem(document.lineage, source_lineage)
+    ) or _lineage_problem(
+        document.lineage, source_lineage,
+        snes_count_wrap=game == "chrono-trigger" and _platform(source_format) == "snes",
+    )

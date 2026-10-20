@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 import saveconv.cli as cli
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.games.chrono_trigger import transport_validation
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.template_compatibility import catalog_template_candidates
@@ -14,6 +15,7 @@ from saveconv.games.chrono_trigger.template_compatibility import catalog_templat
 
 def _ds_bytes() -> bytes:
     raw = bytearray(ds.MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     start = ds.FILE_HEADER_MARKER_OFFSET
     raw[start : start + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
     payload = bytes(raw)
@@ -24,7 +26,9 @@ def _ds_bytes() -> bytes:
 
 def _conversion_inputs(tmp_path: Path) -> tuple[Path, Path]:
     source, template = tmp_path / "source.srm", tmp_path / "template.sav"
-    source.write_bytes(snes.write_snes_checksums(bytes(snes.FILE_SIZE)))
+    raw = bytearray(snes.FILE_SIZE)
+    initialize_save(raw, "snes-raw")
+    source.write_bytes(snes.write_snes_checksums(bytes(raw)))
     template.write_bytes(_ds_bytes())
     return source, template
 

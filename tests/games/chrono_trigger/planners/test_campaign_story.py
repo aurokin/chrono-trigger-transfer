@@ -17,7 +17,14 @@ from story_saves import (
     write_checked,
 )
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanLoss
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PatchWrite,
+    PlanIssue,
+    PlanLoss,
+    PreservedTargetFeature,
+    SidecarCapture,
+)
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_CAMPAIGN_EXPERIMENTAL,
     CHRONO_TRIGGER_SNES_CAMPAIGN_EXPERIMENTAL,
@@ -44,6 +51,7 @@ from saveconv.games.chrono_trigger.story_report import (
 )
 from saveconv.games.chrono_trigger.story_state import (
     EVENTS_OFFSET,
+    EXCLUDED_EVENTS,
     StoryFormat,
     extract_story_record,
 )
@@ -789,3 +797,100 @@ def test_ds_key_list_keeps_equivalent_holes_and_flags_else_rewrites(change: str)
         assert not any(0xBB4 <= w.offset < 0xC68 for w in plan.writes)
     else:
         assert output[0xBB4:0xBC0] == bytes.fromhex("07500200 06500300 00000000")
+
+
+@pytest.mark.parametrize("hole", [True, False])
+def test_campaign_sidecar_restores_keys_into_equivalent_list_without_moving_bytes(
+    hole: bool,
+) -> None:
+    source, template = _pair("ds-raw")
+    source = patch(source, {1: 0xD5, 0x101: 3})
+    native = bytes.fromhex("07500209 00000007 06500306" if hole else "07500209 06500306")
+    template = patch(template, {0xBB4 + i: value for i, value in enumerate(native)})
+    returning = SnesToDsDirection().execute_conversion(
+        source_bytes=source.raw, source_slot=SOURCE_SLOT,
+        target_bytes=template.raw, target_slot=TEMPLATE_SLOT,
+        profile=_CAMPAIGN["ds-raw"], policy=compatible_policy(),
+        sidecar_entries=tuple(SidecarCapture(
+            f"canonical.inventory.ds_only[0x{item:04X}]", 1, 0, "DS-only key"
+        ) for item in (0x501D, 0x501E)),
+    )
+    assert returning.output_bytes is not None
+    output = ds.extract_slots(returning.output_bytes)[TEMPLATE_SLOT].data
+    expected = bytearray(template.slot[0xBB4:0xC68])
+    first = 4 if hole else 8
+    second = 12
+    for index, item in ((first, 0x501D), (second, 0x501E)):
+        expected[index:index + 3] = item.to_bytes(2, "little") + b"\x01"
+    assert output[0xBB4:0xC68] == bytes(expected)
+    assert all(r.status == "restored" for r in returning.plan.sidecar_restorations)
+
+
+@pytest.mark.parametrize("fmt", FORMATS)
+@pytest.mark.parametrize("new_game_plus", [False, True])
+def test_every_campaign_preservation_names_bytes_that_stay_the_templates(
+    fmt: StoryFormat, new_game_plus: bool
+) -> None:
+    source, template = _pair(fmt)
+    source = patch(
+        source,
+        {
+            EVENTS_OFFSET[source.fmt]: 0xA2,
+            EVENTS_OFFSET[source.fmt] + 0x052: 200,
+            EVENTS_OFFSET[source.fmt] + 0x05F: 77,
+            EVENTS_OFFSET[source.fmt] + 0x1CF: 0x10 if new_game_plus else 0,
+        },
+    )
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[fmt])
+    # The older reverse inventory plan uses this broad alias instead of key_item.
+    field = "canonical.inventory.key_items_and_unknown_ids"
+    ordinary = replace(
+        ordinary,
+        issues=(
+            *ordinary.issues,
+            PlanIssue(
+                field_group="inventory",
+                field=field,
+                classification="preserve_target",
+                severity="info",
+                message="old",
+            ),
+            PlanIssue(
+                field_group="progress",
+                classification="derived",
+                severity="info",
+                message="unscoped diagnostic stays",
+            ),
+        ),
+        preserved_target_features=(
+            *ordinary.preserved_target_features,
+            PreservedTargetFeature(field, "preserve_target", "old"),
+        ),
+    )
+    plan = _plan(source, template, ordinary=ordinary)
+    output = write_checked(plan, template)
+    extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
+    slot = extract(output)[TEMPLATE_SLOT].data
+
+    preserved = {feature.field for feature in plan.preserved_target_features}
+    prefix = "canonical.progress.story_state.events["
+    assert preserved == {f"{prefix}0x{index:03X}]" for index in EXCLUDED_EVENTS}
+    for field in preserved:
+        index = int(field.removeprefix(prefix).removesuffix("]"), 16)
+        offset = EVENTS_OFFSET[fmt] + index
+        assert slot[offset] == template.slot[offset], field
+    stale = {
+        "canonical.progress.world",
+        "canonical.resources.silver_points",
+        "canonical.resources.cat_food",
+        "canonical.inventory.key_items_and_unknown_ids",
+    }
+    assert not stale.intersection(issue.field for issue in plan.issues)
+    assert any(issue.message == "unscoped diagnostic stays" for issue in plan.issues)
+    for index, value in ((0x052, 200), (0x05F, 77)):
+        assert slot[EVENTS_OFFSET[fmt] + index] == value
+        assert slot[EVENTS_OFFSET[fmt] + index] != template.slot[EVENTS_OFFSET[fmt] + index]
+    if fmt == "ds-raw":
+        assert slot[0x20AC] != template.slot[0x20AC]
+        if new_game_plus:
+            assert slot[0xD8A] != template.slot[0xD8A]

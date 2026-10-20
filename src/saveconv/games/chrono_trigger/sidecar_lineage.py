@@ -9,10 +9,11 @@ from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTrigg
 
 
 def lineage_markers(ir: ChronoTriggerIr) -> dict[str, int]:
-    """Return decoded counters that normal play never lowers.
+    """Return decoded progress markers for continuation checks.
 
-    Play time, save count and each character's total EXP only grow while a save
-    is played on. Markers the slot does not decode are omitted; a return trip
+    Play time and each character's total EXP only grow while a save is played on.
+    The SNES save count wraps; binding accepts a lower count with a nonregressed clock.
+    Markers the slot does not decode are omitted; a return trip
     that cannot decode an exported marker is treated as unrelated.
     """
 

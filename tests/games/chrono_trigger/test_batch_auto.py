@@ -8,6 +8,7 @@ from typing import Any, cast
 import pytest
 
 import saveconv.games.chrono_trigger.template_compatibility as tc
+from games.chrono_trigger.synthetic import ds_slot, initialize_save, snes_slot
 from saveconv.core.policies.capability_profiles import default_profiles
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.ds import (
@@ -82,10 +83,11 @@ def _encode_ds_text(text: str) -> bytes:
 
 def _write_ds_template(path: Path) -> None:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
-    slot = bytearray(SLOT_SIZE)
+    slot = ds_slot()
     slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text("Epoch")
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = b"\x00\x01\x02"
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = (123).to_bytes(4, "little")
@@ -109,7 +111,7 @@ def _write_ds_template(path: Path) -> None:
 
 
 def _make_snes_slot() -> bytes:
-    slot = bytearray(SNES_SLOT_SIZE)
+    slot = snes_slot()
     slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = b"\x00\x01\x02"
     slot[SNES_SAVE_COUNT_OFFSET] = 9
     slot[GOLD_OFFSET : GOLD_OFFSET + 3] = (654321).to_bytes(3, "little")

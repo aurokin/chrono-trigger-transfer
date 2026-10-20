@@ -5,6 +5,7 @@ from typing import cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_DEFAULT,
@@ -101,6 +102,7 @@ def _assert_roundtrip_tech_bytes(output: bytes, return_slot: int) -> None:
 
 def _roundtrip_source() -> bytes:
     source = bytearray(0x2000)
+    initialize_save(source, "snes-raw")
     for index in range(8):
         start = 0x5B0 + index * 6
         source[start : start + 6] = bytes((0xA0 + index, 0xFF, 0, 0, 0, 0))
@@ -127,6 +129,7 @@ def _roundtrip_source() -> bytes:
 
 def _roundtrip_ds_template() -> bytes:
     ds_template = bytearray(MIN_FILE_SIZE)
+    initialize_save(ds_template, "ds-raw")
     ds_template[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
     for slot in range(3):
         start = 0x28 + slot * 0x2800 + 0xD38
@@ -163,6 +166,7 @@ def _assert_roundtrip_preserves_unowned_bytes(
 def _inventory_fixture(counts: dict[int, int], *, ds_format: bool) -> bytes:
     if not ds_format:
         raw = bytearray(0x2000)
+        initialize_save(raw, "snes-raw")
         for index, (item_id, count) in enumerate(counts.items()):
             raw[index] = item_id
             raw[0x100 + index] = count
@@ -170,6 +174,7 @@ def _inventory_fixture(counts: dict[int, int], *, ds_format: bool) -> bytes:
         return write_snes_checksums(bytes(raw))
 
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
     for category, offset, capacity in INVENTORY_LAYOUT:
         items = [

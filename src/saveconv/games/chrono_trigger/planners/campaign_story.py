@@ -81,6 +81,19 @@ _STORY: Final[str] = "canonical.progress.story_state"
 _PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
 _SAVE_COUNT: Final[str] = "canonical.resources.save_count"
+# These player-plan preservation diagnostics cease to apply once the campaign owns
+# their bytes. Include aliases used by the reverse inventory and progress planners.
+_CARRIED_DIAGNOSTICS: Final[tuple[str, ...]] = (
+    _STORY,
+    "canonical.party",
+    _KEYS,
+    "canonical.inventory.key_items_and_unknown_ids",
+    "canonical.progress.world",
+    "canonical.progress.position",
+    "canonical.progress.locations",
+    "canonical.resources.silver_points",
+    "canonical.resources.cat_food",
+)
 _DS_KEY_PREFIX: Final[int] = 0x5
 STASH_DS_ONLY_REASON: Final[str] = (
     "DS-only gear in the Blackbird stash left empty on SNES; kept in the restoration sidecar"
@@ -672,24 +685,30 @@ def _with_story(
     else:
         inventory = _snes_bag(source_slot)
         kept = [w for w in plan.writes if w.planner not in ("party", "inventory")]
-    # The campaign writes every location tuple, so the progress planner's position note goes.
-    dropped = (_STORY, _PARTY, _KEYS, "canonical.progress.position")
     return replace(
         plan,
         owned_field_groups=(*plan.owned_field_groups, CAMPAIGN_GROUP),
         writes=(*kept, *writes, *inventory),
-        issues=tuple(issue for issue in plan.issues if issue.field not in dropped),
+        issues=tuple(issue for issue in plan.issues if not _carried_diagnostic(issue.field)),
         preserved_target_features=(
-            *(f for f in plan.preserved_target_features if f.field not in dropped),
-            PreservedTargetFeature(
-                field=f"{_STORY}.excluded_events",
-                class_="preserve_target",
-                reason="Battle scratch 0x1EC/0x1EE, the Proto Dome counter 0x14C and the "
-                "DS-only event bits and history stay template-owned except the campaign's "
-                "explicit New Game+ cycle-start writes; bound sidecar history can return",
+            *(f for f in plan.preserved_target_features if not _carried_diagnostic(f.field)),
+            *(
+                PreservedTargetFeature(
+                    field=f"{_STORY}.events[0x{index:03X}]",
+                    class_="preserve_target",
+                    reason="Excluded battle scratch or Proto Dome counter stays template-owned",
+                )
+                for index in sorted(EXCLUDED_EVENTS)
             ),
         ),
         warnings=(*plan.warnings, *_warnings(template_format, source_map)),
+    )
+
+
+def _carried_diagnostic(field: str | None) -> bool:
+    return field is not None and any(
+        field == prefix or field.startswith((prefix + ".", prefix + "["))
+        for prefix in _CARRIED_DIAGNOSTICS
     )
 
 

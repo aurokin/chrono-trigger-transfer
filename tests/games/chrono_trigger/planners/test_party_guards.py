@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_DEFAULT,
     CHRONO_TRIGGER_SNES_DEFAULT,
@@ -23,10 +24,12 @@ from saveconv.games.chrono_trigger.writers.snes_slot_writer import SnesSlotWrite
 
 def _pair(reverse: bool) -> tuple[ChronoTriggerIr, ChronoTriggerIr]:
     snes_raw = bytearray(0x2000)
+    initialize_save(snes_raw, "snes-raw")
     snes_raw[0x580:0x583] = bytes((0, 2, 0x80))
     snes = SnesSaveAdapter()
     snes_ir = snes.extract_ir(snes.parse(write_snes_checksums(bytes(snes_raw))), 0)
     ds_raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(ds_raw, "ds-raw")
     ds_raw[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
     ds_raw[0xD60:0xD63] = bytes((2, 0, 0x80))
     ds = DsSaveAdapter()
@@ -101,6 +104,7 @@ def test_party_preserves_target_when_membership_cannot_safely_transfer(
 def _native_party(ds_format: bool, party: bytes) -> tuple[bytes, ChronoTriggerIr]:
     if ds_format:
         raw = bytearray(MIN_FILE_SIZE)
+        initialize_save(raw, "ds-raw")
         raw[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
         raw[0xD60:0xD63] = party
         raw[0xD63:0xD69] = bytes((1, 0x84, 0x80, 0x80, 0x80, 0x80))
@@ -108,6 +112,7 @@ def _native_party(ds_format: bool, party: bytes) -> tuple[bytes, ChronoTriggerIr
         template = write_ds_slot_checksum(bytes(raw), 0)
         return template, adapter.extract_ir(adapter.parse(template), 0)
     raw = bytearray(0x2000)
+    initialize_save(raw, "snes-raw")
     raw[0x580:0x583] = party
     raw[0x583:0x589] = bytes((1, 0x84, 0x80, 0x80, 0x80, 0x80))
     adapter_snes = SnesSaveAdapter()

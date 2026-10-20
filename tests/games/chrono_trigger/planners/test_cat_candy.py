@@ -5,6 +5,7 @@ from typing import cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import (
     BlockedFieldGroup,
     ConversionPlan,
@@ -92,6 +93,8 @@ def _fixture(fmt: str, slot: int) -> tuple[bytes, ChronoTriggerIr]:
     data[layout.roster : layout.roster + 9] = bytes.fromhex("00 02 01 84 81 80 80 80 80")
     data[layout.joined] = 0xE8
     base = _slot_base(fmt, slot)
+    if fmt == "ds-raw":
+        data[4:0x28] = ds_slot()[4:0x28]
     raw[base : base + layout.size] = data
     if fmt == "ds-raw":
         raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES

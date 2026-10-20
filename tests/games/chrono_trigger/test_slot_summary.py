@@ -63,13 +63,13 @@ def test_story_summary_explains_why_the_campaign_refuses_a_source() -> None:
 
 
 def test_inventory_summary_lists_shared_items_in_snes_ids_and_ds_only_items_natively() -> None:
-    # DS 0x4001 is the shared Tonic (SNES 0xBD); 0x40F0 is past the shared consumables.
-    slot = _ds_field_save(counter=0x40, latch=0x80, items=(0x4001, 0x40F0))
+    # DS 0x4001 is the shared Tonic (SNES 0xBD); 0x4020 is past the shared consumables.
+    slot = _ds_field_save(counter=0x40, latch=0x80, items=(0x4001, 0x4020))
 
     assert inventory_summary(slot, "ds-raw") == {
         "items": [{"id": "0xBD", "count": 3}],
         "key_items": [{"id": "0x5001", "count": 1}],
-        "ds_only": [{"id": "0x40F0", "count": 3}],
+        "ds_only": [{"id": "0x4020", "count": 3}],
         "errors": [],
     }
     assert inventory_summary(_snes_world_save(), "snes-raw")["items"] == [

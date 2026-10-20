@@ -1,3 +1,4 @@
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_DEFAULT
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -15,6 +16,7 @@ def test_inventory_count_is_one_byte_and_neighbor_is_preserved() -> None:
         0,
     )
     raw = bytearray(ds.MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
     weapon = ds.SLOT_BASE + ds.WEAPONS_OFFSET
     consumable = ds.SLOT_BASE + ds.CONSUMABLES_OFFSET

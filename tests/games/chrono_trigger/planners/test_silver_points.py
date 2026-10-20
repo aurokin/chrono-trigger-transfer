@@ -7,6 +7,7 @@ from typing import cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanLoss
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_SILVER_POINTS_EXPERIMENTAL,
@@ -79,6 +80,8 @@ def _fixture(fmt: str, slot: int, points: int) -> tuple[bytes, ChronoTriggerIr]:
     data[layout.roster : layout.roster + 9] = bytes((0, 1, 128, 128, 128, 128, 128, 128, 128))
     data[layout.joined] = 0xC0
     base = _base(fmt, slot)
+    if fmt == "ds-raw":
+        data[4:0x28] = ds_slot()[4:0x28]
     raw[base : base + layout.size] = data
     return _decode(bytes(raw), fmt, slot)
 

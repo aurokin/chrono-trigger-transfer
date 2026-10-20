@@ -5,6 +5,7 @@ from dataclasses import replace
 import pytest
 
 import saveconv.games.chrono_trigger.directions.snes_to_ds as snes_to_ds_module
+from games.chrono_trigger.synthetic import ds_slot, initialize_save, snes_slot
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
@@ -93,7 +94,7 @@ def _make_ds_slot(
     map_id: int = 496,
     position: tuple[int, int] = (53, 29),
 ) -> bytes:
-    slot = bytearray(SLOT_SIZE)
+    slot = ds_slot()
     slot[EPOCH_NAME_OFFSET : EPOCH_NAME_OFFSET + NAME_TEXT_LENGTH] = _encode_ds_text(epoch_name)
     slot[PARTY_OFFSET : PARTY_OFFSET + 3] = bytes(party)
     slot[MONEY_OFFSET : MONEY_OFFSET + 4] = money.to_bytes(4, "little")
@@ -110,6 +111,7 @@ def _make_ds_slot(
 
 def _make_ds_raw_file() -> bytes:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -134,6 +136,7 @@ def _make_ds_raw_file() -> bytes:
 
 def _make_matching_ds_raw_file() -> bytes:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -158,6 +161,7 @@ def _make_matching_ds_raw_file() -> bytes:
 
 def _make_late_open_ds_raw_file() -> bytes:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -184,6 +188,7 @@ def _make_late_open_ds_raw_file() -> bytes:
 
 def _make_final_approach_ds_raw_file() -> bytes:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -210,6 +215,7 @@ def _make_final_approach_ds_raw_file() -> bytes:
 
 def _make_unknown_band_ds_raw_file() -> bytes:
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[FILE_HEADER_MARKER_OFFSET : FILE_HEADER_MARKER_OFFSET + len(FILE_HEADER_MARKER_BYTES)] = (
         FILE_HEADER_MARKER_BYTES
     )
@@ -243,7 +249,7 @@ def _make_snes_slot(
     map_id: int = 496,
     position: tuple[int, int] = (53, 29),
 ) -> bytes:
-    slot = bytearray(SNES_SLOT_SIZE)
+    slot = snes_slot()
     slot[SNES_PARTY_OFFSET : SNES_PARTY_OFFSET + 3] = bytes(party)
     slot[SNES_SAVE_COUNT_OFFSET] = save_count
     slot[GOLD_OFFSET : GOLD_OFFSET + 3] = gold.to_bytes(3, "little")
@@ -268,6 +274,7 @@ def _make_snes_slot(
 
 def _make_snes_raw_file() -> bytes:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
         gold=654321,
         save_count=9,
@@ -290,6 +297,7 @@ def _make_snes_raw_file() -> bytes:
 
 def _make_late_open_snes_raw_file() -> bytes:
     raw = bytearray(SNES_FILE_SIZE)
+    initialize_save(raw, "snes-raw")
     raw[0:SNES_SLOT_SIZE] = _make_snes_slot(
         gold=654321,
         save_count=9,

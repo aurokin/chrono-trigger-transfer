@@ -21,6 +21,12 @@ layout facts in adapter metadata, and conversion decisions in plans/reports.
 A decoded field is not automatically writable. Game-specific mappings belong
 under `games/chrono_trigger/`, not in generic byte utilities.
 
+The direction APIs `build_plan_from_bytes` and `execute_conversion` share the same
+planning pipeline, including campaign guards, restoration and displaced gear.
+Reverse campaign planning requires `target_bytes` and `target_slot`; IR-only
+campaign planning requires native source/template slot buffers and refuses when
+they are absent. Source-only reverse reports remain available for player profiles.
+
 ## Invariants
 
 - Patch exactly one selected destination slot. Preserve other slots, unowned

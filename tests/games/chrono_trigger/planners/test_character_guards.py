@@ -4,6 +4,7 @@ from typing import cast
 
 import pytest
 
+from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_DEFAULT
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters.snes import SnesSaveAdapter, write_snes_checksums
@@ -13,6 +14,7 @@ from saveconv.games.chrono_trigger.planners.characters import CharactersPlanner
 
 def _source() -> ChronoTriggerIr:
     raw = bytearray(0x2000)
+    initialize_save(raw, "snes-raw")
     raw[0x212] = 8
     raw[0x213:0x216] = bytes.fromhex("56 34 12")
     raw[0x22B:0x22D] = bytes.fromhex("32 01")
@@ -105,6 +107,7 @@ def test_unsafe_loadout_preserves_coupled_global_tech_state(reverse: bool) -> No
     from saveconv.games.chrono_trigger.planners.reverse_characters import ReverseCharactersPlanner
 
     raw = bytearray(MIN_FILE_SIZE)
+    initialize_save(raw, "ds-raw")
     raw[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
     adapter = DsSaveAdapter()
     ds = adapter.extract_ir(adapter.parse(write_ds_slot_checksum(bytes(raw), 0)), 0)
@@ -151,6 +154,7 @@ def test_incomplete_progression_preserves_whole_character(
     source = _source()
     if reverse:
         raw = bytearray(MIN_FILE_SIZE)
+        initialize_save(raw, "ds-raw")
         raw[4 : 4 + len(FILE_HEADER_MARKER_BYTES)] = FILE_HEADER_MARKER_BYTES
         adapter = DsSaveAdapter()
         source = adapter.extract_ir(adapter.parse(write_ds_slot_checksum(bytes(raw), 0)), 0)

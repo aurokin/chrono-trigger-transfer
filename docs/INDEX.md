@@ -47,6 +47,7 @@ and dated evidence have separate homes.
 - [Task board](../plans/task-board.yaml): per-task decision record (CT-xxx); milestones own status.
 - [Story transport design](research/story-transport-design.md) and [DS-only state](research/ds-only-state.md): the inputs to the campaign planner.
 - [Evidence guide](implementation/evidence-guide.md): every validation record, current and historical.
+- [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
 - [Campaign evidence map](../data/campaign_progression_map.json), [sample corpus](../data/sample_corpus.json) and [character behavior matrix](../data/character_behavior_matrix.json).
 - [Open research questions](implementation/open-questions-and-experiments.md) and [deferred extensions](future/phases-and-architecture.md).
 

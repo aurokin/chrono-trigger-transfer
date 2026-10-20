@@ -124,12 +124,14 @@ that the converter reads, never an emulator state.
   conversion ([rule](../docs/implementation/ds-history-validation.md)) and played. The
   title's "New Game +" entry is gated outside the slots on both platforms, so it stays
   the template file's.
-- [ ] **M14 DS-only content after a round trip.** A DS save with Arena, Lost Sanctum and
+- [x] **M14 DS-only content after a round trip.** A DS save with Arena, Lost Sanctum and
   Dimensional Vortex progress goes to SNES and back; play each on DS and confirm the
-  progress is intact. *Progress (Oct 18):* Arena (monster and training timer), Time's Eclipse
-  and the Lost Sanctum pass on three return legs; the Dimensional Vortex dungeons are not yet
-  entered. Two round-trip fixes came out of it: a return onto the source's own DS save spot
-  keeps its world bytes, and bag order now follows the source.
+  progress is intact. *Done (Oct 20):* Arena (monster and training timer), Time's Eclipse,
+  the Lost Sanctum and all three Vortex dungeons pass on the return legs; in the 12,000 B.C.
+  Vortex the already-beaten shade's chamber plays as cleared on every leg, and saves made
+  inside reload exactly ([results](../data/playthrough_results.json)). Two round-trip fixes
+  came out of it: a return onto the source's own DS save spot keeps its world bytes, and
+  bag order now follows the source.
 - [ ] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
   the final battle, saving at the SNES corpus points, so the paired differential (T1)
   covers `6C`–`D6` on first-cycle saves.

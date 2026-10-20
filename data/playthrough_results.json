@@ -165,7 +165,7 @@
     },
     {
       "question": "M14",
-      "date": "2026-10-18",
+      "date": "2026-10-20",
       "source": {
         "save": "gamefaqs22851_s1 (DS, D6, first cycle, End of Time field save)"
       },
@@ -180,14 +180,14 @@
         "arena": "monster, stats, item and status screens pixel-identical; training finishes at the same moment with the same stat gains; after SNES play the start/end move by the SNES play time (+306 s)",
         "times_eclipse": "the Magus opening scene plays and the stage byte goes 2 -> 4 as natively",
         "lost_sanctum": "600 A.D. minimap and quest-dependent NPC lines identical",
-        "dimensional_vortex": "the 1000 A.D. swirl is present; the dungeons were not entered",
+        "dimensional_vortex": "all three Vortex dungeons entered on the native save and legs a and c with frame-exact replays of the native inputs: the 36 DS-only area bytes equal at every checkpoint and in every game-written save; in the 12,000 B.C. Vortex all three runs reached the shade chamber (0x285), which plays as cleared (no shade, the return portal works), and in-dungeon and after-exit saves reload exactly. Leg c's battles differ because it keeps its template's battle RNG and the template-owned 0x14C, by design",
         "replays": "212 screenshots per frame-exact replay of the native inputs: legs a and c identical, leg b differs only in play-time digits",
         "bytes": "every DS-only region equals the source after leg a; leg c keeps extra template bits by the OR rule",
         "found": "the return leg rewrote the End of Time field save's 0x2129 (00 -> 80) and entrance copy; fixed (a return onto the source's own save spot keeps the template's world bytes). The round trip also re-sorted the bag by item ID; fixed (bag order now follows the source)"
       },
       "passed": true,
-      "partial": "Dimensional Vortex dungeons not entered",
-      "wall_time_minutes": 220
+      "wall_time_minutes": 520,
+      "notes": "The 1000 A.D. and 2300 A.D. shade chambers were not reached; their progress bytes matched at every checkpoint."
     },
     {
       "question": "M12 #2",

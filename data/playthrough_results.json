@@ -247,10 +247,25 @@
     },
     {
       "question": "M12 #6",
-      "date": "2026-10-18",
-      "status": "paused",
+      "date": "2026-10-19",
+      "source": {
+        "corpus": "robo:ds-raw",
+        "counter": "0x3C"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
       "record": "local-data/runtime-probe/t3-story-20261017/p06/result.json",
-      "resume": "no in-game save in reach: rebuild by replaying the session (steps in result.json), then the Factory switches, R-Series and the End of Time"
+      "played": "The Factory: crane codes, Acid/Alkaline guards and the B1 hatch, Robo's console turning off the lasers, the password door, the generator, the R-Series won by Crono and Marle, Lucca repairing Robo, the Proto Dome gate and Gaspar; save at the End of Time save point (counter 49)",
+      "checks": {
+        "boot": "every region exact; the first run was stopped without a save and rebuilt by a frame-exact replay of its inputs (26 checkpoints matched)",
+        "play": "switches and scenes as described natively: crane bits 0x058 04 -> 24 -> 64, Robo's console 64 -> 65, password and generator (3F), R-Series (40), repair and rejoin (45), the party selector offering Robo in reserve",
+        "reload": "a fresh reload is exact apart from the tertiary location moving to the save point, as on native SNES and DS",
+        "return_to_ds": "onto the DS source: the story record equals the SNES save (0 event differences), shared player state equal, no losses; it boots on DS like a native DS save at 49. Against a native DS run to 49 from the same source: three event bytes differ, all route (other Factory chests opened, the optional BB crane bit)"
+      },
+      "passed": true,
+      "wall_time_minutes": 630,
+      "notes": "The optional archive room (Bolt Sword) and Spekkio were not played. An earlier barrel blocking the archive corridor came from crane inputs that had not registered; not a converter effect."
     },
     {
       "question": "M13",

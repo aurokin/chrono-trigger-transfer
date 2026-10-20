@@ -158,7 +158,9 @@ that the converter reads, never an emulator state.
   equivalent key list, Arena timestamps drifting once the SNES timer saturates) and six
   on validation, sidecar lineage, reports and the plan API. Unselected slots, unowned and
   file-level bytes were sound across 990 profile/slot attempts and five round trips of 178
-  corpus saves. Fixes in progress.
+  corpus saves. All nine fixed (`84ee44c`) with regression tests; the reviewer's
+  reproductions now pass or refuse cleanly, its 2,000-input mutation sweep has no uncaught
+  exception, and the release check is unchanged. A second review round checks the fixes.
 
 ## Later: more versions
 

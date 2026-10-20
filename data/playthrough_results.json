@@ -311,7 +311,7 @@
     },
     {
       "question": "M12 #12",
-      "date": "2026-10-18",
+      "date": "2026-10-20",
       "source": {
         "corpus": "enhasa_magickingdom_s1:snes-raw",
         "counter": "0x9F"
@@ -320,17 +320,16 @@
       "template": "fair_pre:ds-raw",
       "profile": "chrono_trigger.ds.campaign",
       "record": "local-data/runtime-probe/t3-story-20261017/p12/result.json",
-      "played": "Zeal skyways and mountain rooms to Zeal Palace; entering 0x148 (first Schala/Janus scene) hangs with both screens black",
+      "played": "Zeal: the Schala/Janus scene, Zeal Palace and the pendant, the Golem and the exile (AB), the Keeper's Dome and the Epoch (AE), Beast Nest (B4), Mt. Woe and Giga Gaia, Melchior's rescue (B7), Schala's abduction (BA), the Ruby Knife (BB), back through the skyways, Dalton beaten (BD) and the Ocean Palace; save at its save point (10,23)",
       "checks": {
-        "boot": "every region exact apart from the eight DS character bytes",
-        "hang_controls": "native SNES from the same source plays the scene; on DS it hangs after a frame-exact replay, with the two template-owned events set to the source's, onto the public native DS 9F save as template, and after visiting the neighbouring room first; with the scene's done flag set the room loads, so the hang is inside the scene",
-        "native_ds": "the unconverted public DS save gamefaqs18486 slot 3 (9F, New Game+) hangs identically at 0x148 on this emulator setup",
-        "return_to_snes": "the Zeal palace-door world save converted back matches the source in all 512 event bytes; only the location moved"
+        "emulator": "the earlier black-screen hang at the first Zeal Palace scene was melonDS's JIT: with it off, both the unconverted native DS save and the converted save play the scene",
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes; the AB and BD reloads show only the documented field-load rewrites, the same as a native SNES reload",
+        "play": "a native SNES run from the same source over the same stretch: every story event byte, roster and joined mask equal at BD; Dalton gives the same rewards; the keys differ only in one Petal (99 vs 98, an extra drop)",
+        "return_to_snes": "onto the source with no losses: events, the three locations, roster, joined mask and keys exact; player state exact; only slot 1 changed; it boots on SNES at BD. The sidecar return to DS reproduces the DS file byte for byte (the Epoch's full-width DS name included)"
       },
-      "passed": null,
-      "status": "blocked: the hang reproduces on an unconverted native DS save, so it is not attributed to the converter; suspected melonDS core or harness (every session logs failed_to_start_audio_driver), not traced",
-      "resume": "needs another DS emulator setup or hardware, from p12/ds3/frozen/zeal-palace-door.sav",
-      "wall_time_minutes": 240
+      "passed": true,
+      "wall_time_minutes": 780,
+      "notes": "The secondary location differs from the native SNES run (100 (153,255) vs (90,42)); it comes from play, not conversion, and its meaning is not traced. The Blackbird was not played. Restoring DS-only history into an early DS template was not exercised here."
     },
     {
       "question": "M12 #14",

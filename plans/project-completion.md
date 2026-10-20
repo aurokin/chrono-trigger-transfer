@@ -101,20 +101,17 @@ that the converter reads, never an emulator state.
   directions: warp without wings, flight and landing with wings, save, reload and return;
   the story-gated cockpit line at `D2` matches a native DS control
   ([results](../data/playthrough_results.json)).
-- [ ] **M12 Story continuation.** 12–15 points across the campaign, each just before a
+- [x] **M12 Story continuation.** 12–15 points across the campaign, each just before a
   scene that reads story state (a boss, a gated door, a join, an era gate). Convert both
   ways and play on the target platform to the next story milestone and a save; one point
   as a full round trip. Pass: the scene plays as it does natively and the new save
-  converts back. *Progress (Oct 20):* #1–#11 and #13–#16 passed (#9's save converted
-  back equals the native SNES `mel6C` save exactly; #16 is the round trip, whose prison save
-  equals the native DS one in every event; #6 is the Factory through the End of Time; #13 is the Ocean Palace through Crono's death
-  and the Blackbird; #15 is the Rainbow Shell through Rust Tyrano and the
-  king). #12 is blocked by a hang at the first Zeal
-  Palace scene that an unconverted native DS save reproduces (emulator setup, not traced).
-  #14's earlier hang (the Epoch's "Get off" after the Black Omen scene) was the emulator's
-  JIT; with it off, #14 played through Death Peak to Crono's revival. DS sessions now run
-  with the JIT off, and #12 is retested that way
-  ([results](../data/playthrough_results.json)); the rest are being played.
+  converts back. *Done (Oct 20):* all 16 passed ([results](../data/playthrough_results.json)).
+  #9's save converted back equals the native SNES `mel6C` save exactly; #16 is the round
+  trip, whose prison save equals the native DS one in every event; #12 reached the Ocean
+  Palace with every story event equal to a native SNES run. The DS hangs in #12, #13 and
+  #14 were melonDS's JIT (same save and inputs play with it off); DS sessions now run with
+  the JIT off. One converter fix came out of M12: #7's round trip changed Lucca's blank
+  name glyphs, and the SNES writer now keeps name bytes that already read as planned.
 - [x] **M13 Ending and New Game+.** Convert the final-battle saves both ways, beat Lavos
   on the target, reach the ending and start New Game+, then save and convert the new
   cycle. Settles the inferred cycle marker (`0x1FB`) and New Game+ transport.

@@ -14,6 +14,7 @@ from games.chrono_trigger.synthetic import ds_slot, initialize_save, snes_slot
 from saveconv import __version__
 from saveconv.cli import (
     _finalize_execution_output,
+    _json_bytes,
     _report_outcome_summary,
     build_parser,
     main,
@@ -2599,3 +2600,9 @@ def test_error_summary_spells_out_only_the_first_errors() -> None:
 
     assert summary is not None
     assert summary.count("bad entry") == 5 and summary.endswith("and 2 more (see the report)")
+
+
+def test_json_report_escapes_unencodable_input_text_without_losing_it() -> None:
+    payload: dict[str, object] = {"input_text": "\ud800", "valid_text": "日本語"}
+    encoded = _json_bytes(payload)
+    assert json.loads(encoded.decode("utf-8")) == payload

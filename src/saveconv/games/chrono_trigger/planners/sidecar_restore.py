@@ -83,6 +83,8 @@ def _fits(write: PatchWrite, value: SidecarValue) -> bool:
     """Return whether the target encoding of ``write`` can hold ``value``."""
 
     if isinstance(value, str):
+        if "\x00" in value:
+            return False
         if write.encoding == "snes_text":
             try:
                 encode_snes_name(value, length=write.length)

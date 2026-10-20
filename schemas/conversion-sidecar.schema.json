@@ -67,6 +67,19 @@
       "additionalProperties": {
         "type": "integer",
         "minimum": 0
+      },
+      "propertyNames": {
+        "enum": [
+          "canonical.progress.timer",
+          "canonical.resources.save_count",
+          "canonical.characters.Crono.exp",
+          "canonical.characters.Marle.exp",
+          "canonical.characters.Lucca.exp",
+          "canonical.characters.Robo.exp",
+          "canonical.characters.Frog.exp",
+          "canonical.characters.Ayla.exp",
+          "canonical.characters.Magus.exp"
+        ]
       }
     },
     "entries": {

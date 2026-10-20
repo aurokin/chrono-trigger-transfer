@@ -102,3 +102,25 @@ def test_every_history_region_requires_its_exact_hex_length(field: str, size: in
     validate_sidecar_entries((_entry(field, "01" * size, ""),), "ds-raw")
     with pytest.raises(SidecarError, match="exactly"):
         validate_sidecar_entries((_entry(field, "01" * (size + 1), ""),), "ds-raw")
+
+
+@pytest.mark.parametrize(
+    ("platform", "original", "exported"),
+    [
+        ("ds", "A\x00B", "Crono"),
+        ("ds", "x" * 11, "Crono"),
+        ("ds", "\U0001f600", "Crono"),
+        ("snes", "A\x00B", "Crono"),
+        ("snes", "x" * 6, "Crono"),
+        ("snes", "\uff26", "Crono"),
+        ("ds", "Crono", "A\x00B"),
+        ("snes", "Crono", "A\x00B"),
+    ],
+)
+def test_names_require_native_encoding_capacity_and_no_terminator(
+    platform: str, original: str, exported: str
+) -> None:
+    with pytest.raises(SidecarError, match="name is not representable"):
+        validate_sidecar_entries(
+            (_entry("canonical.names.characters.Crono", original, exported),), f"{platform}-raw"
+        )

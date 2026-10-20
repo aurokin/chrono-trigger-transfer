@@ -136,6 +136,12 @@ def _mutated(path: tuple[str | int, ...], value: object) -> object:
         (_mutated(("export", "game"), 3), "export.game must be"),
         (_mutated(("entries",), [_payload()["entries"][0]] * 2), "must not repeat a field"),
         (_mutated(("lineage",), None), "lineage must be an object"),
+        (_mutated(("lineage",), {"unknown": 0}), "unknown marker"),
+        (_mutated(("lineage",), {"\ud800": 0}), "valid Unicode"),
+        (_mutated(("lineage", _TIMER), "\udfff"), "valid Unicode"),
+        (_mutated(("story", "ancestor"), {"\ud800": "00"}), "valid Unicode"),
+        (_mutated(("story", "profile_id"), "\udfff"), "valid Unicode"),
+        (_mutated(("export", "target_profile"), "\ud800"), "valid Unicode"),
         (_mutated(("lineage", _TIMER), -1), "non-negative integer"),
         (_mutated(("lineage", _TIMER), True), "non-negative integer"),
     ],
@@ -274,3 +280,16 @@ def test_snes_save_count_wrap_requires_a_nonregressed_clock(
         target_format="ds-raw", source_slot=1, source_lineage=returning,
     )
     assert (problem is None) == accepted
+
+
+def test_new_game_plus_clock_reset_refuses_a_pre_start_capture() -> None:
+    # Even a wrapped count and retained EXP cannot override the native NG+ clock reset.
+    document = build_sidecar_document(
+        _META, (_ENTRY,), _LINEAGE | {"canonical.resources.save_count": 99}
+    )
+    problem = sidecar_binding_problem(
+        document, game="chrono-trigger", source_format="snes-raw", target_format="ds-raw",
+        source_slot=1,
+        source_lineage={_TIMER: 10, _EXP: 440, "canonical.resources.save_count": 0},
+    )
+    assert problem is not None and "timer is 10, below the exported 3600" in problem

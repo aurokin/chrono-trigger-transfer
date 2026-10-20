@@ -160,10 +160,14 @@ def test_new_game_plus_initializes_only_a_first_cycle_ds_target(
         assert all(slot[offset] == template.slot[offset] for offset in cycle_offsets)
 
 
-def test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template() -> None:
+@pytest.mark.parametrize("ngplus_latch", [0, 0x10])
+@pytest.mark.parametrize("source_marker", [0x0A, 0x4F])
+def test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template(
+    ngplus_latch: int, source_marker: int
+) -> None:
     source = patch(
-        save("ds-raw", SOURCE_SLOT, {0x000: 0x03, 0x1CF: 0x10, 0x1FB: 0x4F}),
-        {0xD8A: 0x80, 0x209C: 0x03, 0x217C: 0x05, 0x2129: 1},
+        save("ds-raw", SOURCE_SLOT, {0x000: 0x03, 0x1CF: ngplus_latch, 0x1FB: source_marker}),
+        {0xD8A: 0x80, 0xD8B: 0, 0x209C: 0x03, 0x217C: 0x05, 0x21DB: 0, 0x2129: 1},
     )
     snes_template = save("snes-raw", TEMPLATE_SLOT)
     exported = DsToSnesDirection().execute_conversion(
@@ -175,7 +179,7 @@ def test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template
         policy=compatible_policy(),
     )
     assert exported.output_bytes is not None
-    template = save("ds-raw", TEMPLATE_SLOT)
+    template = patch(save("ds-raw", TEMPLATE_SLOT), {0xD8A: 1, 0xD8B: 0xFF, 0x209C: 0, 0x423: 0})
     returned = SnesToDsDirection().execute_conversion(
         source_bytes=exported.output_bytes,
         source_slot=TEMPLATE_SLOT,
@@ -187,8 +191,20 @@ def test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template
     )
     assert returned.output_bytes is not None
     slot = ds.extract_slots(returned.output_bytes)[TEMPLATE_SLOT].data
-    assert slot[0x423] == 0x4F
-    assert (slot[0xD8A], slot[0x209C], slot[0x217C]) == (0x80, 0x03, 0x05)
+    assert slot[0x423] == source_marker
+    assert slot[0xD8A] == (0x80 if source_marker & 0x45 else 0x81)
+    assert slot[0xD8B] == (0 if source_marker & 0x45 else 0xFF)
+    assert (slot[0x209C], slot[0x217C]) == (0x03, 0x05)
+    assert slot[0x21DB] == 0  # M13's derived Arena initializer must not win over the capture
+    for start, length in HISTORY_REGIONS.values():
+        captured = source.slot[start : start + length]
+        expected = captured if source_marker & 0x45 else bytes(
+            a | b for a, b in zip(captured, template.slot[start : start + length], strict=True)
+        )
+        assert slot[start : start + length] == expected
+    for masks in PROGRESS_REGIONS.values():
+        assert all(slot[o] & mask == source.slot[o] & mask for o, mask in masks.items())
+
     assert not any(
         "another New Game+ cycle" in r.reason for r in returned.plan.sidecar_restorations
     )

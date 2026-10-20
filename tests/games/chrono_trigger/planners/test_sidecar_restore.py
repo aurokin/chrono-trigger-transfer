@@ -72,6 +72,8 @@ def test_restoration_replaces_only_the_bound_write_value() -> None:
     ("entry", "writes", "status"),
     [
         (SidecarCapture("canonical.party.active", "x", "y", "r"), (), "unsupported_field"),
+        (SidecarCapture(_FROG, "A\x00B", "Frog", "r"),
+         (_write(_FROG, "ds_name", 10, "Frog"),), "unrepresentable"),
         (SidecarCapture(_FROG, "\uff26", "Frog", "r"), (), "not_written"),
         (SidecarCapture(_FROG, "\uff26", "Toad", "r"), (), "played_value_kept"),
         # Same text but a different type is not the exported value.

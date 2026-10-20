@@ -188,6 +188,7 @@ def apply_campaign_story(
     template_format: StoryFormat,
     target: ChronoTriggerIr,
     profile: CapabilityProfile,
+    ds_cycle_marker: int | None = None,
 ) -> ConversionPlan:
     """Carry the source's story state, or block the story group with every reason."""
 
@@ -235,7 +236,7 @@ def apply_campaign_story(
         *vehicle_writes(source_slot, source_format, template_slot, template_format, CAMPAIGN_GROUP),
     ]
     if template_format == "ds-raw":
-        writes.extend(_ds_derived_writes(source, template_slot, stash.block))
+        writes.extend(_ds_derived_writes(source, template_slot, stash.block, ds_cycle_marker))
     planned = _with_story(
         carried, writes, (source_slot, template_slot), template_format, source.locations[0].map_id
     )
@@ -443,7 +444,9 @@ def reversed_joined(joined: int) -> int:
     return int(f"{joined:08b}"[::-1], 2)
 
 
-def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int]:
+def ds_derived_bytes(
+    source: StoryRecord, template_slot: bytes, cycle_marker: int | None = None
+) -> dict[int, int]:
     """The DS-only join, era, script-block and engine bytes for the source's progress."""
 
     counter = source.events[_COUNTER]
@@ -454,12 +457,16 @@ def ds_derived_bytes(source: StoryRecord, template_slot: bytes) -> dict[int, int
     values[_DS_SCRIPT_FLAGS] = _script_flags(source, template_slot[_DS_SCRIPT_FLAGS])
     marker, mask = ds_cycle.CYCLE_EVENT
     if (
-        source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS
+        cycle_marker is None
+        and source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS
         and template_slot[EVENTS_OFFSET["ds-raw"] + marker] & mask != mask
     ):
         # The ordinary derivation already owns the whole early-game script block;
         # its zeroes must not resurrect template scratch bits through a masked reset.
         values = ds_cycle.start_values(template_slot) | values
+    if cycle_marker is not None:
+        # Bound source evidence wins over M13's derivation from the SNES latch.
+        values[EVENTS_OFFSET["ds-raw"] + marker] = cycle_marker
     return values
 
 
@@ -549,11 +556,12 @@ def _script_flags(source: StoryRecord, template: int) -> int:
 
 
 def _ds_derived_writes(
-    source: StoryRecord, template_slot: bytes, stash_block: dict[int, int]
+    source: StoryRecord, template_slot: bytes, stash_block: dict[int, int],
+    cycle_marker: int | None,
 ) -> list[PatchWrite]:
     """Derived DS bytes; the stash's script-block bytes come from ``_stash_writes``."""
 
-    values = ds_derived_bytes(source, template_slot) | stash_block
+    values = ds_derived_bytes(source, template_slot, cycle_marker) | stash_block
     names: dict[int, str] = dict(_DS_JOIN_BYTES)
     return [
         _write(

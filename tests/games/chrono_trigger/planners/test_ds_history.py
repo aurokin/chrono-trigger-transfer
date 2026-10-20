@@ -157,3 +157,24 @@ def test_training_timestamp_overflow_refuses_cleanly() -> None:
     timer = PatchWrite("slot", "canonical.progress.timer", 0xD4C, 4, "u32le", "t", 1)
     with pytest.raises(SidecarError, match="Arena training timestamp exceeds the native u32 range"):
         ds_history.merge(_plan(timer), _slot(), ds_history.capture(source))
+
+
+@pytest.mark.parametrize(("captured", "template_marker"), [(0x4F, 0), (0x0A, 0x45), (0x45, 0x4F)])
+def test_bound_marker_replaces_template_and_cross_cycle_history(
+    captured: int, template_marker: int
+) -> None:
+    # Include another event so a zero-cycle marker is still explicitly captured.
+    source = _slot(o249=1, o423=captured, o0D8A=0x01, o209C=0x02, o217C=3, o2133=2)
+    template = _slot(o423=template_marker, o0D8A=0x80, o0D8B=0xFF, o209C=0x80)
+    plan = ds_history.merge(_plan(), template, ds_history.capture(source))
+    values = {w.offset: w.value_preview for w in plan.writes}
+    same_cycle = captured & 0x45 == template_marker & 0x45
+
+    assert values[0x423] == captured
+    assert values[0xD8A] == (0x81 if same_cycle else 0x01)
+    assert values[0x209C] == (0x82 if same_cycle else 0x02)
+    assert (0xD8B not in values) if same_cycle else values[0xD8B] == 0
+    assert values[0x217C] == 3 and values[0x2133] == 2
+    cycle_restorations = [r for r in plan.sidecar_restorations if "adopted" in r.reason]
+    assert bool(cycle_restorations) is not same_cycle
+    assert all(r.status == "restored" for r in cycle_restorations)

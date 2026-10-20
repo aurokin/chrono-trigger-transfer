@@ -432,6 +432,7 @@ class SnesToDsDirection:
                 plan, source_slot=source_slot_bytes, source_format="snes-raw", source_ir=source,
                 template_slot=template_slot_bytes, template_format="ds-raw", target=target,
                 profile=profile,
+                ds_cycle_marker=ds_history.captured_marker(sidecar_entries),
             )
         return _with_return_trip(
             plan, source, target, template_slot_bytes, profile, sidecar_entries

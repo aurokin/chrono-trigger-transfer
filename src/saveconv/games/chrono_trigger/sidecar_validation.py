@@ -6,7 +6,12 @@ import re
 
 from saveconv.core.plans.conversion_plan import SidecarCapture
 from saveconv.core.sidecars.document import SidecarError, validate_sidecar_text
-from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
+from saveconv.games.chrono_trigger.adapters.ds import NAME_TEXT_LENGTH
+from saveconv.games.chrono_trigger.adapters.snes import (
+    CHARACTER_NAMES,
+    SnesAdapterError,
+    encode_snes_name,
+)
 from saveconv.games.chrono_trigger.crosswalk import (
     EMPTY_EQUIPMENT,
     ds_slot_equipment_to_snes,
@@ -57,7 +62,21 @@ def _history(entry: SidecarCapture) -> None:
         raise SidecarError(f"{label}.original_value must be exactly {size} bytes of hex") from exc
 
 
-def _entry(entry: SidecarCapture) -> None:
+def _name(value: str, platform: str, label: str) -> None:
+    """Require a name to survive the original platform's native text encoding."""
+
+    try:
+        if platform == "snes":
+            encode_snes_name(value)
+        elif "\x00" in value or len(value.encode("shift_jis")) > NAME_TEXT_LENGTH:
+            raise ValueError("embedded terminator or name exceeds native byte capacity")
+    except (SnesAdapterError, ValueError) as exc:
+        raise SidecarError(
+            f"{label} name is not representable on {platform.upper()}: {exc}"
+        ) from exc
+
+
+def _entry(entry: SidecarCapture, platform: str) -> None:
     label = f"sidecar {entry.field}"
     if entry.field in _SCALARS:
         for key, value in (("original_value", entry.original_value),
@@ -66,6 +85,8 @@ def _entry(entry: SidecarCapture) -> None:
     elif entry.field in _NAMES:
         if not isinstance(entry.original_value, str) or not isinstance(entry.exported_value, str):
             raise SidecarError(f"{label} name values must be strings")
+        _name(entry.original_value, platform, label)
+        _name(entry.exported_value, "snes" if platform == "ds" else "ds", label)
     elif match := re.fullmatch(r"canonical\.inventory\.ds_only\[0x([0-9a-fA-F]+)\]", entry.field):
         item = int(match[1], 16)
         category = item >> 12
@@ -109,4 +130,4 @@ def validate_sidecar_entries(entries: tuple[SidecarCapture, ...], original_forma
                 validate_sidecar_text(value, "entry text")
         if platform != "ds" and entry.field not in _SCALARS | _NAMES:
             raise SidecarError(f"sidecar {entry.field} requires DS-origin capture values")
-        _entry(entry)
+        _entry(entry, platform)

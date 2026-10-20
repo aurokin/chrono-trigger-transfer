@@ -1,19 +1,13 @@
-"""DS-only history and progress that a SNES leg cannot hold, put back on the return (M8).
+"""DS-only history and progress restored after a SNES leg (M8).
 
-The DS records history the SNES version has no room for: minimap discovery, the
-visited-area, music-request, tech-list, item and bestiary registries and the unlock and
-endings bits behind the Extras screens, and the event bits of DS-only content
-(``DS_ONLY_EVENT_BITS``). Play only adds
-bits to them, so a return trip merges by OR. DS -> SNES captures the source's bytes in the
-restoration sidecar; SNES -> DS ORs the captured bits into what the template and the plan
-already hold and never clears a bit. Every key is a fixed ROM-table index, so the SNES leg
-cannot change what a captured bit means. A static scan of the DS ROM found only bit-setting
-writers in play; the minimap and area registry are cleared when a New Game+ cycle starts.
+History bitsets OR-merge with the template within one cycle. A bound capture's event
+0x1FB supplies the source's own cycle evidence; if its cycle bits differ from the
+template's, captured cycle-reset regions replace the other cycle's bytes. The marker
+itself is always restored exactly. Captures without a marker retain the conservative
+guard against the planned destination cycle.
 
-DS-only progress that rises and falls (the Arena of the Ages monster and its script bytes,
-and the DS-only areas' flags and counters in the script block) is restored exactly instead,
-also within one cycle only: a New Game+ start resets the Arena and clears the block. Arena
-training times count play-time seconds, so they move by the play time spent on SNES.
+Arena and DS-area progress can rise and fall, so it is always restored exactly when
+admitted by the cycle rule. Arena training times move by the play time spent on SNES.
 Evidence: docs/implementation/ds-history-validation.md.
 """
 
@@ -109,22 +103,25 @@ def merge(
     writes = list(plan.writes)
     by_offset = {write.offset: i for i, write in enumerate(writes) if write.length == 1}
     restorations: list[SidecarRestoration] = []
-    # Campaign cycle initialization runs first. Captured events must not change this
-    # decision: ORing them before checking would admit history from another cycle.
+    marker = captured_marker(entries)
+    template_cycle = template_slot[_cycle_offset()] & _CYCLE_EVENT[1]
     cycle_index = by_offset.get(_cycle_offset())
-    cycle = (
+    planned_marker = (
         writes[cycle_index].value_preview
         if cycle_index is not None
         else template_slot[_cycle_offset()]
     )
-    assert isinstance(cycle, int)
-    same_cycle = _cycle(entries, masks) == cycle & _CYCLE_EVENT[1]
+    assert isinstance(planned_marker, int)
+    # Older captures may omit the event region. Keep their conservative cycle guard.
+    captured_cycle = (marker if marker is not None else 0) & _CYCLE_EVENT[1]
+    destination_cycle = template_cycle if marker is not None else planned_marker & _CYCLE_EVENT[1]
+    same_cycle = captured_cycle == destination_cycle
     clock = _arena_shift(plan, template_slot, entries)
     for entry in entries:
         name = entry.field.removeprefix(FIELD_PREFIX)
         if name == _ARENA_CLOCK:
             continue
-        if name in _CLEARED_PER_CYCLE and not same_cycle:
+        if name in _CLEARED_PER_CYCLE and not same_cycle and marker is None:
             restorations.append(
                 _restoration(entry, 0, "captured in another New Game+ cycle, which clears it")
             )
@@ -132,29 +129,53 @@ def merge(
         captured = bytearray.fromhex(str(entry.original_value))
         if name == "arena":
             _shift_training(captured, list(masks[name]), clock)
-        added = 0
-        for (offset, mask), bits in zip(masks[name].items(), captured, strict=True):
-            index = by_offset.get(offset)
-            current = writes[index].value_preview if index is not None else template_slot[offset]
-            assert isinstance(current, int)
-            if name in _PROGRESS:
-                merged = (current & ~mask & 0xFF) | (bits & mask)
-            else:
-                merged = current | (bits & mask)
-            if merged == current:
-                continue
-            added += 1
-            if index is not None:
-                writes[index] = replace(writes[index], value_preview=merged)
-            else:
-                field = f"{entry.field}[0x{offset:X}]"
-                writes.append(PatchWrite("slot", field, offset, 1, "u8", HISTORY_GROUP, merged))
-        restorations.append(_restoration(entry, added, None))
+        added = _merge_region(
+            writes, by_offset, template_slot, entry, masks[name], captured,
+            replace_region=name in _PROGRESS or (name in _CLEARED_PER_CYCLE and not same_cycle),
+        )
+        restoration = _restoration(entry, added, None)
+        if marker is not None and not same_cycle and name in _CLEARED_PER_CYCLE:
+            restoration = replace(
+                restoration,
+                reason="adopted the captured New Game+ cycle; replaced this region with "
+                "captured values instead of merging the other cycle's template bits",
+            )
+        restorations.append(restoration)
     return replace(
         plan,
         writes=tuple(writes),
         sidecar_restorations=plan.sidecar_restorations + tuple(restorations),
     )
+
+
+def _merge_region(
+    writes: list[PatchWrite],
+    by_offset: dict[int, int],
+    template: bytes,
+    entry: SidecarCapture,
+    masks: dict[int, int],
+    captured: bytearray,
+    *,
+    replace_region: bool,
+) -> int:
+    """Merge one owned region into existing writes, counting changed bytes."""
+
+    added = 0
+    for (offset, mask), bits in zip(masks.items(), captured, strict=True):
+        index = by_offset.get(offset)
+        current = writes[index].value_preview if index is not None else template[offset]
+        assert isinstance(current, int)
+        replace_bits = replace_region or offset == _cycle_offset()
+        merged = (current & ~mask & 0xFF if replace_bits else current) | (bits & mask)
+        if merged == current:
+            continue
+        added += 1
+        if index is not None:
+            writes[index] = replace(writes[index], value_preview=merged)
+        else:
+            field = f"{entry.field}[0x{offset:X}]"
+            writes.append(PatchWrite("slot", field, offset, 1, "u8", HISTORY_GROUP, merged))
+    return added
 
 
 def _arena_shift(
@@ -191,15 +212,17 @@ def _cycle_offset() -> int:
     return EVENTS_OFFSET["ds-raw"] + _CYCLE_EVENT[0]
 
 
-def _cycle(entries: tuple[SidecarCapture, ...], masks: dict[str, dict[int, int]]) -> int:
-    """The captured save's cycle bits of event 0x1FB (0 when no DS-only event was set)."""
+def captured_marker(entries: tuple[SidecarCapture, ...]) -> int | None:
+    """The bound source's full event 0x1FB, or None for an older/absent event capture."""
+
+    masks = _masks()
 
     for entry in entries:
         if entry.field == f"{FIELD_PREFIX}{_EVENTS}":
             values = bytes.fromhex(str(entry.original_value))
             captured = dict(zip(masks[_EVENTS], values, strict=True))
-            return captured[_cycle_offset()] & _CYCLE_EVENT[1]
-    return 0
+            return captured[_cycle_offset()]
+    return None
 
 
 def _restoration(entry: SidecarCapture, added: int, skipped: str | None) -> SidecarRestoration:

@@ -1,6 +1,6 @@
 # DS-only history across a SNES leg (M8)
 
-October 17, 2026; updated October 19. Milestone M8 in [project-completion.md](../../plans/project-completion.md).
+October 17, 2026; updated October 20. Milestone M8 in [project-completion.md](../../plans/project-completion.md).
 Code: [`planners/ds_history.py`](../../src/saveconv/games/chrono_trigger/planners/ds_history.py).
 Background: [DS-only state research](../research/ds-only-state.md).
 
@@ -11,29 +11,29 @@ to the return template's. Now:
 
 - **DS → SNES** captures the source's bytes of each region in the restoration sidecar
   (`canonical.ds_history.<region>`), under every profile.
-- **SNES → DS** ORs the captured bits into the output when the sidecar binds (same game,
-  platforms, exported slot and lineage) and the profile owns `ds_history` (every DS profile).
-  A bit the planned destination already holds stays. The campaign may first initialize a
-  New Game+ cycle as described below.
+- **SNES → DS** restores captured state when the sidecar binds (same game, platforms,
+  exported slot and lineage) and the profile owns `ds_history` (every DS profile).
+  History OR-merges within the captured cycle; cycle-reset regions replace another
+  cycle's template bytes. The bound capture's marker overrides campaign initialization.
 
 | Region | Slot range | Merge |
 |---|---|---|
-| Minimap discovery | `0xD8A..0x2049` | OR, same New Game+ cycle only |
-| Visited-area registry | `0x209C..0x20AB` | OR, same cycle only |
+| Minimap discovery | `0xD8A..0x2049` | OR within the same cycle; captured bytes across template cycles |
+| Visited-area registry | `0x209C..0x20AB` | OR within the same cycle; captured bytes across template cycles |
 | Extras unlocks, movies (incl. the derived join bytes `0x20AC`/`0x20AE`) | `0x20AC..0x20B1` | OR |
 | Music-request history | `0x20B2..0x20BA` | OR |
 | Tech-list registry | `0x20BB..0x20C9` | OR into the derived registry |
 | Item registry | `0x20CA..0x20F5` | OR |
 | Endings seen, Extras mask | `0x20F6..0x20F8` | OR |
 | Bestiary | `0x20F9..0x2128` | OR |
-| DS-only event bits (DS dungeon chests `0x021..0x02B`, `0x1FA&09`, `0x1FB`) | events | OR |
+| DS-only event bits (DS dungeon chests `0x021..0x02B`, `0x1FA&09`, `0x1FB`) | events | OR, except `0x1FB` restored exactly |
 
 ## DS-only progress (restored exactly)
 
-Progress in DS-only content goes up and down, so it is replaced instead of ORed, again only
-within one New Game+ cycle (the New Game+ start resets the Arena and clears the script
-block). A region the source never used is not captured, so a DS destination keeps its own,
-as it keeps its own DS-only items.
+Progress in DS-only content goes up and down, so admitted captures replace it instead
+of ORing it. A bound capture with a marker can restore onto a different-cycle template;
+the output adopts the source's captured cycle. A region the source never used is not
+captured, so a DS destination keeps its own, as it keeps its own DS-only items.
 
 | Region | Slot bytes | Notes |
 |---|---|---|
@@ -60,9 +60,22 @@ save's regions.
 The exception is a new cycle: the New Game+ start (ARM9 `0x02029C28`) clears the minimap
 and resets the area registry and DS-only progress. The clear-data save does not reset them.
 The other history regions carry over. M13 observed `0x1FB=45` at the first game-clear save
-and exactly `45` at each New Game+ start (`4F → 45`, clearing bits `0A`). The cycle guard
-compares the capture with the **planned destination** `0x1FB & 45`, before merging events.
-This distinguishes first-cycle from marked saves; it is not a unique cycle number.
+and exactly `45` at each New Game+ start (`4F → 45`, clearing bits `0A`).
+
+A **bound sidecar with captured `0x1FB`** supplies the source's own cycle evidence:
+the planned marker becomes the captured full byte, including clearing template bits.
+Compare its `&45` with the original template's `&45`. Equal cycles keep the usual
+history OR and progress replacement. Different cycles restore each captured
+`CLEARED_PER_CYCLE` region (minimap, area registry, Arena and DS-area progress) by
+replacement, including captured zero bytes; restoration reasons explicitly say the
+output adopted the captured cycle. Arena timestamps still use the restored output clock.
+This comparison distinguishes first-cycle from marked saves; it is not a unique cycle
+number. Native SNES New Game+ resets the play clock, so a capture predating that start
+fails the existing lineage check even when save-count wrap is otherwise permitted.
+
+Without a captured marker, the conservative guard still compares the inferred zero
+cycle with the planned/template marker before merging events. Without a bound sidecar,
+the template and M13 rule below retain their existing ownership.
 
 Empirical check: in 332 parent → child pairs from emulator sessions (the slot a session
 loaded and the slot the game wrote back), no region lost a bit; every region except the
@@ -70,14 +83,16 @@ endings bytes gained some.
 
 ## SNES New Game+ onto DS (M13 fix)
 
-The campaign profile writes `0x1FB=45` when the source holds `0x1CF&10` and the DS
-template does not hold all bits of `0x45` in event `0x1FB`. It also initializes every
+Without a bound capture of `0x1FB`, the campaign writes `0x1FB=45` when the source
+holds `0x1CF&10` and the DS template does not hold all bits of `0x45` in event `0x1FB`. It also initializes every
 cycle-reset region:
 minimap all zero; area registry `01002000001000800008040800000000`; Arena and DS-area
 owned bytes zero except Arena `0x21DB=02`. Unowned bits and the timer mirror stay under
 their existing owners. A marked template keeps its marker and receives no cycle reset.
 Without the source bit, existing template ownership remains: its absence proves nothing
-(`gamefaqs22851_s1` has `1FB=4F` but `1CF&10` clear).
+(`gamefaqs22851_s1` has `1FB=4F` but `1CF&10` clear). When a bound sidecar captures
+the marker, its value wins and suppresses this cycle-start derivation, including the
+reset-region initialization. Captured state then restores under the cycle rule above.
 
 ROM: `0x02029CE8..0x02029D00` clears the minimap and calls area init `0x0202CBE4`,
 whose table `0x0205511C` sets bits 0,21,44,63,75,82,91. The start clears the script block
@@ -142,21 +157,30 @@ later gameplay effects were not tested. Listings are under the private output di
 
 - **Unit and direction tests:**
   - [`test_ds_history.py`](../../tests/games/chrono_trigger/planners/test_ds_history.py)
-    covers capture, merge into the template and into planned writes, and the cycle guard.
+    covers capture, merge into the template and planned writes, exact marker restoration,
+    replacement across template cycles and the legacy no-marker guard.
   - [`test_sidecar_roundtrip.py`](../../tests/games/chrono_trigger/directions/test_sidecar_roundtrip.py)
     sends a bestiary bit through a serialized sidecar and back.
   - [`test_ngplus_cycle.py`](../../tests/games/chrono_trigger/test_ngplus_cycle.py)
     checks every cycle-start region against both native M13 saves; synthetic campaign
-    and history tests cover preservation and the planned-marker round trip.
+    and history tests cover preservation, both latch states, M13/capture precedence and
+    same-cycle merging. The native `gamefaqs22851_s1 → fair_pre SNES → fair_pre DS`
+    regression checks every owned cycle-reset byte against the original DS slot.
 - **Historical pre-fix public save round trip:** the GameFAQs DS save `18486` (a New Game+
   cycle save) went to
   SNES and back onto a first-cycle native DS template at `6C`. Every region except the
   minimap and area registry equals the original ORed with the template. The minimap and area
-  registry stayed the template's under the original template-marker guard. The campaign
-  now checks its planned marker instead. Onto a same-cycle template
+  registry stayed the template's under the original template-marker guard. The M13
+  planned-marker guard still lost this state when the SNES latch was clear; M17 round 2
+  replaces that decision with bound source-cycle evidence. Onto a same-cycle template
   (GameFAQs `18484` slot 1, also New Game+), the minimap and area registry merged: 642 and 23
   bits came back.
 
+- **M17 round 2 native cross-template return:** `gamefaqs22851_s1 → fair_pre SNES →
+  fair_pre DS`, no intervening play, now restores marker `4F` and every captured minimap,
+  area-registry, Arena and DS-area byte exactly. Previously 1,529/13/49/31 owned bytes
+  differed respectively, with species `3→0` and area stage `2→0`. The original-template
+  control remains exact. Probe outputs: `local-data/runtime-probe/m17-fixes2/`.
 - **Arena round trip:** the GameFAQs DS save `22851` slot 1 holds a monster mid-training
   (start 113747, end 114347, play time 113770). Sent to SNES and back onto `18490` slot 3
   (same cycle, no monster), every Arena and DS-area byte equals the source's, the training
@@ -167,7 +191,8 @@ later gameplay effects were not tested. Listings are under the private output di
 
 ## Not covered
 
-- None of the DS-only content was played after a round trip.
+- No new gameplay was run for these M17 fixes; earlier M14 gameplay evidence remains
+  in `data/playthrough_results.json`.
 - The meaning of individual Lost Sanctum and Vortex bytes is not decoded; they are restored
   as a unit.
 - `0x2137` bit 7 (Blackbird confiscation active) stays the template's; the DS game set it

@@ -35,3 +35,41 @@ All 84 frozen campaign outputs match, so no manifest hashes were rebuilt.
 
 These are offline byte, report, native-reader and robustness checks. No new emulator
 load, save or gameplay session was run; gameplay consequences were not reverified.
+
+
+## Round 2
+
+Review: `local-data/runtime-probe/m17-review2/findings.{md,json}`. New probe outputs,
+before/after reproductions and logs stay under `local-data/runtime-probe/m17-fixes2/`.
+
+- **R2-01:** a bound capture's full `0x1FB` overrides template and M13-derived cycle
+  values. Within a matching template cycle, history still ORs and progress replaces.
+  Across cycles, every captured cycle-reset region replaces the template's owned bits;
+  the report explicitly names adoption of the captured cycle. The native `22851 →
+  fair_pre SNES → fair_pre DS` reproduction now has zero differing bytes in all four
+  regions (previously 1,529 minimap / 13 registry / 49 Arena / 31 DS-area bytes), marker
+  `4F`, species 3 and area stage 2. Same-cycle returns remain exact. A focused lineage
+  test verifies that the SNES New Game+ clock reset rejects a pre-start capture.
+- **R2-02:** parsing restricts lineage to the nine known counters and non-negative
+  integers, and rejects malformed Unicode anywhere in the input, including metadata
+  keys and optional story records. Auto discovery warns and ignores it; required or
+  explicit input refuses cleanly. Staged JSON reports escape unencodable input text.
+  The Unicode reproduction previously crashed in both directions with reports; now
+  auto/off succeed, required/explicit exit 2, and no case has a traceback.
+- **R2-03:** name captures validate both native representations: original platform
+  glyph encoding, byte/glyph capacity and absence of embedded terminators. Restoration
+  also rejects NUL independently. The `A\0B` reproduction previously claimed restored
+  while writing `A`; now auto retains Crono with an ignored-input warning, required
+  refuses, and off retains Crono. Tests also cover unsupported glyphs and overlong names
+  on both platforms.
+
+Round-2 T0 passes: Ruff, basedpyright, Xenon C/B/A; 3,518 tests with private data and
+2,488 without it, both at 100% branch coverage (five / 1,035 skips respectively).
+The regression replays include 375 variations, 116 malformed/mode cases, 16 cycle
+combinations, all-profile byte preservation and 4,000 mutations without an exception.
+An auxiliary replay initially rewrote generated CLI artifacts in the prior review
+directory; the corrected rerun and the affected-path audit are recorded in `results.md`.
+
+The release check remains 1,026 pass, zero failures, eight unavailable; all 84 frozen
+campaign outputs match, with no output revisions or manifest rebuilds. No emulator
+load, save or gameplay session was run for round 2.

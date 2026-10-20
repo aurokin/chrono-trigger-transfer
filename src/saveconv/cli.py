@@ -216,7 +216,7 @@ def _stage_file_write(path: Path, payload: bytes) -> _PendingFileWrite:
 def _json_bytes(payload: dict[str, object]) -> bytes:
     """Return stable UTF-8 JSON bytes for staged report writes."""
 
-    return (json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    return (json.dumps(payload, ensure_ascii=True, indent=2) + "\n").encode("utf-8")
 
 
 def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_PendingFileWrite, ...]:

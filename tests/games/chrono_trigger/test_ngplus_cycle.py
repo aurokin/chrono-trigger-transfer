@@ -9,6 +9,7 @@ import pytest
 
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds
+from saveconv.games.chrono_trigger.corpus import load_corpus
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
 )
@@ -103,3 +104,37 @@ def test_ds_ngplus_preserves_snes_global_title_gate(template: str, gate: int) ->
     output = execution.output_bytes
     assert output[0x1FE2] == target[0x1FE2] == gate
     assert output[0x603 + 0x1CF] & 0x10
+
+
+def test_native_ds_ngplus_return_onto_fair_template_restores_every_captured_cycle_region() -> None:
+    corpus = load_corpus(_REPO / "data/sample_corpus.json")
+    fair = corpus.points[0]
+    rich = next(s for name, _, s in corpus.unpaired if name == "gamefaqs22851_s1")
+    source = rich.file(_LOCAL_DATA)
+    snes_template = fair.snes.file(_LOCAL_DATA)
+    template = fair.ds.file(_LOCAL_DATA)
+    if source is None or snes_template is None or template is None:
+        pytest.skip("local corpus absent")
+    exported = DsToSnesDirection().execute_conversion(
+        source_bytes=source, source_slot=rich.slot - 1,
+        target_bytes=snes_template, target_slot=fair.snes.slot - 1,
+        profile=get_snes_profile("chrono_trigger.snes.campaign"), policy=compatible_policy(),
+    )
+    assert exported.output_bytes is not None
+    returned = SnesToDsDirection().execute_conversion(
+        source_bytes=exported.output_bytes, source_slot=fair.snes.slot - 1,
+        target_bytes=template, target_slot=fair.ds.slot - 1,
+        profile=get_target_profile("chrono_trigger.ds.campaign"), policy=compatible_policy(),
+        sidecar_entries=exported.plan.sidecar_captures,
+    )
+    assert returned.output_bytes is not None
+    original = ds.extract_slots(source)[rich.slot - 1].data
+    output = ds.extract_slots(returned.output_bytes)[fair.ds.slot - 1].data
+    assert output[0x423] == original[0x423] == 0x4F
+    for start, length in HISTORY_REGIONS.values():
+        assert output[start : start + length] == original[start : start + length]
+    for masks in PROGRESS_REGIONS.values():
+        assert all(output[o] & mask == original[o] & mask for o, mask in masks.items())
+    restored = [r for r in returned.plan.sidecar_restorations if "adopted" in r.reason]
+    assert len(restored) == 4
+    assert all(r.status == "restored" for r in restored)

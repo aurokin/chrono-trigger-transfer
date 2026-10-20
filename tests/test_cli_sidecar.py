@@ -569,15 +569,30 @@ raise SystemExit(cli.main(sys.argv[2:]))
 
 
 @pytest.mark.parametrize("required", [False, True])
+@pytest.mark.parametrize(("mutation", "message"), [
+    ("count", "1..99"), ("lineage-surrogate", "valid Unicode"),
+    ("unknown-lineage", "unknown marker"), ("name-nul", "not representable"),
+    ("story-surrogate", "valid Unicode"),
+])
 def test_malformed_discovered_payload_warns_or_refuses_by_mode(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], required: bool
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], required: bool,
+    mutation: str, message: str,
 ) -> None:
     code, played = _export(tmp_path)
     assert code == 0
     sidecar = played.with_name(played.name + ".saveconv.sidecar.json")
     payload = _json(sidecar)
-    payload["entries"] = [{"field": "canonical.inventory.ds_only[0x4020]",
-                           "original_value": 100, "exported_value": 0, "reason": "test"}]
+    if mutation == "count":
+        payload["entries"] = [{"field": "canonical.inventory.ds_only[0x4020]",
+                               "original_value": 100, "exported_value": 0, "reason": "test"}]
+    elif mutation == "name-nul":
+        payload["entries"] = [{"field": "canonical.names.characters.Crono",
+                               "original_value": "A\x00B", "exported_value": "Crono",
+                               "reason": "test"}]
+    elif mutation == "story-surrogate":
+        payload["story"]["ancestor"] = {"\ud800": "00"}
+    else:
+        payload["lineage"]["\ud800" if mutation == "lineage-surrogate" else "unknown"] = 0
     sidecar.write_text(json.dumps(payload), encoding="utf-8")
     capsys.readouterr()
 
@@ -588,7 +603,8 @@ def test_malformed_discovered_payload_warns_or_refuses_by_mode(
     assert code == (2 if required else 0)
     assert back.exists() is not required
     stderr = capsys.readouterr().err
-    assert "1..99" in stderr
+    assert message in stderr
+    assert "Traceback" not in stderr
     if required:
         assert "cannot be used" in stderr
     else:

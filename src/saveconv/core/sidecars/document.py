@@ -37,6 +37,11 @@ from saveconv.core.sidecars.manifest import DEFAULT_SIDECAR_FILENAME_SUFFIX
 SIDECAR_SCHEMA_ID = "saveconv.restoration-sidecar"
 SIDECAR_SCHEMA_VERSION = 2
 _READABLE_SCHEMA_VERSIONS = frozenset((1, SIDECAR_SCHEMA_VERSION))
+_LINEAGE_MARKERS = frozenset({
+    "canonical.progress.timer", "canonical.resources.save_count",
+    *(f"canonical.characters.{name}.exp" for name in
+      ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")),
+})
 
 
 class SidecarError(SaveconvError):
@@ -151,7 +156,6 @@ def _mapping(value: object, label: str) -> dict[str, object]:
     return cast(dict[str, object], value)
 
 
-
 def validate_sidecar_text(value: str, label: str) -> str:
     """Reject JSON lone surrogates before a capture reaches UTF-8 report serialization."""
 
@@ -160,6 +164,24 @@ def validate_sidecar_text(value: str, label: str) -> str:
     except UnicodeEncodeError as exc:
         raise SidecarError(f"sidecar {label} must be valid Unicode text") from exc
     return value
+
+
+def _validate_text_tree(value: object) -> None:
+    """Validate all input text, including metadata keys and optional story records."""
+
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, str):
+            validate_sidecar_text(item, "text")
+        elif isinstance(item, dict):
+            mapping = cast(dict[str, object], item)
+            for key in mapping:
+                validate_sidecar_text(key, "metadata key")
+            pending.extend(mapping.values())
+        elif isinstance(item, list):
+            pending.extend(cast(list[object], item))
+
 
 def _string(mapping: dict[str, object], key: str, label: str) -> str:
     value = mapping.get(key)
@@ -187,6 +209,8 @@ def _value(mapping: dict[str, object], key: str) -> str | int:
 def _parse_lineage(raw: object) -> dict[str, int]:
     lineage = _mapping(raw, "lineage")
     for key, value in lineage.items():
+        if key not in _LINEAGE_MARKERS:
+            raise SidecarError(f"sidecar lineage has unknown marker {key!r}")
         if type(value) is not int or value < 0:
             raise SidecarError(f"sidecar lineage.{key} must be a non-negative integer")
     return cast(dict[str, int], lineage)
@@ -244,6 +268,7 @@ def _parse_entry(raw: object) -> SidecarCapture:
 def parse_sidecar_document(payload: object) -> SidecarDocument:
     """Validate untrusted JSON and return a sidecar document."""
 
+    _validate_text_tree(payload)
     document = _mapping(payload, "document")
     if document.get("schema") != SIDECAR_SCHEMA_ID:
         raise SidecarError(f"sidecar schema must be {SIDECAR_SCHEMA_ID!r}")

@@ -117,5 +117,135 @@
       "skipped": 1034,
       "branch_coverage_percent": 100.0
     }
+  },
+  "round_2": {
+    "date": "2026-10-20",
+    "review": "local-data/runtime-probe/m17-review2/findings.json",
+    "fix_evidence": "local-data/runtime-probe/m17-fixes2/results.md",
+    "findings": [
+      {
+        "id": "M17-R2-01",
+        "fix": "Bound captured 0x1FB replaces the planned marker and suppresses M13 cycle initialization. Matching template cycles keep history OR/progress replacement; different cycles replace every captured cycle-reset region and explicitly report adoption.",
+        "before": {
+          "marker": "4F",
+          "arena_species": 0,
+          "ds_area_stage": 0,
+          "different_owned_bytes": {
+            "minimap": 1529,
+            "area_registry": 13,
+            "arena": 49,
+            "ds_areas": 31
+          }
+        },
+        "after": {
+          "marker": "4F",
+          "arena_species": 3,
+          "ds_area_stage": 2,
+          "different_owned_bytes": {
+            "minimap": 0,
+            "area_registry": 0,
+            "arena": 0,
+            "ds_areas": 0
+          }
+        },
+        "tests": [
+          "test_bound_marker_replaces_template_and_cross_cycle_history",
+          "test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template",
+          "test_native_ds_ngplus_return_onto_fair_template_restores_every_captured_cycle_region",
+          "test_new_game_plus_clock_reset_refuses_a_pre_start_capture"
+        ],
+        "qualification": "The existing timer-regression lineage rule is unchanged. Marked cycles are not uniquely numbered; captures without event evidence retain the conservative prior guard."
+      },
+      {
+        "id": "M17-R2-02",
+        "fix": "Parse only known lineage marker names and non-negative integers; reject malformed Unicode in the entire input tree, including metadata. Serialize staged reports with escaped text.",
+        "before": "Discovered auto/required with JSON report crashed with UnicodeEncodeError in both directions.",
+        "after": "Both directions: auto warns/ignores and exits 0; required/explicit refuse with exit 2; off and no-report controls succeed. No traceback in ten reproduction cases.",
+        "tests": [
+          "test_parse_rejects_malformed_documents",
+          "test_malformed_discovered_payload_warns_or_refuses_by_mode",
+          "test_json_report_escapes_unencodable_input_text_without_losing_it"
+        ]
+      },
+      {
+        "id": "M17-R2-03",
+        "fix": "Validate native name encoding, capacity and embedded terminators on both original and exported values. Restoration independently refuses embedded NUL.",
+        "before": "A\\0B claimed restored in auto/required while the output decoded as A.",
+        "after": "Auto warns/ignores and retains Crono; required refuses cleanly; off retains Crono.",
+        "tests": [
+          "test_names_require_native_encoding_capacity_and_no_terminator",
+          "test_malformed_discovered_payload_warns_or_refuses_by_mode",
+          "test_restoration_keeps_planned_value_when_entry_cannot_be_restored"
+        ]
+      }
+    ],
+    "regression_probes": {
+      "round1": "targeted keys/Arena/malformed/header reproductions, identity/lineage/wrap controls, native stack counts and plan API replayed successfully",
+      "round2_variations": 375,
+      "record_boundaries": 96,
+      "malformed_modes": 116,
+      "cycle_controls": 16,
+      "api_preservation": {
+        "attempts": 792,
+        "converted": 450,
+        "refused": 342,
+        "exceptions": 0
+      },
+      "cli_preservation": {
+        "attempts": 198,
+        "converted": 42,
+        "refused": 156,
+        "tracebacks": 0
+      },
+      "five_roundtrips": {
+        "attempts": 184,
+        "completed": 178,
+        "existing_refusals": 6,
+        "continued_drift": 0
+      },
+      "mutation_sweeps": [
+        {
+          "seed": "0x17102026",
+          "converted": 692,
+          "refused": 1308,
+          "exceptions": 0
+        },
+        {
+          "seed": "0x20261020",
+          "converted": 706,
+          "refused": 1294,
+          "exceptions": 0
+        }
+      ],
+      "intentional_probe_update": "The original cycle-controls assertion expected cross-cycle captures to be skipped. Its failure log is retained, and the replay now asserts captured marker and exact owned progress, with adoption reasons."
+    },
+    "release_check": {
+      "passed": 1026,
+      "failed": 0,
+      "unavailable": 8,
+      "campaign_frozen_outputs": 84,
+      "campaign_changed_outputs": 0
+    },
+    "output_revisions": [],
+    "output_revision_reason": "All 84 frozen campaign output hashes still match; no manifest rebuild.",
+    "t0": {
+      "ruff": "pass",
+      "basedpyright": "0 errors, 0 warnings",
+      "xenon": "pass: absolute C, modules B, average A",
+      "with_local_data": {
+        "passed": 3518,
+        "skipped": 5,
+        "branch_coverage_percent": 100.0
+      },
+      "without_local_data": {
+        "passed": 2488,
+        "skipped": 1035,
+        "branch_coverage_percent": 100.0
+      }
+    },
+    "limitations": [
+      "Offline checks only; no new emulator load/save/gameplay or native Windows execution.",
+      "An auxiliary CLI matrix replay initially retained the old review2 output path and rewrote 115 generated CLI artifacts. It was corrected and rerun under fixes2. The review findings and all 14 hash-listed review files remain intact; source payload hashes were unchanged. Former bytes of the rewritten generated reports cannot be certified. Audit: local-data/runtime-probe/m17-fixes2/output-path-correction.json."
+    ]
   }
 }

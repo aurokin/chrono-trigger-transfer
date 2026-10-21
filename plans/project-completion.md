@@ -158,7 +158,10 @@ that the converter reads, never an emulator state.
   *T1 follow-up (Oct 21, third batch):* `CF` 7/7, `D3` 10/10 and `D5` 7/7,
   including both native stash round trips; paired conversions assert source vehicle
   fields. All T1: 467 pass, three existing skips, including 69 native movie checks.
-  No converter or comparison-policy change; D6 remains in progress.
+  No converter or comparison-policy change; D6 remains in progress. An independent audit
+  of the `CF`, `D3` and `D5` saves (played by a GPT-6-Sol agent) passed: native inputs
+  only, intact freezes and hash lineage, clean reloads, JIT off, and each at its SNES
+  pair's counter, map and tile.
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

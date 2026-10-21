@@ -141,7 +141,8 @@ that the converter reads, never an emulator state.
   *Progress (Oct 19):* native DS saves frozen at `6F`, `78`, `7B` and `7E` (Nizbel beaten,
   End of Time pad as in the SNES `7E` save; a fresh reload is exact apart from the eight
   load-zeroed character bytes) and `88` (Magus's Castle entrance, where the SNES `88` save
-  stands); `9F` onward is being played.
+  stands); *Oct 21:* `9F`, `AB`, `BD`, `CF`, `D3` and `D5` frozen and reload-checked too;
+  `D6` is being played.
   *T1 follow-up (Oct 20):* all five new pairs pass (32/32 original checks). Movie
   history ORs traced story movies, End of Time copies/modes are classified as route
   residue, and equivalent DS key lists retain holes. All T1: 430 pass, three existing

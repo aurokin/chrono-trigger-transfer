@@ -40,9 +40,9 @@ for those families). None admits arbitrary saves at the same chapter or map.
 The campaign profiles do: they carry the whole story state of any world or save-point
 save, including the Epoch ([record](../implementation/epoch-state-validation.md)), and
 pass the T1 [differential](../implementation/campaign-differential-validation.md) on all
-33 paired native world saves and the original 11 field pairs. The added Ocean Palace
-`BD` field pair has two strict native mode/entrance byte failures. Seven M15 additions
-pass, including the new `9F` and `AB` world pairs
+33 paired native world saves and all 12 field pairs. Eight M15 additions pass,
+including the new `9F`/`AB` world pairs and Ocean Palace `BD` field pair after the
+ROM-backed classification of six route bytes on all save-point field maps
 ([findings](../implementation/campaign-differential-validation.md#three-more-m15-pairs-october-21)).
 Converted outputs pass automated load, save and
 reload in both directions at 17 paired points and 15 late public points through `D5`

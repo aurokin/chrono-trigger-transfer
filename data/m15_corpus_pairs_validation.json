@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-10-21",
   "milestone": "M15",
-  "status": "Five earlier M15 pairs pass; 9F and AB pass; BD has two strict T1 failures in route-sensitive DS field metadata.",
+  "status": "All eight M15 pairs pass T1, including 9F, AB and BD; ROM-backed field route-residue classification covers every save-point field map. Converter unchanged.",
   "target_snapshot": {
     "progress_path": "local-data/runtime-probe/m15-native-ds/progress.json",
     "entries_at_start": 31,
@@ -1731,10 +1731,10 @@
       },
       "native_difference_classification": "Independent public SNES route: party order, key inventory and event history differ; event bytes are recorded but not individually qualified.",
       "t1": {
-        "passed": 3,
-        "failed": 2,
+        "passed": 5,
+        "failed": 0,
         "ds_to_snes": "pass",
-        "snes_to_ds": "fails native DS mode and entrance bytes on both templates",
+        "snes_to_ds": "pass on both templates under the generic ROM-backed field route-residue classification",
         "snes_round_trip": "not parameterized for field pairs",
         "ds_round_trip": "not parameterized for field pairs"
       }
@@ -1775,7 +1775,7 @@
       }
     },
     "end_of_time_mode": {
-      "classification": "resolved: route residue, only map 0x1D0; converter rule unchanged",
+      "classification": "resolved: route residue; October 21 ROM extension covers every save-point field map; converter rule unchanged",
       "counter": "0x7E",
       "native_mode_bytes": {
         "0x204A": "0x03",
@@ -1795,9 +1795,10 @@
         54,
         24
       ],
-      "note": "Saved world block is copied then fresh field load overwrites entrance at 020FE728 and modes at 02100494 before dispatch; Atel_0283 pillars/bucket use explicit map destinations. T1 excludes only 0x204A/0x2050/0x2052..0x2055 on map1D0; primary/source tuples, 0x2129 and all other comparisons remain exact. M12 #7/#14 previously played converted End of Time; no new T2/T3.",
+      "note": "Saved world block is copied, then fresh field load overwrites entrance at 020FE728 and modes at 02100494 before dispatch. The October 21 trace proves neither initializer has a map/mode bypass before these overwrites, generalizing the original map1D0-only T1 classification to all save-point field maps. T1 excludes only 0x204A/0x2050/0x2052..0x2055 there; source tuples, 0x2129 and all other comparisons remain unchanged. M12 #7/#14 previously played converted End of Time; no new T2/T3.",
       "evidence": [
         "data/ds_end_of_time_route_residue.json",
+        "data/ds_field_route_residue.json",
         "data/playthrough_results.json",
         "tests/games/chrono_trigger/test_campaign_differential.py::test_snes_field_save_converts_to_ds_with_native_world_bytes"
       ]
@@ -1828,7 +1829,7 @@
       ]
     },
     "ocean_palace_field_metadata": {
-      "classification": "route-sensitive native DS field metadata; no converter rule changed pending a source-backed policy",
+      "classification": "resolved: generic save-point field route residue; converter unchanged",
       "counter": "0xBD",
       "map": "0x194",
       "primary_tile": [
@@ -1855,28 +1856,31 @@
         "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
         "local-data/runtime-probe/m15-native-ds/s32-reload-report.json",
         "src/saveconv/games/chrono_trigger/planners/campaign_story.py::_ds_world_writes",
-        "data/campaign_smoke_results.json#/field/late"
+        "data/campaign_smoke_results.json#/field/late",
+        "data/ds_field_route_residue.json",
+        "data/playthrough_results.json"
       ],
-      "note": "Both game-written DS saves retain 2/0 and entrance (8,11) through a fresh load/resave; the reloaded save qualifies with only eight known character-byte clears. SNES source has tertiary (8,11), but a fresh DS load changes tertiary to primary (10,23) while keeping the entrance copy. Map 0x194 has no derived world entrance. The prior SNES-to-DS smoke for this SNES source booted, moved and reloaded. Exact native-byte T1 still fails on both early and late templates; choosing a map-specific derivation or a comparison exception needs policy and stronger ROM/runtime evidence."
+      "note": "Both game-written DS saves retain 2/0 and entrance (8,11) through a fresh load/resave; the reloaded save qualifies with only eight known character-byte clears. The source tertiary (8,11) becomes primary (10,23) on fresh DS load. ROM control flow now proves every save-point field map, including 0x194, runs 0210F530 -> 020FDC98 with unconditional entrance and mode overwrites before 020FDD1E dispatch. Only the six route bytes are excluded from field T1; 0x2129, all source tuples and all other assertions remain unchanged. BD passes on both templates with no converter change. M12 #12/#13 already loaded, saved, reloaded and played converted Ocean Palace saves; no new T2/T3 was run."
     }
   },
   "verification": {
     "t1_all": {
-      "passed": 446,
-      "failed": 2,
+      "passed": 448,
+      "failed": 0,
       "skipped": 3,
-      "native_movie_rule_cases_included": 66
+      "native_movie_rule_cases_included": 66,
+      "output": "local-data/rom-analysis/m15-t1-field-20261021/t1-after.txt"
     },
     "t1_new_pairs": {
-      "passed": 19,
-      "failed": 2,
-      "scope": "Three named pairs: 9F 8/8, AB 8/8, BD 3/5 including movie checks; original paired assertions 16 pass and 2 fail at BD."
+      "passed": 21,
+      "failed": 0,
+      "scope": "Three named pairs: 9F 8/8, AB 8/8, BD 5/5 including movie checks; original paired assertions 18/18 pass."
     },
     "not_verified": [
       "T2/T3 conversions of the three new DS sources",
       "late first-cycle targets after BD",
       "complete bit-by-bit route classification for public SNES pairs",
-      "Ocean Palace mode/entrance byte policy and semantic equivalence of both conversions"
+      "New dynamic watchpoints or gameplay for the generic field-load classification; ROM evidence covers only the identified US DS version."
     ],
     "before_t1_all": {
       "passed": 320,
@@ -1892,33 +1896,45 @@
       "cases_passed": 1032,
       "cases_failed": 0,
       "cases_unavailable": 8,
-      "output": "local-data/runtime-probe/m15-corpus2/release-check.json"
+      "output": "local-data/runtime-probe/m15-corpus2/release-check2.json",
+      "passed": true,
+      "complete": false,
+      "manifest_rebuild": "scripts/build_campaign_manifest.py regenerated 90 cases byte-identically; converter outputs unchanged.",
+      "note": "Eight cases remain unavailable because their private payloads are absent; zero failed checks."
     },
     "t0": {
       "ruff": "pass",
       "basedpyright": "pass (0 errors, warnings or notes)",
       "xenon": "pass",
       "with_local_data": {
-        "passed": 3540,
-        "failed": 2,
+        "passed": 3542,
+        "failed": 0,
         "skipped": 5,
         "statement_and_branch_coverage": "100.00%",
         "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
-        "note": "The two failures are the strict BD SNES-to-DS native field-byte comparisons."
+        "note": "All checks pass; the two previously failing BD assertions now classify only the six ROM-proven field route bytes.",
+        "output": "local-data/rom-analysis/m15-t1-field-20261021/t0-private.txt"
       },
       "without_local_data": {
         "passed": 2488,
         "failed": 0,
         "skipped": 1059,
         "statement_and_branch_coverage": "100.00%",
-        "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q"
+        "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+        "output": "local-data/rom-analysis/m15-t1-field-20261021/t0-public.txt"
       },
-      "note": "Coverage files were separate /tmp outputs; no private payloads copied into the worktree."
+      "note": "Coverage outputs and test logs are under the main checkout's ignored local-data/rom-analysis/m15-t1-field-20261021/. Only ignored symlinks access private payloads from this worktree; no payload copies."
     },
     "t1_original_five": {
       "passed": 32,
       "failed": 0,
       "scope": "October 20 paired assertions before the three additions; native movie checks counted in t1_all."
+    },
+    "before_field_classification_t1_all": {
+      "passed": 446,
+      "failed": 2,
+      "skipped": 3,
+      "note": "Reproduced October 21 before generalizing the six-byte classification; both failures were BD SNES-to-DS field comparisons."
     }
   },
   "corpus_counts": {

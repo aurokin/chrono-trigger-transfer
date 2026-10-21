@@ -7,9 +7,10 @@ tier T1 in [process.md](../../plans/process.md).
 
 [`data/sample_corpus.json`](../../data/sample_corpus.json) lists 47 paired native
 points (`03`–`BD`): 33 world pairs, 12 field pairs and two mixed-kind pairs, plus
-74 unpaired SNES saves and 19 public DS slots (66 DS entries in all). Seven M15
-additions pass T1; the eighth, Ocean Palace `BD`, has two strict field-byte failures
-(below). Each pair comes from two independent playthroughs.
+74 unpaired SNES saves and 19 public DS slots (66 DS entries in all). Five M15
+additions from October 20 and all three October 21 additions pass T1, including
+Ocean Palace `BD` under the ROM-backed field route-residue classification below.
+Each pair comes from two independent playthroughs.
 
 [`test_campaign_differential.py`](../../tests/games/chrono_trigger/test_campaign_differential.py)
 runs the `campaign_experimental` profiles through the real conversion pipeline:
@@ -28,9 +29,9 @@ runs the `campaign_experimental` profiles through the real conversion pipeline:
 
 The original October 16 run passed all 201 checks. The October 20 run first reproduced
 47 failures; after its M15 fixes it passed 430 checks with three existing skips.
-With the three October 21 pairs, T1 has 446 passes, two `BD` failures and three
-existing skips, including 66 native movie-rule checks. Sources past `6C` were
-refused at first; the gate later moved to `D6` (see [Late game](#late-game-counters-past-6c)).
+With the three October 21 pairs and the generic field-load classification, T1 has
+448 passes and three existing skips, including 66 native movie-rule checks. Sources
+past `6C` were refused at first; the gate later moved to `D6` (see [Late game](#late-game-counters-past-6c)).
 
 ## Findings
 
@@ -97,8 +98,8 @@ boss stays defeated, that a door stays open) are not exercised by T2.
 
 ## Late game (counters past `6C`)
 
-M15 now supplies passing first-cycle DS pairs at `6F`, `78`, `7B`, `7E`, `88`, `9F`
-and `AB`; `BD` remains a strict field-byte mismatch (below). Earlier late-game support rests
+M15 now supplies passing first-cycle DS pairs at `6F`, `78`, `7B`, `7E`, `88`, `9F`,
+`AB` and `BD`. Earlier late-game support rests
 on three other sources of evidence:
 
 - **The derived DS bytes from the DS ROM** (see [Derived DS bytes](#derived-ds-bytes)):
@@ -140,14 +141,14 @@ settle the initial failures ([outcomes](../../data/m15_corpus_pairs_validation.j
   for `0x20AC` alone: a watched-movie log retains later movies already seen on the
   template, including earlier cycles. The early template contributes no later movies,
   so its outputs also equal native exactly. Every other byte retains full equality.
-- **End of Time, map `1D0` only:** classify `0x204A`, `0x2050` and `0x2052..55` as
-  route residue. Native `7E` retains Mystic Mountains `(49,88)` and modes `3/2`;
+- **End of Time (October 20 scope, extended below):** classify `0x204A`, `0x2050`
+  and `0x2052..55` as route residue. Native `7E` retains Mystic Mountains `(49,88)` and modes `3/2`;
   the converter keeps its played rule `(54,24)`, `2/0`. Fresh load copies the saved
   world block, then `020FE728` overwrites the entrance and `02100494` clears the
   modes before dispatch. Atel_0283 has no reader of those bytes; pillars and bucket
   issue explicit map/tile warps ([ROM trace](../../data/ds_end_of_time_route_residue.json)).
-  Primary/source tuples, latch `0x2129`, and all other maps remain exact. M12 #7 and
-  #14 already played converted End of Time saves successfully
+  That change kept primary/source tuples, latch `0x2129`, and all other maps exact.
+  M12 #7 and #14 already played converted End of Time saves successfully
   ([results](../../data/playthrough_results.json)); no new T2/T3 was run here.
 - **Key-list hole at `88`:** keep the template's whole key-list bytes when its
   ordered `(ID,count)` entries, ignoring empty entries, already equal the planned
@@ -169,22 +170,35 @@ counter, primary map and tile. The DS `BD` entry is the second, reload-qualified
 save. Independent party orders, keys and event histories differ; the complete
 event offsets and hashes are in [the record](../../data/m15_corpus_pairs_validation.json).
 
-T1 passes 8/8 checks at `9F` and `AB`. At `BD`, three pass and two fail: SNES → DS
-onto both the earliest and latest templates carries the source state, but fails
-the exact native DS comparison at modes `0x204A/0x2050` and entrance copies
-`0x2052..0x2055`. Native DS saves before and after a fresh reload hold modes
-`2/0` and entrance `(8,11)`; the converter writes `3/2` and keeps each template's
-entrance because map `194` has no derived world entrance. The SNES source's
-tertiary tile is `(8,11)`, while a DS fresh load changes its tertiary tuple to
-the primary tile `(10,23)` and retains the entrance copy. These are
-route-sensitive field bytes; the existing comparison remains strict. A source-backed
-rule or a comparison exception needs a policy decision and stronger evidence.
-The earlier SNES → DS Ocean Palace [load smoke](../../data/campaign_smoke_results.json)
-booted, moved and reloaded; the three new DS sources were not run through T2/T3.
+T1 passes 8/8 checks at `9F` and `AB` and 5/5 at `BD`, including native movie
+checks. Initially both `BD` SNES → DS conversions failed exact comparison at
+`0x204A/0x2050` and `0x2052..0x2055`: native DS holds modes `2/0` and entrance
+`(8,11)`, while the converter writes `3/2` and retains each template's entrance
+because map `194` has no derived world entrance.
 
-The release manifest now has 90 campaign cases. The release check reports 1,032
-passes, zero failures and eight unavailable cases; it freezes converter outputs,
-not native equivalence at the `BD` bytes.
+The [October 21 ROM extension](../../data/ds_field_route_residue.json) establishes
+that these six bytes are route residue on **every save-point field map**:
+ARM9 `0202EC34` copies the saved world block through `0210173C`, then `0202EC38`
+calls `0210F530`. The complete initializer has no conditional branch and always
+calls `020FDC98` at `0210F608`. Its straight-line entry calls `020FE728` at
+`020FDCCA` to replace active entrance coordinates from the primary tile, and
+`02100494` at `020FDCD2` to zero active modes. Neither call has a map- or
+saved-mode-dependent bypass; the intervening helper's coordinate-sign branches
+rejoin before return. Mode dispatch at `020FDD1E` follows both overwrites. This
+covers Ocean Palace `194` as well as End of Time `1D0` in the identified US ROM.
+
+T1 therefore excludes only those six bytes on all save-point field pairs. It
+retains the existing `0x2129` assertion and prison outlier, every source location
+tuple, events, derived bytes and all other comparisons. The converter is
+unchanged. Converted Ocean Palace saves already loaded, saved, reloaded and
+played in M12 #12/#13; no new T2/T3 was run on these three DS sources. This
+classification concerns fresh field loads, not arbitrary live transitions or
+unexamined ROM versions, and does not require later saves to serialize identical
+route bytes.
+
+The rebuilt release manifest remains byte-identical with 90 campaign cases. The
+release check reports 1,032 passes, zero failures and eight unavailable cases;
+`passed` is true and `complete` is false because those payloads are absent.
 
 ## Derived DS bytes
 
@@ -206,7 +220,7 @@ conditions:
 | `0x2166` | Bits 0, 1, 3 from `0C`, `33`, `A2` or on worlds `1F1`, `1F2`, `1F4` (the minimap loader; `9F` off `1F4` keeps the template's); bit 2 with `0x199&04` or `0x0A8&40`; bit 4 with `0x0AF&20`; bit 5 with `0x1A3&80` |
 
 - **Native check:** the original October 17 rules were checked on 58 native DS saves.
-  The movie rule now passes all 63: 44 first-cycle saves equal native from a blank
+  The movie rule now passes all 66: 47 first-cycle saves equal native from a blank
   template; all 19 New Game+ saves contain the derived bits and remain unchanged
   when used as their own template. The other original-byte checks are unchanged.
 - **What the bands got wrong:** Ayla's and Magus's Extras unlocks were never set; the
@@ -235,9 +249,9 @@ that from the ROM for 268 field maps
 (`src/saveconv/data/ds_world_entrances.json`). The End of Time and the Factory use
 native recorded values. Script-only areas keep the template's copies, with a warning.
 
-- **T1:** the original 11 native field pairs pass in both directions. The added
-  Ocean Palace `BD` pair has the two mode/entrance failures above. The earlier
-  exceptions remain the six End of Time route bytes and native prison `0x2129 = 00`.
+- **T1:** all 12 native field pairs pass in both directions. The six mode/entrance
+  route bytes are excluded for every save-point field map by the generic ROM load
+  path above; the existing native prison `0x2129 = 00` outlier remains unchanged.
 - **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads off the save-point
   tile because the native DS source was itself recorded one tile off it; it loads the
   same way on DS. Both ROMs test the same save-point tile at all 35 shared save points

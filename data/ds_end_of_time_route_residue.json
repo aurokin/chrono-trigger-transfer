@@ -190,5 +190,10 @@
     "data/playthrough_results.json",
     "src/saveconv/data/ds_world_entrances.json",
     "docs/implementation/campaign-differential-validation.md"
-  ]
+  ],
+  "scope_extension": {
+    "date": "2026-10-21",
+    "evidence": "data/ds_field_route_residue.json",
+    "decision": "The generic initializer has no map/mode bypass before either overwrite; the six-byte T1 field classification now covers every save-point field map, including Ocean Palace 0x194. The October 20 decision and limits above are retained as historical scope."
+  }
 }

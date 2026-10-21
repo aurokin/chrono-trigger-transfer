@@ -27,8 +27,8 @@ native first-cycle DS run of the late game.
   77 unpaired SNES saves and 19 public DS slots. Five M15 pairs through `88` pass after
   [T1 fixes](../docs/implementation/campaign-differential-validation.md#m15-first-cycle-pairs-october-20), with the approved movie-log and End of Time comparison rules.
   *Progress (Oct 21):* 47 pairs (33 world, 12 field, two mixed), 74 unpaired SNES
-  saves and 19 public DS slots. `9F` and `AB` pass T1; `BD` has two exact native
-  field-byte failures pending a mode/entrance policy.
+  saves and 19 public DS slots. `9F`, `AB` and `BD` pass T1; ROM control flow
+  establishes that six mode/entrance bytes are route residue on all save-point field maps.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -147,9 +147,10 @@ that the converter reads, never an emulator state.
   residue, and equivalent DS key lists retain holes. All T1: 430 pass, three existing
   skips, including 63 native movie checks. [Evidence](../data/m15_corpus_pairs_validation.json).
   *T1 follow-up (Oct 21):* `9F` and `AB` pass all eight checks each; `BD` passes
-  three and fails two exact DS field mode/entrance comparisons. All T1: 446 pass,
-  two fail, three existing skips, including 66 native movie checks. The strict
-  comparison and converter rule remain unchanged pending a source-backed policy.
+  all five. All T1: 448 pass, three existing skips, including 66 native movie checks.
+  The [generic ROM load path](../data/ds_field_route_residue.json) overwrites six
+  saved mode/entrance bytes before dispatch on every save-point field map. T1
+  classifies those bytes as route residue; `0x2129` and the converter remain unchanged.
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

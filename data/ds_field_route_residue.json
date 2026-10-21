@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "date": "2026-10-21",
+  "decision": "For every save-point field save, T1 classifies 0x204A, 0x2050 and 0x2052..0x2055 as route residue. The fresh-load initializer overwrites their active copies before mode dispatch without a map- or saved-mode-dependent bypass. Keep the converter unchanged, the existing 0x2129 assertion (including its recorded prison outlier), and every other comparison. World-save comparisons are unchanged.",
+  "extends": "data/ds_end_of_time_route_residue.json",
+  "sources": {
+    "rom": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    "arm9_decompressed_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+    "overlay2_decompressed_sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae",
+    "partial_trace": {
+      "path": "local-data/rom-analysis/m15-t1-field-20261021/static-trace.txt",
+      "original_sha256": "8453dd1484313d3d03aa1833afd42b60d80d788c3a1765b4ff5252d489b50b3b",
+      "original_bytes": 8794,
+      "method": "Retained the partial trace and verified its overlapping instruction bytes and decoded literals against the hash-checked ROM; appended complete caller/initializer ranges and overwrite helpers."
+    },
+    "extended_trace": {
+      "path": "local-data/rom-analysis/m15-t1-field-20261021/static-trace.txt",
+      "sha256": "b127b6d70637e5bc47564befbe157b5cae6d9b7b9636a81e17ce5a0b3c2f9026",
+      "bytes": 27189
+    },
+    "reproduction": "local-data/rom-analysis/m15-t1-field-20261021/extend_trace.py",
+    "decoder": "Capstone through local-data/runtime-probe/story-stage2-prereq-20260930/trace.py and local-data/rom-analysis/ds-2056/wdis.py"
+  },
+  "control_flow": [
+    {
+      "range": "ARM9 0x0202EB24..0x0202EC9C",
+      "finding": "Generic load initialization. The allocation branch at 0x0202EC04 rejoins at 0x0202EC10; no map or saved-mode comparison gates the consecutive calls at 0x0202EC34 (overlay2 Thumb 0x0210173C), 0x0202EC38 (overlay2 ARM 0x0210F530), and 0x0202EC3C (overlay2 Thumb 0x02101370). The map-mask/state handling at 0x0202EC68..0x0202EC94 is after initialization."
+    },
+    {
+      "range": "overlay2 Thumb 0x0210173C..0x021017A4",
+      "finding": "The bridge copies static 0x020FCBD8/+6/+8..+11 to active+0x27C/+0x282/+0x283..0x286. These are the saved mode and entrance fields; the mapping and serializer are recorded in the October 20 evidence."
+    },
+    {
+      "range": "overlay2 ARM 0x0210F530..0x0210F60C",
+      "finding": "Complete function has no conditional instructions, conditional branches, indirect dispatch or early return. Its initialization calls are unconditional; 0x0210F608 calls Thumb 0x020FDC98 immediately before the only return at 0x0210F60C. No map/mode branch can bypass that call."
+    },
+    {
+      "range": "overlay2 Thumb 0x020FDC98..0x020FDCD2",
+      "finding": "Straight-line entry with unconditional returning helper calls; no conditional branch, map comparison, mode read/dispatch or early return before the entrance call at 0x020FDCCA (0x020FE728) and the mode-reset call at 0x020FDCD2 (0x02100494)."
+    },
+    {
+      "range": "overlay2 Thumb 0x020FE728..0x020FE79E",
+      "finding": "Complete entrance helper has no conditional branch. It reads primary active+0x102/+0x103, masks each to its low byte, multiplies by eight, and writes u16 active+0x283 at 0x020FE760 and active+0x285 at 0x020FE79A. Neither the map nor saved entrance/modes selects this overwrite."
+    },
+    {
+      "range": "overlay2 Thumb 0x020FE7B4..0x020FE866",
+      "finding": "The helper between the entrance and mode-reset calls has coordinate-sign branches at 0x020FE7E4/0x020FE83C; both rejoin within the helper before its sole return. It writes coordinate-derived active+0xE3/+0xE5/+0xE7/+0xE9, not a bypass or map-dependent alternative to the caller's mode reset."
+    },
+    {
+      "range": "overlay2 Thumb 0x02100494..0x021004D2",
+      "finding": "The mode-reset prefix has no branch or saved-mode read. It writes zero to active+0x27C at 0x021004A8 and active+0x282 at 0x021004D2 before any later function logic."
+    },
+    {
+      "range": "overlay2 Thumb 0x020FDD18..0x020FDD2E",
+      "finding": "The caller's mode dispatch reads active+0x27C at 0x020FDD1E, after both overwrites. Its conditional range check at 0x020FDD22 and jump table at 0x020FDD2E cannot select a route around initialization."
+    }
+  ],
+  "scope": {
+    "maps": "Every map reached by a normal fresh save-point field load in this hash-identified US DS ROM, including End of Time 0x1D0 and Ocean Palace 0x194. No map whitelist or saved-mode gate was found in either initializer before the overwrites.",
+    "excluded_offsets": ["0x204A", "0x2050", "0x2052", "0x2053", "0x2054", "0x2055"],
+    "retained": "Source events, all three source location tuples, party/keys/vehicles, native DS derived bytes and the existing 0x2129 field-latch assertion. No converter ownership or normalization changes."
+  },
+  "ocean_palace": {
+    "counter": "0xBD",
+    "map": "0x194",
+    "primary_tile": [10, 23],
+    "native_modes_204A_2050": [2, 0],
+    "converted_modes_204A_2050": [3, 2],
+    "native_entrance_tile": [8, 11],
+    "converted_entrance": "Template's; no world-entrance table entry for 0x194.",
+    "conclusion": "The same unconditional fresh-load overwrites apply to both encodings; these six saved bytes need not equal the independent native route. This does not assert that later saves serialize identical bytes.",
+    "prior_play": "Converted Ocean Palace saves loaded, saved, reloaded and played during M12 #12/#13; data/playthrough_results.json. No new T2/T3 was run for this classification."
+  },
+  "limits": [
+    "Static control-flow evidence on the identified US ROM; no new emulator watchpoint or gameplay session.",
+    "Applies to fresh save-point field loads, not arbitrary live transitions, emulator-state restoration, other save kinds or unexamined ROM versions.",
+    "These bytes still have serializer, load-bridge and runtime world-state readers. The finding is that field initialization replaces the saved values before mode dispatch, not that the fields have no readers.",
+    "The October 20 map-0x1D0-only decision is retained as historical evidence; this record extends its T1 scope. The 0x2129 policy remains unchanged."
+  ]
+}

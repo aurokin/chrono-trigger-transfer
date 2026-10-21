@@ -364,12 +364,10 @@ def test_snes_field_save_converts_to_ds_with_native_world_bytes(
         extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
     )
     checked = _DS_DERIVED
-    # Only map 1D0: these are route residue. Fresh field load overwrites the entrance
-    # (020FE728) and modes (02100494) before dispatch; Atel_0283's pillars/bucket use
-    # explicit destinations. Keep primary/source tuples, 2129 and every other byte exact.
-    # ROM trace: data/ds_end_of_time_route_residue.json; M12 #7/#14 played these outputs.
-    if extract_story_record(native, "ds-raw").locations[0].map_id != 0x1D0:
-        checked = (*checked, 0x2052, 0x2053, 0x2054, 0x2055, 0x204A, 0x2050)
+    # Every save-point field map: 204A/2050 and 2052..2055 are route residue. The
+    # generic initializer unconditionally overwrites entrance (020FE728) and modes
+    # (02100494) before dispatch. Keep primary/source tuples, 2129 and all other checks.
+    # ROM control-flow evidence: data/ds_field_route_residue.json.
     if point.id not in _MODE_OUTLIERS:
         checked = (*checked, 0x2129)
     expected = {offset: native[offset] for offset in checked}

@@ -60,7 +60,7 @@ True state is carried; recomputed bytes are derived for the target or left to th
 ## State check (T1)
 
 [`test_character_invariants.py`](../../tests/games/chrono_trigger/test_character_invariants.py)
-converts all 184 corpus saves (44 native pairs, both sides, 77 unpaired SNES saves and 19
+converts all 187 corpus saves (47 native pairs, both sides, 74 unpaired SNES saves and 19
 public DS slots from `08` to `D6`, with Ayla and Magus joined) onto the earliest native
 template of the other platform. The campaign profile is used, or
 the default profile for the few saves the campaign does not admit. For every joined

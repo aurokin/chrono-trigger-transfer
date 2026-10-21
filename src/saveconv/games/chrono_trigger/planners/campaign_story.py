@@ -112,7 +112,7 @@ _COUNTER: Final[int] = 0x000
 # DS-only story bytes, derived per bit from the condition under which the DS ROM sets it
 # (docs/implementation/campaign-differential-validation.md, "Derived DS bytes"). Every rule
 # reads state the SNES save also holds: the story counter, the joined mask, shared events and
-# the primary map. The movie rule is checked against all 63 native DS corpus saves.
+# the primary map. The movie rule is checked against all 66 native DS corpus saves.
 #
 # 0xD5A/0xD5B: the name-entry mask; 0x20AE: the Extras character unlocks the join path sets
 # (bit 7 untraced, the template's); 0x20AC: the watched-movie log, OR-merged with
@@ -166,7 +166,7 @@ _END_OF_TIME_MODES: Final[tuple[int, ...]] = (2, 0, 0x80)
 # stays 0x01 on every later world-map save of one public SNES playthrough (22 slots, 0x33
 # through 0xD5, data/sample_corpus.json), so the campaign carries it like any other event.
 CAMPAIGN_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED)
-# The highest story counter with corpus evidence (T1 pairs through 0x88; public DS
+# The highest story counter with corpus evidence (T1 pairs through 0xBD; public DS
 # observations and T2 smoke through 0xD6, the final battle). Later sources are refused.
 SUPPORTED_THROUGH: Final[int] = 0xD6
 

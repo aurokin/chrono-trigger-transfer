@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-20",
+  "updated": "2026-10-21",
   "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based. save_kind uses the campaign world-save rule (planners/campaign_story.py CAMPAIGN_ZERO_EVENTS).",
   "points": [
     {
@@ -750,6 +750,57 @@
         "sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
         "save_kind": "world"
       }
+    },
+    {
+      "id": "enhasa_magickingdom_s1",
+      "counter": "0x9F",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie18-MagicKingdom/18 - The Magic Kingdom.srm",
+        "slot": 1,
+        "sha256": "78854f621179d2980692df5e9632b42e56f44203ec15afba5214c3b5fc9af387",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "slot": 1,
+        "sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "enhasa_breaktheseal_s1",
+      "counter": "0xAB",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie19-BreaktheSeal/19 - Break the Seal!.srm",
+        "slot": 1,
+        "sha256": "00a85ee0d38f89233e5786a53bd7ea388e379aa44ddbdf3f11554a2c2b788f51",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "slot": 1,
+        "sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "srm_ocean_palace_s1",
+      "counter": "0xBD",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
+        "slot": 1,
+        "sha256": "e170e5142c3e9e45151a4b0a88d50eae18236089c7ba6edc118fab3aee598f8a",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+        "slot": 1,
+        "sha256": "3ac9baac3ae764e01ebb4ee759ce873076bb9fb5a24efa85dfff8c3b1c388412",
+        "save_kind": "field"
+      }
     }
   ],
   "unpaired": [
@@ -1164,16 +1215,6 @@
       "save_kind": "field"
     },
     {
-      "id": "enhasa_magickingdom_s1",
-      "counter": "0x9F",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
-      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie18-MagicKingdom/18 - The Magic Kingdom.srm",
-      "slot": 1,
-      "sha256": "78854f621179d2980692df5e9632b42e56f44203ec15afba5214c3b5fc9af387",
-      "save_kind": "world"
-    },
-    {
       "id": "srm_zeal_s2",
       "counter": "0x9F",
       "platform": "snes-raw",
@@ -1181,16 +1222,6 @@
       "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave08-zeal/chrono_trigger.srm",
       "slot": 2,
       "sha256": "26882898207d8f8e186ff02cc264b0baf882629b158a1bee4ff3f492f55f8bf0",
-      "save_kind": "world"
-    },
-    {
-      "id": "enhasa_breaktheseal_s1",
-      "counter": "0xAB",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
-      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie19-BreaktheSeal/19 - Break the Seal!.srm",
-      "slot": 1,
-      "sha256": "00a85ee0d38f89233e5786a53bd7ea388e379aa44ddbdf3f11554a2c2b788f51",
       "save_kind": "world"
     },
     {
@@ -1261,16 +1292,6 @@
       "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie22-LavosBeckons/22 - Lavos Beckons.srm",
       "slot": 1,
       "sha256": "ec914d50dde61764c67c0f4fc122cfbfbb008ba0f9063e083417a3e83869eb58",
-      "save_kind": "field"
-    },
-    {
-      "id": "srm_ocean_palace_s1",
-      "counter": "0xBD",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
-      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
-      "slot": 1,
-      "sha256": "e170e5142c3e9e45151a4b0a88d50eae18236089c7ba6edc118fab3aee598f8a",
       "save_kind": "field"
     },
     {

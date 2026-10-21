@@ -86,7 +86,7 @@
     "0x2166": "bit0 counter>=0x0C or on world 0x1F1; bit1 counter>=0x33 or on 0x1F2; bit2 ev[0x199]&0x04 or ev[0x0A8]&0x40; bit3 counter>=0xA2 or on world 0x1F4 (0x9F otherwise ambiguous); bit4 ev[0x0AF]&0x20; bit5 ev[0x1A3]&0x80; bits6-7 0"
   },
   "native_corpus_check": {
-    "scope": "All 63 native DS corpus entries: original 58 (39 first-cycle + 19 public New Game+) plus five M15 first-cycle saves through 0x88. Movie rule checked on every cycle: additions subset of native, and native template never changed; blank template equals native exactly on all 44 first-cycle saves. Other counts below record the original October 17 checks.",
+    "scope": "All 66 native DS corpus entries: original 58 (39 first-cycle + 19 public New Game+) plus eight M15 first-cycle saves through 0xBD. Movie rule checked on every cycle: additions subset of native, and native template never changed; blank template equals native exactly on all 47 first-cycle saves. Other counts below record the original October 17 checks.",
     "match_counts": {
       "x2138": {
         "match": 58,

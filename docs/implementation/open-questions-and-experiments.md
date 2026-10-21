@@ -10,8 +10,8 @@ for experiment design. Updated October 17, 2026.
 
 | Question | What is established | What still needs evidence |
 |---|---|---|
-| Do story scenes play correctly after a conversion? | The campaign profiles carry the whole story state; T1 passed on 27 world pairs; five M15 pairs through `88` expose [T1 blockers](campaign-differential-validation.md#m15-first-cycle-pairs-october-20); T2 through `D6`; the Epoch and one trial stretch played after conversion | The reliability-phase questions in [playthroughs.md](../../plans/playthroughs.md) (M12–M15) |
-| Is the late DS state right on first-cycle saves? | Derived DS bytes follow their DS ROM writers and reproduce all native DS corpus saves | Native first-cycle DS saves past `6C` (M15); the DS cycle marker `0x1FB` under New Game+ (M13) |
+| Do story scenes play correctly after a conversion? | M12's 16 story questions passed; T1 passes on 33 world pairs through `AB`, with two Ocean Palace `BD` field-byte failures ([record](campaign-differential-validation.md#three-more-m15-pairs-october-21)); T2 reaches `D6` | Finish M15's native first-cycle late saves and settle the `BD` mode/entrance policy |
+| Is the late DS state right on first-cycle saves? | Derived DS bytes follow their DS ROM writers and reproduce all 66 native DS corpus saves; first-cycle pairs reach `BD` | Finish native first-cycle targets after `BD` (M15) |
 | Does DS-only content survive a round trip in play? | Every DS-only byte has a stated rule; sidecar restoration is tested offline | Arena, Lost Sanctum and Dimensional Vortex played after a round trip (M14) |
 | What do adjacent DS metadata and late unlock regions mean? | Specific archive patterns, RAM anchors and overlay consumers | `0x0D5C`, `0x0D70`, secondary/tail metadata, late `0x2056..0x20D2` and `0x2110` save semantics; preserve unless separately owned |
 | How broad is name support? | Current visible payload codecs and observed blank-name dialogue fixes | Native DS naming-menu termination/tail rules and broader renderer/encoding cases; see [name-codec validation](name-codec-validation.md) |

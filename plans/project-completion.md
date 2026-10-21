@@ -26,6 +26,9 @@ native first-cycle DS run of the late game.
   *Progress (Oct 20):* manifest expanded to 44 pairs (31 world, 11 field, two mixed),
   77 unpaired SNES saves and 19 public DS slots. Five M15 pairs through `88` pass after
   [T1 fixes](../docs/implementation/campaign-differential-validation.md#m15-first-cycle-pairs-october-20), with the approved movie-log and End of Time comparison rules.
+  *Progress (Oct 21):* 47 pairs (33 world, 12 field, two mixed), 74 unpaired SNES
+  saves and 19 public DS slots. `9F` and `AB` pass T1; `BD` has two exact native
+  field-byte failures pending a mode/entrance policy.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -85,8 +88,8 @@ native first-cycle DS run of the late game.
   *Done (Oct 17):* campaign is the default (user decision); the operator guide covers it;
   versions and cores are declared (`data/declared_versions.json`); an independent session
   reproduced the advertised scope from the docs alone (every documented command worked;
-  its doc and behaviour findings are fixed). The release check reproduces 84 frozen campaign
-  cases (1,026 pass, 8 unavailable on Oct 20). Publishing a release is the user's call.
+  its doc and behaviour findings are fixed). The October 21 release check reproduces
+  90 frozen campaign cases (1,032 pass, 8 unavailable). Publishing a release is the user's call.
 
 ## Reliability phase (from October 17)
 
@@ -143,6 +146,10 @@ that the converter reads, never an emulator state.
   history ORs traced story movies, End of Time copies/modes are classified as route
   residue, and equivalent DS key lists retain holes. All T1: 430 pass, three existing
   skips, including 63 native movie checks. [Evidence](../data/m15_corpus_pairs_validation.json).
+  *T1 follow-up (Oct 21):* `9F` and `AB` pass all eight checks each; `BD` passes
+  three and fails two exact DS field mode/entrance comparisons. All T1: 446 pass,
+  two fail, three existing skips, including 66 native movie checks. The strict
+  comparison and converter rule remain unchanged pending a source-backed policy.
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

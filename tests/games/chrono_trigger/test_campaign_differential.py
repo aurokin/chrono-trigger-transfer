@@ -433,7 +433,7 @@ _NATIVE_DS = [(point.id, point.ds) for point in _CORPUS.points] + [
 
 @pytest.mark.parametrize(("name", "save"), _NATIVE_DS, ids=[name for name, _ in _NATIVE_DS])
 def test_movie_rule_matches_all_native_ds_cycles(name: str, save: CorpusSave) -> None:
-    """All original 58 DS saves plus the five M15 saves, including earlier-cycle history."""
+    """All original 58 DS saves plus eight M15 saves, including earlier-cycle history."""
 
     native = save.slot_bytes(_file(save))
     source = extract_story_record(native, "ds-raw")

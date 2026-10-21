@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "date": "2026-10-20",
+  "date": "2026-10-21",
   "milestone": "M15",
-  "status": "passed: five M15 pairs; traced movie-log OR, End of Time route classification, equivalent key-list preservation",
+  "status": "Five earlier M15 pairs pass; 9F and AB pass; BD has two strict T1 failures in route-sensitive DS field metadata.",
   "target_snapshot": {
     "progress_path": "local-data/runtime-probe/m15-native-ds/progress.json",
     "entries_at_start": 31,
@@ -13,7 +13,7 @@
       "m15-7E-native-reloaded",
       "m15-88-native"
     ],
-    "note": "Only targets logged when this work started; intermediate checkpoints excluded."
+    "note": "Original October 20 five-target snapshot; intermediate checkpoints excluded."
   },
   "points": [
     {
@@ -714,6 +714,1030 @@
         "snes_round_trip": "pass",
         "ds_round_trip": "pass (including exact native key-list bytes without sidecar)"
       }
+    },
+    {
+      "id": "enhasa_magickingdom_s1",
+      "counter": "0x9F",
+      "snes_path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie18-MagicKingdom/18 - The Magic Kingdom.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1F4",
+        "tile": [
+          79,
+          72
+        ]
+      },
+      "roster_and_joined_equal": false,
+      "joined_equal": true,
+      "native_event_values": {
+        "0x001": {
+          "snes": "0x0C",
+          "ds": "0x00"
+        },
+        "0x002": {
+          "snes": "0xFA",
+          "ds": "0x02"
+        },
+        "0x003": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x004": {
+          "snes": "0xFD",
+          "ds": "0x95"
+        },
+        "0x005": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x006": {
+          "snes": "0x7F",
+          "ds": "0x00"
+        },
+        "0x007": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x008": {
+          "snes": "0xDF",
+          "ds": "0x00"
+        },
+        "0x00A": {
+          "snes": "0xF8",
+          "ds": "0xE0"
+        },
+        "0x00B": {
+          "snes": "0x0E",
+          "ds": "0x08"
+        },
+        "0x00D": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x00F": {
+          "snes": "0xC3",
+          "ds": "0x80"
+        },
+        "0x010": {
+          "snes": "0x7F",
+          "ds": "0x0E"
+        },
+        "0x011": {
+          "snes": "0x7F",
+          "ds": "0x07"
+        },
+        "0x014": {
+          "snes": "0xE0",
+          "ds": "0x00"
+        },
+        "0x015": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x016": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x017": {
+          "snes": "0x6F",
+          "ds": "0x4E"
+        },
+        "0x018": {
+          "snes": "0x0F",
+          "ds": "0x00"
+        },
+        "0x01E": {
+          "snes": "0xF8",
+          "ds": "0x00"
+        },
+        "0x01F": {
+          "snes": "0x47",
+          "ds": "0x42"
+        },
+        "0x051": {
+          "snes": "0x00",
+          "ds": "0x03"
+        },
+        "0x052": {
+          "snes": "0xC8",
+          "ds": "0x05"
+        },
+        "0x054": {
+          "snes": "0x09",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x65",
+          "ds": "0x25"
+        },
+        "0x05A": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x05D": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x05E": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x063": {
+          "snes": "0xEE",
+          "ds": "0xAE"
+        },
+        "0x064": {
+          "snes": "0x00",
+          "ds": "0x04"
+        },
+        "0x070": {
+          "snes": "0x21",
+          "ds": "0x00"
+        },
+        "0x071": {
+          "snes": "0x6E",
+          "ds": "0x29"
+        },
+        "0x0A0": {
+          "snes": "0x3C",
+          "ds": "0x20"
+        },
+        "0x0A1": {
+          "snes": "0x33",
+          "ds": "0x23"
+        },
+        "0x0A3": {
+          "snes": "0xFE",
+          "ds": "0x7E"
+        },
+        "0x0A4": {
+          "snes": "0xC1",
+          "ds": "0x41"
+        },
+        "0x0A6": {
+          "snes": "0x07",
+          "ds": "0x05"
+        },
+        "0x0A9": {
+          "snes": "0x7E",
+          "ds": "0x1E"
+        },
+        "0x0AC": {
+          "snes": "0x7F",
+          "ds": "0x7E"
+        },
+        "0x0AD": {
+          "snes": "0xDD",
+          "ds": "0xD1"
+        },
+        "0x0AE": {
+          "snes": "0xED",
+          "ds": "0x2D"
+        },
+        "0x0D5": {
+          "snes": "0x03",
+          "ds": "0x01"
+        },
+        "0x0D8": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0E1": {
+          "snes": "0x62",
+          "ds": "0x02"
+        },
+        "0x0E2": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x0EC": {
+          "snes": "0xE3",
+          "ds": "0xE1"
+        },
+        "0x0ED": {
+          "snes": "0xDF",
+          "ds": "0xC0"
+        },
+        "0x0EE": {
+          "snes": "0x0D",
+          "ds": "0x09"
+        },
+        "0x0F2": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x0F3": {
+          "snes": "0xF8",
+          "ds": "0xF0"
+        },
+        "0x0F6": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0FE": {
+          "snes": "0xF6",
+          "ds": "0x08"
+        },
+        "0x0FF": {
+          "snes": "0x97",
+          "ds": "0x96"
+        },
+        "0x130": {
+          "snes": "0xD8",
+          "ds": "0x00"
+        },
+        "0x131": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x136": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x140": {
+          "snes": "0x7F",
+          "ds": "0x01"
+        },
+        "0x142": {
+          "snes": "0x51",
+          "ds": "0x40"
+        },
+        "0x144": {
+          "snes": "0x38",
+          "ds": "0x00"
+        },
+        "0x166": {
+          "snes": "0x01",
+          "ds": "0x75"
+        },
+        "0x168": {
+          "snes": "0x09",
+          "ds": "0x27"
+        },
+        "0x16A": {
+          "snes": "0x03",
+          "ds": "0x0C"
+        },
+        "0x16C": {
+          "snes": "0x03",
+          "ds": "0x01"
+        },
+        "0x190": {
+          "snes": "0x47",
+          "ds": "0x77"
+        },
+        "0x191": {
+          "snes": "0xC8",
+          "ds": "0xCD"
+        },
+        "0x192": {
+          "snes": "0xFF",
+          "ds": "0x18"
+        },
+        "0x198": {
+          "snes": "0x9F",
+          "ds": "0x1F"
+        },
+        "0x199": {
+          "snes": "0xBE",
+          "ds": "0xAE"
+        },
+        "0x19A": {
+          "snes": "0x46",
+          "ds": "0x47"
+        },
+        "0x19B": {
+          "snes": "0xC8",
+          "ds": "0x80"
+        },
+        "0x19C": {
+          "snes": "0x2B",
+          "ds": "0x28"
+        },
+        "0x1A2": {
+          "snes": "0x35",
+          "ds": "0x01"
+        },
+        "0x1A4": {
+          "snes": "0x06",
+          "ds": "0x00"
+        },
+        "0x1AE": {
+          "snes": "0xFF",
+          "ds": "0xB7"
+        },
+        "0x1D1": {
+          "snes": "0x18",
+          "ds": "0x10"
+        },
+        "0x1D3": {
+          "snes": "0x0D",
+          "ds": "0x00"
+        },
+        "0x1F3": {
+          "snes": "0x00",
+          "ds": "0x10"
+        }
+      },
+      "native_difference_classification": "Independent public SNES route: party order, key inventory and event history differ; event bytes are recorded but not individually qualified.",
+      "t1": {
+        "passed": 8,
+        "failed": 0,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "pass (earliest and latest templates)",
+        "snes_round_trip": "pass",
+        "ds_round_trip": "pass"
+      }
+    },
+    {
+      "id": "enhasa_breaktheseal_s1",
+      "counter": "0xAB",
+      "snes_path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie19-BreaktheSeal/19 - Break the Seal!.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x1F3",
+        "tile": [
+          107,
+          80
+        ]
+      },
+      "roster_and_joined_equal": false,
+      "joined_equal": true,
+      "native_event_values": {
+        "0x001": {
+          "snes": "0x0C",
+          "ds": "0x00"
+        },
+        "0x002": {
+          "snes": "0xFE",
+          "ds": "0x02"
+        },
+        "0x003": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x004": {
+          "snes": "0xFD",
+          "ds": "0x95"
+        },
+        "0x005": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x006": {
+          "snes": "0x7F",
+          "ds": "0x00"
+        },
+        "0x007": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x008": {
+          "snes": "0xDF",
+          "ds": "0x00"
+        },
+        "0x00A": {
+          "snes": "0xF8",
+          "ds": "0xE0"
+        },
+        "0x00B": {
+          "snes": "0x0E",
+          "ds": "0x08"
+        },
+        "0x00D": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x00E": {
+          "snes": "0xFF",
+          "ds": "0xE0"
+        },
+        "0x00F": {
+          "snes": "0xC3",
+          "ds": "0x80"
+        },
+        "0x010": {
+          "snes": "0x7F",
+          "ds": "0x0E"
+        },
+        "0x011": {
+          "snes": "0x7F",
+          "ds": "0x07"
+        },
+        "0x014": {
+          "snes": "0xE0",
+          "ds": "0x00"
+        },
+        "0x015": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x016": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x017": {
+          "snes": "0x6F",
+          "ds": "0x4E"
+        },
+        "0x018": {
+          "snes": "0x0F",
+          "ds": "0x00"
+        },
+        "0x01E": {
+          "snes": "0xF8",
+          "ds": "0x00"
+        },
+        "0x01F": {
+          "snes": "0x47",
+          "ds": "0x42"
+        },
+        "0x051": {
+          "snes": "0x00",
+          "ds": "0x03"
+        },
+        "0x052": {
+          "snes": "0xC8",
+          "ds": "0x05"
+        },
+        "0x054": {
+          "snes": "0x09",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x65",
+          "ds": "0x25"
+        },
+        "0x05A": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x05D": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x05E": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x063": {
+          "snes": "0xEE",
+          "ds": "0xAE"
+        },
+        "0x064": {
+          "snes": "0x00",
+          "ds": "0x04"
+        },
+        "0x070": {
+          "snes": "0x21",
+          "ds": "0x00"
+        },
+        "0x071": {
+          "snes": "0x6E",
+          "ds": "0x29"
+        },
+        "0x07A": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x0A0": {
+          "snes": "0x3C",
+          "ds": "0x20"
+        },
+        "0x0A1": {
+          "snes": "0x33",
+          "ds": "0x23"
+        },
+        "0x0A3": {
+          "snes": "0xFE",
+          "ds": "0x7E"
+        },
+        "0x0A4": {
+          "snes": "0xC1",
+          "ds": "0x41"
+        },
+        "0x0A6": {
+          "snes": "0x03",
+          "ds": "0x01"
+        },
+        "0x0A9": {
+          "snes": "0x7E",
+          "ds": "0x1E"
+        },
+        "0x0AC": {
+          "snes": "0x7F",
+          "ds": "0x7E"
+        },
+        "0x0AD": {
+          "snes": "0xDD",
+          "ds": "0xD1"
+        },
+        "0x0AE": {
+          "snes": "0xED",
+          "ds": "0x2D"
+        },
+        "0x0D1": {
+          "snes": "0x40",
+          "ds": "0x00"
+        },
+        "0x0D5": {
+          "snes": "0x07",
+          "ds": "0x01"
+        },
+        "0x0D8": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0D9": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x0E1": {
+          "snes": "0x62",
+          "ds": "0x02"
+        },
+        "0x0E2": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x0EC": {
+          "snes": "0xE3",
+          "ds": "0xE1"
+        },
+        "0x0ED": {
+          "snes": "0xDF",
+          "ds": "0xC0"
+        },
+        "0x0EE": {
+          "snes": "0x0D",
+          "ds": "0x09"
+        },
+        "0x0F2": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x0F3": {
+          "snes": "0xF8",
+          "ds": "0xF0"
+        },
+        "0x0F4": {
+          "snes": "0xBC",
+          "ds": "0x90"
+        },
+        "0x0F5": {
+          "snes": "0x08",
+          "ds": "0x00"
+        },
+        "0x0F6": {
+          "snes": "0x18",
+          "ds": "0x00"
+        },
+        "0x0F7": {
+          "snes": "0x02",
+          "ds": "0x00"
+        },
+        "0x0FE": {
+          "snes": "0xF6",
+          "ds": "0x08"
+        },
+        "0x0FF": {
+          "snes": "0x97",
+          "ds": "0x96"
+        },
+        "0x130": {
+          "snes": "0xD8",
+          "ds": "0x00"
+        },
+        "0x131": {
+          "snes": "0x03",
+          "ds": "0x00"
+        },
+        "0x136": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x140": {
+          "snes": "0x7F",
+          "ds": "0x01"
+        },
+        "0x142": {
+          "snes": "0x51",
+          "ds": "0x40"
+        },
+        "0x144": {
+          "snes": "0x38",
+          "ds": "0x00"
+        },
+        "0x14A": {
+          "snes": "0x60",
+          "ds": "0x00"
+        },
+        "0x166": {
+          "snes": "0x01",
+          "ds": "0x75"
+        },
+        "0x168": {
+          "snes": "0x09",
+          "ds": "0x27"
+        },
+        "0x16A": {
+          "snes": "0x03",
+          "ds": "0x0C"
+        },
+        "0x16C": {
+          "snes": "0x03",
+          "ds": "0x01"
+        },
+        "0x190": {
+          "snes": "0x47",
+          "ds": "0x77"
+        },
+        "0x191": {
+          "snes": "0xC8",
+          "ds": "0xCD"
+        },
+        "0x192": {
+          "snes": "0xFF",
+          "ds": "0x18"
+        },
+        "0x198": {
+          "snes": "0x9F",
+          "ds": "0x1F"
+        },
+        "0x199": {
+          "snes": "0xBE",
+          "ds": "0xAE"
+        },
+        "0x19A": {
+          "snes": "0x46",
+          "ds": "0x47"
+        },
+        "0x19B": {
+          "snes": "0xC8",
+          "ds": "0x80"
+        },
+        "0x19C": {
+          "snes": "0x2F",
+          "ds": "0x28"
+        },
+        "0x1A0": {
+          "snes": "0x05",
+          "ds": "0x00"
+        },
+        "0x1A2": {
+          "snes": "0x35",
+          "ds": "0x01"
+        },
+        "0x1A4": {
+          "snes": "0x06",
+          "ds": "0x00"
+        },
+        "0x1AE": {
+          "snes": "0xFF",
+          "ds": "0xB7"
+        },
+        "0x1D1": {
+          "snes": "0xD8",
+          "ds": "0x10"
+        },
+        "0x1D2": {
+          "snes": "0x83",
+          "ds": "0x00"
+        },
+        "0x1D3": {
+          "snes": "0x0D",
+          "ds": "0x00"
+        },
+        "0x1F3": {
+          "snes": "0x00",
+          "ds": "0x10"
+        }
+      },
+      "native_difference_classification": "Independent public SNES route: party order, key inventory and event history differ; event bytes are recorded but not individually qualified.",
+      "t1": {
+        "passed": 8,
+        "failed": 0,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "pass (earliest and latest templates)",
+        "snes_round_trip": "pass",
+        "ds_round_trip": "pass"
+      }
+    },
+    {
+      "id": "srm_ocean_palace_s1",
+      "counter": "0xBD",
+      "snes_path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
+      "snes_slot": 1,
+      "ds_path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+      "ds_slot": 1,
+      "primary_location": {
+        "map": "0x194",
+        "tile": [
+          10,
+          23
+        ]
+      },
+      "roster_and_joined_equal": false,
+      "joined_equal": true,
+      "native_event_values": {
+        "0x002": {
+          "snes": "0xBA",
+          "ds": "0x02"
+        },
+        "0x003": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x004": {
+          "snes": "0x5D",
+          "ds": "0x95"
+        },
+        "0x005": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x006": {
+          "snes": "0x5F",
+          "ds": "0x00"
+        },
+        "0x007": {
+          "snes": "0xF9",
+          "ds": "0x00"
+        },
+        "0x008": {
+          "snes": "0xFF",
+          "ds": "0x00"
+        },
+        "0x00A": {
+          "snes": "0xF8",
+          "ds": "0xE0"
+        },
+        "0x00B": {
+          "snes": "0x0E",
+          "ds": "0x08"
+        },
+        "0x00D": {
+          "snes": "0xFE",
+          "ds": "0x00"
+        },
+        "0x00E": {
+          "snes": "0xFF",
+          "ds": "0xE0"
+        },
+        "0x00F": {
+          "snes": "0x83",
+          "ds": "0x80"
+        },
+        "0x010": {
+          "snes": "0x0F",
+          "ds": "0x0E"
+        },
+        "0x011": {
+          "snes": "0x78",
+          "ds": "0x07"
+        },
+        "0x013": {
+          "snes": "0x00",
+          "ds": "0x18"
+        },
+        "0x014": {
+          "snes": "0xE0",
+          "ds": "0x00"
+        },
+        "0x015": {
+          "snes": "0x46",
+          "ds": "0x00"
+        },
+        "0x016": {
+          "snes": "0xE0",
+          "ds": "0x00"
+        },
+        "0x017": {
+          "snes": "0x43",
+          "ds": "0x4E"
+        },
+        "0x018": {
+          "snes": "0x09",
+          "ds": "0x00"
+        },
+        "0x01B": {
+          "snes": "0x7F",
+          "ds": "0x01"
+        },
+        "0x01C": {
+          "snes": "0x3F",
+          "ds": "0x00"
+        },
+        "0x01E": {
+          "snes": "0xF8",
+          "ds": "0x00"
+        },
+        "0x01F": {
+          "snes": "0x43",
+          "ds": "0x42"
+        },
+        "0x050": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x051": {
+          "snes": "0x02",
+          "ds": "0x03"
+        },
+        "0x052": {
+          "snes": "0x06",
+          "ds": "0x00"
+        },
+        "0x054": {
+          "snes": "0x0A",
+          "ds": "0x0E"
+        },
+        "0x055": {
+          "snes": "0x84",
+          "ds": "0xB4"
+        },
+        "0x058": {
+          "snes": "0x05",
+          "ds": "0x25"
+        },
+        "0x05A": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x05E": {
+          "snes": "0x00",
+          "ds": "0x01"
+        },
+        "0x064": {
+          "snes": "0x40",
+          "ds": "0x04"
+        },
+        "0x070": {
+          "snes": "0x21",
+          "ds": "0x20"
+        },
+        "0x071": {
+          "snes": "0x2E",
+          "ds": "0x29"
+        },
+        "0x07A": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x0A6": {
+          "snes": "0x07",
+          "ds": "0x05"
+        },
+        "0x0AC": {
+          "snes": "0x7F",
+          "ds": "0x7E"
+        },
+        "0x0AD": {
+          "snes": "0x21",
+          "ds": "0xD1"
+        },
+        "0x0AE": {
+          "snes": "0xAC",
+          "ds": "0x2D"
+        },
+        "0x0D0": {
+          "snes": "0x01",
+          "ds": "0x06"
+        },
+        "0x0D5": {
+          "snes": "0x05",
+          "ds": "0x01"
+        },
+        "0x0D8": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0EC": {
+          "snes": "0xEF",
+          "ds": "0xED"
+        },
+        "0x0F4": {
+          "snes": "0xD4",
+          "ds": "0x90"
+        },
+        "0x0F6": {
+          "snes": "0x10",
+          "ds": "0x00"
+        },
+        "0x0FE": {
+          "snes": "0x96",
+          "ds": "0x08"
+        },
+        "0x0FF": {
+          "snes": "0x9F",
+          "ds": "0x96"
+        },
+        "0x142": {
+          "snes": "0x41",
+          "ds": "0x40"
+        },
+        "0x160": {
+          "snes": "0x53",
+          "ds": "0x13"
+        },
+        "0x166": {
+          "snes": "0x0C",
+          "ds": "0x75"
+        },
+        "0x168": {
+          "snes": "0x38",
+          "ds": "0x27"
+        },
+        "0x16A": {
+          "snes": "0x08",
+          "ds": "0x0C"
+        },
+        "0x190": {
+          "snes": "0x47",
+          "ds": "0x77"
+        },
+        "0x191": {
+          "snes": "0xC8",
+          "ds": "0xCD"
+        },
+        "0x192": {
+          "snes": "0xFF",
+          "ds": "0x18"
+        },
+        "0x197": {
+          "snes": "0x01",
+          "ds": "0x00"
+        },
+        "0x198": {
+          "snes": "0xAD",
+          "ds": "0x1F"
+        },
+        "0x199": {
+          "snes": "0xBE",
+          "ds": "0xAE"
+        },
+        "0x19A": {
+          "snes": "0xC7",
+          "ds": "0x47"
+        },
+        "0x19B": {
+          "snes": "0xC8",
+          "ds": "0x80"
+        },
+        "0x1A4": {
+          "snes": "0x16",
+          "ds": "0x00"
+        },
+        "0x1A5": {
+          "snes": "0x1F",
+          "ds": "0x01"
+        },
+        "0x1AE": {
+          "snes": "0xFF",
+          "ds": "0xB7"
+        },
+        "0x1D0": {
+          "snes": "0x13",
+          "ds": "0x03"
+        },
+        "0x1D1": {
+          "snes": "0x00",
+          "ds": "0x10"
+        },
+        "0x1D2": {
+          "snes": "0x04",
+          "ds": "0x00"
+        },
+        "0x1D3": {
+          "snes": "0x05",
+          "ds": "0x00"
+        },
+        "0x1F3": {
+          "snes": "0x00",
+          "ds": "0x10"
+        }
+      },
+      "native_difference_classification": "Independent public SNES route: party order, key inventory and event history differ; event bytes are recorded but not individually qualified.",
+      "t1": {
+        "passed": 3,
+        "failed": 2,
+        "ds_to_snes": "pass",
+        "snes_to_ds": "fails native DS mode and entrance bytes on both templates",
+        "snes_round_trip": "not parameterized for field pairs",
+        "ds_round_trip": "not parameterized for field pairs"
+      }
     }
   ],
   "findings": {
@@ -727,7 +1751,10 @@
         "78": "0x18",
         "7B": "0x18",
         "7E": "0x18",
-        "88": "0x38"
+        "88": "0x38",
+        "9F": "0xF8",
+        "AB": "0xF8",
+        "BD": "0xF8"
       },
       "evidence": [
         "data/ds_derived_byte_rules.json#/writers/x20AC",
@@ -741,8 +1768,8 @@
         "latest_template": "0x38"
       },
       "native_check": {
-        "all_ds_entries": 63,
-        "first_cycle_exact_from_blank": 44,
+        "all_ds_entries": 66,
+        "first_cycle_exact_from_blank": 47,
         "new_game_plus_history_preserved": 19,
         "mismatches": 0
       }
@@ -799,46 +1826,58 @@
         "tests/games/chrono_trigger/planners/test_campaign_story.py::test_ds_key_list_keeps_equivalent_holes_and_flags_else_rewrites",
         "tests/games/chrono_trigger/test_campaign_differential.py::test_ds_round_trip_restores_story_bag_and_characters[enhasa_maguscastle_s1]"
       ]
+    },
+    "ocean_palace_field_metadata": {
+      "classification": "route-sensitive native DS field metadata; no converter rule changed pending a source-backed policy",
+      "counter": "0xBD",
+      "map": "0x194",
+      "primary_tile": [
+        10,
+        23
+      ],
+      "native_ds_modes": {
+        "0x204A": "0x02",
+        "0x2050": "0x00",
+        "0x2129": "0x80"
+      },
+      "native_ds_entrance_tile": [
+        8,
+        11
+      ],
+      "converted_modes": {
+        "0x204A": "0x03",
+        "0x2050": "0x02",
+        "0x2129": "0x80"
+      },
+      "converted_entrance": "retained from target template: (55,35) earliest, (107,80) latest",
+      "evidence": [
+        "local-data/runtime-probe/m15-native-ds/s30/frozen/m15-bd-ocean-palace.sav",
+        "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+        "local-data/runtime-probe/m15-native-ds/s32-reload-report.json",
+        "src/saveconv/games/chrono_trigger/planners/campaign_story.py::_ds_world_writes",
+        "data/campaign_smoke_results.json#/field/late"
+      ],
+      "note": "Both game-written DS saves retain 2/0 and entrance (8,11) through a fresh load/resave; the reloaded save qualifies with only eight known character-byte clears. SNES source has tertiary (8,11), but a fresh DS load changes tertiary to primary (10,23) while keeping the entrance copy. Map 0x194 has no derived world entrance. The prior SNES-to-DS smoke for this SNES source booted, moved and reloaded. Exact native-byte T1 still fails on both early and late templates; choosing a map-specific derivation or a comparison exception needs policy and stronger ROM/runtime evidence."
     }
   },
   "verification": {
     "t1_all": {
-      "passed": 430,
-      "failed": 0,
+      "passed": 446,
+      "failed": 2,
       "skipped": 3,
-      "native_movie_rule_cases_included": 63
+      "native_movie_rule_cases_included": 66
     },
     "t1_new_pairs": {
-      "passed": 32,
-      "failed": 0,
-      "scope": "Original paired assertions, with approved movie OR expectation and map1D0-only route-residue classification; five additional native-movie checks counted in t1_all."
+      "passed": 19,
+      "failed": 2,
+      "scope": "Three named pairs: 9F 8/8, AB 8/8, BD 3/5 including movie checks; original paired assertions 16 pass and 2 fail at BD."
     },
     "not_verified": [
-      "T2/T3 conversions or runtime consumers",
-      "late targets after 88",
-      "complete bit-by-bit route classification for the two public SNES pairs",
-      "release-check manifest regeneration"
+      "T2/T3 conversions of the three new DS sources",
+      "late first-cycle targets after BD",
+      "complete bit-by-bit route classification for public SNES pairs",
+      "Ocean Palace mode/entrance byte policy and semantic equivalence of both conversions"
     ],
-    "t0": {
-      "ruff": "pass",
-      "basedpyright": "pass (0 errors, warnings or notes)",
-      "xenon": "pass",
-      "with_local_data": {
-        "passed": 3347,
-        "failed": 0,
-        "skipped": 5,
-        "statement_and_branch_coverage": "100.00%",
-        "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q"
-      },
-      "without_local_data": {
-        "passed": 2322,
-        "failed": 0,
-        "skipped": 1030,
-        "statement_and_branch_coverage": "100.00%",
-        "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q"
-      },
-      "note": "All required T0 checks pass. COVERAGE_FILE used separate /tmp outputs for concurrent private/no-data runs; no payload copied into worktree."
-    },
     "before_t1_all": {
       "passed": 320,
       "failed": 47,
@@ -847,15 +1886,56 @@
     "before_t1_new_pairs": {
       "passed": 22,
       "failed": 10
+    },
+    "release_check": {
+      "campaign_cases": 90,
+      "cases_passed": 1032,
+      "cases_failed": 0,
+      "cases_unavailable": 8,
+      "output": "local-data/runtime-probe/m15-corpus2/release-check.json"
+    },
+    "t0": {
+      "ruff": "pass",
+      "basedpyright": "pass (0 errors, warnings or notes)",
+      "xenon": "pass",
+      "with_local_data": {
+        "passed": 3540,
+        "failed": 2,
+        "skipped": 5,
+        "statement_and_branch_coverage": "100.00%",
+        "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+        "note": "The two failures are the strict BD SNES-to-DS native field-byte comparisons."
+      },
+      "without_local_data": {
+        "passed": 2488,
+        "failed": 0,
+        "skipped": 1059,
+        "statement_and_branch_coverage": "100.00%",
+        "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q"
+      },
+      "note": "Coverage files were separate /tmp outputs; no private payloads copied into the worktree."
+    },
+    "t1_original_five": {
+      "passed": 32,
+      "failed": 0,
+      "scope": "October 20 paired assertions before the three additions; native movie checks counted in t1_all."
     }
   },
   "corpus_counts": {
-    "pairs": 44,
-    "world_pairs": 31,
-    "field_pairs": 11,
+    "pairs": 47,
+    "world_pairs": 33,
+    "field_pairs": 12,
     "mixed_kind_pairs": 2,
-    "unpaired_snes": 77,
+    "unpaired_snes": 74,
     "unpaired_ds": 19,
-    "native_ds_entries": 63
+    "native_ds_entries": 66
+  },
+  "additional_targets": {
+    "labels": [
+      "m15-9f-magic-kingdom",
+      "m15-ab-break-the-seal",
+      "m15-bd-ocean-palace-reloaded"
+    ],
+    "note": "Only these three October 21 additions were read from the live progress log; BD uses its second, reload-qualified save."
   }
 }

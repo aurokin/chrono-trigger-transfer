@@ -801,6 +801,57 @@
         "sha256": "3ac9baac3ae764e01ebb4ee759ce873076bb9fb5a24efa85dfff8c3b1c388412",
         "save_kind": "field"
       }
+    },
+    {
+      "id": "srm_crono_gone_s1",
+      "counter": "0xCF",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+        "slot": 1,
+        "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "slot": 1,
+        "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "enhasa_thetimeegg_s1",
+      "counter": "0xD3",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie24-TheTimeEgg/24 - The Time Egg.srm",
+        "slot": 1,
+        "sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "slot": 1,
+        "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "srm_side_quests1_s2",
+      "counter": "0xD5",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave12-side_quests1/chrono_trigger.srm",
+        "slot": 2,
+        "sha256": "f0f5c466f73b6c1ff53446e19d7db744460fe4542a436221ade8e13623945860",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+        "slot": 1,
+        "sha256": "c5ea78bc7c4325ede4e8fb9eabb9f0df7034c8f702a0cd008baae82ad731dc11",
+        "save_kind": "field"
+      }
     }
   ],
   "unpaired": [
@@ -1325,16 +1376,6 @@
       "save_kind": "field"
     },
     {
-      "id": "srm_crono_gone_s1",
-      "counter": "0xCF",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
-      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
-      "slot": 1,
-      "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
-      "save_kind": "field"
-    },
-    {
       "id": "srm_crono_gone_s2",
       "counter": "0xD2",
       "platform": "snes-raw",
@@ -1343,16 +1384,6 @@
       "slot": 2,
       "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
       "save_kind": "field"
-    },
-    {
-      "id": "enhasa_thetimeegg_s1",
-      "counter": "0xD3",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered)",
-      "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie24-TheTimeEgg/24 - The Time Egg.srm",
-      "slot": 1,
-      "sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
-      "save_kind": "world"
     },
     {
       "id": "srm_crono_gone_s3",
@@ -1442,16 +1473,6 @@
       "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
       "slot": 3,
       "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
-      "save_kind": "field"
-    },
-    {
-      "id": "srm_side_quests1_s2",
-      "counter": "0xD5",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
-      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave12-side_quests1/chrono_trigger.srm",
-      "slot": 2,
-      "sha256": "f0f5c466f73b6c1ff53446e19d7db744460fe4542a436221ade8e13623945860",
       "save_kind": "field"
     },
     {

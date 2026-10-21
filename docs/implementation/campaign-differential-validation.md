@@ -5,18 +5,17 @@ tier T1 in [process.md](../../plans/process.md).
 
 ## What was checked
 
-[`data/sample_corpus.json`](../../data/sample_corpus.json) lists 47 paired native
-points (`03`–`BD`): 33 world pairs, 12 field pairs and two mixed-kind pairs, plus
-74 unpaired SNES saves and 19 public DS slots (66 DS entries in all). Five M15
-additions from October 20 and all three October 21 additions pass T1, including
-Ocean Palace `BD` under the ROM-backed field route-residue classification below.
+[`data/sample_corpus.json`](../../data/sample_corpus.json) lists 50 paired native
+points (`03`–`D5`): 34 world pairs, 14 field pairs and two mixed-kind pairs, plus
+71 unpaired SNES saves and 19 public DS slots (69 DS entries in all). All eleven
+M15 additions pass T1, including `CF`, `D3` and `D5` below.
 Each pair comes from two independent playthroughs.
 
 [`test_campaign_differential.py`](../../tests/games/chrono_trigger/test_campaign_differential.py)
 runs the `campaign_experimental` profiles through the real conversion pipeline:
 
 - every world pair in both directions, onto the earliest and the latest native
-  template of the other platform (132 world conversions);
+  template of the other platform (136 world conversions);
 - the output must carry the source's events (excluded events aside), location
   tuples, roster, joined mask and keys, and pass the world-save test;
 - on DS output, derived bytes `0xD5A 0xD5B 0x20AE 0x2138 0x2166` must equal native
@@ -29,8 +28,8 @@ runs the `campaign_experimental` profiles through the real conversion pipeline:
 
 The original October 16 run passed all 201 checks. The October 20 run first reproduced
 47 failures; after its M15 fixes it passed 430 checks with three existing skips.
-With the three October 21 pairs and the generic field-load classification, T1 has
-448 passes and three existing skips, including 66 native movie-rule checks. Sources
+With all eleven M15 pairs and the added stash/vehicle assertions, T1 has
+467 passes and three existing skips, including 69 native movie-rule checks. Sources
 past `6C` were refused at first; the gate later moved to `D6` (see [Late game](#late-game-counters-past-6c)).
 
 ## Findings
@@ -200,6 +199,37 @@ The rebuilt release manifest remains byte-identical with 90 campaign cases. The
 release check reports 1,032 passes, zero failures and eight unavailable cases;
 `passed` is true and `complete` is false because those payloads are absent.
 
+### CF, D3 and D5 (October 21)
+
+Reload-qualified DS targets pair with `srm_crono_gone_s1` (`CF`, field `173` at
+21,10), `enhasa_thetimeegg_s1` (`D3`, world `1F6` at 145,51) and
+`srm_side_quests1_s2` (`D5`, field `1D0` at 24,22). Each SNES entry moved from
+unpaired. CF uses `m15-cf-blackbird-cell-reloaded`, D3 uses
+`m15-d3-time-egg-pre-award`, and D5 uses `m15-d5-end-of-time-resaved`.
+Their fresh-load reports qualify only the eight known character-byte clears;
+all other compared regions match. Intermediate checkpoints and D6 were excluded.
+
+T1 passes **7/7 at CF, 10/10 at D3, 7/7 at D5**, including movie and both native
+stash round trips. No converter fix or comparison change was needed. The
+91/117/97 native event differences include independent route history and the
+known Blackbird encoding. Gear, party order, keys, facing and some Epoch parking
+positions differ; complete bit-by-bit route classification is still unverified.
+[The record](../../data/m15_corpus_pairs_validation.json) retains the values,
+hashes and reload-report provenance.
+
+The live CF stash and retained D3/D5 stash translate between events `0BB..0C6`
+and DS weapon/accessory storage `216D..2178`; both native stashes round-trip
+exactly. Paired conversions now assert source vehicle fields too: both natives
+hold Epoch flags `80` at CF and `A0` (wings) at D3/D5. Crono is absent from both
+CF/D3 rosters and active in both D5 rosters; conversion carries each source's
+roster, joined mask and events. No death/revival inference was added.
+
+The release manifest has 96 cases; the previous 90 outputs are unchanged.
+Release check: 1,038 pass, zero fail, eight pre-existing unavailable cases
+(`passed=true`, `complete=false`). No new converted-output T2/T3 or gear-recovery
+play was run. Full story/bag/character round trips remain world-pair checks;
+CF/D5 have the explicit stash round trips. D6 remains outside this batch.
+
 ## Derived DS bytes
 
 The DS keeps six bytes the SNES save has no equivalent for, and the campaign must produce
@@ -220,7 +250,7 @@ conditions:
 | `0x2166` | Bits 0, 1, 3 from `0C`, `33`, `A2` or on worlds `1F1`, `1F2`, `1F4` (the minimap loader; `9F` off `1F4` keeps the template's); bit 2 with `0x199&04` or `0x0A8&40`; bit 4 with `0x0AF&20`; bit 5 with `0x1A3&80` |
 
 - **Native check:** the original October 17 rules were checked on 58 native DS saves.
-  The movie rule now passes all 66: 47 first-cycle saves equal native from a blank
+  The movie rule now passes all 69: 50 first-cycle saves equal native from a blank
   template; all 19 New Game+ saves contain the derived bits and remain unchanged
   when used as their own template. The other original-byte checks are unchanged.
 - **What the bands got wrong:** Ayla's and Magus's Extras unlocks were never set; the
@@ -249,7 +279,7 @@ that from the ROM for 268 field maps
 (`src/saveconv/data/ds_world_entrances.json`). The End of Time and the Factory use
 native recorded values. Script-only areas keep the template's copies, with a warning.
 
-- **T1:** all 12 native field pairs pass in both directions. The six mode/entrance
+- **T1:** all 14 native field pairs pass in both directions. The six mode/entrance
   route bytes are excluded for every save-point field map by the generic ROM load
   path above; the existing native prison `0x2129 = 00` outlier remains unchanged.
 - **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads off the save-point
@@ -300,8 +330,9 @@ reported and captured in the sidecar; on the return to DS it goes back into the 
 the SNES stash still holds that piece empty. No save with a DS-only stashed item exists, so
 this is covered by synthetic tests only.
 
-- **T1:** every public SNES save from `CF` on (the stash is written, live or left
-  behind) converts to DS with the stash in the DS encoding and returns byte-exact.
+- **T1:** public SNES saves from `CF` on (the stash is live or left behind)
+  convert to DS and return byte-exact. Native DS `CF`, `D3` and `D5` stash events
+  and weapon/accessory blocks also survive the SNES round trip exactly.
 - **T2:** both live-window saves (`CF`) load, save and reload on DS, and the DS game's
   own save returns to SNES and does the same.
 - **Not played:** recovering the gear on the converted platform (the consumer of the
@@ -364,8 +395,8 @@ ending and New Game+ is milestone M13, in progress.
 
 - Story consumers beyond load, movement, save and reload, except those played since:
   the Epoch (M11) and M12 #3 (SNES `21` → DS). The other M12–M15 plays are in progress.
-- No first-cycle native DS saves past `6C`. The late derived DS bytes rest on the ROM's
-  writers and on public New Game+ saves.
+- First-cycle native DS pairs now reach `D5`; `D6` remains unpaired. No new
+  converted-output runtime checks were run for the three targets in this batch.
 - DS-native late sources are public New Game+ saves: six of them (`7E` to `D6`) convert to
   SNES and pass T2 ([results](../../data/campaign_smoke_results.json), `ds_native_late`).
 - The Epoch and Dactyl block (SNES `0x803..0x815`) travels with the story since M11

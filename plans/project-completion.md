@@ -29,6 +29,9 @@ native first-cycle DS run of the late game.
   *Progress (Oct 21):* 47 pairs (33 world, 12 field, two mixed), 74 unpaired SNES
   saves and 19 public DS slots. `9F`, `AB` and `BD` pass T1; ROM control flow
   establishes that six mode/entrance bytes are route residue on all save-point field maps.
+  *Progress (Oct 21, third batch):* 50 pairs (34 world, 14 field, two mixed),
+  71 unpaired SNES saves and 19 public DS slots. Reload-qualified `CF`, `D3` and
+  `D5` pass T1 without a converter change.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -89,7 +92,7 @@ native first-cycle DS run of the late game.
   versions and cores are declared (`data/declared_versions.json`); an independent session
   reproduced the advertised scope from the docs alone (every documented command worked;
   its doc and behaviour findings are fixed). The October 21 release check reproduces
-  90 frozen campaign cases (1,032 pass, 8 unavailable). Publishing a release is the user's call.
+  96 frozen campaign cases (1,038 pass, 8 unavailable). Publishing a release is the user's call.
 
 ## Reliability phase (from October 17)
 
@@ -152,6 +155,10 @@ that the converter reads, never an emulator state.
   The [generic ROM load path](../data/ds_field_route_residue.json) overwrites six
   saved mode/entrance bytes before dispatch on every save-point field map. T1
   classifies those bytes as route residue; `0x2129` and the converter remain unchanged.
+  *T1 follow-up (Oct 21, third batch):* `CF` 7/7, `D3` 10/10 and `D5` 7/7,
+  including both native stash round trips; paired conversions assert source vehicle
+  fields. All T1: 467 pass, three existing skips, including 69 native movie checks.
+  No converter or comparison-policy change; D6 remains in progress.
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

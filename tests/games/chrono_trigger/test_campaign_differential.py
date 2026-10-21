@@ -217,6 +217,7 @@ def test_snes_world_save_converts_to_ds_with_native_derived_bytes(
 
     output = ds.extract_slots(_to_ds(point.snes, source_raw, template, _file(template)))
     slot = output[template.slot - 1].data
+    _assert_vehicles(point.snes.slot_bytes(source_raw), slot)
 
     _assert_carries(
         extract_story_record(slot, "ds-raw"),
@@ -239,6 +240,7 @@ def test_ds_world_save_converts_to_snes(point: CorpusPoint, which: _Template) ->
     source_raw = _file(point.ds)
 
     output = snes.extract_slots(_to_snes(point.ds, source_raw, template, _file(template)))
+    _assert_vehicles(output[template.slot - 1].data, point.ds.slot_bytes(source_raw))
 
     _assert_carries(
         extract_story_record(output[template.slot - 1].data, "snes-raw"),
@@ -358,6 +360,7 @@ def test_snes_field_save_converts_to_ds_with_native_world_bytes(
 
     output = ds.extract_slots(_to_ds(point.snes, source_raw, template, _file(template)))
     slot = output[template.slot - 1].data
+    _assert_vehicles(point.snes.slot_bytes(source_raw), slot)
 
     _assert_carries(
         extract_story_record(slot, "ds-raw"),
@@ -383,6 +386,7 @@ def test_ds_field_save_converts_to_snes(point: CorpusPoint) -> None:
     source_raw = _file(point.ds)
 
     output = snes.extract_slots(_to_snes(point.ds, source_raw, template, _file(template)))
+    _assert_vehicles(output[template.slot - 1].data, point.ds.slot_bytes(source_raw))
 
     _assert_carries(
         extract_story_record(output[template.slot - 1].data, "snes-raw"),
@@ -390,9 +394,13 @@ def test_ds_field_save_converts_to_snes(point: CorpusPoint) -> None:
     )
 
 
-_STASHED = [item for item in _UNPAIRED_SNES if item[1] >= 0xCF and item[2].kind == "world"] + [
-    item for item in _UNPAIRED_SNES if item[0] in ("enhasa_thenewking_s1", "srm_crono_gone_s1")
-]
+_STASHED = (
+    [item for item in _UNPAIRED_SNES if item[1] >= 0xCF and item[2].kind == "world"]
+    + [
+        item for item in _UNPAIRED_SNES if item[0] in ("enhasa_thenewking_s1", "srm_crono_gone_s1")
+    ]
+    + [(point.id, point.counter, point.snes) for point in _CORPUS.points if point.counter >= 0xCF]
+)
 
 
 @pytest.mark.parametrize("unpaired", _STASHED, ids=[name for name, _, _ in _STASHED])
@@ -424,6 +432,41 @@ def test_blackbird_stash_round_trips(unpaired: tuple[str, int, CorpusSave]) -> N
     assert back.events[stash.start : stash.stop] == source.events[stash.start : stash.stop]
 
 
+@pytest.mark.parametrize(
+    "point",
+    [point for point in _CORPUS.points if point.counter >= 0xCF],
+    ids=lambda point: point.id,
+)
+def test_native_ds_blackbird_stash_round_trips(point: CorpusPoint) -> None:
+    """Native DS stash events and weapon/accessory storage survive a SNES round trip."""
+
+    source_raw = _file(point.ds)
+    original = point.ds.slot_bytes(source_raw)
+    source = extract_story_record(original, "ds-raw")
+    assert confiscation_stash.written(source)
+    early = _template("snes", "earliest")
+    reverse = _to_snes(point.ds, source_raw, early, _file(early))
+    translated = confiscation_stash.translate(source, original, "snes-raw")
+    assert not isinstance(translated, str)
+    reversed_record = extract_story_record(
+        snes.extract_slots(reverse)[early.slot - 1].data, "snes-raw"
+    )
+    assert {i: reversed_record.events[i] for i in translated.events} == translated.events
+
+    returned = _to_ds(
+        CorpusSave("snes-raw", "local-data/reverse", early.slot, "", point.snes.kind),
+        reverse,
+        point.ds,
+        source_raw,
+    )
+    back = ds.extract_slots(returned)[point.ds.slot - 1].data
+    stash = confiscation_stash.STASH_EVENTS
+    events = extract_story_record(back, "ds-raw").events
+    assert events[stash.start : stash.stop] == source.events[stash.start : stash.stop]
+    block = confiscation_stash.DS_STASH_BLOCK
+    assert back[block : block + 12] == original[block : block + 12]
+
+
 _NATIVE_DS = [(point.id, point.ds) for point in _CORPUS.points] + [
     (name, save) for name, _, save in _CORPUS.unpaired if save.platform == "ds-raw"
 ]
@@ -431,7 +474,7 @@ _NATIVE_DS = [(point.id, point.ds) for point in _CORPUS.points] + [
 
 @pytest.mark.parametrize(("name", "save"), _NATIVE_DS, ids=[name for name, _ in _NATIVE_DS])
 def test_movie_rule_matches_all_native_ds_cycles(name: str, save: CorpusSave) -> None:
-    """All original 58 DS saves plus eight M15 saves, including earlier-cycle history."""
+    """Every native DS corpus save, including earlier-cycle history."""
 
     native = save.slot_bytes(_file(save))
     source = extract_story_record(native, "ds-raw")

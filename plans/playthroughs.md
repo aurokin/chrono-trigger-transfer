@@ -1,4 +1,4 @@
-# Playthrough questions (M11–M15)
+# Playthrough questions (M11–M15, M18)
 
 Written October 17, 2026. Each row is one T3 question: the source save, the direction,
 what to play on the target platform, and the pass rule. Sources are corpus entries
@@ -56,3 +56,27 @@ corpus; each session records the actual ones.
 Play the DS version natively from `mel6C` to the final battle, saving at the SNES corpus
 points (`6F`, `78`, `7B`, `7E`, `88`, `9F`, `AB`, `BD`, `CF`, `D3`, `D5`, `D6`). Each save
 becomes a first-cycle DS corpus entry paired with the SNES save at the same counter.
+
+## M18 Late pairs, converted and played
+
+Written October 23, 2026. Sources are the M15 pairs. DS → SNES converts the native DS
+save onto the earliest native SNES template (`fair_pre`); SNES → DS converts the SNES
+save onto the native DS save at the same counter. Each end save converts back onto the
+original source as template and is compared with the source and the next corpus point.
+
+| # | Source (counter) | Direction | Play until | Reads |
+|---|---|---|---|---|
+| 1 | DS `7B` | DS → SNES | Nizbel beaten (`7E`) | Prehistory, Ayla, Kino |
+| 2 | DS `88` | DS → SNES | Magus fought (`89`) | Castle switches, Frog and Masamune |
+| 3 | DS `9F` | DS → SNES | The seal broken (`AB`) | Zeal flags, Mt. Woe |
+| 4 | DS `AB` | DS → SNES | Ocean Palace save point (`BD`) | Zeal, Ocean Palace |
+| 5 | DS `BD` | DS → SNES | Blackbird cell (`CF`) | Crono's death, party loss |
+| 6 | DS `CF` | DS → SNES | Time Egg (`D3`) | Confiscated gear, Blackbird, Epoch wings |
+| 7 | DS `D3` | DS → SNES | Crono revived (`D5`) | Time Egg, Death Peak |
+| 8 | DS `D5` | DS → SNES | One side quest finished | Late side-quest flags |
+| 9 | SNES `CF` | SNES → DS | Time Egg (`D3`) | Same as #6, on DS with a late DS template |
+| 10 | SNES `D5` | SNES → DS | One side quest finished | Same as #8, on DS with a late DS template |
+
+T2 alongside: `scripts/campaign_smoke.py` on all twelve pairs (`6F`–`D6`), both
+directions, world and field.
+

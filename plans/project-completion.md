@@ -172,6 +172,12 @@ that the converter reads, never an emulator state.
   its minimap, area registry, Arena and DS-area progress; malformed sidecar text is
   refused cleanly; a captured name the target cannot encode is refused or skipped.
 
+- [ ] **M18 Late pairs, converted and played.** The twelve M15 pairs (`6F`–`D6`) have
+  T1 only. Smoke them both ways (T2) and play ten converted late saves to the next story
+  point ([questions](playthroughs.md#m18-late-pairs-converted-and-played)): eight DS → SNES
+  from the native DS saves, two SNES → DS onto late native DS templates. Pass: the common
+  rule in [playthroughs.md](playthroughs.md), and every end save converts back.
+
 ## Later: more versions
 
 The long-term goal is more game versions. The converter works on battery save files, not

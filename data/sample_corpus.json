@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-21",
+  "updated": "2026-10-23",
   "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based. save_kind uses the campaign world-save rule (planners/campaign_story.py CAMPAIGN_ZERO_EVENTS).",
   "points": [
     {
@@ -852,6 +852,23 @@
         "sha256": "c5ea78bc7c4325ede4e8fb9eabb9f0df7034c8f702a0cd008baae82ad731dc11",
         "save_kind": "field"
       }
+    },
+    {
+      "id": "srm_lavos_s1",
+      "counter": "0xD6",
+      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough (Black Omen and full Lavos outer-shell route, reload-qualified D6)",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+        "slot": 1,
+        "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "slot": 1,
+        "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+        "save_kind": "field"
+      }
     }
   ],
   "unpaired": [
@@ -1553,16 +1570,6 @@
       "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie27-FinalBattle/27 - The Final Battle.srm",
       "slot": 1,
       "sha256": "346cce14de951da21e62fc438de00b0cf8be8ff60e9ed16b79625c83767fa0be",
-      "save_kind": "field"
-    },
-    {
-      "id": "srm_lavos_s1",
-      "counter": "0xD6",
-      "platform": "snes-raw",
-      "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled)",
-      "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
-      "slot": 1,
-      "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
       "save_kind": "field"
     },
     {

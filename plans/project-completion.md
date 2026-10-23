@@ -1,6 +1,6 @@
 # Completion milestones
 
-Updated October 17, 2026. [Process](process.md) · [Handoff](handoff.md) ·
+Updated October 23, 2026. [Process](process.md) · [Handoff](handoff.md) ·
 [Status](../docs/overview/project-status.md) · [Task board](task-board.yaml)
 
 The target is ordinary SNES ↔ DS continuation of the shared campaign, from the
@@ -32,6 +32,9 @@ native first-cycle DS run of the late game.
   *Progress (Oct 21, third batch):* 50 pairs (34 world, 14 field, two mixed),
   71 unpaired SNES saves and 19 public DS slots. Reload-qualified `CF`, `D3` and
   `D5` pass T1 without a converter change.
+  *Done (Oct 23):* 51 pairs (34 world, 15 field, two mixed), 70 unpaired SNES
+  saves and 19 public DS slots. All twelve M15 first-cycle targets through `D6`
+  are paired and pass T1.
 - [x] **M3 Differential harness (T1).** `test_campaign_differential.py` converts
   every corpus world pair both ways and checks the result against the native
   counterpart; see [the record](../docs/implementation/campaign-differential-validation.md).
@@ -138,30 +141,13 @@ that the converter reads, never an emulator state.
   inside reload exactly ([results](../data/playthrough_results.json)). Two round-trip fixes
   came out of it: a return onto the source's own DS save spot keeps its world bytes, and
   bag order now follows the source.
-- [ ] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
-  the final battle, saving at the SNES corpus points, so the paired differential (T1)
-  covers `6C`–`D6` on first-cycle saves.
-  *Progress (Oct 19):* native DS saves frozen at `6F`, `78`, `7B` and `7E` (Nizbel beaten,
-  End of Time pad as in the SNES `7E` save; a fresh reload is exact apart from the eight
-  load-zeroed character bytes) and `88` (Magus's Castle entrance, where the SNES `88` save
-  stands); *Oct 21:* `9F`, `AB`, `BD`, `CF`, `D3` and `D5` frozen and reload-checked too;
-  `D6` is being played.
-  *T1 follow-up (Oct 20):* all five new pairs pass (32/32 original checks). Movie
-  history ORs traced story movies, End of Time copies/modes are classified as route
-  residue, and equivalent DS key lists retain holes. All T1: 430 pass, three existing
-  skips, including 63 native movie checks. [Evidence](../data/m15_corpus_pairs_validation.json).
-  *T1 follow-up (Oct 21):* `9F` and `AB` pass all eight checks each; `BD` passes
-  all five. All T1: 448 pass, three existing skips, including 66 native movie checks.
-  The [generic ROM load path](../data/ds_field_route_residue.json) overwrites six
-  saved mode/entrance bytes before dispatch on every save-point field map. T1
-  classifies those bytes as route residue; `0x2129` and the converter remain unchanged.
-  *T1 follow-up (Oct 21, third batch):* `CF` 7/7, `D3` 10/10 and `D5` 7/7,
-  including both native stash round trips; paired conversions assert source vehicle
-  fields. All T1: 467 pass, three existing skips, including 69 native movie checks.
-  No converter or comparison-policy change; D6 remains in progress. An independent audit
-  of the `CF`, `D3` and `D5` saves (played by a GPT-6-Sol agent) passed: native inputs
-  only, intact freezes and hash lineage, clean reloads, JIT off, and each at its SNES
-  pair's counter, map and tile.
+- [x] **M15 Native first-cycle DS late game.** Play the DS version natively from `6C` to
+  the final battle, saving at the SNES corpus points.
+  *Done (Oct 23):* twelve native first-cycle DS targets `6F`–`D6`, all paired;
+  T1 473 pass, three existing skips. Later DS sessions (`s11`–`s69`), including D6,
+  ran with melonDS's JIT off.
+  D6 required the Black Omen final Queen and the full Lavos outer-shell sequence
+  per the ROM. [Evidence](../data/m15_corpus_pairs_validation.json).
 - [x] **M16 Engineering.** Tests on Linux, macOS and Windows; install from a built
   package; fuzz tests (corrupted saves convert to schema-valid output or refuse cleanly).
   *Done (Oct 17):* CI builds and installs the wheel and runs the full suite on all three

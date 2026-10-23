@@ -365,7 +365,7 @@ def test_snes_field_save_converts_to_ds_with_native_world_bytes(
         extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
     )
     checked = _DS_DERIVED
-    # Fresh field initialization replaces 204A/2050/2052..2055 and clears 2129 bit 7
+    # Fresh field load replaces 204A/2050/2052..2055, then clears 2129 bit 7
     # before script dispatch. Only that input latch is masked; all other bits, including
     # bit 0 (New Game+), remain exact on every pair, including prison and D6.
     # ROM control-flow evidence: data/ds_field_route_residue.json.

@@ -1,10 +1,10 @@
 # Project status
 
-Updated October 17, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
+Updated October 23, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
 [Milestones](../../plans/project-completion.md)
 
 **Campaign transport is the default and passes the paired differential and load smoke
-through `D6`; play after a conversion (M12–M15) and an independent review (M17) remain.**
+through `D6`; M12–M15 gameplay and the M17 review are complete.**
 The implementation patches a selected template slot in either direction. By default the
 campaign profiles carry the source's story, location and party with the player state; the
 `*.default` profiles keep the template's.
@@ -40,10 +40,11 @@ for those families). None admits arbitrary saves at the same chapter or map.
 The campaign profiles do: they carry the whole story state of any world or save-point
 save, including the Epoch ([record](../implementation/epoch-state-validation.md)), and
 pass the T1 [differential](../implementation/campaign-differential-validation.md) on all
-34 paired native world saves and all 14 field pairs. Eleven M15 additions pass
-through `D5`, including both native Blackbird stash round trips and source vehicle
-checks; `CF`/`D3`/`D5` needed no converter change
-([findings](../implementation/campaign-differential-validation.md#cf-d3-and-d5-october-21)).
+34 paired native world saves and all 15 field pairs (51 pairs including two mixed).
+All twelve M15 native first-cycle targets through `D6` pass: 473 T1 checks, three
+existing skips. D6 adds ROM evidence that `0x2129` bit 7 is field-load route residue;
+bit 0 remains the source New Game+ bit. The converter is unchanged
+([findings](../implementation/campaign-differential-validation.md#d6-and-m15-completion-october-23)).
 Converted outputs pass automated load, save and
 reload in both directions at 17 paired points and 15 late public points through `D5`
 ([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.
@@ -59,13 +60,14 @@ otherwise the played value wins and the report says why.
 
 The reliability phase plays the campaign profiles' output on the target platform
 ([questions](../../plans/playthroughs.md), [results](../../data/playthrough_results.json)).
-As of October 17:
+As of October 23:
 
 | Question | Result |
 |---|---|
 | M11 Epoch | Passed both ways: the Epoch warps without wings, flies and lands with wings, saves, reloads and converts back; the story-gated cockpit line at `D2` matches a native DS control |
 | M12 #3 | Passed: SNES `21` → DS through the trial to the prison; the DS save converts back and matches the native SNES prison save except route event `0x004` |
-| M12 (other points), M13, M14, M15 | In play |
+| M12 (all 16), M13, M14 | Passed: story continuation, ending/New Game+ and DS-only content after a round trip; see the milestone evidence |
+| M15 | All twelve native first-cycle DS targets `6F`–`D6` paired; T1 passes; later sessions (`s11`–`s69`) use JIT off. D6 followed the Black Omen final Queen and full Lavos outer shell |
 
 ## Completed gameplay blocks
 
@@ -132,11 +134,11 @@ campaign profiles (`test_campaign_legacy_cases.py`); the records stand as histor
 
 ## What remains
 
-[Milestones](../../plans/project-completion.md) track the remaining work. M1–M11 and
-M16 are closed. The reliability phase (M12–M15) plays story scenes, the ending and New
-Game+, DS-only content after a round trip, and the native first-cycle DS late game; M17
-is an independent review afterwards. Known gaps are listed in the
-[handoff](../../plans/handoff.md).
+All [milestones](../../plans/project-completion.md) are checked. M12–M14 played
+story continuation, the ending and New Game+, and DS-only content after a round
+trip. M15 supplies twelve native first-cycle DS late-game pairs through `D6`;
+M17's review findings are fixed. Publishing a release is the user's call.
+The evidence records retain scenario-specific limits and unverified behavior.
 
 ## Engineering baseline
 

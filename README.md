@@ -12,12 +12,11 @@ are the defaults since October 17, 2026. They carry the whole story state of a w
 save-point save across platforms, up to the final battle. They pass a paired
 [differential](docs/implementation/campaign-differential-validation.md) against native
 saves and automated load, save and reload checks at sampled points through `D6`. Play
-after a conversion has begun: the Epoch flies in both directions and the trial plays
-through to the prison after a SNES → DS conversion
-([results](data/playthrough_results.json)). Playing story scenes, the ending and New
-Game+, and DS-only content after a conversion is the current work (milestones M12–M15 in
-the [completion plan](plans/project-completion.md)). Passing file checks or loading a
-save does not by itself establish a faithful continuation.
+after a conversion covers the Epoch, 16 story questions, the ending and New Game+,
+and DS-only content after a round trip ([results](data/playthrough_results.json)).
+All twelve native first-cycle DS late-game targets through `D6` are paired and pass
+T1; all [completion milestones](plans/project-completion.md) are checked. Passing file
+checks or loading a save does not by itself establish a faithful continuation.
 
 To move player state into a destination save while keeping *its* story, choose
 `chrono_trigger.ds.default` or `chrono_trigger.snes.default`. Character fields, techniques,

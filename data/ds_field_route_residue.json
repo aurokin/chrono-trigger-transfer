@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "date": "2026-10-21",
-  "decision": "For every save-point field save, T1 classifies 0x204A, 0x2050 and 0x2052..0x2055 as route residue. The fresh-load initializer overwrites their active copies before mode dispatch without a map- or saved-mode-dependent bypass. Keep the converter unchanged, the existing 0x2129 assertion (including its recorded prison outlier), and every other comparison. World-save comparisons are unchanged.",
+  "date": "2026-10-23",
+  "decision": "For every normal fresh save-point field load, T1 classifies 0x204A, 0x2050, 0x2052..0x2055 and only bit 7 of 0x2129 as route residue. The generic world initializer replaces the six mode/entrance bytes; the subsequent field-object initializer clears 0x2129 bit 7 before object-script dispatch and field updates. Keep all other 0x2129 bits exact, including bit 0 (New Game+), remove the prison full-byte outlier, and leave the converter and world-save comparisons unchanged.",
   "extends": "data/ds_end_of_time_route_residue.json",
   "sources": {
     "rom": {
@@ -22,7 +22,39 @@
       "bytes": 27189
     },
     "reproduction": "local-data/rom-analysis/m15-t1-field-20261021/extend_trace.py",
-    "decoder": "Capstone through local-data/runtime-probe/story-stage2-prereq-20260930/trace.py and local-data/rom-analysis/ds-2056/wdis.py"
+    "decoder": "Capstone through local-data/runtime-probe/story-stage2-prereq-20260930/trace.py and local-data/rom-analysis/ds-2056/wdis.py",
+    "overlay0_decompressed_sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a",
+    "overlay4_decompressed_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+    "overlay6_decompressed_sha256": "c9d282f2f0731883437ce536bab46d022e55abc300eaaec2bb6036f071d312c2",
+    "overlay16_decompressed_sha256": "84ed86c1757aa7ecfff7ae1f0c03b4490526613a7e96c7e9a924035bf2817290",
+    "bit7_extension": {
+      "probe.py": {
+        "path": "local-data/rom-analysis/m15-d6-2129-20261023/probe.py",
+        "sha256": "deffcbcf9eca6fc3a5eaff23ba01dab583d29978ba22f174b87e5f059c6b4c13",
+        "bytes": 990
+      },
+      "engine-accesses.json": {
+        "path": "local-data/rom-analysis/m15-d6-2129-20261023/engine-accesses.json",
+        "sha256": "7ba0160542820b23ae64df7d760fb9e63209cbd7cd4aaf6ee1d3b62a4a767680",
+        "bytes": 4673
+      },
+      "verify.py": {
+        "path": "local-data/rom-analysis/m15-d6-2129-20261023/verify.py",
+        "sha256": "38a2140dbddb61b45707f7d8ce5740714642fd02b797d03c716f577c34bb8841",
+        "bytes": 1799
+      },
+      "finish_trace.py": {
+        "path": "local-data/rom-analysis/m15-d6-2129-20261023/finish_trace.py",
+        "sha256": "5cd5f3da44db36bec94b40ff173cd3d5be25b9b464674187cf78d4f60700ca61",
+        "bytes": 1913
+      },
+      "verified-trace.txt": {
+        "path": "local-data/rom-analysis/m15-d6-2129-20261023/verified-trace.txt",
+        "sha256": "e5adc3855b7ffdd84be866a31cb86d9a5effef9b45876a813a8d1c6678571051",
+        "bytes": 103365
+      },
+      "method": "Independently decode hash-checked ROM images with Capstone, follow the generic-to-field handoff and field-object initialization through first script dispatch, classify every load listed in engine-accesses.json, and verify the four clear instructions against ROM bytes. Exhaustively check the clear mask on all 256 byte values. The candidate scan is an aid, not a control-flow proof; its kind labels also include loads and its indexed candidates need the actual index checked."
+    }
   },
   "control_flow": [
     {
@@ -56,20 +88,58 @@
     {
       "range": "overlay2 Thumb 0x020FDD18..0x020FDD2E",
       "finding": "The caller's mode dispatch reads active+0x27C at 0x020FDD1E, after both overwrites. Its conditional range check at 0x020FDD22 and jump table at 0x020FDD2E cannot select a route around initialization."
+    },
+    {
+      "range": "ARM9 0x0202EE34..0x0202F064; overlay2 Thumb 0x020FE66A..0x020FE67E",
+      "finding": "Generic world setup returns via 0x020FE66A after the zeroed-mode dispatch. The load-state loop initializes state 0xFE at 0x0202EE4C; state 0 calls 0x0202EB24 at 0x0202EEB8, then state 0xFE takes 0x0202EF5C. That path loads libraries 4 and 0, creates the field object at 0x0202EF90 and invokes overlay0 Thumb 0x020FE12C at 0x0202EFDC. The bit-7 clear belongs to this subsequent field phase, not 0x02100494."
+    },
+    {
+      "range": "overlay0 Thumb 0x020FE12C..0x020FE2F2",
+      "finding": "Fresh field entry prepares map state and calls overlay4 ARM 0x021216E0 at 0x020FE286. The map-specific return paths at 0x020FE1BE..0x020FE210 concern 0x081, 0x1B7 and 0x1F0..0x1F7; none is a save-point field map (data/save_points.json). The constructor/entry preparation does not test saved 0x2129 bit7. Field updates begin at 0x020FE2F2 only after field initialization and the entry-scene call at 0x020FE2C0."
+    },
+    {
+      "range": "overlay4 ARM 0x021216E0..0x02121BE4",
+      "finding": "0x02121720/24 call no-op hooks; 0x02121728 calls a no-op, 0x0212172C resets object status, and 0x02121730 resets object interaction metadata. None reads ext[0]. 0x02121734 unconditionally calls 0x0212183C. Its prefix clears the local buffer, reads map object metadata and initializes object records; loops rejoin and there is no bit7-dependent branch or early return before the clear. At 0x02121BC8 ldrb reads absolute 0x0207458B (game 0x02072088+0x2503 = slot+0x2129) for a read/modify/write. 0x02121BCC bic #0x40, 0x02121BD4 bic #0x80, 0x02121BDC bic #4 and 0x02121BE0 strb implement ext[0] &= 0x3B. The result is independent of saved bit7 and retains bit0."
+    },
+    {
+      "range": "overlay4 ARM 0x02121BE4..0x02121D08 and 0x02121738..0x02121794",
+      "finding": "After the clear, initialization obtains the field object, sets script pointers and dispatches initial object functions via blx r1 at 0x02121CCC. Only after 0x0212183C returns can 0x02121740 call the ordinary script dispatcher 0x02121D3C. The field update loop and its input consumers follow initialization. No saved bit7 controls a script or engine decision on the fresh-load path before the clear; the clearing read itself merely preserves other bits."
     }
   ],
   "scope": {
     "maps": "Every map reached by a normal fresh save-point field load in this hash-identified US DS ROM, including End of Time 0x1D0 and Ocean Palace 0x194. No map whitelist or saved-mode gate was found in either initializer before the overwrites.",
-    "excluded_offsets": ["0x204A", "0x2050", "0x2052", "0x2053", "0x2054", "0x2055"],
-    "retained": "Source events, all three source location tuples, party/keys/vehicles, native DS derived bytes and the existing 0x2129 field-latch assertion. No converter ownership or normalization changes."
+    "excluded_offsets": [
+      "0x204A",
+      "0x2050",
+      "0x2052",
+      "0x2053",
+      "0x2054",
+      "0x2055"
+    ],
+    "retained": "Source events, all three source location tuples, party/keys/vehicles, native DS derived bytes and bits0..6 of 0x2129 (bit0 also checked against source New Game+). No converter ownership or normalization changes.",
+    "excluded_masks": {
+      "0x2129": "0x80"
+    }
   },
   "ocean_palace": {
     "counter": "0xBD",
     "map": "0x194",
-    "primary_tile": [10, 23],
-    "native_modes_204A_2050": [2, 0],
-    "converted_modes_204A_2050": [3, 2],
-    "native_entrance_tile": [8, 11],
+    "primary_tile": [
+      10,
+      23
+    ],
+    "native_modes_204A_2050": [
+      2,
+      0
+    ],
+    "converted_modes_204A_2050": [
+      3,
+      2
+    ],
+    "native_entrance_tile": [
+      8,
+      11
+    ],
     "converted_entrance": "Template's; no world-entrance table entry for 0x194.",
     "conclusion": "The same unconditional fresh-load overwrites apply to both encodings; these six saved bytes need not equal the independent native route. This does not assert that later saves serialize identical bytes.",
     "prior_play": "Converted Ocean Palace saves loaded, saved, reloaded and played during M12 #12/#13; data/playthrough_results.json. No new T2/T3 was run for this classification."
@@ -78,6 +148,74 @@
     "Static control-flow evidence on the identified US ROM; no new emulator watchpoint or gameplay session.",
     "Applies to fresh save-point field loads, not arbitrary live transitions, emulator-state restoration, other save kinds or unexamined ROM versions.",
     "These bytes still have serializer, load-bridge and runtime world-state readers. The finding is that field initialization replaces the saved values before mode dispatch, not that the fields have no readers.",
-    "The October 20 map-0x1D0-only decision is retained as historical evidence; this record extends its T1 scope. The 0x2129 policy remains unchanged."
-  ]
+    "The October 20 map-0x1D0-only and October 21 six-byte decisions remain historical evidence. October 23 adds only the ROM-proven bit7 mask and removes the prison whole-byte exception; it does not exempt any other bit."
+  ],
+  "bit7_readers": [
+    {
+      "image": "overlay0 ARM",
+      "read": "0x0210C5D8",
+      "test": "0x0210C5DC tst #0x80",
+      "use": "Input-state callback 0x0210C568: when object input flags +0x740 include 8, OR 0x80 into input-state halfword +8; if ext[0] bit7 is set, also set ext[0] bit6 at 0x0210C5E0/4. This is the acknowledgement half of the script/input latch. Its vtable entry is 0x02115534; normal fresh field initialization precedes the field update loop that consumes input."
+    },
+    {
+      "image": "overlay4 Thumb",
+      "read": "0x021248AA (also 0x021248D2 and 0x02124912 within the same handler)",
+      "test": "0x021248AE tst #0x80; 0x021248B4 tst #0x40",
+      "use": "Script input-wait handler 0x021248A4, dispatch pointer 0x0213EEF4: first call clears bit6 and sets bit7 (0x021248CC..D6). Subsequent calls with bit6 set synthesize input mask 0x80 in halfwords +6/+8. It tests current input +8 against 0x80 at 0x021248EC..F4, retries the script or advances, and clears bits6/7 when finished (0x0212490A..1A). Script dispatch follows the unconditional field-object clear."
+    }
+  ],
+  "other_engine_access_candidates": [
+    {
+      "reads": [
+        "overlay0 Thumb 0x0210166C"
+      ],
+      "classification": "Tests bit1 (mask2), not bit7."
+    },
+    {
+      "reads": [
+        "overlay4 ARM 0x02121BC8"
+      ],
+      "classification": "Initializer read/modify/write described above, not a branch on the saved latch."
+    },
+    {
+      "reads": [
+        "overlay4 ARM 0x02122150"
+      ],
+      "classification": "Conditional read/modify/write clears only bit6; it does not test bit7. Runtime object processing follows initialization."
+    },
+    {
+      "reads": [
+        "overlay4 Thumb 0x021277DE",
+        "overlay4 Thumb 0x02127836",
+        "overlay4 Thumb 0x0212789C",
+        "overlay4 Thumb 0x0212791C",
+        "overlay4 Thumb 0x0212796C"
+      ],
+      "classification": "Indexed script ext[] byte/word copies, OR, AND and comparison handlers. Index is a script operand, so ext[0] including bit7 is reachable. They run only through object-script dispatch after the clear; later scripts may intentionally set/read the live latch. 0x021276EC/0x0212773A/0x02127790 are indexed stores, not readers."
+    },
+    {
+      "reads": [
+        "overlay6 ARM 0x02124DA8"
+      ],
+      "classification": "Scanner candidate is not ext[0]: index is 0x3F..0x41 in this loop; bit7 tests party-member sentinels in other bytes."
+    },
+    {
+      "reads": [
+        "overlay16 ARM 0x0219B0D0",
+        "overlay16 ARM 0x0219B2F8",
+        "overlay16 ARM 0x0219B3A8"
+      ],
+      "classification": "Tests ext[0] bits3,4,5 respectively, not bit7. Do not generalize the route-residue rule to those bits."
+    },
+    {
+      "reads": [],
+      "classification": "ARM9 0x02029D6C is a New Game+ initializer store of 1, not a load-time reader/clear. Call-arg entries following stores are incidental retained registers, not additional independent readers."
+    }
+  ],
+  "new_game_plus": {
+    "slot_offset": "0x2129",
+    "mask": "0x01",
+    "source": "event 0x1CF bit0x10",
+    "finding": "The fresh field clear mask is 0xC4, so bit0 is not cleared or recomputed there. New Game+ initialization explicitly stores 1 at ARM9 0x02029D6C and event1CF=10 at 0x02029DC8. T1 retains exact native comparison for bits0..6 and independently asserts bit0 equals the source New Game+ bit. World comparisons remain full-byte."
+  }
 }

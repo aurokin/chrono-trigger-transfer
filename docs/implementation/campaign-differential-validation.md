@@ -1,14 +1,14 @@
 # Campaign story transport: T1 differential
 
-Updated October 21, 2026. Milestones M2 to M4 in [project-completion.md](../../plans/project-completion.md);
+Updated October 23, 2026. Milestones M2 to M4 in [project-completion.md](../../plans/project-completion.md);
 tier T1 in [process.md](../../plans/process.md).
 
 ## What was checked
 
-[`data/sample_corpus.json`](../../data/sample_corpus.json) lists 50 paired native
-points (`03`–`D5`): 34 world pairs, 14 field pairs and two mixed-kind pairs, plus
-71 unpaired SNES saves and 19 public DS slots (69 DS entries in all). All eleven
-M15 additions pass T1, including `CF`, `D3` and `D5` below.
+[`data/sample_corpus.json`](../../data/sample_corpus.json) lists 51 paired native
+points (`03`–`D6`): 34 world pairs, 15 field pairs and two mixed-kind pairs, plus
+70 unpaired SNES saves and 19 public DS slots (70 DS entries in all). All twelve
+M15 additions pass T1, including the reload-qualified `D6` pair below.
 Each pair comes from two independent playthroughs.
 
 [`test_campaign_differential.py`](../../tests/games/chrono_trigger/test_campaign_differential.py)
@@ -28,8 +28,8 @@ runs the `campaign_experimental` profiles through the real conversion pipeline:
 
 The original October 16 run passed all 201 checks. The October 20 run first reproduced
 47 failures; after its M15 fixes it passed 430 checks with three existing skips.
-With all eleven M15 pairs and the added stash/vehicle assertions, T1 has
-467 passes and three existing skips, including 69 native movie-rule checks. Sources
+With all twelve M15 pairs and the stash/vehicle assertions, T1 has
+473 passes and three existing skips, including 70 native movie-rule checks. Sources
 past `6C` were refused at first; the gate later moved to `D6` (see [Late game](#late-game-counters-past-6c)).
 
 ## Findings
@@ -98,7 +98,7 @@ boss stays defeated, that a door stays open) are not exercised by T2.
 ## Late game (counters past `6C`)
 
 M15 now supplies passing first-cycle DS pairs at `6F`, `78`, `7B`, `7E`, `88`, `9F`,
-`AB` and `BD`. Earlier late-game support rests
+`AB`, `BD`, `CF`, `D3`, `D5` and `D6`. Earlier late-game support rests
 on three other sources of evidence:
 
 - **The derived DS bytes from the DS ROM** (see [Derived DS bytes](#derived-ds-bytes)):
@@ -186,9 +186,10 @@ saved-mode-dependent bypass; the intervening helper's coordinate-sign branches
 rejoin before return. Mode dispatch at `020FDD1E` follows both overwrites. This
 covers Ocean Palace `194` as well as End of Time `1D0` in the identified US ROM.
 
-T1 therefore excludes only those six bytes on all save-point field pairs. It
-retains the existing `0x2129` assertion and prison outlier, every source location
-tuple, events, derived bytes and all other comparisons. The converter is
+The October 21 rule excluded those six bytes on all save-point field pairs and
+retained the `0x2129` assertion and prison outlier. The October 23 extension below
+replaces that outlier with a bit-7-only mask; every source location tuple, event,
+derived byte and other comparison remains checked. The converter is
 unchanged. Converted Ocean Palace saves already loaded, saved, reloaded and
 played in M12 #12/#13; no new T2/T3 was run on these three DS sources. This
 classification concerns fresh field loads, not arbitrary live transitions or
@@ -230,6 +231,46 @@ Release check: 1,038 pass, zero fail, eight pre-existing unavailable cases
 play was run. Full story/bag/character round trips remain world-pair checks;
 CF/D5 have the explicit stash round trips. D6 remains outside this batch.
 
+### D6 and M15 completion (October 23)
+
+The twelfth native first-cycle DS target pairs `srm_lavos_s1` with
+`s68/frozen/m15-d6-lavos-savepoint-resaved.sav`: `D6`, map `1DA`, tile `(11,60)`.
+Its fresh reload qualifies with only the eight known character-byte clears.
+The native route required the Black Omen final Queen's post-victory awakening
+(the ROM's `D6` setter), then all nine imitation modes and the real Lavos outer
+shell to reach the save point. Later DS sessions (`s11`–`s69`), including D6, ran
+with melonDS's JIT off.
+
+The pair has 143 native event differences: chest pickups, optional quests,
+Black Omen route history, prior scene state and the known Blackbird stash encoding
+and gear differences. Both have scene `0CE=6`, secondary `1D3(8,13)` and shell-clear
+`0AA&40`; `1A8` is `E9/E3` and `0DD` is `04/00`. These are independent native
+histories, carried from each source. The [pair record](../../data/m15_corpus_pairs_validation.json)
+keeps the values and route classifications; individual attribution of every public
+SNES event bit remains unverified.
+
+The sole extra T1 residual was DS `2129` bit 7 (`80` converted, `00` native).
+The [ROM extension](../../data/ds_field_route_residue.json) follows generic setup
+`0202EC34 → 0210173C`, `0202EC38 → 0210F530 → 020FDC98`, then the field phase
+`0202EFDC → overlay0 020FE12C → 020FE286 → overlay4 021216E0 → 0212183C`.
+The unconditional clear at `02121BD4` (`bic #80`), stored at `02121BE0`, precedes
+initial script dispatch at `02121CCC` and the field update loop. The prefix's
+map/object loops do not depend on the saved bit. The fixed bit-7 consumers are
+`0210C5D8/DC` and `021248AA/AE`: an input-wait handshake using companion bit 6.
+Indexed script readers also run after initialization. Other scanned loads test
+other bits or index other bytes; the record classifies each candidate.
+
+The initializer clears mask `C4`, preserving bit 0. T1 now masks only bit 7 for
+save-point field pairs and checks all other bits exactly, with a separate check
+that bit 0 follows source `1CF&10` (New Game+). The prison whole-byte exception is
+removed. The converter is unchanged. This is static evidence on the identified
+US ROM for fresh field loads; no new emulator watchpoint or converted T2/T3 run.
+
+D6 passes 7/7 checks, including both native stash round trips. All T1: **473 pass,
+three existing skips**. The manifest now has 98 campaign cases; the previous 96
+outputs are unchanged. Release check: **1,040 pass, zero fail, eight unavailable**
+(`passed=true`, `complete=false`; existing missing private payloads).
+
 ## Derived DS bytes
 
 The DS keeps six bytes the SNES save has no equivalent for, and the campaign must produce
@@ -250,7 +291,7 @@ conditions:
 | `0x2166` | Bits 0, 1, 3 from `0C`, `33`, `A2` or on worlds `1F1`, `1F2`, `1F4` (the minimap loader; `9F` off `1F4` keeps the template's); bit 2 with `0x199&04` or `0x0A8&40`; bit 4 with `0x0AF&20`; bit 5 with `0x1A3&80` |
 
 - **Native check:** the original October 17 rules were checked on 58 native DS saves.
-  The movie rule now passes all 69: 50 first-cycle saves equal native from a blank
+  The movie rule now passes all 70: 51 first-cycle saves equal native from a blank
   template; all 19 New Game+ saves contain the derived bits and remain unchanged
   when used as their own template. The other original-byte checks are unchanged.
 - **What the bands got wrong:** Ayla's and Magus's Extras unlocks were never set; the
@@ -279,9 +320,9 @@ that from the ROM for 268 field maps
 (`src/saveconv/data/ds_world_entrances.json`). The End of Time and the Factory use
 native recorded values. Script-only areas keep the template's copies, with a warning.
 
-- **T1:** all 14 native field pairs pass in both directions. The six mode/entrance
-  route bytes are excluded for every save-point field map by the generic ROM load
-  path above; the existing native prison `0x2129 = 00` outlier remains unchanged.
+- **T1:** all 15 native field pairs pass in both directions. The six mode/entrance
+  route bytes and only `0x2129` bit 7 are excluded by the ROM load paths above;
+  bits 0–6 remain exact, including the source New Game+ bit.
 - **T2, paired:** 11 of 12 cases pass. Arris Dome DS → SNES loads off the save-point
   tile because the native DS source was itself recorded one tile off it; it loads the
   same way on DS. Both ROMs test the same save-point tile at all 35 shared save points
@@ -395,8 +436,9 @@ ending and New Game+ is milestone M13, in progress.
 
 - Story consumers beyond load, movement, save and reload, except those played since:
   the Epoch (M11) and M12 #3 (SNES `21` → DS). The other M12–M15 plays are in progress.
-- First-cycle native DS pairs now reach `D5`; `D6` remains unpaired. No new
-  converted-output runtime checks were run for the three targets in this batch.
+- First-cycle native DS pairs now reach `D6`. No new converted-output runtime
+  checks or live watchpoints were run for this M15 completion; the bit-7 proof
+  is static on the hash-identified US DS ROM.
 - DS-native late sources are public New Game+ saves: six of them (`7E` to `D6`) convert to
   SNES and pass T2 ([results](../../data/campaign_smoke_results.json), `ds_native_late`).
 - The Epoch and Dactyl block (SNES `0x803..0x815`) travels with the story since M11

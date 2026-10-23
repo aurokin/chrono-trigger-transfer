@@ -10,8 +10,8 @@ for experiment design. Updated October 17, 2026.
 
 | Question | What is established | What still needs evidence |
 |---|---|---|
-| Do story scenes play correctly after a conversion? | M12's 16 story questions passed; T1 passes on 34 world and 14 field pairs through `D5` ([record](campaign-differential-validation.md#cf-d3-and-d5-october-21)); T2 reaches `D6` | Finish M15's native first-cycle `D6` pair |
-| Is the late DS state right on first-cycle saves? | Derived DS bytes follow their DS ROM writers and reproduce all 69 native DS corpus saves; first-cycle pairs reach `D5` | Finish native first-cycle target `D6` (M15) |
+| Do story scenes play correctly after a conversion? | M12's 16 story questions passed; T1 passes on 34 world and 15 field pairs through `D6` ([record](campaign-differential-validation.md#d6-and-m15-completion-october-23)); all twelve M15 native first-cycle targets are paired; T2 reaches `D6` | M15 complete; release remains the user's call |
+| Is the late DS state right on first-cycle saves? | Derived DS bytes follow their DS ROM writers and reproduce all 70 native DS corpus saves; first-cycle pairs reach `D6` | M15 complete; no new converted-output T2/T3 for these pairs |
 | Does DS-only content survive a round trip in play? | Every DS-only byte has a stated rule; sidecar restoration is tested offline | Arena, Lost Sanctum and Dimensional Vortex played after a round trip (M14) |
 | What do adjacent DS metadata and late unlock regions mean? | Specific archive patterns, RAM anchors and overlay consumers | `0x0D5C`, `0x0D70`, secondary/tail metadata, late `0x2056..0x20D2` and `0x2110` save semantics; preserve unless separately owned |
 | How broad is name support? | Current visible payload codecs and observed blank-name dialogue fixes | Native DS naming-menu termination/tail rules and broader renderer/encoding cases; see [name-codec validation](name-codec-validation.md) |

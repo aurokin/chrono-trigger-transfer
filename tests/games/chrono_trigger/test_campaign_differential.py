@@ -64,8 +64,6 @@ _REFUSED = {
     "enhasa_finalbattle_s1": "loss-free player transfer",
     "enhasa_finalbattle_s3": "loss-free player transfer",
 }
-# Native prison save whose 0x2129 is 00 where every other native field save holds 80.
-_MODE_OUTLIERS = frozenset({"prison_before_parcel"})
 # DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.
 _DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166)
 _MAGIC = 0x1E0
@@ -367,12 +365,13 @@ def test_snes_field_save_converts_to_ds_with_native_world_bytes(
         extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw"),
     )
     checked = _DS_DERIVED
-    # Every save-point field map: 204A/2050 and 2052..2055 are route residue. The
-    # generic initializer unconditionally overwrites entrance (020FE728) and modes
-    # (02100494) before dispatch. Keep primary/source tuples, 2129 and all other checks.
+    # Fresh field initialization replaces 204A/2050/2052..2055 and clears 2129 bit 7
+    # before script dispatch. Only that input latch is masked; all other bits, including
+    # bit 0 (New Game+), remain exact on every pair, including prison and D6.
     # ROM control-flow evidence: data/ds_field_route_residue.json.
-    if point.id not in _MODE_OUTLIERS:
-        checked = (*checked, 0x2129)
+    assert slot[0x2129] & 0x7F == native[0x2129] & 0x7F
+    source = extract_story_record(point.snes.slot_bytes(source_raw), "snes-raw")
+    assert slot[0x2129] & 1 == (source.events[0x1CF] & 0x10) >> 4
     expected = {offset: native[offset] for offset in checked}
     expected[0x20AC] |= template.slot_bytes(_file(template))[0x20AC]
     assert {offset: slot[offset] for offset in checked} == expected

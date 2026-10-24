@@ -53,6 +53,7 @@ def test_merge_ors_captured_bits_into_template_bytes_and_planned_writes() -> Non
     assert {r.field: r.status for r in plan.sidecar_restorations} == {
         "canonical.ds_history.bestiary": "restored",
         "canonical.ds_history.tech_registry": "restored",
+        "canonical.ds_history.ds_only_events": "not_written",
     }
 
 
@@ -66,19 +67,25 @@ def test_merge_reports_history_the_destination_already_holds() -> None:
 
 
 def test_only_known_history_fields_are_history() -> None:
-    (entry,) = ds_history.capture(_slot(o20FD=0x80))
+    entry, events = ds_history.capture(_slot(o20FD=0x80))
 
-    assert ds_history.is_history(entry)
+    assert ds_history.is_history(entry) and ds_history.is_history(events)
     assert not ds_history.is_history(SidecarCapture("canonical.ds_history.unknown", "00", "", "r"))
     assert not ds_history.is_history(SidecarCapture("canonical.resources.gold", 1, 0, "r"))
 
 
-def test_minimap_and_areas_merge_only_within_one_new_game_plus_cycle() -> None:
+def _unmarked(captures: tuple[SidecarCapture, ...]) -> tuple[SidecarCapture, ...]:
+    """Captures as sidecars before October 24 wrote them: no event region at marker 00."""
+
+    return tuple(c for c in captures if not c.field.endswith("ds_only_events"))
+
+
+def test_unmarked_minimap_and_areas_merge_only_within_one_new_game_plus_cycle() -> None:
     # Event 0x1FB takes 0x45 when a New Game+ cycle starts, which clears minimap and areas.
     first_cycle = _slot(o0D8A=0x01, o209C=0x01, o20FD=0x80)
     second_cycle = _slot(o423=0x45)
 
-    across = ds_history.merge(_plan(), second_cycle, ds_history.capture(first_cycle))
+    across = ds_history.merge(_plan(), second_cycle, _unmarked(ds_history.capture(first_cycle)))
     within = ds_history.merge(
         _plan(), second_cycle, ds_history.capture(_slot(o0D8A=0x01, o423=0x45))
     )
@@ -92,18 +99,46 @@ def test_minimap_and_areas_merge_only_within_one_new_game_plus_cycle() -> None:
     assert 0x0D8A in {w.offset for w in within.writes}
 
 
+def test_first_cycle_capture_returns_its_cycle_onto_a_new_game_plus_template() -> None:
+    """A first-cycle source captures its 00 marker, so a return onto a New Game+ template
+    adopts the first cycle and its own minimap, areas and Arena (hardening review P1)."""
+
+    first_cycle = _slot(o0D8A=0x01, o209C=0x01, o217C=0x05)
+    second_cycle = _slot(o423=0x45, o0D8A=0x80, o209C=0x80, o217C=0x09)
+
+    plan = ds_history.merge(_plan(), second_cycle, ds_history.capture(first_cycle))
+
+    values = {w.offset: w.value_preview for w in plan.writes}
+    assert (values[0x423], values[0xD8A], values[0x209C], values[0x217C]) == (0, 1, 1, 5)
+
+
+def test_new_game_plus_started_on_snes_outranks_a_first_cycle_capture() -> None:
+    # The output holds the New Game+ latch 0x1CF&10: the cycle began after the capture.
+    latch = PatchWrite("slot", "latch", _EVENTS + 0x1CF, 1, "u8", "campaign_story", 0x10)
+    first_cycle = _slot(o0D8A=0x01, o217C=0x05)
+
+    plan = ds_history.merge(_plan(latch), _slot(o423=0x45), ds_history.capture(first_cycle))
+
+    assert {w.offset for w in plan.writes} == {_EVENTS + 0x1CF}
+    assert {r.status for r in plan.sidecar_restorations} == {"not_written"}
+
+
 def test_cycle_guard_reads_the_planned_marker_before_restoring_captured_events() -> None:
     source = _slot(o0D8A=0x80, o209C=0x02, o217C=0x05, o423=0x4F)
     marker = PatchWrite("slot", "cycle", 0x423, 1, "u8", "campaign_story", 0x45)
     minimap = PatchWrite("slot", "minimap", 0xD8A, 1, "u8", "campaign_story", 0)
+    # The campaign plans a cycle start only for a source holding the New Game+ latch.
+    latch = PatchWrite("slot", "latch", _EVENTS + 0x1CF, 1, "u8", "campaign_story", 0x10)
 
     restored = ds_history.merge(_plan(marker, minimap), _slot(), ds_history.capture(source))
     values = {w.offset: w.value_preview for w in restored.writes}
     assert (values[0x423], values[0xD8A], values[0x209C], values[0x217C]) == (0x4F, 0x80, 2, 5)
 
     # A first-cycle capture must not merge merely because the unpatched template matches.
-    skipped = ds_history.merge(_plan(marker), _slot(), ds_history.capture(_slot(o0D8A=0x80)))
-    assert {w.offset for w in skipped.writes} == {0x423}
+    skipped = ds_history.merge(
+        _plan(marker, latch), _slot(), ds_history.capture(_slot(o0D8A=0x80))
+    )
+    assert {w.offset for w in skipped.writes} == {0x423, _EVENTS + 0x1CF}
     assert skipped.sidecar_restorations[0].status == "not_written"
 
 
@@ -143,7 +178,7 @@ def test_progress_from_another_cycle_and_a_missing_clock_are_handled() -> None:
     captures = tuple(c for c in ds_history.capture(source) if "clock" not in c.field)
 
     within = ds_history.merge(_plan(), _slot(), captures)
-    across = ds_history.merge(_plan(), _slot(o423=0x45), ds_history.capture(source))
+    across = ds_history.merge(_plan(), _slot(o423=0x45), _unmarked(ds_history.capture(source)))
 
     values = {w.offset: w.value_preview for w in within.writes}
     assert (values[0x217C], values[0x21E0]) == (0x05, 10)  # no clock: times unchanged

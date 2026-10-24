@@ -162,6 +162,24 @@ def test_new_game_plus_initializes_only_a_first_cycle_ds_target(
         assert slot[0x2137] == template.slot[0x2137] & 0x7F  # Blackbird latch clear at B0
 
 
+@pytest.mark.parametrize(("captured", "cycle"), [(0x00, 0x45), (0x4F, 0x4F)])
+def test_new_game_plus_source_outranks_only_a_first_cycle_capture(
+    captured: int, cycle: int
+) -> None:
+    """A New Game+ SNES source returning with a first-cycle capture started the cycle on
+    SNES: the latch decides. A captured later cycle stays the evidence."""
+
+    source, template = _pair("ds-raw")
+    source = patch(source, {0x603: 0xB0, 0x603 + 0x1CF: 0x10})
+
+    values = ds_derived_bytes(
+        extract_story_record(source.slot, "snes-raw"), template.slot, captured
+    )
+
+    assert values[0x423] == cycle
+    assert (0xD8A in values) is (captured == 0)  # the cycle start clears the minimap
+
+
 @pytest.mark.parametrize(
     ("counter", "latched"), [(0xCE, False), (0xCF, True), (0xD1, True), (0xD2, False)]
 )
@@ -178,8 +196,11 @@ def test_ds_blackbird_latch_follows_the_source_counter(counter: int, latched: bo
     assert slot[0x2137] == (0x8C if latched else 0x0C)
 
 
-@pytest.mark.parametrize("ngplus_latch", [0, 0x10])
-@pytest.mark.parametrize("source_marker", [0x0A, 0x4F])
+# The DS latch 0x1CF&10 appears only with the cycle bits 0x45 natively; a latch under a
+# first-cycle marker means New Game+ began on SNES (test_new_game_plus_source_outranks...).
+@pytest.mark.parametrize(
+    ("ngplus_latch", "source_marker"), [(0, 0x0A), (0, 0x4F), (0x10, 0x4F)]
+)
 def test_campaign_round_trip_restores_ngplus_history_onto_a_first_cycle_template(
     ngplus_latch: int, source_marker: int
 ) -> None:

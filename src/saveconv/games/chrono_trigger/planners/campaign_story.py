@@ -456,12 +456,20 @@ def ds_derived_bytes(
     """The DS-only join, era, script-block and engine bytes for the source's progress."""
 
     counter = source.events[_COUNTER]
+    marker, mask = ds_cycle.CYCLE_EVENT
+    if (
+        cycle_marker is not None
+        and not cycle_marker & mask
+        and source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS
+    ):
+        # A first-cycle capture under a New Game+ source: the cycle started on SNES after
+        # the capture, so the source's latch decides (ds_history applies the same rule).
+        cycle_marker = None
     values = _join_bytes(source, template_slot)
     if counter <= _SCRIPT_ZERO_THROUGH:
         values.update(dict.fromkeys((*_DS_SCRIPT_BLOCK[1:], *_DS_ENGINE_BYTES), 0))
     values[_DS_ERA_MASK] = _era_mask(source, template_slot[_DS_ERA_MASK])
     values[_DS_SCRIPT_FLAGS] = _script_flags(source, template_slot[_DS_SCRIPT_FLAGS])
-    marker, mask = ds_cycle.CYCLE_EVENT
     if (
         cycle_marker is None
         and source.events[_SAVE_POINT_LATCH] & _NEW_GAME_PLUS

@@ -73,9 +73,19 @@ This comparison distinguishes first-cycle from marked saves; it is not a unique 
 number. Native SNES New Game+ resets the play clock, so a capture predating that start
 fails the existing lineage check even when save-count wrap is otherwise permitted.
 
-Without a captured marker, the conservative guard still compares the inferred zero
-cycle with the planned/template marker before merging events. Without a bound sidecar,
-the template and M13 rule below retain their existing ownership.
+Since October 24, 2026 a first-cycle source captures its `00` marker too (hardening review
+P1): before, its event region was all zero and omitted, so a return onto a New Game+
+template kept that template's cycle and dropped the captured minimap, area registry,
+Arena and DS-area progress (native `D3` onto public `22851`: 1,332, 11, 49 and 30 bytes;
+now none). One exception: when the returning save holds the New Game+ latch `0x1CF&10`
+under a first-cycle capture, New Game+ began on SNES after the capture, so the latch
+decides (the M13 rule below) and the capture merges under the guard. Natively the DS
+latch appears only with the cycle bits `45`.
+
+Without a captured marker (sidecars written before October 24), the conservative guard
+still compares the inferred zero cycle with the planned/template marker before merging
+events. Without a bound sidecar, the template and M13 rule below retain their existing
+ownership.
 
 Empirical check: in 332 parent → child pairs from emulator sessions (the slot a session
 loaded and the slot the game wrote back), no region lost a bit; every region except the

@@ -51,9 +51,11 @@ uv run ct-convert snes-to-ds \
 
 Review the plan, then replace `--dry-run` with
 `--out local-data/converted.sav --json-report local-data/converted.report.json`.
-The destination save can be any save of the other platform; it supplies only
-DS-only history and the other slots. The source must be saved on the world map or on
-a save point. If a save is refused, the error names the reason and the
+The selected source and destination slots must be populated and checksum-valid;
+create a normal in-game save in an unused destination slot first. The template
+supplies DS-only history, other unowned state and the other slots; its story and
+location are replaced by the source's under the campaign profiles. The source must
+be saved on the world map or on a save point. If a save is refused, the error names the reason and the
 `--target-profile chrono_trigger.ds.default` fallback, which keeps the destination's
 story and merges player state into it.
 
@@ -67,7 +69,9 @@ uv run ct-convert ds-to-snes \
 ```
 
 Forward DS templates may be raw `.sav` or DeSmuME `.dsv`; reverse input must be
-raw DS save bytes (the reverse command does not detect `.dsv` wrappers). For an isolated CLI
+raw DS save bytes (the reverse command does not detect `.dsv` wrappers). Follow the
+[`.dsv` return recipe](docs/implementation/operator-guide.md#return-from-a-dsv-save)
+for validated extraction and an explicit-sidecar return command. For an isolated CLI
 installation from this checkout, run `uv tool install .` and use `ct-convert`
 directly. Automatic template selection requires a separate local fixture catalog;
 see the [operator guide](docs/implementation/operator-guide.md).

@@ -63,6 +63,15 @@
             "null"
           ],
           "minimum": 0
+        },
+        "source_file": {
+          "$ref": "#/$defs/fileProvenance"
+        },
+        "template_file": {
+          "$ref": "#/$defs/fileProvenance"
+        },
+        "output_file": {
+          "$ref": "#/$defs/fileProvenance"
         }
       },
       "additionalProperties": true
@@ -1267,6 +1276,25 @@
           "items": {
             "type": "string"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fileProvenance": {
+      "description": "Complete file artifact provenance. Paths are absolute; SHA-256 covers the exact input or emitted bytes, including any wrapper. CLI reports include source_file, template_file when used, and output_file only for real writes.",
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         }
       },
       "additionalProperties": false

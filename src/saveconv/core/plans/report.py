@@ -184,6 +184,14 @@ class SidecarInputPayload(TypedDict):
 
 
 @dataclass(frozen=True, slots=True)
+class FileProvenance:
+    """Identify a complete input or output artifact, including any wrapper."""
+
+    path: str
+    sha256: str
+
+
+@dataclass(frozen=True, slots=True)
 class ConversionReport:
     """Structured report describing a conversion attempt.
 
@@ -217,6 +225,9 @@ class ConversionReport:
     outcome_summary: OutcomeSummaryPayload | None = None
     # Report-only story-transport checks (join, delta, admission); never plan writes.
     story: Mapping[str, object] | None = None
+    source_file: FileProvenance | None = None
+    template_file: FileProvenance | None = None
+    output_file: FileProvenance | None = None
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
@@ -232,9 +243,17 @@ class ConversionReport:
                 template_selection=self.template_selection,
                 template_band_validation=self.template_band_validation,
             )
+        meta = asdict(self.meta)
+        for name, provenance in (
+            ("source_file", self.source_file),
+            ("template_file", self.template_file),
+            ("output_file", self.output_file),
+        ):
+            if provenance is not None:
+                meta[name] = asdict(provenance)
         return {
             "status": self.status,
-            "meta": asdict(self.meta),
+            "meta": meta,
             "outcome_summary": outcome_summary,
             "mapped_fields": list(self.mapped_fields),
             "issues": [asdict(item) for item in self.issues],

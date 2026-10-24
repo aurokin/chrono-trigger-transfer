@@ -13,6 +13,8 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     decode_snes_name,
     encode_snes_name,
     encode_timer_seconds,
+    extract_slots,
+    is_empty_slot,
     validate_file_size,
     validate_slot_index,
     validate_snes_checksums,
@@ -39,6 +41,11 @@ class SnesSlotWriter:
             raise SnesSlotWriterError("invalid SNES target template") from exc
         # Only the target slot must hold a valid save; unused or invalid slots stay
         # byte-identical, as the DS writer leaves them.
+        if is_empty_slot(extract_slots(raw_bytes)[target_slot].data):
+            raise SnesSlotWriterError(
+                f"selected SNES destination slot {target_slot + 1} is empty/unused; "
+                "choose a populated slot, or create a save in that slot in the game first"
+            )
         checksum_status = validate_snes_checksums(raw_bytes)
         if checksum_status.expected[target_slot] != checksum_status.actual[target_slot]:
             raise SnesSlotWriterError("SNES target slot must be checksum-valid")

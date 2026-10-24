@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Final, cast
+from typing import Final, Literal, cast
 
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
@@ -86,6 +86,8 @@ SETTINGS_RECORD_SIZE: Final[int] = 0x7D8
 MIN_FILE_SIZE: Final[int] = SETTINGS_RECORD_OFFSET + SETTINGS_RECORD_SIZE
 SLOT_MARKER_OFFSET: Final[int] = 0x04
 SLOT_MARKER_BYTES: Final[bytes] = "クロノトリガーセーブデータダミー".encode("shift_jis")
+# Formatted, never-written adventure slots use this marker despite holding nonzero bytes.
+UNUSED_SLOT_MARKER_BYTES: Final[bytes] = "フォーマット済みファイルデータ\uff01".encode("shift_jis")
 RECORD_LENGTH_OFFSET: Final[int] = 0x24
 CHECKSUM_OFFSET: Final[int] = 0x0000
 CHECKSUM_SIZE: Final[int] = 4
@@ -444,17 +446,24 @@ def validate_file_size(raw_bytes: bytes) -> None:
 
 
 
-def validate_slot_record(slot_bytes: bytes) -> None:
+def validate_slot_record(
+    slot_bytes: bytes, *, role: Literal["source", "destination"], slot_index: int
+) -> None:
     """Match the native ARM9 adventure reader's type and declared-length checks."""
 
-    if not any(slot_bytes):
-        raise DsAdapterError("selected DS slot is empty or uninitialized")
-    if slot_bytes[SLOT_MARKER_OFFSET:RECORD_LENGTH_OFFSET] != SLOT_MARKER_BYTES:
-        raise DsAdapterError("selected DS slot has an invalid native record type marker")
+    label = f"selected DS {role} slot {slot_index + 1}"
+    marker = slot_bytes[SLOT_MARKER_OFFSET:RECORD_LENGTH_OFFSET]
+    if not any(slot_bytes) or marker == UNUSED_SLOT_MARKER_BYTES:
+        raise DsAdapterError(
+            f"{label} is empty/unused; choose a populated slot, or create a save "
+            "in that slot in the game first"
+        )
+    if marker != SLOT_MARKER_BYTES:
+        raise DsAdapterError(f"{label} has an invalid native record type marker")
     length = read_u32le(slot_bytes, RECORD_LENGTH_OFFSET)
     if length != SLOT_SIZE:
         raise DsAdapterError(
-            f"selected DS slot has an invalid declared record length: 0x{length:X}; "
+            f"{label} has an invalid declared record length: 0x{length:X}; "
             f"expected 0x{SLOT_SIZE:X}"
         )
 

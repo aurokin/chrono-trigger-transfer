@@ -166,7 +166,10 @@ def _load_source_ir(
     validate_snes_slot_index(source_slot)
     save_file: SnesSaveFile = adapter.parse(source_bytes)
     if is_empty_slot(save_file.slots[source_slot].data):
-        raise SnesToDsDirectionError("selected SNES source slot is empty or uninitialized")
+        raise SnesToDsDirectionError(
+            f"selected SNES source slot {source_slot + 1} is empty/unused; "
+            "choose a populated slot, or create a save in that slot in the game first"
+        )
     if (
         save_file.checksum_status.expected[source_slot]
         != save_file.checksum_status.actual[source_slot]

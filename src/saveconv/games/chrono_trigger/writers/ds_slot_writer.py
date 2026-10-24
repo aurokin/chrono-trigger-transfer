@@ -42,7 +42,9 @@ class DsSlotWriter:
             validate_slot_index(target_slot)
         except SaveconvError as exc:
             raise DsSlotWriterError("DS slot writer target_slot is out of range") from exc
-        validate_slot_record(extract_slots(raw_bytes)[target_slot].data)
+        validate_slot_record(
+            extract_slots(raw_bytes)[target_slot].data, role="destination", slot_index=target_slot
+        )
         checksum_status = validate_ds_checksums(raw_bytes)
         if checksum_status.expected[target_slot] != checksum_status.actual[target_slot]:
             raise DsSlotWriterError(

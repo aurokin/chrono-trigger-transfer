@@ -101,13 +101,11 @@ def _snes_template(template: CorpusSave, case: Path) -> str:
 def _convert(source: CorpusSave, template: CorpusSave, out: Path) -> str | None:
     if source.platform == "snes-raw":
         args = ("snes-to-ds", "--snes", source.path, "--snes-slot", str(source.slot),
-                "--ds-template", template.path, "--ds-slot", str(template.slot),
-                "--target-profile", "chrono_trigger.ds.campaign_experimental")
+                "--ds-template", template.path, "--ds-slot", str(template.slot))
     else:
         args = ("ds-to-snes", "--ds", source.path, "--ds-slot", str(source.slot),
                 "--snes-template", _snes_template(template, out.parent),
-                "--snes-slot", str(template.slot),
-                "--target-profile", "chrono_trigger.snes.campaign_experimental")
+                "--snes-slot", str(template.slot))
     code, text = _run("uv", "run", "ct-convert", *args, "--out", str(out),
                       "--json-report", str(out.with_suffix(".report.json")))
     return None if code == 0 and out.exists() else text[-800:]

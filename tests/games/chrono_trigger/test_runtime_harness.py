@@ -171,6 +171,44 @@ def test_boot_rejects_a_different_loaded_game(
         harness.boot(session)
 
 
+@dataclass
+class LatePromptGame(FakeGame):
+    """A DS game that loads the slot only once inputs run past the default boot."""
+
+    loaded: bytearray = field(default_factory=bytearray)
+
+    def step(self, mask: int, frames: int, *, timeout: float = 30.0) -> StepResult:
+        if self.frame >= sum(int(token.split(":")[1]) for token in harness.DS.boot):
+            self.memory[:] = self.loaded
+        return super().step(mask, frames, timeout=timeout)
+
+
+def test_ds_boot_answers_a_late_load_prompt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    save = _ds_save(3)
+    session = _session(tmp_path, "ds", save)
+    unloaded = _memory(harness.DS, _ds_save(3, gold=7))
+    game = LatePromptGame(unloaded, loaded=_memory(harness.DS, save))
+    _use(monkeypatch, game)
+    result = harness.boot(session)
+    assert result["passed"] is True and result["capture"] == "boot-1"
+    boot_frames = sum(int(token.split(":")[1]) for token in harness.DS.boot)
+    confirm_frames = sum(int(token.split(":")[1]) for token in harness.DS.load_confirm)
+    assert game.frame == boot_frames + confirm_frames
+
+
+def test_recorded_boot_inputs_get_no_load_prompt_retry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    save = _ds_save(3)
+    session = _session(tmp_path, "ds", save)
+    _use(monkeypatch, FakeGame(_memory(harness.DS, _ds_save(3, gold=7))))
+    with pytest.raises(SessionError, match="does not match slot 1: gold"):
+        harness.boot(session, 1, ("none:7", "a:2"))
+    assert not (session.root / "captures" / "boot-1").exists()
+
+
 def test_compare_reports_differences_without_excusing_them(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

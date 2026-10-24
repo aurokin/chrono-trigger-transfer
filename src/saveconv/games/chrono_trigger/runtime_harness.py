@@ -67,6 +67,9 @@ class Platform:
     regions: tuple[Region, ...]
     identity: tuple[str, ...]
     core_options: str = ""
+    # Inputs that answer a load prompt the default boot missed, stepped only when the
+    # default boot did not load the slot.
+    load_confirm: tuple[str, ...] = ()
 
     def slots(self, raw: bytes) -> tuple[tuple[bytes, bool], ...]:
         """Return each slot's bytes and whether its checksum is valid."""
@@ -136,6 +139,9 @@ DS = Platform(
         "a:5",
         "none:420",
     ),
+    # Some late DS files, native and converted (M18 saves from AB on), open "Load this
+    # file?" after the default boot's Yes input, so the prompt waits on No.
+    load_confirm=("left:6", "none:12", "a:6", "none:240"),
     regions=(
         Region("events", 0, 512, 0x228, "events"),
         Region("locals", 0, 512, 0x028, "locals"),
@@ -320,14 +326,23 @@ def boot(
     platform = platform_of(session)
     for token in platform.boot if tokens is None else tokens:
         step(session, token)
+    label, report, mismatched = _boot_check(session, slot)
+    if mismatched and tokens is None and platform.load_confirm:
+        for token in platform.load_confirm:
+            step(session, token)
+        label, report, mismatched = _boot_check(session, slot)
+    if mismatched:
+        raise SessionError(f"loaded game does not match slot {slot}: {', '.join(mismatched)}")
+    return {"capture": label, "regions": _region_status(report), "passed": report["passed"]}
+
+
+def _boot_check(session: Session, slot: int) -> tuple[str, dict[str, object], list[str]]:
     label = f"boot-{len(list((session.root / 'captures').glob('boot-*')))}"
     capture(session, label)
     report = compare(session, label, session.root / "input.save", slot)
     statuses = _region_status(report)
-    mismatched = [name for name in platform.identity if statuses.get(name) != "exact"]
-    if mismatched:
-        raise SessionError(f"loaded game does not match slot {slot}: {', '.join(mismatched)}")
-    return {"capture": label, "regions": statuses, "passed": report["passed"]}
+    identity = platform_of(session).identity
+    return label, report, [name for name in identity if statuses.get(name) != "exact"]
 
 
 def _baseline(session: Session) -> tuple[Path, str]:

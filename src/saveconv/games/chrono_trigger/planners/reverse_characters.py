@@ -21,7 +21,12 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     CHARACTER_NAMES,
 )
 from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT, ds_slot_equipment_to_snes
-from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
+from saveconv.games.chrono_trigger.equipment_stats import (
+    DERIVED_FIELDS,
+    INPUT_FIELDS,
+    derive,
+    retarget,
+)
 from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
@@ -151,6 +156,8 @@ class ReverseCharactersPlanner:
                 character_writes = _rederived(name, character, unequipped, character_writes)
                 losses.extend(_unequipped_losses(name, unequipped))
                 captures.extend(_unequipped_captures(name, unequipped))
+            elif _derivable(source, name, character):
+                character_writes = _retargeted(name, character, character_writes)
             writes.extend(character_writes)
 
         emit_tech_state(
@@ -283,10 +290,24 @@ def _rederived(
     values.update({f"equipment.{slot}": EMPTY_EQUIPMENT[slot][1] for slot in unequipped})
     derived = derive(name, values, "snes")
     derived["current_hp"] = min(values["current_hp"], derived["max_hp"])
+    return _replaced(name, derived, writes)
+
+
+def _retargeted(
+    name: str, character: CharacterCanonicalDict, writes: list[PatchWrite]
+) -> list[PatchWrite]:
+    """The derived stats as the SNES menu computes them where its caps differ from the DS's,
+    for example a doubled Third Eye evade above 99."""
+
+    values = {field: value for field, value in _values(character).items() if value is not None}
+    return _replaced(name, retarget(name, values, "ds", "snes"), writes)
+
+
+def _replaced(name: str, values: dict[str, int], writes: list[PatchWrite]) -> list[PatchWrite]:
     prefix = f"canonical.characters.{name}."
     return [
-        replace(write, value_preview=derived[field])
-        if (field := write.field.removeprefix(prefix)) in derived
+        replace(write, value_preview=values[field])
+        if (field := write.field.removeprefix(prefix)) in values
         else write
         for write in writes
     ]

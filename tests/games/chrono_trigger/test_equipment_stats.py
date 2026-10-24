@@ -18,6 +18,7 @@ from saveconv.games.chrono_trigger.equipment_stats import (
     INPUT_FIELDS,
     STATS,
     derive,
+    retarget,
 )
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 
@@ -119,3 +120,25 @@ def test_platforms_cap_differently_only_past_ordinary_values() -> None:
     # SNES caps every stat and leaves the doubled evade uncapped; DS caps only raised stats.
     assert (snes_values["stats.current_evade"], snes_values["stats.current_magic"]) == (120, 99)
     assert (ds_values["stats.current_evade"], ds_values["stats.current_magic"]) == (99, 120)
+
+
+def test_retarget_moves_a_third_eye_evade_across_the_platform_caps() -> None:
+    """Hardening review P2: a SNES Third Eye evade of 102 is 99 on DS, and back."""
+
+    inputs = _inputs(stats__base_evade=51, equipment__accessory=0x3014)
+    snes_values = inputs | derive("Crono", inputs, "snes")
+    ds_values = inputs | derive("Crono", inputs, "ds")
+
+    assert retarget("Crono", snes_values, "snes", "ds") == {"stats.current_evade": 99}
+    assert retarget("Crono", ds_values, "ds", "snes") == {"stats.current_evade": 102}
+
+
+def test_retarget_keeps_ordinary_and_unreproducible_values() -> None:
+    inputs = _inputs()
+    ordinary = inputs | derive("Crono", inputs, "snes")
+    # Stored values the source menu would not produce (for example mid-battle) stay as stored.
+    odd = ordinary | {"stats.current_evade": 77}
+
+    assert retarget("Crono", ordinary, "snes", "ds") == {}
+    assert retarget("Crono", odd, "snes", "ds") == {}
+

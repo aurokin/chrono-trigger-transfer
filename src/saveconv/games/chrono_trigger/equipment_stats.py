@@ -110,3 +110,23 @@ def derive(
         "max_hp": min(999, base_max_hp + (base_max_hp >> shift if shift else 0)),
     }
 
+
+def retarget(
+    name: str,
+    values: Mapping[str, int],
+    source: Literal["snes", "ds"],
+    target: Literal["snes", "ds"],
+) -> dict[str, int]:
+    """The derived fields ``target`` computes differently from ``source`` (only at the stat
+    caps and a Third Eye evade), for a character whose stored derived fields equal
+    ``source``'s own derivation; gear as DS IDs. A character the source menu would not
+    reproduce keeps its stored values (empty result)."""
+
+    stored = {field: values[field] for field in DERIVED_FIELDS}
+    if derive(name, values, source) != stored:
+        return {}
+    return {
+        field: value for field, value in derive(name, values, target).items()
+        if value != stored[field]
+    }
+

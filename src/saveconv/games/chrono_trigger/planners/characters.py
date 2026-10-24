@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -47,6 +48,7 @@ from saveconv.games.chrono_trigger.adapters.ds import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.crosswalk import snes_slot_equipment_to_ds
+from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, retarget
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
     character_preservation_losses,
@@ -246,6 +248,7 @@ def _emit_character_fields(
     _emit_base_stats(candidates, name, block_base, stats)
     _emit_current_stats(candidates, name, block_base, stats)
     assert equipment_writes is not None
+    candidates = _retargeted(source, name, char_data, equipment_writes, candidates)
     writes.extend(equipment_writes)
     prefix = f"canonical.characters.{name}."
     for write in candidates:
@@ -260,6 +263,41 @@ def _emit_character_fields(
                 )
             )
     return True
+
+
+def _retargeted(
+    source: ChronoTriggerIr,
+    name: str,
+    char_data: CharacterCanonicalDict,
+    equipment_writes: list[PatchWrite],
+    candidates: list[PatchWrite],
+) -> list[PatchWrite]:
+    """The derived stats as the DS menu computes them where its caps differ from the SNES's,
+    for example a doubled Third Eye evade capped at 99. Needs every input and output
+    confirmed; gear as the DS IDs the equipment writes hold."""
+
+    prefix = f"canonical.characters.{name}."
+    values: dict[str, int | None] = {
+        "level": char_data.get("level"),
+        "base_max_hp": char_data.get("base_max_hp"),
+        "max_hp": char_data.get("max_hp"),
+        **{f"stats.{key}": value for key, value in char_data.get("stats", {}).items()},
+    }
+    for write in equipment_writes:
+        values[write.field.removeprefix(prefix)] = cast(int, write.value_preview)
+    fields = (*INPUT_FIELDS, *DERIVED_FIELDS)
+    if not all(
+        values.get(field) is not None and field_is_confirmed(source, name, field)
+        for field in fields
+    ):
+        return candidates
+    changes = retarget(name, {field: cast(int, values[field]) for field in fields}, "snes", "ds")
+    return [
+        replace(write, value_preview=changes[field])
+        if (field := write.field.removeprefix(prefix)) in changes
+        else write
+        for write in candidates
+    ]
 
 
 def _emit_base_stats(

@@ -22,6 +22,10 @@ from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.corpus import CorpusPoint, CorpusSave, load_corpus
+from saveconv.games.chrono_trigger.crosswalk import (
+    ds_slot_equipment_to_snes,
+    snes_slot_equipment_to_ds,
+)
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
     get_write_target_profile,
@@ -30,6 +34,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
     SnesToDsDirection,
     get_target_profile,
 )
+from saveconv.games.chrono_trigger.equipment_stats import derive
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.planners import confiscation_stash
 from saveconv.games.chrono_trigger.planners.campaign_story import (
@@ -489,3 +494,55 @@ def test_movie_rule_matches_all_native_ds_cycles(name: str, save: CorpusSave) ->
     assert ds_derived_bytes(source, native)[0x20AC] == native[0x20AC], name
     if source.events[0x1FB] == 0:
         assert derived == native[0x20AC], name
+
+
+_THIRD_EYE = 0x3014
+_SNES_CURRENT = 0x36  # power .. defense, then max HP at 0x3F (SNES character block)
+
+
+def test_third_eye_evade_follows_each_platforms_cap() -> None:
+    """Hardening review P2: native D6 Ayla (base evade 51) wearing the Third Eye has SNES
+    evade 102 and DS evade 99; each direction writes its target menu's value."""
+
+    point = _CORPUS.points[-1]
+    snes_raw, ds_raw = _file(point.snes), _file(point.ds)
+    adapter = snes.SnesSaveAdapter()
+    ayla = adapter.extract_ir(adapter.parse(snes_raw), point.snes.slot - 1).canonical[
+        "characters"
+    ]["Ayla"]
+    values = {"level": ayla.get("level"), "base_max_hp": ayla.get("base_max_hp")}
+    values |= {f"stats.{key}": value for key, value in ayla.get("stats", {}).items()}
+    values |= {
+        f"equipment.{slot}": snes_slot_equipment_to_ds(slot, cast(int, item))
+        for slot, item in ayla.get("equipment", {}).items()
+    }
+    values["equipment.accessory"] = _THIRD_EYE
+    on_snes = derive("Ayla", cast(dict[str, int], values), "snes")
+    on_ds = derive("Ayla", cast(dict[str, int], values), "ds")
+    assert (on_snes["stats.current_evade"], on_ds["stats.current_evade"]) == (102, 99)
+
+    # The source as the SNES menu would store it with the Third Eye equipped.
+    raw = bytearray(snes_raw)
+    block = (
+        (point.snes.slot - 1) * snes.SLOT_SIZE
+        + snes.CHARACTER_BLOCK_OFFSET
+        + snes.CHARACTER_NAMES.index("Ayla") * snes.CHARACTER_BLOCK_SIZE
+    )
+    raw[block + 0x2A] = cast(int, ds_slot_equipment_to_snes("accessory", _THIRD_EYE))
+    stats = ("power", "stamina", "speed", "magic", "hit", "evade", "magdef", "attack", "defense")
+    for index, stat in enumerate(stats):
+        raw[block + _SNES_CURRENT + index] = on_snes[f"stats.current_{stat}"]
+    raw[block + 0x3F : block + 0x41] = on_snes["max_hp"].to_bytes(2, "little")
+    source = snes.write_snes_checksums(bytes(raw))
+
+    forward = _to_ds(point.snes, source, point.ds, ds_raw)
+    ds_slot = ds.extract_slots(forward)[point.ds.slot - 1].data
+    index = snes.CHARACTER_NAMES.index("Ayla")
+    ds_block = ds.STATUS_BLOCK_OFFSET + index * ds.STATUS_BLOCK_SIZE
+    assert ds_slot[ds_block + ds.CHAR_CURRENT_EVADE_OFFSET] == 99
+
+    back = _to_snes(point.ds, forward, point.snes, source)
+    snes_slot = snes.extract_slots(back)[point.snes.slot - 1].data
+    ayla_block = snes.CHARACTER_BLOCK_OFFSET + index * snes.CHARACTER_BLOCK_SIZE
+    assert snes_slot[ayla_block + _SNES_CURRENT + 5] == 102
+

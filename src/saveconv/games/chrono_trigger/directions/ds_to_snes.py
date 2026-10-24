@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from itertools import pairwise
 
+from saveconv.core.byte_diff import build_changed_ranges
 from saveconv.core.errors import PlanResolutionError, SaveconvError
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, SidecarCapture
 from saveconv.core.plans.report import ConversionReport, build_conversion_report
@@ -134,31 +134,6 @@ def _load_source_ir(
     ):
         raise DsToSnesDirectionError("selected DS source slot checksum is invalid")
     return adapter.extract_ir(save_file, source_slot)
-
-
-def build_changed_ranges(before: bytes, after: bytes) -> tuple[dict[str, int], ...]:
-    """Return contiguous changed byte ranges between two byte strings."""
-
-    changed_offsets = [
-        index
-        for index in range(max(len(before), len(after)))
-        if (before[index] if index < len(before) else None)
-        != (after[index] if index < len(after) else None)
-    ]
-    if not changed_offsets:
-        return ()
-    ranges: list[dict[str, int]] = []
-    start = changed_offsets[0]
-    end = start + 1
-    for previous, current in pairwise(changed_offsets):
-        if current == previous + 1:
-            end = current + 1
-            continue
-        ranges.append({"start": start, "end": end})
-        start = current
-        end = current + 1
-    ranges.append({"start": start, "end": end})
-    return tuple(ranges)
 
 
 def _build_byte_diff_summary(before_bytes: bytes, after_bytes: bytes) -> dict[str, object]:

@@ -716,10 +716,6 @@ def test_execute_conversion_raw_template_noop_reports_zero_changed_bytes() -> No
     assert execution.report.byte_diff_summary["changed_ranges"] == []
 
 
-def test_changed_ranges_returns_empty_tuple_for_identical_bytes() -> None:
-    assert build_changed_ranges(b"\x01\x02", b"\x01\x02") == ()
-
-
 def test_execute_conversion_rejects_invalid_source_checksum() -> None:
     direction = SnesToDsDirection()
     raw = bytearray(_make_snes_raw_file())

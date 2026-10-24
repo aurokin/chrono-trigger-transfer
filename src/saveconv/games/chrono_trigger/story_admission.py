@@ -143,20 +143,6 @@ class AdmissionTable:
                 covered |= entry.mask
         return bits & ~covered == 0
 
-    def admitted_bits(self, index: int, merge: Merge | None = None) -> int:
-        """Return the union of admitted masks at event ``index`` (0 when none is admitted),
-        limited to entries of one ``merge`` type when given."""
-
-        bits = 0
-        for entry in self.entries:
-            if (
-                entry.index == index
-                and entry.admission == "admitted"
-                and merge in (None, entry.merge)
-            ):
-                bits |= entry.mask
-        return bits
-
     def pickups(self) -> tuple[AdmissionEntry, ...]:
         """Return the pickup entries used by the join recency check."""
 

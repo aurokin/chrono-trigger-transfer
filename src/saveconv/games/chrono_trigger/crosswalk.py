@@ -107,17 +107,6 @@ def snes_to_ds_item(snes_id: int) -> CrosswalkResult | None:
     )
 
 
-def snes_equipment_to_ds(snes_id: int) -> int | None:
-    """Convert one SNES equipment ID to DS format. Returns None for empty (0x00)."""
-
-    if snes_id == 0:
-        return None
-    result = snes_to_ds_item(snes_id)
-    if result is None:
-        return None
-    return result.ds_id
-
-
 def snes_slot_equipment_to_ds(slot: Category, snes_id: int) -> int | None:
     """One SNES equipment value of ``slot`` as DS, including the empty placeholder; None when
     the item has no same-category DS equivalent."""

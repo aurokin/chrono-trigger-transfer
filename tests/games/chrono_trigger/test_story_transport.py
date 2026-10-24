@@ -319,12 +319,6 @@ def test_packaged_table_admits_exactly_the_stage_1a_to_3b_entries_and_s1() -> No
     assert counter.observed == {0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x51, 0x57, 0x5A, 0x5D}
     (magic,) = _TABLE.covering(0x1E0, 0x7F)
     assert magic.observed == {0x00, 0x47}
-    assert _TABLE.admitted_bits(0x004) == 0x51
-    assert _TABLE.admitted_bits(0x144) == 0x3C
-    assert _TABLE.admitted_bits(0x054) == 0
-    assert _TABLE.admitted_bits(0x0A4) == 0x61
-    assert _TABLE.admitted_bits(0x0A4, "bitfield") == 0x01
-    assert _TABLE.admitted_bits(0x000, "bitfield") == 0
     held = {(e.index, e.mask) for e in _TABLE.entries if e.admission == "held"}
     assert {(0x0A4, 0x04), (0x0EC, 0x04)} <= held
     nominated = {(e.index, e.mask) for e in _TABLE.entries if e.admission == "nominated"}
@@ -350,8 +344,6 @@ def test_tata_counter_observation_does_not_admit_denadoro_chest_or_gauntlet() ->
     assert _TABLE.change_verdict(0x000, 0x5A, 0x5C)[0] != "admitted"
     (chest,) = _TABLE.covering(0x007, 0x04)
     assert (chest.entry_class, chest.admission) == ("pickup", "nominated")
-    assert _TABLE.admitted_bits(0x007) == 0
-    assert _TABLE.admitted_bits(0x074) == 0
 
 
 def test_packaged_table_admits_the_medina_arrival_as_story_and_keeps_the_latch_a_scene() -> None:
@@ -370,7 +362,6 @@ def test_packaged_table_admits_the_2c_story_bits_as_one_entry_per_chain() -> Non
     assert _TABLE.change_verdict(0x0A9, 0x00, 0x1E)[0] == "admitted"
     assert _TABLE.change_verdict(0x0A9, 0x00, 0x0E)[0] == "value_not_observed"
     # The Zenan Bridge bits 0x07, and since version 7 Melchior's hut 0x40, a story entry.
-    assert _TABLE.admitted_bits(0x19A, "bitfield") == 0x47
     assert {entry.entry_class for entry in _TABLE.covering(0x19A, 0x40)} == {"story"}
 
 

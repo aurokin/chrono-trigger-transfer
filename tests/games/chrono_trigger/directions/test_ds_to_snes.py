@@ -441,7 +441,7 @@ def test_reverse_inventory_writes_shared_items_and_keeps_template_key_items(tmp_
 def test_reverse_rejects_empty_selected_snes_template(tmp_path: Path, dry_run: bool) -> None:
     source = tmp_path / "source.sav"
     _write_ds_raw_fixture(source)
-    with pytest.raises(SaveconvError, match="target template slot is empty"):
+    with pytest.raises(SaveconvError, match="SNES destination slot 3 is empty/unused"):
         DsToSnesDirection().execute_conversion(
             source_bytes=source.read_bytes(),
             source_slot=0,

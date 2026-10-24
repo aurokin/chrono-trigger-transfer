@@ -37,14 +37,14 @@ def _damaged_record(fault: str) -> bytes:
 @pytest.mark.parametrize("fault", ["empty", "never_written", "marker", "length"])
 def test_ds_record_native_checks_cover_source_and_template(fault: str) -> None:
     raw = _damaged_record(fault)
-    with pytest.raises(SaveconvError, match="selected DS slot"):
+    with pytest.raises(SaveconvError, match="selected DS source slot 1"):
         DsToSnesDirection().build_plan_from_bytes(
             source_bytes=raw,
             source_slot=0,
             profile=CHRONO_TRIGGER_SNES_DEFAULT,
             policy=compatible_policy(),
         )
-    with pytest.raises(SaveconvError, match="selected DS slot"):
+    with pytest.raises(SaveconvError, match="selected DS destination slot 1"):
         DsSlotWriter().validate_template(raw, target_slot=0)
 
 
@@ -56,7 +56,7 @@ def test_ds_file_requires_complete_settings_record(missing_bytes: int) -> None:
 
 
 def test_empty_snes_source_slot_refuses_before_blank_state_is_planned() -> None:
-    with pytest.raises(SaveconvError, match="SNES source slot is empty or uninitialized"):
+    with pytest.raises(SaveconvError, match="SNES source slot 1 is empty/unused"):
         SnesToDsDirection().build_plan_from_bytes(
             source_bytes=snes.write_snes_checksums(bytes(snes.FILE_SIZE)),
             source_slot=0,

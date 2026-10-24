@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -31,7 +32,7 @@ from saveconv.core.fixtures import (
 )
 from saveconv.core.paths import validate_distinct_paths as _validate_distinct_paths
 from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, error_summary
-from saveconv.core.plans.report import ConversionReport, TemplateSelectionPayload
+from saveconv.core.plans.report import ConversionReport, FileProvenance, TemplateSelectionPayload
 from saveconv.core.policies.decisions import (
     DecisionOverride,
     load_decision_bundle,
@@ -232,6 +233,15 @@ def _stage_pending_writes(items: Sequence[tuple[Path, bytes]]) -> tuple[_Pending
     return tuple(pending_writes)
 
 
+def _file_provenance(path: Path, payload: bytes) -> FileProvenance:
+    """Hash the bytes used without rereading files or resolving output symlinks.
+
+    Staged writes replace the named artifact, including a pre-existing symlink.
+    """
+
+    return FileProvenance(path=str(path.absolute()), sha256=hashlib.sha256(payload).hexdigest())
+
+
 def _finalize_execution_output(
     execution: object,
     *,
@@ -261,6 +271,7 @@ def _finalize_execution_output(
         raise SaveconvError("--out is required unless --dry-run is used")
     if output_bytes is None:
         raise SaveconvError("conversion did not produce output bytes")
+    report = replace(report, output_file=_file_provenance(output_path, output_bytes))
     staged_items: list[tuple[Path, bytes]] = [(output_path, output_bytes)]
     export_lineage = cast(dict[str, int], dynamic_execution.export_lineage)
     export_story = cast(SidecarStory | None, dynamic_execution.export_story)
@@ -441,10 +452,11 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             source_lineage=lambda: direction.source_lineage(source_bytes, args.snes_slot - 1),
         )
         profile = get_target_profile(getattr(args, "target_profile", None))
+        template_bytes = template_path.read_bytes()
         execution = direction.execute_conversion(
             source_bytes=source_bytes,
             source_slot=args.snes_slot - 1,
-            target_bytes=template_path.read_bytes(),
+            target_bytes=template_bytes,
             target_slot=args.ds_slot - 1,
             profile=profile,
             policy=policy,
@@ -455,6 +467,14 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             input_wrapper_hint=_selected_input_wrapper_hint(args),
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+        )
+        execution = replace(
+            execution,
+            report=replace(
+                execution.report,
+                source_file=_file_provenance(snes_path, source_bytes),
+                template_file=_file_provenance(template_path, template_bytes),
+            ),
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -521,10 +541,11 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             source_lineage=lambda: direction.source_lineage(source_bytes, args.ds_slot - 1),
         )
         profile = get_write_target_profile(getattr(args, "target_profile", None))
+        template_bytes = template_path.read_bytes()
         execution = direction.execute_conversion(
             source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
-            target_bytes=template_path.read_bytes(),
+            target_bytes=template_bytes,
             target_slot=args.snes_slot - 1,
             profile=profile,
             policy=policy,
@@ -533,6 +554,14 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+        )
+        execution = replace(
+            execution,
+            report=replace(
+                execution.report,
+                source_file=_file_provenance(ds_path, source_bytes),
+                template_file=_file_provenance(template_path, template_bytes),
+            ),
         )
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -845,10 +874,11 @@ def _prepare_auto_snes_to_ds_execution(
     template_path = Path(selected.candidate.path)
     collision_paths.append(("--auto-template", template_path))
     _validate_distinct_paths(collision_paths)
+    template_bytes = template_path.read_bytes()
     execution = direction.execute_conversion(
         source_bytes=source_bytes,
         source_slot=args.snes_slot - 1,
-        target_bytes=template_path.read_bytes(),
+        target_bytes=template_bytes,
         target_slot=selected.candidate.slot_number - 1,
         profile=get_target_profile(
             getattr(args, "target_profile", None),
@@ -866,6 +896,14 @@ def _prepare_auto_snes_to_ds_execution(
         ),
         sidecar_entries=sidecar_input.entries,
         sidecar_story=sidecar_input.story,
+    )
+    execution = replace(
+        execution,
+        report=replace(
+            execution.report,
+            source_file=_file_provenance(snes_path, source_bytes),
+            template_file=_file_provenance(template_path, template_bytes),
+        ),
     )
     return execution, output_path, report_path, sidecar_paths, sidecar_input
 
@@ -932,17 +970,21 @@ def run_ds_to_snes_report(args: argparse.Namespace) -> int:
         profile = get_reverse_target_profile(getattr(args, "target_profile", None))
         policy = build_policy_from_args(args)
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)
+        source_bytes = input_path.read_bytes()
         execution = DsToSnesDirection().build_report_from_bytes(
-            source_bytes=input_path.read_bytes(),
+            source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
             profile=profile,
             policy=policy,
             supplied_decisions=file_decisions,
             cli_overrides=cli_decisions,
         )
+        report = replace(
+            execution.report, source_file=_file_provenance(input_path, source_bytes)
+        )
         if report_path is not None:
             pending_writes = _stage_pending_writes(
-                ((report_path, _json_bytes(execution.report.to_dict())),)
+                ((report_path, _json_bytes(report.to_dict())),)
             )
             _commit_staged_writes(pending_writes)
     except (OSError, SaveconvError) as exc:

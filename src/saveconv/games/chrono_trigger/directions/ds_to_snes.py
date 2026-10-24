@@ -24,7 +24,6 @@ from saveconv.games.chrono_trigger.adapters.ds import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     SnesSaveAdapter,
-    is_empty_slot,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
@@ -127,7 +126,9 @@ def _load_source_ir(
 ) -> ChronoTriggerIr:
     validate_ds_slot_index(source_slot)
     save_file: DsSaveFile = adapter.parse(source_bytes)
-    validate_slot_record(save_file.slots[source_slot].data)
+    validate_slot_record(
+        save_file.slots[source_slot].data, role="source", slot_index=source_slot
+    )
     if (
         save_file.checksum_status.expected[source_slot]
         != save_file.checksum_status.actual[source_slot]
@@ -215,8 +216,6 @@ class DsToSnesDirection:
         self._writer.validate_template(target_bytes, target_slot=target_slot)
         target_file = self._snes_adapter.parse(target_bytes)
         slot = target_file.slots[target_slot].data
-        if is_empty_slot(slot):
-            raise DsToSnesDirectionError("selected SNES target template slot is empty")
         return self._snes_adapter.extract_ir(target_file, target_slot), slot
 
     def build_plan_from_bytes(

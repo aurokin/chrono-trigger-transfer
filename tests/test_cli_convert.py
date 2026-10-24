@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable
 from contextlib import suppress
@@ -541,6 +542,10 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     assert capsys.readouterr().out.strip() == str(out_path)
     report = json.loads(report_path.read_text(encoding="utf-8"))
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 0)
+    for role, path in (("source", snes_path), ("template", ds_template_path), ("output", out_path)):
+        assert report["meta"][f"{role}_file"] == {
+            "path": str(path.resolve()), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        }
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
     assert report["template_selection"]["family_id"] == "temp_catalog"
     assert report["template_selection"]["slot_number"] == 1

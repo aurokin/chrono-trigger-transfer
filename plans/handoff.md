@@ -45,6 +45,13 @@ under 80 lines. Dated handoffs from before the process change are in
   with the exact recorded hash; seven cases still lack verified full inputs/captures.
   No emulators launched by cleanup.
 
+- User-facing polish (Oct 24, branch `t3/runtime-probe-brief-polish`): DOG-03–06
+  fixed: campaign-first guidance, actionable empty source/destination slot errors,
+  report file paths/SHA-256, and a validated `.dsv` extraction/explicit-sidecar recipe.
+  T0 passes at 100% with/without private data; frozen release: 1,040/0/0, complete.
+  Lead reviews and merges; no push. Evidence/report in the main checkout's ignored
+  `local-data/runtime-probe/hardening-20261024/polish/`; no emulators launched.
+
 ## Next
 
 1. **Release:** the user's call.

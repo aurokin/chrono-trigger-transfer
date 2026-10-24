@@ -27,9 +27,11 @@ Read in order for a first conversion, or jump to:
 This is the default. `snes-to-ds`, `ds-to-snes` and `auto-snes-to-ds` use the campaign
 profiles (`chrono_trigger.ds.campaign`, `chrono_trigger.snes.campaign`) unless
 `--target-profile` says otherwise. They carry the whole story state of the source save
-(events, location, party and key items) together with the player state. Any save of the
-destination game works as the template; it supplies only DS-only history (DS minimap,
-bestiary, DS-exclusive dungeon progress) and the other slots.
+(events, location, party and key items) together with the player state. Choose a
+destination template with a populated, checksum-valid selected slot; create a normal
+in-game save there first if it is unused. Its story and location do not need to match
+the source: the campaign profiles replace them. The template supplies DS-only history
+(DS minimap, bestiary, DS-exclusive dungeon progress), other unowned state and the other slots.
 
 ```sh
 uv run ct-convert snes-to-ds \
@@ -76,22 +78,24 @@ below are placeholders and all slot numbers are **1-based, from 1 through 3**.
 Use raw SNES `.srm` and DS `.sav` saves. The forward command also accepts a
 DeSmuME `.dsv` template and preserves its wrapper by default. The reverse command
 expects a raw DS save. It does not detect or validate a `.dsv` wrapper; it reads
-the raw image at the start of the file.
+the raw image at the start of the file. See the
+[`.dsv` return recipe](#return-from-a-dsv-save) to extract raw bytes safely.
 
-Choose a destination template whose story/location you want to retain. Preview
-with the same profile you intend to use for the write:
+Choose populated, checksum-valid source and destination slots. Without
+`--target-profile`, the campaign profiles continue the source story and location.
+Only when using `chrono_trigger.ds.default` or `chrono_trigger.snes.default` should
+you choose a template whose story/location you want to retain. Preview with the
+same profile you intend to use for the write:
 
 ```sh
 uv run ct-convert snes-to-ds \
   --snes source.srm --snes-slot 1 \
   --ds-template template.sav --ds-slot 1 \
-  --target-profile chrono_trigger.ds.default \
   --dry-run --json-report forward.report.json
 
 uv run ct-convert ds-to-snes \
   --ds source.sav --ds-slot 1 \
   --snes-template template.srm --snes-slot 1 \
-  --target-profile chrono_trigger.snes.default \
   --dry-run --json-report reverse.report.json
 ```
 
@@ -121,27 +125,29 @@ with the actual template to preview a real reverse conversion.
 
 ## Current fidelity boundary
 
-The default profiles transfer current/base/effective HP, MP, level, total and
-remaining EXP, growth baselines, base/current stats, and supported equipment; see
+The campaign and `*.default` profiles transfer current/base/effective HP, MP, level,
+total and remaining EXP, growth baselines, base/current stats, and supported equipment; see
 [character validation](character-fidelity-validation.md).
-Learned techs, TP, and magic access transfer together when confirmed and all
-loadouts are representable, and only when the source and template already grant
-the same magic access. Spekkio grants magic together with the story counter,
-which stays with the template, so a source on the other side of Spekkio keeps the
-template's whole tech unit and reports each skipped field as a loss
-([probe](../research/magic-access-default-risk.md)). The only exception is the
-campaign profiles (the defaults), which carry the counter and magic access with the
-event buffer and re-plan the tech unit from the source
-([campaign story](../overview/mapping-matrix.md#experimental-campaign-story)). When SNES → DS conversion transfers them, it also
+The campaign profiles carry the story counter and magic access with the event
+buffer and re-plan learned techs and TP from the source
+([campaign story](../overview/mapping-matrix.md#experimental-campaign-story)).
+Under the `*.default` profiles, learned techs, TP and magic access transfer together
+when confirmed and all loadouts are representable, and only when the source and
+template already grant the same magic access. Spekkio grants magic together with
+the story counter, which stays with the template under these profiles, so a source
+on the other side of Spekkio keeps the template's whole tech unit and reports each
+skipped field as a loss ([probe](../research/magic-access-default-risk.md)).
+When SNES → DS conversion transfers them, it also
 owns the DS Extras (Dojo) tech-list registry (slot `0x20BB`, 15 bytes). It writes
 the template's bits OR the bits the game derives from the tech masks it already
 owns and the output's joined mask, and never clears a bit. Every DS profile that
 owns `characters` does this: `default`, `safe_v2`, `source_inventory` and the
 Cathedral, rescue, cat/candy, Silver Points, household and campaign experimental
 profiles. `safe_v1` and plans that preserve template techs leave
-the registry alone. Under the default profiles, story/location progression comes from the template;
-default forward inventory merging also retains template-only items. The opt-in
-source inventory policy below removes ordinary items absent from the source.
+the registry alone. Under the `*.default` profiles, story/location progression comes from the template;
+their forward inventory merging also retains template-only items. The campaign
+profiles and the opt-in source inventory policy below remove shared ordinary items
+absent from the source.
 
 The selected destination slot must have a valid checksum on either platform.
 Non-target empty or invalid slots stay byte-identical; the writers do not repair
@@ -257,14 +263,16 @@ these fields.
 ## Story transport report (stage 0)
 
 Every `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` report, dry runs
-included, has a `story` object. It is stage 0 of the
-[story-transport design](../research/story-transport-design.md#stages): checks
-are computed and printed, and **nothing is written**. `writes` is
-`none (stage 0)`, the plan gains no write, and output saves are byte-identical to
-a run without the section. Under the `*.default` profiles story, keys, roster and
-location come from the template. Under the [campaign profiles](../overview/mapping-matrix.md#experimental-campaign-story)
-`stage` is `campaign` and `writes` lists every campaign-story write that changes a byte: event, location,
-roster, joined-mask, DS key-list and DS-derived bytes. Each entry has `field`, slot
+included, has a `story` object. With the campaign profiles (the CLI defaults),
+`stage` is `campaign` and `writes` lists every campaign-story write that changes a
+byte: event, location, roster, joined-mask, DS key-list and DS-derived bytes.
+Under `chrono_trigger.ds.default` and `chrono_trigger.snes.default`, story, keys,
+roster and location come from the template. Their `story` object is stage 0 of the
+[story-transport design](../research/story-transport-design.md#stages): its checks
+are report-only, `writes` is `none (stage 0)` and it adds no plan writes. The story
+report section does not change those profiles' output bytes.
+
+For campaign story writes, each entry has `field`, slot
 `offset`, event `index` (`null` for writes that are not event bytes), and the `template`
 and `written` values. Reports written before October 17, 2026 by the
 [retired](#retired-story-history-and-crossing-profiles) story-history and story-crossing
@@ -360,7 +368,7 @@ settled-slot hash and the writing `profile_id`. The hash covers the whole slot
 except save count and timer, plus SNES `0x5AD` and the DS in-slot checksum, timer
 mirror and battle RNG index `0xD57`.
 
-Known limitation for default profiles: ancestor sidecars are not emitted on every
+Known limitation for all profiles: ancestor sidecars are not emitted on every
 write. A conversion with no restorable captures writes no sidecar, so it leaves no
 ancestor. Its return trip then reports only the join, and the delta stays
 `no_ancestor`.
@@ -375,11 +383,15 @@ High-value fields:
 
 - `status`: `ok`, `warning`, or `error`
 - `meta`: source/target format, target profile, source slot, target slot. Report
-  slots are zero-based, so CLI slot `1` appears as `0`.
+  slots are zero-based, so CLI slot `1` appears as `0`. CLI reports also include
+  `meta.source_file` and `meta.template_file`, each with an absolute `path` and
+  `sha256` of the exact file bytes used (including any `.dsv` wrapper). Real writes
+  add `meta.output_file` with the output path and hash; dry runs omit it. The
+  template-free `ds-to-snes-report` includes only `meta.source_file`.
 - `outcome_summary`: concise grouped summary of what transferred, what stayed preserved, what remains blocked, and the current continuation posture
 - `sidecar_recommendation`: whether the plan recommends a lossy sidecar, which filename suffix it expects, and which payload sections would be needed
 - `sidecar`, `sidecar_written`: restorable values captured, restorations applied, and sidecar files read or written; see [restoration sidecars](#restoration-sidecars)
-- `story`: report-only story checks (world-save test, join, delta and admission verdicts); see [story transport report](#story-transport-report-stage-0)
+- `story`: story checks (world-save test, join, delta and admission verdicts) and campaign write details; see [story transport report](#story-transport-report-stage-0)
 - diagnostics: detailed field-path and planner output for exact ownership, preserved template details, and blocked reasons
 - `issues`, `assumptions`, `losses`, `warnings`: why the run was not exact
 - `byte_diff_summary`: changed ranges for the emitted artifact
@@ -540,6 +552,37 @@ Forward output matches the manual DS template format by default. Use
 detection is ambiguous, use `--template-raw` or `--template-dsv`. A malformed
 recognizable `.dsv` is rejected instead of silently treated as raw data.
 
+### Return from a `.dsv` save
+
+There is no standalone unwrap CLI subcommand. From this checkout, use the existing
+wrapper adapter to validate the footer and extract the raw payload into a new
+file. After saving normally in the DS game and closing the emulator, keep the
+`.dsv` and its conversion sidecar, then run:
+
+```sh
+uv run python - <<'PY'
+from pathlib import Path
+from saveconv.games.chrono_trigger.adapters.ds_dsv import unwrap_dsv
+
+raw = unwrap_dsv(Path("continued.dsv").read_bytes())
+with Path("returned-raw.sav").open("xb") as output:
+    output.write(raw)
+PY
+
+uv run ct-convert ds-to-snes \
+  --ds returned-raw.sav --ds-slot 1 \
+  --snes-template my-snes-save.srm --snes-slot 1 \
+  --sidecar-in continued.dsv.saveconv.sidecar.json \
+  --dry-run --json-report return.report.json
+```
+
+`xb` refuses to overwrite an existing raw file. Review the report, then replace
+`--dry-run` with `--out returned.srm`. Use the sidecar from the conversion that
+produced this DS playthrough; omit `--sidecar-in` if that conversion emitted none.
+The extracted bytes have a new filename, so sidecar discovery cannot find the
+original `.dsv` sidecar automatically. `--output-raw` on `snes-to-ds` performs a
+new conversion; it is not an extraction command.
+
 ## Reverse DS → SNES details
 
 See [reverse representability](reverse-representability.md) for the field-by-field
@@ -555,10 +598,12 @@ not preview the template-dependent writes of `ds-to-snes --dry-run`.
 
 Unrepresentable equipment or EXP preserves the entire destination character.
 Tech state transfers as a guarded unit, preserving opaque bits. Active-party
-changes under the default profile only reorder the same unique members; other changes preserve the target
-and report loss. Default story/location and party availability remain template state.
-Inactive roster bytes `0x80..0x86` retain a character identity and are preserved
-at their template positions. A departure encoding such as `[00,02,84]` therefore
+changes under `chrono_trigger.snes.default` only reorder the same unique members;
+other changes preserve the target and report loss. Under that profile, story/location
+and party availability remain template state. The campaign profiles carry these
+from the source. For `*.default` party reordering, inactive roster bytes `0x80..0x86`
+retain a character identity and are preserved at their template positions.
+A departure encoding such as `[00,02,84]` therefore
 decodes as Crono and Lucca; reordering them leaves `84` intact. Inactive holes do
 not hide later active members. Unknown IDs `0x87..0xFF` or missing/inconsistent
 native positions prevent sparse-party reordering. The inactive departure roster
@@ -571,7 +616,7 @@ name and report the lost source text. SNES has five encoded glyphs plus a termin
 Shift_JIS bytes. For example, four SNES ellipsis glyphs expand to twelve periods
 and cannot fit the DS field. See [partial round-trip invariants](roundtrip-invariants.md).
 
-The experimental exceptions are described below. Reverse default JSON reports
+The experimental exceptions are described below. Reverse JSON reports
 describe each unsupported field and DS-only loss:
 
 - DS-only/unmapped items are reported as losses.
@@ -579,8 +624,8 @@ describe each unsupported field and DS-only loss:
   target values are preserved and reported explicitly; the campaign profiles carry
   them with the event buffer. See the [fair-history audit](fair-history-validation.md).
 - Inventory counts clamp to 99 with loss; over-capacity or malformed inventories
-  block bag writes. Source key-item differences are reported while template key
-  items are retained.
+  block bag writes. Under `chrono_trigger.snes.default`, source key-item differences
+  are reported while template key items are retained; campaign carries source keys.
 
 The strict source inventory profiles reject the uncertain inventory cases above
 instead of clamping or dropping them; their contract is described below.
@@ -589,9 +634,10 @@ instead of clamping or dropping them; their contract is described below.
 
 Use `chrono_trigger.ds.source_inventory` or
 `chrono_trigger.snes.source_inventory` when ordinary bag quantities should
-exactly follow the source, including an item consumed down to zero. Default
-forward conversion still merges with the template; default reverse conversion
-retains its existing replacement/preservation policy.
+exactly follow the source, including an item consumed down to zero, while keeping
+template story. The campaign profiles already carry source-exact shared ordinary
+quantities. `chrono_trigger.ds.default` merges with the template;
+`chrono_trigger.snes.default` retains its replacement/preservation policy.
 
 ```sh
 uv run ct-convert snes-to-ds \

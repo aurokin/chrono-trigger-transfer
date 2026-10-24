@@ -59,6 +59,7 @@ Raw saves, ROMs, captured bytes, screenshots and input/process logs remain ignor
 The session folder `codex-story-chain-20261007` lived in a Codex task folder that was later
 deleted. It was rebuilt from an archive made on the morning of October 7 and from copies
 elsewhere in `local-data` (570 of 1,001 recorded files, each matched by SHA-256). The later
-resume sessions are lost, so eight reload cases in
-[`story_chain_reload_cases.json`](../../data/story_chain_reload_cases.json) stay unavailable
-to the release check. The scenario is retired; the recorded results above stand as history.
+resume sessions are lost, so eight reload cases could not run. On October 24 they moved to
+[`archive/story_chain_reload_cases_lost.json`](../../data/archive/story_chain_reload_cases_lost.json),
+which the release check does not rerun; a scan found no surviving copy of their payloads.
+The scenario is retired; the recorded results above stand as history.

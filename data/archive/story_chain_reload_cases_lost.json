@@ -1,0 +1,1398 @@
+{
+  "version": 1,
+  "purpose": "Story-chain reload cases whose resume sessions were lost with codex-story-chain-20261007 (docs/implementation/story-chain-validation.md, 'Local data loss'). Archived October 24, 2026 so release_check stops reporting them unavailable; the recorded results stand as history. No surviving full copy of the 17 missing payload hashes was found (hardening cleanup scan).",
+  "cases": [
+    {
+      "id": "story-chain-ds-L7jerky-reload-resume-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/input.save",
+        "sha256": "a9bea4c4d208ebe46cff1c4bc387f8f439a1de5202268a46eed55b1710edd12f",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/events.bin",
+            "sha256": "5fd3d1f47fb60a120c835879155d268725dd7de7a8b862f42d53516a3c1b7589"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/locals.bin",
+            "sha256": "7800970cac618eadc72e30626d1456685d8d9a5faa74a9c7df219264a5086672"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/location_primary.bin",
+            "sha256": "6febba3c40b84ac7f88c50384c19a2f2f3eeda5bc8f7bbe3e720173a53cb793c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/location_secondary.bin",
+            "sha256": "4e576d2c6e6b48336af9bc2ac692b3fba96e90bed6b2ffdb41a9aeda06deade7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "b2573d5b3418255809f30d9e2c626927c670905167e2dd98d01c401a8385522f"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "4be2d2438976398075d96dd4d11b6bcade2bf5af892277cf2f1f2b398576b067"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/gold.bin",
+            "sha256": "e15a75795f9ebfe9f87637e1dd7ccd16f9ca14ecf873bec86571e1a15a56068b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/characters.bin",
+            "sha256": "21ecefcf0381235bc73a1931daaf140a48bbd306eccd4292152af26ffcaac271"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "75b5b987326e972f694a60e384c2ab9ba47e4a70a218ab3c798eb14068d7e08d",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/captures/boot-0/capture.json",
+          "sha256": "5b43414ccbe0be0602c048c8539701a12f6665d6d84fe0eb55d18c5022b5aa80"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01/comparisons/boot-0-vs-a9bea4c4d208-slot1.json",
+          "sha256": "d65933abd46a58db4fa836c05099b2b55510f7a337435ab861e4fd618e722aaa"
+        },
+        "parent": {
+          "session": "/Users/auro/Documents/Codex/2026-10-06/task-2/chrono-chain/local-data/runtime-probe/codex-story-chain-20261007/ds-L7play-resume-01",
+          "frozen": "jerky",
+          "sha256": "a9bea4c4d208ebe46cff1c4bc387f8f439a1de5202268a46eed55b1710edd12f"
+        },
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "keys"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-ds-L7source-reload-resume-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/input.save",
+        "sha256": "feb0b3b65459aa668844899a62a35603f0d99ece8c81559dfe7e26d53618d1e9",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/events.bin",
+            "sha256": "d5d083e1b91d53995ab81cfec086c89f5610ef6096c1a0fe81093a420ea641e7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/locals.bin",
+            "sha256": "e620d134449c6474dabfb529f204b40bbdf3203ffcdb17e0e7bee1af79f42d41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/location_primary.bin",
+            "sha256": "9ad6c7dfa8fd05f62084de90f6d75fd91b51125393d5c936c76ae47ce8b14ab0"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/location_secondary.bin",
+            "sha256": "3b5ddaab351aeacb858040c1e27d69d542ee3d471261b9aecce2cc79353bb374"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "1b8c1177bc5076cb5e913bce9d331e4cc368a16095429ef298878f6bb61ccdeb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "1b716867160316e63c25f6eec7c727c103c2b87f7a1756009b05e03b8627a509"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/gold.bin",
+            "sha256": "e15a75795f9ebfe9f87637e1dd7ccd16f9ca14ecf873bec86571e1a15a56068b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/characters.bin",
+            "sha256": "21ecefcf0381235bc73a1931daaf140a48bbd306eccd4292152af26ffcaac271"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "9a6053bfbc3c9b1adc229b8a0bfb7c972a1876a8a77a3a7c17d6f6f255e24675",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/captures/boot-0/capture.json",
+          "sha256": "d1bd89c3450a987ec30cd223baad4a63a9ed8fcdb6d099df0fd599a5e05efc29"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-L7source-reload-resume-01/comparisons/boot-0-vs-feb0b3b65459-slot1.json",
+          "sha256": "69d7bfa171ce4a545975aefbf15f46b08da7882c1e9577f5c2bd670db889106a"
+        },
+        "parent": {
+          "session": "/Users/auro/Documents/Codex/2026-10-06/task-2/chrono-chain/local-data/runtime-probe/codex-story-chain-20261007/ds-L7jerky-reload-resume-01",
+          "frozen": "D7s",
+          "sha256": "feb0b3b65459aa668844899a62a35603f0d99ece8c81559dfe7e26d53618d1e9"
+        },
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "keys"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-snes-L8first-resume-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/input.save",
+        "sha256": "a2d87c19f03e24e8660c8841e5478b5f2ba75c35df1e5ca09cf561a107eca98e",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/location.bin",
+            "sha256": "2748b84b877669b5ca9f00f773d6833ea0c16b37dc4dad1e6d53221f6b25085d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "7f2c0a8efe16d4e4d309743476470fc128f77d47ed995e11d5e8b4d2c61a0b5d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/characters.bin",
+            "sha256": "453b567a05ebe138e65cc0099878a34be01b0fa74502ac5ef3a3c95586b6afc2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/events.bin",
+            "sha256": "89a13c69a03a07c808f1a8712094b76021eb3d079222ca44227e8060e3a2c118"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/gold.bin",
+            "sha256": "6b28000980b15bb453ead5a8d7105c02f9c084151a96d8b9ba54b519e7ea9dde"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/save_count.bin",
+            "sha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "b3b28ebf7cdbf09c72dfe098647c1c9235a19cb9d40f191fe52204795a3cf107",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/captures/boot-0/capture.json",
+          "sha256": "70c2c328b4a6e9d7c00b0202345e010d3bc5e079035fdd2131c0338a9a1fce0f"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01/comparisons/boot-0-vs-a2d87c19f03e-slot1.json",
+          "sha256": "fe08310f982b2c33980e610472627f44bb6d82735b0037cffaad8cf287fcfeb4"
+        },
+        "parent": null,
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "locals"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-snes-H8check-resume-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/input.save",
+        "sha256": "859379e0cd6537151bbbe7a34250105472a70c0991a1ae7d7abb67b036bd2888",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/location.bin",
+            "sha256": "2748b84b877669b5ca9f00f773d6833ea0c16b37dc4dad1e6d53221f6b25085d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "7f2c0a8efe16d4e4d309743476470fc128f77d47ed995e11d5e8b4d2c61a0b5d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/characters.bin",
+            "sha256": "453b567a05ebe138e65cc0099878a34be01b0fa74502ac5ef3a3c95586b6afc2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/events.bin",
+            "sha256": "89a13c69a03a07c808f1a8712094b76021eb3d079222ca44227e8060e3a2c118"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/gold.bin",
+            "sha256": "6b28000980b15bb453ead5a8d7105c02f9c084151a96d8b9ba54b519e7ea9dde"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/save_count.bin",
+            "sha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "e0806eca04d54f4475b1c759264c7787886b573e0f196c9abdbc9694e07b359a",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/captures/boot-0/capture.json",
+          "sha256": "d51e392b766c323d63742040bf307ffe7b1638200d6c47320798eff5195c49a9"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01/comparisons/boot-0-vs-859379e0cd65-slot1.json",
+          "sha256": "0678a656828375fb5b402590b42806c8829598cbe2b8f1b8420f0e9787e75bee"
+        },
+        "parent": {
+          "session": "/Users/auro/Documents/Codex/2026-10-06/task-2/chrono-chain/local-data/runtime-probe/codex-story-chain-20261007/snes-L8first-resume-01",
+          "frozen": "immediate",
+          "sha256": "859379e0cd6537151bbbe7a34250105472a70c0991a1ae7d7abb67b036bd2888"
+        },
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "locals"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-snes-H8check-reload-resume-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/input.save",
+        "sha256": "d6b9d91058431574da4fa5fec8cfcfb8e5b53cbba048adfbd277770e264bd2ec",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/location.bin",
+            "sha256": "2748b84b877669b5ca9f00f773d6833ea0c16b37dc4dad1e6d53221f6b25085d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "7f2c0a8efe16d4e4d309743476470fc128f77d47ed995e11d5e8b4d2c61a0b5d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/characters.bin",
+            "sha256": "453b567a05ebe138e65cc0099878a34be01b0fa74502ac5ef3a3c95586b6afc2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/events.bin",
+            "sha256": "89a13c69a03a07c808f1a8712094b76021eb3d079222ca44227e8060e3a2c118"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/gold.bin",
+            "sha256": "6b28000980b15bb453ead5a8d7105c02f9c084151a96d8b9ba54b519e7ea9dde"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/save_count.bin",
+            "sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "8eee82bd36f1812b2eb012c876fb23ca479cda68762094beb14cd79e61e19eda",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/captures/boot-0/capture.json",
+          "sha256": "5bda7e483e840f74d755b897d2caedcbf52ea46f2c758fa047d1ab1652ec2e50"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-reload-resume-01/comparisons/boot-0-vs-d6b9d9105843-slot1.json",
+          "sha256": "1c924b89c36644492add71b0e1d1151e88529e03c8e8363c3f99c04a07dab5f3"
+        },
+        "parent": {
+          "session": "/Users/auro/Documents/Codex/2026-10-06/task-2/chrono-chain/local-data/runtime-probe/codex-story-chain-20261007/snes-H8check-resume-01",
+          "frozen": "era-check",
+          "sha256": "d6b9d91058431574da4fa5fec8cfcfb8e5b53cbba048adfbd277770e264bd2ec"
+        },
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "locals"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-snes-L8play-resume-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/input.save",
+        "sha256": "859379e0cd6537151bbbe7a34250105472a70c0991a1ae7d7abb67b036bd2888",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/location.bin",
+            "sha256": "2748b84b877669b5ca9f00f773d6833ea0c16b37dc4dad1e6d53221f6b25085d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "7f2c0a8efe16d4e4d309743476470fc128f77d47ed995e11d5e8b4d2c61a0b5d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/characters.bin",
+            "sha256": "453b567a05ebe138e65cc0099878a34be01b0fa74502ac5ef3a3c95586b6afc2"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/events.bin",
+            "sha256": "89a13c69a03a07c808f1a8712094b76021eb3d079222ca44227e8060e3a2c118"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/gold.bin",
+            "sha256": "6b28000980b15bb453ead5a8d7105c02f9c084151a96d8b9ba54b519e7ea9dde"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/save_count.bin",
+            "sha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "794554f16ae9bb20c56ab80657660c0e517b5bf2eb90de52b1a63787e8179249",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/captures/boot-0/capture.json",
+          "sha256": "8c3a149e7528351200fed8d07d36bc579f4d064118ced4bfcbb9f8cf81d83d71"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01/comparisons/boot-0-vs-859379e0cd65-slot1.json",
+          "sha256": "183ba4ab3228beb4b657a54b5f2c4e6dc83a93a7d6de2c64f19d25491063c2b3"
+        },
+        "parent": null,
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "locals"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-snes-L8source-reload-resume-01",
+      "format": "snes-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/input.save",
+        "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "location",
+          "slot_offset": 1523,
+          "ram_address": 256,
+          "length": 16,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/location.bin",
+            "sha256": "90901b82aaf53618dfaec72cca2a45f9b9c5fffd58c8b9ddb7d8cca201678f1d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 0,
+          "ram_address": 9216,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "0dffa1fc31b243d46eab4936602d1727a45ea2ce51646aa400155beb118bd30c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 512,
+          "ram_address": 9728,
+          "length": 560,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/characters.bin",
+            "sha256": "ddf52f45ac77c96f1a9ed2c5620446cb3df1a9794ae6ce8fca7fbdf43f711889"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster",
+          "slot_offset": 1408,
+          "ram_address": 10624,
+          "length": 9,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/roster.bin",
+            "sha256": "58cc3d6594115120495d8aa186c5297aa60f7c4066533ca53564539c84302b30"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "joined",
+          "slot_offset": 1455,
+          "ram_address": 10671,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/joined.bin",
+            "sha256": "e596a8e5c49dd20a79bd0c1a7dd190a674507d1129785746fcc1c5e64cd8416c"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "events",
+          "slot_offset": 1539,
+          "ram_address": 65536,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/events.bin",
+            "sha256": "beafdc604e3398a88b07d003ce05e99f73ba18d8d724fe728f267789fb86ac53"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 1504,
+          "ram_address": 11347,
+          "length": 3,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/gold.bin",
+            "sha256": "ab65fce4ddfa80474337fd8793b73e04c498083aaa3ae75ec6e432f3c43844eb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "names",
+          "slot_offset": 1456,
+          "ram_address": 11299,
+          "length": 48,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/names.bin",
+            "sha256": "98a5530c9355aedbf1469dcdcddc45b875c1c3b503669ed4d3c7d4d1ac1a081a"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 1072,
+          "ram_address": 10288,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "save_count",
+          "slot_offset": 1436,
+          "ram_address": 10652,
+          "length": 1,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/save_count.bin",
+            "sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01",
+        "harness": {
+          "commit": "539d56d60907d54968072220066f799cc0163213",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "config_sha256": "d43cd5c5894e9d44a565335be5f1dbc81e60ebbe1d44e5e3c5493fc4a994c9fc",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/captures/boot-0/capture.json",
+          "sha256": "e4092f5ebfdee6df6696480dfa26e4c489a5519ed0407888b8ef01f555db230b"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/snes-L8source-reload-resume-01/comparisons/boot-0-vs-c926e4896892-slot1.json",
+          "sha256": "ec7bec470bc8a734e8955cfd75363871ec4a0e79872c441faafa193b322692f9"
+        },
+        "parent": {
+          "session": "/Users/auro/Documents/Codex/2026-10-06/task-2/chrono-chain/local-data/runtime-probe/codex-story-chain-20261007/snes-L8play-resume-01",
+          "frozen": "S8s",
+          "sha256": "c926e4896892419028ab6ca30e04c2a6e93f9d3053ec5867e642f7e17c1344d7"
+        },
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "locals"
+        ]
+      }
+    },
+    {
+      "id": "story-chain-ds-H9firstload-resume-01",
+      "format": "ds-raw",
+      "save": {
+        "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/input.save",
+        "sha256": "5789065313cf4620db4de6df3482049fd6457fdfabd8a55551ee62510bef29ad",
+        "slot": 1
+      },
+      "regions": [
+        {
+          "name": "events",
+          "slot_offset": 552,
+          "ram_address": 1835008,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/events.bin",
+            "sha256": "d608ec9b1dd4b23ca74117f0effb2ad0d51142f85e457160ab0e0eb8a3f855f7"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "locals",
+          "slot_offset": 40,
+          "ram_address": 1835520,
+          "length": 512,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/locals.bin",
+            "sha256": "e620d134449c6474dabfb529f204b40bbdf3203ffcdb17e0e7bee1af79f42d41"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_primary",
+          "slot_offset": 1064,
+          "ram_address": 467104,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/location_primary.bin",
+            "sha256": "113895c3a04f21e0e30e2d85e51a7f03215e4942d70d9d6a643eb1543543e305"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_secondary",
+          "slot_offset": 1070,
+          "ram_address": 467122,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/location_secondary.bin",
+            "sha256": "13ca333f175f672206ec7675c2d87bb9871fea128ab5e80987de01a2d92872e9"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "location_tertiary",
+          "slot_offset": 1076,
+          "ram_address": 467128,
+          "length": 5,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/location_tertiary.bin",
+            "sha256": "1b8c1177bc5076cb5e913bce9d331e4cc368a16095429ef298878f6bb61ccdeb"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "roster_joined",
+          "slot_offset": 3384,
+          "ram_address": 471536,
+          "length": 10,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "inventory",
+          "slot_offset": 1788,
+          "ram_address": 469940,
+          "length": 1388,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/inventory.bin",
+            "sha256": "b06306c912a99f84ef34ed67fb6748ddc4732c4c07f11da446c81c3048e63a7d"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "gold",
+          "slot_offset": 3396,
+          "ram_address": 471548,
+          "length": 4,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/gold.bin",
+            "sha256": "a4ecbcab67acbdc90d803781960d4753f06f98b00efea707222fb8be43968f4b"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "characters",
+          "slot_offset": 1116,
+          "ram_address": 469268,
+          "length": 672,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/characters.bin",
+            "sha256": "d6741a0db348baecb2fd755e78fd663555c0682527512ad3dea4eb3a88583001"
+          },
+          "expected_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "names",
+          "slot_offset": 3224,
+          "ram_address": 471376,
+          "length": 112,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/names.bin",
+            "sha256": "156144b92611aa364bfcb367107b383fe41192bfa3ebc06f1c2e1be31a0c2198"
+          },
+          "expected_differences": []
+        },
+        {
+          "name": "techs",
+          "slot_offset": 3176,
+          "ram_address": 471328,
+          "length": 44,
+          "artifact": {
+            "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/techs.bin",
+            "sha256": "d3e638ed84a23d16068835b85a24c0455895ef4cc2fd071d13c8c97639c913da"
+          },
+          "expected_differences": []
+        }
+      ],
+      "evidence": {
+        "kind": "frozen/converted save loaded in a new recorded process",
+        "session": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01",
+        "harness": {
+          "commit": "baebd757e3a3dbb128d389ea9ad9fbe0ac4eea8c",
+          "dirty": false
+        },
+        "harness_metadata_basis": "Caller Git revision at session creation; actual importedmodule qualifications, if different, are stated separately without rewriting metadata.",
+        "session_qualification_note": null,
+        "qualified_payloads": {
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "config_sha256": "fb7d765ddd29e7637c3533a7a819e3c52f5a725c68fe45e61025f2bac4d09684",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "session_lifecycle": "preserved completed session",
+        "capture": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/captures/boot-0/capture.json",
+          "sha256": "49b6a107fff58c2d0ea6ef38d008a94aa8f52a5ecf676f5f33b2753a3ec15c81"
+        },
+        "comparison_before_review": {
+          "path": "local-data/runtime-probe/codex-story-chain-20261007/ds-H9firstload-resume-01/comparisons/boot-0-vs-5789065313cf-slot1.json",
+          "sha256": "2e11bc0950cdb84ddf7ea914607cbbfb5fab988ce0bbd780996cb49adba6e3d1"
+        },
+        "parent": null,
+        "review": "Exact per-session triples from independently listed review table; full regions compared.",
+        "captured_unmapped_regions": [
+          "keys"
+        ]
+      }
+    }
+  ]
+}

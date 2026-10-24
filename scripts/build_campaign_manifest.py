@@ -5,7 +5,7 @@ world pair of the target platform under the campaign profiles. The test suite's 
 (tests/games/chrono_trigger/test_campaign_differential.py) establish that these outputs
 carry the source story and the native DS-only bytes; this manifest freezes their bytes so
 ``release_check`` reproduces them. Rerun after a planner change, review the hash changes and
-record the reason under ``output_revisions``.
+give the reason in the commit message.
 
     uv run python scripts/build_campaign_manifest.py
 """

@@ -664,11 +664,12 @@ def _ds_key_writes(source_slot: bytes, template_slot: bytes) -> list[PatchWrite]
 
 
 def _snes_bag(source_slot: bytes) -> list[PatchWrite]:
-    """The whole SNES bag: the source's ordinary items in ID order (as the source-inventory
-    planner writes them), then its keys in the DS source's list order."""
+    """The whole SNES bag in the DS source's order (category, then list index), as the
+    source-inventory planner writes it, so a return trip restores the player's arrangement:
+    ordinary items first, then keys."""
 
     inventory = inspect_inventory(source_slot, "ds-raw")
-    entries = sorted((item["item_id"], item["count"]) for item in inventory["ordinary"])
+    entries = [(item["item_id"], item["count"]) for item in inventory["ordinary"]]
     for key in inventory["keys"]:
         mapped = ds_to_snes_shared_item(key["item_id"])
         assert mapped is not None  # inspect_inventory keeps only crosswalked keys

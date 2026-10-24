@@ -251,6 +251,11 @@ def _bag(slot: bytes, fmt: Literal["snes-raw", "ds-raw"]) -> Counter[tuple[int, 
     return Counter((item["item_id"], item["count"]) for item in inventory["ordinary"])
 
 
+def _ordered_bag(ds_slot: bytes) -> list[tuple[int, int]]:
+    inventory = inspect_inventory(ds_slot, "ds-raw")
+    return [(item["item_id"], item["count"]) for item in inventory["ordinary"]]
+
+
 @pytest.mark.parametrize("point", _WORLD, ids=lambda point: point.id)
 def test_snes_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> None:
     source_raw = _file(point.snes)
@@ -287,7 +292,8 @@ def test_ds_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> 
     back = ds.extract_slots(returned)[point.ds.slot - 1].data
 
     _assert_carries(extract_story_record(back, "ds-raw"), extract_story_record(original, "ds-raw"))
-    assert _bag(back, "ds-raw") == _bag(original, "ds-raw")
+    # DS lists are per category, so the player's arrangement returns exactly.
+    assert _ordered_bag(back) == _ordered_bag(original)
     assert ds.decode_character_status_blocks(back) == ds.decode_character_status_blocks(original)
     assert {offset: back[offset] for offset in _DS_DERIVED} == {
         offset: original[offset] for offset in _DS_DERIVED

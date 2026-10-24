@@ -36,7 +36,6 @@ from saveconv.core.policies.mismatch_policy import (
     permissive_policy,
     strict_policy,
 )
-from saveconv.core.policies.questions import build_question_bundle
 from saveconv.core.sidecars.manifest import derive_sidecar_recommendation
 
 
@@ -304,32 +303,6 @@ def test_load_decision_bundle_rejects_invalid_json(tmp_path: Path) -> None:
 
     with pytest.raises(DecisionInputError, match="invalid decisions file JSON"):
         load_decision_bundle(path)
-
-
-def test_build_question_bundle_serializes_stably() -> None:
-    bundle = build_question_bundle(
-        (
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=({"id": "skip"}, {"id": "keep"}),
-                fallback_behavior="skip",
-            ),
-        )
-    )
-
-    assert bundle == [
-        {
-            "decision_id": "party.toggle",
-            "field": "canonical.party.active",
-            "field_group": "party",
-            "reason": "fixture pending",
-            "options": [{"id": "skip"}, {"id": "keep"}],
-            "fallback_behavior": "skip",
-        }
-    ]
 
 
 def test_resolve_conversion_plan_prefers_cli_then_file_then_policy() -> None:

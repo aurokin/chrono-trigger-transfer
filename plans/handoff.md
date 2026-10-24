@@ -36,7 +36,14 @@ under 80 lines. Dated handoffs from before the process change are in
   on "model at capacity" retry or relaunch on the same model). Briefs live with the
   evidence (`local-data/runtime-probe/t3-late-20261023/brief-*.md`). Agents write only
   under their own `local-data` dirs; the lead reviews, re-checks, records and commits.
-- No emulators running. Master pushed.
+- Cleanup hardening (Oct 24, branch `t3/runtime-probe-brief-cleanup`): removed three
+  test-only helpers and shared byte-range reporting (`0db2bff`); user-facing profile IDs
+  unchanged. T0 passes at 100% with and without private data; release stays 1,040/0/8.
+  Current runtime/overview guidance corrected. Lead reviews and merges; no push.
+  Report in the main checkout: `local-data/runtime-probe/hardening-20261024/cleanup/report.md`.
+  One missing legacy inventory capture can be reconstructed from its surviving input
+  with the exact recorded hash; seven cases still lack verified full inputs/captures.
+  No emulators launched by cleanup.
 
 ## Next
 

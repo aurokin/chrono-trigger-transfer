@@ -18,7 +18,6 @@ from saveconv.games.chrono_trigger.crosswalk import (
     categorize_snes_id,
     ds_slot_equipment_to_snes,
     ds_to_snes_shared_item,
-    snes_equipment_to_ds,
     snes_slot_equipment_to_ds,
     snes_to_ds_item,
 )
@@ -56,12 +55,6 @@ def test_snes_to_ds_item_maps_every_supported_category() -> None:
         DS_KEY_ITEM_PREFIX | 0x0001,
         "key_item",
     )
-
-
-def test_snes_equipment_to_ds_delegates_to_item_crosswalk() -> None:
-    assert snes_equipment_to_ds(0) is None
-    assert snes_equipment_to_ds(0x1B) is None
-    assert snes_equipment_to_ds(0x01) == DS_WEAPON_PREFIX | 0x01
 
 
 def test_ds_to_snes_shared_item_maps_shared_ids_back_to_snes() -> None:

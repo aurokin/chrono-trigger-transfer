@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated October 23, 2026. [Current status](project-status.md) ·
+Updated October 24, 2026. [Current status](project-status.md) ·
 [Milestones](../../plans/project-completion.md) · [Process](../../plans/process.md)
 
 The goal is faithful shared-campaign SNES ↔ DS continuation with explicit
@@ -33,7 +33,9 @@ Evidence comes from four sources, chosen by which answers a question best:
 2. **Done (M12–M15).** Story scenes after a conversion at
    16 points, the ending and New Game+, DS-only content after a round trip, and a
    native first-cycle DS run of the late game so that T1 covers `6C`–`D6`.
-3. **Done (M17).** Independent review findings fixed; publishing a release is the user's call.
+3. **Done (M17–M18).** Independent review findings fixed; all twelve late pairs
+   smoke both ways and ten converted late saves pass play and return checks.
+   Publishing a release is the user's call.
 4. **Later: more game versions** (Japanese SNES, Japanese and European DS, PC and
    mobile), working from battery saves only.
 
@@ -46,6 +48,7 @@ Evidence comes from four sources, chosen by which answers a question best:
 | M1–M11 | Campaign transport at any world or save-point save through `D6`, T1/T2-verified on the sampled corpus; Epoch flight played after conversion |
 | M12–M15 complete | Story consumers, the ending and New Game+, and DS-only content play correctly after a conversion |
 | M17 complete | An independent review's findings are fixed; publishing a release is the user's call |
+| M18 complete | Native late pairs through `D6` pass T2 both ways; ten late conversions pass played continuation and return checks |
 
 Other games, savestate conversion, a GUI and a generalized plugin architecture are
 out of scope. See [future notes](../future/phases-and-architecture.md).

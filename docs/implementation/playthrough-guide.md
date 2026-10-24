@@ -45,13 +45,13 @@ DS_CORE=$L/tools/retroarch/cores/melondsds_libretro.dylib
 | See | `rt shot $S` and open the PNG (DS: game on top, touch screen below) |
 | Where am I | `rt where $S` (map, tuple, field tile, world tile; the DS world tile lags a few frames) |
 | Walk | `rt nav $S X Y` (field tiles; on world maps 8 px world tiles), `rt route $S 0xMAP` across exits, `rt grid $S` |
-| Fight | `uv run python scripts/play.py fight $S` (DS stops when the battle ends; SNES presses blindly, check the shot) |
+| Fight | `uv run python scripts/play.py fight $S` (both platforms watch the battle flag; check the result and shot) |
 | Dialogue | `uv run python scripts/play.py talk $S --presses N` (A picks the highlighted choice) |
 | Inputs | `rt press $S up:16 a:6 none:60 shot` (frames per token; DS tokens a:6, SNES a:2) |
 | Memory | `rt read $S ADDR N` (hex); events start at DS `1C0000` and SNES `10000` (7F:0000), the story counter is event 0; `rt capture $S LABEL` writes every region |
 | Save | stand on the world map or a save point, `uv run python scripts/play.py save $S LABEL` |
 | Reload | `rt reload $S LABEL $S-reload` (fresh process from the frozen save) |
-| Stop | `rt stop $S`; check `pgrep -fl RetroArch` is empty at the end |
+| Stop | `rt stop $S`; use `rt status $S` to confirm the owned process stopped and its port is free |
 
 - `nav` stops with `stopped` when a battle, dialogue or cutscene takes over: fight or talk,
   then walk again. `unreachable` is usually right (the target is cut off, as the 1000 A.D.

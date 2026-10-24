@@ -157,11 +157,12 @@ snapshot instead of waiting for it to settle.
 Current-world exit reads require a paused, stable frame/map and two identical
 complete native table captures; invalid tables stop navigation before entry.
 SNES tables must exactly match the qualified ROM except enabled bit `80`.
-DS automatic world entry is currently qualified only for the USA ROM's world
-`1F1`: all 75 native records are checked, while only the 74 shared records enter
-the routing graph. The DS-only extra record remains excluded. Other DS worlds
-refuse automatic entry; world walking and routes already at their goal remain
-available. Unvisited worlds retain conservative ROM predictions, so a route
+DS automatic world entry is qualified for the USA ROM's worlds `1F0`, `1F1` and
+`1F2` ([native identities](../../data/ds_world_exit_native_validation.json)). The
+native tables include 80, 74 and 20 shared records respectively; DS-only extras
+and the `1F0` script-sentinel override are checked for identity but excluded from
+the routing graph. Other DS worlds refuse automatic entry; world walking and routes
+already at their goal remain available. Unvisited worlds retain conservative ROM predictions, so a route
 through an unvisited world can still miss an entrance enabled by live scripts.
 No story value is used to infer flags, and no save or game memory is patched.
 
@@ -171,7 +172,7 @@ No story value is used to infer flags, and no save or game memory is patched.
 | Planes: P1 at row +C0; P2, P3, exit, chest at +00/+40/+80/+C0 | `3000`, `7000` rows of 256 | `1D1000`, `1D5000` |
 | Width/height masks | `1D1E` | `75BF6` (0 read as 3F) |
 | Leader | slot `0197`, x/y `1800`/`1880` + slot | actor = `7213A` / 2, x/y `745DC` + 58·actor + 26/28 |
-| Walk level | `0155` | derived from the tile underfoot |
+| Walk level | `0155` | `*[020773B4] + 2E155`, the native USA getter |
 | Solid objects | count `12000`, `0F00`, `1100` bit 7, `1B01` bit 0 | not modelled |
 | World blocks, properties | `5800`, `7000` | `1D3800`, `1D5000` |
 | World leader pixels | `0283`/`0285` | `1DE283`/`1DE285` |

@@ -28,7 +28,6 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     DsToSnesDirection,
     available_target_profiles,
-    build_changed_ranges,
     get_default_target_profile,
     get_target_profile,
     get_write_target_profile,
@@ -328,10 +327,6 @@ def test_build_plan_rejects_non_ir_source() -> None:
             profile=get_default_target_profile(),
             policy=compatible_policy(),
         )
-
-
-def test_build_changed_ranges_returns_empty_for_identical_bytes() -> None:
-    assert build_changed_ranges(b"\x00\x01", b"\x00\x01") == ()
 
 
 def test_execute_conversion_rejects_unresolved_reverse_plan(

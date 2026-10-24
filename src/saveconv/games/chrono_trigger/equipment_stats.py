@@ -3,8 +3,9 @@
 Current stats, attack, defense and max HP follow from base stats, level and the four
 equipped items. The SNES recomputes them for every character whenever the menu opens
 (routine C2916E); the DS recomputes on equip and level-up (0x0202B5E8). The converter needs
-the same values whenever it changes a loadout itself: DS-only gear unequipped for SNES, and
-re-equipped on the way back. Item contributions live in ``saveconv/data/equipment_stats.json``.
+the same values whenever it changes a loadout itself (DS-only gear unequipped for SNES, and
+re-equipped on the way back) and where the platforms' caps differ (``retarget``). Item
+contributions live in ``saveconv/data/equipment_stats.json``.
 """
 
 from __future__ import annotations

@@ -190,18 +190,29 @@ The user asked for more verification, polish, bug fixing and cleanup after M18. 
 gather evidence or work on their own branch; the lead fixes, merges and records.
 Briefs: `local-data/runtime-probe/hardening-20261024/brief-*.md`.
 
-- [ ] **M19 Third independent review.** A fresh adversarial bug hunt on master, weighted
+- [x] **M19 Third independent review.** A fresh adversarial bug hunt on master, weighted
   to code changed since M17; every confirmed finding fixed with a regression test.
-- [ ] **M20 Cleanup.** Dead code, duplicate helpers, stale scripts and docs that contradict
+  *Done (Oct 24):* two findings, both fixed: a first-cycle sidecar's 00 cycle marker
+  (`0f17c86`) and each platform's own derived stats at the caps, Third Eye (`c629a1d`).
+  Its 612-case three-hop sweep found no other byte outside declared writes ([record](../docs/implementation/hardening-validation.md)).
+- [x] **M20 Cleanup.** Dead code, duplicate helpers, stale scripts and docs that contradict
   current behavior, removed on a branch; every frozen release case keeps its bytes.
-- [ ] **M21 Fresh-user polish.** Install the built wheel and follow the README as a new
+  *Done (Oct 24):* merged `bd671c4`; the eight lost story-chain reload cases moved to
+  `data/archive/`, so the release check is complete: 1,040 pass, 0 unavailable.
+- [x] **M21 Fresh-user polish.** Install the built wheel and follow the README as a new
   user, both directions and misuse; fix the docs, messages and defaults that trip them.
-- [ ] **M22 Open bytes.** Settle DS `0x2137`, `0x1D1`, DS scene local `0x22`, `0x060`
+  *Done (Oct 24):* six findings fixed: campaign bag order (`8ba92dc`), stale report scope
+  (`4da209c`), "default" wording, empty-slot refusals, report file provenance and the
+  `.dsv` return recipe (`1cc3b7d`).
+- [x] **M22 Open bytes.** Settle DS `0x2137`, `0x1D1`, DS scene local `0x22`, `0x060`
   at New Game+ start and #12's secondary location from the ROMs; add a rule only where
-  one is proven.
+  one is proven. *Done (Oct 24):* one rule, the DS Blackbird latch `0x2137` bit 7
+  (`be2d178`); the other four need none ([record](../docs/implementation/hardening-validation.md)).
 - [ ] **M23 Play gaps.** DS-only items and gear through DS → SNES → DS in play (with and
   without the sidecar); Gold Earring and Third Eye after conversion both ways; a SNES
-  New Game+ start played on DS with `0x060` as converted.
+  New Game+ start played on DS with `0x060` as converted. *Progress (Oct 24):* all passed
+  except DS-only gear through the Blackbird confiscation, still being played, together
+  with a fresh first-cycle sidecar onto a New Game+ file ([record](../docs/implementation/hardening-validation.md)).
 
 ## Later: more versions
 

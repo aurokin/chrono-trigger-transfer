@@ -49,6 +49,7 @@ and dated evidence have separate homes.
 - [Evidence guide](implementation/evidence-guide.md): every validation record, current and historical.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
+- [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Campaign evidence map](../data/campaign_progression_map.json), [sample corpus](../data/sample_corpus.json) and [character behavior matrix](../data/character_behavior_matrix.json).
 - [Open research questions](implementation/open-questions-and-experiments.md) and [deferred extensions](future/phases-and-architecture.md).
 

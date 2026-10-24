@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "date": "2026-10-24",
+  "milestones": "M19-M23 (hardening round)",
+  "briefs": "local-data/runtime-probe/hardening-20261024/brief-*.md",
+  "converter_fixes": [
+    {
+      "id": "DOG-01",
+      "source": "fresh-user dogfood",
+      "commit": "8ba92dc",
+      "title": "Campaign DS -> SNES kept the DS bag order",
+      "detail": "campaign_story._snes_bag sorted ordinary items by ID; a DS -> SNES -> DS trip reshuffled the bag. The DS round-trip differential now checks order (failed on 20 of 34 world pairs before). 33 frozen DS -> SNES cases changed output hash only and were re-frozen."
+    },
+    {
+      "id": "BYTES-1",
+      "source": "open-bytes ROM trace",
+      "commit": "be2d178",
+      "title": "DS 0x2137 bit 7 (Blackbird latch) cleared outside counters CF..D1",
+      "detail": "Set by DS script 10D in the cell, cleared by 113 after the exterior battle, read by the Arena script 29B. Native DS saves hold it only at CF. The played M18 #6 D3 save onto the native CF template wrote 80, now 00."
+    },
+    {
+      "id": "R-P1",
+      "source": "third review",
+      "commit": "0f17c86",
+      "title": "Sidecar captures a first-cycle source's 00 cycle marker",
+      "detail": "Native D3 DS -> SNES -> public 22851 (New Game+) lost 1,332/11/49/30 bytes of minimap/area/Arena/DS-area; now 0. A New Game+ latch in the returning save outranks a first-cycle capture in both the campaign planner and the history merge."
+    },
+    {
+      "id": "R-P2",
+      "source": "third review",
+      "commit": "c629a1d",
+      "title": "Each platform's derived stats where their caps differ",
+      "detail": "Third Eye evade SNES 102 now writes DS 99 and back; played: 104 -> 99 -> 104 (P2). Ordinary values equal on both platforms; release bytes unchanged."
+    }
+  ],
+  "user_facing": [
+    {
+      "id": "DOG-02",
+      "commit": "4da209c",
+      "title": "Campaign reports state the current validation scope (no 'Experimental', 'Gameplay acceptance pending', 'through 0x6C')"
+    },
+    {
+      "id": "DOG-03..06",
+      "commit": "1cc3b7d",
+      "title": "Campaign-first operator guide and README; empty-slot refusals name platform, role, slot and the fix; reports record source/template/output paths and SHA-256; tested .dsv return recipe"
+    }
+  ],
+  "cleanup": [
+    {
+      "commit": "bd671c4",
+      "title": "Removed three test-only helpers, shared the byte-range helper, corrected runtime and milestone docs; release bytes identical"
+    },
+    {
+      "commit": "fe7f2ac",
+      "title": "Eight story-chain reload cases lost on Oct 17 moved to data/archive/; release check complete for the first time"
+    }
+  ],
+  "open_bytes_no_rule": {
+    "0x1D1": "route/scene residue: map 123 script 08A sets and clears mask 10 on both platforms; source state kept",
+    "DS scene local 22": "decimal 22 (0x16): End of Time script 11B copies the leader's facing on load; documented load rewrite",
+    "0x060": "platform startup control (DS writes 1 at New Game+ start); a converted SNES New Game+ start played on DS through the house, fair and bell, saved and reloaded with all other events equal to native (P2)",
+    "M12 #12 secondary location": "native DS transition residue: native DS BD matches the converted run; exact arithmetic not proved"
+  },
+  "play": {
+    "P1": {
+      "record": "local-data/runtime-probe/hardening-20261024/p1/result.json",
+      "passed_parts": [
+        "DS-only bag and gear DS -> SNES -> DS (27 bag, 12 worn): every count and slot restored",
+        "DS-only Dreamseeker in two battles, save and fresh reload",
+        "DS-only Flameclaw used in an Arena fight 13 -> 12",
+        "no-sidecar return: the documented loss only"
+      ],
+      "open": "Blackbird confiscation with DS-only gear worn (P1b running)"
+    },
+    "P2": {
+      "record": "local-data/runtime-probe/hardening-20261024/p2/result.json",
+      "passed_parts": [
+        "Third Eye 104 -> 99 -> 104 on master with c629a1d",
+        "Gold Earring capped 949/999 both ways, level 51 -> 52 959/999 both ways",
+        "Silver Earring and Third Eye level-up on DS without drift",
+        "SNES New Game+ start on DS with 0x060=00 plays like native"
+      ],
+      "not_verified": [
+        "uncapped Gold Earring bonus",
+        "battle dodge rate with the Third Eye",
+        "New Game+ title and later opening"
+      ]
+    }
+  },
+  "checks": {
+    "t0": "pass at 100% coverage with and without private data (3,609 / 2,521)",
+    "release_check": "1,040 pass, 0 fail, 0 unavailable, complete"
+  }
+}

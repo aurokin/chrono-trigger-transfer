@@ -171,7 +171,7 @@ CAMPAIGN_ZERO_EVENTS: Final[tuple[int, ...]] = (0x1CF, 0x1ED)
 SUPPORTED_THROUGH: Final[int] = 0xD6
 
 RULE: Final[str] = (
-    "Experimental campaign story transport: the events, locations, roster, joined mask and "
+    "Campaign story transport: the events, locations, roster, joined mask and "
     "key items of the source world or save-point save replace the template's; excluded "
     "events and DS-only history stay template-owned except qualified New Game+ cycle "
     "initialization; DS join, era, world and tech-registry bytes are derived."
@@ -723,7 +723,7 @@ def _carried_diagnostic(field: str | None) -> bool:
 
 def _warnings(target_format: StoryFormat, source_map: int) -> tuple[str, ...]:
     if target_format != "ds-raw":
-        return (RULE + " Gameplay acceptance pending.",)
+        return (RULE,)
     unknown = source_map not in WORLD_MAP_IDS and world_entrance(source_map) is None
     entrance = (
         (
@@ -738,9 +738,8 @@ def _warnings(target_format: StoryFormat, source_map: int) -> tuple[str, ...]:
 
 def _ds_rule() -> str:
     return (
-        RULE + " DS-only bytes are checked against paired native saves through 0x6C and "
-        f"public native DS saves through 0x{SUPPORTED_THROUGH:02X}."
-        " Gameplay acceptance pending."
+        RULE + " DS-only bytes are checked against paired native saves through "
+        f"0x{SUPPORTED_THROUGH:02X}."
     )
 
 

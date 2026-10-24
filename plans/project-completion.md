@@ -184,6 +184,25 @@ that the converter reads, never an emulator state.
   answers a late DS "Load this file?" prompt
   ([record](../docs/implementation/m18-late-play-validation.md)).
 
+## Hardening (from October 24)
+
+The user asked for more verification, polish, bug fixing and cleanup after M18. Agents
+gather evidence or work on their own branch; the lead fixes, merges and records.
+Briefs: `local-data/runtime-probe/hardening-20261024/brief-*.md`.
+
+- [ ] **M19 Third independent review.** A fresh adversarial bug hunt on master, weighted
+  to code changed since M17; every confirmed finding fixed with a regression test.
+- [ ] **M20 Cleanup.** Dead code, duplicate helpers, stale scripts and docs that contradict
+  current behavior, removed on a branch; every frozen release case keeps its bytes.
+- [ ] **M21 Fresh-user polish.** Install the built wheel and follow the README as a new
+  user, both directions and misuse; fix the docs, messages and defaults that trip them.
+- [ ] **M22 Open bytes.** Settle DS `0x2137`, `0x1D1`, DS scene local `0x22`, `0x060`
+  at New Game+ start and #12's secondary location from the ROMs; add a rule only where
+  one is proven.
+- [ ] **M23 Play gaps.** DS-only items and gear through DS → SNES → DS in play (with and
+  without the sidecar); Gold Earring and Third Eye after conversion both ways; a SNES
+  New Game+ start played on DS with `0x060` as converted.
+
 ## Later: more versions
 
 The long-term goal is more game versions. The converter works on battery save files, not

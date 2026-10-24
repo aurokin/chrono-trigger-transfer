@@ -1,12 +1,12 @@
 # Handoff
 
-Updated October 23, 2026. Overwrite this file at the end of each session; keep it
+Updated October 24, 2026. Overwrite this file at the end of each session; keep it
 under 80 lines. Dated handoffs from before the process change are in
 [archive/](archive/).
 
 ## State
 
-- All completion milestones (M1–M17) are closed; see `plans/project-completion.md`.
+- All completion milestones (M1–M18) are closed; see `plans/project-completion.md`.
   Play results: `data/playthrough_results.json`.
 - Defaults are the campaign profiles (`chrono_trigger.{ds,snes}.campaign`); `*.default`
   keeps the template's story. World saves and save-point field saves through `D6`,
@@ -15,26 +15,27 @@ under 80 lines. Dated handoffs from before the process change are in
   - M12 (16 story questions), M13 (ending and New Game+ both ways), M14 (Arena, Lost
     Sanctum, all three Vortex dungeons after a round trip).
   - M15: twelve native first-cycle DS saves `6F`–`D6`, each paired with the SNES corpus
-    save at the same counter and spot; 51 corpus pairs; T1 473 pass. `D6` needed the
-    Black Omen's final Queen and the full Lavos outer shell (ROM: the D6 writers are
-    scripts `1CA`–`1CF`); the End of Time bucket alone stays at `D5`.
+    save at the same counter and spot; 51 corpus pairs; T1 473 pass.
   - M17: two independent review rounds, 12 confirmed defects fixed.
-  - Converter fixes from play and pairs: the DS New Game+ marker `0x1FB` and cycle-start
-    regions (`planners/ds_cycle.py`), the DS movie log `0x20AC`, equivalent DS key lists
-    keep holes, M17's sidecar/validation/report fixes, and a bound sidecar's `0x1FB`
-    deciding the cycle.
+  - M18 (Oct 23): the twelve late pairs smoke both ways (T2 26/26) and ten converted
+    late saves were played to the next story point and converted back, all passed:
+    eight DS → SNES (`7B`–`D5`), two SNES → DS onto late native DS templates (`CF`,
+    `D5`). Blackbird gear recovery is exact on both platforms. Lead re-check of every
+    end/returned save: `data/m18_late_play_validation.json`. Converter unchanged.
+  - Converter fixes from play and pairs (Oct 19–21): the DS New Game+ marker `0x1FB`
+    and cycle-start regions, the DS movie log `0x20AC`, equivalent DS key lists keep
+    holes, M17's fixes, a bound sidecar's `0x1FB` deciding the cycle.
   - T1 policy from ROM traces: at save-point field saves, `0x204A`/`0x2050`/
-    `0x2052..0x2055` and `0x2129` bit 7 are rewritten by the generic field load and are
-    route residue (`data/ds_field_route_residue.json`); `0x2129` bit 0 (New Game+) stays
-    exact.
-  - Runtime harness: DS sessions run melonDS with the JIT off (the JIT froze scripted
-    scenes in #12–#14). M15 sessions `s01`–`s10` predate this; their saves reload clean.
-- T0 green at 100% coverage with and without private data (3,575 / 2,488 tests).
-  Release check: 98 frozen campaign cases, 1,040 pass, 8 unavailable (missing old
-  story-chain fixtures).
+    `0x2052..0x2055` and `0x2129` bit 7 are route residue
+    (`data/ds_field_route_residue.json`); `0x2129` bit 0 (New Game+) stays exact.
+  - Runtime harness: DS sessions run melonDS with the JIT off; DS `boot` answers a late
+    "Load this file?" prompt (late DS files open it after the default Yes input).
+- T0 green at 100% coverage with and without private data. Release check: 98 frozen
+  campaign cases, 1,040 pass, 8 unavailable (missing old story-chain fixtures).
 - Orchestration: agents ran as GPT-6.1-Sol (high) via T3 `delegate_task` (user's choice;
-  on "model at capacity" retry or relaunch on the same model). They write only under
-  their own `local-data` dirs and branches; the lead reviews, merges, runs T0 and records.
+  on "model at capacity" retry or relaunch on the same model). Briefs live with the
+  evidence (`local-data/runtime-probe/t3-late-20261023/brief-*.md`). Agents write only
+  under their own `local-data` dirs; the lead reviews, re-checks, records and commits.
 - No emulators running. Master pushed.
 
 ## Next
@@ -45,12 +46,14 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Known gaps to watch
 
-- No T2/T3 play of converted outputs from the new late pairs (`9F`–`D6`); T1 only.
-- DS event `0x060` differs at New Game+ start (SNES 00, DS 01); startup/title byte,
-  transported as is; effect in play untested.
+- No native replay with identical inputs for the M18 routes; play was compared with
+  native records, controls and reward tables.
+- No DS-only item has been in a converted bag during play; the DS-only Blackbird stash
+  pieces are covered by synthetic tests only.
+- Unexplained but harmless in play: DS `0x2137` (kept from the source, M18 #6), `0x1D1`
+  (M18 #1), DS scene local `0x22` 0 → 1 on one boot (M18 #10), Lucca's 1 HP after
+  Dalton (M18 #6).
+- DS event `0x060` differs at New Game+ start (SNES 00, DS 01); effect in play untested.
 - #12's secondary location differed from a native SNES run; from play, not traced.
-- DS-only Blackbird stash pieces are covered by synthetic tests only.
 - Gold Earring and Third Eye stat handling is from ROM code only.
 - No native Windows run of the M17 fixes; CI is manual-only.
-- 115 generated M17 probe outputs in `local-data/runtime-probe/m17-review` were
-  overwritten during the round-2 fixes (findings and hash-listed files intact).

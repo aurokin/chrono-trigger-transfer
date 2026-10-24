@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "date": "2026-10-23",
+  "milestone": "M18",
+  "method": "The lead re-read each question's end save and returned save from the testers' records: whole-file SHA256, the selected slot's checksum, the story counter and the 512 event bytes (story_state.extract_story_record).",
+  "classification": {
+    "0x0BB-0x0C6": "Blackbird confiscation stash, held in each platform's item encoding (planners/confiscation_stash.py)",
+    "0x1FB": "DS-only New Game+ cycle marker; stays the DS file's (planners/ds_cycle.py)"
+  },
+  "summary": {
+    "questions": 10,
+    "hashes_match": true,
+    "checksums_valid": true,
+    "returned_counter_equals_end": true,
+    "unclassified_event_differences": []
+  },
+  "t2": {
+    "record": "data/campaign_smoke_results.json#/m18_late_pairs",
+    "cases": 26,
+    "passed": 26
+  },
+  "harness_fix": "runtime_harness.DS.load_confirm: boot answers a late 'Load this file?' prompt when the default sequence leaves the slot unloaded; checked live on the native D6 save (boot-1 loads) and native-pre-fair (boot-0 loads), sessions local-data/runtime-probe/t3-late-20261023/lead-boot-check/.",
+  "questions": [
+    {
+      "question": "M18 #1",
+      "record": "local-data/runtime-probe/t3-late-20261023/a/q01/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "slot": 1,
+        "counter": "0x7B"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/a/q01/snes/frozen/nizbel-7e-eot.srm",
+        "sha256": "20fb01b2b13a610ce625d276c9cc71c13ff53f59f060474fe9ee3e6e67f96631",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0x7E"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/a/q01/back.sav",
+        "slot": 1,
+        "sha256": "d6839fae56f3df2664ea98ee3c57028d074a8ba7466380f2ecbb239396a95b3e",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0x7E",
+        "event_differences_from_end": []
+      }
+    },
+    {
+      "question": "M18 #2",
+      "record": "local-data/runtime-probe/t3-late-20261023/a/q02/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "slot": 1,
+        "counter": "0x88"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/a/q02/snes/frozen/magus-8d-world.srm",
+        "sha256": "d32b3ed8193a7359292e5da9e68a614769c23b3867be03de01346dca84c71b3c",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0x8D"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/a/q02/back.sav",
+        "slot": 1,
+        "sha256": "d54fd8c0d7521f1b7ba5608601c17c30b58c7c162c4ce2f637990eba3fde2969",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0x8D",
+        "event_differences_from_end": []
+      }
+    },
+    {
+      "question": "M18 #3",
+      "record": "local-data/runtime-probe/t3-late-20261023/b/q03/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "slot": 1,
+        "counter": "0x9F"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/b/q03/s01/frozen/m18-q03-ab-end.srm",
+        "sha256": "66bcfdb41ab17a3a655056e281a5ef996edd2c1f4a9ef64db7799c77290ddb59",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xAB"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/b/q03/back.sav",
+        "slot": 1,
+        "sha256": "8efb5d8ede086978fea3f5f60a1cbb1903765a5df34a3628f224c5ab42545e15",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xAB",
+        "event_differences_from_end": []
+      }
+    },
+    {
+      "question": "M18 #4",
+      "record": "local-data/runtime-probe/t3-late-20261023/b/q04/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "slot": 1,
+        "counter": "0xAB"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/b/q04/s07-gaia-wait/frozen/m18-q04-bd-end.srm",
+        "sha256": "fe2f6c87c6383f01a4c89d53c6a936409ba5a7bfe5d709b2c3e56adf6d199cf4",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xBD"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/b/q04/back.sav",
+        "slot": 1,
+        "sha256": "5b662222001bc66fc806fe4fd46448ef2626cf8cee084cd6d14abe179408e250",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xBD",
+        "event_differences_from_end": []
+      }
+    },
+    {
+      "question": "M18 #5",
+      "record": "local-data/runtime-probe/t3-late-20261023/c/q05/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+        "slot": 1,
+        "counter": "0xBD"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/c/q05/snes-cf-stable-reload/frozen/cf-blackbird-final.srm",
+        "sha256": "23ae5b456ecb01cd38f5cc47a7fd3684662fb0d3a73bba7c58f926feb5a4c49f",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xCF"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/c/q05/back-cf-final.sav",
+        "slot": 1,
+        "sha256": "52b37d8e160580b786e50bc58f9a4921c67a23efbac7993e235019fcad49a253",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xCF",
+        "event_differences_from_end": [
+          "0x0BB",
+          "0x0BC",
+          "0x0BD",
+          "0x0BE",
+          "0x0BF",
+          "0x0C0",
+          "0x0C1",
+          "0x0C2",
+          "0x0C3",
+          "0x0C4",
+          "0x0C5",
+          "0x0C6"
+        ]
+      }
+    },
+    {
+      "question": "M18 #6",
+      "record": "local-data/runtime-probe/t3-late-20261023/c/q06/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "slot": 1,
+        "counter": "0xCF"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/c/q06/snes/frozen/d3-magus-joined-pre-time-egg.srm",
+        "sha256": "13ce3ec8f6d5200682cb788b1bdf35b875c3e0920b6a1dc6ddc16876628d2055",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD3"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/c/q06/back-d3.sav",
+        "slot": 1,
+        "sha256": "fb55ef9659aad82c5981e9ad13a946788178995ac97c7133b1da74aba82c2563",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD3",
+        "event_differences_from_end": [
+          "0x0BB",
+          "0x0BC",
+          "0x0BD",
+          "0x0BE",
+          "0x0BF",
+          "0x0C0",
+          "0x0C1",
+          "0x0C2",
+          "0x0C3",
+          "0x0C4",
+          "0x0C5",
+          "0x0C6"
+        ]
+      }
+    },
+    {
+      "question": "M18 #7",
+      "record": "local-data/runtime-probe/t3-late-20261023/d/q07/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "slot": 1,
+        "counter": "0xD3"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/d/q07/snes-retry3/frozen/crono-revived-native-party-d5.srm",
+        "sha256": "15c11a11206ff8519ee777afb14925e9edbe037137ace9106615dfbab8236537",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD5"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/d/q07/returned.sav",
+        "slot": 1,
+        "sha256": "94957d477ef2440155f291b5ea662ee595f483bfcbdbbc9899f232921167366d",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD5",
+        "event_differences_from_end": [
+          "0x0BB",
+          "0x0BC",
+          "0x0BD",
+          "0x0BE",
+          "0x0BF",
+          "0x0C0",
+          "0x0C1",
+          "0x0C2",
+          "0x0C3",
+          "0x0C4",
+          "0x0C5",
+          "0x0C6"
+        ]
+      }
+    },
+    {
+      "question": "M18 #8",
+      "record": "local-data/runtime-probe/t3-late-20261023/d/q08/result.json",
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+        "slot": 1,
+        "counter": "0xD5"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/d/q08/snes/frozen/cyrus-complete-world.srm",
+        "sha256": "1016078a46644da2a333830b6fe9f3e425c8160880799bc3d546fafb1b0666cb",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD5"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/d/q08/returned.sav",
+        "slot": 1,
+        "sha256": "ce589be70dd591b9cbc29311dcc607f62f1999c2f44ce560c9cca907a42ba7ce",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD5",
+        "event_differences_from_end": [
+          "0x0BB",
+          "0x0BC",
+          "0x0BD",
+          "0x0BE",
+          "0x0BF",
+          "0x0C0",
+          "0x0C1",
+          "0x0C2",
+          "0x0C3",
+          "0x0C4",
+          "0x0C5",
+          "0x0C6",
+          "0x1FB"
+        ]
+      }
+    },
+    {
+      "question": "M18 #9",
+      "record": "local-data/runtime-probe/t3-late-20261023/e/q09/result.json",
+      "source": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+        "slot": 1,
+        "counter": "0xCF"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/e/q09/d2-reloaded/frozen/d3-time-egg-pre-award.sav",
+        "sha256": "4868785b2c80ebca0799dab8288904a35cd0d19609b871fea41229e849362007",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD3"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/e/q09/back.srm",
+        "slot": 1,
+        "sha256": "a2c54bc9c5ccfce9630dafb2a2eea12958f2e10b8c7ec700bc0d43db6ad55b56",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD3",
+        "event_differences_from_end": [
+          "0x0BB",
+          "0x0BC",
+          "0x0BD",
+          "0x0BE",
+          "0x0BF",
+          "0x0C0",
+          "0x0C1",
+          "0x0C2",
+          "0x0C3",
+          "0x0C4",
+          "0x0C5",
+          "0x0C6"
+        ]
+      }
+    },
+    {
+      "question": "M18 #10",
+      "record": "local-data/runtime-probe/t3-late-20261023/e/q10/result.json",
+      "source": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave12-side_quests1/chrono_trigger.srm",
+        "slot": 2,
+        "counter": "0xD5"
+      },
+      "end_save": {
+        "path": "local-data/runtime-probe/t3-late-20261023/e/q10/repairs-reloaded/frozen/cyrus-complete-world.sav",
+        "sha256": "f6dbabd6d1d9d8d689437a2207e8dbeefb6ee2c11d9e0e50be54af606dcd9ca8",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD5"
+      },
+      "returned": {
+        "path": "local-data/runtime-probe/t3-late-20261023/e/q10/back.srm",
+        "slot": 2,
+        "sha256": "31d2d1cef7e0a1484177e7ae10bfb91df2a877cfa5a3ace4eab3418a9aefd55a",
+        "matches_record": true,
+        "checksum_valid": true,
+        "counter": "0xD5",
+        "event_differences_from_end": [
+          "0x0BB",
+          "0x0BC",
+          "0x0BD",
+          "0x0BE",
+          "0x0BF",
+          "0x0C0",
+          "0x0C1",
+          "0x0C2",
+          "0x0C3",
+          "0x0C4",
+          "0x0C5",
+          "0x0C6",
+          "0x1FB"
+        ]
+      }
+    }
+  ]
+}

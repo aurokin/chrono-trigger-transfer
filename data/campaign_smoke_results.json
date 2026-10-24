@@ -4993,5 +4993,278 @@
         "moved": "left:24"
       }
     ]
+  },
+  "m18_late_pairs": {
+    "date": "2026-10-23",
+    "sessions": "local-data/runtime-probe/t3-late-20261023/t2/",
+    "method": "A copy of scripts/campaign_smoke.py (CLI default campaign profiles; added direction and same-counter-template selectors) over the twelve M15 pairs 6F-D6, both directions, onto the earliest native template of the target platform (world 6F,78,7B,88,9F,AB,D3; field 7E,BD,CF,D5,D6), plus D6 onto the same-counter native template both ways.",
+    "summary": {
+      "cases": 26,
+      "passed": 26,
+      "failed": 0
+    },
+    "harness_finding": "D6 SNES->DS onto the native DS D6 template failed twice at boot: the DS 'Load this file?' prompt opened after the default boot's Yes input and waited on No. The unconverted native D6 save does the same. Left+A answered it; the harness boot now does this when the default boot leaves the slot unloaded (runtime_harness.DS.load_confirm).",
+    "cases": [
+      {
+        "point": "snes_save37_prehistory",
+        "counter": "0x6F",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "up:24",
+        "attempts": 1
+      },
+      {
+        "point": "snes_save37_prehistory",
+        "counter": "0x6F",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "up:24",
+        "attempts": 1
+      },
+      {
+        "point": "snes_save38_ayla",
+        "counter": "0x78",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "snes_save38_ayla",
+        "counter": "0x78",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "snes_save39_kino",
+        "counter": "0x7B",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "snes_save39_kino",
+        "counter": "0x7B",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_prehistoric_s3",
+        "counter": "0x7E",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_prehistoric_s3",
+        "counter": "0x7E",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_maguscastle_s1",
+        "counter": "0x88",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "down:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_maguscastle_s1",
+        "counter": "0x88",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "down:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_magickingdom_s1",
+        "counter": "0x9F",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "down:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_magickingdom_s1",
+        "counter": "0x9F",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "down:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_breaktheseal_s1",
+        "counter": "0xAB",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_breaktheseal_s1",
+        "counter": "0xAB",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_ocean_palace_s1",
+        "counter": "0xBD",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_ocean_palace_s1",
+        "counter": "0xBD",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_crono_gone_s1",
+        "counter": "0xCF",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_crono_gone_s1",
+        "counter": "0xCF",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_thetimeegg_s1",
+        "counter": "0xD3",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "enhasa_thetimeegg_s1",
+        "counter": "0xD3",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "world",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_side_quests1_s2",
+        "counter": "0xD5",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_side_quests1_s2",
+        "counter": "0xD5",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_lavos_s1",
+        "counter": "0xD6",
+        "direction": "snes-to-ds",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_lavos_s1",
+        "counter": "0xD6",
+        "direction": "ds-to-snes",
+        "template": "earliest",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      },
+      {
+        "point": "srm_lavos_s1",
+        "counter": "0xD6",
+        "direction": "snes-to-ds",
+        "template": "same-counter",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 3
+      },
+      {
+        "point": "srm_lavos_s1",
+        "counter": "0xD6",
+        "direction": "ds-to-snes",
+        "template": "same-counter",
+        "kind": "field",
+        "passed": true,
+        "moved": "left:24",
+        "attempts": 1
+      }
+    ]
   }
 }

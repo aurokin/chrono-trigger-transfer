@@ -7,9 +7,9 @@ The target is ordinary SNES ↔ DS continuation of the shared campaign, from the
 opening through the ending, in both directions. The project is done when every
 box below is checked. [process.md](process.md) defines the tiers (T0–T3) and
 the budgets. M1–M10 closed the shared campaign on static, differential and load
-evidence. The reliability phase (M11–M17) plays what that evidence could not reach:
+evidence. The reliability phase (M11–M18) plays what that evidence could not reach:
 story consumers after a conversion, the ending and New Game+, DS-only content, and a
-native first-cycle DS run of the late game.
+native first-cycle DS run of the late game, and play of its saves after conversion.
 
 ## Milestones
 
@@ -172,11 +172,17 @@ that the converter reads, never an emulator state.
   its minimap, area registry, Arena and DS-area progress; malformed sidecar text is
   refused cleanly; a captured name the target cannot encode is refused or skipped.
 
-- [ ] **M18 Late pairs, converted and played.** The twelve M15 pairs (`6F`–`D6`) have
+- [x] **M18 Late pairs, converted and played.** The twelve M15 pairs (`6F`–`D6`) have
   T1 only. Smoke them both ways (T2) and play ten converted late saves to the next story
   point ([questions](playthroughs.md#m18-late-pairs-converted-and-played)): eight DS → SNES
   from the native DS saves, two SNES → DS onto late native DS templates. Pass: the common
   rule in [playthroughs.md](playthroughs.md), and every end save converts back.
+  *Done (Oct 23):* T2 26/26; all ten questions passed, from Nizbel to Death Peak and
+  Cyrus's grave both ways. The Blackbird gear comes back exactly after conversion on both
+  platforms. Every return carries the end save's story; #4's save count 110 clamps to 99
+  on DS as documented and the sidecar restores it. Converter unchanged; the harness now
+  answers a late DS "Load this file?" prompt
+  ([record](../docs/implementation/m18-late-play-validation.md)).
 
 ## Later: more versions
 

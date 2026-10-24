@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Reliability-phase gameplay (M11-M15): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/.",
+  "scope": "Reliability-phase gameplay (M11-M15, M18): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14) and t3-late-20261023/ (M18).",
   "results": [
     {
       "question": "M12 #3",
@@ -397,6 +397,229 @@
       "passed": true,
       "wall_time_minutes": 600,
       "notes": "The wake-up in the hut hung with melonDS's JIT on and played normally with it off, the same emulator fault as #14. The earlier report that ally-targeted battle techs did not cast was not reproduced (Cure II and Haste worked). The returned SNES save was not played."
+    },
+    {
+      "question": "M18 #1",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "snes_save39_kino:ds-raw",
+        "counter": "0x7B"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/a/q01/result.json",
+      "played": "Reptite Lair, Nizbel (4,200 HP) beaten, the Gate Key, Azala and the farewell, the Mystic Mountains jump to the End of Time (7E); save 41 at the End of Time",
+      "checks": {
+        "boot": "every region exact",
+        "play": "Ayla leaves and Lucca returns as natively; mountain formations and Nizbel's rewards (500 EXP, 10 TP each, no gold) match",
+        "reload": "exact apart from two tertiary coordinates a native SNES 7E reload changes the same way",
+        "return_to_ds": "onto the source with its sidecar: story exact, unselected slots kept; loads on DS with the native load rewrites",
+        "story": "all 512 event bytes classified; none unexplained"
+      },
+      "passed": true,
+      "notes": "Native DS 7E holds a different 0x1D1 from this run, native SNES agrees with it; meaning unknown, the source value is kept. Nizbel was not replayed natively."
+    },
+    {
+      "question": "M18 #2",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "enhasa_maguscastle_s1:ds-raw",
+        "counter": "0x88"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/a/q02/result.json",
+      "played": "All of Magus's Castle: both Slash forms, Flea, the traps and prison, Ozzie's switches, Magus (6,666 HP) beaten, then Lavos, Crono's dream and Ioka (89, 8A, 8D); world save 68",
+      "checks": {
+        "boot": "every region exact",
+        "play": "formations, dialogue, the Masamune effect and rewards (1,500 EXP, 15 TP each, 3,000 G) match the native records",
+        "reload": "every region exact",
+        "return_to_ds": "story exact; every byte outside the selected DS slot kept; DS load differs only by the eight load-zeroed character bytes, as a native DS 8D control",
+        "story": "compared with the source, native DS and SNES 8D and the next DS pair 9F; none unexplained"
+      },
+      "passed": true,
+      "notes": "The returned DS save's world flag 0x2050 reads 0 against native 8D's 2: the converter rebuilds it as 0, and both values are qualified in story_state.DS_MODE_BYTES."
+    },
+    {
+      "question": "M18 #3",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "enhasa_magickingdom_s1:ds-raw",
+        "counter": "0x9F"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/b/q03/result.json",
+      "played": "The skyways, Schala and Janus, the sealed door, the Mammon Machine pendant, the Golem loss, the exile (AB); world save 85",
+      "checks": {
+        "boot": "every region exact",
+        "reload": "every region exact",
+        "play": "the Golem loss gives nothing and leaves the party at 1 HP, as natively",
+        "return_to_ds": "events, all three locations, party, joined mask and keys equal the independent native M15 DS AB save",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "DS boot stopped at the 'Load this file?' prompt on both the returned and the native AB save; now handled by the harness."
+    },
+    {
+      "question": "M18 #4",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "enhasa_breaktheseal_s1:ds-raw",
+        "counter": "0xAB"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/b/q04/result.json",
+      "played": "The End of Time, the Keeper's Dome, the Epoch, Algetty, Mt. Woe, Giga Gaia, Melchior, Schala's abduction, the Ruby Knife, Zeal, Dalton and the Ocean Palace save point (BD); save 110",
+      "checks": {
+        "boot": "every region exact",
+        "play": "branches, party, fights and rewards match native (Mt. Woe 5,464 EXP, 162 TP, 7,000 G; Gaia 3,000/30/3,000; Dalton 1,000/30/2,500)",
+        "reload": "differs only by the two entry coordinates a native BD reload changes",
+        "return_to_ds": "carried story exact; the save count 110 clamps to 99 on DS with a reported loss kept in the sidecar (documented rule, mapping-matrix); a further return to SNES restores 110 and every other value",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "The tester marked passed=false on the literal no-new-loss rule because of the count clamp; the lead counts it a pass: the clamp is the documented DS format limit and the sidecar restores the count."
+    },
+    {
+      "question": "M18 #5",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "srm_ocean_palace_s1:ds-raw",
+        "counter": "0xBD"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/c/q05/result.json",
+      "played": "The Ocean Palace, the Golem Twins, the Lavos loss and Crono's death, the hut wake-up, Dalton's capture into the Blackbird cell (CF)",
+      "checks": {
+        "boot": "every region exact",
+        "play": "Twins rewards match native; Crono unavailable afterwards as natively; confiscation stored all 12 gear pieces, the bag and 44,483 G",
+        "reload": "every region exact",
+        "return_to_ds": "onto the BD source: loads in the cell; shared player state matches; returned events equal the end save's except the Blackbird stash 0x0BB-0x0C6, which each platform holds in its own item encoding",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "Schala's coordinate 0x0FD differs from native DS and is corroborated by native SNES controls; its cause is not traced."
+    },
+    {
+      "question": "M18 #6",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "srm_crono_gone_s1:ds-raw",
+        "counter": "0xCF"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/c/q06/result.json",
+      "played": "The Blackbird escape, all five gear recoveries, Dalton Plus, the Epoch's wings, landing and Magus joining at North Cape (D3, before the Time Egg award)",
+      "checks": {
+        "boot": "every region exact",
+        "gear": "all 12 equipment pieces, all 40 bag stacks and 45,233 G recovered; the only bag change is a Lapis used against Dalton, as natively",
+        "rewards": "every EXP, TP and gold delta reconciles to the fights fought",
+        "reload": "every region exact",
+        "return_to_ds": "DS loads at D3 exact apart from the eight load-zeroed character bytes; returned events equal the end save's except the Blackbird stash 0x0BB-0x0C6, which each platform holds in its own item encoding",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "Lucca's HP 383 -> 382 between the Dalton log and the reward capture is not traced. DS-only 0x2137 keeps the source's 80 against native D3's 00; meaning unknown."
+    },
+    {
+      "question": "M18 #7",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "enhasa_thetimeegg_s1:ds-raw",
+        "counter": "0xD3"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/d/q07/result.json",
+      "played": "The Time Egg, the Clone, the Nu helpers, Death Peak, the three Lavos Spawns, the summit and Crono's revival (D5); save 113",
+      "checks": {
+        "boot": "every region exact",
+        "play": "Spawn rewards (747 EXP, 500 G, 120 TP, an Elixir each) and the reunion branches match the same playthrough's native DS D5",
+        "reload": "exact apart from the tertiary copy native loads make",
+        "return_to_ds": "boots and moves at D5; returned events equal the end save's except the Blackbird stash 0x0BB-0x0C6, which each platform holds in its own item encoding",
+        "story": "512 bytes against the source, native DS D5 and native SNES D5; none unexplained"
+      },
+      "passed": true,
+      "notes": "An optional chest was skipped. The full native SNES Death Peak was not replayed."
+    },
+    {
+      "question": "M18 #8",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "srm_side_quests1_s2:ds-raw",
+        "counter": "0xD5"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/d/q08/result.json",
+      "played": "Cyrus's grave: the tools, three Sentry fights, the repair, Frog at the tomb; Masamune 0x3D -> 0x42",
+      "checks": {
+        "boot": "every region exact",
+        "play": "rewards match native (3,736 EXP active, 2,801 reserve, 64 TP, 3,200 G, three Full Ethers); flags 19E/19F/1A3/1F4 match the native SNES completion",
+        "reload": "every region exact",
+        "return_to_ds": "exact apart from the eight load-zeroed character bytes; upgraded Masamune kept; returned events equal the end save's except the Blackbird stash 0x0BB-0x0C6, which each platform holds in its own item encoding; 0x1FB stays the DS template's",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "Same quest as #10 in the other direction."
+    },
+    {
+      "question": "M18 #9",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "srm_crono_gone_s1:snes-raw",
+        "counter": "0xCF"
+      },
+      "direction": "snes-to-ds",
+      "template": "srm_crono_gone_s1:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/e/q09/result.json",
+      "played": "The Blackbird escape, every possession chest, Dalton Plus, the winged Epoch, Magus's join (D3, before the award); save 44",
+      "checks": {
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes",
+        "gear": "12 equipment pieces, 51 bag entries, 8 key items and 45,130 G recovered exactly",
+        "rewards": "Dalton gives 2,500 EXP per living member, 40 TP to Robo, 2,000 G, as natively",
+        "reload": "exact the same way",
+        "ds_only": "movie log 0x20AC stays F8 as native D3; no minimap, area or item history lost",
+        "return_to_snes": "boots and compares exactly; unselected slots kept; returned events equal the end save's except the Blackbird stash 0x0BB-0x0C6, which each platform holds in its own item encoding",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "First converted play onto a late native DS template. No DS-only item was in the bag."
+    },
+    {
+      "question": "M18 #10",
+      "date": "2026-10-23",
+      "source": {
+        "corpus": "srm_side_quests1_s2:snes-raw",
+        "counter": "0xD5"
+      },
+      "direction": "snes-to-ds",
+      "template": "srm_side_quests1_s2:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "record": "local-data/runtime-probe/t3-late-20261023/e/q10/result.json",
+      "played": "Cyrus's grave on DS: the tools, three Sentry fights, the 2,000 G repair, Cyrus's scene; Masamune 0x3D -> 0x42 (attack 75 -> 200)",
+      "checks": {
+        "boot": "every region exact apart from the eight DS load-zeroed character bytes; one scene local 0x22 0 -> 1 not qualified",
+        "play": "rewards as #8; completion flags and weapon match native DS public save 18490 slot 3 and the DS quest scripts",
+        "reload": "exact apart from the eight load-zeroed bytes",
+        "return_to_snes": "every region exact including the upgraded Masamune; returned events equal the end save's except the Blackbird stash 0x0BB-0x0C6, which each platform holds in its own item encoding",
+        "story": "none unexplained"
+      },
+      "passed": true,
+      "notes": "No matched native Cyrus run was replayed; the reference is an independent finished save."
     }
   ]
 }

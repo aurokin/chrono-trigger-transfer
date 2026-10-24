@@ -125,7 +125,7 @@ def _assert_cycle_start(slot: bytes) -> None:
     assert slot[0x21DB] == 2
     assert slot[0x21DC:0x21E8] == bytes(12)
     assert slot[0x21EC:0x21F0] == bytes(4)
-    assert slot[0x2137] == 0xF3  # only owned Arena bits reset
+    assert slot[0x2137] == 0x73  # owned Arena bits reset; Blackbird latch clear at B0
     assert all(
         slot[offset] & mask == 0
         for masks in PROGRESS_REGIONS.values()
@@ -157,7 +157,25 @@ def test_new_game_plus_initializes_only_a_first_cycle_ds_target(
         assert marker_write.planner == CAMPAIGN_GROUP
         assert marker_write.field.endswith("events[0x1FB]")
     else:
-        assert all(slot[offset] == template.slot[offset] for offset in cycle_offsets)
+        kept = [offset for offset in cycle_offsets if offset != 0x2137]
+        assert all(slot[offset] == template.slot[offset] for offset in kept)
+        assert slot[0x2137] == template.slot[0x2137] & 0x7F  # Blackbird latch clear at B0
+
+
+@pytest.mark.parametrize(
+    ("counter", "latched"), [(0xCE, False), (0xCF, True), (0xD1, True), (0xD2, False)]
+)
+def test_ds_blackbird_latch_follows_the_source_counter(counter: int, latched: bool) -> None:
+    """0x2137 bit 7 is set in the Blackbird cell and cleared after the exterior battle; a
+    template saved in the cell keeps it only for a source inside that window."""
+
+    source, template = _pair("ds-raw")
+    source = patch(source, {0x603: counter})
+    template = patch(template, {0x2137: 0x8C})
+
+    slot = ds.extract_slots(write_checked(_plan(source, template), template))[TEMPLATE_SLOT].data
+
+    assert slot[0x2137] == (0x8C if latched else 0x0C)
 
 
 @pytest.mark.parametrize("ngplus_latch", [0, 0x10])

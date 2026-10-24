@@ -132,6 +132,12 @@ _PREHISTORY_WORLD: Final[int] = 0x1F3
 _DS_SCRIPT_BLOCK: Final[range] = range(0x2129, 0x2179)
 _DS_ENGINE_BYTES: Final[tuple[int, ...]] = (0x43A, 0x43B)
 _SCRIPT_ZERO_THROUGH: Final[int] = 0xA2
+# 0x2137 bit 7: the Blackbird latch. Only the cell script (10D) sets it and the exterior
+# battle (113) clears it, before counter D2; the DS Arena script 29B reads it. Outside the
+# CF..D1 window it is 0 in every native save, so a template saved in the cell must not pass
+# it on. Bits 0..6 hold later DS-only content state and stay the template's.
+_BLACKBIRD_LATCH: Final[tuple[int, int]] = (0x2137, 0x80)
+_BLACKBIRD_WINDOW: Final[range] = range(0xCF, 0xD2)
 # Event bits only DS-exclusive content uses (data/ds_only_event_bits.json, from both ROMs'
 # event scripts, chest tables and DS engine stores): the chests of the DS-only dungeons
 # 0x021..0x02B, the DS ending and New Game+ marker 0x1FB and the DS Black Omen and ending
@@ -464,6 +470,9 @@ def ds_derived_bytes(
         # The ordinary derivation already owns the whole early-game script block;
         # its zeroes must not resurrect template scratch bits through a masked reset.
         values = ds_cycle.start_values(template_slot) | values
+    latch, bit = _BLACKBIRD_LATCH
+    if counter not in _BLACKBIRD_WINDOW:
+        values[latch] = values.get(latch, template_slot[latch]) & ~bit
     if cycle_marker is not None:
         # Bound source evidence wins over M13's derivation from the SNES latch.
         values[EVENTS_OFFSET["ds-raw"] + marker] = cycle_marker

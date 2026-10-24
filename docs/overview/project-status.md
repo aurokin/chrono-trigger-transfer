@@ -1,10 +1,10 @@
 # Project status
 
-Updated October 23, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
+Updated October 24, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
 [Milestones](../../plans/project-completion.md)
 
 **Campaign transport is the default and passes the paired differential and load smoke
-through `D6`; M12–M15 gameplay and the M17 review are complete.**
+through `D6`; all milestones M1–M18 are complete.**
 The implementation patches a selected template slot in either direction. By default the
 campaign profiles carry the source's story, location and party with the player state; the
 `*.default` profiles keep the template's.
@@ -17,7 +17,8 @@ for offsets and guards, and the [operator guide](../implementation/operator-guid
 for exact profile selection.
 
 The table describes the `*.default` profiles, which keep the template's story; the
-campaign profiles (the defaults) add the last two rows' source state.
+campaign profiles (the defaults) also carry story, location, keys, party availability
+and fair resources from the source.
 
 | State | `ds.default` (SNES → DS) | `snes.default` (DS → SNES) |
 |---|---|---|
@@ -46,8 +47,9 @@ existing skips. D6 adds ROM evidence that `0x2129` bit 7 is field-load route res
 bit 0 remains the source New Game+ bit. The converter is unchanged
 ([findings](../implementation/campaign-differential-validation.md#d6-and-m15-completion-october-23)).
 Converted outputs pass automated load, save and
-reload in both directions at 17 paired points and 15 late public points through `D5`
-([results](../../data/campaign_smoke_results.json)); sources are admitted through `D6`.
+reload in both directions at 17 paired points and 15 late public points through `D5`.
+M18 adds all twelve native late pairs through `D6`, with 26/26 smoke checks passing
+([results](../../data/campaign_smoke_results.json)).
 DS-only state follows a stated rule per byte: derived, template-owned, or carried in the
 sidecar and restored on return ([record](../implementation/ds-history-validation.md)).
 
@@ -68,6 +70,7 @@ As of October 23:
 | M12 #3 | Passed: SNES `21` → DS through the trial to the prison; the DS save converts back and matches the native SNES prison save except route event `0x004` |
 | M12 (all 16), M13, M14 | Passed: story continuation, ending/New Game+ and DS-only content after a round trip; see the milestone evidence |
 | M15 | All twelve native first-cycle DS targets `6F`–`D6` paired; T1 passes; later sessions (`s11`–`s69`) use JIT off. D6 followed the Black Omen final Queen and full Lavos outer shell |
+| M18 | All twelve late pairs smoke both ways; ten converted saves play to the next story point, save, reload and convert back; Blackbird gear recovery is exact on both platforms ([record](../implementation/m18-late-play-validation.md)) |
 
 ## Completed gameplay blocks
 
@@ -137,7 +140,8 @@ campaign profiles (`test_campaign_legacy_cases.py`); the records stand as histor
 All [milestones](../../plans/project-completion.md) are checked. M12–M14 played
 story continuation, the ending and New Game+, and DS-only content after a round
 trip. M15 supplies twelve native first-cycle DS late-game pairs through `D6`;
-M17's review findings are fixed. Publishing a release is the user's call.
+M17's review findings are fixed; M18 smokes the late pairs and plays ten converted
+late saves through continuation and return. Publishing a release is the user's call.
 The evidence records retain scenario-specific limits and unverified behavior.
 
 ## Engineering baseline

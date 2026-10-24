@@ -64,7 +64,8 @@ adapters read the files.
 - Run the T0 checks before every commit (see [AGENTS.md](../AGENTS.md)).
 - Long runtime sessions commit or write a stop note every few hours, so a lost
   session costs little.
-- Close emulator processes when a session ends (`pkill -f MacOS/RetroArch`).
+- Stop each owned emulator session with `runtime_cli stop SESSION` when it ends;
+  use `runtime_cli status SESSION` to confirm its process stopped and port is free.
 - Evidence for a milestone is one page of Markdown at most, plus machine-readable
   JSON in `data/`. Record what a session established, not a log of it.
 - Keep one rolling [handoff.md](handoff.md) under 80 lines. Overwrite it; old

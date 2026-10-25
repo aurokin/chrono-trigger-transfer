@@ -25,6 +25,7 @@ from saveconv.games.chrono_trigger.story_state import StoryFormat, StoryRecord
 STASH_EVENTS: Final[range] = range(0x0BB, 0x0C7)
 DS_STASH_BLOCK: Final[int] = 0x216D
 _FLAGS: Final[tuple[int, int]] = (0x0BA, 0x81)  # bit 0 while live, bit 7 after the restore
+FLAG_EVENT: Final[int] = _FLAGS[0]
 _PARTY_SLOTS: Final[int] = 3
 # SNES byte order of one party slot's stash entry.
 _SNES_ORDER: Final[tuple[str, ...]] = ("helmet", "armor", "weapon", "accessory")
@@ -52,6 +53,13 @@ class Translation:
     block: dict[int, int] = field(default_factory=dict[int, int])
     pieces: dict[tuple[int, str], int] = field(default_factory=dict[tuple[int, str], int])
     dropped: dict[tuple[int, str], int] = field(default_factory=dict[tuple[int, str], int])
+
+
+def returned(flags: int) -> bool:
+    """Whether event 0x0BA ``flags`` say the restore already gave the gear back."""
+
+    live, restored = _FLAGS[1] & 0x01, _FLAGS[1] & 0x80
+    return bool(flags & restored) and not flags & live
 
 
 def written(record: StoryRecord) -> bool:

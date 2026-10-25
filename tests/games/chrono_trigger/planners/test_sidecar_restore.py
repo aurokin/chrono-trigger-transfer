@@ -277,6 +277,37 @@ def test_a_ds_only_stash_piece_returns_while_the_stash_still_holds_it_empty(
     assert plan.sidecar_restorations[0].status == status
 
 
+# Event 0x0BA after the Blackbird restore: bit 0 clear, bit 7 set (P1b's SNES save: 0x86).
+_RETURNED = PatchWrite("slot", "flags", 0x228 + 0x0BA, 1, "u8", "campaign_story", 0x86)
+
+
+def test_a_stash_piece_given_back_on_snes_also_returns_to_the_bag() -> None:
+    """Hardening P1b: recovery on SNES equipped an empty slot for the DS-only piece; on
+    return the piece goes back to the stash history and to the bag, not only the stash."""
+
+    plan = apply_sidecar_restoration(
+        _plan(_RETURNED, _write(_STASH, "u16le", 2, 0), *_entry_pair("weapon", 0, 0, 0)),
+        source=_source(),
+        entries=(_STASH_ENTRY,),
+    )
+
+    values = _values(plan)
+    assert values[_STASH] == 0x005D
+    weapon = "canonical.inventory.weapon[0]"
+    assert (values[f"{weapon}.ds_id"], values[f"{weapon}.count"]) == (0x005D, 1)
+    assert plan.sidecar_restorations[0].status == "restored"
+    assert "given back on SNES" in plan.sidecar_restorations[0].reason
+
+
+def test_a_stash_piece_given_back_on_snes_without_a_free_bag_entry_is_reported() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(_RETURNED, _write(_STASH, "u16le", 2, 0)), source=_source(), entries=(_STASH_ENTRY,)
+    )
+
+    assert _values(plan)[_STASH] == 0
+    assert plan.sidecar_restorations[0].status == "unrepresentable"
+
+
 def test_a_ds_only_stash_piece_is_not_restored_when_the_stash_is_not_written() -> None:
     plan = apply_sidecar_restoration(_plan(), source=_source(), entries=(_STASH_ENTRY,))
 

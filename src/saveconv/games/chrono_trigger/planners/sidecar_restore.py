@@ -29,7 +29,9 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT
 from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT, returned
 from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place, place_preserved_key
+from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET
 
 _IrGetter = Callable[[ChronoTriggerIr], object]
 
@@ -184,10 +186,15 @@ _STASH_PREFIX = "canonical.progress.blackbird_stash["
 
 
 def _restore_stash(
-    plan: ConversionPlan, entry: SidecarCapture
+    plan: ConversionPlan, entry: SidecarCapture, template: bytes | None
 ) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, object, str]:
     """Return a DS-only Blackbird stash piece that SNES left empty, while the returning
-    plan still writes that piece as empty."""
+    plan still writes that piece as empty.
+
+    The stash keeps its pieces after the restore, so the piece always goes back there. If
+    the gear was already given back on SNES, the restore equipped an empty slot instead, so
+    the piece also goes to the first free bag entry of its category (who holds that party
+    slot afterwards is unknown, and weapons are character-specific)."""
 
     part = entry.field.rpartition(".")[2]
     targets = [write for write in plan.writes if write.field == entry.field]
@@ -202,7 +209,28 @@ def _restore_stash(
         replace(write, value_preview=entry.original_value) if write.field == entry.field else write
         for write in plan.writes
     )
-    return writes, "restored", returning, "DS-only stash piece returned to the Blackbird stash"
+    if not _stash_returned(writes, template):
+        return writes, "restored", returning, "DS-only stash piece returned to the Blackbird stash"
+    writes, placement = place(writes, cast(int, entry.original_value), 1, stack=True)
+    if placement not in ("placed", "stacked"):
+        return plan.writes, "unrepresentable", returning, (
+            "the gear was given back on SNES and the DS bag has no free entry for the piece"
+        )
+    return writes, "restored", returning, (
+        "the gear was given back on SNES; the DS-only stash piece returned to the stash and "
+        "the first free bag entry of its category"
+    )
+
+
+def _stash_returned(writes: tuple[PatchWrite, ...], template: bytes | None) -> bool:
+    """Whether the output's event 0x0BA says the Blackbird restore has happened."""
+
+    offset = EVENTS_OFFSET["ds-raw"] + FLAG_EVENT
+    write = next((w for w in writes if w.offset == offset and w.length == 1), None)
+    flags = write.value_preview if write is not None else None
+    if flags is None and template is not None:
+        flags = template[offset]
+    return isinstance(flags, int) and returned(flags)
 
 
 def _restore_entry(
@@ -227,7 +255,7 @@ def _restore_entry(
         writes, status, reason = _restore_ds_only(plan, entry, key_template)
         return writes, outcome(status, 0, reason)
     if entry.field.startswith(_STASH_PREFIX):
-        writes, status, returning, reason = _restore_stash(plan, entry)
+        writes, status, returning, reason = _restore_stash(plan, entry, key_template)
         return writes, outcome(status, returning, reason)
     if gear := _gear_field(entry.field):
         writes, status, returning, reason = _restore_gear(plan, source, entry, *gear)

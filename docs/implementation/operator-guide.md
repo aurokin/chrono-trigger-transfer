@@ -53,7 +53,8 @@ campaign conversion names that fallback in its error. The ids
 - The source must be saved on the world map or on a save point, at any point up to
   the final battle. During the Blackbird confiscation the stashed gear is translated
   between the platforms' encodings; a stashed DS-only item is left empty on SNES and
-  returns to the DS stash through the sidecar.
+  returns to the DS stash through the sidecar. If the gear was already recovered on SNES,
+  the piece also goes to the first free DS bag entry of its category, to re-equip there.
 - DS-only items cannot exist on SNES. Going to SNES they are left out of the bag,
   and DS-only gear is unequipped with the character's stats recomputed for the gear
   that is left (as the SNES menu would). The report lists each item as a loss, and the

@@ -31,6 +31,13 @@
       "commit": "c629a1d",
       "title": "Each platform's derived stats where their caps differ",
       "detail": "Third Eye evade SNES 102 now writes DS 99 and back; played: 104 -> 99 -> 104 (P2). Ordinary values equal on both platforms; release bytes unchanged."
+    },
+    {
+      "id": "P1b-A",
+      "source": "play (P1b)",
+      "commit": "03c5e28",
+      "title": "DS-only stash pieces return to the bag when the gear was already given back on SNES",
+      "detail": "DS-only gear worn at the confiscation, recovered on SNES, came back only into the inactive stash: nine pieces vanished from Marle, Ayla and Lucca (DS RAM, equipment menus, re-save). Now each piece also goes to the first free bag entry of its category when event 0x0BA shows the restore happened. P1b's played return re-converted holds all nine; it boots on DS with the bag region exact in RAM. Equipping them from the bag was not played."
     }
   ],
   "user_facing": [
@@ -70,7 +77,7 @@
         "DS-only Flameclaw used in an Arena fight 13 -> 12",
         "no-sidecar return: the documented loss only"
       ],
-      "open": "Blackbird confiscation with DS-only gear worn (P1b running)"
+      "open": "closed by P1b"
     },
     "P2": {
       "record": "local-data/runtime-probe/hardening-20261024/p2/result.json",
@@ -85,10 +92,18 @@
         "battle dodge rate with the Third Eye",
         "New Game+ title and later opening"
       ]
+    },
+    "P1b": {
+      "record": "local-data/runtime-probe/hardening-20261024/p1b/result.json",
+      "passed_parts": [
+        "recovery on DS after an immediate DS -> SNES -> DS: all 18 DS-only worn pieces and bag counts exact (the round trip was byte-identical to the native cell save)",
+        "fresh first-cycle sidecar onto a New Game+ DS file: marker 00, minimap/area/Arena/DS-area regions source-exact, minimap and Arena menus match, save and reload"
+      ],
+      "failed_then_fixed": "recovery on SNES then return (P1b-A)"
     }
   },
   "checks": {
-    "t0": "pass at 100% coverage with and without private data (3,609 / 2,521)",
+    "t0": "pass at 100% coverage with and without private data (3,611 / 2,523)",
     "release_check": "1,040 pass, 0 fail, 0 unavailable, complete"
   }
 }

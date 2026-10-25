@@ -208,11 +208,12 @@ Briefs: `local-data/runtime-probe/hardening-20261024/brief-*.md`.
   at New Game+ start and #12's secondary location from the ROMs; add a rule only where
   one is proven. *Done (Oct 24):* one rule, the DS Blackbird latch `0x2137` bit 7
   (`be2d178`); the other four need none ([record](../docs/implementation/hardening-validation.md)).
-- [ ] **M23 Play gaps.** DS-only items and gear through DS → SNES → DS in play (with and
+- [x] **M23 Play gaps.** DS-only items and gear through DS → SNES → DS in play (with and
   without the sidecar); Gold Earring and Third Eye after conversion both ways; a SNES
-  New Game+ start played on DS with `0x060` as converted. *Progress (Oct 24):* all passed
-  except DS-only gear through the Blackbird confiscation, still being played, together
-  with a fresh first-cycle sidecar onto a New Game+ file ([record](../docs/implementation/hardening-validation.md)).
+  New Game+ start played on DS with `0x060` as converted. *Done (Oct 24):* all passed but
+  one, now fixed: DS-only gear recovered on SNES came back only into the Blackbird stash;
+  it now also goes to the DS bag (`03c5e28`). A fresh first-cycle sidecar onto a New Game+
+  file plays as the source ([record](../docs/implementation/hardening-validation.md)).
 
 ## Later: more versions
 

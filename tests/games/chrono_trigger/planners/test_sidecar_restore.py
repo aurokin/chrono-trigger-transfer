@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from saveconv.core.plans.conversion_plan import (
@@ -297,6 +299,33 @@ def test_a_stash_piece_given_back_on_snes_also_returns_to_the_bag() -> None:
     assert (values[f"{weapon}.ds_id"], values[f"{weapon}.count"]) == (0x005D, 1)
     assert plan.sidecar_restorations[0].status == "restored"
     assert "given back on SNES" in plan.sidecar_restorations[0].reason
+
+
+@pytest.mark.parametrize(
+    ("template_flags", "planned_flags", "in_bag"),
+    [(0x86, None, True), (0x81, None, False), (0x86, 0x81, False), (0x81, 0x86, True)],
+)
+def test_stash_recovery_uses_the_planned_flag_before_the_preserved_template(
+    template_flags: int, planned_flags: int | None, in_bag: bool
+) -> None:
+    template = bytearray(0x2179)
+    template[_RETURNED.offset] = template_flags
+    flags = () if planned_flags is None else (replace(_RETURNED, value_preview=planned_flags),)
+    plan = apply_sidecar_restoration(
+        replace(
+            _plan(*flags, _write(_STASH, "u16le", 2, 0), *_entry_pair("weapon", 0, 0, 0)),
+            owned_field_groups=("campaign_story",),
+        ),
+        source=_source(),
+        entries=(_STASH_ENTRY,),
+        key_template=bytes(template),
+    )
+
+    values = _values(plan)
+    assert values[_STASH] == 0x005D
+    assert values["canonical.inventory.weapon[0].ds_id"] == (0x005D if in_bag else 0)
+    assert values["canonical.inventory.weapon[0].count"] == int(in_bag)
+    assert plan.sidecar_restorations[0].status == "restored"
 
 
 def test_a_stash_piece_given_back_on_snes_without_a_free_bag_entry_is_reported() -> None:

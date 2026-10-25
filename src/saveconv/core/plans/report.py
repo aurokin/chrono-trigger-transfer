@@ -535,20 +535,23 @@ def _is_progression_band_payload(
     )
 
 
+def _object_payload(value: object) -> dict[str, object] | None:
+    """Accept report dictionaries or objects exposing their serialized payload."""
+
+    if not isinstance(value, dict):
+        to_dict = getattr(value, "to_dict", None)
+        if not callable(to_dict):
+            return None
+        value = to_dict()
+    return cast(dict[str, object], value) if isinstance(value, dict) else None
+
+
 def _normalize_template_compatibility(
     template_compatibility: object | None,
 ) -> TemplateCompatibilityPayload | None:
-    payload = template_compatibility
-    if payload is None:
+    mapping = _object_payload(template_compatibility)
+    if mapping is None:
         return None
-    if not isinstance(payload, dict):
-        to_dict = getattr(payload, "to_dict", None)
-        if not callable(to_dict):
-            return None
-        payload = to_dict()
-    if not isinstance(payload, dict):
-        return None
-    mapping = cast(dict[str, object], payload)
     classification: object = mapping.get("classification")
     score: object = mapping.get("score")
     source_band: object = mapping.get("source_band")
@@ -589,7 +592,7 @@ def _normalize_template_compatibility(
         not isinstance(item, str) for item in cast(list[object], reasons)
     ):
         return None
-    return cast(TemplateCompatibilityPayload, payload)
+    return cast(TemplateCompatibilityPayload, mapping)
 
 
 def _valid_selection_policy(selection_policy: object) -> bool:
@@ -703,17 +706,9 @@ def _valid_selection_identity(mapping: dict[str, object]) -> bool:
 def _normalize_template_selection(
     template_selection: object | None,
 ) -> TemplateSelectionPayload | None:
-    if template_selection is None:
+    mapping = _object_payload(template_selection)
+    if mapping is None:
         return None
-    payload = template_selection
-    if not isinstance(payload, dict):
-        to_dict = getattr(payload, "to_dict", None)
-        if not callable(to_dict):
-            return None
-        payload = to_dict()
-    if not isinstance(payload, dict):
-        return None
-    mapping = cast(dict[str, object], payload)
     valid_policy = _valid_selection_policy(mapping.get("selection_policy"))
     valid_party = _valid_party_match(mapping.get("party_match"), mapping.get("active_party"))
     valid_spawn = _valid_spawn_safety(
@@ -726,23 +721,15 @@ def _normalize_template_selection(
         or not valid_spawn
     ):
         return None
-    return cast(TemplateSelectionPayload, payload)
+    return cast(TemplateSelectionPayload, mapping)
 
 
 def _normalize_template_band_validation(
     template_band_validation: object | None,
 ) -> TemplateBandValidationPayload | None:
-    if template_band_validation is None:
+    mapping = _object_payload(template_band_validation)
+    if mapping is None:
         return None
-    payload = template_band_validation
-    if not isinstance(payload, dict):
-        to_dict = getattr(payload, "to_dict", None)
-        if not callable(to_dict):
-            return None
-        payload = to_dict()
-    if not isinstance(payload, dict):
-        return None
-    mapping = cast(dict[str, object], payload)
     classification = mapping.get("classification")
     source_output_classification = mapping.get("source_output_classification")
     selected_template_band = mapping.get("selected_template_band")
@@ -773,7 +760,7 @@ def _normalize_template_band_validation(
         not isinstance(item, str) for item in cast(list[object], reasons)
     ):
         return None
-    return cast(TemplateBandValidationPayload, payload)
+    return cast(TemplateBandValidationPayload, mapping)
 
 
 def build_conversion_report(

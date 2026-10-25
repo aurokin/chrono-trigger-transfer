@@ -1,4 +1,4 @@
-"""Infer and parse coarse progression bands from documented save signals."""
+"""Infer coarse progression bands from documented save signals."""
 
 from __future__ import annotations
 
@@ -26,8 +26,6 @@ EvidenceConfidence = Literal["confirmed", "provisional", "unknown"]
 
 BandSupportLevel = Literal["trusted", "source_only", "supporting_only", "unknown"]
 
-_BAND_CONFIDENCES = frozenset({"strong", "moderate", "weak", "unknown"})
-
 _EVIDENCE_CONFIDENCES = frozenset({"confirmed", "provisional", "unknown"})
 
 _FORMAT_FAMILIES = frozenset({"snes", "ds"})
@@ -47,8 +45,6 @@ BAND_LABELS: dict[BandId, str] = {
 }
 
 BAND_LABELS["unknown"] = "Unknown"
-
-_BAND_IDS = frozenset(BAND_LABELS)
 
 _BAND_ANCHOR_LABELS: dict[BandId, str] = {
     "early_present": "early-present",
@@ -374,50 +370,4 @@ def infer_progression_band(ir: ChronoTriggerIr) -> ProgressionBand:
         map_id=map_id,
         position=position,
         reasons=reasons,
-    )
-
-
-def parse_progression_band(payload: object) -> ProgressionBand | None:
-    """Validate a serialized progression-band payload without inferring missing values."""
-
-    if not isinstance(payload, dict):
-        return None
-    mapping = cast(dict[str, object], payload)
-    band_id: object = mapping.get("band_id")
-    label: object = mapping.get("label")
-    confidence: object = mapping.get("confidence")
-    map_id: object = mapping.get("map_id")
-    position: object = mapping.get("position")
-    reasons: object = mapping.get("reasons")
-    if (
-        band_id not in _BAND_IDS
-        or not isinstance(label, str)
-        or confidence not in _BAND_CONFIDENCES
-    ):
-        return None
-    if map_id is not None and type(map_id) is not int:
-        return None
-    parsed_position: dict[str, int] | None
-    if position is None:
-        parsed_position = None
-    elif isinstance(position, dict):
-        position_mapping = cast(dict[str, object], position)
-        x: object = position_mapping.get("x")
-        y: object = position_mapping.get("y")
-        if type(x) is not int or type(y) is not int:
-            return None
-        parsed_position = {"x": x, "y": y}
-    else:
-        return None
-    if not isinstance(reasons, list) or any(
-        not isinstance(item, str) for item in cast(list[object], reasons)
-    ):
-        return None
-    return ProgressionBand(
-        band_id=band_id,
-        label=label,
-        confidence=cast(BandConfidence, confidence),
-        map_id=map_id,
-        position=parsed_position,
-        reasons=tuple(cast(list[str], reasons)),
     )

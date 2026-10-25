@@ -55,13 +55,9 @@ _append_unknown_range_summaries = cast(
     Callable[..., None],
     ds_analysis_module.__dict__["_append_unknown_range_summaries"],
 )
-_append_watch_window_summaries = cast(
+_append_count_summaries = cast(
     Callable[..., None],
-    ds_analysis_module.__dict__["_append_watch_window_summaries"],
-)
-_append_status_candidate_summaries = cast(
-    Callable[..., None],
-    ds_analysis_module.__dict__["_append_status_candidate_summaries"],
+    ds_analysis_module.__dict__["_append_count_summaries"],
 )
 
 
@@ -788,8 +784,6 @@ def test_compare_report_slot_change_helpers_reject_bad_top_level_shapes(tmp_path
 def test_compare_report_slot_change_helpers_reject_bad_nested_shapes(tmp_path: Path) -> None:
     path = tmp_path / "bad.compare.json"
     unknown_local_range_counts: Counter[tuple[int, int, int]] = Counter()
-    watch_window_counts: Counter[tuple[int, str]] = Counter()
-    status_candidate_family_counts: Counter[tuple[int, str]] = Counter()
 
     with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
         _append_unknown_range_summaries(
@@ -815,53 +809,27 @@ def test_compare_report_slot_change_helpers_reject_bad_nested_shapes(tmp_path: P
             unknown_local_range_counts=unknown_local_range_counts,
             slot_range_summaries=[],
         )
+
+
+@pytest.mark.parametrize(
+    ("hits_field", "id_field"),
+    [("watch_window_hits", "window_id"), ("status_candidate_family_hits", "family_id")],
+)
+@pytest.mark.parametrize(
+    "hits", ["bad", ["bad"], [{"window_id": 7, "family_id": 7, "count": "bad"}]]
+)
+def test_compare_report_rejects_bad_count_hits(
+    tmp_path: Path, hits_field: str, id_field: str, hits: object
+) -> None:
     with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _append_watch_window_summaries(
-            {"watch_window_hits": "bad"},
+        _append_count_summaries(
+            {hits_field: hits},
+            hits_field=hits_field,
+            id_field=id_field,
             slot_number=1,
-            path=path,
-            watch_window_counts=watch_window_counts,
-            watch_window_summaries=[],
-        )
-    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _append_watch_window_summaries(
-            {"watch_window_hits": ["bad"]},
-            slot_number=1,
-            path=path,
-            watch_window_counts=watch_window_counts,
-            watch_window_summaries=[],
-        )
-    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _append_watch_window_summaries(
-            {"watch_window_hits": [{"window_id": 7, "count": "bad"}]},
-            slot_number=1,
-            path=path,
-            watch_window_counts=watch_window_counts,
-            watch_window_summaries=[],
-        )
-    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _append_status_candidate_summaries(
-            {"status_candidate_family_hits": "bad"},
-            slot_number=1,
-            path=path,
-            status_candidate_family_counts=status_candidate_family_counts,
-            status_candidate_summaries=[],
-        )
-    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _append_status_candidate_summaries(
-            {"status_candidate_family_hits": ["bad"]},
-            slot_number=1,
-            path=path,
-            status_candidate_family_counts=status_candidate_family_counts,
-            status_candidate_summaries=[],
-        )
-    with pytest.raises(SaveconvError, match="does not look like a compare-ds-raw report"):
-        _append_status_candidate_summaries(
-            {"status_candidate_family_hits": [{"family_id": 7, "count": "bad"}]},
-            slot_number=1,
-            path=path,
-            status_candidate_family_counts=status_candidate_family_counts,
-            status_candidate_summaries=[],
+            path=tmp_path / "bad.compare.json",
+            counts=Counter(),
+            summaries=[],
         )
 
 

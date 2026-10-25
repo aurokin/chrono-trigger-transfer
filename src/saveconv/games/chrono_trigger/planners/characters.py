@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -52,8 +51,10 @@ from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
     character_preservation_losses,
+    character_values,
     field_is_confirmed,
     progression_preservation_reason,
+    replace_character_values,
 )
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
 from saveconv.games.chrono_trigger.planners.techs import emit_tech_state
@@ -277,12 +278,7 @@ def _retargeted(
     confirmed; gear as the DS IDs the equipment writes hold."""
 
     prefix = f"canonical.characters.{name}."
-    values: dict[str, int | None] = {
-        "level": char_data.get("level"),
-        "base_max_hp": char_data.get("base_max_hp"),
-        "max_hp": char_data.get("max_hp"),
-        **{f"stats.{key}": value for key, value in char_data.get("stats", {}).items()},
-    }
+    values = character_values(char_data)
     for write in equipment_writes:
         values[write.field.removeprefix(prefix)] = cast(int, write.value_preview)
     fields = (*INPUT_FIELDS, *DERIVED_FIELDS)
@@ -292,12 +288,7 @@ def _retargeted(
     ):
         return candidates
     changes = retarget(name, {field: cast(int, values[field]) for field in fields}, "snes", "ds")
-    return [
-        replace(write, value_preview=changes[field])
-        if (field := write.field.removeprefix(prefix)) in changes
-        else write
-        for write in candidates
-    ]
+    return replace_character_values(name, changes, candidates)
 
 
 def _emit_base_stats(

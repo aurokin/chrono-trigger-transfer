@@ -614,19 +614,23 @@ def _collect_compare_slot_change_summaries(
             unknown_local_range_counts=unknown_local_range_counts,
             slot_range_summaries=slot_range_summaries,
         )
-        _append_watch_window_summaries(
+        _append_count_summaries(
             slot_change,
+            hits_field="watch_window_hits",
+            id_field="window_id",
             slot_number=slot_number,
             path=path,
-            watch_window_counts=watch_window_counts,
-            watch_window_summaries=watch_window_summaries,
+            counts=watch_window_counts,
+            summaries=watch_window_summaries,
         )
-        _append_status_candidate_summaries(
+        _append_count_summaries(
             slot_change,
+            hits_field="status_candidate_family_hits",
+            id_field="family_id",
             slot_number=slot_number,
             path=path,
-            status_candidate_family_counts=status_candidate_family_counts,
-            status_candidate_summaries=status_candidate_summaries,
+            counts=status_candidate_family_counts,
+            summaries=status_candidate_summaries,
         )
     return slot_range_summaries, watch_window_summaries, status_candidate_summaries
 
@@ -672,66 +676,31 @@ def _append_unknown_range_summaries(
         )
 
 
-def _append_watch_window_summaries(
+def _append_count_summaries(
     slot_change: dict[str, object],
     *,
+    hits_field: str,
+    id_field: str,
     slot_number: int,
     path: Path,
-    watch_window_counts: Counter[tuple[int, str]],
-    watch_window_summaries: list[dict[str, object]],
+    counts: Counter[tuple[int, str]],
+    summaries: list[dict[str, object]],
 ) -> None:
-    """Record watch-window overlaps from one slot-change payload."""
+    """Validate and aggregate named watch-window or candidate-family hits."""
 
-    watch_window_hits_obj = slot_change.get("watch_window_hits", [])
-    if not isinstance(watch_window_hits_obj, list):
+    hits = slot_change.get(hits_field, [])
+    if not isinstance(hits, list):
         raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-    for watch_window_obj in cast(list[object], watch_window_hits_obj):
-        watch_window = _as_object_mapping(watch_window_obj)
-        if watch_window is None:
+    for hit_obj in cast(list[object], hits):
+        hit = _as_object_mapping(hit_obj)
+        if hit is None:
             raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-        window_id = watch_window.get("window_id")
-        count = watch_window.get("count")
-        if not isinstance(window_id, str) or not isinstance(count, int):
+        identifier = hit.get(id_field)
+        count = hit.get("count")
+        if not isinstance(identifier, str) or not isinstance(count, int):
             raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-        watch_window_counts[(slot_number, window_id)] += count
-        watch_window_summaries.append(
-            {
-                "slot_number": slot_number,
-                "window_id": window_id,
-                "count": count,
-            }
-        )
-
-
-def _append_status_candidate_summaries(
-    slot_change: dict[str, object],
-    *,
-    slot_number: int,
-    path: Path,
-    status_candidate_family_counts: Counter[tuple[int, str]],
-    status_candidate_summaries: list[dict[str, object]],
-) -> None:
-    """Record CT-011 candidate-family overlaps from one slot-change payload."""
-
-    family_hits_obj = slot_change.get("status_candidate_family_hits", [])
-    if not isinstance(family_hits_obj, list):
-        raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-    for family_hit_obj in cast(list[object], family_hits_obj):
-        family_hit = _as_object_mapping(family_hit_obj)
-        if family_hit is None:
-            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-        family_id = family_hit.get("family_id")
-        count = family_hit.get("count")
-        if not isinstance(family_id, str) or not isinstance(count, int):
-            raise SaveconvError(f"{path} does not look like a compare-ds-raw report")
-        status_candidate_family_counts[(slot_number, family_id)] += count
-        status_candidate_summaries.append(
-            {
-                "slot_number": slot_number,
-                "family_id": family_id,
-                "count": count,
-            }
-        )
+        counts[(slot_number, identifier)] += count
+        summaries.append({"slot_number": slot_number, id_field: identifier, "count": count})
 
 
 def summarize_ds_compare_reports(paths: Sequence[Path]) -> dict[str, object]:

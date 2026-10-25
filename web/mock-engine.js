@@ -3,18 +3,23 @@
 // from the file extension and the scenario from words in the file name, so any small file
 // (or the "sample files" buttons) can drive every state:
 //
-//   source name contains   "finished"   -> slot 1 has finished the game (New Game+ ready)
+//   source name contains   "finished"   -> slot 1 has finished the game (New Game+ ready,
+//                                          save count above the DS maximum)
 //                          "refuse"     -> convert returns a refusal
+//                          "early"      -> DS -> SNES with nothing lost (the restoration file
+//                                          still keeps DS map progress)
 //   any save name contains "empty"      -> every slot is empty
 //                          "unreadable" -> inspect fails (not a Chrono Trigger save)
-//   restoration file name  "other"      -> the file is ignored (belongs to another save)
+//   restoration file name  "other"      -> convert refuses (the file belongs to another save)
 //
 // Query options: mockdelay=<ms> sets the fake loading time (default 2600),
-// mockfail=1 makes loading fail.
+// mockfail=1 makes loading fail, mockv1=1 answers in the contract v1 shape (no
+// keepStorySource or sidecarHolds, warnings as strings, DS names full-width).
 (() => {
   const params = new URLSearchParams(window.location.search);
   const loadDelay = Number(params.get("mockdelay") ?? 2600);
   const failLoad = params.get("mockfail") === "1";
+  const v1 = params.get("mockv1") === "1";
 
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -39,6 +44,7 @@
     newGamePlus: false,
     finishedGame: false,
     campaignSource: { ok: true, problems: [] },
+    keepStorySource: { ok: true, problems: [] },
     ...overrides,
   });
 
@@ -56,7 +62,7 @@
     finishedGame: false,
     campaignSource: {
       ok: false,
-      problems: [state === "empty" ? "This slot is empty." : "This slot's data does not pass the game's checksum."],
+      problems: [state === "empty" ? "This slot is empty." : "No usable save in this slot (never saved, or unreadable)."],
     },
   });
 
@@ -97,13 +103,18 @@
         ok: false,
         problems: ["Not saved on the world map or at a save point."],
       },
+      // Mock only: shows a slot that becomes usable with "Keep the destination's story".
+      keepStorySource: { ok: true, problems: [] },
     }),
     blank("empty"),
   ];
 
+  // DS saves store Latin names full-width; v2 engines normalize them for display.
+  const dsName = (name) => (v1 ? [...name].map((ch) => String.fromCodePoint(ch.codePointAt(0) + 0xfee0)).join("") : name);
+
   const dsSlots = () => [
     saved({
-      party: ["Crono", "Marle"],
+      party: ["Crono", "Marle"].map(dsName),
       leaderLevel: 6,
       playtime: "1:58",
       saveCount: 7,
@@ -153,7 +164,10 @@
         ok: true,
         ...kind,
         titleNewGamePlusUnlocked: kind.platform === "snes" && name.includes("finished"),
-        slots: slots.map((slot, i) => ({ index: i + 1, ...slot })),
+        slots: slots.map((slot, i) => {
+          const { keepStorySource, ...v1Slot } = slot;
+          return v1 ? { index: i + 1, ...v1Slot } : { index: i + 1, ...slot };
+        }),
       };
     },
 
@@ -170,32 +184,51 @@
             "ConversionRefused: campaign profile chrono_trigger.ds.campaign does not admit source counter 0xD7 (limit 0xD6).\n  source: slot 1, counter 0xD7, location field\n  fallback: --target-profile chrono_trigger.ds.default",
         };
       }
+      if (sidecar?.filename.toLowerCase().includes("other")) {
+        return {
+          ok: false,
+          error:
+            "The restoration file doesn't belong to this save: it was made for a different or later playthrough. Remove it under “More options”, or add the one saved with this playthrough's earlier conversion.",
+          detail: "SidecarError: --sidecar-in does not bind: lineage play time 23:10 is ahead of the source (18:42).",
+        };
+      }
       const direction = `${from.platform}-to-${to.platform}`;
       const stem = destination.filename.replace(/\.[^.]+$/, "");
       const ext = destination.filename.slice(destination.filename.lastIndexOf("."));
       const outputName = `${stem}-continued${ext}`;
       const toSnes = to.platform === "snes";
+      const finished = source.filename.toLowerCase().includes("finished");
+      const early = source.filename.toLowerCase().includes("early");
 
       const transferred = keepDestinationStory
         ? ["characters", "techniques", "equipment", "inventory", "gold", "play time"]
         : ["story", "location", "party", "characters", "techniques", "equipment", "inventory", "key items", "gold", "play time"];
-      const losses = toSnes
-        ? [
-            { what: "3 DS-only items left out of the bag", detail: "Kept in the restoration file; they return to the bag on a trip back to DS." },
-            { what: "DS-only gear taken off Lucca", detail: "Her stats were recalculated for the gear she still wears. The gear is kept in the restoration file." },
-            { what: "DS bestiary and map progress", detail: "SNES has no place for it. Kept in the restoration file." },
-          ]
-        : [];
-      const warnings = toSnes ? [] : ["Your SNES save count (132) is above the DS maximum of 99; it shows as 99 on DS."];
 
-      let sidecarUsed = { status: "none", reason: "No restoration file was added." };
-      if (sidecar) {
-        sidecarUsed = sidecar.filename.toLowerCase().includes("other")
-          ? { status: "ignored", reason: "This restoration file belongs to a different save (its play time is ahead of this one), so it was not used." }
-          : { status: "applied", reason: "Restored 4 DS-only items and Lucca's gear from your earlier trip." };
+      let losses = [];
+      let sidecarHolds = [];
+      let warnings = [];
+      if (toSnes && early) {
+        sidecarHolds = ["DS map and bestiary progress"];
+      } else if (toSnes) {
+        losses = [
+          { what: "3 DS-only items left out of the bag", detail: "Kept in the restoration file; they return to the bag on a trip back to DS." },
+          { what: "DS-only gear taken off Lucca", detail: "Her stats were recalculated for the gear she still wears. The gear is kept in the restoration file." },
+        ];
+        sidecarHolds = ["DS-only items: 3 entries", "DS-only gear unequipped for the SNES: Lucca's helmet", "DS map, Arena and bonus-dungeon progress"];
+      } else {
+        warnings = [{
+          text: "This save point has no recorded way out to the world map on DS; the DS keeps the destination's map position copies",
+          detail: "campaign: no recorded world entrance for field map 0x0F1 (mock); DS world-position copies preserved from the template",
+        }];
+        if (finished) {
+          losses = [{ what: "Save count shown as 99 on DS (it was 132)", detail: "The DS counts up to 99. The restoration file keeps the full count." }];
+          sidecarHolds = ["the save count above 99"];
+        }
       }
 
-      const finished = source.filename.toLowerCase().includes("finished");
+      let sidecarUsed = { status: "none", reason: "No restoration file was added." };
+      if (sidecar) sidecarUsed = { status: "applied", reason: "Restored 4 DS-only items and Lucca's gear from your earlier trip." };
+
       const newGamePlus = {
         requested: unlockNewGamePlus,
         applied: unlockNewGamePlus && finished,
@@ -207,7 +240,10 @@
       };
 
       const report = JSON.stringify({ mock: true, direction, keepDestinationStory, transferred, losses }, null, 2);
-      const sidecarBytes = toSnes ? new TextEncoder().encode(JSON.stringify({ mock: true, schema_version: 2 })) : null;
+      const sidecarBytes = toSnes || sidecarHolds.length ? new TextEncoder().encode(JSON.stringify({ mock: true, schema_version: 2 })) : null;
+      const summary = v1
+        ? { transferred, losses, warnings: warnings.map(() => "The converter recorded a caution; review the downloaded report."), newGamePlus, sidecarUsed }
+        : { transferred, losses, warnings, sidecarHolds, newGamePlus, sidecarUsed };
 
       return {
         ok: true,
@@ -215,7 +251,7 @@
         output: { bytes: destination.bytes.slice(), filename: outputName },
         sidecar: sidecarBytes ? { bytes: sidecarBytes, filename: `${outputName}.saveconv.sidecar.json` } : null,
         report: { bytes: new TextEncoder().encode(report), filename: `${outputName}.report.json` },
-        summary: { transferred, losses, warnings, newGamePlus, sidecarUsed },
+        summary,
       };
     },
   };

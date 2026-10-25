@@ -2,6 +2,8 @@
 // Talks to the converter only through the engine contract (window.SaveEngine, or
 // window.MockSaveEngine with ?mock=1). Files are read into memory, handed to the engine,
 // and results are offered as downloads; nothing is sent anywhere.
+// Works with contract v1 and v2 engines: v2-only fields (keepStorySource, sidecarHolds,
+// structured warnings) are used when present, and their absence falls back to v1 behaviour.
 "use strict";
 
 (() => {
@@ -44,6 +46,9 @@
   const hasSaveExtension = (name) => SAVE_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext));
   const isSidecarName = (name) => name.toLowerCase().endsWith(".json");
   const platformOf = (role) => state.saves[role].info?.platform ?? null;
+
+  // The DS stores Latin names full-width ("Ｍａｒｌｅ"); v2 engines normalize them, v1 engines don't.
+  const displayName = (name) => String(name ?? "").normalize("NFKC").trim() || "?";
 
   const formatSize = (bytes) =>
     bytes < 1024 ? `${bytes} bytes` : `${Math.round(bytes / 1024).toLocaleString("en-US")} KB`;
@@ -163,9 +168,7 @@
     if (!role) return; // a newer file replaced this one meanwhile
     if (info.ok) {
       save.info = info;
-      const usable = info.slots.filter((slot) => !slotProblem(role, slot));
-      // Pick the only usable slot to continue from; the slot to replace is always the player's choice.
-      if (role === "source" && usable.length === 1) save.slot = usable[0].index;
+      if (role === "source") preselectSource();
       announce(`${save.file.name}: ${PLATFORM_NAME[info.platform]} save. ${usableSummary(role, info.slots)}`);
     } else {
       save.error = { title: "Can't use this file.", message: info.error };
@@ -187,16 +190,38 @@
 
   // ---------- Slots ----------
 
+  // Pick the only usable slot to continue from; the slot to replace is always the player's choice.
+  // A chosen slot that stops being usable (the story option changed) is unchosen.
+  function preselectSource() {
+    const save = state.saves.source;
+    if (!save.info) return;
+    const chosen = save.info.slots.find((slot) => slot.index === save.slot);
+    if (chosen && slotProblem("source", chosen)) save.slot = null;
+    const usable = save.info.slots.filter((slot) => !slotProblem("source", slot));
+    if (!save.slot && usable.length === 1) save.slot = usable[0].index;
+  }
+
+  const keepStory = () => $("#opt-keep-story").checked;
+
+  // Which admission decides whether a slot can be continued from: v2 engines report a separate
+  // one for "Keep the destination's story"; v1 engines only report the campaign one. An engine
+  // that reports neither leaves the decision to convert(), which refuses plainly.
+  const sourceAdmission = (slot) => (keepStory() && slot.keepStorySource) || slot.campaignSource || { ok: true, problems: [] };
+
+  // A slot with no save in it (never saved, or unreadable) is ordinary, not an error.
+  const isVacant = (slot) => slot.state === "empty" || slot.state === "invalid";
+
   function slotProblem(role, slot) {
-    if (slot.state === "empty") {
-      return role === "source" ? "Empty." : "Empty. Make a normal in-game save in this slot first.";
+    if (isVacant(slot)) {
+      const what = slot.state === "empty" ? "Empty." : "No usable save in this slot (never saved, or unreadable).";
+      return role === "source" ? what : `${what} To use it, make a normal in-game save here first.`;
     }
-    if (slot.state === "invalid") return "Can't be read: this slot's data is damaged.";
-    if (role === "source" && !slot.campaignSource.ok) {
+    const admission = role === "source" ? sourceAdmission(slot) : null;
+    if (admission && !admission.ok) {
       if (!["world", "save point"].includes(slot.location)) {
         return "Not saved on the world map or at a save point. Load it in the game, save at one of those, then choose the file again.";
       }
-      return slot.campaignSource.problems.join(" ") || "This slot can't be continued from.";
+      return (admission.problems ?? []).join(" ") || "This slot can't be continued from.";
     }
     return null;
   }
@@ -210,16 +235,17 @@
   const placeLabel = (location) =>
     location === "world" ? "World map" : location === "save point" ? "Save point" : "Elsewhere";
 
-  function memberMark(name, index) {
+  function memberMark(rawName, index) {
+    const name = displayName(rawName);
     const member = document.createElement("span");
     member.className = "member";
     const mark = document.createElement("span");
     mark.className = "member-mark";
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = [...name][0]?.toUpperCase() ?? "?";
+    mark.textContent = [...name][0].toUpperCase();
     const hue = [...name].reduce((sum, ch) => sum + ch.codePointAt(0), index) % MEMBER_COLORS.length;
     mark.style.setProperty("--mark", MEMBER_COLORS[hue]);
-    member.append(mark, name);
+    member.append(mark, Object.assign(document.createElement("span"), { className: "member-name", textContent: name }));
     return member;
   }
 
@@ -241,11 +267,12 @@
     input.disabled = Boolean(problem);
     input.checked = state.saves[role].slot === slot.index;
     card.classList.toggle("is-unusable", Boolean(problem));
+    card.classList.toggle("is-vacant", isVacant(slot));
     $(".slot-num", card).textContent = `Slot ${slot.index}`;
     if (slot.state === "saved") {
       $(".slot-place", card).textContent = placeLabel(slot.location);
-      $(".slot-party", card).append(...slot.party.map(memberMark));
-      const stats = [stat("Level", slot.leaderLevel), stat("Time", slot.playtime)];
+      $(".slot-party", card).append(...(slot.party ?? []).map(memberMark));
+      const stats = [stat("Level", slot.leaderLevel ?? "?"), stat("Time", slot.playtime ?? "?")];
       if (slot.chapter) stats.push(stat("Chapter", slot.chapter));
       $(".slot-stats", card).append(...stats);
       const flags = [];
@@ -533,11 +560,26 @@
     title.focus();
   }
 
+  // v1 engines send warnings as strings; v2 engines send { text, detail }.
+  const asWarning = (warning) => (typeof warning === "string" ? { text: warning, detail: null } : warning);
+
+  function technicalDetail(text) {
+    const details = document.createElement("details");
+    details.className = "inline-detail";
+    details.append(
+      Object.assign(document.createElement("summary"), { textContent: "Technical detail" }),
+      Object.assign(document.createElement("pre"), { textContent: text }),
+    );
+    return details;
+  }
+
   function fillSuccess(result, request) {
     const [fromKey, toKey] = result.direction.split("-to-");
     const from = PLATFORM_NAME[fromKey];
     const to = PLATFORM_NAME[toKey];
-    const { summary } = result;
+    const summary = result.summary ?? {};
+    const losses = summary.losses ?? [];
+    const holds = summary.sidecarHolds ?? [];
     $("#result-title").textContent = `Ready to continue on ${to}`;
     $("#result-lede").textContent =
       `Slot ${request.destination.slot} of the new file holds your playthrough from slot ${request.source.slot} of ` +
@@ -545,30 +587,43 @@
 
     offerDownload($("#download-output"), result.output, $("#download-output-name"));
     offerDownload($("#download-report"), result.report);
+    $("#result-grid").classList.toggle("has-sidecar", Boolean(result.sidecar));
     $("#sidecar-callout").hidden = !result.sidecar;
     if (result.sidecar) {
       offerDownload($("#download-sidecar"), result.sidecar, $("#download-sidecar-name"));
-      for (const el of document.querySelectorAll('[data-fill="target-name"]')) el.textContent = `the ${to} version`;
-      for (const el of document.querySelectorAll('[data-fill="source-name"]')) el.textContent = from;
+      $("#sidecar-intro").textContent = holds.length
+        ? `It keeps what the ${to} version has no place for:`
+        : `It keeps details the ${to} version has no place for.`;
+      $("#sidecar-holds").replaceChildren(...holds.map((text) => listItem(text)));
+      $("#sidecar-holds").hidden = holds.length === 0;
+      $("#sidecar-keep").textContent =
+        `Keep it in the same folder as the converted save. If you bring this playthrough back to ${from}, ` +
+        "add it under “More options” and those details are put back.";
     }
 
     $("#moved-list").replaceChildren(
-      ...summary.transferred.map((key) => listItem(MOVED_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1))),
+      ...(summary.transferred ?? []).map((key) => listItem(MOVED_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1))),
     );
+    let noLoss = `Nothing. Everything moved has a place in the ${to} version.`;
+    if (result.sidecar) noLoss = `Nothing. What the ${to} version has no place for is kept in the restoration file.`;
     $("#losses-list").replaceChildren(
-      ...(summary.losses.length
-        ? summary.losses.map((loss) => listItem(sentence(loss.what), loss.detail))
-        : [listItem(`Nothing. Everything moved has a place in the ${to} version.`)]),
+      ...(losses.length ? losses.map((loss) => listItem(sentence(loss.what), loss.detail)) : [listItem(noLoss)]),
     );
 
-    const notes = summary.warnings.map((warning) => listItem(sentence(warning)));
-    if (summary.newGamePlus.requested) {
-      notes.push(listItem(summary.newGamePlus.applied ? "“New Game +” unlocked." : "“New Game +” was not unlocked.", summary.newGamePlus.reason));
+    const notes = (summary.warnings ?? []).map(asWarning).map((warning) => {
+      const item = listItem(sentence(warning.text));
+      if (warning.detail) item.append(technicalDetail(warning.detail));
+      return item;
+    });
+    const { newGamePlus, sidecarUsed } = summary;
+    if (newGamePlus?.requested) {
+      notes.push(listItem(newGamePlus.applied ? "“New Game +” unlocked." : "“New Game +” was not unlocked.", newGamePlus.reason));
     }
-    if (summary.sidecarUsed.status === "applied") notes.push(listItem("Restoration file used.", summary.sidecarUsed.reason));
-    if (summary.sidecarUsed.status === "ignored") notes.push(listItem("Restoration file not used.", summary.sidecarUsed.reason));
+    if (sidecarUsed?.status === "applied") notes.push(listItem("Restoration file used.", sidecarUsed.reason));
+    if (sidecarUsed?.status === "ignored") notes.push(listItem("Restoration file not used.", sidecarUsed.reason));
     $("#notes-list").replaceChildren(...notes);
     $("#notes-block").hidden = notes.length === 0;
+    $("#result-grid").classList.toggle("has-notes", notes.length > 0);
 
     const slot = request.destination.slot;
     $("#check-list").replaceChildren(
@@ -644,9 +699,11 @@
     const samples = {
       forward: [fake("chrono.srm", 8192), fake("chrono-ds.sav", 65536), null],
       reverse: [fake("chrono-ds.sav", 65536), fake("chrono.srm", 8192), null],
+      early: [fake("chrono-ds-early.sav", 65536), fake("chrono.srm", 8192), null],
       return: [fake("chrono-continued.srm", 8192), fake("chrono-ds.dsv", 65658), fake("chrono-continued.srm.saveconv.sidecar.json", 2048)],
       finished: [fake("chrono-finished.srm", 8192), fake("chrono-ds.sav", 65536), null],
       refuse: [fake("chrono-refuse.srm", 8192), fake("chrono-ds.sav", 65536), null],
+      wrongsidecar: [fake("chrono-continued.srm", 8192), fake("chrono-ds.sav", 65536), fake("other.srm.saveconv.sidecar.json", 2048)],
       problems: [fake("chrono-unreadable.srm", 12288), fake("chrono-empty.sav", 65536), null],
       same: [fake("chrono.srm", 8192), fake("other.srm", 8192), null],
     };
@@ -672,12 +729,17 @@
   $("#swap").addEventListener("click", swapSaves);
   $("#convert").addEventListener("click", convert);
   $("#start-over").addEventListener("click", startOver);
-  for (const option of [$("#opt-keep-story"), $("#opt-ngplus")]) {
-    option.addEventListener("change", () => {
-      clearResult();
-      render();
-    });
-  }
+  $("#opt-keep-story").addEventListener("change", () => {
+    // Which source slots can be used depends on this option (v2 engines).
+    preselectSource();
+    buildSlots("source");
+    clearResult();
+    render();
+  });
+  $("#opt-ngplus").addEventListener("change", () => {
+    clearResult();
+    render();
+  });
   $("#sidecar-file").addEventListener("change", async (event) => {
     const file = event.target.files[0];
     if (file) await attachSidecar(file);

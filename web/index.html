@@ -17,9 +17,11 @@
     <p class="mock-actions">Try a sample:
       <button type="button" class="link-button" data-sample="forward">SNES to DS</button>
       <button type="button" class="link-button" data-sample="reverse">DS to SNES</button>
+      <button type="button" class="link-button" data-sample="early">DS to SNES, nothing lost</button>
       <button type="button" class="link-button" data-sample="return">Return trip</button>
       <button type="button" class="link-button" data-sample="finished">Finished game</button>
       <button type="button" class="link-button" data-sample="refuse">Refusal</button>
+      <button type="button" class="link-button" data-sample="wrongsidecar">Wrong restoration file</button>
       <button type="button" class="link-button" data-sample="problems">Unusable files</button>
       <button type="button" class="link-button" data-sample="same">Same version twice</button>
     </p>
@@ -159,7 +161,7 @@
           </div>
           <div class="option option-file">
             <p class="option-title" id="sidecar-title">Restoration file, for a return trip</p>
-            <p class="option-help" id="sidecar-help">Bringing a playthrough back to the version it came from? Add the restoration file that was saved alongside that earlier conversion (its name ends in <code>.saveconv.sidecar.json</code>). It puts back what the other version couldn't hold, such as DS-only items.</p>
+            <p class="option-help" id="sidecar-help">Bringing a playthrough back to the version it came from? Add the restoration file that was saved alongside that earlier conversion (its name ends in <code>.saveconv.sidecar.json</code>). It puts back what the other version couldn't hold, such as DS-only items. <a href="help.html#return">More about return trips</a>.</p>
             <div class="sidecar-row">
               <input type="file" id="sidecar-file" class="visually-hidden" accept=".json,application/json" aria-describedby="sidecar-help">
               <label for="sidecar-file" class="button secondary small" id="sidecar-choose">Add restoration file</label>
@@ -184,29 +186,30 @@
 
       <div class="result-success" id="result-success" hidden>
         <p class="result-lede" id="result-lede"></p>
-        <div class="downloads">
-          <div class="download-item">
+        <div class="result-grid" id="result-grid">
+          <div class="download-card save-card">
+            <h3>Your converted save</h3>
+            <p>A new copy of your save file, ready to put in place of the old one.</p>
             <a class="button primary" id="download-output" download>Download converted save</a>
             <p class="download-name" id="download-output-name"></p>
           </div>
-          <div class="sidecar-callout" id="sidecar-callout" hidden>
+          <div class="download-card sidecar-callout" id="sidecar-callout" hidden>
             <h3>Also download the restoration file</h3>
-            <p>It holds what <span data-fill="target-name"></span> can't, listed below. Keep it in the same folder as the converted save. If you ever bring this playthrough back to <span data-fill="source-name"></span>, add it under “More options”.</p>
+            <p id="sidecar-intro"></p>
+            <ul class="holds-list" id="sidecar-holds" hidden></ul>
+            <p id="sidecar-keep"></p>
             <a class="button secondary" id="download-sidecar" download>Download restoration file</a>
             <p class="download-name" id="download-sidecar-name"></p>
           </div>
-        </div>
-
-        <div class="result-columns">
-          <div class="result-block">
+          <div class="result-block moved-block">
             <h3>What moved</h3>
             <ul class="chip-list" id="moved-list"></ul>
           </div>
-          <div class="result-block" id="losses-block">
+          <div class="result-block losses-block" id="losses-block">
             <h3>What couldn't move</h3>
             <ul class="detail-list" id="losses-list"></ul>
           </div>
-          <div class="result-block" id="notes-block">
+          <div class="result-block notes-block" id="notes-block">
             <h3>Notes</h3>
             <ul class="detail-list" id="notes-list"></ul>
           </div>
@@ -215,6 +218,7 @@
         <div class="result-block checklist">
           <h3>Check it in the game</h3>
           <ol id="check-list"></ol>
+          <p class="help-link">Not sure where the save file goes? See <a href="help.html#replace">replacing the save file in an emulator</a>.</p>
         </div>
 
         <p class="report-link"><a id="download-report" download>Download the technical report (JSON)</a> — useful if you report a problem.</p>
@@ -234,9 +238,10 @@
   </main>
 
   <footer class="footer">
-    <p>Need more detail? Read the <a href="https://github.com/aurokin/chrono_trigger_transfer/blob/master/docs/implementation/operator-guide.md">full manual</a> and the <a href="https://github.com/aurokin/chrono_trigger_transfer/blob/master/docs/release-notes-1.0.0.md">release notes</a> (what is supported and what is not yet verified).</p>
+    <p><a href="help.html">Help and known limits</a>: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, and what is supported.</p>
     <p>Validated with Chrono Trigger (USA) on SNES and Chrono Trigger (USA) (En,Fr) on DS. Other regions are untested. Emulator save states are not supported, only in-game saves.</p>
-    <p>A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. <a href="https://github.com/aurokin/chrono_trigger_transfer/blob/master/LICENSE">MIT license</a> · <span id="version">Version 1.0.0</span></p>
+    <p data-site-link="project" hidden><a>Source code and the full manual</a> for the command-line version.</p>
+    <p>A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. <a href="help.html#license">MIT license</a> · <span id="version">Version 1.0.0</span></p>
   </footer>
 
   <template id="slot-template">
@@ -254,6 +259,7 @@
     </label>
   </template>
 
+  <script src="assets/site-links.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

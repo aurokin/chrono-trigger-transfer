@@ -366,9 +366,12 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .slot-head { display: flex; gap: 0.6rem; align-items: baseline; padding-right: 1.8rem; flex-wrap: wrap; }
 .slot-num { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
 .slot-place { font-size: 0.85rem; color: var(--muted); }
-.slot-party { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-weight: 600; }
-.member { display: inline-flex; align-items: center; gap: 0.35rem; }
+.slot-party { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-weight: 600; min-width: 0; }
+/* Names can be custom, long or full-width; they wrap inside the card instead of stretching it. */
+.member { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; max-width: 100%; }
+.member-name { min-width: 0; overflow-wrap: anywhere; letter-spacing: normal; }
 .member-mark {
+  flex: none;
   width: 1.35rem; height: 1.35rem; border-radius: 50%;
   display: inline-grid; place-items: center;
   font-size: 0.72rem; font-weight: 750;
@@ -392,6 +395,11 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .slot-reason { font-size: 0.88rem; color: var(--muted); }
 .slot.is-unusable .slot-reason { color: var(--text); }
 .slot.is-unusable .slot-reason::before { content: "✕ "; color: var(--danger); font-weight: 700; }
+/* An unused slot is ordinary: quieter card, no error mark. */
+.slot.is-vacant { border-color: var(--border); }
+.slot.is-vacant .slot-num { color: var(--muted); }
+.slot.is-vacant .slot-reason { color: var(--muted); }
+.slot.is-vacant .slot-reason::before { content: "– "; color: var(--muted); font-weight: 400; }
 
 .slot.is-pending { cursor: progress; border-style: dashed; }
 .slot.is-pending .slot-num { color: var(--muted); }
@@ -488,20 +496,42 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .result.is-success .step-marker { background: var(--brass); color: var(--surface); }
 .result.is-failure .step-marker { border-color: var(--danger); color: var(--danger); }
 
-.downloads {
-  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  align-items: start;
+/* One grid for the whole result. Desktop, with a restoration file:
+     save card      | restoration callout
+     what moved     | (callout continues)
+     couldn't move  | notes
+   Without one, the save card spans the width and the three summaries share a row.
+   Phones stack everything in document order. */
+.result-grid { display: grid; gap: 1rem; align-items: stretch; }
+@media (min-width: 52.0625rem) {
+  .result-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .result-grid > * { grid-column: span 6; }
+  .result-grid .moved-block, .result-grid .losses-block { grid-column: span 3; }
+  .result-grid.has-notes > :is(.moved-block, .losses-block, .notes-block) { grid-column: span 2; }
+  .result-grid.has-sidecar > .save-card { grid-column: 1 / span 3; grid-row: 1; }
+  .result-grid.has-sidecar > .sidecar-callout { grid-column: 4 / span 3; grid-row: 1 / span 2; }
+  .result-grid.has-sidecar > .moved-block { grid-column: 1 / span 3; grid-row: 2; }
+  .result-grid.has-sidecar > .losses-block { grid-column: span 6; }
+  .result-grid.has-sidecar.has-notes > :is(.losses-block, .notes-block) { grid-column: span 3; }
 }
-.download-item { display: grid; gap: 0.4rem; justify-items: start; }
-.download-name { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
-.sidecar-callout {
-  display: grid; gap: 0.6rem; justify-items: start;
+.result-grid:not(.has-sidecar) .save-card {
+  grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; align-items: center;
+}
+.result-grid:not(.has-sidecar) .save-card > :not(.button, .download-name) { grid-column: 1; }
+.result-grid:not(.has-sidecar) .save-card .button { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.result-grid:not(.has-sidecar) .save-card .download-name { grid-column: 1 / -1; }
+.download-card {
+  display: grid; gap: 0.6rem; justify-items: start; align-content: start;
   padding: 1rem 1.1rem; border-radius: var(--radius);
-  background: var(--warn-bg); border: 1.5px solid var(--brass);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
 }
-.sidecar-callout p { max-width: 54ch; }
+.download-card p { max-width: 54ch; }
+.download-card .button { margin-top: 0.25rem; }
+.download-name { grid-column: 1 / -1; }
+.download-name { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
+.sidecar-callout { background: var(--warn-bg); border: 1.5px solid var(--brass); box-shadow: none; }
+.holds-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
 
-.result-columns { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
 .result-block {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 1rem 1.1rem; display: grid; gap: 0.6rem; align-content: start;
@@ -514,6 +544,9 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .chip-list li::before { content: "✓ "; color: var(--success); font-weight: 700; }
 .detail-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
 .detail-list .detail { display: block; color: var(--muted); font-size: 0.9rem; }
+.inline-detail { font-size: 0.88rem; margin-top: 0.2rem; }
+.inline-detail summary { cursor: pointer; color: var(--link); width: fit-content; min-height: 24px; }
+.help-link { font-size: 0.92rem; color: var(--muted); }
 .checklist ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.35rem; }
 .report-link { font-size: 0.9rem; color: var(--muted); }
 
@@ -539,6 +572,37 @@ pre {
   display: grid; gap: 0.5rem;
 }
 
+/* ---------- Help page ---------- */
+
+.doc-head, .doc {
+  max-width: 46rem; margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+.doc-head { padding-top: clamp(2rem, 6vw, 3.5rem); padding-bottom: 1.5rem; }
+.doc-head .lede { max-width: 46ch; }
+.back-link { margin-top: 1rem; }
+.back-link a, .doc-toc a, .doc a { display: inline-block; min-height: 24px; }
+.doc { display: grid; gap: 2.25rem; padding-bottom: 3rem; }
+.doc:focus { outline: none; }
+.doc section { display: grid; gap: 0.75rem; scroll-margin-top: 1rem; }
+.doc h2 { font-size: clamp(1.35rem, 3vw, 1.6rem); }
+.doc h3 { margin-top: 0.5rem; }
+.doc ul, .doc ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.4rem; }
+.doc li::marker { color: var(--brass); }
+.doc-toc {
+  padding: 1rem 1.1rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.doc-toc h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 650; margin-bottom: 0.5rem; }
+.doc-toc ol { columns: 2 14rem; column-gap: 1.5rem; display: block; }
+.doc-toc li { break-inside: avoid; margin-bottom: 0.2rem; }
+.callout {
+  padding: 0.75rem 0.9rem; border-radius: var(--radius-small);
+  background: var(--warn-bg); border-left: 4px solid var(--brass);
+}
+.license-text summary { cursor: pointer; color: var(--link); width: fit-content; min-height: 24px; }
+.doc-page .footer { max-width: 46rem; }
+
 /* ---------- Small screens ---------- */
 
 @media (max-width: 52rem) {
@@ -550,6 +614,8 @@ pre {
 }
 
 @media (max-width: 40rem) {
+  .result-grid:not(.has-sidecar) .save-card { grid-template-columns: minmax(0, 1fr); }
+  .result-grid:not(.has-sidecar) .save-card .button { grid-column: 1; grid-row: auto; }
   .masthead { grid-template-columns: 1fr; gap: 0; padding-top: 1.5rem; }
   .gate { grid-row: 1; width: 6.5rem; margin-bottom: 0.75rem; }
   .step { padding-left: 0; }

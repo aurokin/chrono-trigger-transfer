@@ -291,7 +291,10 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
 - [ ] **M33 Japanese DS.** As M32, plus: the JP build's relocated code (match spans by
   content), the in-game Japanese/English switch, Japanese-script names (keep the SNES
   target's names with a plain loss and exact sidecar return instead of today's campaign
-  refusal), JP native corpus, T1/T2/T3. Steam step 1 (payload map, research) runs alongside.
+  refusal), JP native corpus, T1/T2/T3. Steam step 1 done Oct 25
+  ([record](../docs/research/steam-save-format-step1.md)): DS-derived payload mapped across
+  44 decrypted saves; fresh decryption, integrity and loading wait on an owner executable,
+  a key-handling decision and a Windows/Proton test host; estimate L (18–35 days).
 - [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;

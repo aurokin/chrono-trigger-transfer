@@ -54,6 +54,7 @@ and dated evidence have separate homes.
 - [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 candidate.
 - [European DS and French names](implementation/european-ds-validation.md): M32 ROM equivalence, codec, native corpus and continuation evidence.
 - [Other versions evaluation](research/other-versions-evaluation.md): effort and viability of other Chrono Trigger versions.
+- [Steam save format, step 1](research/steam-save-format-step1.md): payload map, container and owner decisions.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

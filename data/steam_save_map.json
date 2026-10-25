@@ -1,0 +1,667 @@
+{
+  "task": "S1 Steam payload map and feasibility",
+  "date": "2026-10-25",
+  "scope": "Static read-only repo research; all writes only in ignored task directory; no staging/commits/pushes/game execution/downloads/remote machine access. Public pages read only; no repository payloads sent.",
+  "status": "Research complete within available inputs; fresh decryption and serializer/runtime proof blocked on owner executable and native host. No Steam support claimed.",
+  "definitions": {
+    "offsets": "Steam payload offsets after dropping outer8-byte header; logical lengths exclude candidate padding/footer. DS offsets slot-relative.",
+    "R": "End of ten length-prefixed names;0xB0F normal /0xB16 localizedX12.",
+    "delta": "R-0xB0F;0 normally,+7 localizedX12.",
+    "candidate": "Archive inference, not executable/native-control proof or production write ownership."
+  },
+  "inputs": {
+    "encrypted_archive": "local-data/agent-ingest/claude-findings/saves/steam/",
+    "archived_transforms": "local-data/rom-analysis/steam/decrypted/archive/",
+    "existing_script": "local-data/rom-analysis/steam/scripts/decrypt_steam_save.py",
+    "reference": "local-data/references/ChronoMod/ChronoCrypto.cpp",
+    "ds_manifest": "data/sample_corpus.json",
+    "ds_comparison_samples": 55,
+    "executable": {
+      "status": "blocked",
+      "reason": "Owner executable absent; lead confirmed search on local-data, ~/workspace, Steam/CrossOver paths. Other machine access expressly prohibited. Existing archived payloads used unchanged.",
+      "required_exe_hash": "unknown / not available",
+      "required_steam_build_id": "unknown / not available"
+    },
+    "hashes": "container-checks.json and archive-map.json",
+    "additional_world_coordinate_evidence": "world-coordinate-check.json: all18 primaryworld maps match candidate entranceX/Y*8."
+  },
+  "reproduction": {
+    "cwd": "/Users/auro/code/chrono_trigger_transfer",
+    "commands": [
+      "python3 local-data/runtime-probe/versions-20261025/steam/analyze.py",
+      "python3 local-data/runtime-probe/versions-20261025/steam/check-extended.py",
+      "python3 local-data/runtime-probe/versions-20261025/steam/finalize-evidence.py",
+      "python3 local-data/runtime-probe/versions-20261025/steam/check-event-alignment.py"
+    ],
+    "future_decrypt_command": "python3 local-data/rom-analysis/steam/scripts/decrypt_steam_save.py --exe OWNED_PINNED_EXE --input local-data/agent-ingest/claude-findings/saves/steam --output local-data/runtime-probe/versions-20261025/steam/fresh-decrypted --summary-json local-data/runtime-probe/versions-20261025/steam/fresh-decrypt-summary.json"
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "id": "S1-01",
+      "finding": "No pinned executable or controlled native Steam corpus; no safe writer claim.",
+      "observed": "Existing archived transforms only; owner/lead confirms no executable onhost. Game load/list/resave untested.",
+      "expected_for_shipping": "Trace serializer/loader/integrity/meta and classify all candidate fields with native controls.",
+      "evidence": [
+        "container-checks.json",
+        "archive-map.json"
+      ]
+    },
+    {
+      "severity": "high",
+      "id": "S1-02",
+      "finding": "common.bin was transformed, not demonstrably decrypted.",
+      "observed": "42raw bytes ->34output; only4 full cipher blocks transformed; final2bytes passed through. No valid observed logical-length footer or text.",
+      "expected": "Recognizable framing or executable path before treating output as plaintext.",
+      "evidence": [
+        "container-checks.json",
+        "local-data/rom-analysis/steam/scripts/decrypt_steam_save.py"
+      ]
+    },
+    {
+      "severity": "high",
+      "id": "S1-03",
+      "finding": "Gold/time cannot yet use direct DS u32 copy.",
+      "observed": "Both upper bytes equal in44/44; candidate goldu32 exceeds201million, low24 remains plausible.",
+      "expected": "Controlled1gold/1second changes and loader/serializer traces to settle encoding; save count/mirror separate.",
+      "evidence": [
+        "archive-map.json",
+        "container-checks.json",
+        "extended-map-check.json"
+      ]
+    },
+    {
+      "severity": "medium",
+      "id": "S1-04",
+      "finding": "Old fixed table/roster starts are misleading.",
+      "observed": "0x433 is tech flag within char record at0x430;0xB10 omits roster firstmember. X12 names add7bytes but outerpayload adds8 due framing.",
+      "expected": "Field-aware variable-length parser, preserve unknowns.",
+      "evidence": [
+        "archive-map.json"
+      ]
+    },
+    {
+      "severity": "result",
+      "id": "S1-05",
+      "finding": "meta tail partly classified by length footer.",
+      "observed": "Lastu32=447JSON bytes;5 preceding unknownbytes.44slots lastu32=7882/+7 and2/3 preceding unknownbytes.",
+      "expected": "Executable confirmation of padding/integrity; do not assume unknown bytes are random or free to rewrite.",
+      "evidence": [
+        "container-checks.json"
+      ]
+    },
+    {
+      "severity": "result",
+      "id": "S1-06",
+      "finding": "Packed DS-derived structures and script predicates reproduce across44.",
+      "observed": "308 orderedcharacter records;15268 inventory entries structurally valid;44tech count/maskchecks;44era, reveal andNewGame predicates.",
+      "expected": "Promote individual fields only after native/static confirmation.",
+      "evidence": [
+        "probe-summary.json",
+        "extended-map-check.json"
+      ]
+    }
+  ],
+  "field_map": [
+    {
+      "domain": "Local/script variables",
+      "ds_slot": "0x0028..0x0227",
+      "steam_payload": "0x0001..0x0200",
+      "encoding": "512 bytes",
+      "status": "structural_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Not compared semantically; preserve by default."
+    },
+    {
+      "domain": "Story event buffer",
+      "ds_slot": "0x0228..0x0427",
+      "steam_payload": "0x0201..0x0400",
+      "encoding": "512 index-aligned u8; counter first",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "event-comparison.json",
+        "event-alignment-controls.json",
+        "extended-map-check.json"
+      ],
+      "limit": "Counter coherent in all44; +0x201 best within +/-8 for33 near-counter comparisons. Independent plays: 25.9\u201348.1% exact nonzero-union bytes; no controlled pair or proof of all512 meanings."
+    },
+    {
+      "domain": "Silver Points / Cat Food / magic access",
+      "ds_slot": "0x027A / 0x0287 / 0x0408",
+      "steam_payload": "0x0253 / 0x0260 / 0x03E1",
+      "encoding": "u8, event offsets 0x52/0x5F/0x1E0",
+      "status": "candidate_by_event_alignment",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "No controlled native resource/magic change."
+    },
+    {
+      "domain": "Three location tuples",
+      "ds_slot": "0x0428 / 0x042E / 0x0434",
+      "steam_payload": "0x0401 / 0x0406 / 0x040B",
+      "encoding": "u16le map, u8 X, u8 Y, u8 facing; stride5",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "DS stride6, Steam stride5. Field/quicksave admissibility and equivalent map identity still need executable/native evidence."
+    },
+    {
+      "domain": "Character table",
+      "ds_slot": "0x045C + i*0x60",
+      "steam_payload": "0x0430 + i*0x58",
+      "encoding": "7 packed records; IDs0..6",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json",
+        "container-checks.json"
+      ],
+      "limit": "Earlier0x433 starts at tech flags, not record identity. All308 HP/MP and EXP/TP bounds pass, but field semantics need native changes."
+    },
+    {
+      "domain": "Weapons",
+      "ds_slot": "0x06FC,111*4",
+      "steam_payload": "0x0698,111*3",
+      "encoding": "u16le ID + u8 count",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "No opaque fourth byte. All44 arrays obey category/empty/count rules; exact item-name identity needs table tracing."
+    },
+    {
+      "domain": "Armor",
+      "ds_slot": "0x08B8,50*4",
+      "steam_payload": "0x07E5,50*3",
+      "encoding": "u16le ID + u8 count",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Same item-identity limitation."
+    },
+    {
+      "domain": "Helmets",
+      "ds_slot": "0x0980,39*4",
+      "steam_payload": "0x087B,39*3",
+      "encoding": "u16le ID + u8 count",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Same item-identity limitation."
+    },
+    {
+      "domain": "Accessories",
+      "ds_slot": "0x0A1C,59*4",
+      "steam_payload": "0x08F0,59*3",
+      "encoding": "u16le ID + u8 count",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Same item-identity limitation."
+    },
+    {
+      "domain": "Consumables",
+      "ds_slot": "0x0B08,43*4",
+      "steam_payload": "0x09A1,43*3",
+      "encoding": "u16le ID + u8 count",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Same item-identity limitation."
+    },
+    {
+      "domain": "Keys",
+      "ds_slot": "0x0BB4,45*4",
+      "steam_payload": "0x0A22,45*3",
+      "encoding": "u16le ID + u8 count",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Same item-identity limitation; source order captured explicitly."
+    },
+    {
+      "domain": "Learned tech counts / singles / duals / triples",
+      "ds_slot": "0x0C68 / 0x0C6F / 0x0C76 / 0x0C85",
+      "steam_payload": "0x0AA9 / 0x0AB0 / 0x0AB7 / 0x0AC6",
+      "encoding": "7/7/15/15 u8 masks, MSB-first candidate",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "Every count equals single-mask popcount in all44. Dual/triple ownership bits and TP coupling not independently traced."
+    },
+    {
+      "domain": "Names",
+      "ds_slot": "0x0C98 + i*16; Epoch0x0D08",
+      "steam_payload": "0x0AD6 begins10 strings; first7 characters,8th Epoch,then Crono/Marle",
+      "encoding": "one-byte byte-length + UTF-8 bytes in this corpus",
+      "status": "observed_archive_structure",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "X12 Epoch length12 versus5 => +7 subsequent offsets. Parser must read lengths; general varint/long-name contract unknown."
+    },
+    {
+      "domain": "Roster / joined mask",
+      "ds_slot": "0x0D38..0x0D40 / 0x0D41",
+      "steam_payload": "R..R+8 / R+9; R=0x0B0F normally,0x0B16 inX12",
+      "encoding": "9 u8 IDs / u8 joined",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json",
+        "probe-summary.json"
+      ],
+      "limit": "All396 roster bytes use00..06 or80..86. Old8-byte vector at0xB10 omits first active member. Native party-order controls still required."
+    },
+    {
+      "domain": "Gold",
+      "ds_slot": "0x0D44 u32le",
+      "steam_payload": "R+0x0B (normally0x0B1A)",
+      "encoding": "candidate low24 little-endian; fullu32 interpretation unresolved",
+      "status": "unresolved_encoding",
+      "evidence": [
+        "archive-map.json",
+        "container-checks.json"
+      ],
+      "limit": "Fullu32 reaches201604164; low24 max308979. Upper byte duplicates timer upper byte in44/44 and rises acrossNG+ labels. Do not clamp or mask as a production rule."
+    },
+    {
+      "domain": "Save count",
+      "ds_slot": "0x0D48 u32le",
+      "steam_payload": "unknown",
+      "encoding": "unknown",
+      "status": "unknown",
+      "evidence": [
+        "archive-map.json"
+      ],
+      "limit": "No independently identified counterpart; do not confuse clear/cycle counts with save count."
+    },
+    {
+      "domain": "Timer / mirror",
+      "ds_slot": "0x0D4C u32le / 0x21E8 u32le",
+      "steam_payload": "R+0x0F (normally0x0B1E); mirror unknown",
+      "encoding": "candidate low24 seconds; fullu32 unresolved",
+      "status": "unresolved_encoding",
+      "evidence": [
+        "archive-map.json",
+        "container-checks.json"
+      ],
+      "limit": "Low24 runs1279s atfair to117076s atDreamsEnd; high byte duplicates gold high byte. No controlled time delta or mirror."
+    },
+    {
+      "domain": "Clear count / music / name-entry masks",
+      "ds_slot": "0x0D54 / 0x0D58 / 0x0D5A..0x0D5B",
+      "steam_payload": "R+0x13 / R+0x15 / R+0x17..0x18",
+      "encoding": "u16le/u16le/2u8 candidates",
+      "status": "candidate",
+      "evidence": [
+        "archive-map.json",
+        "extended-map-check.json"
+      ],
+      "limit": "Clear-count candidate allzero, so semantic evidence insufficient. Save RNG byte0xD57 counterpart unknown."
+    },
+    {
+      "domain": "Minimap discovery",
+      "ds_slot": "0x0D8A..0x2049",
+      "steam_payload": "0x0B4C+delta..0x1E0B+delta",
+      "encoding": "0x12C0-byte reserved candidate, allzero44/44",
+      "status": "zero_reserved_candidate",
+      "evidence": [
+        "extended-map-check.json"
+      ],
+      "limit": "Zero content cannot prove binding or active discovery; never overwrite DS discovery with these zeros."
+    },
+    {
+      "domain": "Save mode / world entrance",
+      "ds_slot": "0x204A / 0x2050 / 0x2052..0x2055",
+      "steam_payload": "0x1E0C+delta / 0x1E12+delta / 0x1E13+delta..0x1E16+delta",
+      "encoding": "modeu8, flagsu8, X*8/Y*8 u16le candidates",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "archive-map.json",
+        "extended-map-check.json"
+      ],
+      "limit": "For world maps, entrance matches primaryX/Y*8; field modes/working-copy timing not proved."
+    },
+    {
+      "domain": "Area registry",
+      "ds_slot": "0x209C..0x20AB",
+      "steam_payload": "0x1E56+delta..0x1E65+delta",
+      "encoding": "16-byte bitset candidate",
+      "status": "constant_init_candidate",
+      "evidence": [
+        "extended-map-check.json"
+      ],
+      "limit": "All44 exactly DS NewGame+ initializer; no observed discovery updates."
+    },
+    {
+      "domain": "Movie / music / Dojo / item / bestiary history",
+      "ds_slot": "0x20AC..0x2128",
+      "steam_payload": "no counterpart found; candidate omitted125-byte band between area registry and script block",
+      "encoding": "unknown",
+      "status": "unknown_or_omitted",
+      "evidence": [
+        "extended-map-check.json"
+      ],
+      "limit": "Do not relabel Steam0x1E66 as movie log: it instead tracksDS0x2129 NewGame bit. common.bin may hold global history; unresolved."
+    },
+    {
+      "domain": "Extended script state; Lost Sanctum / Vortex",
+      "ds_slot": "0x2129..0x2178",
+      "steam_payload": "0x1E66+delta..0x1EB5+delta",
+      "encoding": "80 index-alignedu8 candidate",
+      "status": "strong_archive_candidate",
+      "evidence": [
+        "extended-map-check.json"
+      ],
+      "limit": "Era0x2138=>Steam0x1E75; reveal0x2166=>0x1EA3; both DS predicates match44/44, as does NewGame bit. DS areas:0x2133=>0x1E70,0x2139..0x215A=>0x1E76..0x1E97,0x2167=>0x1EA4; exact dungeon consumers unknown."
+    },
+    {
+      "domain": "Arena",
+      "ds_slot": "0x2134..0x2137 masks;0x217C..0x21E7;0x21EC..0x21EF",
+      "steam_payload": "script placeholders0x1E71..0x1E74+delta; separateArena record not found",
+      "encoding": "unknown; feature absent per prior evaluation",
+      "status": "missing_feature_unmapped_storage",
+      "evidence": [
+        "extended-map-check.json",
+        "docs/research/other-versions-evaluation.md"
+      ],
+      "limit": "Preserve DS Arena in sidecar; highbit0x1E74 has Blackbird/shared use, so never zero whole byte."
+    },
+    {
+      "domain": "File-global title/NewGame unlock",
+      "ds_slot": "DSsettings0x7859",
+      "steam_payload": "common.bin and/or meta.bin; unknown",
+      "encoding": "unknown",
+      "status": "unknown",
+      "evidence": [
+        "container-checks.json"
+      ],
+      "limit": "No title unlock writes. Community archive recommends both files forNG+; not proof of which field controls it."
+    }
+  ],
+  "character_candidate_fields": [
+    {
+      "field": "id",
+      "ds_relative": "0x0",
+      "steam_relative": "0x0",
+      "encoding": "u8 (DS record begins4-byte ID storage)"
+    },
+    {
+      "field": "tech flags",
+      "ds_relative": "0x6",
+      "steam_relative": "0x3",
+      "encoding": "u8"
+    },
+    {
+      "field": "effective maxHP",
+      "ds_relative": "0x8",
+      "steam_relative": "0x4",
+      "encoding": "u16le"
+    },
+    {
+      "field": "currentHP",
+      "ds_relative": "0xa",
+      "steam_relative": "0x6",
+      "encoding": "u16le"
+    },
+    {
+      "field": "maxMP",
+      "ds_relative": "0xc",
+      "steam_relative": "0x8",
+      "encoding": "u16le"
+    },
+    {
+      "field": "currentMP",
+      "ds_relative": "0xe",
+      "steam_relative": "0xa",
+      "encoding": "u16le"
+    },
+    {
+      "field": "base maxHP",
+      "ds_relative": "0x10",
+      "steam_relative": "0xc",
+      "encoding": "u16le"
+    },
+    {
+      "field": "base stats",
+      "ds_relative": "0x12",
+      "steam_relative": "0xe",
+      "encoding": "7u8"
+    },
+    {
+      "field": "level",
+      "ds_relative": "0x19",
+      "steam_relative": "0x15",
+      "encoding": "u8"
+    },
+    {
+      "field": "EXP",
+      "ds_relative": "0x1c",
+      "steam_relative": "0x16",
+      "encoding": "u32le"
+    },
+    {
+      "field": "totalTP",
+      "ds_relative": "0x20",
+      "steam_relative": "0x1a",
+      "encoding": "u32le"
+    },
+    {
+      "field": "weapon",
+      "ds_relative": "0x32",
+      "steam_relative": "0x2c",
+      "encoding": "u16le"
+    },
+    {
+      "field": "armor",
+      "ds_relative": "0x34",
+      "steam_relative": "0x2e",
+      "encoding": "u16le"
+    },
+    {
+      "field": "helmet",
+      "ds_relative": "0x36",
+      "steam_relative": "0x30",
+      "encoding": "u16le"
+    },
+    {
+      "field": "accessory",
+      "ds_relative": "0x38",
+      "steam_relative": "0x32",
+      "encoding": "u16le"
+    },
+    {
+      "field": "next-levelEXP",
+      "ds_relative": "0x3a",
+      "steam_relative": "0x34",
+      "encoding": "u16le"
+    },
+    {
+      "field": "next-techTP",
+      "ds_relative": "0x3c",
+      "steam_relative": "0x36",
+      "encoding": "u16le"
+    },
+    {
+      "field": "growth baselines",
+      "ds_relative": "0x3e",
+      "steam_relative": "0x38",
+      "encoding": "6u8"
+    },
+    {
+      "field": "current stats",
+      "ds_relative": "0x44",
+      "steam_relative": "0x3e",
+      "encoding": "9u8"
+    }
+  ],
+  "container": {
+    "cipher": "Existing script: Blowfish-like16round CBC, 8-byte on-diskheader XOR fixed magic =>initialIV. No seed/schedule/tables in reports.",
+    "framing": {
+      "encrypted_size": 464,
+      "encrypted_sha256": "cfe8098a46da8f0c3ef9b0b526cb6805ec9dfc398f136d253efa2487fb25820c",
+      "payload_size": 456,
+      "json_length": 447,
+      "footer_u32le": 447,
+      "unclassified_bytes_before_footer": 5,
+      "slotInfos": 21,
+      "entry_values": [
+        "1,650,489,262",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    "slot_framing": "43 slots logical7882, transformed7888;X12 logical7889, transformed7896. Candidate align8(logical+4), then finalu32le logical length; intervening2/3/5bytes remain unclassified.",
+    "inner_checksum": "None identified; lengthfooter is not checksum proof. Slotprefix begins03, not DS byte-sum header. Executable validation trace required; do not reuse DS checksum.",
+    "common": {
+      "encrypted_size": 42,
+      "encrypted_sha256": "7c3dda2275ff758b23a651c569b56c6a0cb3d6184216cedb656b0bfab7b13978",
+      "transformed_size": 34,
+      "full_cipher_blocks": 4,
+      "untransformed_tail_bytes": 2,
+      "tail_identical_to_raw": true,
+      "recognized_length_footer": false
+    },
+    "key_save_files": "Executable pattern reported historically; no samples inarchive. Creation/necessity unresolved.",
+    "slot_naming": {
+      "status": "Public archive author claim; not locally runtime verified",
+      "manual_1_3": "save_00.bin/save_01.bin/save_02.bin",
+      "quicksave": "save_03.bin",
+      "manual_4": "save_20.bin",
+      "manual_5_20": "save_04.bin..save_19.bin",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2482326379"
+    },
+    "meta_listing": "21slotInfos entries, only savedTime strings. Entry-to-UI mapping/time encoding not controlled. File-only replacement guide and older regenerate-index anecdote do not establish that every converted replacement requires meta write. Prefer already-listed native template and prove whether preserved meta suffices. New slots likely need index entry (guess); do not generate one yet.",
+    "writer_contract": "Emit fresh output bundle; preserve other slots/common/meta by default. Only after proof, explicitly owned opt-in meta update changes chosenentry and necessary framing, preserves unknownentry fields and nonselected entries; fullfolder backup + hashguard + rollback journal for2file install. Fileoutside-slot exception separate from titleunlock;nevercopy archive common overowner file."
+  },
+  "decisions": {
+    "key_handling": {
+      "technical": "Static executable-derived material is not inherentlyper-user; embedding is technically possible. This does not establish distribution rights. No legal permission conclusion was researched.",
+      "recommendation": "Owner chooses explicit policy change: local read-only extractor from user-owned hash-allowlisted executable (or private extractedmaterial kept outside reports), no distributed game-derivedtables/seed pending distribution review. CLI first; browser would need explicit localexe selection/in-memory extraction, changing current saves-only UX. Never transmit executable or secretbytes.",
+      "owner_executable_record": [
+        "Steam app613830, buildID/branch/depot manifest and patchlevel",
+        "full executableSHA256 and byte length; PE architecture/timestamp/version metadata",
+        "hash/path of matched native-save snapshot and existing decryptscript; extraction offsets/signatures perbuild, not blindlyreused offsets"
+      ],
+      "unlocks": [
+        "Reproduce fresh44slot/meta decryption and compare hashes byteexact against archive; test common separately",
+        "Identify header/IV generation, length/footer/padding producer and actual integrity/checksum checks; verify inverseencrypt on unchangedbytes",
+        "Bind serializer/loader fieldwidths, gold/time/savecount, itemIDs/textcontract, dungeon/movie/Arena omissions",
+        "Trace meta slot-index/time writer, common and key.save_* consumers and global titleunlock. Executable alone does not establish runtime compatibility or native corpus provenance."
+      ]
+    },
+    "metadata_policy": "Default overwrite only a pre-existing listed native-template slot if runtime proves this works; explicit opt-in meta write only with settled schema/framing and exact chosen-entry ownership. common remains preserve-only.",
+    "cloud_safe_import_proposal": [
+      "Close game; wait for current synchronization tofinish; independently back up and hash the entire savefolder plus any Steam userdata metadata.",
+      "Disable per-game Steam Cloud and keep otherdevices from running game; close Steam before installing files.",
+      "Use normal native save in intended manualslot as template. Convert into separatefolder; review loss/ownership report; install with gameclosed and rollbackcopy. Do not attempt quicksave/free-field import atfirst.",
+      "Start with Cloud stilldisabled. Confirm listing, load, chapter/location/party/equipment/story, normal in-game save, quit and freshreload; snapshot/hash every emittedfile.",
+      "Keep Cloud disabled until tested migration procedure exists. If re-enabling later, retain backups and verify local generation survives nextlaunch/sync; never assume newesttimestamp wins or resolve conflictsautomatically."
+    ],
+    "cloud_evidence": "Valve documents before/after-session sync and per-game disable; this is a conservative proposed procedure, not a tested title-specific guarantee. https://partner.steamgames.com/doc/features/cloud",
+    "runtime_validation": "Preferred: owner-prepared pinned Windows/Proton machine for manual T2 then harness. CrossOver/Wine onmacOS is an untested alternative; no install/VM/Gatekeeper change authorized here. File-level checks and outboundDS/SNES emulator checks can proceed separately, but cannot closeSteam T2/T3. No remote host accessed.",
+    "content_policy": "Only manual world/save-point sources first. Autosave/quicksave locations unknown =>refuse until proven. Preserve DS Arena/minimap/history and unsupportednames inbound sidecars; do not promote broad Steam scriptflags by correlation alone."
+  },
+  "milestone_outline": [
+    {
+      "id": "Steam-A (proposed M36)",
+      "capability": "Pinned container and controlled corpus",
+      "done_when": "Executable/hash/buildrecord; freshdecryption; inversecipher; framedslot/meta parser; common/key.save/integrity/listing resolved by trace + nativecontrols. No extra-filewrites bydefault.",
+      "estimate_person_days": "3\u20136 plus input wait"
+    },
+    {
+      "id": "Steam-B (proposed M37)",
+      "capability": "Steam adapter -> canonical IR and bounded writer",
+      "done_when": "All tablecandidates, IDs/text, gold/time/count, locations/mode confirmed; loss/sidecar rules; explicit plans; opaque/unselectedbyte invariants.",
+      "estimate_person_days": "4\u20137"
+    },
+    {
+      "id": "Steam-C (proposed M38)",
+      "capability": "Paired corpus and T1 bothdirections",
+      "done_when": "Native early/mid/late/D6/NewGame+, names, savepoint/world, DSextras; pairedDS/SNES atsame checkpoints with residualdifferences classified; both roundtrips ownedstate exact. Existing44 uncontrolled saves remain supplemental. Expand across full supportedcorpus; do not reduce DefinitionofDone to5samples.",
+      "estimate_person_days": "4\u20138; full native campaign may exceed range"
+    },
+    {
+      "id": "Steam-D (proposed M39)",
+      "capability": "T2/T3 and safe import",
+      "done_when": "Eachsample lists/loads/control/save/freshreload, bothdirections; story/chests/battles/endings/NewGame+/Sanctum/Vortex/sidecar play; globalmetadata preservation and Cloudmigration evidence; newharness ifautomated.",
+      "estimate_person_days": "5\u201310 manual-first; automatedharness +5\u201310"
+    },
+    {
+      "id": "Steam-E (proposed M40)",
+      "capability": "Review and release integration",
+      "done_when": "Independent review; T0 with/withoutprivatefixtures; versionguards; CLI/report/operator docs; optional browsermultifile/exe UXseparately. Ownerauthorizes release.",
+      "estimate_person_days": "2\u20134; browser +3\u20135"
+    }
+  ],
+  "effort": "L; guess18\u201335 focused person-days for CLI/manual-first on accessible pinnedhost, excluding provisioning/inputwait/fullcorpus replay overrun; roughly4\u20137 workingweeks solo. Automatedharness adds5\u201310 days; browser adds3\u20135. No promised completiondate.",
+  "not_verified": [
+    "Fresh decrypt/re-encrypt or unchangedencrypted byteexact roundtrip",
+    "Any pinned Steam build or 44archive saves native/unmodified provenance",
+    "Per-field meanings from executable, exact itemIDs/equipment computations, full512event semantics",
+    "Gold/time widths/encoding, savecount, timer mirror, common andinner integrity",
+    "Meta necessity, UI-entry mapping/timestamps, slotcreation/key.save files/titleunlock",
+    "Any gameplay, fileimport, SteamCloud conflicts, CrossOver/Wine compatibility, T1 controllednativepair, T2/T3"
+  ],
+  "sources": [
+    {
+      "kind": "local",
+      "path": "docs/research/steam-save-decryption/"
+    },
+    {
+      "kind": "local",
+      "path": "docs/reference/file-format-ds.md"
+    },
+    {
+      "kind": "local",
+      "path": "docs/overview/mapping-matrix.md"
+    },
+    {
+      "kind": "local",
+      "path": "data/other_versions_evaluation.json (Steam evaluation and critique)"
+    },
+    {
+      "kind": "primary documentation",
+      "url": "https://partner.steamgames.com/doc/features/cloud",
+      "claim": "Cloud sync before/after sessions and per-game disable; <=200words derived inreport."
+    },
+    {
+      "kind": "primary archiveauthor report; not gamecode authority",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2482326379",
+      "claim": "Slot filenames and template replacement procedure; not proof of native schema."
+    },
+    {
+      "kind": "historical firsthand discussion; not currentbuild proof",
+      "url": "https://steamcommunity.com/app/613830/discussions/0/1693795812313915015/",
+      "claim": "Renaming/reinitializing savefolder helped oneuser; meta update requirement unresolved."
+    }
+  ],
+  "architecture_recommendation": "Separate outer container/crypto adapter, Steam payload adapter, canonical IR planners, bounded writer, and import orchestration. Add steam<->ds and steam<->snes directions through IR, reusing established item/story/sidecar policy only where Steam evidence confirms it. Avoid a mandatory raw-DS pivot that could lose Unicode or Steam-only data. Keep experimental read capability distinct from production write profiles; all ownership explicit."
+}

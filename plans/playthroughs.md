@@ -80,3 +80,14 @@ original source as template and is compared with the source and the next corpus 
 T2 alongside: `scripts/campaign_smoke.py` on all twelve pairs (`6F`–`D6`), both
 directions, world and field.
 
+
+## Optional title unlock (October 25)
+
+| Source | Direction | Play | Pass |
+|---|---|---|---|
+| M13 `c2-snes9-ngplus/input.save` (native finished file) | SNES → DS, `--unlock-new-game-plus` | Boot the title, select New Game+, start from converted slot 1 | Title offers New Game+; new cycle starts and carries the converted stats |
+| M13 `c1-ds2/frozen/clear-data.sav` (native finished file) | DS → SNES, `--unlock-new-game-plus` | Same on SNES | Same |
+| Same sources and locked templates, flag omitted | Both | Boot title/load menu | New Game+ remains absent |
+
+Sessions, screenshots and output saves belong to
+`local-data/runtime-probe/ngplus-unlock-20261025/work/`. No game-memory edits.

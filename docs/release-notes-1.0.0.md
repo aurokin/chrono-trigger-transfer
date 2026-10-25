@@ -9,8 +9,15 @@ in both directions. The default campaign profiles transfer story, location,
 party, characters, techniques, equipment, resources and shared inventory from a
 world-map or save-point save through counter `D6`, including New Game+ playthrough
 state. Each conversion patches one populated slot of the user's destination
-template and preserves other slots, unowned bytes and file-level settings.
+template and preserves other slots, unowned bytes and file-level settings by default.
 Restoration sidecars retain supported values that the other platform cannot hold.
+
+The optional `--unlock-new-game-plus` flag enables the destination title's New
+Game+ entry when the source file's valid title gate or selected slot's completion
+events prove a clear. It writes the file-level gate outside the selected slot,
+plus the DS settings checksum, and reports the proof and explicit file write.
+Without proof it warns and produces no save; already unlocked gates stay unchanged.
+[Operating details](implementation/operator-guide.md#optional-title-new-game-unlock).
 
 Python 3.13+ is required. The wheel has no runtime dependencies and contains the
 runtime JSON tables. The source archive also contains tests, schemas, curated
@@ -63,12 +70,10 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
 - DS-only content cannot run on SNES. Keep the restoration sidecar with the save
   for a return to DS. Restoration follows lineage, cycle and played-value rules;
   it is not a substitute for original backups.
-- Title-screen New Game+ unlocks belong to file-level settings and are not
-  transferred: a destination file that never finished the game shows no "New Game +"
-  entry, and its attract sequence after a soft reset can differ from a finished file's
-  (observed; the file-level settings bytes differ, cause not isolated). A converted SNES
-  New Game+ start with event `0x060=00` plays on DS through the opening to Manolia
-  Cathedral's save point with every other event equal to a native run.
+- The attract sequence after a soft reset can differ from a finished file's;
+  its cause is not isolated. A converted SNES New Game+ start with event `0x060=00`
+  plays on DS through the opening to Manolia Cathedral's save point with every
+  other event equal to a native run.
 - The M18 routes have no native replay with identical inputs.
 - Battle dodge does not use the stored Third Eye evade on either platform: both
   rebuild evade in battle (ROM traces); the dodge rate itself was not sampled. A stored derived stat that the

@@ -9,6 +9,10 @@
 - Transfer story, location, party, characters, techniques, equipment, resources
   and shared inventory. Keep restorable platform-only values in a JSON sidecar
   for the return trip. Optional profiles retain the destination's story.
+- Add the optional `--unlock-new-game-plus` title unlock in both directions and
+  automatic forward conversion, gated by source completion proof. It owns only
+  the target file title byte and required DS settings checksum; default behavior
+  stays byte-identical.
 - Supported evidence: Chrono Trigger (USA) on SNES and Chrono Trigger (USA)
   (En,Fr) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
   format. See [declared versions](data/declared_versions.json) for exact hashes

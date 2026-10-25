@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Reliability-phase gameplay (M11-M15, M18): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14) and t3-late-20261023/ (M18).",
+  "scope": "Reliability-phase gameplay (M11-M15, M18, M32): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32).",
   "results": [
     {
       "question": "M12 #3",
@@ -651,6 +651,32 @@
         "No complete new campaign or further ending replay",
         "Stats checked are levels, max HP and max MP; not every stored character field"
       ]
+    },
+    {
+      "question": "M32",
+      "date": "2026-10-25",
+      "direction": "snes-to-ds; French DS-to-SNES-to-DS restoration-file return",
+      "profile": "campaign",
+      "source": {
+        "corpus": "eot_magic:snes-raw",
+        "counter": "0x4D",
+        "french_corpus": "eu_french03:ds-raw"
+      },
+      "template": "eu_fair_pre:ds-raw (Arena); English early DS template (French return)",
+      "session": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title",
+      "played": "Title-menu Arena using converted slot: Marle and Lucca party dialogue, native introduction, merchant UI (no purchase), selected a flame smidge; opened its native status/training UI. French played return visits Gina, receives 200G, checks the menu name, saves and freshly reloads.",
+      "result_save": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/frozen/arena-note.sav",
+        "sha256": "eef2bb4941fdbd6e723947e2b0c96226bffd7f127d871d108bfb4a6d9ab34362",
+        "counter": "0x4D",
+        "save_count": 25
+      },
+      "checks": {
+        "arena": "Converted inventory, gold, names and techs exact in Arena; native save counter advances; main End of Time location preserved and qualified fresh reload passes. No Arena battle/training or post-reload monster consumer claimed.",
+        "french": "All eight full DS name records (128 bytes) exact after the played restoration-file return, native dialogue, save-count advance and fresh French reload. Gina dialogue does not substitute a character name.",
+        "record": "data/ds_europe_validation.json"
+      },
+      "passed": true
     }
   ]
 }

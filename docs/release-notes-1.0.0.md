@@ -35,8 +35,11 @@ the [MIT license](../LICENSE).
 
 ## Declared versions
 
-The evidence covers Chrono Trigger (USA) for SNES and Chrono Trigger (USA)
-(En,Fr) for DS. Exact ROM SHA-256 identities are in
+The evidence covers Chrono Trigger (USA) for SNES and Chrono Trigger (USA/Europe)
+(En,Fr) for DS. [M32 validation](implementation/european-ds-validation.md) adds
+EU native early/mid/late, New Game+ and French saves, cross-loads and gameplay.
+The DS codec reads the full 16-byte name field and native French accents; names
+SNES cannot represent use a reported destination fallback and restoration file. Exact ROM SHA-256 identities are in
 [declared_versions.json](../data/declared_versions.json); the converter itself
 reads save bytes, not ROMs, and does not detect the game's region or revision.
 Other regions, re-releases, revisions, ROM hacks and emulators remain unverified.
@@ -44,7 +47,7 @@ Selected-input name encoding clues now produce a `Version check:` warning on
 CLI stderr, in JSON reports and in the browser summary. It names the source or
 destination and the affected fields, without blocking conversion or claiming a
 proven region. Unsupported custom names or edited data can also trigger it.
-Compatible-looking names cannot authenticate a USA save; some
+Compatible-looking names cannot authenticate a supported save; some
 other versions write indistinguishable names and container markers.
 
 Qualified runtime evidence used RetroArch 1.22.2 (September 27, 2026 build),

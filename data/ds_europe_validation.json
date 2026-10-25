@@ -1,0 +1,950 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "milestone": "M32",
+  "status": "passed: native EU corpus, cross-loads, bidirectional T1/T2, converted T3, native USA/EU French codec and played exact-name sidecar return",
+  "rom_comparison": {
+    "record": "local-data/runtime-probe/versions-20261025/eu/findings.json",
+    "spans_identical": 300,
+    "nitrofs_files_identical": 10380,
+    "nitrofs_files_total": 10381,
+    "gameplay_tables_and_scripts_identical": true,
+    "differences": "Secure-area padding and relocated identical BIOS wrappers; three wireless constants; build date. No converter layout/version flag needed."
+  },
+  "native_corpus": [
+    {
+      "case": "fair_pre",
+      "direction": "USA-native-to-EU-native",
+      "counter": "0x03",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null,
+      "source": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576"
+      },
+      "region": "Europe YQUP revision 0"
+    },
+    {
+      "case": "mel6C",
+      "direction": "USA-native-to-EU-native",
+      "counter": "0x6C",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null,
+      "source": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a"
+      },
+      "region": "Europe YQUP revision 0"
+    },
+    {
+      "case": "srm_lavos_s1",
+      "direction": "USA-native-to-EU-native",
+      "counter": "0xD6",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "moved": "left:24",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null,
+      "source": {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce"
+      },
+      "region": "Europe YQUP revision 0"
+    },
+    {
+      "case": "native_ngplus",
+      "direction": "USA-native-to-EU-native",
+      "counter": "0x03",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null,
+      "source": {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+        "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4"
+      },
+      "region": "Europe YQUP revision 0"
+    }
+  ],
+  "cross_load": {
+    "case": "USA cross-load EU-written early",
+    "direction": "EU-native-to-USA-native",
+    "counter": "03",
+    "steps": {
+      "boot_regions": {
+        "events": "exact",
+        "locals": "exact",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "exact",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      },
+      "moved": "left:24",
+      "save_confirm_retries": 0,
+      "freeze": "kept",
+      "reload_regions": {
+        "events": "exact",
+        "locals": "exact",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "exact",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      }
+    },
+    "passed": true,
+    "failure": null
+  },
+  "paired_t1": {
+    "corpus_ids": [
+      "eu_fair_pre",
+      "eu_mel6C",
+      "eu_srm_lavos_s1",
+      "eu_french03"
+    ],
+    "result": "All four EU pairs pass bidirectional T1; French independent native early run has zero event residuals. Other EU points retain the USA ancestors residual sets."
+  },
+  "converted_t2": [
+    {
+      "case": "eu_fair_pre",
+      "direction": "snes-to-ds",
+      "counter": "0x03",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "eu_fair_pre",
+      "direction": "ds-to-snes",
+      "counter": "0x03",
+      "steps": {
+        "boot_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "eu_mel6C",
+      "direction": "snes-to-ds",
+      "counter": "0x6C",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "eu_mel6C",
+      "direction": "ds-to-snes",
+      "counter": "0x6C",
+      "steps": {
+        "boot_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "eu_srm_lavos_s1",
+      "direction": "snes-to-ds",
+      "counter": "0xD6",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "unexpected_differences",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "unexpected_differences",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "moved": "left:24",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "eu_srm_lavos_s1",
+      "direction": "ds-to-snes",
+      "counter": "0xD6",
+      "steps": {
+        "boot_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "moved": "left:24",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    }
+  ],
+  "new_game_plus_t2": [
+    {
+      "case": "eu-ngplus",
+      "direction": "ds-to-snes",
+      "counter": "0x03",
+      "steps": {
+        "boot_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "native rock availability recalculation: C282E1..C28320 clears 2857..285B, no rock accessories equipped",
+          "save_count": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "EU New Game+ return",
+      "direction": "snes-to-ds",
+      "counter": "03",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    }
+  ],
+  "new_game_plus_load_classification": {
+    "initial_failure": "ngplus-smoke/results.json: SNES tech relative offsets 40 and 43 changed 80 -> 00 on boot",
+    "rom_routine": "USA SNES C282E1..C28320 clears/rebuilds 2857..285B rock availability; saved 0458/045B correspond to observed 2858/285B. No rock accessory is equipped in the converted output.",
+    "rom_span_sha256": "5a6e82f4fbedc8fcfdfc53931a24296026f3463b43402735f6bf08a205ab02b9",
+    "reference": "local-data/references/dscotton-ct-disassembly/bank_C2.asm:12215",
+    "accepted_difference": "only exact two-byte comparison set; all other regions still must pass existing T2 rules",
+    "qualified_run": "local-data/runtime-probe/versions-20261025/m32/ngplus-smoke-qualified/results.json"
+  },
+  "unverified": [
+    "Wireless interoperability",
+    "Japanese DS/Super Famicom",
+    "Additional revisions and ROM hacks",
+    "Cross-platform CI (M29)"
+  ],
+  "french_t2": [
+    {
+      "case": "eu-french03",
+      "direction": "ds-to-snes",
+      "counter": "0x03",
+      "steps": {
+        "boot_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "EU French played sidecar return",
+      "direction": "snes-to-ds",
+      "counter": "03",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "all_eight_full_name_records_exact_after_snes_play_and_ds_reload": true
+      },
+      "passed": true,
+      "failure": null
+    }
+  ],
+  "native_french_evidence": "data/ds_french_name_validation.json",
+  "corpus_entries": [
+    {
+      "id": "eu_fair_pre",
+      "counter": "0x03",
+      "provenance": "Europe YQUP revision 0, native melonDS save and fresh reload, seeded from USA YQUE native corpus fair_pre. Exact source ancestry: data/ds_europe_validation.json. SNES counterpart remains USA.",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "15317d94e4f6a2ed9233e2863774bb7838e10ca57f45c5e2f321e44ea550d88a",
+      "save_kind": "world",
+      "version": "Europe YQUP revision 0",
+      "ancestry": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "slot": 1,
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "eu_mel6C",
+      "counter": "0x6C",
+      "provenance": "Europe YQUP revision 0, native melonDS save and fresh reload, seeded from USA YQUE native corpus mel6C. Exact source ancestry: data/ds_europe_validation.json. SNES counterpart remains USA.",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "c8b257aad6c3c20e03508e3310197c6fd1b393f02d8a060779ae2fc181a2324a",
+      "save_kind": "world",
+      "version": "Europe YQUP revision 0",
+      "ancestry": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "slot": 1,
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "save_kind": "world"
+      }
+    },
+    {
+      "id": "eu_srm_lavos_s1",
+      "counter": "0xD6",
+      "provenance": "Europe YQUP revision 0, native melonDS save and fresh reload, seeded from USA YQUE native corpus srm_lavos_s1. Exact source ancestry: data/ds_europe_validation.json. SNES counterpart remains USA.",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-srm_lavos_s1/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "894b0ae3c0aa1e4f0cb1c3950c52acc6c59157ca710a437f7b6fc867a775f804",
+      "save_kind": "field",
+      "version": "Europe YQUP revision 0",
+      "ancestry": {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "slot": 1,
+        "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+        "save_kind": "field"
+      }
+    },
+    {
+      "id": "eu_french03",
+      "counter": "0x03",
+      "provenance": "Europe YQUP revision 0, native French new game from erased cartridge, six-letter default Chrono and native accented Lucca éèêëœç, normal save/freeze and fresh reload. Independent native input replay on USA and EU; data/ds_french_name_validation.json.",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+      "slot": 1,
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "version": "Europe YQUP revision 0",
+      "save_kind": "world"
+    },
+    {
+      "id": "eu_native_ngplus",
+      "counter": "0x03",
+      "platform": "ds-raw",
+      "version": "Europe YQUP revision 0",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "4f9a5585fc220640d7feac3460fffffd5dbff69194760bd21f48641d80f21a5e",
+      "save_kind": "world",
+      "provenance": "Native EU movement, save and fresh reload; seeded from native USA M13 c3-ds/frozen/ngplus-world.sav (Lavos, Beyond Time, New Game+ control). Ancestry and checks in data/ds_europe_validation.json."
+    },
+    {
+      "id": "usa_french03",
+      "counter": "0x03",
+      "platform": "ds-raw",
+      "provenance": "Native new game from erased cartridge, same recorded frame-exact native naming inputs replayed on each owner-dumped ROM. Complete eight-record fresh reload comparison is recorded in usa-french-qualified-result.json under the M32 scratch directory.",
+      "path": "local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+      "slot": 1,
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "version": "USA YQUE revision 0",
+      "save_kind": "world"
+    }
+  ],
+  "checks": {
+    "record": "local-data/runtime-probe/versions-20261025/m32/final-checks.json",
+    "all_exit_codes": 0,
+    "ruff": "passed",
+    "basedpyright": "passed",
+    "xenon": "passed",
+    "pytest_private": {
+      "passed": 3924,
+      "skipped": 5,
+      "statement_coverage": 100,
+      "branch_coverage": 100
+    },
+    "pytest_without_private": {
+      "passed": 2758,
+      "skipped": 1171,
+      "statement_coverage": 100,
+      "branch_coverage": 100
+    },
+    "release": {
+      "passed": 1040,
+      "failed": 0,
+      "unavailable": 0,
+      "complete": true,
+      "refrozen": false
+    },
+    "version_identity_sweep": {
+      "checked_slots": 203,
+      "warnings": 0,
+      "paired_points": 55,
+      "unpaired_entries": 93
+    },
+    "t1_module": {
+      "passed": 513,
+      "skipped": 3
+    },
+    "test_fixture_correction": "Choose earliest/latest templates by story counter; Third Eye test by explicit D6 ID, rather than corpus list order.",
+    "documentation_links": {
+      "checked": 1688,
+      "broken": 0,
+      "record": "local-data/runtime-probe/versions-20261025/m32/final-docs-link-check.json"
+    }
+  },
+  "t3": {
+    "written_question": "plans/playthroughs.md: European DS and French names (M32, October 25)",
+    "arena": {
+      "source_corpus_id": "eot_magic",
+      "source_direction": "snes-to-ds",
+      "conversion_report": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-eot.report.json",
+        "sha256": "806cf11f0d8b6c171816eeaa822ec9bae06b6ab07a29d45186b894894ce50053"
+      },
+      "converted_save": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-eot.sav",
+        "sha256": "ecf06f2a10cd9457dd119f9cd9aa2dd5558395c4a6b09c63d3fd84868c81e1d6"
+      },
+      "field_boot_session": "local-data/runtime-probe/versions-20261025/m32/eu-t3-eot",
+      "session": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title",
+      "map": "0x29B",
+      "played": "Title-menu Arena using converted slot: Marle and Lucca party dialogue, native introduction, merchant UI (no purchase), selected a flame smidge; opened its native status/training UI.",
+      "converted_inventory_gold_names_techs_exact_in_arena": true,
+      "capture": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/captures/arena-after-intro/capture.json",
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0006-game-261025-154945.png",
+          "sha256": "18558192f15bf447047e6829c8c448f98ed17af7dff8725b496ce4fa0716e6c1"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0014-game-261025-155328.png",
+          "sha256": "4af577f819a97d7bac8c90e27b4ab408bf711934abc4592e844ccd9439a5419e"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0015-game-261025-155345.png",
+          "sha256": "1fc0b2f4415fdc367145592135b68c44d845b4d68ca1e77ab5ea87eb24f8bbca"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0051-game-261025-162553.png",
+          "sha256": "2ae2ccd097ab875aebeee836d5fd6d6489c4bfb40cca9509d2f991db9d5c03aa"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0058-game-261025-163022.png",
+          "sha256": "5f3bdcac5da812c3bc6334981fb0de68d4f14b9d03340c19cbb3b839f4e10b66"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0077-game-261025-163642.png",
+          "sha256": "cc25e24aeb8f97db4d9b86aacb6a524a8bf5965daa8a0fae05fe72ac234a059b"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0078-game-261025-163703.png",
+          "sha256": "588096f6b574500159a4ce7476022953798d077028b1d829d1e37c9761c2a976"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0079-game-261025-163739.png",
+          "sha256": "9c586f99ad583022b330d0927a50d685d34b0b67c5a53329930803f0fa49c8f9"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/screenshots/0080-game-261025-163842.png",
+          "sha256": "097d55de494a80514e903cee80347fbf48e42aace444d203d4fd6d55f538fa01"
+        }
+      ],
+      "save_reload": {
+        "save": {
+          "label": "arena-note",
+          "epoch": 1792967926.943071,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/frozen/arena-note.sav",
+          "sha256": "eef2bb4941fdbd6e723947e2b0c96226bffd7f127d871d108bfb4a6d9ab34362",
+          "slot": 1,
+          "save_count": 25,
+          "baseline": "input",
+          "baseline_sha256": "ecf06f2a10cd9457dd119f9cd9aa2dd5558395c4a6b09c63d3fd84868c81e1d6",
+          "status": "GET_STATUS PAUSED melonDS DS,game,crc32=17a0c59d,frame=19286",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-title/frozen/arena-note-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-arena-reload",
+          "capture": "boot-0",
+          "regions": {
+            "events": "exact",
+            "locals": "unexpected_differences",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "unexpected_differences",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "passed": false
+        },
+        "qualified_reload_passed": true,
+        "regions": {
+          "events": "exact",
+          "locals": "unexpected_differences",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "unexpected_differences",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "save_semantics": "Native Arena save point (far right): count 24->25; selected slot checksum valid, other slots unchanged, main End of Time location preserved. Fresh normal Adventure load qualified under the existing DS field-load rules. Monster status was viewed before saving; no Arena battle, completed training or post-reload Arena monster consumer is claimed."
+    },
+    "french_return": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue",
+      "reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue-reload",
+      "played": "French Gina pocket-money dialogue and 200G receipt, from the played SNES-sidecar return; no name substitution in this dialogue",
+      "save": {
+        "freeze": {
+          "label": "gina-dialogue",
+          "epoch": 1792967517.16359,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue/frozen/gina-dialogue.sav",
+          "sha256": "0ff6fa2c6c206bd791ed2e9e2693ed58dcab12689bdc675af58d90b0172efc79",
+          "slot": 1,
+          "save_count": 5,
+          "baseline": "input",
+          "baseline_sha256": "5d5a6cdb9a3e5986c154f9aba24ab60420388b8d755f1535c2d6d93aa0476e98",
+          "status": "GET_STATUS PAUSED melonDS DS,game,crc32=17a0c59d,frame=5229",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue/frozen/gina-dialogue-inputs.jsonl"
+        }
+      },
+      "reload": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "qualified_reload_passed": true,
+      "reload_regions": {
+        "events": "exact",
+        "locals": "exact",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "exact",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      },
+      "all_eight_full_name_records_exact": true,
+      "screenshots": [
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue/screenshots/0008-game-261025-162642.png",
+          "sha256": "c41b37ef13cedb2b89839638dec66c5bfe0a37d29839f55b353d8dbe027d9f1e"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue/screenshots/0009-game-261025-162700.png",
+          "sha256": "652551d1ad32b2e1fa3a1e0a3228102f8f35f6a0c901bfe2df0d9e5ab1a8c0fc"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue/screenshots/0010-game-261025-162716.png",
+          "sha256": "d82ffc64e9a71d4a43da1660b941d8c26962650a681e91660d783258ed4fa29a"
+        },
+        {
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-t3-french-dialogue/screenshots/0015-game-261025-163100.png",
+          "sha256": "133b89f988dc7273ab279d9e349e23ae5f37e82475fdd4a4922b61e457c7a4cb"
+        }
+      ]
+    },
+    "passed": true
+  },
+  "retained_failed_attempts": [
+    "Initial French firmware option used an unsupported value, corrected to fr in a new session.",
+    "Initial erased-cartridge menu inputs did not clear the first-use tutorial; UNUSED header rejected, replayed and qualified native saves used instead.",
+    "NG+ strict SNES load comparison retained before exact rock-availability qualification.",
+    "EU automatic world entry refused the USA-ROM navigation guard; manual native input used. DS-only map navigation helper is not qualified and no runtime guard was changed.",
+    "Save inputs during transition/outside a save point did not advance the counter; harness correctly refused freezing. Final records have the actual +1 game-written counter."
+  ],
+  "sessions": {
+    "active_owned_sessions": 0,
+    "assigned_ports_free": {
+      "55880": true,
+      "55881": true,
+      "55882": true,
+      "55883": true,
+      "55884": true,
+      "55885": true,
+      "55886": true,
+      "55887": true,
+      "55888": true,
+      "55889": true
+    },
+    "method": "Every owned emulator stopped by runtime harness; all owned process.json files audited, UDP bind checks on assigned ports. Failed attempts retained."
+  }
+}

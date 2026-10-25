@@ -1,19 +1,59 @@
 {
   "version": 1,
-  "date": "2026-10-17",
-  "scope": "Game and emulator versions the release evidence covers (M10). The converter reads save files only; it never reads a ROM. Other regions, revisions and emulators are unverified.",
+  "date": "2026-10-25",
+  "scope": "Game and emulator versions covered by release evidence (M10 and M32). The converter reads saves only and cannot authenticate a ROM region. Japanese versions, other revisions and ROM hacks remain unverified.",
   "games": [
-    {"platform": "snes", "title": "Chrono Trigger (USA)", "file": "Chrono Trigger (USA) [SNES].sfc", "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"},
-    {"platform": "ds", "title": "Chrono Trigger (USA) (En,Fr)", "file": "Chrono Trigger (USA) (En,Fr) [NDS].nds", "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"}
+    {
+      "platform": "snes",
+      "title": "Chrono Trigger (USA)",
+      "file": "Chrono Trigger (USA) [SNES].sfc",
+      "sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9"
+    },
+    {
+      "platform": "ds",
+      "title": "Chrono Trigger (USA) (En,Fr)",
+      "file": "Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5"
+    },
+    {
+      "platform": "ds",
+      "title": "Chrono Trigger (Europe) (En,Fr)",
+      "file": "Chrono Trigger (Europe) (En,Fr).nds",
+      "game_code": "YQUP",
+      "revision": 0,
+      "sha256": "89809681bc0210a5d973d84110104bc138bce60048d394d42d2a1dcb6a404b2e",
+      "evidence": "data/ds_europe_validation.json"
+    }
   ],
   "emulators": [
-    {"role": "frontend", "name": "RetroArch", "version": "1.22.2 (built September 27, 2026)", "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"},
-    {"role": "ds core", "name": "melonDS DS", "version": "1.2.0", "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2"},
-    {"role": "snes core", "name": "Snes9x", "version": "1.63 fae2fea", "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6", "identity": "data/snes9x_pinned_core_identity.json"}
+    {
+      "role": "frontend",
+      "name": "RetroArch",
+      "version": "1.22.2 (built September 27, 2026)",
+      "sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+    },
+    {
+      "role": "ds core",
+      "name": "melonDS DS",
+      "version": "1.2.0",
+      "sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2"
+    },
+    {
+      "role": "snes core",
+      "name": "Snes9x",
+      "version": "1.63 fae2fea",
+      "sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+      "identity": "data/snes9x_pinned_core_identity.json"
+    }
   ],
-  "save_formats": ["SNES raw .srm (8 KB, 3 slots)", "DS raw .sav", "DS .dsv wrapper (forward template only)"],
+  "save_formats": [
+    "SNES raw .srm (8 KB, 3 slots)",
+    "DS raw .sav",
+    "DS .dsv wrapper (forward template only)"
+  ],
   "evidence": [
     "docs/implementation/campaign-differential-validation.md (T1 and T2 with exactly these files, October 16-17)",
-    "data/runtime_harness_qualification.json"
+    "data/runtime_harness_qualification.json",
+    "data/ds_europe_validation.json (M32 ROM equivalence, native corpus, differential, load and gameplay)"
   ]
 }

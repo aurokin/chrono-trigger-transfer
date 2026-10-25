@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-23",
+  "updated": "2026-10-25",
   "purpose": "Sample corpus for milestone M2 (plans/process.md): native game-written saves at known story points. Paired points hold one native save per platform at the same story counter from independent playthroughs; unpaired saves have no counterpart yet. Raw saves stay under ignored local-data/; this manifest records their hashes. Slot numbers are 1-based. save_kind uses the campaign world-save rule (planners/campaign_story.py CAMPAIGN_ZERO_EVENTS).",
   "points": [
     {
@@ -868,6 +868,96 @@
         "slot": 1,
         "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
         "save_kind": "field"
+      }
+    },
+    {
+      "id": "eu_fair_pre",
+      "counter": "0x03",
+      "provenance": "Europe YQUP revision 0, native melonDS save and fresh reload, seeded from USA YQUE native corpus fair_pre. Exact source ancestry: data/ds_europe_validation.json. SNES counterpart remains USA.",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "15317d94e4f6a2ed9233e2863774bb7838e10ca57f45c5e2f321e44ea550d88a",
+        "save_kind": "world",
+        "version": "Europe YQUP revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "slot": 1,
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "save_kind": "world"
+        }
+      }
+    },
+    {
+      "id": "eu_mel6C",
+      "counter": "0x6C",
+      "provenance": "Europe YQUP revision 0, native melonDS save and fresh reload, seeded from USA YQUE native corpus mel6C. Exact source ancestry: data/ds_europe_validation.json. SNES counterpart remains USA.",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+        "slot": 1,
+        "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "c8b257aad6c3c20e03508e3310197c6fd1b393f02d8a060779ae2fc181a2324a",
+        "save_kind": "world",
+        "version": "Europe YQUP revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "slot": 1,
+          "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+          "save_kind": "world"
+        }
+      }
+    },
+    {
+      "id": "eu_srm_lavos_s1",
+      "counter": "0xD6",
+      "provenance": "Europe YQUP revision 0, native melonDS save and fresh reload, seeded from USA YQUE native corpus srm_lavos_s1. Exact source ancestry: data/ds_europe_validation.json. SNES counterpart remains USA.",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+        "slot": 1,
+        "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "894b0ae3c0aa1e4f0cb1c3950c52acc6c59157ca710a437f7b6fc867a775f804",
+        "save_kind": "field",
+        "version": "Europe YQUP revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+          "slot": 1,
+          "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+          "save_kind": "field"
+        }
+      }
+    },
+    {
+      "id": "eu_french03",
+      "counter": "0x03",
+      "provenance": "Europe YQUP revision 0, native French new game from erased cartridge, six-letter default Chrono and native accented Lucca éèêëœç, normal save/freeze and fresh reload. Independent native input replay on USA and EU; data/ds_french_name_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+        "slot": 1,
+        "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+        "version": "Europe YQUP revision 0",
+        "save_kind": "world"
       }
     }
   ],
@@ -1780,6 +1870,28 @@
       "path": "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
       "slot": 1,
       "sha256": "34f303b5caa215467ff3c1773934a4a8a77dbe12bd92811dd46fda9ba5f75a57",
+      "save_kind": "world"
+    },
+    {
+      "id": "eu_native_ngplus",
+      "counter": "0x03",
+      "platform": "ds-raw",
+      "version": "Europe YQUP revision 0",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "4f9a5585fc220640d7feac3460fffffd5dbff69194760bd21f48641d80f21a5e",
+      "save_kind": "world",
+      "provenance": "Native EU movement, save and fresh reload; seeded from native USA M13 c3-ds/frozen/ngplus-world.sav (Lavos, Beyond Time, New Game+ control). Ancestry and checks in data/ds_europe_validation.json."
+    },
+    {
+      "id": "usa_french03",
+      "counter": "0x03",
+      "platform": "ds-raw",
+      "provenance": "Native new game from erased cartridge, same recorded frame-exact native naming inputs replayed on each owner-dumped ROM. Complete eight-record fresh reload comparison is recorded in usa-french-qualified-result.json under the M32 scratch directory.",
+      "path": "local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+      "slot": 1,
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "version": "USA YQUE revision 0",
       "save_kind": "world"
     }
   ]

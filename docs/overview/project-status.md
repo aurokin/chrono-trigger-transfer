@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 24, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
+Updated October 25, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
 [Milestones](../../plans/project-completion.md)
 
 **Campaign transport is the default and passes the paired differential and load smoke
@@ -8,6 +8,13 @@ through `D6`; all milestones M1–M18 are complete.**
 The implementation patches a selected template slot in either direction. By default the
 campaign profiles carry the source's story, location and party with the player state; the
 `*.default` profiles keep the template's.
+
+USA SNES and USA/European DS (English/French, revision 0) are validated.
+[M32 evidence](../implementation/european-ds-validation.md) records ROM equivalence,
+native EU saves and cross-loads, bidirectional differential/load checks and gameplay.
+The DS name codec now reads all 16 bytes and native French accents; unrepresentable
+reverse names keep the destination spelling and return exactly through the sidecar.
+Japanese versions and other revisions remain unverified.
 
 ## Implemented capabilities
 

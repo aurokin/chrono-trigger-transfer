@@ -276,14 +276,18 @@ and `local-data/runtime-probe/web-20261025/` (engine contract: `contract.md`).
 Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided images:
 `data/version_assets.json`.
 
-- [ ] **M32 European DS.** Step 1: diff the EU (YQUP) and USA (YQUE) ROMs and hash every
-  routine the DS evidence cites; carry evidence over where identical, trace what differs.
-  Then an EU native corpus, T1/T2/T3 as in the evaluation's outline. *Step 1 done (Oct 25):* all
-  300 cited DS evidence spans match at the same addresses; 10,380 of 10,381 NitroFS files
-  identical; code differs only in secure-area padding and three wireless constants
-  (`local-data/runtime-probe/versions-20261025/eu/report.md`). It also found a DS name gap
-  that affects USA French mode today: keyboard codes `85 02..85 30` (accented letters) and
-  six-letter names (default "Chrono") beyond the 10 bytes the converter reads.
+- [x] **M32 European DS.** Done October 25 on the implementation branch; lead review/merge
+  remains. All 300 cited USA/EU DS spans, gameplay tables and scripts match. Added native
+  EU early/mid/late, New Game+ and French saves with explicit USA ancestry, cross-loads,
+  bidirectional T1/T2, and converted EU dialogue/Arena play with save/fresh reload. The DS
+  codec maps all 47 French keyboard codes and reads/writes the full 16-byte name record;
+  native entry has six positions. Reverse names outside SNES's five-glyph table preserve
+  the target spelling, report a loss and return exactly through the sidecar. Native USA/EU
+  French saves and the played restoration-file return prove all eight name records.
+  Evidence: [European DS validation](../docs/implementation/european-ds-validation.md),
+  `data/ds_europe_validation.json`, `data/ds_french_name_validation.json`; private report
+  `local-data/runtime-probe/versions-20261025/m32/report.md`. Release remains 1,040 pass,
+  complete without re-freezing; both T0 suites retain 100% statement/branch coverage.
 - [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;

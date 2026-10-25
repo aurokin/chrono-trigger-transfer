@@ -54,9 +54,11 @@ under 80 lines. Dated handoffs from before the process change are in
 1. **M29:** the GitHub CI workflow is disabled (not only manual); the user re-enables it
    (or allows `gh workflow enable ci.yml`), then run it once on master: Linux, macOS,
    Windows.
-2. **Release:** the user's call (tag, build, publish). The repository is private:
-   hosting the page (GitHub Pages needs a public repository or a paid plan) and the
-   outside links (`web/assets/site-links.js`, empty) are the user's decision.
+2. **Release:** the user's call (tag, build, publish). The page is live on Vercel
+   (user's host): <https://chrono-trigger-save-transport.vercel.app>, project
+   `chrono-trigger-save-transport`; redeploy steps in `docs/implementation/web-page.md`
+   (token via `with-secret vercel`). The repository stays private; outside links in
+   `web/assets/site-links.js` are empty.
 3. **Lead review:** integrate the optional title unlock branch after reviewing
    `local-data/runtime-probe/ngplus-unlock-20261025/work/report.md`.
 4. **Later:** more game versions (battery saves only).

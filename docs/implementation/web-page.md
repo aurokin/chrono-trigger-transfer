@@ -145,3 +145,22 @@ CDN loading, or downloads. Runtime load time and heap measurements depend on the
 browser, network, cache state, and device; JavaScript heap alone excludes much of
 WebAssembly memory. The private engine report records the measured environment
 and evidence without distributing saves.
+
+## Current hosting (Vercel)
+
+Since October 25, 2026 the page is served by Vercel as the static project
+`chrono-trigger-save-transport` (production URL
+<https://chrono-trigger-save-transport.vercel.app>). There is no build step on Vercel:
+the deploy uploads the assembled site. To redeploy from a checkout:
+
+```sh
+uv run python scripts/build_web.py
+rsync -a --delete --exclude .vercel dist-web/ local-data/deploy/chrono-trigger-save-transport/
+cd local-data/deploy/chrono-trigger-save-transport
+with-secret vercel -- vercel deploy          # preview (behind Vercel login)
+with-secret vercel -- vercel deploy --prod   # production, after review
+```
+
+`local-data/deploy/` is git-ignored and holds the Vercel project link (`.vercel/`).
+The Vercel token is read through the owner's secret wrapper; it is never stored in the
+repository.

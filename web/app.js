@@ -1,0 +1,696 @@
+// Page logic for Chrono Trigger Save Transport.
+// Talks to the converter only through the engine contract (window.SaveEngine, or
+// window.MockSaveEngine with ?mock=1). Files are read into memory, handed to the engine,
+// and results are offered as downloads; nothing is sent anywhere.
+"use strict";
+
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const useMock = params.get("mock") === "1";
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+
+  const PLATFORM_NAME = { snes: "SNES", ds: "DS" };
+  const SAVE_EXTENSIONS = [".srm", ".sav", ".dsv"];
+  const MEMBER_COLORS = ["#c0841a", "#5b6ee1", "#2f9e8f", "#c4567a", "#7a5bd1", "#6e8f2f"];
+  const MOVED_LABELS = {
+    story: "Story and events",
+    location: "Place",
+    party: "Party members",
+    characters: "Characters and levels",
+    techniques: "Techniques",
+    equipment: "Equipment",
+    inventory: "Items",
+    "key items": "Key items",
+    gold: "Gold",
+    "play time": "Play time",
+  };
+
+  const newSave = () => ({ file: null, bytes: null, info: null, error: null, slot: null });
+
+  const state = {
+    engine: null,
+    engineState: "loading", // "loading" | "ready" | "error"
+    engineStage: null,
+    saves: { source: newSave(), destination: newSave() },
+    sidecar: null, // { bytes, filename }
+    busy: false,
+    objectUrls: [],
+  };
+
+  const otherRole = (role) => (role === "source" ? "destination" : "source");
+  // Where a save currently sits (files can be swapped while being read), or null once replaced.
+  const roleOf = (save) => ["source", "destination"].find((role) => state.saves[role] === save) ?? null;
+  const hasSaveExtension = (name) => SAVE_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext));
+  const isSidecarName = (name) => name.toLowerCase().endsWith(".json");
+  const platformOf = (role) => state.saves[role].info?.platform ?? null;
+
+  const formatSize = (bytes) =>
+    bytes < 1024 ? `${bytes} bytes` : `${Math.round(bytes / 1024).toLocaleString("en-US")} KB`;
+
+  function announce(message) {
+    const region = $("#announcer");
+    region.textContent = "";
+    // A fresh text node after clearing makes screen readers repeat identical messages.
+    window.setTimeout(() => { region.textContent = message; }, 50);
+  }
+
+  // ---------- Engine ----------
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error(`Could not load ${src}.`));
+      document.head.append(script);
+    });
+  }
+
+  // The mock is used only when asked for with ?mock=1, never as a silent fallback:
+  // a fake engine must not hand a player a fake save.
+  async function obtainEngine() {
+    if (useMock) {
+      await loadScript("mock-engine.js");
+      return window.MockSaveEngine;
+    }
+    if (!window.SaveEngine) await loadScript("engine.js");
+    if (!window.SaveEngine) throw new Error("engine.js loaded but did not define window.SaveEngine.");
+    return window.SaveEngine;
+  }
+
+  const STAGE_MESSAGES = {
+    runtime: "Getting the converter ready. The first visit takes a few seconds; you can choose your files now.",
+    package: "Almost ready: setting up the converter.",
+  };
+
+  function showProgress({ stage, fraction }) {
+    $("#engine-bar-fill").style.width = `${Math.max(4, Math.round(fraction * 100))}%`;
+    if (stage !== state.engineStage && STAGE_MESSAGES[stage]) {
+      state.engineStage = stage;
+      $("#engine-message").textContent = STAGE_MESSAGES[stage];
+    }
+  }
+
+  async function startEngine() {
+    try {
+      state.engine = await obtainEngine();
+      await state.engine.load(showProgress);
+      state.engineState = "ready";
+      $("#engine-message").textContent = "Converter ready. Everything runs here on your computer.";
+      if (state.engine.version) $("#version").textContent = `Version ${state.engine.version}`;
+      for (const role of ["source", "destination"]) {
+        const save = state.saves[role];
+        if (save.bytes && !save.info && !save.error) inspect(role);
+      }
+    } catch (error) {
+      state.engineState = "error";
+      $("#engine-message").textContent =
+        "The converter couldn't start. Check your internet connection and reload the page. " +
+        "(The first visit downloads the converter itself; your saves are never sent anywhere.)";
+      $("#engine-error-detail").textContent = String(error?.stack ?? error);
+      $("#engine-error").hidden = false;
+    }
+    $("#engine-status").dataset.state = state.engineState;
+    render();
+  }
+
+  // ---------- Files ----------
+
+  async function acceptFiles(role, fileList) {
+    const files = [...fileList];
+    const sidecar = files.find((file) => isSidecarName(file.name));
+    const saves = files.filter((file) => !isSidecarName(file.name));
+    if (sidecar) {
+      await attachSidecar(sidecar);
+      $("#options").open = true;
+      announce(`Added ${sidecar.name} as the restoration file, under More options.`);
+    }
+    if (saves[0]) await acceptSave(role, saves[0]);
+    // Two saves dropped together: the second fills the other box if it is still empty.
+    if (saves[1] && !state.saves[otherRole(role)].file) await acceptSave(otherRole(role), saves[1]);
+  }
+
+  async function acceptSave(role, file) {
+    const save = { ...newSave(), file };
+    state.saves[role] = save;
+    clearResult();
+    if (!hasSaveExtension(file.name)) {
+      save.error = { title: "Not a save file.", message: "Choose a file ending in .srm (SNES), .sav or .dsv (DS)." };
+    } else {
+      try {
+        save.bytes = new Uint8Array(await file.arrayBuffer());
+      } catch {
+        save.error = { title: "Couldn't open this file.", message: "Check that it is still there and try again." };
+      }
+    }
+    const current = roleOf(save);
+    if (!current) return;
+    buildSlots(current);
+    render();
+    if (save.bytes && state.engineState === "ready") await inspect(current);
+  }
+
+  async function inspect(startRole) {
+    const save = state.saves[startRole];
+    let info;
+    try {
+      info = await state.engine.inspect({ bytes: save.bytes, filename: save.file.name });
+    } catch (error) {
+      info = { ok: false, error: `Something went wrong while reading it (${error?.message ?? error}).` };
+    }
+    const role = roleOf(save);
+    if (!role) return; // a newer file replaced this one meanwhile
+    if (info.ok) {
+      save.info = info;
+      const usable = info.slots.filter((slot) => !slotProblem(role, slot));
+      // Pick the only usable slot to continue from; the slot to replace is always the player's choice.
+      if (role === "source" && usable.length === 1) save.slot = usable[0].index;
+      announce(`${save.file.name}: ${PLATFORM_NAME[info.platform]} save. ${usableSummary(role, info.slots)}`);
+    } else {
+      save.error = { title: "Can't use this file.", message: info.error };
+    }
+    buildSlots(role);
+    render();
+  }
+
+  async function attachSidecar(file) {
+    clearResult();
+    try {
+      state.sidecar = { bytes: new Uint8Array(await file.arrayBuffer()), filename: file.name };
+    } catch {
+      state.sidecar = null;
+      announce(`${file.name} couldn't be opened.`);
+    }
+    render();
+  }
+
+  // ---------- Slots ----------
+
+  function slotProblem(role, slot) {
+    if (slot.state === "empty") {
+      return role === "source" ? "Empty." : "Empty. Make a normal in-game save in this slot first.";
+    }
+    if (slot.state === "invalid") return "Can't be read: this slot's data is damaged.";
+    if (role === "source" && !slot.campaignSource.ok) {
+      if (!["world", "save point"].includes(slot.location)) {
+        return "Not saved on the world map or at a save point. Load it in the game, save at one of those, then choose the file again.";
+      }
+      return slot.campaignSource.problems.join(" ") || "This slot can't be continued from.";
+    }
+    return null;
+  }
+
+  function usableSummary(role, slots) {
+    const usable = slots.filter((slot) => !slotProblem(role, slot)).length;
+    if (usable === 0) return "None of its slots can be used.";
+    return usable === slots.length ? "All 3 slots can be used." : `${usable} of 3 slots can be used.`;
+  }
+
+  const placeLabel = (location) =>
+    location === "world" ? "World map" : location === "save point" ? "Save point" : "Elsewhere";
+
+  function memberMark(name, index) {
+    const member = document.createElement("span");
+    member.className = "member";
+    const mark = document.createElement("span");
+    mark.className = "member-mark";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = [...name][0]?.toUpperCase() ?? "?";
+    const hue = [...name].reduce((sum, ch) => sum + ch.codePointAt(0), index) % MEMBER_COLORS.length;
+    mark.style.setProperty("--mark", MEMBER_COLORS[hue]);
+    member.append(mark, name);
+    return member;
+  }
+
+  function stat(key, value) {
+    const span = document.createElement("span");
+    const label = document.createElement("span");
+    label.className = "stat-key";
+    label.textContent = key;
+    span.append(label, String(value));
+    return span;
+  }
+
+  function slotCard(role, slot) {
+    const card = $("#slot-template").content.firstElementChild.cloneNode(true);
+    const input = $("input", card);
+    const problem = slotProblem(role, slot);
+    input.name = `${role}-slot`;
+    input.value = String(slot.index);
+    input.disabled = Boolean(problem);
+    input.checked = state.saves[role].slot === slot.index;
+    card.classList.toggle("is-unusable", Boolean(problem));
+    $(".slot-num", card).textContent = `Slot ${slot.index}`;
+    if (slot.state === "saved") {
+      $(".slot-place", card).textContent = placeLabel(slot.location);
+      $(".slot-party", card).append(...slot.party.map(memberMark));
+      const stats = [stat("Level", slot.leaderLevel), stat("Time", slot.playtime)];
+      if (slot.chapter) stats.push(stat("Chapter", slot.chapter));
+      $(".slot-stats", card).append(...stats);
+      const flags = [];
+      if (slot.newGamePlus) flags.push("New Game+");
+      if (slot.finishedGame) flags.push("Finished the game");
+      $(".slot-flags", card).append(
+        ...flags.map((text) => Object.assign(document.createElement("span"), { className: "flag", textContent: text })),
+      );
+    }
+    $(".slot-reason", card).textContent = problem ?? "";
+    input.addEventListener("change", () => {
+      state.saves[role].slot = slot.index;
+      clearResult();
+      render();
+    });
+    return card;
+  }
+
+  function pendingCard(index) {
+    const card = $("#slot-template").content.firstElementChild.cloneNode(true);
+    card.classList.add("is-pending");
+    $("input", card).remove();
+    $(".slot-num", card).textContent = `Slot ${index}`;
+    const bar = (width) => Object.assign(document.createElement("span"), { className: "skeleton", style: `width:${width}` });
+    $(".slot-party", card).append(bar("70%"));
+    $(".slot-stats", card).append(bar("45%"));
+    card.setAttribute("aria-hidden", "true");
+    return card;
+  }
+
+  // Slot cards are rebuilt only when a file's contents change, never on selection,
+  // so arrow-key navigation inside the radio group keeps its focus.
+  function buildSlots(role) {
+    const save = state.saves[role];
+    const panel = $(`#panel-${role}`);
+    const fieldset = $(".slots", panel);
+    const grid = $(".slot-grid", panel);
+    const note = $(".slots-note", panel);
+    const pending = Boolean(save.bytes && !save.info && !save.error);
+    fieldset.hidden = !(save.info || pending);
+    if (save.info) {
+      grid.replaceChildren(...save.info.slots.map((slot) => slotCard(role, slot)));
+      note.textContent =
+        role === "destination"
+          ? `${usableSummary(role, save.info.slots)} The slot you choose is replaced in the new copy.`
+          : usableSummary(role, save.info.slots);
+    } else if (pending) {
+      grid.replaceChildren(pendingCard(1), pendingCard(2), pendingCard(3));
+      note.textContent =
+        state.engineState === "loading" ? "The slots appear as soon as the converter is ready." : "Reading the slots…";
+    } else {
+      grid.replaceChildren();
+    }
+  }
+
+  // ---------- Rendering ----------
+
+  function renderPanel(role) {
+    const save = state.saves[role];
+    const panel = $(`#panel-${role}`);
+    const input = $(".file-input", panel);
+    const badge = $(".platform-badge", panel);
+    const roleText = role === "source" ? "the save to continue from" : "the save to continue on";
+    panel.classList.toggle("has-file", Boolean(save.file));
+    panel.classList.toggle("has-error", Boolean(save.error));
+    $(".file-card", panel).hidden = !save.file;
+    $(".file-name", panel).textContent = save.file?.name ?? "";
+    input.setAttribute("aria-label", save.file ? `Change ${roleText} (now ${save.file.name})` : `Choose ${roleText}`);
+    input.disabled = state.busy;
+    const platform = save.info?.platform;
+    badge.dataset.platform = platform ?? (save.error ? "none" : "reading");
+    badge.hidden = Boolean(save.error);
+    badge.textContent = platform
+      ? `${PLATFORM_NAME[platform]}${save.info.wrapper === "dsv" ? " · DeSmuME .dsv" : ""}`
+      : "Reading…";
+    const error = $(".panel-error", panel);
+    error.hidden = !save.error;
+    error.replaceChildren();
+    if (save.error) {
+      error.append(Object.assign(document.createElement("strong"), { textContent: save.error.title }), " ", save.error.message);
+    }
+  }
+
+  function pairProblem() {
+    const from = platformOf("source");
+    const to = platformOf("destination");
+    if (from && to && from === to) {
+      const other = from === "snes" ? "DS" : "SNES";
+      return `Both files are ${PLATFORM_NAME[from]} saves. The save to continue on must come from the other version (${other}).`;
+    }
+    return null;
+  }
+
+  function renderDirection() {
+    const from = platformOf("source");
+    const to = platformOf("destination");
+    const set = Boolean(from && to && from !== to);
+    $("#direction").classList.toggle("is-set", set);
+    const text = $("#direction-text");
+    text.replaceChildren();
+    if (set) {
+      text.append(
+        Object.assign(document.createElement("span"), { textContent: `${PLATFORM_NAME[from]} → ${PLATFORM_NAME[to]}`, ariaHidden: "true" }),
+        Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: `Direction: ${PLATFORM_NAME[from]} to ${PLATFORM_NAME[to]}` }),
+      );
+    }
+    $("#swap").disabled = state.busy || !(state.saves.source.file || state.saves.destination.file);
+    const problem = pairProblem();
+    $("#pair-error").hidden = !problem;
+    $("#pair-error").textContent = problem ?? "";
+  }
+
+  function renderOptions() {
+    const keep = $("#opt-keep-story").checked;
+    const ngplus = $("#opt-ngplus").checked;
+    const count = [keep, ngplus, Boolean(state.sidecar)].filter(Boolean).length;
+    $("#options-count").textContent = count ? `${count} selected` : "";
+
+    const source = state.saves.source;
+    const sourceSlot = source.info?.slots.find((slot) => slot.index === source.slot);
+    const note = $("#opt-ngplus-note");
+    let message = "";
+    if (state.saves.destination.info?.titleNewGamePlusUnlocked) {
+      message = "The save you continue on already shows “New Game +” on its title screen.";
+    } else if (sourceSlot && !sourceSlot.finishedGame) {
+      message = `Slot ${sourceSlot.index} of ${source.file.name} hasn't finished the game, so this won't change anything.`;
+    }
+    note.hidden = !message;
+    note.textContent = message;
+
+    $("#sidecar-name").textContent = state.sidecar?.filename ?? "";
+    $("#sidecar-remove").hidden = !state.sidecar;
+    $("#sidecar-choose").textContent = state.sidecar ? "Choose a different file" : "Add restoration file";
+    for (const control of [$("#opt-keep-story"), $("#opt-ngplus"), $("#sidecar-file")]) control.disabled = state.busy;
+  }
+
+  // Everything still needed before converting, in page order, with the control to focus.
+  function missingSteps() {
+    const missing = [];
+    for (const role of ["source", "destination"]) {
+      const save = state.saves[role];
+      const noun = role === "source" ? "the save to continue from" : "the save to continue on";
+      if (!save.file || save.error) missing.push({ text: noun, focus: () => $(`#${role}-file`) });
+      else if (!save.info) missing.push({ text: `the converter to read ${save.file.name}`, focus: null });
+      else if (!save.info.slots.some((slot) => !slotProblem(role, slot))) {
+        const text = role === "source" ? "a save with a slot you can continue from" : "a save with a normal in-game save in one of its slots";
+        missing.push({ text, focus: () => $(`#${role}-file`) });
+      } else if (!save.slot) {
+        const slotNoun = role === "source" ? "a slot to continue from" : "a slot to put the playthrough in";
+        missing.push({ text: slotNoun, focus: () => $(`#panel-${role} input[type=radio]:not(:disabled)`) ?? $(`#${role}-file`) });
+      }
+    }
+    if (pairProblem()) missing.push({ text: "saves from two different versions", focus: () => $("#destination-file") });
+    return missing;
+  }
+
+  function renderPlan() {
+    const button = $("#convert");
+    const label = $("#convert-label");
+    const plan = $("#plan");
+    const missing = missingSteps();
+    const to = platformOf("destination");
+    const ready = missing.length === 0 && state.engineState === "ready";
+
+    button.setAttribute("aria-disabled", String(!ready || state.busy));
+    button.classList.toggle("is-busy", state.busy);
+    label.textContent = state.busy ? "Converting…" : to && !pairProblem() ? `Convert to ${PLATFORM_NAME[to]}` : "Convert";
+
+    plan.replaceChildren();
+    if (missing.length) {
+      const list = missing.map((step) => step.text);
+      const joined = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0];
+      const waitingOnly = missing.every((step) => !step.focus);
+      plan.append(Object.assign(document.createElement("span"), {
+        className: "plan-missing",
+        textContent: waitingOnly ? `Waiting for ${joined}.` : `Still needed: ${joined}.`,
+      }));
+      return;
+    }
+    if (state.engineState === "loading") {
+      plan.textContent = "Everything is chosen. Waiting for the converter to finish getting ready…";
+      return;
+    }
+    if (state.engineState === "error") {
+      plan.textContent = "The converter couldn't start, so converting isn't possible right now. Reload the page to try again.";
+      return;
+    }
+    const { source, destination } = state.saves;
+    const strong = (text) => Object.assign(document.createElement("strong"), { textContent: text });
+    plan.append(
+      "Continue ", strong(`slot ${source.slot}`), ` of ${source.file.name} on the ${PLATFORM_NAME[to]} version, in `,
+      strong(`slot ${destination.slot}`), ` of ${destination.file.name}. You'll get a new copy to download; your files stay as they are.`,
+    );
+    const extras = [];
+    if ($("#opt-keep-story").checked) extras.push("Keeping the destination's story.");
+    if ($("#opt-ngplus").checked) extras.push("Unlocking “New Game +” if possible.");
+    if (state.sidecar) extras.push(`Using the restoration file ${state.sidecar.filename}.`);
+    if (extras.length) plan.append(" ", extras.join(" "));
+  }
+
+  function render() {
+    renderPanel("source");
+    renderPanel("destination");
+    renderDirection();
+    renderOptions();
+    renderPlan();
+  }
+
+  // ---------- Convert and results ----------
+
+  function clearResult() {
+    for (const url of state.objectUrls) URL.revokeObjectURL(url);
+    state.objectUrls = [];
+    $("#result").hidden = true;
+  }
+
+  function offerDownload(link, file, nameElement) {
+    const url = URL.createObjectURL(new Blob([file.bytes], { type: "application/octet-stream" }));
+    state.objectUrls.push(url);
+    link.href = url;
+    link.download = file.filename;
+    if (nameElement) nameElement.textContent = `${file.filename} · ${formatSize(file.bytes.length)}`;
+  }
+
+  const listItem = (text, detail) => {
+    const item = document.createElement("li");
+    item.append(text);
+    if (detail) item.append(Object.assign(document.createElement("span"), { className: "detail", textContent: detail }));
+    return item;
+  };
+
+  function sentence(text) {
+    return /[.!?]$/.test(text) ? text : `${text}.`;
+  }
+
+  async function convert() {
+    const missing = missingSteps();
+    if (missing.length || state.engineState !== "ready" || state.busy) {
+      const first = missing.find((step) => step.focus);
+      first?.focus()?.focus();
+      return;
+    }
+    const { source, destination } = state.saves;
+    const request = {
+      source: { bytes: source.bytes, filename: source.file.name, slot: source.slot },
+      destination: { bytes: destination.bytes, filename: destination.file.name, slot: destination.slot },
+      sidecar: state.sidecar,
+      keepDestinationStory: $("#opt-keep-story").checked,
+      unlockNewGamePlus: $("#opt-ngplus").checked,
+    };
+    state.busy = true;
+    clearResult();
+    render();
+    announce("Converting…");
+    let result;
+    try {
+      result = await state.engine.convert(request);
+    } catch (error) {
+      result = {
+        ok: false,
+        error: "The converter ran into an unexpected problem.",
+        detail: String(error?.stack ?? error),
+      };
+    }
+    state.busy = false;
+    render();
+    showResult(result, request);
+  }
+
+  function showResult(result, request) {
+    const section = $("#result");
+    const title = $("#result-title");
+    section.classList.toggle("is-success", result.ok);
+    section.classList.toggle("is-failure", !result.ok);
+    $("#result-success").hidden = !result.ok;
+    $("#result-failure").hidden = result.ok;
+    if (result.ok) fillSuccess(result, request);
+    else {
+      title.textContent = "This save couldn't be converted";
+      $("#failure-message").textContent = result.error;
+      $("#failure-detail").textContent = result.detail ?? "";
+      $(".failure-detail").hidden = !result.detail;
+    }
+    section.hidden = false;
+    title.focus();
+  }
+
+  function fillSuccess(result, request) {
+    const [fromKey, toKey] = result.direction.split("-to-");
+    const from = PLATFORM_NAME[fromKey];
+    const to = PLATFORM_NAME[toKey];
+    const { summary } = result;
+    $("#result-title").textContent = `Ready to continue on ${to}`;
+    $("#result-lede").textContent =
+      `Slot ${request.destination.slot} of the new file holds your playthrough from slot ${request.source.slot} of ` +
+      `${request.source.filename}. Its other slots are copied unchanged from ${request.destination.filename}.`;
+
+    offerDownload($("#download-output"), result.output, $("#download-output-name"));
+    offerDownload($("#download-report"), result.report);
+    $("#sidecar-callout").hidden = !result.sidecar;
+    if (result.sidecar) {
+      offerDownload($("#download-sidecar"), result.sidecar, $("#download-sidecar-name"));
+      for (const el of document.querySelectorAll('[data-fill="target-name"]')) el.textContent = `the ${to} version`;
+      for (const el of document.querySelectorAll('[data-fill="source-name"]')) el.textContent = from;
+    }
+
+    $("#moved-list").replaceChildren(
+      ...summary.transferred.map((key) => listItem(MOVED_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1))),
+    );
+    $("#losses-list").replaceChildren(
+      ...(summary.losses.length
+        ? summary.losses.map((loss) => listItem(sentence(loss.what), loss.detail))
+        : [listItem(`Nothing. Everything moved has a place in the ${to} version.`)]),
+    );
+
+    const notes = summary.warnings.map((warning) => listItem(sentence(warning)));
+    if (summary.newGamePlus.requested) {
+      notes.push(listItem(summary.newGamePlus.applied ? "“New Game +” unlocked." : "“New Game +” was not unlocked.", summary.newGamePlus.reason));
+    }
+    if (summary.sidecarUsed.status === "applied") notes.push(listItem("Restoration file used.", summary.sidecarUsed.reason));
+    if (summary.sidecarUsed.status === "ignored") notes.push(listItem("Restoration file not used.", summary.sidecarUsed.reason));
+    $("#notes-list").replaceChildren(...notes);
+    $("#notes-block").hidden = notes.length === 0;
+
+    const slot = request.destination.slot;
+    $("#check-list").replaceChildren(
+      listItem(`Back up the ${to} save file you are replacing, then put the converted save in its place (rename it to match if your emulator needs that).`),
+      listItem(`Start the ${to} version and load slot ${slot}.`),
+      listItem("Check that the chapter, place and party are where you left off, and look over equipment and items."),
+      listItem("Make a normal save in the game, then load that save again."),
+      listItem("Keep your original files until you've played on for a while."),
+    );
+  }
+
+  function startOver() {
+    clearResult();
+    state.saves = { source: newSave(), destination: newSave() };
+    state.sidecar = null;
+    $("#opt-keep-story").checked = false;
+    $("#opt-ngplus").checked = false;
+    $("#options").open = false;
+    buildSlots("source");
+    buildSlots("destination");
+    render();
+    $("#step1-title").scrollIntoView({ block: "start" });
+    $("#source-file").focus();
+  }
+
+  function swapSaves() {
+    const { source, destination } = state.saves;
+    state.saves = { source: destination, destination: source };
+    // A slot chosen to continue from may not be usable as a destination and the reverse.
+    for (const role of ["source", "destination"]) {
+      const save = state.saves[role];
+      const slot = save.info?.slots.find((s) => s.index === save.slot);
+      if (slot && slotProblem(role, slot)) save.slot = null;
+    }
+    clearResult();
+    buildSlots("source");
+    buildSlots("destination");
+    render();
+    announce("Swapped the two files.");
+  }
+
+  // ---------- Wiring ----------
+
+  function wirePanel(role) {
+    const panel = $(`#panel-${role}`);
+    const input = $(".file-input", panel);
+    input.addEventListener("change", async () => {
+      if (input.files.length) await acceptFiles(role, input.files);
+      input.value = ""; // so choosing the same file again still fires "change"
+    });
+    let depth = 0; // dragenter/leave fire for every child element
+    panel.addEventListener("dragenter", (event) => {
+      event.preventDefault();
+      depth += 1;
+      panel.classList.add("is-dragover");
+    });
+    panel.addEventListener("dragleave", () => {
+      depth = Math.max(0, depth - 1);
+      if (!depth) panel.classList.remove("is-dragover");
+    });
+    panel.addEventListener("dragover", (event) => event.preventDefault());
+    panel.addEventListener("drop", async (event) => {
+      event.preventDefault();
+      depth = 0;
+      panel.classList.remove("is-dragover");
+      if (!state.busy && event.dataTransfer?.files.length) await acceptFiles(role, event.dataTransfer.files);
+    });
+  }
+
+  function wireMockSamples() {
+    $("#mock-banner").hidden = false;
+    const fake = (name, size) => new File([new Uint8Array(size)], name);
+    const samples = {
+      forward: [fake("chrono.srm", 8192), fake("chrono-ds.sav", 65536), null],
+      reverse: [fake("chrono-ds.sav", 65536), fake("chrono.srm", 8192), null],
+      return: [fake("chrono-continued.srm", 8192), fake("chrono-ds.dsv", 65658), fake("chrono-continued.srm.saveconv.sidecar.json", 2048)],
+      finished: [fake("chrono-finished.srm", 8192), fake("chrono-ds.sav", 65536), null],
+      refuse: [fake("chrono-refuse.srm", 8192), fake("chrono-ds.sav", 65536), null],
+      problems: [fake("chrono-unreadable.srm", 12288), fake("chrono-empty.sav", 65536), null],
+      same: [fake("chrono.srm", 8192), fake("other.srm", 8192), null],
+    };
+    for (const button of document.querySelectorAll("[data-sample]")) {
+      button.addEventListener("click", async () => {
+        const [source, destination, sidecar] = samples[button.dataset.sample];
+        startOver();
+        if (sidecar) {
+          await attachSidecar(sidecar);
+          $("#options").open = true;
+        }
+        await Promise.all([acceptSave("source", source), acceptSave("destination", destination)]);
+      });
+    }
+  }
+
+  wirePanel("source");
+  wirePanel("destination");
+  // Stop a file dropped outside the boxes from replacing the page.
+  window.addEventListener("dragover", (event) => event.preventDefault());
+  window.addEventListener("drop", (event) => event.preventDefault());
+
+  $("#swap").addEventListener("click", swapSaves);
+  $("#convert").addEventListener("click", convert);
+  $("#start-over").addEventListener("click", startOver);
+  for (const option of [$("#opt-keep-story"), $("#opt-ngplus")]) {
+    option.addEventListener("change", () => {
+      clearResult();
+      render();
+    });
+  }
+  $("#sidecar-file").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (file) await attachSidecar(file);
+    event.target.value = "";
+  });
+  $("#sidecar-remove").addEventListener("click", () => {
+    state.sidecar = null;
+    clearResult();
+    render();
+    $("#sidecar-file").focus();
+  });
+
+  if (useMock) wireMockSamples();
+  render();
+  startEngine();
+})();

@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import replace
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any, cast
 
@@ -354,7 +355,9 @@ def _corrupt_ds_slot_checksum(path: Path) -> None:
 
 
 def test_version_constant_is_semverish() -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == version("saveconv")
+    assert len(__version__.split(".")) == 3
+    assert all(part.isdigit() for part in __version__.split("."))
 
 
 def test_cli_version_flag_prints_version(capsys: pytest.CaptureFixture[str]) -> None:
@@ -364,7 +367,7 @@ def test_cli_version_flag_prints_version(capsys: pytest.CaptureFixture[str]) -> 
         parser.parse_args(["--version"])
 
     assert excinfo.value.code == 0
-    assert f"ct-convert {__version__}" in capsys.readouterr().out
+    assert capsys.readouterr().out == f"ct-convert {version('saveconv')}\n"
 
 
 @pytest.mark.parametrize(

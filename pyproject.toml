@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "saveconv"
-version = "0.1.0"
-description = "Chrono Trigger save conversion tooling."
+version = "1.0.0"
+description = "Continue a Chrono Trigger playthrough between SNES and Nintendo DS saves."
 readme = "README.md"
 requires-python = ">=3.13"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 authors = [{ name = "Auro" }]
 dependencies = []
 
@@ -29,6 +29,46 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/saveconv"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/saveconv",
+  "/tests",
+  "/schemas",
+  "/data",
+  "/docs",
+  "/plans/project-completion.md",
+  "/plans/task-board.yaml",
+  "/plans/process.md",
+  "/plans/handoff.md",
+  "/plans/playthroughs.md",
+  "/README.md",
+  "/LICENSE",
+  "/CHANGELOG.md",
+  "/pyproject.toml",
+  "/uv.lock",
+  "/.python-version",
+]
+
+[tool.hatch.build]
+exclude = [
+  "/local-data",
+  "**/local-data/**",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.srm",
+  "**/*.sav",
+  "**/*.dsv",
+  "**/*.nds",
+  "**/*.sfc",
+  "**/*.smc",
+  "**/*.bin",
+  "**/*.duc",
+  "**/*.dst",
+  "**/*.ds1",
+  "**/*.state*",
+  "**/*.zst",
+]
 
 [tool.pytest.ini_options]
 addopts = [

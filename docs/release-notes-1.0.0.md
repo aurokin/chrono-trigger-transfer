@@ -1,0 +1,85 @@
+# 1.0.0 release candidate
+
+Prepared October 24, 2026. This candidate has not been tagged or published.
+
+## Scope
+
+Chrono Trigger Save Transport continues the shared SNES ↔ Nintendo DS campaign
+in both directions. The default campaign profiles transfer story, location,
+party, characters, techniques, equipment, resources and shared inventory from a
+world-map or save-point save through counter `D6`, including New Game+ playthrough
+state. Each conversion patches one populated slot of the user's destination
+template and preserves other slots, unowned bytes and file-level settings.
+Restoration sidecars retain supported values that the other platform cannot hold.
+
+Python 3.13+ is required. The wheel has no runtime dependencies and contains the
+runtime JSON tables. The source archive also contains tests, schemas, curated
+evidence, documentation and the current milestone/task records they reference. Neither artifact contains saves, ROMs, emulator
+states, local tools or the `local-data/` tree. The software is licensed under
+the [MIT license](../LICENSE).
+
+## Declared versions
+
+The evidence covers Chrono Trigger (USA) for SNES and Chrono Trigger (USA)
+(En,Fr) for DS. Exact ROM SHA-256 identities are in
+[declared_versions.json](../data/declared_versions.json); the converter itself
+reads save bytes, not ROMs, and does not detect the game's region or revision.
+Other regions, revisions and emulators remain unverified.
+
+Qualified runtime evidence used RetroArch 1.22.2 (September 27, 2026 build),
+melonDS DS 1.2.0, and Snes9x 1.63 `fae2fea`, with exact hashes in that record.
+Raw SNES `.srm` and DS `.sav` saves are supported; DeSmuME `.dsv` is accepted
+as a forward template. Extract validated raw bytes before a reverse conversion
+([recipe](implementation/operator-guide.md#return-from-a-dsv-save)).
+
+## Validation
+
+All [M1–M23 milestones](../plans/project-completion.md) are closed. Evidence
+includes native paired-save differential comparisons across the campaign;
+automated boot, load, control, normal save and fresh reload; owned-state round
+trips; targeted play of story consumers, endings, New Game+ and DS-only content;
+independent adversarial reviews; and fixes with regression tests. The twelve
+native first-cycle DS late-game targets through `D6` are paired. All ten M18
+converted late-game routes passed, and its late-pair smoke passed 26/26.
+
+The release gate requires lint, type and complexity checks plus 100% branch
+coverage with and without private data. The frozen offline release check reproduces 1,040
+passes, zero failures and zero unavailable cases, including 98 frozen campaign
+cases. These comparisons establish the recorded byte invariants; they do not
+replay gameplay. The candidate's packaging and installation checks are recorded
+in the release handoff, separately from historical gameplay evidence.
+
+Detailed evidence: [campaign differential](implementation/campaign-differential-validation.md),
+[M18 late play](implementation/m18-late-play-validation.md),
+[hardening](implementation/hardening-validation.md),
+[scenario catalog](implementation/release-scenarios.md), and
+[play results](../data/playthrough_results.json).
+
+## Known limitations and remaining checks
+
+- Only world-map and save-point campaign sources are supported. Unknown or
+  unrepresentable state may be preserved, reported as loss or refused according
+  to the profile and policy; inspect the conversion report.
+- DS-only content cannot run on SNES. Keep the restoration sidecar with the save
+  for a return to DS. Restoration follows lineage, cycle and played-value rules;
+  it is not a substitute for original backups.
+- Title-screen New Game+ unlocks belong to file-level settings and are not
+  transferred. A converted SNES New Game+ start with event `0x060=00` was played
+  on DS through the house, fair and bell, then saved and reloaded; its title
+  screen and later opening were not played.
+- The M18 routes have no native replay with identical inputs.
+- DS-only Blackbird stash pieces recovered on SNES were checked in the returned
+  DS bag at boot; equipping those returned pieces from the bag was not played.
+- The uncapped Gold Earring bonus and Third Eye's battle dodge rate were not
+  played. Stat values, capped Gold Earring behavior and relevant level-ups have
+  separate recorded checks.
+- Recent hardening fixes have no native Windows run. Earlier installed-package
+  tests covered Linux, macOS and Windows; the GitHub workflow is manual-only.
+- Reports include absolute file paths. Filesystem power-loss durability,
+  interruption inside a rename and concurrent writers remain unverified;
+  [recovery guidance](implementation/operator-guide.md#recover-after-an-interrupted-write)
+  explains how to retain and compare artifacts after interruption.
+
+These gaps come from [the handoff](../plans/handoff.md) and
+[hardening_validation.json](../data/hardening_validation.json). They remain
+unverified rather than implied by passing byte checks.

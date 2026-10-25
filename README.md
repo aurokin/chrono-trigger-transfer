@@ -1,80 +1,91 @@
 # Chrono Trigger Save Transport
 
-Move a Chrono Trigger playthrough between SNES and Nintendo DS. The CLI converts
-in both directions. By default it continues the source playthrough: it patches one slot
-of a destination save so that slot holds the source's story, location, party, key items
-and player state. Keep originals; the inputs are never modified.
+Continue a Chrono Trigger playthrough between SNES and Nintendo DS, in either
+direction. The default campaign profiles transfer the source's story, location,
+party, characters, techniques, equipment and shared inventory into **one slot** of
+an existing destination save. Other slots and unowned bytes stay unchanged.
+Keep your originals; the inputs are never modified.
 
-## Where the project stands
+## Install
 
-The campaign profiles, `chrono_trigger.ds.campaign` and `chrono_trigger.snes.campaign`,
-are the defaults since October 17, 2026. They carry the whole story state of a world or
-save-point save across platforms, up to the final battle. They pass a paired
-[differential](docs/implementation/campaign-differential-validation.md) against native
-saves and automated load, save and reload checks at sampled points through `D6`. Play
-after a conversion covers the Epoch, 16 story questions, the ending and New Game+,
-and DS-only content after a round trip ([results](data/playthrough_results.json)).
-All twelve native first-cycle DS late-game targets through `D6` are paired and pass
-T1; all [completion milestones](plans/project-completion.md) are checked. Passing file
-checks or loading a save does not by itself establish a faithful continuation.
-
-To move player state into a destination save while keeping *its* story, choose
-`chrono_trigger.ds.default` or `chrono_trigger.snes.default`. Character fields, techniques,
-names, resources, time and shared ordinary inventory transfer under both kinds of
-profile, and many character behaviors (growth, techniques, equipment, a knocked-out
-member) have been played on native controls, both conversions and return trips.
-
-The campaign profiles replaced the per-step story profiles, retired on October 17, 2026;
-every input those were validated on converts under the campaign profiles. Their played
-records, such as the [nine-hop story chain](docs/implementation/story-chain-validation.md),
-remain as history.
-
-- [Current status](docs/overview/project-status.md): what works, what was played, and what remains unverified.
-- [Roadmap](docs/overview/roadmap.md): next work blocks and the gates for a trustworthy release.
-- [Operator guide](docs/implementation/operator-guide.md): profiles, commands and report interpretation.
-- [Documentation index](docs/INDEX.md): architecture, field references and detailed evidence.
-
-## Try a conversion plan
-
-Requires Python 3.13+ and `uv`. Supply your own source and destination template;
-raw saves are not distributed. CLI slots are **1–3**.
+Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.
+Supply your own battery saves; saves, ROMs and emulator states are not distributed.
+Version **1.0.0 is a release candidate**; these commands install a locally built or
+provided wheel, without assuming a published package:
 
 ```sh
-uv sync
-uv run ct-convert --help
-
-uv run ct-convert snes-to-ds \
-  --snes local-data/source.srm --snes-slot 1 \
-  --ds-template local-data/my-ds-save.sav --ds-slot 1 \
-  --dry-run
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install /path/to/saveconv-1.0.0-py3-none-any.whl
+ct-convert --version
 ```
 
-Review the plan, then replace `--dry-run` with
-`--out local-data/converted.sav --json-report local-data/converted.report.json`.
-The selected source and destination slots must be populated and checksum-valid;
-create a normal in-game save in an unused destination slot first. The template
-supplies DS-only history, other unowned state and the other slots; its story and
-location are replaced by the source's under the campaign profiles. The source must
-be saved on the world map or on a save point. If a save is refused, the error names the reason and the
-`--target-profile chrono_trigger.ds.default` fallback, which keeps the destination's
-story and merges player state into it.
+On Windows, create the environment with `py -3.13 -m venv .venv` and activate it
+with `.venv\Scripts\Activate.ps1` in PowerShell. To build from a checkout instead,
+install `uv`, run `uv build`, then install the wheel from `dist/`. For an isolated
+CLI install with `uv`, use `uv tool install /path/to/saveconv-1.0.0-py3-none-any.whl`.
 
-Reverse conversion uses a SNES template:
+## Convert a save
+
+Save on the **world map or a save point** first, then close the emulator. Choose
+populated, checksum-valid source and destination slots; slot numbers are **1–3**.
+Create a normal in-game save in an unused destination slot before using it as a
+template. Its chapter does not need to match: the campaign profiles replace its
+story and location with the source's. Its platform-only history remains available.
+
+Preview either direction with your own paths:
 
 ```sh
-uv run ct-convert ds-to-snes \
-  --ds local-data/converted.sav --ds-slot 1 \
-  --snes-template local-data/source.srm --snes-slot 1 \
-  --dry-run
+ct-convert snes-to-ds \
+  --snes source.srm --snes-slot 1 \
+  --ds-template my-ds-save.sav --ds-slot 1 \
+  --dry-run --json-report forward.report.json
+
+ct-convert ds-to-snes \
+  --ds source.sav --ds-slot 1 \
+  --snes-template my-snes-save.srm --snes-slot 1 \
+  --dry-run --json-report reverse.report.json
 ```
 
-Forward DS templates may be raw `.sav` or DeSmuME `.dsv`; reverse input must be
-raw DS save bytes (the reverse command does not detect `.dsv` wrappers). Follow the
-[`.dsv` return recipe](docs/implementation/operator-guide.md#return-from-a-dsv-save)
-for validated extraction and an explicit-sidecar return command. For an isolated CLI
-installation from this checkout, run `uv tool install .` and use `ct-convert`
-directly. Automatic template selection requires a separate local fixture catalog;
-see the [operator guide](docs/implementation/operator-guide.md).
+Review the report's `status`, `issues`, `losses` and `sidecar` fields. Replace
+`--dry-run` with `--out continued.sav` for SNES → DS, or `--out continued.srm` for
+DS → SNES, keeping the other arguments. Use a fresh output path. If the command
+writes `continued.sav.saveconv.sidecar.json` (or the `.srm` equivalent), keep it
+with that save: it holds values the other platform cannot represent, including
+DS-only items and history, for restoration on a return trip. If you rename the
+save or return from a different filename after playing, pass the original
+sidecar explicitly with `--sidecar-in PATH`. A report is separate from a sidecar.
+
+Load the selected output slot in the destination game. Check the chapter and
+location, party, equipment, inventory and relevant story interactions; make a
+normal in-game save and reload it before continuing. File checks alone do not
+establish that every route plays correctly. See the
+[operator guide](docs/implementation/operator-guide.md) for return trips,
+refusals, report details and recovery after an interrupted write.
+
+## Supported scope and limits
+
+- Validated games: **Chrono Trigger (USA)** for SNES and **Chrono Trigger (USA)
+  (En,Fr)** for DS. Other regions and revisions are unverified; exact game hashes
+  and tested emulator versions are in [declared versions](data/declared_versions.json).
+- Raw SNES `.srm` and DS `.sav` battery saves are supported. Forward DS templates
+  may also be DeSmuME `.dsv`; reverse input must be extracted raw bytes using the
+  [`.dsv` return recipe](docs/implementation/operator-guide.md#return-from-a-dsv-save).
+  Emulator states are not supported.
+- Campaign continuation covers world-map and save-point saves through `D6` (the
+  final battle), including New Game+ playthrough state. The target file's title
+  screen New Game+ unlock remains its own; file-level settings are preserved.
+- DS-only items cannot be used on SNES. Losses and clamps are reported; a sidecar
+  restores only supported values under its binding and played-value rules.
+- To keep the destination's story and move player state instead, choose
+  `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
+  Automatic template selection needs a separate local save catalog.
+
+All [M1–M23 milestones](plans/project-completion.md) are closed. Validation includes
+native paired saves, automated load/save/reload and targeted play, including the
+ending and DS-only return trips. The [release notes](docs/release-notes-1.0.0.md)
+state the evidence and remaining gaps; the [project status](docs/overview/project-status.md)
+and [documentation index](docs/INDEX.md) link the detailed records.
 
 ## Development
 
@@ -105,6 +116,6 @@ curated evidence live in `schemas/` and `data/`; packaged runtime JSON lives in
 `src/saveconv/data/`. The [task board](plans/task-board.yaml) tracks completion.
 
 Raw saves, ROMs, emulator states, extracted binaries, tools and reference clones
-stay under ignored [local-data/](local-data/README.md). Commit only curated
+stay under ignored `local-data/`. Commit only curated
 findings and provenance. Other games and additional shipping platforms are out
 of scope.

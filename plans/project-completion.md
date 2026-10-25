@@ -288,6 +288,10 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   `data/ds_europe_validation.json`, `data/ds_french_name_validation.json`; private report
   `local-data/runtime-probe/versions-20261025/m32/report.md`. Release remains 1,040 pass,
   complete without re-freezing; both T0 suites retain 100% statement/branch coverage.
+- [ ] **M33 Japanese DS.** As M32, plus: the JP build's relocated code (match spans by
+  content), the in-game Japanese/English switch, Japanese-script names (keep the SNES
+  target's names with a plain loss and exact sidecar return instead of today's campaign
+  refusal), JP native corpus, T1/T2/T3. Steam step 1 (payload map, research) runs alongside.
 - [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;

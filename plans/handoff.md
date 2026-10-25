@@ -21,9 +21,8 @@ under 80 lines. Dated handoffs from before the process change are in
   name codec reads the full 16-byte record and the 47 French keyboard codes (fixes USA
   French mode too); names the SNES cannot hold return exactly through the sidecar.
 - **Browser page** (M31, `web/`, design by Claude Opus 5.5 high, engine by GPT-6.1-Sol):
-  live at <https://chrono-trigger-save-transport.vercel.app> (public, user OK). It still
-  serves the build from before M32/M34/M35: the last redeploy failed because the Proton Pass
-  session is stale (`with-secret` asks the owner to run `secrets-bootstrap`). Redeploy steps
+  live at <https://chrono-trigger-save-transport.vercel.app> (public, user OK), redeployed
+  Oct 25 with M32/M34/M35 (live check: Chromium and Firefox match CLI bytes). Redeploy steps
   in `docs/implementation/web-page.md`; deploy folder `~/workspace/chrono-trigger-save-transport-deploy`
   (outside git; keep the Vercel project disconnected from Git).
 - Owner assets: European DS, Japanese DS, Japanese SFC (and sample ROM), PlayStation FF
@@ -37,9 +36,9 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. Owner: `secrets-bootstrap` (or approve the lead running it), then redeploy the page.
+1. In flight: M33 Japanese DS (branch, brief `local-data/runtime-probe/versions-20261025/brief-m33.md`)
+   and Steam step 1 research (brief-steam.md). Then Japanese SFC.
 2. Owner: re-enable the CI workflow for M29.
-3. Japanese DS (M33 per the evaluation; ROM local), then Japanese SFC; Steam as a separate track.
 4. Release: the user's call.
 
 ## Known gaps to watch

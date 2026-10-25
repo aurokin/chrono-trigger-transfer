@@ -278,10 +278,17 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
 
 - [ ] **M32 European DS.** Step 1: diff the EU (YQUP) and USA (YQUE) ROMs and hash every
   routine the DS evidence cites; carry evidence over where identical, trace what differs.
-  Then an EU native corpus, T1/T2/T3 as in the evaluation's outline.
-- [ ] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
+  Then an EU native corpus, T1/T2/T3 as in the evaluation's outline. *Step 1 done (Oct 25):* all
+  300 cited DS evidence spans match at the same addresses; 10,380 of 10,381 NitroFS files
+  identical; code differs only in secure-area padding and three wireless constants
+  (`local-data/runtime-probe/versions-20261025/eu/report.md`). It also found a DS name gap
+  that affects USA French mode today: keyboard codes `85 02..85 30` (accented letters) and
+  six-letter names (default "Chrono") beyond the 10 bytes the converter reads.
+- [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
-  order in the sidecar and restore it on the return.
+  order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;
+  the full SNES bag order (ordinary and key items) returns; the owner's round trip differs
+  only in sub-second timer frames (`0x5E3`) and the checksum.
 - [ ] **M35 Version-identity guard.** Other regions, re-releases and ROM hacks share the USA
   containers and are accepted silently; find what identifies a version and warn (or refuse
   on proof) without false positives on the corpus; state supported versions plainly.

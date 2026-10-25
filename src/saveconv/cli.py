@@ -86,7 +86,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
     build_ds_runtime_crosswalk_report,
 )
-from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP, output_skipped
+from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP
 from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     assess_template_selection_policy,
@@ -263,7 +263,7 @@ def _finalize_execution_output(
     report = cast(ConversionReport, dynamic_execution.report)
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
     _print_title_unlock_result(report)
-    if dry_run or output_skipped(plan):
+    if dry_run:
         report = annotate_report(report, sidecar_input=sidecar_input, written=None, dry_run=True)
         if report_path is not None:
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))

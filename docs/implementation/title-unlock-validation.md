@@ -7,7 +7,7 @@ October 25, 2026. [Operator contract](operator-guide.md#optional-title-new-game-
 `--unlock-new-game-plus` enables `title_unlock` ownership for one conversion.
 The planner accepts the source file's native title gate (DS settings must be
 structurally and checksum valid), selected-slot `1CF&10`, or DS `1FB&45 == 45`.
-It records every proof; no proof warns and produces no save/sidecar. Already
+It records every proof; without proof it warns and converts without the unlock. Already
 nonzero destination gates keep their bytes. No profile enables the group.
 Writers accept only the declared absolute gate byte: SNES `1FE2=FF`, DS `7859=01`.
 The DS writer validates settings type, length and u16 version, then refreshes its

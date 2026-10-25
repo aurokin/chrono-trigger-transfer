@@ -125,9 +125,8 @@ The source must prove at least one finished game through one or more of:
 - The selected source slot's New Game+ latch, event `0x1CF` bit `0x10`.
 - A selected DS source slot's cycle event `0x1FB` holding all bits `0x45`.
 
-The report and stderr name every proof found. Without proof, the command warns,
-returns exit 0 and writes no save or sidecar; a requested JSON report is still
-written. An existing `--out` stays unchanged. Remove the flag to convert normally.
+The report and stderr name every proof found. Without proof the unlock is skipped:
+the command warns and writes the conversion without it (exit 0).
 An already unlocked destination retains its nonzero gate and is reported as such.
 An unsupported DS destination settings type, length (`0x7D8`) or u16 version
 (`0x000B`) refuses the flag with exit 2, even if its gate is already nonzero.

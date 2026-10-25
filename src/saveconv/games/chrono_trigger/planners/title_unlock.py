@@ -9,7 +9,8 @@ from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET, StoryFormat
 TITLE_GROUP = "title_unlock"
 SNES_TITLE_GATE = 0x1FE2
 NO_PROOF_WARNING = (
-    "New Game+ unlock skipped: source has no completed-game proof; no save output written."
+    "New Game+ unlock skipped: the source shows no completed game, so the conversion was "
+    "written without it."
 )
 
 
@@ -74,12 +75,6 @@ def apply_title_unlock(
         writes=(*plan.writes, *writes),
         issues=(*plan.issues, PlanIssue(TITLE_GROUP, "derived", "info", message)),
     )
-
-
-def output_skipped(plan: ConversionPlan) -> bool:
-    """An unproven opt-in request produces a report but no save or sidecar."""
-
-    return NO_PROOF_WARNING in plan.warnings
 
 
 def file_owned_offsets(plan: ConversionPlan) -> set[int]:

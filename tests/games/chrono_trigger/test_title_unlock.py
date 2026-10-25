@@ -251,19 +251,22 @@ def _check_cli_result(
     stdout: str,
     stderr: str,
 ) -> None:
-    if mode in {"no-proof", "dry-run"}:
+    if mode == "dry-run":
         assert not out.exists()
-        if mode == "no-proof":
-            assert "no completed-game proof" in stderr
-            assert "no completed-game proof" in str(payload["warnings"])
-        else:
-            assert '"space": "file"' in stdout
-            assert "file_writes" in payload
+        assert '"space": "file"' in stdout
+        assert "file_writes" in payload
         return
+    if mode == "no-proof":
+        assert "no completed game" in stderr
+        assert "no completed game" in str(payload["warnings"])
     gate = ds_settings.TITLE_GATE_OFFSET if target_fmt == "ds-raw" else SNES_TITLE_GATE
-    expected = {"already": 7, "off": 0, "proof": 1 if target_fmt == "ds-raw" else 0xFF}
+    expected = {
+        "already": 7, "off": 0, "no-proof": 0, "proof": 1 if target_fmt == "ds-raw" else 0xFF
+    }
     assert out.read_bytes()[gate] == expected[mode]
-    messages = {"already": "already unlocked", "proof": "0x1CF", "off": "outcome:"}
+    messages = {
+        "already": "already unlocked", "proof": "0x1CF", "off": "outcome:", "no-proof": "outcome:"
+    }
     assert messages[mode] in stderr
     assert ("file_writes" in payload) is (mode == "proof")
 
@@ -474,11 +477,13 @@ def test_auto_cli_propagates_opt_in_to_real_conversion(
     if proof:
         assert ds_settings.title_unlocked(out.read_bytes())
     else:
-        assert not out.exists()
-        assert "no completed-game proof" in capsys.readouterr().err
+        assert not ds_settings.title_unlocked(out.read_bytes())
+        assert "no completed game" in capsys.readouterr().err
 
 
-def test_no_proof_preserves_existing_output_and_sidecar(tmp_path: Path) -> None:
+def test_no_proof_still_converts_without_the_unlock(tmp_path: Path) -> None:
+    """An unproven request is a skipped option, not a refusal: the save is written."""
+
     src, dst, out = (tmp_path / name for name in ("source", "template", "output"))
     src.write_bytes(fixture("snes-raw"))
     dst.write_bytes(fixture("ds-raw"))
@@ -504,8 +509,9 @@ def test_no_proof_preserves_existing_output_and_sidecar(tmp_path: Path) -> None:
         )
         == 0
     )
-    assert out.read_bytes() == b"existing output"
-    assert sidecar.read_bytes() == b"existing sidecar"
+    written = out.read_bytes()
+    assert written != b"existing output"
+    assert not ds_settings.title_unlocked(written)
 
 
 def test_only_selected_slot_events_supply_completion_proof() -> None:

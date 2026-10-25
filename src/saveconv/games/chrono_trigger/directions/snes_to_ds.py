@@ -44,7 +44,7 @@ from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT
 from saveconv.games.chrono_trigger.planners.displaced_gear import keep_displaced_gear
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
-from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock, output_skipped
+from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.story_report import (
@@ -566,7 +566,7 @@ class SnesToDsDirection:
         template_compatibility = _template_fit(resolved, source_ir, template)
         output_format = _resolve_output_format(template, output_wrapper)
         report_meta = replace(resolved.meta, target_format=output_format)
-        if dry_run or output_skipped(resolved):
+        if dry_run:
             return SnesToDsExecution(
                 plan=resolved,
                 report=build_conversion_report(

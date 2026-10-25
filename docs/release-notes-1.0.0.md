@@ -16,7 +16,7 @@ The optional `--unlock-new-game-plus` flag enables the destination title's New
 Game+ entry when the source file's valid title gate or selected slot's completion
 events prove a clear. It writes the file-level gate outside the selected slot,
 plus the DS settings checksum, and reports the proof and explicit file write.
-Without proof it warns and produces no save; already unlocked gates stay unchanged.
+Without proof it warns and converts without the unlock; already unlocked gates stay unchanged.
 [Operating details](implementation/operator-guide.md#optional-title-new-game-unlock).
 
 Python 3.13+ is required. The wheel has no runtime dependencies and contains the

@@ -38,7 +38,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
-from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock, output_skipped
+from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.story_report import (
@@ -348,7 +348,7 @@ class DsToSnesDirection:
             stage=story_stage(profile),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
         )
-        if dry_run or output_skipped(resolved):
+        if dry_run:
             return DsToSnesExecution(
                 plan=resolved,
                 report=build_conversion_report(resolved, story=story),

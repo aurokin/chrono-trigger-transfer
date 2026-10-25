@@ -19,8 +19,8 @@ from saveconv.core.plans.report import build_conversion_report, with_input_warni
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 from saveconv.games.chrono_trigger.adapters.identity import (
+    VALIDATED_VERSIONS,
     VERSION_WARNING_PREFIX,
-    has_japanese_script,
 )
 from saveconv.games.chrono_trigger.corpus import load_corpus
 from saveconv.games.chrono_trigger.story_state import StoryFormat
@@ -44,17 +44,18 @@ def _name(original: Save, text: str | bytes, *, epoch: bool = False) -> Save:
 
 
 @pytest.mark.parametrize("text", ["クロノ", "まおう", "魔王", "ｸﾛﾉ"])
-def test_japanese_script_clue(text: str) -> None:
-    assert has_japanese_script(text)
+def test_japanese_names_are_validated(text: str) -> None:
     original = _name(save("ds-raw", 0), text)
-    assert "Japanese-script" in original.ir.meta["warnings"][-1]
-    assert "Crono" in original.ir.meta["warnings"][-1]
+    assert not any(w.startswith(VERSION_WARNING_PREFIX) for w in original.ir.meta["warnings"])
     assert original.ir.meta["source"]["region"] is None
 
 
 @pytest.mark.parametrize("text", ["\uff23\uff52\uff4f\uff4e\uff4f", "Hero!", "\u3000", "éàç"])
 def test_latin_names_and_spaces_are_not_a_region_marker(text: str) -> None:
-    assert not has_japanese_script(text)
+    from saveconv.games.chrono_trigger.ds_names import encode_name
+
+    original = _name(save("ds-raw", 0), encode_name(text))
+    assert not any(w.startswith(VERSION_WARNING_PREFIX) for w in original.ir.meta["warnings"])
 
 
 @pytest.mark.parametrize("fmt, text", [("snes-raw", b"\x80"), ("ds-raw", b"\x81")])
@@ -66,7 +67,7 @@ def test_undecodable_names_explain_affected_field(
     warnings = [w for w in original.ir.meta["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
     assert ("Epoch" if epoch else "Crono") in warnings[0]
-    assert "Only Chrono Trigger (USA) SNES and (USA/Europe) (En,Fr) DS are validated" in warnings[0]
+    assert VALIDATED_VERSIONS in warnings[0]
 
 
 @pytest.mark.parametrize("status", ["ok", "warning", "error"])
@@ -91,7 +92,7 @@ def test_cli_and_browser_warn_on_selected_input(
     other: StoryFormat = "ds-raw" if fmt == "snes-raw" else "snes-raw"
     source_fmt, target_fmt = (fmt, other) if role == "source" else (other, fmt)
     source, target = save(source_fmt, 0), save(target_fmt, 2)
-    value = "クロノ" if fmt == "ds-raw" else b"\x80"
+    value = b"\x81" if fmt == "ds-raw" else b"\x80"
     if role == "source":
         source = _name(source, value)
     else:
@@ -131,7 +132,7 @@ def test_cli_and_browser_warn_on_selected_input(
 def test_dsv_destination_and_source_only_reverse_report(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    ds_save = _name(save("ds-raw", 0), "魔王", epoch=True)
+    ds_save = _name(save("ds-raw", 0), b"\x81", epoch=True)
     snes_save = save("snes-raw", 0)
     meta = PlanMeta("chrono-trigger", "snes-raw", "ds-raw", "test", 0, 0)
     report = build_conversion_report(ConversionPlan(meta=meta))
@@ -168,12 +169,11 @@ def test_corpus_has_no_version_warning() -> None:
     assert checked == len(saves)
 
 
-@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
 def test_existing_campaign_refusal_keeps_the_version_clue(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], fmt: StoryFormat
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    other: StoryFormat = "ds-raw" if fmt == "snes-raw" else "snes-raw"
-    source = _name(save(fmt, 0), "クロノ" if fmt == "ds-raw" else b"\x80")
+    fmt, other = "snes-raw", "ds-raw"
+    source = _name(save(fmt, 0), b"\x80")
     target = save(other, 0)
     src, dst = fmt.removesuffix("-raw"), other.removesuffix("-raw")
     source_path, target_path, output = tmp_path / "source", tmp_path / "target", tmp_path / "out"

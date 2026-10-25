@@ -11,12 +11,12 @@
       "family_id": "gbatemp_jp",
       "band_ids": ["early_present", "late_open_hub"],
       "notes": [
-        "Cross-region corroboration family spanning one early and one late-open anchor."
+        "Source-labelled JP family spanning early and late-open anchors; actual cartridge region is unknown."
       ],
       "late_open_hub_cue": {
         "priority": 2,
         "label": "cross_region_anchor",
-        "reason": "family provides cross-region corroboration for the late-open hub anchor"
+        "reason": "family provides early and late-open anchors; source cartridge region is unverified"
       }
     },
     {

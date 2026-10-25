@@ -951,7 +951,7 @@ def test_every_campaign_preservation_names_bytes_that_stay_the_templates(
             assert slot[0xD8A] != template.slot[0xD8A]
 
 
-@pytest.mark.parametrize("name", ["éàç", "\uff23\uff48\uff52\uff4f\uff4e\uff4f"])
+@pytest.mark.parametrize("name", ["éàç", "\uff23\uff48\uff52\uff4f\uff4e\uff4f", "クロノ", "魔王"])
 def test_reverse_campaign_allows_reported_name_fallback_with_exact_sidecar(name: str) -> None:
     from saveconv.games.chrono_trigger.ds_names import encode_name
 

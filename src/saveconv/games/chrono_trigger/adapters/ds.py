@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Final, Literal, cast
 
 from saveconv.core.errors import SaveconvError
-from saveconv.games.chrono_trigger.adapters.identity import has_japanese_script, name_warning
+from saveconv.games.chrono_trigger.adapters.identity import name_warning
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
 from saveconv.games.chrono_trigger.ds_names import NAME_FIELD_LENGTH, decode_name
@@ -604,20 +604,13 @@ def names_have_replacement_characters(names: tuple[str, ...]) -> bool:
 
 
 def name_identity_warnings(names: tuple[str, ...]) -> list[str]:
-    """Keep encoding anomalies distinct from Japanese text that decodes correctly."""
+    """Warn on unsupported bytes without treating valid Japanese text as a region clue."""
 
-    warnings: list[str] = []
-    for description, predicate in (
-        ("invalid Shift_JIS", text_has_replacement_characters),
-        ("Japanese-script characters outside the validated USA name set", has_japanese_script),
-    ):
-        affected = ", ".join(
-            label for label, name in zip((*CHARACTER_NAMES, "Epoch"), names, strict=True)
-            if predicate(name)
-        )
-        if affected:
-            warnings.append(name_warning(f"DS names contain {description} ({affected})"))
-    return warnings
+    affected = ", ".join(
+        label for label, name in zip((*CHARACTER_NAMES, "Epoch"), names, strict=True)
+        if text_has_replacement_characters(name)
+    )
+    return [name_warning(f"DS names contain invalid Shift_JIS ({affected})")] if affected else []
 
 
 def decode_party(slot_bytes: bytes) -> DecodedParty:

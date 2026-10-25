@@ -199,7 +199,7 @@ def _plain_warning(warning: str) -> str:
         (
             "Version check:",
             "A selected save has names outside the validated text formats. "
-            "Only USA SNES and USA/Europe DS are validated; its region is unconfirmed.",
+            "USA SNES and USA/Europe/Japan DS are validated; its region is unconfirmed.",
         ),
         (
             "No recorded world entrance for field map",

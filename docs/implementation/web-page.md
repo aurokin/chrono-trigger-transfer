@@ -155,13 +155,14 @@ the deploy uploads the assembled site. To redeploy from a checkout:
 
 ```sh
 uv run python scripts/build_web.py
-rsync -a --delete --exclude .vercel dist-web/ local-data/deploy/chrono-trigger-save-transport/
-cd local-data/deploy/chrono-trigger-save-transport
+rsync -a --delete --exclude .vercel dist-web/ ~/workspace/chrono-trigger-save-transport-deploy/
+cd ~/workspace/chrono-trigger-save-transport-deploy
 with-secret vercel -- vercel deploy          # preview (behind Vercel login)
 with-secret vercel -- vercel deploy --prod   # production, after review
 ```
 
-`local-data/deploy/` is git-ignored and holds the Vercel project link (`.vercel/`).
+The deploy folder lives outside any git repository (`~/workspace/chrono-trigger-save-transport-deploy`,
+holding the Vercel project link `.vercel/`), so Vercel cannot link the repository again.
 The project must stay **disconnected from Git**: deploying from a folder inside this
 repository made Vercel link the GitHub repo, and the next push built the repository
 root (no `index.html`), which took over production with a 404 on October 25. Fixed with

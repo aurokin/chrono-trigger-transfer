@@ -289,9 +289,13 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;
   the full SNES bag order (ordinary and key items) returns; the owner's round trip differs
   only in sub-second timer frames (`0x5E3`) and the checksum.
-- [ ] **M35 Version-identity guard.** Other regions, re-releases and ROM hacks share the USA
+- [x] **M35 Version-identity guard.** Other regions, re-releases and ROM hacks share the USA
   containers and are accepted silently; find what identifies a version and warn (or refuse
   on proof) without false positives on the corpus; state supported versions plainly.
+  *Done (Oct 25):* merged `7f3a77b`. No save byte proves a version (Japanese SNES shares the
+  USA save table and checksum routine; the three DS versions share name tables and settings
+  code), so it warns, never refuses, when names do not decode in the USA codecs; zero
+  warnings on all 193 corpus slots; supported versions stated in README and release notes.
 
 ## Later: more versions
 

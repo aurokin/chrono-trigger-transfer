@@ -6,6 +6,7 @@ from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import CapabilityProfile
+from saveconv.games.chrono_trigger.adapters.identity import has_japanese_script
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import InventoryState
@@ -64,31 +65,60 @@ def player_transfer_failure(
     target: ChronoTriggerIr,
     profile: CapabilityProfile,
     capability: str,
+    *,
+    allow_captured_names: bool = False,
 ) -> str | None:
-    """Require a successful, loss-free ordinary player plan before ``capability`` applies."""
+    """Require complete player state; campaigns may retain exactly captured DS names."""
 
     if plan.blocked_field_groups or any(issue.severity == "error" for issue in plan.issues):
         return f"{capability} requires a successful ordinary player-state plan"
-    if plan.losses or not any(write.field == "canonical.progress.timer" for write in plan.writes):
+    preserved_names: frozenset[str] = (
+        _captured_name_fallbacks(plan) if allow_captured_names else frozenset()
+    )
+    if any(loss.field not in preserved_names for loss in plan.losses) or not any(
+        write.field == "canonical.progress.timer" for write in plan.writes
+    ):
         return f"{capability} requires loss-free player transfer, including play time"
-    return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(plan)
+    return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(
+        plan, preserved_names=preserved_names
+    )
 
 
-def coupled_state_guard_failure(plan: ConversionPlan) -> str | None:
+def coupled_state_guard_failure(
+    plan: ConversionPlan, *, preserved_names: frozenset[str] = frozenset()
+) -> str | None:
     fields = {write.field for write in plan.writes}
-    if not _required_coupled_fields().issubset(fields):
+    if not (_required_coupled_fields() - preserved_names).issubset(fields):
         return (
             "History transport requires complete character, equipment, name, tech, "
             "gold and save-count writes"
         )
-    if any(loss.field.startswith(_COUPLED_PREFIXES) for loss in plan.losses) or any(
-        feature.field.startswith(_COUPLED_PREFIXES) for feature in plan.preserved_target_features
+    if any(loss.field.startswith(_COUPLED_PREFIXES) and loss.field not in preserved_names
+           for loss in plan.losses) or any(
+        feature.field.startswith(_COUPLED_PREFIXES) and feature.field not in preserved_names
+        for feature in plan.preserved_target_features
     ):
         return (
             "History transport requires character, name, tech, gold and save-count state "
             "without preservation or loss"
         )
     return None
+
+
+def _captured_name_fallbacks(plan: ConversionPlan) -> frozenset[str]:
+    """Only a reported per-name fallback with its exact return value may relax the guard."""
+    names = {f"canonical.names.characters.{name}" for name in CHARACTER_NAMES}
+    names.add("canonical.names.epoch")
+    preserved = {feature.field for feature in plan.preserved_target_features}
+    captures = {capture.field: capture for capture in plan.sidecar_captures}
+    return frozenset(
+        loss.field for loss in plan.losses
+        if loss.field in names & preserved and (capture := captures.get(loss.field)) is not None
+        and isinstance(capture.original_value, str) and isinstance(capture.exported_value, str)
+        and not has_japanese_script(capture.original_value)
+        and capture.original_value == loss.source_value
+        and capture.exported_value == loss.written_value
+    )
 
 
 def _required_coupled_fields() -> set[str]:

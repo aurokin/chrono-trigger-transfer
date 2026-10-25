@@ -44,3 +44,25 @@ conversion from that save is byte-identical across all 8,192 bytes to the
 corrected SNES input already in use. Its completed continuation retains the
 original load path and time, with explicit later byte-equivalence evidence; it
 does not claim a second initial load from the later output path.
+
+
+## French DS names and the complete field (M32)
+
+USA and EU DS share the French keyboard and renderer: custom codes `8502..8530`
+select the 47 accented Latin letters and ligatures recorded in
+[the French codec evidence](../../data/ds_french_name_validation.json). These
+codes are not Shift_JIS. The name-specific codec maps them at character boundaries,
+so a normal Shift_JIS trail byte cannot become the start of an accent code. Generic
+text fields keep their existing codec.
+
+The native serializer owns 16 bytes per name. Both English and French entry use
+six positions; French default “Chrono” needs 12 bytes. The previous ten-byte read
+truncated it to “Chron”. Full-field writes clear obsolete trailing name bytes.
+Forward SNES representability policy is unchanged.
+
+SNES retains its five-glyph limit and supported alphabet. A DS name that does not
+fit keeps the destination name, reports that loss in plain words, and captures the
+original in the restoration file. Campaign conversion permits that explicitly
+captured reverse-name fallback; all other player completeness checks remain.
+Returning with an unchanged exported name restores the exact DS spelling, including
+accents and six-letter names. Changing the name during SNES play keeps that change.

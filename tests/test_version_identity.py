@@ -66,7 +66,7 @@ def test_undecodable_names_explain_affected_field(
     warnings = [w for w in original.ir.meta["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
     assert ("Epoch" if epoch else "Crono") in warnings[0]
-    assert "Only Chrono Trigger (USA) SNES and (USA) (En,Fr) DS are validated" in warnings[0]
+    assert "Only Chrono Trigger (USA) SNES and (USA/Europe) (En,Fr) DS are validated" in warnings[0]
 
 
 @pytest.mark.parametrize("status", ["ok", "warning", "error"])
@@ -191,3 +191,12 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     report = tmp_path / "report.json"
     assert main([*args, "--dry-run", "--json-report", str(report)]) == 2
     assert "Version check:" in report.read_text()
+
+
+@pytest.mark.parametrize("raw", [bytes.fromhex("851f851e851d"),
+                               "\uff23\uff48\uff52\uff4f\uff4e\uff4f".encode("shift_jis")])
+@pytest.mark.parametrize("epoch", [False, True])
+def test_native_french_names_do_not_trigger_version_guard(raw: bytes, epoch: bool) -> None:
+    original = _name(save("ds-raw", 0), raw, epoch=epoch)
+    assert not any(w.startswith(VERSION_WARNING_PREFIX) for w in original.ir.meta["warnings"])
+    assert original.ir.confidence["canonical.names"] == "confirmed"

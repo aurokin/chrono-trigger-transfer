@@ -186,7 +186,13 @@ records shared mechanics and unresolved household coupling.
 - 7 character status blocks starting at `0x045C`, stride `96`
 - 7 character name entries starting at `0x0C98`, stride `16`
 
-`Character.cs` reads each character name as text length `10`. [SRC-16]
+`Character.cs` reads only ten bytes [SRC-16], but the native USA/EU serializer
+and name-entry confirmation copy **all 16 bytes** per name. English and French
+entry use six positions (cursor indices 0–5); French default “Chrono” occupies
+12 bytes. Names combine Shift_JIS with custom French keyboard codes
+`85 02..85 30`, mapped to accented Latin letters and Œ/œ by the native renderer.
+The converter reads and writes the complete field; it does not interpret the
+last six bytes as an opaque tail. [French codec evidence](../../data/ds_french_name_validation.json).
 
 Canonical empty names use five ASCII spaces followed by zero padding; all-zero
 name output truncated a converted trial response at its name token. Name

@@ -949,3 +949,43 @@ def test_every_campaign_preservation_names_bytes_that_stay_the_templates(
         assert slot[0x20AC] != template.slot[0x20AC]
         if new_game_plus:
             assert slot[0xD8A] != template.slot[0xD8A]
+
+
+@pytest.mark.parametrize("name", ["éàç", "\uff23\uff48\uff52\uff4f\uff4e\uff4f"])
+def test_reverse_campaign_allows_reported_name_fallback_with_exact_sidecar(name: str) -> None:
+    from saveconv.games.chrono_trigger.ds_names import encode_name
+
+    source, template = _pair("snes-raw")
+    encoded = encode_name(name).ljust(ds.NAME_TEXT_LENGTH, b"\0")
+    source = patch(source, {ds.NAME_OFFSET + i: value for i, value in enumerate(encoded)})
+    plan = _plan(source, template)
+    assert not plan.blocked_field_groups
+    assert any(write.planner == CAMPAIGN_GROUP for write in plan.writes)
+    loss = next(loss for loss in plan.losses if loss.field == "canonical.names.characters.Crono")
+    assert loss.source_value == name and loss.written_value == "Hero"
+    assert "keeping destination name" in loss.reason
+    assert any(capture.original_value == name for capture in plan.sidecar_captures)
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[template.fmt])
+    uncaptured = replace(ordinary, sidecar_captures=())
+    assert "loss-free player transfer" in _error(_plan(source, template, ordinary=uncaptured))
+
+
+@pytest.mark.parametrize("fault", ["original", "exported", "missing_preservation"])
+def test_campaign_name_exception_requires_matching_capture_and_preservation(fault: str) -> None:
+    source, template = _pair("snes-raw")
+    source = patch(source, {ds.NAME_OFFSET: 0x85, ds.NAME_OFFSET + 1: 0x1F,
+                            ds.NAME_OFFSET + 2: 0})
+    ordinary = ordinary_plan(source, template, _CAMPAIGN[template.fmt])
+    name_field = "canonical.names.characters.Crono"
+    if fault == "missing_preservation":
+        ordinary = replace(ordinary, preserved_target_features=tuple(
+            item for item in ordinary.preserved_target_features if item.field != name_field
+        ))
+    else:
+        captures = tuple(
+            replace(item, original_value="changed") if fault == "original"
+            else replace(item, exported_value="changed")
+            for item in ordinary.sidecar_captures
+        )
+        ordinary = replace(ordinary, sidecar_captures=captures)
+    assert "loss-free player transfer" in _error(_plan(source, template, ordinary=ordinary))

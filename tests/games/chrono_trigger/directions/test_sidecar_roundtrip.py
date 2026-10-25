@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import jsonschema
+import pytest
 
 from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import SidecarCapture
@@ -49,6 +50,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_snes import (
     get_write_target_profile,
 )
 from saveconv.games.chrono_trigger.directions.snes_to_ds import SnesToDsDirection
+from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 
 _NAMES = ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus")
@@ -70,7 +72,7 @@ def _ds_save(
     for slot in range(3):
         base = SLOT_BASE + slot * SLOT_SIZE
         for index, name in enumerate(_NAMES):
-            text = (frog if name == "Frog" else name).encode("shift_jis")
+            text = encode_name(frog if name == "Frog" else name)
             start = base + NAME_OFFSET + index * NAME_STRIDE
             raw[start : start + NAME_TEXT_LENGTH] = text.ljust(NAME_TEXT_LENGTH, b"\x00")
         raw[base + EPOCH_NAME_OFFSET : base + EPOCH_NAME_OFFSET + 5] = b"Epoch"
@@ -374,3 +376,23 @@ def test_saturated_clock_does_not_move_arena_training_over_five_round_trips() ->
         raw = bytearray(returned.output_bytes)
         raw[SLOT_BASE:SLOT_BASE + SLOT_SIZE] = slot
         current = write_ds_slot_checksum(bytes(raw), 0)
+
+
+@pytest.mark.parametrize("name", ["éàçŒœ", "\uff23\uff48\uff52\uff4f\uff4e\uff4f", "ABCDEF"])
+def test_french_and_six_letter_names_preserve_snes_target_and_return_exactly(name: str) -> None:
+    original = _ds_save(frog=name)
+    snes_bytes, entries = _export_to_snes(original)
+    snes = SnesSaveAdapter()
+    names = snes.extract_ir(snes.parse(snes_bytes), 1).canonical["names"]
+    assert names["characters"]["Frog"] == "Toad"
+    captured = next(entry for entry in entries if entry.field == "canonical.names.characters.Frog")
+    assert captured.original_value == name
+    assert captured.exported_value == "Toad"
+    returned = _return_to_ds(snes_bytes, entries)
+    assert returned.output_bytes is not None
+    start = NAME_OFFSET + 4 * NAME_STRIDE
+    assert _ds_slot(returned.output_bytes, 2)[start:start + NAME_TEXT_LENGTH] == (
+        _ds_slot(original, 0)[start:start + NAME_TEXT_LENGTH]
+    )
+    assert next(item for item in returned.report.sidecar_restorations
+                if item.field == captured.field).status == "restored"

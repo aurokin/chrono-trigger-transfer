@@ -89,7 +89,7 @@ def test_forward_name_accepts_exact_ten_byte_capacity_without_truncation() -> No
         policy=compatible_policy(),
     )
     output = DsSlotWriter().apply_plan(template, plan)
-    assert output[0xD30:0xD3A] == b"A........."
+    assert output[0xD30:0xD40] == b"A........." + bytes(6)
     assert not plan.losses
 
 

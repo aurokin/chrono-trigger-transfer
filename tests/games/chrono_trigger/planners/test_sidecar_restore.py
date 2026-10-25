@@ -85,7 +85,7 @@ def test_restoration_replaces_only_the_bound_write_value() -> None:
             "played_value_kept",
         ),
         (
-            SidecarCapture(_FROG, "\u00e9\u00e9", "Frog", "r"),
+            SidecarCapture(_FROG, "😀", "Frog", "r"),
             (_write(_FROG, "ds_name", 10, "Frog"),),
             "unrepresentable",
         ),

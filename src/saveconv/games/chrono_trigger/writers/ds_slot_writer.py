@@ -24,6 +24,7 @@ from saveconv.games.chrono_trigger.adapters.ds_settings import (
     validate_settings_record,
     write_settings_checksum,
 )
+from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.writers.file_writes import validate_file_write
 
 
@@ -143,7 +144,7 @@ class DsSlotWriter:
         # canonical empty names visually blank without writing an empty string.
         if write.encoding == "ds_name" and not value:
             value = "     "
-        encoded = value.encode("shift_jis")
+        encoded = encode_name(value) if write.encoding == "ds_name" else value.encode("shift_jis")
         if len(encoded) > write.length:
             raise DsSlotWriterError(
                 f"DS text write exceeds field length for {write.field!r}: "

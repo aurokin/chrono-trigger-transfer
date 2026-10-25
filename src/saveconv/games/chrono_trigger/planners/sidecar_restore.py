@@ -30,6 +30,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     encode_snes_name,
 )
 from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT
+from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT, live, returned
@@ -103,7 +104,9 @@ def _fits(write: PatchWrite, value: SidecarValue) -> bool:
             return True
         if write.encoding in {"ds_name", "shift_jis"}:
             try:
-                return len(value.encode("shift_jis")) <= write.length
+                encoded = (encode_name(value) if write.encoding == "ds_name"
+                           else value.encode("shift_jis"))
+                return len(encoded) <= write.length
             except UnicodeEncodeError:
                 return False
         return False

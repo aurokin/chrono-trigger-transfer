@@ -216,11 +216,11 @@ def test_ds_slot_writer_patches_one_slot_and_preserves_everything_else() -> None
     assert out[: ds_abs(0, 0)] == raw[: ds_abs(0, 0)]
     assert out[MIN_FILE_SIZE:] == raw[MIN_FILE_SIZE:]
     assert changed_offsets <= allowed_offsets
-    assert out[ds_abs(1, NAME_OFFSET + 10) : ds_abs(1, NAME_OFFSET + 16)] == b"\xaa" * 6
+    assert out[ds_abs(1, NAME_OFFSET + 10) : ds_abs(1, NAME_OFFSET + 16)] == bytes(6)
     assert out[
         ds_abs(1, NAME_OFFSET + NAME_STRIDE + 10) : ds_abs(1, NAME_OFFSET + NAME_STRIDE + 16)
-    ] == (b"\xbb" * 6)
-    assert out[ds_abs(1, EPOCH_NAME_OFFSET + 10) : ds_abs(1, EPOCH_NAME_OFFSET + 16)] == b"\xcc" * 6
+    ] == bytes(6)
+    assert out[ds_abs(1, EPOCH_NAME_OFFSET + 10) : ds_abs(1, EPOCH_NAME_OFFSET + 16)] == bytes(6)
     assert (
         out[ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET + CHECKSUM_SIZE)]
         == raw[ds_abs(0, CHECKSUM_OFFSET) : ds_abs(0, CHECKSUM_OFFSET + CHECKSUM_SIZE)]

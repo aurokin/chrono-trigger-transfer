@@ -23,8 +23,9 @@ A browser page offers the same conversion without installing anything: the teste
 wheel runs inside the browser (Pyodide), so save files never leave the computer. Its
 outputs are byte-identical to the CLI's in both directions, on a return trip with a
 restoration file, from a `.dsv` source, with the title unlock and with the destination's
-story kept (headless Chromium). It needs a static host; Safari, Firefox, mobile browsers
-and screen readers are untested. [Architecture and hosting](implementation/web-page.md).
+story kept (headless Chromium); the live site also converts identically in headless
+Firefox and WebKit. It is hosted at <https://chrono-trigger-save-transport.vercel.app>.
+Mobile browsers, the Safari app itself and screen readers are untested. [Architecture and hosting](implementation/web-page.md).
 
 Python 3.13+ is required. The wheel has no runtime dependencies and contains the
 runtime JSON tables. The source archive also contains tests, schemas, curated

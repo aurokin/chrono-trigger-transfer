@@ -72,7 +72,8 @@ under 80 lines. Dated handoffs from before the process change are in
 - The converted New Game+ file's attract sequence differs from a finished file's;
   cause not isolated (other file-level settings still stay the template's).
 - Reports record absolute file paths; the user is fine with that for now.
-- Browser page: Safari, Firefox, mobile, screen readers by ear, real drag-and-drop and
-  restrictive-CSP hosting untested; ~530 MB browser memory once Python loads.
+- Browser page: live site passes headless Chromium, Firefox and WebKit; mobile, the
+  Safari app, screen readers by ear and real drag-and-drop untested; ~530 MB memory.
+  Keep the Vercel project disconnected from Git (a Git build of the repo root 404s).
 - Experimental profile recommendations (keep most; two retirement candidates) are in
   `local-data/runtime-probe/release-20261024/cleanup/report.md`; nothing removed.

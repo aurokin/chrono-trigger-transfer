@@ -162,5 +162,14 @@ with-secret vercel -- vercel deploy --prod   # production, after review
 ```
 
 `local-data/deploy/` is git-ignored and holds the Vercel project link (`.vercel/`).
+The project must stay **disconnected from Git**: deploying from a folder inside this
+repository made Vercel link the GitHub repo, and the next push built the repository
+root (no `index.html`), which took over production with a 404 on October 25. Fixed with
+`vercel git disconnect` and `vercel promote` of the good deployment; deploy only the
+assembled directory with the CLI.
+
+The live site was checked in headless Chromium, Firefox and WebKit (Safari's engine):
+both directions convert with CLI-identical bytes and the browser sends no uploads (only
+GET requests).
 The Vercel token is read through the owner's secret wrapper; it is never stored in the
 repository.

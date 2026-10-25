@@ -250,6 +250,20 @@ polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-2026102
 - [ ] **M29 Cross-platform run.** The manual CI workflow on Linux, macOS and Windows on
   the release candidate.
 
+## Release features (from October 25)
+
+The user added two features to 1.0.0. Briefs: `local-data/runtime-probe/ngplus-unlock-20261025/`
+and `local-data/runtime-probe/web-20261025/` (engine contract: `contract.md`).
+
+- [ ] **M30 Opt-in title "New Game +" unlock.** `--unlock-new-game-plus`: when the source
+  proves a finished game, also set the destination file's title gate (SNES `0x1FE2`, DS
+  settings `0x7859` with its record checksum) through a whitelisted file write; off by
+  default; played on both platforms' title screens.
+- [ ] **M31 Browser page.** A static page that runs the tested wheel in the browser
+  (Pyodide), so players convert without installing anything and files never leave their
+  computer. All design work by Claude Opus 5.5 (high), per the user; engine, build and
+  tests by GPT-6.1-Sol; output bytes identical to the CLI.
+
 ## Later: more versions
 
 The long-term goal is more game versions. The converter works on battery save files, not

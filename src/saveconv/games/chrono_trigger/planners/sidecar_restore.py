@@ -4,6 +4,9 @@ Scalar restoration only replaces the value of a write that
 the returning plan already owns, and only when the returning save still holds
 the exact value that was exported. A differing value means the player changed
 the field on the other platform, so the played value wins.
+
+Bag-order restoration only permutes planned ordinary item/count pairs; returning
+membership and counts always win, even when the DS bag changed after export.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT, live, returned
 from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place, place_preserved_key
+from saveconv.games.chrono_trigger.planners.snes_bag import ORDER_FIELD, restore_order
 from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET
 
 _IrGetter = Callable[[ChronoTriggerIr], object]
@@ -261,6 +265,13 @@ def _restore_entry(
             reason=reason,
         )
 
+    if entry.field == ORDER_FIELD:
+        writes, written = restore_order(plan, source, cast(str, entry.original_value))
+        return writes, outcome(
+            "restored" if written else "not_written", None,
+            "SNES bag order restored for surviving items; returning counts and membership kept"
+            if written else "the returning plan does not write the SNES bag",
+        )
     if entry.field.startswith(_DS_ONLY_PREFIX):
         writes, status, reason = _restore_ds_only(plan, entry, key_template)
         return writes, outcome(status, 0, reason)

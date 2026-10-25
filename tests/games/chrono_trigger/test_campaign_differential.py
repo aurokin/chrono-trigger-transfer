@@ -304,6 +304,13 @@ def test_snes_round_trip_restores_story_bag_and_characters(source: CorpusSave) -
         extract_story_record(back, "snes-raw"), extract_story_record(original, "snes-raw")
     )
     assert _ordered_bag(back, "snes-raw") == _ordered_bag(original, "snes-raw")
+    assert [(back[index], back[0x100 + index]) for index in range(256) if back[index]] == [
+        (original[index], original[0x100 + index]) for index in range(256) if original[index]
+    ]
+    if source.path == "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA).srm":
+        assert back[:0x200] == original[:0x200]
+        assert [index for index, (before, after) in enumerate(zip(original, back, strict=True))
+                if before != after] == [0x5E3]
     assert snes.decode_character_stats(back) == snes.decode_character_stats(original)
 
 

@@ -21,7 +21,7 @@ from saveconv.games.chrono_trigger.crosswalk import (
 from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.planners import ds_history
 from saveconv.games.chrono_trigger.planners.ds_bag import DS_CATEGORIES
-from saveconv.games.chrono_trigger.planners.snes_bag import ORDER_FIELD
+from saveconv.games.chrono_trigger.planners.snes_bag import ORDER_FIELD, ORDER_FIELDS
 
 _SCALARS = frozenset(("canonical.resources.gold", "canonical.resources.save_count",
                       "canonical.progress.timer"))
@@ -80,7 +80,7 @@ def _name(value: str, platform: str, label: str) -> None:
 
 def _entry(entry: SidecarCapture, platform: str) -> None:
     label = f"sidecar {entry.field}"
-    if entry.field == ORDER_FIELD:
+    if entry.field in ORDER_FIELDS:
         _bag_order(entry, platform)
     elif entry.field in _SCALARS:
         for key, value in (("original_value", entry.original_value),
@@ -105,20 +105,21 @@ def _entry(entry: SidecarCapture, platform: str) -> None:
 
 
 def _bag_order(entry: SidecarCapture, platform: str) -> None:
+    label = f"sidecar {entry.field}"
     if platform != "snes":
-        raise SidecarError(f"sidecar {ORDER_FIELD} requires SNES-origin capture values")
+        raise SidecarError(f"{label} requires SNES-origin capture values")
     value = entry.original_value
     if not isinstance(value, str) or re.fullmatch(r"(?:[0-9a-f]{2}){0,256}", value) is None:
-        raise SidecarError(f"sidecar {ORDER_FIELD} must be at most 256 item IDs in lower-case hex")
+        raise SidecarError(f"{label} must be at most 256 item IDs in lower-case hex")
     ids = bytes.fromhex(value)
     if len(set(ids)) != len(ids):
-        raise SidecarError(f"sidecar {ORDER_FIELD} must not repeat an item ID")
+        raise SidecarError(f"{label} must not repeat an item ID")
     for item_id in ids:
         item = snes_to_ds_item(item_id)
-        if item is None or item.category == "key_item":
-            raise SidecarError(f"sidecar {ORDER_FIELD} requires shared ordinary SNES item IDs")
+        if item is None or (entry.field == ORDER_FIELD and item.category == "key_item"):
+            raise SidecarError(f"{label} contains an unsupported SNES item ID")
     if entry.exported_value != "":
-        raise SidecarError(f"sidecar {ORDER_FIELD}.exported_value must be an empty string")
+        raise SidecarError(f"{label}.exported_value must be an empty string")
 
 
 def _equipment_entry(entry: SidecarCapture) -> None:
@@ -149,6 +150,6 @@ def validate_sidecar_entries(entries: tuple[SidecarCapture, ...], original_forma
         for value in (entry.field, entry.reason, entry.original_value, entry.exported_value):
             if isinstance(value, str):
                 validate_sidecar_text(value, "entry text")
-        if platform != "ds" and entry.field not in _SCALARS | _NAMES | {ORDER_FIELD}:
+        if platform != "ds" and entry.field not in _SCALARS | _NAMES | ORDER_FIELDS:
             raise SidecarError(f"sidecar {entry.field} requires DS-origin capture values")
         _entry(entry, platform)

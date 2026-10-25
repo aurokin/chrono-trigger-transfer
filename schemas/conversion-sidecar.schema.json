@@ -122,7 +122,7 @@
           {
             "if": {
               "properties": {
-                "field": { "const": "canonical.inventory.snes_bag_order" }
+                "field": { "enum": ["canonical.inventory.snes_bag_order", "canonical.inventory.snes_full_bag_order"] }
               }
             },
             "then": {
@@ -131,7 +131,7 @@
                   "type": "string",
                   "maxLength": 512,
                   "pattern": "^([0-9a-f]{2})*$",
-                  "description": "Ordered ordinary SNES item IDs, one lower-case hex pair per ID; no counts, keys or empty entries. Game validation also requires distinct, shared ordinary IDs and a SNES-origin export."
+                  "description": "Ordered SNES item IDs, one lower-case hex pair per ID; no counts or empty entries. snes_full_bag_order includes keys; the older snes_bag_order selects only ordinary items. Game validation requires distinct, supported IDs and a SNES-origin export."
                 },
                 "exported_value": {
                   "const": "",

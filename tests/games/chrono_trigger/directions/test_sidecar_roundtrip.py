@@ -225,7 +225,9 @@ def test_snes_ds_snes_restores_name_the_ds_cannot_hold() -> None:
     assert forward.output_bytes is not None
     assert [
         (item.field, item.exported_value) for item in forward.report.sidecar_captures
-    ] == [("canonical.names.characters.Frog", "Frog"), ("canonical.inventory.snes_bag_order", "")]
+    ] == [
+        ("canonical.names.characters.Frog", "Frog"), ("canonical.inventory.snes_full_bag_order", "")
+    ]
 
     reverse = DsToSnesDirection().execute_conversion(
         source_bytes=forward.output_bytes,

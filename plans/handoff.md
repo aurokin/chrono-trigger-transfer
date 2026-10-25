@@ -29,7 +29,7 @@ under 80 lines. Dated handoffs from before the process change are in
   - No rule needed: `0x1D1`, DS scene local decimal 22, `0x060`, #12's location.
   - Play: DS-only bag/gear round trip and battles; DS recovery after a round trip; a
     fresh first-cycle sidecar onto a New Game+ file; Gold Earring and Third Eye both ways.
-- T0 green at 100% coverage with and without private data (3,611 / 2,523 tests).
+- T0 green at 100% coverage with and without private data (3,609 / 2,521 tests).
   Release check: 98 frozen campaign cases, 1,040 pass, 0 fail, 0 unavailable, complete.
 - Runtime harness: DS sessions run melonDS with the JIT off; DS `boot` answers a late
   "Load this file?" prompt.
@@ -38,6 +38,13 @@ under 80 lines. Dated handoffs from before the process change are in
   evidence (`local-data/runtime-probe/*/brief-*.md`). Agents write only under their own
   `local-data` dirs or their own worktree branch; the lead reviews, re-checks, fixes,
   records and commits.
+
+- Release cleanup pass 2: `e2515d2` shares character/stat, report-payload and DS-analysis
+  helpers; removes unused compatibility parsers, types and constants. Added the
+  Blackbird template-flag fallback test missing from the baseline coverage. Frozen
+  release summary unchanged (1,040 pass, complete). Docs now index M15/M17/M18/M19–M23
+  evidence and distinguish historical player-state profiles from campaign defaults.
+  Report: `local-data/runtime-probe/release-20261024/cleanup/report.md`; no profile IDs removed.
 
 ## Next
 

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import replace
 from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -31,8 +30,10 @@ from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.character_fields import (
     character_preservation_losses,
+    character_values,
     field_is_confirmed,
     progression_preservation_reason,
+    replace_character_values,
 )
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
 from saveconv.games.chrono_trigger.planners.techs import emit_tech_state
@@ -253,24 +254,10 @@ def _map_equipment(
     return writes, losses, unequipped
 
 
-def _values(character: CharacterCanonicalDict) -> dict[str, int | None]:
-    """A character's fields by path relative to ``canonical.characters.<name>``."""
-
-    values: dict[str, int | None] = {
-        "level": character.get("level"),
-        "base_max_hp": character.get("base_max_hp"),
-        "max_hp": character.get("max_hp"),
-        "current_hp": character.get("current_hp"),
-    }
-    values.update({f"stats.{k}": v for k, v in character.get("stats", {}).items()})
-    values.update({f"equipment.{k}": v for k, v in character.get("equipment", {}).items()})
-    return values
-
-
 def _derivable(source: ChronoTriggerIr, name: str, character: CharacterCanonicalDict) -> bool:
     """Whether every input and output of the stat recompute is confirmed in the source."""
 
-    values = _values(character)
+    values = character_values(character)
     return all(
         values.get(field) is not None and field_is_confirmed(source, name, field)
         for field in (*INPUT_FIELDS, *DERIVED_FIELDS, "current_hp")
@@ -286,11 +273,13 @@ def _rederived(
     """Recompute the menu-derived stats for the gear left after unequipping, as the SNES
     menu would, and lower current HP to the new max HP."""
 
-    values = {field: value for field, value in _values(character).items() if value is not None}
+    values = {
+        field: value for field, value in character_values(character).items() if value is not None
+    }
     values.update({f"equipment.{slot}": EMPTY_EQUIPMENT[slot][1] for slot in unequipped})
     derived = derive(name, values, "snes")
     derived["current_hp"] = min(values["current_hp"], derived["max_hp"])
-    return _replaced(name, derived, writes)
+    return replace_character_values(name, derived, writes)
 
 
 def _retargeted(
@@ -299,18 +288,10 @@ def _retargeted(
     """The derived stats as the SNES menu computes them where its caps differ from the DS's,
     for example a doubled Third Eye evade above 99."""
 
-    values = {field: value for field, value in _values(character).items() if value is not None}
-    return _replaced(name, retarget(name, values, "ds", "snes"), writes)
-
-
-def _replaced(name: str, values: dict[str, int], writes: list[PatchWrite]) -> list[PatchWrite]:
-    prefix = f"canonical.characters.{name}."
-    return [
-        replace(write, value_preview=values[field])
-        if (field := write.field.removeprefix(prefix)) in values
-        else write
-        for write in writes
-    ]
+    values = {
+        field: value for field, value in character_values(character).items() if value is not None
+    }
+    return replace_character_values(name, retarget(name, values, "ds", "snes"), writes)
 
 
 def _unequipped_losses(name: str, unequipped: dict[str, int]) -> list[PlanLoss]:

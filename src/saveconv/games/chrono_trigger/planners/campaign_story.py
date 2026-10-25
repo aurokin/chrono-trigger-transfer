@@ -78,7 +78,6 @@ from saveconv.games.chrono_trigger.verified_party import PARTY_ID_TO_NAME
 
 CAMPAIGN_GROUP: Final[str] = "campaign_story"
 _STORY: Final[str] = "canonical.progress.story_state"
-_PARTY: Final[str] = "canonical.party.active"
 _KEYS: Final[str] = "canonical.inventory.key_item"
 _SAVE_COUNT: Final[str] = "canonical.resources.save_count"
 # These player-plan preservation diagnostics cease to apply once the campaign owns

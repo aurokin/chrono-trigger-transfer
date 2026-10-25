@@ -2,11 +2,40 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from dataclasses import replace
 from typing import cast
 
-from saveconv.core.plans.conversion_plan import PlanLoss
+from saveconv.core.plans.conversion_plan import PatchWrite, PlanLoss
 from saveconv.games.chrono_trigger.equipment_stats import validate_level
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+
+
+def character_values(character: CharacterCanonicalDict) -> dict[str, int | None]:
+    """Flatten the inputs and outputs of equipment stat derivation by relative path."""
+
+    return {
+        "level": character.get("level"),
+        "base_max_hp": character.get("base_max_hp"),
+        "max_hp": character.get("max_hp"),
+        "current_hp": character.get("current_hp"),
+        **{f"stats.{key}": value for key, value in character.get("stats", {}).items()},
+        **{f"equipment.{key}": value for key, value in character.get("equipment", {}).items()},
+    }
+
+
+def replace_character_values(
+    name: str, values: dict[str, int], writes: Sequence[PatchWrite]
+) -> list[PatchWrite]:
+    """Replace derived previews while retaining each write's ownership and encoding."""
+
+    prefix = f"canonical.characters.{name}."
+    return [
+        replace(write, value_preview=values[field])
+        if (field := write.field.removeprefix(prefix)) in values
+        else write
+        for write in writes
+    ]
 
 
 def field_is_confirmed(source: ChronoTriggerIr, name: str, field: str) -> bool:

@@ -22,7 +22,6 @@ from saveconv.games.chrono_trigger.progression_bands import (
     ProgressionBandPayload,
     band_support_level,
     infer_format_family,
-    parse_progression_band,
 )
 from saveconv.games.chrono_trigger.progression_bands import ProgressionBand as ProgressionBand
 from saveconv.games.chrono_trigger.progression_bands import (
@@ -49,7 +48,6 @@ _TARGET_BAND_IDS = frozenset(
 _TEMPLATE_SELECTION_ROLES = frozenset({"primary", "alternate", "supporting_only"})
 _SELECTION_POLICY_ACTIONS = frozenset({"allow", "require_override", "block"})
 _SPAWN_SAFETY_LEVELS = frozenset({"trusted_anchor", "conditional_anchor", "supporting_only"})
-_PARTY_MATCH_LEVELS = frozenset({"exact", "near", "partial", "none", "unknown"})
 
 
 def _load_ds_template_catalog() -> dict[str, object]:
@@ -924,13 +922,6 @@ def rank_template_candidates(
     return tuple(ranked)
 
 
-def _parse_target_progression_band(payload: object) -> ProgressionBand | None:
-    band = parse_progression_band(payload)
-    if band is None or band.band_id not in _TARGET_BAND_IDS:
-        return None
-    return band
-
-
 def _parse_template_candidate_position(payload: object) -> dict[str, int] | None:
     if isinstance(payload, dict):
         position_mapping = cast(dict[str, object], payload)
@@ -1040,33 +1031,3 @@ def catalog_template_candidates(
             continue
         parsed.append(candidate)
     return tuple(parsed)
-
-
-def parse_template_compatibility(payload: object) -> TemplateCompatibility | None:
-    """Parse a machine-readable template-compatibility payload conservatively."""
-
-    if isinstance(payload, TemplateCompatibility):
-        return payload
-    if not isinstance(payload, dict):
-        return None
-    mapping = cast(dict[str, object], payload)
-    classification: object = mapping.get("classification")
-    score: object = mapping.get("score")
-    source_band = parse_progression_band(mapping.get("source_band"))
-    target_band = _parse_target_progression_band(mapping.get("target_band"))
-    reasons: object = mapping.get("reasons")
-    if classification not in _CLASSIFICATIONS or type(score) is not int:
-        return None
-    if score < 0 or score > 100 or source_band is None or target_band is None:
-        return None
-    if not isinstance(reasons, list) or any(
-        not isinstance(item, str) for item in cast(list[object], reasons)
-    ):
-        return None
-    return TemplateCompatibility(
-        classification=cast(CompatibilityClassification, classification),
-        score=score,
-        source_band=source_band,
-        target_band=target_band,
-        reasons=tuple(cast(list[str], reasons)),
-    )

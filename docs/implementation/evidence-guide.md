@@ -35,11 +35,31 @@ contain the publishable map and expectations.
 - [Epoch state](epoch-state-validation.md): the Epoch/Dactyl block decoded and carried,
   then flown after conversion in both directions (M11).
 - [Playthrough results](../../data/playthrough_results.json): reliability-phase play
-  after conversion (M11–M15), one record per question in
+  after conversion (M11–M23), one record per question in
   [playthroughs.md](../../plans/playthroughs.md); method in the
   [playthrough guide](playthrough-guide.md).
+- [M15 native late pairs](../../data/m15_corpus_pairs_validation.json): twelve
+  first-cycle DS targets through `D6` paired with SNES saves and checked by T1.
+- [M17 independent review fixes](m17-review-fixes.md): confirmed defects, regression
+  checks and the second review round; [data](../../data/m17_review_fixes.json).
+- [M18 late play](m18-late-play-validation.md): all twelve late pairs smoked both
+  ways and ten converted continuations played; [data](../../data/m18_late_play_validation.json).
+- [M19–M23 hardening](hardening-validation.md): converter fixes, cleanup, fresh-user
+  polish, ROM questions and played gaps; [data](../../data/hardening_validation.json).
+- [Release scenario catalog](release-scenarios.md) and
+  [machine-readable scenarios](../../data/release_scenarios.json): the advertised
+  scope and its frozen transport/reload manifests. The offline release checker
+  reproduces those byte comparisons; it does not repeat gameplay. The eight
+  unavailable story-chain reload cases remain in the
+  [historical manifest](../../data/archive/story_chain_reload_cases_lost.json), outside
+  the current release inventory.
 
 ## Character behavior and learning
+
+These records retain the profiles and routes actually tested. Early `source_inventory`
+and `*.default` experiments kept the template's story and location; that observation
+does not describe today's campaign default. Their character/player-state findings
+remain evidence for the corresponding families.
 
 - [Converted gameplay validation](converted-gameplay-validation.md):
   historical Cathedral experiment, completed bounded stages and manual-fixture limitations.
@@ -173,6 +193,11 @@ campaign profiles. Research behind them is in the [research guide](../research/R
   superseded interpretations retained for provenance.
 
 ## Checkpoints, inventory and retained history
+
+The bounded checkpoint, cat/candy, Silver Points and household profiles remain
+available as opt-ins. Their records establish their narrow guards, rather than
+the campaign default's whole-story ownership; see the
+[mapping matrix](../overview/mapping-matrix.md).
 
 - [Cathedral checkpoint validation](cathedral-checkpoint-validation.md):
   guarded profile round trip through original pre-event DS and SNES templates.

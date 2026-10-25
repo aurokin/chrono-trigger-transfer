@@ -44,16 +44,6 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 )
 
 FixtureFormat = Literal["snes-raw", "ds-raw", "ds-dsv"]
-FixtureConfidence = Literal["high", "medium", "low"]
-FixtureUsage = Literal["regression", "exploration"]
-FixtureOriginKind = Literal[
-    "public_archive",
-    "public_page",
-    "local_capture",
-    "generated",
-    "external_repo",
-]
-
 _FORMAT_ORDER: Final[tuple[FixtureFormat, ...]] = ("snes-raw", "ds-raw", "ds-dsv")
 _CONFIDENCE_VALUES: Final[set[str]] = {"high", "medium", "low"}
 _USAGE_VALUES: Final[set[str]] = {"regression", "exploration"}

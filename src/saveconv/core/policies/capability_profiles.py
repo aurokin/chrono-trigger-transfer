@@ -239,7 +239,8 @@ CHRONO_TRIGGER_DS_HOUSEHOLD_EXPERIMENTAL = replace(
     write_enabled_field_groups=CHRONO_TRIGGER_DS_SOURCE_INVENTORY.write_enabled_field_groups
     | {"household"},
     description=(
-        "Experimental fair household transfer; gameplay acceptance pending. Owns cat count, "
+        "Experimental fair household transfer (played: Cat Food cap, won cats and returns; first "
+        "prizes, the Clone exchange and the ending unverified). Owns cat count, "
         "prize/won-cat flags, clone flags and Cat Food together, with complete player transfer. "
         "Rejects out-of-range values, unrecruited prize owners, the Clone route and fair-map "
         "templates. Silver Points, other story and location state remain target-owned."

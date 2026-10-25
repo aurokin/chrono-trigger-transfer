@@ -125,8 +125,9 @@ def apply_household(
         ),
         warnings=(
             *plan.warnings,
-            "Experimental household transfer (gameplay acceptance pending): events 53/5D/5E/5F "
-            f"become {bytes(source_values).hex(' ')} (template {bytes(target_values).hex(' ')}). "
+            "Experimental household transfer (first prizes, Clone and ending unverified): "
+            f"events 53/5D/5E/5F become {bytes(source_values).hex(' ')} "
+            f"(template {bytes(target_values).hex(' ')}). "
             "Later fair entries may update cats and food randomly.",
         ),
     )

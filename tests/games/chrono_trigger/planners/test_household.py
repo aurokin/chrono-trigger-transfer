@@ -170,7 +170,7 @@ def _assert_reported_ownership(plan: ConversionPlan, ordinary: ConversionPlan) -
     assert kept == [i for i in ordinary.issues if i.field == story]
     assert bool(kept) is (plan.meta.target_format == "ds-raw")
     assert not any(i.field == "canonical.resources.cat_food" for i in plan.issues)
-    assert any("gameplay acceptance pending" in warning for warning in plan.warnings)
+    assert any("Experimental household transfer" in warning for warning in plan.warnings)
 
 
 @pytest.mark.parametrize("fmt", FORMATS)

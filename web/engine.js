@@ -1,7 +1,95 @@
 /* The browser adapter owns runtime loading and byte transport, never conversion rules. */
 (() => {
   "use strict";
-  const baseURL = new URL(".", document.currentScript.src);
+  const inWorker = typeof document === "undefined";
+  const baseURL = new URL(".", inWorker ? self.location.href : document.currentScript.src);
+
+  if (!inWorker) {
+    let worker;
+    let loading;
+    let nextId = 0;
+    let version = "1.0.0";
+    let progress = { stage: "runtime", fraction: 0 };
+    const listeners = new Set();
+    const pending = new Map();
+
+    function startWorker() {
+      const instance = new Worker(new URL("engine.js", baseURL), { type: "module" });
+      worker = instance;
+      instance.onmessage = ({ data }) => {
+        if (data.progress) {
+          progress = data.progress;
+          for (const listener of listeners) listener(progress);
+          return;
+        }
+        const request = pending.get(data.id);
+        if (!request) return;
+        pending.delete(data.id);
+        if (data.error) request.reject(new Error(data.error));
+        else request.resolve(data.result);
+      };
+      instance.onerror = event => {
+        event.preventDefault();
+        if (worker !== instance) return;
+        instance.terminate();
+        worker = undefined;
+        loading = undefined;
+        for (const request of pending.values()) {
+          request.reject(new Error("The converter stopped unexpectedly. Please retry."));
+        }
+        pending.clear();
+      };
+    }
+
+    function request(method, payload) {
+      if (!worker) startWorker();
+      const id = ++nextId;
+      return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        // Clone input buffers: the page still owns its original uploaded bytes.
+        try {
+          worker.postMessage({ id, method, payload });
+        } catch (error) {
+          pending.delete(id);
+          reject(error);
+        }
+      });
+    }
+
+    async function load(onProgress) {
+      if (onProgress) {
+        listeners.add(onProgress);
+        onProgress(progress);
+      }
+      try {
+        if (!loading) {
+          loading = request("load").then(result => { version = result.version; }).catch(error => {
+            worker?.terminate();
+            worker = undefined;
+            loading = undefined;
+            progress = { stage: "runtime", fraction: 0 };
+            throw error;
+          });
+        }
+        await loading;
+      } finally {
+        if (onProgress) listeners.delete(onProgress);
+      }
+    }
+
+    async function invoke(method, payload) {
+      await load();
+      return request(method, payload);
+    }
+
+    window.SaveEngine = Object.freeze({
+      get version() { return version; },
+      load,
+      inspect: payload => invoke("inspect", payload),
+      convert: payload => invoke("convert", payload),
+    });
+    return;
+  }
   const runtimeURL = "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/";
   const runtimeIntegrity = "sha384-hYKrcQ7FiKU7f1c92md9N2eh7BoBVX4CPkNDfQyyVclsjZevvDOBUkajGcYk1EF8";
   let loading;
@@ -19,19 +107,22 @@
 
   async function initialize() {
     emit("runtime", 0);
-    await new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = new URL("pyodide.js", runtimeURL).href;
-      script.integrity = runtimeIntegrity;
-      script.crossOrigin = "anonymous";
-      script.onload = resolve;
-      script.onerror = () => {
-        script.remove();
-        reject(new Error("Python could not be loaded. Check your connection and retry."));
-      };
-      document.head.append(script);
+    const loaderResponse = await fetch(new URL("pyodide.js", runtimeURL), {
+      integrity: runtimeIntegrity,
+      mode: "cors",
+      credentials: "omit",
     });
-    runtime = await window.loadPyodide({ indexURL: runtimeURL });
+    if (!loaderResponse.ok) throw new Error("Python could not be loaded. Check your connection and retry.");
+    // Execute precisely the integrity-checked bytes, rather than fetching the script twice.
+    const loaderURL = URL.createObjectURL(new Blob([await loaderResponse.arrayBuffer()], {
+      type: "text/javascript",
+    }));
+    try {
+      await import(loaderURL);
+    } finally {
+      URL.revokeObjectURL(loaderURL);
+    }
+    runtime = await self.loadPyodide({ indexURL: runtimeURL });
     emit("runtime", 1);
     emit("package", 0);
     const response = await fetch(new URL("manifest.json", baseURL));
@@ -110,10 +201,24 @@ from saveconv.web import inspect, convert
     }
   }
 
-  window.SaveEngine = Object.freeze({
-    get version() { return version; },
-    load,
-    inspect: request => invoke(() => inspectPython, request),
-    convert: request => invoke(() => convertPython, request),
-  });
+  self.onmessage = async ({ data: { id, method, payload } }) => {
+    try {
+      let result;
+      if (method === "load") {
+        await load(update => self.postMessage({ progress: update }));
+        result = { version };
+      } else if (method === "inspect") {
+        result = await invoke(() => inspectPython, payload);
+      } else if (method === "convert") {
+        result = await invoke(() => convertPython, payload);
+      } else {
+        throw new Error("Unknown converter operation.");
+      }
+      const transfers = ["output", "sidecar", "report"]
+        .filter(key => result[key]).map(key => result[key].bytes.buffer);
+      self.postMessage({ id, result }, transfers);
+    } catch (error) {
+      self.postMessage({ id, error: error.message || String(error) });
+    }
+  };
 })();

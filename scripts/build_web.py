@@ -24,7 +24,7 @@ def build() -> Path:
         (wheel,) = Path(temporary).glob("*.whl")
         # Only this generated directory is replaced; source assets remain untouched.
         shutil.rmtree(destination, ignore_errors=True)
-        shutil.copytree(ROOT / "web", destination)
+        shutil.copytree(ROOT / "web", destination, ignore=shutil.ignore_patterns("DESIGN.md"))
         shutil.copy2(wheel, destination / wheel.name)
         manifest = {"wheel": wheel.name, "sha256": hashlib.sha256(wheel.read_bytes()).hexdigest()}
         (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

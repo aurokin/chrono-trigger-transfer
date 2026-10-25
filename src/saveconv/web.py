@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import tempfile
+import unicodedata
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from typing import TypedDict, cast
@@ -71,6 +72,7 @@ def _blank_slot(index: int, state: str, problems: list[str]) -> dict[str, object
         "newGamePlus": False,
         "finishedGame": False,
         "campaignSource": {"ok": False, "problems": problems},
+        "keepStorySource": {"ok": False, "problems": problems},
     }
 
 
@@ -82,7 +84,9 @@ def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
     timer = canonical["progress"]["timer"]
     seconds = None if timer is None else cast(int, timer["seconds"])
     return {
-        "party": [names[member] or member for member in party],
+        "party": [
+            unicodedata.normalize("NFKC", cast(str, names[member] or member)) for member in party
+        ],
         "leaderLevel": cast(CharacterCanonicalDict, characters[party[0]]).get("level")
         if party
         else None,
@@ -115,8 +119,10 @@ def _slot(raw: bytes, fmt: StoryFormat, index: int) -> dict[str, object]:
         else:
             ir = snes.SnesSaveAdapter().extract_ir(snes.SnesSaveAdapter().parse(raw), index)
         story = story_summary(data, fmt)
-    except SaveconvError as exc:
-        return _blank_slot(index, "invalid", [str(exc)])
+    except SaveconvError:
+        return _blank_slot(
+            index, "invalid", ["No usable save in this slot (never saved, or unreadable)."]
+        )
     result = _blank_slot(index, "saved", [])
     result.update(_player_summary(ir))
     result.update(
@@ -140,6 +146,9 @@ def _slot(raw: bytes, fmt: StoryFormat, index: int) -> dict[str, object]:
                 "ok": story["campaign_source"],
                 "problems": story["campaign_problems"],
             },
+            # The default profiles do not admit or transport the source's story.
+            # Player values and destination-dependent constraints are checked at conversion.
+            "keepStorySource": {"ok": True, "problems": []},
         }
     )
     return result
@@ -185,6 +194,98 @@ def _plain_loss(field: str) -> str:
     return "A value was adjusted to fit the destination game; see the report for details."
 
 
+def _plain_warning(warning: str) -> str:
+    for prefix, text in (
+        (
+            "No recorded world entrance for field map",
+            "This save point has no recorded way out to the world map on DS; "
+            "the DS keeps the destination's map position copies.",
+        ),
+        ("Experimental Cathedral checkpoint:", "This checkpoint transfer has limited validation."),
+        ("Experimental cat/candy history:", "Only the tested cat and candy history transfers."),
+        ("Experimental household transfer", "Some later household interactions are unverified."),
+        ("Experimental Silver Points transfer:", "Only tested early fair saves transfer points."),
+        ("Fair history bytes", "The destination keeps its fair history and trial choices."),
+        (
+            "New Game+ unlock skipped:",
+            "The source shows no completed game; converted without the unlock.",
+        ),
+    ):
+        if warning.startswith(prefix):
+            return text
+    return "The converter noted something unusual."
+
+
+_HISTORY_LABELS = {
+    "minimap": "DS map exploration",
+    "area_registry": "DS visited areas",
+    "music_history": "DS music history",
+    "tech_registry": "DS technique collection",
+    "item_registry": "DS item collection",
+    "bestiary": "DS bestiary",
+    "extras_unlocks": "DS Extras unlocks",
+    "extras_endings": "DS endings history",
+    "arena": "DS Arena monster and progress",
+    "arena_clock": "DS Arena training times",
+    "ds_areas": "DS bonus-dungeon progress",
+    "ds_only_events": "DS-only events and playthrough cycle",
+}
+
+
+def _capture_label(field: str) -> str:
+    if field.startswith("canonical.ds_history."):
+        return _HISTORY_LABELS.get(field.removeprefix("canonical.ds_history."), "DS-only history")
+    if ".equipment." in field:
+        character, part = field.removeprefix("canonical.characters.").split(".equipment.")
+        return f"DS-only gear unequipped for the SNES: {character.title()}'s {part}"
+    if field.startswith("canonical.progress.blackbird_stash["):
+        return "DS-only gear in the Blackbird equipment stash"
+    for prefix, label in (
+        ("canonical.names.", "Original names before text conversion"),
+        ("canonical.resources.save_count", "The save count above the destination's maximum"),
+        ("canonical.resources.gold", "Gold above the destination's maximum"),
+        ("canonical.progress.timer", "Play time above the destination's maximum"),
+    ):
+        if field.startswith(prefix):
+            return label
+    return "Other values the destination cannot store (see the report)"
+
+
+def _sidecar_holds(sidecar: dict[str, object]) -> list[str]:
+    """Describe recorded captures only, including zero-valued cycle evidence."""
+
+    captures = cast(list[dict[str, object]], sidecar["captures"])
+    fields = [str(capture["field"]) for capture in captures]
+    items = sum(field.startswith("canonical.inventory.ds_only[") for field in fields)
+    held = [f"DS-only items: {items} {'entry' if items == 1 else 'entries'}"] if items else []
+    held.extend(
+        dict.fromkeys(
+            _capture_label(field)
+            for field in fields
+            if not field.startswith("canonical.inventory.ds_only[")
+        )
+    )
+    return held
+
+
+def _title_unlock_summary(report: dict[str, object], requested: bool) -> dict[str, object]:
+    if not requested:
+        return {"requested": False, "applied": False, "reason": "Not requested."}
+    issues = cast(list[dict[str, object]], report["issues"])
+    title_issues = [issue for issue in issues if issue["field_group"] == "title_unlock"]
+    reason = str(title_issues[-1]["message"])
+    writes = cast(list[dict[str, object]], report.get("file_writes", []))
+    return {
+        "requested": True,
+        "applied": any(write["planner"] == "title_unlock" for write in writes),
+        "reason": (
+            "the source shows no completed game; converted without the unlock"
+            if "no completed game" in reason
+            else reason
+        ),
+    }
+
+
 def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
     outcome = cast(dict[str, object], report["outcome_summary"])
     sidecar = cast(dict[str, object], report["sidecar"])
@@ -201,13 +302,12 @@ def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
             {"what": _plain_loss(str(loss["field"])), "detail": loss["reason"]} for loss in losses
         ],
         "warnings": [
-            "The converter recorded a caution; review the downloaded report." for _ in warnings
+            {"text": _plain_warning(warning), "detail": warning}
+            for warning in warnings
+            if not warning.startswith("Campaign story transport:")
         ],
-        "newGamePlus": {
-            "requested": unlock,
-            "applied": False,
-            "reason": "not available in this build",
-        },
+        "sidecarHolds": _sidecar_holds(sidecar) if report.get("sidecar_written") else [],
+        "newGamePlus": _title_unlock_summary(report, unlock),
         "sidecarUsed": {"status": "none", "reason": "No restoration file was supplied."}
         if used is None
         else {
@@ -225,12 +325,10 @@ def _arguments(
     sidecar: InputFile | None,
 ) -> tuple[list[str], Path, Path, str]:
     source_bytes, target_bytes = bytes(source["bytes"]), bytes(destination["bytes"])
-    _, source_format, source_wrapper = _load(source_bytes, source["filename"])
+    source_bytes, source_format, _ = _load(source_bytes, source["filename"])
     _, target_format, _ = _load(target_bytes, destination["filename"])
     if source_format == target_format:
         raise SaveconvError("Choose a source and destination from different platforms.")
-    if source_wrapper == "dsv":
-        raise SaveconvError("Export the DS source as a raw .sav before converting to SNES.")
     for selected in (source, destination):
         if type(selected["slot"]) is not int or not 1 <= selected["slot"] <= 3:
             raise SaveconvError("Choose a save slot from 1 to 3.")
@@ -272,11 +370,10 @@ def _arguments(
 def _refusal(detail: str) -> str:
     for key, message in (
         ("different platforms", "Choose a SNES save and a DS save."),
-        ("raw .sav", "Export the DS source as a raw .sav before converting to SNES."),
         ("slot from", "Choose a save slot from 1 to 3."),
         ("sidecar", "The restoration file could not be used with this save and slot."),
         ("empty/unused", "The selected slot is empty. Choose a slot saved in the game."),
-        ("checksum", "The selected slot is damaged. Save it again in the game first."),
+        ("checksum", "No usable save in this slot (never saved, or unreadable)."),
         ("save point", "Save on the world map or at an in-game save point before converting."),
         ("story counter", "This story position is beyond the supported campaign."),
         ("marker", "This file does not contain a recognized Chrono Trigger save record."),
@@ -313,6 +410,8 @@ def convert(
                 keepDestinationStory,
                 sidecar,
             )
+            if unlockNewGamePlus:
+                args.append("--unlock-new-game-plus")
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
                 code = main(args)
             if code:

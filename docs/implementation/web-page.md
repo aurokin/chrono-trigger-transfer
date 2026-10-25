@@ -15,7 +15,8 @@ its campaign defaults, compatible policy, sidecar binding, writer refusals,
 DeSmuME wrapper preservation, and JSON report. This keeps the converter's byte
 behavior in one place. The browser's Python filesystem lives in WebAssembly
 memory; temporary input and output files are removed after each call. The inputs
-are never modified. Only the selected destination slot is converted.
+are never modified. Only the selected destination slot is converted, plus the
+explicitly requested title unlock and its DS settings checksum when applicable.
 
 `keepDestinationStory: true` selects `chrono_trigger.{platform}.default` instead
 of the campaign profile. The destination's basename supplies the download name:
@@ -29,28 +30,44 @@ restoration sidecar explicitly for a return trip. It receives exactly the CLI's
 `--sidecar-in` behavior: unreadable or mismatched sidecars refuse conversion;
 there is no silent fallback. Without an uploaded sidecar, nothing is discovered.
 Keep a returned `<output filename>.saveconv.sidecar.json` beside the save for the
-next trip. A DS source must be raw `.sav`, as with the CLI; a `.dsv` destination
-is supported and retains its wrapper. Export a `.dsv` source as raw first.
+next trip. The browser unwraps a DeSmuME `.dsv` source before passing its raw DS
+bytes to the CLI, giving the same output as a raw `.sav` source. A `.dsv`
+destination retains its wrapper.
 
 Inspection always returns three numbered slots. Empty and invalid slots have
-unknown display values (`null`). Custom character names come from the adapters.
+unknown display values (`null`). An invalid slot may simply never have been saved;
+inspection does not diagnose damage. Custom character names come from the adapters
+and use NFKC normalization for display only; stored names are unchanged.
 `campaignSource` is the existing story/inventory admission summary; conversion
-still validates all player values and the chosen destination. Off-save-point
+still validates all player values and the chosen destination. `keepStorySource`
+admits readable, populated, checksum-valid slots under the default profiles,
+which do not impose campaign story-position restrictions; destination-dependent
+player constraints are checked at conversion. Off-save-point
 field saves have `location: null` and an admission problem. Chapter names are
 `null`: `data/campaign_progression_map.json` explicitly does not establish a
 runtime chapter lookup. `finishedGame` means evidence of a previous clear in
 that slot (New Game+ cycle bit, or DS clear count); `false` cannot establish that
 the player has never finished the game. The independent file-level title gate is
-reported separately. `unlockNewGamePlus` is accepted but currently returns
-`{requested, applied: false, reason: "not available in this build"}`; no title byte
-is changed by this build.
+reported separately. `unlockNewGamePlus: true` passes `--unlock-new-game-plus` to
+the CLI. `summary.newGamePlus` reports `requested`, `applied` and `reason` from
+the title-unlock issues and file writes. `applied` means this conversion wrote
+the unlock: an already unlocked destination reports `false` with that reason.
+Without completion proof, conversion still succeeds and reports
+`applied: false`, reason `the source shows no completed game; converted without
+the unlock`, with a warning. A false option leaves the file's title gate alone.
+`summary.sidecarHolds` describes the report's actual
+sidecar captures, and is empty when no restoration file was written. It names only
+captured history regions, items, equipment, names and clamped values. Warnings
+pair a plain-language `text` with the original technical `detail`; informational
+campaign scope statements are omitted from the warning list.
 
 ## Runtime and privacy
 
 `web/engine.js` pins [Pyodide 314.0.7](https://pyodide.org/en/stable/project/changelog.html#version-314-0-7)
 (Python 3.14) using the [official CDN distribution](https://pyodide.org/en/stable/usage/quickstart.html).
-Its entry script has a checked-in SHA-384 Subresource Integrity value and
-`crossorigin="anonymous"`. Supporting runtime files and micropip come from the
+Its entry script is fetched with a checked-in SHA-384 Subresource Integrity value,
+CORS and omitted credentials. A module worker imports a temporary Blob URL of
+those exact verified bytes and immediately revokes the URL. Supporting runtime files and micropip come from the
 same pinned CDN directory. The wheel is fetched from a relative same-origin URL,
 checked against the build manifest's SHA-256, and installed from those verified
 bytes with micropip's `deps=False`. No dependency resolution contacts PyPI.
@@ -66,9 +83,12 @@ is not a durable offline guarantee. Self-hosting the pinned Pyodide distribution
 and changing `runtimeURL` and its verified integrity value would remove the CDN
 request. No service worker is installed.
 
-The runtime currently executes on the page's main thread. Loading is asynchronous;
-a conversion can briefly pause the UI. This is adequate for the measured save
-sizes, but a future worker bridge would improve responsiveness on slower devices.
+The runtime loads, inspects and converts in a module Web Worker. The page sends
+cloned input buffers, preserving its uploaded originals, and receives transferred
+output buffers. Request IDs keep concurrent results paired with their callers.
+This keeps the page responsive during WebAssembly initialization and conversion;
+it does not reduce the runtime's memory footprint. Worker failures reject pending
+requests, and initialization can be retried with a fresh worker.
 `load()` shares concurrent initialization, reports runtime/package/ready progress,
 and permits a retry after loading fails. Python proxy objects are released after
 each operation.
@@ -84,10 +104,11 @@ uv run python -m http.server 8000 --bind 127.0.0.1 --directory dist-web
 
 Open `http://localhost:8000/`. Use HTTP localhost or HTTPS: wheel integrity checks
 use the browser's secure-context Web Crypto API. The build runs `uv build --wheel`,
-replaces only generated `dist-web/`, copies `web/`, adds the wheel, and writes
+replaces only generated `dist-web/`, copies `web/` except the development-only
+`DESIGN.md` (including `help.html` when present), adds the wheel, and writes
 `manifest.json` with its filename and SHA-256. `dist-web/` is ignored by git.
-Building needs both the UI files and `engine.js`; the engine development branch
-alone contains no index page. Keep private fixtures outside `web/` and `dist-web/`.
+Building needs both the UI files and `engine.js`. Keep private fixtures outside
+`web/` and `dist-web/`.
 No ROM or save data belongs in the distribution.
 
 The assets are relocatable under a subdirectory (including a GitHub Pages project
@@ -95,8 +116,10 @@ path): the engine resolves its manifest and wheel beside its own script. Serve
 `.whl`, `.wasm`, `.mjs`, `.zip`, and `.json` assets normally; the runtime CDN handles
 its own CORS headers. No server-side Python, API endpoint, database, or
 cross-origin isolation headers are required. Hosts with a restrictive Content
-Security Policy must allow the pinned CDN's runtime scripts and fetches, and
-WebAssembly compilation (`wasm-unsafe-eval`).
+Security Policy must allow same-origin module workers (`worker-src 'self'`), the
+verified Blob module (`script-src blob:`), the pinned CDN's runtime scripts and
+fetches, and WebAssembly compilation (`wasm-unsafe-eval`). Module Web Workers are
+required; unsupported browsers report a loading failure.
 
 ## Hosting
 

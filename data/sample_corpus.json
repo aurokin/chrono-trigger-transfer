@@ -1761,6 +1761,26 @@
       "slot": 3,
       "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
       "save_kind": "field"
+    },
+    {
+      "id": "owner_snes_s1",
+      "counter": "0xD4",
+      "platform": "snes-raw",
+      "provenance": "owner: the project owner's own USA SNES playthrough (RetroArch save from Pluto, /pluto/game/save/retroarch/saves; renamed party member 'Twigs')",
+      "path": "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA).srm",
+      "slot": 1,
+      "sha256": "bc320e6097b079b0696a29b5574744b5626fba282d275741551b0e347a86bcb2",
+      "save_kind": "field"
+    },
+    {
+      "id": "owner_ds_s1",
+      "counter": "0x15",
+      "platform": "ds-raw",
+      "provenance": "owner: the project owner's own USA DS playthrough (melonDS save from Pluto, /pluto/game/save/melonds; renamed party MEOW, FALK, MIX)",
+      "path": "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
+      "slot": 1,
+      "sha256": "34f303b5caa215467ff3c1773934a4a8a77dbe12bd92811dd46fda9ba5f75a57",
+      "save_kind": "world"
     }
   ]
 }

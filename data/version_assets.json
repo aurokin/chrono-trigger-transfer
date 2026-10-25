@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "purpose": "Owner-provided game images for evaluating other versions (docs/research/other-versions-evaluation.md). Payloads stay under ignored local-data/roms/chrono-trigger/; only names, header fields and hashes are recorded. Source: the owner's library on Pluto (/pluto/game/rom), copied read-only via mander.",
+  "images": [
+    {
+      "path": "local-data/roms/chrono-trigger/nds-eu/Chrono Trigger (Europe) (En,Fr).nds",
+      "description": "DS, game code YQUP",
+      "size": 134217728,
+      "sha256": "89809681bc0210a5d973d84110104bc138bce60048d394d42d2a1dcb6a404b2e"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/nds-jp/Chrono Trigger (Japan) (En,Ja).nds",
+      "description": "DS, game code YQUJ, Japanese and English",
+      "size": 134217728,
+      "sha256": "55edcd1e823d2a066a0eb2f81cc7f554ecc6dd213ab9205b512e791f62b6afce"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/snes-jp/Chrono Trigger (Japan).sfc",
+      "description": "Super Famicom retail, header SRAM 8 KB, region 0 (Japan)",
+      "size": 4194304,
+      "sha256": "0938ff33f5bab359e383bb5499f4fcc2a488fe49747026db355c2d3d5c7c2fdb"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/snes-jp/Chrono Trigger (Japan) (Taikenban Sample ROM).sfc",
+      "description": "Super Famicom pre-release sample ('Taikenban'), header SRAM 8 KB; out of scope, comparison only",
+      "size": 4194304,
+      "sha256": "0a8e5b78caf79f4710de3ccc41e2d1975cff3a6cb4146be9ed1c8767be1b0c5d"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/psx/Final Fantasy Chronicles - Chrono Trigger (USA) (Rev 1).bin",
+      "description": "PlayStation disc image (Final Fantasy Chronicles, USA Rev 1), with .cue",
+      "size": 547484448,
+      "sha256": "74f4a4d49a8b116df260d6c7823002acbae53d5be1ac37b28de48c18a31125ac"
+    }
+  ]
+}

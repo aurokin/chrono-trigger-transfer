@@ -50,6 +50,7 @@ and dated evidence have separate homes.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
+- [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 candidate.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

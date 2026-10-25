@@ -64,15 +64,14 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
   for a return to DS. Restoration follows lineage, cycle and played-value rules;
   it is not a substitute for original backups.
 - Title-screen New Game+ unlocks belong to file-level settings and are not
-  transferred. A converted SNES New Game+ start with event `0x060=00` was played
-  on DS through the house, fair and bell, then saved and reloaded; its title
-  screen and later opening were not played.
+  transferred: a destination file that never finished the game shows no "New Game +"
+  entry, and its attract sequence after a soft reset can differ from a finished file's
+  (observed; the file-level settings bytes differ, cause not isolated). A converted SNES
+  New Game+ start with event `0x060=00` plays on DS through the opening to Manolia
+  Cathedral's save point with every other event equal to a native run.
 - The M18 routes have no native replay with identical inputs.
-- DS-only Blackbird stash pieces recovered on SNES were checked in the returned
-  DS bag at boot; equipping those returned pieces from the bag was not played.
-- The uncapped Gold Earring bonus was not played (it is being played for this
-  release). Battle dodge does not use the stored Third Eye evade on either
-  platform: both rebuild evade in battle (ROM traces). A stored derived stat that the
+- Battle dodge does not use the stored Third Eye evade on either platform: both
+  rebuild evade in battle (ROM traces); the dodge rate itself was not sampled. A stored derived stat that the
   source's own menu would not reproduce is carried as stored; a DS battle reads stored
   max HP and defense. Every native corpus save is consistent, so this concerns edited
   or unusual saves only.

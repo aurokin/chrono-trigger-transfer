@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "milestones": "M24-M29 (release readiness)",
+  "briefs": "local-data/runtime-probe/release-20261024/brief-*.md",
+  "converter_fixes": [
+    {
+      "id": "R2-01",
+      "source": "pre-release review",
+      "commit": "5af6b36",
+      "title": "Blackbird stash pieces go to the bag only for a recovery made on SNES",
+      "detail": "03c5e28 added captured DS-only stash pieces to the bag whenever the output showed the restore; after a recovery on DS before export each round trip added nine copies (reproduced in the installed wheel, 3 trips: 3->6->9->12). Now also requires the bound sidecar's source record to show the gear confiscated at export (0x0BA=01). Three repeated round trips of the P1b cell and recovered saves keep every DS-only count."
+    }
+  ],
+  "decisions": [
+    {
+      "topic": "stored derived stats",
+      "detail": "Battle traces (M25): both platforms rebuild evade and battle attack; SNES rebuilds max HP and defense, DS reads them stored. Every native corpus save matches its menu derivation, so the converter keeps writing the target's derivation only for consistent characters; an always-derive variant was tried and reverted as riskier (table gaps) than the edited-save edge it would fix. Documented in the operator guide and release notes."
+    }
+  ],
+  "package": {
+    "commit": "c305add",
+    "version": "1.0.0",
+    "checks": [
+      "102 installed-wheel corpus conversions byte-identical",
+      "installed release check complete",
+      "sdist without local-data, saves, ROMs or states"
+    ]
+  },
+  "cleanup": {
+    "commit": "8f93296",
+    "net_lines": -295,
+    "docs_links": "1,579 checked, 0 broken",
+    "profiles": "no ID removed; recommendations in local-data/runtime-probe/release-20261024/cleanup/report.md"
+  },
+  "play": {
+    "record": "local-data/runtime-probe/release-20261024/play/result.json",
+    "passed": [
+      "returned Blackbird pieces equipped from the bag, Magus fought, saved and reloaded",
+      "uncapped Gold Earring base + 50% both ways through level-ups; played round trip byte-identical",
+      "slots 2 and 3 loaded from the file menu on both platforms; untouched slots load unchanged",
+      "New Game+ opening on DS with 0x060=00 to Manolia Cathedral's save point; events equal native except 0x060"
+    ],
+    "observed": [
+      "no title 'New Game +' entry and a different attract sequence on the converted New Game+ file: file-level settings stay the template's"
+    ]
+  },
+  "review": {
+    "record": "local-data/runtime-probe/release-20261024/review/findings.json",
+    "matrix": "5,508 installed-wheel conversions (51 pairs, all slot combinations, early and late templates, returns with and without sidecars) clean apart from R2-01"
+  },
+  "open": [
+    "M29: the GitHub CI workflow is disabled; cross-platform run needs the user to re-enable it"
+  ]
+}

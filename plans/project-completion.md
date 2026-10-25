@@ -220,10 +220,13 @@ Briefs: `local-data/runtime-probe/hardening-20261024/brief-*.md`.
 The user chose a release over more game versions, once every gap is verified, with
 polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-20261024/brief-*.md`.
 
-- [ ] **M24 Remaining play gaps.** Equip the returned Blackbird stash pieces from the bag;
+- [x] **M24 Remaining play gaps.** Equip the returned Blackbird stash pieces from the bag;
   the uncapped Gold Earring both ways; conversions into slots 2 and 3 loaded from the
   game's file menu on both platforms; the New Game+ opening with `0x060=00` past the
-  pendant, Marle and the Telepod.
+  pendant, Marle and the Telepod. *Done (Oct 25):* all four passed in play; the played
+  round trips came back byte-identical. The converted New Game+ file lacks the title's
+  "New Game +" entry and shows a different attract sequence, both file-level (the
+  template's settings), as decided on Oct 19.
 - [x] **M25 Battle consumers.** From both ROMs: whether battle reads the stored derived
   stats (Third Eye evade, earring max HP, attack, defense) or recomputes them.
   *Done (Oct 24):* both rebuild evade and battle attack; SNES rebuilds max HP and

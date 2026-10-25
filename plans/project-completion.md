@@ -215,6 +215,27 @@ Briefs: `local-data/runtime-probe/hardening-20261024/brief-*.md`.
   it now also goes to the DS bag (`03c5e28`). A fresh first-cycle sidecar onto a New Game+
   file plays as the source ([record](../docs/implementation/hardening-validation.md)).
 
+## Release readiness (from October 24)
+
+The user chose a release over more game versions, once every gap is verified, with
+polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-20261024/brief-*.md`.
+
+- [ ] **M24 Remaining play gaps.** Equip the returned Blackbird stash pieces from the bag;
+  the uncapped Gold Earring both ways; conversions into slots 2 and 3 loaded from the
+  game's file menu on both platforms; the New Game+ opening with `0x060=00` past the
+  pendant, Marle and the Telepod.
+- [ ] **M25 Battle consumers.** From both ROMs: whether battle reads the stored derived
+  stats (Third Eye evade, earring max HP, attack, defense) or recomputes them.
+- [ ] **M26 Pre-release review.** A fourth independent review of the release candidate;
+  every confirmed finding fixed with a regression test.
+- [ ] **M27 Release package.** LICENSE, version, `--version`, CHANGELOG, release notes, an
+  end-user README quickstart, a navigable operator guide, and a package with only what a
+  user needs; installed from the built wheel and run outside the checkout.
+- [ ] **M28 Cleanup pass 2.** Deeper dead-code and duplication removal, docs link check,
+  experimental-profile review; every frozen release case keeps its bytes.
+- [ ] **M29 Cross-platform run.** The manual CI workflow on Linux, macOS and Windows on
+  the release candidate.
+
 ## Later: more versions
 
 The long-term goal is more game versions. The converter works on battery save files, not

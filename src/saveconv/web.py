@@ -273,17 +273,16 @@ def _title_unlock_summary(report: dict[str, object], requested: bool) -> dict[st
         return {"requested": False, "applied": False, "reason": "Not requested."}
     issues = cast(list[dict[str, object]], report["issues"])
     title_issues = [issue for issue in issues if issue["field_group"] == "title_unlock"]
-    reason = str(title_issues[-1]["message"])
+    detail = str(title_issues[-1]["message"])
     writes = cast(list[dict[str, object]], report.get("file_writes", []))
-    return {
-        "requested": True,
-        "applied": any(write["planner"] == "title_unlock" for write in writes),
-        "reason": (
-            "the source shows no completed game; converted without the unlock"
-            if "no completed game" in reason
-            else reason
-        ),
-    }
+    applied = any(write["planner"] == "title_unlock" for write in writes)
+    if applied:
+        reason = "The game was finished, so this file's title screen now offers New Game +."
+    elif "already unlocked" in detail:
+        reason = "This file's title screen already offers New Game +."
+    else:
+        reason = "the source shows no completed game; converted without the unlock"
+    return {"requested": True, "applied": applied, "reason": reason, "detail": detail}
 
 
 def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
@@ -292,7 +291,8 @@ def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
     used = cast(dict[str, object] | None, sidecar["input"])
     losses = cast(list[dict[str, object]], report["losses"])
     warnings = cast(list[str], report["warnings"])
-    transferred = list(cast(list[str], outcome["transferred"]))
+    # The title unlock is reported through newGamePlus, not as moved playthrough state.
+    transferred = [g for g in cast(list[str], outcome["transferred"]) if g != "title_unlock"]
     meta = cast(dict[str, str], report["meta"])
     if meta["target_profile"].endswith(".campaign"):
         transferred.append("story")

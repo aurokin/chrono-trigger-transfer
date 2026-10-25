@@ -13,6 +13,9 @@
   automatic forward conversion, gated by source completion proof. It owns only
   the target file title byte and required DS settings checksum; default behavior
   stays byte-identical.
+- Add a browser page (`web/`, built by `scripts/build_web.py`) that runs the same
+  wheel in the browser with Pyodide: no install, and save files never leave the
+  computer. Outputs match the CLI byte for byte.
 - Supported evidence: Chrono Trigger (USA) on SNES and Chrono Trigger (USA)
   (En,Fr) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
   format. See [declared versions](data/declared_versions.json) for exact hashes

@@ -6,6 +6,10 @@ party, characters, techniques, equipment and shared inventory into **one slot** 
 an existing destination save. Other slots and unowned bytes stay unchanged.
 Keep your originals; the inputs are never modified.
 
+Prefer not to install anything? The same converter runs as a static browser page
+(`web/`, see [the web page guide](docs/implementation/web-page.md)); files stay on
+your computer.
+
 ## Install
 
 Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.

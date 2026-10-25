@@ -6,9 +6,16 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## State
 
-- **1.0.0 release candidate** on master (`ct-convert --version`). M1–M28 are closed;
-  M29 (cross-platform CI run) waits on the user. Publishing is the user's call; the
-  user chose a release over more game versions once every gap is verified.
+- **1.0.0 release candidate** on master (`ct-convert --version`). M1–M31 are closed
+  except M29 (cross-platform CI run), which waits on the user. Publishing is the user's
+  call; the user chose a release over more game versions once every gap is verified.
+- Oct 25 additions: the opt-in `--unlock-new-game-plus` title unlock (M30,
+  `docs/implementation/title-unlock-validation.md`) and a static browser page (M31,
+  `web/`, `scripts/build_web.py`, `docs/implementation/web-page.md`): the tested wheel
+  runs in the browser via Pyodide in a module worker; outputs match the CLI byte for
+  byte. All web design work is by Claude Opus 5.5 (high), per the user; engine by
+  GPT-6.1-Sol. Design spec `web/DESIGN.md`; contract under
+  `local-data/runtime-probe/web-20261025/contract*.md`.
 - Records: `docs/implementation/release-readiness-validation.md`
   (`data/release_readiness.json`), `hardening-validation.md`
   (`data/hardening_validation.json`), M18 `m18-late-play-validation.md`; release notes
@@ -47,7 +54,9 @@ under 80 lines. Dated handoffs from before the process change are in
 1. **M29:** the GitHub CI workflow is disabled (not only manual); the user re-enables it
    (or allows `gh workflow enable ci.yml`), then run it once on master: Linux, macOS,
    Windows.
-2. **Release:** the user's call (tag, build, publish).
+2. **Release:** the user's call (tag, build, publish). The repository is private:
+   hosting the page (GitHub Pages needs a public repository or a paid plan) and the
+   outside links (`web/assets/site-links.js`, empty) are the user's decision.
 3. **Lead review:** integrate the optional title unlock branch after reviewing
    `local-data/runtime-probe/ngplus-unlock-20261025/work/report.md`.
 4. **Later:** more game versions (battery saves only).
@@ -61,5 +70,7 @@ under 80 lines. Dated handoffs from before the process change are in
 - The converted New Game+ file's attract sequence differs from a finished file's;
   cause not isolated (other file-level settings still stay the template's).
 - Reports record absolute file paths; the user is fine with that for now.
+- Browser page: Safari, Firefox, mobile, screen readers by ear, real drag-and-drop and
+  restrictive-CSP hosting untested; ~530 MB browser memory once Python loads.
 - Experimental profile recommendations (keep most; two retirement candidates) are in
   `local-data/runtime-probe/release-20261024/cleanup/report.md`; nothing removed.

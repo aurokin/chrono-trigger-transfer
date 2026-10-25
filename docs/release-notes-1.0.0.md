@@ -19,6 +19,13 @@ plus the DS settings checksum, and reports the proof and explicit file write.
 Without proof it warns and converts without the unlock; already unlocked gates stay unchanged.
 [Operating details](implementation/operator-guide.md#optional-title-new-game-unlock).
 
+A browser page offers the same conversion without installing anything: the tested
+wheel runs inside the browser (Pyodide), so save files never leave the computer. Its
+outputs are byte-identical to the CLI's in both directions, on a return trip with a
+restoration file, from a `.dsv` source, with the title unlock and with the destination's
+story kept (headless Chromium). It needs a static host; Safari, Firefox, mobile browsers
+and screen readers are untested. [Architecture and hosting](implementation/web-page.md).
+
 Python 3.13+ is required. The wheel has no runtime dependencies and contains the
 runtime JSON tables. The source archive also contains tests, schemas, curated
 evidence, documentation and the current milestone/task records they reference. Neither artifact contains saves, ROMs, emulator

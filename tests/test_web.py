@@ -479,13 +479,13 @@ def _assert_title_outcome(
     issues = cast(list[dict[str, object]], report["issues"])
     title = next(issue for issue in issues if issue["field_group"] == "title_unlock")
     if mode == "proof":
-        assert "completion proof:" in str(unlock["reason"])
-        assert "0x1CF" in str(unlock["reason"])
-        assert unlock["reason"] == title["message"]
+        assert "now offers New Game +" in str(unlock["reason"])
+        assert unlock["detail"] == title["message"] and "0x1CF" in str(unlock["detail"])
         assert report["file_writes"]
+        assert "title_unlock" not in cast(list[str], summary["transferred"])
     elif mode == "already":
-        assert "already unlocked" in str(unlock["reason"])
-        assert unlock["reason"] == title["message"]
+        assert "already offers New Game +" in str(unlock["reason"])
+        assert unlock["detail"] == title["message"]
         assert "file_writes" not in report
     else:
         assert unlock["reason"] == (

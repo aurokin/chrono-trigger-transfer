@@ -255,14 +255,21 @@ polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-2026102
 The user added two features to 1.0.0. Briefs: `local-data/runtime-probe/ngplus-unlock-20261025/`
 and `local-data/runtime-probe/web-20261025/` (engine contract: `contract.md`).
 
-- [ ] **M30 Opt-in title "New Game +" unlock.** `--unlock-new-game-plus`: when the source
+- [x] **M30 Opt-in title "New Game +" unlock.** `--unlock-new-game-plus`: when the source
   proves a finished game, also set the destination file's title gate (SNES `0x1FE2`, DS
   settings `0x7859` with its record checksum) through a whitelisted file write; off by
-  default; played on both platforms' title screens.
-- [ ] **M31 Browser page.** A static page that runs the tested wheel in the browser
+  default; played on both platforms' title screens. *Done (Oct 25):* merged `3dcee81`;
+  both title screens offer New Game+ with the flag and New Game+ starts with stats carried;
+  without proof it converts without the unlock (`8595fff`)
+  ([record](../docs/implementation/title-unlock-validation.md)).
+- [x] **M31 Browser page.** A static page that runs the tested wheel in the browser
   (Pyodide), so players convert without installing anything and files never leave their
   computer. All design work by Claude Opus 5.5 (high), per the user; engine, build and
-  tests by GPT-6.1-Sol; output bytes identical to the CLI.
+  tests by GPT-6.1-Sol; output bytes identical to the CLI. *Done (Oct 25):* two design and
+  two engine rounds merged (`bc7ff43`, round-2 engine merge); six headless-Chromium flows
+  (both directions, return with restoration file, `.dsv` source, title unlock, keep
+  story) download CLI-identical bytes; axe WCAG 2.2 AA clean in 88 state/size/theme
+  combinations; ships a help page. Hosting is the user's decision (repository private).
 
 ## Later: more versions
 

@@ -1,0 +1,331 @@
+"""Browser API over the shipping CLI, using only Python's temporary filesystem.
+
+Artifacts contain JSON byte arrays; the JavaScript bridge exposes Uint8Arrays. Each
+conversion gets a fresh directory, so no input or sidecar from another call is discoverable.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import tempfile
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from typing import TypedDict, cast
+
+from saveconv.cli import main
+from saveconv.core.errors import SaveconvError
+from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
+from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.slot_summary import story_summary
+from saveconv.games.chrono_trigger.story_state import StoryFormat
+
+
+class InputFile(TypedDict):
+    """An explicitly supplied browser file; paths have no filesystem authority."""
+
+    bytes: bytes | bytearray | memoryview
+    filename: str
+
+
+class SelectedFile(InputFile):
+    slot: int
+
+
+class Artifact(TypedDict):
+    bytes: list[int]
+    filename: str
+
+
+def _name(filename: str) -> str:
+    return Path(filename.replace("\\", "/")).name or "save"
+
+
+def _load(raw: bytes, filename: str) -> tuple[bytes, StoryFormat, str]:
+    candidate = classify_dsv_candidate(raw)
+    if candidate == "valid_dsv":
+        return DsDsvAdapter().parse(raw).raw_bytes, "ds-raw", "dsv"
+    if candidate == "ambiguous_dsv_candidate" or filename.lower().endswith(".dsv"):
+        raise SaveconvError(
+            "The DeSmuME wrapper is malformed or ambiguous. Export a raw save first."
+        )
+    if len(raw) == snes.FILE_SIZE:
+        return raw, "snes-raw", "raw"
+    ds.DsSaveAdapter().parse(raw)
+    return raw, "ds-raw", "raw"
+
+
+def _blank_slot(index: int, state: str, problems: list[str]) -> dict[str, object]:
+    return {
+        "index": index + 1,
+        "state": state,
+        "party": [],
+        "leaderLevel": None,
+        "playtime": None,
+        "saveCount": None,
+        "gold": None,
+        "counter": None,
+        "chapter": None,
+        "location": None,
+        "newGamePlus": False,
+        "finishedGame": False,
+        "campaignSource": {"ok": False, "problems": problems},
+    }
+
+
+def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
+    canonical = ir.canonical
+    party = canonical["party"]["active"]
+    names = canonical["names"]["characters"]
+    characters = canonical["characters"]
+    timer = canonical["progress"]["timer"]
+    seconds = None if timer is None else cast(int, timer["seconds"])
+    return {
+        "party": [names[member] or member for member in party],
+        "leaderLevel": cast(CharacterCanonicalDict, characters[party[0]]).get("level")
+        if party
+        else None,
+        "playtime": None if seconds is None else f"{seconds // 3600:02}:{seconds // 60 % 60:02}",
+        "saveCount": canonical["resources"]["save_count"],
+        "gold": canonical["resources"]["gold"],
+    }
+
+
+def _slot(raw: bytes, fmt: StoryFormat, index: int) -> dict[str, object]:
+    adapter = ds.DsSaveAdapter() if fmt == "ds-raw" else snes.SnesSaveAdapter()
+    save = adapter.parse(raw)
+    data = save.slots[index].data
+    marker = data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET]
+    empty = (
+        not any(data) or marker == ds.UNUSED_SLOT_MARKER_BYTES
+        if fmt == "ds-raw"
+        else snes.is_empty_slot(data)
+    )
+    if empty:
+        return _blank_slot(index, "empty", ["This slot has no saved game."])
+    try:
+        if fmt == "ds-raw":
+            ds.validate_slot_record(data, role="source", slot_index=index)
+        if save.checksum_status.expected[index] != save.checksum_status.actual[index]:
+            raise SaveconvError("This slot's checksum is invalid. Save again in the game first.")
+        # Both adapters accept the corresponding parsed file; branch here keeps that pairing typed.
+        if fmt == "ds-raw":
+            ir = ds.DsSaveAdapter().extract_ir(ds.DsSaveAdapter().parse(raw), index)
+        else:
+            ir = snes.SnesSaveAdapter().extract_ir(snes.SnesSaveAdapter().parse(raw), index)
+        story = story_summary(data, fmt)
+    except SaveconvError as exc:
+        return _blank_slot(index, "invalid", [str(exc)])
+    result = _blank_slot(index, "saved", [])
+    result.update(_player_summary(ir))
+    result.update(
+        {
+            "counter": story["counter"],
+            "location": (
+                "world"
+                if story["save_kind"] == "world"
+                else (
+                    None
+                    if "field save off a save point (0x1CF&80 is clear)"
+                    in cast(list[str], story["campaign_problems"])
+                    else "save point"
+                )
+            ),
+            "newGamePlus": story["new_game_plus"],
+            # A New Game+ cycle proves a prior clear; the title gate is file-level only.
+            "finishedGame": bool(story["new_game_plus"])
+            or (fmt == "ds-raw" and int.from_bytes(data[0xD54:0xD56], "little") > 0),
+            "campaignSource": {
+                "ok": story["campaign_source"],
+                "problems": story["campaign_problems"],
+            },
+        }
+    )
+    return result
+
+
+def inspect(raw: bytes, filename: str) -> dict[str, object]:
+    """Inspect three slots without modifying the supplied battery save."""
+
+    try:
+        normalized, fmt, wrapper = _load(bytes(raw), filename)
+        title_offset = 0x7859 if fmt == "ds-raw" else 0x1FE2
+        return {
+            "ok": True,
+            "platform": fmt.removesuffix("-raw"),
+            "wrapper": wrapper,
+            "titleNewGamePlusUnlocked": bool(normalized[title_offset]),
+            "slots": [_slot(normalized, fmt, index) for index in range(3)],
+        }
+    except SaveconvError:
+        return {
+            "ok": False,
+            "error": "This is not a supported Chrono Trigger battery save. "
+            "Choose an 8 KiB SNES save or a complete DS save (raw or DeSmuME).",
+        }
+
+
+def _artifact(path: Path) -> Artifact:
+    return {"bytes": list(path.read_bytes()), "filename": path.name}
+
+
+def _plain_loss(field: str) -> str:
+    for key, message in (
+        ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
+        ("equipment", "Some equipment cannot be used on the destination platform."),
+        ("names", "A name was adjusted to fit the destination game's text format."),
+        ("gold", "Gold was limited to the destination game's maximum."),
+        ("save_count", "The save count was limited to the destination game's maximum."),
+        ("timer", "Play time was limited to the destination game's maximum."),
+        ("inventory", "Some inventory values were adjusted for the destination game."),
+    ):
+        if key in field:
+            return message
+    return "A value was adjusted to fit the destination game; see the report for details."
+
+
+def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
+    outcome = cast(dict[str, object], report["outcome_summary"])
+    sidecar = cast(dict[str, object], report["sidecar"])
+    used = cast(dict[str, object] | None, sidecar["input"])
+    losses = cast(list[dict[str, object]], report["losses"])
+    warnings = cast(list[str], report["warnings"])
+    transferred = list(cast(list[str], outcome["transferred"]))
+    meta = cast(dict[str, str], report["meta"])
+    if meta["target_profile"].endswith(".campaign"):
+        transferred.append("story")
+    return {
+        "transferred": transferred,
+        "losses": [
+            {"what": _plain_loss(str(loss["field"])), "detail": loss["reason"]} for loss in losses
+        ],
+        "warnings": [
+            "The converter recorded a caution; review the downloaded report." for _ in warnings
+        ],
+        "newGamePlus": {
+            "requested": unlock,
+            "applied": False,
+            "reason": "not available in this build",
+        },
+        "sidecarUsed": {"status": "none", "reason": "No restoration file was supplied."}
+        if used is None
+        else {
+            "status": used["status"],
+            "reason": used["reason"] or "The restoration file matched this return trip.",
+        },
+    }
+
+
+def _arguments(
+    source: SelectedFile,
+    destination: SelectedFile,
+    root: Path,
+    keep_story: bool,
+    sidecar: InputFile | None,
+) -> tuple[list[str], Path, Path, str]:
+    source_bytes, target_bytes = bytes(source["bytes"]), bytes(destination["bytes"])
+    _, source_format, source_wrapper = _load(source_bytes, source["filename"])
+    _, target_format, _ = _load(target_bytes, destination["filename"])
+    if source_format == target_format:
+        raise SaveconvError("Choose a source and destination from different platforms.")
+    if source_wrapper == "dsv":
+        raise SaveconvError("Export the DS source as a raw .sav before converting to SNES.")
+    for selected in (source, destination):
+        if type(selected["slot"]) is not int or not 1 <= selected["slot"] <= 3:
+            raise SaveconvError("Choose a save slot from 1 to 3.")
+    source_path = root / "source" / _name(source["filename"])
+    target_path = root / "destination" / _name(destination["filename"])
+    for path, payload in ((source_path, source_bytes), (target_path, target_bytes)):
+        path.parent.mkdir()
+        path.write_bytes(payload)
+    output = root / (
+        _name(destination["filename"]).rsplit(".", 1)[0] + "-continued" + target_path.suffix
+    )
+    report = root / (output.name + ".report.json")
+    src, dst = source_format.removesuffix("-raw"), target_format.removesuffix("-raw")
+    direction = f"{src}-to-{dst}"
+    args = [
+        direction,
+        f"--{src}",
+        str(source_path),
+        f"--{src}-slot",
+        str(source["slot"]),
+        f"--{dst}-template",
+        str(target_path),
+        f"--{dst}-slot",
+        str(destination["slot"]),
+        "--out",
+        str(output),
+        "--json-report",
+        str(report),
+    ]
+    if keep_story:
+        args += ["--target-profile", f"chrono_trigger.{dst}.default"]
+    if sidecar is not None:
+        sidecar_path = root / "restoration.json"
+        sidecar_path.write_bytes(bytes(sidecar["bytes"]))
+        args += ["--sidecar-in", str(sidecar_path)]
+    return args, output, report, direction
+
+
+def _refusal(detail: str) -> str:
+    for key, message in (
+        ("different platforms", "Choose a SNES save and a DS save."),
+        ("raw .sav", "Export the DS source as a raw .sav before converting to SNES."),
+        ("slot from", "Choose a save slot from 1 to 3."),
+        ("sidecar", "The restoration file could not be used with this save and slot."),
+        ("empty/unused", "The selected slot is empty. Choose a slot saved in the game."),
+        ("checksum", "The selected slot is damaged. Save it again in the game first."),
+        ("save point", "Save on the world map or at an in-game save point before converting."),
+        ("story counter", "This story position is beyond the supported campaign."),
+        ("marker", "This file does not contain a recognized Chrono Trigger save record."),
+        ("wrapper", "Export a raw battery save from the emulator before converting."),
+    ):
+        if key in detail:
+            return message
+    return (
+        "The conversion could not be completed. Check the selected slots and use "
+        "a supported in-game save; see the details for the reason."
+    )
+
+
+def convert(
+    source: SelectedFile,
+    destination: SelectedFile,
+    sidecar: InputFile | None = None,
+    keepDestinationStory: bool = False,
+    unlockNewGamePlus: bool = False,
+) -> dict[str, object]:
+    """Run the normal CLI conversion in an isolated directory and return downloads.
+
+    An uploaded sidecar is explicit: unreadable or mismatched files refuse, just as
+    ``--sidecar-in`` does. Browsers cannot discover neighboring files on the host disk.
+    """
+
+    stderr = io.StringIO()
+    try:
+        with tempfile.TemporaryDirectory(prefix="saveconv-web-") as directory:
+            args, output, report_path, direction = _arguments(
+                source,
+                destination,
+                Path(directory),
+                keepDestinationStory,
+                sidecar,
+            )
+            with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                code = main(args)
+            if code:
+                raise SaveconvError(stderr.getvalue().strip())
+            report = cast(dict[str, object], json.loads(report_path.read_bytes()))
+            restoration = output.with_name(output.name + ".saveconv.sidecar.json")
+            return {
+                "ok": True,
+                "direction": direction,
+                "output": _artifact(output),
+                "sidecar": _artifact(restoration) if restoration.exists() else None,
+                "report": _artifact(report_path),
+                "summary": _summary(report, unlockNewGamePlus),
+            }
+    except (SaveconvError, OSError) as exc:
+        return {"ok": False, "error": _refusal(str(exc)), "detail": str(exc)}

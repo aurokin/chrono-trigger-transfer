@@ -1,0 +1,307 @@
+"""Browser contract, byte parity with the CLI, and explicit-sidecar return trips."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import cast
+
+import pytest
+
+from games.chrono_trigger.planners.story_saves import patch, save, slot_base
+from saveconv import web
+from saveconv.cli import main
+from saveconv.games.chrono_trigger.adapters import ds, snes
+from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
+from saveconv.games.chrono_trigger.corpus import load_corpus
+from saveconv.games.chrono_trigger.story_state import StoryFormat
+
+
+def _selected(raw: bytes, fmt: StoryFormat, slot: int = 1) -> web.SelectedFile:
+    return {
+        "bytes": raw,
+        "filename": "adventure.sav" if fmt == "ds-raw" else "adventure.srm",
+        "slot": slot,
+    }
+
+
+def _artifact(result: dict[str, object], key: str) -> web.Artifact:
+    return cast(web.Artifact, result[key])
+
+
+@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
+def test_inspect_saved_custom_names_and_independent_title_gate(fmt: StoryFormat) -> None:
+    original = save(fmt, 0, {0x1CF: 0x10})
+    raw = bytearray(original.raw)
+    raw[0x7859 if fmt == "ds-raw" else 0x1FE2] = 1
+    result = web.inspect(bytes(raw), "anything")
+    assert result["ok"] is True
+    assert result["platform"] == fmt.removesuffix("-raw")
+    assert result["titleNewGamePlusUnlocked"] is True
+    slots = cast(list[dict[str, object]], result["slots"])
+    assert [slot["index"] for slot in slots] == [1, 2, 3]
+    assert slots[0]["party"] == ["Hero", "Hero", "Hero"]
+    assert slots[0]["leaderLevel"] == 5
+    assert slots[0]["counter"] == "0x21"
+    assert slots[0]["chapter"] is None
+    assert slots[0]["location"] == "world"
+    assert slots[0]["newGamePlus"] is True
+    assert slots[0]["finishedGame"] is True
+    assert slots[0]["campaignSource"] == {"ok": True, "problems": []}
+    json.dumps(result)
+
+
+@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
+def test_inspect_empty_damaged_and_field_slots(fmt: StoryFormat) -> None:
+    raw = bytearray(save(fmt, 0).raw)
+    base = slot_base(fmt, 1)
+    size = ds.SLOT_SIZE if fmt == "ds-raw" else snes.SLOT_SIZE
+    raw[base : base + size] = bytes(size)
+    result = web.inspect(bytes(raw), "save")
+    slots = cast(list[dict[str, object]], result["slots"])
+    assert slots[1]["state"] == "empty"
+    raw[slot_base(fmt, 0) + 9] ^= 1
+    damaged = cast(list[dict[str, object]], web.inspect(bytes(raw), "save")["slots"])
+    assert damaged[0]["state"] == "invalid"
+    field = save(fmt, 0, {0x1CF: 0x80}, map_id=0x47)
+    slots = cast(list[dict[str, object]], web.inspect(field.raw, "save")["slots"])
+    assert slots[0]["location"] == "save point"
+
+
+def test_ds_unused_native_marker_and_invalid_record() -> None:
+    raw = bytearray(save("ds-raw", 0).raw)
+    raw[ds.SLOT_BASE + 4 : ds.SLOT_BASE + 0x24] = ds.UNUSED_SLOT_MARKER_BYTES
+    assert (
+        cast(list[dict[str, object]], web.inspect(bytes(raw), "x")["slots"])[0]["state"] == "empty"
+    )
+    raw[ds.SLOT_BASE + 4] = 0
+    raw_bytes = ds.write_ds_slot_checksum(bytes(raw), 0)
+    assert (
+        cast(list[dict[str, object]], web.inspect(raw_bytes, "x")["slots"])[0]["state"] == "invalid"
+    )
+
+
+def test_empty_party_and_capped_timer() -> None:
+    raw = bytearray(snes.FILE_SIZE)
+    raw[snes.SAVE_COUNT_OFFSET] = 1
+    raw[snes.PARTY_OFFSET : snes.PARTY_OFFSET + 9] = bytes([0x80] * 9)
+    raw[snes.TIME_OFFSET : snes.TIME_OFFSET + snes.TIME_SIZE] = bytes([0xFF] * snes.TIME_SIZE)
+    result = web.inspect(snes.write_snes_checksums(bytes(raw)), "x.srm")
+    slot = cast(list[dict[str, object]], result["slots"])[0]
+    assert slot["party"] == []
+    assert slot["leaderLevel"] is None
+    assert slot["playtime"] == "99:59"
+
+
+@pytest.mark.parametrize(
+    ("raw", "name"), [(b"", "bad"), (bytes(8192), "broken.dsv"), (bytes(32768), "wrong.sav")]
+)
+def test_inspect_rejects_non_save(raw: bytes, name: str) -> None:
+    assert web.inspect(raw, name)["ok"] is False
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("keep_story", [False, True])
+def test_convert_matches_cli_and_return_sidecar(
+    tmp_path: Path,
+    reverse: bool,
+    keep_story: bool,
+) -> None:
+    src: StoryFormat = "ds-raw" if reverse else "snes-raw"
+    dst: StoryFormat = "snes-raw" if reverse else "ds-raw"
+    source = _selected(save(src, 0).raw, src)
+    target = _selected(save(dst, 2).raw, dst, 3)
+    before = bytes(target["bytes"])
+    result = web.convert(source, target, keepDestinationStory=keep_story, unlockNewGamePlus=True)
+    assert result["ok"] is True, result
+    src_platform, dst_platform = src.removesuffix("-raw"), dst.removesuffix("-raw")
+    source_path, target_path = tmp_path / "source", tmp_path / "destination"
+    source_path.write_bytes(bytes(source["bytes"]))
+    target_path.write_bytes(bytes(target["bytes"]))
+    output = tmp_path / "continued"
+    args = [
+        f"{src_platform}-to-{dst_platform}",
+        f"--{src_platform}",
+        str(source_path),
+        f"--{src_platform}-slot",
+        "1",
+        f"--{dst_platform}-template",
+        str(target_path),
+        f"--{dst_platform}-slot",
+        "3",
+        "--out",
+        str(output),
+    ]
+    if keep_story:
+        args += ["--target-profile", f"chrono_trigger.{dst_platform}.default"]
+    assert main(args) == 0
+    assert bytes(_artifact(result, "output")["bytes"]) == output.read_bytes()
+    assert target["bytes"] == before
+    summary = cast(dict[str, object], result["summary"])
+    assert summary["newGamePlus"] == {
+        "requested": True,
+        "applied": False,
+        "reason": "not available in this build",
+    }
+    assert cast(dict[str, object], summary["sidecarUsed"])["status"] == "none"
+    # The CLI creates restoration files for reverse exports. Use the exact browser artifact.
+    if result["sidecar"] is not None:
+        sidecar = _artifact(result, "sidecar")
+        played = _selected(bytes(_artifact(result, "output")["bytes"]), dst, 3)
+        back = web.convert(
+            played,
+            source,
+            sidecar={"bytes": bytes(sidecar["bytes"]), "filename": sidecar["filename"]},
+            keepDestinationStory=keep_story,
+        )
+        assert back["ok"] is True, back
+        used = cast(dict[str, object], cast(dict[str, object], back["summary"])["sidecarUsed"])
+        assert used["status"] == "applied"
+        played_path, sidecar_path = tmp_path / "played", tmp_path / "restoration.json"
+        played_path.write_bytes(bytes(_artifact(result, "output")["bytes"]))
+        sidecar_path.write_bytes(bytes(sidecar["bytes"]))
+        back_path = tmp_path / "returned"
+        back_args = [
+            f"{dst_platform}-to-{src_platform}",
+            f"--{dst_platform}",
+            str(played_path),
+            f"--{dst_platform}-slot",
+            "3",
+            f"--{src_platform}-template",
+            str(source_path),
+            f"--{src_platform}-slot",
+            "1",
+            "--out",
+            str(back_path),
+            "--sidecar-in",
+            str(sidecar_path),
+        ]
+        if keep_story:
+            back_args += ["--target-profile", f"chrono_trigger.{src_platform}.default"]
+        assert main(back_args) == 0
+        assert bytes(_artifact(back, "output")["bytes"]) == back_path.read_bytes()
+    transferred = cast(list[str], summary["transferred"])
+    assert ("story" in transferred) is not keep_story
+    json.dumps(result)
+
+
+def test_dsv_inspection_and_template_preservation() -> None:
+    ds_save = save("ds-raw", 2).raw
+    wrapped = DsDsvAdapter().wrap(ds_save)
+    assert web.inspect(wrapped, "template.dsv")["wrapper"] == "dsv"
+    target = _selected(wrapped, "ds-raw", 3)
+    target["filename"] = "template.dsv"
+    result = web.convert(_selected(save("snes-raw", 0).raw, "snes-raw"), target)
+    assert result["ok"] is True, result
+    artifact = _artifact(result, "output")
+    assert artifact["filename"] == "template-continued.dsv"
+    assert web.inspect(bytes(artifact["bytes"]), artifact["filename"])["wrapper"] == "dsv"
+    refused = web.convert(target, _selected(save("snes-raw", 0).raw, "snes-raw"))
+    assert refused["ok"] is False
+    assert "raw .sav" in str(refused["error"])
+
+
+@pytest.mark.parametrize(
+    "problem", ["same", "slot", "boolean", "empty", "sidecar", "field", "counter"]
+)
+def test_conversion_refusals(problem: str) -> None:
+    src = _selected(save("snes-raw", 0).raw, "snes-raw")
+    dst = _selected(save("ds-raw", 2).raw, "ds-raw", 3)
+    sidecar: web.InputFile | None = None
+    if problem == "same":
+        dst = src
+    elif problem in ("slot", "boolean"):
+        src["slot"] = 4 if problem == "slot" else True
+    elif problem == "empty":
+        src["bytes"] = bytes(snes.FILE_SIZE)
+    elif problem == "sidecar":
+        sidecar = {"bytes": b"{}", "filename": "unrelated.json"}
+    elif problem == "field":
+        src["bytes"] = save("snes-raw", 0, map_id=0x47).raw
+    else:
+        src["bytes"] = save("snes-raw", 0, {0: 0xD7}).raw
+    result = web.convert(src, dst, sidecar)
+    assert result["ok"] is False
+    assert result["error"]
+    assert result["detail"]
+    if problem == "field":
+        slot = cast(
+            list[dict[str, object]], web.inspect(bytes(src["bytes"]), "field.srm")["slots"]
+        )[0]
+        assert slot["location"] is None
+        assert cast(dict[str, object], slot["campaignSource"])["ok"] is False
+
+
+def test_conversion_reports_losses_and_name_normalization() -> None:
+    original = save("ds-raw", 0)
+    original = patch(
+        original, {ds.MONEY_OFFSET + i: b for i, b in enumerate((20_000_000).to_bytes(4, "little"))}
+    )
+    source = _selected(original.raw, "ds-raw")
+    target = _selected(save("snes-raw", 2).raw, "snes-raw", 3)
+    target["filename"] = "C:\\fakepath\\test.srm"
+    result = web.convert(source, target, keepDestinationStory=True)
+    assert result["ok"] is True, result
+    assert _artifact(result, "output")["filename"] == "test-continued.srm"
+    assert "Gold was limited" in str(cast(dict[str, object], result["summary"])["losses"])
+    assert web._name("") == "save"  # pyright: ignore[reportPrivateUsage]
+
+
+@pytest.mark.parametrize(
+    "field", ["ds_only", "equipment", "names", "gold", "save_count", "timer", "inventory", "other"]
+)
+def test_loss_summary_keeps_technical_detail_separate(field: str) -> None:
+    summary = web._summary(  # pyright: ignore[reportPrivateUsage]
+        {
+            "outcome_summary": {"transferred": ["party"]},
+            "meta": {"target_profile": "chrono_trigger.ds.default"},
+            "sidecar": {"input": {"status": "ignored", "reason": "different slot"}},
+            "losses": [{"field": field, "reason": "technical cause"}],
+            "warnings": ["technical caution"],
+        },
+        False,
+    )
+    assert summary["losses"] == [
+        {
+            "what": web._plain_loss(field),  # pyright: ignore[reportPrivateUsage]
+            "detail": "technical cause",
+        }
+    ]
+    assert summary["warnings"]
+    assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
+
+
+@pytest.mark.parametrize("detail", ["checksum", "marker", "wrapper", "unknown failure"])
+def test_refusal_messages(detail: str) -> None:
+    assert web._refusal(detail)  # pyright: ignore[reportPrivateUsage]
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("point_index", [0, 25, -1])
+def test_real_corpus_inspect_convert_and_explicit_return_sidecar(
+    reverse: bool,
+    point_index: int,
+) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    point = load_corpus(repo / "data/sample_corpus.json").points[point_index]
+    local = Path(os.environ.get("SAVECONV_LOCAL_DATA", repo / "local-data"))
+    source_record, target_record = (point.ds, point.snes) if reverse else (point.snes, point.ds)
+    source_raw, target_raw = source_record.file(local), target_record.file(local)
+    if source_raw is None or target_raw is None:
+        pytest.skip("private corpus absent")
+    source = _selected(source_raw, source_record.platform, source_record.slot)
+    target = _selected(target_raw, target_record.platform, target_record.slot)
+    assert web.inspect(source_raw, source["filename"])["ok"] is True
+    result = web.convert(source, target)
+    assert result["ok"] is True, result
+    sidecar = result["sidecar"]
+    artifact = _artifact(result, "output")
+    back = web.convert(
+        _selected(bytes(artifact["bytes"]), target_record.platform, target_record.slot),
+        source,
+        None
+        if sidecar is None
+        else {"bytes": bytes(cast(web.Artifact, sidecar)["bytes"]), "filename": "restoration.json"},
+    )
+    assert back["ok"] is True, back

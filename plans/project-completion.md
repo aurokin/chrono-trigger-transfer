@@ -277,9 +277,12 @@ The long-term goal is more game versions. The converter works on battery save fi
 emulator states, so any emulator, flash cart or dump that writes the standard save is
 covered once its version is. Each new version needs its slot layout, checksum and item
 and text tables confirmed from its ROM and native saves, then the corpus, differential
-and smoke for that version. Candidates: Japanese SNES, Japanese and European DS
-(European DS is multilingual), and the PC (Steam) and mobile releases, whose save
-formats are not yet known to match either.
+and smoke for that version. Evaluated October 25, 2026
+([report](../docs/research/other-versions-evaluation.md),
+[data](../data/other_versions_evaluation.json)): first a version-identity guard (other
+regions and ROM hacks are accepted silently today), then European DS, Japanese DS and
+Japanese Super Famicom (same containers; owner-dumped ROMs and native saves needed);
+Steam as a separate new-container track; PlayStation and mobile deferred.
 
 ## Later: optional features
 

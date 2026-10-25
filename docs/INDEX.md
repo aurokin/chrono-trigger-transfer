@@ -52,6 +52,7 @@ and dated evidence have separate homes.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Optional title New Game+ unlock](implementation/title-unlock-validation.md) — opt-in ownership, source proofs and native/runtime checks.
 - [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 candidate.
+- [Other versions evaluation](research/other-versions-evaluation.md): effort and viability of other Chrono Trigger versions.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

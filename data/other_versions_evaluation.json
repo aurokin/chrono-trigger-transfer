@@ -1,0 +1,1190 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "method": "Workflow evaluate-other-versions: seven researchers (one per version family, public sources and existing repo research only, no downloads), one skeptic cross-check, one synthesis. Report: docs/research/other-versions-evaluation.md.",
+  "evaluations": [
+    {
+      "family": "Chrono Trigger, Japanese Super Famicom (1995), plus its re-releases that run the same SFC ROM",
+      "releases": [
+        {
+          "name": "Chrono Trigger (Super Famicom, SHVC-ACTJ-JPN)",
+          "region": "Japan",
+          "year": "1995 (March 11)",
+          "languages": "Japanese",
+          "basedOn": "The original release. The USA SNES ROM (August 1995) is a translation of this build. I found no public record of a retail revision (Rev 1): Data Crystal lists only one '(J)' retail dump. Unconfirmed against No-Intro/Datomatic."
+        },
+        {
+          "name": "Chrono Trigger (J) pre-release / prototype dump",
+          "region": "Japan",
+          "year": "1994 (a TCRF search snippet says the build is dated 1994-11-17; I could not read the page)",
+          "languages": "Japanese",
+          "basedOn": "A development build shown at V-Jump festivals or sent to press. Not a target for players, but its save layout may differ from retail."
+        },
+        {
+          "name": "Chrono Trigger Jet Bike Special",
+          "region": "Japan",
+          "year": "V-Jump festival era (exact year not confirmed)",
+          "languages": "Japanese",
+          "basedOn": "A racing-only demo cartridge. It has no campaign save, so it is out of scope."
+        },
+        {
+          "name": "Chrono Trigger (Wii Virtual Console)",
+          "region": "Japan",
+          "year": "2011 (April 26)",
+          "languages": "Japanese",
+          "basedOn": "An emulated SFC ROM. Presumably the same SRAM image, but it sits inside the Wii VC save container."
+        },
+        {
+          "name": "Chrono Trigger (J) 'PSX Version' dump (listed by Data Crystal)",
+          "region": "Japan",
+          "year": "1999",
+          "languages": "Japanese",
+          "basedOn": "Comes from the PlayStation port. A separate family with a memory-card save, so not part of this evaluation."
+        }
+      ],
+      "saveMechanism": "The cartridge has battery-backed SRAM. Data Crystal gives 8 KiB SRAM for the game, but its infobox describes the USA ROM only. Emulators, flash carts and cartridge dumpers write it out as a raw 8 KiB .srm. The USA layout is three 0xA00-byte slots at 0x0000, 0x0A00 and 0x1400, a last-save marker at 0x1FE0, a New Game+ title gate at 0x1FE2, and three 16-bit slot checksums at 0x1FF0. Indirect public evidence suggests the Japanese layout matches. inichi's TASVideos New Game+ run used the (J) ROM. It reports that a save writes WRAM 7E2400-7E264F to SRAM in its first frame, and that a reset at that moment corrupts 'only SRAM for the item inventory and Crono's status'. That range is exactly the USA slot prefix: item IDs at 0x000, counts at 0x100, and Crono's 0x50-byte character block at 0x200. The same run shows the Japanese load screen with three-slot 'No Data' (checksum-rejected) behavior. Nobody has published or confirmed the Japanese checksum algorithm, slot size, name area, event buffer or 0x1FE2 gate.",
+      "saveFormatKnowledge": "partial",
+      "relationToExisting": "Probably very close to the USA SNES format the converter already handles, with one confirmed-likely difference: name text. Reasons to expect the same container: the USA version is a localization of the same codebase. The TAS evidence matches the USA WRAM-to-SRAM slot prefix. Bisqwit (Chronotools) writes that 'the Japanese version of the game is almost exactly the same as the English version'. Known or likely differences: (1) The name codec. USA names are 6-byte strings at slot 0x5B0 using the Latin table (space EF, A-Z from A0). The Japanese names (クロノ, マール, シルバード, ...) must use a kana font table that is not public. Its bytes probably overlap the Latin range, so they would decode to wrong letters rather than placeholders. The name length limit and any dakuten handling are unknown. (2) Behavior that lives in the ROM. TASVideos notes that which weapons each character can equip differs between (J) and (U). Chronotools lists Japanese-only behavior: Ayla uses a special form of Crono's name, and the equip screen shows item counts. The equip difference affects the converter's 'representable loadout' checks. Ayla's nickname may be computed at runtime or stored; unknown. (3) Event scripts. The localization removed some content, so a few event flag uses could differ even if the 512-byte buffer layout is the same. Unverified. (4) Item and tech IDs. Probably the same IDs with different name strings, so the SNES to DS item crosswalk would likely carry over. Unverified. Practical consequence today: a Japanese .srm is indistinguishable from a USA .srm. Same size, no region marker, and probably the same checksum. The current SnesSaveAdapter (src/saveconv/games/chrono_trigger/adapters/snes.py) checks only file size and checksums. It would probably accept a Japanese save as USA and mis-decode the kana names silently.",
+      "howPlayersGetSaveFiles": "Emulators write the raw .srm (Snes9x, bsnes/higan, RetroArch cores, Mesen-S); this is trivial. The project's pinned Snes9x 1.63 core can run the JP ROM. Flash carts (FXPak Pro/SD2SNES, Super EverDrive) write .srm to the SD card; easy. FPGA systems such as MiSTer and Analogue Super Nt also write raw saves; easy. An original Super Famicom cartridge needs a dumper (Retrode, Sanni/OSCR cart reader and similar); moderate difficulty, and many 1995 carts have dead batteries, so their saves are lost. Wii Virtual Console (Japan, 2011) needs a homebrewed Wii to export the save, then the SRAM pulled out of the VC save container; hard, and the container is not documented in this project. I did not confirm any Switch Online, Wii U or 3DS VC release of the SFC version in Japan, so treat those as unknown.",
+      "workNeeded": [
+        "Get a Japanese retail ROM (the user's own dump; the project must not download one) and record its hash in data/declared_versions.json. Check No-Intro for any retail revision first.",
+        "ROM trace of the JP save, load and checksum routines: slot base and size, checksum span and order, the last-save marker, and the 0x1FE2 New Game+ title gate. Confirm or refute that they are byte-identical to USA.",
+        "ROM trace of the JP name entry and renderer: kana glyph table, maximum glyphs, terminator, blank spelling, dakuten/handakuten handling, the Magus default name, and whether Ayla's 'クロ' nickname is stored or derived. Build a JP SNES name codec with reject and placeholder rules like the USA one.",
+        "A version-identity policy. JP and USA .srm files cannot be told apart by structure, so add an explicit source/target version flag or profile (for example snes-jp). Consider a heuristic warning when names decode implausibly. Make sure no silent mis-decoding happens in either direction.",
+        "Confirm the item, tech, character-block and inventory IDs against the JP ROM tables. Update loadout validation for the JP equip-compatibility differences.",
+        "Event buffer differential: compare JP and USA event scripts or flag usage across the campaign checkpoints the existing story planner relies on (story bands, counter D6, Silver Points and Cat Food bytes).",
+        "A name-pairing policy for JP SFC <-> USA DS: kana-to-Latin transliteration, keeping the template name, or a sidecar. The natural JP SFC <-> JP DS pairing needs the Japanese DS family, which is not supported yet.",
+        "Register adapter/profile variants (planners stay shared). Add capability-profile entries, mapping-matrix rows, the CLI flag, and browser page support.",
+        "Build a JP SNES native corpus at checkpoints across the whole campaign, then run differential conversion, T2 load tests and T3 play in both directions."
+      ],
+      "evidenceNeeded": [
+        "The Japanese retail ROM (user-dumped), hashed and pinned, for ROM tracing of the save, checksum, name and equip routines",
+        "A native JP SFC save corpus at many story points through the whole game, enough to match the USA sample_corpus.json checkpoint coverage. None exists locally; it can be produced by playing the JP ROM in the pinned Snes9x core",
+        "Native before/after SRAM pairs for name entry (every kana group, dakuten, maximum length, blank), New Game+ completion (0x1FE2), and equipment changes",
+        "Differential conversion runs JP SFC -> USA DS and USA DS -> JP SFC, plus load and play tests in both emulators (T2/T3), including a full-campaign play check where the event buffers might differ",
+        "Ideally saves from real hardware or a flash cart, to confirm emulator-written .srm matches a cartridge dump",
+        "An independent review of the JP name codec and of any event-buffer differences"
+      ],
+      "effort": "L",
+      "effortRationale": "The code change is probably small if the container, checksum, item/tech IDs and event layout match USA, as the indirect evidence suggests: a version flag, a kana name codec, and adjustments to the equip table. That alone would be S-M. The project standard needs more: ROM tracing of a ROM not yet held, a new native corpus across the whole campaign, differential runs, and T2/T3 play in both directions. That is several weeks of work, far less than M1-M31 but more than a text table swap. If tracing finds the event buffer or slot layout differs, it rises toward L-XL. If the user accepts a narrower scope (player state plus names, with story limited to verified checkpoints), it could fit in M.",
+      "viability": "medium",
+      "viabilityRationale": "Technically this is the most promising new version: probably the same 8 KiB, 3-slot, 0xA00-slot container from the same codebase, with differences concentrated in name text and some ROM-side tables. Viability is held at medium by evidence and pairing, not code. No JP ROM or JP saves exist locally, and the project may not download them, so the user must supply a dumped ROM and the corpus must be built from scratch. Also, the most natural destination for a Japanese player is the Japanese DS version, which is also unsupported. JP SFC -> USA DS loses the kana names.",
+      "playerValue": "Modest and niche. Japanese players and collectors with SFC saves (from carts, flash carts, emulators or Wii VC) who want to continue on DS, ideally the Japanese DS. Importers or learners who played the Japanese original and want to move to the English DS or USA SNES. Value grows considerably if the Japanese DS family is also added, giving a same-language JP SFC <-> JP DS path. A side benefit: the version-identity work would stop today's likely silent mis-decoding of Japanese .srm files fed to the USA adapter.",
+      "risks": [
+        "Silent misidentification: JP and USA .srm files likely share size and checksum. Without an explicit version choice, names come out garbled in either direction, and this probably happens already today if a user supplies a JP file",
+        "Event script differences from the localization (removed or rewritten scenes) could make the campaign planner write story flags the JP game reads differently. That would only show up in full-campaign play",
+        "Kana name codec details (dakuten composition, length limit, kanji or special glyphs such as a 魔王-style default) may not round-trip to the USA DS Latin names, so the result is lossy",
+        "Equip-compatibility differences between (J) and (U) can make a converted loadout invalid on the destination",
+        "There could be an undocumented retail revision or differing prototype builds; the pre-release dump could have a different layout",
+        "Wii VC saves need container handling the project has not studied",
+        "Corpus creation depends on someone playing the Japanese ROM through the whole campaign, which takes a lot of time and some Japanese reading ability",
+        "Two TCRF pages (the SNES main page and Proto:Chrono Trigger) returned injected instructions instead of content. I ignored them, but some public documentation I might have used was not readable"
+      ],
+      "unknowns": [
+        "Whether the JP checksum algorithm, slot size and slot offsets exactly match USA (strongly suggested, not confirmed)",
+        "The JP name area layout, glyph table, length limit and terminator/blank convention",
+        "Whether Ayla's nickname for Crono is stored in SRAM or derived at runtime",
+        "Whether the 512-byte event buffer has the same flag assignments, and which (if any) event uses differ",
+        "Whether item, tech and character IDs are identical (likely; unverified)",
+        "Whether the 0x1FE2 New Game+ title gate exists at the same address in JP",
+        "Whether any retail JP revision exists (none found)",
+        "Whether the SFC version was released on Wii U, 3DS or Switch Online in Japan, and those save containers",
+        "What the '96 stored in all SRAMs' initial fill reported in the TAS means for empty-slot detection"
+      ],
+      "sources": [
+        {
+          "title": "Data Crystal — Chrono Trigger (SNES)/RAM map (SRAM 0x2000, slot 0xA00, checksums at 0x1FF0, names at 0x5B0; no JP notes)",
+          "url": "https://datacrystal.tcrf.net/wiki/Chrono_Trigger_(SNES)/RAM_map"
+        },
+        {
+          "title": "Data Crystal — Chrono Trigger (SNES) (USA infobox: 8 KiB SRAM, Rev 1.0; JP dates)",
+          "url": "https://datacrystal.tcrf.net/wiki/Chrono_Trigger_(SNES)"
+        },
+        {
+          "title": "Data Crystal — Chrono Trigger (known dumps: (J), (J) Pre-Release, (J) PSX Version, (U))",
+          "url": "https://datacrystal.tcrf.net/wiki/Chrono_Trigger"
+        },
+        {
+          "title": "Data Crystal — Chrono Trigger (SNES)/TBL (Latin table only, no kana)",
+          "url": "https://datacrystal.tcrf.net/wiki/Chrono_Trigger_(SNES)/TBL"
+        },
+        {
+          "title": "TASVideos 2113S — Chrono Trigger New Game+ TAS v2 by inichi (uses (J) ROM; SRAM write of 7E2400-7E264F; J vs U equip differences)",
+          "url": "https://tasvideos.org/2113S"
+        },
+        {
+          "title": "TASVideos forum — Chrono Trigger New Game+ TAS v2 (J vs U equippable weapons; returned 503 when fetched)",
+          "url": "https://tasvideos.org/Forum/Topics/7364"
+        },
+        {
+          "title": "Bisqwit — Chronotools (JP 'almost exactly the same' as English; JP-only Ayla name form, equip counts; sramdump tool)",
+          "url": "https://bisqwit.iki.fi/source/chronotools.html"
+        },
+        {
+          "title": "USC Scalar — History and Features of the Chrono Trigger SNES Release (JP/NA release dates, V-Jump betas)",
+          "url": "https://scalar.usc.edu/works/chronicles/history-and-features-of-the-chrono-trigger-snes-release.44"
+        },
+        {
+          "title": "USC Scalar — Depiction of Ayla ('Cro' nickname in the Japanese version)",
+          "url": "https://scalar.usc.edu/works/chronicles/media/depiction-of-ayla"
+        },
+        {
+          "title": "USC Scalar — Chrono Trigger Jet Bike Special",
+          "url": "https://scalar.usc.edu/works/chronicles/media/chrono-trigger-jet-bike-special"
+        },
+        {
+          "title": "TCRF — Proto:Chrono Trigger (search snippet: build dated Nov 17, 1994; page content not readable)",
+          "url": "https://tcrf.net/Proto:Chrono_Trigger"
+        },
+        {
+          "title": "4Gamer (2011-04-25) — Wii Virtual Console version on April 26 (Japan)",
+          "url": "https://www.4gamer.net/games/000/G000000/20110425005/"
+        },
+        {
+          "title": "eBay listing — Chrono Trigger SHVC-ACTJ-JPN product code",
+          "url": "https://www.ebay.de/itm/313741667995"
+        },
+        {
+          "title": "Repository: docs/reference/file-format-snes.md, data/declared_versions.json, plans/project-completion.md ('Later: more versions'), src/saveconv/games/chrono_trigger/adapters/snes.py",
+          "url": "/Users/auro/code/chrono_trigger_transfer/docs/reference/file-format-snes.md"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "family": "Japanese Nintendo DS (Chrono Trigger, Square Enix, 2008)",
+      "releases": [
+        {
+          "name": "クロノ・トリガー (Chrono Trigger), Nintendo DS, product code NTR-YQUJ-JPN",
+          "region": "Japan",
+          "year": "2008 (November 20, per Nintendo Japan's product page; an earlier Siliconera report said November 27)",
+          "languages": "Japanese. A search-result summary of TCRF said the Japanese cart has an in-game language option, but TCRF served a bot-trap page and I could not read it, so this is unverified.",
+          "basedOn": "Port of the 1995 Super Famicom original by the same team as the USA/EU DS release. It adds the Lost Sanctum, the Dimensional Vortex, the Arena of the Ages over DS wireless, and DS and classic layouts. The USA (En,Fr) ROM looks like a localization of this build: its save markers are Japanese Shift_JIS strings and its NitroFS paths are Japanese-named (eve_save/, msg/big/cmes*.msg). This is an inference; I did not compare the two ROMs."
+        },
+        {
+          "name": "Chrono Trigger, Square Enix Ultimate Hits budget reissue (DS)",
+          "region": "Japan",
+          "year": "unknown (I could not confirm the date)",
+          "languages": "Japanese",
+          "basedOn": "Presumably the same game as NTR-YQUJ. I could not confirm whether the ROM revision or header code differs."
+        }
+      ],
+      "saveMechanism": "Battery-free cart backup (flash/EEPROM) that DS emulators and flash carts expose as a raw .sav. The USA DS layout the converter handles: a 0x28-byte file header with the Shift_JIS marker フォーマット済みファイルデータ; three 0x2800-byte adventure records at 0x28 + slot*0x2800, each with a u32 byte-sum checksum over [4:0x2800] at +0, the marker クロノトリガーセーブデータダミー at +4 and length 0x2800 at +0x24; then a 0x7D8-byte settings record at 0x7828 (marker クロノトリガー秘密のセーブデータ, version 0x000B, own checksum, New Game+ gate at +0x31). The converter reads the first 0x8000 bytes of the file. Every marker is Japanese, which means the save code came from the Japanese build. So the Japanese DS very likely uses this exact container, but no Japanese ROM has been traced to confirm it. Names use 10-byte Shift_JIS fields (stride 16 at slot 0xC98; Epoch at 0xD08). The USA game stores English names as full-width Shift_JIS (Ｃｒｏｎｏ), so a Japanese cart would plausibly store kana in the same 10 bytes (5 double-byte characters). That is a guess: I did not verify the Japanese name-entry character set.",
+      "saveFormatKnowledge": "partial",
+      "relationToExisting": "Probably byte-compatible with the USA DS format at the container level, but not proven. What I found:\n(1) The USA DS save code is visibly Japanese-derived: Shift_JIS markers in the header, slot records and settings record, and Shift_JIS name fields.\n(2) The repo already holds a public R4 dump labelled \"GBAtemp JP\": local-data/agent-ingest/claude-findings/saves/gbatemp-jp-ct.sav (512 KB, ends in the YSMenu-style tag \"NMSY\") and its 64 KB trimmed copy. The current adapter parses it cleanly: identical header, both occupied slots pass the checksum with the same markers, settings record version 0x000B with a valid checksum and the New Game+ gate set, and campaign story counters 0x03 (New Game+) and 0xD6. The DS template catalog already uses it as the primary early-band template (gbatemp_jp_slot1). However, its names are the English defaults in full-width (Ｃｒｏｎｏ, Ｍａｒｌｅ, and Ｅｐｏｃｈ rather than the Japanese default シルバード). That points to a USA/EU save that was mislabelled, so the claim \"JP and US share the same structure\" in fixtures.ds.manifest.json is weaker than recorded.\n(3) Same-engine reasoning says the 512-byte event buffer, item IDs (0x4001+ and 0x5001+), status blocks and DS-only state probably match. Localization could still have changed DS-only variables, the message-ID-bound script variables, or the item tables; that is unknown.\nThe converter's current direction pair (SNES and DS) already handles names that cannot be represented: DS-to-SNES narrows full-width ASCII, and anything else (kana) keeps the target's name and records a loss plus a sidecar capture (planners/ds_to_snes.py). Kana names would degrade cleanly into a USA SNES target. USA-SNES-to-JP-DS would write full-width roman names, and whether the Japanese font renders those has not been checked.",
+      "howPlayersGetSaveFiles": "Emulators (melonDS, DeSmuME .dsv, DraStic on Android, RetroArch melonDS DS): the .sav is a normal file; this is easy and the most common route. Flash carts (R4 and clones, YSMenu/Wood, DSTWO, Acekard): they write .sav files, often padded to 512 KB, which the converter would need to trim or accept. The corpus already contains such a padded R4 dump. Easy. Retail Japanese carts: need a save dumper, either a DSi or 3DS homebrew tool (e.g. GodMode9 or TWiLight Menu++ cart dump on 3DS/DSi) or a USB cart reader. Moderate difficulty, but common among enthusiasts. Writing a converted save back to a retail cart needs the same tools. The DS has no cloud saves, and neither does the Ultimate Hits reissue.",
+      "workNeeded": [
+        "Get a Japanese DS ROM for tracing: a user-dumped NTR-YQUJ cart, with the ROM and its hash kept under ignored local-data/ and recorded in data/declared_versions.json. The project has only the two USA ROMs.",
+        "Static ROM comparison against USA: find the Japanese ARM9 serializer and loader paired with the USA ones (slot 0x2800 layout, settings record 0x7828/0x7D8 version 0x000B, checksum routines) and confirm field offsets match. Diff /eve_save/Evt*.bin and the event-variable consumers to confirm the 512-byte event buffer and the DS-only flag block share USA semantics. Diff the item and equipment ID tables and the legacy-ID converter (USA 0x02040238) so the item crosswalk carries over.",
+        "Decide region detection. The bytes alone probably cannot tell a Japanese save from a USA one: headers and markers are identical, and settings bytes at +0x2A.. vary between USA saves too. Options are an explicit --ds-region/version flag, or a heuristic based on kana in names. Record whichever is chosen as a policy.",
+        "Name codec policy for Japanese text: accept a kana/kanji Shift_JIS charset within 10 bytes; decide whether Japanese default names (クロノ, マール, ルッカ, ロボ, カエル, エイラ, 魔王, シルバード) map to the English defaults on a USA SNES target or keep the target name (the current fallback); check that full-width roman names written to a Japanese target render in the naming menu and dialogue. The project's blank-name dialogue bug is a precedent for this check.",
+        "Verify the settings record and title gate on Japanese (New Game+ byte, version, any language/settings fields), because --unlock-new-game-plus writes there.",
+        "Re-label or re-verify the existing 'gbatemp_jp' fixture. Its English default names suggest it is not a Japanese save; fix the manifest claim and template-catalog notes if the Japanese ROM disproves it.",
+        "Build a Japanese DS native corpus: game-written saves at the campaign sample points (data/sample_corpus.json has 51 paired points through counter D6), paired with the existing USA SNES saves for the T1 differential.",
+        "Register the version in adapters and profiles (a JP DS capability profile, or the USA DS profiles gated on a confirmed identical layout), plus the browser-page and CLI version selection, README and mapping-matrix updates.",
+        "Run T2 load smoke in both directions (USA SNES to JP DS, JP DS to USA SNES) on the pinned melonDS core with the Japanese ROM. Run T3 play on name-heavy dialogue, an Epoch-name consumer, DS-only content (Lost Sanctum, Vortex, Arena sidecar) and New Game+."
+      ],
+      "evidenceNeeded": [
+        "Japanese DS ROM (NTR-YQUJ) dumped by the user, plus the Ultimate Hits revision if it differs, with hashes recorded",
+        "ROM tracing of the Japanese serializer, loader, checksum, settings-record and name-renderer routines, mapped to the USA addresses already in data/*_evidence.json",
+        "Byte comparison of the Japanese and USA event scripts (eve_save) and item tables, showing the event buffer and IDs are shared",
+        "Native Japanese DS saves written by the game at the campaign sample points for the T1 paired differential, including at least one save with kana names and a renamed Epoch",
+        "Verified-provenance Japanese saves to replace or re-validate the 'gbatemp_jp' fixture, whose English default names cast doubt on its region",
+        "T2 automated load/save/reload smoke in both directions on the Japanese ROM",
+        "T3 play sessions covering name dialogue in both directions, DS-only content and the sidecar, and the New Game+ title gate"
+      ],
+      "effort": "M",
+      "effortRationale": "If the Japanese DS turns out byte-identical to the USA DS (likely, given the Japanese-derived save code and identical markers), most of the converter carries over unchanged. The work is then evidence and policy: getting the ROM, tracing it against existing USA addresses, deciding region detection and the name codec, producing a native corpus at the 51 sample points, and running the T1, T2 and T3 passes. That is about a week of the project's multi-agent work, and generating native saves at sample points is the largest single cost. Effort rises to L if localization shifted DS-only variables, item IDs or settings fields, or if the Japanese naming menu or renderer needs a new codec with its own dialogue-safety rules. It is nowhere near XL, because no new container is involved.",
+      "viability": "high",
+      "viabilityRationale": "Every structural marker in the USA DS save is Japanese, so the save system was inherited from the Japanese build. The existing adapter, checksum and story reader already work on a save labelled Japanese with no warnings, and DS-to-SNES name handling already degrades kana names safely. Two things keep this from being already done: no Japanese ROM is available locally for the required tracing and smoke tests, and the only \"Japanese\" save in the corpus is probably not Japanese. These are evidence gaps, not technical barriers.",
+      "playerValue": "Moderate to low on its own. The audience is Japanese DS owners who want to continue on the USA SNES, and USA SNES players (including emulator users) who own a Japanese DS cart or import copy. The bigger value comes from pairing with a future Japanese SNES (Super Famicom) family: the natural Japanese-player use case is Super Famicom to DS and back, and the Japanese DS adapter would be half of that pair. It would also put region detection and Japanese name handling on a firm footing. A side benefit is confirming whether Japanese and USA DS saves can be swapped directly between carts, which would help importers even without conversion. That is unverified.",
+      "risks": [
+        "The 'gbatemp_jp' fixture may be a mislabelled USA/EU save, since it has full-width English default names including 'Ｅｐｏｃｈ'. The documented 'JP and US share the same structure' claim may rest on no real Japanese evidence.",
+        "Japanese and USA saves are probably indistinguishable by bytes. A wrong region guess could write names the target font cannot render, or apply the wrong item and event semantics if the layouts differ in subtle ways.",
+        "Localization may have changed script-variable usage in the event buffer, DS-only flag blocks, item and equipment IDs, or settings-record fields. The campaign profiles copy the whole event buffer, so a silent semantic mismatch would corrupt story state while still passing checksums.",
+        "Japanese names fill all 10 bytes (e.g. シルバード = 5 double-byte characters). Name-length and terminator behaviour plus dialogue expansion need their own runtime check; the project has already hit renderer bugs with blank names.",
+        "Kana names going to a USA SNES target are lossy. They keep the target's name or need a romanization policy that players may dislike.",
+        "Getting the Japanese ROM legally depends on the user dumping their own cart. Without it, the project's evidence standard (ROM tracing plus T2 smoke) cannot be met.",
+        "Flash-cart saves padded to 512 KB, and possible Ultimate Hits revision differences, need explicit handling."
+      ],
+      "unknowns": [
+        "Whether the Japanese ARM9 serializer, slot offsets, status-block layout and inventory ranges exactly match USA (expected, not traced)",
+        "Whether the 512-byte event buffer and DS-only variables have identical meanings on the Japanese and USA builds",
+        "Whether the item and equipment ID values (0x4001+, 0x5001+, equipment tables) are identical",
+        "Whether the Japanese settings record (version 0x000B, New Game+ byte +0x31) matches, and whether it holds any region- or language-specific fields",
+        "The Japanese name-entry character set (hiragana, katakana, kanji, full-width roman) and maximum length",
+        "Whether the Japanese DS has an in-game language option (claimed in a search summary of TCRF; the page could not be read)",
+        "Whether a Japanese .sav loads unchanged in a USA cart or the other way round",
+        "The Ultimate Hits reissue date and whether its ROM differs from the original NTR-YQUJ",
+        "The true region of the 'gbatemp_jp' fixture"
+      ],
+      "sources": [
+        {
+          "title": "Nintendo Japan product page, クロノ・トリガー (DS), NTR-YQUJ (release date 2008-11-20, Square Enix)",
+          "url": "https://www.nintendo.co.jp/ds/software/yquj/index.html"
+        },
+        {
+          "title": "Inside Games, DS version announcement (2008-07-07)",
+          "url": "https://www.inside-games.jp/article/2008/07/07/30097.html"
+        },
+        {
+          "title": "Gigazine, Chrono Trigger DS announcement (2008-07-07)",
+          "url": "https://www.gigazine.net/news/20080707_chrono_trigger/"
+        },
+        {
+          "title": "Siliconera, Japanese DS release timing report",
+          "url": "https://www.siliconera.com/?p=15966"
+        },
+        {
+          "title": "turtle-insect/ChronoTrigger DS save editor (Japanese author; README does not state the region; source of the slot base, stride, checksum and Shift_JIS name fields)",
+          "url": "https://github.com/turtle-insect/ChronoTrigger"
+        },
+        {
+          "title": "TCRF, Chrono Trigger (DS) regional differences (page served a bot-trap; content unverified)",
+          "url": "https://tcrf.net/Chrono_Trigger_(DS)"
+        },
+        {
+          "title": "The Tech Game, Chrono Trigger DS (J) R4 Save (repo SRC-23; download not confirmed)",
+          "url": "https://www.thetechgame.com/Downloads/id%3D67023/chrono-trigger-ds-j-r4-save.html"
+        },
+        {
+          "title": "Repo: docs/reference/file-format-ds.md (USA DS layout, settings record, checksums, name codec)"
+        },
+        {
+          "title": "Repo: local-data/agent-ingest/claude-findings/saves/fixtures.ds.manifest.json and src/saveconv/data/ds_template_catalog.json (gbatemp_jp fixture and its 'JP and US share structure' claim)"
+        },
+        {
+          "title": "Repo: src/saveconv/games/chrono_trigger/planners/ds_to_snes.py (full-width narrowing and preserve-target fallback for names SNES cannot represent)"
+        },
+        {
+          "title": "Repo: plans/project-completion.md 'Later: more versions' and plans/process.md T0-T3"
+        },
+        {
+          "title": "Local read-only inspection of the USA DS ROM NitroFS (Japanese-named eve_save/ and msg/ directories) and of three DS saves (header, slot markers, checksums, settings record)"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "family": "European Nintendo DS (2009)",
+      "releases": [
+        {
+          "name": "Chrono Trigger (Europe) (En,Fr), Nintendo DS, game code reportedly YQUP",
+          "region": "Europe / PAL territories",
+          "year": "2009 (released 6 February 2009)",
+          "languages": "English and French according to the No-Intro set name and forum reports. Despite the 'multilingual' label in plans/project-completion.md, there are no German, Spanish or Italian versions; a fan Spanish translation exists because Square Enix released none. A forum post says the English is British English; that is unconfirmed.",
+          "basedOn": "The 2008 Square Enix / Tose DS port, which came out in Japan and North America in November 2008. It is presumably a localized build of the same code as USA YQUE (game code YQUE confirmed from the local USA ROM header). The release in the project is 'Chrono Trigger (USA) (En,Fr)', so the two versions appear to have the same language set."
+        }
+      ],
+      "saveMechanism": "The save is on the cartridge's battery-free backup memory chip, which emulators and dumpers expose as a raw .sav (DeSmuME also uses .dsv). For the USA build, the converter needs the full file through the end of the settings record (0x8000 bytes). That file holds a Shift_JIS header marker at 0x04, three adventure slots of 0x2800 bytes at 0x28 + i*0x2800 (slot marker 'クロノトリガーセーブデータダミー', u32 byte-sum checksum at slot +0), and a file-level settings record at 0x7828, length 0x7D8 (marker 'クロノトリガー秘密のセーブデータ', version 0x000B, New Game+ gate at 0x7859). Whether the EU cart uses the same chip type and size and the same layout has not been confirmed. Nothing in the save marks the region, so the adapter cannot tell an EU save from a US one, and today it would accept an EU save without any warning. Language storage is unknown. The project's static trace of the US ROM (data/story_stage2_admission_evidence.json, slot 0xD5A..0xD5B) shows the game resets every character name whose name-entry bit is clear to its 'localized default name when the language is set'. So the language can change at runtime, and the default names depend on it. Where the language comes from has not been traced: a field in the settings record, a slot byte, or the DS firmware language. A search snippet from TCRF says the international versions dropped the in-game language selection, which would point to the firmware setting. That is unverified: the TCRF page itself served AI-directed injected content and could not be read.",
+      "saveFormatKnowledge": "partial",
+      "relationToExisting": "It is probably very close to, and possibly byte-identical to, the USA DS format the converter already handles, but nothing confirms this. Reasons to expect it: the EU release is a later localization of the same DS build with the same two languages (En, Fr), and the public save editor (turtle-insect/ChronoTrigger) defines one layout with Shift_JIS markers and does not split it by region. The project also found that the 512-byte event buffer has the same layout on DS and SNES, which suggests the scripts' variable assignments are fixed across builds. Things that could still differ: (1) ARM9 and overlay code addresses. The project's evidence records bind USA routine hashes and runtime addresses such as 0x0202A640 and 0x020FCBE2, so these would need parallel EU records even if the save layout is the same. (2) Localized default names and British-English text. These affect name defaults, not the save layout. (3) Bug fixes or changed item or event tables in the later build. Unknown. (4) The settings record version and contents. The converter never writes language-related state. Names are written explicitly. Bytes outside the selected slot and the settings record (except the opt-in New Game+ byte) are kept from the template. So a language setting stored in the settings record would carry over safely from the destination file. There is no European SNES release, so the only pairing is EU DS with USA SNES. Name encoding: the converter stores DS names as 10-byte Shift_JIS and checks them with Python's shift_jis codec. If French-mode name entry allows accented letters (é, è, à, ç and so on), they are probably stored in a game-specific encoding the converter does not model. The DS adapter would then decode them as replacement text with a warning, and the names planner would refuse to write them ('unsupported Shift_JIS character'), keeping the template name with an explicit loss. That failure is safe but lossy. This gap probably already exists for USA DS players using French, and no French-mode save exists in the corpus.",
+      "howPlayersGetSaveFiles": "Emulators are easiest: melonDS (including the RetroArch melonDS DS core the project pins), DeSmuME (.dsv, which the converter already unwraps) and DraStic on Android all write a raw or wrapped .sav next to the ROM. Flash carts and DSi/3DS custom firmware write .sav files to SD (for example nds-bootstrap / TWiLight Menu++). Players with a physical EU cart need homebrew to dump it: GodMode9i on DSi or 3DS (DS mode), or 3DS save managers that can read DS cartridges. That is moderately hard and needs a modded console; writing the converted save back to the cart takes the same tools. There are no official cloud saves for the DS version. Many European players use the USA ROM on emulators anyway, and those players are already covered.",
+      "workNeeded": [
+        "The user supplies a legally dumped EU ROM under local-data/roms (none exists locally, and downloading is not allowed). Record its hash and header game code (expected YQUP) in data/declared_versions.json.",
+        "Diff the EU ARM9 binary and overlays against the USA ROM. Identify changed code regions, especially in the serializer/loader, slot and settings checksums, header, slot and settings markers, item ID tables, tech tables, name-entry tables and default names. If the code is identical apart from header and text, most USA evidence carries over by hash.",
+        "Re-trace any changed routines that the USA evidence records bind by address or hash (the serializer, the 0x0202A640 language/name reset, the 0x0202A70C join routine, the settings record and title gate) and write parallel EU evidence records.",
+        "Find where the language is stored (settings record field, slot byte or firmware) and confirm that keeping the template's value is correct. Decide whether a source save's language matters.",
+        "Work out how French-mode name entry encodes accented characters. If it uses non-Shift_JIS bytes, extend the DS name codec with a game-specific map (this would also fix the USA DS in French). Keep refusals and sidecar capture for names that cannot be shown on the USA SNES.",
+        "Build a native EU DS corpus covering the main story points used for the USA corpus in data/sample_corpus.json, and compare its slot and settings structure against USA saves at matching points.",
+        "Because the save has no region marker, decide on version identification. If the layouts are identical, declare EU support without a flag. If they differ, add an explicit version option and a fingerprint check where possible, so an EU save is never treated as USA without a warning.",
+        "Run campaign differential conversions (USA SNES -> EU DS and EU DS -> USA SNES) and T3 runtime smoke loads in the pinned melonDS core with the EU ROM. Also cross-load native USA saves on the EU ROM and the reverse, as a cheap structural compatibility check.",
+        "Update README supported scope, mapping-matrix notes, the release check and the browser page wording."
+      ],
+      "evidenceNeeded": [
+        "A user-dumped EU DS ROM (hash recorded, payload kept under ignored local-data/)",
+        "A native EU DS save corpus: several slots across early, mid, late and New Game+ points, plus at least one save played in French and, ideally, one with accented names",
+        "A ROM diff report of EU against USA ARM9/overlays, and traces of any changed serializer, checksum, item-table or name routines (T1/T2)",
+        "Location of the language setting, from a ROM trace or from saves taken before and after a language change",
+        "Cross-load sessions: a native USA .sav on the EU ROM and a native EU .sav on the USA ROM in melonDS",
+        "Campaign differential runs in both directions between USA SNES and EU DS, with in-game reload and continuation (T3), recorded per plans/process.md as one page plus JSON in data/"
+      ],
+      "effort": "S",
+      "effortRationale": "If the EU build has the same code as USA YQUE apart from header, game code and text, which is likely but unconfirmed, the save layout and converter logic need no changes. The work is mostly evidence: a ROM diff, a small native corpus, cross-loads, and a differential plus runtime smoke in both directions. That is days of work. It grows to M (about a week) if routine addresses shift, because the address- and hash-bound USA evidence records would need EU counterparts. It also grows to M if the French accented-name encoding needs a new codec. It would only reach L if item, event or table layouts differ, which looks unlikely for a release that shares USA's language pair.",
+      "viability": "high",
+      "viabilityRationale": "This is the closest relative of a format the converter already handles: same hardware, same port, apparently the same languages. There is no new container and no new text table beyond the French-accent question, which already applies to USA DS. The only blocker is evidence, specifically the EU ROM and native EU saves, which must come from the user. The main risk is not technical: an EU save looks exactly like a USA save, so the release must not imply EU support before the evidence exists.",
+      "playerValue": "European DS owners (the first official European release of Chrono Trigger) who want to carry a campaign to or from the USA SNES version on emulators or original hardware, or to recover an EU cart playthrough onto SNES. The EU audience is sizable, but much of it already plays the USA ROM in emulators, which is covered today. The biggest gain is a verified support statement for a likely-compatible save that the converter currently accepts without validation. French-speaking players of either DS release would also benefit if accented names get proper handling.",
+      "risks": [
+        "The converter cannot tell EU saves from USA saves, so it accepts them today without warning. If the builds differ in any table, that would mean silent misconversion. Until verified, docs should keep saying other regions are unverified, and maybe add a warning.",
+        "USA evidence records are bound to USA routine addresses and hashes. A small code shift in the EU build would invalidate that binding for EU, even though the format is the same.",
+        "Accented French names may use non-Shift_JIS bytes. Conversion fails safely (the template name is kept with an explicit loss), but players lose their names.",
+        "Localized default names, and the reset that happens when the language changes, could rename characters after conversion if the name-entry mask (0xD5A..0xD5B) and the language setting disagree.",
+        "The EU ROM and native EU saves must come from the user's own cart dumps. Getting a cart save off original hardware takes a modded DSi or 3DS.",
+        "DS anti-piracy behavior (a reported legitimacy check on flash carts) could confuse runtime smoke on non-emulator setups. This is unverified for EU."
+      ],
+      "unknowns": [
+        "Whether the EU save layout, markers, checksums and settings record version (0x000B) match USA byte for byte",
+        "Whether the EU ARM9 and overlays are identical to USA apart from header and text, or contain bug fixes or shifted code",
+        "The EU game code (YQUP comes from a ROM-listing snippet, not from inspecting a ROM)",
+        "Whether the EU English text is British English (one forum claim)",
+        "Where the language selection is stored (settings record, slot or DS firmware), and whether the international builds have an in-game language menu at all",
+        "How French-mode name entry encodes accented characters in the 10-byte name field",
+        "Whether native USA and EU saves load in each other's ROM",
+        "Cartridge save chip type and size for the EU cart"
+      ],
+      "sources": [
+        {
+          "title": "Nintendo World Report: Chrono Trigger European launch date set for February 6",
+          "url": "https://www.nintendoworldreport.com/news/17371/chrono-trigger-european-launch-date-set-for-february-6"
+        },
+        {
+          "title": "Pure Nintendo: Chrono Trigger available across Europe in February",
+          "url": "https://purenintendo.com/chrono-trigger-available-across-europe-in-february/"
+        },
+        {
+          "title": "Planet Emulation: Chrono Trigger (Europe) (En,Fr) No-Intro listing (name, CRC 82b3787c)",
+          "url": "https://www.planetemu.net/en/rom/nintendo-nintendo-ds-decrypted/chrono-trigger-europe-en-fr"
+        },
+        {
+          "title": "GameFAQs boards: language and EU/US difference threads (could not be fetched, 403; cited only through search snippets)",
+          "url": "https://gamefaqs.gamespot.com/boards/950181-chrono-trigger/47779118"
+        },
+        {
+          "title": "GBAtemp: DS #3351 Chrono Trigger (Europe) release thread (could not be fetched; snippet only)",
+          "url": "https://gbatemp.net/threads/ds-3351-chrono-trigger-europe.133351/"
+        },
+        {
+          "title": "Chrono Compendium: Chrono Trigger Translations (could not be fetched; snippet says no official Spanish release)",
+          "url": "https://www.chronocompendium.com/Term/Chrono_Trigger_Translations.html"
+        },
+        {
+          "title": "turtle-insect/ChronoTrigger DS save editor (SaveData.cs, ViewModel.cs, Character.cs; no region split)",
+          "url": "https://github.com/turtle-insect/ChronoTrigger"
+        },
+        {
+          "title": "The Cutting Room Floor: Chrono Trigger (DS). The search snippet about dropped language selection is unverified; the page served injected AI-directed content and was not used",
+          "url": "https://tcrf.net/Chrono_Trigger_(DS)"
+        },
+        {
+          "title": "Repository: docs/reference/file-format-ds.md, data/declared_versions.json, data/story_stage2_admission_evidence.json (0xD5A..0xD5B language/name reset), src/saveconv/games/chrono_trigger/planners/names.py, adapters/ds.py"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "family": "PlayStation (Japan 1999; North America 2001 in Final Fantasy Chronicles; PSone Classics 2011)",
+      "releases": [
+        {
+          "name": "Chrono Trigger (SLPS-02430)",
+          "region": "Japan",
+          "year": "1999 (Wikipedia: November 2, 1999; psxdatacenter lists February 11, 1999, a conflict I could not resolve)",
+          "languages": "Japanese",
+          "basedOn": "Tose's port of the Japanese SNES game, with added anime cutscenes and an Extras ('Omake') mode"
+        },
+        {
+          "name": "Chrono Trigger reissues (SCPS-45446; PSone Books SLPS-91446)",
+          "region": "Japan",
+          "year": "after 1999 (exact dates unconfirmed)",
+          "languages": "Japanese",
+          "basedOn": "Same as SLPS-02430. psxdatacenter shows the same Action Replay addresses for SCPS-45446, so the code is probably identical; not confirmed"
+        },
+        {
+          "name": "Final Fantasy Chronicles, Chrono Trigger disc (SLUS-01363, disc 2; SLUS-01360 is FFIV)",
+          "region": "North America",
+          "year": "2001 (June 29)",
+          "languages": "English",
+          "basedOn": "The Japanese PS1 port with an English script derived from the 1995 SNES (Woolsey) translation. I found no source on how much the PS1 script differs from the SNES one"
+        },
+        {
+          "name": "Final Fantasy Chronicles Greatest Hits (SLUS-01363GH)",
+          "region": "North America",
+          "year": "2003",
+          "languages": "English",
+          "basedOn": "Reissue of SLUS-01363; I could not confirm whether the disc build is identical"
+        },
+        {
+          "name": "PSone Classics / Game Archives digital release (PS3, PSP, PS Vita)",
+          "region": "Japan and North America",
+          "year": "2011 (NA October 4; JP late September per Siliconera)",
+          "languages": "Japanese / English",
+          "basedOn": "The PS1 disc images running under Sony's PS1 emulation; saves go to virtual memory cards"
+        }
+      ],
+      "saveMechanism": "The game saves to a standard PS1 memory card. A card holds 128 KB: 16 blocks of 8 KB, each 64 frames of 128 bytes. Block 0 is the directory. Its header frame starts with \"MC\", and each of its 15 directory frames gives an allocation state (51h/52h/53h, or A0h for free), a file size, a next-block link and an ASCII filename (region prefix BI, BA or BE plus the product code, e.g. BASLUS-01363...). Each directory frame ends in an XOR checksum. Each file's first frame is a title frame: \"SC\" magic, icon flag, a Shift-JIS title and a palette, followed by 1-3 icon frames. psx-spx documents no checksum on the data frames, so any integrity check on the save data itself would come from the game's own code, which is unknown. Box and database listings say 1 block for the NA disc and 2 blocks for the Japanese discs. GameFAQs save listings describe a separate \"system data\" file holding the Extras/Omake unlocks next to the game save files, so the layout is probably one system file plus game-save files. That file split is my inference; neither the file layout nor the number of slots per file is confirmed (rpgsite says only that the PS1 version has more slots than the SNES). Container formats players will have: raw 128 KB images (.mcr ePSXe, .mcd DuckStation/Bleem/MemCard PRO, .srm in RetroArch Beetle/PCSX ReARMed, .sav MiSTer, .bin pSX), .gme DexDrive (3904-byte header), .mem/.vgs (64-byte header), single-save .mcs (directory frame plus blocks) and Xploder/AR .psx (54-byte header). Digital releases use PS3 .VM1 (raw card), PS3 .PSV exports, and PSP/Vita SCEVMC0.VMP (a card with a signed header). MemcardRex reads and writes all of these. I have not confirmed how the VMP and PSV signatures work.",
+      "saveFormatKnowledge": "partial",
+      "relationToExisting": "The container is completely new. The converter has no memory-card filesystem, and neither existing version uses directory frames, linked blocks, title and icon frames or multiple files. The in-game data is undocumented in public, but public cheat codes point to a partly preserved SNES RAM layout. The Japanese Action Replay and NA GameShark codes put Crono's stats at PS1 RAM 0x80020600, and the field offsets match the SNES 0x50-byte character block at 7E:2600 exactly: HP +3/+5, MP +7/+9, power through magic defense +0B..+11, level +12, EXP +13..15, EXP-to-next +2B, TP-to-next +2D. The repository confirms these offsets (docs/reference/file-format-snes.md; data/hp_accessory_static_evidence.json uses 7E2603/7E2605). A teleport code writes SNES-style location IDs to 0x8002E100, matching SNES map id 7E:0100: 0x005 at the Fair, 0x1F7 for the 1999 world map, inside the SNES/DS world-ID range 1F0-1F7. Other fields do not line up under one base address. Under the 0x8001E000 base implied by the character block, gold at 0x80027D96 would be SNES 7E:9D96, not 7E:2C53, and the save counter is at 0x800AD7F0. So the PS1 port is not a flat WRAM mirror. A Tose 65816-to-MIPS port that keeps the SNES data structures, with some fields moved, would fit these addresses; that is my guess. If the PS1 serializer copies the same WRAM regions the SNES save table at FF:FA7B copies, the slot payload could be close to the SNES 0xA00 slot: the 512-byte event buffer, the 256+256 item arrays and the character blocks. Then the existing IR, crosswalks and campaign planners could largely be reused. That remains a hypothesis. No public source documents the PS1 save payload, its checksum, its name encoding (the PS1 uses its own font rendering), its item IDs or the Extras system file. PS1-only Extras state (endings seen, bestiary, theater, music box, art gallery, treasure atlas) has no SNES equivalent. The DS has a broadly similar Extras feature that descends from the PS1 one, but whether the bits map is unknown. Extras state would need a sidecar or template preservation, like the DS-only state today.",
+      "howPlayersGetSaveFiles": "Emulator users have the easiest path. DuckStation, RetroArch (Beetle PSX, SwanStation, PCSX ReARMed), ePSXe, PCSX-Redux and MiSTer all write raw 128 KB card images, and a converter can read those directly. Original hardware needs a card reader: MemCARDuino or other Arduino readers, the PS3 Memory Card Adaptor, legacy DexDrive (.gme), or a MemCard PRO / SD-card memory card emulator, which stores raw .mcd files and is the easiest hardware option. PS3 PSone Classics saves sit on internal virtual cards (.VM1). Copying them out needs the PS3 memory card manager and export to .PSV, which is signed, or a jailbroken console, so this is moderately hard. PSP and PS Vita saves (SCEVMC0.VMP, signed header) need custom firmware or a hacked Vita to get at ux0:pspemu, which is hard for most players. Writing back to PSP, Vita or PS3 needs correct re-signing. MemcardRex claims VMP and PSV support, but I have not verified how. Cloud saves for the PS1 version exist only through PS Plus on PS3, which does not give users a file.",
+      "workNeeded": [
+        "Get the JP and NA disc images legally (none exist under local-data/roms; the brief forbids downloading them here), record redump-style hashes, and add them to data/declared_versions.json",
+        "Build a memory-card container layer: parse and write raw 128 KB images; find Chrono Trigger files by product code; follow block links; update directory and title frames and their XOR checksums when a file is added or replaced; preserve every other game's blocks byte for byte; also support .gme/.mem/.mcs/.psx wrappers, or require raw and document a MemcardRex conversion step",
+        "Decide whether PSP/Vita VMP and PS3 VM1/PSV are in scope (VM1 is raw; VMP and PSV are signed, so re-signing work and its legal and technical risk would be needed)",
+        "Reverse the PS1 save serializer from the MIPS executable (Ghidra with a PSX loader, or the DuckStation/PCSX-Redux debuggers): slot count and layout, which RAM regions are copied, the game's own checksum if any, the last-save marker, and the system/Extras file",
+        "Confirm or refute the hypothesis that the slot payload reuses SNES WRAM structures field by field: event buffer 512 bytes, inventory arrays, 0x50-byte character blocks, names, gold, clock, location, Epoch block",
+        "Name codec: trace the PS1 text/name table for both the JP and NA discs (JP is new to the project anyway; Japanese SNES is also unsupported)",
+        "Item and tech ID tables: confirm identity with SNES IDs or build a crosswalk; confirm the event-buffer layout against the SNES one with native differentials",
+        "Design the Extras/system-file handling: preserve the template's by default, carry it in a sidecar, or map it to DS Extras-style state only where evidence supports it",
+        "Add an adapter, writer and direction orchestration for PS1<->SNES and PS1<->DS, following the existing separation of adapters, planners, writers and directions; extend the profiles, mismatch policy and mapping matrix",
+        "Extend the runtime harness to a PS1 emulator (e.g. DuckStation or Beetle PSX in RetroArch) with RAM probes, savestates for harness use only, and memory-card reload checks",
+        "Build a native PS1 save corpus and a differential and smoke suite at the same standard as the SNES and DS corpora; update the browser page/worker if it is to accept memory-card images"
+      ],
+      "evidenceNeeded": [
+        "Disc images of SLUS-01363 (and SLPS-02430 if JP is in scope), with hashes recorded; a check that Greatest Hits and PSN builds share the same executable",
+        "A native PS1 memory-card corpus: new game, several story points matching existing SNES/DS corpus checkpoints, a finished game / New Game+, multiple slots, and Extras system files at different unlock levels",
+        "ROM (executable) tracing of the PS1 save/load routines and checksum (T1/T2 equivalent): field-by-field mapping of the slot to the SNES slot layout and event buffer",
+        "Single-field native differentials (change one thing in game, save, diff) to confirm the item, gold, name, clock, location and Epoch fields",
+        "Emulator play sessions (T3): converted SNES->PS1 and DS->PS1 saves load and continue correctly across story gates, and PS1->SNES/DS saves continue correctly; play through at least the campaign checkpoints the existing profiles claim (the project standard implies whole-game coverage)",
+        "Container tests: writing into a card that holds other games' saves leaves them byte-identical, and the result loads on real-hardware-equivalent emulation and in MemcardRex",
+        "If PSN formats are claimed: native VM1/VMP/PSV files and proof that re-signed output loads on a PS3/PSP/Vita",
+        "Independent review of the mapping, as done for the existing pair"
+      ],
+      "effort": "L",
+      "effortRationale": "The shared engine is reusable: IR, story/campaign planners, item crosswalk, sidecar, reports, and the SNES layout that the PS1 RAM partly preserves. A new container (memory-card filesystem plus wrappers), a new CPU architecture for tracing (MIPS instead of 65816/ARM), a new emulator harness, an undocumented save payload and checksum, a new text path, the Extras system file, and a full native corpus and gameplay validation together are clearly more than a text-table swap. If the save turns out to be the SNES slot bytes in a card file, this is the low end of L, a few weeks. If the serializer relocates fields widely (the gold and save-count addresses hint at partial relocation), the event-buffer and inventory mapping would need re-derivation and the effort approaches XL. JP support adds a Japanese name codec on top. PSN signed formats would add more.",
+      "viability": "medium",
+      "viabilityRationale": "Technically feasible: the card format is well documented, raw images are easy to get from emulators and SD memory-card devices, and cheat-code evidence suggests the port keeps much of the SNES data layout. Nothing about the save payload is public, though, and no PS1 disc images or native saves exist locally, so the project's T1-T3 evidence would have to be built from zero. The version is the least-played modern release. The NA release is English only, and the JP release would also need a Japanese codec.",
+      "playerValue": "Niche. Players who started on an original Final Fantasy Chronicles disc, a PSone Classics copy (PS3/PSP/Vita; no longer sold according to rpgsite) or a PS1 emulator could move a campaign to the SNES or DS version, or the reverse for collectors replaying on PS1 hardware. Preservationists and people with old memory cards (some saves are 20+ years old) are the most likely users. Value is lower than for European/Japanese DS or the PC/mobile ports, which have larger active audiences. Steam/mobile support would multiply the value but is a separate, unconfirmed format.",
+      "risks": [
+        "The PS1 save payload may not mirror the SNES slot: gold and the save counter sit at RAM addresses that do not fit the SNES-mirror base, so story and inventory mapping could need full re-derivation",
+        "The game may have its own checksum or obfuscation in the save data (unknown); the card format itself has no data checksum",
+        "The Extras system file may be coupled to game saves (e.g. endings recorded at save time), so writing a game save without updating it could leave odd Extras states",
+        "The NA script and name table may differ from the SNES Woolsey text, and the PS1 font path may encode names differently",
+        "Card-write bugs could corrupt other games' saves on a shared 15-block card, a new failure mode the single-cartridge formats never had",
+        "Signed PSN formats (VMP/PSV) could need keys or signing methods whose redistribution is legally sensitive",
+        "Validation cost: the project's standard (native corpus, tracing, whole-game play) has to be repeated on a slow-loading version with new tooling (MIPS tracing, PS1 harness)",
+        "Different disc builds (original vs Greatest Hits vs PSN, JP vs JP reissues) may differ in code"
+      ],
+      "unknowns": [
+        "Number of game save slots per file and per card; whether each save is a separate 1-block file; what the JP 2-block figure covers",
+        "Byte layout of the game save payload and whether it equals the SNES 0xA00 slot (event buffer at 0x603..0x802, items at 0x000/0x100, character blocks at 0x200)",
+        "Whether the game checksums its save data, and with what algorithm",
+        "Exact content and format of the Extras/system data file and its unlock conditions (endings, bestiary, theater, music, art, treasure atlas)",
+        "Name/text encoding used in PS1 saves (NA and JP)",
+        "Whether item, tech and location IDs are identical to SNES (location IDs look identical from cheat codes; items unconfirmed)",
+        "How much the NA PS1 script differs from the SNES translation",
+        "Whether the Greatest Hits and PSN executables are byte-identical to the original SLUS-01363",
+        "How PSP VMP and PS3 PSV signatures are computed and whether open tools can re-sign them legally",
+        "The true JP release date (sources disagree: Feb 11 vs Nov 2, 1999)",
+        "What the old NGEMU 'Chrono Trigger - Save converter' thread contained (blocked behind a paywall redirect)"
+      ],
+      "sources": [
+        {
+          "title": "psx-spx: Controllers and Memory Cards (memory card data format and image file formats)",
+          "url": "https://psx-spx.consoledev.net/controllersandmemorycards/"
+        },
+        {
+          "title": "MemcardRex: supported memory card and single-save formats (incl. PSP VMP, PS3 VM1/PSV)",
+          "url": "https://github.com/ShendoXT/memcardrex"
+        },
+        {
+          "title": "psxmem Rust crate (raw .mcr parsing, frame checksums)",
+          "url": "https://docs.rs/psxmem"
+        },
+        {
+          "title": "PSX Data Center: Final Fantasy Chronicles SLUS-01360 & SLUS-01363 (1 block, release date, GameShark codes)",
+          "url": "https://psxdatacenter.com/games/U/F/SLUS-01360.html"
+        },
+        {
+          "title": "PSX Data Center: Chrono Trigger SLPS-02430 (2 blocks, Action Replay codes)",
+          "url": "https://psxdatacenter.com/games/J/C/SLPS-02430.html"
+        },
+        {
+          "title": "PSX Data Center: Chrono Trigger SCPS-45446 (2 blocks, Extras description, same codes)",
+          "url": "https://psxdatacenter.com/games/J/C/SCPS-45446.html"
+        },
+        {
+          "title": "PSX Data Center: Chrono Trigger PSone Books SLPS-91446",
+          "url": "https://psxdatacenter.com/games/J/C/SLPS-91446.html"
+        },
+        {
+          "title": "Almar's Guides: Chrono Trigger (FF Chronicles) Crono GameShark codes (stat block at 0x80020600)",
+          "url": "https://almarsguides.com/retro/walkthroughs/ps1/games/finalfantasychronicles/gameshark/chronotrigger/cronocodes/"
+        },
+        {
+          "title": "Almar's Guides: Chrono Trigger (FF Chronicles) misc Action Replay codes (map id 0x8002E100, save modifier)",
+          "url": "https://almarsguides.com/retro/walkthroughs/PS1/Games/FinalFantasyChronicles/ActionReplay/ChronoTrigger/MiscCodes/"
+        },
+        {
+          "title": "Wikipedia: Chrono Trigger (PS1 port by Tose, release dates, Extras, PSN 2011)",
+          "url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+        },
+        {
+          "title": "RPG Site: Which Is the Best Version of Chrono Trigger (PS1 more save slots, long loads, PSN availability)",
+          "url": "https://www.rpgsite.net/feature/18126-which-is-the-best-version-of-chrono-trigger-in-2025-pc-mobile-snes-ds-and-ps1-compared"
+        },
+        {
+          "title": "GameFAQs: Chrono Trigger PlayStation save files (system data / Omake unlock files; seen only via search snippet, page returned 403)",
+          "url": "https://gamefaqs.gamespot.com/ps/562913-chrono-trigger/saves"
+        },
+        {
+          "title": "Siliconera: Chrono Trigger to U.S. PlayStation Network",
+          "url": "https://www.siliconera.com/chrono-trigger-to-travel-to-u-s-playstation-network-next-work/"
+        },
+        {
+          "title": "USC Scalar: Chrono Trigger PlayStation Extras mode",
+          "url": "https://scalar.usc.edu/works/chronicles/media/chrono-trigger-playstation-extras-mode"
+        },
+        {
+          "title": "save-editor.com PS1 utility tools (.MCR 131072 bytes)",
+          "url": "https://www.save-editor.com/tools/wse_ps1_tools.html"
+        },
+        {
+          "title": "Repository: docs/reference/file-format-snes.md (SNES slot and character block layout used for comparison)"
+        },
+        {
+          "title": "Repository: plans/project-completion.md 'Later: more versions' and data/declared_versions.json"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "family": "PC / Steam (2018, Windows); the iOS/Android \"upgrade\" builds share its engine and possibly its save format",
+      "releases": [
+        {
+          "name": "CHRONO TRIGGER (Steam, app 613830; early buyers got a 'Limited Edition' DLC bundle until 30 Apr 2018)",
+          "region": "Worldwide (one global build)",
+          "year": "2018 (released 27 Feb 2018)",
+          "languages": "English, French, German, Italian, Spanish, Japanese, Korean, Simplified Chinese, Traditional Chinese. Uses the DS English translation, not the SNES one. Fan patches exist for pt-BR, ru and pl.",
+          "basedOn": "The 2011/2012 mobile port (Cocos2d-x engine, 32-bit Win32). That port is DS-derived: it keeps leftover DS references and is built on 65816 SNES code lifted to C++. It has the DS extras (Dimensional Vortex, Lost Sanctum) but not the Arena of Ages."
+        },
+        {
+          "name": "Steam patches #1 to #5",
+          "region": "Worldwide",
+          "year": "2018 (10 Apr, 16 May, 6 Jun, 27 Jun, 3 Aug)",
+          "languages": "same",
+          "basedOn": "Changes to UI, graphics, fonts, input and the Extras menu. Public notes mention no change to save data. Whether the format changed is unknown."
+        },
+        {
+          "name": "PC/mobile update (shipped on Steam, iOS and Android the same day)",
+          "region": "Worldwide",
+          "year": "2022 (11 Mar)",
+          "languages": "same",
+          "basedOn": "Raised save slots to 20, added 21:9 fullscreen and a 1.5x auto-battle speed. This is the only public patch note that touches saves. It probably explains the 21 entries in meta.bin's slotInfos and the odd file mapping where slot 4 is save_20.bin (inference)."
+        },
+        {
+          "name": "CHRONO TRIGGER (Upgrade Ver.) iOS / Android",
+          "region": "Worldwide",
+          "year": "2011 iOS, 2012 Android, updated through 2022 (Android 2.1.5)",
+          "languages": "multi",
+          "basedOn": "Same engine as Steam. Listed only as a related family: one iOSGods post says an iOS save_0X.bin works on Steam. That claim is unverified."
+        }
+      ],
+      "saveMechanism": "Plain files in %USERPROFILE%\\Documents\\My Games\\Chrono Trigger\\. On Steam Deck and Linux under Proton the folder is at steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/. The same folder holds the configuration.\n\nFiles:\n- One file per slot: save_NN.bin. Slot 1 is save_00, slot 2 is save_01, slot 3 is save_02, the quicksave/autosave is save_03, slot 4 is save_20, and slots 5 and up use save_04 onward. There are 20 manual slots since the 2022 update.\n- meta.bin: a shared index.\n- common.bin: a shared sidecar that community guides tie to New Game+ and title state.\n- The executable also references key.save_%02d. Nobody has seen such files written.\n\nEncryption (repo research, docs/research/steam-save-decryption/): every file is encrypted with a Blowfish-variant block cipher chained like CBC. The first 8 bytes of the file act as the IV. The key schedule is taken from the game executable, the same way the public ChronoMod tool (github.com/jimzrt/ChronoMod, ChronoCrypto.cpp) handles resources.bin.\n\nSizes and contents after decryption:\n- Ordinary slot files: 7,896 bytes encrypted, 7,888 bytes of payload. A save with a localized multibyte Epoch name was 7,904 / 7,896, so the payload is variable-length.\n- meta.bin: decrypts to a JSON prefix, {\"slotInfos\":[{\"savedTime\":\"...\"}...]} with 21 entries, followed by a 9-byte binary tail of unknown meaning.\n- common.bin: decrypts to 34 opaque bytes.\n\nPortability: slot files are not tied to a Steam account. Community archives pass save_NN.bin between users. However, one forum thread showed that dropping in renamed files produced no load option until the game had regenerated meta.bin and common.bin, so the slot index matters.\n\nSteam Cloud: supported, and widely reported as unreliable. It overwrites local files with whatever is newest. Guides advise turning it off, or swapping files in while the game sits at the title screen.\n\nSaving: on top of save points there is an autosave/quicksave, so PC saves can be made at places the SNES and DS cannot save.",
+      "saveFormatKnowledge": "partial",
+      "relationToExisting": "The data is close to DS. The container is different from both formats the converter handles.\n\nContainer: a new kind. The converter would face encrypted per-slot files, a JSON-plus-binary index in meta.bin and a shared common.bin. Today it handles one raw 8 KB SRAM image (SNES) and one raw cartridge image with a 0x2800-byte slot stride (DS). Payloads are 7,888 bytes or more and variable-length, with length-prefixed, apparently UTF-8 names. The existing codecs are a fixed 10-byte DS name field and the SNES tile codec.\n\nContents: evidence points to the same game_object lineage as DS.\n1. The engine is lifted SNES code via the DS port, according to a 2019 IDA reverse-engineering thread.\n2. Chrono Compendium notes that DS and Steam share an extra block of variables.\n3. I ran a quick read-only probe for this evaluation; it is not recorded in the repo. I scanned the 44 locally archived decrypted Steam payloads against the DS event buffers in the corpus (DS slot offset 0x228..0x427). A 512-byte window at Steam payload offset 0x201 matched about 35-46% of the non-zero bytes of independent DS playthroughs at nearby story counters. Its first byte tracks the story counter: 0x4C at End of Time, near DS 0x4D; 0x93 at Unnatural Selection; 0xC3 at 'Lavos beckons'. So the shared 512-byte event buffer very probably exists unchanged at payload offset 0x201. That is DS slot offset minus 0x27, which suggests the first section is a DS-like serialization shifted by 0x27 (inference).\n4. A seven-record table sits at 0x433 with stride 0x58 (88 bytes). DS character blocks are at 0x45C with stride 0x60 and SNES blocks are 0x50, so character records are probably similar but repacked.\n5. The roster vector near 0x0B10 uses DS-style 0x80 inactive flags. The value at 0x0B18 correlates with the DS joined mask at 0x0D41.\n\nItem IDs, tech bits, location tuples, the Epoch state and the DS-only extras block are all unmapped. The probable shared event buffer is the important part: the campaign planner's main payload might transfer without changes once the container is solved.",
+      "howPlayersGetSaveFiles": "Easy compared with every other family.\n- Windows: open Documents\\My Games\\Chrono Trigger. No root, flash cart or dumping hardware is needed.\n- Steam Deck and Linux: the Proton compatdata path, reached through desktop mode with hidden files shown.\n- Steam Cloud: copies can come from any PC signed into the account. The cloud cannot be downloaded directly in a useful form, and it can overwrite a converted file on the next launch. Users have to disable cloud sync or replace files at the title screen.\n- Writing back takes more than dropping in a file. The slot must appear in the load menu, which apparently depends on meta.bin. The converter would have to update or regenerate meta.bin and probably leave common.bin alone.\n- macOS has no native build. Mac players need CrossOver or a similar layer (assumption).\n- Mobile: iOS needs a device backup tool (the files sit in the app's Documents as save_0X.bin). Android needs root or adb backup, and Android 2.1.5 may name files Chrono_sp_*.dat according to the ct_nx Switch port README. Both are moderate-to-hard and their format equivalence is unverified.",
+      "workNeeded": [
+        "Get a legitimate Steam copy and record the executable identity (hash, build ID), per declared_versions.json. The local research used a Steam install on a historical Linux host; a shallow search found no copy on this machine.",
+        "Decide how to get the key. ChronoMod derives the Blowfish key schedule from the user's executable. Embedding the key, or requiring users to point at Chrono Trigger.exe, conflicts with the converter's 'never reads a ROM/game binary' boundary and raises IP questions. Needs a user decision.",
+        "Container adapter: decrypt and re-encrypt slot files (choice of IV and header), handle variable-length payloads, and find and implement any inner checksum or integrity rule by tracing the serializer and loader in the executable. Asylum's public IDA database and the Android build's partial debug info would help.",
+        "meta.bin: parse the JSON slotInfos and the 9-byte tail (checksum or counter?), and add or update the entry for the written slot. Classify common.bin (34 bytes) and key.save_%02d. Writing meta.bin modifies a file outside the selected slot, so the 'patch only one slot' rule needs an explicitly owned exception, like the existing opt-in New Game+ title write.",
+        "Slot file naming: map UI slots to file names (the save_20 quirk for slot 4) and decide how to treat the autosave/quicksave slot.",
+        "Payload mapping, each field confirmed by executable tracing plus native saves: event buffer (probe says 0x201), story counter, characters (stride 0x58), inventory and item IDs (crosswalk against DS IDs), techs, names (length-prefixed text; build a Unicode bridge to the DS and SNES codecs), party and roster, location tuple and save kind, money, playtime, Epoch, and the DS-extras block (Dimensional Vortex, Lost Sanctum).",
+        "Policy for content missing on PC: Arena of Ages state coming from DS goes into the existing sidecar, and PC-only fields need the same treatment.",
+        "Location policy for autosaves and quicksaves taken away from save points: either reject them as sources or prove field-position transport.",
+        "New capability profiles and a direction orchestration for steam<->ds and steam<->snes (possibly via DS as a pivot), plus web-page and worker support for multi-file input and output (slot file plus meta.bin).",
+        "New runtime harness. The existing RetroArch/melonDS/Snes9x harness does not apply. Automated or manual play would mean driving a Windows/Proton game process with input injection and screenshots, and there are no save states to position play.",
+        "Tests: container round-trip, decryption fixtures (hashes only, with payloads under local-data), field-level adapters, and differential checks against the DS corpus at paired story counters."
+      ],
+      "evidenceNeeded": [
+        "Pinned Steam build: Chrono Trigger.exe hash, Steam build ID and patch level, recorded like declared_versions.json",
+        "Static tracing (the counterpart of the ROM tracing done for SNES/DS) of the save serializer, loader, integrity check and meta.bin writer in the pinned executable. The Android libchrono.so with its partial debug symbols is optional corroboration.",
+        "A native Steam save corpus at known story points: controlled saves from an ordinary playthrough on the pinned build, all emitted files hashed (slot files, meta.bin, common.bin, any key.save_*), paired with existing DS and SNES corpus points by story counter (T1). The 44 community-archived saves under local-data/agent-ingest are useful for hypotheses only: their provenance is uncontrolled and their build is unknown.",
+        "Two-save and slot-move experiments to settle self-containment, meta.bin coupling and checksum behaviour",
+        "T2 load smoke: converted DS->Steam and SNES->Steam slots must appear in the load menu, load, re-save and reload; Steam->DS/SNES outputs must load in the pinned emulators",
+        "T3 gameplay after conversion: continue the story past several counters, open chests, trigger DS-extra content, and check New Game+ and title state",
+        "Steam Cloud behaviour test: a converted file survives (or is documented to need cloud disabled)",
+        "An independent review of the new adapter and of the meta.bin write ownership, per plans/process.md"
+      ],
+      "effort": "L",
+      "effortRationale": "This is cheaper than the original SNES<->DS work for three reasons:\n- The outer cipher is already solved in the repo's deferred research and in public ChronoMod code.\n- The game logic appears shared, with the 512-byte event buffer apparently at payload offset 0x201.\n- The campaign planner, IR, item crosswalk and sidecar can be reused.\n\nIt is still far more than a text-table variant. Remaining work:\n- a new container with an integrity rule still unknown and a meta.bin index outside the slot\n- a variable-length text encoding\n- remapping every non-event field (stride 0x58 versus 0x60)\n- policy for autosaves away from save points\n- a key-distribution decision\n- a new Windows/Proton runtime harness, because the emulator harness that made T2/T3 cheap does not transfer\n\nNative Steam corpora have to be played from scratch on a pinned build. Several weeks of focused multi-agent work is the realistic floor. If no inner checksum exists and meta.bin can be regenerated simply, it shrinks toward the low end of L. It grows toward XL if the harness must be built for automated play.",
+      "viability": "medium",
+      "viabilityRationale": "For:\n- Saves are trivially reachable on disk with no special hardware.\n- Encryption is already reversed.\n- The engine is DS/SNES-derived, and a local probe found a DS-matching event buffer.\n\nAgainst:\n- A user decision is needed on handling the executable-derived key, given the project's no-game-binary boundary.\n- The meta.bin write leaves the single-slot rule.\n- A brand-new runtime harness is needed outside the emulator ecosystem.\n- Steam Cloud can silently undo writes.\n- No Steam executable or controlled native saves exist locally today.\n\nNone of these blockers is fundamental. Together they make it a real project rather than an extension.",
+      "playerValue": "Steam is the version currently on sale and the easiest to buy, so it probably has the largest active base of English-speaking PC and Steam Deck players. Valuable flows:\n- Moving a Steam campaign onto SNES (original translation and presentation, flash cart or real hardware) or DS (handheld, Arena of Ages).\n- Bringing an old SNES or DS save to Steam or Steam Deck to finish in widescreen.\n- Recovering progress after the save loss many players report with Steam Cloud.\n\nIf the iOS and Android files really share the format, the same adapter could reach mobile players, though their file access is much harder. Value is also high because the saves are easy to get at: the converter would not need flash carts or emulator know-how.",
+      "risks": [
+        "Key handling: shipping the Blowfish key schedule may raise IP questions. Requiring the user's executable breaks the 'save files only' design and complicates the browser page.",
+        "A possible inner checksum or integrity tail, in slot files or meta.bin (the 9-byte tail), could make the game reject or wipe edited saves. A community thread reports a mass save loss near the Masamune, cause unknown.",
+        "Steam Cloud can overwrite converted files or resurrect old ones, which looks to the user like conversion failure.",
+        "Autosaves and quicksaves capture mid-field or mid-event positions that SNES and DS cannot represent. Such sources must be rejected, or they will produce unloadable targets.",
+        "Variable-length, localized name encoding (UTF-8 or other multibyte) shifts later offsets. Fixed-offset assumptions from the DS adapter could corrupt slots.",
+        "Later updates may change the format without notice. The 2022 update changed slot count and file naming, and Square Enix still patches the PC and mobile builds.",
+        "Content mismatch: PC lacks the Arena of Ages, may have its own extras or unlock state in common.bin, and has 20 slots against 3.",
+        "No emulator: T2/T3 evidence needs a Windows/Proton game process. That is harder to automate, has no save states and is slower to reproduce.",
+        "The 44-save community archive under local-data could tempt the work into 'archive mining' the process docs explicitly warn against. Its provenance and build are uncontrolled."
+      ],
+      "unknowns": [
+        "Whether slot payloads carry a checksum or MAC, and what meta.bin's trailing 9 bytes are",
+        "What common.bin (34 bytes) holds, and whether key.save_%02d files are ever written",
+        "Whether the game needs a matching meta.bin entry to list a slot, and which fields beyond savedTime it needs",
+        "Exact payload layout beyond the probable event buffer at 0x201: character record fields, inventory location and item ID space, techs, location tuple, money, playtime, Epoch, DS-extras block",
+        "Text encoding of names (UTF-8 assumed from the multibyte Epoch sample; unconfirmed)",
+        "Whether 2018 patches #1 to #5 or the 2022 update changed the slot payload format, or only file naming and slot count",
+        "Whether the iOS and Android saves are byte-identical in format to Steam (one unverified forum claim says iOS saves work on Steam; Android 2.1.5 may use Chrono_sp_*.dat names)",
+        "Whether a converted save survives Steam Cloud with sync left on",
+        "How the autosave/quicksave file differs from manual slots",
+        "Whether the encryption key differs between builds or platforms"
+      ],
+      "sources": [
+        {
+          "title": "PCGamingWiki: Chrono Trigger (save location, 20 slots, Steam Cloud, Cocos2d engine, languages, DS translation, CTExt)",
+          "url": "https://www.pcgamingwiki.com/wiki/Chrono_Trigger"
+        },
+        {
+          "title": "Steam Community Guide: Chrono Trigger Save Archive (save_NN.bin slot mapping, slot 4 = save_20.bin, meta.bin/common.bin, Proton path, cloud caveats)",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2482326379"
+        },
+        {
+          "title": "Steam discussion: Game save file (renamed saves regenerate common.bin/meta.bin; saves portable between users)",
+          "url": "https://steamcommunity.com/app/613830/discussions/0/1693795812313915015/"
+        },
+        {
+          "title": "Steam discussion on Steam Cloud overwriting saves",
+          "url": "https://steamcommunity.com/app/613830/discussions/0/1697169163411136432"
+        },
+        {
+          "title": "Romhacking.net: Chrono Trigger PC Reverse Engineering (lifted 65816 to C++, DS leftovers, Android partial debug info), Nov 2019",
+          "url": "https://www.romhacking.net/forum/index.php?topic=29583.0"
+        },
+        {
+          "title": "ChronoMod (Blowfish-variant crypto with key derived from the executable; local reference copy at local-data/references/ChronoMod)",
+          "url": "https://github.com/jimzrt/ChronoMod"
+        },
+        {
+          "title": "CTExt mod (sqlite3.dll proxy, Cocos2d)",
+          "url": "https://github.com/TheRealBiggs/ctext"
+        },
+        {
+          "title": "ct_nx Switch port of Android 2.1.5 (saves: common.bin, meta.bin, Chrono_sp_*.dat)",
+          "url": "https://github.com/NaGaa95/ct_nx"
+        },
+        {
+          "title": "Remurin Chrono Trigger PC Mods (save_03.bin as autosave; CT_Explore and resources.bin)",
+          "url": "http://remurin.com/ChronoMods/"
+        },
+        {
+          "title": "CT_Explore v1.4 changelog (resources.bin archive tool)",
+          "url": "https://rivernyxx.com/projects/files/changelogs/36/CT_Explore%20v1.4.txt"
+        },
+        {
+          "title": "Chrono Compendium: Event Command Differences (DS/Steam extra variable block)",
+          "url": "https://www.chronocompendium.com/Term/Event_Command_Differences.html"
+        },
+        {
+          "title": "iOSGods: Chrono Trigger iOS save (save_0X.bin; claims compatibility with Steam)",
+          "url": "https://iosgods.com/topic/39291-chrono-trigger-hack-all-items/"
+        },
+        {
+          "title": "Nova Crystallis: final major 2018 Steam update (patch timeline)",
+          "url": "https://novacrystallis.com/2018/08/chrono-triggers-final-major-update-includes-extras-section-button-mapping/"
+        },
+        {
+          "title": "Gematsu: PC/smartphone update on 11 March 2022 (save slots raised to 20, 21:9)",
+          "url": "https://gematsu.com/2022/03/chrono-trigger-for-pc-and-smartphone-update-to-add-full-screen-support-auto-battle-speed-boost-more-on-march-11"
+        },
+        {
+          "title": "Gematsu: Chrono Trigger now available on PC via Steam (Feb 2018)",
+          "url": "https://gematsu.com/2018/02/chrono-trigger-now-available-pc-via-steam"
+        },
+        {
+          "title": "Repo: docs/research/steam-save-decryption/README.md, blocker-ledger.md, initial-field-map.md, plan.md, record-table-notes.md; docs/research/ds-steam-gate-alignment.md (prior local decryption and structure research)"
+        },
+        {
+          "title": "Repo: docs/reference/file-format-ds.md (DS event buffer 0x228..0x427, character blocks 0x45C stride 96) used for the offset comparison"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "family": "Chrono Trigger mobile: iOS/iPadOS/tvOS and Android (Square Enix, 2011/2012, reworked by the 2018 \"2.0\" update and the 2022-2023 \"2.1.x\" updates)",
+      "releases": [
+        {
+          "name": "CHRONO TRIGGER (iOS, original release)",
+          "region": "Worldwide (single App Store app)",
+          "year": "2011 (December 8)",
+          "languages": "Unknown for 1.x. The current app lists English, French, German, Italian, Japanese, Korean, Simplified Chinese, Spanish and Traditional Chinese, but which version added which language is not confirmed.",
+          "basedOn": "Nintendo DS version, with graphics redone for iOS (Wikipedia)"
+        },
+        {
+          "name": "CHRONO TRIGGER (Android, com.square_enix.android_googleplay.chrono)",
+          "region": "Worldwide (Google Play)",
+          "year": "2012 (October 29)",
+          "languages": "Unknown. Probably the same set as iOS, but not confirmed.",
+          "basedOn": "Same port line as iOS (DS-derived). Wikipedia does not say directly."
+        },
+        {
+          "name": "CHRONO TRIGGER (Upgrade Ver.) 2.0 update for iOS/Android, plus tvOS/Apple TV",
+          "region": "Worldwide",
+          "year": "2018 (February 27; iOS 2.0.2 on 2018-04-04 added 'Compatible with cloud saves')",
+          "languages": "As above",
+          "basedOn": "Brought over most features of the 2018 Windows/Steam release, including autosave, cloud saves, achievements and animated cutscenes. The Steam build is itself widely described as a port of the mobile game."
+        },
+        {
+          "name": "2.1.x update (iOS 2.1.1, Android 2.1.5 per the ct_nx project)",
+          "region": "Worldwide",
+          "year": "2022 (PC/mobile update, March 2022); iOS 2.1.1 on 2023-07-24",
+          "languages": "English, French, German, Italian, Japanese, Korean, Simplified Chinese, Spanish, Traditional Chinese (current App Store listing)",
+          "basedOn": "Same engine as Steam. Raised the number of save slots to 20 on PC, iOS and Android."
+        }
+      ],
+      "saveMechanism": "The game keeps a set of separate files in its private app sandbox, not one battery image. The files are:\n- Android: /data/data/com.square_enix.android_googleplay.chrono/files. Per a public Switch wrapper (ct_nx) that runs the Android 2.1.5 native libraries, they are Chrono_sp_<N>_0.dat (one per slot), meta.bin (the slot index/metadata) and common.bin (shared data), plus the cocos2d-x prefs file Cocos2dxPrefsFile.txt (settings).\n- iOS: an app-container folder. Its exact path and file names are unconfirmed; probably the same names.\n- Steam (same engine): save_NN.bin with odd numbering (slot 4 = save_20, quicksave/autosave = save_03), plus meta.bin and common.bin, under Documents/My Games/Chrono Trigger.\n\nSince 2.0 there is also an autosave/quicksave slot and a \"bookmark\" temporary save. Cloud saving is iCloud on iOS/tvOS; on Android a cloud mechanism exists but its backend is unknown. The cloud copies are not exposed to users as files.\n\nEncryption:\n- Steam: this repo's deferred Steam research (docs/research/steam-save-decryption/) decrypted 44 Steam slot files plus meta.bin and common.bin. The cipher is Blowfish, keyed from tables embedded in Chrono Trigger.exe (the ChronoMod/ChronoCrypto reference), with an 8-byte XOR-masked header. Slot files are 7,896 bytes encrypted and 7,888 bytes decrypted. meta.bin decrypts to a JSON-like {\"slotInfos\":[{\"savedTime\":...}]} prefix (21 entries) plus a 9-byte binary tail. common.bin decrypts to an unresolved 34-byte payload.\n- Mobile: whether the files use the same cipher, the same key, the same payload layout, or any encryption at all is unconfirmed. A shared engine makes the same payload likely; the key would live in libchrono.so (Android) or the iOS binary.",
+      "saveFormatKnowledge": "partial",
+      "relationToExisting": "Distant. This is a new save container and a new slot layout, not a variant of either format the converter handles.\n\nThe container differs completely from both:\n- USA SNES: one 8 KB .srm, 3 slots, per-slot checksum.\n- USA DS: one .sav, 3 slots at stride 0x2800 with a u32 byte-sum checksum, plus a settings record at 0x7828.\n- Mobile/PC: many files, one per slot (up to 20 slots plus an autosave slot), a JSON-ish meta index, a common sidecar, and (on Steam, probably on mobile) Blowfish encryption.\n\nThe decrypted Steam slot (7,888 bytes) is a repacked layout:\n- A seven-record, character-like table sits at 0x0433 with stride 0x58. DS has 7 character blocks at 0x045C with stride 96.\n- Names are stored as text, and a localized save showed multibyte text. That points to a different text codec from both the SNES table and the DS Shift_JIS.\n- A packed roster/mask region near 0x0B10 correlates with the DS joined-character mask at 0x0D41 (Steam 0x0B18). That correlation is provisional, not a mapping.\n\nBecause the game descends from the DS version and the DS/Steam versions share extended event variables (SRC-15), the semantic content (512-byte event buffer, items, techs, DS-only extras) is probably close to DS. Whether the event buffer is stored verbatim, and at what offset, is unknown.\n\nMobile itself has never been examined. \"Mobile equals the Steam payload\" is an inference from the shared engine, the shared meta.bin/common.bin names, and Steam being a port of mobile. The canonical IR, item crosswalk, story planners and DS sidecar concepts would probably carry over. The adapter, container, crypto, checksum and text layers would not.",
+      "howPlayersGetSaveFiles": "Hard for most players.\n\n**Android**\n- Without root: the save folder is in /data/data and needs root (community reports). adb backup only captures app data if the app allows backup and does not target Android 12+ restrictions; both are unknown, and adb backup is deprecated. Google cloud saves and Google One device backups are not exposed as files.\n- With root: easy to copy the files. A community report says restoring copied files onto a new phone loaded them but later saves did not overwrite, which suggests meta.bin, common.bin or a key file must be handled together.\n- Rooted Android emulators (AVD, Waydroid and similar): easy, and these are also the practical runtime harness.\n- Niche path: the ct_nx Switch homebrew wrapper keeps Android-format saves as plain files on the SD card (/switch/ct/saves). Whether they are byte-identical to on-device saves is not established.\n\n**iOS / iPadOS**\n- Without a jailbreak: a local Finder/iTunes backup, unencrypted or encrypted with a known password, normally contains app sandbox data. Tools such as iMazing (commercial) or libimobiledevice-based extractors can pull and restore single-app data.\n  - Not confirmed for this app: that its saves are included in backups (they could be excluded or iCloud-only). Writing back needs an app-data restore, which is clunkier than copying a file.\n- iCloud saves are not user-accessible files.\n- Apple TV: effectively no access.\n- Jailbreak: easy, but rare on current iOS.\n\n**Cloud sync**\nOn both platforms, cloud sync may overwrite a converted file on next launch, as Steam users report for Steam Cloud.\n\nOverall: realistic only for technically capable users (rooted Android, an Android emulator, Switch homebrew, or iOS backup-tool users).",
+      "workNeeded": [
+        "Get one legally owned Android APK (base.apk can be pulled from your own device without root) and pull libchrono.so. Use it to find the save read/write path, the cipher and key material, and the file naming (Chrono_sp_N_0.dat, meta.bin, common.bin, any key.save_%02d equivalent). This is the project's 'ROM tracing' step for this platform.",
+        "Decide whether the mobile cipher and key equal Steam's: try decrypting a native mobile save with the Steam key schedule, otherwise derive the key from libchrono.so. Decide the key-distribution policy, since embedding a key taken from the game binary may be a legal or IP problem. The Steam research used the user's exe as the key source; for mobile that means the user supplies the APK or .so, which adds friction.",
+        "Build a native mobile save corpus with controlled saves across the campaign (world saves, save points, autosave/quicksave, bookmark), from a rooted Android emulator or device, plus at least a few iOS saves pulled through backups to show iOS uses the same format.",
+        "Fully map the 7,888-byte decrypted slot layout: header and version, checksum or MAC if any (nothing confirmed yet), character records (stride 0x58), inventory, techs, money, location/map, event buffer (locate it and confirm it is the same 512 bytes as the shared DS/SNES buffer), DS-only extras (Lost Sanctum, Dimensional Vortex; whether the Arena is present on mobile is unknown), and play time.",
+        "Map meta.bin (slotInfos JSON plus binary tail: checksum? counter?) and common.bin (34 bytes; likely clear count, New Game+ or extras state) and decide what a single-slot patch must update in them so the game accepts and later overwrites the slot.",
+        "Write a new text codec (likely UTF-8 or another multibyte encoding for 9 languages) with crosswalks to the SNES table and DS Shift_JIS, plus name-length and character-set mismatch policy.",
+        "Write a new adapter, container writer (encrypt, header, slot-file naming for up to 20 slots plus autosave), capability profiles, and planners for mobile<->DS and mobile<->SNES (or via the canonical IR), reusing the item crosswalk only after the mobile item IDs are confirmed.",
+        "Build a runtime harness: a rooted Android emulator able to install and run the licensed APK (Play licensing/DRM behaviour unknown), with scripted file injection and load smoke. Optionally use ct_nx on real Switch hardware, though that is not an official platform.",
+        "Run differential validation (T1/T2) against DS and SNES for story, roster and items, then T3 play sessions continuing converted saves on mobile and returning them, with cloud sync disabled and its interference documented.",
+        "Write user-facing docs on extracting and restoring saves per platform (root, emulator, iOS backup tools) and on disabling cloud sync before importing."
+      ],
+      "evidenceNeeded": [
+        "A legally obtained Android APK of the current version (2.1.5 or later), plus libchrono.so analysis records with hashes and offsets, the equivalent of the US ROM tracing.",
+        "The iOS app binary would need FairPlay decryption (jailbreak) to trace. Without it, iOS can only be validated by save-file equivalence with Android.",
+        "A native mobile save corpus: controlled saves across the whole campaign, including world and save-point saves, autosave/quicksave, a New Game+ file, and multiple languages (to exercise the text codec), with meta.bin and common.bin at each step.",
+        "At least a small iOS corpus pulled through a local backup, to confirm byte compatibility with Android and to check whether iOS saves appear in backups at all.",
+        "Optional but valuable: Steam saves from a matched point, to confirm whether the mobile and PC payloads are identical, which would let a later Steam track share the work.",
+        "T2 runtime evidence: load smoke of converted saves in a rooted Android emulator (and on iOS through an app-data restore), plus checks that the game later overwrites the patched slot normally.",
+        "T3 play sessions continuing converted saves across key story checkpoints in both directions (mobile -> DS/SNES -> mobile), with written questions in plans/playthroughs.md.",
+        "Independent review of the cipher and key handling and of the legal posture of key distribution."
+      ],
+      "effort": "XL",
+      "effortRationale": "This is not a \"same layout, new text table\" version. Almost every layer below the canonical IR is new: a multi-file container, Blowfish encryption with a key that must be traced from a new binary, a 20-slot naming scheme with an autosave slot, JSON-ish metadata and shared sidecars of unknown integrity rules, a repacked 7,888-byte slot layout whose fields are only structurally sketched, and a multibyte text codec.\n\nThe project also has no mobile binary, no mobile saves and no mobile runtime harness. Only the story semantics and item meanings are likely to carry over from DS. Under the project's evidence standard (binary tracing, a native corpus, a runtime harness, differential checks and full-campaign play), this is comparable to the original SNES<->DS effort (M1-M31) or larger. The cloud-sync and platform-access problems add work the existing pair never had.\n\nIf mobile turns out byte-identical to Steam after decryption, a combined Steam+mobile track would share most of that cost. Even then it is at least L for the shared layout plus extra per-platform container and access work.",
+      "viability": "low",
+      "viabilityRationale": "Technically feasible in principle. Steam saves were already decrypted with a key from the executable, the shared engine suggests mobile is similar, and the Android .so can be pulled without root.\n\nPractical viability is low:\n- Players cannot reach the save files without root, an emulator, Switch homebrew or iOS backup tooling.\n- Cloud sync can overwrite imports.\n- The key must come from the game binary, which raises a distribution or legal problem and adds friction for users.\n- The slot layout is a new repacked format with no semantic mapping yet.\n- The project has none of the required assets (no APK, no mobile saves, no harness), and the scope rule against downloading ROMs or saves means a mobile copy must be bought and played to build the corpus.\n\nThe cost is XL against a narrow, technically capable audience. A Steam track would reach PC players with plain file access and likely shares the same payload, so it is the better first step. Mobile could then follow at lower marginal cost.",
+      "playerValue": "Mobile is one of the most widely owned current legal copies of Chrono Trigger. Players who began on a phone and want to continue on an emulator or SNES flash cart, or a DS, would benefit, and so would players carrying an old DS or SNES file onto a phone, for example to finish there or chase mobile achievements.\n\nBecause save access needs root, an emulator, Switch homebrew (ct_nx) or iOS backup tools, the practical audience is enthusiasts rather than general players. Mobile<->Steam transfer, which may be the most requested path, is outside the current converter and would need the Steam track as well.",
+      "risks": [
+        "The mobile cipher or key may differ from Steam, or differ between Android and iOS, or between app versions (1.x vs 2.0 vs 2.1.x). The 2.0 release notes mention save-migration issues, for example lost Techs.",
+        "meta.bin, common.bin or a key.save_* file may carry integrity data or a binding to the device or account. Community reports of transplanted Android saves that load but are never overwritten suggest an unknown dependency.",
+        "Distributing a key taken from the game binary may be legally problematic. Requiring users to supply the APK or .so adds friction and is impossible for iOS-only users without a jailbreak.",
+        "iCloud or Google cloud sync may silently replace an imported save, or a converted save may propagate to other devices, including Apple TV.",
+        "iOS saves might be excluded from local backups or kept only in iCloud, which would leave no non-jailbreak access path.",
+        "Android 12+ backup restrictions and scoped storage may block adb-based extraction entirely; root then becomes the only on-device path.",
+        "Mobile-specific content (bookmark saves, 20 slots, autosave, achievements, extras and possibly a missing Arena of Ages) may have no SNES or DS counterpart, so new mismatch policy and sidecars are needed.",
+        "The multibyte localized text in 9 languages may not round-trip into the SNES table or DS Shift_JIS.",
+        "Running the licensed APK in an emulator for a runtime harness may hit Play licensing or anti-tamper checks.",
+        "Future app updates could change the format without notice. The platform is a live, updatable service, unlike fixed ROMs.",
+        "The tracked Steam findings are historical, from an archived corpus with no live controlled saves, so even the 'known' parts are provisional."
+      ],
+      "unknowns": [
+        "Whether mobile saves are encrypted, with which cipher and key, and whether iOS and Android match each other and Steam.",
+        "The exact iOS save path and file names, and whether iOS saves are included in Finder/iTunes backups.",
+        "The Android cloud-save backend (Google Play Games Saved Games, a Square Enix server, or something else) and the Android manifest allowBackup setting.",
+        "Whether the decrypted mobile slot payload is byte-identical to the 7,888-byte Steam payload.",
+        "Where the 512-byte event buffer sits in the mobile/PC slot, and whether it is stored verbatim.",
+        "Any per-slot checksum or MAC inside the decrypted payload. None is identified yet.",
+        "The roles of common.bin (34 bytes decrypted on Steam) and of the meta.bin binary tail.",
+        "Whether the original 2011 iOS / 2012 Android (1.x) saves used a different format, and whether they still exist in current installs.",
+        "Whether the Arena of Ages is present on mobile (Wikipedia says only the Windows version omits the arena).",
+        "Which languages each release shipped, and whether region-specific app builds exist (for example a separate Japanese listing).",
+        "Whether ct_nx Switch saves are byte-identical to on-device Android saves."
+      ],
+      "sources": [
+        {
+          "title": "Repo: deferred Steam save decryption research (Blowfish key from Chrono Trigger.exe, 7,896/7,888-byte slots, meta.bin slotInfos, common.bin)",
+          "url": "/Users/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/README.md"
+        },
+        {
+          "title": "Repo: Steam blocker ledger and initial field map",
+          "url": "/Users/auro/code/chrono_trigger_transfer/docs/research/steam-save-decryption/blocker-ledger.md"
+        },
+        {
+          "title": "Repo: DS/Steam gate alignment (DS 0x0D41 vs Steam 0x0B18, provisional)",
+          "url": "/Users/auro/code/chrono_trigger_transfer/docs/research/ds-steam-gate-alignment.md"
+        },
+        {
+          "title": "Repo: plans/project-completion.md 'Later: more versions'",
+          "url": "/Users/auro/code/chrono_trigger_transfer/plans/project-completion.md"
+        },
+        {
+          "title": "jimzrt/ChronoMod (ChronoCrypto Blowfish implementation for Steam resources and saves; local reference copy)",
+          "url": "https://github.com/jimzrt/ChronoMod"
+        },
+        {
+          "title": "NaGaa95/ct_nx - Switch wrapper of Android Chrono Trigger 2.1.5 (save files common.bin, meta.bin, Chrono_sp_*.dat)",
+          "url": "https://github.com/NaGaa95/ct_nx"
+        },
+        {
+          "title": "GameFAQs Android Q&A: Save file location? (data/data/com.square_enix.android_googleplay.chrono/files, root required)",
+          "url": "https://gamefaqs.gamespot.com/android/643525-chrono-trigger/answers/341491-save-file-location"
+        },
+        {
+          "title": "GameFAQs Android Q&A: copied saves load but do not overwrite",
+          "url": "https://gamefaqs.gamespot.com/android/643525-chrono-trigger/answers/499815-save-game-files-for-chrono-trigger-on-android-are-not-overwriting-some-help"
+        },
+        {
+          "title": "Steam Community Guide: Chrono Trigger Save Archive (save_NN.bin naming, slot 4 = save_20, meta.bin/common.bin, cloud caveats)",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2482326379"
+        },
+        {
+          "title": "Steam discussion: Game save file (files renamed to common.bin/meta.bin)",
+          "url": "https://steamcommunity.com/app/613830/discussions/0/1693795812313915015/"
+        },
+        {
+          "title": "App Store: CHRONO TRIGGER (Upgrade Ver.) - languages, version history (2.0.2 cloud saves, 2.1.1 20 slots)",
+          "url": "https://apps.apple.com/us/app/chrono-trigger-upgrade-ver/id479431697"
+        },
+        {
+          "title": "Wikipedia: Chrono Trigger (iOS 2011 based on DS; Android 2012; 2018 update; Windows omits arena)",
+          "url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+        },
+        {
+          "title": "The Apple TV Gaming Blog: Chrono Trigger hits Apple TV (universal purchase, iCloud saving)",
+          "url": "https://theappletvgamingblog.com/2018/02/28/classic-jrpg-chrono-trigger-hits-apple-tv/2/"
+        },
+        {
+          "title": "Android Police: Chrono Trigger updated with new features (autosave with cloud saving)",
+          "url": "https://www.androidpolice.com/2018/02/28/chrono-trigger-updated-new-features-bring-date-new-pc-release/"
+        },
+        {
+          "title": "RPGamer: Chrono Trigger PC, Mobile Update Released (2022, 20 save slots)",
+          "url": "https://rpgamer.com/2022/03/chrono-trigger-pc-mobile-update-released/"
+        },
+        {
+          "title": "Square Enix NA support FAQ 78059 (Steam save storage limit; nothing on cross-platform transfer)",
+          "url": "https://support.na.square-enix.com/faqarticle.php?kid=78059&id=391"
+        },
+        {
+          "title": "iMazing guide: export, back up and transfer iOS app data (generic, not game-specific)",
+          "url": "https://imazing.com/guides/how-to-export-backup-and-transfer-ios-apps-data-and-settings"
+        },
+        {
+          "title": "PC Gamer: Modders take on the quest to save Chrono Trigger on PC (resources.bin 'poor man's encryption')",
+          "url": "https://www.pcgamer.com/modders-take-on-the-quest-to-save-chrono-trigger-on-pc/"
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "family": "Virtual Console and other re-releases and hardware (Wii/Wii U/New 3DS Virtual Console, SNES Classic, Nintendo Switch Online, flash carts, cartridge dumpers, clone/FPGA hardware)",
+      "releases": [
+        {
+          "name": "Chrono Trigger, Wii Virtual Console (North America)",
+          "region": "North America",
+          "year": "2011 (May 16)",
+          "languages": "English",
+          "basedOn": "The USA SNES release, emulated. Square Enix called it a direct SNES port with the original Woolsey translation. Whether the VC ROM is byte-identical to the USA cartridge ROM has not been checked."
+        },
+        {
+          "name": "Chrono Trigger, Wii Virtual Console (Europe/PAL)",
+          "region": "Europe / PAL",
+          "year": "2011 (May 20)",
+          "languages": "English (assumed; no source states it)",
+          "basedOn": "Probably the USA SNES ROM, since there was never a PAL SNES release and it sold at the import price of 900 points. No source confirms the exact ROM or 50/60 Hz handling."
+        },
+        {
+          "name": "Chrono Trigger, Wii Virtual Console (Japan)",
+          "region": "Japan",
+          "year": "2011 (April 26)",
+          "languages": "Japanese",
+          "basedOn": "The Japanese Super Famicom ROM. Its save would be Japanese-SNES format, which is a separate candidate version the converter does not support."
+        },
+        {
+          "name": "Wii U (vWii / Wii mode)",
+          "region": "All",
+          "year": "2012 onward",
+          "languages": "Same as the Wii VC purchase",
+          "basedOn": "There was no Wii U Virtual Console release (checked the NA and JP Wii U VC lists). A Wii VC copy moved over or redownloaded runs in Wii mode with the same Wii save."
+        },
+        {
+          "name": "New Nintendo 3DS Virtual Console",
+          "region": "None",
+          "year": "not released",
+          "languages": "n/a",
+          "basedOn": "Not on the NA or JP New 3DS SNES lists (the EU list was not checked). A 3DS can run the DS cartridge, so its saves belong to the DS version the converter already supports."
+        },
+        {
+          "name": "Super NES Classic Edition",
+          "region": "None",
+          "year": "2017 (not included)",
+          "languages": "n/a",
+          "basedOn": "Not among the built-in games. Players can only add it with hakchi mods, as an unofficial ROM injection."
+        },
+        {
+          "name": "Nintendo Switch Online - SNES",
+          "region": "None",
+          "year": "not released",
+          "languages": "n/a",
+          "basedOn": "Not found in the NSO SNES library list, which shows no Square/Square Enix SNES titles. The list was only partly readable."
+        },
+        {
+          "name": "Flash carts and FPGA hardware running the USA ROM (FXPAK Pro/SD2SNES, Super EverDrive, MiSTer SNES core, Analogue Pocket/Super Nt jailbreak)",
+          "region": "Any (USA ROM)",
+          "year": "various",
+          "languages": "English",
+          "basedOn": "The USA SNES ROM, whose header declares 8 KB SRAM (byte 0x03, HiROM+RAM+battery, checked on the local ROM)"
+        },
+        {
+          "name": "Original USA cartridge read by save dumpers (Retrode 2, Sanni Open Source Cart Reader, Epilogue SN Operator) or a Retron 5 clone console",
+          "region": "North America",
+          "year": "1995 cartridge",
+          "languages": "English",
+          "basedOn": "The USA SNES cartridge battery SRAM"
+        }
+      ],
+      "saveMechanism": "Wii VC: the emulator stores the game's battery SRAM as the file savedata.bin in the title's NAND data directory (title/00010001/<id>/data). Two independent extractors treat it as a plain SRAM dump with no header: vcromclaim (\"VC SNES saves are standard SRM files\", copied byte for byte to .srm) and save-file-converter, which applies no transform to VC-SNES. VC suspend data is separate, and Nintendo says it never copies to SD. When copied to SD through Data Management, the save becomes a Wii data.bin. Its header and files are AES-128-CBC encrypted with the public SD key/IV, and it carries a console-specific certificate chain signed with the console's private NG key (WiiBrew).\n\nWii U: the same Wii save inside vWii.\n\nFlash carts, MiSTer and header-driven dumpers write a raw .srm sized from the ROM header, so 8192 bytes for Chrono Trigger. That is exactly the 0x2000 file the SNES adapter requires (adapters/snes.py FILE_SIZE check).\n\nRetron 5: keeps its own copy of the cart save as an \"RTN5\" file. That is a 24-byte header (magic, version, flags, original size, packed size, data offset, CRC32) followed by zlib-compressed SRAM. One known file decompressed with 0x20000 bytes of leading zero padding.\n\nSNES Classic (hacked-in ROM only): the Canoe emulator's .sram is believed to be SRAM with a SHA-1 prefix and padding, by analogy with the documented NES Classic format. The SNES layout itself was not confirmed. NSO SNES saves are raw .sram, but the game is not on NSO.",
+      "saveFormatKnowledge": "documented",
+      "relationToExisting": "Every route in this family that actually exists carries the same USA SNES SRAM the converter already handles. The differences are only in the wrapper:\n- Wii VC savedata.bin is the raw 8 KB SRAM (two independent tools agree; no Chrono Trigger sample was checked). The only new layer is the encrypted Wii data.bin container.\n- Flash carts, MiSTer and cart dumpers write the identical raw .srm. They are supported today as long as the file is exactly 0x2000 bytes, which header-driven tools produce for this ROM.\n- Retron 5 is the raw SRAM wrapped in a header plus zlib, much like the existing DeSmuME .dsv wrapper adapter.\n- Japanese Wii VC is the exception. It carries Japanese SNES SRAM, which depends on future Japanese SNES support (different text codec, layout unconfirmed).\n- No Wii U, 3DS, SNES Classic or NSO release exists, so there is nothing new to map there. 3DS/DSi homebrew dumps of the DS cartridge (Checkpoint, GodMode9) give DS raw .sav files the DS adapter already reads.\nNo changes are needed to the event buffer, item crosswalk, text codecs or planners for the NA/EU routes. The work is limited to the container layer.",
+      "howPlayersGetSaveFiles": "Flash carts (FXPAK Pro/SD2SNES, Super EverDrive): easy. The .srm sits on the SD card next to the ROM or in a save folder, depending on the model. Older EverDrives write SRAM only when you reset to the menu, so players must do that before powering off.\n\nMiSTer: easy. A raw .sav of the correct size; renaming it to .srm is optional.\n\nCart dumpers (Retrode 2, Sanni reader, Epilogue SN Operator): easy to moderate. They read and write the real cartridge's battery SRAM as .srm. Writing a converted save back to the cart is also possible.\n\nRetron 5: moderate. Pull the RTN5 save off the console's storage, or write it back to the cart and then dump the cart.\n\nWii VC: moderate to hard.\n- Stock Wii Data Management copies the save to SD as an encrypted data.bin, unless the title is copy-protected. Whether Chrono Trigger is copy-protected is unknown.\n- Getting the raw savedata.bin out takes one of these: decrypting data.bin (public SD key; save-file-converter or tachtig do this), importing it into Dolphin and reading the file from Dolphin's NAND folder, using the homebrew SaveGame Manager GX, or a BootMii NAND dump plus vcromclaim.\n- Putting a converted save back on the console is harder. A fresh data.bin must be signed with that console's private key (tools like twintig need the console's keys.bin). Otherwise players restore raw files with SaveGame Manager GX (Homebrew Channel/cIOS) or go through Dolphin.\n\nWii U vWii: the same as Wii; the SD route through vWii Data Management was not confirmed.\n\nWii Shop purchases ended on January 31, 2019. Redownloads were still promised then, with an unannounced end date; their status today is unknown. So only existing owners can get the game this way.\n\nSNES Classic: only with hakchi and an injected ROM, plus a third-party sram tool.",
+      "workNeeded": [
+        "Flash carts, MiSTer and cart dumpers: no code. Add a README/docs note saying a raw 8192-byte .srm from FXPAK Pro, EverDrive, MiSTer (.sav), Retrode or a Sanni reader is accepted as-is. Optionally give a clearer error that explains wrong sizes (for example a padded 32 KB file) instead of only 'invalid SNES save size'.",
+        "Optional tolerance for padded or truncated SNES files, with a test: accept a file larger than 0x2000 only when the bytes past 0x2000 are uniform padding, and only after a real sample shows this actually happens. Never guess.",
+        "Wii VC reader: a new read-only container adapter, kept separate like ds_dsv.py. It parses data.bin per WiiBrew (decrypt the header and files with the public SD key/IV, check the WIBN and Bk magics and the game ID for the NA/EU Chrono Trigger VC title IDs), extracts savedata.bin, and requires it to be exactly 0x2000 bytes before handing it to the SNES adapter. It should also accept a bare savedata.bin (from Dolphin, SaveGame Manager GX or vcromclaim) as a normal raw SNES file, which works today if the size is 0x2000.",
+        "Wii VC output: emit a raw savedata.bin/.srm and document restoring it with SaveGame Manager GX or Dolphin. Re-signing a data.bin needs console-private keys, which goes against the project's no-secrets and local-data rules. Keep it out of scope unless the user decides otherwise. One possible alternative is to patch the savedata.bin inside a user-supplied data.bin template and re-sign it, but nothing shows the Wii accepts that without the console's key.",
+        "Retron 5 wrapper adapter (optional): parse and re-wrap the RTN5 header plus zlib with CRC32, strip documented leading padding, and keep the raw SRAM at exactly 0x2000.",
+        "Japanese Wii VC: defer until Japanese SNES support exists. After that, only the same data.bin container layer is needed.",
+        "Web page (M31 browser engine): add data.bin and RTN5 detection to the loader, which currently branches only on DSV, 0x2000 SNES, or DS.",
+        "Docs and data: list the verified container routes in data/declared_versions.json save_formats, and record the release-availability findings (no Wii U, 3DS, SNES Classic or NSO release) so future sessions do not re-research them."
+      ],
+      "evidenceNeeded": [
+        "At least one native Wii VC (NA, ideally also EU) Chrono Trigger data.bin from a real console, with known slot contents. It must show that the extracted savedata.bin is exactly 0x2000 bytes and that the existing SNES adapter parses it with valid slot checksums (T1 corpus addition). The project has none locally and must not download any.",
+        "A ROM-identity check of the Wii VC ROM against the pinned USA SNES ROM hash. The owner extracts it from their own console's NAND with vcromclaim, and only the hash and diff summary are recorded. If the bytes differ, trace that the SRAM layout and checksum routine are unchanged (T2 ROM trace).",
+        "A round trip on hardware or Dolphin: a converted DS-to-SNES savedata.bin restored into Wii VC loads in-game and continues (T3 smoke). Dolphin running the VC title would be an acceptable emulated substitute if the WAD is the owner's own dump.",
+        "One raw .srm each from at least one flash cart (FXPAK Pro or EverDrive) and one cart dumper reading a real USA cartridge. They should be 8192 bytes and parse, which confirms that the 'already supported' claim in plans/project-completion.md is true in practice, not just by assumption.",
+        "A native Retron 5 RTN5 Chrono Trigger file if the wrapper is built. Without one, the adapter would rest only on third-party documentation.",
+        "Re-checking the releases: the European New 3DS and Wii U VC lists and the complete NSO SNES list (the Wikipedia page was only partly readable)."
+      ],
+      "effort": "S",
+      "effortRationale": "No new game-data mapping is needed. The SRAM inside every existing route is the USA SNES format the converter already validates end to end. The code is container plumbing:\n- Wii data.bin decrypt and extract is a few hundred lines against a documented format (WiiBrew), with working reference implementations in save-file-converter and tachtig.\n- An RTN5 unwrapper is smaller than the existing DSV adapter.\n- Flash carts need documentation only.\nThat is days of work. What dominates is not code but getting native Wii VC and flash-cart samples, which must come from the user or volunteers, plus one runtime smoke. Japanese Wii VC is excluded because it inherits the cost of Japanese SNES support, which would be M or larger.",
+      "viability": "medium",
+      "viabilityRationale": "The parts split cleanly:\n- Flash carts, MiSTer and dumpers: viability is high. They are effectively supported today, because header-driven tools write exactly the 8 KB raw .srm the adapter accepts. They only need a sample to confirm it.\n- Wii VC NA/EU: technically very feasible. The inner save is the raw SRAM and the wrapper is public. But it cannot reach the project's evidence standard without native Wii saves the project does not have. Writing back as a data.bin needs console-private keys, so the honest deliverable is read-only from data.bin and raw output for SaveGame Manager GX or Dolphin restore.\n- Retron 5: a feasible extra.\n- Wii U, New 3DS, SNES Classic and NSO: there is nothing to support, because the game was never released there.\nOverall the support is cheap and low-risk, but the evidence for the one genuinely new container is blocked on obtaining samples.",
+      "playerValue": "Modest:\n- Flash cart and real-cartridge players (FXPAK Pro, EverDrive, MiSTer, cart-dumper owners) are probably the largest hardware group continuing a SNES run on DS or back. They mostly need confirmation and documentation, not code.\n- Wii VC owners (purchases closed in 2019) could move a long Wii run to the DS version, with its extra content, or pull a DS run onto the TV through the Wii/Wii U. These players are few and shrinking, and many already use generic tools (save-file-converter) to get a .srm first. Built-in data.bin support would save them one step.\n- Retron 5 owners are a small niche.\n- Japanese Wii VC owners get nothing until Japanese SNES support exists.",
+      "risks": [
+        "The Wii VC ROM may not be byte-identical to the USA cartridge ROM. VC builds are sometimes patched (flash reduction, emulator hooks). A changed SRAM layout or checksum is unlikely but unverified.",
+        "Wii VC Chrono Trigger may be copy-protected in Data Management (nocopy). Players would then need Priiloader or SaveGame Manager GX, which raises the barrier.",
+        "The VC emulator may flush savedata.bin to NAND only on a clean exit. Saves made just before a suspend or power-off may be missing, and suspend data never transfers.",
+        "Writing a data.bin needs console-specific keys. Shipping or asking for keys.bin would conflict with the project's secrets and local-data boundaries. Without it, users must restore through homebrew or Dolphin.",
+        "Some flash carts, older firmware or third-party tools may write padded saves (for example 32 KB) or other extensions. The strict 0x2000 size check will reject them. Accepting padding without evidence could misread a different game's file.",
+        "Older Super EverDrives save SRAM only when you reset to the menu. Users who power off directly lose progress and may blame the converter.",
+        "EU Wii VC (assumed English, from the USA ROM) and JP Wii VC (Japanese ROM) could be misdetected. A JP savedata.bin passed as SNES raw would fail or be misread, so the container must check the title ID and region.",
+        "Wii Shop redownloads may already have ended or may end soon, shrinking the player base further."
+      ],
+      "unknowns": [
+        "Whether the NA and EU Wii VC ROMs are byte-identical to the pinned USA SNES ROM, and whether the EU build is the US ROM at 60 Hz.",
+        "The exact size of Chrono Trigger's Wii VC savedata.bin, expected 0x2000, and whether it contains anything besides SRAM. Inferred from generic VC-SNES handling in two tools, not from a Chrono Trigger sample.",
+        "Whether Wii VC Chrono Trigger can be copied to SD through stock Data Management.",
+        "The Wii VC title IDs and game codes for the JP, NA and EU Chrono Trigger releases.",
+        "Whether redownloads from the Wii Shop/vWii still work as of October 2026.",
+        "Whether every common SNES flash cart and dumper writes exactly 8192 bytes for this ROM. Expected from the header, but no sample has been checked.",
+        "The SNES Classic (Canoe) .sram layout. The SHA-1 prefix and padding are inferred from the NES Classic documentation, not confirmed.",
+        "The European New 3DS and Wii U VC lists and the full NSO SNES list were not read completely. Absence there is inferred with medium-high confidence.",
+        "The save format of the Analogue Pocket openFPGA SNES core and of Analogue Super Nt jailbreak ROM saves (raw vs padded)."
+      ],
+      "sources": [
+        {
+          "title": "Chrono Trigger - Wikipedia (re-release list: Wii VC JP Apr 26, NA May 16, EU May 20 2011; PS1/PSN/DS/mobile/Steam)",
+          "url": "https://en.wikipedia.org/wiki/Chrono_Trigger"
+        },
+        {
+          "title": "GameSpot - Wii Chrono Trigger firing off next week",
+          "url": "https://gamespot.com/articles/wii-chrono-trigger-firing-off-next-week/1100-6313536/"
+        },
+        {
+          "title": "Shacknews - Chrono Trigger coming to Virtual Console next week (direct SNES port, 800 points)",
+          "url": "https://www.shacknews.com/article/68430/chrono-trigger-coming-to-virtual"
+        },
+        {
+          "title": "Engadget - Chrono Trigger, Mega Man X coming to Virtual Console in Japan",
+          "url": "https://www.engadget.com/2011-03-25-chrono-trigger-mega-man-x-coming-to-virtual-console-in-japan.html"
+        },
+        {
+          "title": "Nintendo Life - Chrono Trigger hits European Virtual Console on Friday (900 points, never released in Europe)",
+          "url": "https://www.nintendolife.com/news/2011/05/chrono_trigger_hits_european_virtual_console_on_friday"
+        },
+        {
+          "title": "RPGSite - Last chance to buy: RPGs on Wii Virtual Console (original Woolsey translation)",
+          "url": "https://www.rpgsite.net/feature/6952-last-chance-to-buy-a-look-at-rpgs-on-nintendo-wii-virtual-console"
+        },
+        {
+          "title": "Wikipedia - List of Virtual Console games for Wii U (North America)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Virtual_Console_games_for_Wii_U_(North_America)"
+        },
+        {
+          "title": "Wikipedia - List of Virtual Console games for Wii U (Japan)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Virtual_Console_games_for_Wii_U_(Japan)"
+        },
+        {
+          "title": "Wikipedia - List of Virtual Console games for Nintendo 3DS (North America)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Virtual_Console_games_for_Nintendo_3DS_(North_America)"
+        },
+        {
+          "title": "Wikipedia - List of Virtual Console games for Nintendo 3DS (Japan)",
+          "url": "https://en.wikipedia.org/wiki/List_of_Virtual_Console_games_for_Nintendo_3DS_(Japan)"
+        },
+        {
+          "title": "Wikipedia - Super NES Classic Edition (game list)",
+          "url": "https://en.wikipedia.org/wiki/Super_NES_Classic_Edition"
+        },
+        {
+          "title": "Wikipedia - List of Nintendo Switch Online games",
+          "url": "https://en.wikipedia.org/wiki/List_of_Nintendo_Switch_Online_games"
+        },
+        {
+          "title": "vcromclaim (Plombo) - Wii VC ROM/save extractor: 'VC SNES saves are standard SRM files'",
+          "url": "https://github.com/Plombo/vcromclaim"
+        },
+        {
+          "title": "vcromclaim fork (JanErikGunnar) wiimetadata.py extractsave",
+          "url": "https://github.com/JanErikGunnar/vcromclaim/blob/master/wiimetadata.py"
+        },
+        {
+          "title": "save-file-converter (euan-forrester): Wii.js, ConvertFromPlatform.js (VC-SNES no transform), Retron5.js, NintendoSwitchOnline/Snes.js, FlashCarts/SNES/SNES.js, Mister/Snes.js",
+          "url": "https://github.com/euan-forrester/save-file-converter"
+        },
+        {
+          "title": "WiiBrew - Savegame Files (data.bin structure, SD key encryption, NG-key signature)",
+          "url": "https://wiibrew.org/wiki/Savegame_Files"
+        },
+        {
+          "title": "SNESdev wiki - Save file formats (.srm is raw SRAM sized from the ROM header)",
+          "url": "https://snes.nesdev.org/wiki/Save_file_formats"
+        },
+        {
+          "title": "ClassicEditionTools (NES Classic saves: SHA-1 prefix plus zero padding; SNES points to sfrom tool)",
+          "url": "https://github.com/JanErikGunnar/ClassicEditionTools"
+        },
+        {
+          "title": "Nintendo Support - How to copy save data to an SD card (VC suspend data does not copy)",
+          "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/2720/~/how-to-copy-save-data-to-an-sd-card"
+        },
+        {
+          "title": "Wii Hacks Guide - Transferring game saves (SaveGame Manager GX, Priiloader for copy-protected saves)",
+          "url": "https://wii.hacks.guide/transfer-saves"
+        },
+        {
+          "title": "Nintendo Support - Wii Shop Channel discontinuation (purchases ended Jan 31 2019; redownloads to end at a later date)",
+          "url": "https://en-americas-support.nintendo.com/app/answers/detail/a_id/27560"
+        },
+        {
+          "title": "Stone Age Gamer - FXPAK Pro listing (SRAM auto-saved to SD)",
+          "url": "https://stoneagegamer.com/fxpak-sd2snes-pro-base-all-region.html"
+        },
+        {
+          "title": "Repo: src/saveconv/games/chrono_trigger/adapters/snes.py (FILE_SIZE 0x2000 strict check), src/saveconv/web.py _load, plans/project-completion.md 'Later: more versions'; local USA ROM header SRAM byte 0x03 = 8 KB (read locally)"
+        }
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "critique": {
+    "perFamily": [
+      {
+        "family": "Chrono Trigger, Japanese Super Famicom (1995), plus its re-releases that run the same SFC ROM",
+        "unsupportedClaims": [
+          "The TASVideos source supports the claim that 'a save writes WRAM 7E2400-7E264F to SRAM in its first frame'. In fact the 2113S submission page does not mention that address range. It says only that a reset one frame after saving overwrites 'only SRAM for the item inventory and Crono's status'. The neat match to the USA slot prefix (0x000/0x100/0x200) is therefore the evaluator's own inference, not something TASVideos states.",
+          "'Which weapons each character can equip differs between (J) and (U)', presented as a normal loadout difference that affects representable-loadout checks. The TAS describes this inside a glitch setup: in (U) Sword and Fist are not equippable through the glitch, in (J) Bow and Arm are not. Nothing shows that ordinary per-character equip tables differ.",
+          "'It would probably accept a Japanese save as USA and mis-decode the kana names silently' is only partly right. adapters/snes.py adds the warning 'unsupported SNES name bytes rendered as placeholder text' for any byte outside its table. Only kana bytes that happen to fall on table entries (0xA0-0xEF Latin range, 0x13-0x20 name tokens) would decode silently as wrong letters.",
+          "The Wii VC JP 'sits inside the Wii VC save container' is correct. However, the evaluation lists the Wii VC JP as a release in this family while also counting it in the VC family. Treat it once.",
+          "'Presumably the same checksum, slot size' and the '0x1FE2 gate' carry over. Nothing public confirms this. The evaluator says so itself, but then calls it 'probably very close' and bases effort on it."
+        ],
+        "corrections": [
+          "The Bisqwit quote ('almost exactly the same as the English version') and the Japanese-only Ayla name form and equip-screen item counts are confirmed on the Chronotools page. Chronotools has no SRAM layout information beyond a sramdump viewer.",
+          "The TAS does use 'Chrono Trigger (J) [!].smc'. That supports that the (J) save system has three slots and checksum-rejected 'No Data' behavior, and nothing more.",
+          "Effort is inconsistent with the Japanese DS evaluation. Both families probably share their container with the USA build, and both need a user-dumped ROM, a native corpus and T1-T3. The SFC adds a new kana tile codec, but the equip difference is a glitch artifact, not a validation change. M with L risk fits the calibration better than L.",
+          "Another family that runs the Japanese SFC game exists: the 2011 i-mode version. It is a separate rebuilt port, not the SFC ROM, and is listed under missing families."
+        ],
+        "adjustedEffort": "M",
+        "adjustedViability": "medium",
+        "reason": "The core reasoning holds: same codebase, a three-slot checksum-gated SRAM, and a confirmed separate name codec. But the strongest piece of 'layout identity' evidence (the 7E2400-7E264F range) is not on the cited page, and the equip-table risk is overstated. Without the equip and layout-divergence worries, the remaining cost is ROM tracing, a kana codec, a version flag and a corpus. That is comparable to the Japanese DS work, so M, rising to L if tracing shows layout or event differences. Viability stays medium, because the ROM and corpus must come from the user and the natural pairing partner (Japanese DS) is also unsupported."
+      },
+      {
+        "family": "Japanese Nintendo DS (Chrono Trigger, Square Enix, 2008)",
+        "unsupportedClaims": [
+          "The English full-width default names in gbatemp-jp-ct.sav 'point to a USA/EU save that was mislabelled'. Public sources say the Japanese DS release has both Japanese and English text, with an in-game language switch (guidetojapanese.org blog; TCRF snippet; the default language follows the DS firmware). A Japanese cart played in English would plausibly show Ｃｒｏｎｏ...Ｅｐｏｃｈ defaults. The repo traced a language-dependent default-name reset at slot 0xD5A..0xD5B on USA. So the fixture's region is unknown, not 'probably USA'. Its names are confirmed: I decoded slots 1-2 as Ｃｒｏｎｏ, Ｍａｒｌｅ, Ｌｕｃｃａ, Ｒｏｂｏ, Ｆｒｏｇ, Ａｙｌａ, Ｍａｇｕｓ, Ｅｐｏｃｈ.",
+          "A 'Square Enix Ultimate Hits budget reissue (DS)' exists. My searches found no evidence of an Ultimate Hits edition of Chrono Trigger DS, only the 2008-11-20 NTR-YQUJ release. Treat this as probably nonexistent until a source shows it.",
+          "'USA-SNES-to-JP-DS would write full-width roman names, and whether the Japanese font renders those has not been checked.' Because the Japanese build ships English text, it very likely contains the full-width roman glyphs. Rendering in Japanese-language mode is still unverified.",
+          "The 'about a week' estimate is optimistic, given that generating native saves at 51 sample points means playing the whole game in a new build."
+        ],
+        "corrections": [
+          "The release date 2008-11-20 is confirmed by Nintendo Japan and Wikipedia.",
+          "The Japanese DS is bilingual (Japanese and English, switchable in a config menu outside battles and cutscenes), while the USA and EU builds dropped the selector. This makes the language setting's storage location (settings record, slot, or firmware only) a required trace item. It also adds a risk: converted names could be reset to localized defaults when the language flag and the name-entry mask disagree.",
+          "Because the Japanese DS has English, a Japanese player could pair it with the USA SNES with little name loss if they played in English.",
+          "The manifest claim 'JP and US DS saves share the same file structure' remains unproven either way. The fixture shows only that some DS save labelled JP parses cleanly."
+        ],
+        "adjustedEffort": "M",
+        "adjustedViability": "high",
+        "reason": "The container reasoning holds: the USA save code carries only Japanese-language markers (Shift_JIS), and I confirmed the fixture parses with the USA layout. The evaluation's main supporting argument against the fixture is wrong, because the Japanese build includes English and its own in-game language switch. That fact also lowers the name-rendering risk for roman names. Effort M stands (corpus generation dominates). Viability stays high, gated on a user-dumped ROM."
+      },
+      {
+        "family": "European Nintendo DS (2009)",
+        "unsupportedClaims": [
+          "The game code is 'YQUP'. No source was read that states it; it is an inferred naming convention.",
+          "'British English' (a single forum claim, correctly flagged)",
+          "Effort S (days). Under plans/process.md the evaluation's own work list includes a native EU corpus over the main story points, campaign differentials in both directions and T3 runtime smoke. The Japanese DS evaluation priced the same corpus and differential work at M ('about a week', with corpus generation the largest cost). S holds only if a ROM diff proves the ARM9 and overlays identical apart from header and text, so that USA evidence carries over by hash."
+        ],
+        "corrections": [
+          "The No-Intro set name 'Chrono Trigger (Europe) (En,Fr)' is confirmed (Planet Emulation listing, checksum 82b3787c). The release on 2009-02-06 (Australia 2009-02-03) is confirmed by Nintendo World Report, Pure Nintendo and Wikipedia.",
+          "plans/project-completion.md does say 'European DS is multilingual'. That is true only in the sense that it has two languages, the same pair as the USA build. The plan wording should not be read as implying German, Spanish or Italian.",
+          "The TCRF snippet (international builds dropped the language selector; default language follows the DS firmware) is consistent with the Japanese-DS finding. Language is probably not stored in the save, but this is unverified."
+        ],
+        "adjustedEffort": "M",
+        "adjustedViability": "high",
+        "reason": "This is the closest relative of a supported format, and the evaluation is careful. Effort is underestimated against the project's own evidence standard and the parallel Japanese DS estimate: expect M unless a byte diff shows identical code, in which case S. Viability stays high, gated on a user-dumped ROM and native saves."
+      },
+      {
+        "family": "PlayStation (Japan 1999; North America 2001 in Final Fantasy Chronicles; PSone Classics 2011)",
+        "unsupportedClaims": [
+          "The release-date 'conflict' is presented as unresolved. Wikipedia gives 1999-11-02 for the Japanese PS1 release. I did not re-check psxdatacenter's alternative date, so the conflict is unverified rather than established.",
+          "'The DS has a broadly similar Extras feature that descends from the PS1 one' has no citation.",
+          "The block counts were not cross-checked inside the evaluation. They are confirmed: psxdatacenter and the packaging (USC Scalar) give 1 block for NA and 2 blocks for the Japanese discs. That difference itself hints at differing save payloads between JP and NA builds, which the evaluation does not weigh.",
+          "The slot payload 'could be close to the SNES 0xA00 slot' rests on cheat-code addresses only. The evaluation flags this as a hypothesis, but uses it to set the low end of L."
+        ],
+        "corrections": [
+          "The existing harness is RetroArch-based, so a Beetle PSX or SwanStation core could reuse the frontend. That slightly lowers harness cost compared with what the evaluation states, though MIPS tracing tooling is still new.",
+          "The validation burden equals SNES<->DS minus the planners: a new container, an undocumented payload and checksum, a new text path, the Extras file, and whole-campaign corpus and play on slow-loading discs. With zero local assets, that sits at the upper end of L and plausibly XL.",
+          "Player value is the lowest of the active families, and nothing exists locally. Overall viability is low rather than medium, even though it is technically feasible."
+        ],
+        "adjustedEffort": "L",
+        "adjustedViability": "low",
+        "reason": "The container analysis (psx-spx, MemcardRex) is sound and the cheat-code evidence is suggestive. But the payload is entirely undocumented, the JP/NA block counts differ, and the project would need disc images, a MIPS trace and a full native corpus from zero, for a niche audience. Effort L stands, at its upper end with XL risk. Viability is lowered to low."
+      },
+      {
+        "family": "PC / Steam (2018, Windows); the iOS/Android \"upgrade\" builds share its engine and possibly its save format",
+        "unsupportedClaims": [
+          "'The first 8 bytes of the file act as the IV' is imprecise. In the local decrypt script (local-data/rom-analysis/steam/scripts/decrypt_steam_save.py), the first 8 bytes are XORed with a fixed 8-byte magic to form the CBC IV.",
+          "'The key schedule is taken from the game executable', implying users must supply the executable. The script reads only about 4.2 KB of fixed tables at fixed offsets (S-box init 0x1000 bytes, P init 72 bytes, an 8-byte seed). The key material is static data, not per-user. The IP and boundary question remains, but 'require the user's exe' is not technically forced.",
+          "'Probably has the largest active base of English-speaking PC players' is a guess with no data.",
+          "The quick probe's '35-46% match' is not reproducible from the repo, because it is unrecorded."
+        ],
+        "corrections": [
+          "I re-checked the event-buffer claim on the 44 locally decrypted payloads. The byte at payload offset 0x201 rises monotonically with story progress: 0x08 at Millennial Fair, 0x4C at End of Time, 0x93 at Unnatural Selection, 0xC3 at Lavos Beckons, 0xD6 at Dreams End. It stays at 0x201 even in the 7,896-byte variable-length file. That strongly supports the counter (event buffer byte 0) being at 0x201. The rest of the 512-byte window is still unverified.",
+          "The repo research files exist and match the stated sizes (7,896/7,888; X12 7,904/7,896), the 0x0433 stride-0x58 table, meta.bin slotInfos and the 34-byte common.bin. The repo docs do not themselves say 'Blowfish'; the script structure (18-word P-array, four 256-entry S-boxes, 16 rounds) is Blowfish-like with non-standard initial tables.",
+          "The project host is macOS. A Windows-only game needs CrossOver, Wine or a separate Windows/Linux host for T2/T3, which adds to harness cost beyond the 'Proton' framing.",
+          "Wikipedia and PocketGamer agree that Windows and mobile omit the Arena of the Ages, consistent with the evaluation."
+        ],
+        "adjustedEffort": "L",
+        "adjustedViability": "medium",
+        "reason": "This is the best-evidenced of the new-container families. The decryption and the story-counter location reproduce locally. The remaining unknowns are real: an inner integrity rule, meta.bin coupling, field remapping, autosave policy, a key-distribution decision and a non-emulator harness on a macOS host. Effort L and viability medium stand."
+      },
+      {
+        "family": "Chrono Trigger mobile: iOS/iPadOS/tvOS and Android (Square Enix, 2011/2012, reworked by the 2018 \"2.0\" update and the 2022-2023 \"2.1.x\" updates)",
+        "unsupportedClaims": [
+          "'Whether the Arena of Ages is present on mobile' is listed as unknown. PocketGamer and the USC Scalar mobile history say mobile includes the DS content except the Arena of the Ages, so it is absent.",
+          "The Android release is given as 2012-10-29 only. Wikipedia and Gematsu list a Japan Android release on 2011-12-22, which may be a separate Square Enix Market build. Japanese reports date the Google Play / Square Enix Market launch to 2012-10-29. The 2011 Japan build is a possible distinct variant the evaluation misses.",
+          "Effort XL ('comparable to M1-M31 or larger'). The evaluation itself concedes a shared engine with Steam, whose decryption and story-counter offset are already reproduced locally, and it reuses the IR, planners and crosswalk. Most of the extra cost over Steam is access and harness, not mapping. Standalone this is L; as a follow-on to Steam it is about M."
+        ],
+        "corrections": [
+          "The Steam evaluation cites one iOSGods claim that iOS save_0X.bin files work on Steam, while ct_nx shows Android 2.1.5 using Chrono_sp_*.dat names. File naming already differs across platforms, so payload equality is unverified in both directions.",
+          "The low viability is well supported: saves need root, iOS backup tools or an emulator, cloud sync interferes, and there are no local assets."
+        ],
+        "adjustedEffort": "L",
+        "adjustedViability": "low",
+        "reason": "The access and cloud-sync barriers justify low viability. XL overstates the engineering, given the shared engine with Steam and the reusable planners. Adjusted to L standalone, about M if done after a Steam track. The Arena absence is known, not unknown."
+      },
+      {
+        "family": "Virtual Console and other re-releases and hardware (Wii/Wii U/New 3DS Virtual Console, SNES Classic, Nintendo Switch Online, flash carts, cartridge dumpers, clone/FPGA hardware)",
+        "unsupportedClaims": [
+          "saveFormatKnowledge 'documented'. The generic containers are documented (WiiBrew data.bin, vcromclaim, save-file-converter), but no Chrono Trigger VC savedata.bin sample or title-specific confirmation was examined. For this title, 'partial' is accurate.",
+          "EU Wii VC is 'probably the USA ROM'. No source; the evaluation correctly says so.",
+          "The SNES Classic Canoe .sram layout comes by analogy from the NES Classic (correctly flagged).",
+          "Re-signing a data.bin needs the console private key and the Wii would reject unsigned imports. Whether the Wii actually verifies the ECDSA signature on SD import was not established either way."
+        ],
+        "corrections": [
+          "The release dates (Wii VC JP 2011-04-26, NA 2011-05-16, EU 2011-05-20) are confirmed by Wikipedia.",
+          "Nintendo's support page confirms that developers can block SD save copying and that VC suspend data is never copied. Nintendo's EU page notes 'technological protection measures'; whether Chrono Trigger's save is copy-blocked remains unknown.",
+          "The flash cart, MiSTer and dumper routes produce exactly the format the adapter accepts. This is the strongest, almost no-code part, pending one real sample."
+        ],
+        "adjustedEffort": "S",
+        "adjustedViability": "medium",
+        "reason": "The claims are mostly consistent with the sources, and the split (flash carts effectively supported, Wii VC read-only container work, no Wii U/3DS/SNES Classic/NSO release) holds. The only adjustment is downgrading format knowledge to partial for the title-specific VC payload. Effort S and viability medium stand."
+      }
+    ],
+    "missingFamilies": [
+      "Japanese i-mode feature-phone port (docomo, released 2011-04-25 in two parts 前編/後編 at 600 points each, per 4Gamer, Game Watch and Wikipedia). It is a rebuilt port with redone graphics and interface, so its save format is unknown and lives on feature-phone storage. Players have essentially no path to their save files, and the i-mode service has been wound down, so it is not viable. List it for completeness.",
+      "Japanese Android release of 2011-12-22 (Wikipedia/Gematsu), possibly a Square Enix Market build distinct from the 2012 Google Play build. Treat it as a sub-variant of the mobile family whose build and save format are unknown.",
+      "Fan translations and ROM hacks of the USA SNES and USA DS ROMs (retranslations, gameplay hacks, the Spanish DS fan translation the EU evaluation mentions, Portuguese, Russian and Chinese SFC translations). They write saves in the USA container that the adapters accept without any version check, but they may change item, tech or text tables or event usage. Supporting them is not a goal, but the silent-acceptance risk deserves a documented non-support warning, like the region-identity issue."
+    ]
+  }
+}

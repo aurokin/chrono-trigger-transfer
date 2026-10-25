@@ -271,6 +271,21 @@ and `local-data/runtime-probe/web-20261025/` (engine contract: `contract.md`).
   story) download CLI-identical bytes; axe WCAG 2.2 AA clean in 88 state/size/theme
   combinations; ships a help page. Hosting is the user's decision (repository private).
 
+## Polish and other versions (from October 25)
+
+Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided images:
+`data/version_assets.json`.
+
+- [ ] **M32 European DS.** Step 1: diff the EU (YQUP) and USA (YQUE) ROMs and hash every
+  routine the DS evidence cites; carry evidence over where identical, trace what differs.
+  Then an EU native corpus, T1/T2/T3 as in the evaluation's outline.
+- [ ] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
+  regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
+  order in the sidecar and restore it on the return.
+- [ ] **M35 Version-identity guard.** Other regions, re-releases and ROM hacks share the USA
+  containers and are accepted silently; find what identifies a version and warn (or refuse
+  on proof) without false positives on the corpus; state supported versions plainly.
+
 ## Later: more versions
 
 The long-term goal is more game versions. The converter works on battery save files, not

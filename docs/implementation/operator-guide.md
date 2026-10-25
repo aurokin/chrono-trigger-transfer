@@ -355,6 +355,11 @@ unsaved emulator memory; resume from a preserved normal save.
 The campaign and `*.default` profiles transfer current/base/effective HP, MP, level,
 total and remaining EXP, growth baselines, base/current stats, and supported equipment; see
 [character validation](character-fidelity-validation.md).
+Stored derived stats (current stats, attack, defense, effective max HP) are written as
+the target menu derives them, so the platforms' different caps hold (a Third Eye evade
+is uncapped on SNES, 99 on DS). A character whose stored values its own menu would not
+reproduce keeps them as stored; every native corpus save is consistent. A DS battle
+reads stored max HP and defense, while the SNES rebuilds every derived stat in battle.
 The campaign profiles carry the story counter and magic access with the event
 buffer and re-plan learned techs and TP from the source
 ([campaign story](../overview/mapping-matrix.md#experimental-campaign-story)).

@@ -70,9 +70,12 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
 - The M18 routes have no native replay with identical inputs.
 - DS-only Blackbird stash pieces recovered on SNES were checked in the returned
   DS bag at boot; equipping those returned pieces from the bag was not played.
-- The uncapped Gold Earring bonus and Third Eye's battle dodge rate were not
-  played. Stat values, capped Gold Earring behavior and relevant level-ups have
-  separate recorded checks.
+- The uncapped Gold Earring bonus was not played (it is being played for this
+  release). Battle dodge does not use the stored Third Eye evade on either
+  platform: both rebuild evade in battle (ROM traces). A stored derived stat that the
+  source's own menu would not reproduce is carried as stored; a DS battle reads stored
+  max HP and defense. Every native corpus save is consistent, so this concerns edited
+  or unusual saves only.
 - Recent hardening fixes have no native Windows run. Earlier installed-package
   tests covered Linux, macOS and Windows; the GitHub workflow is manual-only.
 - Reports include absolute file paths. Filesystem power-loss durability,

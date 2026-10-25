@@ -224,15 +224,26 @@ polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-2026102
   the uncapped Gold Earring both ways; conversions into slots 2 and 3 loaded from the
   game's file menu on both platforms; the New Game+ opening with `0x060=00` past the
   pendant, Marle and the Telepod.
-- [ ] **M25 Battle consumers.** From both ROMs: whether battle reads the stored derived
+- [x] **M25 Battle consumers.** From both ROMs: whether battle reads the stored derived
   stats (Third Eye evade, earring max HP, attack, defense) or recomputes them.
-- [ ] **M26 Pre-release review.** A fourth independent review of the release candidate;
-  every confirmed finding fixed with a regression test.
-- [ ] **M27 Release package.** LICENSE, version, `--version`, CHANGELOG, release notes, an
+  *Done (Oct 24):* both rebuild evade and battle attack; SNES rebuilds max HP and
+  defense, DS reads them stored. Native saves are consistent, so no converter change; a
+  stored value the source menu would not reproduce stays as stored (documented in the
+  operator guide and release notes).
+- [x] **M26 Pre-release review.** A fourth independent review of the release candidate;
+  every confirmed finding fixed with a regression test. *Done (Oct 24):* one finding,
+  fixed: a Blackbird recovery made on DS before export duplicated DS-only stash gear
+  on every round trip (`5af6b36`); 5,508 installed-wheel matrix conversions otherwise
+  clean.
+- [x] **M27 Release package.** LICENSE, version, `--version`, CHANGELOG, release notes, an
   end-user README quickstart, a navigable operator guide, and a package with only what a
   user needs; installed from the built wheel and run outside the checkout.
-- [ ] **M28 Cleanup pass 2.** Deeper dead-code and duplication removal, docs link check,
+  *Done (Oct 24):* 1.0.0 release candidate merged (`c305add`): 102 installed-wheel
+  corpus conversions byte-identical, installed release check complete.
+- [x] **M28 Cleanup pass 2.** Deeper dead-code and duplication removal, docs link check,
   experimental-profile review; every frozen release case keeps its bytes.
+  *Done (Oct 24):* merged `8f93296` (net −295 lines, 0 broken links of 1,579); profile
+  recommendations recorded; no profile ID removed.
 - [ ] **M29 Cross-platform run.** The manual CI workflow on Linux, macOS and Windows on
   the release candidate.
 

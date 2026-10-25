@@ -16,6 +16,9 @@
 - Add a browser page (`web/`, built by `scripts/build_web.py`) that runs the same
   wheel in the browser with Pyodide: no install, and save files never leave the
   computer. Outputs match the CLI byte for byte.
+- Warn on selected source or destination names outside the validated USA text
+  format, on CLI stderr, in JSON reports and in browser summaries. Region remains
+  unconfirmed; other regions, re-releases, revisions and ROM hacks are unverified.
 - Supported evidence: Chrono Trigger (USA) on SNES and Chrono Trigger (USA)
   (En,Fr) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
   format. See [declared versions](data/declared_versions.json) for exact hashes

@@ -91,3 +91,21 @@ directions, world and field.
 
 Sessions, screenshots and output saves belong to
 `local-data/runtime-probe/ngplus-unlock-20261025/work/`. No game-memory edits.
+
+## Version-name guard (October 25)
+
+- Question: do Japanese Super Famicom retail and sample ROMs, and Japanese DS,
+  write name bytes that establish region or only a different name encoding?
+- Start: a blank battery save on each owner-dumped ROM in `data/version_assets.json`.
+  Use ports 55860–55869 and sessions under
+  `local-data/runtime-probe/versions-20261025/guard/`.
+- Play: accept native default names, reach the first world-map save, save normally,
+  freeze, and reload when the format permits the harness identity check.
+- Pass rule: record the exact name bytes, header/settings and checksum observations;
+  compare with the USA corpus and ROM code before using any guard marker. A name
+  clue must warn without claiming a proven region. Record abandoned sessions too.
+
+- Result: no universal region marker established. JP retail default-name RAM and
+  a sample-ROM-written save demonstrate wrong USA decoding; all three sample
+  checksums pass. JP DS native formatted container and static tables establish shared markers.
+  Limits and stopped session records: `local-data/runtime-probe/versions-20261025/guard/report.md`.

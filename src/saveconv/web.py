@@ -197,6 +197,11 @@ def _plain_loss(field: str) -> str:
 def _plain_warning(warning: str) -> str:
     for prefix, text in (
         (
+            "Version check:",
+            "A selected save has names outside the validated USA text format. "
+            "Only the USA SNES and USA DS versions are validated; its region is unconfirmed.",
+        ),
+        (
             "No recorded world entrance for field map",
             "This save point has no recorded way out to the world map on DS; "
             "the DS keeps the destination's map position copies.",

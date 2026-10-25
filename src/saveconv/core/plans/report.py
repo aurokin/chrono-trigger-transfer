@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from importlib.resources import files
 from typing import Literal, TypedDict, cast
 
@@ -291,6 +291,18 @@ class ConversionReport:
             "runtime_crosswalk_validation": self.runtime_crosswalk_validation,
             "story": None if self.story is None else dict(self.story),
         }
+
+
+def with_input_warnings(report: ConversionReport, warnings: tuple[str, ...]) -> ConversionReport:
+    """Attach input diagnostics without changing a plan's writes or failure status."""
+
+    if not warnings:
+        return report
+    return replace(
+        report,
+        warnings=tuple(dict.fromkeys((*report.warnings, *warnings))),
+        status="warning" if report.status == "ok" else report.status,
+    )
 
 
 def _format_preserve_region(region: PreserveRegion) -> str:

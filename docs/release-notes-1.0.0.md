@@ -39,7 +39,13 @@ The evidence covers Chrono Trigger (USA) for SNES and Chrono Trigger (USA)
 (En,Fr) for DS. Exact ROM SHA-256 identities are in
 [declared_versions.json](../data/declared_versions.json); the converter itself
 reads save bytes, not ROMs, and does not detect the game's region or revision.
-Other regions, revisions and emulators remain unverified.
+Other regions, re-releases, revisions, ROM hacks and emulators remain unverified.
+Selected-input name encoding clues now produce a `Version check:` warning on
+CLI stderr, in JSON reports and in the browser summary. It names the source or
+destination and the affected fields, without blocking conversion or claiming a
+proven region. Unsupported custom names or edited data can also trigger it.
+Compatible-looking names cannot authenticate a USA save; some
+other versions write indistinguishable names and container markers.
 
 Qualified runtime evidence used RetroArch 1.22.2 (September 27, 2026 build),
 melonDS DS 1.2.0, and Snes9x 1.63 `fae2fea`, with exact hashes in that record.

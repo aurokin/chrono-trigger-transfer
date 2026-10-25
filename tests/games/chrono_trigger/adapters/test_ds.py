@@ -772,7 +772,8 @@ def test_adapter_downgrades_name_confidence_for_replacement_decodes() -> None:
 
     assert name_characters["Crono"] == "�"
     assert confidence["canonical.names"] == "provisional"
-    assert meta["warnings"] == ["unsupported DS Shift_JIS bytes rendered as replacement text"]
+    assert meta["warnings"][0] == "unsupported DS Shift_JIS bytes rendered as replacement text"
+    assert "DS names contain invalid Shift_JIS (Crono)" in meta["warnings"][1]
 
 
 def test_extract_ir_rejects_out_of_range_slot_index() -> None:

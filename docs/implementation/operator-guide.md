@@ -4,6 +4,22 @@ Convert one selected save slot in either direction. The default campaign profile
 carry the source's story, location, party and player state into an existing
 destination save. The `*.default` profiles keep the destination's story instead.
 
+## Supported versions
+
+Validated: **Chrono Trigger (USA)** for SNES and **Chrono Trigger (USA) (En,Fr)**
+for DS, with hashes in [declared versions](../../data/declared_versions.json).
+Other regions, re-releases, revisions and ROM hacks are unverified.
+
+A `Version check:` warning names the selected source or destination slot and the
+name fields that look different: bytes outside the USA SNES name table, invalid
+DS Shift_JIS, or Japanese-script DS names. The CLI prints it on stderr and puts
+it in the JSON report's `warnings`; the browser shows it in the summary. It is
+an encoding clue, not a region identification, and does not itself refuse a
+conversion. Unsupported custom names (including DS custom accent codes) or edited
+data can also trigger it. Check which game produced both inputs before proceeding. Names,
+language choices and shared container markers cannot reliably identify region;
+a run without warnings does not establish USA compatibility.
+
 ## Install and find the common path
 
 Requires Python 3.13+. Install a provided or locally built wheel in a virtual

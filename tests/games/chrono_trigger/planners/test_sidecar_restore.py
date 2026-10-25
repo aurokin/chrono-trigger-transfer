@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from saveconv.core.plans.conversion_plan import (
@@ -297,6 +299,23 @@ def test_a_stash_piece_given_back_on_snes_also_returns_to_the_bag() -> None:
     assert (values[f"{weapon}.ds_id"], values[f"{weapon}.count"]) == (0x005D, 1)
     assert plan.sidecar_restorations[0].status == "restored"
     assert "given back on SNES" in plan.sidecar_restorations[0].reason
+
+
+def test_a_stash_restore_already_in_the_template_also_returns_the_piece_to_the_bag() -> None:
+    """Without a planned 0x0BA write the output keeps the template's flags."""
+
+    template = bytearray(0x2800)
+    template[0x228 + 0x0BA] = 0x86
+    campaign = replace(
+        _plan(_write(_STASH, "u16le", 2, 0), *_entry_pair("weapon", 0, 0, 0)),
+        owned_field_groups=("campaign_story",),
+    )
+
+    plan = apply_sidecar_restoration(
+        campaign, source=_source(), entries=(_STASH_ENTRY,), key_template=bytes(template)
+    )
+
+    assert _values(plan)["canonical.inventory.weapon[0].ds_id"] == 0x005D
 
 
 def test_a_stash_piece_given_back_on_snes_without_a_free_bag_entry_is_reported() -> None:

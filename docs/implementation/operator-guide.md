@@ -291,6 +291,8 @@ merged back by OR, and the Arena of the Ages monster and DS-only area progress, 
 exactly ([rules](ds-history-validation.md)). Sub-second SNES time
 and other reported losses are not restorable.
 
+SNES → DS also captures validated bag order, including interspersed key items: a bound return sidecar puts surviving items back in that order, then new items in DS order, keeping the returning save's counts and membership (campaign and `*.default` profiles).
+
 - A real write with such values also writes `<--out name>.saveconv.sidecar.json`,
   e.g. `result.srm.saveconv.sidecar.json`
   ([schema](../../schemas/conversion-sidecar.schema.json)). If that file already

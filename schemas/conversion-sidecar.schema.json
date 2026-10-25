@@ -117,7 +117,30 @@
             "minLength": 1
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "field": { "enum": ["canonical.inventory.snes_bag_order", "canonical.inventory.snes_full_bag_order"] }
+              }
+            },
+            "then": {
+              "properties": {
+                "original_value": {
+                  "type": "string",
+                  "maxLength": 512,
+                  "pattern": "^([0-9a-f]{2})*$",
+                  "description": "Ordered SNES item IDs, one lower-case hex pair per ID; no counts or empty entries. snes_full_bag_order includes keys; the older snes_bag_order selects only ordinary items. Game validation requires distinct, supported IDs and a SNES-origin export."
+                },
+                "exported_value": {
+                  "const": "",
+                  "description": "DS category lists cannot encode the flat order; return restoration keeps played membership and counts."
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "story": {

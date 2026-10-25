@@ -25,6 +25,7 @@ from saveconv.games.chrono_trigger.inventory_merge import (
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import blocked_plan, planner_meta
+from saveconv.games.chrono_trigger.planners.snes_bag import capture_order
 
 _ORDINARY_INVENTORY_LAYOUT = tuple(entry for entry in INVENTORY_LAYOUT if entry[0] != "key_item")
 
@@ -138,6 +139,7 @@ class InventoryPlanner:
             meta=meta,
             owned_field_groups=(self.field_group,),
             writes=tuple(writes),
+            sidecar_captures=capture_order(source_ir),
             issues=tuple(issues),
             losses=tuple(losses),
             preserved_target_features=tuple(preserved),

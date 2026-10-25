@@ -11,15 +11,19 @@ from __future__ import annotations
 
 import json
 import os
-from collections import Counter
 from pathlib import Path
 from typing import Literal, cast
 
 import pytest
 
 from saveconv.core.errors import SaveconvError
-from saveconv.core.plans.conversion_plan import ConversionPlan
+from saveconv.core.plans.conversion_plan import ConversionPlan, SidecarCapture
 from saveconv.core.policies.mismatch_policy import compatible_policy
+from saveconv.core.sidecars.document import (
+    build_sidecar_document,
+    parse_sidecar_document,
+    sidecar_binding_problem,
+)
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.corpus import CorpusPoint, CorpusSave, load_corpus
 from saveconv.games.chrono_trigger.crosswalk import (
@@ -132,7 +136,8 @@ def _to_ds(
 
 
 def _to_snes(
-    source: CorpusSave, source_raw: bytes, template: CorpusSave, template_raw: bytes
+    source: CorpusSave, source_raw: bytes, template: CorpusSave, template_raw: bytes,
+    *, sidecar_entries: tuple[SidecarCapture, ...] = (),
 ) -> bytes:
     execution = DsToSnesDirection().execute_conversion(
         source_bytes=source_raw,
@@ -141,6 +146,7 @@ def _to_snes(
         target_slot=template.slot - 1,
         profile=get_write_target_profile("chrono_trigger.snes.campaign_experimental"),
         policy=compatible_policy(),
+        sidecar_entries=sidecar_entries,
     )
     assert _errors(execution.plan) == []
     assert execution.output_bytes is not None
@@ -251,34 +257,60 @@ def test_ds_world_save_converts_to_snes(point: CorpusPoint, which: _Template) ->
     )
 
 
-def _bag(slot: bytes, fmt: Literal["snes-raw", "ds-raw"]) -> Counter[tuple[int, int]]:
+def _ordered_bag(
+    slot: bytes, fmt: Literal["snes-raw", "ds-raw"] = "ds-raw"
+) -> list[tuple[int, int]]:
     inventory = inspect_inventory(slot, fmt)
-    return Counter((item["item_id"], item["count"]) for item in inventory["ordinary"])
-
-
-def _ordered_bag(ds_slot: bytes) -> list[tuple[int, int]]:
-    inventory = inspect_inventory(ds_slot, "ds-raw")
     return [(item["item_id"], item["count"]) for item in inventory["ordinary"]]
 
 
-@pytest.mark.parametrize("point", _WORLD, ids=lambda point: point.id)
-def test_snes_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> None:
-    source_raw = _file(point.snes)
+@pytest.mark.parametrize(
+    "source", [point.snes for point in _WORLD]
+    + [save for name, _, save in _UNPAIRED_SNES if name == "owner_snes_s1"],
+    ids=[point.id for point in _WORLD] + ["owner_snes_s1"],
+)
+def test_snes_round_trip_restores_story_bag_and_characters(source: CorpusSave) -> None:
+    source_raw = _file(source)
     early = _template("ds", "earliest")
-    forward = _to_ds(point.snes, source_raw, early, _file(early))
+    export = SnesToDsDirection().execute_conversion(
+        source_bytes=source_raw, source_slot=source.slot - 1,
+        target_bytes=_file(early), target_slot=early.slot - 1,
+        profile=get_target_profile("chrono_trigger.ds.campaign"),
+        policy=compatible_policy(), output_wrapper="raw", input_wrapper_hint="ds-raw",
+    )
+    forward = export.output_bytes
+    assert forward is not None
+    document = build_sidecar_document(
+        export.report.meta, export.report.sidecar_captures, export.export_lineage,
+        export.export_story,
+    )
+    sidecar = parse_sidecar_document(json.loads(json.dumps(document.to_dict())))
+    assert sidecar_binding_problem(
+        sidecar, game="chrono-trigger", source_format="ds-raw", target_format="snes-raw",
+        source_slot=early.slot - 1,
+        source_lineage=DsToSnesDirection().source_lineage(forward, early.slot - 1),
+    ) is None
     returned = _to_snes(
         CorpusSave("ds-raw", "local-data/forward", early.slot, "", "world"),
         forward,
-        point.snes,
+        source,
         source_raw,
+        sidecar_entries=sidecar.entries,
     )
-    original = point.snes.slot_bytes(source_raw)
-    back = snes.extract_slots(returned)[point.snes.slot - 1].data
+    original = source.slot_bytes(source_raw)
+    back = snes.extract_slots(returned)[source.slot - 1].data
 
     _assert_carries(
         extract_story_record(back, "snes-raw"), extract_story_record(original, "snes-raw")
     )
-    assert _bag(back, "snes-raw") == _bag(original, "snes-raw")
+    assert _ordered_bag(back, "snes-raw") == _ordered_bag(original, "snes-raw")
+    assert [(back[index], back[0x100 + index]) for index in range(256) if back[index]] == [
+        (original[index], original[0x100 + index]) for index in range(256) if original[index]
+    ]
+    if source.path == "local-data/corpus/incoming/owner-saves/Chrono Trigger (USA).srm":
+        assert back[:0x200] == original[:0x200]
+        assert [index for index, (before, after) in enumerate(zip(original, back, strict=True))
+                if before != after] == [0x5E3]
     assert snes.decode_character_stats(back) == snes.decode_character_stats(original)
 
 

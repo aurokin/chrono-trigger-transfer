@@ -21,6 +21,7 @@ from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import InventoryItem, InventoryState
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import planner_meta
+from saveconv.games.chrono_trigger.planners.snes_bag import capture_order
 
 # Reason of every key-item loss; the story-crossing planner matches it exactly.
 KEY_LOSS_REASON: Final[str] = "key items follow preserved template story state"
@@ -102,7 +103,9 @@ class SourceInventoryPlanner:
                 *_key_losses(source_state, target_state, expected_source),
                 *(_ds_only_loss(item) for item in dropped),
             ),
-            sidecar_captures=tuple(_ds_only_capture(item) for item in dropped),
+            sidecar_captures=(
+                *(_ds_only_capture(item) for item in dropped), *capture_order(source),
+            ),
             preserved_target_features=(
                 PreservedTargetFeature(
                     field="canonical.inventory.key_item",

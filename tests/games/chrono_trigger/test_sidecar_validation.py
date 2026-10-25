@@ -25,6 +25,8 @@ def _entry(field: str, original: str | int, exported: str | int = 0) -> SidecarC
         _entry("canonical.resources.save_count", 300, 255),
         _entry("canonical.progress.timer", 400_000, 359_999),
         _entry("canonical.names.epoch", "Epoch", "Epoch"),
+        _entry("canonical.names.characters.Crono", "éàçŒœ", "Crono"),
+        _entry("canonical.names.characters.Crono", "\uff23\uff48\uff52\uff4f\uff4e\uff4f", "Crono"),
         _entry("canonical.ds_history.arena_clock", 400_000, ""),
     ],
 )
@@ -108,7 +110,7 @@ def test_every_history_region_requires_its_exact_hex_length(field: str, size: in
     ("platform", "original", "exported"),
     [
         ("ds", "A\x00B", "Crono"),
-        ("ds", "x" * 11, "Crono"),
+        ("ds", "x" * 17, "Crono"),
         ("ds", "\U0001f600", "Crono"),
         ("snes", "A\x00B", "Crono"),
         ("snes", "x" * 6, "Crono"),

@@ -199,7 +199,8 @@ def _assert_vehicles(snes_slot: bytes, ds_slot: bytes) -> None:
 
 
 def _template(platform: Literal["snes", "ds"], which: _Template) -> CorpusSave:
-    point = _WORLD[0] if which == "earliest" else _WORLD[-1]
+    choose = min if which == "earliest" else max
+    point = choose(_WORLD, key=lambda point: point.counter)
     return point.snes if platform == "snes" else point.ds
 
 
@@ -536,7 +537,7 @@ def test_third_eye_evade_follows_each_platforms_cap() -> None:
     """Hardening review P2: native D6 Ayla (base evade 51) wearing the Third Eye has SNES
     evade 102 and DS evade 99; each direction writes its target menu's value."""
 
-    point = _CORPUS.points[-1]
+    point = next(point for point in _CORPUS.points if point.id == "srm_lavos_s1")
     snes_raw, ds_raw = _file(point.snes), _file(point.ds)
     adapter = snes.SnesSaveAdapter()
     ayla = adapter.extract_ir(adapter.parse(snes_raw), point.snes.slot - 1).canonical[

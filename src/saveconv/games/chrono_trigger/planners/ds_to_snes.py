@@ -113,8 +113,13 @@ class ReverseNamesPlanner:
             try:
                 encode_snes_name(normalized)
             except SnesAdapterError as exc:
-                reason = f"name cannot be represented in SNES: {exc}; preserving target name"
                 retained = _retained_name(target, index)
+                action = (
+                    f"keeping destination name {retained!r}; original DS name stored "
+                    "in the restoration file"
+                    if retained is not None else "original DS name is not written"
+                )
+                reason = f"SNES names allow at most five supported glyphs; {exc}; {action}"
                 losses.append(
                     PlanLoss(
                         field=field,

@@ -342,7 +342,7 @@ def test_keep_story_admits_source_without_campaign_story(fmt: StoryFormat, probl
 def test_display_normalization_does_not_change_saved_names() -> None:
     original = save("ds-raw", 0)
     encoded = "Ｍａｒｌｅ".encode("shift_jis")  # noqa: RUF001 — native DS full-width name
-    source = patch(original, {0xC98 + i: value for i, value in enumerate(encoded)})
+    source = patch(original, {0xC98 + i: value for i, value in enumerate(encoded.ljust(16, b"\0"))})
     slot = cast(list[dict[str, object]], web.inspect(source.raw, "source.sav")["slots"])[0]
     assert cast(list[str], slot["party"])[0] == "Marle"
     assert source.ir.canonical["names"]["characters"]["Crono"] == "Ｍａｒｌｅ"  # noqa: RUF001

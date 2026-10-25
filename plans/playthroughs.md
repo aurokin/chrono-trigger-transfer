@@ -109,3 +109,23 @@ Sessions, screenshots and output saves belong to
   a sample-ROM-written save demonstrate wrong USA decoding; all three sample
   checksums pass. JP DS native formatted container and static tables establish shared markers.
   Limits and stopped session records: `local-data/runtime-probe/versions-20261025/guard/report.md`.
+
+## European DS and French names (M32, October 25)
+
+- Source: USA native early, mid, late and New Game+ corpus saves; blank USA/EU
+  containers for native French naming. Sessions under
+  `local-data/runtime-probe/versions-20261025/m32/`, ports 55880–55889.
+- Questions: do USA/EU native French names persist all custom accented glyphs and
+  six-letter defaults after saving and fresh reload? Do USA/EU cross-loads retain
+  campaign state? Does SNES → EU DS → SNES continue the paired story?
+- Play: enter names with the native French keyboard; reach a world/save point;
+  save and freeze/reload. Seed EU early/mid/late/New Game+ from recorded USA native
+  ancestry, walk and save/reload; convert both directions and load/save/reload.
+  On converted EU play name-heavy dialogue and visit a DS-only area. The concrete
+  SNES source is corpus `eot_magic` (native `s12/frozen/end-of-time-spekkio.srm`);
+  the EU title Arena loads that converted slot and its native party dialogue.
+  The French native source also makes a DS → SNES → DS restoration-file trip;
+  its played return visits Gina at Crono's house for native French dialogue and a
+  menu-name check, then saves and freshly reloads all eight full name records.
+- Pass: exact name bytes after reload; classified mapped-state differences only;
+  no unexplained story, dialogue or save failure; sidecar restores the DS name.

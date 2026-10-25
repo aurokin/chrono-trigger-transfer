@@ -16,6 +16,7 @@ from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.games.chrono_trigger.adapters.ds import EPOCH_NAME_OFFSET, NAME_OFFSET, NAME_STRIDE
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
+from saveconv.games.chrono_trigger.ds_names import NAME_FIELD_LENGTH, encode_name
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import (
     blocked_plan,
@@ -77,7 +78,7 @@ class NamesPlanner:
                 space="slot",
                 field=f"canonical.names.characters.{name}",
                 offset=NAME_OFFSET + index * NAME_STRIDE,
-                length=10,
+                length=NAME_FIELD_LENGTH,
                 encoding="ds_name",
                 planner=self.field_group,
                 value_preview=character_names[name],
@@ -89,7 +90,7 @@ class NamesPlanner:
                 space="slot",
                 field="canonical.names.epoch",
                 offset=EPOCH_NAME_OFFSET,
-                length=10,
+                length=NAME_FIELD_LENGTH,
                 encoding="ds_name",
                 planner=self.field_group,
                 value_preview=names["epoch"],
@@ -150,9 +151,11 @@ class NamesPlanner:
 
 def _ds_name_problem(name: str) -> str | None:
     try:
-        encoded = name.encode("shift_jis")
+        encoded = encode_name(name)
     except UnicodeEncodeError:
         return "unsupported Shift_JIS character"
+    # Keep the SNES-to-DS representability policy unchanged. Longer native DS
+    # originals return through sidecar restoration into the full 16-byte write.
     if len(encoded) > 10:
         return f"encoded name exceeds 10 bytes ({len(encoded)})"
     return None

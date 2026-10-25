@@ -225,7 +225,10 @@ def apply_campaign_story(
             if loss.field != _SAVE_COUNT and loss.reason not in _PLATFORM_LIMIT_REASONS
         ),
     )
-    player = player_transfer_failure(guarded, target, profile, "Campaign story")
+    player = player_transfer_failure(
+        guarded, target, profile, "Campaign story",
+        allow_captured_names=source_format == "ds-raw" and template_format == "snes-raw",
+    )
     reasons = [*magic_failures, *([] if player is None else [player])]
     reasons.extend(_new_member_failures(carried, source, template))
     if reasons:

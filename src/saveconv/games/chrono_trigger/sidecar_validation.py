@@ -18,6 +18,7 @@ from saveconv.games.chrono_trigger.crosswalk import (
     snes_slot_equipment_to_ds,
     snes_to_ds_item,
 )
+from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
 from saveconv.games.chrono_trigger.planners import ds_history
 from saveconv.games.chrono_trigger.planners.ds_bag import DS_CATEGORIES
@@ -70,7 +71,7 @@ def _name(value: str, platform: str, label: str) -> None:
     try:
         if platform == "snes":
             encode_snes_name(value)
-        elif "\x00" in value or len(value.encode("shift_jis")) > NAME_TEXT_LENGTH:
+        elif "\x00" in value or len(encode_name(value)) > NAME_TEXT_LENGTH:
             raise ValueError("embedded terminator or name exceeds native byte capacity")
     except (SnesAdapterError, ValueError) as exc:
         raise SidecarError(

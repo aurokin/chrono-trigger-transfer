@@ -9,6 +9,7 @@ from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters.identity import has_japanese_script, name_warning
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
+from saveconv.games.chrono_trigger.ds_names import NAME_FIELD_LENGTH, decode_name
 from saveconv.games.chrono_trigger.household_state import build_household_state
 from saveconv.games.chrono_trigger.inventory_layout import (
     ACCESSORIES_MAX as ACCESSORIES_MAX,
@@ -114,7 +115,7 @@ JOINED_MASK_OFFSET: Final[int] = 0x0D41
 
 NAME_OFFSET: Final[int] = 0x0C98
 NAME_STRIDE: Final[int] = 16
-NAME_TEXT_LENGTH: Final[int] = 10
+NAME_TEXT_LENGTH: Final[int] = NAME_FIELD_LENGTH
 EPOCH_NAME_OFFSET: Final[int] = 0x0D08
 PARTY_OFFSET: Final[int] = 0x0D38
 PARTY_SIZE: Final[int] = 3
@@ -572,8 +573,7 @@ def decode_ds_text(text_bytes: bytes) -> str:
 def decode_ds_name(name_bytes: bytes) -> str:
     """Treat a nonempty ASCII blank spelling as the canonical empty name."""
 
-    name = decode_ds_text(name_bytes)
-    return name if name.strip(" ") else ""
+    return decode_name(name_bytes)
 
 
 def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:

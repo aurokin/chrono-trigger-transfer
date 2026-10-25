@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "status": "passed: static glyph map, native USA/EU French entry, saves, freeze/fresh reload and exact converter sidecar return",
+  "method": "ROM code trace to system.msg row 6 (both English/French columns identical), UTF8-decoded glyph indices to msgcmn.fnt +10C offset table; 2bpp glyphs rendered and visually identified. Neither ROM nor glyph images committed.",
+  "source_comparison": "local-data/runtime-probe/versions-20261025/eu/findings.json",
+  "field_length": 16,
+  "native_entry_limit": {
+    "English": 6,
+    "French": 6,
+    "evidence": "Shared English/French insertion paths clamp cursor to index 5; native French accepts six custom letters and its six-letter Chrono default."
+  },
+  "mapping": [
+    {
+      "code": "8502",
+      "unicode": "U+00C0",
+      "letter": "À",
+      "glyph_id": 104,
+      "font_offset": "0xeac",
+      "glyph_sha256": "f359f927c30237db12f3a0d6edbd65d81711189263ee8caa8a359c81cb3a14ea"
+    },
+    {
+      "code": "8503",
+      "unicode": "U+00C1",
+      "letter": "Á",
+      "glyph_id": 323,
+      "font_offset": "0x27e6",
+      "glyph_sha256": "687e1b3e9b841e5fefefbef3f3339c12677a1cafbb06a6a67efa637ed9cfb725"
+    },
+    {
+      "code": "8504",
+      "unicode": "U+00C2",
+      "letter": "Â",
+      "glyph_id": 95,
+      "font_offset": "0xdf0",
+      "glyph_sha256": "42f80402c1b63094bac574412d95798f19fad4a85fd0f730f64325f1e060c6d7"
+    },
+    {
+      "code": "8505",
+      "unicode": "U+00C4",
+      "letter": "Ä",
+      "glyph_id": 324,
+      "font_offset": "0x27fc",
+      "glyph_sha256": "19c0bfa1b09d05039abe1d1defd6abf89fbb3f113a391964a215b73d280d40e1"
+    },
+    {
+      "code": "8506",
+      "unicode": "U+00C7",
+      "letter": "Ç",
+      "glyph_id": 105,
+      "font_offset": "0xec2",
+      "glyph_sha256": "000fd9f96366de766dec9d0e4a9619904dcea11945ef029cd91547a428b29e9d"
+    },
+    {
+      "code": "8507",
+      "unicode": "U+00C8",
+      "letter": "È",
+      "glyph_id": 325,
+      "font_offset": "0x2812",
+      "glyph_sha256": "7e5a14910ec3c69add247e63bd5418a2df14e72a7ba14f9abe09c6731ec4eaf5"
+    },
+    {
+      "code": "8508",
+      "unicode": "U+00C9",
+      "letter": "É",
+      "glyph_id": 78,
+      "font_offset": "0xc84",
+      "glyph_sha256": "66a390c65b9cbdd68b36a08d20e54cb6f95ee090b5eb7bf94f5e804e90253ac0"
+    },
+    {
+      "code": "8509",
+      "unicode": "U+00CA",
+      "letter": "Ê",
+      "glyph_id": 115,
+      "font_offset": "0xf94",
+      "glyph_sha256": "0472cb92482882fb6d2e11765f495c3122575152e64e4887025232dcd615a27e"
+    },
+    {
+      "code": "850A",
+      "unicode": "U+00CB",
+      "letter": "Ë",
+      "glyph_id": 326,
+      "font_offset": "0x2828",
+      "glyph_sha256": "dba2b9ed688e71c142a550a71eb9d72fb948255c179403c4001756020b91112e"
+    },
+    {
+      "code": "850B",
+      "unicode": "U+00CC",
+      "letter": "Ì",
+      "glyph_id": 327,
+      "font_offset": "0x283e",
+      "glyph_sha256": "7115a3def8c8b2df929286ebbbd171498926562253dace6243fb48b12fb1d052"
+    },
+    {
+      "code": "850C",
+      "unicode": "U+00CD",
+      "letter": "Í",
+      "glyph_id": 328,
+      "font_offset": "0x284a",
+      "glyph_sha256": "44b5876399d6de07cb73a2e32b9b4d931428dc89b5d0f3b348cc972da82d14f8"
+    },
+    {
+      "code": "850D",
+      "unicode": "U+00CE",
+      "letter": "Î",
+      "glyph_id": 329,
+      "font_offset": "0x2856",
+      "glyph_sha256": "0b0819878b541d20839c6622492ce09428c4ff390cd74f2f0ef838466004f810"
+    },
+    {
+      "code": "850E",
+      "unicode": "U+00CF",
+      "letter": "Ï",
+      "glyph_id": 330,
+      "font_offset": "0x2862",
+      "glyph_sha256": "60ce7266dc97be83f57c556a65302c962b2135fc327ac49e288cc5261987909f"
+    },
+    {
+      "code": "850F",
+      "unicode": "U+00D1",
+      "letter": "Ñ",
+      "glyph_id": 331,
+      "font_offset": "0x286e",
+      "glyph_sha256": "1187925cb1dc34c17dc84d94568ba428fc2227b2cb3bd4d33860f6000edb4ef5"
+    },
+    {
+      "code": "8510",
+      "unicode": "U+00D2",
+      "letter": "Ò",
+      "glyph_id": 332,
+      "font_offset": "0x2884",
+      "glyph_sha256": "b4c34fc8e883be5733601b0d7f9f2b0a01743b346e63814db83d70e5427472cb"
+    },
+    {
+      "code": "8511",
+      "unicode": "U+00D3",
+      "letter": "Ó",
+      "glyph_id": 333,
+      "font_offset": "0x289a",
+      "glyph_sha256": "f634eafcb0e2302de1c16fcb96cd8581071f9652816b2585875cb5760f2cf8ea"
+    },
+    {
+      "code": "8512",
+      "unicode": "U+00D4",
+      "letter": "Ô",
+      "glyph_id": 116,
+      "font_offset": "0xfaa",
+      "glyph_sha256": "79125a9fd4158565d025ceb9caf9a9b96eedfa30e3ca073db9301d37a12b757f"
+    },
+    {
+      "code": "8513",
+      "unicode": "U+00D6",
+      "letter": "Ö",
+      "glyph_id": 334,
+      "font_offset": "0x28b0",
+      "glyph_sha256": "c6d169d9012fb8c0cf503ba464b698f6e001874c8f8f7260be7b9902e6153012"
+    },
+    {
+      "code": "8514",
+      "unicode": "U+00D9",
+      "letter": "Ù",
+      "glyph_id": 335,
+      "font_offset": "0x28c6",
+      "glyph_sha256": "9172014b9b541fd68fe76dd262b3c398098137d249052511d861bf213a2f302d"
+    },
+    {
+      "code": "8515",
+      "unicode": "U+00DA",
+      "letter": "Ú",
+      "glyph_id": 336,
+      "font_offset": "0x28dc",
+      "glyph_sha256": "7cbad2536c163bbeb14441ffb7f0a7e94c7650134fd848b726a00f8e98a59658"
+    },
+    {
+      "code": "8516",
+      "unicode": "U+00DB",
+      "letter": "Û",
+      "glyph_id": 337,
+      "font_offset": "0x28f2",
+      "glyph_sha256": "02a8cccc59a85c7c1452fd79d538194748e1ce72954c8d10074375529c9e548d"
+    },
+    {
+      "code": "8517",
+      "unicode": "U+00DC",
+      "letter": "Ü",
+      "glyph_id": 338,
+      "font_offset": "0x2908",
+      "glyph_sha256": "513cbc328bbe5c55e973518be0abfd189097fcc941289c472054c7faef117f40"
+    },
+    {
+      "code": "8518",
+      "unicode": "U+00DF",
+      "letter": "ß",
+      "glyph_id": 339,
+      "font_offset": "0x291e",
+      "glyph_sha256": "92201ac9e7f19258443943c58e3e3b88206fb0f7bf9a20a445d590e2d18953e0"
+    },
+    {
+      "code": "8519",
+      "unicode": "U+00E0",
+      "letter": "à",
+      "glyph_id": 60,
+      "font_offset": "0xb34",
+      "glyph_sha256": "18552c83755425fe834cd7e3367026d609433ff997284702c8abbe476dda3ac2"
+    },
+    {
+      "code": "851A",
+      "unicode": "U+00E1",
+      "letter": "á",
+      "glyph_id": 340,
+      "font_offset": "0x2934",
+      "glyph_sha256": "717fe1eb1d6010fc95d375e2df151fdd43fc0608ac1c8c848e00d63c3ee510c6"
+    },
+    {
+      "code": "851B",
+      "unicode": "U+00E2",
+      "letter": "â",
+      "glyph_id": 74,
+      "font_offset": "0xc2c",
+      "glyph_sha256": "e14eef7138c5618470dcaeba7a711486aa6e9ad1962b700b96be4c06cdd242a9"
+    },
+    {
+      "code": "851C",
+      "unicode": "U+00E4",
+      "letter": "ä",
+      "glyph_id": 341,
+      "font_offset": "0x294a",
+      "glyph_sha256": "c716f2502079603dc815daa0c2a751c535e44618fa6cf92e4caadcaf22f3784c"
+    },
+    {
+      "code": "851D",
+      "unicode": "U+00E7",
+      "letter": "ç",
+      "glyph_id": 84,
+      "font_offset": "0xd08",
+      "glyph_sha256": "32f2c7a193a495eba54ec179d7c2b9d5207c9e027ec0221bfbe479c4c5be74a1"
+    },
+    {
+      "code": "851E",
+      "unicode": "U+00E8",
+      "letter": "è",
+      "glyph_id": 59,
+      "font_offset": "0xb1e",
+      "glyph_sha256": "a815bc65540f600b10291b1acd0c619e5d4696fc9a12563b147ae72a1fde8fa2"
+    },
+    {
+      "code": "851F",
+      "unicode": "U+00E9",
+      "letter": "é",
+      "glyph_id": 25,
+      "font_offset": "0x86e",
+      "glyph_sha256": "a6b909aaf5e996284bb24f0aef610beb495e536c4c350aae45bf2ad82bb03342"
+    },
+    {
+      "code": "8520",
+      "unicode": "U+00EA",
+      "letter": "ê",
+      "glyph_id": 64,
+      "font_offset": "0xb6e",
+      "glyph_sha256": "a1b62e29c7f006231cd22a74d713dddd5fbb32e64d624d1753969d896208ad8c"
+    },
+    {
+      "code": "8521",
+      "unicode": "U+00EB",
+      "letter": "ë",
+      "glyph_id": 342,
+      "font_offset": "0x2960",
+      "glyph_sha256": "0fe299990c54aa7a3add57ec73b3221be5dc0e2148134aaeaa7fba4bb910701c"
+    },
+    {
+      "code": "8522",
+      "unicode": "U+00EC",
+      "letter": "ì",
+      "glyph_id": 343,
+      "font_offset": "0x2976",
+      "glyph_sha256": "fcf54d9c4b1dedef44f0d3c6806e10ca6727a0fa9c7767b46b55dddf79374e7c"
+    },
+    {
+      "code": "8523",
+      "unicode": "U+00ED",
+      "letter": "í",
+      "glyph_id": 124,
+      "font_offset": "0x1050",
+      "glyph_sha256": "74e75b9504e78de5274f007b1e5192f25b7f4150f440f11b8bb404b3849bf990"
+    },
+    {
+      "code": "8524",
+      "unicode": "U+00EE",
+      "letter": "î",
+      "glyph_id": 87,
+      "font_offset": "0xd4a",
+      "glyph_sha256": "b5b8d20bd9827571fd5bbd39ac4bc2a2363f914caa9d52fee00eed57f9d1d1f4"
+    },
+    {
+      "code": "8525",
+      "unicode": "U+00EF",
+      "letter": "ï",
+      "glyph_id": 109,
+      "font_offset": "0xf24",
+      "glyph_sha256": "a4743547117e1cd21b96bf348883392ad75566032f309937414809528ca515a9"
+    },
+    {
+      "code": "8526",
+      "unicode": "U+00F1",
+      "letter": "ñ",
+      "glyph_id": 344,
+      "font_offset": "0x2982",
+      "glyph_sha256": "e53d273ce6cb0f2aeb4a12eed1ed2b55f4337d0b7d502c55f1e0f7ec150e1f48"
+    },
+    {
+      "code": "8527",
+      "unicode": "U+00F2",
+      "letter": "ò",
+      "glyph_id": 345,
+      "font_offset": "0x2998",
+      "glyph_sha256": "147009a01da922cd723668abcef32090199f9c31a21df547d132a3537304d627"
+    },
+    {
+      "code": "8528",
+      "unicode": "U+00F3",
+      "letter": "ó",
+      "glyph_id": 346,
+      "font_offset": "0x29ae",
+      "glyph_sha256": "93dfc80127bce95899b686c9a3d450494b5ef1cad678af64455cd651fcc1af25"
+    },
+    {
+      "code": "8529",
+      "unicode": "U+00F4",
+      "letter": "ô",
+      "glyph_id": 79,
+      "font_offset": "0xc9a",
+      "glyph_sha256": "28a2cc3bc2692b1cf041556c8ed98fe9754ab62ef9320f0a4138e7fa9aadc723"
+    },
+    {
+      "code": "852A",
+      "unicode": "U+00F6",
+      "letter": "ö",
+      "glyph_id": 136,
+      "font_offset": "0x1144",
+      "glyph_sha256": "88f8d51b751ca08e9d439482d2d14b36d5b71ca2c0e13af21e0755ab551a14a8"
+    },
+    {
+      "code": "852B",
+      "unicode": "U+00F9",
+      "letter": "ù",
+      "glyph_id": 92,
+      "font_offset": "0xda4",
+      "glyph_sha256": "98ac0d6ad5ae24af68498b90aaaae4a142a2b0eee44892606a8fb32d7d5ce7d0"
+    },
+    {
+      "code": "852C",
+      "unicode": "U+00FA",
+      "letter": "ú",
+      "glyph_id": 129,
+      "font_offset": "0x10be",
+      "glyph_sha256": "6c18e49e4b51bd82fd2ded8929751218c62a11a67d48968cc3857cbaa53c58c4"
+    },
+    {
+      "code": "852D",
+      "unicode": "U+00FB",
+      "letter": "û",
+      "glyph_id": 99,
+      "font_offset": "0xe48",
+      "glyph_sha256": "8d922f5e9ddc3e6dba4894e1472c7b8b1a0e0b6d9c2c35d880ad2c6b903d2f6e"
+    },
+    {
+      "code": "852E",
+      "unicode": "U+00FC",
+      "letter": "ü",
+      "glyph_id": 347,
+      "font_offset": "0x29c4",
+      "glyph_sha256": "d7844cd3d11a2d172505ef254b6feaec92023caabdc6e686c044c7e073d672e0"
+    },
+    {
+      "code": "852F",
+      "unicode": "U+0152",
+      "letter": "Œ",
+      "glyph_id": 119,
+      "font_offset": "0xff6",
+      "glyph_sha256": "aab8ef5fb50b4903c9f661189e32a89ae0bce60d89b2f7cba0b3260644ca86b6"
+    },
+    {
+      "code": "8530",
+      "unicode": "U+0153",
+      "letter": "œ",
+      "glyph_id": 97,
+      "font_offset": "0xe1c",
+      "glyph_sha256": "5afba1b9cf05f9414251fc2ae54c36c0e968ec4e13f8e60570af2fdecec035c3"
+    }
+  ],
+  "spans": [
+    {
+      "image": "arm9",
+      "start": "0x203a074",
+      "end_exclusive": "0x203a0a8",
+      "purpose": "custom 8500..8530 -> system.msg row 6, index code-8500",
+      "sha256": "3d5fd0a7f8446344612ae556fe81a20a2cb31383512556e9097ac9d545fd0436",
+      "usa_eu_identical": true
+    },
+    {
+      "image": "arm9",
+      "start": "0x203d49c",
+      "end_exclusive": "0x203d4e4",
+      "purpose": "font glyph lookup via table at +10C and ASCII map at +0C",
+      "sha256": "bf3ea7cfcadfacacc7e6fddab567ef08c44890759205d7831942eb7882743127",
+      "usa_eu_identical": true
+    },
+    {
+      "image": "arm9_overlay12",
+      "start": "0x21267a8",
+      "end_exclusive": "0x2126818",
+      "purpose": "French keyboard page copies 100 bytes",
+      "sha256": "4b3297dc2353145f1049053908f52742738e1f7e494a6f091695b18bf7648004",
+      "usa_eu_identical": true
+    },
+    {
+      "image": "arm9_overlay12",
+      "start": "0x215449c",
+      "end_exclusive": "0x2154500",
+      "purpose": "native accent keyboard table",
+      "sha256": "dfa114ce10bb397bab23d358345a0e7a8dd9c526ca74963a7b8080c0218f38ec",
+      "usa_eu_identical": true
+    },
+    {
+      "image": "arm9_overlay12",
+      "start": "0x2125cd4",
+      "end_exclusive": "0x2125e10",
+      "purpose": "two-byte keyboard insertion at cursor, clamp index to 5",
+      "sha256": "c61dbd466776b2d3366d344704e92025f0f2ff09547f1a285c5e507aa2ceb4ba",
+      "usa_eu_identical": true
+    },
+    {
+      "image": "arm9_overlay12",
+      "start": "0x2125f14",
+      "end_exclusive": "0x2125f58",
+      "purpose": "confirm name copies complete 16-byte name record",
+      "sha256": "deba1ce8205f04ff2e8f06f1a9b7929942111e2669c654127d4f40ef940969c5",
+      "usa_eu_identical": true
+    }
+  ],
+  "files": [
+    {
+      "path": "msg/big/system.msg",
+      "sha256": "804ef4bd8c6d05ce82b1c85f2acfb9649b5c8f8945954cb3fb3a07503969ab44"
+    },
+    {
+      "path": "msg/big/msgcmn.fnt",
+      "sha256": "ededb72b595fd58127c4c49ed99419a1dd4dd76fec0d621a5564039cd20420cb"
+    }
+  ],
+  "native_keyboard": {
+    "rom": "Europe YQUP revision 0",
+    "firmware_language_option": "melonds_firmware_language = \"fr\"",
+    "palette_screenshot": {
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-native-fr/screenshots/0024-game-261025-153907.png",
+      "sha256": "60eaf85bada32d8b87d607ef78837802858eb2a692a666b900623161084b68c3"
+    },
+    "six_accent_name_screenshot": {
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-native-fr/screenshots/0025-game-261025-153954.png",
+      "sha256": "a8435ab086f047cc5bb09752a244e6cbdf57efb67f2c00f4cc572579308a38a7"
+    },
+    "observation": "French native keyboard shows the ROM glyph table. Native entry accepts six custom letters éèêëœç for Lucca; default Chrono is six full-width letters. Both ROMs write identical independently replayed French saves. All eight full records match after fresh reload."
+  },
+  "native_saves": [
+    {
+      "id": "eu_french03",
+      "region": "eu",
+      "version": "Europe YQUP revision 0",
+      "language": "French",
+      "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+      "slot": 1,
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "save_count": 2,
+      "provenance": "Native new game from erased cartridge, same recorded frame-exact native naming inputs replayed on each owner-dumped ROM. Complete eight-record fresh reload comparison is recorded in eu-french-qualified-result.json under the M32 scratch directory."
+    },
+    {
+      "id": "usa_french03",
+      "region": "usa",
+      "version": "USA YQUE revision 0",
+      "language": "French",
+      "path": "local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+      "slot": 1,
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "save_count": 2,
+      "provenance": "Native new game from erased cartridge, same recorded frame-exact native naming inputs replayed on each owner-dumped ROM. Complete eight-record fresh reload comparison is recorded in usa-french-qualified-result.json under the M32 scratch directory."
+    }
+  ],
+  "qualification": [
+    {
+      "region": "eu",
+      "source_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-french-replay",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-french-resave",
+      "reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-french-reload",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "boot": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "reload": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "all_eight_full_name_records_exact_after_reload": true,
+      "names": {
+        "characters": {
+          "Crono": "Ｃｈｒｏｎｏ",
+          "Marle": "Ｍａｒｌｅ",
+          "Lucca": "éèêëœç",
+          "Robo": "ＲｏＢｏ",
+          "Frog": "Ｇｒｅｎ",
+          "Ayla": "Ａｙｌａ",
+          "Magus": "Ｍａｇｕｓ"
+        },
+        "epoch": "Ｉｂｉｓ"
+      },
+      "qualified_reload_passed": true,
+      "qualification": "All regions exact except the eight documented native DS load-zeroed character bytes; all eight full name records exact."
+    },
+    {
+      "region": "usa",
+      "source_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/usa-french-replay",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/usa-french-resave",
+      "reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/usa-french-reload",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/usa-french-resave/frozen/native-french.sav",
+      "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+      "boot": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "reload": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "all_eight_full_name_records_exact_after_reload": true,
+      "names": {
+        "characters": {
+          "Crono": "Ｃｈｒｏｎｏ",
+          "Marle": "Ｍａｒｌｅ",
+          "Lucca": "éèêëœç",
+          "Robo": "ＲｏＢｏ",
+          "Frog": "Ｇｒｅｎ",
+          "Ayla": "Ａｙｌａ",
+          "Magus": "Ｍａｇｕｓ"
+        },
+        "epoch": "Ｉｂｉｓ"
+      },
+      "qualified_reload_passed": true,
+      "qualification": "All regions exact except the eight documented native DS load-zeroed character bytes; all eight full name records exact."
+    }
+  ],
+  "initial_attempts": "Original erased-cartridge freeze correctly refused an invalid erased header. Initial scripted save had only formatted the container; native first-use main-menu tutorial prevented the shortcut. Both frame-exact replays were retained, prompts handled explicitly, first populated native save checksum/count/names verified, then fresh process resave (count 1 -> 2) frozen and freshly reloaded. No states, cheats or memory writes."
+}

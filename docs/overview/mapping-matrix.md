@@ -11,6 +11,11 @@ SNES HP/MP/EXP offsets below agree with the
 with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) and
 [character planner](../../src/saveconv/games/chrono_trigger/planners/characters.py).
 
+Validated versions are USA SNES and USA/European DS (revision 0, English/French).
+The [M32 record](../implementation/european-ds-validation.md) carries the USA DS
+ROM evidence to EU by matching hashes and adds native corpus/load/play checks.
+Japanese versions, other revisions and ROM hacks remain unverified.
+
 ## Legend
 
 - **Implemented** — mapped by current code and supported by repository evidence;
@@ -27,7 +32,7 @@ with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) an
 | Party slot 1 | `0x580` | `0x0D38` | Implemented | Active IDs `00..06`; inactive IDs `80..86` retain identity. Only template active positions are reordered; the campaign profiles write the source's whole roster. |
 | Party slot 2 | `0x581` | `0x0D39` | Implemented | Same verified roster ordering as slot 1 |
 | Party slot 3 | `0x582` | `0x0D3A` | Implemented | Same verified roster ordering as slot 1 |
-| Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / ten Shift_JIS bytes; preserve individual unrepresentable template names with explicit loss |
+| Character names (7) | `0x5B0 + i*6` | `0x0C98 + i*16` | Implemented | Five SNES glyphs plus a terminator / full 16-byte DS record (six native English/French positions, Shift_JIS plus French accent codes); preserve individual unrepresentable template names with explicit loss and exact DS sidecar restoration |
 | Epoch name | `0x5B0 + 7*6` | `0x0D08` | Implemented | Treat as separate name field on DS |
 | Silver Points | `0x655` (u8) | `0x027A` (u8) | Campaign transfer (event buffer); `*.default` preservation; experimental transfer | Separate `silver_points_experimental` profiles own this byte only between reviewed early-fair world-save families, with complete player transfer and matching household state |
 | Cat Food | `0x662` (u8) | `0x0287` (u8) | Campaign transfer (event buffer); `*.default` preservation; experimental transfer | Only the opt-in `household_experimental` profiles write it, together with events `53/5D/5E`, between recorded families |

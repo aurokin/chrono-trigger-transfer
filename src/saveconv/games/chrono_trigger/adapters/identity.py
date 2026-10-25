@@ -6,7 +6,7 @@ names likewise cannot rule out a different region, a re-release or a ROM hack.
 """
 
 VERSION_WARNING_PREFIX = "Version check:"
-VALIDATED_VERSIONS = "Only Chrono Trigger (USA) SNES and (USA) (En,Fr) DS are validated."
+VALIDATED_VERSIONS = "Only Chrono Trigger (USA) SNES and (USA/Europe) (En,Fr) DS are validated."
 
 
 def name_warning(detail: str) -> str:

@@ -40,6 +40,7 @@ from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     apply_campaign_story,
 )
+from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT
 from saveconv.games.chrono_trigger.planners.displaced_gear import keep_displaced_gear
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
@@ -280,6 +281,7 @@ def _with_return_trip(
     template_slot: bytes | None,
     profile: CapabilityProfile,
     sidecar_entries: tuple[SidecarCapture, ...],
+    sidecar_story: SidecarStory | UnreadableSidecarStory | None,
 ) -> ConversionPlan:
     """Restore scalars before history so Arena timestamps use the final output clock.
 
@@ -298,10 +300,20 @@ def _with_return_trip(
         plan = apply_sidecar_restoration(
             plan, source=source_ir, entries=sidecar_entries,
             key_template=template_slot,
+            exported_stash_flags=_exported_stash_flags(sidecar_story),
         )
     if restore_history:
         plan = ds_history.merge(plan, cast(bytes, template_slot), history)
     return keep_displaced_gear(plan, target_ir)
+
+
+def _exported_stash_flags(story: SidecarStory | UnreadableSidecarStory | None) -> int | None:
+    """Event 0x0BA (Blackbird stash state) of the bound sidecar's source record, if any."""
+
+    if not isinstance(story, SidecarStory):
+        return None
+    events = story.origin.get("events", b"")
+    return events[FLAG_EVENT] if len(events) > FLAG_EVENT else None
 
 
 def _template_fit(
@@ -383,6 +395,7 @@ class SnesToDsDirection:
         source_slot_bytes: bytes | None = None,
         template_slot_bytes: bytes | None = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
+        sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> ConversionPlan:
         """Build a field-planner-driven plan from parsed source and target IR."""
 
@@ -413,7 +426,7 @@ class SnesToDsDirection:
                 ds_cycle_marker=ds_history.captured_marker(sidecar_entries),
             )
         return _with_return_trip(
-            plan, source, target, template_slot_bytes, profile, sidecar_entries
+            plan, source, target, template_slot_bytes, profile, sidecar_entries, sidecar_story
         )
 
     def build_plan_from_bytes(
@@ -427,6 +440,7 @@ class SnesToDsDirection:
         policy: ConversionPolicy,
         input_wrapper_hint: InputWrapperHint = None,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
+        sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> ConversionPlan:
         """Parse source/template bytes and return the unresolved conversion plan."""
 
@@ -448,6 +462,7 @@ class SnesToDsDirection:
             source_slot_bytes=extract_snes_slots(source_bytes)[source_slot].data,
             template_slot_bytes=template.raw_save.slots[target_slot].data,
             sidecar_entries=sidecar_entries,
+            sidecar_story=sidecar_story,
         )
 
     def source_lineage(self, source_bytes: bytes, source_slot: int) -> dict[str, int]:
@@ -524,6 +539,7 @@ class SnesToDsDirection:
             source_slot_bytes=source_slot_bytes,
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
+            sidecar_story=sidecar_story,
         )
         resolved = resolve_conversion_plan(
             plan,

@@ -29,7 +29,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
 from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT
 from saveconv.games.chrono_trigger.equipment_stats import DERIVED_FIELDS, INPUT_FIELDS, derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT, returned
+from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT, live, returned
 from saveconv.games.chrono_trigger.planners.ds_bag import Placement, place, place_preserved_key
 from saveconv.games.chrono_trigger.story_state import EVENTS_OFFSET
 
@@ -186,15 +186,21 @@ _STASH_PREFIX = "canonical.progress.blackbird_stash["
 
 
 def _restore_stash(
-    plan: ConversionPlan, entry: SidecarCapture, template: bytes | None
+    plan: ConversionPlan,
+    entry: SidecarCapture,
+    template: bytes | None,
+    exported_flags: int | None,
 ) -> tuple[tuple[PatchWrite, ...], SidecarRestorationStatus, object, str]:
     """Return a DS-only Blackbird stash piece that SNES left empty, while the returning
     plan still writes that piece as empty.
 
     The stash keeps its pieces after the restore, so the piece always goes back there. If
-    the gear was already given back on SNES, the restore equipped an empty slot instead, so
-    the piece also goes to the first free bag entry of its category (who holds that party
-    slot afterwards is unknown, and weapons are character-specific)."""
+    the gear was still confiscated at export (``exported_flags``, event 0x0BA of the bound
+    sidecar's source) and has been given back on SNES since, the restore equipped an empty
+    slot instead, so the piece also goes to the first free bag entry of its category (who
+    holds that party slot afterwards is unknown, and weapons are character-specific). A
+    restore that happened before export already left the piece in the source's bag or
+    gear, which return separately."""
 
     part = entry.field.rpartition(".")[2]
     targets = [write for write in plan.writes if write.field == entry.field]
@@ -209,7 +215,10 @@ def _restore_stash(
         replace(write, value_preview=entry.original_value) if write.field == entry.field else write
         for write in plan.writes
     )
-    if not _stash_returned(writes, template):
+    given_back_on_snes = (
+        exported_flags is not None and live(exported_flags) and _stash_returned(writes, template)
+    )
+    if not given_back_on_snes:
         return writes, "restored", returning, "DS-only stash piece returned to the Blackbird stash"
     writes, placement = place(writes, cast(int, entry.original_value), 1, stack=True)
     if placement not in ("placed", "stacked"):
@@ -238,6 +247,7 @@ def _restore_entry(
     source: ChronoTriggerIr,
     entry: SidecarCapture,
     key_template: bytes | None,
+    exported_stash_flags: int | None,
 ) -> tuple[tuple[PatchWrite, ...], SidecarRestoration]:
     def outcome(
         status: SidecarRestorationStatus, returning: object, reason: str
@@ -255,7 +265,9 @@ def _restore_entry(
         writes, status, reason = _restore_ds_only(plan, entry, key_template)
         return writes, outcome(status, 0, reason)
     if entry.field.startswith(_STASH_PREFIX):
-        writes, status, returning, reason = _restore_stash(plan, entry, key_template)
+        writes, status, returning, reason = _restore_stash(
+            plan, entry, key_template, exported_stash_flags
+        )
         return writes, outcome(status, returning, reason)
     if gear := _gear_field(entry.field):
         writes, status, returning, reason = _restore_gear(plan, source, entry, *gear)
@@ -303,6 +315,7 @@ def apply_sidecar_restoration(
     source: ChronoTriggerIr,
     entries: tuple[SidecarCapture, ...],
     key_template: bytes | None = None,
+    exported_stash_flags: int | None = None,
 ) -> ConversionPlan:
     """Offer bound sidecar entries to a return-trip plan and record each outcome.
 
@@ -311,6 +324,8 @@ def apply_sidecar_restoration(
     field. A restored field now carries its original value, so this hop's
     capture and derivation assumption for it no longer describe the export and
     are dropped; the next sidecar then reflects what was actually written.
+    ``exported_stash_flags`` is event 0x0BA of the sidecar's source record, when the
+    sidecar has one; without it no Blackbird stash piece is added to the bag.
     """
 
     # Only campaign ownership permits adding writes to a preserved equivalent key list.
@@ -318,7 +333,9 @@ def apply_sidecar_restoration(
         key_template = None
     restorations: list[SidecarRestoration] = []
     for entry in entries:
-        writes, restoration = _restore_entry(plan, source, entry, key_template)
+        writes, restoration = _restore_entry(
+            plan, source, entry, key_template, exported_stash_flags
+        )
         plan = replace(plan, writes=writes)
         restorations.append(restoration)
     restored = {item.field for item in restorations if item.status == "restored"}

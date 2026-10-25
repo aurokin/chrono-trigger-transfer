@@ -55,11 +55,16 @@ class Translation:
     dropped: dict[tuple[int, str], int] = field(default_factory=dict[tuple[int, str], int])
 
 
+def live(flags: int) -> bool:
+    """Whether event 0x0BA ``flags`` say the gear is confiscated and not yet given back."""
+
+    return bool(flags & 0x01) and not flags & 0x80
+
+
 def returned(flags: int) -> bool:
     """Whether event 0x0BA ``flags`` say the restore already gave the gear back."""
 
-    live, restored = _FLAGS[1] & 0x01, _FLAGS[1] & 0x80
-    return bool(flags & restored) and not flags & live
+    return bool(flags & 0x80) and not flags & 0x01
 
 
 def written(record: StoryRecord) -> bool:

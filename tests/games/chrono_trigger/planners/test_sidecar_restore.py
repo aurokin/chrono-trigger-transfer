@@ -280,6 +280,8 @@ def test_a_ds_only_stash_piece_returns_while_the_stash_still_holds_it_empty(
 
 
 # Event 0x0BA after the Blackbird restore: bit 0 clear, bit 7 set (P1b's SNES save: 0x86).
+# The same event when the sidecar was exported from the cell: confiscated, not given back.
+_LIVE = 0x01
 _RETURNED = PatchWrite("slot", "flags", 0x228 + 0x0BA, 1, "u8", "campaign_story", 0x86)
 
 
@@ -291,6 +293,7 @@ def test_a_stash_piece_given_back_on_snes_also_returns_to_the_bag() -> None:
         _plan(_RETURNED, _write(_STASH, "u16le", 2, 0), *_entry_pair("weapon", 0, 0, 0)),
         source=_source(),
         entries=(_STASH_ENTRY,),
+        exported_stash_flags=_LIVE,
     )
 
     values = _values(plan)
@@ -319,6 +322,7 @@ def test_stash_recovery_uses_the_planned_flag_before_the_preserved_template(
         source=_source(),
         entries=(_STASH_ENTRY,),
         key_template=bytes(template),
+        exported_stash_flags=_LIVE,
     )
 
     values = _values(plan)
@@ -330,11 +334,34 @@ def test_stash_recovery_uses_the_planned_flag_before_the_preserved_template(
 
 def test_a_stash_piece_given_back_on_snes_without_a_free_bag_entry_is_reported() -> None:
     plan = apply_sidecar_restoration(
-        _plan(_RETURNED, _write(_STASH, "u16le", 2, 0)), source=_source(), entries=(_STASH_ENTRY,)
+        _plan(_RETURNED, _write(_STASH, "u16le", 2, 0)),
+        source=_source(),
+        entries=(_STASH_ENTRY,),
+        exported_stash_flags=_LIVE,
     )
 
     assert _values(plan)[_STASH] == 0
     assert plan.sidecar_restorations[0].status == "unrepresentable"
+
+
+@pytest.mark.parametrize("exported", [0x86, None])
+def test_a_stash_already_given_back_before_export_adds_nothing_to_the_bag(
+    exported: int | None,
+) -> None:
+    """Release review R2-01: after a restore on DS the pieces are already in the source's
+    bag or gear; adding stash copies duplicated them on every round trip. Without the
+    sidecar's source record (older sidecars) nothing is added either."""
+
+    plan = apply_sidecar_restoration(
+        _plan(_RETURNED, _write(_STASH, "u16le", 2, 0), *_entry_pair("weapon", 0, 0, 0)),
+        source=_source(),
+        entries=(_STASH_ENTRY,),
+        exported_stash_flags=exported,
+    )
+
+    values = _values(plan)
+    assert values[_STASH] == 0x005D  # the stash history still returns
+    assert values["canonical.inventory.weapon[0].count"] == 0
 
 
 def test_a_ds_only_stash_piece_is_not_restored_when_the_stash_is_not_written() -> None:

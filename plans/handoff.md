@@ -52,5 +52,6 @@ under 80 lines. Dated handoffs from before the process change are in
   from the bag was not played.
 - Uncapped Gold Earring bonus and Third Eye dodge rate in battle not played.
 - New Game+ title screen and later opening with `0x060=00` not played.
-- Reports record absolute file paths (shared reports reveal home folder names).
+- Reports record absolute file paths; the user is fine with that for now (Oct 24) and
+  may ask to clean it up later.
 - No native Windows run of recent fixes; CI is manual-only.

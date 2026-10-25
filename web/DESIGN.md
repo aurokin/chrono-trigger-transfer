@@ -1,0 +1,239 @@
+# Browser page design
+
+The page lets a player continue a Chrono Trigger playthrough on the other version
+(SNES ↔ Nintendo DS) without installing anything. It is a static page: HTML, one
+stylesheet, one script, and the converter running in the browser through the engine
+contract (`window.SaveEngine`). Saves are read into memory and results are offered as
+downloads; nothing is uploaded.
+
+Files: `index.html` (structure and static copy), `styles.css` (all visuals), `app.js`
+(state, rendering, engine calls), `mock-engine.js` (fake engine for design review),
+`assets/favicon.svg`. No framework, no web fonts, no third-party requests of its own.
+
+Preview locally: `cd web && python3 -m http.server 8731`, then open
+`http://127.0.0.1:8731/index.html?mock=1`. The preview banner has buttons that load
+sample files for every state.
+
+## Principles
+
+1. **One screen, three steps.** Choose saves → convert → download and check. Every step
+   stays visible; nothing is hidden behind a wizard.
+2. **Say what will happen before it happens.** A plan sentence above the Convert button
+   names the slots and files in plain words.
+3. **Never surprise the player about their files.** Inputs are never changed, the output
+   is a new download, and the slot that gets replaced is always chosen by the player.
+4. **Explain every refusal where it happens.** An unusable slot says why on its own card;
+   a missing step is named next to the button; a refusal shows the converter's plain
+   message first and the technical detail behind a disclosure.
+5. **Calm, not clever.** The time-travel theme lives in the masthead art, the step
+   timeline and the brass/indigo palette. The controls stay ordinary.
+
+## Flow
+
+```
+Masthead (what it is, three assurances)
+Engine status (loading → ready, or error)
+1 Choose your saves
+   [Continue from]  →  [Continue on]       each: drop/pick → file card → 3 slot cards
+   Swap files; same-version error below the pair
+2 Convert
+   More options (collapsed): keep destination story · unlock New Game+ · restoration file
+   Plan sentence / "Still needed: …"        [Convert to DS|SNES]
+3 Result (appears after converting; focus moves to its heading)
+   Success: download save · restoration file callout · what moved · what couldn't move ·
+            notes · check it in the game · technical report · convert another
+   Failure: plain message · "Nothing was written" · technical detail · convert another
+Footer: manual, release notes, validated versions, non-affiliation, MIT license, version
+```
+
+The direction is never asked for: it follows from the two files' platforms (shown as
+"SNES → DS" between the panels). "Swap files" fixes files put in the wrong boxes.
+
+## States
+
+| Area | State | What the player sees |
+|---|---|---|
+| Engine | loading | Status card with a slow progress bar: "Getting the converter ready. The first visit takes a few seconds; you can choose your files now." Stage text changes once to "Almost ready: setting up the converter." |
+| Engine | ready | The card collapses to one muted line with a green dot: "Converter ready. Everything runs here on your computer." |
+| Engine | error | Red card: cannot start, check the connection, reload; saves are never sent anywhere. "Technical detail" disclosure with the error. Also used when `engine.js` is missing. |
+| Panel | empty | Dashed drop zone: "Choose a save file or drop it here", accepted extensions. |
+| Panel | picked while loading | File card with a "Reading…" badge and three skeleton slot cards: "The slots appear as soon as the converter is ready." Inspection starts automatically when the engine is ready. |
+| Panel | read | Platform badge (SNES / DS, plus "DeSmuME .dsv"), file name, Change; three slot cards and a summary ("1 of 3 slots can be used."). |
+| Panel | wrong type | "Not a save file. Choose a file ending in .srm (SNES), .sav or .dsv (DS)." Checked before the engine is involved. |
+| Panel | unreadable | "Can't use this file." + the engine's `error`. |
+| Pair | same version | Under both panels: "Both files are SNES saves. The save to continue on must come from the other version (DS)." Convert stays unavailable. |
+| Slot | usable | Slot number, place (World map / Save point), party with initial marks, Level, Time, Chapter (when known), flags "New Game+", "Finished the game". Radio check top right. |
+| Slot | selected | Brass border, tinted background, filled check. |
+| Slot | unusable | Dashed border, ✕ and a reason: "Empty." / "Empty. Make a normal in-game save in this slot first." (destination) / "Can't be read: this slot's data is damaged." / "Not saved on the world map or at a save point. Load it in the game, save at one of those, then choose the file again." / else the engine's `campaignSource.problems`. |
+| Convert | not ready | Button looks unavailable (`aria-disabled`, dashed) and the plan lists what is missing: "Still needed: the save to continue on and a slot to put the playthrough in." Pressing it moves focus to the first missing control. |
+| Convert | waiting | "Waiting for the converter to read chrono.srm." or "Everything is chosen. Waiting for the converter to finish getting ready…" |
+| Convert | ready | "Continue **slot 1** of chrono.srm on the DS version, in **slot 1** of chrono-ds.sav. You'll get a new copy to download; your files stay as they are." plus chosen options. Button "Convert to DS". |
+| Convert | busy | Spinner, "Converting…", file inputs and options disabled. |
+| Result | success | See below. |
+| Result | refusal | "This save couldn't be converted", the engine's `error`, "Nothing was written, and your files are unchanged.", `detail` under "Technical detail". |
+| Any | input changed after a result | The result disappears (its download links are revoked) so a stale file can't be downloaded for different settings. |
+
+### Success result
+
+- Title "Ready to continue on DS" and one sentence naming the new file's slot and source.
+- Primary "Download converted save" with file name and size.
+- When a restoration file was produced, a brass callout: "Also download the restoration
+  file. It holds what the SNES version can't, listed below. Keep it in the same folder as
+  the converted save. If you ever bring this playthrough back to DS, add it under
+  'More options'."
+- **What moved**: chips from `summary.transferred` (known keys get friendly labels, unknown
+  keys are shown capitalized).
+- **What couldn't move**: `summary.losses` (what + detail), or "Nothing. Everything moved
+  has a place in the DS version."
+- **Notes** (only when there are any): `summary.warnings`; New Game+ outcome when requested;
+  restoration file used / not used with its reason.
+- **Check it in the game**: back up the file being replaced and put the new one in its
+  place; load slot N; check chapter, place, party, equipment and items; save normally and
+  reload; keep originals for a while.
+- "Download the technical report (JSON) — useful if you report a problem."
+- "Convert another save" resets the page and returns focus to step 1.
+
+## Options
+
+Collapsed by default under "More options — Most players don't need these". When closed,
+a brass "N selected" count shows that something inside is on.
+
+- **Keep the destination's story** → `keepDestinationStory`. Help text explains the
+  normal behavior (whole playthrough moves) against this one (characters, levels,
+  techniques, equipment, items and gold move; the destination keeps its chapter, place and
+  party members).
+- **Unlock "New Game +" on the title screen** → `unlockNewGamePlus`. Help text separates
+  the playthrough's own New Game+ progress (always moves) from the title-screen choice
+  (file-level). A note appears when it will have no effect: the chosen source slot has not
+  finished the game, or the destination already shows the choice. It stays selectable;
+  the engine's `newGamePlus.reason` is reported in the result.
+- **Restoration file, for a return trip** → `sidecar`. Explains where the file came from
+  (`.saveconv.sidecar.json`, saved alongside an earlier conversion). Dropping a `.json`
+  file on either save panel also attaches it here and opens the options.
+
+## Engine integration
+
+- `?mock=1` loads `mock-engine.js` and uses `window.MockSaveEngine`; a "Preview mode"
+  banner says the data is fake and offers sample files.
+- Otherwise `app.js` uses `window.SaveEngine` if a script already defined it, else loads
+  `engine.js` next to the page. If that fails, the engine error state is shown. **The mock
+  is never a silent fallback**: a fake engine must not hand a player a fake save. (The
+  contract also mentions using the mock "when the real engine is absent"; this follows the
+  stricter brief.)
+- `load(onProgress)` starts immediately on page load; files can be chosen meanwhile.
+- `inspect` runs per file once the engine is ready; a file replaced or swapped during
+  inspection is tracked by identity so a late answer can't land in the wrong panel.
+- `convert` receives exactly the contract's request. Thrown exceptions become a refusal
+  with the stack as technical detail.
+- Downloads are `Blob` object URLs with the engine's file names, revoked when the result
+  is cleared.
+
+### Mock scenarios
+
+Platform comes from the extension. Words in the file name select the scenario:
+`finished` (finished game, New Game+), `refuse` (convert refusal), `empty` (all slots
+empty), `unreadable` (inspect fails); a restoration file whose name contains `other` is
+ignored. `mockdelay=<ms>` sets the fake load time, `mockfail=1` makes loading fail.
+
+## Layout
+
+- Max width 68rem. Masthead: text left, gate art right. Step headings sit on a dotted
+  vertical timeline with numbered brass rings.
+- Desktop (> 52rem): panels side by side with a 6.5rem direction column between them.
+- Tablet/phone (≤ 52rem): panels stack; the direction arrow turns downward and sits in a
+  row with the swap link. ≤ 40rem: the timeline rail is dropped, markers sit above
+  headings, the gate art shrinks above the title, the Convert button is full width.
+
+## Visual system
+
+- **Type:** system UI sans for everything functional; a system old-style serif stack
+  (Iowan Old Style, Palatino, Georgia) for display headings and slot numbers. No web fonts.
+- **Colour:** light = parchment (#f5f0e6) and ink indigo (#2f2a7a) with brass (#8f5d00);
+  dark = deep night (#0e1020) with amber (#f2b84b) and periwinkle lines. SNES badge violet,
+  DS badge teal; both always carry text, never colour alone. Tokens live in `:root` and
+  the dark-scheme block; components use only tokens.
+- **Art:** one inline SVG "gate": tick ring, dashed rotating ring (90 s per turn, stopped
+  under reduced motion), a tilted dotted orbit with two diamond "eras", clock hands. Drawn
+  for this page; no game sprites, logos, screenshots, fonts or music.
+- **Party marks:** a circle with the member's initial, coloured from a small palette by
+  name. Custom names work; nothing pretends to be a character portrait.
+
+## Accessibility (WCAG 2.2 AA)
+
+- Landmarks: skip link to the steps, `header`, `main`, `footer`, preview `aside`.
+  Headings h1 → h2 per step → h3 per panel/result block.
+- File pickers are real `<input type="file">` elements, visually hidden but focusable;
+  the drop zone (or the "Change" link once a file is chosen) shows the focus ring. Their
+  accessible names change to "Change the save to continue from (now chrono.srm)".
+- Slot cards are native radios inside a `fieldset`/`legend`; arrow keys move between
+  usable slots. Unusable slots are disabled radios whose label includes the reason, and
+  the group's note summarises how many can be used. Cards are rebuilt only when a file's
+  contents change, so keyboard focus survives selection.
+- Convert uses `aria-disabled` rather than `disabled` so it stays reachable and its
+  `aria-describedby` plan explains what is missing.
+- Live regions: engine stage changes (`role=status`, at most three messages); a polite
+  announcer for "chrono.srm: SNES save. 1 of 3 slots can be used." and swaps; panel and
+  pair errors use `role=alert`. After converting, focus moves to the result heading.
+- Contrast and target size: axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice) reports
+  no violations in six key states, light and dark. Links and small buttons have 24px
+  minimum targets. Focus rings are 3px with offset in both schemes.
+- `prefers-reduced-motion` stops all animation; `forced-colors` keeps the selected slot and
+  unavailable button distinguishable.
+
+## Copy deck
+
+Voice: second person, plain words, short sentences, no jargon on the main path ("restoration
+file", not "sidecar"; "the save to continue on", not "template").
+
+| Place | Copy |
+|---|---|
+| Eyebrow | SNES ⇄ Nintendo DS |
+| Title | Chrono Trigger Save Transport |
+| Lede | Carry your playthrough to the other version of the game and keep playing where you left off. |
+| Assurances | Your saves never leave this computer. Nothing is uploaded. · Your files are never changed. You download a new copy. · Keep a backup of your saves anyway. |
+| Step 1 | Choose your saves — Save in the game on the world map or at a save point, close the emulator, then pick the two files. SNES saves end in .srm; DS saves end in .sav or .dsv. |
+| Source panel | Continue from — The save you have been playing, from either version. Legend: Which slot do you want to continue? |
+| Destination panel | Continue on — A save from the other version. The slot you choose must hold a normal in-game save (an empty slot can't be used). It is replaced in the new copy; the other slots stay as they are. Legend: Which slot should the playthrough go into? |
+| Step 2 | Convert; More options — Most players don't need these |
+| Keep story | Keep the destination's story — Moves your characters, their levels, techniques and equipment, your items and gold, but keeps the destination slot's own chapter, place and party members. Normally the whole playthrough moves. |
+| New Game+ | Unlock "New Game +" on the title screen — Your playthrough's own New Game+ progress always moves. This also adds the "New Game +" choice to the destination file's title screen, which normally appears only after finishing the game on that file. It only takes effect when the slot you continue from has finished the game. |
+| Restoration | Restoration file, for a return trip — Bringing a playthrough back to the version it came from? Add the restoration file that was saved alongside that earlier conversion (its name ends in .saveconv.sidecar.json). It puts back what the other version couldn't hold, such as DS-only items. |
+| Engine error | The converter couldn't start. Check your internet connection and reload the page. (The first visit downloads the converter itself; your saves are never sent anywhere.) |
+| Footer | Need more detail? Read the full manual and the release notes (what is supported and what is not yet verified). · Validated with Chrono Trigger (USA) on SNES and Chrono Trigger (USA) (En,Fr) on DS. Other regions are untested. Emulator save states are not supported, only in-game saves. · A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. MIT license · Version 1.0.0 |
+
+State-specific strings are in the States table above and in `app.js` next to the code
+that shows them. Engine messages (`error`, `problems`, `losses`, `warnings`, `reason`) are
+shown verbatim; the page adds framing only.
+
+## Decisions and rejected alternatives
+
+- **Single page, not a wizard.** Players need to see both files' slots together to choose
+  well, and a refusal often sends them back to step 1. A wizard would hide that context.
+- **Direction inferred, not chosen.** A direction toggle invites contradictions with the
+  files. Inference plus a same-version error and a Swap link covers mistakes.
+- **No auto-selected destination slot.** That slot is replaced; choosing it is the
+  player's decision even when only one is usable. The source slot is preselected when
+  exactly one is usable.
+- **Keep the New Game+ option enabled with a note**, rather than disabling it, because the
+  converter's own rule decides and reports the outcome; disabling would hide that rule.
+- **Mock only with `?mock=1`.** Rejected the contract's silent fallback (see above).
+- **No dry-run step.** The CLI previews before writing to protect files on disk; here the
+  output is always a new download, so convert-then-review gives the same safety in one step.
+- **No theme toggle.** Following the system scheme is enough and avoids storing state.
+- **No external fonts or icon sets.** System stacks look native everywhere and keep the
+  page private and fast; the few icons are CSS shapes.
+- **Rejected pixel-art styling.** It would read as imitating the game's sprites.
+
+## Open points for the engine and lead
+
+- Footer links point to the GitHub repository (`aurokin/chrono_trigger_transfer`, master).
+  They only work if that repository is public at release; otherwise ship the manual and
+  release notes alongside the page and change the links.
+- `engine.js` is loaded by `app.js`, not by a `<script>` tag, so the engine file only needs
+  to define `window.SaveEngine` and start work in `load()`.
+- Reverse input from a `.dsv`: the CLI expects raw bytes for `ds-to-snes`. The page accepts
+  `.dsv` in either box; the engine should unwrap it or refuse with a plain message.
+- Source usability uses `campaignSource.ok` even with "Keep the destination's story" on.
+  If the default profile accepts slots the campaign profile refuses, the engine should say
+  so (for example by reporting a separate flag) and the page can relax the check.
+- `location` values other than `"world"` and `"save point"` are shown as "Elsewhere".

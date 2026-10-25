@@ -1,0 +1,23 @@
+# Changelog
+
+## 1.0.0 — release candidate (October 24, 2026)
+
+- Continue the shared Chrono Trigger campaign between SNES and Nintendo DS in
+  either direction, from world-map and save-point saves through the final battle
+  (`D6`), including a New Game+ playthrough. Patch one selected destination slot;
+  preserve the other slots and unowned bytes.
+- Transfer story, location, party, characters, techniques, equipment, resources
+  and shared inventory. Keep restorable platform-only values in a JSON sidecar
+  for the return trip. Optional profiles retain the destination's story.
+- Supported evidence: Chrono Trigger (USA) on SNES and Chrono Trigger (USA)
+  (En,Fr) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
+  format. See [declared versions](data/declared_versions.json) for exact hashes
+  and qualified emulator versions.
+- Complete milestones M1–M23: corpus differential comparisons, load/save/fresh
+  reload checks, targeted gameplay through endings and DS-only return trips,
+  independent reviews and hardening. The frozen offline release check records
+  1,040 passes, zero failures and zero unavailable cases. These byte comparisons
+  do not establish every possible gameplay route; see
+  [release notes](docs/release-notes-1.0.0.md) for remaining limits.
+- Add the MIT license, distribution contents restricted to source and curated
+  material, and a CLI version sourced from installed package metadata.

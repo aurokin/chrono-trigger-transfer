@@ -86,6 +86,7 @@ from saveconv.games.chrono_trigger.directions.snes_to_ds import (
 from saveconv.games.chrono_trigger.ds_runtime_crosswalk import (
     build_ds_runtime_crosswalk_report,
 )
+from saveconv.games.chrono_trigger.planners.title_unlock import TITLE_GROUP, output_skipped
 from saveconv.games.chrono_trigger.template_compatibility import (
     RankedTemplateCandidate,
     assess_template_selection_policy,
@@ -242,6 +243,12 @@ def _file_provenance(path: Path, payload: bytes) -> FileProvenance:
     return FileProvenance(path=str(path.absolute()), sha256=hashlib.sha256(payload).hexdigest())
 
 
+def _print_title_unlock_result(report: ConversionReport) -> None:
+    for issue in report.issues:
+        if issue.field_group == TITLE_GROUP:
+            print(f"{issue.severity}: {issue.message}", file=sys.stderr)
+
+
 def _finalize_execution_output(
     execution: object,
     *,
@@ -255,7 +262,8 @@ def _finalize_execution_output(
     plan = cast(ConversionPlan, dynamic_execution.plan)
     report = cast(ConversionReport, dynamic_execution.report)
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
-    if dry_run:
+    _print_title_unlock_result(report)
+    if dry_run or output_skipped(plan):
         report = annotate_report(report, sidecar_input=sidecar_input, written=None, dry_run=True)
         if report_path is not None:
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
@@ -467,6 +475,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             input_wrapper_hint=_selected_input_wrapper_hint(args),
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+            unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
         )
         execution = replace(
             execution,
@@ -554,6 +563,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
+            unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
         )
         execution = replace(
             execution,
@@ -896,6 +906,7 @@ def _prepare_auto_snes_to_ds_execution(
         ),
         sidecar_entries=sidecar_input.entries,
         sidecar_story=sidecar_input.story,
+        unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
     )
     execution = replace(
         execution,

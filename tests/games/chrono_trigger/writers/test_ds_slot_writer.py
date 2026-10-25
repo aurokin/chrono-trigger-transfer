@@ -521,7 +521,7 @@ def test_ds_slot_writer_rejects_unsupported_write_space() -> None:
         ),
         writes=(
             PatchWrite(
-                space="file",
+                space="other",
                 field="canonical.resources.gold",
                 offset=MONEY_OFFSET,
                 length=4,

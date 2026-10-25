@@ -39,6 +39,7 @@ from saveconv.games.chrono_trigger.crosswalk import ds_to_snes_shared_item, snes
 from saveconv.games.chrono_trigger.directions import ds_to_snes, snes_to_ds
 from saveconv.games.chrono_trigger.household_state import HouseholdState
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.title_unlock import file_owned_offsets
 
 # Power Tab / Strength Capsule, keyed like expected_ordinary_counts; see
 # data/character_boost_static_evidence.json.
@@ -413,8 +414,10 @@ def check_output(
         checksum_start = snes.CHECKSUM_BASE + slot_index * 2
         checksum_size = 2
     decoded = _decode(output, slot_index, is_ds=target_ds)
-    allowed = set(range(checksum_start, checksum_start + checksum_size))
+    allowed = set(range(checksum_start, checksum_start + checksum_size)) | file_owned_offsets(plan)
     for write in plan.writes:
+        if write.space == "file":
+            continue
         if write.space != "slot":
             raise ValueError(f"unsupported plan write space: {write.space}")
         allowed.update(range(base + write.offset, base + write.offset + write.length))

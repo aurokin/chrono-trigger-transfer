@@ -213,7 +213,7 @@ def test_output_validation_catches_writer_regressions(tmp_path: Path, mutation: 
             plan,
             writes=(
                 PatchWrite(
-                    space="file",
+                    space="other",
                     field="bad",
                     offset=0,
                     length=1,

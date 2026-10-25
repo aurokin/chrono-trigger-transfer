@@ -19,6 +19,12 @@ from saveconv.games.chrono_trigger.adapters.ds import (
     validate_slot_record,
     write_ds_slot_checksum,
 )
+from saveconv.games.chrono_trigger.adapters.ds_settings import (
+    TITLE_GATE_OFFSET,
+    validate_settings_record,
+    write_settings_checksum,
+)
+from saveconv.games.chrono_trigger.writers.file_writes import validate_file_write
 
 
 class DsSlotWriterError(SaveconvError):
@@ -47,9 +53,7 @@ class DsSlotWriter:
         )
         checksum_status = validate_ds_checksums(raw_bytes)
         if checksum_status.expected[target_slot] != checksum_status.actual[target_slot]:
-            raise DsSlotWriterError(
-                "selected DS target slot must be checksum-valid"
-            )
+            raise DsSlotWriterError("selected DS target slot must be checksum-valid")
 
     def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
         """Patch one DS slot using only explicit plan writes, then refresh its checksum."""
@@ -59,13 +63,23 @@ class DsSlotWriter:
         assert target_slot is not None
         self.validate_template(raw_bytes, target_slot=target_slot)
 
+        has_file_writes = any(write.space == "file" for write in plan.writes)
+        if has_file_writes:
+            validate_settings_record(raw_bytes)
         out = bytearray(raw_bytes)
         slot_base = ds_abs(target_slot, 0)
         for write in plan.writes:
             encoded = self._encode_write(write)
-            start = slot_base + write.offset
+            start = (slot_base if write.space == "slot" else 0) + write.offset
+            if write.space == "file" and raw_bytes[start] != 0:
+                continue
             out[start : start + write.length] = encoded
-        return write_ds_slot_checksum(bytes(out), target_slot)
+        result = write_ds_slot_checksum(bytes(out), target_slot)
+        return (
+            write_settings_checksum(result)
+            if result[TITLE_GATE_OFFSET] != raw_bytes[TITLE_GATE_OFFSET]
+            else result
+        )
 
     def _validate_plan(self, plan: ConversionPlan) -> None:
         if plan.meta.target_format != self.format_id:
@@ -82,7 +96,13 @@ class DsSlotWriter:
             message = f"cannot apply conversion plan with error-level issues: {errors}"
             raise DsSlotWriterError(message)
         for write in plan.writes:
-            self._validate_write(write)
+            if write.space == "file":
+                try:
+                    validate_file_write(write, plan)
+                except ValueError as exc:
+                    raise DsSlotWriterError(str(exc)) from exc
+            else:
+                self._validate_write(write)
         self._validate_non_overlapping_writes(plan.writes)
 
     def _validate_write(self, write: PatchWrite) -> None:
@@ -158,13 +178,9 @@ class DsSlotWriter:
     def _encode_u32le_write(self, write: PatchWrite) -> bytes:
         value = write.value_preview
         if type(value) is not int:
-            raise DsSlotWriterError(
-                f"DS u32le write requires integer value for {write.field!r}"
-            )
+            raise DsSlotWriterError(f"DS u32le write requires integer value for {write.field!r}")
         if not 0 <= value <= 0xFFFFFFFF:
-            raise DsSlotWriterError(
-                f"DS u32le write is out of range for {write.field!r}: {value}"
-            )
+            raise DsSlotWriterError(f"DS u32le write is out of range for {write.field!r}: {value}")
         if write.length != 4:
             raise DsSlotWriterError(
                 f"DS u32le write must have length 4 for {write.field!r}, got {write.length}"
@@ -174,9 +190,13 @@ class DsSlotWriter:
     def _validate_non_overlapping_writes(self, writes: tuple[PatchWrite, ...]) -> None:
         """Reject conflicting writes that touch the same slot-local byte range."""
 
-        ordered = sorted(writes, key=lambda item: (item.offset, item.length, item.field))
+        ordered = sorted(
+            writes, key=lambda item: (item.space, item.offset, item.length, item.field)
+        )
         for previous, current in pairwise(ordered):
-            if _overlaps_range(previous.offset, previous.length, current.offset, current.length):
+            if previous.space == current.space and _overlaps_range(
+                previous.offset, previous.length, current.offset, current.length
+            ):
                 raise DsSlotWriterError(
                     "conversion plan contains overlapping slot writes: "
                     f"{previous.field!r} overlaps {current.field!r}"

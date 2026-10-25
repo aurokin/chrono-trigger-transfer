@@ -97,7 +97,8 @@
         ],
         "properties": {
           "space": {
-            "type": "string"
+            "type": "string",
+            "description": "slot offsets are selected-slot relative; file offsets are absolute and require explicit title_unlock ownership and a writer whitelist."
           },
           "field": {
             "type": "string"

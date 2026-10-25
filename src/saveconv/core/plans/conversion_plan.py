@@ -42,7 +42,11 @@ class PlanMeta:
 
 @dataclass(frozen=True, slots=True)
 class PatchWrite:
-    """One explicit byte write owned by a planner."""
+    """One explicit byte write owned by a planner.
+
+    ``slot`` offsets are relative to the selected slot; ``file`` offsets are
+    absolute and require the target writer's explicit whitelist and ownership.
+    """
 
     space: str
     field: str

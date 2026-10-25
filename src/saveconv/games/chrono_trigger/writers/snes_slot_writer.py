@@ -20,6 +20,7 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     validate_snes_checksums,
     write_snes_slot_checksum,
 )
+from saveconv.games.chrono_trigger.writers.file_writes import validate_file_write
 
 
 class SnesSlotWriterError(SaveconvError):
@@ -61,7 +62,9 @@ class SnesSlotWriter:
         out = bytearray(raw_bytes)
         slot_base = target_slot * SLOT_SIZE
         for write in plan.writes:
-            start = slot_base + write.offset
+            start = (slot_base if write.space == "slot" else 0) + write.offset
+            if write.space == "file" and raw_bytes[start] != 0:
+                continue
             current = bytes(out[start : start + write.length])
             # A name field that already reads as the planned text keeps its bytes: SNES has
             # two blanks (0xEF and 0xFF) that read the same, and re-encoding would rewrite a
@@ -86,7 +89,13 @@ class SnesSlotWriter:
             message = f"cannot apply conversion plan with error-level issues: {errors}"
             raise SnesSlotWriterError(message)
         for write in plan.writes:
-            self._validate_write(write)
+            if write.space == "file":
+                try:
+                    validate_file_write(write, plan)
+                except ValueError as exc:
+                    raise SnesSlotWriterError(str(exc)) from exc
+            else:
+                self._validate_write(write)
         self._validate_non_overlapping_writes(plan.writes)
 
     def _validate_write(self, write: PatchWrite) -> None:
@@ -190,9 +199,13 @@ class SnesSlotWriter:
             raise SnesSlotWriterError(str(exc)) from exc
 
     def _validate_non_overlapping_writes(self, writes: tuple[PatchWrite, ...]) -> None:
-        ordered = sorted(writes, key=lambda item: (item.offset, item.length, item.field))
+        ordered = sorted(
+            writes, key=lambda item: (item.space, item.offset, item.length, item.field)
+        )
         for previous, current in pairwise(ordered):
-            if _overlaps_range(previous.offset, previous.length, current.offset, current.length):
+            if previous.space == current.space and _overlaps_range(
+                previous.offset, previous.length, current.offset, current.length
+            ):
                 raise SnesSlotWriterError(
                     "conversion plan contains overlapping slot writes: "
                     f"{previous.field!r} overlaps {current.field!r}"

@@ -320,7 +320,7 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
                 meta=meta,
                 writes=(
                     PatchWrite(
-                        space="file",
+                        space="other",
                         field="x",
                         offset=0,
                         length=1,

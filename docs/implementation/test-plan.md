@@ -49,15 +49,17 @@ tests/test_corrupted_inputs.py` runs a longer random search.
 
 In particular:
 
-- Default party writes only reorder the same active members, retaining inactive
+- `*.default` party writes only reorder the same active members, retaining inactive
   positions and opaque bytes. Membership changes require explicit checkpoint
-  ownership and the associated guards.
-- Default progression preserves story, map and position. Experimental checkpoints
+  or campaign ownership and the associated guards.
+- `*.default` progression preserves story, map and position. The campaign defaults
+  carry the source's story, location, roster and keys. Experimental checkpoints
   reject changed fingerprint-bound state or incomplete coupled character,
   inventory, equipment, name, resource and tech writes.
-- Inventory expectations distinguish default template merging from opt-in
-  source-exact ordinary inventory. Repeated transport must not resurrect consumed
-  items. Template keys remain preserved.
+- Inventory expectations distinguish forward `ds.default` template merging from
+  source-exact ordinary inventory in the campaign and `source_inventory` profiles.
+  Repeated transport must not resurrect consumed items. Template keys remain
+  preserved unless campaign ownership carries the source's keys.
 - Tech masks, TP, magic access and loadout guards stay coupled. Unknown fields
   must not gain writes merely because adjacent fields are understood.
 - Reverse names preserve the target on unrepresentable text and report the loss;

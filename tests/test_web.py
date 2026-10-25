@@ -10,6 +10,7 @@ from typing import cast
 import pytest
 
 from games.chrono_trigger.planners.story_saves import patch, save, slot_base
+from games.chrono_trigger.test_title_unlock import fixture as title_fixture
 from saveconv import web
 from saveconv.cli import main
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -49,6 +50,7 @@ def test_inspect_saved_custom_names_and_independent_title_gate(fmt: StoryFormat)
     assert slots[0]["newGamePlus"] is True
     assert slots[0]["finishedGame"] is True
     assert slots[0]["campaignSource"] == {"ok": True, "problems": []}
+    assert slots[0]["keepStorySource"] == {"ok": True, "problems": []}
     json.dumps(result)
 
 
@@ -64,6 +66,14 @@ def test_inspect_empty_damaged_and_field_slots(fmt: StoryFormat) -> None:
     raw[slot_base(fmt, 0) + 9] ^= 1
     damaged = cast(list[dict[str, object]], web.inspect(bytes(raw), "save")["slots"])
     assert damaged[0]["state"] == "invalid"
+    assert (
+        damaged[0]["keepStorySource"]
+        == damaged[0]["campaignSource"]
+        == {
+            "ok": False,
+            "problems": ["No usable save in this slot (never saved, or unreadable)."],
+        }
+    )
     field = save(fmt, 0, {0x1CF: 0x80}, map_id=0x47)
     slots = cast(list[dict[str, object]], web.inspect(field.raw, "save")["slots"])
     assert slots[0]["location"] == "save point"
@@ -113,7 +123,7 @@ def test_convert_matches_cli_and_return_sidecar(
     source = _selected(save(src, 0).raw, src)
     target = _selected(save(dst, 2).raw, dst, 3)
     before = bytes(target["bytes"])
-    result = web.convert(source, target, keepDestinationStory=keep_story, unlockNewGamePlus=True)
+    result = web.convert(source, target, keepDestinationStory=keep_story)
     assert result["ok"] is True, result
     src_platform, dst_platform = src.removesuffix("-raw"), dst.removesuffix("-raw")
     source_path, target_path = tmp_path / "source", tmp_path / "destination"
@@ -140,9 +150,9 @@ def test_convert_matches_cli_and_return_sidecar(
     assert target["bytes"] == before
     summary = cast(dict[str, object], result["summary"])
     assert summary["newGamePlus"] == {
-        "requested": True,
+        "requested": False,
         "applied": False,
-        "reason": "not available in this build",
+        "reason": "Not requested.",
     }
     assert cast(dict[str, object], summary["sidecarUsed"])["status"] == "none"
     # The CLI creates restoration files for reverse exports. Use the exact browser artifact.
@@ -197,9 +207,11 @@ def test_dsv_inspection_and_template_preservation() -> None:
     artifact = _artifact(result, "output")
     assert artifact["filename"] == "template-continued.dsv"
     assert web.inspect(bytes(artifact["bytes"]), artifact["filename"])["wrapper"] == "dsv"
-    refused = web.convert(target, _selected(save("snes-raw", 0).raw, "snes-raw"))
-    assert refused["ok"] is False
-    assert "raw .sav" in str(refused["error"])
+    destination = _selected(save("snes-raw", 0).raw, "snes-raw")
+    reverse = web.convert(target, destination)
+    raw_reverse = web.convert(_selected(ds_save, "ds-raw", 3), destination)
+    assert reverse["ok"] is True, reverse
+    assert _artifact(reverse, "output")["bytes"] == _artifact(raw_reverse, "output")["bytes"]
 
 
 @pytest.mark.parametrize(
@@ -269,6 +281,10 @@ def test_loss_summary_keeps_technical_detail_separate(field: str) -> None:
         }
     ]
     assert summary["warnings"]
+    assert summary["warnings"] == [
+        {"text": "The converter noted something unusual.", "detail": "technical caution"}
+    ]
+    assert summary["sidecarHolds"] == []
     assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
 
 
@@ -305,3 +321,175 @@ def test_real_corpus_inspect_convert_and_explicit_return_sidecar(
         else {"bytes": bytes(cast(web.Artifact, sidecar)["bytes"]), "filename": "restoration.json"},
     )
     assert back["ok"] is True, back
+
+
+@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
+@pytest.mark.parametrize("problem", ["field", "counter"])
+def test_keep_story_admits_source_without_campaign_story(fmt: StoryFormat, problem: str) -> None:
+    source = save(fmt, 0, {0: 0xD7} if problem == "counter" else {}, map_id=0x47)
+    target_format: StoryFormat = "snes-raw" if fmt == "ds-raw" else "ds-raw"
+    slot = cast(list[dict[str, object]], web.inspect(source.raw, "source")["slots"])[0]
+    assert cast(dict[str, object], slot["campaignSource"])["ok"] is False
+    assert slot["keepStorySource"] == {"ok": True, "problems": []}
+    result = web.convert(
+        _selected(source.raw, fmt),
+        _selected(save(target_format, 2).raw, target_format, 3),
+        keepDestinationStory=True,
+    )
+    assert result["ok"] is True, result
+
+
+def test_display_normalization_does_not_change_saved_names() -> None:
+    original = save("ds-raw", 0)
+    encoded = "Ｍａｒｌｅ".encode("shift_jis")  # noqa: RUF001 — native DS full-width name
+    source = patch(original, {0xC98 + i: value for i, value in enumerate(encoded)})
+    slot = cast(list[dict[str, object]], web.inspect(source.raw, "source.sav")["slots"])[0]
+    assert cast(list[str], slot["party"])[0] == "Marle"
+    assert source.ir.canonical["names"]["characters"]["Crono"] == "Ｍａｒｌｅ"  # noqa: RUF001
+
+
+@pytest.mark.parametrize("entries", [1, 3])
+def test_restoration_description_comes_from_actual_captures(entries: int) -> None:
+    original = save("ds-raw", 0)
+    source = patch(
+        original,
+        {
+            **{
+                0xB08 + index * 4 + offset: value
+                for index in range(entries)
+                for offset, value in enumerate((0x14 + index, 0x40, 3, 0))
+            },
+            ds.SAVE_COUNT_OFFSET: 0x2C,
+            ds.SAVE_COUNT_OFFSET + 1: 1,
+        },
+    )
+    result = web.convert(
+        _selected(source.raw, "ds-raw"), _selected(save("snes-raw", 2).raw, "snes-raw", 3)
+    )
+    assert result["ok"] is True, result
+    held = cast(dict[str, object], result["summary"])["sidecarHolds"]
+    assert f"DS-only items: {entries} {'entry' if entries == 1 else 'entries'}" in cast(
+        list[str], held
+    )
+    assert "The save count above the destination's maximum" in cast(list[str], held)
+    assert "DS map exploration" in cast(list[str], held)
+    report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
+    sidecar = cast(dict[str, object], report["sidecar"])
+    assert held == web._sidecar_holds(sidecar)  # pyright: ignore[reportPrivateUsage]
+    assert cast(dict[str, object], result["summary"])["warnings"] == []
+
+
+@pytest.mark.parametrize(
+    ("field", "expected"),
+    [
+        ("canonical.ds_history.arena", "DS Arena monster and progress"),
+        ("canonical.ds_history.ds_areas", "DS bonus-dungeon progress"),
+        ("canonical.ds_history.future", "DS-only history"),
+        (
+            "canonical.characters.Ayla.equipment.helmet",
+            "DS-only gear unequipped for the SNES: Ayla's helmet",
+        ),
+        (
+            "canonical.progress.blackbird_stash[2].helmet",
+            "DS-only gear in the Blackbird equipment stash",
+        ),
+        ("canonical.names.characters.Crono", "Original names before text conversion"),
+        ("canonical.resources.gold", "Gold above the destination's maximum"),
+        ("canonical.progress.timer", "Play time above the destination's maximum"),
+        ("unknown", "Other values the destination cannot store (see the report)"),
+    ],
+)
+def test_capture_descriptions(field: str, expected: str) -> None:
+    assert web._capture_label(field) == expected  # pyright: ignore[reportPrivateUsage]
+
+
+@pytest.mark.parametrize(
+    "warning",
+    [
+        "No recorded world entrance for field map 0x047; the DS world copies stay the template's",
+        "Experimental Cathedral checkpoint: details",
+        "Experimental cat/candy history: details",
+        "Experimental household transfer details",
+        "Experimental Silver Points transfer: details",
+        "Fair history bytes details",
+        "New Game+ unlock skipped: the source shows no completed game",
+    ],
+)
+def test_known_warning_descriptions_preserve_details(warning: str) -> None:
+    summary = web._summary(  # pyright: ignore[reportPrivateUsage]
+        {
+            "outcome_summary": {"transferred": []},
+            "meta": {"target_profile": "chrono_trigger.ds.default"},
+            "sidecar": {"input": None},
+            "losses": [],
+            "warnings": [warning],
+        },
+        False,
+    )
+    warnings = cast(list[dict[str, str]], summary["warnings"])
+    assert warnings[0]["detail"] == warning
+    assert warnings[0]["text"] != "The converter noted something unusual."
+
+
+@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
+@pytest.mark.parametrize("mode", ["proof", "already", "no-proof"])
+def test_title_unlock_report_and_cli_parity(tmp_path: Path, fmt: StoryFormat, mode: str) -> None:
+    target_format: StoryFormat = "snes-raw" if fmt == "ds-raw" else "ds-raw"
+    source = _selected(title_fixture(fmt, {0x1CF: 0x10} if mode != "no-proof" else {}), fmt)
+    target = _selected(
+        title_fixture(target_format, gate=7 if mode == "already" else 0), target_format
+    )
+    result = web.convert(source, target, unlockNewGamePlus=True)
+    assert result["ok"] is True, result
+    summary = cast(dict[str, object], result["summary"])
+    unlock = cast(dict[str, object], summary["newGamePlus"])
+    assert unlock["requested"] is True
+    assert unlock["applied"] is (mode == "proof")
+    report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
+    _assert_title_outcome(mode, report, unlock, summary)
+    src, dst = fmt.removesuffix("-raw"), target_format.removesuffix("-raw")
+    source_path, target_path, output = (tmp_path / name for name in ("source", "target", "output"))
+    source_path.write_bytes(bytes(source["bytes"]))
+    target_path.write_bytes(bytes(target["bytes"]))
+    assert (
+        main(
+            [
+                f"{src}-to-{dst}",
+                f"--{src}",
+                str(source_path),
+                f"--{src}-slot",
+                "1",
+                f"--{dst}-template",
+                str(target_path),
+                f"--{dst}-slot",
+                "1",
+                "--out",
+                str(output),
+                "--unlock-new-game-plus",
+            ]
+        )
+        == 0
+    )
+    assert bytes(_artifact(result, "output")["bytes"]) == output.read_bytes()
+
+
+def _assert_title_outcome(
+    mode: str, report: dict[str, object], unlock: dict[str, object], summary: dict[str, object]
+) -> None:
+    issues = cast(list[dict[str, object]], report["issues"])
+    title = next(issue for issue in issues if issue["field_group"] == "title_unlock")
+    if mode == "proof":
+        assert "completion proof:" in str(unlock["reason"])
+        assert "0x1CF" in str(unlock["reason"])
+        assert unlock["reason"] == title["message"]
+        assert report["file_writes"]
+    elif mode == "already":
+        assert "already unlocked" in str(unlock["reason"])
+        assert unlock["reason"] == title["message"]
+        assert "file_writes" not in report
+    else:
+        assert unlock["reason"] == (
+            "the source shows no completed game; converted without the unlock"
+        )
+        assert "file_writes" not in report
+        assert cast(list[dict[str, object]], summary["warnings"])[0]["detail"] == title["message"]

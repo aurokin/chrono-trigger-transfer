@@ -34,6 +34,7 @@ contain the publishable map and expectations.
   character state, and every corpus conversion carries the true state (M9).
 - [Epoch state](epoch-state-validation.md): the Epoch/Dactyl block decoded and carried,
   then flown after conversion in both directions (M11).
+- [Optional title unlock](title-unlock-validation.md): source completion proofs, narrow file ownership, native byte reproduction and title/New Game+ start controls.
 - [Playthrough results](../../data/playthrough_results.json): reliability-phase play
   after conversion (M11–M23), one record per question in
   [playthroughs.md](../../plans/playthroughs.md); method in the

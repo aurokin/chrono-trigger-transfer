@@ -33,7 +33,14 @@ under 80 lines. Dated handoffs from before the process change are in
   evidence (`local-data/runtime-probe/*/brief-*.md`). Agents write only under their own
   `local-data` dirs or their own worktree branch; the lead reviews, re-checks, fixes,
   records and commits.
-- No emulators running. Master pushed.
+- Optional title unlock implemented on `t3/ngplus-unlock-probe` for lead review;
+  no push, tag or publication. `--unlock-new-game-plus` owns only the declared
+  title byte and DS settings checksum, gated by source completion proofs. No proof
+  returns a warning/report without writing a save or sidecar. Defaults unchanged.
+  Native before/after reproduction and both title/start controls pass; see
+  `docs/implementation/title-unlock-validation.md` and `data/title_unlock_validation.json`.
+- Owned emulator sessions stopped; all assigned ports are free. Both new-cycle world
+  saves were frozen and freshly reloaded (DS reports its eight known opaque bytes).
 
 ## Next
 
@@ -41,8 +48,8 @@ under 80 lines. Dated handoffs from before the process change are in
    (or allows `gh workflow enable ci.yml`), then run it once on master: Linux, macOS,
    Windows.
 2. **Release:** the user's call (tag, build, publish).
-3. **Optional, user interest:** the opt-in title "New Game +" unlock
-   (`plans/project-completion.md`, "Later: optional features").
+3. **Lead review:** integrate the optional title unlock branch after reviewing
+   `local-data/runtime-probe/ngplus-unlock-20261025/work/report.md`.
 4. **Later:** more game versions (battery saves only).
 
 ## Known gaps to watch
@@ -52,7 +59,7 @@ under 80 lines. Dated handoffs from before the process change are in
 - A stored derived stat the source menu would not reproduce is carried as stored; a DS
   battle reads stored max HP and defense (edited or unusual saves only).
 - The converted New Game+ file's attract sequence differs from a finished file's;
-  cause not isolated (file-level settings stay the template's).
+  cause not isolated (other file-level settings still stay the template's).
 - Reports record absolute file paths; the user is fine with that for now.
 - Experimental profile recommendations (keep most; two retirement candidates) are in
   `local-data/runtime-probe/release-20261024/cleanup/report.md`; nothing removed.

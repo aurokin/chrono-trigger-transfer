@@ -13,6 +13,7 @@ from saveconv.core.plans.conversion_plan import (
     BlockedFieldGroup,
     ConversionPlan,
     DecisionRequest,
+    PatchWrite,
     PlanAssumption,
     PlanIssue,
     PlanLoss,
@@ -228,6 +229,7 @@ class ConversionReport:
     source_file: FileProvenance | None = None
     template_file: FileProvenance | None = None
     output_file: FileProvenance | None = None
+    file_writes: tuple[PatchWrite, ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to a schema-shaped dictionary."""
@@ -252,6 +254,11 @@ class ConversionReport:
             if provenance is not None:
                 meta[name] = asdict(provenance)
         return {
+            **(
+                {"file_writes": [asdict(item) for item in self.file_writes]}
+                if self.file_writes
+                else {}
+            ),
             "status": self.status,
             "meta": meta,
             "outcome_summary": outcome_summary,
@@ -794,6 +801,7 @@ def build_conversion_report(
         status=final_status,
         meta=plan.meta if meta is None else meta,
         mapped_fields=plan.mapped_fields(),
+        file_writes=tuple(write for write in plan.writes if write.space == "file"),
         issues=plan.issues,
         assumptions=plan.assumptions,
         losses=plan.losses,

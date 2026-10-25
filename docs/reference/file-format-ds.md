@@ -56,10 +56,14 @@ Treat the DS save as having **three visible adventure slots** for converter purp
 The USA ROM also stores a file-level settings record at absolute `0x7828`, length
 `0x7D8`, after the three adventure slots. Its checksum is the u32 byte sum of
 record bytes `[4:0x7D8]`, stored at record `+0`; stored length is at `+0x24` and
-version `0x000B` at `+0x28`. Title startup reads this record separately. Nonzero
+u16 version `0x000B` at `+0x28`. Title startup reads this record separately. Nonzero
 byte `+0x31` (absolute `0x7859`, native `01`) enables New Game+; `+0x34` is the
 last-slot cursor. Adventure-slot `0xD54..0xD55` holds a separate u16 clear count.
-The converter preserves the settings record and clear count. See
+The converter preserves the settings record and clear count by default.
+`--unlock-new-game-plus` enables the `title_unlock` file write at `0x7859` (`00→01`)
+with source completion proof. It requires the native settings type, length and
+u16 version before writing, then recomputes only the settings checksum at `0x7828`.
+An already nonzero gate keeps its bytes. Adventure clear counts stay unchanged. See
 [title-gate evidence](../../data/ngplus_title_evidence.json) and
 [the ownership rule](../implementation/ds-history-validation.md#title-new-game-availability-research-only).
 

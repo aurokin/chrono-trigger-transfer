@@ -1540,5 +1540,16 @@
       "path": "local-data/runtime-probe/t3-story-20261017/m13/fix-title/conversion-report.json",
       "sha256": "fb53dc8fe3078db8e85fced67f018a02f1c627c3958b067e8c7f313c87bfc82a"
     }
+  },
+  "implementation_policy_2026_10_25": {
+    "flag": "--unlock-new-game-plus",
+    "default": false,
+    "ownership": "title_unlock file write: SNES 0x1FE2; DS 0x7859 plus settings checksum at 0x7828",
+    "proofs": [
+      "source file title gate (DS valid settings record)",
+      "selected source event 0x1CF bit 0x10",
+      "selected DS source event 0x1FB all cycle bits 0x45"
+    ],
+    "snes_checksum": "0x1FE2 is outside slot checksums; native completion changed only this byte"
   }
 }

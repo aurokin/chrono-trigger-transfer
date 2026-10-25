@@ -190,6 +190,10 @@ def build_parser(
         action="store_true",
         help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
     )
+    snes_to_ds.add_argument(
+        "--unlock-new-game-plus", action="store_true",
+        help="Unlock the file-level New Game+ title entry when the source proves a clear.",
+    )
     _add_sidecar_in_arg(snes_to_ds)
     snes_to_ds.set_defaults(handler=handlers["run_snes_to_ds"])
     ds_to_snes = add_resolution_args(
@@ -248,6 +252,10 @@ def build_parser(
     ds_to_snes.add_argument(
         "--json-report",
         help="Optional path to write a machine-readable reverse conversion report JSON.",
+    )
+    ds_to_snes.add_argument(
+        "--unlock-new-game-plus", action="store_true",
+        help="Unlock the file-level New Game+ title entry when the source proves a clear.",
     )
     _add_sidecar_in_arg(ds_to_snes)
     ds_to_snes.set_defaults(handler=handlers["run_ds_to_snes"])
@@ -446,6 +454,10 @@ def build_parser(
         "--output-dsv",
         action="store_true",
         help="Wrap the selected raw template output as DeSmuME .dsv.",
+    )
+    auto_snes_to_ds.add_argument(
+        "--unlock-new-game-plus", action="store_true",
+        help="Unlock the file-level New Game+ title entry when the source proves a clear.",
     )
     _add_sidecar_in_arg(auto_snes_to_ds)
     auto_snes_to_ds.set_defaults(handler=handlers["run_auto_snes_to_ds"])

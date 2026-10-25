@@ -1139,6 +1139,52 @@
         }
       },
       "additionalProperties": false
+    },
+    "file_writes": {
+      "type": "array",
+      "description": "Explicit absolute file writes, present only for the opt-in title unlock. The DS writer also maintains the settings checksum.",
+      "items": {
+        "type": "object",
+        "required": [
+          "space",
+          "field",
+          "offset",
+          "length",
+          "encoding",
+          "planner",
+          "value_preview"
+        ],
+        "properties": {
+          "space": {
+            "const": "file"
+          },
+          "field": {
+            "const": "title_unlock"
+          },
+          "offset": {
+            "enum": [
+              8162,
+              30809
+            ]
+          },
+          "length": {
+            "const": 1
+          },
+          "encoding": {
+            "const": "u8"
+          },
+          "planner": {
+            "const": "title_unlock"
+          },
+          "value_preview": {
+            "enum": [
+              1,
+              255
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": false,

@@ -74,7 +74,8 @@ refusals, report details and recovery after an interrupted write.
   Emulator states are not supported.
 - Campaign continuation covers world-map and save-point saves through `D6` (the
   final battle), including New Game+ playthrough state. The target file's title
-  screen New Game+ unlock remains its own; file-level settings are preserved.
+  screen New Game+ unlock stays the template's unless you opt into
+  `--unlock-new-game-plus` with source completion proof ([guide](docs/implementation/operator-guide.md#optional-title-new-game-unlock)).
 - DS-only items cannot be used on SNES. Losses and clamps are reported; a sidecar
   restores only supported values under its binding and played-value rules.
 - To keep the destination's story and move player state instead, choose

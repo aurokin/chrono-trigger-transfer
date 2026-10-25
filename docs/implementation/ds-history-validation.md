@@ -120,7 +120,10 @@ reload, but a title-menu mismatch, traced below.
 ### Title New Game+ availability (research only)
 
 The title gate is **file-level on both platforms**, outside the selected slot. The
-October 19 trace therefore adds no converter write. Raising DS clear count `0xD54`
+October 19 trace originally added no converter write. The October 25 opt-in
+`--unlock-new-game-plus` now grants a narrow `title_unlock` file write and the DS
+settings checksum update; default conversions still preserve both gates.
+[Operator contract](operator-guide.md#optional-title-new-game-unlock). Raising DS clear count `0xD54`
 would not enable the title option. Endings and event `060` retain their existing rules.
 ROM spans, hashes, native observations and the 58-save DS corpus check are in
 [title evidence](../../data/ngplus_title_evidence.json).
@@ -148,8 +151,8 @@ global gate `00`, so its SNES title also lacks New Game+. Re-converting case 2 i
 `m13/fix-title/converted.sav` preserves every byte outside the selected DS slot and
 equals the prior played output exactly. No new boot was run: the converter is
 unchanged, and existing `fix-1fb-play` title screenshots show the missing option
-against the native control. Enabling it in either direction needs an explicit
-change to the selected-slot ownership contract, including DS settings checksums.
+against the native control. The optional flag supplies the explicit ownership
+extension; these earlier observations describe conversions with the flag omitted.
 
 ### Event 060 (research only)
 

@@ -37,6 +37,7 @@ Common path:
 
 Optional workflows and bounded profiles:
 
+- [Optional title New Game+ unlock](#optional-title-new-game-unlock)
 - [Source-exact inventory](#source-exact-ordinary-inventory-profiles)
 - [Catalog-assisted conversion](#catalog-assisted-forward-workflow),
   [ranking](#rank-curated-ds-templates) and [catalog validation](#validate-the-curated-template-catalog)
@@ -108,6 +109,38 @@ campaign conversion names that fallback in its error. The ids
 - What is verified, and how, is in the
   [campaign validation record](campaign-differential-validation.md); play after a
   conversion is recorded in `data/playthrough_results.json`.
+
+## Optional title New Game+ unlock
+
+Add `--unlock-new-game-plus` to `snes-to-ds`, `ds-to-snes` or `auto-snes-to-ds`
+to enable the destination file's title-screen **New Game+** entry. It is off by
+default, including for every capability profile. Use it with the same source,
+template and selected slots as an ordinary conversion; `--dry-run` previews it.
+For example, add it to either conversion command above before `--out`.
+
+The source must prove at least one finished game through one or more of:
+
+- Its own file-level title gate: nonzero SNES raw `0x1FE2`, or nonzero DS `0x7859`
+  in a native settings record with a valid type, length, version and checksum.
+- The selected source slot's New Game+ latch, event `0x1CF` bit `0x10`.
+- A selected DS source slot's cycle event `0x1FB` holding all bits `0x45`.
+
+The report and stderr name every proof found. Without proof, the command warns,
+returns exit 0 and writes no save or sidecar; a requested JSON report is still
+written. An existing `--out` stays unchanged. Remove the flag to convert normally.
+An already unlocked destination retains its nonzero gate and is reported as such.
+An unsupported DS destination settings type, length (`0x7D8`) or u16 version
+(`0x000B`) refuses the flag with exit 2, even if its gate is already nonzero.
+
+This option explicitly owns a **file-level byte outside the selected slot** under
+`title_unlock`: SNES `0x1FE2` becomes `FF`, or DS `0x7859` becomes `01`, only when
+zero. The DS writer also recomputes the settings record's four-byte checksum at
+`0x7828`. That checksum covers bytes `0x782C..0x7FFF`; the SNES title byte has no
+checksum (native completion changed only that byte). The plan and report list the
+file write. Other settings, adventure clear counts, unselected slots and unowned
+bytes remain preserved, and a DeSmuME template keeps its wrapper. No sidecar entry
+is needed for this permanent unlock. These proofs identify a clear, not a specific
+ending or exact clear count. [Native evidence](../../data/ngplus_title_evidence.json).
 
 ## Preview and write
 

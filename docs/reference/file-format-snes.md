@@ -27,7 +27,10 @@ party offsets, save-count offset, and gold offset. [SRC-17]
 The USA ROM's title gates New Game+ on nonzero SRAM `$30:7FE2` (raw `0x1FE2`),
 independently of the slots and last-save marker. Native completion sets `FF` there;
 New Game+ initialization separately sets slot event `0x1CF&10` (slot `0x7D2`).
-The campaign carries that event bit and preserves the global title gate. ROM spans,
+The campaign carries that event bit and preserves the global title gate by default.
+The opt-in `--unlock-new-game-plus` planner owns file byte `0x1FE2` and sets it to
+`FF` only when zero and the source proves a clear. It is outside all slot checksum
+spans; native completion changed only this byte, with no checksum changes. ROM spans,
 hashes and native before/after SRAM observations are in
 [title evidence](../../data/ngplus_title_evidence.json).
 

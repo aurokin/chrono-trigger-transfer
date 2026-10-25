@@ -1,0 +1,403 @@
+{
+  "date": "2026-10-25",
+  "question": "Optional title New Game+ unlock in plans/playthroughs.md",
+  "flag": "--unlock-new-game-plus",
+  "default_enabled": false,
+  "design": {
+    "owner": "title_unlock",
+    "space": "file",
+    "snes_gate": "0x1FE2: 00 -> FF; outside slot checksum spans",
+    "ds_gate": "0x7859: 00 -> 01; validate native settings type, length 0x7D8 and u16 version 0x000B; refresh settings checksum at 0x7828",
+    "without_proof": "warning on stderr and report; exit 0; no save or sidecar write",
+    "already_unlocked": "retain nonzero byte, report no file write",
+    "sidecar": "none needed for monotonic title gate"
+  },
+  "checks": {
+    "ruff": {
+      "exit_code": 0,
+      "log": "local-data/runtime-probe/ngplus-unlock-20261025/work/ruff.log"
+    },
+    "basedpyright": {
+      "exit_code": 0,
+      "log": "local-data/runtime-probe/ngplus-unlock-20261025/work/basedpyright.log"
+    },
+    "xenon": {
+      "exit_code": 0,
+      "log": "local-data/runtime-probe/ngplus-unlock-20261025/work/xenon.log"
+    },
+    "pytest_private": {
+      "exit_code": 0,
+      "passed": 3678,
+      "skipped": 5,
+      "coverage_percent": 100,
+      "log": "local-data/runtime-probe/ngplus-unlock-20261025/work/pytest-docs-private.log"
+    },
+    "pytest_without_private": {
+      "exit_code": 0,
+      "passed": 2584,
+      "skipped": 1099,
+      "coverage_percent": 100,
+      "log": "local-data/runtime-probe/ngplus-unlock-20261025/work/pytest-docs-public.log"
+    },
+    "release_check": {
+      "exit_code": 0,
+      "passed": 1040,
+      "failed": 0,
+      "unavailable": 0,
+      "complete": true,
+      "report": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/release-check.json",
+        "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+      }
+    },
+    "native_reproduction": [
+      "DS c1-ds2/frozen/clear-data.sav with gate byte zeroed reproduces entire native file after unlock/checksum refresh",
+      "SNES c2-snes8/frozen/pre-lavos-equipped.srm reproduces entire c2-snes9-ngplus/input.save after setting only 0x1FE2"
+    ],
+    "exit_code_record": "local-data/runtime-probe/ngplus-unlock-20261025/work/docs-t0-exits.json"
+  },
+  "runtime": [
+    {
+      "platform": "ds",
+      "direction": "snes-to-ds",
+      "source": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes9-ngplus/input.save",
+      "conversion": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock.sav",
+        "sha256": "ecb05b1a991d55ecf61c45cdf7fb04b88fa5011d99501bfac3e93337a84498bc"
+      },
+      "control_conversion": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-control.sav",
+        "sha256": "12b01258f779588afa7bf3800d00e7c6b5de75e8b84c162346fdc7e10d7bcfa8"
+      },
+      "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock",
+      "port": 55850,
+      "harness": {
+        "commit": "b004a38cfab63e18ed55cf896e97ad049d994472",
+        "dirty": true
+      },
+      "title_unlocked": true,
+      "title_screenshot": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock/screenshots/0000-game-261025-012959.png",
+        "sha256": "3af2b632074a7160dab4f78208337c20ddbfd9a54c8a8c164fda04d8ec5902c1"
+      },
+      "title_control_locked": true,
+      "control_screenshot": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-control/screenshots/0000-game-261025-012959.png",
+        "sha256": "0b55ac4b920f158a8a1cb8faec50989def8db7c0b392e79d1377d206c7d8060d"
+      },
+      "new_game_plus_started": true,
+      "start_screenshot": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock/screenshots/0003-game-261025-013205.png",
+        "sha256": "e0fca2103a08db1f0433e6ca10e51e4921f858491e7c9a02b255026b996fe771"
+      },
+      "stats_and_events": {
+        "level": {
+          "observed": [
+            67,
+            63,
+            63,
+            63,
+            66,
+            68,
+            63
+          ],
+          "expected": [
+            67,
+            63,
+            63,
+            63,
+            66,
+            68,
+            63
+          ],
+          "matches": true
+        },
+        "max_hp": {
+          "observed": [
+            999,
+            999,
+            999,
+            999,
+            999,
+            999,
+            999
+          ],
+          "expected": [
+            999,
+            999,
+            999,
+            999,
+            999,
+            999,
+            999
+          ],
+          "matches": true
+        },
+        "max_mp": {
+          "observed": [
+            99,
+            99,
+            99,
+            95,
+            99,
+            99,
+            99
+          ],
+          "expected": [
+            99,
+            99,
+            99,
+            95,
+            99,
+            99,
+            99
+          ],
+          "matches": true
+        },
+        "latch_1cf": "0x10",
+        "cycle_1fb": "0x45"
+      },
+      "capture": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock/captures/ngplus-start",
+      "source_sha256": "30f2c65652065e291952774b35282bd1e00c16b97eb28f7375a5b3ab3f2019f2",
+      "conversion_report": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock.report.json",
+        "sha256": "da16ca6612d518599f90772a3ce01ea4a1e0f58340404956ce9f42fb5b414c32"
+      },
+      "first_fresh_load": {
+        "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-newcycle-reload",
+        "boot_exit_code": 2,
+        "identity_and_other_regions": "exact",
+        "character_differences": [
+          7,
+          26,
+          27,
+          94,
+          95,
+          103,
+          122,
+          123
+        ],
+        "interpretation": "The eight existing DS opaque reload differences documented in runtime-harness.md; the comparator reports them, while levels/max HP/max MP still match. Continue to a second native save."
+      },
+      "frozen_save": {
+        "label": "ngplus-world",
+        "epoch": 1792915006.943794,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ngplus-unlock-20261025/work/ds-newcycle-reload/frozen/ngplus-world.sav",
+        "sha256": "c5b463feedfdcc2c7d174a96f54531bfead582e0c9a0a77014518c1868f2104a",
+        "slot": 1,
+        "save_count": 99,
+        "baseline": "input",
+        "baseline_sha256": "3e6da4328fc52be8810b37d15b5b42495d4eb85001e3245ffd704cb42c3fe395",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=c2004ce1,frame=2766",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ngplus-unlock-20261025/work/ds-newcycle-reload/frozen/ngplus-world-inputs.jsonl"
+      },
+      "game_written_first_save": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-ngplus-game-written.sav",
+        "sha256": "3e6da4328fc52be8810b37d15b5b42495d4eb85001e3245ffd704cb42c3fe395",
+        "note": "DS save count stays capped at 99; unlike the SNES new-cycle reset."
+      },
+      "fresh_reload": {
+        "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-frozen-reload",
+        "comparator_passed": false,
+        "exit_code": 2,
+        "identity_and_other_regions": "exact",
+        "known_opaque_character_differences": [
+          {
+            "offset": 7,
+            "save": 104,
+            "live": 0
+          },
+          {
+            "offset": 26,
+            "save": 153,
+            "live": 0
+          },
+          {
+            "offset": 27,
+            "save": 119,
+            "live": 0
+          },
+          {
+            "offset": 94,
+            "save": 104,
+            "live": 0
+          },
+          {
+            "offset": 95,
+            "save": 85,
+            "live": 0
+          },
+          {
+            "offset": 103,
+            "save": 134,
+            "live": 0
+          },
+          {
+            "offset": 122,
+            "save": 146,
+            "live": 0
+          },
+          {
+            "offset": 123,
+            "save": 23,
+            "live": 0
+          }
+        ],
+        "levels_max_hp_max_mp": "exact for all seven characters",
+        "stopped": true,
+        "port_free": true
+      }
+    },
+    {
+      "platform": "snes",
+      "direction": "ds-to-snes",
+      "source": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds2/frozen/clear-data.sav",
+      "conversion": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock.srm",
+        "sha256": "b3bff8eb95833670b0d19231ce386f3a45152291aef93650f62a90f538897f1a"
+      },
+      "control_conversion": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-control.srm",
+        "sha256": "9580f8f02e0d395af19e9221daa144d8949105b2dbff9e279e61523e6a2e9ff3"
+      },
+      "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock",
+      "port": 55851,
+      "harness": {
+        "commit": "b004a38cfab63e18ed55cf896e97ad049d994472",
+        "dirty": true
+      },
+      "title_unlocked": true,
+      "title_screenshot": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock/screenshots/0000-game-261025-012941.png",
+        "sha256": "f72b3603d782082ba3e4da64f50d0dc98fc8d7cc267bc35a5c2c68e139ffc82f"
+      },
+      "title_control_locked": true,
+      "control_screenshot": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-control/screenshots/0000-game-261025-012941.png",
+        "sha256": "fcb3a7d3dc801fd84c2cd6bac94af33fe6e4f5efff20b0a8436500e7a265d10c"
+      },
+      "new_game_plus_started": true,
+      "start_screenshot": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock/screenshots/0004-game-261025-013151.png",
+        "sha256": "a45265a4835f76ae6e55f7571d36fdda408887fa6c65a4f5ba3ab0cca0023550"
+      },
+      "stats_and_events": {
+        "level": {
+          "observed": [
+            53,
+            54,
+            54,
+            51,
+            49,
+            50,
+            51
+          ],
+          "expected": [
+            53,
+            54,
+            54,
+            51,
+            49,
+            50,
+            51
+          ],
+          "matches": true
+        },
+        "max_hp": {
+          "observed": [
+            969,
+            898,
+            909,
+            999,
+            894,
+            963,
+            952
+          ],
+          "expected": [
+            969,
+            898,
+            909,
+            999,
+            894,
+            963,
+            952
+          ],
+          "matches": true
+        },
+        "max_mp": {
+          "observed": [
+            93,
+            97,
+            99,
+            83,
+            87,
+            86,
+            98
+          ],
+          "expected": [
+            93,
+            97,
+            99,
+            83,
+            87,
+            86,
+            98
+          ],
+          "matches": true
+        },
+        "latch_1cf": "0x10",
+        "cycle_1fb": "0x0"
+      },
+      "capture": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock/captures/ngplus-start",
+      "game_written_first_save": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-ngplus-game-written.srm",
+        "note": "New Game+ resets save count to 1. Original harness freeze refused its old-cycle baseline (expected 64); retain game-written file and create a fresh owned session from it."
+      },
+      "frozen_save": {
+        "label": "ngplus-world",
+        "epoch": 1792914258.525023,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ngplus-unlock-20261025/work/snes-newcycle-reload/frozen/ngplus-world.srm",
+        "sha256": "52a80b1dcd5866690fec9d5ccaf06ca018e4ddb7c3bfb9b0c997b7e9bd57c9f3",
+        "slot": 1,
+        "save_count": 2,
+        "baseline": "input",
+        "baseline_sha256": "5eb7bb4ea79d9eea238a30b6a60b447b10b65c6e443b3792e0270ba240bbbcf8",
+        "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=1070",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/ngplus-unlock-20261025/work/snes-newcycle-reload/frozen/ngplus-world-inputs.jsonl"
+      },
+      "fresh_reload": {
+        "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-frozen-reload",
+        "passed": true,
+        "regions": "all ten exact",
+        "stopped": true,
+        "port_free": true
+      },
+      "source_sha256": "358db7b0fda3d20455ade32358dda5526eae2ecd3885dd0bc3380e118cf7752f",
+      "conversion_report": {
+        "path": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock.report.json",
+        "sha256": "07487a00d25f89ee486395c26bcd2fa97c52a594a632c735c42a5fd4f96321b9"
+      }
+    }
+  ],
+  "limits": [
+    "No complete new campaign or additional ending replay",
+    "No other game revision qualification",
+    "Attract-sequence difference remains unisolated",
+    "DS optional route helper interrupted while polling grid during an opening dialogue; no game memory edits; actions and session retained",
+    "Save/start checks compare levels, max HP and max MP; they do not individually compare every stored stat or replay battles."
+  ],
+  "implementation_commit": "fa2ad92",
+  "session_cleanup": {
+    "all_stopped": true,
+    "all_ports_free": true,
+    "statuses": "local-data/runtime-probe/ngplus-unlock-20261025/work/final-session-status.json",
+    "ports": [
+      55850,
+      55851,
+      55852,
+      55853,
+      55854,
+      55855
+    ]
+  }
+}

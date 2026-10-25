@@ -38,6 +38,7 @@ from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
+from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock, output_skipped
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
 from saveconv.games.chrono_trigger.story_report import (
@@ -300,6 +301,7 @@ class DsToSnesDirection:
         supplied_decisions: tuple[AppliedDecision, ...] = (),
         cli_overrides: tuple[DecisionOverride, ...] = (),
         dry_run: bool = False,
+        unlock_new_game_plus: bool = False,
         sidecar_entries: tuple[SidecarCapture, ...] = (),
         sidecar_story: SidecarStory | UnreadableSidecarStory | None = None,
     ) -> DsToSnesExecution:
@@ -326,6 +328,11 @@ class DsToSnesDirection:
             template_slot_bytes=template_slot_bytes,
             sidecar_entries=sidecar_entries,
         )
+        plan = apply_title_unlock(
+            plan, source=source_bytes, source_slot=source_slot_bytes,
+            target=target_bytes,
+            source_format="ds-raw", enabled=unlock_new_game_plus,
+        )
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,
@@ -341,7 +348,7 @@ class DsToSnesDirection:
             stage=story_stage(profile),
             writes=tuple(write for write in resolved.writes if write.planner in STORY_PLANNERS),
         )
-        if dry_run:
+        if dry_run or output_skipped(resolved):
             return DsToSnesExecution(
                 plan=resolved,
                 report=build_conversion_report(resolved, story=story),

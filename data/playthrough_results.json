@@ -620,6 +620,37 @@
       },
       "passed": true,
       "notes": "No matched native Cyrus run was replayed; the reference is an independent finished save."
+    },
+    {
+      "question": "Optional title unlock (October 25)",
+      "date": "2026-10-25",
+      "profile": "chrono_trigger.{ds,snes}.campaign + --unlock-new-game-plus",
+      "evidence": "data/title_unlock_validation.json",
+      "cases": [
+        {
+          "direction": "snes-to-ds",
+          "source": "M13 c2-snes9-ngplus/input.save",
+          "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-unlock",
+          "title": "New Game+ present with flag, absent in flag-off control",
+          "new_cycle": "Native New Game+ menu enters opening; 1CF=10 and 1FB=45; all seven levels, max HP and max MP match converted slot",
+          "result_save": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-newcycle-reload/frozen/ngplus-world.sav",
+          "fresh_reload": "Identity and all mapped regions exact except the eight documented DS opaque character bytes (7,26,27,94,95,103,122,123); comparator exit 2 retained; levels/max HP/max MP exact; session stopped"
+        },
+        {
+          "direction": "ds-to-snes",
+          "source": "M13 c1-ds2/frozen/clear-data.sav",
+          "session": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-unlock",
+          "title": "New Game+ present with flag, absent in flag-off control",
+          "new_cycle": "Native New Game+ menu enters opening; 1CF=10; all seven levels, max HP and max MP match converted slot",
+          "result_save": "local-data/runtime-probe/ngplus-unlock-20261025/work/snes-newcycle-reload/frozen/ngplus-world.srm",
+          "fresh_reload": "All ten mapped regions exact; session snes-frozen-reload stopped"
+        }
+      ],
+      "passed": true,
+      "limits": [
+        "No complete new campaign or further ending replay",
+        "Stats checked are levels, max HP and max MP; not every stored character field"
+      ]
     }
   ]
 }

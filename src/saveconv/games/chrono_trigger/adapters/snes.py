@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Final, cast
 
 from saveconv.core.errors import SaveconvError
+from saveconv.games.chrono_trigger.adapters.identity import name_warning
 from saveconv.games.chrono_trigger.checkpoint_state import build_cathedral_checkpoint_state
 from saveconv.games.chrono_trigger.household_state import build_household_state
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
@@ -218,6 +219,13 @@ class SnesSaveAdapter:
             warnings.append("empty SNES slot decoded conservatively")
         elif names_have_unknown_bytes(names):
             warnings.append("unsupported SNES name bytes rendered as placeholder text")
+            affected = ", ".join(
+                label for label, name in zip((*CHARACTER_NAMES, "Epoch"), names, strict=True)
+                if "<0x" in name
+            )
+            warnings.append(name_warning(
+                f"SNES names contain bytes outside the USA name table ({affected})"
+            ))
         save_count = slot.data[SAVE_COUNT_OFFSET]
         gold = read_u24le(slot.data, GOLD_OFFSET)
         position = None if empty_slot else build_position(slot.data)

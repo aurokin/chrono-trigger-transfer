@@ -432,7 +432,8 @@ def test_adapter_downgrades_name_confidence_for_placeholder_decodes() -> None:
 
     assert name_characters["Crono"] == "<0xFE>"
     assert confidence["canonical.names"] == "provisional"
-    assert meta["warnings"] == ["unsupported SNES name bytes rendered as placeholder text"]
+    assert meta["warnings"][0] == "unsupported SNES name bytes rendered as placeholder text"
+    assert "SNES names contain bytes outside the USA name table (Crono)" in meta["warnings"][1]
 
 
 def test_adapter_extracts_confirmed_character_stats() -> None:

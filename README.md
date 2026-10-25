@@ -70,8 +70,14 @@ refusals, report details and recovery after an interrupted write.
 ## Supported scope and limits
 
 - Validated games: **Chrono Trigger (USA)** for SNES and **Chrono Trigger (USA)
-  (En,Fr)** for DS. Other regions and revisions are unverified; exact game hashes
-  and tested emulator versions are in [declared versions](data/declared_versions.json).
+  (En,Fr)** for DS. Other regions, re-releases, revisions and ROM hacks are unverified; exact game
+  hashes and tested emulator versions are in [declared versions](data/declared_versions.json).
+  A `Version check:` warning means the selected source or destination has name
+  bytes outside the validated USA text format. It appears on stderr, in the JSON
+  report and in the browser summary. It does not identify a cartridge region or
+  block conversion. An unsupported custom name can also trigger it. A run without
+  warnings does **not** establish that a save is USA: other versions can write
+  identical-looking saves.
 - Raw SNES `.srm` and DS `.sav` battery saves are supported. Forward DS templates
   may also be DeSmuME `.dsv`; reverse input must be extracted raw bytes using the
   [`.dsv` return recipe](docs/implementation/operator-guide.md#return-from-a-dsv-save).

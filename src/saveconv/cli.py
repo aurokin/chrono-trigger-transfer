@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Literal, cast
 
+from saveconv.cli_identity import report_input_identity, selected_identity_warnings
 from saveconv.cli_parser import add_resolution_args as add_resolution_args
 from saveconv.cli_parser import build_parser as _build_parser
 from saveconv.cli_sidecar import (
@@ -243,7 +244,13 @@ def _file_provenance(path: Path, payload: bytes) -> FileProvenance:
     return FileProvenance(path=str(path.absolute()), sha256=hashlib.sha256(payload).hexdigest())
 
 
-def _print_title_unlock_result(report: ConversionReport) -> None:
+def _print_input_identity(raw: bytes, fmt: str, slot: int, role: str) -> None:
+    # Emit before execution: campaign admission may already refuse a lossy name.
+    for warning in selected_identity_warnings(raw, fmt, slot, role):
+        print(f"warning: {warning}", file=sys.stderr)
+
+
+def _print_conversion_warnings(report: ConversionReport) -> None:
     for issue in report.issues:
         if issue.field_group == TITLE_GROUP:
             print(f"{issue.severity}: {issue.message}", file=sys.stderr)
@@ -262,7 +269,7 @@ def _finalize_execution_output(
     plan = cast(ConversionPlan, dynamic_execution.plan)
     report = cast(ConversionReport, dynamic_execution.report)
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
-    _print_title_unlock_result(report)
+    _print_conversion_warnings(report)
     if dry_run:
         report = annotate_report(report, sidecar_input=sidecar_input, written=None, dry_run=True)
         if report_path is not None:
@@ -461,6 +468,8 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         )
         profile = get_target_profile(getattr(args, "target_profile", None))
         template_bytes = template_path.read_bytes()
+        _print_input_identity(source_bytes, "snes-raw", args.snes_slot - 1, "source")
+        _print_input_identity(template_bytes, "ds-raw", args.ds_slot - 1, "destination")
         execution = direction.execute_conversion(
             source_bytes=source_bytes,
             source_slot=args.snes_slot - 1,
@@ -480,7 +489,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         execution = replace(
             execution,
             report=replace(
-                execution.report,
+                report_input_identity(execution.report, source_bytes, template_bytes),
                 source_file=_file_provenance(snes_path, source_bytes),
                 template_file=_file_provenance(template_path, template_bytes),
             ),
@@ -551,6 +560,8 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         )
         profile = get_write_target_profile(getattr(args, "target_profile", None))
         template_bytes = template_path.read_bytes()
+        _print_input_identity(source_bytes, "ds-raw", args.ds_slot - 1, "source")
+        _print_input_identity(template_bytes, "snes-raw", args.snes_slot - 1, "destination")
         execution = direction.execute_conversion(
             source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
@@ -568,7 +579,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         execution = replace(
             execution,
             report=replace(
-                execution.report,
+                report_input_identity(execution.report, source_bytes, template_bytes),
                 source_file=_file_provenance(ds_path, source_bytes),
                 template_file=_file_provenance(template_path, template_bytes),
             ),
@@ -885,6 +896,10 @@ def _prepare_auto_snes_to_ds_execution(
     collision_paths.append(("--auto-template", template_path))
     _validate_distinct_paths(collision_paths)
     template_bytes = template_path.read_bytes()
+    _print_input_identity(source_bytes, "snes-raw", args.snes_slot - 1, "source")
+    _print_input_identity(
+        template_bytes, "ds-raw", selected.candidate.slot_number - 1, "destination"
+    )
     execution = direction.execute_conversion(
         source_bytes=source_bytes,
         source_slot=args.snes_slot - 1,
@@ -911,7 +926,7 @@ def _prepare_auto_snes_to_ds_execution(
     execution = replace(
         execution,
         report=replace(
-            execution.report,
+            report_input_identity(execution.report, source_bytes, template_bytes),
             source_file=_file_provenance(snes_path, source_bytes),
             template_file=_file_provenance(template_path, template_bytes),
         ),
@@ -982,6 +997,7 @@ def run_ds_to_snes_report(args: argparse.Namespace) -> int:
         policy = build_policy_from_args(args)
         file_decisions, cli_decisions = load_decision_inputs_from_args(args)
         source_bytes = input_path.read_bytes()
+        _print_input_identity(source_bytes, "ds-raw", args.ds_slot - 1, "source")
         execution = DsToSnesDirection().build_report_from_bytes(
             source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
@@ -991,7 +1007,8 @@ def run_ds_to_snes_report(args: argparse.Namespace) -> int:
             cli_overrides=cli_decisions,
         )
         report = replace(
-            execution.report, source_file=_file_provenance(input_path, source_bytes)
+            report_input_identity(execution.report, source_bytes),
+            source_file=_file_provenance(input_path, source_bytes)
         )
         if report_path is not None:
             pending_writes = _stage_pending_writes(
@@ -1001,6 +1018,7 @@ def run_ds_to_snes_report(args: argparse.Namespace) -> int:
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    _print_conversion_warnings(report)
     print(json.dumps(execution.plan.to_dict(), ensure_ascii=False, indent=2))
     return 0
 

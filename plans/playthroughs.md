@@ -252,3 +252,47 @@ and [JSON](../data/time_egg_divergence.json). No converter defect: the party's
 Gaspar dialogue changes timed movement and whether the fixed script reaches the
 award and save point. Clean roster swaps reverse the result; unmodified native
 recovery and both conversion directions retain their first Egg after save/reload.
+
+## M18 full-route party-matched replay (October 25)
+
+Question M18R2: do #5 (`BD` → `CF`, DS → SNES), #6 (`CF` → `D3`,
+DS → SNES), #7 (`D3` → `D5`, DS → SNES) and #9 (`CF` → `D3`, SNES → DS)
+complete alike when the destination's native control has the converted party?
+Use the paired corpus inputs from M18R, changing only the native control's
+nine-byte roster span (report every changed byte) and selected checksum; select
+SNES slot 1 with the separately disclosed title byte. Retain independent history,
+stats, inventory and RNG. Replay recorded per-frame inputs, synchronize on
+observed event/dialogue/battle predicates if required, and record every departure
+from a full identical-input route. Include battles, in-game end saves and fresh
+reloads; compare counter, all events, roster, bag/keys, gold, location and character
+state against each input. Classify inherited and played differences separately;
+unknown causes remain unknown. A converter defect requires a concrete reproduction
+before a focused fix. Optional #8/#10 follow only after the four primary routes.
+Evidence: main checkout's ignored `local-data/runtime-probe/pending-20261025/
+m18-replay2/`, ports 55920–55929, `data/m18_full_replay.json` and
+`docs/implementation/m18-full-replay-validation.md`. No full-route claim without
+its end milestone, qualified in-game save and fresh reload.
+
+M18R2 runtime control: if concurrent window rendering limits throughput, qualify
+an isolated `video_vsync = "false"` config while retaining `--start-paused`,
+`vrr_runloop_enable = "true"`, fast forward off and the same frontend/core/ROM.
+Require exact 1/60/120/600-frame advances, no frames during pause, ordinary-save
+boot identity, and a recorded script endpoint matching the qualified profile
+before using the changed setting for replay evidence. Record actual config hashes.
+
+M18R2 pacing follow-up: a bounded owned-session launch may test the process-only
+`-NSAppSleepDisabled YES` argument. Keep every other qualified setting and tool
+hash; adopt only if startup, exact frame advances and saved-state identity pass.
+Do not change global macOS preferences or another task's processes.
+
+M18R2 startup recovery: a sampled retry is blocked in macOS's window-restoration
+alert before the emulator command port starts. A session-only
+`-- -ApplePersistenceIgnoreState YES` launch may be tested to ignore that UI state;
+keep the game/tool hashes, fast forward off and exact-frame qualification. No
+security protection, global preference or emulator memory state may be changed.
+
+Answer M18R2: [validation](../docs/implementation/m18-full-replay-validation.md) and
+[JSON](../data/m18_full_replay.json). All four full routes remain incomplete.
+Matched-party prefixes establish the Ocean Palace lobby and Time Egg award;
+Blackbird/Death Peak continuations require predicate synchronization and retain
+unresolved differences. No converter defect established; no release-gap closure.

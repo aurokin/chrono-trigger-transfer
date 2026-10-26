@@ -153,7 +153,10 @@ from saveconv.web import inspect, convert
       runtime.FS.unlink(wheelPath);
     }
     version = runtime.runPython('version("saveconv")');
-    inspectPython = runtime.runPython("lambda request: inspect(bytes(request['bytes']), request['filename'])");
+    // snesVersion ("usa" or "japan") selects the SNES name codec; SNES saves cannot say which.
+    inspectPython = runtime.runPython(
+      "lambda request: inspect(bytes(request['bytes']), request['filename'], request.get('snesVersion', 'usa'))",
+    );
     convertPython = runtime.runPython("lambda request: convert(**request)");
     emit("package", 1);
     emit("ready", 1);

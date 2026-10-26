@@ -14,7 +14,7 @@ under 80 lines. Dated handoffs from before the process change are in
   `docs/release-notes-1.0.0.md`, `CHANGELOG.md`, MIT `LICENSE`.
 - Defaults: campaign profiles (`chrono_trigger.{ds,snes}.campaign`); `*.default` keeps the
   template's story. World and save-point saves through `D6`, New Game+ included. Opt-in
-  `--unlock-new-game-plus` (M30). Version guard warns on non-USA names (M35).
+  `--unlock-new-game-plus` (M30). Version guard warns on non-USA names (M35) and refuses unreadable SNES destination names.
 - Oct 25: SNES bag order (ordinary and key items) returns after SNES → DS → SNES (M34;
   the owner's own save round-trips except sub-second frames and checksum). **European DS
   (YQUP rev 0) supported** (M32, `docs/implementation/european-ds-validation.md`); the DS
@@ -47,17 +47,18 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. Browser page version choice live (Opus design round 3, merged `adc2dc2`, deployed).
-   In flight: engine round 3 (per-slot version checks over all names, a specific
-   wrong-version refusal, documented summary keys; brief
-   `local-data/runtime-probe/web-20261025/brief-engine3.md`); then the design owner labels
-   every summary key. Steam: M37 part A merged (container);
-   native controls on herb (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`,
-   not yet run) wait until a Steam game may run there; then M38 adapter/writer.
-   Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's
-   executable, a key-handling decision and a Windows/Proton test host.
+1. Browser page: design rounds 1–4 and engine rounds 1–4 merged and deployed (wheel
+   sha256 cb013959…; live check Chromium matches CLI bytes). Engine round 4 added
+   structured version signals and a shared CLI/browser refusal when DS → SNES destination
+   names cannot be read in the chosen `--snes-version` (wrong version garbles names in
+   game, confirmed on the JP ROM). In flight: Opus design round 5 (page reads the signals,
+   destination nudge and one-click switch; brief
+   `local-data/runtime-probe/web-20261025/brief-design5.md`), then merge, e2e, deploy.
+   Steam: M37 part A merged (container); native controls on herb
+   (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`, not yet run) wait until
+   a Steam game may run there; then M38–M41.
 2. M29: macOS and Linux (herb) pass; Windows needs the CI workflow re-enabled or the Windows box.
-4. Release: the user's call.
+3. Release: the user's call.
 
 ## Known gaps to watch
 

@@ -150,3 +150,15 @@ Sessions, screenshots and output saves belong to
   converted directions, Japanese Robo dialogue/party UI and Arena introduction,
   native saves/fresh reloads, and all eight full name records exact after a played
   sidecar return. Boundaries and retained failed attempts: `data/ds_japan_validation.json`.
+
+## M36 — Japanese Super Famicom qualification (October 25, 2026)
+
+Question: does the owner-dumped JP retail SFC load, play, save and freshly reload
+USA-native early/mid/late/New Game+ ancestors without changing shared state, and
+can its native kana names continue through each DS version? Use only ports
+55900–55909 and the pinned cores. Record ancestry before promoting descendants;
+include an independent kana-named new game, reciprocal USA cross-load, paired
+T1, bidirectional converted T2, dialogue/battle/save/reload and exact name return.
+Pass: all owned state matches under the existing enumerated native-load rules,
+normal gameplay completes and every returned name byte matches. Preserve every
+attempt under `local-data/runtime-probe/versions-20261025/m36/`.

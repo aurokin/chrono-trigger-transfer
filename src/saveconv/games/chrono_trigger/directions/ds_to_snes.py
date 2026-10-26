@@ -41,6 +41,7 @@ from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar
 from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
+from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
@@ -159,9 +160,9 @@ class DsToSnesDirection:
     target_format = DsToSnesDirectionSpec.target_format
     default_target_profile = DsToSnesDirectionSpec.default_target_profile
 
-    def __init__(self) -> None:
+    def __init__(self, *, snes_version: SnesVersion = "usa") -> None:
         self._ds_adapter = DsSaveAdapter()
-        self._snes_adapter = SnesSaveAdapter()
+        self._snes_adapter = SnesSaveAdapter(version=snes_version)
         self._writer = SnesSlotWriter()
 
     def build_plan(

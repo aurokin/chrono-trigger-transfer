@@ -96,16 +96,21 @@ def _fits(write: PatchWrite, value: SidecarValue) -> bool:
     if isinstance(value, str):
         if "\x00" in value:
             return False
-        if write.encoding == "snes_text":
+        if write.encoding in {"snes_text", "snes_jp_text"}:
             try:
-                encode_snes_name(value, length=write.length)
+                encode_snes_name(
+                    value,
+                    length=write.length,
+                    version=("japan" if write.encoding == "snes_jp_text" else "usa"),
+                )
             except SnesAdapterError:
                 return False
             return True
         if write.encoding in {"ds_name", "shift_jis"}:
             try:
-                encoded = (encode_name(value) if write.encoding == "ds_name"
-                           else value.encode("shift_jis"))
+                encoded = (
+                    encode_name(value) if write.encoding == "ds_name" else value.encode("shift_jis")
+                )
                 return len(encoded) <= write.length
             except UnicodeEncodeError:
                 return False

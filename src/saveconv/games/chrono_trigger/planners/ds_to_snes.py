@@ -89,6 +89,8 @@ class ReverseNamesPlanner:
                 field_group=self.field_group,
                 reason="source names are not confirmed for reverse SNES planning",
             )
+        japanese = _japanese_target(target)
+        version = "japan" if japanese else "usa"
         names = source.canonical["names"]
         character_names = names["characters"]
         if names["epoch"] is None or any(character_names[name] is None for name in CHARACTER_NAMES):
@@ -111,13 +113,14 @@ class ReverseNamesPlanner:
         for field, original, index in fields:
             normalized = _normalize_full_width_name(original)
             try:
-                encode_snes_name(normalized)
+                encode_snes_name(normalized, version=version)
             except SnesAdapterError as exc:
                 retained = _retained_name(target, index)
                 action = (
                     f"keeping destination name {retained!r}; original DS name stored "
                     "in the restoration file"
-                    if retained is not None else "original DS name is not written"
+                    if retained is not None
+                    else "original DS name is not written"
                 )
                 reason = f"SNES names allow at most five supported glyphs; {exc}; {action}"
                 losses.append(
@@ -148,6 +151,7 @@ class ReverseNamesPlanner:
                         reason=reason,
                     )
                 )
+                writes.extend(_retained_writes(field, index, retained, japanese))
                 continue
             if normalized != original:
                 reason = "full-width ASCII and ideographic spaces mapped to SNES-width text"
@@ -161,17 +165,7 @@ class ReverseNamesPlanner:
                     )
                 )
                 captures.append(SidecarCapture(field, original, normalized, reason))
-            writes.append(
-                PatchWrite(
-                    space="slot",
-                    field=field,
-                    offset=NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE,
-                    length=NAME_ENTRY_SIZE,
-                    encoding="snes_text",
-                    planner=self.field_group,
-                    value_preview=normalized,
-                )
-            )
+            writes.append(_name_write(field, index, normalized, japanese))
         return ConversionPlan(
             meta=meta,
             owned_field_groups=((self.field_group,) if writes else ()),
@@ -182,6 +176,27 @@ class ReverseNamesPlanner:
             assumptions=tuple(assumptions),
             sidecar_captures=tuple(captures),
         )
+
+
+def _japanese_target(target: object) -> bool:
+    return isinstance(target, ChronoTriggerIr) and target.meta["source"]["region"] == "Japan"
+
+
+def _name_write(field: str, index: int, value: str, japanese: bool) -> PatchWrite:
+    return PatchWrite(
+        space="slot", field=field, offset=NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE,
+        length=NAME_ENTRY_SIZE, encoding="snes_jp_text" if japanese else "snes_text",
+        planner="names", value_preview=value,
+    )
+
+
+def _retained_writes(
+    field: str, index: int, retained: str | None, japanese: bool
+) -> tuple[PatchWrite, ...]:
+    # A JP fallback remains an owned name, so a bound original can return from Latin DS.
+    if japanese and retained is not None:
+        return (_name_write(field, index, retained, True),)
+    return ()
 
 
 def _retained_name(target: object, index: int) -> str | None:

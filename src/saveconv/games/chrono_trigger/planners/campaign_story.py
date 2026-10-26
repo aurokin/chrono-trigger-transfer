@@ -226,8 +226,12 @@ def apply_campaign_story(
         ),
     )
     player = player_transfer_failure(
-        guarded, target, profile, "Campaign story",
-        allow_captured_names=source_format == "ds-raw" and template_format == "snes-raw",
+        guarded,
+        target,
+        profile,
+        "Campaign story",
+        allow_captured_names=(source_format == "ds-raw" and template_format == "snes-raw")
+        or source_ir.meta["source"]["region"] == "Japan",
     )
     reasons = [*magic_failures, *([] if player is None else [player])]
     reasons.extend(_new_member_failures(carried, source, template))

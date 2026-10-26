@@ -4,17 +4,18 @@ from saveconv.core.plans.report import ConversionReport, with_input_warnings
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
 from saveconv.games.chrono_trigger.adapters.identity import VERSION_WARNING_PREFIX
+from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 
 
 def selected_identity_warnings(
-    raw: bytes, fmt: str, slot: int | None, role: str
+    raw: bytes, fmt: str, slot: int | None, role: str, snes_version: SnesVersion | None = "usa"
 ) -> tuple[str, ...]:
     """Return encoding clues for one selected input slot."""
 
     if slot is None:
         return ()
     if fmt == "snes-raw":
-        adapter = snes.SnesSaveAdapter()
+        adapter = snes.SnesSaveAdapter(version=snes_version or "usa")
         ir = adapter.extract_ir(adapter.parse(raw), slot)
     else:
         # Match forward-template normalization, including raw cookie false positives.
@@ -22,25 +23,41 @@ def selected_identity_warnings(
             raw = DsDsvAdapter().unwrap(raw)
         ds_adapter = ds.DsSaveAdapter()
         ir = ds_adapter.extract_ir(ds_adapter.parse(raw), slot)
-    return tuple(
+    warnings = tuple(
         warning.replace(
             VERSION_WARNING_PREFIX, f"{VERSION_WARNING_PREFIX} {role} slot {slot + 1}:", 1
         )
         for warning in ir.meta["warnings"]
         if warning.startswith(VERSION_WARNING_PREFIX)
     )
+    if fmt == "snes-raw" and snes_version is None:
+        assumption = (
+            f"{VERSION_WARNING_PREFIX} {role} slot {slot + 1}: "
+            "SNES name encoding defaults to USA; region cannot be detected reliably. "
+            "Choose --snes-version usa or --snes-version japan explicitly."
+        )
+        return (*warnings, assumption)
+    return warnings
 
 
 def report_input_identity(
-    report: ConversionReport, source: bytes, template: bytes | None = None
+    report: ConversionReport,
+    source: bytes,
+    template: bytes | None = None,
+    *,
+    snes_version: SnesVersion | None = "usa",
 ) -> ConversionReport:
     """Inspect the selected source and destination, never unrelated save slots."""
 
     warnings = selected_identity_warnings(
-        source, report.meta.source_format, report.meta.source_slot, "source"
+        source, report.meta.source_format, report.meta.source_slot, "source", snes_version
     )
     if template is not None:
         warnings += selected_identity_warnings(
-            template, report.meta.target_format, report.meta.target_slot, "destination"
+            template,
+            report.meta.target_format,
+            report.meta.target_slot,
+            "destination",
+            snes_version,
         )
     return with_input_warnings(report, warnings)

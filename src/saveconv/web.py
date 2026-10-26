@@ -12,7 +12,7 @@ import tempfile
 import unicodedata
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import NotRequired, TypedDict, cast
 
 from saveconv.cli import main
 from saveconv.core.errors import SaveconvError
@@ -32,6 +32,7 @@ class InputFile(TypedDict):
 
 class SelectedFile(InputFile):
     slot: int
+    version: NotRequired[str]
 
 
 class Artifact(TypedDict):
@@ -96,8 +97,10 @@ def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
     }
 
 
-def _slot(raw: bytes, fmt: StoryFormat, index: int) -> dict[str, object]:
-    adapter = ds.DsSaveAdapter() if fmt == "ds-raw" else snes.SnesSaveAdapter()
+def _slot(
+    raw: bytes, fmt: StoryFormat, index: int, version: snes.SnesVersion = "usa"
+) -> dict[str, object]:
+    adapter = ds.DsSaveAdapter() if fmt == "ds-raw" else snes.SnesSaveAdapter(version=version)
     save = adapter.parse(raw)
     data = save.slots[index].data
     marker = data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET]
@@ -117,7 +120,9 @@ def _slot(raw: bytes, fmt: StoryFormat, index: int) -> dict[str, object]:
         if fmt == "ds-raw":
             ir = ds.DsSaveAdapter().extract_ir(ds.DsSaveAdapter().parse(raw), index)
         else:
-            ir = snes.SnesSaveAdapter().extract_ir(snes.SnesSaveAdapter().parse(raw), index)
+            ir = snes.SnesSaveAdapter(version=version).extract_ir(
+                snes.SnesSaveAdapter(version=version).parse(raw), index
+            )
         story = story_summary(data, fmt)
     except SaveconvError:
         return _blank_slot(
@@ -154,7 +159,7 @@ def _slot(raw: bytes, fmt: StoryFormat, index: int) -> dict[str, object]:
     return result
 
 
-def inspect(raw: bytes, filename: str) -> dict[str, object]:
+def inspect(raw: bytes, filename: str, snesVersion: snes.SnesVersion = "usa") -> dict[str, object]:
     """Inspect three slots without modifying the supplied battery save."""
 
     try:
@@ -165,7 +170,7 @@ def inspect(raw: bytes, filename: str) -> dict[str, object]:
             "platform": fmt.removesuffix("-raw"),
             "wrapper": wrapper,
             "titleNewGamePlusUnlocked": bool(normalized[title_offset]),
-            "slots": [_slot(normalized, fmt, index) for index in range(3)],
+            "slots": [_slot(normalized, fmt, index, snesVersion) for index in range(3)],
         }
     except SaveconvError:
         return {
@@ -195,6 +200,8 @@ def _plain_loss(field: str) -> str:
 
 
 def _plain_warning(warning: str) -> str:
+    if "SNES name encoding defaults to USA" in warning:
+        return "Choose the SNES game's version. USA is assumed until you choose."
     for prefix, text in (
         (
             "Version check:",
@@ -322,6 +329,22 @@ def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
     }
 
 
+def _version_arguments(
+    source: SelectedFile, destination: SelectedFile, src: str, dst: str
+) -> list[str]:
+    args: list[str] = []
+    snes_file = source if src == "snes" else destination
+    if "version" in snes_file:
+        if snes_file["version"] not in {"usa", "japan"}:
+            raise SaveconvError("Choose SNES version usa or japan.")
+        args += ["--snes-version", snes_file["version"]]
+    if dst == "ds" and "version" in destination:
+        if destination["version"] not in {"usa", "europe", "japan"}:
+            raise SaveconvError("Choose DS version usa, europe or japan.")
+        args += ["--ds-version", destination["version"]]
+    return args
+
+
 def _arguments(
     source: SelectedFile,
     destination: SelectedFile,
@@ -363,6 +386,7 @@ def _arguments(
         "--json-report",
         str(report),
     ]
+    args += _version_arguments(source, destination, src, dst)
     if keep_story:
         args += ["--target-profile", f"chrono_trigger.{dst}.default"]
     if sidecar is not None:

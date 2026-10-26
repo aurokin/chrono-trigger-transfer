@@ -102,7 +102,7 @@ class NamesPlanner:
         preserved: list[PreservedTargetFeature] = []
         captures: list[SidecarCapture] = []
         for write in writes:
-            problem = _ds_name_problem(cast(str, write.value_preview))
+            problem = _target_name_problem(source_ir, target, cast(str, write.value_preview))
             if problem is None:
                 accepted.append(write)
                 continue
@@ -168,3 +168,13 @@ def _target_name(target: object, field: str) -> str | None:
     if field == "canonical.names.epoch":
         return names["epoch"]
     return cast(dict[str, str | None], names["characters"])[field.rsplit(".", 1)[1]]
+
+
+def _target_name_problem(source: ChronoTriggerIr, target: object, name: str) -> str | None:
+    if (
+        source.meta["source"]["region"] == "Japan"
+        and isinstance(target, ChronoTriggerIr)
+        and target.meta["source"]["region"] != "Japan"
+    ):
+        return "Japanese SFC name retained for an exact return; DS destination is not Japan"
+    return _ds_name_problem(name)

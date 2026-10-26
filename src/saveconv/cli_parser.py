@@ -89,6 +89,15 @@ def _auto_profile_ids() -> list[str]:
     return [profile.profile_id for profile in available_target_profiles()]
 
 
+def _add_snes_version_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--snes-version",
+        choices=("usa", "japan"),
+        help="SNES source/destination name encoding. Omission assumes USA with a warning; "
+        "SRAM bytes cannot reliably identify region.",
+    )
+
+
 def _add_sidecar_in_arg(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--sidecar-in",
@@ -191,9 +200,17 @@ def build_parser(
         help="Treat --ds-template as a DeSmuME .dsv wrapper if detection is ambiguous.",
     )
     snes_to_ds.add_argument(
-        "--unlock-new-game-plus", action="store_true",
+        "--unlock-new-game-plus",
+        action="store_true",
         help="Unlock the file-level New Game+ title entry when the source proves a clear.",
     )
+    snes_to_ds.add_argument(
+        "--ds-version",
+        choices=("usa", "europe", "japan"),
+        default="usa",
+        help="DS destination; Japan permits kana names.",
+    )
+    _add_snes_version_arg(snes_to_ds)
     _add_sidecar_in_arg(snes_to_ds)
     snes_to_ds.set_defaults(handler=handlers["run_snes_to_ds"])
     ds_to_snes = add_resolution_args(
@@ -254,9 +271,11 @@ def build_parser(
         help="Optional path to write a machine-readable reverse conversion report JSON.",
     )
     ds_to_snes.add_argument(
-        "--unlock-new-game-plus", action="store_true",
+        "--unlock-new-game-plus",
+        action="store_true",
         help="Unlock the file-level New Game+ title entry when the source proves a clear.",
     )
+    _add_snes_version_arg(ds_to_snes)
     _add_sidecar_in_arg(ds_to_snes)
     ds_to_snes.set_defaults(handler=handlers["run_ds_to_snes"])
     ds_to_snes_report = add_resolution_args(
@@ -456,9 +475,11 @@ def build_parser(
         help="Wrap the selected raw template output as DeSmuME .dsv.",
     )
     auto_snes_to_ds.add_argument(
-        "--unlock-new-game-plus", action="store_true",
+        "--unlock-new-game-plus",
+        action="store_true",
         help="Unlock the file-level New Game+ title entry when the source proves a clear.",
     )
+    _add_snes_version_arg(auto_snes_to_ds)
     _add_sidecar_in_arg(auto_snes_to_ds)
     auto_snes_to_ds.set_defaults(handler=handlers["run_auto_snes_to_ds"])
     inspect_ds_raw = subparsers.add_parser(

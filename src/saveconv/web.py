@@ -18,6 +18,7 @@ from saveconv.cli import main
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
+from saveconv.games.chrono_trigger.adapters.identity import VERSION_WARNING_PREFIX
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.slot_summary import story_summary
 from saveconv.games.chrono_trigger.story_state import StoryFormat
@@ -74,7 +75,36 @@ def _blank_slot(index: int, state: str, problems: list[str]) -> dict[str, object
         "finishedGame": False,
         "campaignSource": {"ok": False, "problems": problems},
         "keepStorySource": {"ok": False, "problems": problems},
+        "versionCheck": {"ok": None, "problems": [], "detail": None},
     }
+
+
+def _version_check(ir: ChronoTriggerIr) -> dict[str, object]:
+    """Expose the adapters' checks of all seven characters and the Epoch."""
+
+    details = [w for w in ir.meta["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
+    return {
+        "ok": not details,
+        "problems": [_plain_name_problem(detail) for detail in details],
+        "detail": "\n".join(details) or None,
+    }
+
+
+def _plain_name_problem(detail: str) -> str:
+    if "SNES names contain bytes outside the USA name table" in detail:
+        return (
+            "Some names cannot be read as the USA SNES version. "
+            "If this save is from the Japanese Super Famicom, choose Japan."
+        )
+    if "SNES names contain bytes outside the JAPAN name table" in detail:
+        return (
+            "Some names cannot be read as the Japanese Super Famicom version. "
+            "If this save is from the USA SNES version, choose USA."
+        )
+    return (
+        "Some names cannot be read as supported DS text. "
+        "Check that this is an in-game save from a supported DS version."
+    )
 
 
 def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
@@ -154,6 +184,7 @@ def _slot(
             # The default profiles do not admit or transport the source's story.
             # Player values and destination-dependent constraints are checked at conversion.
             "keepStorySource": {"ok": True, "problems": []},
+            "versionCheck": _version_check(ir),
         }
     )
     return result
@@ -409,6 +440,30 @@ def _refusal(detail: str) -> str:
         ("wrapper", "Export a raw battery save from the emulator before converting."),
     ):
         if key in detail:
+            return message
+    # CLI warnings precede the plan refusal. A template clue must not distract from
+    # unreadable source names; valid source names may replace an unreadable template.
+    source_clues = "\n".join(
+        line for line in detail.splitlines() if f"{VERSION_WARNING_PREFIX} source slot " in line
+    )
+    for key, message in (
+        (
+            "DS names contain invalid Shift_JIS",
+            "The names in this DS save could not be read. Check that it is an in-game "
+            "save from a supported DS version and try again.",
+        ),
+        (
+            "SNES names contain bytes outside the USA name table",
+            "The names in this save look like they are from the Japanese Super Famicom "
+            "version. Choose 'Japan · Super Famicom' for this file and try again.",
+        ),
+        (
+            "SNES names contain bytes outside the JAPAN name table",
+            "The names in this save do not fit the Japanese Super Famicom version. "
+            "Check the version selected for this file and try again.",
+        ),
+    ):
+        if key in source_clues:
             return message
     return (
         "The conversion could not be completed. Check the selected slots and use "

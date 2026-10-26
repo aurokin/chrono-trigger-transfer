@@ -2,6 +2,7 @@
 
 import sys
 
+import pytest
 from hypothesis import HealthCheck, settings
 
 # The RetroArch runtime harness is a POSIX developer tool: it locks sessions with fcntl,
@@ -32,3 +33,15 @@ settings.register_profile(
 )
 settings.register_profile("deep", settings.get_profile("ci"), max_examples=2000, derandomize=False)
 settings.load_profile("ci")
+
+
+# pytest exports each test ID in PYTEST_CURRENT_TEST, and Windows caps environment
+# variables at 32,767 characters, so a long bytes parameter fails only there. Refuse
+# such IDs on every platform; give the parametrize explicit ids= instead.
+_MAX_TEST_ID = 4096
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    long_ids = [item.nodeid[:100] for item in items if len(item.nodeid) > _MAX_TEST_ID]
+    if long_ids:
+        raise pytest.UsageError(f"Test IDs too long for Windows; add ids=: {long_ids}")

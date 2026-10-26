@@ -229,7 +229,11 @@ def test_inspect_rejects_non_save(raw: bytes, name: str) -> None:
     assert web.inspect(raw, name)["ok"] is False
 
 
-@pytest.mark.parametrize("payload", [b"x", bytes(snes.FILE_SIZE), bytes(ds.MIN_FILE_SIZE)])
+@pytest.mark.parametrize(
+    "payload",
+    [b"x", bytes(snes.FILE_SIZE), bytes(ds.MIN_FILE_SIZE)],
+    ids=["one-byte", "snes-sized", "ds-minimum"],
+)
 def test_dsv_footer_does_not_admit_an_invalid_ds_payload(payload: bytes) -> None:
     wrapped = DsDsvAdapter().wrap(payload)
     assert web.inspect(wrapped, "invalid.dsv")["ok"] is False

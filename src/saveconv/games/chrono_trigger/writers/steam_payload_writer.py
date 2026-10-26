@@ -1,7 +1,7 @@
 """Same-length experimental writes to one logical Steam slot, never file I/O.
 
 No integrity bytes are invented. Caller retains the container's header, alignment
-and footer through SteamCipher. Native loader acceptance remains an M40 question.
+and footer through SteamCipher. Native acceptance is limited to recorded cases.
 """
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, error_summary
@@ -11,6 +11,11 @@ from saveconv.games.chrono_trigger.steam_layout import (
     OWNERSHIP,
     PROFILE_ID,
     SteamField,
+)
+from saveconv.games.chrono_trigger.steam_story import (
+    STORY_OWNERSHIP,
+    STORY_PROFILE,
+    story_fields,
 )
 
 
@@ -33,7 +38,7 @@ def _validate_plan(plan: ConversionPlan) -> None:
     if (
         plan.meta.game != "chrono-trigger"
         or plan.meta.target_format != FORMAT_ID
-        or plan.meta.target_profile != PROFILE_ID
+        or plan.meta.target_profile not in (PROFILE_ID, STORY_PROFILE)
     ):
         raise ValueError("Steam writer requires the experimental payload target/profile")
     if plan.meta.target_slot is None or not 0 <= plan.meta.target_slot < 21:
@@ -44,21 +49,29 @@ def _validate_plan(plan: ConversionPlan) -> None:
         raise ValueError("Steam edits require explicit experimental ownership")
 
 
+def _validate_story_ownership(plan: ConversionPlan) -> None:
+    if plan.meta.target_profile == STORY_PROFILE and STORY_OWNERSHIP not in plan.owned_field_groups:
+        raise ValueError("Steam story edits require explicit early-story ownership")
+
+
 class SteamPayloadWriter:
     """Apply only exact, enumerated candidate fields to the supplied slot bytes.
 
     This low-level research writer checks byte ownership, not cross-field game
-    semantics. It is deliberately unavailable to CLI, profiles and directions.
-    Resource upper bytes, story buffers, identity bytes and unlisted ranges are refused.
+    semantics. It is deliberately unavailable to the CLI and registered profiles.
+    Only the separate early-story marker grants the M38C story boundaries.
     """
 
     format_id = FORMAT_ID
 
     def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
         _validate_plan(plan)
+        _validate_story_ownership(plan)
         adapter = SteamPayloadAdapter()
         payload = adapter.parse(raw_bytes)
         fields = {item.path: item for item in payload.fields}
+        if plan.meta.target_profile == STORY_PROFILE:
+            fields.update((item.path, item) for item in story_fields(payload.delta))
         out = bytearray(raw_bytes)
         touched: set[int] = set()
         for write in plan.writes:

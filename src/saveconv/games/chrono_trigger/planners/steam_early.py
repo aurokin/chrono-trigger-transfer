@@ -1,0 +1,224 @@
+"""Internal DS -> Steam experiment: early first-cycle, shared-item continuation.
+
+The narrow gate prevents late story, NG+, vehicle and exclusive-content guesses.
+No production profile, CLI command or release scenario enables this planner.
+"""
+
+from __future__ import annotations
+
+import unicodedata
+from collections.abc import Mapping
+from typing import cast
+
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.games.chrono_trigger.adapters.ds import (
+    DsSaveAdapter,
+    DsSaveFile,
+    validate_slot_record,
+)
+from saveconv.games.chrono_trigger.adapters.steam import SteamPayload
+from saveconv.games.chrono_trigger.crosswalk import EMPTY_EQUIPMENT, ds_to_snes_shared_item
+from saveconv.games.chrono_trigger.equipment_stats import derive
+from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
+from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
+from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict
+from saveconv.games.chrono_trigger.planners.campaign_story import save_kind_problems
+from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, OWNERSHIP, SteamField
+from saveconv.games.chrono_trigger.steam_story import (
+    LOAD_FIELDS,
+    STORY_OWNERSHIP,
+    STORY_PROFILE,
+    story_fields,
+)
+from saveconv.games.chrono_trigger.story_state import extract_story_record
+
+
+def _early_gate(slot: bytes, template: SteamPayload) -> None:
+    record = extract_story_record(slot, "ds-raw")
+    problems = save_kind_problems(record)
+    if problems:
+        raise ValueError("Unsupported DS save kind: " + "; ".join(problems))
+    for events in (slot[0x228:0x428], template.data[0x201:0x401]):
+        if not 3 <= events[0] <= 0x21 or events[0x1CF] & 0x10 or events[0x1FB]:
+            raise ValueError("Steam experiment requires early first-cycle source and template")
+        if any(events[0x21:0x2C]):
+            raise ValueError("DS-exclusive event history is not owned")
+    for ds_offset, steam_offset in (
+        (0x204C, 0x1E0E),
+        (0x204D, 0x1E0F),
+        (0x2064, 0x1E24),
+        (0x2070, 0x1E2E),
+    ):
+        if slot[ds_offset] or template.data[steam_offset + template.delta]:
+            raise ValueError("Vehicle state is not supported by the early Steam experiment")
+
+
+def _coupled_gate(slot: bytes, template: SteamPayload) -> None:
+    roster = slot[0xD38:0xD41]
+    active = [value for value in roster[:3] if value < 7]
+    if (
+        any(value not in (*range(7), *range(0x80, 0x87)) for value in roster)
+        or len(set(active)) != len(active)
+        or any(not slot[0xD41] & (0x80 >> value) for value in active)
+    ):
+        raise ValueError("Unknown, duplicate or unjoined party member")
+    if any(
+        count != mask.bit_count()
+        for count, mask in zip(slot[0xC68:0xC6F], slot[0xC6F:0xC76], strict=True)
+    ):
+        raise ValueError("Tech counts and learned masks disagree")
+    if slot[0x205E] or any(slot[0x2134:0x2138]):
+        raise ValueError("DS selector/Arena script state is not owned")
+    if slot[0x3F7] & 0x80 and slot[0x28:0x228] != template.data[1:0x201]:
+        raise ValueError("Field-save locals differ; their transport is not owned")
+
+
+def _character_values(name: str, character: CharacterCanonicalDict) -> dict[str, int]:
+    values = {key: value for key, value in character.items() if isinstance(value, int)}
+    for group in ("stats", "equipment"):
+        values.update(
+            (f"{group}.{key}", value)
+            for key, value in character.get(group, {}).items()
+            if value is not None
+        )
+    for part, (_, empty) in EMPTY_EQUIPMENT.items():
+        item = values[f"equipment.{part}"]
+        mapped = ds_to_snes_shared_item(item)
+        if item != empty and (mapped is None or mapped.category != part):
+            raise ValueError("Unmapped or exclusive equipment is not owned")
+    if not 1 <= values["level"] <= 99:
+        raise ValueError("Character level outside native bounds")
+    if any(values[key] != value for key, value in derive(name, values, "ds").items()):
+        raise ValueError("Incoherent DS gear/base/effective stats; refusing stale values")
+    if not (
+        0 <= values["current_hp"] <= values["max_hp"] <= 999
+        and 0 <= values["current_mp"] <= values["max_mp"] <= 99
+    ):
+        raise ValueError("Character HP/MP outside native bounds")
+    return {f"canonical.characters.{name}.{key}": value for key, value in values.items()}
+
+
+def _inventory_values(slot: bytes) -> dict[str, int]:
+    state = inspect_inventory(slot, "ds-raw")
+    if state["errors"] or state["ds_only"]:
+        raise ValueError("Ambiguous or exclusive inventory is not owned")
+    values: dict[str, int] = {}
+    for category, offset, count in INVENTORY_LAYOUT:
+        for i in range(count):
+            start = offset + i * 4
+            if slot[start + 3]:
+                raise ValueError("DS inventory flags have no established Steam home")
+            prefix = f"native.inventory.{category}.{i}"
+            values[prefix + ".item_id"] = int.from_bytes(slot[start : start + 2], "little")
+            values[prefix + ".quantity"] = slot[start + 2]
+    return values
+
+
+def _name_values(source: DsSaveFile, source_slot: int) -> dict[str, str]:
+    names = DsSaveAdapter().extract_ir(source, source_slot).canonical["names"]
+    values: dict[str, str | None] = {
+        f"canonical.names.characters.{name}": text
+        for name, text in cast(Mapping[str, str | None], names["characters"]).items()
+    }
+    values.update(
+        {
+            "canonical.names.epoch": names["epoch"],
+            "native.repeated_names.Crono": names["characters"]["Crono"],
+            "native.repeated_names.Marle": names["characters"]["Marle"],
+        }
+    )
+    normalized = {key: unicodedata.normalize("NFKC", text or "") for key, text in values.items()}
+    if any(not text.isascii() or not text for text in normalized.values()):
+        raise ValueError("Only nonempty ASCII names after DS width normalization are owned")
+    return normalized
+
+
+def _story_values(slot: bytes, fields: tuple[SteamField, ...]) -> dict[str, int]:
+    values = {f"native.events.{i}": slot[0x228 + i] for i in range(512)}
+    values.update({f"native.extended_script.{i}": slot[0x2129 + i] for i in range(80)})
+    values.update(
+        {
+            f"native.load_state.{name}": int.from_bytes(slot[offset : offset + size], "little")
+            for name, (offset, _, size) in LOAD_FIELDS.items()
+        }
+    )
+    # The old aliases own these three event bytes, avoiding overlapping writes.
+    values.update(
+        {
+            "canonical.resources.silver_points": slot[0x27A],
+            "canonical.resources.cat_food": slot[0x287],
+            "canonical.techs.magic_access_mask": slot[0x408],
+        }
+    )
+    values.update({f"native.roster.{i}": slot[0xD38 + i] for i in range(9)})
+    values["native.joined_mask"] = slot[0xD41]
+    for i, source in enumerate((0x428, 0x42E, 0x434)):
+        for key, offset, size in (("map_id", 0, 2), ("x", 2, 1), ("y", 3, 1), ("facing", 4, 1)):
+            values[f"native.locations.{i}.{key}"] = int.from_bytes(
+                slot[source + offset : source + offset + size], "little"
+            )
+    return {field.path: values[field.path] for field in fields if field.path in values}
+
+
+def _writes(fields: tuple[SteamField, ...], values: dict[str, int | str]) -> tuple[PatchWrite, ...]:
+    return tuple(
+        PatchWrite(
+            "slot",
+            field.path,
+            field.offset,
+            field.length,
+            field.encoding,
+            STORY_OWNERSHIP,
+            values[field.path],
+        )
+        for field in fields
+        if field.path in values
+    )
+
+
+def plan_ds_to_steam(
+    source: DsSaveFile,
+    template: SteamPayload,
+    source_slot: int = 0,
+    target_slot: int = 0,
+) -> ConversionPlan:
+    """Plan one logical-slot replacement; caller handles executable-derived framing."""
+    if not 0 <= source_slot < 3 or not 0 <= target_slot < 21:
+        raise ValueError("Invalid DS or Steam slot index")
+    slot = source.slots[source_slot].data
+    validate_slot_record(slot, role="source", slot_index=source_slot)
+    if source.checksum_status.expected[source_slot] != source.checksum_status.actual[source_slot]:
+        raise ValueError("Invalid selected DS source checksum")
+    _early_gate(slot, template)
+    _coupled_gate(slot, template)
+    ir = DsSaveAdapter().extract_ir(source, source_slot)
+    fields = template.fields + story_fields(template.delta)
+    values: dict[str, int | str] = {}
+    characters = cast(Mapping[str, CharacterCanonicalDict], ir.canonical["characters"])
+    for name, character in characters.items():
+        values.update(_character_values(name, character))
+    values.update(_inventory_values(slot))
+    values.update(_name_values(source, source_slot))
+    values.update(_story_values(slot, fields))
+    for key, offset, size in (
+        ("canonical.resources.gold", 0xD44, 4),
+        ("canonical.progress.timer.seconds", 0xD4C, 4),
+    ):
+        values[key] = int.from_bytes(slot[offset : offset + size], "little")
+    for key, offset, count in (
+        ("counts", 0xC68, 7),
+        ("single_masks", 0xC6F, 7),
+        ("dual_masks", 0xC76, 15),
+        ("triple_masks", 0xC85, 15),
+    ):
+        values.update({f"canonical.techs.{key}.{i}": slot[offset + i] for i in range(count)})
+    return ConversionPlan(
+        PlanMeta("chrono-trigger", "ds-raw", FORMAT_ID, STORY_PROFILE, source_slot, target_slot),
+        owned_field_groups=(OWNERSHIP, STORY_OWNERSHIP),
+        writes=_writes(fields, values),
+        warnings=(
+            "Experimental DS/Steam item and story correspondence; early first cycle only",
+            "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
+            "Save count, histories, locals and resource upper bytes stay template-owned",
+        ),
+    )

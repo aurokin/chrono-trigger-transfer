@@ -30,6 +30,7 @@ from saveconv.games.chrono_trigger.steam_layout import (
     SteamField,
     numeric_fields,
 )
+from saveconv.games.chrono_trigger.steam_story import story_observations
 
 
 @dataclass(frozen=True, slots=True)
@@ -170,7 +171,7 @@ class SteamPayloadAdapter:
                 "canonical.techs": "provisional",
                 "canonical.progress.world": "provisional",
                 "canonical.progress.position": "provisional",
-                "canonical.progress.story_state": "unknown",
+                "canonical.progress.story_state": "provisional",
                 "canonical.progress.timer": "confirmed",
                 "canonical.resources.save_count": "unknown",
                 "native.events": "provisional",
@@ -192,7 +193,7 @@ class SteamPayloadAdapter:
                     "slot": slot_index,
                     "region": None,
                 },
-                "parser_version": "steam-m38b-v1",
+                "parser_version": "steam-m38c-v1",
                 "checksum_valid": None,
                 "warnings": [
                     "Experimental fields; most native semantics and general integrity unverified",
@@ -233,7 +234,7 @@ class SteamPayloadAdapter:
                             data[payload.roster_offset + 15 : payload.roster_offset + 18], "little"
                         )
                     },
-                    "story_state": None,
+                    "story_state": story_observations(data, delta, payload.roster_offset),
                 },
                 "techs": techs,
             },

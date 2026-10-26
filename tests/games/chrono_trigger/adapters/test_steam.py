@@ -81,7 +81,8 @@ def test_ir_dynamic_layout_and_unknown_encodings(epoch: str) -> None:
     assert ir.canonical["resources"]["gold"] == 0xA5A5A5
     assert ir.canonical["resources"]["save_count"] is None
     assert ir.canonical["progress"]["timer"] == {"seconds": 0xA5A5A5}
-    assert ir.canonical["progress"]["story_state"] is None
+    story = ir.canonical["progress"]["story_state"]
+    assert story is not None and story["counter"] == 0x4C
     native = ir.native["source"]["format_specific"]
     assert native["story_counter"] == 0x4C
     assert native["roster_offset"] == 0xB0F + len(epoch.encode()) - 5

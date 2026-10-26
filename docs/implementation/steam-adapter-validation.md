@@ -1,5 +1,11 @@
 # Steam payload adapter (M38A, October 25, 2026)
 
+October 26 M38C follow-up: [early continuation](steam-m38c-validation.md) exposes
+provisional canonical story observations and adds a separate internal early-story
+planner/writer marker. One converted DS Cathedral save passed traversal, native
+save and fresh reload; full item/story semantics and Steam sidecars remain open.
+The part A account below retains its original scope.
+
 October 26 M38B follow-up: [resource and writer controls](steam-m38b-validation.md)
 establish three-byte little-endian gold/elapsed seconds with independent opaque
 upper bytes, now read into IR and bounded-writeable. Selected name, inventory,

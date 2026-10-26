@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Continue a Chrono Trigger playthrough between the SNES and Nintendo DS versions. Runs in your browser; your saves never leave your computer.">
+  <meta name="description" content="Continue a Chrono Trigger playthrough between the SNES or Super Famicom and Nintendo DS versions. Runs in your browser; your saves never leave your computer.">
   <title>Chrono Trigger Save Transport</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -18,6 +18,8 @@
       <button type="button" class="link-button" data-sample="forward">SNES to DS</button>
       <button type="button" class="link-button" data-sample="reverse">DS to SNES</button>
       <button type="button" class="link-button" data-sample="early">DS to SNES, nothing lost</button>
+      <button type="button" class="link-button" data-sample="sfc">Super Famicom to Japanese DS</button>
+      <button type="button" class="link-button" data-sample="jpds">Japanese DS to SNES</button>
       <button type="button" class="link-button" data-sample="return">Return trip</button>
       <button type="button" class="link-button" data-sample="finished">Finished game</button>
       <button type="button" class="link-button" data-sample="refuse">Refusal</button>
@@ -79,7 +81,7 @@
     <section class="step" aria-labelledby="step1-title">
       <span class="step-marker" aria-hidden="true">1</span>
       <h2 id="step1-title">Choose your saves</h2>
-      <p class="step-intro">Save in the game on the world map or at a save point, close the emulator, then pick the two files. SNES saves end in <code>.srm</code>; DS saves end in <code>.sav</code> or <code>.dsv</code>.</p>
+      <p class="step-intro">Save in the game on the world map or at a save point, close the emulator, then pick the two files. SNES and Super Famicom saves end in <code>.srm</code>; DS saves end in <code>.sav</code> or <code>.dsv</code>.</p>
 
       <div class="saves">
         <section class="panel" id="panel-source" data-role="source" aria-labelledby="source-title">
@@ -99,6 +101,12 @@
             <label for="source-file" class="change-file">Change</label>
           </div>
           <p class="panel-error" role="alert" hidden></p>
+          <fieldset class="version" hidden>
+            <legend></legend>
+            <p class="version-hint" id="source-version-hint"></p>
+            <div class="version-options"></div>
+            <p class="version-note" aria-live="polite"></p>
+          </fieldset>
           <fieldset class="slots" hidden>
             <legend>Which slot do you want to continue?</legend>
             <p class="slots-note"></p>
@@ -131,6 +139,12 @@
             <label for="destination-file" class="change-file">Change</label>
           </div>
           <p class="panel-error" role="alert" hidden></p>
+          <fieldset class="version" hidden>
+            <legend></legend>
+            <p class="version-hint" id="destination-version-hint"></p>
+            <div class="version-options"></div>
+            <p class="version-note" aria-live="polite"></p>
+          </fieldset>
           <fieldset class="slots" hidden>
             <legend>Which slot should the playthrough go into?</legend>
             <p class="slots-note"></p>
@@ -226,6 +240,7 @@
 
       <div class="result-failure" id="result-failure" hidden>
         <p class="failure-message" id="failure-message"></p>
+        <p class="failure-hint" id="failure-hint" hidden></p>
         <p>Nothing was written, and your files are unchanged.</p>
         <details class="failure-detail">
           <summary>Technical detail</summary>
@@ -238,8 +253,8 @@
   </main>
 
   <footer class="footer">
-    <p><a href="help.html">Help and known limits</a>: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, and what is supported.</p>
-    <p>Validated with Chrono Trigger (USA) on SNES and Chrono Trigger (USA/Europe) (En,Fr) and Chrono Trigger (Japan) (En,Ja) on DS. Japanese Super Famicom and other regions are untested. Emulator save states are not supported, only in-game saves.</p>
+    <p><a href="help.html">Help and known limits</a>: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, choosing the game version, and what is supported.</p>
+    <p>Validated with Chrono Trigger (USA) on SNES, Chrono Trigger (Japan) on Super Famicom, and Chrono Trigger (USA) (En,Fr), (Europe) (En,Fr) and (Japan) (En,Ja) on DS. Other versions are untested. Emulator save states are not supported, only in-game saves.</p>
     <p data-site-link="project" hidden><a>Source code and the full manual</a> for the command-line version.</p>
     <p>A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. <a href="help.html#license">MIT license</a> · <span id="version">Version 1.0.0</span></p>
   </footer>
@@ -256,6 +271,15 @@
       <span class="slot-flags"></span>
       <span class="slot-reason"></span>
       <span class="slot-check" aria-hidden="true"></span>
+    </label>
+  </template>
+
+  <template id="version-template">
+    <label class="version-option">
+      <input type="radio" class="visually-hidden">
+      <span class="version-label"></span>
+      <span class="version-sub"></span>
+      <span class="version-names"></span>
     </label>
   </template>
 

@@ -1,0 +1,84 @@
+"""Same-length experimental writes to one logical Steam slot, never file I/O.
+
+No integrity bytes are invented. Caller retains the container's header, alignment
+and footer through SteamCipher. Native loader acceptance remains an M40 question.
+"""
+
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, error_summary
+from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
+from saveconv.games.chrono_trigger.steam_layout import (
+    FORMAT_ID,
+    OWNERSHIP,
+    PROFILE_ID,
+    SteamField,
+)
+
+
+def _encode(write: PatchWrite, field: SteamField) -> bytes:
+    value = write.value_preview
+    if field.encoding == "utf8":
+        if not isinstance(value, str):
+            raise ValueError("Steam name write requires text")
+        encoded = value.encode("utf-8")
+    else:
+        if type(value) is not int or not 0 <= value < (1 << (8 * field.length)):
+            raise ValueError("Steam numeric write requires an in-range integer")
+        encoded = value.to_bytes(field.length, "little")
+    if len(encoded) != field.length:
+        raise ValueError("Steam experimental edits must preserve each field's byte length")
+    return encoded
+
+
+def _validate_plan(plan: ConversionPlan) -> None:
+    if (
+        plan.meta.game != "chrono-trigger"
+        or plan.meta.target_format != FORMAT_ID
+        or plan.meta.target_profile != PROFILE_ID
+    ):
+        raise ValueError("Steam writer requires the experimental payload target/profile")
+    if plan.meta.target_slot is None or not 0 <= plan.meta.target_slot < 21:
+        raise ValueError("Steam writer requires a target slot in 0..20")
+    if plan.decision_requests or error_summary(plan) is not None:
+        raise ValueError("Cannot apply unresolved or error-level Steam plan")
+    if plan.writes and OWNERSHIP not in plan.owned_field_groups:
+        raise ValueError("Steam edits require explicit experimental ownership")
+
+
+class SteamPayloadWriter:
+    """Apply only exact, enumerated candidate fields to the supplied slot bytes.
+
+    This low-level research writer checks byte ownership, not cross-field game
+    semantics. It is deliberately unavailable to CLI, profiles and directions.
+    Gold/time, story buffers, identity bytes and all unlisted ranges are refused.
+    """
+
+    format_id = FORMAT_ID
+
+    def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
+        _validate_plan(plan)
+        adapter = SteamPayloadAdapter()
+        payload = adapter.parse(raw_bytes)
+        fields = {item.path: item for item in payload.fields}
+        out = bytearray(raw_bytes)
+        touched: set[int] = set()
+        for write in plan.writes:
+            field = fields.get(write.field)
+            if field is None or write.space != "slot":
+                raise ValueError("Steam write is outside enumerated slot field ownership")
+            if (write.offset, write.length, write.encoding) != (
+                field.offset,
+                field.length,
+                field.encoding,
+            ):
+                raise ValueError("Steam write must match the exact field boundary and encoding")
+            positions = set(range(field.offset, field.offset + field.length))
+            if positions & touched:
+                raise ValueError("Overlapping Steam writes")
+            if any(
+                region.space == "slot" and positions.intersection(range(region.start, region.end))
+                for region in plan.preserve_regions
+            ):
+                raise ValueError("Steam write overlaps an explicit preserve region")
+            out[field.offset : field.offset + field.length] = _encode(write, field)
+            touched.update(positions)
+        return bytes(out)

@@ -58,6 +58,7 @@ and dated evidence have separate homes.
 - [Other versions evaluation](research/other-versions-evaluation.md): effort and viability of other Chrono Trigger versions.
 - [Steam save format, step 1](research/steam-save-format-step1.md): payload map, container and owner decisions.
 - [Steam outer container](implementation/steam-container-validation.md): M37 executable-derived transform, strict framing and pending native controls.
+- [Steam payload adapter](implementation/steam-adapter-validation.md): M38A provisional IR, bounded experimental writer and pending native controls.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

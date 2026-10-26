@@ -7,8 +7,8 @@ under 80 lines. Dated handoffs from before the process change are in
 ## State
 
 - **1.0.0 released** (tag `v1.0.0`). Closed: M1–M36, including M29 (manual CI run
-  40270190399 green on Linux, macOS and Windows; workflow disabled again). Publishing is the
-  user's call; the user chose a release over more game versions once gaps are verified.
+  40270190399 green on Linux, macOS and Windows; workflow disabled again). Further
+  publishing (e.g. a package index) is the user's call.
 - Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
   `docs/implementation/web-page.md`, `docs/research/other-versions-evaluation.md`,
   `docs/release-notes-1.0.0.md`, `CHANGELOG.md`, MIT `LICENSE`.
@@ -36,8 +36,8 @@ under 80 lines. Dated handoffs from before the process change are in
 - T0 green at 100% coverage with and without private data (run with real exit codes);
   release check 1,040 pass, 0 fail, 0 unavailable, complete.
 - Herb (owner's CachyOS box) is approved for Linux work and tests: clone at
-  `~/code/chrono_trigger_transfer`; Linux T0 passed Oct 25. No Steam game may be launched on
-  herb until the owner says so (another agent plays there); emulators and files are fine.
+  `~/code/chrono_trigger_transfer`; Linux T0 passed Oct 25. Oct 26: herb is free; Control runs
+  on haste under the same Steam account, so Steam games on herb run in offline mode.
   To restore on herb when Steam is free: Chrono Trigger's per-game Steam Cloud setting
   (turned OFF by the M37 agent before the hold; originally ON). Its first-launch attempt also
   left Visual C++ setup logs and `steam_autocloud.vdf` in the game's Proton prefix; backup in

@@ -341,8 +341,14 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     (characters, stats, gear, techs, names, inventory, party, location; gold/time/story
     null) and a bounded one-slot writer; all 44 archived slots round-trip byte-exactly; not
     wired into CLI, browser or release check
-    ([validation](../docs/implementation/steam-adapter-validation.md)). Remaining: native
-    acceptance on herb, gold/time encoding, story state, item mapping, sidecar.
+    ([validation](../docs/implementation/steam-adapter-validation.md)).
+    *Part B done (Oct 26, herb offline):* gold and play time are three-byte fields (65,540 G
+    and a third-byte timer carry load and reload); names, party, item counts, a new item,
+    equipment, a stat and techs/TP written by the writer load, save and reload natively.
+    Found: an equipment-ID write alone keeps stale effective stats (planners must keep gear
+    and stats coherent); an imported slot-2 save defaults the save menu to slot 1
+    ([validation](../docs/implementation/steam-m38b-validation.md)). Remaining: story state,
+    item mapping to SNES/DS, DS-only sidecar, coherent conversion planners.
   - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.

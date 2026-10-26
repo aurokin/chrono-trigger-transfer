@@ -322,15 +322,19 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
 - Steam track (user decisions Oct 25: read the user's own executable for the cipher tables;
   test on herb). Step 1 research done ([record](../docs/research/steam-save-format-step1.md));
   the owner's executable (build 11890051) reproduces all 46 archived decryptions.
-  - [ ] **M37 Steam container and native controls.** Cipher from the user's executable,
+  - [x] **M37 Steam container and native controls.** Cipher from the user's executable,
     decrypt/encrypt round trips, framing; a herb harness and controlled native saves;
     what the game accepts (round-trip files, benign edits) and what meta/common need.
     *Part A done (Oct 25):* runtime-derived cipher pinned to build 11890051; exact
     transforms and ciphertext returns for all 44 archived slots, meta and common; strict
     slot/meta length framing, common framing unverified
-    ([validation](../docs/implementation/steam-container-validation.md)). Native controls
-    on herb wait until a Steam game may run there; Chrono Trigger's Steam Cloud setting was
-    turned off before the hold and is to be restored.
+    ([validation](../docs/implementation/steam-container-validation.md)).
+    *Done (Oct 26):* native controls on herb in Steam offline mode (Control plays on haste
+    under the same account): real save folder and UI-slot mapping (manual 1 = `save_00.bin`),
+    a known gold change, an unchanged decrypt/encrypt round trip and a one-byte HP edit
+    (70 → 69) load, display, save and reload in a fresh process; installing a slot keeps
+    meta/common, native saves rewrite them. Test saves moved out; prefix restored; Cloud ON;
+    Steam left offline ([validation](../docs/implementation/steam-native-validation.md)).
   - [ ] **M38 Steam adapter, IR and writer.** Map the payload to the canonical IR; write one
     slot of an existing Steam save; sidecar for DS-only state the Steam port lacks.
     *Part A done (Oct 25, offline):* experimental read-only adapter with provisional IR

@@ -50,12 +50,11 @@ under 80 lines. Dated handoffs from before the process change are in
 1. **1.0.0 released Oct 26** (user approved): tag `v1.0.0` on `9ff9a70`, GitHub release with
    wheel and sdist (private repo; no package index upload). CI green on all platforms (run
    40390046434); release check 1,040/1,040; RCA found no blockers. Live page = same code.
-2. Steam: M37 part A (container) and M38 part A (offline adapter, bounded writer, not in
-   the release surface) merged. Native controls on herb
-   attempt STEAM-N (Oct 26) was blocked: restarting Steam on herb triggered an update and a
-   sign-in screen with no offline option (`docs/implementation/steam-native-validation.md`).
-   Waiting on the owner to sign in on herb (tick remember); then go offline, rerun
-   `pending-20261025/brief-steam-native.md`, restore online and CT Cloud ON. Then M39–M41.
+2. Steam: M37 closed Oct 26 (native controls on herb, Steam offline; no-op and HP edit
+   accepted; `docs/implementation/steam-native-validation.md`). M38 part A merged (offline
+   adapter, bounded writer, not in the release surface). Next: M38B (gold/time/save count,
+   names/party/inventory edits, conversion into Steam), then M39–M41. Herb Steam stays
+   offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

@@ -1,10 +1,10 @@
 # Static browser page
 
 The page runs the shipping `saveconv` wheel locally with Pyodide. The UI calls
-`window.SaveEngine.load(onProgress)`, `inspect({bytes, filename, snesVersion})`, and
+`window.SaveEngine.load(onProgress)`, `inspect({bytes, filename, snesVersion, role})`, and
 `convert({source, destination, sidecar, keepDestinationStory, unlockNewGamePlus})`.
 Input and output bytes are `Uint8Array`s. Python's corresponding API is
-`saveconv.web.inspect(raw, filename, snesVersion="usa")` and `convert(source, destination, ...)`;
+`saveconv.web.inspect(raw, filename, snesVersion="usa", role="source")` and `convert(source, destination, ...)`;
 its download artifacts use JSON-serializable integer byte arrays.
 
 ## Conversion and file handling
@@ -63,14 +63,14 @@ campaign scope statements are omitted from the warning list.
 
 ### Per-slot version check
 
-Every inspection slot includes `versionCheck: {ok, problems, detail}`. On a readable,
+Every inspection slot includes `versionCheck: {ok, problems, detail, signals}`. On a readable,
 populated, checksum-valid slot, `ok` is a boolean, `problems` is a list of
 plain-language name-encoding clues, and `detail` is the original adapter warning
 text (newline-separated if there is more than one), or `null` when there are no
 clues. The check covers **all seven character names and the Epoch**, including
 characters outside the active party. It uses the selected SNES codec (`usa` or
 `japan`) or the shared supported DS text decoder. Empty and invalid slots return
-`{ok: null, problems: [], detail: null}` because their names were not checked.
+`{ok: null, problems: [], detail: null, signals: []}` because their names were not checked.
 
 `ok: true` means the names decode in that text format; it does not establish the
 game's region. The USA and Japanese SNES tables overlap: the Japanese name
@@ -79,15 +79,80 @@ slot's check fail. The page can compare both explicit readings and use
 `versionCheck.problems` for its proactive version hint. These clues do not change
 `campaignSource`, `keepStorySource`, or conversion admission.
 
-Conversion refusals return `{ok: false, error, detail}`. `error` is plain language;
-`detail` retains the CLI's technical warnings and refusal. When an unreadable
-USA-selected SNES name leads to refusal, the message is: “The names in this save
-look like they are from the Japanese Super Famicom version. Choose
-'Japan · Super Famicom' for this file and try again.” An unreadable DS source has
-a DS-specific message asking for an in-game save from a supported DS version.
-Existing concrete slot, checksum and story refusals take precedence over name
-clues. A name warning alone does not force a refusal; a reverse conversion can
-replace a template's unreadable names with valid source names.
+### Structured version signals
+
+The page can identify version clues without parsing any message. Each signal is
+JSON data with these fields:
+
+```json
+{
+  "kind": "version",
+  "role": "destination",
+  "platform": "snes",
+  "chosenVersion": "usa",
+  "suggestedVersion": "japan",
+  "slot": 1,
+  "reason": "name_encoding"
+}
+```
+
+- `role` is `source` or `destination`. Inspection accepts an optional `role`
+  argument (default `source`); the page should supply its file card's role.
+- `platform` is `snes` or `ds`; `slot` is one-based. A file-level invalid
+  inspection version has `slot: null` because no slot was selected.
+- `chosenVersion` is the explicit choice, or `usa` for an assumed SNES choice.
+  DS inspection has no version choice and reports `null`; conversion uses the
+  DS file's supplied `version`, or `null` if omitted.
+- `suggestedVersion` is `usa`, `japan`, or `null`. A SNES name clue suggests the
+  alternate codec only when **all eight names decode** under it. This is a text
+  compatibility clue, not proof of cartridge region. DS clues, invalid choices,
+  USA assumptions, and names unreadable in both SNES codecs give `null`.
+- `reason` is `name_encoding`, `assumed_version`, or `invalid_choice`.
+
+Inspection exposes name clues in each slot's `versionCheck.signals` array;
+readable names and unchecked slots have an empty array. The existing `ok`,
+`problems`, and `detail` fields retain their text meanings. Conversion returns
+`versionSignals` on successes and refusals. It lists selected-file clues in source
+then destination order, including an omitted SNES choice's USA assumption. Each
+version warning in `summary.warnings` also carries the signal fields directly
+beside its existing `text` and `detail`. Non-version warnings retain their shape.
+
+Conversion refusals retain `{ok: false, error, detail}`. A version refusal also
+carries the primary signal fields **directly on the result** (as well as in
+`versionSignals`), so the page can use `kind`, `role`, `slot`, and
+`suggestedVersion` for its fix button. Unreadable source names take precedence
+over destination clues. Concrete slot, checksum, story, wrapper, and restoration
+file errors retain their existing messages and have no top-level `kind`, even
+when `versionSignals` contains an independent clue. Invalid explicit conversion
+choices return `reason: "invalid_choice"` and identify the supplied file/slot.
+Use the structured fields for behavior and the text fields for display.
+
+An unreadable USA-selected Japanese SNES source or destination receives: “The
+names in this save look like they are from the Japanese Super Famicom version.
+Choose 'Japan · Super Famicom' for this file and try again.” An unreadable DS
+source has a DS-specific message asking for a supported in-game save. If neither
+SNES codec reads every name, there is no suggested version; the message asks the
+player to check the version and save again.
+
+DS → SNES now **refuses an unreadable selected destination name block**, for
+campaign and keep-story profiles, dry runs and writes, including sidecar returns.
+The guard is in the shared reverse planner, so CLI and browser enforce the same
+rule. The CLI names `--snes-version japan` or `usa` when the alternate decoder
+fits, otherwise asks the player to check either choice and save again. A source
+name warning under a profile that can preserve it, or a DS destination warning,
+can still accompany a successful conversion.
+
+WE4's pinned Snes9x reproduction used the independent M36 `kana-opening.srm` as
+the Japanese destination. Early USA and Japanese DS sources converted with USA
+selected wrote Latin name bytes that rendered as unrelated kana on the Japanese
+ROM (Crono decoded as `ツをンわン`). Selecting Japan preserved the intended Japanese
+names. Native and converted load/save/fresh-reload checks matched all ten captured
+regions; this does not establish unrelated gameplay behavior. Evidence, commands,
+screenshots and frozen saves remain under ignored
+`local-data/runtime-probe/web-20261025/engine4/` (`runtime-results.json` and
+`pre-guard-conversions.json`). The shared byte layout and valid checksums did not
+prevent the wrong lettering. A correctly decoded name block still cannot prove
+region: overlapping glyphs and renamed parties remain ambiguous.
 
 ### Transferred summary keys
 
@@ -235,7 +300,7 @@ The Python API accepts `SelectedFile.version` (`usa|japan` for SNES;
 `usa|europe|japan` for a forward DS destination). Inspection accepts
 `snesVersion="japan"`. Omitting the SNES choice assumes USA with a visible warning.
 The worker forwards nested conversion version fields and the inspection request's
-`snesVersion` (default `usa`). The page's per-file version controls supply these
+`snesVersion` (default `usa`) and `role` (default `source`). The page's per-file version controls supply these
 values; SNES saves cannot reliably identify their own version. Inspection's
 `versionCheck` checks the selected reading over all eight names. Python tests
 cover API/CLI byte parity and both version-declared native corpora. Design files

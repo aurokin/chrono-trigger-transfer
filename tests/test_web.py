@@ -53,7 +53,7 @@ def test_inspect_saved_custom_names_and_independent_title_gate(fmt: StoryFormat)
     assert slots[0]["finishedGame"] is True
     assert slots[0]["campaignSource"] == {"ok": True, "problems": []}
     assert slots[0]["keepStorySource"] == {"ok": True, "problems": []}
-    assert slots[0]["versionCheck"] == {"ok": True, "problems": [], "detail": None}
+    assert slots[0]["versionCheck"] == {"ok": True, "problems": [], "detail": None, "signals": []}
     json.dumps(result)
 
 
@@ -66,11 +66,11 @@ def test_inspect_empty_damaged_and_field_slots(fmt: StoryFormat) -> None:
     result = web.inspect(bytes(raw), "save")
     slots = cast(list[dict[str, object]], result["slots"])
     assert slots[1]["state"] == "empty"
-    assert slots[1]["versionCheck"] == {"ok": None, "problems": [], "detail": None}
+    assert slots[1]["versionCheck"] == {"ok": None, "problems": [], "detail": None, "signals": []}
     raw[slot_base(fmt, 0) + 9] ^= 1
     damaged = cast(list[dict[str, object]], web.inspect(bytes(raw), "save")["slots"])
     assert damaged[0]["state"] == "invalid"
-    assert damaged[0]["versionCheck"] == {"ok": None, "problems": [], "detail": None}
+    assert damaged[0]["versionCheck"] == {"ok": None, "problems": [], "detail": None, "signals": []}
     assert (
         damaged[0]["keepStorySource"]
         == damaged[0]["campaignSource"]
@@ -134,7 +134,7 @@ def test_japanese_names_flagged_even_when_active_party_looks_latin() -> None:
     correct = cast(
         list[dict[str, object]], web.inspect(source, "jp.srm", snesVersion="japan")["slots"]
     )[0]
-    assert correct["versionCheck"] == {"ok": True, "problems": [], "detail": None}
+    assert correct["versionCheck"] == {"ok": True, "problems": [], "detail": None, "signals": []}
     usa = patch(save("snes-raw", 0), {snes.NAME_AREA_OFFSET: 0x13})
     wrong_japan = cast(
         list[dict[str, object]], web.inspect(usa.raw, "usa.srm", snesVersion="japan")["slots"]
@@ -163,9 +163,12 @@ def test_inspect_whole_corpus_has_no_version_problems(
         assert result["ok"] is True, record.path
         slot = cast(list[dict[str, object]], result["slots"])[record.slot - 1]
         assert slot["state"] == "saved", (record.path, record.slot)
-        assert slot["versionCheck"] == {"ok": True, "problems": [], "detail": None}, (
-            record.path, record.slot, slot["versionCheck"]
-        )
+        assert slot["versionCheck"] == {
+            "ok": True,
+            "problems": [],
+            "detail": None,
+            "signals": [],
+        }, (record.path, record.slot, slot["versionCheck"])
         checked += 1
     if not checked:
         pytest.skip("private native corpus unavailable")
@@ -401,13 +404,16 @@ def test_loss_summary_keeps_technical_detail_separate(field: str) -> None:
 @pytest.mark.parametrize(
     "detail",
     [
-        "checksum", "marker", "wrapper", "unknown failure",
+        "checksum",
+        "marker",
+        "wrapper",
+        "unknown failure",
         "warning: Version check: source slot 1: "
         "SNES names contain bytes outside the JAPAN name table",
     ],
 )
 def test_refusal_messages(detail: str) -> None:
-    assert web._refusal(detail)  # pyright: ignore[reportPrivateUsage]
+    assert web._failure(detail, [])["error"]  # pyright: ignore[reportPrivateUsage]
 
 
 def test_version_warning_does_not_hide_unrelated_refusal() -> None:
@@ -620,3 +626,187 @@ def _assert_title_outcome(
         )
         assert "file_writes" not in report
         assert cast(list[dict[str, object]], summary["warnings"])[0]["detail"] == title["message"]
+
+
+@pytest.mark.parametrize("role", ["source", "destination"])
+def test_inspection_version_signals_identify_file_slot_and_suggestion(role: web.Role) -> None:
+    result = web.inspect(japanese_save(slot=2), "custom.srm", role=role)
+    slot = cast(list[dict[str, object]], result["slots"])[2]
+    check = cast(dict[str, object], slot["versionCheck"])
+    assert check["signals"] == [
+        {
+            "kind": "version",
+            "role": role,
+            "platform": "snes",
+            "chosenVersion": "usa",
+            "suggestedVersion": "japan",
+            "slot": 3,
+            "reason": "name_encoding",
+        }
+    ]
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_assumed_version_warning_has_structured_identity(reverse: bool) -> None:
+    snes_file = _selected(save("snes-raw", 0).raw, "snes-raw")
+    del snes_file["version"]
+    ds_file = _selected(save("ds-raw", 0).raw, "ds-raw")
+    result = web.convert(ds_file, snes_file) if reverse else web.convert(snes_file, ds_file)
+    assert result["ok"] is True, result
+    signals = cast(list[dict[str, object]], result["versionSignals"])
+    assert signals == [
+        {
+            "kind": "version",
+            "role": "destination" if reverse else "source",
+            "platform": "snes",
+            "chosenVersion": "usa",
+            "suggestedVersion": None,
+            "slot": 1,
+            "reason": "assumed_version",
+        }
+    ]
+    summary = cast(dict[str, object], result["summary"])
+    warning = next(
+        w for w in cast(list[dict[str, object]], summary["warnings"]) if w.get("kind") == "version"
+    )
+    assert all(warning[key] == value for key, value in signals[0].items())
+    assert warning["text"] and warning["detail"]
+
+
+@pytest.mark.parametrize(
+    "platform,role",
+    [
+        ("snes", "source"),
+        ("snes", "destination"),
+        ("ds", "destination"),
+    ],
+)
+def test_invalid_conversion_version_has_structured_refusal(platform: str, role: str) -> None:
+    snes_file = _selected(save("snes-raw", 0).raw, "snes-raw")
+    ds_file = _selected(save("ds-raw", 0).raw, "ds-raw")
+    (snes_file if platform == "snes" else ds_file)["version"] = "unknown"
+    source, destination = (
+        (snes_file, ds_file) if role == "source" or platform == "ds" else (ds_file, snes_file)
+    )
+    result = web.convert(source, destination)
+    assert result["ok"] is False
+    assert result["kind"] == "version" and result["role"] == role
+    assert result["platform"] == platform and result["chosenVersion"] == "unknown"
+    assert result["suggestedVersion"] is None and result["reason"] == "invalid_choice"
+    assert result["versionSignals"]
+
+
+def test_invalid_inspection_version_has_file_scoped_signal() -> None:
+    result = web.inspect(
+        save("snes-raw", 0).raw,
+        "save.srm",
+        snesVersion=cast(snes.SnesVersion, "unknown"),
+        role="destination",
+    )
+    assert result["ok"] is False
+    assert result["kind"] == "version" and result["role"] == "destination"
+    assert result["slot"] is None and result["reason"] == "invalid_choice"
+
+
+@pytest.mark.parametrize("version", ["usa", "japan"])
+def test_unreadable_in_both_codecs_does_not_suggest_a_version(version: snes.SnesVersion) -> None:
+    bad = patch(save("snes-raw", 0), {snes.NAME_AREA_OFFSET: 0x01})
+    # 0x01 is outside both confirmed name tables.
+    result = web.convert(
+        _selected(save("ds-raw", 0).raw, "ds-raw"),
+        {
+            **_selected(bad.raw, "snes-raw"),
+            "version": version,
+        },
+    )
+    assert result["ok"] is False, result
+    assert result["kind"] == "version" and result["role"] == "destination"
+    assert result["suggestedVersion"] is None
+    assert "Check its version" in str(result["error"])
+
+
+@pytest.mark.parametrize("keep_story", [False, True])
+def test_wrong_destination_version_refuses_and_correct_choice_converts(
+    tmp_path: Path,
+    keep_story: bool,
+) -> None:
+    source = _selected(save("ds-raw", 0).raw, "ds-raw")
+    destination = _selected(japanese_save(name="いロノ", slot=2), "snes-raw", 3)
+    result = web.convert(source, destination, keepDestinationStory=keep_story)
+    assert result["ok"] is False, result
+    assert {
+        key: result[key]
+        for key in (
+            "kind",
+            "role",
+            "platform",
+            "chosenVersion",
+            "suggestedVersion",
+            "slot",
+            "reason",
+        )
+    } == {
+        "kind": "version",
+        "role": "destination",
+        "platform": "snes",
+        "chosenVersion": "usa",
+        "suggestedVersion": "japan",
+        "slot": 3,
+        "reason": "name_encoding",
+    }
+    assert "Choose 'Japan · Super Famicom'" in str(result["error"])
+    assert "Choose --snes-version japan" in str(result["detail"])
+    destination["version"] = "japan"
+    corrected = web.convert(source, destination, keepDestinationStory=keep_story)
+    assert corrected["ok"] is True, corrected
+    output = bytes(_artifact(corrected, "output")["bytes"])
+    original = bytes(destination["bytes"])
+    assert output[: 2 * snes.SLOT_SIZE] == original[: 2 * snes.SLOT_SIZE]
+    assert output[3 * snes.SLOT_SIZE :] == original[3 * snes.SLOT_SIZE :]
+    cli_source, cli_target, cli_output = (tmp_path / name for name in ("ds", "snes", "out"))
+    cli_source.write_bytes(bytes(source["bytes"]))
+    cli_target.write_bytes(original)
+    args = [
+        "ds-to-snes",
+        "--ds",
+        str(cli_source),
+        "--ds-slot",
+        "1",
+        "--snes-template",
+        str(cli_target),
+        "--snes-slot",
+        "3",
+        "--snes-version",
+        "japan",
+        "--out",
+        str(cli_output),
+    ]
+    if keep_story:
+        args += ["--target-profile", "chrono_trigger.snes.default"]
+    assert main(args) == 0
+    assert cli_output.read_bytes() == output
+
+
+def test_version_clues_do_not_override_checksum_refusal() -> None:
+    target = bytearray(japanese_save())
+    target[3] ^= 1
+    result = web.convert(
+        _selected(save("ds-raw", 0).raw, "ds-raw"), _selected(bytes(target), "snes-raw")
+    )
+    assert result["ok"] is False
+    assert "No usable save" in str(result["error"])
+    assert "kind" not in result
+    assert result["versionSignals"]
+
+
+def test_wrong_japanese_destination_choice_suggests_usa() -> None:
+    target = patch(save("snes-raw", 0), {snes.NAME_AREA_OFFSET: 0x13})
+    result = web.convert(
+        _selected(save("ds-raw", 0).raw, "ds-raw"),
+        {**_selected(target.raw, "snes-raw"), "version": "japan"},
+    )
+    assert result["ok"] is False
+    assert result["kind"] == "version" and result["role"] == "destination"
+    assert result["chosenVersion"] == "japan" and result["suggestedVersion"] == "usa"
+    assert "Choose 'USA · SNES'" in str(result["error"])
+    assert "Choose --snes-version usa" in str(result["detail"])

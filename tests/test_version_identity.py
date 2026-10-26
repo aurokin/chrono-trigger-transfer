@@ -84,8 +84,14 @@ def test_input_warning_preserves_failure_status_and_deduplicates(status: str) ->
     assert changed.status == ("error" if status == "error" else "warning")
 
 
-@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
-@pytest.mark.parametrize("role", ["source", "destination"])
+@pytest.mark.parametrize(
+    "fmt,role",
+    [
+        ("snes-raw", "source"),
+        ("ds-raw", "source"),
+        ("ds-raw", "destination"),
+    ],
+)
 def test_cli_and_browser_warn_on_selected_input(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], fmt: StoryFormat, role: str
 ) -> None:
@@ -103,11 +109,23 @@ def test_cli_and_browser_warn_on_selected_input(
     target_path.write_bytes(target.raw)
     report_path, output_path = tmp_path / "report.json", tmp_path / "continued"
     args = [
-        f"{src}-to-{dst}", f"--{src}", str(source_path), f"--{src}-slot", "1",
-        f"--{dst}-template", str(target_path), f"--{dst}-slot", "3",
-        "--target-profile", f"chrono_trigger.{dst}.default",
-        "--snes-version", "usa",
-        "--json-report", str(report_path), "--out", str(output_path),
+        f"{src}-to-{dst}",
+        f"--{src}",
+        str(source_path),
+        f"--{src}-slot",
+        "1",
+        f"--{dst}-template",
+        str(target_path),
+        f"--{dst}-slot",
+        "3",
+        "--target-profile",
+        f"chrono_trigger.{dst}.default",
+        "--snes-version",
+        "usa",
+        "--json-report",
+        str(report_path),
+        "--out",
+        str(output_path),
     ]
     assert main(args) == 0
     assert f"{role} slot {1 if role == 'source' else 3}:" in capsys.readouterr().err
@@ -124,6 +142,8 @@ def test_cli_and_browser_warn_on_selected_input(
     entries = cast(list[dict[str, str]], summary["warnings"])
     entry = next(w for w in entries if w["detail"].startswith(VERSION_WARNING_PREFIX))
     assert "USA" in entry["text"] and role in entry["detail"]
+    assert entry["kind"] == "version" and entry["role"] == role
+    assert entry["platform"] == fmt.removesuffix("-raw")
     assert bytes(cast(web.Artifact, result["output"])["bytes"]) == output_path.read_bytes()
     # Dry-run emits the same warning and report without requiring an output path.
     assert main([*args[:-2], "--dry-run"]) == 0
@@ -143,10 +163,20 @@ def test_dsv_destination_and_source_only_reverse_report(
     assert "Epoch" in annotated.warnings[-1]
     source_path, report_path = tmp_path / "source.sav", tmp_path / "report.json"
     source_path.write_bytes(ds_save.raw)
-    assert main([
-        "ds-to-snes-report", "--ds", str(source_path), "--ds-slot", "1",
-        "--json-report", str(report_path),
-    ]) == 0
+    assert (
+        main(
+            [
+                "ds-to-snes-report",
+                "--ds",
+                str(source_path),
+                "--ds-slot",
+                "1",
+                "--json-report",
+                str(report_path),
+            ]
+        )
+        == 0
+    )
     assert "source slot 1:" in capsys.readouterr().err
     assert "Version check:" in report_path.read_text()
 
@@ -181,8 +211,15 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     source_path.write_bytes(source.raw)
     target_path.write_bytes(target.raw)
     args = [
-        f"{src}-to-{dst}", f"--{src}", str(source_path), f"--{src}-slot", "1",
-        f"--{dst}-template", str(target_path), f"--{dst}-slot", "1",
+        f"{src}-to-{dst}",
+        f"--{src}",
+        str(source_path),
+        f"--{src}-slot",
+        "1",
+        f"--{dst}-template",
+        str(target_path),
+        f"--{dst}-slot",
+        "1",
     ]
     assert main([*args, "--out", str(output)]) == 2
     stderr = capsys.readouterr().err
@@ -194,10 +231,44 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     assert "Version check:" in report.read_text()
 
 
-@pytest.mark.parametrize("raw", [bytes.fromhex("851f851e851d"),
-                               "\uff23\uff48\uff52\uff4f\uff4e\uff4f".encode("shift_jis")])
+@pytest.mark.parametrize(
+    "raw",
+    [bytes.fromhex("851f851e851d"), "\uff23\uff48\uff52\uff4f\uff4e\uff4f".encode("shift_jis")],
+)
 @pytest.mark.parametrize("epoch", [False, True])
 def test_native_french_names_do_not_trigger_version_guard(raw: bytes, epoch: bool) -> None:
     original = _name(save("ds-raw", 0), raw, epoch=epoch)
     assert not any(w.startswith(VERSION_WARNING_PREFIX) for w in original.ir.meta["warnings"])
     assert original.ir.confidence["canonical.names"] == "confirmed"
+
+
+def test_wrong_destination_version_cli_refuses_without_output_and_reports_dry_run(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    source, target = save("ds-raw", 0), _name(save("snes-raw", 2), b"\x80")
+    source_path, target_path = tmp_path / "ds", tmp_path / "snes"
+    source_path.write_bytes(source.raw)
+    target_path.write_bytes(target.raw)
+    output, report = tmp_path / "out", tmp_path / "report.json"
+    args = [
+        "ds-to-snes",
+        "--ds",
+        str(source_path),
+        "--ds-slot",
+        "1",
+        "--snes-template",
+        str(target_path),
+        "--snes-slot",
+        "3",
+        "--snes-version",
+        "usa",
+        "--json-report",
+        str(report),
+    ]
+    assert main([*args, "--out", str(output)]) == 2
+    assert "Choose --snes-version japan" in capsys.readouterr().err
+    assert not output.exists()
+    assert main([*args, "--dry-run"]) == 2
+    assert json.loads(report.read_text())["status"] == "error"
+    assert target_path.read_bytes() == target.raw

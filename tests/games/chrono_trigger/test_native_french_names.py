@@ -27,7 +27,8 @@ _LOCAL = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
 
 
 def _native(region: str) -> bytes:
-    evidence = json.loads((_REPO / "data/ds_french_name_validation.json").read_text(encoding="utf-8"))
+    evidence_path = _REPO / "data/ds_french_name_validation.json"
+    evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
     case = next(case for case in evidence["native_saves"] if case["region"] == region)
     path = _LOCAL / Path(case["path"]).relative_to("local-data")
     if not path.exists():

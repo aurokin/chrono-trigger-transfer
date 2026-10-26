@@ -32,12 +32,15 @@ _REPO = Path(__file__).resolve().parents[3]
 _LOCAL = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
 _MANIFEST = _REPO / "data/snes_japan_corpus.json"
 _CORPUS = load_corpus(_MANIFEST)
-_REGIONS = {p["id"]: p["ds_version"] for p in json.loads(_MANIFEST.read_text(encoding="utf-8"))["points"]}
+_REGIONS = {
+    p["id"]: p["ds_version"]
+    for p in json.loads(_MANIFEST.read_text(encoding="utf-8"))["points"]
+}
 _RESIDUALS = {
     p["id"]: p["native_event_differences"]
-    for p in json.loads((_REPO / "data/snes_japan_validation.json").read_text(encoding="utf-8"))["t1"][
-        "native_pair_event_residuals"
-    ]
+    for p in json.loads(
+        (_REPO / "data/snes_japan_validation.json").read_text(encoding="utf-8")
+    )["t1"]["native_pair_event_residuals"]
 }
 
 

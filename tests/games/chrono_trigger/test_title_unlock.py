@@ -535,4 +535,5 @@ def test_file_write_plan_and_report_validate_against_schemas(fmt: StoryFormat) -
     schema_root = Path(__file__).resolve().parents[3] / "schemas"
     report = build_conversion_report(plan).to_dict()
     for name, payload in (("conversion-plan", plan.to_dict()), ("conversion-report", report)):
-        jsonschema.validate(payload, json.loads((schema_root / f"{name}.schema.json").read_text(encoding="utf-8")))
+        schema = (schema_root / f"{name}.schema.json").read_text(encoding="utf-8")
+        jsonschema.validate(payload, json.loads(schema))

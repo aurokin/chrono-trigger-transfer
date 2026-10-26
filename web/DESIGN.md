@@ -266,8 +266,11 @@ changes). Disabled while converting.
   land in the wrong panel; an engine that ignores `snesVersion` gives identical readings, and
   the name lines simply stay hidden.
 - `convert` receives exactly the contract's request, with `version` on each file that shows
-  a version choice. Thrown exceptions become a refusal
-  with the stack as technical detail.
+  a version choice. Thrown exceptions become a refusal with the error as technical detail.
+- **Error detail.** Technical detail for a thrown error (engine start or `convert`) always
+  begins with the error's name and message, followed by its stack when the stack adds frames.
+  Chromium's stack already starts with the message; Firefox's and Safari's are frames only, so
+  the message is put in front (QA round, October 25).
 - **Contract v1 and v2.** The page works with both. v2-only fields are used when present
   and degrade when absent: `keepStorySource` → fall back to `campaignSource` (and with
   neither, the slot is offered and `convert` decides); `sidecarHolds` → generic callout
@@ -365,8 +368,10 @@ because emulators differ.
 - Convert uses `aria-disabled` rather than `disabled` so it stays reachable and its
   `aria-describedby` plan explains what is missing.
 - Live regions: engine stage changes (`role=status`, at most three messages); a polite
-  announcer for "chrono.srm: SNES save. 1 of 3 slots can be used." and swaps; panel and
-  pair errors use `role=alert`. After converting, focus moves to the result heading; the
+  announcer for "chrono.srm: SNES save. 1 of 3 slots can be used.", swaps and "Converting…";
+  panel and pair errors use `role=alert`. After converting, focus moves to the result heading,
+  which speaks the outcome, and the announcer is emptied (with any message still pending) so it
+  neither repeats the outcome nor keeps saying "Converting…"; the
   refusal's version button moves focus to the radio it chose. The name notes are polite live
   regions that only speak when their text changes.
 - Contrast and target size: axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice) reports
@@ -374,6 +379,10 @@ because emulators differ.
   light and dark. A keyboard-only run chooses both versions with arrow keys and converts.
   Links and small buttons have 24px minimum targets. Focus rings are 3px with offset in both
   schemes.
+- Contrast holds during state changes too: buttons fade only their border. Fading the Convert
+  label and background together between enabled and disabled passed through about 1.0–1.6:1
+  at the midpoint (frame sampling, all three engines, both schemes), so colors switch at once.
+  Other transitions keep their text color and move between backgrounds that both pass.
 - `prefers-reduced-motion` stops all animation; `forced-colors` keeps the selected slot,
   the selected version and the unavailable button distinguishable.
 

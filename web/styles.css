@@ -497,7 +497,9 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
   min-height: 2.9rem; padding: 0.6rem 1.35rem;
   font: inherit; font-weight: 650; text-decoration: none;
   border-radius: 999px; border: 2px solid transparent; cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  /* Only the border fades: fading text and background together (enabled <-> disabled) passes
+     through a midpoint where the label falls far below 4.5:1, so those change at once. */
+  transition: border-color 0.15s;
 }
 .button.primary { background: var(--primary); color: var(--on-primary); }
 .button.primary:hover { background: var(--primary-hover); }

@@ -89,11 +89,30 @@
   const formatSize = (bytes) =>
     bytes < 1024 ? `${bytes} bytes` : `${Math.round(bytes / 1024).toLocaleString("en-US")} KB`;
 
+  let pendingAnnouncement = 0;
+
   function announce(message) {
     const region = $("#announcer");
+    window.clearTimeout(pendingAnnouncement);
     region.textContent = "";
     // A fresh text node after clearing makes screen readers repeat identical messages.
-    window.setTimeout(() => { region.textContent = message; }, 50);
+    pendingAnnouncement = window.setTimeout(() => { region.textContent = message; }, 50);
+  }
+
+  // Empties the live region (and drops a message still waiting to be set), for outcomes that are
+  // spoken another way, such as a focused heading; emptying a polite region is not announced.
+  function clearAnnouncement() {
+    window.clearTimeout(pendingAnnouncement);
+    $("#announcer").textContent = "";
+  }
+
+  // Chromium's stack starts with "Name: message"; Firefox's and Safari's are frames only. The
+  // detail always leads with the message and keeps the stack when it adds frames.
+  function errorDetail(error) {
+    if (typeof error?.message !== "string") return String(error);
+    const stack = typeof error.stack === "string" ? error.stack.trim() : "";
+    if (!stack) return String(error);
+    return stack.includes(error.message) ? stack : `${String(error)}\n${stack}`;
   }
 
   // ---------- Engine ----------
@@ -149,7 +168,7 @@
       $("#engine-message").textContent =
         "The converter couldn't start. Check your internet connection and reload the page. " +
         "(The first visit downloads the converter itself; your saves are never sent anywhere.)";
-      $("#engine-error-detail").textContent = String(error?.stack ?? error);
+      $("#engine-error-detail").textContent = errorDetail(error);
       $("#engine-error").hidden = false;
     }
     $("#engine-status").dataset.state = state.engineState;
@@ -801,7 +820,7 @@
       result = {
         ok: false,
         error: "The converter ran into an unexpected problem.",
-        detail: String(error?.stack ?? error),
+        detail: errorDetail(error),
       };
     }
     state.busy = false;
@@ -845,6 +864,8 @@
       $(".failure-detail").hidden = !result.detail;
     }
     section.hidden = false;
+    // The focused heading speaks the outcome, so "Converting…" is withdrawn rather than replaced.
+    clearAnnouncement();
     title.focus();
   }
 

@@ -1,5 +1,12 @@
 # Steam payload adapter (M38A, October 25, 2026)
 
+October 26 M38B follow-up: [resource and writer controls](steam-m38b-validation.md)
+establish three-byte little-endian gold/elapsed seconds with independent opaque
+upper bytes, now read into IR and bounded-writeable. Selected name, inventory,
+equipment, effective-stat, tech/countdown and recruited-party cases pass native
+save/fresh-reload. The historical part A account below describes the earlier
+implementation; other mappings and cross-platform behavior remain provisional.
+
 October 26 follow-up: [native controls](steam-native-validation.md) pass offline
 launch, native resource/slot controls, an existing-slot no-op and one bounded HP
 load/save/fresh-reload case. The October 25 findings below retain their original

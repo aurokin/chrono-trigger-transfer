@@ -47,8 +47,11 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. In flight: browser page version choice (Opus design round 3; engine already forwards
-   snesVersion, `5f82f0d`). Steam: M37 part A merged (container);
+1. Browser page version choice live (Opus design round 3, merged `adc2dc2`, deployed).
+   In flight: engine round 3 (per-slot version checks over all names, a specific
+   wrong-version refusal, documented summary keys; brief
+   `local-data/runtime-probe/web-20261025/brief-engine3.md`); then the design owner labels
+   every summary key. Steam: M37 part A merged (container);
    native controls on herb (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`,
    not yet run) wait until a Steam game may run there; then M38 adapter/writer.
    Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's

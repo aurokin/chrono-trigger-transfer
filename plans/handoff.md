@@ -20,7 +20,8 @@ under 80 lines. Dated handoffs from before the process change are in
   (YQUP rev 0) supported** (M32, `docs/implementation/european-ds-validation.md`); the DS
   name codec reads the full 16-byte record and the 47 French keyboard codes (fixes USA
   French mode too); names the SNES cannot hold return exactly through the sidecar.
-  **Japanese DS (YQUJ rev 0) supported** (M33, `docs/implementation/japanese-ds-validation.md`):
+  **Japanese Super Famicom supported** (M36, `--snes-version japan`; saves cannot say
+  which). **Japanese DS (YQUJ rev 0) supported** (M33, `docs/implementation/japanese-ds-validation.md`):
   Japanese names keep the SNES target's names with a reported loss and return exactly;
   the JP build restores language per slot (`0x2208`, template-owned).
 - **Browser page** (M31, `web/`, design by Claude Opus 5.5 high, engine by GPT-6.1-Sol):
@@ -46,7 +47,8 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. In flight: M36 Japanese Super Famicom (branch). Steam: M37 part A merged (container);
+1. In flight: browser page version choice (Opus design round 3; engine already forwards
+   snesVersion, `5f82f0d`). Steam: M37 part A merged (container);
    native controls on herb (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`,
    not yet run) wait until a Steam game may run there; then M38 adapter/writer.
    Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's

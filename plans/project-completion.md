@@ -304,9 +304,14 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   template-owned. Converted Japanese dialogue and Arena save/reload are recorded in
   [the validation](../docs/implementation/japanese-ds-validation.md) and
   `data/ds_japan_validation.json`. JP Super Famicom remains unverified.
-- [ ] **M36 Japanese Super Famicom.** Map the USA SNES evidence to the JP ROM, a JP kana name
+- [x] **M36 Japanese Super Famicom.** Map the USA SNES evidence to the JP ROM, a JP kana name
   codec, an explicit SNES version choice (JP and USA saves are structurally identical), native
   JP corpus with ancestry and an independent kana save, T1/T2/T3 against all three DS versions.
+  *Done (Oct 25):* merged `8cd3b18`. All 155 cited USA SNES spans map to the JP ROM;
+  `--snes-version usa|japan` selects the name codec (saves cannot say which; omission warns
+  and assumes USA); kana names carry to the Japanese DS and return exactly; USA/EU DS keep
+  target names with losses and sidecar returns ([record](../docs/implementation/japanese-sfc-validation.md)).
+  The browser page's version choice is in design (Opus 5.5, round 3).
 - Steam track (user decisions Oct 25: read the user's own executable for the cipher tables;
   test on herb). Step 1 research done ([record](../docs/research/steam-save-format-step1.md));
   the owner's executable (build 11890051) reproduces all 46 archived decryptions.

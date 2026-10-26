@@ -331,7 +331,7 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .version-names { font-size: 0.85rem; overflow-wrap: anywhere; margin-top: 0.15rem; }
 .version-names:empty { display: none; }
 .version-name { white-space: nowrap; }
-.version-note {
+.version-note, .names-note {
   font-size: 0.9rem; padding: 0.45rem 0.65rem; border-radius: 6px;
   background: var(--warn-bg); border-left: 3px solid var(--brass);
 }

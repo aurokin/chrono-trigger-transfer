@@ -129,3 +129,24 @@ Sessions, screenshots and output saves belong to
   menu-name check, then saves and freshly reloads all eight full name records.
 - Pass: exact name bytes after reload; classified mapped-state differences only;
   no unexplained story, dialogue or save failure; sidecar restores the DS name.
+
+## Japanese DS and native names (M33, October 25)
+
+- Sources: USA native `fair_pre`, `mel6C`, `srm_lavos_s1`, native New Game+;
+  Japanese-mode new game and Japanese DS templates qualified from those ancestors.
+  Sessions: `local-data/runtime-probe/versions-20261025/m33/`, ports 55890–55899.
+- Questions: do USA/JP cross-loads and early/mid/late/New Game+ continuation retain
+  mapped state after native save/fresh reload? Where is the language selection
+  stored, and do Japanese names survive a DS → USA SNES → JP DS sidecar return?
+- Play: load, move, save and freshly reload the native seeds on JP; cross-load
+  JP-written output on USA; convert both directions and repeat. Enter a kana name
+  natively. On converted JP DS play Japanese dialogue and visit a DS-only area,
+  save and reload; inspect Latin names and all eight restored Japanese records.
+- Pass: no unexplained mapped-state differences or dialogue/save failure; exact
+  restored name records; losses preserve USA SNES target names without transliteration.
+
+- Result: M33 passes its sampled qualification: independent native Japanese opening,
+  recorded USA ancestry for English early/mid/late/New Game+, both cross-loads and
+  converted directions, Japanese Robo dialogue/party UI and Arena introduction,
+  native saves/fresh reloads, and all eight full name records exact after a played
+  sidecar return. Boundaries and retained failed attempts: `data/ds_japan_validation.json`.

@@ -378,8 +378,10 @@ def test_saturated_clock_does_not_move_arena_training_over_five_round_trips() ->
         current = write_ds_slot_checksum(bytes(raw), 0)
 
 
-@pytest.mark.parametrize("name", ["éàçŒœ", "\uff23\uff48\uff52\uff4f\uff4e\uff4f", "ABCDEF"])
-def test_french_and_six_letter_names_preserve_snes_target_and_return_exactly(name: str) -> None:
+@pytest.mark.parametrize(
+    "name", ["éàçŒœ", "\uff23\uff48\uff52\uff4f\uff4e\uff4f", "ABCDEF", "カエル", "魔王"]
+)
+def test_unrepresentable_names_preserve_snes_target_and_return_exactly(name: str) -> None:
     original = _ds_save(frog=name)
     snes_bytes, entries = _export_to_snes(original)
     snes = SnesSaveAdapter()

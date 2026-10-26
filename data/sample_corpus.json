@@ -959,6 +959,97 @@
         "version": "Europe YQUP revision 0",
         "save_kind": "world"
       }
+    },
+    {
+      "id": "jp_fair_pre",
+      "counter": "0x03",
+      "provenance": "Japan YQUJ rev 0 native save and fresh reload, with recorded USA native fair_pre ancestry. Sampled continuation, not an independently replayed campaign. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "2ca88398f9637a6f0cc563b9fdbfa5109f3d76e272c48206f3448145b655dd08",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "slot": 1,
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "save_kind": "world"
+        }
+      }
+    },
+    {
+      "id": "jp_mel6C",
+      "counter": "0x6C",
+      "provenance": "Japan YQUJ rev 0 native save and fresh reload, with recorded USA native mel6C ancestry. Sampled continuation, not an independently replayed campaign. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+        "slot": 1,
+        "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "slot": 1,
+          "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+          "save_kind": "world"
+        }
+      }
+    },
+    {
+      "id": "jp_srm_lavos_s1",
+      "counter": "0xD6",
+      "provenance": "Japan YQUJ rev 0 native save and fresh reload, with recorded USA native srm_lavos_s1 ancestry. Sampled continuation, not an independently replayed campaign. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+        "slot": 1,
+        "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "f7511f31d406d466713363b22c3fc9fbc356401e19221353137fd320a4c1abd1",
+        "save_kind": "field",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+          "slot": 1,
+          "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+          "save_kind": "field"
+        }
+      }
+    },
+    {
+      "id": "jp_kana03",
+      "counter": "0x03",
+      "provenance": "Independent Japanese new game with native custom kana Crono/Lucca and default kana/kanji/Epoch names, paired at 03 with existing USA SNES native fair_pre. Native naming, save and fresh reload on JP ROM; English firmware reload still selects Japanese from slot2208. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "slot": 1,
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": "Erased cartridge -> native Japanese new game, native keyboard and opening, first populated save, count-checked resave and fresh reload; no USA save ancestor."
+      }
     }
   ],
   "unpaired": [
@@ -1893,6 +1984,17 @@
       "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
       "version": "USA YQUE revision 0",
       "save_kind": "world"
+    },
+    {
+      "id": "jp_native_ngplus",
+      "counter": "0x03",
+      "platform": "ds-raw",
+      "version": "Japan YQUJ revision 0",
+      "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+      "save_kind": "world",
+      "provenance": "Japanese native movement, save, fresh reload from recorded USA M13 c3-ds/frozen/ngplus-world.sav (sha256 622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4), followed by converted SNES play/save/reload and JP return. See data/ds_japan_validation.json."
     }
   ]
 }

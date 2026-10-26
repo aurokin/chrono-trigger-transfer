@@ -36,9 +36,12 @@ the [MIT license](../LICENSE).
 ## Declared versions
 
 The evidence covers Chrono Trigger (USA) for SNES and Chrono Trigger (USA/Europe)
-(En,Fr) for DS. [M32 validation](implementation/european-ds-validation.md) adds
+(En,Fr) and Chrono Trigger (Japan) (En,Ja) for DS. [M32 validation](implementation/european-ds-validation.md) adds
 EU native early/mid/late, New Game+ and French saves, cross-loads and gameplay.
-The DS codec reads the full 16-byte name field and native French accents; names
+[M33 validation](implementation/japanese-ds-validation.md) adds Japanese DS ROM span
+comparison, native English/Japanese saves, bidirectional continuation and kana/kanji
+name restoration. Japanese Super Famicom remains unverified.
+The DS codec reads the full 16-byte name field and native French accents and Japanese script; names
 SNES cannot represent use a reported destination fallback and restoration file. Exact ROM SHA-256 identities are in
 [declared_versions.json](../data/declared_versions.json); the converter itself
 reads save bytes, not ROMs, and does not detect the game's region or revision.

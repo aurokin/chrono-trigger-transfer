@@ -1,4 +1,4 @@
-"""USA/EU DS names: Shift_JIS plus the native French keyboard's glyph codes.
+"""USA/EU/JP DS names: Shift_JIS plus the native French keyboard's glyph codes.
 
 The renderer maps 8502..8530 through system.msg row 6. These are game codes,
 not Shift_JIS extensions. See data/ds_french_name_validation.json for the trace.

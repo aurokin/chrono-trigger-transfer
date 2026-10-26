@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-10-25",
-  "scope": "Game and emulator versions covered by release evidence (M10 and M32). The converter reads saves only and cannot authenticate a ROM region. Japanese versions, other revisions and ROM hacks remain unverified.",
+  "scope": "Game and emulator versions covered by release evidence (M10, M32 and M33). The converter reads saves only and cannot authenticate a ROM region. Japanese Super Famicom, other revisions and ROM hacks remain unverified.",
   "games": [
     {
       "platform": "snes",
@@ -23,6 +23,15 @@
       "revision": 0,
       "sha256": "89809681bc0210a5d973d84110104bc138bce60048d394d42d2a1dcb6a404b2e",
       "evidence": "data/ds_europe_validation.json"
+    },
+    {
+      "platform": "ds",
+      "title": "Chrono Trigger (Japan) (En,Ja)",
+      "file": "Chrono Trigger (Japan) (En,Ja).nds",
+      "game_code": "YQUJ",
+      "revision": 0,
+      "sha256": "55edcd1e823d2a066a0eb2f81cc7f554ecc6dd213ab9205b512e791f62b6afce",
+      "evidence": "data/ds_japan_validation.json"
     }
   ],
   "emulators": [
@@ -54,6 +63,7 @@
   "evidence": [
     "docs/implementation/campaign-differential-validation.md (T1 and T2 with exactly these files, October 16-17)",
     "data/runtime_harness_qualification.json",
-    "data/ds_europe_validation.json (M32 ROM equivalence, native corpus, differential, load and gameplay)"
+    "data/ds_europe_validation.json (M32 ROM equivalence, native corpus, differential, load and gameplay)",
+    "data/ds_japan_validation.json (M33 relocated ROM evidence, bilingual native corpus, differential, load and Japanese-name gameplay)"
   ]
 }

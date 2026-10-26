@@ -6,7 +6,6 @@ from typing import Final, cast
 
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import CapabilityProfile
-from saveconv.games.chrono_trigger.adapters.identity import has_japanese_script
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import InventoryState
@@ -115,7 +114,6 @@ def _captured_name_fallbacks(plan: ConversionPlan) -> frozenset[str]:
         loss.field for loss in plan.losses
         if loss.field in names & preserved and (capture := captures.get(loss.field)) is not None
         and isinstance(capture.original_value, str) and isinstance(capture.exported_value, str)
-        and not has_japanese_script(capture.original_value)
         and capture.original_value == loss.source_value
         and capture.exported_value == loss.written_value
     )

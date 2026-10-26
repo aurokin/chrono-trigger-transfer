@@ -2,6 +2,11 @@
 
 Status: research only, 2026-10-25. No code or data changed. Effort, viability and value ratings come from the per-family evaluations after a skeptic review. Where the two disagreed, this page takes the more conservative view unless the sources clearly settled the point, and says so. **Guess** marks inference. **Unknown** marks anything nobody has confirmed.
 
+Later October 25: European DS (M32) and Japanese DS (M33) were qualified; see
+[declared versions](../../data/declared_versions.json) and
+[Japanese DS validation](../implementation/japanese-ds-validation.md). The proposed
+work and unknowns below describe the earlier evaluation, not current support.
+
 ## 1. Answer
 
 Chrono Trigger shipped in several forms:

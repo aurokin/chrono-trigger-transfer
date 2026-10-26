@@ -1,7 +1,7 @@
 # Browser page design
 
 The page lets a player continue a Chrono Trigger playthrough on the other version
-(SNES ↔ Nintendo DS) without installing anything. It is a static page: HTML, one
+(SNES or Super Famicom ↔ Nintendo DS) without installing anything. It is a static page: HTML, one
 stylesheet, one script, and the converter running in the browser through the engine
 contract (`window.SaveEngine`). Saves are read into memory and results are offered as
 downloads; nothing is uploaded.
@@ -36,7 +36,7 @@ sample files for every state.
 Masthead (what it is, three assurances)
 Engine status (loading → ready, or error)
 1 Choose your saves
-   [Continue from]  →  [Continue on]       each: drop/pick → file card → 3 slot cards
+   [Continue from]  →  [Continue on]       each: drop/pick → file card → game version → 3 slot cards
    Swap files; same-version error below the pair
 2 Convert
    More options (collapsed): keep destination story · unlock New Game+ · restoration file
@@ -61,7 +61,7 @@ The direction is never asked for: it follows from the two files' platforms (show
 | Engine | error | Red card: cannot start, check the connection, reload; saves are never sent anywhere. "Technical detail" disclosure with the error. Also used when `engine.js` is missing. |
 | Panel | empty | Dashed drop zone: "Choose a save file or drop it here", accepted extensions. |
 | Panel | picked while loading | File card with a "Reading…" badge and three skeleton slot cards: "The slots appear as soon as the converter is ready." Inspection starts automatically when the engine is ready. |
-| Panel | read | Platform badge (SNES / DS, plus "DeSmuME .dsv"), file name, Change; three slot cards and a summary ("1 of 3 slots can be used."). |
+| Panel | read | Platform badge (SNES / DS, plus "DeSmuME .dsv"), file name, Change; the game version choice (see Game version); three slot cards and a summary ("1 of 3 slots can be used."). |
 | Panel | wrong type | "Not a save file. Choose a file ending in .srm (SNES), .sav or .dsv (DS)." Checked before the engine is involved. |
 | Panel | unreadable | "Can't use this file." + the engine's `error`. |
 | Pair | same version | Under both panels: "Both files are SNES saves. The save to continue on must come from the other version (DS)." Convert stays unavailable. |
@@ -71,10 +71,10 @@ The direction is never asked for: it follows from the two files' platforms (show
 | Slot | unusable | A saved slot that can't be continued from: dashed border, red ✕ and a reason: "Not saved on the world map or at a save point. Load it in the game, save at one of those, then choose the file again." or else the engine's admission `problems`. The admission is `keepStorySource` while "Keep the destination's story" is on (v2 engines), otherwise `campaignSource`. |
 | Convert | not ready | Button looks unavailable (`aria-disabled`, dashed) and the plan lists what is missing: "Still needed: the save to continue on and a slot to put the playthrough in." Pressing it moves focus to the first missing control. |
 | Convert | waiting | "Waiting for the converter to read chrono.srm." or "Everything is chosen. Waiting for the converter to finish getting ready…" |
-| Convert | ready | "Continue **slot 1** of chrono.srm on the DS version, in **slot 1** of chrono-ds.sav. You'll get a new copy to download; your files stay as they are." plus chosen options. Button "Convert to DS". |
+| Convert | ready | "Continue **slot 1** of chrono.srm (USA) on the DS version, in **slot 1** of chrono-ds.sav (USA). You'll get a new copy to download; your files stay as they are." plus chosen options. The version in brackets appears for every file that shows a version choice ("Japan, Super Famicom" for a Japanese SNES save). Button "Convert to DS". |
 | Convert | busy | Spinner, "Converting…", file inputs and options disabled. |
 | Result | success | See below. |
-| Result | refusal | "This save couldn't be converted", the engine's `error`, "Nothing was written, and your files are unchanged.", `detail` under "Technical detail". A restoration file that doesn't belong to the save is a refusal too (the engine passes it as `--sidecar-in`). |
+| Result | refusal | "This save couldn't be converted", the engine's `error`, "Nothing was written, and your files are unchanged.", `detail` under "Technical detail". A restoration file that doesn't belong to the save is a refusal too (the engine passes it as `--sidecar-in`). When the detail holds a "Version check: … SNES names …" line, a brass hint under the message names the file and the other version: "kana-opening.srm is set to the USA SNES version, but some of its names don't fit it. If it comes from the Japanese Super Famicom, choose Japan under the file and convert again." |
 | Any | input changed after a result | The result disappears (its download links are revoked) so a stale file can't be downloaded for different settings. |
 
 ### Success result
@@ -91,11 +91,13 @@ The direction is never asked for: it follows from the two files' platforms (show
   was lost are different lists.
 - **What moved**: chips from `summary.transferred` (known keys get friendly labels, unknown
   keys are shown capitalized).
-- **What couldn't move**: `summary.losses` (what + detail). Empty: "Nothing. Everything
+- **What couldn't move**: `summary.losses` (what + detail). Identical entries (same what and
+  detail, as the engine reports one per name) show once with "(8 times)". Empty: "Nothing. Everything
   moved has a place in the DS version.", or, when a restoration file was produced,
   "Nothing. What the SNES version has no place for is kept in the restoration file."
 - **Notes** (only when there are any): each warning's plain `text`, with its `detail` under
-  a "Technical detail" disclosure (v2 `{text, detail}`; v1 strings show as text only);
+  a "Technical detail" disclosure (v2 `{text, detail}`; v1 strings show as text only); a
+  "Version check" warning about SNES names gets the same version hint as a refusal;
   New Game+ outcome when requested; restoration file used / not used with its reason.
 - **Check it in the game**: back up the file being replaced and put the new one in its
   place; load slot N; check chapter, place, party, equipment and items; save normally and
@@ -131,6 +133,60 @@ a brass "N selected" count shows that something inside is on.
   (`.saveconv.sidecar.json`, saved alongside an earlier conversion). Dropping a `.json`
   file on either save panel also attaches it here and opens the options.
 
+## Game version
+
+An SNES save is byte-for-byte the same whether the USA game or the Japanese Super Famicom
+game wrote it, and the version decides how its names are read (the same bytes are Latin
+letters in one and kana in the other). The converter can't tell; the player can. The DS
+versions share a format, and the version of the DS save being continued on only decides
+which names it can show (kana only on the Japanese DS).
+
+**Where it lives.** In each panel, between the file card and the slots, because it belongs to
+the file and changes how its slots read. A version travels with its file when the files are
+swapped.
+
+- **SNES file** (either box): fieldset "Which version is this save from?", hint "An SNES save
+  doesn't record it, and it decides how names are read. More about versions." (help page).
+  Two radio cards: **USA** / SNES and **Japan** / Super Famicom.
+- **DS file, as the save to continue on**: fieldset "Which DS version is this save from?",
+  hint "Only names depend on it: the Japanese version can also show names in kana." Three
+  radio cards: **USA**, **Europe** (both "English, French") and **Japan** ("English,
+  Japanese"). Europe is offered separately although the converter treats it like USA, so the
+  report records what the player has.
+- **DS file, as the save to continue from**: no choice; nothing depends on it.
+
+**Default:** USA everywhere. The page always sends the version of every file that shows the
+choice (`source.version` / `destination.version`), so the default is a visible choice, not
+an assumption; the engine's "Choose the SNES game's version. USA is assumed" warning
+therefore never appears with this page (it would still be shown as a note if it did).
+
+**Seeing the difference.** The page reads an SNES file in both versions (`inspect` with
+`snesVersion`), the chosen one first. When the two readings of a slot's party differ, each
+card shows its reading: "N!a" under USA and "いロノ" under Japan, from the chosen slot or else
+the first saved one. Players recognise the names they typed, so this is the main way to
+choose. A change switches to the stored reading at once (or reads again if it is missing),
+rebuilds the slot cards, keeps the chosen slot if it is still usable and announces "Reading
+kana-opening.srm as the Japanese Super Famicom version. 1 of 3 slots can be used."
+
+**Nudges** (brass note under the cards, polite live region):
+- When the chosen reading has bytes the engine couldn't read (it writes them as `<0xE5>`;
+  the page shows "�") and the other reading has none: "Some names can't be read as the USA
+  version. If this save is from the Japanese Super Famicom, choose Japan." (or the reverse).
+  Limitation: inspect returns only party names. In the real kana-opening save the party's
+  "いロノ" reads as a valid "N!a" in USA, so this nudge does not fire there; the name readings
+  and the refusal hint carry that case.
+- On the save to continue on, when the chosen source slot's party names can't be shown by the
+  destination's version: kana into a USA/European DS or a USA SNES ("Your names are in
+  Japanese, which only the Japanese DS version can show. On this version the slot keeps its
+  own names in their place, and the restoration file keeps yours."), or Latin letters into a
+  Japanese Super Famicom ("The Super Famicom version has no Latin letters for names, so …").
+  Party names only, by Unicode script, so it is advice; the result's losses are the record.
+
+**Accessibility.** Native radios in a fieldset with legend; the hint is each radio's
+description; the name reading is part of the label ("USA, SNES, Names read as N!a").
+Cards keep their focus when chosen (the radios are rebuilt only when the set of choices
+changes). Disabled while converting.
+
 ## Engine integration
 
 - `?mock=1` loads `mock-engine.js` and uses `window.MockSaveEngine`; a "Preview mode"
@@ -141,9 +197,13 @@ a brass "N selected" count shows that something inside is on.
   contract also mentions using the mock "when the real engine is absent"; this follows the
   stricter brief.)
 - `load(onProgress)` starts immediately on page load; files can be chosen meanwhile.
-- `inspect` runs per file once the engine is ready; a file replaced or swapped during
-  inspection is tracked by identity so a late answer can't land in the wrong panel.
-- `convert` receives exactly the contract's request. Thrown exceptions become a refusal
+- `inspect` runs per file once the engine is ready, with `snesVersion` set to the file's
+  chosen version; an SNES file is then read in the other version too (see Game version). A
+  file replaced or swapped during inspection is tracked by identity so a late answer can't
+  land in the wrong panel; an engine that ignores `snesVersion` gives identical readings, and
+  the name lines simply stay hidden.
+- `convert` receives exactly the contract's request, with `version` on each file that shows
+  a version choice. Thrown exceptions become a refusal
   with the stack as technical detail.
 - **Contract v1 and v2.** The page works with both. v2-only fields are used when present
   and degrade when absent: `keepStorySource` → fall back to `campaignSource` (and with
@@ -162,7 +222,12 @@ name select the scenario: `finished` (finished game, New Game+, save count above
 in a restoration file on the way to DS), `refuse` (convert refusal), `early` (DS → SNES
 with nothing lost but a restoration file that keeps DS map progress), `empty` (all slots
 empty), `unreadable` (inspect fails); a restoration file whose name contains `other` makes
-convert refuse, as the real engine does. `mockdelay=<ms>` sets the fake load time,
+convert refuse, as the real engine does. Versions: `sfc` in an SNES name is a Japanese Super
+Famicom save (kana read as Japan, unreadable bytes read as USA; converting it as USA refuses
+with a "Version check" detail, as the real engine does); `jp` in a DS name is a Japanese DS save
+with kana names. Names that the destination version can't show become eight identical name
+losses plus "Original names before text conversion" in the restoration file, as in the real
+engine. Samples "Super Famicom to Japanese DS" and "Japanese DS to SNES" load them. `mockdelay=<ms>` sets the fake load time,
 `mockfail=1` makes loading fail, `mockv1=1` answers in the v1 shape (no `keepStorySource`
 or `sidecarHolds`, warnings as strings, DS names full-width) to check the fallbacks. In
 the mock, slot 2 of an SNES sample (saved in the field) becomes usable with "Keep the
@@ -173,8 +238,9 @@ destination's story"; that only demonstrates the UI, not the real converter's ru
 The repository is private, so the site carries what players need itself. `help.html`
 shares the stylesheet and covers, in this order: before you convert; replacing the save
 file in an emulator; what to check in the game; the restoration file; return trips; the
-other options (keep the destination's story, New Game+); supported versions; known
-limits; privacy; license (with the MIT text under a disclosure). Facts come from
+other options (keep the destination's story, New Game+); choosing the game version
+(`#game-version`, linked from the SNES version hint); supported versions; known limits;
+privacy; license (with the MIT text under a disclosure). Facts come from
 README.md, the operator guide and the 1.0.0 release notes, restated for players; nothing
 on it names CLI flags or profiles. The converter page links to it from the footer, the
 restoration-file option ("More about return trips") and the result checklist.
@@ -230,10 +296,12 @@ because emulators differ.
   announcer for "chrono.srm: SNES save. 1 of 3 slots can be used." and swaps; panel and
   pair errors use `role=alert`. After converting, focus moves to the result heading.
 - Contrast and target size: axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice) reports
-  no violations in six key states, light and dark. Links and small buttons have 24px
-  minimum targets. Focus rings are 3px with offset in both schemes.
-- `prefers-reduced-motion` stops all animation; `forced-colors` keeps the selected slot and
-  unavailable button distinguishable.
+  no violations in 29 states (round 3, game versions included) at desktop and mobile width,
+  light and dark. A keyboard-only run chooses both versions with arrow keys and converts.
+  Links and small buttons have 24px minimum targets. Focus rings are 3px with offset in both
+  schemes.
+- `prefers-reduced-motion` stops all animation; `forced-colors` keeps the selected slot,
+  the selected version and the unavailable button distinguishable.
 
 ## Copy deck
 
@@ -246,7 +314,9 @@ file", not "sidecar"; "the save to continue on", not "template").
 | Title | Chrono Trigger Save Transport |
 | Lede | Carry your playthrough to the other version of the game and keep playing where you left off. |
 | Assurances | Your saves never leave this computer. Nothing is uploaded. · Your files are never changed. You download a new copy. · Keep a backup of your saves anyway. |
-| Step 1 | Choose your saves — Save in the game on the world map or at a save point, close the emulator, then pick the two files. SNES saves end in .srm; DS saves end in .sav or .dsv. |
+| Step 1 | Choose your saves — Save in the game on the world map or at a save point, close the emulator, then pick the two files. SNES and Super Famicom saves end in .srm; DS saves end in .sav or .dsv. |
+| SNES version | Which version is this save from? — An SNES save doesn't record it, and it decides how names are read. More about versions. — USA · SNES / Japan · Super Famicom (each with "Names read as …" when the readings differ) |
+| DS version | Which DS version is this save from? — Only names depend on it: the Japanese version can also show names in kana. — USA · English, French / Europe · English, French / Japan · English, Japanese |
 | Source panel | Continue from — The save you have been playing, from either version. Legend: Which slot do you want to continue? |
 | Destination panel | Continue on — A save from the other version. The slot you choose must hold a normal in-game save (an empty slot can't be used). It is replaced in the new copy; the other slots stay as they are. Legend: Which slot should the playthrough go into? |
 | Step 2 | Convert; More options — Most players don't need these |
@@ -254,7 +324,7 @@ file", not "sidecar"; "the save to continue on", not "template").
 | New Game+ | Unlock "New Game +" on the title screen — Your playthrough's own New Game+ progress always moves. This also adds the "New Game +" choice to the destination file's title screen, which normally appears only after finishing the game on that file. It only takes effect when the slot you continue from has finished the game. |
 | Restoration | Restoration file, for a return trip — Bringing a playthrough back to the version it came from? Add the restoration file that was saved alongside that earlier conversion (its name ends in .saveconv.sidecar.json). It puts back what the other version couldn't hold, such as DS-only items. |
 | Engine error | The converter couldn't start. Check your internet connection and reload the page. (The first visit downloads the converter itself; your saves are never sent anywhere.) |
-| Footer | Help and known limits: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, and what is supported. · Validated with Chrono Trigger (USA) on SNES and Chrono Trigger (USA/Europe) (En,Fr) on DS. Other regions are untested. Emulator save states are not supported, only in-game saves. · (when configured) Source code and the full manual for the command-line version. · A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. MIT license · Version 1.0.0 |
+| Footer | Help and known limits: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, choosing the game version, and what is supported. · Validated with Chrono Trigger (USA) on SNES, Chrono Trigger (Japan) on Super Famicom, and Chrono Trigger (USA) (En,Fr), (Europe) (En,Fr) and (Japan) (En,Ja) on DS. Other versions are untested. Emulator save states are not supported, only in-game saves. · (when configured) Source code and the full manual for the command-line version. · A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. MIT license · Version 1.0.0 |
 | Vacant slot | Empty. / No usable save in this slot (never saved, or unreadable). (+ destination: To use it, make a normal in-game save here first.) |
 | Restoration card | Also download the restoration file — It keeps what the SNES version has no place for: [sidecarHolds] / It keeps details the SNES version has no place for. — Keep it in the same folder as the converted save. If you bring this playthrough back to DS, add it under "More options" and those details are put back. |
 
@@ -280,8 +350,26 @@ shown verbatim; the page adds framing only.
 - **No external fonts or icon sets.** System stacks look native everywhere and keep the
   page private and fast; the few icons are CSS shapes.
 - **Rejected pixel-art styling.** It would read as imitating the game's sprites.
+- **Version on the file, not a page-wide region switch.** Players can mix versions (a
+  Japanese Super Famicom save into a USA DS), and the SNES choice changes how that one file
+  reads. A page-wide "region" would be wrong for half the pairs.
+- **Name readings instead of guessing the version.** Both versions read the same bytes as
+  valid but different names ("N!a" and "いロノ"), so no reliable automatic detection exists;
+  showing both readings lets the player decide from names they know. Auto-switching on the
+  `<0x..>` signal was rejected: it would silently change a choice the player can see.
+- **DS version shown only for the save to continue on.** Nothing reads differently for a DS
+  source; showing a choice that does nothing would teach players to ignore it.
 
 ## Open points for the engine and lead
+
+- `inspect` returns only party names, so the misread-names nudge misses saves whose party
+  names happen to decode in both versions. If `inspect` returned the slot's version-check
+  warnings (or all eight names), the page could nudge in every case. The page would use an
+  optional `slots[].warnings` (`{text, detail}`) without other changes to the design.
+- The refusal for a Japanese save read as USA has the generic `error` text; the page adds the
+  version hint from `detail`. A plain engine message for that case would be better.
+- The name loss text ("A name was adjusted to fit the destination game's text format.") is
+  reported once per name; the page groups identical entries ("(8 times)").
 
 - `engine.js` is loaded by `app.js`, not by a `<script>` tag, so the engine file only needs
   to define `window.SaveEngine` and start work in `load()`.

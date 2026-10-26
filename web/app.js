@@ -4,6 +4,9 @@
 // and results are offered as downloads; nothing is sent anywhere.
 // Works with contract v1 and v2 engines: v2-only fields (keepStorySource, sidecarHolds,
 // structured warnings) are used when present, and their absence falls back to v1 behaviour.
+// Game versions: an SNES save can't say whether the USA or the Japanese (Super Famicom) game
+// wrote it, and the version decides how its names are read, so the player chooses it per file;
+// a DS destination also has a version, which only matters for names.
 "use strict";
 
 (() => {
@@ -28,7 +31,24 @@
     "play time": "Play time",
   };
 
-  const newSave = () => ({ file: null, bytes: null, info: null, error: null, slot: null });
+  // Choices per platform. The first is the default; values are the engine's. `plan` is the short
+  // form for the plan sentence, `name` the form for "the … version".
+  const VERSIONS = {
+    snes: [
+      { value: "usa", label: "USA", sub: "SNES", plan: "USA", name: "USA SNES" },
+      { value: "japan", label: "Japan", sub: "Super Famicom", plan: "Japan, Super Famicom", name: "Japanese Super Famicom" },
+    ],
+    ds: [
+      { value: "usa", label: "USA", sub: "English, French", plan: "USA", name: "USA DS" },
+      { value: "europe", label: "Europe", sub: "English, French", plan: "Europe", name: "European DS" },
+      { value: "japan", label: "Japan", sub: "English, Japanese", plan: "Japan", name: "Japanese DS" },
+    ],
+  };
+  const versionOf = (save) => VERSIONS[save.info?.platform]?.find((v) => v.value === save.version) ?? null;
+
+  // version: the chosen game version (SNES "usa" | "japan"; DS "usa" | "europe" | "japan").
+  // readings: SNES inspections per version, so a change shows at once and both name readings can be compared.
+  const newSave = () => ({ file: null, bytes: null, info: null, error: null, slot: null, version: "usa", readings: {} });
 
   const state = {
     engine: null,
@@ -47,8 +67,14 @@
   const isSidecarName = (name) => name.toLowerCase().endsWith(".json");
   const platformOf = (role) => state.saves[role].info?.platform ?? null;
 
+  // The engine writes a name byte it can't read in the chosen version as "<0xE5>".
+  const UNREADABLE = /<0x[0-9a-f]{2}>/gi;
   // The DS stores Latin names full-width ("Ｍａｒｌｅ"); v2 engines normalize them, v1 engines don't.
-  const displayName = (name) => String(name ?? "").normalize("NFKC").trim() || "?";
+  const displayName = (name) => String(name ?? "").replace(UNREADABLE, "\uFFFD").normalize("NFKC").trim() || "?";
+  const hasUnreadable = (names) => names.some((name) => /<0x[0-9a-f]{2}>/i.test(name));
+  const hasKana = (names) => names.some((name) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(name));
+  const hasLatin = (names) => names.some((name) => /[A-Za-z\u00c0-\u024f]/.test(displayName(name)));
+  const savedSlots = (info) => (info?.slots ?? []).filter((slot) => slot.state === "saved");
 
   const formatSize = (bytes) =>
     bytes < 1024 ? `${bytes} bytes` : `${Math.round(bytes / 1024).toLocaleString("en-US")} KB`;
@@ -156,24 +182,67 @@
     if (save.bytes && state.engineState === "ready") await inspect(current);
   }
 
+  async function readSave(save, version) {
+    try {
+      return await state.engine.inspect({ bytes: save.bytes, filename: save.file.name, snesVersion: version });
+    } catch (error) {
+      return { ok: false, error: `Something went wrong while reading it (${error?.message ?? error}).` };
+    }
+  }
+
   async function inspect(startRole) {
     const save = state.saves[startRole];
-    let info;
-    try {
-      info = await state.engine.inspect({ bytes: save.bytes, filename: save.file.name });
-    } catch (error) {
-      info = { ok: false, error: `Something went wrong while reading it (${error?.message ?? error}).` };
-    }
+    const version = save.version;
+    const info = await readSave(save, version);
     const role = roleOf(save);
     if (!role) return; // a newer file replaced this one meanwhile
     if (info.ok) {
       save.info = info;
+      if (info.platform === "snes") save.readings[version] = info;
       if (role === "source") preselectSource();
       announce(`${save.file.name}: ${PLATFORM_NAME[info.platform]} save. ${usableSummary(role, info.slots)}`);
     } else {
       save.error = { title: "Can't use this file.", message: info.error };
     }
     buildSlots(role);
+    render();
+    if (info.ok && info.platform === "snes") readOtherVersions(save);
+  }
+
+  // Read an SNES save in the versions not chosen too, so each choice can show its reading of the
+  // names. Quietly skipped on failure: the chosen reading is the one that counts.
+  async function readOtherVersions(save) {
+    for (const { value } of VERSIONS.snes) {
+      if (save.readings[value]) continue;
+      const info = await readSave(save, value);
+      if (!roleOf(save)) return;
+      if (info.ok && info.platform === "snes") save.readings[value] = info;
+    }
+    render();
+  }
+
+  // The SNES slots are read again in the chosen version; a DS choice only changes the request.
+  async function chooseVersion(role, value) {
+    const save = state.saves[role];
+    if (save.version === value) return;
+    save.version = value;
+    clearResult();
+    if (save.info.platform === "snes") {
+      const reading = save.readings[value] ?? (await readSave(save, value));
+      const current = roleOf(save);
+      if (!current || save.version !== value) return; // replaced, or changed again meanwhile
+      if (reading.ok && reading.platform === "snes") {
+        save.readings[value] = reading;
+        save.info = reading;
+        const chosen = reading.slots.find((slot) => slot.index === save.slot);
+        if (chosen && slotProblem(current, chosen)) save.slot = null;
+        if (current === "source") preselectSource();
+        announce(`Reading ${save.file.name} as the ${versionOf(save).name} version. ${usableSummary(current, reading.slots)}`);
+      } else {
+        save.error = { title: "Can't use this file.", message: reading.error };
+      }
+      buildSlots(current);
+    }
     render();
   }
 
@@ -242,7 +311,8 @@
     const mark = document.createElement("span");
     mark.className = "member-mark";
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = [...name][0].toUpperCase();
+    const initial = [...name][0];
+    mark.textContent = initial === "\uFFFD" ? "?" : initial.toUpperCase();
     const hue = [...name].reduce((sum, ch) => sum + ch.codePointAt(0), index) % MEMBER_COLORS.length;
     mark.style.setProperty("--mark", MEMBER_COLORS[hue]);
     member.append(mark, Object.assign(document.createElement("span"), { className: "member-name", textContent: name }));
@@ -326,6 +396,135 @@
     } else {
       grid.replaceChildren();
     }
+    buildVersion(role);
+  }
+
+  // ---------- Game version ----------
+
+  // An SNES save always shows the choice (it changes how the file is read). A DS save shows it only
+  // as the save to continue on, because only the names written into it depend on the version.
+  const versionChoices = (role) => {
+    const platform = state.saves[role].info?.platform;
+    if (platform === "snes") return VERSIONS.snes;
+    return platform === "ds" && role === "destination" ? VERSIONS.ds : null;
+  };
+
+  // Rebuilt only when the set of choices changes, so focus survives choosing one.
+  function buildVersion(role) {
+    const save = state.saves[role];
+    const panel = $(`#panel-${role}`);
+    const fieldset = $(".version", panel);
+    const choices = versionChoices(role);
+    const key = choices ? `${save.info.platform}-${role}` : "";
+    fieldset.hidden = !choices;
+    if (fieldset.dataset.key === key && save === fieldset.saveRef) return;
+    fieldset.dataset.key = key;
+    fieldset.saveRef = save;
+    const options = $(".version-options", panel);
+    if (!choices) {
+      options.replaceChildren();
+      return;
+    }
+    const hint = $(".version-hint", panel);
+    hint.replaceChildren();
+    if (save.info.platform === "snes") {
+      $("legend", fieldset).textContent = "Which version is this save from?";
+      hint.append(
+        "An SNES save doesn't record it, and it decides how names are read. ",
+        Object.assign(document.createElement("a"), { href: "help.html#game-version", textContent: "More about versions" }),
+        ".",
+      );
+    } else {
+      $("legend", fieldset).textContent = "Which DS version is this save from?";
+      hint.append("Only names depend on it: the Japanese version can also show names in kana.");
+    }
+    options.replaceChildren(...choices.map((choice) => {
+      const option = $("#version-template").content.firstElementChild.cloneNode(true);
+      const input = $("input", option);
+      input.name = `${role}-version`;
+      input.value = choice.value;
+      input.checked = save.version === choice.value;
+      input.setAttribute("aria-describedby", `${role}-version-hint`);
+      $(".version-label", option).textContent = choice.label;
+      $(".version-sub", option).textContent = choice.sub;
+      input.addEventListener("change", () => chooseVersion(role, choice.value));
+      return option;
+    }));
+  }
+
+  // The names of one slot as each SNES version reads them: the chosen slot, else the first saved one.
+  function nameReadings(save) {
+    const index = save.slot ?? savedSlots(save.info)[0]?.index;
+    const readings = VERSIONS.snes.map(({ value }) => ({
+      value,
+      names: save.readings[value]?.slots.find((slot) => slot.index === index && slot.state === "saved")?.party ?? null,
+    }));
+    const known = readings.filter((reading) => reading.names?.length);
+    const differ = known.length > 1 && new Set(known.map((reading) => reading.names.join("\n"))).size > 1;
+    return differ ? readings : [];
+  }
+
+  // A nudge when the chosen reading has names the engine couldn't read and another reading has none.
+  function misreadNote(save) {
+    const current = save.readings[save.version];
+    if (!current || !hasUnreadable(savedSlots(current).flatMap((slot) => slot.party ?? []))) return "";
+    const better = VERSIONS.snes.find(({ value }) =>
+      value !== save.version && save.readings[value] && !hasUnreadable(savedSlots(save.readings[value]).flatMap((slot) => slot.party ?? [])));
+    if (!better) return `Some names can't be read as the ${versionOf(save).name} version. Check that this is the right version.`;
+    return save.version === "usa"
+      ? "Some names can't be read as the USA version. If this save is from the Japanese Super Famicom, choose Japan."
+      : "Some names can't be read as the Japanese version. If this save is from the USA SNES, choose USA.";
+  }
+
+  // Advice when the names coming in can't be shown by the destination's version. It reads only the
+  // party names the engine reports, so it is a hint, not a promise; the result lists what happened.
+  function incomingNamesNote() {
+    const { source, destination } = state.saves;
+    const sourceSlot = source.info?.slots.find((slot) => slot.index === source.slot);
+    const to = destination.info?.platform;
+    if (!sourceSlot?.party?.length || !to || source.info.platform === to) return "";
+    const names = sourceSlot.party;
+    const keeps = "the slot keeps its own names in their place, and the restoration file keeps yours.";
+    if (to === "ds" && destination.version !== "japan" && hasKana(names)) {
+      return `Your names are in Japanese, which only the Japanese DS version can show. On this version ${keeps}`;
+    }
+    if (to === "snes" && destination.version === "usa" && hasKana(names)) {
+      return `Your names are in Japanese, which only the Japanese Super Famicom version can show. On the USA version ${keeps}`;
+    }
+    if (to === "snes" && destination.version === "japan" && hasLatin(names)) {
+      return `The Super Famicom version has no Latin letters for names, so ${keeps}`;
+    }
+    return "";
+  }
+
+  function renderVersion(role) {
+    const save = state.saves[role];
+    const panel = $(`#panel-${role}`);
+    const fieldset = $(".version", panel);
+    if (fieldset.hidden) return;
+    const readings = save.info.platform === "snes" ? nameReadings(save) : [];
+    for (const option of fieldset.querySelectorAll(".version-option")) {
+      const input = $("input", option);
+      input.checked = save.version === input.value;
+      input.disabled = state.busy;
+      const names = readings.find((reading) => reading.value === input.value)?.names;
+      const line = $(".version-names", option);
+      line.replaceChildren();
+      if (names) {
+        line.append(
+          Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: "Names read as " }),
+          ...names.flatMap((name, i) => [
+            ...(i ? [" · "] : []),
+            Object.assign(document.createElement("span"), { className: "version-name", textContent: displayName(name) }),
+          ]),
+        );
+      }
+    }
+    const message = save.info.platform === "snes" ? misreadNote(save) : "";
+    const note = $(".version-note", panel);
+    const text = [message, role === "destination" ? incomingNamesNote() : ""].filter(Boolean).join(" ");
+    if (note.textContent !== text) note.textContent = text; // unchanged text isn't announced again
+    note.hidden = !text;
   }
 
   // ---------- Rendering ----------
@@ -354,6 +553,7 @@
     if (save.error) {
       error.append(Object.assign(document.createElement("strong"), { textContent: save.error.title }), " ", save.error.message);
     }
+    renderVersion(role);
   }
 
   function pairProblem() {
@@ -462,9 +662,15 @@
     }
     const { source, destination } = state.saves;
     const strong = (text) => Object.assign(document.createElement("strong"), { textContent: text });
+    // The versions are named here because they are easy to leave at the default without looking.
+    const versioned = (role) => {
+      const save = state.saves[role];
+      const version = versionChoices(role) ? versionOf(save) : null;
+      return version ? `${save.file.name} (${version.plan})` : save.file.name;
+    };
     plan.append(
-      "Continue ", strong(`slot ${source.slot}`), ` of ${source.file.name} on the ${PLATFORM_NAME[to]} version, in `,
-      strong(`slot ${destination.slot}`), ` of ${destination.file.name}. You'll get a new copy to download; your files stay as they are.`,
+      "Continue ", strong(`slot ${source.slot}`), ` of ${versioned("source")} on the ${PLATFORM_NAME[to]} version, in `,
+      strong(`slot ${destination.slot}`), ` of ${versioned("destination")}. You'll get a new copy to download; your files stay as they are.`,
     );
     const extras = [];
     if ($("#opt-keep-story").checked) extras.push("Keeping the destination's story.");
@@ -516,9 +722,15 @@
       return;
     }
     const { source, destination } = state.saves;
+    // The version is sent wherever the page shows the choice, so the default is a visible choice too.
+    const selected = (role) => {
+      const save = state.saves[role];
+      const file = { bytes: save.bytes, filename: save.file.name, slot: save.slot };
+      return versionChoices(role) ? { ...file, version: save.version } : file;
+    };
     const request = {
-      source: { bytes: source.bytes, filename: source.file.name, slot: source.slot },
-      destination: { bytes: destination.bytes, filename: destination.file.name, slot: destination.slot },
+      source: selected("source"),
+      destination: selected("destination"),
       sidecar: state.sidecar,
       keepDestinationStory: $("#opt-keep-story").checked,
       unlockNewGamePlus: $("#opt-ngplus").checked,
@@ -553,11 +765,36 @@
     else {
       title.textContent = "This save couldn't be converted";
       $("#failure-message").textContent = result.error;
+      const hint = versionHint(result.detail, request);
+      $("#failure-hint").textContent = hint;
+      $("#failure-hint").hidden = !hint;
       $("#failure-detail").textContent = result.detail ?? "";
       $(".failure-detail").hidden = !result.detail;
     }
     section.hidden = false;
     title.focus();
+  }
+
+  // The converter's "Version check:" notes say an SNES save has names outside the chosen version's
+  // lettering. The page can point at the choice that fixes it.
+  function versionHint(detail, request) {
+    if (!/Version check:[^\n]*SNES names/.test(detail ?? "")) return "";
+    const role = ["source", "destination"].find((r) => request[r].version && state.saves[r].info?.platform === "snes");
+    if (!role) return "";
+    const save = state.saves[role];
+    const other = VERSIONS.snes.find(({ value }) => value !== save.version);
+    return `${save.file.name} is set to the ${versionOf(save).name} version, but some of its names don't fit it. ` +
+      `If it comes from the ${other.name}, choose ${other.label} under the file and convert again.`;
+  }
+
+  // The same loss can be reported once per name; show it once with a count.
+  function groupLosses(losses) {
+    const groups = new Map();
+    for (const loss of losses) {
+      const key = `${loss.what}\n${loss.detail ?? ""}`;
+      groups.set(key, { ...loss, count: (groups.get(key)?.count ?? 0) + 1 });
+    }
+    return [...groups.values()];
   }
 
   // v1 engines send warnings as strings; v2 engines send { text, detail }.
@@ -607,11 +844,14 @@
     let noLoss = `Nothing. Everything moved has a place in the ${to} version.`;
     if (result.sidecar) noLoss = `Nothing. What the ${to} version has no place for is kept in the restoration file.`;
     $("#losses-list").replaceChildren(
-      ...(losses.length ? losses.map((loss) => listItem(sentence(loss.what), loss.detail)) : [listItem(noLoss)]),
+      ...(losses.length
+        ? groupLosses(losses).map((loss) => listItem(sentence(loss.what) + (loss.count > 1 ? ` (${loss.count} times)` : ""), loss.detail))
+        : [listItem(noLoss)]),
     );
 
     const notes = (summary.warnings ?? []).map(asWarning).map((warning) => {
-      const item = listItem(sentence(warning.text));
+      const hint = versionHint(warning.detail, request);
+      const item = listItem([sentence(warning.text), hint].filter(Boolean).join(" "));
       if (warning.detail) item.append(technicalDetail(warning.detail));
       return item;
     });
@@ -700,6 +940,8 @@
       forward: [fake("chrono.srm", 8192), fake("chrono-ds.sav", 65536), null],
       reverse: [fake("chrono-ds.sav", 65536), fake("chrono.srm", 8192), null],
       early: [fake("chrono-ds-early.sav", 65536), fake("chrono.srm", 8192), null],
+      sfc: [fake("chrono-sfc.srm", 8192), fake("chrono-ds-jp.sav", 65536), null],
+      jpds: [fake("chrono-ds-jp.sav", 65536), fake("chrono.srm", 8192), null],
       return: [fake("chrono-continued.srm", 8192), fake("chrono-ds.dsv", 65658), fake("chrono-continued.srm.saveconv.sidecar.json", 2048)],
       finished: [fake("chrono-finished.srm", 8192), fake("chrono-ds.sav", 65536), null],
       refuse: [fake("chrono-refuse.srm", 8192), fake("chrono-ds.sav", 65536), null],

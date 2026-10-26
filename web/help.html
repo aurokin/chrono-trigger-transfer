@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Help for Chrono Trigger Save Transport: the restoration file, return trips, replacing a save in an emulator, what to check in the game, supported versions and known limits.">
+  <meta name="description" content="Help for Chrono Trigger Save Transport: the restoration file, return trips, replacing a save in an emulator, what to check in the game, choosing the game version, supported versions and known limits.">
   <title>Help · Chrono Trigger Save Transport</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -15,7 +15,7 @@
   <header class="doc-head">
     <p class="eyebrow">Chrono Trigger Save Transport</p>
     <h1>Help</h1>
-    <p class="lede">Everything you need to move a playthrough between the SNES and DS versions, and back again.</p>
+    <p class="lede">Everything you need to move a playthrough between the SNES or Super Famicom and DS versions, and back again.</p>
     <p class="back-link"><a href="index.html"><span aria-hidden="true">←</span> Back to the converter</a></p>
   </header>
 
@@ -29,6 +29,7 @@
         <li><a href="#restoration">The restoration file</a></li>
         <li><a href="#return">Return trips</a></li>
         <li><a href="#options">The other options</a></li>
+        <li><a href="#game-version">Choosing the game version</a></li>
         <li><a href="#versions">Supported versions</a></li>
         <li><a href="#limits">Known limits</a></li>
         <li><a href="#privacy">Privacy</a></li>
@@ -80,7 +81,7 @@
       <ul>
         <li>DS-only items: bag and key items left out on SNES, and DS-only gear taken off there;</li>
         <li>DS-only history: the DS map, area, music, item, technique and bestiary records, Extras unlocks, the Arena of the Ages and DS-only area progress;</li>
-        <li>names that don't fit the other version's lettering;</li>
+        <li>names that don't fit the other version's lettering, such as kana names on a USA or European DS;</li>
         <li>gold and play time above the SNES limits, and a save count above the DS limit of 99.</li>
       </ul>
       <p>It does not keep fractions of a second of SNES play time, or anything else the result lists as lost. It is not a backup: keep your original saves as well.</p>
@@ -108,12 +109,23 @@
       <p>Your playthrough's own New Game+ progress always moves. The “New Game +” choice on the title screen belongs to the whole file, not to a slot: a file that has never finished the game doesn't show it, even after a finished playthrough is converted into it. This option asks the converter to add it; the result says whether it did.</p>
     </section>
 
+    <section id="game-version" aria-labelledby="game-version-title">
+      <h2 id="game-version-title">Choosing the game version</h2>
+      <p>An SNES save file looks the same whether the USA game or the Japanese Super Famicom game wrote it, so the converter can't tell them apart and the page asks. The version decides how names are read: the same bytes are Latin letters in one and kana in the other.</p>
+      <ul>
+        <li><strong>SNES and Super Famicom saves:</strong> USA is chosen at first. Under each choice the page shows how your party's names read in that version, so pick the one that shows the names you gave. If some names can't be read at all in the chosen version, the page says so.</li>
+        <li>With the wrong version the converter may refuse, or carry the names as they were misread. When it refuses for this reason, the page says which file to check.</li>
+        <li><strong>The DS save you continue on:</strong> choose its version too. Only names depend on it: the Japanese DS version can show names in kana, the USA and European versions can't. The DS save you continue from needs no choice.</li>
+      </ul>
+      <p>When the version you continue on can't show a name, that slot keeps its own name in its place. The result lists it, and the restoration file keeps yours, so a return trip brings it back. This works both ways: the Japanese Super Famicom has no Latin letters, so Latin names coming from a DS save stay behind the same way. Blank names, digits and the punctuation both versions share move as they are.</p>
+    </section>
+
     <section id="versions" aria-labelledby="versions-title">
       <h2 id="versions-title">Supported versions</h2>
       <ul>
-        <li><strong>SNES:</strong> Chrono Trigger (USA), battery saves ending in <code>.srm</code>.</li>
-        <li><strong>DS:</strong> Chrono Trigger (USA/Europe) (En,Fr) and Chrono Trigger (Japan) (En,Ja), saves ending in <code>.sav</code>, or DeSmuME's <code>.dsv</code>.</li>
-        <li>Other regions and revisions are untested. The converter reads only the save, so it can't tell which region it came from.</li>
+        <li><strong>SNES and Super Famicom:</strong> Chrono Trigger (USA) and Chrono Trigger (Japan), battery saves ending in <code>.srm</code>. <a href="#game-version">Choose which</a> under the file.</li>
+        <li><strong>DS:</strong> Chrono Trigger (USA) (En,Fr), Chrono Trigger (Europe) (En,Fr) and Chrono Trigger (Japan) (En,Ja), saves ending in <code>.sav</code>, or DeSmuME's <code>.dsv</code>.</li>
+        <li>Other regions, re-releases, revisions and modified games are untested. The converter reads only the save, so it can't tell which version made it; that is why the page asks.</li>
         <li>Play testing used RetroArch with its Snes9x and melonDS DS cores. Other emulators and real hardware are untested.</li>
         <li>Emulator save states are not supported.</li>
       </ul>
@@ -125,7 +137,7 @@
         <li>Only saves made on the world map or at a save point can be continued from.</li>
         <li>DS-only content can't run on SNES. It is set aside in the restoration file for a return trip.</li>
         <li>The title screen's “New Game +” choice stays with the file, as described above. A file that never finished the game may also play a different title demo after a reset.</li>
-        <li>A name that can't be written in the other version keeps that slot's existing name; the result says so, and the restoration file keeps yours.</li>
+        <li>A name that the version you continue on can't show keeps that slot's existing name; the result says so, and the restoration file keeps yours (see <a href="#game-version">choosing the game version</a>).</li>
         <li>Saves changed with editing tools are outside what was tested. Values the game itself wouldn't produce are carried over as they are.</li>
         <li>The conversion was checked across the whole story and play-tested at many points, including the endings and DS-only content, but not every route has been played after converting. Check in the game and keep your originals.</li>
       </ul>

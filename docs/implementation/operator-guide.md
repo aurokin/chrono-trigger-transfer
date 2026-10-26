@@ -14,8 +14,11 @@ Other regions, re-releases, revisions and ROM hacks are unverified.
 A `Version check:` warning names the selected source or destination slot and the
 name fields that look different: bytes outside the selected SNES name table, invalid
 DS name codes. The CLI prints it on stderr and puts it in the JSON report's `warnings`; the browser shows it in the summary. It is
-an encoding clue, not a region identification, and does not itself refuse a
-conversion. Unsupported custom names or edited data can also trigger it. Native French
+an encoding clue, not a region identification. It does not refuse a conversion,
+with one exception: DS → SNES refuses when the destination SNES names cannot be
+read in the chosen `--snes-version`, because names written with the wrong version
+display as unrelated letters in the game. The refusal names the other version when
+all eight names read correctly there. Unsupported custom names or edited data can also trigger it. Native French
 accent codes, six-letter USA/EU defaults and Japanese kana/kanji names decode
 without a version warning. Check which game produced both inputs before proceeding.
 Names,

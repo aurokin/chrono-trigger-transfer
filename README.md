@@ -76,8 +76,11 @@ refusals, report details and recovery after an interrupted write.
   destination. Omission assumes USA and warns; names and checksums cannot identify
   region reliably. A `Version check:` warning can also indicate name bytes outside
   the selected text format. It appears on stderr, in the JSON
-  report and in the browser summary. It does not identify a cartridge region or
-  block conversion. An unsupported custom name can also trigger it. A run without
+  report and in the browser summary. It does not identify a cartridge region. On a
+  source save it never blocks conversion; on a DS → SNES destination it does,
+  because writing names with the wrong version garbles them in the game, and the
+  refusal names the other `--snes-version` when the names read correctly there.
+  An unsupported custom name can also trigger it. A run without
   warnings does **not** establish that a save comes from a supported version:
   other versions can write identical-looking saves.
 - Japanese SFC kana names map to Japanese DS with `--snes-version japan` and

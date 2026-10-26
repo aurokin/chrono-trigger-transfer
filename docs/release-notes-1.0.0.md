@@ -54,8 +54,9 @@ reads save bytes, not ROMs, and does not detect the game's region or revision.
 Other regions, re-releases, revisions, ROM hacks and emulators remain unverified.
 Selected-input name encoding clues now produce a `Version check:` warning on
 CLI stderr, in JSON reports and in the browser summary. It names the source or
-destination and the affected fields, without blocking conversion or claiming a
-proven region. Unsupported custom names or edited data can also trigger it.
+destination and the affected fields without claiming a proven region. It blocks
+only one case: a DS → SNES destination whose names cannot be read in the chosen
+`--snes-version`, since the wrong version garbles names in the game. Unsupported custom names or edited data can also trigger it.
 Compatible-looking names cannot authenticate a supported save; some
 other versions write indistinguishable names and container markers.
 

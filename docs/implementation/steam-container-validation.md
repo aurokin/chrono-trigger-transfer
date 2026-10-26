@@ -1,5 +1,10 @@
 # Steam outer container (M37, October 25, 2026)
 
+October 26 follow-up: [native controls](steam-native-validation.md) pass offline
+launch, native resource/slot controls, an existing-slot no-op and one bounded HP
+load/save/fresh-reload case. The October 25 findings below retain their original
+scope; broader Steam acceptance remains open.
+
 **Part A complete; native controls pending herb availability.** This experimental
 module grants no Steam payload writes and has no CLI/converter integration.
 Owner authorization allows runtime derivation from their executable; cipher tables

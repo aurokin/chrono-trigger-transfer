@@ -1,5 +1,10 @@
 # Steam payload adapter (M38A, October 25, 2026)
 
+October 26 follow-up: [native controls](steam-native-validation.md) pass offline
+launch, native resource/slot controls, an existing-slot no-op and one bounded HP
+load/save/fresh-reload case. The October 25 findings below retain their original
+scope; broader Steam acceptance remains open.
+
 **Offline experimental implementation; native acceptance remains unverified.**
 [Evidence and native controls](../../data/steam_adapter_validation.json) record
 every field family, offset, confidence, archive hash and DS comparison. No Steam

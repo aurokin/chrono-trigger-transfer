@@ -138,12 +138,14 @@ remain unresolved. Adjacent `D59` was not one of those fifteen differences.
 ## Confirmed general-field offsets
 
 `General.cs` exposes the following confirmed local offsets inside a DS slot: [SRC-08]
+The Epoch size below includes its full native name record, described under
+[character names](#confirmed-character-name-and-inventory-ranges).
 
 | Local offset | Size | Meaning |
 |---|---:|---|
 | `0x027A` | 1 | Silver Points |
 | `0x0287` | 1 | Cat Food |
-| `0x0D08` | 10 bytes text | Epoch / airship name |
+| `0x0D08` | 16 bytes | Epoch / airship name |
 | `0x0D38` | 1 | Party slot 1 |
 | `0x0D39` | 1 | Party slot 2 |
 | `0x0D3A` | 1 | Party slot 3 |

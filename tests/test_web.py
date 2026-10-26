@@ -225,6 +225,18 @@ def test_inspect_rejects_non_save(raw: bytes, name: str) -> None:
     assert web.inspect(raw, name)["ok"] is False
 
 
+@pytest.mark.parametrize("payload", [b"x", bytes(snes.FILE_SIZE), bytes(ds.MIN_FILE_SIZE)])
+def test_dsv_footer_does_not_admit_an_invalid_ds_payload(payload: bytes) -> None:
+    wrapped = DsDsvAdapter().wrap(payload)
+    assert web.inspect(wrapped, "invalid.dsv")["ok"] is False
+    result = web.convert(
+        _selected(save("snes-raw", 0).raw, "snes-raw"),
+        {"bytes": wrapped, "filename": "invalid.dsv", "slot": 1},
+    )
+    assert result["ok"] is False
+    assert "output" not in result
+
+
 @pytest.mark.parametrize("reverse", [False, True])
 @pytest.mark.parametrize("keep_story", [False, True])
 def test_convert_matches_cli_and_return_sidecar(
@@ -375,9 +387,19 @@ def test_conversion_reports_losses_and_name_normalization() -> None:
 
 
 @pytest.mark.parametrize(
-    "field", ["ds_only", "equipment", "names", "gold", "save_count", "timer", "inventory", "other"]
+    ("field", "message"),
+    [
+        ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
+        ("equipment", "Some equipment cannot be used on the destination platform."),
+        ("names", "A name was adjusted to fit the destination game's text format."),
+        ("gold", "Gold was limited to the destination game's maximum."),
+        ("save_count", "The save count was limited to the destination game's maximum."),
+        ("timer", "Play time was limited to the destination game's maximum."),
+        ("inventory", "Some inventory values were adjusted for the destination game."),
+        ("other", "A value was adjusted to fit the destination game; see the report for details."),
+    ],
 )
-def test_loss_summary_keeps_technical_detail_separate(field: str) -> None:
+def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) -> None:
     summary = web._summary(  # pyright: ignore[reportPrivateUsage]
         {
             "outcome_summary": {"transferred": ["party"]},
@@ -388,13 +410,7 @@ def test_loss_summary_keeps_technical_detail_separate(field: str) -> None:
         },
         False,
     )
-    assert summary["losses"] == [
-        {
-            "what": web._plain_loss(field),  # pyright: ignore[reportPrivateUsage]
-            "detail": "technical cause",
-        }
-    ]
-    assert summary["warnings"]
+    assert summary["losses"] == [{"what": message, "detail": "technical cause"}]
     assert summary["warnings"] == [
         {"text": "The converter noted something unusual.", "detail": "technical caution"}
     ]

@@ -151,7 +151,9 @@ class ReverseNamesPlanner:
                         reason=reason,
                     )
                 )
-                writes.extend(_retained_writes(field, index, retained, japanese))
+                # Own the JP fallback so a bound DS original can return from Latin DS.
+                if japanese and retained is not None:
+                    writes.append(_name_write(field, index, retained, True))
                 continue
             if normalized != original:
                 reason = "full-width ASCII and ideographic spaces mapped to SNES-width text"
@@ -188,15 +190,6 @@ def _name_write(field: str, index: int, value: str, japanese: bool) -> PatchWrit
         length=NAME_ENTRY_SIZE, encoding="snes_jp_text" if japanese else "snes_text",
         planner="names", value_preview=value,
     )
-
-
-def _retained_writes(
-    field: str, index: int, retained: str | None, japanese: bool
-) -> tuple[PatchWrite, ...]:
-    # A JP fallback remains an owned name, so a bound original can return from Latin DS.
-    if japanese and retained is not None:
-        return (_name_write(field, index, retained, True),)
-    return ()
 
 
 def _retained_name(target: object, index: int) -> str | None:

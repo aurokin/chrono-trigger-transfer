@@ -59,6 +59,14 @@ and play. Downloaded saves and movies are untrusted data: each source goes into 
 own directory under `local-data/corpus/incoming/<source>/`, and only the repository
 adapters read the files.
 
+## Inputs
+
+The converter reads save files. One exception, decided by the user on October 25, 2026:
+Steam (PC) support may read the user's own `Chrono Trigger.exe` at run time to derive the
+save cipher tables, so no key material ships with the converter. Key material is never
+committed, printed or logged, and no other game files are read. Steam play tests run on
+herb (the owner's Linux gaming box with Steam and Proton), also approved by the user.
+
 ## Hygiene
 
 - Run the T0 checks before every commit (see [AGENTS.md](../AGENTS.md)).

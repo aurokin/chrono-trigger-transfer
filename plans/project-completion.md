@@ -302,10 +302,18 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
 - [ ] **M36 Japanese Super Famicom.** Map the USA SNES evidence to the JP ROM, a JP kana name
   codec, an explicit SNES version choice (JP and USA saves are structurally identical), native
   JP corpus with ancestry and an independent kana save, T1/T2/T3 against all three DS versions.
-- Steam step 1 (research, Oct 25; [record](../docs/research/steam-save-format-step1.md)):
-  DS-derived payload mapped across 44 decrypted saves; fresh decryption, integrity and
-  loading wait on an owner executable, a key-handling decision and a Windows/Proton test
-  host; estimate L (18–35 days).
+- Steam track (user decisions Oct 25: read the user's own executable for the cipher tables;
+  test on herb). Step 1 research done ([record](../docs/research/steam-save-format-step1.md));
+  the owner's executable (build 11890051) reproduces all 46 archived decryptions.
+  - [ ] **M37 Steam container and native controls.** Cipher from the user's executable,
+    decrypt/encrypt round trips, framing; a herb harness and controlled native saves;
+    what the game accepts (round-trip files, benign edits) and what meta/common need.
+  - [ ] **M38 Steam adapter, IR and writer.** Map the payload to the canonical IR; write one
+    slot of an existing Steam save; sidecar for DS-only state the Steam port lacks.
+  - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
+  - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
+    import procedure.
+  - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.
 - [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;
@@ -321,7 +329,8 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
 
 ## Later: more versions
 
-The long-term goal is more game versions. The converter works on battery save files, not
+The long-term goal is more game versions. The converter works on battery save files (and,
+for Steam, the user's own executable for the cipher tables; see process.md "Inputs"), not
 emulator states, so any emulator, flash cart or dump that writes the standard save is
 covered once its version is. Each new version needs its slot layout, checksum and item
 and text tables confirmed from its ROM and native saves, then the corpus, differential

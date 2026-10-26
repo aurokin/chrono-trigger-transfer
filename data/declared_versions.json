@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-10-25",
-  "scope": "Game and emulator versions covered by release evidence (M10, M32 and M33). The converter reads saves only and cannot authenticate a ROM region. Japanese Super Famicom, other revisions and ROM hacks remain unverified.",
+  "scope": "Game and emulator versions covered by release evidence (M10, M32 and M33). The converter reads saves only (planned Steam support may also read the user's own Chrono Trigger.exe for the save cipher tables; process.md, Inputs) and cannot authenticate a ROM region. Japanese Super Famicom, other revisions and ROM hacks remain unverified.",
   "games": [
     {
       "platform": "snes",

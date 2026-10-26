@@ -37,12 +37,18 @@ under 80 lines. Dated handoffs from before the process change are in
 - Herb (owner's CachyOS box) is approved for Linux work and tests: clone at
   `~/code/chrono_trigger_transfer`; Linux T0 passed Oct 25. No Steam game may be launched on
   herb until the owner says so (another agent plays there); emulators and files are fine.
+  To restore on herb when Steam is free: Chrono Trigger's per-game Steam Cloud setting
+  (turned OFF by the M37 agent before the hold; originally ON). Its first-launch attempt also
+  left Visual C++ setup logs and `steam_autocloud.vdf` in the game's Proton prefix; backup in
+  `~/workspace/ct-m37/` on herb.
 - Orchestration: agents run as GPT-6.1-Sol (high) via T3 `delegate_task`; web design work by
   Claude Opus 5.5 (high) only (user rule). Briefs under `local-data/runtime-probe/*/brief-*.md`.
 
 ## Next
 
-1. Japanese Super Famicom (ROM local; needs a kana tile codec and a SNES version policy).
+1. In flight: M36 Japanese Super Famicom (branch). Steam: M37 part A merged (container);
+   native controls on herb (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`,
+   not yet run) wait until a Steam game may run there; then M38 adapter/writer.
    Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's
    executable, a key-handling decision and a Windows/Proton test host.
 2. M29: macOS and Linux (herb) pass; Windows needs the CI workflow re-enabled or the Windows box.

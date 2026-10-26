@@ -103,7 +103,11 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
   other event equal to a native run.
 - The M18 routes have no native replay with identical inputs.
 - Battle dodge does not use the stored Third Eye evade on either platform: both
-  rebuild evade in battle (ROM traces); the dodge rate itself was not sampled. A stored derived stat that the
+  rebuild evade in battle (ROM traces). Sampled with Crono at level 67 against
+  three Hetakes, 100 attacks per group: 93 dodges on native and converted DS, 93 on
+  a SNES control and 94 on DS → SNES output, around the ROM-derived 88.3%
+  ([record](implementation/third-eye-dodge-validation.md)). Other characters,
+  enemies and the stat caps were not sampled. A stored derived stat that the
   source's own menu would not reproduce is carried as stored; a DS battle reads stored
   max HP and defense. Every native corpus save is consistent, so this concerns edited
   or unusual saves only.

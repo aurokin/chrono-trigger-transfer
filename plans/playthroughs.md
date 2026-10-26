@@ -252,3 +252,57 @@ and [JSON](../data/time_egg_divergence.json). No converter defect: the party's
 Gaspar dialogue changes timed movement and whether the fixed script reaches the
 award and save point. Clean roster swaps reverse the result; unmodified native
 recovery and both conversion directions retain their first Egg after save/reload.
+
+
+## TE — Third Eye battle dodge sampling (October 25, 2026)
+
+Question: does Third Eye produce the same observed dodge rate on a converted save
+and a native-equivalent control on each platform, and how do SNES and DS compare?
+Start from P2's game-written native equipped saves (`gold-owner-snes2/frozen/
+caps-equipped.srm` and `gold-owner-ds2/frozen/third-eye.sav`, under
+`local-data/runtime-probe/hardening-20261024/p2/`); accessories were equipped through
+ordinary menus. Convert through the CLI, never create items in game memory.
+Use a repeatable early enemy encounter, match the tested character's base evade,
+gear, party and enemy attack class within each native/converted comparison, and
+record every eligible attack and dodge, exclusions, sample sizes and 95% Wilson
+intervals. Repeated deterministic replays are controls, not independent samples.
+Also compare converted stored evade with the destination menu's recalculation in
+both directions, including the SNES uncapped / DS 99 cap case. Test a numeric
+battle prediction only if the local ROM evidence establishes its hit calculation.
+Pass: bounded estimates support native-equivalent behavior without unexplained
+state drift; report uncertainty and any platform-native difference explicitly.
+Keep every session, capture, game save and failed attempt under
+`local-data/runtime-probe/pending-20261025/third-eye/`, ports 55930–55939 only.
+
+TE sampling refinement (before sampled encounters): the late P2 save points have
+no automatically reachable ordinary encounter. Keep those attempts for the cap
+check; use native `enhasa_maguscastle_s1` (Third Eye already in bag) for a 600 A.D.
+forest encounter, equip in the menu and save normally. Also inspect native DS
+`gamefaqs22851_s2` (world save, Third Eye already owned) as a second candidate.
+Within-platform native controls will be the original game-written equipped source
+versus its converter round trip, with identical battle inputs; cross-platform
+comparisons use the same source lineage through a one-way conversion.
+TE DS source refinement: use the existing USA-native New Game+ world save
+`t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav` (also the P2 native control),
+which already owns Third Eye, to reach Guardia Forest without late-game travel.
+This avoids mixing EU/JP cross-load descendants into USA battle measurements.
+
+TE primary sample refinement: M13's SNES game-written New Game+ opening
+`c2-snes10-ngplus-check/input.save` owns Third Eye and has the same solo level-67
+Crono/base evade 33 as the native DS New Game+ control. Its earlier ancestry is
+DS → SNES followed by ordinary SNES ending/New Game+ play; label it a native-
+equivalent SNES game-written control, never an independent SNES-origin run.
+Equip through the menu, save, and sample 100 eligible attacks per primary group
+against the same three Hetakes in 1000 A.D. Guardia Forest (0x13). Keep the
+independent native SNES level-38 Magic Cave pilot as supplementary evidence; do
+not pool its different stats or encounter into the primary estimates.
+
+TE answer: 100 eligible attacks per primary group. DS native and its converted
+round trip both dodged 93/100 and matched every attacker, outcome and damage;
+SNES game-written control dodged 93/100, DS → SNES converted 94/100. The 95%
+Wilson intervals include the ROM's 88.28125% uniform-index reference; they are
+descriptive for the deterministic stream, not an equivalence proof. Both menu-cap
+checks pass, all four encounters were won/saved/freshly reloaded, and all 15 owned
+sessions are stopped. No converter defect demonstrated. An independent full
+SNES-origin level-67 control and high-cap battle rates remain untested. Evidence:
+`docs/implementation/third-eye-dodge-validation.md`, `data/third_eye_dodge.json`.

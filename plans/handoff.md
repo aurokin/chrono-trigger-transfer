@@ -64,12 +64,13 @@ under 80 lines. Dated handoffs from before the process change are in
    offline), M18R (identical-input segments for routes 5/6/7/9; no full route, gap open).
    EGG: the route-7 Time Egg divergence is party-dependent Gaspar dialogue, not a converter
    defect (roster swaps reverse it; both directions award one Egg and reload exactly).
-   Future identical-input replays must match active parties. In flight: TE (ports 55930–39).
+   Future identical-input replays must match active parties. TE: Third Eye dodge 93–94/100
+   in all four groups (no defect). In flight: M18R2 (full routes, matched parties, ports 55920–29).
 3. Release: the user's call.
 
 ## Known gaps to watch
 
-- No native replay with identical inputs for the M18 routes; Third Eye dodge rate unsampled.
+- No full-route native replay with identical inputs for the M18 routes (M18R2 in flight).
 - Stored derived stats the source menu would not reproduce are carried as stored.
 - Browser page: mobile, the Safari app, screen readers and real drag-and-drop untested.
 - Version guard: name clues only; a renamed party evades it; JP saves not yet produced in play.

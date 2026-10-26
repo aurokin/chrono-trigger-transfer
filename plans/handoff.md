@@ -6,8 +6,8 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## State
 
-- **1.0.0 release candidate** on master. Closed: M1–M32, M34, M35; open: M29 (cross-platform
-  CI, the GitHub workflow is disabled). Publishing is the
+- **1.0.0 release candidate** on master. Closed: M1–M35; open: M29 (cross-platform CI, the
+  GitHub workflow is disabled). Publishing is the
   user's call; the user chose a release over more game versions once gaps are verified.
 - Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
   `docs/implementation/web-page.md`, `docs/research/other-versions-evaluation.md`,
@@ -20,6 +20,9 @@ under 80 lines. Dated handoffs from before the process change are in
   (YQUP rev 0) supported** (M32, `docs/implementation/european-ds-validation.md`); the DS
   name codec reads the full 16-byte record and the 47 French keyboard codes (fixes USA
   French mode too); names the SNES cannot hold return exactly through the sidecar.
+  **Japanese DS (YQUJ rev 0) supported** (M33, `docs/implementation/japanese-ds-validation.md`):
+  Japanese names keep the SNES target's names with a reported loss and return exactly;
+  the JP build restores language per slot (`0x2208`, template-owned).
 - **Browser page** (M31, `web/`, design by Claude Opus 5.5 high, engine by GPT-6.1-Sol):
   live at <https://chrono-trigger-save-transport.vercel.app> (public, user OK), redeployed
   Oct 25 with M32/M34/M35 (live check: Chromium and Firefox match CLI bytes). Redeploy steps
@@ -36,8 +39,9 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. In flight: M33 Japanese DS (branch, brief `local-data/runtime-probe/versions-20261025/brief-m33.md`)
-   and Steam step 1 research (brief-steam.md). Then Japanese SFC.
+1. Japanese Super Famicom (ROM local; needs a kana tile codec and a SNES version policy).
+   Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's
+   executable, a key-handling decision and a Windows/Proton test host.
 2. Owner: re-enable the CI workflow for M29.
 4. Release: the user's call.
 

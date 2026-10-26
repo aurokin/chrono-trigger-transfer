@@ -107,8 +107,9 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
   source's own menu would not reproduce is carried as stored; a DS battle reads stored
   max HP and defense. Every native corpus save is consistent, so this concerns edited
   or unusual saves only.
-- Recent hardening fixes have no native Windows run. Earlier installed-package
-  tests covered Linux, macOS and Windows; the GitHub workflow is manual-only.
+- Windows, Linux and macOS ran the installed-package tests on the release
+  candidate (manual GitHub workflow, Oct 25). Windows skips the POSIX-only
+  emulator harness tests; no Windows emulator play was run.
 - Reports include absolute file paths. Filesystem power-loss durability,
   interruption inside a rename and concurrent writers remain unverified;
   [recovery guidance](implementation/operator-guide.md#recover-after-an-interrupted-write)

@@ -247,8 +247,14 @@ polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-2026102
   experimental-profile review; every frozen release case keeps its bytes.
   *Done (Oct 24):* merged `8f93296` (net −295 lines, 0 broken links of 1,579); profile
   recommendations recorded; no profile ID removed.
-- [ ] **M29 Cross-platform run.** The manual CI workflow on Linux, macOS and Windows on
+- [x] **M29 Cross-platform run.** The manual CI workflow on Linux, macOS and Windows on
   the release candidate.
+  *Done (Oct 25):* run [40270190399](https://github.com/aurokin/chrono_trigger_transfer/actions/runs/40270190399)
+  on `f8c1db8`: quality, Ubuntu, macOS and Windows jobs pass (Windows: installed wheel,
+  2,549 tests passed, 1,311 skipped, POSIX-only harness tests excluded by design). The
+  first runs found two test-only Windows defects, fixed: JSON read without UTF-8
+  (cp1252 default) and a 32 KB parameter in a test ID (environment variable limit).
+  The workflow was re-enabled for these runs and disabled again.
 
 ## Release features (from October 25)
 
@@ -258,8 +264,7 @@ and `local-data/runtime-probe/web-20261025/` (engine contract: `contract.md`).
   *Progress (Oct 25):* macOS (koopa) passes T0 every commit. Linux passes on herb (CachyOS,
   x86_64, Python 3.13): ruff, types, complexity, 2,761 tests at 100% coverage without private
   data, and the built wheel installs and runs (`ct-convert 1.0.0`). Herb keeps a clone at
-  `~/code/chrono_trigger_transfer` for Linux work (owner approved). Windows remains: the
-  GitHub workflow is disabled and the Windows box is busy.
+  `~/code/chrono_trigger_transfer` for Linux work (owner approved). Windows passed in CI on Oct 25 (above).
 - [x] **M30 Opt-in title "New Game +" unlock.** `--unlock-new-game-plus`: when the source
   proves a finished game, also set the destination file's title gate (SNES `0x1FE2`, DS
   settings `0x7859` with its record checksum) through a whitelisted file write; off by

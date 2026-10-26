@@ -6,8 +6,8 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## State
 
-- **1.0.0 release candidate** on master. Closed: M1–M35; open: M29 (cross-platform CI, the
-  GitHub workflow is disabled). Publishing is the
+- **1.0.0 release candidate** on master. Closed: M1–M36, including M29 (manual CI run
+  40270190399 green on Linux, macOS and Windows; workflow disabled again). Publishing is the
   user's call; the user chose a release over more game versions once gaps are verified.
 - Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
   `docs/implementation/web-page.md`, `docs/research/other-versions-evaluation.md`,
@@ -57,7 +57,9 @@ under 80 lines. Dated handoffs from before the process change are in
    Steam: M37 part A merged (container); native controls on herb
    (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`, not yet run) wait until
    a Steam game may run there; then M38–M41.
-2. M29: macOS and Linux (herb) pass; Windows needs the CI workflow re-enabled or the Windows box.
+2. In flight (Sol 6.1 high, briefs `local-data/runtime-probe/pending-20261025/`): QA-WEB
+   (Firefox/WebKit/mobile/drag-drop/a11y), M18R (native replay, ports 55920–29), TE (Third
+   Eye dodge, ports 55930–39), M38A (Steam adapter offline, no game launch), CLEAN3.
 3. Release: the user's call.
 
 ## Known gaps to watch

@@ -47,8 +47,8 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. Browser page: design rounds 1–5 and engine rounds 1–4 merged and deployed (wheel
-   sha256 b45af95b…). The page reads structured version signals (no text parsing), nudges a
+1. Browser page: design rounds 1–6 and engine rounds 1–4 merged and deployed (wheel
+   sha256 3ec2ab08…; round 6 fixed QA's error-detail, announcer and contrast findings). The page reads structured version signals (no text parsing), nudges a
    wrong-version SNES destination before Convert and offers a one-click version switch. A
    DS → SNES destination whose names the chosen `--snes-version` cannot read is refused in
    CLI and browser (wrong version garbles names in game, confirmed on the JP ROM). Live
@@ -63,8 +63,7 @@ under 80 lines. Dated handoffs from before the process change are in
    sent to Opus design round 6, brief `web-20261025/brief-design6.md`), M38A (Steam adapter,
    offline), M18R (identical-input segments for routes 5/6/7/9; no full route, gap open).
    In flight: EGG (ports 55940–49: on route 7 the converted D3 save got a Time Egg, the
-   native did not; possible unset flag), TE (ports 55930–39), WD6. Deploy after WD6
-   (CLEAN3's web.py fix is not yet live).
+   native did not; possible unset flag), TE (ports 55930–39).
 3. Release: the user's call.
 
 ## Known gaps to watch

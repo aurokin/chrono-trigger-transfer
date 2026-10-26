@@ -1,233 +1,1301 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "date": "2026-10-26",
-  "task": "STEAM-N",
+  "task": "STEAM-N2",
+  "status": "assigned_native_controls_and_bounded_hp_case_passed",
   "milestones": [
     "M37 native controls",
-    "M38 native acceptance"
+    "M38 bounded writer native acceptance case; broader M38/M40 remains open"
   ],
-  "status": "blocked_before_offline_mode_and_game_launch",
-  "question": "Can Steam Offline Mode on herb support native controls and bounded writer acceptance without disturbing the Control session on haste?",
+  "question": "Can the owner-prepared offline Steam session on herb run native controls and accept an unchanged round trip and one bounded owned HP edit?",
   "host": "herb.home.arpa",
-  "branch": "t3/steam-native-test-work",
-  "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native",
-  "remote_evidence_root": "/home/auro/workspace/ct-m37/native-20261026",
+  "branch": "t3/steam-native-test",
+  "tested_code_commit": "386462a3ae848ff02ac12970cb7ca772ca2819eb",
+  "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2",
+  "remote_evidence_root": "/home/auro/workspace/ct-m37/native-20261026b",
   "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
   "expected_executable_build": "11890051",
-  "preflight": {
-    "prefix_user_root": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser",
-    "userdata_613830_directories": [],
-    "backup_copied_locally_before_ui": true,
-    "native_save_files": [],
-    "prefix_files": [
-      {
-        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x86 Redistributable Setup_20261025_192806008.html",
-        "size": 84102,
-        "sha256": "d7e118daf9f5b41311be548b8e21961c62956adee23a512b375a91ec6ee2848f"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x86 Redistributable Setup_20261025_192806008-MSI_vc_red.msi.txt",
-        "size": 217,
-        "sha256": "3fc96cdd1f411a43d39afddafd078d0f68e2075207357f7199633b399178c818"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x64 Redistributable Setup_20261025_192808642.html",
-        "size": 89770,
-        "sha256": "fe4537ce9d4737b2df65e6ce429d473ce401d667b218a00428b3d341439cab38"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x64 Redistributable Setup_20261025_192808642-MSI_vc_red.msi.txt",
-        "size": 217,
-        "sha256": "c943a5dd2de5cc81ee9f4e005cff68bb22eca9f61a5e48e20c2db3ad52e597df"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192810.log",
-        "size": 9091,
-        "sha256": "b75f2d57b329eaaffadf02bcf939e1d92102c4bbdce38dad440e6b19e7fd6ce3"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192810_0_vcRuntimeMinimum_x86.log",
-        "size": 32864,
-        "sha256": "b5b9eab9b1825a1aa452e22e4736828d21c4cf527d7ebb9e877af7c9713b8493"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192810_1_vcRuntimeAdditional_x86.log",
-        "size": 35824,
-        "sha256": "8d359adfb728fd1fcbf435d1bc3c814ef17c9f26068d92a3760d5fbdc72b9708"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192810.log",
-        "size": 9190,
-        "sha256": "b6f44a538921da1bea75d660b3f6dbcc0b602e3fc43bf8adea24e3dc2ceb455e"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192810_0_vcRuntimeMinimum_x64.log",
-        "size": 33048,
-        "sha256": "6b9519301eb1a4ac93f726d6bc814a3e6eceae325883a995d01b4557fd244248"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192810_1_vcRuntimeAdditional_x64.log",
-        "size": 36104,
-        "sha256": "eff84f734d4afc9e4777e3c05505608f00d3ff1268321802b0e30919db3ace5c"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192811.log",
-        "size": 8825,
-        "sha256": "672a92b0a5f99c688e8ca6429f132f6bbcf3dd5e3593119aea4b1f33e6fa5a43"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192811_0_vcRuntimeMinimum_x86.log",
-        "size": 26607,
-        "sha256": "75818644548c918e337e419a3f67f22cfa242a95b90d8af4b2c4223f6bb89e4a"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192811_1_vcRuntimeAdditional_x86.log",
-        "size": 28829,
-        "sha256": "10d1de4e1ddb7d6d1ea12b13151795d599fad5e07355c910d9ea535c882ebd4d"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192812.log",
-        "size": 9371,
-        "sha256": "b1c53e7c7a0e7a46e4aef1d764edbb9de417d6f9997fb95ba1fc69c26b5076da"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192812_0_vcRuntimeMinimum_x64.log",
-        "size": 26671,
-        "sha256": "feaa3eb29d13bfea73932afc523cc5afde7e2143eede694948ec0dd99226f3cf"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192812_1_vcRuntimeAdditional_x64.log",
-        "size": 28965,
-        "sha256": "b01184850b73bd545ce355f4293ae7c2a6798dfaaf31fc318c1aa3724ccf309a"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192812.log",
-        "size": 16240,
-        "sha256": "21741b9c7e96209d8d65c47111ccda2ec3a376c552588d5df0b3f19618572d58"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192812_000_vcRuntimeMinimum_x86.log",
-        "size": 33523,
-        "sha256": "0fe45c4863d63f749a719f0d6547aaec95184f0bfb5e1d9f6d517d48d8dbeef0"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192812_001_vcRuntimeAdditional_x86.log",
-        "size": 28829,
-        "sha256": "a867f0b7ed173b2dafafb0384224387bebb0d98a2b059e0bbd9e2b14d338ceea"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192813.log",
-        "size": 16400,
-        "sha256": "1317dba92fb0466261211ab5de37abd2c2304462fd5b61ee0990d81a82fa7372"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192813_000_vcRuntimeMinimum_x64.log",
-        "size": 35945,
-        "sha256": "52caea34a590ab8b7fa215c5953d091fd7596d5295867ab665a2b7a74a285cf0"
-      },
-      {
-        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192813_001_vcRuntimeAdditional_x64.log",
-        "size": 31013,
-        "sha256": "df38b785e1d6d78524942758040e0ad1ccf5cd1399af6511c734dc135150b95f"
-      },
-      {
-        "path": "steamuser/AppData/Local/dd_vcredistUI6B4E.txt",
-        "size": 11646,
-        "sha256": "b2bd2912d156ac1493cbd5c7892bca775fbb842105b17aa61f07a81f4bd3abb5"
-      },
-      {
-        "path": "steamuser/AppData/Local/dd_vcredistMSI6B4E.txt",
-        "size": 50964,
-        "sha256": "718cbea8a2bec9823948e55512e224d60cbae25db81a74cb578fb47080251cad"
-      },
-      {
-        "path": "steamuser/AppData/Local/dd_vcredistUI6B52.txt",
-        "size": 11710,
-        "sha256": "2c852271bd7b6517576fc48542f0f28fca64d373b4bd21688ccfaa574d918a07"
-      },
-      {
-        "path": "steamuser/AppData/Local/dd_vcredistMSI6B52.txt",
-        "size": 46494,
-        "sha256": "120f737fc555c9ba4516469ef4ecbd9e1c5364e6cf986e7466a082aa155526dd"
-      },
-      {
-        "path": "steamuser/Documents/My Games/Chrono Trigger/steam_autocloud.vdf",
-        "size": 51,
-        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
-      }
-    ],
-    "backup_sha256_verified_against_remote": true
-  },
-  "observations": [
+  "previous_attempts": [
     {
-      "step": "initial UI",
-      "observed": "Persistent Steam loading/sign-in window over Chrono Trigger properties; per-game Cloud OFF.",
-      "evidence": [
-        "preflight.png",
-        "ready.png"
-      ]
-    },
-    {
-      "step": "close loading window",
-      "observed": "Escape and attempted close clicks did not expose Offline Mode. Alt-F4 closed Steam; no sign-out or authentication was submitted.",
-      "evidence": [
-        "after-close.png",
-        "shutdown-state.png"
-      ]
-    },
-    {
-      "step": "restart client only",
-      "observed": "Steam automatically updated, then exposed username/password/QR sign-in. Back arrow and Escape did not expose an offline option. Initial authentication/loading cause unknown.",
-      "evidence": [
-        "restarted.png",
-        "restart-ready.png",
-        "restart-status2.png",
-        "account-state.png",
-        "offline-unavailable.png"
-      ]
+      "task": "STEAM-N",
+      "status": "blocked_before_offline_mode_and_game_launch",
+      "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native",
+      "remote_evidence_root": "/home/auro/workspace/ct-m37/native-20261026",
+      "tracked_record_commit": "5afe7571c35814d107849b445cf7aa2a7c603cde",
+      "outcome": "Sign-in prevented runtime controls. Owner subsequently authenticated and entered offline mode. First-attempt private artifacts unchanged."
     }
   ],
-  "offline_mode_entered": false,
-  "game_launch_command_invoked": false,
-  "game_started": false,
+  "preflight": {
+    "offline_screenshot": "preflight.png",
+    "cloud_off_screenshot": "cloud-preflight.png",
+    "backup_copied_locally_before_ui": true,
+    "regular_prefix_files": 27,
+    "native_save_files": [],
+    "userdata_app_613830_before": "absent",
+    "steam_client_pid_before": 98468,
+    "steam_restarted_updated_signed_out_or_online": false
+  },
+  "native_save_folder": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger",
   "native_controls": {
-    "first_manual_save": "not_run",
-    "resource_change": "not_run",
-    "second_manual_slot": "not_run",
-    "no_op_container_load_save_reload": "not_run",
-    "bounded_owned_edit_load_save_reload": "not_run",
-    "metadata_common_behavior": "unknown",
-    "gold_time_save_count_encoding": "unknown",
-    "ir_display_agreement": "not_verified",
-    "native_save_folder": "unknown"
+    "offline_library_launch": {
+      "status": "passed",
+      "evidence": [
+        "preflight.png",
+        "ct-library.png",
+        "launch-once.png",
+        "game-start.png"
+      ],
+      "other_session_prompt": false,
+      "steam_client_unchanged": true
+    },
+    "first_manual_save": {
+      "status": "passed",
+      "ui_slot": 1,
+      "filename": "save_00.bin",
+      "gold": 400,
+      "chapter": "The Millennial Fair",
+      "era": "Present, 1000 A.D. world map",
+      "displayed_time": "00h07",
+      "snapshot": "first-manual",
+      "fresh_process_load": "passed",
+      "evidence": [
+        "first-saved.png",
+        "first-native-slot1.png",
+        "first-native-field.png",
+        "first-native-values.png"
+      ]
+    },
+    "resource_change": {
+      "status": "passed",
+      "action": "Mother allowance, obtained 200 G",
+      "gold_before": 400,
+      "gold_after": 600,
+      "selected_slot": 1,
+      "snapshot": "resource-same-slot",
+      "fresh_process_load": "passed",
+      "evidence": [
+        "received-200.png",
+        "resource-after-menu.png",
+        "resource-saved.png",
+        "resource-native-slot1.png",
+        "resource-native-field.png",
+        "resource-native-menu.png"
+      ],
+      "other_changes": "Elapsed play time, allowance story flag and house/position history also changed; full diff is not solely gold."
+    },
+    "second_manual_slot": {
+      "status": "passed",
+      "ui_slot": 2,
+      "filename": "save_01.bin",
+      "snapshot": "second-slot",
+      "unselected_slot_00_unchanged": true,
+      "evidence": [
+        "second-slot-saved.png",
+        "noop-load-slots.png"
+      ]
+    },
+    "no_op_container_load_save_reload": {
+      "status": "passed",
+      "target_file": "save_01.bin",
+      "baseline_ciphertext_sha256": "a0952d195f08fb69024f801c8180459c64456286b31968d18f2ce3a7587294fd",
+      "rebuilt_ciphertext_sha256": "a0952d195f08fb69024f801c8180459c64456286b31968d18f2ce3a7587294fd",
+      "all_installed_files_identical": true,
+      "empty_experimental_writer_plan_used": true,
+      "native_load_field_save_and_fresh_process_reload": true,
+      "hp": 70,
+      "max_hp": 70,
+      "gold": 600,
+      "evidence": [
+        "noop-load-slots.png",
+        "noop-field.png",
+        "noop-menu-values.png",
+        "noop-resaved.png",
+        "noop-reload-slots.png",
+        "noop-fresh-field.png",
+        "noop-fresh-values.png"
+      ]
+    },
+    "bounded_owned_edit_load_save_reload": {
+      "status": "passed",
+      "target_file": "save_01.bin",
+      "baseline_snapshot": "no-op-fresh-closed",
+      "baseline_ciphertext_sha256": "b10f0122247bc966d064046b328253d1628b3d55fd978be94d486853c07dc047",
+      "edited_ciphertext_sha256": "d138a573f334e740f2e16d7235fb6b7c66c79330b1ef18de6b2aa7ff0fe80426",
+      "field": "canonical.characters.Crono.current_hp",
+      "logical_offset": 1078,
+      "storage_width": 2,
+      "encoding": "u16le",
+      "before": 70,
+      "requested": 69,
+      "max_hp": 70,
+      "changed_plaintext_offsets": [
+        1078
+      ],
+      "header_and_alignment_retained": true,
+      "installation_changed_files": [
+        "save_01.bin"
+      ],
+      "meta_common_and_all_other_files_preserved_for_install": true,
+      "native_load_menu_save_and_fresh_process_reload": true,
+      "native_resave_hp": 69,
+      "fresh_process_hp": 69,
+      "observed_rejection_or_hp_repair": false,
+      "save_00_and_save_03_unchanged_through_probe": true,
+      "evidence": [
+        "hp69-load-slots.png",
+        "hp69-field.png",
+        "hp69-menu.png",
+        "hp69-resaved.png",
+        "hp69-fresh-slot2-selected.png",
+        "hp69-fresh-field-verified.png",
+        "hp69-fresh-menu-verified.png"
+      ],
+      "limit": "One early first-cycle current-HP case; no battle/heal/native HP differential or general integrity proof."
+    }
+  },
+  "ir_display_agreement": {
+    "checked_character": "Crono",
+    "name": "Crono",
+    "level": 1,
+    "hp": {
+      "baseline": 70,
+      "max": 70,
+      "edited": 69
+    },
+    "mp": {
+      "current": 8,
+      "max": 8
+    },
+    "exp": 0,
+    "next_level_exp": 20,
+    "stats": {
+      "current_power": 5,
+      "current_speed": 13,
+      "current_hit": 8,
+      "current_magic": 5,
+      "current_evade": 8,
+      "current_stamina": 8,
+      "current_magdef": 2,
+      "current_attack": 8,
+      "current_defense": 16
+    },
+    "equipment_names": [
+      "Wooden Sword",
+      "Hide Cap",
+      "Hide Tunic",
+      "Headband"
+    ],
+    "native_equipment_ids": {
+      "weapon": 1,
+      "helmet": 8193,
+      "armor": 4097,
+      "accessory": 12289
+    },
+    "consumables_display": "empty",
+    "all_native_bag_quantities_zero": true,
+    "evidence": [
+      "first-native-values.png",
+      "first-native-inventory.png",
+      "first-native-equipment.png"
+    ],
+    "limits": [
+      "Only Crono and displayed baseline equipment/stats checked; no portable item mapping established.",
+      "Gold/timer remain null in IR; candidate readings below are research observations."
+    ]
+  },
+  "resources_observed": {
+    "controls": [
+      {
+        "snapshot": "first-manual",
+        "file": "save_00.bin",
+        "current_hp": 70,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 400,
+        "timer_candidate_u32le_0xb1e": 448
+      },
+      {
+        "snapshot": "resource-same-slot",
+        "file": "save_00.bin",
+        "current_hp": 70,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 600,
+        "timer_candidate_u32le_0xb1e": 584
+      },
+      {
+        "snapshot": "second-slot",
+        "file": "save_01.bin",
+        "current_hp": 70,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 600,
+        "timer_candidate_u32le_0xb1e": 587
+      },
+      {
+        "snapshot": "no-op-resaved",
+        "file": "save_01.bin",
+        "current_hp": 70,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 600,
+        "timer_candidate_u32le_0xb1e": 593
+      },
+      {
+        "snapshot": "hp69-installed",
+        "file": "save_01.bin",
+        "current_hp": 69,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 600,
+        "timer_candidate_u32le_0xb1e": 593
+      },
+      {
+        "snapshot": "hp69-resaved",
+        "file": "save_01.bin",
+        "current_hp": 69,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 600,
+        "timer_candidate_u32le_0xb1e": 599
+      },
+      {
+        "snapshot": "hp69-fresh-closed",
+        "file": "save_01.bin",
+        "current_hp": 69,
+        "max_hp": 70,
+        "current_mp": 8,
+        "max_mp": 8,
+        "level": 1,
+        "gold_candidate_u32le_0xb1a": 600,
+        "timer_candidate_u32le_0xb1e": 599
+      }
+    ],
+    "gold": {
+      "logical_offset": 2842,
+      "candidate_encoding": "u32le in these first-cycle saves",
+      "native_delta": 200,
+      "interpretation": "400 and 600 agree with game displays; all upper bytes zero here. High-byte/NG coupling and carry controls remain unresolved; no new writer ownership."
+    },
+    "timer": {
+      "logical_offset": 2846,
+      "candidate_encoding": "u32le elapsed play seconds in these first-cycle saves",
+      "interpretation": "448 -> 584 -> 587 -> 593 -> 599; floor(value/60) matches displayed 7/9 minutes. Width, pause behavior, high-byte/NG coupling and carries unproved."
+    },
+    "save_count": "unknown; no field or write ownership promoted"
+  },
+  "metadata_common": {
+    "initial_title_files": [
+      "steam_autocloud.vdf",
+      "UserDefault.xml",
+      "common.bin",
+      "meta.bin"
+    ],
+    "native_additional_save_file": "save_03.bin",
+    "save_03_identity": "Not created by a manual slot selection; distinct from UI slots 1 and 2. Automatic/resume identity not proved by loading Resume.",
+    "common_ciphertext_size": 42,
+    "common_transform_framing_and_semantics": "Unverified; strict framed parser not claimed for common.",
+    "native_save_differences": {
+      "first_to_resource": [
+        "common.bin",
+        "meta.bin",
+        "save_00.bin",
+        "save_03.bin"
+      ],
+      "resource_to_second_slot": [
+        "common.bin",
+        "meta.bin",
+        "save_01.bin"
+      ],
+      "noop_install_to_native_resave": [
+        "common.bin",
+        "meta.bin",
+        "save_01.bin"
+      ],
+      "hp_install_to_native_resave": [
+        "common.bin",
+        "meta.bin",
+        "save_01.bin"
+      ]
+    },
+    "meta_observations": [
+      {
+        "snapshot": "title-only",
+        "nonzero_savedTime_by_zero_based_index": {}
+      },
+      {
+        "snapshot": "first-manual",
+        "nonzero_savedTime_by_zero_based_index": {
+          "0": "1,793,050,206",
+          "20": "1"
+        }
+      },
+      {
+        "snapshot": "resource-same-slot",
+        "nonzero_savedTime_by_zero_based_index": {
+          "0": "1,793,050,342",
+          "20": "1"
+        }
+      },
+      {
+        "snapshot": "second-slot",
+        "nonzero_savedTime_by_zero_based_index": {
+          "0": "1",
+          "1": "1,793,050,345",
+          "20": "1"
+        }
+      },
+      {
+        "snapshot": "no-op-resaved",
+        "nonzero_savedTime_by_zero_based_index": {
+          "0": "1",
+          "1": "1,793,050,511",
+          "20": "1"
+        }
+      },
+      {
+        "snapshot": "hp69-resaved",
+        "nonzero_savedTime_by_zero_based_index": {
+          "0": "1",
+          "1": "1,793,050,688",
+          "20": "1"
+        }
+      }
+    ],
+    "existing_listed_slot_edit_required_meta_or_common_changes": false,
+    "scope": "Preserved files sufficed to list/load each installed existing-slot probe. Native saves subsequently rewrote meta/common. This does not establish new-slot import or global semantics."
+  },
+  "payload_differentials": {
+    "first_to_resource_offsets": [
+      13,
+      19,
+      21,
+      23,
+      833,
+      1037,
+      1038,
+      1039,
+      2842,
+      2843,
+      2846,
+      2847,
+      7745,
+      7863,
+      7864,
+      7865,
+      7866,
+      7867
+    ],
+    "noop_native_resave_offsets": [
+      1041,
+      2846,
+      7745
+    ],
+    "hp_native_resave_offsets": [
+      2846,
+      7745
+    ]
+  },
+  "snapshots": {
+    "title-only": {
+      "archive": "remote-final/snapshots/title-only.tar.gz",
+      "archive_sha256": "54a8d17fcb7dcb6b86d7d28ba41917ab818db3aaf356c63cd923ac00fd677986",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "c59d291b271cfa20ac4db9b1adbfaa75270fbf658e8b4c62d8f077e812ce0b1a"
+        },
+        {
+          "path": "meta.bin",
+          "size": 448,
+          "sha256": "d0d1bd7cb37cadc75da928fba5ca4753a754eda2d48fd3aaa1203f5dc1d10a0b",
+          "logical_length": 435,
+          "logical_sha256": "25a122e17ce108dfd4e1d610ce40fe44bd3822bd2db7a227db8549705e4afd8b"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "first-manual": {
+      "archive": "remote-final/snapshots/first-manual.tar.gz",
+      "archive_sha256": "145a6758e1b3fe28e395abe7bb14fab9cbef55a975ee654ce9ce640832ef864d",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "30eb1a2b7a13efed12242d8071c83eaebdea1fbb7f2e26df3baad2a12f9a2e8e"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "6df0277f709acc16ce153d2a1f1bf49e0bffd1a6477109320c781b5b9563605c",
+          "logical_length": 447,
+          "logical_sha256": "f8ba5e6c4b6182f268bb1286fcfdbe64111a5e00ee0772f4eb500eefecc5b5d3"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "879e7a3750510cb41b7731f01b25392abbc5733b0142953e12ccef3bded48f3d",
+          "logical_length": 7882,
+          "logical_sha256": "27ff79fc1589e08b841faff489d5b680df979272e961b565cc4bc6338de40527"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "3ac41e092b6338f5ccad0ab92b487a5fd58fa29c71525e622b08dcbdaffae95a",
+          "logical_length": 7882,
+          "logical_sha256": "5759311294b6da3b255019c4e6613359cec1ad55f5baaf21177a54654194ab05"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resource-same-slot": {
+      "archive": "remote-final/snapshots/resource-same-slot.tar.gz",
+      "archive_sha256": "b799d4b1771a5abac01e7f2dd082c7b2d7217143373858bb90f12455953435a8",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "dce6342993a0efd5f48409c6478de0571c036f48ac9feef369144a3df9161ca3"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "fd349f2166cd8eabf2192543518eba56830b28493002d3a724036a20eed7b40e",
+          "logical_length": 447,
+          "logical_sha256": "57db093fcffab54a847579046a87269963c29025d867b7dbc0b87742cd8b1e54"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "second-slot": {
+      "archive": "remote-final/snapshots/second-slot.tar.gz",
+      "archive_sha256": "2dca4e0b7998e35e78da55a474fb452283b031946ece4e631b67b8513ce09cb7",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "0cd0d8b1776b713e9aa3c05b7379a4b84e45b8398b42d0008742d279bdf5ae9b"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "f354ae5c38f92d4c7b38305e3ea8649db65745246a644d03cab58a0fbeff2796",
+          "logical_length": 447,
+          "logical_sha256": "3f63c1df664809f4ce356a0c6b8e72529bc2a5d872b685de37787bd95e1b40db"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "a0952d195f08fb69024f801c8180459c64456286b31968d18f2ce3a7587294fd",
+          "logical_length": 7882,
+          "logical_sha256": "bca8faaf193be92fd1420404b278343ee77efa0d6b4b7cd9e79730a426dc976d"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "controls-closed": {
+      "archive": "remote-final/snapshots/controls-closed.tar.gz",
+      "archive_sha256": "2dca4e0b7998e35e78da55a474fb452283b031946ece4e631b67b8513ce09cb7",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "0cd0d8b1776b713e9aa3c05b7379a4b84e45b8398b42d0008742d279bdf5ae9b"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "f354ae5c38f92d4c7b38305e3ea8649db65745246a644d03cab58a0fbeff2796",
+          "logical_length": 447,
+          "logical_sha256": "3f63c1df664809f4ce356a0c6b8e72529bc2a5d872b685de37787bd95e1b40db"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "a0952d195f08fb69024f801c8180459c64456286b31968d18f2ce3a7587294fd",
+          "logical_length": 7882,
+          "logical_sha256": "bca8faaf193be92fd1420404b278343ee77efa0d6b4b7cd9e79730a426dc976d"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "no-op-installed": {
+      "archive": "remote-final/snapshots/no-op-installed.tar.gz",
+      "archive_sha256": "ff1f04472b93454fc9af116043d8fabfe6616e50017ca88bdfac6577b1f0371f",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "0cd0d8b1776b713e9aa3c05b7379a4b84e45b8398b42d0008742d279bdf5ae9b"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "f354ae5c38f92d4c7b38305e3ea8649db65745246a644d03cab58a0fbeff2796",
+          "logical_length": 447,
+          "logical_sha256": "3f63c1df664809f4ce356a0c6b8e72529bc2a5d872b685de37787bd95e1b40db"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "a0952d195f08fb69024f801c8180459c64456286b31968d18f2ce3a7587294fd",
+          "logical_length": 7882,
+          "logical_sha256": "bca8faaf193be92fd1420404b278343ee77efa0d6b4b7cd9e79730a426dc976d"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "no-op-resaved": {
+      "archive": "remote-final/snapshots/no-op-resaved.tar.gz",
+      "archive_sha256": "88277c3abe2f7121ba44ddd5a7dbb51796d31d2758f2917407c28565de9ebfc4",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "795f97967e85a6fe7601087e56c05276ee17b2b877486e34cf0a43c53b6de115"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "da5dbcb0c6f200acb11f5551ec548fccf8b48a7ee5ea615e0d7e71a00131e606",
+          "logical_length": 447,
+          "logical_sha256": "aa8d4ae5eeab090c0addfa76ee732b35507301a21e78a7ea628688b8f575832a"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "b10f0122247bc966d064046b328253d1628b3d55fd978be94d486853c07dc047",
+          "logical_length": 7882,
+          "logical_sha256": "eb3523c90120d6fa957b843fca06bebcc4772a1be9ddfbfbcfd5274fb8f1d09d"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "no-op-closed": {
+      "archive": "remote-final/snapshots/no-op-closed.tar.gz",
+      "archive_sha256": "88277c3abe2f7121ba44ddd5a7dbb51796d31d2758f2917407c28565de9ebfc4",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "795f97967e85a6fe7601087e56c05276ee17b2b877486e34cf0a43c53b6de115"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "da5dbcb0c6f200acb11f5551ec548fccf8b48a7ee5ea615e0d7e71a00131e606",
+          "logical_length": 447,
+          "logical_sha256": "aa8d4ae5eeab090c0addfa76ee732b35507301a21e78a7ea628688b8f575832a"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "b10f0122247bc966d064046b328253d1628b3d55fd978be94d486853c07dc047",
+          "logical_length": 7882,
+          "logical_sha256": "eb3523c90120d6fa957b843fca06bebcc4772a1be9ddfbfbcfd5274fb8f1d09d"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "no-op-fresh-closed": {
+      "archive": "remote-final/snapshots/no-op-fresh-closed.tar.gz",
+      "archive_sha256": "a9bcdd5efc47eb46912000491f08129bdca3e0737f9205a95c2b6fc174ba716d",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "5da253cd7c56c50b4444da4a8e9c281b3bf6cf448692a1e3c0ce9d6e5a269e19"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "da5dbcb0c6f200acb11f5551ec548fccf8b48a7ee5ea615e0d7e71a00131e606",
+          "logical_length": 447,
+          "logical_sha256": "aa8d4ae5eeab090c0addfa76ee732b35507301a21e78a7ea628688b8f575832a"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "b10f0122247bc966d064046b328253d1628b3d55fd978be94d486853c07dc047",
+          "logical_length": 7882,
+          "logical_sha256": "eb3523c90120d6fa957b843fca06bebcc4772a1be9ddfbfbcfd5274fb8f1d09d"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "hp69-installed": {
+      "archive": "remote-final/snapshots/hp69-installed.tar.gz",
+      "archive_sha256": "4ca9d3067eb4996c50ea25d9fc8552f1f6626992f7e60b8fe14d8d30fcfb9980",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "5da253cd7c56c50b4444da4a8e9c281b3bf6cf448692a1e3c0ce9d6e5a269e19"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "da5dbcb0c6f200acb11f5551ec548fccf8b48a7ee5ea615e0d7e71a00131e606",
+          "logical_length": 447,
+          "logical_sha256": "aa8d4ae5eeab090c0addfa76ee732b35507301a21e78a7ea628688b8f575832a"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "d138a573f334e740f2e16d7235fb6b7c66c79330b1ef18de6b2aa7ff0fe80426",
+          "logical_length": 7882,
+          "logical_sha256": "372c1353df7b44b571e5cd3f3128b7e576d804a9557aa777b1534db671fde2fb"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "hp69-resaved": {
+      "archive": "remote-final/snapshots/hp69-resaved.tar.gz",
+      "archive_sha256": "3e5abf3c0d4f9341b079845f299fd87e5b72840d0057c6b9e8de1ca6e7d28ea7",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "ed25e89a4fe52bdcdb70cea966b00e76e80261390fae98ffd9d9a2643741aa7a"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "8424caa970e7d875c80e4ae92d3a7c9e8037579ae151c56718d5b8b888f596cc",
+          "logical_length": 447,
+          "logical_sha256": "c8f69d15911f2c77e6db2d2eb4f8d646e3cb23330255e764142b578cce8fcca9"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "c92dd6be556e6a69deb1b89b10732b97a0235b792847fe2baa76a645cae20166",
+          "logical_length": 7882,
+          "logical_sha256": "ac41fce85fd73711e7bebcd1a679ca884c8d116d32af601c51999e6b997e454b"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "hp69-closed": {
+      "archive": "remote-final/snapshots/hp69-closed.tar.gz",
+      "archive_sha256": "3e5abf3c0d4f9341b079845f299fd87e5b72840d0057c6b9e8de1ca6e7d28ea7",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "ed25e89a4fe52bdcdb70cea966b00e76e80261390fae98ffd9d9a2643741aa7a"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "8424caa970e7d875c80e4ae92d3a7c9e8037579ae151c56718d5b8b888f596cc",
+          "logical_length": 447,
+          "logical_sha256": "c8f69d15911f2c77e6db2d2eb4f8d646e3cb23330255e764142b578cce8fcca9"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "c92dd6be556e6a69deb1b89b10732b97a0235b792847fe2baa76a645cae20166",
+          "logical_length": 7882,
+          "logical_sha256": "ac41fce85fd73711e7bebcd1a679ca884c8d116d32af601c51999e6b997e454b"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "hp69-fresh-closed": {
+      "archive": "remote-final/snapshots/hp69-fresh-closed.tar.gz",
+      "archive_sha256": "c7c8bce56d5f4f9c4506868b87d48a301b210f4701581ffd97f424df9b971d11",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "525b3dca3864dd51bb09e2a52fab3a3af8736f9b98203582873be710e1e13136"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "8424caa970e7d875c80e4ae92d3a7c9e8037579ae151c56718d5b8b888f596cc",
+          "logical_length": 447,
+          "logical_sha256": "c8f69d15911f2c77e6db2d2eb4f8d646e3cb23330255e764142b578cce8fcca9"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "c92dd6be556e6a69deb1b89b10732b97a0235b792847fe2baa76a645cae20166",
+          "logical_length": 7882,
+          "logical_sha256": "ac41fce85fd73711e7bebcd1a679ca884c8d116d32af601c51999e6b997e454b"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resource-fresh-closed": {
+      "archive": "remote-final/snapshots/resource-fresh-closed.tar.gz",
+      "archive_sha256": "319e9f08afef3487eb7455a2a6f5b602425d6308231f4cec38585e5049a1a99d",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "ab0a0fe38eeeb6222babb46eff2e66a932db408d49d8a71158aae595bc16241e"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "8424caa970e7d875c80e4ae92d3a7c9e8037579ae151c56718d5b8b888f596cc",
+          "logical_length": 447,
+          "logical_sha256": "c8f69d15911f2c77e6db2d2eb4f8d646e3cb23330255e764142b578cce8fcca9"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e",
+          "logical_length": 7882,
+          "logical_sha256": "bcbf99657a334c8012289ac545145da395d1772abbc5c42d17d5e1ed385c2046"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "c92dd6be556e6a69deb1b89b10732b97a0235b792847fe2baa76a645cae20166",
+          "logical_length": 7882,
+          "logical_sha256": "ac41fce85fd73711e7bebcd1a679ca884c8d116d32af601c51999e6b997e454b"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "first-native-restored": {
+      "archive": "remote-final/snapshots/first-native-restored.tar.gz",
+      "archive_sha256": "1e1632e2b6bae247350ad01cb60b6bf4d67d81f8a6eb467e751602d222a9f1ce",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "ab0a0fe38eeeb6222babb46eff2e66a932db408d49d8a71158aae595bc16241e"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "8424caa970e7d875c80e4ae92d3a7c9e8037579ae151c56718d5b8b888f596cc",
+          "logical_length": 447,
+          "logical_sha256": "c8f69d15911f2c77e6db2d2eb4f8d646e3cb23330255e764142b578cce8fcca9"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "879e7a3750510cb41b7731f01b25392abbc5733b0142953e12ccef3bded48f3d",
+          "logical_length": 7882,
+          "logical_sha256": "27ff79fc1589e08b841faff489d5b680df979272e961b565cc4bc6338de40527"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "c92dd6be556e6a69deb1b89b10732b97a0235b792847fe2baa76a645cae20166",
+          "logical_length": 7882,
+          "logical_sha256": "ac41fce85fd73711e7bebcd1a679ca884c8d116d32af601c51999e6b997e454b"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "final-before-cleanup": {
+      "archive": "remote-final/snapshots/final-before-cleanup.tar.gz",
+      "archive_sha256": "ef879ed28b6d7c7544a2fa03b883ff27dc3c5713a0b8dfb2606b29bd537f8c88",
+      "files": [
+        {
+          "path": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "path": "common.bin",
+          "size": 42,
+          "sha256": "0caba0551b018a3390f74c4ccfb1e4394d6f890e6a8890ae87ec72f0684492d2"
+        },
+        {
+          "path": "meta.bin",
+          "size": 464,
+          "sha256": "8424caa970e7d875c80e4ae92d3a7c9e8037579ae151c56718d5b8b888f596cc",
+          "logical_length": 447,
+          "logical_sha256": "c8f69d15911f2c77e6db2d2eb4f8d646e3cb23330255e764142b578cce8fcca9"
+        },
+        {
+          "path": "save_00.bin",
+          "size": 7896,
+          "sha256": "879e7a3750510cb41b7731f01b25392abbc5733b0142953e12ccef3bded48f3d",
+          "logical_length": 7882,
+          "logical_sha256": "27ff79fc1589e08b841faff489d5b680df979272e961b565cc4bc6338de40527"
+        },
+        {
+          "path": "save_01.bin",
+          "size": 7896,
+          "sha256": "c92dd6be556e6a69deb1b89b10732b97a0235b792847fe2baa76a645cae20166",
+          "logical_length": 7882,
+          "logical_sha256": "ac41fce85fd73711e7bebcd1a679ca884c8d116d32af601c51999e6b997e454b"
+        },
+        {
+          "path": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb",
+          "logical_length": 7882,
+          "logical_sha256": "3ea79003f8b0214624b0537199661af2c9bd8f1de5de4cd6861d7094bdd68395"
+        },
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "final-userdata": {
+      "archive": "remote-final/snapshots/final-userdata.tar.gz",
+      "archive_sha256": "6b949a84ed10066eecc87cac360eb9beecefa1325e4dd356131e8066a6882bdd",
+      "files": [
+        {
+          "path": "remotecache.vdf",
+          "size": 1372,
+          "sha256": "2323c6f23ff55d0a46e1460ba774ffc40364aa3b7b253f5483adfb4824ad3065"
+        }
+      ]
+    }
   },
   "cleanup": {
     "game_process_absent": true,
-    "test_saves_created": 0,
-    "test_saves_to_move": 0,
-    "prefix_file_comparison": {
-      "prefix_files_before": 27,
-      "prefix_files_after": 27,
-      "file_hashes_equal": true,
+    "steam_pid_after": 98468,
+    "same_steam_client_process": true,
+    "steam_offline_left_unchanged": true,
+    "steam_cloud_original": "on",
+    "steam_cloud_inherited": "off",
+    "steam_cloud_final": "on",
+    "cloud_restored_only_after_test_files_removed": true,
+    "cloud_evidence": "cleanup-final-cloud-on.png",
+    "verification": "cleanup-verification.json",
+    "moved_test_folder": "/home/auro/workspace/ct-m37/native-20261026b/test-save-folder-final",
+    "local_moved_test_folder": "test-save-folder-final",
+    "all_test_save_payloads_copied_locally": true,
+    "prefix_restore": {
+      "full_path_type_mode_symlink_file_hash_equality": true,
+      "regular_files_before": 27,
+      "regular_files_after": 27,
       "added": [],
       "removed": [],
       "changed": [],
-      "userdata_613830_before": [],
-      "userdata_613830_after": [],
-      "full_path_type_mode_symlink_equality": true
+      "permission_fix": "Re-extracted using tar -p to restore group-write permission on two pre-existing setup logs; initial comparison retained separately."
     },
-    "restore_writes_needed": false,
-    "owned_input_daemon_stopped": true,
-    "steam_authenticated_online_mode": "not_restored_signin_required",
-    "cloud_original_state": "on",
-    "cloud_inherited_and_last_observed_state": "off",
-    "cloud_restored_on": false,
-    "final_ui": "Steam sign-in",
-    "outstanding": "Owner authentication on herb is required before restoring authenticated Online Mode, then per-game Cloud ON; no test saves remain.",
-    "haste_session_continued": "not_verified",
+    "userdata_app_613830_final": "absent",
+    "userdata_preserved_archive": "remote-final/snapshots/final-userdata.tar.gz",
+    "userdata_preserved_directory": "posttest-userdata-613830",
+    "final_save_folder_files": [
+      "steam_autocloud.vdf"
+    ],
+    "final_save_folder_hash_listing": "cleanup-final-save-folder.sha256",
+    "input_daemon_stopped": true,
     "display_kde_crt_settings_changed": false,
-    "verification": "cleanup-verification.json"
+    "haste_session_continued": "not independently inspected",
+    "cloud_server_state": "Not inspected; offline UI cached size is not evidence of upload/synchronization."
   },
+  "validation": {
+    "ruff": {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "SAVECONV_LOCAL_DATA": null,
+      "exit_code": 0,
+      "duration_seconds": 0.07,
+      "log": "ruff.log"
+    },
+    "basedpyright": {
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "SAVECONV_LOCAL_DATA": null,
+      "exit_code": 0,
+      "duration_seconds": 3.21,
+      "log": "basedpyright.log"
+    },
+    "xenon": {
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "SAVECONV_LOCAL_DATA": null,
+      "exit_code": 0,
+      "duration_seconds": 0.53,
+      "log": "xenon.log"
+    },
+    "pytest-private": {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "SAVECONV_LOCAL_DATA": "/Users/auro/code/chrono_trigger_transfer/local-data",
+      "exit_code": 0,
+      "duration_seconds": 103.78,
+      "log": "pytest-private.log",
+      "passed": 4220,
+      "skipped": 5,
+      "pytest_duration_seconds": 102.16,
+      "line_and_branch_coverage_percent": 100
+    },
+    "pytest-without-private": {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "SAVECONV_LOCAL_DATA": "/nonexistent",
+      "exit_code": 0,
+      "duration_seconds": 55.63,
+      "log": "pytest-without-private.log",
+      "passed": 2913,
+      "skipped": 1312,
+      "pytest_duration_seconds": 54.63,
+      "line_and_branch_coverage_percent": 100
+    }
+  },
+  "release_check": {
+    "status": "not_run",
+    "reason": "No conversion code changed."
+  },
+  "code_changed": false,
+  "cli_browser_release_surface_changed": false,
+  "limits": [
+    "Broader M38/M40 controls C3-C10 remain incomplete; no general Steam support claim or milestone closure.",
+    "No native battle/heal HP control, varied stat/item/party/name writes, late/NG+, paired DS, cross-platform, sidecar, Cloud import or online sync acceptance.",
+    "General gold/time/save-count encoding, save_03/Resume identity, meta/common/global semantics and integrity remain unresolved.",
+    "The first attempt and all runtime artifacts are retained; no key material, raw saves or executable bytes are committed."
+  ],
   "artifacts": [
     {
       "path": "pretest-prefix-user.tar.gz",
@@ -236,156 +1304,138 @@
     },
     {
       "path": "posttest-prefix-user.tar.gz",
-      "size": 80157,
-      "sha256": "91a2e5b71825856a825f4394cc80573e4a341c2daa46b6c039345311a3e27d60"
+      "size": 105205,
+      "sha256": "b8ec45341fb8dd0f01483b4f2cb160df3f4070455a160617e5cc1efca4a618ec"
+    },
+    {
+      "path": "cleanup-final-prefix-user.tar.gz",
+      "size": 80136,
+      "sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f"
     },
     {
       "path": "pretest-manifest.json",
-      "size": 5933,
-      "sha256": "b5627b4e87146614177e6b289d7ab468c39fe4b7e7e8425c62969a3ddaa7b222"
+      "size": 12049,
+      "sha256": "275072279b763bd134c6c35ada7c5f0fafab278ba146844d19482342b8034dd6"
+    },
+    {
+      "path": "restored-manifest.json",
+      "size": 12049,
+      "sha256": "9e7189f0eff99f9b484919a87b040ec854dd7f05fbc0df45dd7f64439e817b7f"
     },
     {
       "path": "restore-comparison.json",
-      "size": 249,
-      "sha256": "d9ed1ef2c7176788ec67b553cda4e749eff0eb5ca6d8e00f8b4e78b56fb2863b"
+      "size": 324,
+      "sha256": "e1143dd3b38bb0c76c0d0310e9d4cbca4a99a6bc2953e632b38e2cb28f822dae"
     },
     {
-      "path": "preflight.txt",
-      "size": 4664,
-      "sha256": "1b5b5adbb6ed224f20e065f64c1affbe1723c999eaa2745db72b6e37037cc407"
-    },
-    {
-      "path": "posttest.txt",
-      "size": 138,
-      "sha256": "d07e7653cdcdbf4e429be71402b8df5730449c5156daf22dbddd01b2057a008a"
-    },
-    {
-      "path": "cleanup.txt",
-      "size": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "path": "writer-probes.json",
+      "size": 812,
+      "sha256": "f15c8618f6e84ea5efeb0997ed7294490bd515073873966ecf6d83d101d712ab"
     },
     {
       "path": "native-herb.sh",
-      "size": 3260,
-      "sha256": "6715e81aae2494ff27151acc93e092b4c378482bd99465032ca29504f301cb61"
+      "size": 3461,
+      "sha256": "c74eff8a4327a1c8419a93c79bb60c175b073b60238117fa1d3ea1212416bf26"
     },
     {
-      "path": "preflight.png",
-      "size": 473932,
-      "sha256": "2376b7296568a1a57ccf0b68906f1e2afcf6066541de5640ff697f328f408949"
+      "path": "restore-herb.sh",
+      "size": 1376,
+      "sha256": "8f66eb16a8d55ceb83a4dc0ee403abf3c564c8537f2a26a91b4567f7e8bbcdb3"
     },
     {
-      "path": "ready.png",
-      "size": 476241,
-      "sha256": "3561782f8f2ac2b25b4d31c2e962060781a60d2d6f3102db408108721d4d1e0c"
+      "path": "writer-probes.py",
+      "size": 2481,
+      "sha256": "413e5c8a83a45047a3b546c4008163db8a9a841eac331202e3aedb664ac2958f"
     },
     {
-      "path": "after-close.png",
-      "size": 283521,
-      "sha256": "675e6a005a1025370c6c6f5136f6b5e5a6486ffc21a88312442ceccebba26685"
+      "path": "summarize.py",
+      "size": 15281,
+      "sha256": "c2bc3055892ae790fd12ff16d74ddc7b522a1a1671a6e89112a5aee6f8559848"
     },
     {
-      "path": "shutdown-state.png",
-      "size": 545099,
-      "sha256": "57de6357ded0dee18a154523285382d62aebb2462e00a29caae2504e025309ad"
-    },
-    {
-      "path": "restarted.png",
-      "size": 504871,
-      "sha256": "551a18fb1d167c454927ccf98df586f8509e96d2d8f89409c8c93774926fb07f"
-    },
-    {
-      "path": "restart-ready.png",
-      "size": 504768,
-      "sha256": "deefa833409b8e319a6607957a731a9fccd4da9a9f75c2468d6edb259ddff3c1"
-    },
-    {
-      "path": "restart-status2.png",
-      "size": 348171,
-      "sha256": "e3952d696a9ad045ca88d80d2d0d0c71d44ebf1abcee69e45af16333511d1593"
-    },
-    {
-      "path": "account-state.png",
-      "size": 347992,
-      "sha256": "4fdde7e1e6963dde5ab271cf0a81b432c587529ba9261dadc6219e009db4f3d6"
-    },
-    {
-      "path": "offline-unavailable.png",
-      "size": 348132,
-      "sha256": "90cdcc3e8556112dd28e3757f84692a9205c15f61190d8af185bc9b0ae596c20"
-    },
-    {
-      "path": "cleanup-signin.png",
-      "size": 348129,
-      "sha256": "d65bde6136c4bb5dc0bb74ff8cff3d82ca959c54eb7e4d3e49cae62a6b19002f"
-    },
-    {
-      "path": "verify-cleanup.py",
-      "size": 1406,
-      "sha256": "a775025db146c9c62517456460751d498145e3722a0e95cbec5a83156356eec3"
-    },
-    {
-      "path": "cleanup-verification.json",
-      "size": 5682,
-      "sha256": "ac711418e23367f88cda97ec06665c94a7ce03ed8be9188beaf60bb9c895da49"
+      "path": "run-t0.py",
+      "size": 1066,
+      "sha256": "a551f3396d99b6d64f3a868736ab8230d84e1bb61e9df5ae08bbb9ec32966256"
     },
     {
       "path": "pytest-private.log",
-      "size": 18837,
-      "sha256": "fcce06d9e5dcacc47e23fc23e415fe8b6fedfcc48e59eeebc7a052b55c0876a6"
+      "size": 18562,
+      "sha256": "7526b6222d9591aa3334d4646329355a7c01240ad25d53a25f1f9519bffe4a51"
     },
     {
       "path": "pytest-without-private.log",
       "size": 131861,
-      "sha256": "6d8f239e63aac7d7c67578d27798d12a20305f8b47657289050e7fcdcf752305"
+      "sha256": "ffbc20f04ccb108d50cfa8c5264ac370beaf9c8296cd98313b55c0beac194e7e"
+    },
+    {
+      "path": "preflight.png",
+      "size": 1045817,
+      "sha256": "61b5c02cc6ef444dd2164aed4f37e84da94a260dda74e8657941eb0191a97bb7"
+    },
+    {
+      "path": "cloud-preflight.png",
+      "size": 218565,
+      "sha256": "065b7ca895f2107a266111a390460046ce6f6a6adb49c0145efb32560549947d"
+    },
+    {
+      "path": "cleanup-final-cloud-on.png",
+      "size": 219974,
+      "sha256": "53fbb681960c007e6385f77a28153509b6ea67ecf0e3ce521f030c5755439bca"
+    },
+    {
+      "path": "cleanup-final-save-folder.sha256",
+      "size": 206,
+      "sha256": "3d2c73f581136dfe77c73bec405f5d915ac5e3923d9f054addecaff7072379ec"
+    },
+    {
+      "path": "cleanup-final-userdata-paths.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cleanup-final-steam-process.txt",
+      "size": 14,
+      "sha256": "8ffdb4c32590108f487c8a2a6547eefc74e234a9d31aaba904231d93d7710503"
+    },
+    {
+      "path": "cleanup-verification.json",
+      "size": 417,
+      "sha256": "4b40938e4d3e1351599ce26fcd8ed801aa967731702a68ad7cefc99c2c6eb1d3"
+    },
+    {
+      "path": "verify-cleanup.py",
+      "size": 1350,
+      "sha256": "f541f006d37ce2b2da4ebf2e7f60a9a6b0823c5a05b109feaf517aa14b1cac07"
+    },
+    {
+      "path": "first-saved.png",
+      "size": 583705,
+      "sha256": "b41cb261f477d762bb78adbc45483577a14969b3b65d9e0aac6dce3b8386935c"
+    },
+    {
+      "path": "resource-saved.png",
+      "size": 583659,
+      "sha256": "e32d4ae62bc2bc1580a00afb2f9e99a0e44c481c4ffc4ca2cca552498490144b"
+    },
+    {
+      "path": "second-slot-saved.png",
+      "size": 587038,
+      "sha256": "7b4f42172b98d460eb95eefcd58760c3d44729ae6ba096d884deb98f643ba101"
+    },
+    {
+      "path": "noop-fresh-values.png",
+      "size": 519911,
+      "sha256": "fb54c370a5b0084eef781fbf18b8374b28d004c1ee194b956ee6edb5b3f014d0"
+    },
+    {
+      "path": "hp69-fresh-menu-verified.png",
+      "size": 519950,
+      "sha256": "dd85af781d5db6cdfbea16780dada53d539fb65f217777126e3c23d9101da61e"
+    },
+    {
+      "path": "first-native-equipment.png",
+      "size": 519578,
+      "sha256": "0b43fc367db071a1e615afff2b49c7bae99628bafda3024f70cf0c59049150ef"
     }
-  ],
-  "code_changed": false,
-  "cli_browser_release_surface_changed": false,
-  "validation": {
-    "status": "passed",
-    "ruff": {
-      "command": "uv run ruff check src tests docs",
-      "exit_code": 0
-    },
-    "basedpyright": {
-      "command": "uv run basedpyright",
-      "exit_code": 0,
-      "errors": 0,
-      "warnings": 0,
-      "notes": 0
-    },
-    "xenon": {
-      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
-      "exit_code": 0
-    },
-    "pytest_private": {
-      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
-      "exit_code": 0,
-      "passed": 4220,
-      "skipped": 5,
-      "duration_seconds": 101.35,
-      "line_and_branch_coverage_percent": 100,
-      "log": "pytest-private.log"
-    },
-    "release_check": {
-      "status": "not_run",
-      "reason": "No conversion code changed; documentation/evidence only."
-    },
-    "pytest_without_private": {
-      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
-      "exit_code": 0,
-      "passed": 2913,
-      "skipped": 1312,
-      "duration_seconds": 55.22,
-      "line_and_branch_coverage_percent": 100,
-      "log": "pytest-without-private.log"
-    }
-  },
-  "limits": [
-    "No claim that Steam Offline Mode or offline game launch is unsupported: neither was reached.",
-    "No native acceptance evidence obtained; M37/M38 remain open.",
-    "No credentials requested, read or supplied; no other game files read."
-  ],
-  "tested_code_commit": "11d552a7fe49606cb89863dcb5d70f4cde4e38e8"
+  ]
 }

@@ -374,3 +374,26 @@ Answer: [DIV validation](../docs/implementation/m18-divergence-validation.md)
 and [evidence](../data/m18_divergence.json). The purchase outcome follows stack
 capacity; the Blackbird flag follows the confiscated chest owner. These controls
 do not complete the full M18 routes.
+
+## STEAM-N2 — native offline controls and bounded edit (October 26)
+
+Question: can the owner's already-offline Steam client on herb launch Chrono
+Trigger and accept an unchanged container round trip and one bounded owned edit?
+Source: a new native English game, saved manually to scratch slots with per-game
+Cloud OFF; no cross-platform direction. Record the first save, one known resource
+change, a second slot, all folder hashes, displayed values and adapter IR. Close
+the game before replacement; preserve meta/common and unselected slots. Pass each
+probe only after load, displayed-value agreement, native save and fresh reload.
+Stop on sign-in/update/online-required prompts; never restart Steam. Preserve
+all evidence in `pending-20261025/steam-native2/` and herb's
+`~/workspace/ct-m37/native-20261026b/`. Quit, move all test saves to evidence,
+restore the backed-up prefix/userdata state, leave Steam offline, and restore
+per-game Cloud ON only after no test saves remain (if available offline).
+
+Answer STEAM-N2: [native validation](../docs/implementation/steam-native-validation.md)
+and [JSON](../data/steam_native_validation.json). The offline launch, first
+400 G save, allowance/600 G resave, second slot, no-op writer and bounded
+70 → 69 HP case pass their recorded fresh-process controls. All test saves
+were preserved outside the game folder; the original prefix/userdata state
+was restored, Cloud returned ON and Steam remained offline. Broader M38/M40
+controls and general gold/time/global/integrity semantics remain open.

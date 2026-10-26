@@ -255,6 +255,11 @@ polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-2026102
 The user added two features to 1.0.0. Briefs: `local-data/runtime-probe/ngplus-unlock-20261025/`
 and `local-data/runtime-probe/web-20261025/` (engine contract: `contract.md`).
 
+  *Progress (Oct 25):* macOS (koopa) passes T0 every commit. Linux passes on herb (CachyOS,
+  x86_64, Python 3.13): ruff, types, complexity, 2,761 tests at 100% coverage without private
+  data, and the built wheel installs and runs (`ct-convert 1.0.0`). Herb keeps a clone at
+  `~/code/chrono_trigger_transfer` for Linux work (owner approved). Windows remains: the
+  GitHub workflow is disabled and the Windows box is busy.
 - [x] **M30 Opt-in title "New Game +" unlock.** `--unlock-new-game-plus`: when the source
   proves a finished game, also set the destination file's title gate (SNES `0x1FE2`, DS
   settings `0x7859` with its record checksum) through a whitelisted file write; off by

@@ -34,6 +34,9 @@ under 80 lines. Dated handoffs from before the process change are in
   saves are corpus entries `owner_snes_s1`, `owner_ds_s1`.
 - T0 green at 100% coverage with and without private data (run with real exit codes);
   release check 1,040 pass, 0 fail, 0 unavailable, complete.
+- Herb (owner's CachyOS box) is approved for Linux work and tests: clone at
+  `~/code/chrono_trigger_transfer`; Linux T0 passed Oct 25. No Steam game may be launched on
+  herb until the owner says so (another agent plays there); emulators and files are fine.
 - Orchestration: agents run as GPT-6.1-Sol (high) via T3 `delegate_task`; web design work by
   Claude Opus 5.5 (high) only (user rule). Briefs under `local-data/runtime-probe/*/brief-*.md`.
 
@@ -42,7 +45,7 @@ under 80 lines. Dated handoffs from before the process change are in
 1. Japanese Super Famicom (ROM local; needs a kana tile codec and a SNES version policy).
    Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's
    executable, a key-handling decision and a Windows/Proton test host.
-2. Owner: re-enable the CI workflow for M29.
+2. M29: macOS and Linux (herb) pass; Windows needs the CI workflow re-enabled or the Windows box.
 4. Release: the user's call.
 
 ## Known gaps to watch

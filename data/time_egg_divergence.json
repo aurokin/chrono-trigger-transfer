@@ -1,0 +1,2053 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-25",
+  "question": "EGG: M18 #7 Time Egg divergence",
+  "base_commit": "bd40ead249a3f49213a8eb683a10a5e1b13d8168",
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg",
+  "inputs": {
+    "ds_source": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+      "file_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+      "slot_sha256": "68d80b64d9e5b7a6b60ae97c47794e1c0d0b1dcbd0bde47aa95460ee29210eab",
+      "format": "ds-raw",
+      "slot": 1,
+      "counter": "0xd3",
+      "relevant_events": {
+        "0x07C": 0,
+        "0x0AB": 64,
+        "0x0CC": 0,
+        "0x0D8": 0,
+        "0x1CF": 0,
+        "0x1ED": 0
+      },
+      "key_items": [
+        [
+          20481,
+          16
+        ],
+        [
+          20482,
+          6
+        ],
+        [
+          20483,
+          1
+        ],
+        [
+          20484,
+          5
+        ],
+        [
+          20486,
+          1
+        ],
+        [
+          20487,
+          1
+        ],
+        [
+          20488,
+          1
+        ]
+      ],
+      "time_egg_count": 0,
+      "locations": [
+        [
+          502,
+          145,
+          51,
+          1
+        ],
+        [
+          428,
+          7,
+          31,
+          0
+        ],
+        [
+          428,
+          7,
+          10,
+          0
+        ]
+      ],
+      "roster": "060502018104820380"
+    },
+    "ds_to_snes": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted.srm",
+      "file_sha256": "6724daaad5bb97552fd992ab0f51aa225897422bc1e91c04cd3e8a410484b180",
+      "slot_sha256": "56b2517db9793375f50108e21cdcfbe4575d6b240a89a21a7ef1fcc24cd65ba5",
+      "format": "snes-raw",
+      "slot": 1,
+      "counter": "0xd3",
+      "relevant_events": {
+        "0x07C": 0,
+        "0x0AB": 64,
+        "0x0CC": 0,
+        "0x0D8": 0,
+        "0x1CF": 0,
+        "0x1ED": 0
+      },
+      "key_items": [
+        [
+          20481,
+          16
+        ],
+        [
+          20482,
+          6
+        ],
+        [
+          20483,
+          1
+        ],
+        [
+          20484,
+          5
+        ],
+        [
+          20486,
+          1
+        ],
+        [
+          20487,
+          1
+        ],
+        [
+          20488,
+          1
+        ]
+      ],
+      "time_egg_count": 0,
+      "locations": [
+        [
+          502,
+          145,
+          51,
+          1
+        ],
+        [
+          428,
+          7,
+          31,
+          0
+        ],
+        [
+          428,
+          7,
+          10,
+          0
+        ]
+      ],
+      "roster": "060502018104820380"
+    },
+    "native_snes": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-slot1.srm",
+      "file_sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
+      "slot_sha256": "f8850cea10160505fd29f639f4d554622a8c2a8433a349c0aba280a1bd8bea67",
+      "format": "snes-raw",
+      "slot": 1,
+      "counter": "0xd3",
+      "relevant_events": {
+        "0x07C": 0,
+        "0x0AB": 64,
+        "0x0CC": 1,
+        "0x0D8": 16,
+        "0x1CF": 0,
+        "0x1ED": 0
+      },
+      "key_items": [
+        [
+          20481,
+          99
+        ],
+        [
+          20482,
+          92
+        ],
+        [
+          20483,
+          47
+        ],
+        [
+          20484,
+          92
+        ],
+        [
+          20486,
+          1
+        ],
+        [
+          20487,
+          1
+        ],
+        [
+          20488,
+          1
+        ],
+        [
+          20494,
+          1
+        ]
+      ],
+      "time_egg_count": 0,
+      "locations": [
+        [
+          502,
+          145,
+          51,
+          1
+        ],
+        [
+          426,
+          39,
+          31,
+          0
+        ],
+        [
+          426,
+          40,
+          29,
+          4
+        ]
+      ],
+      "roster": "010206048184030580"
+    },
+    "snes_to_ds": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward.sav",
+      "file_sha256": "d35eb349e1b8e86960001a29a933c74dced329515325d637d53370a649450453",
+      "slot_sha256": "997755f618897d99ee0b8e3c10c24652d93db659c1d36193939bed9abdc35fdb",
+      "format": "ds-raw",
+      "slot": 1,
+      "counter": "0xd3",
+      "relevant_events": {
+        "0x07C": 0,
+        "0x0AB": 64,
+        "0x0CC": 1,
+        "0x0D8": 16,
+        "0x1CF": 0,
+        "0x1ED": 0
+      },
+      "key_items": [
+        [
+          20481,
+          99
+        ],
+        [
+          20482,
+          92
+        ],
+        [
+          20483,
+          47
+        ],
+        [
+          20484,
+          92
+        ],
+        [
+          20486,
+          1
+        ],
+        [
+          20487,
+          1
+        ],
+        [
+          20488,
+          1
+        ],
+        [
+          20494,
+          1
+        ]
+      ],
+      "time_egg_count": 0,
+      "locations": [
+        [
+          502,
+          145,
+          51,
+          1
+        ],
+        [
+          426,
+          39,
+          31,
+          0
+        ],
+        [
+          426,
+          40,
+          29,
+          4
+        ]
+      ],
+      "roster": "010206048184030580"
+    }
+  },
+  "replayed_scripts": {
+    "eot": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/eot-script.json",
+      "sha256": "f055f375461af4c147f989af466638aea8ee6f7a9c0226b90b268483d510f9eb",
+      "steps": 191,
+      "frames": 7112
+    },
+    "egg": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/egg-script.json",
+      "sha256": "c35fb3a503e9d7abd6d32e1e92fb607fd5a1313118cf1988f7c9a50c454abebd",
+      "steps": 422,
+      "frames": 8585
+    }
+  },
+  "rom_findings": {
+    "script": "0x11B (End of Time map 0x1D0)",
+    "snes_compressed_script_address": "0xFAA344",
+    "ds_script": "PS_BIN/Atel/Atel_0283.dat",
+    "counter_d3_sites": {
+      "snes": {
+        "script": "0x196",
+        "offset": "0x7EB"
+      },
+      "ds": {
+        "script": "0x196",
+        "offset": "0x807"
+      }
+    },
+    "counter_d4_sites": {
+      "snes": {
+        "script": "0x128",
+        "offset": "0x46A"
+      },
+      "ds": {
+        "script": "0x128",
+        "offset": "0x521"
+      }
+    },
+    "gaspar_award_gate": {
+      "object": 28,
+      "function": 1,
+      "snes_offsets": [
+        "0x1237",
+        "0x1241",
+        "0x1249"
+      ],
+      "ds_offsets": [
+        "0x149C",
+        "0x14A9",
+        "0x14B1"
+      ],
+      "predicate": "Shared path with event 0x0AB & 0x20 clear and story counter >= 0xCB; event 0x0D8 bit1 clear and bit2 set calls object0/function5; bit0 controls preceding conversation",
+      "inventory_presence_test": false
+    },
+    "award": {
+      "object": 0,
+      "function": 5,
+      "snes_add_item_offset": "0x7F7",
+      "snes_item": "0xD9",
+      "ds_add_item_offset": "0x84C",
+      "ds_item": "0x500A",
+      "completion_flags": {
+        "0x07C": "bit0",
+        "0x0D8": "bit1"
+      }
+    },
+    "first_conversation": {
+      "object": 0,
+      "function": 4,
+      "completion_flag": "0x0D8 bit0",
+      "party_branch": "Marle has priority over Magus; Magus path adds Gaspar/Magus dialogue",
+      "snes_offsets": [
+        "0x707",
+        "0x710",
+        "0x717",
+        "0x71A",
+        "0x71F",
+        "0x724"
+      ],
+      "ds_offsets": [
+        "0x743",
+        "0x74D",
+        "0x755",
+        "0x758",
+        "0x75E",
+        "0x764"
+      ]
+    },
+    "scratch_listings": [
+      "rom-listing.txt",
+      "text-listing.txt",
+      "static-sites.txt",
+      "counter-sites.txt"
+    ]
+  },
+  "runtime": {
+    "native-r1": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1",
+      "input": {
+        "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-slot1.srm",
+        "sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
+        "changes": []
+      },
+      "eot-watch": {
+        "frame": 7716,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 7,
+          "0xd8": 16,
+          "0x1cf": 128,
+          "0x1ed": 0
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            24.484375,
+            22.49609375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        }
+      },
+      "end": {
+        "frame": 16301,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 7,
+          "0xd8": 21,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            25,
+            21,
+            1,
+            217
+          ],
+          "field_xy": [
+            25.484375,
+            21.74609375
+          ],
+          "world_xy": [
+            25.0,
+            21.0
+          ]
+        }
+      },
+      "egg-freeze-error": {
+        "error": "slot 1 save count is 50, expected 51; the game has not saved this slot since the baseline"
+      },
+      "transitions": [
+        {
+          "frame": 7768,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 7,
+            "0xd8": 16,
+            "0x1cf": 0,
+            "0x1ed": 0
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              27.484375,
+              22.49609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 1,
+          "token": "right:48"
+        },
+        {
+          "frame": 8536,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 7,
+            "0xd8": 16,
+            "0x1cf": 64,
+            "0x1ed": 1
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.546875,
+              23.99609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 63,
+          "token": "none:20"
+        },
+        {
+          "frame": 9500,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 7,
+            "0xd8": 17,
+            "0x1cf": 64,
+            "0x1ed": 1
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.546875,
+              23.99609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 127,
+          "token": "none:30"
+        },
+        {
+          "frame": 11706,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 7,
+            "0xd8": 21,
+            "0x1cf": 64,
+            "0x1ed": 1
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              25.484375,
+              18.18359375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 216,
+          "token": "none:30"
+        }
+      ]
+    },
+    "converted-r1": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1",
+      "input": {
+        "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted.srm",
+        "sha256": "6724daaad5bb97552fd992ab0f51aa225897422bc1e91c04cd3e8a410484b180",
+        "changes": []
+      },
+      "eot-watch": {
+        "frame": 7716,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 6,
+          "0xd8": 0,
+          "0x1cf": 128,
+          "0x1ed": 0
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            24.484375,
+            22.49609375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        }
+      },
+      "end": {
+        "frame": 16301,
+        "events": {
+          "0x0": 212,
+          "0x7c": 1,
+          "0xcc": 6,
+          "0xd8": 7,
+          "0x1cf": 128,
+          "0x1ed": 0
+        },
+        "egg": 1,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            1,
+            217
+          ],
+          "field_xy": [
+            24.4765625,
+            22.4921875
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        }
+      },
+      "egg-freeze": {
+        "label": "egg",
+        "epoch": 1792991403.115146,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1/frozen/egg.srm",
+        "sha256": "505ed462befdbc4ac084d403774ec517a95de998441c76c635e0527165cd21b7",
+        "slot": 1,
+        "save_count": 101,
+        "baseline": "eot",
+        "baseline_sha256": "5f1451983e7a8246e9615b272e49d5c2d39ddb02ecf67dcc2bb1f25f2895cb41",
+        "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=16301",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1/frozen/egg-inputs.jsonl"
+      },
+      "transitions": [
+        {
+          "frame": 7768,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 6,
+            "0xd8": 0,
+            "0x1cf": 0,
+            "0x1ed": 0
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              27.484375,
+              22.49609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 1,
+          "token": "right:48"
+        },
+        {
+          "frame": 8536,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 6,
+            "0xd8": 0,
+            "0x1cf": 64,
+            "0x1ed": 1
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.546875,
+              23.99609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 63,
+          "token": "none:20"
+        },
+        {
+          "frame": 10380,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 6,
+            "0xd8": 1,
+            "0x1cf": 64,
+            "0x1ed": 1
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.546875,
+              23.99609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 144,
+          "token": "none:30"
+        },
+        {
+          "frame": 11706,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 6,
+            "0xd8": 5,
+            "0x1cf": 64,
+            "0x1ed": 1
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              25.484375,
+              17.93359375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 216,
+          "token": "none:30"
+        },
+        {
+          "frame": 12002,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 6,
+            "0xd8": 5,
+            "0x1cf": 0,
+            "0x1ed": 0
+          },
+          "egg": 0,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.5390625,
+              23.99609375
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 223,
+          "token": "none:60"
+        },
+        {
+          "frame": 13902,
+          "events": {
+            "0x0": 212,
+            "0x7c": 0,
+            "0xcc": 6,
+            "0xd8": 5,
+            "0x1cf": 0,
+            "0x1ed": 0
+          },
+          "egg": 1,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.5390625,
+              24.9921875
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 324,
+          "token": "none:20"
+        },
+        {
+          "frame": 14144,
+          "events": {
+            "0x0": 212,
+            "0x7c": 1,
+            "0xcc": 6,
+            "0xd8": 7,
+            "0x1cf": 0,
+            "0x1ed": 0
+          },
+          "egg": 1,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              22,
+              0,
+              217
+            ],
+            "field_xy": [
+              29.5390625,
+              24.9921875
+            ],
+            "world_xy": [
+              24.0,
+              22.0
+            ]
+          },
+          "step": 346,
+          "token": "none:20"
+        },
+        {
+          "frame": 15506,
+          "events": {
+            "0x0": 212,
+            "0x7c": 1,
+            "0xcc": 6,
+            "0xd8": 7,
+            "0x1cf": 128,
+            "0x1ed": 0
+          },
+          "egg": 1,
+          "where": {
+            "map": "0x1d0",
+            "tuple": [
+              24,
+              21,
+              0,
+              217
+            ],
+            "field_xy": [
+              24.4765625,
+              22.4921875
+            ],
+            "world_xy": [
+              24.0,
+              21.0
+            ]
+          },
+          "step": 406,
+          "token": "down:7"
+        }
+      ]
+    },
+    "native-converted-party-clean": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-clean",
+      "input": {
+        "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-slot1.srm",
+        "sha256": "343f47ecbc5ac77b45004cfca1022732adf04faf8171aeebe6e9ca03192ea1ca",
+        "changes": [
+          {
+            "offset": "0x580",
+            "before": 1,
+            "after": 6
+          },
+          {
+            "offset": "0x581",
+            "before": 2,
+            "after": 5
+          },
+          {
+            "offset": "0x582",
+            "before": 6,
+            "after": 2
+          },
+          {
+            "offset": "0x583",
+            "before": 4,
+            "after": 1
+          },
+          {
+            "offset": "0x585",
+            "before": 132,
+            "after": 4
+          },
+          {
+            "offset": "0x586",
+            "before": 3,
+            "after": 130
+          },
+          {
+            "offset": "0x587",
+            "before": 5,
+            "after": 3
+          },
+          {
+            "offset": "0x1ff0",
+            "before": 131,
+            "after": 3
+          },
+          {
+            "offset": "0x1ff1",
+            "before": 96,
+            "after": 223
+          }
+        ]
+      },
+      "end": {
+        "frame": 16301,
+        "events": {
+          "0x0": 212,
+          "0x7c": 1,
+          "0xcc": 7,
+          "0xd8": 23,
+          "0x1cf": 128,
+          "0x1ed": 0
+        },
+        "egg": 1,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            1,
+            217
+          ],
+          "field_xy": [
+            24.4765625,
+            22.48828125
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        }
+      },
+      "watch": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-clean/egg-watch.json",
+        "sha256": "0a914fe40fa0e09bb5b23e18ca2f82953c0fd375a326eb7aae8262ad8dabc1cb"
+      },
+      "freeze": {
+        "label": "egg",
+        "epoch": 1792991903.675312,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-clean/frozen/egg.srm",
+        "sha256": "8e9a30b3f98b554d31bd789dc1c950af3e4dfc72f440249e9e6c94c8e49b2399",
+        "slot": 1,
+        "save_count": 51,
+        "baseline": "eot",
+        "baseline_sha256": "5087ebb748f2f5f8b9bac03cb467163337b7c2145810955926c74d07845fef68",
+        "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=16301",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-clean/frozen/egg-inputs.jsonl"
+      }
+    },
+    "converted-native-party-clean": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party-clean",
+      "input": {
+        "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted.srm",
+        "sha256": "524b6fb1a11db40aa19d973182f9618d0f5ab4ca444bb1fa580f1beeea44ff7a",
+        "changes": [
+          {
+            "offset": "0x580",
+            "before": 6,
+            "after": 1
+          },
+          {
+            "offset": "0x581",
+            "before": 5,
+            "after": 2
+          },
+          {
+            "offset": "0x582",
+            "before": 2,
+            "after": 6
+          },
+          {
+            "offset": "0x583",
+            "before": 1,
+            "after": 4
+          },
+          {
+            "offset": "0x585",
+            "before": 4,
+            "after": 132
+          },
+          {
+            "offset": "0x586",
+            "before": 130,
+            "after": 3
+          },
+          {
+            "offset": "0x587",
+            "before": 3,
+            "after": 5
+          },
+          {
+            "offset": "0x1ff0",
+            "before": 155,
+            "after": 27
+          },
+          {
+            "offset": "0x1ff1",
+            "before": 54,
+            "after": 184
+          }
+        ]
+      },
+      "end": {
+        "frame": 16301,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 6,
+          "0xd8": 5,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            25,
+            21,
+            1,
+            217
+          ],
+          "field_xy": [
+            25.484375,
+            21.74609375
+          ],
+          "world_xy": [
+            25.0,
+            21.0
+          ]
+        }
+      },
+      "watch": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party-clean/egg-watch.json",
+        "sha256": "68a7f9e9f7c6d6315be799e408d1fa62e052859192e1b59a008985bd577d59e8"
+      },
+      "freeze_error": {
+        "error": "slot 1 save count is 100, expected 101; the game has not saved this slot since the baseline"
+      }
+    }
+  },
+  "t0": [
+    {
+      "name": "ruff",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "private_data": null,
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/t0-ruff.log"
+    },
+    {
+      "name": "types",
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "private_data": null,
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/t0-types.log"
+    },
+    {
+      "name": "complexity",
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "private_data": null,
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/t0-complexity.log"
+    },
+    {
+      "name": "private",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "private_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/t0-private.log"
+    },
+    {
+      "name": "absent",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "private_data": "/nonexistent",
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/t0-absent.log"
+    }
+  ],
+  "conversion_checks": [
+    {
+      "direction": "ds-raw -> snes-raw",
+      "keys_locations_roster_exact": true,
+      "event_difference_offsets": [
+        "0xbb",
+        "0xbc",
+        "0xbd",
+        "0xbe",
+        "0xbf",
+        "0xc0",
+        "0xc1",
+        "0xc2",
+        "0xc3",
+        "0xc4",
+        "0xc5",
+        "0xc6"
+      ],
+      "classification": "Blackbird stash encoding only; all award predicates exact"
+    },
+    {
+      "direction": "snes-raw -> ds-raw",
+      "keys_locations_roster_exact": true,
+      "event_difference_offsets": [
+        "0xbb",
+        "0xbc",
+        "0xbd",
+        "0xbe",
+        "0xbf",
+        "0xc0",
+        "0xc1",
+        "0xc2",
+        "0xc3",
+        "0xc4",
+        "0xc5",
+        "0xc6"
+      ],
+      "classification": "Blackbird stash encoding only; all award predicates exact"
+    }
+  ],
+  "baseline_reproduction": {
+    "native-r1": {
+      "eot": {
+        "techs.bin": true,
+        "names.bin": true,
+        "characters.bin": true,
+        "events.bin": true,
+        "save_count.bin": true,
+        "inventory.bin": true,
+        "joined.bin": true,
+        "locals.bin": true,
+        "roster.bin": true,
+        "gold.bin": true,
+        "location.bin": true
+      },
+      "egg-end": {
+        "techs.bin": true,
+        "names.bin": true,
+        "characters.bin": true,
+        "events.bin": true,
+        "save_count.bin": true,
+        "inventory.bin": true,
+        "joined.bin": true,
+        "locals.bin": true,
+        "roster.bin": true,
+        "gold.bin": true,
+        "location.bin": true
+      }
+    },
+    "converted-r1": {
+      "eot": {
+        "techs.bin": true,
+        "names.bin": true,
+        "characters.bin": true,
+        "events.bin": true,
+        "save_count.bin": true,
+        "inventory.bin": true,
+        "joined.bin": true,
+        "locals.bin": true,
+        "roster.bin": true,
+        "gold.bin": true,
+        "location.bin": true
+      },
+      "egg-end": {
+        "techs.bin": true,
+        "names.bin": true,
+        "characters.bin": true,
+        "events.bin": true,
+        "save_count.bin": true,
+        "inventory.bin": true,
+        "joined.bin": true,
+        "locals.bin": true,
+        "roster.bin": true,
+        "gold.bin": true,
+        "location.bin": true
+      }
+    },
+    "converted_frozen_save_byte_exact": true
+  },
+  "causal_timeline": {
+    "first_position_divergence": {
+      "native": {
+        "frame": 10244,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 7,
+          "0xd8": 17,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            29.546875,
+            23.30859375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        },
+        "step": 137,
+        "token": "up:16"
+      },
+      "converted": {
+        "frame": 10244,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 6,
+          "0xd8": 0,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            29.546875,
+            23.99609375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        },
+        "step": 137,
+        "token": "up:16"
+      }
+    },
+    "award_interaction": {
+      "native_before": {
+        "frame": 11942,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 7,
+          "0xd8": 21,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            30.484375,
+            22.68359375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        },
+        "step": 222,
+        "token": "a:2"
+      },
+      "native_after": {
+        "frame": 12002,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 7,
+          "0xd8": 21,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            30.484375,
+            22.68359375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        },
+        "step": 223,
+        "token": "none:60"
+      },
+      "converted_before": {
+        "frame": 11942,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 6,
+          "0xd8": 5,
+          "0x1cf": 64,
+          "0x1ed": 1
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            30.234375,
+            22.55859375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        },
+        "step": 222,
+        "token": "a:2"
+      },
+      "converted_after": {
+        "frame": 12002,
+        "events": {
+          "0x0": 212,
+          "0x7c": 0,
+          "0xcc": 6,
+          "0xd8": 5,
+          "0x1cf": 0,
+          "0x1ed": 0
+        },
+        "egg": 0,
+        "where": {
+          "map": "0x1d0",
+          "tuple": [
+            24,
+            22,
+            0,
+            217
+          ],
+          "field_xy": [
+            29.5390625,
+            23.99609375
+          ],
+          "world_xy": [
+            24.0,
+            22.0
+          ]
+        },
+        "step": 223,
+        "token": "none:60"
+      }
+    },
+    "first_conversation_completion": {
+      "native_party": {
+        "step": 127,
+        "frame": 9500
+      },
+      "converted_party": {
+        "step": 144,
+        "frame": 10380
+      }
+    },
+    "clean_control_frame_matches": {
+      "first_egg": 13902,
+      "award_flags": 14144
+    }
+  },
+  "native_recovery": {
+    "save": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1/frozen/recovered-egg.srm",
+      "sha256": "4673e9e8206de93fd224b00654a4dbe04a6a7fb598c5ca72322f8a25fb50df72"
+    },
+    "freeze": {
+      "label": "recovered-egg",
+      "epoch": 1792991793.9080021,
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1/frozen/recovered-egg.srm",
+      "sha256": "4673e9e8206de93fd224b00654a4dbe04a6a7fb598c5ca72322f8a25fb50df72",
+      "slot": 1,
+      "save_count": 51,
+      "baseline": "eot",
+      "baseline_sha256": "17713a5386ee032ebe1c097ccdbfe67e8004b93a07e26e1bf4336da10b204b9c",
+      "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=19236",
+      "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1/frozen/recovered-egg-inputs.jsonl"
+    },
+    "egg_count": 1,
+    "events": {
+      "0x000": 212,
+      "0x07C": 1,
+      "0x0D8": 23,
+      "0x1CF": 128,
+      "0x1ED": 0
+    },
+    "checksum_valid": true,
+    "unselected_slot_payloads_unchanged": true,
+    "reload": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1-reload",
+      "report": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1-reload/comparisons/boot-0-vs-4673e9e8206d-slot1.json",
+        "sha256": "5e0338160eaee4d9badd504bfc853e2549a43f28f418713a25f747eac206d62d"
+      },
+      "capture": "boot-0",
+      "earlier_boot_reports": [],
+      "strict_passed": false,
+      "exact_regions": [
+        "inventory",
+        "characters",
+        "roster",
+        "joined",
+        "events",
+        "gold",
+        "names",
+        "techs",
+        "save_count"
+      ],
+      "retained_differences": {
+        "location": [
+          {
+            "offset": 12,
+            "saved": 38,
+            "runtime": 24
+          },
+          {
+            "offset": 14,
+            "saved": 2,
+            "runtime": 0
+          }
+        ]
+      },
+      "qualified_egg_and_award_state": true
+    },
+    "save_input_bytes_changed": false
+  },
+  "converted_reload": {
+    "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1-reload",
+    "report": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1-reload/comparisons/boot-0-vs-505ed462befd-slot1.json",
+      "sha256": "d08980f84b3afb838afd6056a0850155d09f877bb10656f191d471a8e0a4d962"
+    },
+    "capture": "boot-0",
+    "earlier_boot_reports": [],
+    "strict_passed": false,
+    "exact_regions": [
+      "inventory",
+      "characters",
+      "roster",
+      "joined",
+      "events",
+      "gold",
+      "names",
+      "techs",
+      "save_count"
+    ],
+    "retained_differences": {
+      "location": [
+        {
+          "offset": 12,
+          "saved": 38,
+          "runtime": 24
+        },
+        {
+          "offset": 14,
+          "saved": 2,
+          "runtime": 1
+        }
+      ]
+    },
+    "qualified_egg_and_award_state": true
+  },
+  "ds_controls": {
+    "forward": {
+      "save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward/frozen/awarded-egg.sav",
+        "sha256": "56b24263f2db987a717c5377081f4b2921e61c39f9a909252d7aca8649b625d7"
+      },
+      "freeze": {
+        "label": "awarded-egg",
+        "epoch": 1792991894.096102,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward/frozen/awarded-egg.sav",
+        "sha256": "56b24263f2db987a717c5377081f4b2921e61c39f9a909252d7aca8649b625d7",
+        "slot": 1,
+        "save_count": 50,
+        "baseline": "input",
+        "baseline_sha256": "d35eb349e1b8e86960001a29a933c74dced329515325d637d53370a649450453",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=c2004ce1,frame=14750",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward/frozen/awarded-egg-inputs.jsonl"
+      },
+      "egg_count": 1,
+      "events": {
+        "0x000": 212,
+        "0x07C": 1,
+        "0x0D8": 23,
+        "0x1CF": 128,
+        "0x1ED": 0
+      },
+      "checksum_valid": true,
+      "unselected_slot_payloads_unchanged": true,
+      "reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward-reload",
+        "report": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward-reload/comparisons/boot-0-vs-56b24263f2db-slot1.json",
+          "sha256": "d699e8f02403d56b5b4108efc9725ff26769676cf4cb4efd8a1b46ebcfa368a5"
+        },
+        "capture": "boot-0",
+        "earlier_boot_reports": [],
+        "strict_passed": false,
+        "exact_regions": [
+          "events",
+          "location_primary",
+          "location_secondary",
+          "roster_joined",
+          "inventory",
+          "gold",
+          "names",
+          "techs"
+        ],
+        "retained_differences": {
+          "locals": [
+            {
+              "offset": 0,
+              "saved": 217,
+              "runtime": 0
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 0
+            },
+            {
+              "offset": 32,
+              "saved": 1,
+              "runtime": 0
+            },
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 38,
+              "runtime": 24
+            },
+            {
+              "offset": 4,
+              "saved": 2,
+              "runtime": 0
+            }
+          ],
+          "characters": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        "qualified_egg_and_award_state": true
+      },
+      "first_conversation": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward/ds-first-conversation-result.json",
+        "sha256": "81149c574cc60df6aca5124a4a569af8a90e77c535f808956602525649e1bad2"
+      },
+      "award_watch": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward/ds-first-egg-result.json",
+        "sha256": "28ac4000997853a7ba1d4b4ca43357492e2e608549094b94bb797a94de87d0e9"
+      }
+    },
+    "ds-native": {
+      "save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native/frozen/awarded-egg.sav",
+        "sha256": "bdc9af31ef42ab59dbc8ceaaf44b76f12b39e07abcc94f6e25cc8bdb83e5db9f"
+      },
+      "freeze": {
+        "label": "awarded-egg",
+        "epoch": 1792991899.19874,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native/frozen/awarded-egg.sav",
+        "sha256": "bdc9af31ef42ab59dbc8ceaaf44b76f12b39e07abcc94f6e25cc8bdb83e5db9f",
+        "slot": 1,
+        "save_count": 99,
+        "baseline": "input",
+        "baseline_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=c2004ce1,frame=15289",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native/frozen/awarded-egg-inputs.jsonl"
+      },
+      "egg_count": 1,
+      "events": {
+        "0x000": 212,
+        "0x07C": 1,
+        "0x0D8": 7,
+        "0x1CF": 128,
+        "0x1ED": 0
+      },
+      "checksum_valid": true,
+      "unselected_slot_payloads_unchanged": true,
+      "reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native-reload",
+        "report": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native-reload/comparisons/boot-1-vs-bdc9af31ef42-slot1.json",
+          "sha256": "4fc11ecd80b15f5b64ae5b83214a711937b0f2df82d0cefd6e821649d9338a10"
+        },
+        "capture": "boot-1",
+        "earlier_boot_reports": [
+          {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native-reload/comparisons/boot-0-vs-bdc9af31ef42-slot1.json",
+            "sha256": "ddc99367784087c9a294661e92f2ba3849e833d0ce7c315ee507b1b2f8e53d3a"
+          }
+        ],
+        "strict_passed": false,
+        "exact_regions": [
+          "events",
+          "location_primary",
+          "location_secondary",
+          "roster_joined",
+          "inventory",
+          "gold",
+          "names",
+          "techs"
+        ],
+        "retained_differences": {
+          "locals": [
+            {
+              "offset": 0,
+              "saved": 217,
+              "runtime": 0
+            },
+            {
+              "offset": 14,
+              "saved": 1,
+              "runtime": 0
+            },
+            {
+              "offset": 32,
+              "saved": 1,
+              "runtime": 0
+            },
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ],
+          "location_tertiary": [
+            {
+              "offset": 2,
+              "saved": 38,
+              "runtime": 24
+            },
+            {
+              "offset": 4,
+              "saved": 2,
+              "runtime": 0
+            }
+          ],
+          "characters": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        "qualified_egg_and_award_state": true
+      },
+      "first_conversation": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native/ds-first-conversation-result.json",
+        "sha256": "5ed1802a7e7f0bd620554e3f2f6fd5ad3424131a300da8f5b540a008c754429a"
+      },
+      "award_watch": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native/ds-first-egg-result.json",
+        "sha256": "5c87fc2101d7d9019f9994db7c9731dc0b686e07e0b422dffa41713fd92efa8e"
+      }
+    }
+  },
+  "roms": {
+    "snes": {
+      "rom": "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/snes/Chrono Trigger (USA) [SNES].sfc",
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "core": "/Users/auro/code/chrono_trigger_transfer/local-data/tools/retroarch/cores/snes9x_libretro.dylib",
+      "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+      "executable": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "harness": {
+        "commit": "bd40ead249a3f49213a8eb683a10a5e1b13d8168",
+        "dirty": true
+      }
+    },
+    "ds": {
+      "rom": "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "core": "/Users/auro/code/chrono_trigger_transfer/local-data/tools/retroarch/cores/melondsds_libretro.dylib",
+      "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+      "executable": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/runtime-reliability/candidate-v2/RetroArch-reliability.app/Contents/MacOS/RetroArch",
+      "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+      "harness": {
+        "commit": "bd40ead249a3f49213a8eb683a10a5e1b13d8168",
+        "dirty": true
+      }
+    }
+  },
+  "excluded_attempts": [
+    {
+      "sessions": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party"
+      ],
+      "reason": "Wrong boot token selection in the scratch driver; identity failed before gameplay; retained and stopped."
+    },
+    {
+      "sessions": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-r1",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party-r1"
+      ],
+      "reason": "Roster interventions also normalized unselected checksum entries; retained as corroboration, excluded from strict causal proof and replaced by clean controls."
+    },
+    {
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-first-conversation.log",
+      "reason": "Forward attempt refused by session ownership lock; no input sent. Retried after navigation completed."
+    }
+  ],
+  "checks": {
+    "conversion_code_changed": false,
+    "frozen_release_cases_changed": false,
+    "release_check_run": false,
+    "release_check_reason": "Evidence-only change; the brief requires the release check when conversion code changes.",
+    "private_pytest": {
+      "passed": 4220,
+      "skipped": 5,
+      "coverage_percent": 100
+    },
+    "absent_private_pytest": {
+      "passed": 2913,
+      "skipped": 1312,
+      "coverage_percent": 100
+    }
+  },
+  "conclusion": {
+    "converter_defect": false,
+    "cause": "Different active parties choose different Gaspar dialogue; identical timed movement reaches different interaction positions and misses native Gaspar/save point. Swapping only the party swaps the result.",
+    "time_egg_is_duplicate": false,
+    "unverified": [
+      "Full Death Peak/revival route",
+      "Full-route M18 replay",
+      "RNG causality"
+    ],
+    "recommended_control": "Match active parties, or advance at observed event predicates before resuming identical input."
+  },
+  "cleanup_ports": {
+    "55940": true,
+    "55941": true,
+    "55942": true,
+    "55943": true,
+    "55944": true,
+    "55945": true,
+    "55946": true,
+    "55947": true,
+    "55948": true,
+    "55949": true
+  },
+  "cleanup": [
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted",
+      "port": 55941,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party",
+      "port": 55943,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party-clean",
+      "port": 55947,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-native-party-r1",
+      "port": 55943,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1",
+      "port": 55941,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/converted-r1-reload",
+      "port": 55941,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native",
+      "port": 55945,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/ds-native-reload",
+      "port": 55945,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward",
+      "port": 55944,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/forward-reload",
+      "port": 55944,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native",
+      "port": 55940,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party",
+      "port": 55942,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-clean",
+      "port": 55946,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-converted-party-r1",
+      "port": 55942,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1",
+      "port": 55940,
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/egg/native-r1-reload",
+      "port": 55940,
+      "running": false,
+      "record": null,
+      "port_free": true
+    }
+  ]
+}

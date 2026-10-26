@@ -203,9 +203,12 @@ def _retained_name(target: object, index: int) -> str | None:
     if not isinstance(target, ChronoTriggerIr):
         return None
     names = target.canonical["names"]
-    if index == len(CHARACTER_NAMES):
-        return names["epoch"]
-    return cast(str | None, names["characters"][CHARACTER_NAMES[index]])
+    value = (names["epoch"] if index == len(CHARACTER_NAMES)
+             else cast(str | None, names["characters"][CHARACTER_NAMES[index]]))
+    # Placeholder text is not a confirmed native spelling to write or bind in a sidecar.
+    if _japanese_target(target) and value is not None and "<0x" in value:
+        return None
+    return value
 
 
 def _normalize_full_width_name(text: str) -> str:

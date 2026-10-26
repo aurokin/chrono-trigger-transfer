@@ -30,7 +30,7 @@ DECODE.update(
         0xF0: "゜",
         0xF9: "、",
         0xFB: ":",
-        0xFC: "\uff5e",
+        0xFC: "\u301c",
         0xFD: "魔",
         0xFE: "王",
         0xFF: " ",

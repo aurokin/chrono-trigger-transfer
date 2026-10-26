@@ -557,9 +557,9 @@ def encode_snes_name(
     capacity = min(NAME_ENTRY_SIZE - 1, length - 1)
     if len(encoded) > capacity:
         raise SnesAdapterError(f"SNES name exceeds glyph capacity: {len(encoded)} > {capacity}")
-    # Native confirmation rejects zero-length names: dialogue expansion would
-    # decrement a zero byte count and read past the name. Backspace-created FF
-    # blanks are valid glyphs; use that native representation for an empty name.
+    # A zero byte count underflows dialogue expansion. FF is a blank glyph in
+    # both renderers; use five nonzero blanks for canonical empty. JP entry trims
+    # all-FF candidates, but native JP cross-loads retain USA blank name fields.
     if not encoded:
         encoded = [0xFF] * capacity
     return bytes(encoded) + b"\x00" * (length - len(encoded))

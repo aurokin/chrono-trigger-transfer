@@ -340,3 +340,33 @@ def test_incomplete_ds_name_evidence_cannot_create_a_retained_name_write() -> No
     assert not any(
         entry.field == "canonical.names.characters.Crono" for entry in plan.sidecar_captures
     )
+
+
+def test_japanese_wave_glyph_uses_the_ds_jis_spelling() -> None:
+    from saveconv.games.chrono_trigger.ds_names import encode_name
+
+    text = snes.decode_snes_name(bytes.fromhex("fc0000000000"), version="japan")
+    assert text == "\u301c"
+    assert encode_name(text) == bytes.fromhex("8160")
+    assert snes.encode_snes_name(text, version="japan") == bytes.fromhex("fc0000000000")
+
+
+def test_unknown_japanese_target_name_stays_opaque_without_an_invalid_sidecar_capture() -> None:
+    target = bytearray(japanese_save())
+    target[snes.NAME_AREA_OFFSET] = 0x13
+    target = snes.write_snes_checksums(bytes(target))
+    result = DsToSnesDirection(snes_version="japan").execute_conversion(
+        source_bytes=save("ds-raw", 0).raw,
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_write_target_profile("chrono_trigger.snes.default"),
+        policy=compatible_policy(),
+    )
+    assert result.output_bytes is not None
+    assert result.output_bytes[0x5B0:0x5B6] == target[0x5B0:0x5B6]
+    assert not any(
+        entry.field == "canonical.names.characters.Crono"
+        for entry in result.report.sidecar_captures
+    )
+    assert selected_identity_warnings(target, "snes-raw", 0, "destination", "japan")

@@ -47,13 +47,13 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. Browser page: design rounds 1–4 and engine rounds 1–4 merged and deployed (wheel
-   sha256 cb013959…; live check Chromium matches CLI bytes). Engine round 4 added
-   structured version signals and a shared CLI/browser refusal when DS → SNES destination
-   names cannot be read in the chosen `--snes-version` (wrong version garbles names in
-   game, confirmed on the JP ROM). In flight: Opus design round 5 (page reads the signals,
-   destination nudge and one-click switch; brief
-   `local-data/runtime-probe/web-20261025/brief-design5.md`), then merge, e2e, deploy.
+1. Browser page: design rounds 1–5 and engine rounds 1–4 merged and deployed (wheel
+   sha256 b45af95b…). The page reads structured version signals (no text parsing), nudges a
+   wrong-version SNES destination before Convert and offers a one-click version switch. A
+   DS → SNES destination whose names the chosen `--snes-version` cannot read is refused in
+   CLI and browser (wrong version garbles names in game, confirmed on the JP ROM). Live
+   checks: six-flow e2e locally; live Chromium forward/reverse and both JP-SFC flows (source
+   and destination) match CLI bytes. Mock-only: DS-name refusal and no-suggestion paths.
    Steam: M37 part A merged (container); native controls on herb
    (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`, not yet run) wait until
    a Steam game may run there; then M38–M41.

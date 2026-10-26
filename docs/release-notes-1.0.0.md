@@ -1,6 +1,6 @@
 # 1.0.0 release candidate
 
-Prepared October 24, 2026. This candidate has not been tagged or published.
+Prepared October 24, 2026; updated October 26. This candidate has not been tagged or published.
 
 ## Scope
 
@@ -25,13 +25,18 @@ outputs are byte-identical to the CLI's in both directions, on a return trip wit
 restoration file, from a `.dsv` source, with the title unlock and with the destination's
 story kept (headless Chromium); the live site also converts identically in headless
 Firefox and WebKit. It is hosted at <https://chrono-trigger-save-transport.vercel.app>.
-Mobile browsers, the Safari app itself and screen readers are untested. [Architecture and hosting](implementation/web-page.md).
+Firefox/WebKit flows and emulated iPhone 15/Pixel 7 profiles were checked in the
+[browser QA](implementation/web-page-qa-validation.md). Physical mobile devices,
+the Safari app itself and spoken screen-reader output remain untested.
+[Architecture and hosting](implementation/web-page.md).
 
 Python 3.13+ is required. The wheel has no runtime dependencies and contains the
 runtime JSON tables. The source archive also contains tests, schemas, curated
 evidence, documentation and the current milestone/task records they reference. Neither artifact contains saves, ROMs, emulator
 states, local tools or the `local-data/` tree. The software is licensed under
-the [MIT license](../LICENSE).
+the [MIT license](../LICENSE). Steam container and payload modules are experimental
+research only: no registered profile, CLI/browser conversion or native acceptance
+evidence is available. Steam is outside the supported 1.0.0 release scope.
 
 ## Declared versions
 
@@ -46,7 +51,8 @@ cross-loads and bidirectional continuation. Choose `--snes-version usa|japan`;
 omission assumes USA with a warning. Japanese SFC non-ASCII names keep USA/EU DS
 target names with reported losses and exact sidecar restoration. Explicit
 `--ds-version japan` enables representable kana/kanji transfer to Japanese DS.
-The Python browser API exposes version fields; page controls remain design-owned.
+The browser exposes per-file version controls and a one-click suggested-version
+fix for unreadable SNES names, driven by structured engine signals.
 The DS codec reads the full 16-byte name field and native French accents and Japanese script; names
 SNES cannot represent use a reported destination fallback and restoration file. Exact ROM SHA-256 identities are in
 [declared_versions.json](../data/declared_versions.json); the converter itself
@@ -68,7 +74,7 @@ as a forward template. Extract validated raw bytes before a reverse conversion
 
 ## Validation
 
-All [M1–M23 milestones](../plans/project-completion.md) are closed. Evidence
+All [M1–M36 milestones](../plans/project-completion.md) are closed. Evidence
 includes native paired-save differential comparisons across the campaign;
 automated boot, load, control, normal save and fresh reload; owned-state round
 trips; targeted play of story consumers, endings, New Game+ and DS-only content;
@@ -81,7 +87,7 @@ coverage with and without private data. The frozen offline release check reprodu
 passes, zero failures and zero unavailable cases, including 98 frozen campaign
 cases. These comparisons establish the recorded byte invariants; they do not
 replay gameplay. The candidate's packaging and installation checks are recorded
-in the release handoff, separately from historical gameplay evidence.
+in the [RC audit](implementation/rc-audit-validation.md), separately from historical gameplay evidence.
 
 Detailed evidence: [campaign differential](implementation/campaign-differential-validation.md),
 [M18 late play](implementation/m18-late-play-validation.md),
@@ -119,7 +125,8 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
   max HP and defense. Every native corpus save is consistent, so this concerns edited
   or unusual saves only.
 - Windows, Linux and macOS ran the installed-package tests on the release
-  candidate (manual GitHub workflow, Oct 25). Windows skips the POSIX-only
+  candidate at `f8c1db8` (manual GitHub workflow, Oct 25); this is not a rerun of
+  every later commit. Windows skips the POSIX-only
   emulator harness tests; no Windows emulator play was run.
 - Reports include absolute file paths. Filesystem power-loss durability,
   interruption inside a rename and concurrent writers remain unverified;

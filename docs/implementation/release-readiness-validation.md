@@ -22,4 +22,9 @@ chose a release over more game versions once every gap is verified.
   restricted source archive, README quickstart, reordered operator guide, CHANGELOG and
   [release notes](../release-notes-1.0.0.md); 102 installed-wheel conversions identical.
 - **M28 cleanup:** net −295 lines, no broken links, no profile ID removed (`8f93296`).
-- **M29 cross-platform run:** open; the GitHub workflow is disabled and needs the user.
+- **Initial M29 status:** open; the GitHub workflow was disabled and needed the user.
+- **M29 follow-up, later October 25:** completed on `f8c1db8`, manual CI run
+  `40270190399`; quality, Ubuntu, macOS and Windows installed-package jobs pass
+  ([milestone](../../plans/project-completion.md)). The workflow was disabled
+  again. The JSON's `open` entry records the earlier readiness-pass snapshot;
+  the [RC audit](rc-audit-validation.md) records the later package check.

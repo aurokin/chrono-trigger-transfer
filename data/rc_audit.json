@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "date": "2026-10-26",
+  "scope": "RCA final 1.0.0 release-candidate audit; no gameplay",
+  "review_base": "dfd9994496b1624307e90174512915307148e605",
+  "branch": "t3/review-rc-audit",
+  "release_blockers": [],
+  "findings": [
+    {
+      "id": "RCA-DOCS",
+      "severity": "low",
+      "status": "fixed",
+      "observed": "CHANGELOG called Japanese SFC unverified and omitted it from supported evidence; operator guide and release notes called browser version controls pending; release notes called all mobile browsers untested; project status denied Steam payload writes and said all milestones were closed.",
+      "evidence": [
+        "data/snes_japan_validation.json",
+        "data/web_page_qa.json",
+        "85b1c44",
+        "src/saveconv/games/chrono_trigger/writers/steam_payload_writer.py",
+        "docs/implementation/steam-adapter-validation.md"
+      ],
+      "resolution": "Corrected regional, version-control, emulated-mobile and experimental Steam scope; M1-M36 closure; retained full-route native replay limits and narrowed cross-platform claim to tested f8c1db8."
+    },
+    {
+      "id": "RCA-M29",
+      "severity": "low",
+      "status": "fixed_documentation",
+      "observed": "Release readiness page still listed M29 open; corresponding JSON open entry is an earlier historical snapshot.",
+      "evidence": [
+        "plans/project-completion.md",
+        "https://github.com/aurokin/chrono_trigger_transfer/actions/runs/40270190399"
+      ],
+      "resolution": "Added explicit later-October-25 follow-up without rewriting the historical JSON. Authenticated read-only API confirmed completed/success and four successful jobs on f8c1db8."
+    },
+    {
+      "id": "RCA-REFUSAL-REPORT",
+      "severity": "low",
+      "status": "documented_existing_behavior",
+      "reproduction": "Installed ct-convert ds-to-snes using fair_pre DS source and M36 kana-opening.srm destination, slot 1, --snes-version usa --out refused.srm --json-report refused.report.json.",
+      "observed": "Exit 2, Choose --snes-version japan on stderr, no output or report. The matching --dry-run emits status:error JSON. --snes-version japan succeeds.",
+      "expected": "Safe refusal with actionable version advice and unchanged inputs; use dry-run when a structured refusal report is needed.",
+      "resolution": "Documented report availability in operator guide; no conversion-code change.",
+      "private_evidence": [
+        "name-refusal.stderr",
+        "name-refusal-dry-run.stderr",
+        "refused-dry-run.report.json",
+        "corrected.report.json"
+      ]
+    },
+    {
+      "id": "RCA-HTTP",
+      "severity": "low",
+      "status": "availability_unresolved",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2482326379",
+      "observed": "Historical research citation returned HTTP 404 to HEAD, then HTTP 429 to GET without reading body.",
+      "expected": "Readable cited page; no replacement verified.",
+      "resolution": "Retained citation as provenance and recorded availability limitation. It is not an SNES/DS release dependency."
+    }
+  ],
+  "documentation_changed": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/INDEX.md",
+    "docs/release-notes-1.0.0.md",
+    "docs/overview/project-status.md",
+    "docs/implementation/operator-guide.md",
+    "docs/implementation/web-page.md",
+    "docs/implementation/release-readiness-validation.md"
+  ],
+  "installed_package": {
+    "python": "Python 3.13.13",
+    "identity": {
+      "module_path": "/private/tmp/ct-rc-audit-20261026-venv/lib/python3.13/site-packages/saveconv/__init__.py",
+      "version": "1.0.0",
+      "profile_count": 22,
+      "steam_imported": false
+    },
+    "commands": [
+      {
+        "name": "version",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "--version"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "help",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "snes-to-ds-help",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "snes-to-ds",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "ds-to-snes-help",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "ds-to-snes",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "auto-snes-to-ds-help",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "auto-snes-to-ds",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "unsupported-steam-command",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "steam-to-ds"
+        ],
+        "exit_code": 2,
+        "expected_exit_code": 2
+      },
+      {
+        "name": "forward",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "snes-to-ds",
+          "--snes",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/forward.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/forward.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "reverse",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/reverse.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/reverse.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "name-refusal",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/refused.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/refused.report.json"
+        ],
+        "exit_code": 2,
+        "expected_exit_code": 2
+      },
+      {
+        "name": "name-refusal-dry-run",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--dry-run",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/refused-dry-run.report.json"
+        ],
+        "exit_code": 2,
+        "expected_exit_code": 2
+      },
+      {
+        "name": "name-corrected",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "japan",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/corrected.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/corrected.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "installed-identity",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/python",
+          "-I",
+          "-c",
+          "\nimport importlib.abc, importlib.metadata, json, pathlib, sys\nclass DenySteam(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if \"steam\" in fullname.lower():\n            raise AssertionError(\"Shipping command reached experimental Steam module\")\nsys.meta_path.insert(0, DenySteam())\nimport saveconv, saveconv.cli, saveconv.web\nfrom saveconv.core.policies.capability_profiles import default_profiles\nassert not any(\"steam\" in p.profile_id for p in default_profiles())\nassert \"/private/tmp/ct-rc-audit-20261026-venv/\" in saveconv.__file__\nassert importlib.metadata.requires(\"saveconv\") is None\nif len(sys.argv) > 1:\n    raise SystemExit(saveconv.cli.main(sys.argv[1:]))\nprint(json.dumps({\"module_path\": saveconv.__file__, \"version\": saveconv.__version__, \"profile_count\": len(default_profiles()), \"steam_imported\": any(\"steam\" in n for n in sys.modules)}))\n"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "steam-import-guard-forward",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/python",
+          "-I",
+          "-c",
+          "\nimport importlib.abc, importlib.metadata, json, pathlib, sys\nclass DenySteam(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if \"steam\" in fullname.lower():\n            raise AssertionError(\"Shipping command reached experimental Steam module\")\nsys.meta_path.insert(0, DenySteam())\nimport saveconv, saveconv.cli, saveconv.web\nfrom saveconv.core.policies.capability_profiles import default_profiles\nassert not any(\"steam\" in p.profile_id for p in default_profiles())\nassert \"/private/tmp/ct-rc-audit-20261026-venv/\" in saveconv.__file__\nassert importlib.metadata.requires(\"saveconv\") is None\nif len(sys.argv) > 1:\n    raise SystemExit(saveconv.cli.main(sys.argv[1:]))\nprint(json.dumps({\"module_path\": saveconv.__file__, \"version\": saveconv.__version__, \"profile_count\": len(default_profiles()), \"steam_imported\": any(\"steam\" in n for n in sys.modules)}))\n",
+          "snes-to-ds",
+          "--snes",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--dry-run"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "steam-import-guard-reverse",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/python",
+          "-I",
+          "-c",
+          "\nimport importlib.abc, importlib.metadata, json, pathlib, sys\nclass DenySteam(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if \"steam\" in fullname.lower():\n            raise AssertionError(\"Shipping command reached experimental Steam module\")\nsys.meta_path.insert(0, DenySteam())\nimport saveconv, saveconv.cli, saveconv.web\nfrom saveconv.core.policies.capability_profiles import default_profiles\nassert not any(\"steam\" in p.profile_id for p in default_profiles())\nassert \"/private/tmp/ct-rc-audit-20261026-venv/\" in saveconv.__file__\nassert importlib.metadata.requires(\"saveconv\") is None\nif len(sys.argv) > 1:\n    raise SystemExit(saveconv.cli.main(sys.argv[1:]))\nprint(json.dumps({\"module_path\": saveconv.__file__, \"version\": saveconv.__version__, \"profile_count\": len(default_profiles()), \"steam_imported\": any(\"steam\" in n for n in sys.modules)}))\n",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--dry-run"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "steam-import-guard-japan",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/python",
+          "-I",
+          "-c",
+          "\nimport importlib.abc, importlib.metadata, json, pathlib, sys\nclass DenySteam(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if \"steam\" in fullname.lower():\n            raise AssertionError(\"Shipping command reached experimental Steam module\")\nsys.meta_path.insert(0, DenySteam())\nimport saveconv, saveconv.cli, saveconv.web\nfrom saveconv.core.policies.capability_profiles import default_profiles\nassert not any(\"steam\" in p.profile_id for p in default_profiles())\nassert \"/private/tmp/ct-rc-audit-20261026-venv/\" in saveconv.__file__\nassert importlib.metadata.requires(\"saveconv\") is None\nif len(sys.argv) > 1:\n    raise SystemExit(saveconv.cli.main(sys.argv[1:]))\nprint(json.dumps({\"module_path\": saveconv.__file__, \"version\": saveconv.__version__, \"profile_count\": len(default_profiles()), \"steam_imported\": any(\"steam\" in n for n in sys.modules)}))\n",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "japan",
+          "--dry-run"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "installed-release",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/python",
+          "-I",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--data",
+          "/Users/auro/.t3/worktrees/chrono_trigger_transfer/t3-450d7d1d/data",
+          "--local-data",
+          "/Users/auro/code/chrono_trigger_transfer/local-data",
+          "--output",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/installed-release.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "python-version",
+        "argv": [
+          "/private/tmp/ct-rc-audit-20261026-venv/bin/python",
+          "--version"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      }
+    ],
+    "inputs": {
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm": "03aa7a6421bcb89d3137053cf01541361405cc8d3b028fb4a96103d6893b88ab"
+    },
+    "inputs_unchanged": true,
+    "release": {
+      "passed": true,
+      "complete": true,
+      "totals": {
+        "manifests": {
+          "pass": 58,
+          "fail": 0,
+          "unavailable": 0
+        },
+        "cases": {
+          "pass": 1040,
+          "fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "outputs": {
+      "forward.sav": "3c8ebdbb72f87c0829e2b85105a9e3922b929b9149664b9905892bc2b8787e32",
+      "reverse.srm": "1ad8da1340d05d51a99581bb48f547f0fe31577f20994e1435050552aac12f54",
+      "corrected.srm": "1a9639e6a38ac083763496a9a8e28cd02466186a70240c732e99bdb7af002cf3"
+    },
+    "venv": "/private/tmp/ct-rc-audit-20261026-venv",
+    "working_directory": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit"
+  },
+  "output_invariants": [
+    {
+      "output": "forward.sav",
+      "selected_checksum_valid": true,
+      "unselected_slots_exact": true,
+      "size_unchanged": true
+    },
+    {
+      "output": "reverse.srm",
+      "selected_checksum_valid": true,
+      "unselected_slots_exact": true,
+      "size_unchanged": true
+    },
+    {
+      "output": "corrected.srm",
+      "selected_checksum_valid": true,
+      "unselected_slots_exact": true,
+      "size_unchanged": true
+    }
+  ],
+  "packaging": {
+    "build_command": "uv build --out-dir /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/dist",
+    "wheel": {
+      "filename": "saveconv-1.0.0-py3-none-any.whl",
+      "sha256": "22b31bb996e37a1bcd6639a222c5032f969abd1a2652dc789c35d6fbcea73faf",
+      "file_count": 135
+    },
+    "sdist": {
+      "filename": "saveconv-1.0.0.tar.gz",
+      "file_count": 695,
+      "hash_and_full_inventory": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/artifact-results.json",
+      "note": "Final sdist includes this record and the audit page. Its hash lives outside the artifact to avoid self-reference."
+    },
+    "checks": [
+      "All members UTF-8 text/source/JSON or metadata; no binary executable magic, saves, ROMs, emulator states, tool binaries or local-data tree.",
+      "Every wheel runtime member and every sdist source member matches the checkout; MIT license and metadata verified.",
+      "Static review: Steam cipher derives tables and mask from the user executable in memory; only offsets and executable identity are bundled. No key/table literals or resources.",
+      "Steam sources are packaged as experimental Python modules, but production imports never reference them; guarded installed CLI conversions and browser import cannot reach them.",
+      "uv build built the wheel from the sdist; isolated installation has no runtime dependencies."
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "python_requirement": ">=3.13",
+      "license": "MIT",
+      "entry_point": "ct-convert = saveconv.cli:main",
+      "browser_manifest": {
+        "wheel": "saveconv-1.0.0-py3-none-any.whl",
+        "sha256": "22b31bb996e37a1bcd6639a222c5032f969abd1a2652dc789c35d6fbcea73faf"
+      },
+      "declared_games": 5,
+      "declared_emulators": 3,
+      "identity_comparison": "All declared hashes match data/version_assets.json or data/runtime_harness_qualification.json; regional evidence and Snes9x pinned identity reviewed; no ROM rehash performed."
+    }
+  },
+  "verification": {
+    "ruff": {
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "xenon": {
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0
+    },
+    "private_pytest": {
+      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+      "exit_code": 0,
+      "passed": 4220,
+      "skipped": 5,
+      "statement_and_branch_coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/pytest-private.log"
+    },
+    "no_private_pytest": {
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "passed": 2913,
+      "skipped": 1312,
+      "statement_and_branch_coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/pytest-no-private.log"
+    },
+    "installed_release": {
+      "passed": true,
+      "complete": true,
+      "totals": {
+        "manifests": {
+          "pass": 58,
+          "fail": 0,
+          "unavailable": 0
+        },
+        "cases": {
+          "pass": 1040,
+          "fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "links": {
+      "scope": "README, docs and plans Markdown; exclude archive source directories, retain archive targets. Path, heading and reference links checked; private local-data links resolved against main checkout. External HTTP statuses only; fragments and remote content not checked.",
+      "source_documents": 157,
+      "relative_links_checked": 1749,
+      "broken_local_links": 0,
+      "private_target_links": 12,
+      "external_unique_urls": 116,
+      "head_counts": {
+        "access_or_method_refused": 19,
+        "local preview example; not requested": 1,
+        "not_found": 2,
+        "reachable": 92,
+        "unverified_network_error": 2
+      },
+      "followups": [
+        "Private GitHub CI run returned unauthenticated 404; authenticated API confirms success, all four jobs green.",
+        "Steam guide HEAD 404, GET 429: availability unresolved.",
+        "19 HEAD access/server refusals and two Pyodide DNS failures remain unverified; localhost preview example deliberately skipped."
+      ],
+      "details": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/link-results.json",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/http-results.json",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/steam-guide-http.json"
+      ]
+    },
+    "historical_cross_platform_ci": {
+      "run_id": 40270190399,
+      "head_sha": "f8c1db8b775f147bbd7fa9329a93425681cae291",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "head_sha": "f8c1db8b775f147bbd7fa9329a93425681cae291",
+          "name": "quality",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "f8c1db8b775f147bbd7fa9329a93425681cae291",
+          "name": "Installed package and tests (ubuntu-latest)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "f8c1db8b775f147bbd7fa9329a93425681cae291",
+          "name": "Installed package and tests (windows-latest)",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "head_sha": "f8c1db8b775f147bbd7fa9329a93425681cae291",
+          "name": "Installed package and tests (macos-latest)",
+          "status": "completed"
+        }
+      ],
+      "api_checked_read_only": true,
+      "rerun_on_audit_head": false
+    }
+  },
+  "lead_plan_updates": [
+    "plans/project-completion.md: refresh Updated October 23 header and Later: more versions paragraph; version guard, EU/JP DS and JP SFC are now implemented.",
+    "plans/project-completion.md: M35 says warns, never refuses; qualify with current unreadable DS-to-SNES destination refusal.",
+    "plans/handoff.md: add RCA audit record/commit and current T0 counts; retain the full-route native replay, browser-device and name-identity limits. Make M38A offline progress explicit next to the M37/M38-M41 next-step text."
+  ],
+  "not_verified": [
+    "Gameplay, emulator loads, native save/reload or any new T2/T3 evidence",
+    "Browser runtime, current live deployment parity, physical devices, Safari app or spoken screen-reader output",
+    "Steam native acceptance or conversion, executable-derived private key bytes",
+    "New Windows/Linux runs on this exact head (historical f8c1db8 CI only)",
+    "Full external HTTP content/fragment validity or blocked/unavailable URLs",
+    "Publication, tagging, pushing or deployment"
+  ],
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit",
+  "audit_scripts": [
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/install_checks.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/artifact_checks.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/verify_outputs.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/link_check.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/http_links.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rc-audit/write_record.py"
+  ]
+}

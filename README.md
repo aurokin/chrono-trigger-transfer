@@ -107,8 +107,10 @@ refusals, report details and recovery after an interrupted write.
 - To keep the destination's story and move player state instead, choose
   `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
   Automatic template selection needs a separate local save catalog.
+- Steam support is experimental research and is not supported by the CLI or
+  browser. No Steam conversion profile or native acceptance evidence is available.
 
-All [M1–M23 milestones](plans/project-completion.md) are closed. Validation includes
+All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes
 native paired saves, automated load/save/reload and targeted play, including the
 ending and DS-only return trips. The [release notes](docs/release-notes-1.0.0.md)
 state the evidence and remaining gaps; the [project status](docs/overview/project-status.md)

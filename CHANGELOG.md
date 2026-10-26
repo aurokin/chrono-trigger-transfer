@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — release candidate (October 24, 2026)
+## 1.0.0 — release candidate (updated October 26, 2026)
 
 - Add Japanese Super Famicom support with explicit SNES version selection, a
   ROM-derived kana codec, same-language Japanese DS transfer, and reported name
@@ -22,19 +22,24 @@
   wheel in the browser with Pyodide: no install, and save files never leave the
   computer. Outputs match the CLI byte for byte.
 - Warn on selected source or destination names outside the validated text
-  formats, on CLI stderr, in JSON reports and in browser summaries. Region remains
+  formats, on CLI stderr, in JSON reports and in browser summaries. Refuse a
+  DS → SNES destination whose names cannot be read in the chosen `--snes-version`;
+  suggest the alternate version when all eight names decode there. Browser file
+  controls offer the version choice and use structured signals for the fix.
+  Region remains
   unconfirmed; other regions, re-releases, revisions and ROM hacks are unverified.
 - Add European DS support from ROM comparison and native corpus/load/play evidence.
   Decode the full 16-byte DS name record and French accents. Preserve a SNES name
   that cannot represent the DS original, report it, and restore the exact name on return.
 - Add Japanese DS support from relocated ROM evidence and bilingual native continuation.
   Japanese names keep the USA SNES template spelling with a reported loss and return
-  exactly through the sidecar. Japanese Super Famicom remains unverified.
-- Supported evidence: Chrono Trigger (USA) on SNES, Chrono Trigger (USA/Europe)
+  exactly through the sidecar.
+- Supported evidence: Chrono Trigger (USA/Japan) on SNES/Super Famicom, Chrono Trigger (USA/Europe)
   (En,Fr) and Chrono Trigger (Japan) (En,Ja) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
   format. See [declared versions](data/declared_versions.json) for exact hashes
   and qualified emulator versions.
-- Complete milestones M1–M23: corpus differential comparisons, load/save/fresh
+- Complete milestones M1–M36, including Linux/macOS/Windows installed-package CI:
+  corpus differential comparisons, load/save/fresh
   reload checks, targeted gameplay through endings and DS-only return trips,
   independent reviews and hardening. The frozen offline release check records
   1,040 passes, zero failures and zero unavailable cases. These byte comparisons
@@ -42,3 +47,5 @@
   [release notes](docs/release-notes-1.0.0.md) for remaining limits.
 - Add the MIT license, distribution contents restricted to source and curated
   material, and a CLI version sourced from installed package metadata.
+- Keep Steam container and payload work experimental and unsupported: no Steam
+  CLI/browser conversion, registered profile or native acceptance evidence.

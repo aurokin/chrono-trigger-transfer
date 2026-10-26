@@ -299,6 +299,9 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   template-owned. Converted Japanese dialogue and Arena save/reload are recorded in
   [the validation](../docs/implementation/japanese-ds-validation.md) and
   `data/ds_japan_validation.json`. JP Super Famicom remains unverified.
+- [ ] **M36 Japanese Super Famicom.** Map the USA SNES evidence to the JP ROM, a JP kana name
+  codec, an explicit SNES version choice (JP and USA saves are structurally identical), native
+  JP corpus with ancestry and an independent kana save, T1/T2/T3 against all three DS versions.
 - Steam step 1 (research, Oct 25; [record](../docs/research/steam-save-format-step1.md)):
   DS-derived payload mapped across 44 decrypted saves; fresh decryption, integrity and
   loading wait on an owner executable, a key-handling decision and a Windows/Proton test

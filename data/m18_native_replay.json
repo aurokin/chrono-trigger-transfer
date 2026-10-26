@@ -1,0 +1,5747 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "task": "M18R",
+  "status": "partial; full M18 native route replay gap remains open",
+  "base_commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay",
+  "question": "plans/playthroughs.md#m18-native-identical-input-replay-october-25",
+  "summary": {
+    "routes_with_comparable_segments": [
+      5,
+      6,
+      7,
+      9
+    ],
+    "full_routes_completed": [],
+    "converter_defects_established": [],
+    "conversion_code_changed": false,
+    "routes_not_attempted": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      10
+    ]
+  },
+  "method": {
+    "native_source": "paired destination-platform corpus slot 1, independent native history",
+    "normalization": "SNES public BD/CF files select slot 3 by default. Only last-selection byte 0x1FE0 is set 2\u21920 in scratch copies. All three slot payloads are unchanged. The initial wrong-slot attempts were preserved and excluded. D3 already selects slot 1. DS originals are untouched.",
+    "inputs": "identical recorded button/frame tokens within each destination-platform pair; fixed boot; JIT disabled on DS. Adaptive navigation is recorded on converted, then its completed tokens replayed verbatim on native. No game memory edits, emulator states or player normalization.",
+    "comparison": "RAM before/after; checksum-valid game-written end save; selected save-count advance (DS capped count supported), unselected slots unchanged; fresh-process boot identity. Scripts and complete comparison records are retained in scratch.",
+    "limitations": "Independent parties, stats, bags and historical flags are deliberately retained. RNG is not equalized or proven to be the cause of a difference. An attempted divergent continuation is not a successful end save."
+  },
+  "classification": {
+    "inherited": "Byte-exact provenance from each own starting save, unchanged through the accepted segment; expected independent-player/history variance, unknown meanings retained. No claim that these are platform differences.",
+    "event_writes": "See per-case old/new values. Equal new values or equal changed bit masks on inherited values.",
+    "party_locals": "q06 and q09 locals 0x10/0x12 reproduce active slots 1/2; q07 0x22/0x24/0x26 reproduce active slots 0/1/2. Reload-only local 0x1FE resets 3\u21920 identically in both DS controls.",
+    "location": "Primary location matches between each accepted pair. SNES reload normalizes tertiary x/y/facing to primary; both native and converted do exactly the same. DS has the documented tertiary and character-byte load rewrites. Unqualified checker booleans are retained.",
+    "save_count": "Independent starting counts; each frozen checkpoint is one ordinary in-game save beyond its recorded baseline.",
+    "combat": "Parties and stats differ before combat. DS first-gear guard produces different selected commands under the same tokens; no RNG-specific or converter-defect claim."
+  },
+  "cases": [
+    {
+      "question": "M18 #5",
+      "full_route_completed": false,
+      "checkpoint": "lobby",
+      "case": {
+        "point": {
+          "id": "srm_ocean_palace_s1",
+          "counter": "0xBD",
+          "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+          "snes": {
+            "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave10-ocean_palace/chrono_trigger.srm",
+            "slot": 1,
+            "sha256": "e170e5142c3e9e45151a4b0a88d50eae18236089c7ba6edc118fab3aee598f8a",
+            "save_kind": "field"
+          },
+          "ds": {
+            "path": "local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+            "slot": 1,
+            "sha256": "3ac9baac3ae764e01ebb4ee759ce873076bb9fb5a24efa85dfff8c3b1c388412",
+            "save_kind": "field"
+          }
+        },
+        "destination": "snes",
+        "conversion_command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s31/frozen/m15-bd-ocean-palace-reloaded.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/converted.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/conversion.json"
+        ],
+        "old_session": "c/q05/snes"
+      },
+      "sessions": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/native-selected",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/converted-selected"
+      ],
+      "identical_input": {
+        "steps_including_boot": 144,
+        "core_frames": 4177,
+        "tokens_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/lobby-identical-inputs.json",
+        "tokens_sha256": "06fb3725204f629ca563ea4963b5d51cb1dac1c16cd86b60e696871aa359421d",
+        "native_equals_converted": true
+      },
+      "initial": [
+        {
+          "counter": "0xBD",
+          "locations": [
+            [
+              404,
+              10,
+              23,
+              1
+            ],
+            [
+              256,
+              90,
+              42,
+              0
+            ],
+            [
+              404,
+              10,
+              23,
+              1
+            ]
+          ],
+          "party": {
+            "active": [
+              "Crono",
+              "Marle",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ],
+            [
+              20497,
+              1
+            ]
+          ],
+          "gold": 40290,
+          "events_sha256": "d509c398f842bd1e1d8d11223de8ecafd5a491a69b4f2185daccb32ddb37fdbc",
+          "roster_hex": "000102818505040380",
+          "frame": 604
+        },
+        {
+          "counter": "0xBD",
+          "locations": [
+            [
+              404,
+              10,
+              23,
+              1
+            ],
+            [
+              256,
+              153,
+              255,
+              0
+            ],
+            [
+              404,
+              10,
+              23,
+              1
+            ]
+          ],
+          "party": {
+            "active": [
+              "Crono",
+              "Marle",
+              "Ayla"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20497,
+              1
+            ]
+          ],
+          "gold": 19883,
+          "events_sha256": "c229c426e5140167e67ea877a563915b9a64d75b19532207abac8fc2205b1675",
+          "roster_hex": "000105818504020380",
+          "frame": 604
+        }
+      ],
+      "end_ram": [
+        {
+          "counter": "0xC3",
+          "locations": [
+            [
+              404,
+              10,
+              23,
+              0
+            ],
+            [
+              256,
+              8,
+              29,
+              0
+            ],
+            [
+              404,
+              8,
+              27,
+              5
+            ]
+          ],
+          "party": {
+            "active": [
+              "Crono",
+              "Marle",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ],
+            [
+              20497,
+              1
+            ]
+          ],
+          "gold": 40290,
+          "events_sha256": "e5adae3ea2ad245125edd7d5bfbc2985fcf202a8d76d3adb06e1f823e672840a",
+          "roster_hex": "000102818505040380",
+          "frame": 4177
+        },
+        {
+          "counter": "0xC3",
+          "locations": [
+            [
+              404,
+              10,
+              23,
+              0
+            ],
+            [
+              256,
+              8,
+              29,
+              0
+            ],
+            [
+              404,
+              8,
+              27,
+              5
+            ]
+          ],
+          "party": {
+            "active": [
+              "Crono",
+              "Marle",
+              "Ayla"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20497,
+              1
+            ]
+          ],
+          "gold": 19883,
+          "events_sha256": "1f904715a3e742484f47fa5613bfcc388077cc03adbff179262f4c67bf00587e",
+          "roster_hex": "000105818504020380",
+          "frame": 4177
+        }
+      ],
+      "ram_regions": {
+        "location": {
+          "native_changed": 6,
+          "converted_changed": 6,
+          "initial_pair_differences": 2,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 2
+        },
+        "inventory": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 100,
+          "end_pair_differences": 100,
+          "new_differing_transitions": 0
+        },
+        "characters": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 274,
+          "end_pair_differences": 274,
+          "new_differing_transitions": 0
+        },
+        "roster": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 3,
+          "end_pair_differences": 3,
+          "new_differing_transitions": 0
+        },
+        "joined": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "events": {
+          "native_changed": 1,
+          "converted_changed": 1,
+          "initial_pair_differences": 71,
+          "end_pair_differences": 71,
+          "new_differing_transitions": 0
+        },
+        "gold": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 2,
+          "end_pair_differences": 2,
+          "new_differing_transitions": 0
+        },
+        "names": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 1,
+          "new_differing_transitions": 0
+        },
+        "techs": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 15,
+          "end_pair_differences": 15,
+          "new_differing_transitions": 0
+        },
+        "save_count": {
+          "native_changed": 1,
+          "converted_changed": 1,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 1,
+          "new_differing_transitions": 1
+        },
+        "locals": {
+          "native_changed": 1,
+          "converted_changed": 1,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        }
+      },
+      "event_changes": [
+        {
+          "offset": "0x000",
+          "native_before": 189,
+          "converted_before": 189,
+          "native_after": 195,
+          "converted_after": 195,
+          "classification": "same destination value after identical input; initial values may differ"
+        }
+      ],
+      "unchanged_inherited_event_differences": [
+        {
+          "offset": "0x002",
+          "native": 186,
+          "converted": 2
+        },
+        {
+          "offset": "0x003",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x004",
+          "native": 93,
+          "converted": 149
+        },
+        {
+          "offset": "0x005",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x006",
+          "native": 95,
+          "converted": 0
+        },
+        {
+          "offset": "0x007",
+          "native": 249,
+          "converted": 0
+        },
+        {
+          "offset": "0x008",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x00A",
+          "native": 248,
+          "converted": 224
+        },
+        {
+          "offset": "0x00B",
+          "native": 14,
+          "converted": 8
+        },
+        {
+          "offset": "0x00D",
+          "native": 254,
+          "converted": 0
+        },
+        {
+          "offset": "0x00E",
+          "native": 255,
+          "converted": 224
+        },
+        {
+          "offset": "0x00F",
+          "native": 131,
+          "converted": 128
+        },
+        {
+          "offset": "0x010",
+          "native": 15,
+          "converted": 14
+        },
+        {
+          "offset": "0x011",
+          "native": 120,
+          "converted": 7
+        },
+        {
+          "offset": "0x013",
+          "native": 0,
+          "converted": 24
+        },
+        {
+          "offset": "0x014",
+          "native": 224,
+          "converted": 0
+        },
+        {
+          "offset": "0x015",
+          "native": 70,
+          "converted": 0
+        },
+        {
+          "offset": "0x016",
+          "native": 224,
+          "converted": 0
+        },
+        {
+          "offset": "0x017",
+          "native": 67,
+          "converted": 78
+        },
+        {
+          "offset": "0x018",
+          "native": 9,
+          "converted": 0
+        },
+        {
+          "offset": "0x01B",
+          "native": 127,
+          "converted": 1
+        },
+        {
+          "offset": "0x01C",
+          "native": 63,
+          "converted": 0
+        },
+        {
+          "offset": "0x01E",
+          "native": 248,
+          "converted": 0
+        },
+        {
+          "offset": "0x01F",
+          "native": 67,
+          "converted": 66
+        },
+        {
+          "offset": "0x050",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x051",
+          "native": 2,
+          "converted": 3
+        },
+        {
+          "offset": "0x052",
+          "native": 6,
+          "converted": 0
+        },
+        {
+          "offset": "0x054",
+          "native": 10,
+          "converted": 14
+        },
+        {
+          "offset": "0x055",
+          "native": 132,
+          "converted": 180
+        },
+        {
+          "offset": "0x058",
+          "native": 5,
+          "converted": 37
+        },
+        {
+          "offset": "0x05A",
+          "native": 4,
+          "converted": 0
+        },
+        {
+          "offset": "0x05E",
+          "native": 0,
+          "converted": 1
+        },
+        {
+          "offset": "0x064",
+          "native": 64,
+          "converted": 4
+        },
+        {
+          "offset": "0x070",
+          "native": 33,
+          "converted": 32
+        },
+        {
+          "offset": "0x071",
+          "native": 46,
+          "converted": 41
+        },
+        {
+          "offset": "0x07A",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x0A6",
+          "native": 7,
+          "converted": 5
+        },
+        {
+          "offset": "0x0AC",
+          "native": 127,
+          "converted": 126
+        },
+        {
+          "offset": "0x0AD",
+          "native": 33,
+          "converted": 209
+        },
+        {
+          "offset": "0x0AE",
+          "native": 172,
+          "converted": 45
+        },
+        {
+          "offset": "0x0D0",
+          "native": 1,
+          "converted": 6
+        },
+        {
+          "offset": "0x0D5",
+          "native": 5,
+          "converted": 1
+        },
+        {
+          "offset": "0x0D8",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x0EC",
+          "native": 239,
+          "converted": 237
+        },
+        {
+          "offset": "0x0F4",
+          "native": 212,
+          "converted": 144
+        },
+        {
+          "offset": "0x0F6",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x0FE",
+          "native": 150,
+          "converted": 8
+        },
+        {
+          "offset": "0x0FF",
+          "native": 159,
+          "converted": 150
+        },
+        {
+          "offset": "0x142",
+          "native": 65,
+          "converted": 64
+        },
+        {
+          "offset": "0x160",
+          "native": 83,
+          "converted": 19
+        },
+        {
+          "offset": "0x166",
+          "native": 12,
+          "converted": 117
+        },
+        {
+          "offset": "0x168",
+          "native": 56,
+          "converted": 39
+        },
+        {
+          "offset": "0x16A",
+          "native": 8,
+          "converted": 12
+        },
+        {
+          "offset": "0x190",
+          "native": 71,
+          "converted": 119
+        },
+        {
+          "offset": "0x191",
+          "native": 200,
+          "converted": 205
+        },
+        {
+          "offset": "0x192",
+          "native": 255,
+          "converted": 24
+        },
+        {
+          "offset": "0x197",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x198",
+          "native": 173,
+          "converted": 31
+        },
+        {
+          "offset": "0x199",
+          "native": 190,
+          "converted": 174
+        },
+        {
+          "offset": "0x19A",
+          "native": 199,
+          "converted": 71
+        },
+        {
+          "offset": "0x19B",
+          "native": 200,
+          "converted": 128
+        },
+        {
+          "offset": "0x1A4",
+          "native": 22,
+          "converted": 0
+        },
+        {
+          "offset": "0x1A5",
+          "native": 31,
+          "converted": 1
+        },
+        {
+          "offset": "0x1AE",
+          "native": 255,
+          "converted": 183
+        },
+        {
+          "offset": "0x1D0",
+          "native": 19,
+          "converted": 3
+        },
+        {
+          "offset": "0x1D1",
+          "native": 0,
+          "converted": 16
+        },
+        {
+          "offset": "0x1D2",
+          "native": 4,
+          "converted": 0
+        },
+        {
+          "offset": "0x1D3",
+          "native": 5,
+          "converted": 0
+        },
+        {
+          "offset": "0x1F3",
+          "native": 0,
+          "converted": 16
+        }
+      ],
+      "local_differences": [],
+      "end_saves": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/native-selected/frozen/lobby.srm",
+          "sha256": "cce0c1271e6eeafbdba72a62fe043ab3bb1f87bab9ea24377e676cbb58f3cade",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 38,
+          "baseline": "input",
+          "state": {
+            "counter": "0xC3",
+            "locations": [
+              [
+                404,
+                10,
+                23,
+                0
+              ],
+              [
+                256,
+                8,
+                29,
+                0
+              ],
+              [
+                404,
+                8,
+                27,
+                5
+              ]
+            ],
+            "party": {
+              "active": [
+                "Crono",
+                "Marle",
+                "Lucca"
+              ]
+            },
+            "joined": 252,
+            "keys": [
+              [
+                20481,
+                19
+              ],
+              [
+                20482,
+                42
+              ],
+              [
+                20483,
+                31
+              ],
+              [
+                20484,
+                39
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20494,
+                1
+              ],
+              [
+                20497,
+                1
+              ]
+            ],
+            "gold": 40290,
+            "events_sha256": "e5adae3ea2ad245125edd7d5bfbc2985fcf202a8d76d3adb06e1f823e672840a",
+            "roster_hex": "000102818505040380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "ad39dbf5fa4758f6159deb8fde97d768388088b95e5e5e29119ed1d3ac5bdcba"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/converted-selected/frozen/lobby.srm",
+          "sha256": "c229fc186d8de829ff3298df2770c1936f928abf4d3740a6cff08ced91990f35",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 100,
+          "baseline": "input",
+          "state": {
+            "counter": "0xC3",
+            "locations": [
+              [
+                404,
+                10,
+                23,
+                0
+              ],
+              [
+                256,
+                8,
+                29,
+                0
+              ],
+              [
+                404,
+                8,
+                27,
+                5
+              ]
+            ],
+            "party": {
+              "active": [
+                "Crono",
+                "Marle",
+                "Ayla"
+              ]
+            },
+            "joined": 252,
+            "keys": [
+              [
+                20481,
+                16
+              ],
+              [
+                20482,
+                6
+              ],
+              [
+                20483,
+                1
+              ],
+              [
+                20484,
+                5
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20497,
+                1
+              ]
+            ],
+            "gold": 19883,
+            "events_sha256": "1f904715a3e742484f47fa5613bfcc388077cc03adbff179262f4c67bf00587e",
+            "roster_hex": "000105818504020380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "5e9e4e2dc3b206224d81c979a468ddde9d5ee99dd2b49931f72400c07ff2d75c"
+        }
+      ],
+      "reloads": [
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/native-selected-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "location",
+              "actual_differences": [
+                {
+                  "offset": 12,
+                  "saved": 8,
+                  "runtime": 10
+                },
+                {
+                  "offset": 13,
+                  "saved": 27,
+                  "runtime": 23
+                },
+                {
+                  "offset": 14,
+                  "saved": 5,
+                  "runtime": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/converted-selected-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "location",
+              "actual_differences": [
+                {
+                  "offset": 12,
+                  "saved": 8,
+                  "runtime": 10
+                },
+                {
+                  "offset": 13,
+                  "saved": 27,
+                  "runtime": 23
+                },
+                {
+                  "offset": 14,
+                  "saved": 5,
+                  "runtime": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "local_comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q05/lobby-comparison.json",
+      "runtime": [
+        {
+          "platform": "snes",
+          "port": 55920,
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "df8cd83166d449516ca925f8006ee39768aa9aa97bd79cd4240db410c1332408"
+        },
+        {
+          "platform": "snes",
+          "port": 55921,
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "7ed77f3309a7acd301155b4af901142097fd25a2ac1ceeba294cdb7306b737c6"
+        }
+      ],
+      "comparison_classification": "All initial party, equipment, bag, names, tech and gold differences remain numerically inherited; same accepted story writes. Differences of actor locals are the active party IDs. Secondary/tertiary tuples converge at the shared destination. Numeric save counts are compared against each own baseline, not by XOR.",
+      "native_slot_payloads_equal_manifest_original": true,
+      "native_container_differing_offsets": [
+        "0x1fe0"
+      ]
+    },
+    {
+      "question": "M18 #6",
+      "full_route_completed": false,
+      "checkpoint": "lookout",
+      "case": {
+        "point": {
+          "id": "srm_crono_gone_s1",
+          "counter": "0xCF",
+          "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+          "snes": {
+            "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+            "slot": 1,
+            "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+            "save_kind": "field"
+          },
+          "ds": {
+            "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+            "slot": 1,
+            "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+            "save_kind": "field"
+          }
+        },
+        "destination": "snes",
+        "conversion_command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/converted.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/conversion.json"
+        ],
+        "old_session": "c/q06/snes"
+      },
+      "sessions": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/native-final",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/converted-final"
+      ],
+      "identical_input": {
+        "steps_including_boot": 215,
+        "core_frames": 5066,
+        "tokens_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/lookout-identical-inputs.json",
+        "tokens_sha256": "ad5216082a8787c04a5eccee703b1a44f863df1ce53b9db72dec6c81c76159a9",
+        "native_equals_converted": true
+      },
+      "initial": [
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              271,
+              8,
+              8,
+              0
+            ],
+            [
+              371,
+              21,
+              10,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Robo"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "b85fa608353208626a6d9552ed72fc721fe7b77cbd1c024872eaaa550cc89290",
+          "roster_hex": "010203828105048380",
+          "frame": 604
+        },
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              0
+            ],
+            [
+              271,
+              8,
+              8,
+              0
+            ],
+            [
+              371,
+              21,
+              10,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "e9c670e3714f7e7111bd3a09d66aef32bcb6b26947a7e719b01b87c2e1e06454",
+          "roster_hex": "010502858104820380",
+          "frame": 604
+        }
+      ],
+      "end_ram": [
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              364,
+              17,
+              40,
+              3
+            ],
+            [
+              371,
+              25,
+              4,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Robo"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "01bf907c90f50b03d5b273dc74b6d69e720cd9f21960383030d3569c51ade2b6",
+          "roster_hex": "010203828105048380",
+          "frame": 5066
+        },
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              364,
+              17,
+              40,
+              3
+            ],
+            [
+              371,
+              25,
+              4,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "3ae2b2e42a18e012e0741dc4cc051d5c67f09cd76010fe807dc92ec7a94cf546",
+          "roster_hex": "010502858104820380",
+          "frame": 5066
+        }
+      ],
+      "ram_regions": {
+        "location": {
+          "native_changed": 7,
+          "converted_changed": 7,
+          "initial_pair_differences": 2,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 2
+        },
+        "inventory": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 109,
+          "end_pair_differences": 109,
+          "new_differing_transitions": 0
+        },
+        "characters": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 280,
+          "end_pair_differences": 280,
+          "new_differing_transitions": 0
+        },
+        "roster": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 6,
+          "end_pair_differences": 6,
+          "new_differing_transitions": 0
+        },
+        "joined": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "events": {
+          "native_changed": 2,
+          "converted_changed": 2,
+          "initial_pair_differences": 92,
+          "end_pair_differences": 92,
+          "new_differing_transitions": 0
+        },
+        "gold": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "names": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 1,
+          "new_differing_transitions": 0
+        },
+        "techs": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 15,
+          "end_pair_differences": 15,
+          "new_differing_transitions": 0
+        },
+        "save_count": {
+          "native_changed": 1,
+          "converted_changed": 1,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 1,
+          "new_differing_transitions": 1
+        },
+        "locals": {
+          "native_changed": 1,
+          "converted_changed": 2,
+          "initial_pair_differences": 3,
+          "end_pair_differences": 2,
+          "new_differing_transitions": 1
+        }
+      },
+      "event_changes": [
+        {
+          "offset": "0x0AF",
+          "native_before": 64,
+          "converted_before": 64,
+          "native_after": 96,
+          "converted_after": 96,
+          "classification": "same destination value after identical input; initial values may differ"
+        },
+        {
+          "offset": "0x0B3",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 64,
+          "converted_after": 64,
+          "classification": "same destination value after identical input; initial values may differ"
+        }
+      ],
+      "unchanged_inherited_event_differences": [
+        {
+          "offset": "0x002",
+          "native": 186,
+          "converted": 2
+        },
+        {
+          "offset": "0x003",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x004",
+          "native": 93,
+          "converted": 149
+        },
+        {
+          "offset": "0x005",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x006",
+          "native": 95,
+          "converted": 0
+        },
+        {
+          "offset": "0x007",
+          "native": 249,
+          "converted": 0
+        },
+        {
+          "offset": "0x008",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x00A",
+          "native": 248,
+          "converted": 224
+        },
+        {
+          "offset": "0x00B",
+          "native": 14,
+          "converted": 8
+        },
+        {
+          "offset": "0x00D",
+          "native": 254,
+          "converted": 0
+        },
+        {
+          "offset": "0x00E",
+          "native": 255,
+          "converted": 224
+        },
+        {
+          "offset": "0x00F",
+          "native": 131,
+          "converted": 128
+        },
+        {
+          "offset": "0x010",
+          "native": 15,
+          "converted": 14
+        },
+        {
+          "offset": "0x011",
+          "native": 120,
+          "converted": 7
+        },
+        {
+          "offset": "0x013",
+          "native": 0,
+          "converted": 24
+        },
+        {
+          "offset": "0x014",
+          "native": 224,
+          "converted": 0
+        },
+        {
+          "offset": "0x015",
+          "native": 70,
+          "converted": 0
+        },
+        {
+          "offset": "0x016",
+          "native": 224,
+          "converted": 0
+        },
+        {
+          "offset": "0x017",
+          "native": 67,
+          "converted": 78
+        },
+        {
+          "offset": "0x018",
+          "native": 9,
+          "converted": 0
+        },
+        {
+          "offset": "0x01B",
+          "native": 127,
+          "converted": 1
+        },
+        {
+          "offset": "0x01C",
+          "native": 127,
+          "converted": 0
+        },
+        {
+          "offset": "0x01D",
+          "native": 95,
+          "converted": 65
+        },
+        {
+          "offset": "0x01E",
+          "native": 248,
+          "converted": 0
+        },
+        {
+          "offset": "0x01F",
+          "native": 67,
+          "converted": 66
+        },
+        {
+          "offset": "0x050",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x051",
+          "native": 2,
+          "converted": 3
+        },
+        {
+          "offset": "0x052",
+          "native": 6,
+          "converted": 0
+        },
+        {
+          "offset": "0x054",
+          "native": 10,
+          "converted": 14
+        },
+        {
+          "offset": "0x055",
+          "native": 132,
+          "converted": 180
+        },
+        {
+          "offset": "0x058",
+          "native": 5,
+          "converted": 37
+        },
+        {
+          "offset": "0x05A",
+          "native": 4,
+          "converted": 0
+        },
+        {
+          "offset": "0x05E",
+          "native": 0,
+          "converted": 1
+        },
+        {
+          "offset": "0x064",
+          "native": 64,
+          "converted": 4
+        },
+        {
+          "offset": "0x070",
+          "native": 33,
+          "converted": 32
+        },
+        {
+          "offset": "0x071",
+          "native": 46,
+          "converted": 41
+        },
+        {
+          "offset": "0x07A",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x0A6",
+          "native": 7,
+          "converted": 5
+        },
+        {
+          "offset": "0x0AC",
+          "native": 127,
+          "converted": 126
+        },
+        {
+          "offset": "0x0AD",
+          "native": 33,
+          "converted": 209
+        },
+        {
+          "offset": "0x0AE",
+          "native": 172,
+          "converted": 45
+        },
+        {
+          "offset": "0x0B7",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x0BC",
+          "native": 104,
+          "converted": 100
+        },
+        {
+          "offset": "0x0BD",
+          "native": 24,
+          "converted": 23
+        },
+        {
+          "offset": "0x0BE",
+          "native": 153,
+          "converted": 173
+        },
+        {
+          "offset": "0x0BF",
+          "native": 133,
+          "converted": 129
+        },
+        {
+          "offset": "0x0C0",
+          "native": 100,
+          "converted": 98
+        },
+        {
+          "offset": "0x0C1",
+          "native": 36,
+          "converted": 69
+        },
+        {
+          "offset": "0x0C2",
+          "native": 153,
+          "converted": 172
+        },
+        {
+          "offset": "0x0C3",
+          "native": 142,
+          "converted": 126
+        },
+        {
+          "offset": "0x0C4",
+          "native": 101,
+          "converted": 96
+        },
+        {
+          "offset": "0x0C5",
+          "native": 54,
+          "converted": 31
+        },
+        {
+          "offset": "0x0C6",
+          "native": 152,
+          "converted": 164
+        },
+        {
+          "offset": "0x0C8",
+          "native": 2,
+          "converted": 5
+        },
+        {
+          "offset": "0x0C9",
+          "native": 3,
+          "converted": 2
+        },
+        {
+          "offset": "0x0CA",
+          "native": 74,
+          "converted": 177
+        },
+        {
+          "offset": "0x0D0",
+          "native": 1,
+          "converted": 6
+        },
+        {
+          "offset": "0x0D1",
+          "native": 0,
+          "converted": 128
+        },
+        {
+          "offset": "0x0D5",
+          "native": 5,
+          "converted": 1
+        },
+        {
+          "offset": "0x0D8",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x0EC",
+          "native": 239,
+          "converted": 237
+        },
+        {
+          "offset": "0x0F4",
+          "native": 212,
+          "converted": 144
+        },
+        {
+          "offset": "0x0F6",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x0F8",
+          "native": 3,
+          "converted": 17
+        },
+        {
+          "offset": "0x0FE",
+          "native": 150,
+          "converted": 8
+        },
+        {
+          "offset": "0x0FF",
+          "native": 159,
+          "converted": 150
+        },
+        {
+          "offset": "0x142",
+          "native": 65,
+          "converted": 64
+        },
+        {
+          "offset": "0x14A",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x160",
+          "native": 83,
+          "converted": 19
+        },
+        {
+          "offset": "0x163",
+          "native": 23,
+          "converted": 15
+        },
+        {
+          "offset": "0x166",
+          "native": 12,
+          "converted": 117
+        },
+        {
+          "offset": "0x168",
+          "native": 56,
+          "converted": 39
+        },
+        {
+          "offset": "0x16A",
+          "native": 8,
+          "converted": 12
+        },
+        {
+          "offset": "0x190",
+          "native": 71,
+          "converted": 119
+        },
+        {
+          "offset": "0x191",
+          "native": 200,
+          "converted": 205
+        },
+        {
+          "offset": "0x192",
+          "native": 255,
+          "converted": 24
+        },
+        {
+          "offset": "0x197",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x198",
+          "native": 173,
+          "converted": 31
+        },
+        {
+          "offset": "0x199",
+          "native": 190,
+          "converted": 174
+        },
+        {
+          "offset": "0x19A",
+          "native": 199,
+          "converted": 71
+        },
+        {
+          "offset": "0x19B",
+          "native": 200,
+          "converted": 128
+        },
+        {
+          "offset": "0x1A4",
+          "native": 22,
+          "converted": 0
+        },
+        {
+          "offset": "0x1A5",
+          "native": 31,
+          "converted": 1
+        },
+        {
+          "offset": "0x1AE",
+          "native": 255,
+          "converted": 183
+        },
+        {
+          "offset": "0x1D0",
+          "native": 19,
+          "converted": 3
+        },
+        {
+          "offset": "0x1D1",
+          "native": 0,
+          "converted": 16
+        },
+        {
+          "offset": "0x1D2",
+          "native": 4,
+          "converted": 0
+        },
+        {
+          "offset": "0x1D3",
+          "native": 5,
+          "converted": 0
+        },
+        {
+          "offset": "0x1DF",
+          "native": 112,
+          "converted": 100
+        },
+        {
+          "offset": "0x1F3",
+          "native": 0,
+          "converted": 16
+        }
+      ],
+      "local_differences": [
+        {
+          "offset": "0x10",
+          "native": 2,
+          "converted": 5
+        },
+        {
+          "offset": "0x12",
+          "native": 3,
+          "converted": 2
+        }
+      ],
+      "end_saves": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/native-final/frozen/lookout.srm",
+          "sha256": "0db8963d3385838ac0bb5924c6fda241684927305487960d6dcc73ad8208dc21",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 43,
+          "baseline": "before-lookout",
+          "state": {
+            "counter": "0xCF",
+            "locations": [
+              [
+                371,
+                21,
+                10,
+                2
+              ],
+              [
+                364,
+                17,
+                40,
+                3
+              ],
+              [
+                371,
+                25,
+                4,
+                0
+              ]
+            ],
+            "party": {
+              "active": [
+                "Marle",
+                "Lucca",
+                "Robo"
+              ]
+            },
+            "joined": 252,
+            "keys": [
+              [
+                20481,
+                19
+              ],
+              [
+                20482,
+                42
+              ],
+              [
+                20483,
+                31
+              ],
+              [
+                20484,
+                39
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20494,
+                1
+              ]
+            ],
+            "gold": 0,
+            "events_sha256": "01bf907c90f50b03d5b273dc74b6d69e720cd9f21960383030d3569c51ade2b6",
+            "roster_hex": "010203828105048380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "ced3f3e3f289f1877b964b3c8b82e99a688da3b1ad93f3028b0d522bc42090a2"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/converted-final/frozen/lookout.srm",
+          "sha256": "70989c092be113ab8ca0db811efa04942c061601f0c2d49a7b033f1f9ca10884",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 101,
+          "baseline": "before-lookout",
+          "state": {
+            "counter": "0xCF",
+            "locations": [
+              [
+                371,
+                21,
+                10,
+                2
+              ],
+              [
+                364,
+                17,
+                40,
+                3
+              ],
+              [
+                371,
+                25,
+                4,
+                0
+              ]
+            ],
+            "party": {
+              "active": [
+                "Marle",
+                "Ayla",
+                "Lucca"
+              ]
+            },
+            "joined": 252,
+            "keys": [
+              [
+                20481,
+                16
+              ],
+              [
+                20482,
+                6
+              ],
+              [
+                20483,
+                1
+              ],
+              [
+                20484,
+                5
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ]
+            ],
+            "gold": 0,
+            "events_sha256": "3ae2b2e42a18e012e0741dc4cc051d5c67f09cd76010fe807dc92ec7a94cf546",
+            "roster_hex": "010502858104820380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "8127086100c96b3a2442b14f855fb7ef7eff15dcc6a6b84098d0b8b250dc1d42"
+        }
+      ],
+      "reloads": [
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/native-final-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "location",
+              "actual_differences": [
+                {
+                  "offset": 12,
+                  "saved": 25,
+                  "runtime": 21
+                },
+                {
+                  "offset": 13,
+                  "saved": 4,
+                  "runtime": 10
+                },
+                {
+                  "offset": 14,
+                  "saved": 0,
+                  "runtime": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/converted-final-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "location",
+              "actual_differences": [
+                {
+                  "offset": 12,
+                  "saved": 25,
+                  "runtime": 21
+                },
+                {
+                  "offset": 13,
+                  "saved": 4,
+                  "runtime": 10
+                },
+                {
+                  "offset": 14,
+                  "saved": 0,
+                  "runtime": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "local_comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q06/lookout-comparison.json",
+      "runtime": [
+        {
+          "platform": "snes",
+          "port": 55922,
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "c67010e1838f94bf60601ceb1b88b68d3f9f7bd8857c91ae78e87be068b7021d"
+        },
+        {
+          "platform": "snes",
+          "port": 55923,
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "d193a34c0383be86989c1bd2078ff0777056a56b91b2757b075d09327b4072ff"
+        }
+      ],
+      "comparison_classification": "All initial party, equipment, bag, names, tech and gold differences remain numerically inherited; same accepted story writes. Differences of actor locals are the active party IDs. Secondary/tertiary tuples converge at the shared destination. Numeric save counts are compared against each own baseline, not by XOR.",
+      "native_slot_payloads_equal_manifest_original": true,
+      "native_container_differing_offsets": [
+        "0x1fe0"
+      ]
+    },
+    {
+      "question": "M18 #7",
+      "full_route_completed": false,
+      "checkpoint": "eot",
+      "case": {
+        "point": {
+          "id": "enhasa_thetimeegg_s1",
+          "counter": "0xD3",
+          "provenance": "public: fantasyanime.com/squaresoft/ctsaves-enhasa.htm (Jackie's chapter saves, all secrets gathered); M15 native DS playthrough",
+          "snes": {
+            "path": "local-data/corpus/incoming/fantasyanime-enhasa/files/ctjackie24-TheTimeEgg/24 - The Time Egg.srm",
+            "slot": 1,
+            "sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
+            "save_kind": "world"
+          },
+          "ds": {
+            "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+            "slot": 1,
+            "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+            "save_kind": "world"
+          }
+        },
+        "destination": "snes",
+        "conversion_command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/conversion.json"
+        ],
+        "old_session": "d/q07/snes"
+      },
+      "sessions": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-selected",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted-selected"
+      ],
+      "identical_input": {
+        "steps_including_boot": 196,
+        "core_frames": 7716,
+        "tokens_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/eot-identical-inputs.json",
+        "tokens_sha256": "8172c0cc1d41d4891b5bb5a586109ce30a2c617cdadd0a152ef7161af2e6b934",
+        "native_equals_converted": true
+      },
+      "initial": [
+        {
+          "counter": "0xD3",
+          "locations": [
+            [
+              502,
+              145,
+              51,
+              1
+            ],
+            [
+              426,
+              39,
+              31,
+              0
+            ],
+            [
+              426,
+              40,
+              29,
+              4
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Magus"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              99
+            ],
+            [
+              20482,
+              92
+            ],
+            [
+              20483,
+              47
+            ],
+            [
+              20484,
+              92
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 166151,
+          "events_sha256": "1476e891103e15006be96e2bd12778234c7b480b85c0e2b1dd6e83efb2ef7297",
+          "roster_hex": "010206048184030580",
+          "frame": 604
+        },
+        {
+          "counter": "0xD3",
+          "locations": [
+            [
+              502,
+              145,
+              51,
+              1
+            ],
+            [
+              428,
+              7,
+              31,
+              0
+            ],
+            [
+              428,
+              7,
+              10,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Magus",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 47233,
+          "events_sha256": "ef99ce67f7eef25474e3aa5fe1355af90daa1e46ce08f958af2d54f951a9a881",
+          "roster_hex": "060502018104820380",
+          "frame": 604
+        }
+      ],
+      "end_ram": [
+        {
+          "counter": "0xD4",
+          "locations": [
+            [
+              464,
+              24,
+              22,
+              0
+            ],
+            [
+              473,
+              7,
+              249,
+              0
+            ],
+            [
+              464,
+              38,
+              22,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Magus"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              99
+            ],
+            [
+              20482,
+              92
+            ],
+            [
+              20483,
+              47
+            ],
+            [
+              20484,
+              92
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 166151,
+          "events_sha256": "e0c5aa9a6cbaffbf0416bf41b7e86c9f58fb45df9b7e0b7beb3034bb71bf4e95",
+          "roster_hex": "010206048184030580",
+          "frame": 7716
+        },
+        {
+          "counter": "0xD4",
+          "locations": [
+            [
+              464,
+              24,
+              22,
+              0
+            ],
+            [
+              473,
+              7,
+              249,
+              0
+            ],
+            [
+              464,
+              38,
+              22,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Magus",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 47233,
+          "events_sha256": "0a9bde13f9678be2c2bda0d0e8a7ff45c477d88d4020e0f721ff4caeebe16712",
+          "roster_hex": "060502018104820380",
+          "frame": 7716
+        }
+      ],
+      "ram_regions": {
+        "location": {
+          "native_changed": 11,
+          "converted_changed": 10,
+          "initial_pair_differences": 6,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 6
+        },
+        "inventory": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 75,
+          "end_pair_differences": 75,
+          "new_differing_transitions": 0
+        },
+        "characters": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 312,
+          "end_pair_differences": 312,
+          "new_differing_transitions": 0
+        },
+        "roster": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 7,
+          "end_pair_differences": 7,
+          "new_differing_transitions": 0
+        },
+        "joined": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "events": {
+          "native_changed": 6,
+          "converted_changed": 6,
+          "initial_pair_differences": 119,
+          "end_pair_differences": 118,
+          "new_differing_transitions": 1
+        },
+        "gold": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 3,
+          "end_pair_differences": 3,
+          "new_differing_transitions": 0
+        },
+        "names": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "techs": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 33,
+          "end_pair_differences": 33,
+          "new_differing_transitions": 0
+        },
+        "save_count": {
+          "native_changed": 1,
+          "converted_changed": 1,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 1,
+          "new_differing_transitions": 1
+        },
+        "locals": {
+          "native_changed": 6,
+          "converted_changed": 6,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 3,
+          "new_differing_transitions": 3
+        }
+      },
+      "event_changes": [
+        {
+          "offset": "0x000",
+          "native_before": 211,
+          "converted_before": 211,
+          "native_after": 212,
+          "converted_after": 212,
+          "classification": "same destination value after identical input; initial values may differ"
+        },
+        {
+          "offset": "0x0AB",
+          "native_before": 64,
+          "converted_before": 64,
+          "native_after": 192,
+          "converted_after": 192,
+          "classification": "same destination value after identical input; initial values may differ"
+        },
+        {
+          "offset": "0x0CC",
+          "native_before": 1,
+          "converted_before": 0,
+          "native_after": 7,
+          "converted_after": 6,
+          "classification": "same XOR mask, different inherited low bit retained"
+        },
+        {
+          "offset": "0x0CD",
+          "native_before": 1,
+          "converted_before": 9,
+          "native_after": 6,
+          "converted_after": 6,
+          "classification": "same destination value after identical input; initial values may differ"
+        },
+        {
+          "offset": "0x1CF",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 128,
+          "converted_after": 128,
+          "classification": "same destination value after identical input; initial values may differ"
+        },
+        {
+          "offset": "0x1F7",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 30,
+          "converted_after": 30,
+          "classification": "same destination value after identical input; initial values may differ"
+        }
+      ],
+      "unchanged_inherited_event_differences": [
+        {
+          "offset": "0x001",
+          "native": 12,
+          "converted": 0
+        },
+        {
+          "offset": "0x002",
+          "native": 254,
+          "converted": 2
+        },
+        {
+          "offset": "0x003",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x004",
+          "native": 253,
+          "converted": 149
+        },
+        {
+          "offset": "0x005",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x006",
+          "native": 127,
+          "converted": 0
+        },
+        {
+          "offset": "0x007",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x008",
+          "native": 223,
+          "converted": 0
+        },
+        {
+          "offset": "0x00A",
+          "native": 248,
+          "converted": 224
+        },
+        {
+          "offset": "0x00B",
+          "native": 14,
+          "converted": 8
+        },
+        {
+          "offset": "0x00D",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x00E",
+          "native": 255,
+          "converted": 224
+        },
+        {
+          "offset": "0x00F",
+          "native": 195,
+          "converted": 128
+        },
+        {
+          "offset": "0x010",
+          "native": 127,
+          "converted": 14
+        },
+        {
+          "offset": "0x011",
+          "native": 127,
+          "converted": 7
+        },
+        {
+          "offset": "0x014",
+          "native": 224,
+          "converted": 0
+        },
+        {
+          "offset": "0x015",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x016",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x017",
+          "native": 111,
+          "converted": 78
+        },
+        {
+          "offset": "0x018",
+          "native": 15,
+          "converted": 0
+        },
+        {
+          "offset": "0x01B",
+          "native": 255,
+          "converted": 1
+        },
+        {
+          "offset": "0x01C",
+          "native": 255,
+          "converted": 0
+        },
+        {
+          "offset": "0x01D",
+          "native": 95,
+          "converted": 65
+        },
+        {
+          "offset": "0x01E",
+          "native": 248,
+          "converted": 0
+        },
+        {
+          "offset": "0x01F",
+          "native": 71,
+          "converted": 66
+        },
+        {
+          "offset": "0x051",
+          "native": 0,
+          "converted": 3
+        },
+        {
+          "offset": "0x052",
+          "native": 200,
+          "converted": 0
+        },
+        {
+          "offset": "0x054",
+          "native": 9,
+          "converted": 14
+        },
+        {
+          "offset": "0x055",
+          "native": 132,
+          "converted": 180
+        },
+        {
+          "offset": "0x058",
+          "native": 101,
+          "converted": 37
+        },
+        {
+          "offset": "0x05A",
+          "native": 4,
+          "converted": 0
+        },
+        {
+          "offset": "0x05D",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x063",
+          "native": 238,
+          "converted": 174
+        },
+        {
+          "offset": "0x064",
+          "native": 0,
+          "converted": 4
+        },
+        {
+          "offset": "0x070",
+          "native": 35,
+          "converted": 32
+        },
+        {
+          "offset": "0x071",
+          "native": 110,
+          "converted": 41
+        },
+        {
+          "offset": "0x07A",
+          "native": 3,
+          "converted": 0
+        },
+        {
+          "offset": "0x0A0",
+          "native": 60,
+          "converted": 32
+        },
+        {
+          "offset": "0x0A1",
+          "native": 51,
+          "converted": 35
+        },
+        {
+          "offset": "0x0A3",
+          "native": 254,
+          "converted": 126
+        },
+        {
+          "offset": "0x0A4",
+          "native": 193,
+          "converted": 65
+        },
+        {
+          "offset": "0x0A6",
+          "native": 7,
+          "converted": 5
+        },
+        {
+          "offset": "0x0A9",
+          "native": 126,
+          "converted": 30
+        },
+        {
+          "offset": "0x0AC",
+          "native": 127,
+          "converted": 126
+        },
+        {
+          "offset": "0x0AD",
+          "native": 221,
+          "converted": 209
+        },
+        {
+          "offset": "0x0AE",
+          "native": 237,
+          "converted": 45
+        },
+        {
+          "offset": "0x0BA",
+          "native": 230,
+          "converted": 134
+        },
+        {
+          "offset": "0x0BB",
+          "native": 138,
+          "converted": 130
+        },
+        {
+          "offset": "0x0BC",
+          "native": 102,
+          "converted": 100
+        },
+        {
+          "offset": "0x0BD",
+          "native": 24,
+          "converted": 23
+        },
+        {
+          "offset": "0x0BE",
+          "native": 162,
+          "converted": 173
+        },
+        {
+          "offset": "0x0BF",
+          "native": 139,
+          "converted": 129
+        },
+        {
+          "offset": "0x0C0",
+          "native": 105,
+          "converted": 98
+        },
+        {
+          "offset": "0x0C1",
+          "native": 39,
+          "converted": 69
+        },
+        {
+          "offset": "0x0C2",
+          "native": 163,
+          "converted": 172
+        },
+        {
+          "offset": "0x0C3",
+          "native": 132,
+          "converted": 126
+        },
+        {
+          "offset": "0x0C4",
+          "native": 115,
+          "converted": 96
+        },
+        {
+          "offset": "0x0C5",
+          "native": 64,
+          "converted": 31
+        },
+        {
+          "offset": "0x0C6",
+          "native": 179,
+          "converted": 164
+        },
+        {
+          "offset": "0x0C8",
+          "native": 2,
+          "converted": 5
+        },
+        {
+          "offset": "0x0C9",
+          "native": 4,
+          "converted": 2
+        },
+        {
+          "offset": "0x0CA",
+          "native": 145,
+          "converted": 177
+        },
+        {
+          "offset": "0x0CB",
+          "native": 52,
+          "converted": 176
+        },
+        {
+          "offset": "0x0D1",
+          "native": 250,
+          "converted": 149
+        },
+        {
+          "offset": "0x0D3",
+          "native": 252,
+          "converted": 204
+        },
+        {
+          "offset": "0x0D4",
+          "native": 191,
+          "converted": 141
+        },
+        {
+          "offset": "0x0D5",
+          "native": 23,
+          "converted": 1
+        },
+        {
+          "offset": "0x0D6",
+          "native": 80,
+          "converted": 64
+        },
+        {
+          "offset": "0x0D7",
+          "native": 7,
+          "converted": 4
+        },
+        {
+          "offset": "0x0D8",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x0D9",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x0DC",
+          "native": 4,
+          "converted": 0
+        },
+        {
+          "offset": "0x0E1",
+          "native": 98,
+          "converted": 2
+        },
+        {
+          "offset": "0x0E2",
+          "native": 3,
+          "converted": 0
+        },
+        {
+          "offset": "0x0EC",
+          "native": 239,
+          "converted": 237
+        },
+        {
+          "offset": "0x0EE",
+          "native": 143,
+          "converted": 139
+        },
+        {
+          "offset": "0x0F2",
+          "native": 3,
+          "converted": 0
+        },
+        {
+          "offset": "0x0F3",
+          "native": 248,
+          "converted": 240
+        },
+        {
+          "offset": "0x0F4",
+          "native": 188,
+          "converted": 144
+        },
+        {
+          "offset": "0x0F5",
+          "native": 8,
+          "converted": 0
+        },
+        {
+          "offset": "0x0F6",
+          "native": 24,
+          "converted": 0
+        },
+        {
+          "offset": "0x0F7",
+          "native": 2,
+          "converted": 0
+        },
+        {
+          "offset": "0x0F8",
+          "native": 5,
+          "converted": 17
+        },
+        {
+          "offset": "0x0FE",
+          "native": 246,
+          "converted": 8
+        },
+        {
+          "offset": "0x0FF",
+          "native": 151,
+          "converted": 150
+        },
+        {
+          "offset": "0x130",
+          "native": 216,
+          "converted": 0
+        },
+        {
+          "offset": "0x131",
+          "native": 3,
+          "converted": 0
+        },
+        {
+          "offset": "0x136",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x140",
+          "native": 127,
+          "converted": 1
+        },
+        {
+          "offset": "0x142",
+          "native": 81,
+          "converted": 64
+        },
+        {
+          "offset": "0x144",
+          "native": 58,
+          "converted": 2
+        },
+        {
+          "offset": "0x14A",
+          "native": 96,
+          "converted": 0
+        },
+        {
+          "offset": "0x162",
+          "native": 247,
+          "converted": 255
+        },
+        {
+          "offset": "0x163",
+          "native": 31,
+          "converted": 15
+        },
+        {
+          "offset": "0x166",
+          "native": 1,
+          "converted": 117
+        },
+        {
+          "offset": "0x168",
+          "native": 9,
+          "converted": 39
+        },
+        {
+          "offset": "0x16A",
+          "native": 3,
+          "converted": 12
+        },
+        {
+          "offset": "0x16C",
+          "native": 3,
+          "converted": 1
+        },
+        {
+          "offset": "0x190",
+          "native": 71,
+          "converted": 119
+        },
+        {
+          "offset": "0x191",
+          "native": 200,
+          "converted": 205
+        },
+        {
+          "offset": "0x192",
+          "native": 255,
+          "converted": 24
+        },
+        {
+          "offset": "0x198",
+          "native": 159,
+          "converted": 31
+        },
+        {
+          "offset": "0x199",
+          "native": 190,
+          "converted": 174
+        },
+        {
+          "offset": "0x19A",
+          "native": 70,
+          "converted": 71
+        },
+        {
+          "offset": "0x19B",
+          "native": 200,
+          "converted": 128
+        },
+        {
+          "offset": "0x19C",
+          "native": 47,
+          "converted": 40
+        },
+        {
+          "offset": "0x1A0",
+          "native": 77,
+          "converted": 72
+        },
+        {
+          "offset": "0x1A2",
+          "native": 53,
+          "converted": 1
+        },
+        {
+          "offset": "0x1A4",
+          "native": 54,
+          "converted": 0
+        },
+        {
+          "offset": "0x1A5",
+          "native": 31,
+          "converted": 1
+        },
+        {
+          "offset": "0x1AE",
+          "native": 255,
+          "converted": 183
+        },
+        {
+          "offset": "0x1D1",
+          "native": 216,
+          "converted": 16
+        },
+        {
+          "offset": "0x1D2",
+          "native": 131,
+          "converted": 0
+        },
+        {
+          "offset": "0x1D3",
+          "native": 13,
+          "converted": 0
+        },
+        {
+          "offset": "0x1F3",
+          "native": 0,
+          "converted": 16
+        }
+      ],
+      "local_differences": [
+        {
+          "offset": "0x22",
+          "native": 1,
+          "converted": 6
+        },
+        {
+          "offset": "0x24",
+          "native": 2,
+          "converted": 5
+        },
+        {
+          "offset": "0x26",
+          "native": 6,
+          "converted": 2
+        }
+      ],
+      "end_saves": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-selected/frozen/eot.srm",
+          "sha256": "17713a5386ee032ebe1c097ccdbfe67e8004b93a07e26e1bf4336da10b204b9c",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 50,
+          "baseline": "input",
+          "state": {
+            "counter": "0xD4",
+            "locations": [
+              [
+                464,
+                24,
+                22,
+                0
+              ],
+              [
+                473,
+                7,
+                249,
+                0
+              ],
+              [
+                464,
+                38,
+                22,
+                2
+              ]
+            ],
+            "party": {
+              "active": [
+                "Marle",
+                "Lucca",
+                "Magus"
+              ]
+            },
+            "joined": 254,
+            "keys": [
+              [
+                20481,
+                99
+              ],
+              [
+                20482,
+                92
+              ],
+              [
+                20483,
+                47
+              ],
+              [
+                20484,
+                92
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20494,
+                1
+              ]
+            ],
+            "gold": 166151,
+            "events_sha256": "e0c5aa9a6cbaffbf0416bf41b7e86c9f58fb45df9b7e0b7beb3034bb71bf4e95",
+            "roster_hex": "010206048184030580"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "2cd89f25f4b4acef31e6e5aa387d30d54c0f2c7f1cebf1e51386ffe6500fa759"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted-selected/frozen/eot.srm",
+          "sha256": "5f1451983e7a8246e9615b272e49d5c2d39ddb02ecf67dcc2bb1f25f2895cb41",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 100,
+          "baseline": "input",
+          "state": {
+            "counter": "0xD4",
+            "locations": [
+              [
+                464,
+                24,
+                22,
+                0
+              ],
+              [
+                473,
+                7,
+                249,
+                0
+              ],
+              [
+                464,
+                38,
+                22,
+                2
+              ]
+            ],
+            "party": {
+              "active": [
+                "Magus",
+                "Ayla",
+                "Lucca"
+              ]
+            },
+            "joined": 254,
+            "keys": [
+              [
+                20481,
+                16
+              ],
+              [
+                20482,
+                6
+              ],
+              [
+                20483,
+                1
+              ],
+              [
+                20484,
+                5
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ]
+            ],
+            "gold": 47233,
+            "events_sha256": "0a9bde13f9678be2c2bda0d0e8a7ff45c477d88d4020e0f721ff4caeebe16712",
+            "roster_hex": "060502018104820380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "26c56e1c9e6939b316fd09106a4e15ab0d74f9797a61d9d8cef5df3d1cc6fcf8"
+        }
+      ],
+      "reloads": [
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-eot-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "location",
+              "actual_differences": [
+                {
+                  "offset": 12,
+                  "saved": 38,
+                  "runtime": 24
+                },
+                {
+                  "offset": 14,
+                  "saved": 2,
+                  "runtime": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted-eot-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "location",
+              "actual_differences": [
+                {
+                  "offset": 12,
+                  "saved": 38,
+                  "runtime": 24
+                },
+                {
+                  "offset": 14,
+                  "saved": 2,
+                  "runtime": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "local_comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/eot-comparison.json",
+      "runtime": [
+        {
+          "platform": "snes",
+          "port": 55924,
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71"
+        },
+        {
+          "platform": "snes",
+          "port": 55925,
+          "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+          "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "6724daaad5bb97552fd992ab0f51aa225897422bc1e91c04cd3e8a410484b180"
+        }
+      ],
+      "comparison_classification": "All initial party, equipment, bag, names, tech and gold differences remain numerically inherited; same accepted story writes. Differences of actor locals are the active party IDs. Secondary/tertiary tuples converge at the shared destination. Numeric save counts are compared against each own baseline, not by XOR.",
+      "native_slot_payloads_equal_manifest_original": true,
+      "native_container_differing_offsets": []
+    },
+    {
+      "question": "M18 #9",
+      "full_route_completed": false,
+      "checkpoint": "cell-save",
+      "case": {
+        "point": {
+          "id": "srm_crono_gone_s1",
+          "counter": "0xCF",
+          "provenance": "public: fantasyanime.com/squaresoft/ctsaves-srm.htm (one SNES playthrough, labelled not fully leveled); M15 native DS playthrough",
+          "snes": {
+            "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+            "slot": 1,
+            "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+            "save_kind": "field"
+          },
+          "ds": {
+            "path": "local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+            "slot": 1,
+            "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+            "save_kind": "field"
+          }
+        },
+        "destination": "ds",
+        "conversion_command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "snes-to-ds",
+          "--snes",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+          "--snes-slot",
+          "1",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+          "--ds-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/converted.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/conversion.json"
+        ],
+        "old_session": "e/q09/ds"
+      },
+      "sessions": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/native-final",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/converted-final"
+      ],
+      "identical_input": {
+        "steps_including_boot": 170,
+        "core_frames": 5269,
+        "tokens_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/cell-save-identical-inputs.json",
+        "tokens_sha256": "9e4c414fb1ad1e2296ea2f3787474ec9b71c0e46457fb2d7877e88b4766716ec",
+        "native_equals_converted": true
+      },
+      "initial": [
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              0
+            ],
+            [
+              271,
+              8,
+              8,
+              0
+            ],
+            [
+              371,
+              21,
+              10,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "cc49cdba9d67e79c5f24860202024ee49a84c2acf0759a8011fb1dab7570971b",
+          "roster_hex": "010502858104820380",
+          "frame": 2224
+        },
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              271,
+              8,
+              8,
+              0
+            ],
+            [
+              371,
+              21,
+              10,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Robo"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "abb6886f8d329dfbab4228ae3b2cc22c0eea42f1651946423d479038e7185409",
+          "roster_hex": "010203828105048380",
+          "frame": 2224
+        }
+      ],
+      "end_ram": [
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              364,
+              17,
+              40,
+              3
+            ],
+            [
+              371,
+              25,
+              4,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "368379a571734ebbb482992d4cda9593d3788991a04eacffc5cb570bd96d8079",
+          "roster_hex": "010502858104820380",
+          "frame": 5269
+        },
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              364,
+              17,
+              40,
+              3
+            ],
+            [
+              371,
+              25,
+              4,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Robo"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "bd46e56290e172c9012f51c57bcd87b466e4f9c180a0152320a82bacea4c2bae",
+          "roster_hex": "010203828105048380",
+          "frame": 5269
+        }
+      ],
+      "ram_regions": {
+        "events": {
+          "native_changed": 2,
+          "converted_changed": 2,
+          "initial_pair_differences": 84,
+          "end_pair_differences": 84,
+          "new_differing_transitions": 0
+        },
+        "locals": {
+          "native_changed": 2,
+          "converted_changed": 1,
+          "initial_pair_differences": 3,
+          "end_pair_differences": 2,
+          "new_differing_transitions": 1
+        },
+        "location_primary": {
+          "native_changed": 1,
+          "converted_changed": 0,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 1
+        },
+        "location_secondary": {
+          "native_changed": 4,
+          "converted_changed": 4,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "location_tertiary": {
+          "native_changed": 2,
+          "converted_changed": 3,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 1
+        },
+        "roster_joined": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 6,
+          "end_pair_differences": 6,
+          "new_differing_transitions": 0
+        },
+        "inventory": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 114,
+          "end_pair_differences": 114,
+          "new_differing_transitions": 0
+        },
+        "keys": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 16,
+          "end_pair_differences": 16,
+          "new_differing_transitions": 0
+        },
+        "gold": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "characters": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 195,
+          "end_pair_differences": 195,
+          "new_differing_transitions": 0
+        },
+        "names": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 64,
+          "end_pair_differences": 64,
+          "new_differing_transitions": 0
+        },
+        "techs": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 15,
+          "end_pair_differences": 15,
+          "new_differing_transitions": 0
+        }
+      },
+      "event_changes": [
+        {
+          "offset": "0x0AF",
+          "native_before": 64,
+          "converted_before": 64,
+          "native_after": 96,
+          "converted_after": 96,
+          "classification": "same destination value after identical input; initial values may differ"
+        },
+        {
+          "offset": "0x0B3",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 64,
+          "converted_after": 64,
+          "classification": "same destination value after identical input; initial values may differ"
+        }
+      ],
+      "unchanged_inherited_event_differences": [
+        {
+          "offset": "0x002",
+          "native": 2,
+          "converted": 186
+        },
+        {
+          "offset": "0x003",
+          "native": 0,
+          "converted": 255
+        },
+        {
+          "offset": "0x004",
+          "native": 149,
+          "converted": 93
+        },
+        {
+          "offset": "0x005",
+          "native": 0,
+          "converted": 255
+        },
+        {
+          "offset": "0x006",
+          "native": 0,
+          "converted": 95
+        },
+        {
+          "offset": "0x007",
+          "native": 0,
+          "converted": 249
+        },
+        {
+          "offset": "0x008",
+          "native": 0,
+          "converted": 255
+        },
+        {
+          "offset": "0x00A",
+          "native": 224,
+          "converted": 248
+        },
+        {
+          "offset": "0x00B",
+          "native": 8,
+          "converted": 14
+        },
+        {
+          "offset": "0x00D",
+          "native": 0,
+          "converted": 254
+        },
+        {
+          "offset": "0x00E",
+          "native": 224,
+          "converted": 255
+        },
+        {
+          "offset": "0x00F",
+          "native": 128,
+          "converted": 131
+        },
+        {
+          "offset": "0x010",
+          "native": 14,
+          "converted": 15
+        },
+        {
+          "offset": "0x011",
+          "native": 7,
+          "converted": 120
+        },
+        {
+          "offset": "0x013",
+          "native": 24,
+          "converted": 0
+        },
+        {
+          "offset": "0x014",
+          "native": 0,
+          "converted": 224
+        },
+        {
+          "offset": "0x015",
+          "native": 0,
+          "converted": 70
+        },
+        {
+          "offset": "0x016",
+          "native": 0,
+          "converted": 224
+        },
+        {
+          "offset": "0x017",
+          "native": 78,
+          "converted": 67
+        },
+        {
+          "offset": "0x018",
+          "native": 0,
+          "converted": 9
+        },
+        {
+          "offset": "0x01B",
+          "native": 1,
+          "converted": 127
+        },
+        {
+          "offset": "0x01C",
+          "native": 0,
+          "converted": 127
+        },
+        {
+          "offset": "0x01D",
+          "native": 65,
+          "converted": 95
+        },
+        {
+          "offset": "0x01E",
+          "native": 0,
+          "converted": 248
+        },
+        {
+          "offset": "0x01F",
+          "native": 66,
+          "converted": 67
+        },
+        {
+          "offset": "0x050",
+          "native": 0,
+          "converted": 1
+        },
+        {
+          "offset": "0x051",
+          "native": 3,
+          "converted": 2
+        },
+        {
+          "offset": "0x052",
+          "native": 0,
+          "converted": 6
+        },
+        {
+          "offset": "0x054",
+          "native": 14,
+          "converted": 10
+        },
+        {
+          "offset": "0x055",
+          "native": 180,
+          "converted": 132
+        },
+        {
+          "offset": "0x058",
+          "native": 37,
+          "converted": 5
+        },
+        {
+          "offset": "0x05A",
+          "native": 0,
+          "converted": 4
+        },
+        {
+          "offset": "0x05E",
+          "native": 1,
+          "converted": 0
+        },
+        {
+          "offset": "0x064",
+          "native": 4,
+          "converted": 64
+        },
+        {
+          "offset": "0x070",
+          "native": 32,
+          "converted": 33
+        },
+        {
+          "offset": "0x071",
+          "native": 41,
+          "converted": 46
+        },
+        {
+          "offset": "0x07A",
+          "native": 0,
+          "converted": 1
+        },
+        {
+          "offset": "0x0A6",
+          "native": 5,
+          "converted": 7
+        },
+        {
+          "offset": "0x0AC",
+          "native": 126,
+          "converted": 127
+        },
+        {
+          "offset": "0x0AD",
+          "native": 209,
+          "converted": 33
+        },
+        {
+          "offset": "0x0AE",
+          "native": 45,
+          "converted": 172
+        },
+        {
+          "offset": "0x0B7",
+          "native": 0,
+          "converted": 1
+        },
+        {
+          "offset": "0x0BD",
+          "native": 10,
+          "converted": 14
+        },
+        {
+          "offset": "0x0BF",
+          "native": 6,
+          "converted": 10
+        },
+        {
+          "offset": "0x0C1",
+          "native": 8,
+          "converted": 10
+        },
+        {
+          "offset": "0x0C3",
+          "native": 3,
+          "converted": 19
+        },
+        {
+          "offset": "0x0C5",
+          "native": 6,
+          "converted": 11
+        },
+        {
+          "offset": "0x0C8",
+          "native": 5,
+          "converted": 2
+        },
+        {
+          "offset": "0x0C9",
+          "native": 2,
+          "converted": 3
+        },
+        {
+          "offset": "0x0CA",
+          "native": 177,
+          "converted": 74
+        },
+        {
+          "offset": "0x0D0",
+          "native": 6,
+          "converted": 1
+        },
+        {
+          "offset": "0x0D1",
+          "native": 128,
+          "converted": 0
+        },
+        {
+          "offset": "0x0D5",
+          "native": 1,
+          "converted": 5
+        },
+        {
+          "offset": "0x0D8",
+          "native": 0,
+          "converted": 16
+        },
+        {
+          "offset": "0x0EC",
+          "native": 237,
+          "converted": 239
+        },
+        {
+          "offset": "0x0F4",
+          "native": 144,
+          "converted": 212
+        },
+        {
+          "offset": "0x0F6",
+          "native": 0,
+          "converted": 16
+        },
+        {
+          "offset": "0x0F8",
+          "native": 17,
+          "converted": 3
+        },
+        {
+          "offset": "0x0FE",
+          "native": 8,
+          "converted": 150
+        },
+        {
+          "offset": "0x0FF",
+          "native": 150,
+          "converted": 159
+        },
+        {
+          "offset": "0x142",
+          "native": 64,
+          "converted": 65
+        },
+        {
+          "offset": "0x14A",
+          "native": 0,
+          "converted": 16
+        },
+        {
+          "offset": "0x160",
+          "native": 19,
+          "converted": 83
+        },
+        {
+          "offset": "0x163",
+          "native": 15,
+          "converted": 23
+        },
+        {
+          "offset": "0x166",
+          "native": 117,
+          "converted": 12
+        },
+        {
+          "offset": "0x168",
+          "native": 39,
+          "converted": 56
+        },
+        {
+          "offset": "0x16A",
+          "native": 12,
+          "converted": 8
+        },
+        {
+          "offset": "0x190",
+          "native": 119,
+          "converted": 71
+        },
+        {
+          "offset": "0x191",
+          "native": 205,
+          "converted": 200
+        },
+        {
+          "offset": "0x192",
+          "native": 24,
+          "converted": 255
+        },
+        {
+          "offset": "0x197",
+          "native": 0,
+          "converted": 1
+        },
+        {
+          "offset": "0x198",
+          "native": 31,
+          "converted": 173
+        },
+        {
+          "offset": "0x199",
+          "native": 174,
+          "converted": 190
+        },
+        {
+          "offset": "0x19A",
+          "native": 71,
+          "converted": 199
+        },
+        {
+          "offset": "0x19B",
+          "native": 128,
+          "converted": 200
+        },
+        {
+          "offset": "0x1A4",
+          "native": 0,
+          "converted": 22
+        },
+        {
+          "offset": "0x1A5",
+          "native": 1,
+          "converted": 31
+        },
+        {
+          "offset": "0x1AE",
+          "native": 183,
+          "converted": 255
+        },
+        {
+          "offset": "0x1D0",
+          "native": 3,
+          "converted": 19
+        },
+        {
+          "offset": "0x1D1",
+          "native": 16,
+          "converted": 0
+        },
+        {
+          "offset": "0x1D2",
+          "native": 0,
+          "converted": 4
+        },
+        {
+          "offset": "0x1D3",
+          "native": 0,
+          "converted": 5
+        },
+        {
+          "offset": "0x1DF",
+          "native": 100,
+          "converted": 112
+        },
+        {
+          "offset": "0x1F3",
+          "native": 16,
+          "converted": 0
+        }
+      ],
+      "local_differences": [
+        {
+          "offset": "0x10",
+          "native": 5,
+          "converted": 2
+        },
+        {
+          "offset": "0x12",
+          "native": 2,
+          "converted": 3
+        }
+      ],
+      "end_saves": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/native-final/frozen/cell-save.sav",
+          "sha256": "784250d8797e14b831bca76d8df541fc78b6372528648b832b04da136d88b9bb",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 99,
+          "baseline": "input",
+          "state": {
+            "counter": "0xCF",
+            "locations": [
+              [
+                371,
+                21,
+                10,
+                2
+              ],
+              [
+                364,
+                17,
+                40,
+                3
+              ],
+              [
+                371,
+                25,
+                4,
+                0
+              ]
+            ],
+            "party": {
+              "active": [
+                "Marle",
+                "Ayla",
+                "Lucca"
+              ]
+            },
+            "joined": 252,
+            "keys": [
+              [
+                20481,
+                16
+              ],
+              [
+                20482,
+                6
+              ],
+              [
+                20483,
+                1
+              ],
+              [
+                20484,
+                5
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ]
+            ],
+            "gold": 0,
+            "events_sha256": "368379a571734ebbb482992d4cda9593d3788991a04eacffc5cb570bd96d8079",
+            "roster_hex": "010502858104820380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "981a5ecc2e159932938fe6f63b0d7f699c32aaaaaee614accf67b7f6cc697f6a"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/converted-final/frozen/cell-save.sav",
+          "sha256": "b741ff64f792e5e88a88210ef4fbde84aef8974fbfe1254a3c19a52656dbb8fe",
+          "checksum_valid": true,
+          "other_slots_unchanged": true,
+          "save_count": 42,
+          "baseline": "input",
+          "state": {
+            "counter": "0xCF",
+            "locations": [
+              [
+                371,
+                21,
+                10,
+                2
+              ],
+              [
+                364,
+                17,
+                40,
+                3
+              ],
+              [
+                371,
+                25,
+                4,
+                0
+              ]
+            ],
+            "party": {
+              "active": [
+                "Marle",
+                "Lucca",
+                "Robo"
+              ]
+            },
+            "joined": 252,
+            "keys": [
+              [
+                20481,
+                19
+              ],
+              [
+                20482,
+                42
+              ],
+              [
+                20483,
+                31
+              ],
+              [
+                20484,
+                39
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20494,
+                1
+              ]
+            ],
+            "gold": 0,
+            "events_sha256": "bd46e56290e172c9012f51c57bcd87b466e4f9c180a0152320a82bacea4c2bae",
+            "roster_hex": "010203828105048380"
+          },
+          "inventory_saved_equals_end_ram": true,
+          "inventory_sha256": "b980a09289d285ff541ebd9ef5db4c982c64bf1cca4be31d044d08850416a62e"
+        }
+      ],
+      "reloads": [
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/native-final-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "locals",
+              "actual_differences": [
+                {
+                  "offset": 510,
+                  "saved": 3,
+                  "runtime": 0
+                }
+              ]
+            },
+            {
+              "name": "location_tertiary",
+              "actual_differences": [
+                {
+                  "offset": 2,
+                  "saved": 25,
+                  "runtime": 21
+                },
+                {
+                  "offset": 3,
+                  "saved": 4,
+                  "runtime": 10
+                },
+                {
+                  "offset": 4,
+                  "saved": 0,
+                  "runtime": 2
+                }
+              ]
+            },
+            {
+              "name": "characters",
+              "actual_differences": [
+                {
+                  "offset": 7,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 26,
+                  "saved": 153,
+                  "runtime": 0
+                },
+                {
+                  "offset": 27,
+                  "saved": 119,
+                  "runtime": 0
+                },
+                {
+                  "offset": 94,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 95,
+                  "saved": 85,
+                  "runtime": 0
+                },
+                {
+                  "offset": 103,
+                  "saved": 134,
+                  "runtime": 0
+                },
+                {
+                  "offset": 122,
+                  "saved": 146,
+                  "runtime": 0
+                },
+                {
+                  "offset": 123,
+                  "saved": 23,
+                  "runtime": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/converted-final-reload",
+          "identity_passed": true,
+          "unqualified_passed": false,
+          "differences": [
+            {
+              "name": "locals",
+              "actual_differences": [
+                {
+                  "offset": 510,
+                  "saved": 3,
+                  "runtime": 0
+                }
+              ]
+            },
+            {
+              "name": "location_tertiary",
+              "actual_differences": [
+                {
+                  "offset": 2,
+                  "saved": 25,
+                  "runtime": 21
+                },
+                {
+                  "offset": 3,
+                  "saved": 4,
+                  "runtime": 10
+                },
+                {
+                  "offset": 4,
+                  "saved": 0,
+                  "runtime": 2
+                }
+              ]
+            },
+            {
+              "name": "characters",
+              "actual_differences": [
+                {
+                  "offset": 7,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 26,
+                  "saved": 153,
+                  "runtime": 0
+                },
+                {
+                  "offset": 27,
+                  "saved": 119,
+                  "runtime": 0
+                },
+                {
+                  "offset": 94,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 95,
+                  "saved": 85,
+                  "runtime": 0
+                },
+                {
+                  "offset": 103,
+                  "saved": 134,
+                  "runtime": 0
+                },
+                {
+                  "offset": 122,
+                  "saved": 146,
+                  "runtime": 0
+                },
+                {
+                  "offset": 123,
+                  "saved": 23,
+                  "runtime": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "local_comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/cell-save-comparison.json",
+      "runtime": [
+        {
+          "platform": "ds",
+          "port": 55926,
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "368f3859cb83a14940068a55f01127321d2b1759d993dc361110d14a63691ded",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688"
+        },
+        {
+          "platform": "ds",
+          "port": 55927,
+          "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+          "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+          "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4",
+          "core_options_sha256": "368f3859cb83a14940068a55f01127321d2b1759d993dc361110d14a63691ded",
+          "harness": {
+            "commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+            "dirty": true
+          },
+          "input_save_sha256": "50117a7cf7ce508d7c99674c1ff2585995833424c40778788f7a7e078105e8ae"
+        }
+      ],
+      "comparison_classification": "All initial party, equipment, bag, names, tech and gold differences remain numerically inherited; same accepted story writes. Differences of actor locals are the active party IDs. Secondary/tertiary tuples converge at the shared destination. Numeric save counts are compared against each own baseline, not by XOR.",
+      "native_slot_payloads_equal_manifest_original": true,
+      "native_container_differing_offsets": []
+    }
+  ],
+  "not_verified": [
+    "No full BD\u2192CF, CF\u2192D3, D3\u2192D5 or reverse-platform CF\u2192D3 native/converted matched-input route completed.",
+    "No native matched Ocean Palace boss/death/confiscation, full 12-piece/40-stack Blackbird recovery, or Death Peak/three-Spawn/revival comparison.",
+    "Time Egg continuation diverged and native save attempt failed; its exact causal flag, NPC timing or actor-collision difference is unresolved.",
+    "DS first-gear restoration is captured in RAM before a guard fight; no post-fight game save or fresh reload qualifies that restoration.",
+    "No claim that the SNES extension to map 0x196 fought a battle; its battle flags were zero.",
+    "No release check: conversion code was not changed."
+  ],
+  "checks": {
+    "ruff": {
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "exit_code": 0
+    },
+    "xenon": {
+      "exit_code": 0
+    },
+    "pytest_private": {
+      "exit_code": 0,
+      "passed": 4191,
+      "skipped": 5,
+      "coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/t0-private.log"
+    },
+    "pytest_without_private": {
+      "exit_code": 0,
+      "passed": 2885,
+      "skipped": 1311,
+      "coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/t0-public.log"
+    }
+  },
+  "divergent_continuations": [
+    {
+      "question": "q07",
+      "checkpoint": "egg",
+      "accepted_as_full_route": false,
+      "tokens_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/egg-identical-inputs.json",
+      "tokens_sha256": "a0b9cecb6e3c73881fbd5654d3ce2cc0d3bbf64eebe04e6c40c785ce2c05254c",
+      "steps_including_boot": 618,
+      "core_frames": 16301,
+      "tokens_identical": true,
+      "initial": [
+        {
+          "counter": "0xD3",
+          "locations": [
+            [
+              502,
+              145,
+              51,
+              1
+            ],
+            [
+              426,
+              39,
+              31,
+              0
+            ],
+            [
+              426,
+              40,
+              29,
+              4
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Magus"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              99
+            ],
+            [
+              20482,
+              92
+            ],
+            [
+              20483,
+              47
+            ],
+            [
+              20484,
+              92
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 166151,
+          "events_sha256": "1476e891103e15006be96e2bd12778234c7b480b85c0e2b1dd6e83efb2ef7297",
+          "roster_hex": "010206048184030580",
+          "frame": 604
+        },
+        {
+          "counter": "0xD3",
+          "locations": [
+            [
+              502,
+              145,
+              51,
+              1
+            ],
+            [
+              428,
+              7,
+              31,
+              0
+            ],
+            [
+              428,
+              7,
+              10,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Magus",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 47233,
+          "events_sha256": "ef99ce67f7eef25474e3aa5fe1355af90daa1e46ce08f958af2d54f951a9a881",
+          "roster_hex": "060502018104820380",
+          "frame": 604
+        }
+      ],
+      "end_ram": [
+        {
+          "counter": "0xD4",
+          "locations": [
+            [
+              464,
+              25,
+              21,
+              1
+            ],
+            [
+              473,
+              7,
+              249,
+              0
+            ],
+            [
+              464,
+              38,
+              22,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Magus"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              99
+            ],
+            [
+              20482,
+              92
+            ],
+            [
+              20483,
+              47
+            ],
+            [
+              20484,
+              92
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 166151,
+          "events_sha256": "77edd7ca457405f655ec7e52c334d595f154d08f88bd94ee5608ddddb71c52d1",
+          "roster_hex": "010206048184030580",
+          "frame": 16301
+        },
+        {
+          "counter": "0xD4",
+          "locations": [
+            [
+              464,
+              24,
+              22,
+              1
+            ],
+            [
+              473,
+              7,
+              249,
+              0
+            ],
+            [
+              464,
+              38,
+              22,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Magus",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20490,
+              1
+            ]
+          ],
+          "gold": 47233,
+          "events_sha256": "17005e148766f05d2eda1a0635084324b6c22efa15828d77d2fc8d94c355c184",
+          "roster_hex": "060502018104820380",
+          "frame": 16301
+        }
+      ],
+      "event_changes": [
+        {
+          "offset": "0x000",
+          "native_before": 211,
+          "converted_before": 211,
+          "native_after": 212,
+          "converted_after": 212,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x07C",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 0,
+          "converted_after": 1,
+          "classification": "unresolved different transition"
+        },
+        {
+          "offset": "0x0AB",
+          "native_before": 64,
+          "converted_before": 64,
+          "native_after": 192,
+          "converted_after": 192,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x0CC",
+          "native_before": 1,
+          "converted_before": 0,
+          "native_after": 7,
+          "converted_after": 6,
+          "classification": "same bit transition"
+        },
+        {
+          "offset": "0x0CD",
+          "native_before": 1,
+          "converted_before": 9,
+          "native_after": 6,
+          "converted_after": 6,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x0D8",
+          "native_before": 16,
+          "converted_before": 0,
+          "native_after": 21,
+          "converted_after": 7,
+          "classification": "unresolved different transition"
+        },
+        {
+          "offset": "0x1CF",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 64,
+          "converted_after": 128,
+          "classification": "unresolved different transition"
+        },
+        {
+          "offset": "0x1ED",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 1,
+          "converted_after": 0,
+          "classification": "unresolved different transition"
+        },
+        {
+          "offset": "0x1F7",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 30,
+          "converted_after": 30,
+          "classification": "converged"
+        }
+      ],
+      "ram_regions": {
+        "location": {
+          "native_changed": 10,
+          "converted_changed": 9,
+          "initial_pair_differences": 6,
+          "end_pair_differences": 2,
+          "new_differing_transitions": 8
+        },
+        "inventory": {
+          "native_changed": 0,
+          "converted_changed": 2,
+          "initial_pair_differences": 75,
+          "end_pair_differences": 75,
+          "new_differing_transitions": 2
+        },
+        "characters": {
+          "native_changed": 10,
+          "converted_changed": 16,
+          "initial_pair_differences": 312,
+          "end_pair_differences": 312,
+          "new_differing_transitions": 16
+        },
+        "roster": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 7,
+          "end_pair_differences": 7,
+          "new_differing_transitions": 0
+        },
+        "joined": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "events": {
+          "native_changed": 8,
+          "converted_changed": 8,
+          "initial_pair_differences": 119,
+          "end_pair_differences": 121,
+          "new_differing_transitions": 5
+        },
+        "gold": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 3,
+          "end_pair_differences": 3,
+          "new_differing_transitions": 0
+        },
+        "names": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "techs": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 33,
+          "end_pair_differences": 33,
+          "new_differing_transitions": 0
+        },
+        "save_count": {
+          "native_changed": 1,
+          "converted_changed": 1,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 1,
+          "new_differing_transitions": 1
+        },
+        "locals": {
+          "native_changed": 9,
+          "converted_changed": 10,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 6,
+          "new_differing_transitions": 6
+        }
+      },
+      "local_comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/egg-comparison.json",
+      "classification": "Unresolved interaction/position divergence with different inherited history and parties; no RNG attribution or converter defect established.",
+      "failed_native_freeze": "slot 1 save count is 50, expected 51; the game has not saved this slot since the baseline",
+      "converted_frozen_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted-selected/frozen/egg.srm",
+        "sha256": "505ed462befdbc4ac084d403774ec517a95de998441c76c635e0527165cd21b7",
+        "checksum_valid": true,
+        "other_slots_unchanged": true,
+        "save_count": 101,
+        "baseline": "eot",
+        "state": {
+          "counter": "0xD4",
+          "locations": [
+            [
+              464,
+              24,
+              22,
+              1
+            ],
+            [
+              473,
+              7,
+              249,
+              0
+            ],
+            [
+              464,
+              38,
+              22,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Magus",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 254,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20490,
+              1
+            ]
+          ],
+          "gold": 47233,
+          "events_sha256": "17005e148766f05d2eda1a0635084324b6c22efa15828d77d2fc8d94c355c184",
+          "roster_hex": "060502018104820380"
+        }
+      },
+      "screenshots": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/native-selected/screenshots/0002-game-261025-224358.png",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q07/converted-selected/screenshots/0002-game-261025-224357.png"
+      ]
+    },
+    {
+      "question": "q09",
+      "checkpoint": "chest",
+      "accepted_as_full_route": false,
+      "tokens_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/chest-identical-inputs.json",
+      "tokens_sha256": "ff83603515aa67a096e3e93ebe3fea9a8ce7e29731e53b5f1f08b03480596d95",
+      "steps_including_boot": 214,
+      "core_frames": 7936,
+      "tokens_identical": true,
+      "initial": [
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              0
+            ],
+            [
+              271,
+              8,
+              8,
+              0
+            ],
+            [
+              371,
+              21,
+              10,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "cc49cdba9d67e79c5f24860202024ee49a84c2acf0759a8011fb1dab7570971b",
+          "roster_hex": "010502858104820380",
+          "frame": 2224
+        },
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              371,
+              21,
+              10,
+              2
+            ],
+            [
+              271,
+              8,
+              8,
+              0
+            ],
+            [
+              371,
+              21,
+              10,
+              2
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Robo"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "abb6886f8d329dfbab4228ae3b2cc22c0eea42f1651946423d479038e7185409",
+          "roster_hex": "010203828105048380",
+          "frame": 2224
+        }
+      ],
+      "end_ram": [
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              444,
+              8,
+              42,
+              0
+            ],
+            [
+              376,
+              17,
+              7,
+              1
+            ],
+            [
+              444,
+              8,
+              35,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Ayla",
+              "Lucca"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              16
+            ],
+            [
+              20482,
+              6
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              5
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "1b313703363f5ee303002d581e1ab46432a664c05502515edef35cb9bf13898f",
+          "roster_hex": "010502858104820380",
+          "frame": 7936
+        },
+        {
+          "counter": "0xCF",
+          "locations": [
+            [
+              444,
+              8,
+              42,
+              0
+            ],
+            [
+              376,
+              17,
+              7,
+              1
+            ],
+            [
+              444,
+              8,
+              35,
+              0
+            ]
+          ],
+          "party": {
+            "active": [
+              "Marle",
+              "Lucca",
+              "Robo"
+            ]
+          },
+          "joined": 252,
+          "keys": [
+            [
+              20481,
+              19
+            ],
+            [
+              20482,
+              42
+            ],
+            [
+              20483,
+              31
+            ],
+            [
+              20484,
+              39
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ],
+          "gold": 0,
+          "events_sha256": "d65efd10dc927bef84ce2f9cffccff74af1ab336d3ba4a6af5465ec78d6ee114",
+          "roster_hex": "010203828105048380",
+          "frame": 7936
+        }
+      ],
+      "event_changes": [
+        {
+          "offset": "0x0AF",
+          "native_before": 64,
+          "converted_before": 64,
+          "native_after": 97,
+          "converted_after": 97,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x0B3",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 192,
+          "converted_after": 192,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x0B5",
+          "native_before": 1,
+          "converted_before": 1,
+          "native_after": 0,
+          "converted_after": 0,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x0D1",
+          "native_before": 128,
+          "converted_before": 0,
+          "native_after": 128,
+          "converted_after": 128,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x0D7",
+          "native_before": 0,
+          "converted_before": 0,
+          "native_after": 4,
+          "converted_after": 4,
+          "classification": "converged"
+        },
+        {
+          "offset": "0x1CF",
+          "native_before": 128,
+          "converted_before": 128,
+          "native_after": 0,
+          "converted_after": 0,
+          "classification": "converged"
+        }
+      ],
+      "ram_regions": {
+        "events": {
+          "native_changed": 5,
+          "converted_changed": 6,
+          "initial_pair_differences": 84,
+          "end_pair_differences": 83,
+          "new_differing_transitions": 1
+        },
+        "locals": {
+          "native_changed": 13,
+          "converted_changed": 14,
+          "initial_pair_differences": 3,
+          "end_pair_differences": 3,
+          "new_differing_transitions": 6
+        },
+        "location_primary": {
+          "native_changed": 3,
+          "converted_changed": 4,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 1
+        },
+        "location_secondary": {
+          "native_changed": 4,
+          "converted_changed": 4,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "location_tertiary": {
+          "native_changed": 3,
+          "converted_changed": 4,
+          "initial_pair_differences": 1,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 1
+        },
+        "roster_joined": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 6,
+          "end_pair_differences": 6,
+          "new_differing_transitions": 0
+        },
+        "inventory": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 114,
+          "end_pair_differences": 114,
+          "new_differing_transitions": 0
+        },
+        "keys": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 16,
+          "end_pair_differences": 16,
+          "new_differing_transitions": 0
+        },
+        "gold": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 0,
+          "end_pair_differences": 0,
+          "new_differing_transitions": 0
+        },
+        "characters": {
+          "native_changed": 7,
+          "converted_changed": 7,
+          "initial_pair_differences": 195,
+          "end_pair_differences": 199,
+          "new_differing_transitions": 7
+        },
+        "names": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 64,
+          "end_pair_differences": 64,
+          "new_differing_transitions": 0
+        },
+        "techs": {
+          "native_changed": 0,
+          "converted_changed": 0,
+          "initial_pair_differences": 15,
+          "end_pair_differences": 15,
+          "new_differing_transitions": 0
+        }
+      },
+      "local_comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/chest-comparison.json",
+      "classification": "Each own escrow restored exactly; battle command selection differs with different party and player state; exact timing cause not isolated. No post-battle save qualified.",
+      "first_gear": [
+        {
+          "run": "native",
+          "expected_stash": {
+            "helmet": 8199,
+            "armor": 4106,
+            "weapon": 23,
+            "accessory": 12313
+          },
+          "observed": {
+            "weapon": 23,
+            "armor": 4106,
+            "helmet": 8199,
+            "accessory": 12313
+          },
+          "exact": true
+        },
+        {
+          "run": "converted",
+          "expected_stash": {
+            "helmet": 8199,
+            "armor": 4110,
+            "weapon": 24,
+            "accessory": 12293
+          },
+          "observed": {
+            "weapon": 24,
+            "armor": 4110,
+            "helmet": 8199,
+            "accessory": 12293
+          },
+          "exact": true
+        }
+      ],
+      "screenshots": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/native/screenshots/0004-game-261025-223938.png",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/q09/converted/screenshots/0004-game-261025-223943.png"
+      ]
+    }
+  ],
+  "reproduction": {
+    "cwd": "/Users/auro/.t3/worktrees/chrono_trigger_transfer/t3-7b0a6a07",
+    "driver": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/drive.py",
+    "driver_sha256": "9546cd489f2478450eb41613dacee35b4ad067c405af79e5571e728f3fed0220",
+    "analysis": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/analyze.py",
+    "analysis_sha256": "371db192735f06afc56901aba7ff38e44647855ea44f27e5d11b573b45b93bb9",
+    "collation": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/collate.py",
+    "collation_sha256": "0d35fb0ae50d7ddb07d3cdca10f253f1bd96c0a2fc2a41925d18357499684bd8",
+    "commands": "Each case lists its exact conversion command and immutable token artifact. Create a new scratch session from the recorded input.save with the recorded ROM/core/executable, launch paused at frame 0, then press all tokens in order, including boot. Compare the declared capture before interpreting a continuation."
+  },
+  "cleanup": {
+    "sessions": 29,
+    "all_stopped": true,
+    "ports_free": true,
+    "audit": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay/cleanup-audit.json"
+  }
+}

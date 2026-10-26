@@ -209,3 +209,26 @@ names for both CLI and browser, including dry runs and keep-story profiles.
 Evidence: `local-data/runtime-probe/web-20261025/engine4/runtime-results.json`,
 `pre-guard-conversions.json`, and `corpus-runtime-audit.json`. All eight owned
 sessions are stopped and their assigned ports are free.
+
+## M18 native identical-input replay (October 25)
+
+- Question: do M18 #5 (`BD` → `CF`), #6 (`CF` → `D3`), #7 (`D3` → `D5`)
+  and #9 (SNES `CF` → DS `D3`) behave alike under identical frame inputs on
+  the destination platform, starting from the native paired corpus save and
+  the campaign-converted source? Use `srm_ocean_palace_s1`,
+  `srm_crono_gone_s1` and `enhasa_thetimeegg_s1` in `data/sample_corpus.json`.
+- Method: retain each independent native history; record initial party, bag,
+  gold, location and event differences before interpreting replay results.
+  Use only harness inputs, captures and ordinary in-game saves. Replay the
+  same recorded tokens with the same core/ROM and boot sequence. Start with
+  #5, then #6, #7 and #9; compare checkpoints rather than assuming alignment.
+  If starting locations, party, RNG or battles prevent a full route replay,
+  record the obstruction and use the narrowest comparable gameplay segment.
+- Pass rule: compare end-save and RAM story counter, events, party, inventory,
+  keys, gold and location against each run's own initial state, classifying
+  differences with concrete input provenance. Unknown causes remain unknown;
+  a partial segment cannot close the full-route replay gap. Freeze each
+  successful in-game save and verify it in a fresh process.
+- Evidence: `local-data/runtime-probe/pending-20261025/m18-replay/`, ports
+  55920–55929; result `data/m18_native_replay.json` and
+  `docs/implementation/m18-native-replay-validation.md`.

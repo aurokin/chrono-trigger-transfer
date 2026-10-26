@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-26",
+  "task": "STEAM-N",
+  "milestones": [
+    "M37 native controls",
+    "M38 native acceptance"
+  ],
+  "status": "blocked_before_offline_mode_and_game_launch",
+  "question": "Can Steam Offline Mode on herb support native controls and bounded writer acceptance without disturbing the Control session on haste?",
+  "host": "herb.home.arpa",
+  "branch": "t3/steam-native-test-work",
+  "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native",
+  "remote_evidence_root": "/home/auro/workspace/ct-m37/native-20261026",
+  "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+  "expected_executable_build": "11890051",
+  "preflight": {
+    "prefix_user_root": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser",
+    "userdata_613830_directories": [],
+    "backup_copied_locally_before_ui": true,
+    "native_save_files": [],
+    "prefix_files": [
+      {
+        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x86 Redistributable Setup_20261025_192806008.html",
+        "size": 84102,
+        "sha256": "d7e118daf9f5b41311be548b8e21961c62956adee23a512b375a91ec6ee2848f"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x86 Redistributable Setup_20261025_192806008-MSI_vc_red.msi.txt",
+        "size": 217,
+        "sha256": "3fc96cdd1f411a43d39afddafd078d0f68e2075207357f7199633b399178c818"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x64 Redistributable Setup_20261025_192808642.html",
+        "size": 89770,
+        "sha256": "fe4537ce9d4737b2df65e6ce429d473ce401d667b218a00428b3d341439cab38"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/Microsoft Visual C++ 2010  x64 Redistributable Setup_20261025_192808642-MSI_vc_red.msi.txt",
+        "size": 217,
+        "sha256": "c943a5dd2de5cc81ee9f4e005cff68bb22eca9f61a5e48e20c2db3ad52e597df"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192810.log",
+        "size": 9091,
+        "sha256": "b75f2d57b329eaaffadf02bcf939e1d92102c4bbdce38dad440e6b19e7fd6ce3"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192810_0_vcRuntimeMinimum_x86.log",
+        "size": 32864,
+        "sha256": "b5b9eab9b1825a1aa452e22e4736828d21c4cf527d7ebb9e877af7c9713b8493"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192810_1_vcRuntimeAdditional_x86.log",
+        "size": 35824,
+        "sha256": "8d359adfb728fd1fcbf435d1bc3c814ef17c9f26068d92a3760d5fbdc72b9708"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192810.log",
+        "size": 9190,
+        "sha256": "b6f44a538921da1bea75d660b3f6dbcc0b602e3fc43bf8adea24e3dc2ceb455e"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192810_0_vcRuntimeMinimum_x64.log",
+        "size": 33048,
+        "sha256": "6b9519301eb1a4ac93f726d6bc814a3e6eceae325883a995d01b4557fd244248"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192810_1_vcRuntimeAdditional_x64.log",
+        "size": 36104,
+        "sha256": "eff84f734d4afc9e4777e3c05505608f00d3ff1268321802b0e30919db3ace5c"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192811.log",
+        "size": 8825,
+        "sha256": "672a92b0a5f99c688e8ca6429f132f6bbcf3dd5e3593119aea4b1f33e6fa5a43"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192811_0_vcRuntimeMinimum_x86.log",
+        "size": 26607,
+        "sha256": "75818644548c918e337e419a3f67f22cfa242a95b90d8af4b2c4223f6bb89e4a"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192811_1_vcRuntimeAdditional_x86.log",
+        "size": 28829,
+        "sha256": "10d1de4e1ddb7d6d1ea12b13151795d599fad5e07355c910d9ea535c882ebd4d"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192812.log",
+        "size": 9371,
+        "sha256": "b1c53e7c7a0e7a46e4aef1d764edbb9de417d6f9997fb95ba1fc69c26b5076da"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192812_0_vcRuntimeMinimum_x64.log",
+        "size": 26671,
+        "sha256": "feaa3eb29d13bfea73932afc523cc5afde7e2143eede694948ec0dd99226f3cf"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192812_1_vcRuntimeAdditional_x64.log",
+        "size": 28965,
+        "sha256": "b01184850b73bd545ce355f4293ae7c2a6798dfaaf31fc318c1aa3724ccf309a"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192812.log",
+        "size": 16240,
+        "sha256": "21741b9c7e96209d8d65c47111ccda2ec3a376c552588d5df0b3f19618572d58"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192812_000_vcRuntimeMinimum_x86.log",
+        "size": 33523,
+        "sha256": "0fe45c4863d63f749a719f0d6547aaec95184f0bfb5e1d9f6d517d48d8dbeef0"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_x86_20261025192812_001_vcRuntimeAdditional_x86.log",
+        "size": 28829,
+        "sha256": "a867f0b7ed173b2dafafb0384224387bebb0d98a2b059e0bbd9e2b14d338ceea"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192813.log",
+        "size": 16400,
+        "sha256": "1317dba92fb0466261211ab5de37abd2c2304462fd5b61ee0990d81a82fa7372"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192813_000_vcRuntimeMinimum_x64.log",
+        "size": 35945,
+        "sha256": "52caea34a590ab8b7fa215c5953d091fd7596d5295867ab665a2b7a74a285cf0"
+      },
+      {
+        "path": "steamuser/AppData/Local/Temp/dd_vcredist_amd64_20261025192813_001_vcRuntimeAdditional_x64.log",
+        "size": 31013,
+        "sha256": "df38b785e1d6d78524942758040e0ad1ccf5cd1399af6511c734dc135150b95f"
+      },
+      {
+        "path": "steamuser/AppData/Local/dd_vcredistUI6B4E.txt",
+        "size": 11646,
+        "sha256": "b2bd2912d156ac1493cbd5c7892bca775fbb842105b17aa61f07a81f4bd3abb5"
+      },
+      {
+        "path": "steamuser/AppData/Local/dd_vcredistMSI6B4E.txt",
+        "size": 50964,
+        "sha256": "718cbea8a2bec9823948e55512e224d60cbae25db81a74cb578fb47080251cad"
+      },
+      {
+        "path": "steamuser/AppData/Local/dd_vcredistUI6B52.txt",
+        "size": 11710,
+        "sha256": "2c852271bd7b6517576fc48542f0f28fca64d373b4bd21688ccfaa574d918a07"
+      },
+      {
+        "path": "steamuser/AppData/Local/dd_vcredistMSI6B52.txt",
+        "size": 46494,
+        "sha256": "120f737fc555c9ba4516469ef4ecbd9e1c5364e6cf986e7466a082aa155526dd"
+      },
+      {
+        "path": "steamuser/Documents/My Games/Chrono Trigger/steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "backup_sha256_verified_against_remote": true
+  },
+  "observations": [
+    {
+      "step": "initial UI",
+      "observed": "Persistent Steam loading/sign-in window over Chrono Trigger properties; per-game Cloud OFF.",
+      "evidence": [
+        "preflight.png",
+        "ready.png"
+      ]
+    },
+    {
+      "step": "close loading window",
+      "observed": "Escape and attempted close clicks did not expose Offline Mode. Alt-F4 closed Steam; no sign-out or authentication was submitted.",
+      "evidence": [
+        "after-close.png",
+        "shutdown-state.png"
+      ]
+    },
+    {
+      "step": "restart client only",
+      "observed": "Steam automatically updated, then exposed username/password/QR sign-in. Back arrow and Escape did not expose an offline option. Initial authentication/loading cause unknown.",
+      "evidence": [
+        "restarted.png",
+        "restart-ready.png",
+        "restart-status2.png",
+        "account-state.png",
+        "offline-unavailable.png"
+      ]
+    }
+  ],
+  "offline_mode_entered": false,
+  "game_launch_command_invoked": false,
+  "game_started": false,
+  "native_controls": {
+    "first_manual_save": "not_run",
+    "resource_change": "not_run",
+    "second_manual_slot": "not_run",
+    "no_op_container_load_save_reload": "not_run",
+    "bounded_owned_edit_load_save_reload": "not_run",
+    "metadata_common_behavior": "unknown",
+    "gold_time_save_count_encoding": "unknown",
+    "ir_display_agreement": "not_verified",
+    "native_save_folder": "unknown"
+  },
+  "cleanup": {
+    "game_process_absent": true,
+    "test_saves_created": 0,
+    "test_saves_to_move": 0,
+    "prefix_file_comparison": {
+      "prefix_files_before": 27,
+      "prefix_files_after": 27,
+      "file_hashes_equal": true,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "userdata_613830_before": [],
+      "userdata_613830_after": [],
+      "full_path_type_mode_symlink_equality": true
+    },
+    "restore_writes_needed": false,
+    "owned_input_daemon_stopped": true,
+    "steam_authenticated_online_mode": "not_restored_signin_required",
+    "cloud_original_state": "on",
+    "cloud_inherited_and_last_observed_state": "off",
+    "cloud_restored_on": false,
+    "final_ui": "Steam sign-in",
+    "outstanding": "Owner authentication on herb is required before restoring authenticated Online Mode, then per-game Cloud ON; no test saves remain.",
+    "haste_session_continued": "not_verified",
+    "display_kde_crt_settings_changed": false,
+    "verification": "cleanup-verification.json"
+  },
+  "artifacts": [
+    {
+      "path": "pretest-prefix-user.tar.gz",
+      "size": 80157,
+      "sha256": "91a2e5b71825856a825f4394cc80573e4a341c2daa46b6c039345311a3e27d60"
+    },
+    {
+      "path": "posttest-prefix-user.tar.gz",
+      "size": 80157,
+      "sha256": "91a2e5b71825856a825f4394cc80573e4a341c2daa46b6c039345311a3e27d60"
+    },
+    {
+      "path": "pretest-manifest.json",
+      "size": 5933,
+      "sha256": "b5627b4e87146614177e6b289d7ab468c39fe4b7e7e8425c62969a3ddaa7b222"
+    },
+    {
+      "path": "restore-comparison.json",
+      "size": 249,
+      "sha256": "d9ed1ef2c7176788ec67b553cda4e749eff0eb5ca6d8e00f8b4e78b56fb2863b"
+    },
+    {
+      "path": "preflight.txt",
+      "size": 4664,
+      "sha256": "1b5b5adbb6ed224f20e065f64c1affbe1723c999eaa2745db72b6e37037cc407"
+    },
+    {
+      "path": "posttest.txt",
+      "size": 138,
+      "sha256": "d07e7653cdcdbf4e429be71402b8df5730449c5156daf22dbddd01b2057a008a"
+    },
+    {
+      "path": "cleanup.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-herb.sh",
+      "size": 3260,
+      "sha256": "6715e81aae2494ff27151acc93e092b4c378482bd99465032ca29504f301cb61"
+    },
+    {
+      "path": "preflight.png",
+      "size": 473932,
+      "sha256": "2376b7296568a1a57ccf0b68906f1e2afcf6066541de5640ff697f328f408949"
+    },
+    {
+      "path": "ready.png",
+      "size": 476241,
+      "sha256": "3561782f8f2ac2b25b4d31c2e962060781a60d2d6f3102db408108721d4d1e0c"
+    },
+    {
+      "path": "after-close.png",
+      "size": 283521,
+      "sha256": "675e6a005a1025370c6c6f5136f6b5e5a6486ffc21a88312442ceccebba26685"
+    },
+    {
+      "path": "shutdown-state.png",
+      "size": 545099,
+      "sha256": "57de6357ded0dee18a154523285382d62aebb2462e00a29caae2504e025309ad"
+    },
+    {
+      "path": "restarted.png",
+      "size": 504871,
+      "sha256": "551a18fb1d167c454927ccf98df586f8509e96d2d8f89409c8c93774926fb07f"
+    },
+    {
+      "path": "restart-ready.png",
+      "size": 504768,
+      "sha256": "deefa833409b8e319a6607957a731a9fccd4da9a9f75c2468d6edb259ddff3c1"
+    },
+    {
+      "path": "restart-status2.png",
+      "size": 348171,
+      "sha256": "e3952d696a9ad045ca88d80d2d0d0c71d44ebf1abcee69e45af16333511d1593"
+    },
+    {
+      "path": "account-state.png",
+      "size": 347992,
+      "sha256": "4fdde7e1e6963dde5ab271cf0a81b432c587529ba9261dadc6219e009db4f3d6"
+    },
+    {
+      "path": "offline-unavailable.png",
+      "size": 348132,
+      "sha256": "90cdcc3e8556112dd28e3757f84692a9205c15f61190d8af185bc9b0ae596c20"
+    },
+    {
+      "path": "cleanup-signin.png",
+      "size": 348129,
+      "sha256": "d65bde6136c4bb5dc0bb74ff8cff3d82ca959c54eb7e4d3e49cae62a6b19002f"
+    },
+    {
+      "path": "verify-cleanup.py",
+      "size": 1406,
+      "sha256": "a775025db146c9c62517456460751d498145e3722a0e95cbec5a83156356eec3"
+    },
+    {
+      "path": "cleanup-verification.json",
+      "size": 5682,
+      "sha256": "ac711418e23367f88cda97ec06665c94a7ce03ed8be9188beaf60bb9c895da49"
+    },
+    {
+      "path": "pytest-private.log",
+      "size": 18837,
+      "sha256": "fcce06d9e5dcacc47e23fc23e415fe8b6fedfcc48e59eeebc7a052b55c0876a6"
+    },
+    {
+      "path": "pytest-without-private.log",
+      "size": 131861,
+      "sha256": "6d8f239e63aac7d7c67578d27798d12a20305f8b47657289050e7fcdcf752305"
+    }
+  ],
+  "code_changed": false,
+  "cli_browser_release_surface_changed": false,
+  "validation": {
+    "status": "passed",
+    "ruff": {
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notes": 0
+    },
+    "xenon": {
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0
+    },
+    "pytest_private": {
+      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+      "exit_code": 0,
+      "passed": 4220,
+      "skipped": 5,
+      "duration_seconds": 101.35,
+      "line_and_branch_coverage_percent": 100,
+      "log": "pytest-private.log"
+    },
+    "release_check": {
+      "status": "not_run",
+      "reason": "No conversion code changed; documentation/evidence only."
+    },
+    "pytest_without_private": {
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "passed": 2913,
+      "skipped": 1312,
+      "duration_seconds": 55.22,
+      "line_and_branch_coverage_percent": 100,
+      "log": "pytest-without-private.log"
+    }
+  },
+  "limits": [
+    "No claim that Steam Offline Mode or offline game launch is unsupported: neither was reached.",
+    "No native acceptance evidence obtained; M37/M38 remain open.",
+    "No credentials requested, read or supplied; no other game files read."
+  ],
+  "tested_code_commit": "11d552a7fe49606cb89863dcb5d70f4cde4e38e8"
+}

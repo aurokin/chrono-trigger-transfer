@@ -1,5 +1,10 @@
 # Steam step 1 — payload map and feasibility
 
+**Update (Oct 25):** the owner's executable (Steam build 11890051, SHA-256 `8fe9d75e…`, in
+`data/version_assets.json`) is now local. With it the existing decrypt script reproduces all
+46 archived decryptions byte for byte, so fresh decryption is no longer blocked. The key
+handling, writer and test-host decisions below still stand.
+
 2026-10-25. **Research only; no safe Steam writer established.** Outputs remain
 in this ignored directory; no tracked edits, staging, commits, pushes, downloads,
 game execution or remote access. Reproduction, hashes and qualifications:

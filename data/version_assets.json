@@ -32,6 +32,12 @@
       "description": "PlayStation disc image (Final Fantasy Chronicles, USA Rev 1), with .cue",
       "size": 547484448,
       "sha256": "74f4a4d49a8b116df260d6c7823002acbae53d5be1ac37b28de48c18a31125ac"
+    },
+    {
+      "path": "local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+      "description": "Steam (Windows) executable, app 613830, Steam build 11890051, build_date.txt 2023/07/26 12:30:00.93; copied read-only from the owner's Steam install on herb. Reproduces all 46 archived Steam save decryptions byte for byte (local-data/runtime-probe/versions-20261025/steam-exe-check). No key material is recorded.",
+      "size": 4508248,
+      "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7"
     }
   ]
 }

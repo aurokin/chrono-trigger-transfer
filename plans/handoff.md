@@ -47,28 +47,22 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. Browser page: design rounds 1–6 and engine rounds 1–4 merged and deployed (wheel
-   sha256 3ec2ab08…; round 6 fixed QA's error-detail, announcer and contrast findings). The page reads structured version signals (no text parsing), nudges a
-   wrong-version SNES destination before Convert and offers a one-click version switch. A
-   DS → SNES destination whose names the chosen `--snes-version` cannot read is refused in
-   CLI and browser (wrong version garbles names in game, confirmed on the JP ROM). Live
-   checks: six-flow e2e locally; live Chromium forward/reverse and both JP-SFC flows (source
-   and destination) match CLI bytes. Mock-only: DS-name refusal and no-suggestion paths.
-   Steam: M37 part A merged (container); native controls on herb
+1. Release: the user's call. RCA (Oct 26, `docs/implementation/rc-audit-validation.md`): no
+   blockers; the installed wheel passes all 1,040 release cases; docs corrected.
+2. Steam: M37 part A (container) and M38 part A (offline adapter, bounded writer, not in
+   the release surface) merged. Native controls on herb
    (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`, not yet run) wait until
-   a Steam game may run there; then M38–M41.
-2. Oct 25 Sol round (briefs `local-data/runtime-probe/pending-20261025/`): merged CLEAN3
-   (DeSmuME truncated-payload crash in browser inspect fixed; 0 broken links), QA-WEB
-   (Firefox/WebKit/mobile/drag-drop/axe: 89 cases, 68 downloads match CLI; 3 page findings
-   sent to Opus design round 6, brief `web-20261025/brief-design6.md`), M38A (Steam adapter,
-   offline), M18R (identical-input segments for routes 5/6/7/9; no full route, gap open).
-   EGG: the route-7 Time Egg divergence is party-dependent Gaspar dialogue, not a converter
-   defect (roster swaps reverse it; both directions award one Egg and reload exactly).
-   Future identical-input replays must match active parties. TE: Third Eye dodge 93–94/100
-   in all four groups (no defect). M18R2: matched-party checkpoints on routes 5/6/7/9, no full route; release
-   notes narrowed. DIV: both M18R2 divergences come from native-control history (stash
-   owner; full item stacks), reversed with byte controls; no converter defect.
-3. Release: the user's call.
+   a Steam game may run there; then M38 remainder, M39–M41.
+3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
+   Structured version signals; a DS → SNES destination with names unreadable in the chosen
+   `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.
+
+Oct 25–26 Sol round (briefs `local-data/runtime-probe/pending-20261025/`): CLEAN3, QA-WEB
+(fixes via Opus design round 6), M38A, M18R, EGG, TE, M18R2, DIV, RCA, all merged. M18
+late routes have matched-party replay checkpoints, no full route; every divergence found
+(Time Egg, `0B6`, shop) traced to native-control history, not the converter. Third Eye
+dodge 93–94/100 in all four groups. Future identical-input replays must match parties and
+pre-confiscation history; the user accepted leaving full-route replay open.
 
 ## Known gaps to watch
 

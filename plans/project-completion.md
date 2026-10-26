@@ -1,6 +1,6 @@
 # Completion milestones
 
-Updated October 23, 2026. [Process](process.md) · [Handoff](handoff.md) ·
+Updated October 26, 2026. [Process](process.md) · [Handoff](handoff.md) ·
 [Status](../docs/overview/project-status.md) · [Task board](task-board.yaml)
 
 The target is ordinary SNES ↔ DS continuation of the shared campaign, from the
@@ -351,7 +351,9 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   on proof) without false positives on the corpus; state supported versions plainly.
   *Done (Oct 25):* merged `7f3a77b`. No save byte proves a version (Japanese SNES shares the
   USA save table and checksum routine; the three DS versions share name tables and settings
-  code), so it warns, never refuses, when names do not decode in the USA codecs; zero
+  code), so it warns rather than refuses when names do not decode in the USA codecs (one
+  later exception: engine round 4 refuses DS → SNES destination names unreadable in the
+  chosen `--snes-version`, since writing them garbles names in game); zero
   warnings on all 193 corpus slots; supported versions stated in README and release notes.
 
 - [x] **M36 Japanese Super Famicom.** Done October 25. ROM span/table mapping, explicit SNES
@@ -371,10 +373,9 @@ covered once its version is. Each new version needs its slot layout, checksum an
 and text tables confirmed from its ROM and native saves, then the corpus, differential
 and smoke for that version. Evaluated October 25, 2026
 ([report](../docs/research/other-versions-evaluation.md),
-[data](../data/other_versions_evaluation.json)): first a version-identity guard (other
-regions and ROM hacks are accepted silently today), then European DS, Japanese DS and
-Japanese Super Famicom (same containers; owner-dumped ROMs and native saves needed);
-Steam as a separate new-container track; PlayStation and mobile deferred.
+[data](../data/other_versions_evaluation.json)). Done since: the version guard (M35),
+European DS (M32), Japanese DS (M33) and Japanese Super Famicom (M36). In progress: Steam,
+a separate new-container track (M37–M41). Deferred: PlayStation and mobile.
 
 ## Later: optional features
 

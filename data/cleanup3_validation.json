@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-25",
+  "review_base": "8f93296",
+  "review_head": "f179d07",
+  "scope": ["title unlock", "version guards", "regional name codecs", "bag restoration", "Python browser engine"],
+  "excluded": ["Steam", "web design files", "handoff", "milestones"],
+  "findings": [
+    {
+      "id": "truncated-dsv-inspection",
+      "severity": "medium",
+      "reproduction": "uv run python -c 'from saveconv import web; from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter; print(web.inspect(DsDsvAdapter().wrap(b\"x\"), \"invalid.dsv\"))'",
+      "observed_before": "IndexError at normalized title-gate offset",
+      "expected_and_observed_after": "ok:false unsupported battery save; no conversion output",
+      "regression": "tests/test_web.py::test_dsv_footer_does_not_admit_an_invalid_ds_payload"
+    },
+    {
+      "id": "destination-clue-documentation",
+      "severity": "low",
+      "evidence": "tests/test_web.py::test_destination_guard_refusal_names_destination_over_source_clue",
+      "resolution": "Document existing destination-guard precedence; no API behavior change"
+    },
+    {
+      "id": "epoch-record-size-documentation",
+      "severity": "low",
+      "evidence": "docs/reference/file-format-ds.md character-name record; data/ds_french_name_validation.json",
+      "resolution": "General-field table now states full 16-byte Epoch name record"
+    },
+    {
+      "id": "retired-planner-comment",
+      "severity": "low",
+      "evidence": "planners/campaign_story.py imports and matches KEY_LOSS_REASON",
+      "resolution": "Comment identifies active campaign consumer"
+    }
+  ],
+  "simplifications": [
+    "Reuse parsed save across inspected slots: synthetic SNES parse calls 6 to 1, DS 5 to 2",
+    "Reuse selected identity decode when reporting assumed USA version; preserve signal order",
+    "Inline the single-use reverse retained-name helper",
+    "Replace implementation-derived loss-summary expectation with independent expected messages"
+  ],
+  "retained": [
+    "Legacy ordinary-only and full bag-order sidecar semantics",
+    "Different native codec and forward-representability limits",
+    "Title completion proof and file-write ownership validation boundaries",
+    "Meaningful native codec, byte-preservation and round-trip tests"
+  ],
+  "verification": {
+    "ruff": "passed",
+    "basedpyright": "passed",
+    "xenon": "passed",
+    "private_pytest": {"passed": 4194, "skipped": 5, "coverage_percent": 100},
+    "no_private_pytest": {"passed": 2888, "skipped": 1311, "coverage_percent": 100},
+    "release": {"passed": true, "complete": true, "cases_passed": 1040, "failed": 0, "unavailable": 0, "before_after_reports_identical": true},
+    "local_markdown_links": {"source_documents": 149, "relative_links_checked": 1710, "broken": 0, "external_http_checked": false},
+    "api_parity": "Synthetic inspections identical; name clue plus omitted-version conversion preserves output, summary and signal order"
+  },
+  "commands": [
+    "uv run ruff check src tests docs",
+    "uv run basedpyright",
+    "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+    "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+    "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+    "uv run python -m saveconv.games.chrono_trigger.release_check --local-data /Users/auro/code/chrono_trigger_transfer/local-data --output SCRATCH/release-after.json"
+  ],
+  "line_change": {"insertions": 174, "deletions": 43, "net": 131, "production_net": -1, "tests_net": 16, "docs_and_evidence_net": 116},
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/cleanup3",
+  "not_verified": ["gameplay", "browser runtime", "external HTTP links", "Windows", "deployment"]
+}

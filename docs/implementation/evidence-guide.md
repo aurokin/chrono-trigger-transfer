@@ -47,6 +47,8 @@ contain the publishable map and expectations.
   ways and ten converted continuations played; [data](../../data/m18_late_play_validation.json).
 - [M19–M23 hardening](hardening-validation.md): converter fixes, cleanup, fresh-user
   polish, ROM questions and played gaps; [data](../../data/hardening_validation.json).
+- [Post-M28 cleanup](cleanup3-validation.md): malformed browser-wrapper refusal,
+  parser reuse and unchanged frozen conversion results; [data](../../data/cleanup3_validation.json).
 - [Release scenario catalog](release-scenarios.md) and
   [machine-readable scenarios](../../data/release_scenarios.json): the advertised
   scope and its frozen transport/reload manifests. The offline release checker

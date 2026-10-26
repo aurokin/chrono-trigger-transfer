@@ -59,16 +59,19 @@ def _name(filename: str) -> str:
 
 def _load(raw: bytes, filename: str) -> tuple[bytes, StoryFormat, str]:
     candidate = classify_dsv_candidate(raw)
+    wrapper = "raw"
     if candidate == "valid_dsv":
-        return DsDsvAdapter().parse(raw).raw_bytes, "ds-raw", "dsv"
-    if candidate == "ambiguous_dsv_candidate" or filename.lower().endswith(".dsv"):
+        raw = DsDsvAdapter().unwrap(raw)
+        wrapper = "dsv"
+    elif candidate == "ambiguous_dsv_candidate" or filename.lower().endswith(".dsv"):
         raise SaveconvError(
             "The DeSmuME wrapper is malformed or ambiguous. Export a raw save first."
         )
-    if len(raw) == snes.FILE_SIZE:
+    if wrapper == "raw" and len(raw) == snes.FILE_SIZE:
         return raw, "snes-raw", "raw"
+    # A valid footer says nothing about the inner payload's size or DS header.
     ds.DsSaveAdapter().parse(raw)
-    return raw, "ds-raw", "raw"
+    return raw, "ds-raw", wrapper
 
 
 def _blank_slot(index: int, state: str, problems: list[str]) -> dict[str, object]:
@@ -191,14 +194,12 @@ def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
 
 
 def _slot(
-    raw: bytes,
-    fmt: StoryFormat,
+    save: ds.DsSaveFile | snes.SnesSaveFile,
     index: int,
     version: snes.SnesVersion = "usa",
     role: Role = "source",
 ) -> dict[str, object]:
-    adapter = ds.DsSaveAdapter() if fmt == "ds-raw" else snes.SnesSaveAdapter(version=version)
-    save = adapter.parse(raw)
+    fmt: StoryFormat = "ds-raw" if isinstance(save, ds.DsSaveFile) else "snes-raw"
     data = save.slots[index].data
     marker = data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET]
     empty = (
@@ -213,13 +214,10 @@ def _slot(
             ds.validate_slot_record(data, role="source", slot_index=index)
         if save.checksum_status.expected[index] != save.checksum_status.actual[index]:
             raise SaveconvError("This slot's checksum is invalid. Save again in the game first.")
-        # Both adapters accept the corresponding parsed file; branch here keeps that pairing typed.
-        if fmt == "ds-raw":
-            ir = ds.DsSaveAdapter().extract_ir(ds.DsSaveAdapter().parse(raw), index)
+        if isinstance(save, ds.DsSaveFile):
+            ir = ds.DsSaveAdapter().extract_ir(save, index)
         else:
-            ir = snes.SnesSaveAdapter(version=version).extract_ir(
-                snes.SnesSaveAdapter(version=version).parse(raw), index
-            )
+            ir = snes.SnesSaveAdapter(version=version).extract_ir(save, index)
         story = story_summary(data, fmt)
     except SaveconvError:
         return _blank_slot(
@@ -273,12 +271,17 @@ def inspect(
                 "versionSignals": [signal],
             }
         title_offset = 0x7859 if fmt == "ds-raw" else 0x1FE2
+        save = (
+            ds.DsSaveAdapter().parse(normalized)
+            if fmt == "ds-raw"
+            else snes.SnesSaveAdapter(version=snesVersion).parse(normalized)
+        )
         return {
             "ok": True,
             "platform": fmt.removesuffix("-raw"),
             "wrapper": wrapper,
             "titleNewGamePlusUnlocked": bool(normalized[title_offset]),
-            "slots": [_slot(normalized, fmt, index, snesVersion, role) for index in range(3)],
+            "slots": [_slot(save, index, snesVersion, role) for index in range(3)],
         }
     except SaveconvError:
         return {
@@ -556,12 +559,16 @@ def _conversion_version_warnings(
         role = cast(Role, role)
         raw, fmt, _ = _load(bytes(selected["bytes"]), selected["filename"])
         version = cast(snes.SnesVersion, selected.get("version", "usa"))
-        details = selected_identity_warnings(raw, fmt, selected["slot"] - 1, role, version)
+        assumed = fmt == "snes-raw" and "version" not in selected
+        details = selected_identity_warnings(
+            raw, fmt, selected["slot"] - 1, role, None if assumed else version
+        )
+        name_details = details[:-1] if assumed else details
         suggested = None
-        if details and fmt == "snes-raw":
+        if name_details and fmt == "snes-raw":
             data = snes.extract_slots(raw)[selected["slot"] - 1].data
             suggested = _suggest_name_version(data, version)
-        for detail in details:
+        for detail in name_details:
             warnings[detail] = _version_signal(
                 fmt.removesuffix("-raw"),
                 version if fmt == "snes-raw" else selected.get("version"),
@@ -570,9 +577,8 @@ def _conversion_version_warnings(
                 "name_encoding",
                 suggested,
             )
-        if fmt == "snes-raw" and "version" not in selected:
-            assumption = selected_identity_warnings(raw, fmt, selected["slot"] - 1, role, None)[-1]
-            warnings[assumption] = _version_signal(
+        if assumed:
+            warnings[details[-1]] = _version_signal(
                 "snes", "usa", selected["slot"], role, "assumed_version"
             )
     return warnings

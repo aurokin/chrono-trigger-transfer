@@ -23,7 +23,7 @@ from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners.common import planner_meta
 from saveconv.games.chrono_trigger.planners.snes_bag import capture_order
 
-# Reason of every key-item loss; the story-crossing planner matches it exactly.
+# The campaign planner matches this reason when replacing template-owned story keys.
 KEY_LOSS_REASON: Final[str] = "key items follow preserved template story state"
 
 

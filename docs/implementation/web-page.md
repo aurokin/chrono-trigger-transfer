@@ -121,7 +121,8 @@ Conversion refusals retain `{ok: false, error, detail}`. A version refusal also
 carries the primary signal fields **directly on the result** (as well as in
 `versionSignals`), so the page can use `kind`, `role`, `slot`, and
 `suggestedVersion` for its fix button. Unreadable source names take precedence
-over destination clues. Concrete slot, checksum, story, wrapper, and restoration
+unless the SNES destination name guard caused the refusal; that refusal identifies
+the destination. Concrete slot, checksum, story, wrapper, and restoration
 file errors retain their existing messages and have no top-level `kind`, even
 when `versionSignals` contains an independent clue. Invalid explicit conversion
 choices return `reason: "invalid_choice"` and identify the supplied file/slot.

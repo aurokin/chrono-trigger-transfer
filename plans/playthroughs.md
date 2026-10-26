@@ -351,3 +351,26 @@ Answer M18R2: [validation](../docs/implementation/m18-full-replay-validation.md)
 Matched-party prefixes establish the Ocean Palace lobby and Time Egg award;
 Blackbird/Death Peak continuations require predicate synchronization and retain
 unresolved differences. No converter defect established; no release-gap closure.
+
+## M18 DIV — Blackbird flag and restock selection (October 26)
+
+Question: do #9's different chest-owner IDs (`0C8`, native 5 / converted 2)
+explain `0B6` clearing at different gear chests, and do #7's different bag
+quantities explain the restock cursor and purchases? Sources are M18R2's #9
+initial DS saves and #7 frozen `clone-world.srm` saves. Replay the retained
+per-frame scripts after clean selected-slot byte interventions and checksum
+repair only. For #9, compare the original native input against `0C8=2` through
+second-gear recovery, then save/fresh-load; inspect the DS ROM writers/readers
+and the later unmodified native recovery. For #7, exchange only Full Tonic and
+Shelter capacity, retaining each save's gold, menu settings, roster and other
+history. Pass: the intervention reverses the predicted event/purchase outcome,
+with every edit disclosed and game-written saves preserving it after fresh
+load. If causality exposes a converter defect, fix it with a focused regression
+and release check; otherwise classify the control/input difference. Keep all
+attempts under `local-data/runtime-probe/pending-20261025/div/`, use only ports
+55920–55929, and stop sessions with the harness.
+
+Answer: [DIV validation](../docs/implementation/m18-divergence-validation.md)
+and [evidence](../data/m18_divergence.json). The purchase outcome follows stack
+capacity; the Blackbird flag follows the confiscated chest owner. These controls
+do not complete the full M18 routes.

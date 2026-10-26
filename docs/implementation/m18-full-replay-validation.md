@@ -53,3 +53,7 @@ Proposed replacement release-gap wording:
 T0: ruff, basedpyright and xenon pass; private tests **4,220 passed / 5 skipped**,
 absent-private **2,913 / 1,312**, both **100% coverage**, real exit codes 0.
 No release check: evidence-only changes.
+
+Follow-up: [DIV](m18-divergence-validation.md) isolates the restock and `0B6`
+differences to inventory capacity and confiscation-owner history. The full-route
+gap and other qualifications above remain.

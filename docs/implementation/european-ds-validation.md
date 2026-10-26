@@ -37,5 +37,6 @@ rewrite rules. The French played return also visits Gina, receives
 200G, saves and freshly reloads with all 128 name-record bytes exact. The JSON
 records native save/reload boundaries, final T0 and release checks. Raw sessions,
 inputs, screenshots and saves remain under ignored `local-data/runtime-probe/versions-20261025/m32/`.
-Japanese versions, other revisions, ROM hacks, wireless interoperability and
+Japanese DS is qualified separately by [M33](japanese-ds-validation.md). Japanese
+Super Famicom, other revisions, ROM hacks, wireless interoperability and
 cross-platform CI (M29) remain unverified.

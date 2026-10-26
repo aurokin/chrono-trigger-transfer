@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Reliability-phase gameplay (M11-M15, M18, M32): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32).",
+  "scope": "Reliability-phase gameplay (M11-M15, M18, M32, M33): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32) and m33/ (M33).",
   "results": [
     {
       "question": "M12 #3",
@@ -677,6 +677,36 @@
         "record": "data/ds_europe_validation.json"
       },
       "passed": true
+    },
+    {
+      "question": "M33",
+      "date": "2026-10-25",
+      "direction": "snes-to-ds; Japanese DS-to-SNES-to-DS played sidecar return",
+      "profile": "campaign",
+      "source": {
+        "corpus": "eot_magic:snes-raw",
+        "counter": "0x4D",
+        "Japanese_names": "jp_kana03:ds-raw"
+      },
+      "template": "jp_fair_pre:ds-raw, then native Japanese-language setting/save",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2",
+      "played": "Converted End of Time: native English→Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
+      "result_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/frozen/japanese-arena.sav",
+        "sha256": "035405ae4e2665a25e8929d51d8bffbd3346e055af1cad0411eb5a01ee394a40",
+        "counter": "0x4D",
+        "save_count": 26
+      },
+      "checks": {
+        "arena": "Inventory/gold/names/techs exact against played input before Arena save; native save advances count and preserves main End of Time location. Fresh ordinary Adventure reload passes existing field-load/DS opaque-byte qualifications.",
+        "names": "All eight full name records (128 bytes) exactly equal the independent Japanese source after both-platform play/save/reload; separate fresh process reads the complete span, including Epoch.",
+        "language": "Native saves store 0 at slot2208 and settings+2C; Japanese slot reload overrides English firmware.",
+        "record": "data/ds_japan_validation.json"
+      },
+      "passed": true,
+      "limits": [
+        "Japanese Arena introduction and movement; monster selection, training, battles and post-reload Arena consumers were not assessed. Fresh ordinary Adventure load returns to the preserved End of Time location."
+      ]
     }
   ]
 }

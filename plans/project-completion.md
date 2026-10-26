@@ -288,6 +288,17 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   `data/ds_europe_validation.json`, `data/ds_french_name_validation.json`; private report
   `local-data/runtime-probe/versions-20261025/m32/report.md`. Release remains 1,040 pass,
   complete without re-freezing; both T0 suites retain 100% statement/branch coverage.
+- [x] **M33 Japanese DS.** Done October 25, on revision-0 YQUJ evidence.
+  All 306 structured USA DS spans are mapped: exact bytes or classified relocations,
+  except JP's five-position name-entry limit. All 710 event-save/648 field scripts
+  match. Native English early/mid/late/NG+ descendants of recorded USA ancestors,
+  an independent Japanese opening, cross-loads and bidirectional T1/T2 pass.
+  Japanese names preserve the USA SNES template spelling with a reported loss and
+  return exactly through the sidecar after play; all 128 name bytes freshly match.
+  Language is settings `+2C` and slot `2208` (JP loader restores it); both remain
+  template-owned. Converted Japanese dialogue and Arena save/reload are recorded in
+  [the validation](../docs/implementation/japanese-ds-validation.md) and
+  `data/ds_japan_validation.json`. JP Super Famicom remains unverified.
 - [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;

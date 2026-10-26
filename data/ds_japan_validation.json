@@ -1,0 +1,3003 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "milestone": "M33",
+  "status": "qualified: Japanese DS YQUJ revision 0 campaign continuation, with the recorded sampled evidence and limits",
+  "roms": {
+    "usa": {
+      "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+      "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "size": 134217728,
+      "game_code": "YQUE",
+      "revision": 0,
+      "nitrofs_count": 10381
+    },
+    "jp": {
+      "path": "local-data/roms/chrono-trigger/nds-jp/Chrono Trigger (Japan) (En,Ja).nds",
+      "sha256": "55edcd1e823d2a066a0eb2f81cc7f554ecc6dd213ab9205b512e791f62b6afce",
+      "size": 134217728,
+      "game_code": "YQUJ",
+      "revision": 0,
+      "nitrofs_count": 10381
+    }
+  },
+  "span_mapping": "data/ds_japan_span_mapping.json",
+  "static": {
+    "roms": {
+      "usa": {
+        "path": "local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+        "sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+        "size": 134217728,
+        "game_code": "YQUE",
+        "revision": 0,
+        "nitrofs_count": 10381,
+        "code": {
+          "arm9": {
+            "load_address": "0x2000000",
+            "size": 416024,
+            "sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5"
+          },
+          "arm7": {
+            "load_address": "0x2380000",
+            "size": 159528,
+            "sha256": "7079f4f319e402982280740b6a3005827b066f9de6d289d4380c4a343607faed"
+          },
+          "arm9_overlay0": {
+            "load_address": "0x20fd800",
+            "size": 111616,
+            "sha256": "f28b63604ddbc61bd1c781b169d08119a5c9ddc6dec70c1ba52dafdb87166f0a"
+          },
+          "arm9_overlay1": {
+            "load_address": "0x20fd800",
+            "size": 3168,
+            "sha256": "bcbcf04e8bcfb1cbc3ac0571d6bbad15425b432ee8a884601a55b76c70da5c79"
+          },
+          "arm9_overlay2": {
+            "load_address": "0x20fd800",
+            "size": 147104,
+            "sha256": "5138071242cb0204061722317209a25486a1c5a695e36fbe0ea58d2bfe01fcae"
+          },
+          "arm9_overlay3": {
+            "load_address": "0x21216e0",
+            "size": 468000,
+            "sha256": "82658380dfe96179f1b2b344a46f770edea263dd64a7116d57482166278721be"
+          },
+          "arm9_overlay4": {
+            "load_address": "0x21216e0",
+            "size": 141600,
+            "sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304"
+          },
+          "arm9_overlay5": {
+            "load_address": "0x21216e0",
+            "size": 94656,
+            "sha256": "58c9c1d2d5fbfc7efef8f5f0f448881f13dda776856c51ff4aff321a09c1f454"
+          },
+          "arm9_overlay6": {
+            "load_address": "0x21216e0",
+            "size": 26336,
+            "sha256": "c9d282f2f0731883437ce536bab46d022e55abc300eaaec2bb6036f071d312c2"
+          },
+          "arm9_overlay7": {
+            "load_address": "0x21216e0",
+            "size": 40928,
+            "sha256": "ad52d9ea96e02be613572ef72ce1449c032df62801509f6fad0d2a96e033bc3d"
+          },
+          "arm9_overlay8": {
+            "load_address": "0x21216e0",
+            "size": 59648,
+            "sha256": "ee6ccc683387daaa7ade688bf82a975fe242a8ca6f16240b4e31dc3df11ef611"
+          },
+          "arm9_overlay9": {
+            "load_address": "0x21216e0",
+            "size": 217088,
+            "sha256": "36a1669b3935acdad9fa81233e1c9acb84c5e721fad08bfe592b63f57b3cebad"
+          },
+          "arm9_overlay10": {
+            "load_address": "0x21216e0",
+            "size": 16448,
+            "sha256": "10c69556a38283f20446f8a8f829fa0d750e30bb6884b994f58104b418b0b951"
+          },
+          "arm9_overlay11": {
+            "load_address": "0x21216e0",
+            "size": 165760,
+            "sha256": "a8f9da98791c7e11a0af709935ed7546b2417f72baa03ccdf51feed6be1086f4"
+          },
+          "arm9_overlay12": {
+            "load_address": "0x21216e0",
+            "size": 231168,
+            "sha256": "5aed67a043d5ecce33c384cc4d0b508d756549c95bfb27849bcecd70721098d8"
+          },
+          "arm9_overlay13": {
+            "load_address": "0x21216e0",
+            "size": 168192,
+            "sha256": "ddc753b83b67fec67ae1b42925b7ebb47b92e1b2cd450685e33389dbc0ec41cb"
+          },
+          "arm9_overlay14": {
+            "load_address": "0x2198020",
+            "size": 18944,
+            "sha256": "739d287e62503a02345ce3051f503209b2b46a7a0cfb307aa4413fd21bd9b2e9"
+          },
+          "arm9_overlay15": {
+            "load_address": "0x2198020",
+            "size": 23776,
+            "sha256": "018944aabb224b8c908c68c8a9594b35192b18d3270fe5f3c3e9091d49e3aedf"
+          },
+          "arm9_overlay16": {
+            "load_address": "0x2198020",
+            "size": 36256,
+            "sha256": "84ed86c1757aa7ecfff7ae1f0c03b4490526613a7e96c7e9a924035bf2817290"
+          },
+          "arm9_overlay17": {
+            "load_address": "0x2198020",
+            "size": 15104,
+            "sha256": "a74c5baf3d1984c722dec2372933a4111912ef38fca6df9b93a1ff55a6db0a22"
+          },
+          "arm9_overlay18": {
+            "load_address": "0x2198020",
+            "size": 32896,
+            "sha256": "a967d0a87e4d7424cb45c2419f2bafa9b1b15e33cd610dc43c2920ad34c8a663"
+          }
+        }
+      },
+      "jp": {
+        "path": "local-data/roms/chrono-trigger/nds-jp/Chrono Trigger (Japan) (En,Ja).nds",
+        "sha256": "55edcd1e823d2a066a0eb2f81cc7f554ecc6dd213ab9205b512e791f62b6afce",
+        "size": 134217728,
+        "game_code": "YQUJ",
+        "revision": 0,
+        "nitrofs_count": 10381,
+        "code": {
+          "arm9": {
+            "load_address": "0x2000000",
+            "size": 416056,
+            "sha256": "1e629f599d67c98ac10f11de55dc765beb2dd8a910b837adce88ba8a617beb12"
+          },
+          "arm7": {
+            "load_address": "0x2380000",
+            "size": 159528,
+            "sha256": "7079f4f319e402982280740b6a3005827b066f9de6d289d4380c4a343607faed"
+          },
+          "arm9_overlay0": {
+            "load_address": "0x20fd820",
+            "size": 111616,
+            "sha256": "c6484b3de1bda56b0940a1e614acd644cb78629af4d37c07d0351f17b2e479cf"
+          },
+          "arm9_overlay1": {
+            "load_address": "0x20fd820",
+            "size": 3168,
+            "sha256": "c3850e0b53611500c50701c51c2a0acda99a5a5f4cd1086f6cbb5ab607c3920a"
+          },
+          "arm9_overlay2": {
+            "load_address": "0x20fd820",
+            "size": 147072,
+            "sha256": "c62722fe29460610a33010f8149cd8b6a0b87a624f89d429591666b3049443c2"
+          },
+          "arm9_overlay3": {
+            "load_address": "0x21216e0",
+            "size": 468000,
+            "sha256": "0ab570e9e916d756abfa725d49828e98be6e0ce7f4ffe0142c8e720fec76b21e"
+          },
+          "arm9_overlay4": {
+            "load_address": "0x21216e0",
+            "size": 141600,
+            "sha256": "26955a45ec745a5f1e9c07d3b7704df09cd6b027e1674eaf0df606752f05edd8"
+          },
+          "arm9_overlay5": {
+            "load_address": "0x21216e0",
+            "size": 94656,
+            "sha256": "7e2cf012068d123348a6346d56264f64f5740959d48d8d5d55083de498c07a8c"
+          },
+          "arm9_overlay6": {
+            "load_address": "0x21216e0",
+            "size": 26336,
+            "sha256": "0870832c546fbab6e50ff941ea1737e5dd162d67efdc4bd98991f75083df8d6b"
+          },
+          "arm9_overlay7": {
+            "load_address": "0x21216e0",
+            "size": 40544,
+            "sha256": "0a9ea5edf06a20869778ff813f41072dcaed23b0340d6518f5b7762a83714848"
+          },
+          "arm9_overlay8": {
+            "load_address": "0x21216e0",
+            "size": 59648,
+            "sha256": "ee6ccc683387daaa7ade688bf82a975fe242a8ca6f16240b4e31dc3df11ef611"
+          },
+          "arm9_overlay9": {
+            "load_address": "0x21216e0",
+            "size": 217088,
+            "sha256": "471535f2c052cb30a8f092bf2c847da99ed999b2c8cf25537276bd91d0effd4f"
+          },
+          "arm9_overlay10": {
+            "load_address": "0x21216e0",
+            "size": 16448,
+            "sha256": "cc11dbd3f5f1debc2e6286bf7988b1b4f92797b07b2795bbab83b3e092bdda31"
+          },
+          "arm9_overlay11": {
+            "load_address": "0x21216e0",
+            "size": 165760,
+            "sha256": "dd7442aebb76cc18fbf20a8e770bec11bf4d4e73a2c87c82c5b729cdb809253d"
+          },
+          "arm9_overlay12": {
+            "load_address": "0x21216e0",
+            "size": 231264,
+            "sha256": "d16daa372972b0a1e84320aba831977f91a7547b13f268e1238dc58bce224d3b"
+          },
+          "arm9_overlay13": {
+            "load_address": "0x21216e0",
+            "size": 168192,
+            "sha256": "dd8c4430c476dc07bf8c772dce92fe7102e36f80b0958285fe5035fd553f3a50"
+          },
+          "arm9_overlay14": {
+            "load_address": "0x2198020",
+            "size": 18944,
+            "sha256": "9eff2eaf3a18f25daf175fae26b9175920c9f770deaa4f4905abce05aaa57efc"
+          },
+          "arm9_overlay15": {
+            "load_address": "0x2198020",
+            "size": 23776,
+            "sha256": "db8564764c5854824daa6814f92c8c78fce249c54e936d9f6de8987c4b78a155"
+          },
+          "arm9_overlay16": {
+            "load_address": "0x2198020",
+            "size": 36256,
+            "sha256": "cead37e282fbbc2b4a232dc28f4d0b2a332a25f7e84de3667befa911bc009ae3"
+          },
+          "arm9_overlay17": {
+            "load_address": "0x2198020",
+            "size": 15104,
+            "sha256": "83bbb1c40a9545edaade119081ce9725bcf8cbdc3dbd6360c700f08e42d959cf"
+          },
+          "arm9_overlay18": {
+            "load_address": "0x2198020",
+            "size": 32896,
+            "sha256": "0e31b7d49e2b842b9fd436fa8a8144378cbf9ac310bbd64c4e31ff4e3f37df42"
+          }
+        }
+      }
+    },
+    "nitrofs": {
+      "named_file_count": 10381,
+      "identical_count": 10269,
+      "changed_by_top_directory": {
+        "WorldMap": 1,
+        "debug": 1,
+        "menu": 1,
+        "minimap": 14,
+        "movie": 3,
+        "movie_sub": 5,
+        "msg": 77,
+        "special": 8,
+        "title": 1,
+        "warp": 1
+      },
+      "all_differences": [
+        {
+          "path": "WorldMap/worldBreakMinimap_nsc.bin",
+          "identical": false,
+          "usa_sha256": "b46f2c9b5975596dd6a7a96521701e3c6047daf813d443f607c8c4291af47333",
+          "jp_sha256": "78cfb7dcb6da299b1bbad16794267f928320487cb50f3b7ec6f537975e794c97",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "debug/linkdate.txt",
+          "identical": false,
+          "usa_sha256": "4cf3c3766aa0b4d3e0f76ba09ca7318757ec8bae3ff3723137554f097c38a498",
+          "jp_sha256": "6ebeb552d8fe84626aa0cd64533ee7c9c2d4c642d913db17fd75a50ec4dc1eb6",
+          "usa_size": 28,
+          "jp_size": 28
+        },
+        {
+          "path": "menu/bg/bg_warp_00_nsc.bin",
+          "identical": false,
+          "usa_sha256": "b9562d930c99c3da50859da0bacca7f2d52aad6d4e6bc116a7fe8ee1d75caab7",
+          "jp_sha256": "2c19a661b0cc171959339c25b7ca9984c38e84d81ba762ddec22ae187773c227",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/gendai_fiona_nsc.bin",
+          "identical": false,
+          "usa_sha256": "c0a299cd9e2405f63d5c91bf1f2ff550dcbbd318d0438f82bc05ae2aa58c18f6",
+          "jp_sha256": "b3860fd70fa4133c03598745315a89684a7509a9d34c2db608b743e28ca9afc3",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/gendai_nsc.bin",
+          "identical": false,
+          "usa_sha256": "d2fa60c83e4760010096a02d7689056f007ec65d720d22f7e0157d2a7e33e576",
+          "jp_sha256": "9a0dbc772e97452e20eb08c02c1875add6fee5e639e9d258c33b83732b69d149",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/genshi_mura_nsc.bin",
+          "identical": false,
+          "usa_sha256": "be3cacdae0e3058de0db9d0aed6a21441ea0e3d0b6f7307c690dd8df5fb285be",
+          "jp_sha256": "697aebf3369e0b5c1adf68c421c3530787e1817c8149e2cba4b1c0275d688145",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/genshi_nsc.bin",
+          "identical": false,
+          "usa_sha256": "92369a16dea5242a8a1e5a91867b1b9d702aecb6e4b1621443d8e4a3f2a98068",
+          "jp_sha256": "2a13ba9f1481f74e20b32124b1eb0536807373bec23ccaa6e4036cea029ac171",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/genshi_thiran_nsc.bin",
+          "identical": false,
+          "usa_sha256": "06c5190887d7dd21bc006d527aa52480f476b68cd2415101697395a5f18bb05f",
+          "jp_sha256": "821bdcad421472df87b9ec73daad05c0eb7f9914dac2de8b69f83a4702887907",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/kodai-rakka_nsc.bin",
+          "identical": false,
+          "usa_sha256": "9511cbe91a6e38e35fc819798dc2950d0505b3448ed4d56ed4284a604e9b3ebd",
+          "jp_sha256": "60ce8f0708deb9ac81bc2115b4298aa6e8af0dffd72ed7687ec130a297b8dab8",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/kodai_houkai_nsc.bin",
+          "identical": false,
+          "usa_sha256": "e866ebc1e1beb516fae566b50156d253125f8fa6a521cda32cabdfc378feaa9b",
+          "jp_sha256": "1875473c2126c6767f9ee8c72bd33e217b0655d4995a5d4110c9b7185e529d2b",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/kodai_nsc.bin",
+          "identical": false,
+          "usa_sha256": "c796c552b4fabbb3b0319e72c034225f98f25deef475812d65d3ad96d202c5ff",
+          "jp_sha256": "b580fd8c40dfc56470173167a14550771c2ac7b25e895ab312bff82888951318",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/kodai_tenjou_nsc.bin",
+          "identical": false,
+          "usa_sha256": "5ce629202306aef24566b0fa54d4247803c3cfc0e77936e06c10bd4f92fb6ace",
+          "jp_sha256": "8ddb3498cc3372aafdb676e4e6241e17a352650a32637580ddf40b49c541cfee",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/mirai_nsc.bin",
+          "identical": false,
+          "usa_sha256": "e4b9fe20b9aa69e3f75303c68d54f993b2896f7b4760c668651e541991458bb7",
+          "jp_sha256": "24460e2b7720b33f939195373ae8574c817fff73bc3201ba344b02bb7fe6effb",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/tyusei_Fiona_nsc.bin",
+          "identical": false,
+          "usa_sha256": "d263de71942f659ea43bcf00c9a821968fcc665c1e9e80455c0838e996739f92",
+          "jp_sha256": "ecffc863a6cea873342b17d28b5ec081c973502ed57907f842c6c647eb67a7cf",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/tyusei_Hashi_nsc.bin",
+          "identical": false,
+          "usa_sha256": "c094948edbd2a205019f58884014d52769711e82e22cafff588bc6929babd12a",
+          "jp_sha256": "0f1a897bad71021edf90f7ba1e73c515fea25122d70657710eb68e90961b6557",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/tyusei_magan_nsc.bin",
+          "identical": false,
+          "usa_sha256": "248a45ff20b5fcdcc09d139012d8ddfa699138f22dbf737eaef551f920884dcd",
+          "jp_sha256": "0bb1807fc7a8715ca01a54fe72147a0e00b1f83ac243b298f91fc12ae9e42b55",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "minimap/bg/tyusei_nsc.bin",
+          "identical": false,
+          "usa_sha256": "227727aedfcdc1ec60a8b52e09bef1f54ee4189ecd9d882b3ba45e613e1cee94",
+          "jp_sha256": "0f3bc863631723b17b1452c81d52b83d653ada91943e76657c182475d9efe629",
+          "usa_size": 2060,
+          "jp_size": 2060
+        },
+        {
+          "path": "movie/enosp2_ds.mods",
+          "identical": false,
+          "usa_sha256": "9bc22290ad03b3dba798b9b7adaaf0f9ca5f33865098a6c4ea9f5457a1317492",
+          "jp_sha256": "f3c8234efc77c4a053a0349567e9ecec0a4a96356a97baa93b4d8b33e6f92de7",
+          "usa_size": 728228,
+          "jp_size": 767208
+        },
+        {
+          "path": "movie/m7_ds.mods",
+          "identical": false,
+          "usa_sha256": "2c34f4617d0c7b4f671ce0738150cbca1074e855ae0ddd0f5af07ebebd318af8",
+          "jp_sha256": "6a47aeae4ec06d72c89c19500984a76fd1aee6b4e7608a80369981a5b56c2730",
+          "usa_size": 1929556,
+          "jp_size": 2252860
+        },
+        {
+          "path": "movie/op_ds.mods",
+          "identical": false,
+          "usa_sha256": "07469872073b4fa423b44f093aaaffe2cc9f5fabcae0a191edd2f32570a5388d",
+          "jp_sha256": "063ebaa1570252c33f05f0961883f5d82bd67d167636bab3fec71106abeaf5ce",
+          "usa_size": 7311152,
+          "jp_size": 7311620
+        },
+        {
+          "path": "movie_sub/obj_font_move_eng1.NCER",
+          "identical": false,
+          "usa_sha256": "051a599c981ac4cd5e7f441a0dd9d39cb3fc3e8995da7732ccf14b7e120d24c7",
+          "jp_sha256": "28f119ce2d57c3c027a6bf63edee37e7612f260529fe147386b944ac13b81333",
+          "usa_size": 196,
+          "jp_size": 187
+        },
+        {
+          "path": "movie_sub/obj_font_move_eng1.NCGR",
+          "identical": false,
+          "usa_sha256": "589693ec89ef5b9a7c27b2ca795fe96e82df38bb10d32d23f4a2e3a12dd703c4",
+          "jp_sha256": "318c3995716a27de473568be2afffc3c1cb75376ea85df81355afc35366f38ba",
+          "usa_size": 701,
+          "jp_size": 685
+        },
+        {
+          "path": "movie_sub/obj_font_move_eng2.NANR",
+          "identical": false,
+          "usa_sha256": "2fa2b6879a2b1dbaacea2a10eb0bd10f135fe4f124abcb651b02ebff15456908",
+          "jp_sha256": "1f419fc5713ea2190f059c228b88a62a728cd4fad7e57bf48bd69fc5e0d5931c",
+          "usa_size": 106,
+          "jp_size": 106
+        },
+        {
+          "path": "movie_sub/obj_font_move_eng2.NCER",
+          "identical": false,
+          "usa_sha256": "27880d0aab78068f5e3dc05d878e16132e384ce2eafca298ae262455d1b73efc",
+          "jp_sha256": "34e5a489d14051bce565ec736df010587f81dd06a4da1d8e05f52bc1b0951a4f",
+          "usa_size": 119,
+          "jp_size": 116
+        },
+        {
+          "path": "movie_sub/obj_font_move_eng2.NCGR",
+          "identical": false,
+          "usa_sha256": "e95a89b04cae64266813bdeb57ec35075000de5283022563d9f6504c65f3768a",
+          "jp_sha256": "aebb02c09d4d19b73863024aa26194585dd6dbedc9afd2b9a78848934ff4c922",
+          "usa_size": 336,
+          "jp_size": 282
+        },
+        {
+          "path": "msg/big/battle.msg",
+          "identical": false,
+          "usa_sha256": "8569bee209232aa6f5455a9cd4ebeb38ba282ebaa986ea30e08c2cd17c28d9a8",
+          "jp_sha256": "6ac90c79a4dd59e7a092ee28550eb12c221feb4b1161cda74dd12554505d61cb",
+          "usa_size": 1872,
+          "jp_size": 1293
+        },
+        {
+          "path": "msg/big/bgm.msg",
+          "identical": false,
+          "usa_sha256": "cb43dc55fcf6fab5589100695fe551983120bbe09ee016c6e16cc2f2622edcc0",
+          "jp_sha256": "3a758bbdea52696767725b7b6cf630128413ddb95c012485d376c249ce7a101e",
+          "usa_size": 3730,
+          "jp_size": 2577
+        },
+        {
+          "path": "msg/big/cmes0.msg",
+          "identical": false,
+          "usa_sha256": "5eee3ae71da34760683e8dce695e70012bb37fd32aa2985c05b661d832f351e5",
+          "jp_sha256": "2fabc1bddd5ceacb6d807077ff448e97e0cbe7815fa5ba25c03d34202e44dd98",
+          "usa_size": 46312,
+          "jp_size": 34700
+        },
+        {
+          "path": "msg/big/cmes1.msg",
+          "identical": false,
+          "usa_sha256": "019079aa50162309ad8c0cf320bf6d43e04364011b21de6dcd6d138324472040",
+          "jp_sha256": "49de2bac356ef363c57526c90a42d2003777c59cf2b717f934569d673e577e9b",
+          "usa_size": 19237,
+          "jp_size": 14447
+        },
+        {
+          "path": "msg/big/cmes2.msg",
+          "identical": false,
+          "usa_sha256": "13b82b4af6a9b987d56cda3d7abaa961907f47c36d4a78e57c8a1092d02acb44",
+          "jp_sha256": "9123907fb1f804f093b8e6023f1de011f44d7603be910f5fda26af3da086fa77",
+          "usa_size": 31867,
+          "jp_size": 24097
+        },
+        {
+          "path": "msg/big/cmes3.msg",
+          "identical": false,
+          "usa_sha256": "cad89372f1765b62145b955761cffe48f8cf43a1a330500089be61a5c45a9603",
+          "jp_sha256": "7e8e9ece83726ae14fb34258d9f7cab34bebac4066fcded0b1314cd6b9adf4cb",
+          "usa_size": 25432,
+          "jp_size": 18530
+        },
+        {
+          "path": "msg/big/cmes4.msg",
+          "identical": false,
+          "usa_sha256": "1549e48466c89e67ee5b073d071bafd8fdda60ce70d495eccd1355ea8c8c2f63",
+          "jp_sha256": "0fa05510f0d3be63ce810d5ef9577862bab59de09efc4d65bec859ec042f70e1",
+          "usa_size": 21729,
+          "jp_size": 15786
+        },
+        {
+          "path": "msg/big/cmes5.msg",
+          "identical": false,
+          "usa_sha256": "8455b8858f8838ca5aa6e9e1df4c0343300a64f7978f063a31270831db92f739",
+          "jp_sha256": "70a55d50088a7b44e873f5d51d99bf0c4fa4243d53233922c00b04f2e48ff763",
+          "usa_size": 12825,
+          "jp_size": 8334
+        },
+        {
+          "path": "msg/big/comu0.msg",
+          "identical": false,
+          "usa_sha256": "1e3d6cbffa0f6cf10371d2d7f102a923fc42b89edf4b4c78b05eb39817a6c546",
+          "jp_sha256": "28d87f90ad1b71b20d7f6148cef9282b3e04d58dbf3a8e63d51669075585a4e6",
+          "usa_size": 21957,
+          "jp_size": 17222
+        },
+        {
+          "path": "msg/big/debug_evt.msg",
+          "identical": false,
+          "usa_sha256": "f339e0b7fa4ff81d63473b13df62c7ac491a6e41d9bbd52979034a7089f63077",
+          "jp_sha256": "90a805de0bd033bbf999a45762b659560121157926108cfbdaca73935c26d458",
+          "usa_size": 60643,
+          "jp_size": 43610
+        },
+        {
+          "path": "msg/big/debug_map.msg",
+          "identical": false,
+          "usa_sha256": "17e8af53cc6050c9061735ed260d5d8c9c69bbb14ed9b63051d8fcb785247440",
+          "jp_sha256": "8f49c4d5d11183714e4f5ae77455c0e8791cb40fc41c7e163f7d6a03b419b71a",
+          "usa_size": 34882,
+          "jp_size": 25178
+        },
+        {
+          "path": "msg/big/endroll1.msg",
+          "identical": false,
+          "usa_sha256": "213177c73c9318565dad45d63fb0ac18f78e2dd25a41ced0d10c2ca7f5b0de03",
+          "jp_sha256": "efdf282a39c53ffc8ce5fefb14790ff3c48dbe58f23623a0d09347ef494cf7e6",
+          "usa_size": 9780,
+          "jp_size": 7312
+        },
+        {
+          "path": "msg/big/endroll2.msg",
+          "identical": false,
+          "usa_sha256": "6de39bd8a595a596c420ced8cf384ab5902aaab5dc5a97e6e4ccc086fb40c0e9",
+          "jp_sha256": "3074b8c847d9b882591cd94d64cc96af30b5484048c309de87578b3c3bb9af56",
+          "usa_size": 11844,
+          "jp_size": 9492
+        },
+        {
+          "path": "msg/big/ev_title.msg",
+          "identical": false,
+          "usa_sha256": "e3a0b5c088aaf82d3065934edab47a2c6f34831e4efdf14cb8b6a727681f0bf0",
+          "jp_sha256": "55fac46ab9a142ace8ce997aa6f69e14530be6cbbcd275c01c5258c3e20e35de",
+          "usa_size": 1444,
+          "jp_size": 974
+        },
+        {
+          "path": "msg/big/ex_ending.msg",
+          "identical": false,
+          "usa_sha256": "6a17178b8ab79340615bbd4e92d89357e39a024897df75526810242b06db365e",
+          "jp_sha256": "99c03df80e578d8cf93ec7d39c9e1de84714613c8cad0f26048166e0e80ac944",
+          "usa_size": 4962,
+          "jp_size": 3504
+        },
+        {
+          "path": "msg/big/ex_illust.msg",
+          "identical": false,
+          "usa_sha256": "4be4c1f18305306d7ff365589d41c868cd9c94cffc7473a05288f42eabae03ba",
+          "jp_sha256": "a7f8118d26f1fcfc1eefa1f868f4ec92312c9d0496c1b6b3d9b5b6a46ef9bc41",
+          "usa_size": 1998,
+          "jp_size": 1343
+        },
+        {
+          "path": "msg/big/ex_item.msg",
+          "identical": false,
+          "usa_sha256": "c11da1db3564fff500c4b95b7fe0952182f03282f88aa592ae8392d0de57b2f7",
+          "jp_sha256": "453e3c80f51fe53a5ad887caa98bd28d382ef5e9e91a33fc7d3639f3793b7ab4",
+          "usa_size": 12284,
+          "jp_size": 8543
+        },
+        {
+          "path": "msg/big/ex_itemget.msg",
+          "identical": false,
+          "usa_sha256": "a23ac4bfb2d61fdc0e44a1f442f069ae2796f9bc1c9c7bbf0db3f0fb180a5ed5",
+          "jp_sha256": "96433c832b5332170b2ecb16e047a3928d253f9c52163c3218248a61db9a38a4",
+          "usa_size": 27320,
+          "jp_size": 20658
+        },
+        {
+          "path": "msg/big/ex_mon.msg",
+          "identical": false,
+          "usa_sha256": "d4a1ef254275ba0160d88a9e7800a726cafe3a8ff0ae04a19f0e432c9da946e6",
+          "jp_sha256": "f3b0c0357527d42584501b91479f41d4c1a71a685ddd0b162b36aadbd31c4990",
+          "usa_size": 10463,
+          "jp_size": 7381
+        },
+        {
+          "path": "msg/big/ex_monspot.msg",
+          "identical": false,
+          "usa_sha256": "94332e0ce0244d0cef35d4c9867a59d8bdc833e4dda11aced470356c5fd9d767",
+          "jp_sha256": "10c62995d994a52dbeae14edf9aac4a857d43f57e05a999b278121076d300076",
+          "usa_size": 17187,
+          "jp_size": 11836
+        },
+        {
+          "path": "msg/big/ex_montec.msg",
+          "identical": false,
+          "usa_sha256": "7bb0573e2a4afa7116b6eee8db4ac137812ae1c573792207b3f52d44f6c58005",
+          "jp_sha256": "f599c69fc18007fcfeaa29a1655f04a3ca727a88615ec94f4ff9fdd37c88320a",
+          "usa_size": 34090,
+          "jp_size": 26493
+        },
+        {
+          "path": "msg/big/exms0.msg",
+          "identical": false,
+          "usa_sha256": "b5091cff80e941793c4b0ff53c544e89a65e0fb852d973b57cd482eac5084221",
+          "jp_sha256": "e118dcfd468f7d8119702e8e1823e2193718bcc1ffe389a1e988a2616a12cc0c",
+          "usa_size": 20977,
+          "jp_size": 14594
+        },
+        {
+          "path": "msg/big/exms1.msg",
+          "identical": false,
+          "usa_sha256": "ffb0ac626178abc68a9b41f49011ba424c49f0970eee1e8e7273631d20e4343d",
+          "jp_sha256": "ac1c2710d0df8e8f3232f5ed46dac1079ecf113bb74eec214373f07fe247c193",
+          "usa_size": 52306,
+          "jp_size": 38245
+        },
+        {
+          "path": "msg/big/exms2.msg",
+          "identical": false,
+          "usa_sha256": "20ebfc7bc2d60549e6c80dfa47a738e0a08f4a09bce419f0605c967bfeb50ed5",
+          "jp_sha256": "72883a3160b09c9fdc308b2c148bf8d54f9c4d8dff19375ed8f4d4795e501462",
+          "usa_size": 42885,
+          "jp_size": 31292
+        },
+        {
+          "path": "msg/big/exms3.msg",
+          "identical": false,
+          "usa_sha256": "2b9c1ec6879a4d899c2a4a9b5f951db6773d148b04ce7867de30f17b825b61d0",
+          "jp_sha256": "879fb43a3ac69bedc0c52b0cf321b462def469062b0a409c857295c481d870e3",
+          "usa_size": 25751,
+          "jp_size": 18685
+        },
+        {
+          "path": "msg/big/extra.msg",
+          "identical": false,
+          "usa_sha256": "5dfaab4f808bf8165908363400b7e42c1131dd256fb8a448610a9a43cd569402",
+          "jp_sha256": "93500ae1aa06b26757cf4843fbc57beaeb98e852797b34672bda266feb2def57",
+          "usa_size": 3135,
+          "jp_size": 2159
+        },
+        {
+          "path": "msg/big/item.msg",
+          "identical": false,
+          "usa_sha256": "52bd37860a5c68283d05ec0c30112790834bc998f103e7af43ea463499e3546e",
+          "jp_sha256": "7b2bfa5738738c5b8afa14783d71809f59e6bbe998c490bd0c7c05f4d3acadeb",
+          "usa_size": 14627,
+          "jp_size": 9689
+        },
+        {
+          "path": "msg/big/item_mes.msg",
+          "identical": false,
+          "usa_sha256": "97ad2d86ad1e0b6bd85715be8aff7294e30220309907aa686653817ef110e62a",
+          "jp_sha256": "c402fa2cf08a56e29cb25959b39f77f268417cb7ef16e068f506983604ed0e9d",
+          "usa_size": 15283,
+          "jp_size": 10337
+        },
+        {
+          "path": "msg/big/item_mes2.msg",
+          "identical": false,
+          "usa_sha256": "acccb8d5800b83c82d83d0094a6e1a63fbc162d21600767e0a30c382a07aba89",
+          "jp_sha256": "466fec01a3939d311eafbf6fd630de92dcc0a5fc49fc1c54522779fed07aef73",
+          "usa_size": 27359,
+          "jp_size": 19071
+        },
+        {
+          "path": "msg/big/item_sub.msg",
+          "identical": false,
+          "usa_sha256": "b2bfe8f9e106569f3cdb582950467005c345c033146b3ed5db4414e02bc57288",
+          "jp_sha256": "071c6e6e263dfc6b8c7f15c7f52ea957d69a9c713a40d3a55f4056be855653c0",
+          "usa_size": 13413,
+          "jp_size": 9063
+        },
+        {
+          "path": "msg/big/kmes0.msg",
+          "identical": false,
+          "usa_sha256": "9242bd5177d75615a79c23a797fd57d4995afa186de8a4107223ef0a3c6a6dd2",
+          "jp_sha256": "3d4771b7ad405216e69dbe98d245b50c7db98bf9cd13057b119ae583ae60ef69",
+          "usa_size": 38573,
+          "jp_size": 28862
+        },
+        {
+          "path": "msg/big/kmes1.msg",
+          "identical": false,
+          "usa_sha256": "efcf5a8ce91e2f7980a203b5aec59fb1aeeae8e980e2d5ae5b6ce7c7f36d361b",
+          "jp_sha256": "73ec0bd0c3ae4b282491a8a6c683ccb7688a73f7232c97b18fdad4d5568ad23a",
+          "usa_size": 28202,
+          "jp_size": 20684
+        },
+        {
+          "path": "msg/big/kmes2.msg",
+          "identical": false,
+          "usa_sha256": "77c579de04f5ab908c19f7936e16c5faeddda7726e4149902bc2040f186d339d",
+          "jp_sha256": "f981ef4f10fb4dc2a97a745d87bcef268e5bb9f5b9c04189cc3f4b315f3c68f5",
+          "usa_size": 32230,
+          "jp_size": 23619
+        },
+        {
+          "path": "msg/big/map.msg",
+          "identical": false,
+          "usa_sha256": "6942d9bd02b99540cb76a3ed8515dba57501e2c0ec72eaca21ff598632436625",
+          "jp_sha256": "011bf0017a34a72021875da6211b31ff45c005654ab6142e7f6eed260302c451",
+          "usa_size": 6899,
+          "jp_size": 4593
+        },
+        {
+          "path": "msg/big/menu.msg",
+          "identical": false,
+          "usa_sha256": "103a834dc5c4e6eb08d7e7e29ca52188f02aca026771369317d73aeca284102e",
+          "jp_sha256": "19b9436492b0047e660613d927a9933d3257bd8fb44d28c547de62bcaff4957f",
+          "usa_size": 9132,
+          "jp_size": 6484
+        },
+        {
+          "path": "msg/big/mesi0.msg",
+          "identical": false,
+          "usa_sha256": "f39da3910ff9413bf51fae933d83ffc30cedeceebbcc1724e010da4b228481ce",
+          "jp_sha256": "b3280017775618b03a85a77a4baace1120a020c21bd1fbe9b78583dcb2c327ec",
+          "usa_size": 33400,
+          "jp_size": 24947
+        },
+        {
+          "path": "msg/big/mesk0.msg",
+          "identical": false,
+          "usa_sha256": "fd14eeb96757eb12662971cda2e3db34cf0f544cbc414cd825fc1d8208f67a6d",
+          "jp_sha256": "b49f089f0c1c93b24372d12f4ae7c9960c85137eab1303e2174d23de7a0b7c49",
+          "usa_size": 36082,
+          "jp_size": 26304
+        },
+        {
+          "path": "msg/big/mesk1.msg",
+          "identical": false,
+          "usa_sha256": "9eacabfaccd3a6a7ff7b5226596e13fa72cc9fd9ec1850d35f27ca5bbde3af29",
+          "jp_sha256": "b82c6ad6afe15cfd4606d4c97c2a33e6e1e7a57310954f5d9764fb64c391a8a5",
+          "usa_size": 30657,
+          "jp_size": 21921
+        },
+        {
+          "path": "msg/big/mesk2.msg",
+          "identical": false,
+          "usa_sha256": "5c619e7ded7e9673ed0a62430f195df49deced77498723a8b84b57509c346558",
+          "jp_sha256": "018de2adea954fc2e5739e14d9be43031aa35f59b12d4e41e54a27d65ac4f03d",
+          "usa_size": 24514,
+          "jp_size": 17062
+        },
+        {
+          "path": "msg/big/mesk3.msg",
+          "identical": false,
+          "usa_sha256": "26b9502a6ed9d91996756ad76d22db78307c6ae4b6d20f7ec5a8b458493f7205",
+          "jp_sha256": "31e856fdcd27241a7d54f77edda91d18edc4054d510265ba82400d3392a1a499",
+          "usa_size": 21720,
+          "jp_size": 15265
+        },
+        {
+          "path": "msg/big/mesk4.msg",
+          "identical": false,
+          "usa_sha256": "22987e0e613fc6ddca19288faf5e0e4bd94eccee7efbdd33c08dfe2b0e31611b",
+          "jp_sha256": "fed6a8e5c1d0c33b9772ee2023c24ff9f6756849694d97f59d958a26a94926a7",
+          "usa_size": 22065,
+          "jp_size": 15757
+        },
+        {
+          "path": "msg/big/mess0.msg",
+          "identical": false,
+          "usa_sha256": "66167771e7fc70ac28fbaf3da6883a5099e5828e3b0c37310b8aa0c0e2b4eaf6",
+          "jp_sha256": "19f9e19976683958bad76163705f5528334353074ea870615df580973587510f",
+          "usa_size": 24494,
+          "jp_size": 17207
+        },
+        {
+          "path": "msg/big/mest0.msg",
+          "identical": false,
+          "usa_sha256": "488995fc168e26c77f3b19ea7c130d786cd47848b5f2f9489fe961c10a322955",
+          "jp_sha256": "0c917a1d85eed385e15b5d8f1be42f5ea36e9930b1babb5d4e4c37de9f97d231",
+          "usa_size": 45761,
+          "jp_size": 33048
+        },
+        {
+          "path": "msg/big/mest1.msg",
+          "identical": false,
+          "usa_sha256": "d00d4d95722103371eb92bf82fa5538e922f1576c5c6aa5fd8d691ebadb28cb0",
+          "jp_sha256": "70ad548995178299bd62301bb06725ea6d2686f5a1b77919f81ed87f303fbe36",
+          "usa_size": 26948,
+          "jp_size": 19425
+        },
+        {
+          "path": "msg/big/mest2.msg",
+          "identical": false,
+          "usa_sha256": "e92e77a772238a5e5b042c18d71969784f17b35be0031f179a14ded38b560e35",
+          "jp_sha256": "35c6a7ac5bbf759e162291435a4cd0e6e82ad068ece5542aa203ed98345fb5b7",
+          "usa_size": 23163,
+          "jp_size": 16619
+        },
+        {
+          "path": "msg/big/mest3.msg",
+          "identical": false,
+          "usa_sha256": "b477cdac8b26366214e075a2cd8690f7c5fe70b84b941f81eee21c8baeb6dbf1",
+          "jp_sha256": "002cdde130ac8460e66a0310debd4ba3e197f5588a9d547164eee546b437f06f",
+          "usa_size": 19092,
+          "jp_size": 13219
+        },
+        {
+          "path": "msg/big/mest4.msg",
+          "identical": false,
+          "usa_sha256": "4e0093c22c0e66a82e6a12eefe6d986660b01522c492faeee4eb93d417287e68",
+          "jp_sha256": "0d19dfe0da0b00f09861f60f3e46d5fbd54855b70398fc9fee6e047b8ee4625d",
+          "usa_size": 41738,
+          "jp_size": 29363
+        },
+        {
+          "path": "msg/big/mest5.msg",
+          "identical": false,
+          "usa_sha256": "c196f9c527e7c647ab304399072acd09951cb63bd45d924cab699bcfbbeafa07",
+          "jp_sha256": "37e55dd550828237d4c3638c6a66d1dbe86ea81484c04776f95b2b459627efc9",
+          "usa_size": 26394,
+          "jp_size": 18412
+        },
+        {
+          "path": "msg/big/mon_tec.msg",
+          "identical": false,
+          "usa_sha256": "7a6f2eb00882f215ffdda4acd3ca4ff4ec0517313009c3cbe4dc5b50d4b1d587",
+          "jp_sha256": "fe1e3dad43814d097b661b7a54ae6fed9b4f62438e7b989ef06b7e84c893c15c",
+          "usa_size": 19282,
+          "jp_size": 14031
+        },
+        {
+          "path": "msg/big/monster.msg",
+          "identical": false,
+          "usa_sha256": "52d6de06c9a9f4fa521a9f60a8bc70e68e40a180b8e000323add024d63522c29",
+          "jp_sha256": "75ac1041584a46abc5ba49998742dfa277b290535c3a66c700af9d3cd256621a",
+          "usa_size": 13911,
+          "jp_size": 9344
+        },
+        {
+          "path": "msg/big/msg01.msg",
+          "identical": false,
+          "usa_sha256": "ab7a0c3cc90d24ff652a1dd6cbf0be5ad11074bb0adbc0700a23943af1d34aed",
+          "jp_sha256": "1ca91a614200506558818b7f959ead8d47ba3a7e3581a881dcf8c31e32f15a60",
+          "usa_size": 35760,
+          "jp_size": 25822
+        },
+        {
+          "path": "msg/big/msg02.msg",
+          "identical": false,
+          "usa_sha256": "b40903d79cb825875395a27b17b22b1f6f544ae9cd293a5ebfb17370b5490eed",
+          "jp_sha256": "b283eb8a4f8e7e4d50ecba57753418c67a4e751008382fdd937d465f31dce574",
+          "usa_size": 22259,
+          "jp_size": 15632
+        },
+        {
+          "path": "msg/big/msg03.msg",
+          "identical": false,
+          "usa_sha256": "560a1e77454e29f5d9c9de135e9bcf8aacfa8b141e144f18625d4628c5dcd2e4",
+          "jp_sha256": "2373a6d5a6a49fab0191fbcebbb8b7908043305eef50a141151b0ca860975bcf",
+          "usa_size": 40839,
+          "jp_size": 30099
+        },
+        {
+          "path": "msg/big/msg04.msg",
+          "identical": false,
+          "usa_sha256": "ad3bdc4a975901016eea0df639157859eb256ec087753f1a677f2f67b5702c86",
+          "jp_sha256": "b4c800be3ca282d8263e067ca469ee178b65892a14a42d05271b7bb58518eb0d",
+          "usa_size": 16289,
+          "jp_size": 11216
+        },
+        {
+          "path": "msg/big/msgcmn.fnt",
+          "identical": false,
+          "usa_sha256": "ededb72b595fd58127c4c49ed99419a1dd4dd76fec0d621a5564039cd20420cb",
+          "jp_sha256": "12f6ab90cbceb116a505d1edad704740a4002c888dce41b2f664afb4af6ee3f8",
+          "usa_size": 10980,
+          "jp_size": 51718
+        },
+        {
+          "path": "msg/big/player.msg",
+          "identical": false,
+          "usa_sha256": "a754d30907edff87557f7b33d2673b721f31f74e791a58516b48a219d1483743",
+          "jp_sha256": "47b7ee9164cc83cc010e680d2f361b9000bce8bbdf56b8d0de7b630f1813fa28",
+          "usa_size": 2473,
+          "jp_size": 1941
+        },
+        {
+          "path": "msg/big/ques0.msg",
+          "identical": false,
+          "usa_sha256": "256c764ff2e7921949d30dffa8f16262edfe60c3cde491de0f9867d74b66dbba",
+          "jp_sha256": "f24830b49191a231bf9d961220c25c275fa1eb5689a8ced20a9edf188ec7ad24",
+          "usa_size": 14634,
+          "jp_size": 10092
+        },
+        {
+          "path": "msg/big/staf.msg",
+          "identical": false,
+          "usa_sha256": "2e622b3019caeb7575ec370b71841e7dda5753f384d9225bd207462030c04199",
+          "jp_sha256": "56e422e9a4d947fa899155d2ee7e93f3fad12368ecddf5cedbdfc451417aca95",
+          "usa_size": 2596,
+          "jp_size": 1306
+        },
+        {
+          "path": "msg/big/start.msg",
+          "identical": false,
+          "usa_sha256": "1619f7f2a4b02d2087b18ebbd9f202712b550c64d045ad206708924bbee232c7",
+          "jp_sha256": "aea570ad9f29c569403b85787e3601bfd8d1b592623218f4b74fefe519affb62",
+          "usa_size": 10759,
+          "jp_size": 7757
+        },
+        {
+          "path": "msg/big/system.msg",
+          "identical": false,
+          "usa_sha256": "804ef4bd8c6d05ce82b1c85f2acfb9649b5c8f8945954cb3fb3a07503969ab44",
+          "jp_sha256": "471150e2a9353195eeb05565fa86c83c536544acc2bce424acda2ebe33cecdde",
+          "usa_size": 3273,
+          "jp_size": 2188
+        },
+        {
+          "path": "msg/big/tec_mes.msg",
+          "identical": false,
+          "usa_sha256": "e5739315601d416a9662e722832523ad0b710892d5a0d264f8bbc3b88acbf87c",
+          "jp_sha256": "8af84ee6f91d502e3d0800828d40a5d83dc94441ca9bd068039e1a37e514dba7",
+          "usa_size": 10236,
+          "jp_size": 7550
+        },
+        {
+          "path": "msg/big/tech.msg",
+          "identical": false,
+          "usa_sha256": "e328ba06e8f0003ad44bee6b29bdb3cdfb5bd022283b2ddeb995baf9cbe1fb2f",
+          "jp_sha256": "b558741b9c30f9e987de51480416e2b7c7d9d7e30ff6db616af5f514ef0c3e16",
+          "usa_size": 4900,
+          "jp_size": 3355
+        },
+        {
+          "path": "msg/big/tutorial.msg",
+          "identical": false,
+          "usa_sha256": "7186188b832f55f56b25e2dd221e08b521abd2c53bd202344a2f80dce7bd3ce3",
+          "jp_sha256": "1d4aebad55e7b781ecb001f428cfd1c489dc5bfa456a2b46806cb49c13e9cb6b",
+          "usa_size": 2939,
+          "jp_size": 2236
+        },
+        {
+          "path": "msg/big/w_map.msg",
+          "identical": false,
+          "usa_sha256": "d370b4a287f200c0298afb003f6a97f0818ab7530b96cd7454ca1dcfdd600263",
+          "jp_sha256": "b34eff04d39fe07bc7f30a56f79715319cd908ff21a3090d17f727621b34891b",
+          "usa_size": 4713,
+          "jp_size": 3113
+        },
+        {
+          "path": "msg/big/wireless1.msg",
+          "identical": false,
+          "usa_sha256": "a2c472aecb3ffd2eec4e02ad3a72e1bd81879f976611948225cf6695c2b823c3",
+          "jp_sha256": "be453c27289db8f28abe6a8e5a47c0a5666d539dab712c3837999eca118f0069",
+          "usa_size": 6068,
+          "jp_size": 4294
+        },
+        {
+          "path": "msg/big/wireless2.msg",
+          "identical": false,
+          "usa_sha256": "94f90534e50378402c938d46a88ef1f958e371cbf9b96092f33bb620cbb10954",
+          "jp_sha256": "0e3ed218a2052b39a785119ec14a18eb30ca93dcd74b808c3d4a168a91ed9319",
+          "usa_size": 1925,
+          "jp_size": 1234
+        },
+        {
+          "path": "msg/big/wireless_mon.msg",
+          "identical": false,
+          "usa_sha256": "271c4563dfb695a42b4979cf35b12dd02d98e778ed4b175e6cec03185bde7149",
+          "jp_sha256": "6adaab36b393aacecbbee18c4d3c3522fa8d5855ad7a1f45735030623661161b",
+          "usa_size": 2357,
+          "jp_size": 1622
+        },
+        {
+          "path": "msg/big/wireless_mon2.msg",
+          "identical": false,
+          "usa_sha256": "dad3c85c755f2be4cc216cca9fc66f361f4f10baded496555ac37932748969fa",
+          "jp_sha256": "1655818af5c74fbd567217a16ebb63b3c6dd151e026451ae467703ecaa842d84",
+          "usa_size": 2357,
+          "jp_size": 1619
+        },
+        {
+          "path": "msg/big/wireless_tec.msg",
+          "identical": false,
+          "usa_sha256": "e481c9661131533b999dcec05b032a307647f7d4457003cdbe94b605ad95b4df",
+          "jp_sha256": "951ce961a1e40bb657eac50d99657d75738cd3b7b9da015df893fbec174785fc",
+          "usa_size": 5561,
+          "jp_size": 3754
+        },
+        {
+          "path": "msg/big/zukan.msg",
+          "identical": false,
+          "usa_sha256": "a3923eb6e17498b0104b6f122b9c9e37b366fdcf06eab4ec6ce55c7cf1dcdc3e",
+          "jp_sha256": "2327f28a3b01be02656b1efb74cae264c3b67fb21ced515c122571c8c4eccc1f",
+          "usa_size": 856,
+          "jp_size": 563
+        },
+        {
+          "path": "msg/small/msgcmn.fnt",
+          "identical": false,
+          "usa_sha256": "feceb204592bb3ade14805aa40a7960daee01d853002f1277984f78515a98d85",
+          "jp_sha256": "79456223b972aab498475d4e8df1e3c3adf7d6aa68525b7b3a27d291f86ae0e3",
+          "usa_size": 6906,
+          "jp_size": 8778
+        },
+        {
+          "path": "msg/small/sfc_btl.msg",
+          "identical": false,
+          "usa_sha256": "53df94759c824a5af2543f7e97fa912452e9e2a8d9c5199be16d479be9d3fe72",
+          "jp_sha256": "fa1b82428cc08bffedaa3ba59f98504129bfc37bd48025f83cfa8cf670de6438",
+          "usa_size": 481,
+          "jp_size": 320
+        },
+        {
+          "path": "msg/small/sfc_item.msg",
+          "identical": false,
+          "usa_sha256": "a76e8d1fd8abaea5be576ae19cd9b954c615421900fbf0ee43bc931704986541",
+          "jp_sha256": "680103e70365dc70ec80fe2d04e831803aaec709a54df288dd35418c2553db9b",
+          "usa_size": 14622,
+          "jp_size": 9475
+        },
+        {
+          "path": "msg/small/sfc_mon.msg",
+          "identical": false,
+          "usa_sha256": "36f5172824826a424c257042a0f83023181715fdfe36f384280a411df38ca0a2",
+          "jp_sha256": "aee21d121eaa9b5908dc7127baf928de239dfe7789b5881f307cb21a8e6abc19",
+          "usa_size": 13454,
+          "jp_size": 8493
+        },
+        {
+          "path": "msg/small/sfc_tec.msg",
+          "identical": false,
+          "usa_sha256": "d75dc731541b24417f8acbe41a5123d1e5f423b11b263be5fffbd692200be9aa",
+          "jp_sha256": "3322011c86f30a726b6d04310158120d59fcd232ab2d73720336caa84c1e0223",
+          "usa_size": 4898,
+          "jp_size": 3147
+        },
+        {
+          "path": "msg/small/small.msg",
+          "identical": false,
+          "usa_sha256": "21c66a4a670ad71ddecce7ab2c928f85f72aaed44b431cd2b2d0c37b068faeac",
+          "jp_sha256": "e27e8f55cc4efef981a2569c2f8637479f0010751c489e3961d897c8956fba69",
+          "usa_size": 1468,
+          "jp_size": 1128
+        },
+        {
+          "path": "msg/small/system.msg",
+          "identical": false,
+          "usa_sha256": "b81eaa6a846bc020294244ffcb8ad47d74f1ce919c6bccc3f140303c4d4335ca",
+          "jp_sha256": "58aad9ca508df7c81ca71c9404442cd3a23fef2ff51fd3e27447301f80b4d2bd",
+          "usa_size": 3225,
+          "jp_size": 2189
+        },
+        {
+          "path": "special/screen/08_kouscr__nsc.bin",
+          "identical": false,
+          "usa_sha256": "85278383fb2e2ad2dca35b9bcda0c6b720d7b2e019503a729e982e9c6f23870c",
+          "jp_sha256": "670c45d18794007403d95843a05260733212e50a32ff81345cc644a0478c5534",
+          "usa_size": 32780,
+          "jp_size": 32780
+        },
+        {
+          "path": "special/screen/16_metescr__nsc.bin",
+          "identical": false,
+          "usa_sha256": "4e485f10586609b2a3007b9fb25acfb36294fb17da628dae35fee293a5a7c025",
+          "jp_sha256": "28a39125530ffac03f6b78ed4021b4b6ca0f449581582a60b47cff9b33b5281e",
+          "usa_size": 524,
+          "jp_size": 524
+        },
+        {
+          "path": "special/screen/36_lasscr_nsc.bin",
+          "identical": false,
+          "usa_sha256": "221e5c9afc1736c8a52f330dd20b166e2c967663635bb9fcdeb9dae1a750e705",
+          "jp_sha256": "5ff2bab5d5c05197a7f1f4f51cf7e746fd2099a12f7283436240483fe0305d0f",
+          "usa_size": 8204,
+          "jp_size": 8204
+        },
+        {
+          "path": "special/screen/44_wmscr_2_nsc.bin",
+          "identical": false,
+          "usa_sha256": "1efd303a328d775ab65119764c66a9ac46efa3db5043e7e25b3d5a45f13eb8f1",
+          "jp_sha256": "df4b953aa035bd3fcb1a77080684eef797d5aaad039b3bbd9219140c53441bd7",
+          "usa_size": 524,
+          "jp_size": 524
+        },
+        {
+          "path": "special/screen/44_wmscr__nsc.bin",
+          "identical": false,
+          "usa_sha256": "b4cbda94ed7798e66328acc17b16138e69d713928763343163b682eb0c8346d3",
+          "jp_sha256": "d1d48fded4179718a8e88b829bca8755331183b3004022a980f9834efab1941f",
+          "usa_size": 32780,
+          "jp_size": 32780
+        },
+        {
+          "path": "special/screen/45_wm2scr_nsc.bin",
+          "identical": false,
+          "usa_sha256": "844b07573f455f15b83190c6a1e936adce4272f235c511e76cbd435bf811b9f3",
+          "jp_sha256": "b5c1fc432c34855fecb7c5152376645d076ba7e93f1899b3f05d4ec0391b982f",
+          "usa_size": 8204,
+          "jp_size": 8204
+        },
+        {
+          "path": "special/screen/62_moonscr__nsc.bin",
+          "identical": false,
+          "usa_sha256": "213c5e8e36d963e39dc70fbea93fdfde806ac12e0817719dc30ce6831465d58d",
+          "jp_sha256": "cc689d7df3d83cc32a0b8db9d86c69b709e4eda73218f3e6723b06562cee6a78",
+          "usa_size": 524,
+          "jp_size": 524
+        },
+        {
+          "path": "special/screen/earsc_nsc.bin",
+          "identical": false,
+          "usa_sha256": "f8d78fc3f583310000edbda60b8a630e1e5754f4dbf33dde1e06cfcb8bce6bf4",
+          "jp_sha256": "b99807062758a72d39f19d34494592c711bc3eed5268a677a7f538c760744c71",
+          "usa_size": 524,
+          "jp_size": 524
+        },
+        {
+          "path": "title/bg/TitleClock_nsc.bin",
+          "identical": false,
+          "usa_sha256": "f65a706f8b880a40d7fdfb66eb37b4b11629916a509d439bf255bc7541576ab3",
+          "jp_sha256": "3c9cd9601f8c92e2a18fc7a9b3797dc89cb991bd96330c3a965d910d11b67351",
+          "usa_size": 8204,
+          "jp_size": 8204
+        },
+        {
+          "path": "warp/bg/TimeGateWarp_nsc.bin",
+          "identical": false,
+          "usa_sha256": "0d8526513e4877f22715e3a6687c854211657ddc9cfb3ee6c1cf120ce1839658",
+          "jp_sha256": "5f6f24d350e9d1bf352437340984694b392ecebcedb15c47b582f3cfc107140c",
+          "usa_size": 524,
+          "jp_size": 524
+        }
+      ],
+      "eve_save_count": 710,
+      "eve_save_differences": [],
+      "atel_count": 648,
+      "atel_differences": []
+    },
+    "code_images": [
+      {
+        "image": "arm9",
+        "identical": false
+      },
+      {
+        "image": "arm7",
+        "identical": true
+      },
+      {
+        "image": "arm9_overlay0",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay1",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay2",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay3",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay4",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay5",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay6",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay7",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay8",
+        "identical": true
+      },
+      {
+        "image": "arm9_overlay9",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay10",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay11",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay12",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay13",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay14",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay15",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay16",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay17",
+        "identical": false
+      },
+      {
+        "image": "arm9_overlay18",
+        "identical": false
+      }
+    ],
+    "critical_spans": [
+      {
+        "purpose": "serializer",
+        "image": "arm9",
+        "usa_start": "0x202cca0",
+        "usa_end_exclusive": "0x202d76c",
+        "jp_start": "0x202cc9c",
+        "jp_end_exclusive": "0x202d768",
+        "usa_sha256": "060b6a275fda2fb714a0813209a8c1b314f42668179678e3382200e0fd85ab36",
+        "jp_sha256": "f1d47a9ceb369eab0d11f5ef1aa96211b6b7d09b1c449beaad24c9ff4f863022",
+        "exact": false,
+        "finding": "Same field layout; relocations of helper calls/globals; both serialize runtime language to slot 2208"
+      },
+      {
+        "purpose": "loader",
+        "image": "arm9",
+        "usa_start": "0x202d7a0",
+        "usa_end_exclusive": "0x202da2c",
+        "jp_start": "0x202d79c",
+        "jp_end_exclusive": "0x202da38",
+        "usa_sha256": "6d39a89a707da67c950746aa40530244ebd4d08b12c3fba146977b19d152c802",
+        "jp_sha256": "dd5053f52a47bf011df3e70e41dcef901757df290aa2e24b21794aae72f8d686",
+        "exact": false,
+        "finding": "JP adds four instructions at 0202DA0C..0202DA1C: copies slot 2208 u32 to object 118C. USA does not restore this slot word."
+      },
+      {
+        "purpose": "settings_serializer",
+        "image": "arm9",
+        "usa_start": "0x202d76c",
+        "usa_end_exclusive": "0x202d7a0",
+        "jp_start": "0x202d768",
+        "jp_end_exclusive": "0x202d79c",
+        "usa_sha256": "5abf4e76f4d911afc4566a5b40e255275e07cda15af311843eb86d460b704468",
+        "jp_sha256": "5abf4e76f4d911afc4566a5b40e255275e07cda15af311843eb86d460b704468",
+        "exact": true,
+        "finding": "Exact bytes, same version 000B and settings +2C layout"
+      },
+      {
+        "purpose": "settings_loader",
+        "image": "arm9",
+        "usa_start": "0x202da2c",
+        "usa_end_exclusive": "0x202da74",
+        "jp_start": "0x202da38",
+        "jp_end_exclusive": "0x202da80",
+        "usa_sha256": "5a3220c7789cb525d5fc800e0a849c02fb35aefc30abf5c3c6ff0d3c2e87275e",
+        "jp_sha256": "8cd5f1a5f29bca300c31774429f78fe35e3acaa835377c5bc0528d0d55b162fa",
+        "exact": false,
+        "finding": "Same instructions after relocating the copy helper call"
+      },
+      {
+        "purpose": "record_checksum",
+        "image": "arm9",
+        "usa_start": "0x2044e74",
+        "usa_end_exclusive": "0x2044eac",
+        "jp_start": "0x2044ea4",
+        "jp_end_exclusive": "0x2044edc",
+        "usa_sha256": "58ed3f146f9d3bd882d15642651f15616a2809683079589b625488b2f839cade",
+        "jp_sha256": "3c6900ef9077103d491ca53a32ed4d4c3801de81e5ec4c051000c2701c687149",
+        "exact": false,
+        "finding": "Same additive u32 byte-sum routine after relocating descriptor pointer"
+      },
+      {
+        "purpose": "record_layout",
+        "image": "arm9",
+        "usa_start": "0x2058618",
+        "usa_end_exclusive": "0x2058640",
+        "jp_start": "0x2058648",
+        "jp_end_exclusive": "0x2058670",
+        "usa_sha256": "53998c6affd5fd7170eebd9607448ee18fdb6205e1a519b2125ab434a46db41f",
+        "jp_sha256": "53998c6affd5fd7170eebd9607448ee18fdb6205e1a519b2125ab434a46db41f",
+        "exact": true,
+        "finding": "Exact offset/length table"
+      },
+      {
+        "purpose": "legacy_item_id_converter",
+        "image": "arm9",
+        "usa_start": "0x2040238",
+        "usa_end_exclusive": "0x20402ec",
+        "jp_start": "0x2040268",
+        "jp_end_exclusive": "0x204031c",
+        "usa_sha256": "7cc590044945d20ff7cbf62ffa3977707e33d03555ad9e956da9e821e4bea6e6",
+        "jp_sha256": "7cc590044945d20ff7cbf62ffa3977707e33d03555ad9e956da9e821e4bea6e6",
+        "exact": true,
+        "finding": "Exact bytes"
+      },
+      {
+        "purpose": "default_names",
+        "image": "arm9",
+        "usa_start": "0x2055218",
+        "usa_end_exclusive": "0x205540c",
+        "jp_start": "0x2055248",
+        "jp_end_exclusive": "0x205543c",
+        "usa_sha256": "44f4ceededbb61de573998783b66fa1055755ec7d4efd7c5ac5cd68d3f4a5111",
+        "jp_sha256": "44f4ceededbb61de573998783b66fa1055755ec7d4efd7c5ac5cd68d3f4a5111",
+        "exact": true,
+        "finding": "Exact Japanese, English and dormant French default records"
+      },
+      {
+        "purpose": "growth",
+        "image": "arm9",
+        "usa_start": "0x205513d",
+        "usa_end_exclusive": "0x2055218",
+        "jp_start": "0x205516d",
+        "jp_end_exclusive": "0x2055248",
+        "usa_sha256": "730ec9c7bd0b43dacf35a03eec9ce40ca35a4261d881076c1a9b69150eba13c4",
+        "jp_sha256": "730ec9c7bd0b43dacf35a03eec9ce40ca35a4261d881076c1a9b69150eba13c4",
+        "exact": true,
+        "finding": "Exact full growth tables"
+      },
+      {
+        "purpose": "experience",
+        "image": "arm9",
+        "usa_start": "0x205540c",
+        "usa_end_exclusive": "0x205580c",
+        "jp_start": "0x205543c",
+        "jp_end_exclusive": "0x205583c",
+        "usa_sha256": "5e138ba5d4826adaf28953054083c57408105a8628062533438ae323d62c4202",
+        "jp_sha256": "5e138ba5d4826adaf28953054083c57408105a8628062533438ae323d62c4202",
+        "exact": true,
+        "finding": "Exact full experience region"
+      },
+      {
+        "purpose": "equipment_item_tech_records",
+        "image": "arm9",
+        "usa_start": "0x205fb94",
+        "usa_end_exclusive": "0x2060e24",
+        "jp_start": "0x205fbb4",
+        "jp_end_exclusive": "0x2060e44",
+        "usa_sha256": "6de63edd3d6fddd0865db408848c24b78175bea0cd221e77b7906073b47f3a8d",
+        "jp_sha256": "6de63edd3d6fddd0865db408848c24b78175bea0cd221e77b7906073b47f3a8d",
+        "exact": true,
+        "finding": "Exact complete gameplay data preceding method-pointer tables; remaining method-pointer tables audited separately"
+      },
+      {
+        "purpose": "name_record_copy",
+        "image": "arm9",
+        "usa_start": "0x202d0e0",
+        "usa_end_exclusive": "0x202d178",
+        "jp_start": "0x202d0dc",
+        "jp_end_exclusive": "0x202d174",
+        "usa_sha256": "c9240d71e77249d25ea8a6188ff8bc5f3466edf89aa7636eef1a8fcb0e71ed57",
+        "jp_sha256": "c9240d71e77249d25ea8a6188ff8bc5f3466edf89aa7636eef1a8fcb0e71ed57",
+        "exact": true,
+        "finding": "Exact bytes; full sixteen-byte record"
+      },
+      {
+        "purpose": "language_setter",
+        "image": "arm9",
+        "usa_start": "0x202a640",
+        "usa_end_exclusive": "0x202a698",
+        "jp_start": "0x202a63c",
+        "jp_end_exclusive": "0x202a694",
+        "usa_sha256": "6a05cd47da4e75eeab321c3652b2b0c7de93a768125e8d2f632b792701bd15f6",
+        "jp_sha256": "c6699cdfbfd191fd0b8cbe7ddd0ab7a131ef1863cbbe793cfa379b7cf83d22d1",
+        "exact": false,
+        "finding": "Same language/name-shown-mask behavior with relocated name reset call/global"
+      },
+      {
+        "purpose": "jp_language_menu",
+        "image": "arm9_overlay12",
+        "usa_start": "0x213868c",
+        "usa_end_exclusive": "0x21386c4",
+        "jp_start": "0x213868c",
+        "jp_end_exclusive": "0x213870c",
+        "usa_sha256": "70b3aecf479589197d0630a2c9d1585e82cd2274f441cf65a5eed43f7fc07f17",
+        "jp_sha256": "dbd456c788bd5836dd63553519616c7ec103d9b324519ef578ffc217c4233cd8",
+        "exact": false,
+        "finding": "JP choices 0 Japanese / 1 English; USA choices 1 English / 3 French; different-length menu path"
+      }
+    ],
+    "language": {
+      "settings": "u32 settings +2C, file 7854; runtime object +118C, JP RAM 02073234",
+      "adventure": "u32 slot +2208; both serializers write it; only JP loader restores it",
+      "enum": {
+        "0": "Japanese",
+        "1": "English",
+        "3": "French on USA/EU"
+      },
+      "startup": "JP firmware selects 1 only for English firmware (enum1); otherwise0. Title settings load snapshots/restores firmware-derived language. Adventure load then overwrites runtime language from slot2208 on JP.",
+      "names": "In-game language setter resets only unshown names using slot D5A/D5B; named fields retain native record content. Both carry same default tables.",
+      "conversion_policy": "No new ownership: target template slot2208 and settings+2C remain untouched; choose the target language in game. Names use existing explicit write/mask policy."
+    },
+    "limits": [
+      "Every structured cited span is mapped/classified; all changed code outside those spans has not been exhaustively proven semantically equivalent.",
+      "Other NitroFS differences are localized messages/fonts/minimap/movie/UI resources and build metadata by file identity; no wireless interoperability claim.",
+      "JP five-position entry versus USA/EU six; full16-byte serialization unchanged."
+    ]
+  },
+  "corpus": [
+    {
+      "id": "jp_fair_pre",
+      "counter": "0x03",
+      "provenance": "Japan YQUJ rev 0 native save and fresh reload, with recorded USA native fair_pre ancestry. Sampled continuation, not an independently replayed campaign. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "2ca88398f9637a6f0cc563b9fdbfa5109f3d76e272c48206f3448145b655dd08",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "slot": 1,
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "save_kind": "world"
+        }
+      }
+    },
+    {
+      "id": "jp_mel6C",
+      "counter": "0x6C",
+      "provenance": "Japan YQUJ rev 0 native save and fresh reload, with recorded USA native mel6C ancestry. Sampled continuation, not an independently replayed campaign. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+        "slot": 1,
+        "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "slot": 1,
+          "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+          "save_kind": "world"
+        }
+      }
+    },
+    {
+      "id": "jp_srm_lavos_s1",
+      "counter": "0xD6",
+      "provenance": "Japan YQUJ rev 0 native save and fresh reload, with recorded USA native srm_lavos_s1 ancestry. Sampled continuation, not an independently replayed campaign. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+        "slot": 1,
+        "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+        "save_kind": "field"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "f7511f31d406d466713363b22c3fc9fbc356401e19221353137fd320a4c1abd1",
+        "save_kind": "field",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+          "slot": 1,
+          "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+          "save_kind": "field"
+        }
+      }
+    },
+    {
+      "id": "jp_kana03",
+      "counter": "0x03",
+      "provenance": "Independent Japanese new game with native custom kana Crono/Lucca and default kana/kanji/Epoch names, paired at 03 with existing USA SNES native fair_pre. Native naming, save and fresh reload on JP ROM; English firmware reload still selects Japanese from slot2208. See data/ds_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "slot": 1,
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": "Erased cartridge -> native Japanese new game, native keyboard and opening, first populated save, count-checked resave and fresh reload; no USA save ancestor."
+      }
+    },
+    {
+      "id": "jp_native_ngplus",
+      "counter": "0x03",
+      "platform": "ds-raw",
+      "version": "Japan YQUJ revision 0",
+      "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+      "slot": 1,
+      "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+      "save_kind": "world",
+      "provenance": "Japanese native movement, save, fresh reload from recorded USA M13 c3-ds/frozen/ngplus-world.sav (sha256 622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4), followed by converted SNES play/save/reload and JP return. See data/ds_japan_validation.json."
+    }
+  ],
+  "native_crossloads": {
+    "USA_to_JP": [
+      {
+        "case": "fair_pre",
+        "direction": "USA-to-JP",
+        "counter": "",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null,
+        "source": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576"
+        }
+      },
+      {
+        "case": "mel6C",
+        "direction": "USA-to-JP",
+        "counter": "",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null,
+        "source": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a"
+        }
+      },
+      {
+        "case": "srm_lavos_s1",
+        "direction": "USA-to-JP",
+        "counter": "",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "moved": "left:24",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null,
+        "source": {
+          "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+          "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce"
+        }
+      },
+      {
+        "case": "native_ngplus",
+        "direction": "USA-to-JP",
+        "counter": "",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null,
+        "source": {
+          "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+          "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4"
+        }
+      }
+    ],
+    "JP_to_USA": {
+      "case": "JP-written early to USA",
+      "direction": "cross-load",
+      "counter": "03",
+      "steps": {
+        "boot_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "moved": "left:24",
+        "save_confirm_retries": 0,
+        "freeze": "kept",
+        "reload_regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        }
+      },
+      "passed": true,
+      "failure": null
+    },
+    "native_Japanese": {
+      "boot": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-reload",
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "freeze": {
+        "label": "native-kana",
+        "epoch": 1792971777.690198,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+        "slot": 1,
+        "save_count": 2,
+        "baseline": "input",
+        "baseline_sha256": "b0d617ccd4c1399de2b3e052a9422c42d36f26d85bd8bfcf7fe0811f7efbd8ba",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=8b642edc,frame=2628",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana-inputs.jsonl"
+      },
+      "native_names": {
+        "characters": {
+          "Crono": "あいうえお",
+          "Marle": "マール",
+          "Lucca": "ルッカあ",
+          "Robo": "ロボ",
+          "Frog": "カエル",
+          "Ayla": "エイラ",
+          "Magus": "魔王"
+        },
+        "epoch": "シルバード"
+      },
+      "all_eight_full_name_records_exact": true,
+      "firmware": "English",
+      "reloaded_language": 0,
+      "policy": "JP slot 2208 restores Japanese despite English firmware"
+    },
+    "language_native_diff": {
+      "source": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-eot.sav",
+        "sha256": "cbb6990671bae8d27d568fe23d929b53f526d0ec6e3e86d7f1220bf3eec20101"
+      },
+      "native_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-eot/frozen/japanese-eot.sav",
+        "sha256": "befbdd7e6129779356895722142bee1e045fc5a98ba3839c455bb38b228f1841"
+      },
+      "slot_2208": {
+        "before": 1,
+        "after": 0
+      },
+      "settings_2c": {
+        "before": 1,
+        "after": 0
+      },
+      "name_shown_mask": {
+        "before": "1f03",
+        "after": "1f03"
+      },
+      "names_before": {
+        "characters": {
+          "Crono": "",
+          "Marle": "Marle",
+          "Lucca": "   ca",
+          "Robo": "Robo",
+          "Frog": "Frog",
+          "Ayla": "Ayla",
+          "Magus": "Magus"
+        },
+        "epoch": "Epoch"
+      },
+      "names_after": {
+        "characters": {
+          "Crono": "",
+          "Marle": "Marle",
+          "Lucca": "   ca",
+          "Robo": "Robo",
+          "Frog": "Frog",
+          "Ayla": "エイラ",
+          "Magus": "魔王"
+        },
+        "epoch": "シルバード"
+      },
+      "changed_name_records": [
+        5,
+        6,
+        7
+      ],
+      "qualification": "Native language-switch play plus dialogue/party UI, movement and save: not an isolated single-action byte-diff experiment. Serializer/loader/setter ROM trace identifies the two language words and name reset. Timer/count/checksums and runtime/scene bytes also change natively."
+    },
+    "native_ancestry_summary": [
+      {
+        "id": "fair_pre",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "sha256": "2ca88398f9637a6f0cc563b9fdbfa5109f3d76e272c48206f3448145b655dd08",
+        "counter": "0x3",
+        "language": 1,
+        "names": {
+          "characters": {
+            "Crono": "Ｃｒｏｎｏ",
+            "Marle": "Ｍａｒｌｅ",
+            "Lucca": "Ｌｕｃｃａ",
+            "Robo": "Ｒｏｂｏ",
+            "Frog": "Ｆｒｏｇ",
+            "Ayla": "Ａｙｌａ",
+            "Magus": "Ｍａｇｕｓ"
+          },
+          "epoch": "Ｅｐｏｃｈ"
+        },
+        "save_count": 2
+      },
+      {
+        "id": "mel6C",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+        "counter": "0x6c",
+        "language": 1,
+        "names": {
+          "characters": {
+            "Crono": "Ｃｒｏｎｏ",
+            "Marle": "Ｍａｒｌｅ",
+            "Lucca": "Ｌｕｃｃａ",
+            "Robo": "Ｒｏｂｏ",
+            "Frog": "Ｆｒｏｇ",
+            "Ayla": "Ａｙｌａ",
+            "Magus": "Ｍａｇｕｓ"
+          },
+          "epoch": "Ｅｐｏｃｈ"
+        },
+        "save_count": 35
+      },
+      {
+        "id": "srm_lavos_s1",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "sha256": "f7511f31d406d466713363b22c3fc9fbc356401e19221353137fd320a4c1abd1",
+        "counter": "0xd6",
+        "language": 1,
+        "names": {
+          "characters": {
+            "Crono": "Ｃｒｏｎｏ",
+            "Marle": "Ｍａｒｌｅ",
+            "Lucca": "Ｌｕｃｃａ",
+            "Robo": "Ｒｏｂｏ",
+            "Frog": "Ｆｒｏｇ",
+            "Ayla": "Ａｙｌａ",
+            "Magus": "Ｍａｇｕｓ"
+          },
+          "epoch": "Ｅｐｏｃｈ"
+        },
+        "save_count": 99
+      },
+      {
+        "id": "native_ngplus",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+        "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+        "counter": "0x3",
+        "language": 1,
+        "names": {
+          "characters": {
+            "Crono": "Ｃｒｏｎｏ",
+            "Marle": "Ｍａｒｌｅ",
+            "Lucca": "Ｌｕｃｃａ",
+            "Robo": "Ｒｏｂｏ",
+            "Frog": "Ｆｒｏｇ",
+            "Ayla": "Ａｙｌａ",
+            "Magus": "Ｍａｇｕｓ"
+          },
+          "epoch": "Ｅｐｏｃｈ"
+        },
+        "save_count": 99
+      }
+    ]
+  },
+  "t1": {
+    "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q tests/games/chrono_trigger/test_campaign_differential.py --no-cov",
+    "result": "546 passed, 3 skipped",
+    "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/t1-final.log",
+    "jp_points": [
+      "jp_fair_pre",
+      "jp_mel6C",
+      "jp_srm_lavos_s1",
+      "jp_kana03"
+    ],
+    "residual_policy": "Seeded points retain their exact USA native ancestor route residuals. Independent Japanese opening has no native event residuals against USA SNES fair_pre."
+  },
+  "t2": {
+    "converted_early_mid_late": [
+      {
+        "case": "jp_fair_pre",
+        "direction": "snes-to-ds",
+        "counter": "0x03",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "jp_fair_pre",
+        "direction": "ds-to-snes",
+        "counter": "0x03",
+        "steps": {
+          "boot_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "jp_mel6C",
+        "direction": "snes-to-ds",
+        "counter": "0x6C",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "jp_mel6C",
+        "direction": "ds-to-snes",
+        "counter": "0x6C",
+        "steps": {
+          "boot_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "jp_srm_lavos_s1",
+        "direction": "snes-to-ds",
+        "counter": "0xD6",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "unexpected_differences",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "unexpected_differences",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "moved": "left:24",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "jp_srm_lavos_s1",
+        "direction": "ds-to-snes",
+        "counter": "0xD6",
+        "steps": {
+          "boot_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "moved": "left:24",
+          "reload_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      }
+    ],
+    "new_game_plus": [
+      {
+        "case": "jp-ngplus",
+        "direction": "ds-to-snes",
+        "counter": "0x03",
+        "steps": {
+          "boot_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "qualified native rock-availability recomputation C282E1..C28320; same exact pair as M32",
+            "save_count": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "JP NG+ played return",
+        "direction": "snes-to-ds",
+        "counter": "03",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      }
+    ],
+    "exceptions": [
+      "Existing DS load-zeroed opaque character bytes (max eight zero differences); field-only locals/tertiary/save-point-latch rewrites, with raw comparisons retained.",
+      "NG+ SNES techs offsets40/43 80→00: exact native rock-availability recomputation established by M32 ROM C282E1..C28320, with no rock equipped."
+    ]
+  },
+  "names": {
+    "field_length": 16,
+    "JP_native_entry_positions": 5,
+    "USA_EU_native_entry_positions": 6,
+    "encoding": "Shift_JIS; existing French custom85xx codec retained",
+    "native": {
+      "boot": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-reload",
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "freeze": {
+        "label": "native-kana",
+        "epoch": 1792971777.690198,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+        "slot": 1,
+        "save_count": 2,
+        "baseline": "input",
+        "baseline_sha256": "b0d617ccd4c1399de2b3e052a9422c42d36f26d85bd8bfcf7fe0811f7efbd8ba",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=8b642edc,frame=2628",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana-inputs.jsonl"
+      },
+      "native_names": {
+        "characters": {
+          "Crono": "あいうえお",
+          "Marle": "マール",
+          "Lucca": "ルッカあ",
+          "Robo": "ロボ",
+          "Frog": "カエル",
+          "Ayla": "エイラ",
+          "Magus": "魔王"
+        },
+        "epoch": "シルバード"
+      },
+      "all_eight_full_name_records_exact": true,
+      "firmware": "English",
+      "reloaded_language": 0,
+      "policy": "JP slot 2208 restores Japanese despite English firmware"
+    },
+    "policy": "Unrepresentable DS Japanese names preserve the USA SNES target spelling with plain-language loss and exact DS sidecar capture; no transliteration. Capture matching/preservation guards remain required.",
+    "played_roundtrip": [
+      {
+        "case": "kana",
+        "direction": "ds-to-snes",
+        "counter": "0x03",
+        "steps": {
+          "boot_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          }
+        },
+        "passed": true,
+        "failure": null
+      },
+      {
+        "case": "played kana return",
+        "direction": "snes-to-ds",
+        "counter": "03",
+        "steps": {
+          "boot_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "moved": "left:24",
+          "save_confirm_retries": 0,
+          "freeze": "kept",
+          "reload_regions": {
+            "events": "exact",
+            "locals": "exact",
+            "location_primary": "exact",
+            "location_secondary": "exact",
+            "location_tertiary": "exact",
+            "roster_joined": "exact",
+            "inventory": "exact",
+            "gold": "exact",
+            "characters": "unexpected_differences",
+            "names": "exact",
+            "techs": "exact"
+          },
+          "all_eight_names_exact_in_return_output_and_native_saved_slot": true,
+          "original_names_sha256": "4a9c98e2536b8760f3b3df1ea5a3ac9e733b76757a574cd358053dda76b948ee"
+        },
+        "passed": true,
+        "failure": null
+      }
+    ],
+    "separate_fresh_full_record_check": {
+      "boot": {
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "exact",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "qualified_reload": true,
+      "all_eight_records_equal_original": true,
+      "sha256": "4a9c98e2536b8760f3b3df1ea5a3ac9e733b76757a574cd358053dda76b948ee",
+      "language": 0,
+      "screenshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-return-full-reload/screenshots/0000-game-261025-174619.png"
+    },
+    "latin_forward": "SNES ASCII Shift_JIS Latin names render in JP Japanese-mode party UI and Robo dialogue; native full-width English defaults also cross-load and save unchanged. No new width normalization.",
+    "native_origin": {
+      "method": "Independent JP native new game and keyboard entry from erased cartridge; first populated save copied after native SAVE_FILES, then count-checked native resave and fresh reload.",
+      "erased_input": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/guard/blank.sav",
+        "sha256": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063"
+      },
+      "first_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-native/session.json",
+      "first_populated": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-first-populated.sav",
+        "sha256": "b0d617ccd4c1399de2b3e052a9422c42d36f26d85bd8bfcf7fe0811f7efbd8ba"
+      },
+      "count_checked_native": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96"
+      }
+    }
+  },
+  "version_guard": {
+    "Japanese_DS_script": "validated encoding; no warning",
+    "Japanese_SFC": "unverified; unsupported SNES glyph clues still warn",
+    "legacy_gbatemp_family": "Source label retained for compatibility; provenance changed to unknown region. English default names do not prove region.",
+    "corpus_sweep": {
+      "count": 212,
+      "warnings": 0,
+      "manifest_sha256": "ea5c5ae61a578755986741e3611df7a2c1366a497b4943a8139c51d6cdf11d4e",
+      "artifact": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/identity-sweep.json"
+    }
+  },
+  "t3": {
+    "end_of_time": {
+      "freeze": {
+        "label": "japanese-eot",
+        "epoch": 1792972133.6945732,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-eot/frozen/japanese-eot.sav",
+        "sha256": "befbdd7e6129779356895722142bee1e045fc5a98ba3839c455bb38b228f1841",
+        "slot": 1,
+        "save_count": 25,
+        "baseline": "input",
+        "baseline_sha256": "cbb6990671bae8d27d568fe23d929b53f526d0ec6e3e86d7f1220bf3eec20101",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=8b642edc,frame=8062",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-eot/frozen/japanese-eot-inputs.jsonl"
+      },
+      "reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-eot-reload",
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "unexpected_differences",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "qualified": true,
+      "regions": {
+        "events": "exact",
+        "locals": "unexpected_differences",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "exact",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      },
+      "slot_language": 0,
+      "settings_language": 0,
+      "dialogue": "Japanese Robo party offer and acknowledgement; native party-selection UI. Latin Robo/Marle/Lucca names render on JP in Japanese mode."
+    },
+    "arena": {
+      "capture": {
+        "label": "arena-after-intro",
+        "epoch": 1792973164.607648,
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=8b642edc,frame=9224",
+        "frame": 9224,
+        "bases": {
+          "object": "0x720a8",
+          "events": "0x1c0000",
+          "locals": "0x1c0200"
+        },
+        "regions": {
+          "events": {
+            "address": 1835008,
+            "size": 512,
+            "slot_offset": 552,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/events.bin",
+            "sha256": "5bfab500e62a5976454d864300745adfcc98c31df9b2f26a71d9b794bf7b26af"
+          },
+          "locals": {
+            "address": 1835520,
+            "size": 512,
+            "slot_offset": 40,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/locals.bin",
+            "sha256": "1d18fa7981929a71305f493200179f7c67b299d8f00eca455ff1e08c1d76379f"
+          },
+          "location_primary": {
+            "address": 467136,
+            "size": 5,
+            "slot_offset": 1064,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/location_primary.bin",
+            "sha256": "262dad8bf06a832cc94c3d7aa55fb6a3ee5ea8a054ad3be2253f4126e51ee455"
+          },
+          "location_secondary": {
+            "address": 467154,
+            "size": 5,
+            "slot_offset": 1070,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/location_secondary.bin",
+            "sha256": "86fdc7691965e77c1e0408d92c011bfad7d375c1a2cdfe1b9d6fa133afb07206"
+          },
+          "location_tertiary": {
+            "address": 467160,
+            "size": 5,
+            "slot_offset": 1076,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/location_tertiary.bin",
+            "sha256": "da2f1af3aa7d5374afd3a112437e8653388f5d3750659d8be92df55770e77be5"
+          },
+          "roster_joined": {
+            "address": 471568,
+            "size": 10,
+            "slot_offset": 3384,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/roster_joined.bin",
+            "sha256": "2ac7975eb58ffd29479b4d1a651ec32205221a7305fef95a188e6976481f88fe"
+          },
+          "inventory": {
+            "address": 469972,
+            "size": 1388,
+            "slot_offset": 1788,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/inventory.bin",
+            "sha256": "c064df6e1a3917d55b9a7cf6cd42c10c942bb66456ed1330520d894acb812ea3"
+          },
+          "keys": {
+            "address": 471180,
+            "size": 180,
+            "slot_offset": null,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/keys.bin",
+            "sha256": "ac89acfdab9cc1c6026b85d424d5c5a50e26aedf7f10fc4affa4a8b0a4df9035"
+          },
+          "gold": {
+            "address": 471580,
+            "size": 4,
+            "slot_offset": 3396,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/gold.bin",
+            "sha256": "3c35a86dd4f52a7cee27a19f8ed12fb4ae13688ac52cfa52084dd395d72b3886"
+          },
+          "characters": {
+            "address": 469300,
+            "size": 672,
+            "slot_offset": 1116,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/characters.bin",
+            "sha256": "b9184ad21d4d7ae1d3b036830e7e0b7fcb4b206e1a7d2bbbda8a4f62d66b0509"
+          },
+          "names": {
+            "address": 471408,
+            "size": 112,
+            "slot_offset": 3224,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/names.bin",
+            "sha256": "6fcaeb417c5427efced61935cebf58237ee89bdbebc5f2f046ee699dc3e75587"
+          },
+          "techs": {
+            "address": 471360,
+            "size": 44,
+            "slot_offset": 3176,
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/captures/arena-after-intro/techs.bin",
+            "sha256": "1c215224c211e2275d14db7d723efc31db92affb38e2f6341023119cc37a1483"
+          }
+        }
+      },
+      "identity_checks": {
+        "inventory": true,
+        "gold": true,
+        "names": true,
+        "techs": true
+      },
+      "save": {
+        "label": "japanese-arena",
+        "epoch": 1792973165.3608162,
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/frozen/japanese-arena.sav",
+        "sha256": "035405ae4e2665a25e8929d51d8bffbd3346e055af1cad0411eb5a01ee394a40",
+        "slot": 1,
+        "save_count": 26,
+        "baseline": "input",
+        "baseline_sha256": "befbdd7e6129779356895722142bee1e045fc5a98ba3839c455bb38b228f1841",
+        "status": "GET_STATUS PAUSED melonDS DS,game,crc32=8b642edc,frame=9224",
+        "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/frozen/japanese-arena-inputs.jsonl"
+      },
+      "reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-reload",
+        "capture": "boot-0",
+        "regions": {
+          "events": "exact",
+          "locals": "unexpected_differences",
+          "location_primary": "exact",
+          "location_secondary": "exact",
+          "location_tertiary": "exact",
+          "roster_joined": "exact",
+          "inventory": "exact",
+          "gold": "exact",
+          "characters": "unexpected_differences",
+          "names": "exact",
+          "techs": "exact"
+        },
+        "passed": false
+      },
+      "qualified_reload": true,
+      "regions": {
+        "events": "exact",
+        "locals": "unexpected_differences",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "exact",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      },
+      "native_saved_primary_map": "0x1d0",
+      "slot_language": 0,
+      "limits": [
+        "Japanese Arena introduction and movement; monster selection, training, battles and post-reload Arena consumers were not assessed. Fresh ordinary Adventure load returns to the preserved End of Time location."
+      ]
+    }
+  },
+  "runtime_method": {
+    "helper": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/qualified_rt.py",
+    "helper_sha256": "2a70e9f4010f52ae20adbacf6c1800921936a61b91bc521040b4627fe0795d02",
+    "finding": "JP ARM9 globals are +20 versus USA; object pointer708F4, names73170, actors745FC, party7215A, native walk-level pointer773D4. Native mapped-region captures and fresh reloads qualify only the stated cases. Collision planes/event buffers remain at their established mirror addresses.",
+    "limits": "Private helper only; production runtime harness and USA-only automatic world-entry guard unchanged. No automatic JP world-entry extension claimed.",
+    "failed_attempts": [
+      "jp-native-fair_pre/mel6C/srm_lavos_s1 used USA pointer map and are excluded; no comparison produced.",
+      "jp-qualified-srm_lavos_s1 saved but could not verify movement with old actor address. v2 fixes address map and passes.",
+      "First-use native menu attempts did not write populated slots; jp-first-written.sav is unused and excluded. Native first populated save, count-checked resave and fresh reload are separately retained.",
+      "Earlier EOT save attempts while dialogue/party UI was active or before menu confirmation failed count-advance checks; no frozen save was accepted. Final japanese-eot freeze/reload qualifies.",
+      "A T0 run sampled an edited source during coverage collection: tests passed but coverage failed99.75%; clean stable-source precommit runs supersede it.",
+      "jp-t3-arena first title attempt selected Adventure while JP title animation was still running; retained and excluded. jp-t3-arena-v2 explicitly selected Arena after the menu became visible."
+    ]
+  },
+  "limits": [
+    "Independent full JP campaign replay not performed; early/mid/late/NG+ seeds are USA native descendants, explicitly recorded.",
+    "Japanese Super Famicom, other revisions/hacks, hardware and wireless interoperability unverified.",
+    "No exhaustive semantic proof of all changed code outside the mapped evidence spans; no new claims for old evidence limitations.",
+    "Cross-platform CI M29 remains open."
+  ],
+  "private_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33",
+  "checks_before_implementation_commit": [
+    {
+      "check": "ruff",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/ruff.log"
+    },
+    {
+      "check": "basedpyright",
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/basedpyright.log"
+    },
+    {
+      "check": "xenon",
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/xenon.log"
+    },
+    {
+      "check": "pytest-private",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/pytest-private.log"
+    },
+    {
+      "check": "pytest-public",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/pytest-public.log"
+    },
+    {
+      "check": "release",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "saveconv.games.chrono_trigger.release_check",
+        "--output",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/release.json"
+      ],
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-code/release.log"
+    }
+  ],
+  "implementation_commit": "adbd4a3",
+  "release": {
+    "passed": true,
+    "complete": true,
+    "cases": {
+      "pass": 1040,
+      "fail": 0,
+      "unavailable": 0
+    },
+    "refrozen": false,
+    "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/release.json"
+  },
+  "shutdown": {
+    "session_count": 43,
+    "all_owned_sessions_stopped": true,
+    "all_assigned_ports_free": true,
+    "sessions_artifact": "local-data/runtime-probe/versions-20261025/m33/sessions-final.json",
+    "ports": [
+      {
+        "port": 55890,
+        "free": true
+      },
+      {
+        "port": 55891,
+        "free": true
+      },
+      {
+        "port": 55892,
+        "free": true
+      },
+      {
+        "port": 55893,
+        "free": true
+      },
+      {
+        "port": 55894,
+        "free": true
+      },
+      {
+        "port": 55895,
+        "free": true
+      },
+      {
+        "port": 55896,
+        "free": true
+      },
+      {
+        "port": 55897,
+        "free": true
+      },
+      {
+        "port": 55898,
+        "free": true
+      },
+      {
+        "port": 55899,
+        "free": true
+      }
+    ]
+  },
+  "final_checks": {
+    "commands": [
+      {
+        "check": "ruff",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "exit_code": 0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/ruff.log"
+      },
+      {
+        "check": "basedpyright",
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "exit_code": 0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/basedpyright.log"
+      },
+      {
+        "check": "xenon",
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "exit_code": 0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/xenon.log"
+      },
+      {
+        "check": "pytest-private",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "exit_code": 0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/pytest-private.log"
+      },
+      {
+        "check": "pytest-public",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "exit_code": 0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/pytest-public.log"
+      },
+      {
+        "check": "release",
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--output",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/release.json"
+        ],
+        "exit_code": 0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/release.log"
+      }
+    ],
+    "private_pytest": {
+      "passed": 3978,
+      "skipped": 5,
+      "statement_coverage": 100,
+      "branch_coverage": 100
+    },
+    "absent_private_pytest": {
+      "passed": 2761,
+      "skipped": 1222,
+      "statement_coverage": 100,
+      "branch_coverage": 100
+    },
+    "statements": 11587,
+    "branches": 3402,
+    "markdown_links": {
+      "checked": 1701,
+      "broken": []
+    }
+  },
+  "private_artifacts": [
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/qualified_rt.py",
+      "sha256": "2a70e9f4010f52ae20adbacf6c1800921936a61b91bc521040b4627fe0795d02"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/static-summary.json",
+      "sha256": "55bbd2a46abe532eefea01f766df64896e3c9f503fbe72162f7b942c7c8675b3"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/final-spans.json",
+      "sha256": "9ffc0ea9171eb62704b0438e3aa92de6bbe80bfe3c664df2034bb351c6878cf2"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/language-native-diff.json",
+      "sha256": "bc6019cb7b3732b9754d5251eb870a43c63207eadc4e5cdd8cbc37afa4e0e514"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/kana-native-result.json",
+      "sha256": "55c10268c12e9432505498559d2517a800819d684186b40ee0007f28675c2176"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/kana-return-full-reload-result.json",
+      "sha256": "fddaaab8fdd08da7b192e7755f9ce44062119199539ab630911f5abd8a3a55e5"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/eot-t3-result.json",
+      "sha256": "57a107b0214399d7cd5cb394ce2ed34c55a5a0c381a303e6028ef2d9e36f0984"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/arena-t3-result.json",
+      "sha256": "2c0c9f80e389ea89b02b8b25b4f95ca43a20b6719a104c7b2f3abbab52413904"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/identity-sweep.json",
+      "sha256": "8b46c6f386346989507dfdee780b752cd3f55158be4cc55bc8423c3a7b29b3bc"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/sessions-final.json",
+      "sha256": "91442c0cd42cee15871905dff273a234fc00216ec39e5c0c0400656ea662747a"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/ports-final.json",
+      "sha256": "7000d5f47a9e89d1a9448d727fa447bbb2a2f2183a87899955a8903b9a81b2c6"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/checks-progress.json",
+      "sha256": "4123dcac61dea770c3f9e6c09b2b6c7ff253c628dbaa8a02102360c673cea038"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/precommit-evidence/release.json",
+      "sha256": "541cbd5150640e9ac2692d659a30c151be6853a1130654c5ad5cc561de83de86"
+    }
+  ]
+}

@@ -186,13 +186,20 @@ records shared mechanics and unresolved household coupling.
 - 7 character status blocks starting at `0x045C`, stride `96`
 - 7 character name entries starting at `0x0C98`, stride `16`
 
-`Character.cs` reads only ten bytes [SRC-16], but the native USA/EU serializer
-and name-entry confirmation copy **all 16 bytes** per name. English and French
-entry use six positions (cursor indices 0–5); French default “Chrono” occupies
+`Character.cs` reads only ten bytes [SRC-16], but the native USA/EU/JP serializer
+and name-entry confirmation copy **all 16 bytes** per name. USA/EU
+English/French entry uses six positions (cursor indices 0–5); JP entry uses five
+(indices 0–4). French default “Chrono” occupies
 12 bytes. Names combine Shift_JIS with custom French keyboard codes
 `85 02..85 30`, mapped to accented Latin letters and Œ/œ by the native renderer.
 The converter reads and writes the complete field; it does not interpret the
 last six bytes as an opaque tail. [French codec evidence](../../data/ds_french_name_validation.json).
+
+Japanese DS uses ordinary Shift_JIS kana/kanji in the same full record. Both
+serializers write runtime language to slot `0x2208` (u32); the JP loader also
+restores it, while USA/EU loaders do not. Settings store the same word at `+0x2C`
+(file `0x7854`): `0` Japanese, `1` English, `3` French on USA/EU. These fields
+remain template-owned. [JP evidence](../../data/ds_japan_validation.json).
 
 Canonical empty names use five ASCII spaces followed by zero padding; all-zero
 name output truncated a converted trial response at its name token. Name

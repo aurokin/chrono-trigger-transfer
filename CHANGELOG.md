@@ -22,8 +22,11 @@
 - Add European DS support from ROM comparison and native corpus/load/play evidence.
   Decode the full 16-byte DS name record and French accents. Preserve a SNES name
   that cannot represent the DS original, report it, and restore the exact name on return.
-- Supported evidence: Chrono Trigger (USA) on SNES and Chrono Trigger (USA/Europe)
-  (En,Fr) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
+- Add Japanese DS support from relocated ROM evidence and bilingual native continuation.
+  Japanese names keep the USA SNES template spelling with a reported loss and return
+  exactly through the sidecar. Japanese Super Famicom remains unverified.
+- Supported evidence: Chrono Trigger (USA) on SNES, Chrono Trigger (USA/Europe)
+  (En,Fr) and Chrono Trigger (Japan) (En,Ja) on DS, with raw battery saves; DeSmuME `.dsv` is a forward template
   format. See [declared versions](data/declared_versions.json) for exact hashes
   and qualified emulator versions.
 - Complete milestones M1–M23: corpus differential comparisons, load/save/fresh

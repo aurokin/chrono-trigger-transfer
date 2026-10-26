@@ -40,3 +40,6 @@ inputs, screenshots and saves remain under ignored `local-data/runtime-probe/ver
 Japanese DS is qualified separately by [M33](japanese-ds-validation.md). Japanese
 Super Famicom, other revisions, ROM hacks, wireless interoperability and
 cross-platform CI (M29) remain unverified.
+
+Japanese SFC was qualified later by [M36](japanese-sfc-validation.md), with an
+explicit SNES codec choice; the earlier SFC limitation above is historical.

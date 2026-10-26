@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Reliability-phase gameplay (M11-M15, M18, M32, M33): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32) and m33/ (M33).",
+  "scope": "Reliability-phase gameplay (M11-M15, M18, M32, M33): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32) and m33/ (M33). M36 Japanese SFC continuation is recorded in data/snes_japan_validation.json.",
   "results": [
     {
       "question": "M12 #3",
@@ -707,6 +707,56 @@
       "limits": [
         "Japanese Arena introduction and movement; monster selection, training, battles and post-reload Arena consumers were not assessed. Fresh ordinary Adventure load returns to the preserved End of Time location."
       ]
+    },
+    {
+      "question": "M36 — Japanese Super Famicom qualification",
+      "date": "2026-10-25",
+      "source": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/converted-usa/snes-return/frozen/smoke-save.srm",
+        "kind": "played SFC-origin return through USA DS",
+        "snes_version": "japan"
+      },
+      "direction": "snes-to-ds-to-snes",
+      "profile": "chrono_trigger.snes.campaign",
+      "session": "local-data/runtime-probe/versions-20261025/m36/converted-t3-v2",
+      "played": "Japanese Gina allowance dialogue, Guardia Forest battle, world save and fresh process reload",
+      "result_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m36/converted-t3-v2/frozen/t3-after-dialogue-battle.srm",
+        "sha256": "692ac5f6eb22b9958b8a56b8819bb87dd3c4e0bf4b2bbe2e4d3a7325ef431b64"
+      },
+      "checks": {
+        "native_reload": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "name_bytes": "all 48 original SFC name bytes exact after dialogue/battle/save/reload",
+        "battle": {
+          "before": {
+            "level": 1,
+            "exp": 0,
+            "total_tp": 0,
+            "hp": 70
+          },
+          "after": {
+            "level": 1,
+            "exp": 6,
+            "total_tp": 2,
+            "hp": 70
+          }
+        },
+        "gold": 630,
+        "counter": "03"
+      },
+      "result": "pass",
+      "evidence": "data/snes_japan_validation.json"
     }
   ]
 }

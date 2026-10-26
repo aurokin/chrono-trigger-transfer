@@ -1,0 +1,2179 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "scope": "155 structured, hash-verified USA SNES evidence spans from top-level data JSON (including repeated citations), plus explicit file-format/name/equipment/tech/serialization anchors. Raw ROMs and disassembly stay private. Bounded evidence, not exhaustive semantic equivalence of both games.",
+  "method": "Enumerate start/end/size records, verify USA bytes against recorded SHA-256, search full bytes in JP, then anchor relocated candidates and inspect changed operands/control flow. Short spans were tied to enclosing routines. Different UI/name routines are explicitly classified. Private reproductions: static.py, classify_spans.py, spans-review.txt, compare_tables.py, curate_static.py.",
+  "roms": {
+    "usa": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "jp": "0938ff33f5bab359e383bb5499f4fcc2a488fe49747026db355c2d3d5c7c2fdb"
+  },
+  "counts": {
+    "exact": 94,
+    "relocated-equivalent": 52,
+    "different": 9
+  },
+  "records": [
+    {
+      "evidence_file": "data/accessory_effect_static_evidence.json",
+      "json_pointer": "/primary_spans/0",
+      "usa_start": "0xcc052c",
+      "length": 160,
+      "usa_sha256": "47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e",
+      "jp_start": "0xcc052c",
+      "jp_sha256": "47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/accessory_effect_static_evidence.json",
+      "json_pointer": "/primary_spans/1",
+      "usa_start": "0xcc29d7",
+      "length": 44,
+      "usa_sha256": "efcb250e9b69580e439038e3e4b617c894fe110cc4f27d8f4581214c18650f41",
+      "jp_start": "0xcc2694",
+      "jp_sha256": "efcb250e9b69580e439038e3e4b617c894fe110cc4f27d8f4581214c18650f41",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/accessory_effect_static_evidence.json",
+      "json_pointer": "/primary_spans/2",
+      "usa_start": "0xcc0a1c",
+      "length": 160,
+      "usa_sha256": "e09770a4c0dc711193223564b8f0b3a8c80101fe8d52292fbb99b9f55da55d2e",
+      "jp_start": "0xcc0a1c",
+      "jp_sha256": "e09770a4c0dc711193223564b8f0b3a8c80101fe8d52292fbb99b9f55da55d2e",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/accessory_effect_static_evidence.json",
+      "json_pointer": "/primary_spans/3",
+      "usa_start": "0xcc2c6d",
+      "length": 251,
+      "usa_sha256": "65d9ae60e3c7196e88ad853599c6f7014fed719d3de4bc224161a9ec14aaba79",
+      "jp_start": "0xcc2adb",
+      "jp_sha256": "24fa77923e9c45427dfe2519789ccbe0e9013a99565bc7cd221cef7af72791a5",
+      "status": "relocated-equivalent",
+      "classification": "24 16-bit pointers each relocate by -0192; all 203 following effect-parameter bytes match exactly."
+    },
+    {
+      "evidence_file": "data/accessory_effect_static_evidence.json",
+      "json_pointer": "/primary_spans/4",
+      "usa_start": "0xc29137",
+      "length": 445,
+      "usa_sha256": "d961191e7bf918b682629fc6529f06cad27d4ceafbaa2efe5b0f8d85a25c49e8",
+      "jp_start": "0xc29134",
+      "jp_sha256": "79444efe80efe667554035e4c552d6f84f9557af42b699f9be743b391e863aed",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/accessory_effect_static_evidence.json",
+      "json_pointer": "/primary_spans/5",
+      "usa_start": "0xf5f472",
+      "length": 4,
+      "usa_sha256": "60fecf7a1347db3f410eead97f20ab3508bada56cc57fb0d5defb3eaa71884eb",
+      "jp_start": "0xf5f472",
+      "jp_sha256": "60fecf7a1347db3f410eead97f20ab3508bada56cc57fb0d5defb3eaa71884eb",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_learning_evidence.json",
+      "json_pointer": "/spans/20",
+      "usa_start": "0xc1f205",
+      "length": 405,
+      "usa_sha256": "fd69fab759fc4d36d854d92210d7619e9bf0266a6a575e3dd58895720e2593be",
+      "jp_start": "0xc1f205",
+      "jp_sha256": "5f6be44310d8a7623d189275d5f95005e519fb1ab013b0ae21b8470a79849543",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_learning_evidence.json",
+      "json_pointer": "/spans/21",
+      "usa_start": "0xc1f533",
+      "length": 183,
+      "usa_sha256": "82abf95dd72a68d1b6218b7be2dbfab562c0cf74f829831ec3dcec962ffba6b3",
+      "jp_start": "0xc1f533",
+      "jp_sha256": "a1368fc58a27341cb732c749719f6c4709feec3a1a3e6d0695dd146d12555114",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_learning_evidence.json",
+      "json_pointer": "/spans/22",
+      "usa_start": "0xcc2778",
+      "length": 5,
+      "usa_sha256": "ad6fe028e8927eb1d04a29f9e9fde051cbaac7158e6d651424aeafe0b3e2cb6e",
+      "status": "relocated-equivalent",
+      "jp_start": "0xcc2435",
+      "jp_sha256": "e60422f3128e606d9e57e9c30ba19a9605f0fa79eea652f148bcbba1e189ea17",
+      "classification": "Aura Whirl group record C0/39/03 matches; requirement-list pointer 27FA -> 24B7 relocates by -0343; all 75 three-byte requirement records match."
+    },
+    {
+      "evidence_file": "data/aura_whirl_learning_evidence.json",
+      "json_pointer": "/spans/23",
+      "usa_start": "0xcc27fa",
+      "length": 3,
+      "usa_sha256": "ff9b5729d5ed88f97042a190185d50112cecdbd62ff67f57dcde221e63bc95a7",
+      "jp_start": "0xcc252c",
+      "jp_sha256": "ff9b5729d5ed88f97042a190185d50112cecdbd62ff67f57dcde221e63bc95a7",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_learning_evidence.json",
+      "json_pointer": "/spans/24",
+      "usa_start": "0xcc26fa",
+      "length": 2,
+      "usa_sha256": "2921a11f25dadaa24aa79a548e4e81508c2e5e56af2d833d65e2bcce448ce2f5",
+      "jp_start": "0xcc27f8",
+      "jp_sha256": "2921a11f25dadaa24aa79a548e4e81508c2e5e56af2d833d65e2bcce448ce2f5",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_learning_evidence.json",
+      "json_pointer": "/spans/25",
+      "usa_start": "0xcc270a",
+      "length": 2,
+      "usa_sha256": "102b51b9765a56a3e899f7cf0ee38e5251f9c503b357b330a49183eb7b155604",
+      "jp_start": "0xcc2807",
+      "jp_sha256": "102b51b9765a56a3e899f7cf0ee38e5251f9c503b357b330a49183eb7b155604",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/0",
+      "usa_start": "0xfdb22e",
+      "length": 117,
+      "usa_sha256": "a96e3ad396adce781fbe1818729a4505c85e2d522c59bd0489567978a4d5837f",
+      "jp_start": "0xfdb22e",
+      "jp_sha256": "a96e3ad396adce781fbe1818729a4505c85e2d522c59bd0489567978a4d5837f",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/1",
+      "usa_start": "0xfdae99",
+      "length": 43,
+      "usa_sha256": "07e3b75b3c386836e4d7cfeb5bcf4bd105829469c1e12a3ce7ecbdb0b99d0f35",
+      "jp_start": "0xfdae99",
+      "jp_sha256": "07e3b75b3c386836e4d7cfeb5bcf4bd105829469c1e12a3ce7ecbdb0b99d0f35",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/2",
+      "usa_start": "0xc1fb55",
+      "length": 47,
+      "usa_sha256": "0e15b449378537ae0c347ad3c6c5c24064da89ae1063807cba6fd22d7d6840ae",
+      "jp_start": "0xc1fb55",
+      "jp_sha256": "0e15b449378537ae0c347ad3c6c5c24064da89ae1063807cba6fd22d7d6840ae",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/3",
+      "usa_start": "0xc1ca1a",
+      "length": 302,
+      "usa_sha256": "af86b46e5519d73110b242fb41b8efb94e6d461277a881f11a5457a470e95f11",
+      "jp_start": "0xc1ca1a",
+      "jp_sha256": "58183a90ba9ced43014e400cb4ee040323d7e2ae2c299590ab3c91808ab3d38a",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/4",
+      "usa_start": "0xc1cb48",
+      "length": 123,
+      "usa_sha256": "f066bbf2dc47b27c01a592de4f60bf2b555691ef648b29605e39c6b7c6f76fcd",
+      "jp_start": "0xc1cb48",
+      "jp_sha256": "5c51a7e64f490db97ece9de098212ca321dc51296fb491d431ee53545157bf55",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/5",
+      "usa_start": "0xc1cbf6",
+      "length": 72,
+      "usa_sha256": "de1f84d15e003f9ab1eee9bb1cbff02e0b47554eef7ad74cb6e0343fdc207da2",
+      "jp_start": "0xc1cbf6",
+      "jp_sha256": "de1f84d15e003f9ab1eee9bb1cbff02e0b47554eef7ad74cb6e0343fdc207da2",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/6",
+      "usa_start": "0xc10d89",
+      "length": 83,
+      "usa_sha256": "80eb6385a45a340c6a257abd1c8a9bb1ecc6dca70a483b3bf0b2755f9d94d311",
+      "jp_start": "0xc10cec",
+      "jp_sha256": "1349e05362bb89b6ddd25d586490a43e90693c9af44133ca2f6d73ae88d570a4",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/7",
+      "usa_start": "0xc10f06",
+      "length": 328,
+      "usa_sha256": "6bd219199a3df1cd7b71f9512d1ec70d437f3697db58b2dfd3b518f6a1c07075",
+      "jp_start": "0xc10e8e",
+      "jp_sha256": "11e5f468ddc489d41e8c781e86724c4e4a9302181538a3c7a80fdd119ae9d0a4",
+      "status": "different",
+      "classification": "Battle target/menu UI differs: LDY 0012 becomes 0008 and CMP 03 becomes 06; shared action/target data separately match. This is localized UI, not a claim of full instruction equivalence."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/8",
+      "usa_start": "0xc11368",
+      "length": 39,
+      "usa_sha256": "c35518a7e98e586eb65eea316f3f1cc70c3c267aaa0f700c50de4b5135dcea28",
+      "jp_start": "0xc1130b",
+      "jp_sha256": "1a33487e9d62f020b5b488fa89eff3b8f2a93ac5136ce78c074a6e57fff59981",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/9",
+      "usa_start": "0xc1161a",
+      "length": 308,
+      "usa_sha256": "0c8ccd727ae156eda1c59a6829e480911ce411da6788b5cc38e8e10a4f1166d8",
+      "jp_start": "0xc1169f",
+      "jp_sha256": "f4c48c634dc5e4fd260f22d66c8a16073bec4306431a7b6e64e70ba73b3c7524",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/10",
+      "usa_start": "0xc1bb47",
+      "length": 218,
+      "usa_sha256": "29448c67cdb2b277655cc936f6f3a1236ea42ff734a82203cec62182c94548a0",
+      "jp_start": "0xc1bb47",
+      "jp_sha256": "29448c67cdb2b277655cc936f6f3a1236ea42ff734a82203cec62182c94548a0",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/11",
+      "usa_start": "0xc1bf79",
+      "length": 12,
+      "usa_sha256": "74a6ca576492534ba1e03a9aea012549365608a0283589625423d1c5f89366a8",
+      "jp_start": "0xc1bf79",
+      "jp_sha256": "74a6ca576492534ba1e03a9aea012549365608a0283589625423d1c5f89366a8",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/12",
+      "usa_start": "0xc1c1dd",
+      "length": 91,
+      "usa_sha256": "8d580f3d70f909f78e660d188ea047f97fe4b9d98dc1d613a2697ccabb51cbd0",
+      "jp_start": "0xc1c1dd",
+      "jp_sha256": "8d580f3d70f909f78e660d188ea047f97fe4b9d98dc1d613a2697ccabb51cbd0",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/13",
+      "usa_start": "0xc1d523",
+      "length": 97,
+      "usa_sha256": "ae9d9c2c8a0d1357665b898c7883a3c2c720479a213582e5d0e8ee725e86e5bc",
+      "jp_start": "0xc1d523",
+      "jp_sha256": "10d1b7dda714295321f43855c3abb2ba1724da148fab9154fb505134650d66fd",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/14",
+      "usa_start": "0xc1d74f",
+      "length": 117,
+      "usa_sha256": "ebbd8e1ddfef4c0d8fe56982c50582845e09c01837457675706d98eae89bec44",
+      "jp_start": "0xc1d74f",
+      "jp_sha256": "ebbd8e1ddfef4c0d8fe56982c50582845e09c01837457675706d98eae89bec44",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/15",
+      "usa_start": "0xc1b1cd",
+      "length": 31,
+      "usa_sha256": "96917caf697bef7e970004b6358494d916e653cccd5606d770ff5b263963be28",
+      "jp_start": "0xc1b1cd",
+      "jp_sha256": "96917caf697bef7e970004b6358494d916e653cccd5606d770ff5b263963be28",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/16",
+      "usa_start": "0xc1cc71",
+      "length": 90,
+      "usa_sha256": "a244c0b228a6f66df81db5c4fb32bf3c98d9c0d2c9f7e98193264648ac0d93bc",
+      "jp_start": "0xc1cc71",
+      "jp_sha256": "a244c0b228a6f66df81db5c4fb32bf3c98d9c0d2c9f7e98193264648ac0d93bc",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/17",
+      "usa_start": "0xcc1e5e",
+      "length": 11,
+      "usa_sha256": "e17465c2c8c67fc22f9f1649932a2decb120e4f8353491a19c9617a07eb820aa",
+      "jp_start": "0xcc1b1b",
+      "jp_sha256": "e17465c2c8c67fc22f9f1649932a2decb120e4f8353491a19c9617a07eb820aa",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/18",
+      "usa_start": "0xcc250e",
+      "length": 3,
+      "usa_sha256": "b7ae7729555ec6829c579c2602edc6cb94b4ed3d820ddda0a45ac54030f8a53d",
+      "jp_start": "0xcc21cb",
+      "jp_sha256": "b7ae7729555ec6829c579c2602edc6cb94b4ed3d820ddda0a45ac54030f8a53d",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/19",
+      "usa_start": "0xcc253b",
+      "length": 10,
+      "usa_sha256": "c7a9b595aef580a5d8495356b6b6a9f1a72a874ccc9537b0b758a032257d5aa3",
+      "jp_start": "0xcc21f8",
+      "jp_sha256": "c7a9b595aef580a5d8495356b6b6a9f1a72a874ccc9537b0b758a032257d5aa3",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/20",
+      "usa_start": "0xfda84f",
+      "length": 6,
+      "usa_sha256": "de3d79c50f629dac9419d5a3e3b030987654679a5d4870ac370ad3bfcecc6f9b",
+      "jp_start": "0xfda84f",
+      "jp_sha256": "de3d79c50f629dac9419d5a3e3b030987654679a5d4870ac370ad3bfcecc6f9b",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/aura_whirl_snes_use_evidence.json",
+      "json_pointer": "/spans/21",
+      "usa_start": "0xc1da31",
+      "length": 6,
+      "usa_sha256": "b97235108b4c9bf4dbe0a09df8937a168ebae010be9e6a782c0a8357d158a635",
+      "jp_start": "0xc1da31",
+      "jp_sha256": "b97235108b4c9bf4dbe0a09df8937a168ebae010be9e6a782c0a8357d158a635",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/0",
+      "usa_start": "0xc2b200",
+      "length": 73,
+      "usa_sha256": "6729f845cb356f84511baaf0147a5b33f2fdc9bc419bf3c7c3a1fbd0d9eb1c8a",
+      "jp_start": "0xc2b203",
+      "jp_sha256": "332b864ffbb0e0990eaa7456f8876219fc353356f44b3a3a87d9049fd8eafe12",
+      "status": "different",
+      "classification": "Stat-tab item UI text/layout selector 0C becomes 17, with relocated callees; the applied stat increment and limits match."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/1",
+      "usa_start": "0xc2b275",
+      "length": 222,
+      "usa_sha256": "a9defa92ccd7c7e033f46c4de71e4ce98d6c06ca75ef5001c511a9e38c03c4a8",
+      "jp_start": "0xc2b278",
+      "jp_sha256": "1b6529b32f66c8a1106131fdd1b9f434efc2eb27933d7c96da881ec9ab11c680",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/2",
+      "usa_start": "0xffcf2b",
+      "length": 15,
+      "usa_sha256": "5b35744d71ee529c7dfb13208eee706ab64563a60f42f8451a9dbe115e23f9f9",
+      "jp_start": "0xffcd85",
+      "jp_sha256": "5b35744d71ee529c7dfb13208eee706ab64563a60f42f8451a9dbe115e23f9f9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/3",
+      "usa_start": "0xc28820",
+      "length": 65,
+      "usa_sha256": "33d0a60b77140435870a6cdce9fb14a94e99229dce268ae60f3122d574853bb1",
+      "jp_start": "0xc2881c",
+      "jp_sha256": "27e46f5aef10a79b345f488effeb378753df5786fa979e31850c86b970ffa5f3",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/4",
+      "usa_start": "0xc1f630",
+      "length": 88,
+      "usa_sha256": "68b753c08bb29d4356dcd6bbe2fe289c2c4d186569dadc6de2af2a0336808a65",
+      "jp_start": "0xc1f630",
+      "jp_sha256": "faa697a28e7dd39a11490bba167e1ae159fdaa09483b11d9108cc74ffdcefac8",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/5",
+      "usa_start": "0xc1f791",
+      "length": 40,
+      "usa_sha256": "520c4b899ec7b3a3592ae81f2df7baccd5ad06db20568bbe8ba5ee859e8ed88e",
+      "jp_start": "0xc1f791",
+      "jp_sha256": "520c4b899ec7b3a3592ae81f2df7baccd5ad06db20568bbe8ba5ee859e8ed88e",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/6",
+      "usa_start": "0xcc25fa",
+      "length": 49,
+      "usa_sha256": "4b58cdfe446829c6a0344b4cec48cc383758cebd6e4799b67f1a88bda76c6145",
+      "jp_start": "0xcc22b7",
+      "jp_sha256": "4b58cdfe446829c6a0344b4cec48cc383758cebd6e4799b67f1a88bda76c6145",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/7",
+      "usa_start": "0xc29137",
+      "length": 236,
+      "usa_sha256": "72a1c675f0087d82ece9728d15350f3840101fc776a415f8a0181f9a118c399a",
+      "jp_start": "0xc29134",
+      "jp_sha256": "402e925597ec586e5c78e5ad78c02341e89c7698f61beabd469754635167109f",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/8",
+      "usa_start": "0xc29261",
+      "length": 147,
+      "usa_sha256": "5b222285efe5f93becd90c85b3fe9728868840a3606079140a79eaf3a58dc166",
+      "jp_start": "0xc2925e",
+      "jp_sha256": "b4a93fb2cf51b9ab3bc111d716a47e05b01abd5ae4f6e07564f3a539e80bbd3e",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/9",
+      "usa_start": "0xc28881",
+      "length": 127,
+      "usa_sha256": "dfed6d34268b08c4347a2a1366f9e3455ad1bf6671dcf11ab89127b17d4d1916",
+      "jp_start": "0xc2887d",
+      "jp_sha256": "8746f30807714578bf923bf48e07c0b84d53d019eabce5d013283e9e06ae48c9",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/10",
+      "usa_start": "0xc2992b",
+      "length": 62,
+      "usa_sha256": "f20a742968aeba1073e3205fa4fd96d954c89137468993366803d66754d6a7d7",
+      "jp_start": "0xc2991c",
+      "jp_sha256": "52a9f31b2cd6ff9306555c36b8b061f9bb89318afa353681af1121a63b0b9d4a",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/11",
+      "usa_start": "0xffcf0e",
+      "length": 29,
+      "usa_sha256": "d5252063f9e00aaeb918dde14fa11313f3dd80e8129d5d7fe23a9fb12e518b9a",
+      "jp_start": "0xffcd68",
+      "jp_sha256": "d5252063f9e00aaeb918dde14fa11313f3dd80e8129d5d7fe23a9fb12e518b9a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/12",
+      "usa_start": "0xcc0267",
+      "length": 10,
+      "usa_sha256": "3345bd3f85e7955d596b98ae138bb122258b570865e50ddd22b4c1b209fa0dc1",
+      "jp_start": "0xcc0267",
+      "jp_sha256": "3345bd3f85e7955d596b98ae138bb122258b570865e50ddd22b4c1b209fa0dc1",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/13",
+      "usa_start": "0xcc0530",
+      "length": 4,
+      "usa_sha256": "0f8bb9f45a4ee210ca118ba9feb1528f6ff045dfc753e3dfadde5f82ec0719b9",
+      "jp_start": "0xcc0530",
+      "jp_sha256": "0f8bb9f45a4ee210ca118ba9feb1528f6ff045dfc753e3dfadde5f82ec0719b9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_boost_static_evidence.json",
+      "json_pointer": "/primary_spans/14",
+      "usa_start": "0xcc29d9",
+      "length": 2,
+      "usa_sha256": "d2dbb1d582f0029c27ccaa9b62186a1d8e3af5daba05f629e4b13b3741f3795b",
+      "jp_start": "0xcc2ce3",
+      "jp_sha256": "d2dbb1d582f0029c27ccaa9b62186a1d8e3af5daba05f629e4b13b3741f3795b",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/0",
+      "usa_start": "0xfdae52",
+      "length": 71,
+      "usa_sha256": "491e4819b830e21bc875ea8cc82ded3027f7b14ac17784e2e3b09ea6a631923d",
+      "jp_start": "0xfdae52",
+      "jp_sha256": "491e4819b830e21bc875ea8cc82ded3027f7b14ac17784e2e3b09ea6a631923d",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/1",
+      "usa_start": "0xc1fac1",
+      "length": 148,
+      "usa_sha256": "5c7e8d85d19acd4d3e9898046cccf26c5db4008c458f6dbda161c0f9c7cc4831",
+      "jp_start": "0xc1fac1",
+      "jp_sha256": "5c7e8d85d19acd4d3e9898046cccf26c5db4008c458f6dbda161c0f9c7cc4831",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/2",
+      "usa_start": "0xfdb3fe",
+      "length": 58,
+      "usa_sha256": "dd47c49f6339480fc40e2ffdb832b547978d055cfb2b5bf70e0f6c532ce68e76",
+      "jp_start": "0xfdb3fe",
+      "jp_sha256": "dd47c49f6339480fc40e2ffdb832b547978d055cfb2b5bf70e0f6c532ce68e76",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/3",
+      "usa_start": "0xc1cf69",
+      "length": 85,
+      "usa_sha256": "4a248aaba9b4819de33adaa449e537ab68ba776c1d731aced02940f009a9f256",
+      "jp_start": "0xc1cf69",
+      "jp_sha256": "4a248aaba9b4819de33adaa449e537ab68ba776c1d731aced02940f009a9f256",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/4",
+      "usa_start": "0xc1fc08",
+      "length": 60,
+      "usa_sha256": "a13f4c8fb62b6cda2476844aa9414deb52454efeede31c16a696c29a758d1fab",
+      "jp_start": "0xc1fc08",
+      "jp_sha256": "a13f4c8fb62b6cda2476844aa9414deb52454efeede31c16a696c29a758d1fab",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/5",
+      "usa_start": "0xc1cf15",
+      "length": 60,
+      "usa_sha256": "0ac9a1d11704594daa82c2d37f9d427a793c9612d928867d1944b66565044b8a",
+      "jp_start": "0xc1cf15",
+      "jp_sha256": "0ac9a1d11704594daa82c2d37f9d427a793c9612d928867d1944b66565044b8a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/6",
+      "usa_start": "0xfdb033",
+      "length": 130,
+      "usa_sha256": "0672dc651cf62bf44f07de9f2fa4ac2e5c7b8ce68cdc4790b96a396b7dc9a707",
+      "jp_start": "0xfdb033",
+      "jp_sha256": "0672dc651cf62bf44f07de9f2fa4ac2e5c7b8ce68cdc4790b96a396b7dc9a707",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/7",
+      "usa_start": "0xc1ef3a",
+      "length": 130,
+      "usa_sha256": "b494da1f1d274ca151df568085c1646dc77152b8c9eecb1c1a703fb1b582b394",
+      "jp_start": "0xc1ef3a",
+      "jp_sha256": "b494da1f1d274ca151df568085c1646dc77152b8c9eecb1c1a703fb1b582b394",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/8",
+      "usa_start": "0xc1fc5d",
+      "length": 59,
+      "usa_sha256": "4b3f3820bc247f23f52c62a8126c9904e7bf369b07b43ca1c5b3a35c76144a35",
+      "jp_start": "0xc1fc5d",
+      "jp_sha256": "369e033f8b7d8a0ba5659890e8124af3e70849c825200cca3a9adc9411983c4e",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/9",
+      "usa_start": "0xc1fd27",
+      "length": 44,
+      "usa_sha256": "9375920bf8046c0805f4371dda6d6821bb070a2d3554aba69607f169b90f43d9",
+      "jp_start": "0xc1fd27",
+      "jp_sha256": "9375920bf8046c0805f4371dda6d6821bb070a2d3554aba69607f169b90f43d9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/10",
+      "usa_start": "0xc183bb",
+      "length": 68,
+      "usa_sha256": "1563ad9e39f83ea0bcc358f26a509bd265e23d381f31573cefca6dc904d23990",
+      "jp_start": "0xc183bb",
+      "jp_sha256": "1563ad9e39f83ea0bcc358f26a509bd265e23d381f31573cefca6dc904d23990",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/11",
+      "usa_start": "0xc1b442",
+      "length": 70,
+      "usa_sha256": "db022f8c6940837fa2325dd6b0bbf8832ddd5919303dcbed590a5ffd49b930b2",
+      "jp_start": "0xc1b442",
+      "jp_sha256": "db022f8c6940837fa2325dd6b0bbf8832ddd5919303dcbed590a5ffd49b930b2",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/12",
+      "usa_start": "0xc28139",
+      "length": 3,
+      "usa_sha256": "75eef8576b26972dad2b06c86ca1bf0d7ca749387a43f957adb00844d05bb41c",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc28139",
+      "jp_sha256": "5544a52695224f89849c79ae252e29f2d77e75f45b9987ccf588df04b9978360",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/13",
+      "usa_start": "0xc29973",
+      "length": 7,
+      "usa_sha256": "1b95d92dea17cf46efec9be5e9fb01ee07461a38fad1de24db279c4601776596",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc29964",
+      "jp_sha256": "ef36fd3e394f9a9ca6dc67ac9baa0a1b973d4b45e41550f7901531163d95df54",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/14",
+      "usa_start": "0xc299b2",
+      "length": 24,
+      "usa_sha256": "96f272ad59db9c31e8d7b3226a7ced90d062ca0f6b306affb5c935be9f9de1c6",
+      "jp_start": "0xc299a3",
+      "jp_sha256": "55dbc69f1aa8656345b4ea9ee1a10af8dc3317f46a472b5e7f584b14824ac92f",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/15",
+      "usa_start": "0xc29295",
+      "length": 44,
+      "usa_sha256": "143d7a34109912a25bf2834845bcbe9231d45063712311424ed89aac436f56a4",
+      "jp_start": "0xc29292",
+      "jp_sha256": "143d7a34109912a25bf2834845bcbe9231d45063712311424ed89aac436f56a4",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/16",
+      "usa_start": "0xc29137",
+      "length": 55,
+      "usa_sha256": "0b5c974a7eff44ce29daa231d38f78deb9347c1bfe6f0401b8880b4eb880c9e9",
+      "jp_start": "0xc29134",
+      "jp_sha256": "1bf846ef6155e4658c50d1c4fab21ad7fda1b562537befdd89494024b36edb95",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/character_runtime_static_evidence.json",
+      "json_pointer": "/snes_battle_tail_and_menu_hp/verified_rom_sequences/17",
+      "usa_start": "0xc28e82",
+      "length": 41,
+      "usa_sha256": "66e0fc396e16eb14598f3ec9ba47e1fb155b091e65b58b3c21830cc7d7738534",
+      "jp_start": "0xc28e7f",
+      "jp_sha256": "66e0fc396e16eb14598f3ec9ba47e1fb155b091e65b58b3c21830cc7d7738534",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/early_arc_native_controls.json",
+      "json_pointer": "/inn_return_tuple_evidence/snes_handler_verification/0",
+      "usa_start": "0xc0693d",
+      "length": 39,
+      "usa_sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "jp_start": "0xc0693d",
+      "jp_sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/early_arc_native_controls.json",
+      "json_pointer": "/inn_return_tuple_evidence/snes_handler_verification/1",
+      "usa_start": "0xc069a6",
+      "length": 30,
+      "usa_sha256": "a3465f3904d88599d73703f808db807e00e3a1c7ddf282a6ebdd1d5809961413",
+      "jp_start": "0xc069a6",
+      "jp_sha256": "a3465f3904d88599d73703f808db807e00e3a1c7ddf282a6ebdd1d5809961413",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/early_arc_native_controls.json",
+      "json_pointer": "/inn_return_tuple_evidence/snes_handler_verification/2",
+      "usa_start": "0xc03b9e",
+      "length": 103,
+      "usa_sha256": "7003d7b5ad473d3fc5be8db86d775e79bd76706453e4161b7f3cc31e73bc59f9",
+      "jp_start": "0xc03b9e",
+      "jp_sha256": "7003d7b5ad473d3fc5be8db86d775e79bd76706453e4161b7f3cc31e73bc59f9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/0",
+      "usa_start": "0xc062de",
+      "length": 53,
+      "usa_sha256": "c2e537419c097cee70fca6f25a8c9886115b1fb287d4fd931e7a688efb398506",
+      "jp_start": "0xc062de",
+      "jp_sha256": "c2e537419c097cee70fca6f25a8c9886115b1fb287d4fd931e7a688efb398506",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/1",
+      "usa_start": "0xc06c69",
+      "length": 28,
+      "usa_sha256": "49f48a5a95f197131dc454d0d71e15ceceb5cba021cce7026e07a9ca24397349",
+      "jp_start": "0xc06c69",
+      "jp_sha256": "49f48a5a95f197131dc454d0d71e15ceceb5cba021cce7026e07a9ca24397349",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/2",
+      "usa_start": "0xc06cf0",
+      "length": 25,
+      "usa_sha256": "c87d6d69359b1154e82a36daabe2011a7fb71968740afd360719ba469b0e480c",
+      "jp_start": "0xc06cf0",
+      "jp_sha256": "c87d6d69359b1154e82a36daabe2011a7fb71968740afd360719ba469b0e480c",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/3",
+      "usa_start": "0xc06d09",
+      "length": 38,
+      "usa_sha256": "15346a122a6407569ca18b2c689b7ef48310d3457678ddaf402a2fb2821ff337",
+      "jp_start": "0xc06d09",
+      "jp_sha256": "15346a122a6407569ca18b2c689b7ef48310d3457678ddaf402a2fb2821ff337",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/4",
+      "usa_start": "0xc0385b",
+      "length": 25,
+      "usa_sha256": "e9d99d6a4fa2366a81ac80dec12a9f381345b65d45575fbcd705babd2efd4d6a",
+      "jp_start": "0xc0385b",
+      "jp_sha256": "e9d99d6a4fa2366a81ac80dec12a9f381345b65d45575fbcd705babd2efd4d6a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/5",
+      "usa_start": "0xc0693d",
+      "length": 39,
+      "usa_sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "jp_start": "0xc0693d",
+      "jp_sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/6",
+      "usa_start": "0xc069c4",
+      "length": 39,
+      "usa_sha256": "e9475e6a33cdf0a83dc099f67b4d0e620f96ab34d7c40e297ef11a90da856a83",
+      "jp_start": "0xc069c4",
+      "jp_sha256": "e9475e6a33cdf0a83dc099f67b4d0e620f96ab34d7c40e297ef11a90da856a83",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/7",
+      "usa_start": "0xc06a1f",
+      "length": 38,
+      "usa_sha256": "34c0c113bcbfc9de3c3829bbf32bbefa63804e5aa40d95a2d0c42aa1a2fcefcb",
+      "jp_start": "0xc06a1f",
+      "jp_sha256": "34c0c113bcbfc9de3c3829bbf32bbefa63804e5aa40d95a2d0c42aa1a2fcefcb",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/8",
+      "usa_start": "0xc06aa3",
+      "length": 38,
+      "usa_sha256": "49bd0c02e422c830370665e606b386f64a55de9ecc5408b5e56a3bc1ad1e2942",
+      "jp_start": "0xc06aa3",
+      "jp_sha256": "49bd0c02e422c830370665e606b386f64a55de9ecc5408b5e56a3bc1ad1e2942",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/9",
+      "usa_start": "0xc063e6",
+      "length": 92,
+      "usa_sha256": "6455534dd8018eb4c445c743ce08af1d12906a9f6acd9341aa2bcfa5000b36e9",
+      "jp_start": "0xc063e6",
+      "jp_sha256": "6455534dd8018eb4c445c743ce08af1d12906a9f6acd9341aa2bcfa5000b36e9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/10",
+      "usa_start": "0xc06b76",
+      "length": 46,
+      "usa_sha256": "1b246d4bd9c575127f9a0f96f1d086a7a76341285d66bdc569205626d5c363e1",
+      "jp_start": "0xc06b76",
+      "jp_sha256": "1b246d4bd9c575127f9a0f96f1d086a7a76341285d66bdc569205626d5c363e1",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/fair_history_evidence.json",
+      "json_pointer": "/snes_interpreter_verification/11",
+      "usa_start": "0xc06ba4",
+      "length": 46,
+      "usa_sha256": "a69bb134d45195ce09432d4b6b4e1830558ad64e200ff06199efffaa4fad62f9",
+      "jp_start": "0xc06ba4",
+      "jp_sha256": "a69bb134d45195ce09432d4b6b4e1830558ad64e200ff06199efffaa4fad62f9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/0",
+      "usa_start": "0xc28839",
+      "length": 36,
+      "usa_sha256": "3c2cfe44bc002b8aec76d7b5be678938b4d2e33d5bc749bd619ad8e1e2373d80",
+      "jp_start": "0xc28835",
+      "jp_sha256": "3c2cfe44bc002b8aec76d7b5be678938b4d2e33d5bc749bd619ad8e1e2373d80",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/1",
+      "usa_start": "0xc29137",
+      "length": 55,
+      "usa_sha256": "0b5c974a7eff44ce29daa231d38f78deb9347c1bfe6f0401b8880b4eb880c9e9",
+      "jp_start": "0xc29134",
+      "jp_sha256": "1bf846ef6155e4658c50d1c4fab21ad7fda1b562537befdd89494024b36edb95",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/2",
+      "usa_start": "0xc2916e",
+      "length": 109,
+      "usa_sha256": "614a4c8d64a5895a82799415904905b5f17e7fa730ba9fefdb307190a97a510b",
+      "jp_start": "0xc2916b",
+      "jp_sha256": "eba32335bb5ca7a36736654e7b5f1ca8a99629be278aa45778ff429bb1224a80",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/3",
+      "usa_start": "0xc29261",
+      "length": 147,
+      "usa_sha256": "5b222285efe5f93becd90c85b3fe9728868840a3606079140a79eaf3a58dc166",
+      "jp_start": "0xc2925e",
+      "jp_sha256": "b4a93fb2cf51b9ab3bc111d716a47e05b01abd5ae4f6e07564f3a539e80bbd3e",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/4",
+      "usa_start": "0xc2926e",
+      "length": 8,
+      "usa_sha256": "d0888746f880503b4727c9a13d58ef334f51090db8fe65f849dece3adcd79030",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc2926b",
+      "jp_sha256": "170b6def91b00799125edff21a44b78c29e7f7f4d54045875aa1a5ebfd85a046",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/5",
+      "usa_start": "0xc299b2",
+      "length": 24,
+      "usa_sha256": "96f272ad59db9c31e8d7b3226a7ced90d062ca0f6b306affb5c935be9f9de1c6",
+      "jp_start": "0xc299a3",
+      "jp_sha256": "55dbc69f1aa8656345b4ea9ee1a10af8dc3317f46a472b5e7f584b14824ac92f",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/6",
+      "usa_start": "0xc28124",
+      "length": 24,
+      "usa_sha256": "5d9db138b4562ed9f182b9f2c5481d3822ad34c6101b2f084dd677eb857e035a",
+      "status": "different",
+      "jp_start": "0xc28124",
+      "jp_sha256": "ba7a0361544cdfd50ce0abd95c666744f7921c9c5bc24ba5f5e069718ec965c2",
+      "classification": "Menu setup calls slot-preview and stats-panel graphics routines in the opposite order; same final save/state consumers, qualified by native loads."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/7",
+      "usa_start": "0xc29969",
+      "length": 17,
+      "usa_sha256": "c4970fdc90439ae1dcc9fca358195bdf395e0f5b602d0e3aa4b7eb9babff1cd1",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc2995a",
+      "jp_sha256": "69d81e829d2ed4a31788203fcc5e937cee7106e9c17d65888dadf052d3268816",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/8",
+      "usa_start": "0xc29cc1",
+      "length": 35,
+      "usa_sha256": "3ab5f7d17e45f88c787c4614751841970ec1912533cfba67b38b834348ccd403",
+      "jp_start": "0xc29cb2",
+      "jp_sha256": "4c7e55dc909871332b65be8646d1be02739a476f73bf8a3f45f9faa7f6b9a3db",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/9",
+      "usa_start": "0xc2a64d",
+      "length": 9,
+      "usa_sha256": "c62837223b7c7f4201de05b80a5fbddaccb49f8d786059dfb15191b0578a27f8",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc2a620",
+      "jp_sha256": "7c6f74113668a007df8385f35fc6f28670efe50e4b73ccb62ed996b083a10283",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/10",
+      "usa_start": "0xc2a22f",
+      "length": 27,
+      "usa_sha256": "2d0591642c82ce79d5e0a5073a612a38acb8feab4cad58aea3b6f92567f146dc",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc2a220",
+      "jp_sha256": "f0230516aaa085ef285ede3b0d659363893128090c1131ec2555a4a9eaa087d4",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/11",
+      "usa_start": "0xc2d792",
+      "length": 41,
+      "usa_sha256": "635fa2bdb6b7b00466d58dbf9278886e8c3300dc9799f719097f92c6e61ae338",
+      "jp_start": "0xc2d83b",
+      "jp_sha256": "bed0a3869f9e368eac2aa14993ca30523b0d1f41ec5920c26cba840c476bdcab",
+      "status": "different",
+      "classification": "Equip redraw string destination 3664 becomes 366A; inventory/stat writes match modulo callee relocation."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/12",
+      "usa_start": "0xc28c36",
+      "length": 63,
+      "usa_sha256": "b3184360a38cf8b503e591b9e50cfc90debc971889e3c1749804a7a5c47470d6",
+      "jp_start": "0xc28c33",
+      "jp_sha256": "7a9cb6f2e2670160bf8d41a33b261f2cbc9cb60f1aa9e5b5ae62932873ae35ad",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/13",
+      "usa_start": "0xc28d05",
+      "length": 64,
+      "usa_sha256": "302776cda911afab50318c6b79ce0ecff074cb31e6bc05ee4e3a0f207441dcac",
+      "jp_start": "0xc28d02",
+      "jp_sha256": "de04f7ada0406a7f516095c6df21dbf965f361fd56493a3ee74cacff536c8d32",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/14",
+      "usa_start": "0xc28d8f",
+      "length": 143,
+      "usa_sha256": "43619eb00595de771039ce2794f43868432c26c248c8ac8f0f5216bbe353d0e6",
+      "jp_start": "0xc28d8c",
+      "jp_sha256": "b20fe0eca0bfbe11b6231bc1d8614f4ac82a5dfb5f840974860191e2a3a28bce",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/15",
+      "usa_start": "0xc03e5c",
+      "length": 35,
+      "usa_sha256": "9fff8b3305d25225bd7c20c406c8d3dab4945d6d671d72b670d3d8787403359a",
+      "jp_start": "0xc03e5c",
+      "jp_sha256": "9fff8b3305d25225bd7c20c406c8d3dab4945d6d671d72b670d3d8787403359a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/16",
+      "usa_start": "0xc03a68",
+      "length": 27,
+      "usa_sha256": "cd0bc8981bd022f2794f66b8f3a2a089098aff2cdab0f4938b78a6bb82e700ee",
+      "jp_start": "0xc03a68",
+      "jp_sha256": "cd0bc8981bd022f2794f66b8f3a2a089098aff2cdab0f4938b78a6bb82e700ee",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/17",
+      "usa_start": "0xc28e2d",
+      "length": 126,
+      "usa_sha256": "c957b2f8b18d2246fb398420643c6dfcdcfda742400e0978d845b0552645e8ad",
+      "jp_start": "0xc28e2a",
+      "jp_sha256": "f0cc3750d1ebafa12b9d7c257f445504333876de2d9b0e7645457f008cc29bec",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/18",
+      "usa_start": "0xc28ecc",
+      "length": 45,
+      "usa_sha256": "8cb89b540fe820ef1a914ddb6fbea87852af5d9b02a74e9cbce5dea76707268c",
+      "jp_start": "0xc28ec9",
+      "jp_sha256": "83f8287d24608b4a5052c7268f126afcecefff2ce7957a1507136f2de4e7ec68",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/19",
+      "usa_start": "0xc2b0ab",
+      "length": 79,
+      "usa_sha256": "2f8c9ef26eef76f85ae13c40b1650a5ffae00c72d0ccb85a3008366809a5577a",
+      "jp_start": "0xc2b0ae",
+      "jp_sha256": "d2a4bd24f1dc5f8197b73c46e24eef8036db496bc5324da058783a0cb9aa0db1",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/20",
+      "usa_start": "0xc2b17f",
+      "length": 12,
+      "usa_sha256": "05bbeb6625e9c6d144d0a49c4e769af91777eea24824f3b3473df56238ef2244",
+      "jp_start": "0xc2b182",
+      "jp_sha256": "05bbeb6625e9c6d144d0a49c4e769af91777eea24824f3b3473df56238ef2244",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/21",
+      "usa_start": "0xc2b1f8",
+      "length": 8,
+      "usa_sha256": "c033d09f22e6c9019fb8512d81e7d4af6cbeea70623505048f9c6854c63b1a07",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc2b1fb",
+      "jp_sha256": "8d0dd1deecdb4396b52c281bc882380d96f092144d94e21b851aa98470a8a0ce",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/22",
+      "usa_start": "0xcc05d0",
+      "length": 48,
+      "usa_sha256": "645446ccc26844400cdb38c8f649c4fec9e8af0741351853f521cbece393149c",
+      "jp_start": "0xcc05d0",
+      "jp_sha256": "645446ccc26844400cdb38c8f649c4fec9e8af0741351853f521cbece393149c",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/23",
+      "usa_start": "0xcc055c",
+      "length": 8,
+      "usa_sha256": "cd0250be3e9c7abb5751c06b9efcba8087187266e8972b86d8478c510bc18f0f",
+      "jp_start": "0xcc055c",
+      "jp_sha256": "cd0250be3e9c7abb5751c06b9efcba8087187266e8972b86d8478c510bc18f0f",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/24",
+      "usa_start": "0xc1fd27",
+      "length": 44,
+      "usa_sha256": "9375920bf8046c0805f4371dda6d6821bb070a2d3554aba69607f169b90f43d9",
+      "jp_start": "0xc1fd27",
+      "jp_sha256": "9375920bf8046c0805f4371dda6d6821bb070a2d3554aba69607f169b90f43d9",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/25",
+      "usa_start": "0xfdb363",
+      "length": 136,
+      "usa_sha256": "9028cc7287275b3ae343722194ab79a6398de716240daa53f9b02a7c1b7aad21",
+      "jp_start": "0xfdb363",
+      "jp_sha256": "9028cc7287275b3ae343722194ab79a6398de716240daa53f9b02a7c1b7aad21",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/26",
+      "usa_start": "0xc183bb",
+      "length": 68,
+      "usa_sha256": "1563ad9e39f83ea0bcc358f26a509bd265e23d381f31573cefca6dc904d23990",
+      "jp_start": "0xc183bb",
+      "jp_sha256": "1563ad9e39f83ea0bcc358f26a509bd265e23d381f31573cefca6dc904d23990",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/27",
+      "usa_start": "0xc18423",
+      "length": 23,
+      "usa_sha256": "4cb91f422bb588557d6e3b2a378ad32b2de360f7331cbba9b1926495ef892e7c",
+      "jp_start": "0xc18423",
+      "jp_sha256": "4cb91f422bb588557d6e3b2a378ad32b2de360f7331cbba9b1926495ef892e7c",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/28",
+      "usa_start": "0xc1b442",
+      "length": 70,
+      "usa_sha256": "db022f8c6940837fa2325dd6b0bbf8832ddd5919303dcbed590a5ffd49b930b2",
+      "jp_start": "0xc1b442",
+      "jp_sha256": "db022f8c6940837fa2325dd6b0bbf8832ddd5919303dcbed590a5ffd49b930b2",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/29",
+      "usa_start": "0xc1f871",
+      "length": 68,
+      "usa_sha256": "fd064e1a24a1e50b2927217710585943064a15d8c5d53af6d6c02d162f737eee",
+      "jp_start": "0xc1f871",
+      "jp_sha256": "a3719b0d6ca4eafcb6feaa2669d28ae27a2420f06be9122e10862f10a00153d9",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/30",
+      "usa_start": "0xc1ecc7",
+      "length": 20,
+      "usa_sha256": "b32a26ae64e1b2b756a597d412c324cf1a7e99c5d0ecfc3cbff78b173bd3454a",
+      "jp_start": "0xc1ecc7",
+      "jp_sha256": "b32a26ae64e1b2b756a597d412c324cf1a7e99c5d0ecfc3cbff78b173bd3454a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/hp_accessory_static_evidence.json",
+      "json_pointer": "/primary_spans/31",
+      "usa_start": "0xcc258a",
+      "length": 24,
+      "usa_sha256": "48040422ef0c4d1ad10d248912a163368201bfee8b6c82570f669231958f3cd8",
+      "jp_start": "0xcc2247",
+      "jp_sha256": "48040422ef0c4d1ad10d248912a163368201bfee8b6c82570f669231958f3cd8",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/inventory_transport_evidence.json",
+      "json_pointer": "/snes_rom_provenance/verified_regions/0",
+      "usa_start": "0xc29cc1",
+      "length": 27,
+      "usa_sha256": "327e75ec2397cafce11a577b6d1c2cc7d242373c99d9a35edead6102b900bd0e",
+      "jp_start": "0xc29cb2",
+      "jp_sha256": "88aa98d6f2c23d553edccd3147c685b620e91ab4d4cb0047b8e5f42b8b8e7888",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/inventory_transport_evidence.json",
+      "json_pointer": "/snes_rom_provenance/verified_regions/1",
+      "usa_start": "0xfffa7b",
+      "length": 40,
+      "usa_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+      "jp_start": "0xfff94f",
+      "jp_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/inventory_transport_evidence.json",
+      "json_pointer": "/snes_rom_provenance/verified_regions/2",
+      "usa_start": "0xc18443",
+      "length": 5,
+      "usa_sha256": "f5859d67688bf9fa7310026e72713be634168ecae0ab7097299bf9a4505c954d",
+      "jp_start": "0xc18443",
+      "jp_sha256": "f5859d67688bf9fa7310026e72713be634168ecae0ab7097299bf9a4505c954d",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/inventory_transport_evidence.json",
+      "json_pointer": "/snes_rom_provenance/verified_regions/3",
+      "usa_start": "0xc2e6a5",
+      "length": 6,
+      "usa_sha256": "704d66b54e7025252493869a63a4425c63a372704feafd9a17004ed7b21530a7",
+      "jp_start": "0xc2e802",
+      "jp_sha256": "704d66b54e7025252493869a63a4425c63a372704feafd9a17004ed7b21530a7",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/inventory_transport_evidence.json",
+      "json_pointer": "/snes_rom_provenance/verified_regions/4",
+      "usa_start": "0xc03b79",
+      "length": 12,
+      "usa_sha256": "3d72ce818db0f72152841731a83cccec71904cd64881a7c4ac7c633877204d6b",
+      "jp_start": "0xc03b79",
+      "jp_sha256": "3d72ce818db0f72152841731a83cccec71904cd64881a7c4ac7c633877204d6b",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/location_static_evidence.json",
+      "json_pointer": "/snes_mapping/ordinary_overworld_exit/ranges/0",
+      "usa_start": "0xc22472",
+      "length": 99,
+      "usa_sha256": "61d622dbcd42192f20f9ba3c15c237bf6a42efd5578c32a139358582e58c1d44",
+      "jp_start": "0xc22472",
+      "jp_sha256": "61d622dbcd42192f20f9ba3c15c237bf6a42efd5578c32a139358582e58c1d44",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/location_static_evidence.json",
+      "json_pointer": "/snes_mapping/ordinary_overworld_exit/ranges/1",
+      "usa_start": "0xc22505",
+      "length": 4,
+      "usa_sha256": "105d0e5fa3a3470c040a88fc1f1f9d525c16008cd6cedd9a3fbb23a25f8b56a2",
+      "jp_start": "0xc22505",
+      "jp_sha256": "105d0e5fa3a3470c040a88fc1f1f9d525c16008cd6cedd9a3fbb23a25f8b56a2",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/location_static_evidence.json",
+      "json_pointer": "/snes_mapping/ordinary_overworld_exit/ranges/2",
+      "usa_start": "0xc00066",
+      "length": 34,
+      "usa_sha256": "87d5fa94c888bc302d95435f57fb73fe5fa0de611382cc872ae49ea7bfff2f1a",
+      "jp_start": "0xc00066",
+      "jp_sha256": "87d5fa94c888bc302d95435f57fb73fe5fa0de611382cc872ae49ea7bfff2f1a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/location_static_evidence.json",
+      "json_pointer": "/snes_mapping/ordinary_overworld_exit/ranges/3",
+      "usa_start": "0xc00b86",
+      "length": 12,
+      "usa_sha256": "d2e8951c74d175e54eed075ee42683ff72e1de4e0b22f4c51b05a767ea3ac570",
+      "jp_start": "0xc00b86",
+      "jp_sha256": "d2e8951c74d175e54eed075ee42683ff72e1de4e0b22f4c51b05a767ea3ac570",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/ngplus_cycle_evidence.json",
+      "json_pointer": "/snes_event_init_span",
+      "usa_start": "0xc295bb",
+      "length": 24,
+      "usa_sha256": "679e92b564632c72b03f3caada8b4acf731cdc83bcd0df6ddb4940b07e645cb0",
+      "jp_start": "0xc295b8",
+      "jp_sha256": "679e92b564632c72b03f3caada8b4acf731cdc83bcd0df6ddb4940b07e645cb0",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/0",
+      "usa_start": "0xc2e7f9",
+      "length": 12,
+      "usa_sha256": "2f3cd044e76cc19431441c014d049030072c94e0b27775afbd608c621c00f9ff",
+      "status": "relocated-equivalent",
+      "jp_start": "0xc2e956",
+      "jp_sha256": "74b0b06acbdd3ec68b8aceddd98c43b5600f91a8597b1feef6c053e32ffbeef3",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/1",
+      "usa_start": "0xc2e75d",
+      "length": 29,
+      "usa_sha256": "4858b5682377d1e211bd3e8fd961d1fd098416b7303ca51ae9b677969caaa3f8",
+      "jp_start": "0xc2e8ba",
+      "jp_sha256": "0f5d32b4f1b6d9eab94f8675500734c0539e2d13c7034f79d6eb6d03d1597f6c",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/2",
+      "usa_start": "0xc2e666",
+      "length": 29,
+      "usa_sha256": "36d51e577afb8abb4dd87eea804e8963c91ccb2349376bd957aedea48fa3b223",
+      "jp_start": "0xc2e7c3",
+      "jp_sha256": "485ff80a681c6f19982c478b6997d1071a30596a303962005c3ff76447d980e3",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/3",
+      "usa_start": "0xc28d63",
+      "length": 7,
+      "usa_sha256": "75607a1673f89f06bd2b2da47a76b7f9dbec16f14860ddd4050668922c1d6d8c",
+      "jp_start": "0xc28d60",
+      "jp_sha256": "75607a1673f89f06bd2b2da47a76b7f9dbec16f14860ddd4050668922c1d6d8c",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/4",
+      "usa_start": "0xc28c36",
+      "length": 63,
+      "usa_sha256": "b3184360a38cf8b503e591b9e50cfc90debc971889e3c1749804a7a5c47470d6",
+      "jp_start": "0xc28c33",
+      "jp_sha256": "7a9cb6f2e2670160bf8d41a33b261f2cbc9cb60f1aa9e5b5ae62932873ae35ad",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/5",
+      "usa_start": "0xc28042",
+      "length": 25,
+      "usa_sha256": "b97f6ddc7e67554ec6e252a934f14d98f57a6deaf08eb2cec0d797d8a91018e5",
+      "jp_start": "0xc28042",
+      "jp_sha256": "bbd7b41358e3c6ebf7cf8724737fe721734a84f637b36ba1d03611eb7b070bfc",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/6",
+      "usa_start": "0xfffaed",
+      "length": 230,
+      "usa_sha256": "b61e4ce9bb771450419cdb7ef558af98180c20ab8bbc83d99f7ea9b142a3cd77",
+      "jp_start": "0xfff321",
+      "jp_sha256": "477ab8d2763350a544a227f0ffa49cb4ae4df1fcc6cbbe969ab9545a80ddb9ad",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/7",
+      "usa_start": "0xfffbb9",
+      "length": 8,
+      "usa_sha256": "d5cabe21e24fdb3dfa97dd5d6cbd4e756d71174506becec371e9c8915b78fbe1",
+      "jp_start": "0xfffa8d",
+      "jp_sha256": "d5cabe21e24fdb3dfa97dd5d6cbd4e756d71174506becec371e9c8915b78fbe1",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/ngplus_title_evidence.json",
+      "json_pointer": "/snes/spans/8",
+      "usa_start": "0xffc36b",
+      "length": 38,
+      "usa_sha256": "6dc338499cf7159cc93d656f8900b9b0c228ff34286b482acc8d52f1702945b5",
+      "jp_start": "0xffc1aa",
+      "jp_sha256": "0539da134d0fe8318bb99f0d9f3539cc6dc9c7c5c9679a21f1204d9010edae79",
+      "status": "different",
+      "classification": "Title UI drawing command coordinate changes 05 to 06. The 30:7FE2 gate and New Game+ start remain equivalent."
+    },
+    {
+      "evidence_file": "data/rescue_treasure_evidence.json",
+      "json_pointer": "/sources/range_hashes/0",
+      "usa_start": "0xc01e22",
+      "length": 110,
+      "usa_sha256": "b2085caf31a1e8ff0f662cc97a76a1ee86d1173661f79fe7327c3fc89bf900a5",
+      "jp_start": "0xc01e22",
+      "jp_sha256": "b2085caf31a1e8ff0f662cc97a76a1ee86d1173661f79fe7327c3fc89bf900a5",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/rescue_treasure_evidence.json",
+      "json_pointer": "/sources/range_hashes/1",
+      "usa_start": "0xf5f000",
+      "length": 1026,
+      "usa_sha256": "70cad908bca0730e0969113c269eea69b111aa071abfb0515589b18256c8d5cb",
+      "jp_start": "0xf5f000",
+      "jp_sha256": "70cad908bca0730e0969113c269eea69b111aa071abfb0515589b18256c8d5cb",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/retained_event_evidence.json",
+      "json_pointer": "/snes_retained_state_counterparts/handler_verification/ranges/0",
+      "usa_start": "0xc0693d",
+      "length": 39,
+      "usa_sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "jp_start": "0xc0693d",
+      "jp_sha256": "2eb4945674723bb912cbbca1818edfd515ca7e8a7479bc639375c20215e05023",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/retained_event_evidence.json",
+      "json_pointer": "/snes_retained_state_counterparts/handler_verification/ranges/1",
+      "usa_start": "0xc069c4",
+      "length": 39,
+      "usa_sha256": "e9475e6a33cdf0a83dc099f67b4d0e620f96ab34d7c40e297ef11a90da856a83",
+      "jp_start": "0xc069c4",
+      "jp_sha256": "e9475e6a33cdf0a83dc099f67b4d0e620f96ab34d7c40e297ef11a90da856a83",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/retained_event_evidence.json",
+      "json_pointer": "/snes_retained_state_counterparts/handler_verification/ranges/2",
+      "usa_start": "0xc06a1f",
+      "length": 38,
+      "usa_sha256": "34c0c113bcbfc9de3c3829bbf32bbefa63804e5aa40d95a2d0c42aa1a2fcefcb",
+      "jp_start": "0xc06a1f",
+      "jp_sha256": "34c0c113bcbfc9de3c3829bbf32bbefa63804e5aa40d95a2d0c42aa1a2fcefcb",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/retained_event_evidence.json",
+      "json_pointer": "/snes_retained_state_counterparts/handler_verification/ranges/3",
+      "usa_start": "0xc06aa3",
+      "length": 38,
+      "usa_sha256": "49bd0c02e422c830370665e606b386f64a55de9ecc5408b5e56a3bc1ad1e2942",
+      "jp_start": "0xc06aa3",
+      "jp_sha256": "49bd0c02e422c830370665e606b386f64a55de9ecc5408b5e56a3bc1ad1e2942",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/0",
+      "usa_start": "0xc25b15",
+      "length": 38,
+      "usa_sha256": "f986faf29a60250737b329fd95ffb90f2646c70b7579a4eb40194bcac55261b0",
+      "jp_start": "0xc25ae9",
+      "jp_sha256": "495ef9880b21708be550d4cbc19ab96c5e775d5d467bad886046b9fd6d3d765e",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/1",
+      "usa_start": "0xc25d45",
+      "length": 17,
+      "usa_sha256": "a066feb77f38b2731954b6cf11c77b7220ce16654b4fb4da04b35d866b05e495",
+      "jp_start": "0xc25d09",
+      "jp_sha256": "a066feb77f38b2731954b6cf11c77b7220ce16654b4fb4da04b35d866b05e495",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/2",
+      "usa_start": "0xc25bf5",
+      "length": 73,
+      "usa_sha256": "8ec513d59d5ea29c4be36000984abaf81c99a6d146f65e9b3d41a4fd87cc65db",
+      "jp_start": "0xc25bca",
+      "jp_sha256": "91c05308759a7a9ad56f446c1f8816b459425e930fd8d374c4789fcf232b0e98",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/3",
+      "usa_start": "0xc25dc4",
+      "length": 114,
+      "usa_sha256": "1c5808ae67983f6056c40966d1ff0440d64159e7a3006b76fd299afaf224d6eb",
+      "jp_start": "0xc25d88",
+      "jp_sha256": "856d934bc241170f25ac3ceca6a4444939555c0b4651729bd6a974a5e6f03c89",
+      "status": "different",
+      "classification": "JP advances by a fixed 12 pixels and uses FF:6860 packed extra columns; USA uses FF:3860 plus a proportional-width table. JP routine is 103 bytes versus 114.",
+      "jp_length": 103
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/4",
+      "usa_start": "0xc25e89",
+      "length": 38,
+      "usa_sha256": "335e6d9825fc104da0da382e5c59dc9ca64e102e8194380f1a97c02b6b137d57",
+      "jp_start": "0xc25e42",
+      "jp_sha256": "1f831a19b27a8338e3fb251102fe6e72a7ed7f102565f8cc7af0a198a6c32eb2",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/5",
+      "usa_start": "0xc2e363",
+      "length": 45,
+      "usa_sha256": "75477dab5b2a977ad6e954d26aee5ccb271fdc1ad9a8119dd7f328d7ed95ed07",
+      "jp_start": "0xc2e48f",
+      "jp_sha256": "75d7d80c30712590de94d6fedf0899527ecc5def4320d568101b86fc841850f3",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/6",
+      "usa_start": "0xc2e390",
+      "length": 80,
+      "usa_sha256": "11c8cafdfbb36cc87ca8ae032f6d64460e0c445a0f0ebca94d6fe3faa06b5ed9",
+      "jp_start": "0xc2e4bc",
+      "jp_sha256": "d9fd196d4324c22c7de21653b55b803b7ee0dc53bff1f5b24c99f496e2294c54",
+      "status": "different",
+      "classification": "JP normalizes FF blanks instead of EF and increments the blank sentinel after first content (FF -> 00), preserving subsequent internal blanks. Native five-position limit and zero-candidate refusal remain."
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/7",
+      "usa_start": "0xc2e2f4",
+      "length": 28,
+      "usa_sha256": "a9eb4b72f28a3f4f770f128b41bb2bef10d85188c7da994ac8a9fe2def2d6efb",
+      "jp_start": "0xc2e418",
+      "jp_sha256": "bd3b7749d911f0138d8b350311229a18b17c753b1668a029b884c796bf6018cf",
+      "status": "relocated-equivalent",
+      "classification": "Instruction/control/data identities match after relocated calls, ROM table operands or jump-table pointers; checked against pinned ROM bytes and reference instruction boundaries."
+    },
+    {
+      "evidence_file": "data/snes_name_codec_validation.json",
+      "json_pointer": "/static_evidence/routines/8",
+      "usa_start": "0xffc9ac",
+      "length": 80,
+      "usa_sha256": "17ccfdd8c01bcbcc9c028721f191776b316f3f31298e3a3a3a64a800daf42c85",
+      "jp_start": "0xffc7d6",
+      "jp_sha256": "9c7772d2c51cb7c0fce472079b82acd7db6784d66c7fa9bddf8fc51d8c2005c0",
+      "status": "different",
+      "classification": "JP uses two 96-entry kana keyboard pages at FF:C7D6/C836 rather than the USA 80-entry Latin keyboard. Classified as a different keyboard, not a relocated equivalent.",
+      "jp_length": 192
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/0",
+      "usa_start": "0xfffa7b",
+      "length": 40,
+      "usa_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+      "jp_start": "0xfff94f",
+      "jp_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/1",
+      "usa_start": "0xcffc77",
+      "length": 62,
+      "usa_sha256": "9d90d9ea371307da6bbbb02d9ed6b560771b3a38b8291c6f1802b77bcfe02f70",
+      "jp_start": "0xcffc77",
+      "jp_sha256": "9d90d9ea371307da6bbbb02d9ed6b560771b3a38b8291c6f1802b77bcfe02f70",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/2",
+      "usa_start": "0xcce39c",
+      "length": 16,
+      "usa_sha256": "0d14f4b853f026dd213ae2a48e10c1e843c68f10f7197b9cb260f00df6c9e406",
+      "jp_start": "0xcce39c",
+      "jp_sha256": "0d14f4b853f026dd213ae2a48e10c1e843c68f10f7197b9cb260f00df6c9e406",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/3",
+      "usa_start": "0xcce8d7",
+      "length": 92,
+      "usa_sha256": "4bbdf09d9959729514451b9c74c61123b38f8a48a84d3eb39a052fab305b662c",
+      "jp_start": "0xcce907",
+      "jp_sha256": "96f50f5508a3d9e4748edaf0e052dbf7a2433fee39212b5275a66637d7a11de6",
+      "status": "different",
+      "classification": "JP battle skill/item cursor restore adds ASL before computing the cached cursor offset; branch displacements adjust. These cursor/UI cache bytes are template-owned, not transported character/stat/tech records.",
+      "jp_length": 93
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/4",
+      "usa_start": "0xc295aa",
+      "length": 15,
+      "usa_sha256": "a9bfa9ceb4d3c5aeabafeabda421afa5c6af435437e077b94d32e61ad8ba9a65",
+      "jp_start": "0xc295a7",
+      "jp_sha256": "a9bfa9ceb4d3c5aeabafeabda421afa5c6af435437e077b94d32e61ad8ba9a65",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/5",
+      "usa_start": "0xc05d6e",
+      "length": 512,
+      "usa_sha256": "f1d4a0d5ec807cd1401d44aa43eb36c6086dcfdc65fd7d2b7ded17f2e35b4f8b",
+      "jp_start": "0xc05d6e",
+      "jp_sha256": "f1d4a0d5ec807cd1401d44aa43eb36c6086dcfdc65fd7d2b7ded17f2e35b4f8b",
+      "status": "exact",
+      "classification": "same bytes"
+    },
+    {
+      "evidence_file": "data/story_stage2_prereq_findings.json",
+      "json_pointer": "/verified_spans/6",
+      "usa_start": "0xc05f6e",
+      "length": 6,
+      "usa_sha256": "47e1b84f8d77902b420670931bed33db7f10a3a288bdb0683b03476c59ae0148",
+      "jp_start": "0xc05f6e",
+      "jp_sha256": "47e1b84f8d77902b420670931bed33db7f10a3a288bdb0683b03476c59ae0148",
+      "status": "exact",
+      "classification": "same bytes"
+    }
+  ],
+  "critical_spans": [
+    {
+      "purpose": "slot writer",
+      "usa_start": "0xfff9fb",
+      "jp_start": "0xfff22f",
+      "length": 128,
+      "usa_sha256": "4c1ea6135ca6b7374f21b63bfc2a40d2332acbe1179389e8a04ecc38e76caf1f",
+      "jp_sha256": "1bca15c8c32c78b9dc0f38a03979dc7bc2d35ac496716a56b46b50ae4b4ed2b5",
+      "identical": false
+    },
+    {
+      "purpose": "load/save region table",
+      "usa_start": "0xfffa7b",
+      "jp_start": "0xfff2af",
+      "length": 40,
+      "usa_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+      "jp_sha256": "30dfb2fbcf65bb8a21f09a2f1048d0615cf9b5127b02db9e1a94ee66f453d12a",
+      "identical": true
+    },
+    {
+      "purpose": "slot checksum",
+      "usa_start": "0xfffbe7",
+      "jp_start": "0xfff41b",
+      "length": 31,
+      "usa_sha256": "7be6de9770f5bef3e2f8765b143575cf1b4226a3e34e29a5c5c157b99730ad84",
+      "jp_sha256": "7be6de9770f5bef3e2f8765b143575cf1b4226a3e34e29a5c5c157b99730ad84",
+      "identical": true
+    },
+    {
+      "purpose": "slot loader",
+      "usa_start": "0xfffaed",
+      "jp_start": "0xfff321",
+      "length": 230,
+      "usa_sha256": "b61e4ce9bb771450419cdb7ef558af98180c20ab8bbc83d99f7ea9b142a3cd77",
+      "jp_sha256": "477ab8d2763350a544a227f0ffa49cb4ae4df1fcc6cbbe969ab9545a80ddb9ad",
+      "identical": false
+    },
+    {
+      "purpose": "title New Game+ gate",
+      "usa_start": "0xc2e7f9",
+      "jp_start": "0xc2e956",
+      "length": 12,
+      "usa_sha256": "2f3cd044e76cc19431441c014d049030072c94e0b27775afbd608c621c00f9ff",
+      "jp_sha256": "74b0b06acbdd3ec68b8aceddd98c43b5600f91a8597b1feef6c053e32ffbeef3",
+      "identical": false
+    },
+    {
+      "purpose": "standard equip permission",
+      "usa_start": "0xc293a8",
+      "jp_start": "0xc293a5",
+      "length": 23,
+      "usa_sha256": "b074b05bf93684a0fd711c1b42fabf4fa910ac74ab7c22015121989be54bc2b1",
+      "jp_sha256": "37e571784e898155d4e5261193cc9f42fb6db39caee0302c415b9592800e9e9b",
+      "identical": false
+    },
+    {
+      "purpose": "name length scan",
+      "usa_start": "0xc25d45",
+      "jp_start": "0xc25d09",
+      "length": 17,
+      "usa_sha256": "a066feb77f38b2731954b6cf11c77b7220ce16654b4fb4da04b35d866b05e495",
+      "jp_sha256": "a066feb77f38b2731954b6cf11c77b7220ce16654b4fb4da04b35d866b05e495",
+      "identical": true
+    },
+    {
+      "purpose": "native name commit",
+      "usa_start": "0xc2e363",
+      "jp_start": "0xc2e48f",
+      "length": 45,
+      "usa_sha256": "75477dab5b2a977ad6e954d26aee5ccb271fdc1ad9a8119dd7f328d7ed95ed07",
+      "jp_sha256": "75d7d80c30712590de94d6fedf0899527ecc5def4320d568101b86fc841850f3",
+      "identical": false
+    },
+    {
+      "purpose": "name-font plane 0/1 (localized, intentionally different)",
+      "usa_start": "0xff2060",
+      "jp_start": "0xff2060",
+      "length": 6144,
+      "usa_sha256": "04cc3d9e98ab9356f6ea9d96f540275a7a612734a5a8d1ca12be7dfbbd295c97",
+      "jp_sha256": "fe4e8344266396c5b75560f903e535157ae03599a23fa64cc927b682b0d99c90",
+      "identical": false
+    }
+  ],
+  "gameplay_tables": [
+    {
+      "name": "weapon_secondary",
+      "usa_start": "0xcc0262",
+      "jp_start": "0xcc0262",
+      "length": 450,
+      "usa_sha256": "2ca33c350a1e0e5bc2d7ea961249edc59fdc92142f56e43362318092d40fb078",
+      "jp_sha256": "2ca33c350a1e0e5bc2d7ea961249edc59fdc92142f56e43362318092d40fb078",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "armor_secondary",
+      "usa_start": "0xcc047e",
+      "jp_start": "0xcc047e",
+      "length": 99,
+      "usa_sha256": "c2070072ffb0e4686956fb2a7964748eb1031a2b754fc20543f1133a98c06740",
+      "jp_sha256": "c2070072ffb0e4686956fb2a7964748eb1031a2b754fc20543f1133a98c06740",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "helmet_secondary",
+      "usa_start": "0xcc04e1",
+      "jp_start": "0xcc04e1",
+      "length": 75,
+      "usa_sha256": "7893114f541f11d5803e6249334af2632f135334c7090cf4aead116e34ee766e",
+      "jp_sha256": "7893114f541f11d5803e6249334af2632f135334c7090cf4aead116e34ee766e",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "accessory_secondary",
+      "usa_start": "0xcc052c",
+      "jp_start": "0xcc052c",
+      "length": 160,
+      "usa_sha256": "47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e",
+      "jp_sha256": "47048d4b2fc23f0f7212a05be8dd87ffe107e739a2fd5233aff31c5ad3edec0e",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "weapon_primary_and_equip_masks",
+      "usa_start": "0xcc06a4",
+      "jp_start": "0xcc06a4",
+      "length": 540,
+      "usa_sha256": "36282505254e1d489d8678ef134bd2a9a21af934a5ab361125d3808bc09f26ea",
+      "jp_sha256": "36282505254e1d489d8678ef134bd2a9a21af934a5ab361125d3808bc09f26ea",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "armor_primary_and_equip_masks",
+      "usa_start": "0xcc08c0",
+      "jp_start": "0xcc08c0",
+      "length": 198,
+      "usa_sha256": "00277f285ef0cb06a93b2d6188ff56d4590d595038c7ea3dbe01eb8d632040e7",
+      "jp_sha256": "00277f285ef0cb06a93b2d6188ff56d4590d595038c7ea3dbe01eb8d632040e7",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "helmet_primary_and_equip_masks",
+      "usa_start": "0xcc0986",
+      "jp_start": "0xcc0986",
+      "length": 150,
+      "usa_sha256": "b78f4fcce456c354dae4f57173de3b08993d44281032cbf411e4b384a14795f0",
+      "jp_sha256": "b78f4fcce456c354dae4f57173de3b08993d44281032cbf411e4b384a14795f0",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "accessory_primary_and_equip_masks",
+      "usa_start": "0xcc0a1c",
+      "jp_start": "0xcc0a1c",
+      "length": 160,
+      "usa_sha256": "e09770a4c0dc711193223564b8f0b3a8c80101fe8d52292fbb99b9f55da55d2e",
+      "jp_sha256": "e09770a4c0dc711193223564b8f0b3a8c80101fe8d52292fbb99b9f55da55d2e",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "stat_boosts",
+      "usa_start": "0xcc29d7",
+      "jp_start": "0xcc2694",
+      "length": 44,
+      "usa_sha256": "efcb250e9b69580e439038e3e4b617c894fe110cc4f27d8f4581214c18650f41",
+      "jp_sha256": "efcb250e9b69580e439038e3e4b617c894fe110cc4f27d8f4581214c18650f41",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "ayla_attack_levels",
+      "usa_start": "0xcc2d69",
+      "jp_start": "0xcc2c93",
+      "length": 200,
+      "usa_sha256": "77ef3f27f34e061f50f9f65bdc4c839de0669eb6dec9539a4dc3f2b4bbc2d286",
+      "jp_sha256": "77ef3f27f34e061f50f9f65bdc4c839de0669eb6dec9539a4dc3f2b4bbc2d286",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "character_party_bits",
+      "usa_start": "0xfff9bb",
+      "jp_start": "0xfff1ef",
+      "length": 7,
+      "usa_sha256": "5dffb756348e6d1cdc2fe8852c6e9b798a6d4e2a1c2187e5debf6d8f9ba41db0",
+      "jp_sha256": "5dffb756348e6d1cdc2fe8852c6e9b798a6d4e2a1c2187e5debf6d8f9ba41db0",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "character_initial_records",
+      "usa_start": "0xcc0000",
+      "jp_start": "0xcc0000",
+      "length": 560,
+      "usa_sha256": "083676606d3339767c5b189594390dccbcb922adf27380178a4cb96cadc35fa0",
+      "jp_sha256": "083676606d3339767c5b189594390dccbcb922adf27380178a4cb96cadc35fa0",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "tech_controls",
+      "usa_start": "0xcc1beb",
+      "jp_start": "0xcc18a8",
+      "length": 1364,
+      "usa_sha256": "8ad6d247d379a78c5a1711a8bd1c11f122aecfe7a4bb43f983a3c2a35ea3d383",
+      "jp_sha256": "8ad6d247d379a78c5a1711a8bd1c11f122aecfe7a4bb43f983a3c2a35ea3d383",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "used_tech_properties",
+      "usa_start": "0xcc213f",
+      "jp_start": "0xcc1dfc",
+      "length": 828,
+      "usa_sha256": "e3d8662a27c2124ac9cad40f026b4594c0b88c0cff7ab1873b5d51f08ee55f51",
+      "jp_sha256": "e3d8662a27c2124ac9cad40f026b4594c0b88c0cff7ab1873b5d51f08ee55f51",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "used_tech_targets",
+      "usa_start": "0xcc249f",
+      "jp_start": "0xcc215c",
+      "length": 150,
+      "usa_sha256": "9f310b68638bcd6d2c4e6478b8c1a018f22b4ba04c991e1a55102e2fad18546c",
+      "jp_sha256": "9f310b68638bcd6d2c4e6478b8c1a018f22b4ba04c991e1a55102e2fad18546c",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "tech_mp",
+      "usa_start": "0xcc253c",
+      "jp_start": "0xcc21f9",
+      "length": 71,
+      "usa_sha256": "0c885b13bfb4921462cecc5005583a89ab3c06949ac441704bb1f9bbd052455c",
+      "jp_sha256": "0c885b13bfb4921462cecc5005583a89ab3c06949ac441704bb1f9bbd052455c",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "hp_growth",
+      "usa_start": "0xcc258a",
+      "jp_start": "0xcc2247",
+      "length": 56,
+      "usa_sha256": "cefb961e2f1c15f0b129903c242c36f937d69c729699aad5c626fdd4c27fecc3",
+      "jp_sha256": "cefb961e2f1c15f0b129903c242c36f937d69c729699aad5c626fdd4c27fecc3",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "mp_growth",
+      "usa_start": "0xcc25c2",
+      "jp_start": "0xcc227f",
+      "length": 56,
+      "usa_sha256": "b95a1315c22dde61e9d3811f94d517186db010323ba5e348ff22ab3caa7a7641",
+      "jp_sha256": "b95a1315c22dde61e9d3811f94d517186db010323ba5e348ff22ab3caa7a7641",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "stat_growth",
+      "usa_start": "0xcc25fa",
+      "jp_start": "0xcc22b7",
+      "length": 56,
+      "usa_sha256": "899a8c7c2858b9e0190a37c5866fdb073c6167f2ab32be509cde49777fe8e94d",
+      "jp_sha256": "899a8c7c2858b9e0190a37c5866fdb073c6167f2ab32be509cde49777fe8e94d",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "xp_to_next",
+      "usa_start": "0xcc2632",
+      "jp_start": "0xcc22ef",
+      "length": 200,
+      "usa_sha256": "e487b79afff9984803da858c47042702a8bdda1fea95d427e16210b0743a0727",
+      "jp_sha256": "e487b79afff9984803da858c47042702a8bdda1fea95d427e16210b0743a0727",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "tp_to_next",
+      "usa_start": "0xcc26fa",
+      "jp_start": "0xcc23b7",
+      "length": 112,
+      "usa_sha256": "8a47a0529a92c6d02aa5598e19c35e53e115721f9aa4c1b43ebca222c69287df",
+      "jp_sha256": "8a47a0529a92c6d02aa5598e19c35e53e115721f9aa4c1b43ebca222c69287df",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "combo_requirements",
+      "usa_start": "0xcc27fa",
+      "jp_start": "0xcc24b7",
+      "length": 225,
+      "usa_sha256": "aba4acd86bb3cc1e7facadcea0653d496408595b967c75b1bad5b266e96cb6c5",
+      "jp_sha256": "aba4acd86bb3cc1e7facadcea0653d496408595b967c75b1bad5b266e96cb6c5",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "stat_caps",
+      "usa_start": "0xffcf33",
+      "jp_start": "0xffcd8d",
+      "length": 7,
+      "usa_sha256": "7c260547a02b1106c7171ae85429cee841058e83d47322d83bdda3600a6ebb26",
+      "jp_sha256": "7c260547a02b1106c7171ae85429cee841058e83d47322d83bdda3600a6ebb26",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "consumable_and_key_primary",
+      "usa_start": "0xcc0abc",
+      "jp_start": "0xcc0abc",
+      "length": 132,
+      "usa_sha256": "d8a6dfc98ecb9016256dc0b8c0ddb00099bb3b352b64d68357f0b6e53feccf68",
+      "jp_sha256": "d8a6dfc98ecb9016256dc0b8c0ddb00099bb3b352b64d68357f0b6e53feccf68",
+      "identical": true,
+      "differences": []
+    },
+    {
+      "name": "consumable_effect_secondary",
+      "usa_start": "0xcc05cc",
+      "jp_start": "0xcc05cc",
+      "length": 216,
+      "usa_sha256": "6f296700621f5581e99678828b3a5f9afdbbf0da151bacf534cb5e83180f7614",
+      "jp_sha256": "6f296700621f5581e99678828b3a5f9afdbbf0da151bacf534cb5e83180f7614",
+      "identical": true,
+      "differences": []
+    }
+  ],
+  "unused_table_tails": {
+    "tech_properties": "USA CC247B..CC249F (36 bytes) differs from JP FF padding: indices 69..71; no component in any of the 124 shared controls references these (max 68).",
+    "tech_targets": "USA CC2535..CC253B (6 bytes) differs from JP FF padding: indices 50/51; no shared control references these (max 49).",
+    "combo_pointer_records": "25 live five-byte group records match in participant masks, IDs and widths; each list pointer relocates by -0343. The following FF sentinel matches; unused bytes after it differ (the scanner at C1F26E stops on FF). All 75 requirement triples match."
+  },
+  "equip_difference_resolution": "All 188 primary item records, secondary stat/effect records and equip masks match. C293A8 -> C293A5 has the same AND rule over 7A00[item] and the same seven character bits, with only FFF9BB -> FFF1EF relocation. No ordinary J/U equipment eligibility difference exists in this path. This does not audit arbitrary TAS memory corruption or all glitch execution paths.",
+  "name_codec": {
+    "keyboard_pages": [
+      "0xffc7d6",
+      "0xffc836"
+    ],
+    "glyph_main": "0xff2060 + code*24",
+    "glyph_extra": "0xff6860 + floor(code/2)*24, high/low nibble",
+    "positions": 5,
+    "field_size": 6,
+    "blank": "FF",
+    "voiced_kana": "single glyphs 40..72, including dakuten and handakuten forms; standalone marks E7/F0",
+    "default_kanji": "FD=魔, FE=王",
+    "unsupported_codes": "Remain unknown, never guessed/transliterated. Button label glyphs excluded from the supported name alphabet.",
+    "wave_dash": {
+      "sfc_code": "FC",
+      "unicode": "U+301C",
+      "ds_shift_jis": "8160",
+      "qualification": "JIS wave dash, not the incompatible full-width tilde U+FF5E."
+    }
+  },
+  "save_regions": {
+    "slot_size": "0A00",
+    "slots": [
+      "0000",
+      "0A00",
+      "1400"
+    ],
+    "checksums": [
+      "1FF0",
+      "1FF2",
+      "1FF4"
+    ],
+    "last_save_marker": "1FE0",
+    "title_gate": "1FE2, native CPU 30:7FE2",
+    "event_buffer": "7F:0000..01FF -> slot 0603..0802; same 40-byte table in USA FF:FA7B and JP FF:F2AF",
+    "character_records": "7E:2600..282F -> slot 0200..042F; seven 50-byte records, initial templates match 560 bytes",
+    "name_records": "8 x 6 bytes at slot 05B0; five displayed positions plus terminator",
+    "write_policy": "No added byte ownership: selected slot writes and its checksum only, plus existing explicit opt-in title gate."
+  },
+  "pointer_checks": {
+    "effect_records": {
+      "records": 24,
+      "pointer_delta": "-0192",
+      "parameter_bytes_exact": 203
+    },
+    "combo_groups": {
+      "live_records": 25,
+      "pointer_delta": "-0343",
+      "terminator": "FF first byte at record 25; source C1F26A..F270 stops before reading remaining bytes",
+      "unused_sentinel_tail_differs": true
+    },
+    "normal_equip_rule": {
+      "usa": "C293A8..C293BF",
+      "jp": "C293A5..C293BC",
+      "only_difference": "AND long operand FFF9BB -> FFF1EF; bit table identical",
+      "all_primary_equip_masks_match": true
+    }
+  },
+  "serialization_regions": [
+    {
+      "ram_start": "0x7e2400",
+      "slot_start": "0x0",
+      "length": 1456
+    },
+    {
+      "ram_start": "0x7e2c23",
+      "slot_start": "0x5b0",
+      "length": 51
+    },
+    {
+      "ram_start": "0x7e0400",
+      "slot_start": "0x5e3",
+      "length": 16
+    },
+    {
+      "ram_start": "0x100",
+      "slot_start": "0x5f3",
+      "length": 16
+    },
+    {
+      "ram_start": "0x7f0000",
+      "slot_start": "0x603",
+      "length": 512
+    },
+    {
+      "ram_start": "0x27e",
+      "slot_start": "0x803",
+      "length": 2
+    },
+    {
+      "ram_start": "0x290",
+      "slot_start": "0x805",
+      "length": 17
+    },
+    {
+      "ram_start": "0x7e2c7c",
+      "slot_start": "0x816",
+      "length": 30
+    }
+  ],
+  "unused_slot_tail": "0834..09FF is checksum-covered opaque padding; remains unowned.",
+  "discovery_check": {
+    "path": "local-data/runtime-probe/versions-20261025/m36/static-discovery-final.log",
+    "purpose": "Expanded discovery to function_start/function_end_exclusive/instruction_span_end_exclusive in addition to existing address/range keys; the same 155 hash-verified USA SNES spans were found."
+  },
+  "runtime_flag_anchor": {
+    "purpose": "SNES 0117 battle flag used by the T3 helper",
+    "usa_start": "0xc09c90",
+    "jp_start": "0xc09c90",
+    "length": 208,
+    "sha256": "056d1dfc07df631b1ac64dc0c55a43942f4a55ffe09f6615aa4860a34ab8d592",
+    "identical": true
+  }
+}

@@ -41,3 +41,6 @@ checks and session shutdown are in the JSON; private artifacts remain under
 ROM-mapped `+0x20` globals helper. The product harness's USA-only automatic world
 entry guard is unchanged. Independent full JP campaign replay, wireless, hardware,
 other revisions/hacks and cross-platform CI remain unverified.
+
+Japanese SFC was qualified later by [M36](japanese-sfc-validation.md), with an
+explicit SNES codec choice; the earlier SFC limitation above is historical.

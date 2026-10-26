@@ -11,14 +11,21 @@ SNES HP/MP/EXP offsets below agree with the
 with the [DS adapter](../../src/saveconv/games/chrono_trigger/adapters/ds.py) and
 [character planner](../../src/saveconv/games/chrono_trigger/planners/characters.py).
 
-Validated versions are USA SNES, USA/European DS (revision 0, English/French)
+Validated versions are USA SNES / Japanese Super Famicom, USA/European DS (revision 0, English/French)
 and Japanese DS (revision 0, Japanese/English).
 The [M32 record](../implementation/european-ds-validation.md) carries the USA DS
 ROM evidence to EU by matching hashes and adds native corpus/load/play checks.
 The [M33 record](../implementation/japanese-ds-validation.md) maps relocated JP
 ROM spans and adds native Japanese/English corpus, load and play checks. Japanese
-Super Famicom, other revisions and ROM hacks remain unverified. The DS template
+Super Famicom is qualified by [M36](../implementation/japanese-sfc-validation.md);
+other revisions and ROM hacks remain unverified. The DS template
 owns language: slot `0x2208` (restored by JP on load) and settings `+0x2C`.
+
+SNES encoding is explicit (`--snes-version usa|japan`); omission assumes USA with
+a warning. Japanese SFC non-ASCII names keep USA/EU DS target names with reported
+loss and sidecar restoration. `--ds-version japan` enables same-language transfer.
+Both name writers retain equal fallback spellings byte-for-byte and permit bound
+sidecar originals to return into a different template. No new save offsets are owned.
 
 ## Legend
 

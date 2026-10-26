@@ -2,6 +2,11 @@
 
 This file is normative for the SNES adapter.
 
+Retail Japanese SFC uses this same container and owned field layout. Its names
+use a different glyph table; select `--snes-version japan`, never infer region
+from checksums or apparently valid text. [M36](../implementation/japanese-sfc-validation.md)
+records the ROM span/table mapping, native corpus and qualification.
+
 ## Canonical input
 
 Use raw SRAM files:

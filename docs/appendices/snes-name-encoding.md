@@ -82,3 +82,15 @@ The full text table includes many tokenized syllables and script conveniences th
 - empty name (nonzero native blank spelling)
 - five-glyph custom name, including a single-glyph ellipsis token
 - name with unsupported Unicode
+
+## Japanese Super Famicom (M36)
+
+Select `--snes-version japan` explicitly. The retail kana font uses `FF` for
+blank, single-byte voiced/semi-voiced kana, and `FD/FE` for `魔/王`. The limit
+is five glyphs plus terminator. The native name normalizer trims trailing `FF`
+and the fixed-width renderer advances 12 pixels. The ROM-derived mapping is in
+`saveconv.games.chrono_trigger.snes_japanese`; [M36 evidence](../implementation/japanese-sfc-validation.md)
+records both 96-entry keyboard pages and the glyph-plane addresses. Unsupported
+codes remain placeholders and provisional. USA tokens are not interpreted as JP
+kana. The wave glyph uses U+301C (DS Shift_JIS 8160), not U+FF5E.
+No byte-level heuristic can resolve all USA/JP name ambiguity.

@@ -1,54 +1,46 @@
 # Handoff
 
-Updated October 25, 2026. Overwrite this file at the end of each session; keep it
-under 80 lines. Dated handoffs from before the process change are in
-[archive/](archive/).
+Updated October 25, 2026. Implementation branch `t3/implement-m36`; do not push
+from this delegated worktree. Main checkout tracked files were not edited.
 
 ## State
 
-- **1.0.0 release candidate** on master. Closed: M1–M35; open: M29 (cross-platform CI, the
-  GitHub workflow is disabled). Publishing is the
-  user's call; the user chose a release over more game versions once gaps are verified.
-- Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
-  `docs/implementation/web-page.md`, `docs/research/other-versions-evaluation.md`,
-  `docs/release-notes-1.0.0.md`, `CHANGELOG.md`, MIT `LICENSE`.
-- Defaults: campaign profiles (`chrono_trigger.{ds,snes}.campaign`); `*.default` keeps the
-  template's story. World and save-point saves through `D6`, New Game+ included. Opt-in
-  `--unlock-new-game-plus` (M30). Version guard warns on non-USA names (M35).
-- Oct 25: SNES bag order (ordinary and key items) returns after SNES → DS → SNES (M34;
-  the owner's own save round-trips except sub-second frames and checksum). **European DS
-  (YQUP rev 0) supported** (M32, `docs/implementation/european-ds-validation.md`); the DS
-  name codec reads the full 16-byte record and the 47 French keyboard codes (fixes USA
-  French mode too); names the SNES cannot hold return exactly through the sidecar.
-  **Japanese DS (YQUJ rev 0) supported** (M33, `docs/implementation/japanese-ds-validation.md`):
-  Japanese names keep the SNES target's names with a reported loss and return exactly;
-  the JP build restores language per slot (`0x2208`, template-owned).
-- **Browser page** (M31, `web/`, design by Claude Opus 5.5 high, engine by GPT-6.1-Sol):
-  live at <https://chrono-trigger-save-transport.vercel.app> (public, user OK), redeployed
-  Oct 25 with M32/M34/M35 (live check: Chromium and Firefox match CLI bytes). Redeploy steps
-  in `docs/implementation/web-page.md`; deploy folder `~/workspace/chrono-trigger-save-transport-deploy`
-  (outside git; keep the Vercel project disconnected from Git).
-- Owner assets: European DS, Japanese DS, Japanese SFC (and sample ROM), PlayStation FF
-  Chronicles images in ignored `local-data/roms/chrono-trigger/` (hashes in
-  `data/version_assets.json`, from Pluto via mander); the owner's own USA SNES and DS
-  saves are corpus entries `owner_snes_s1`, `owner_ds_s1`.
-- T0 green at 100% coverage with and without private data (run with real exit codes);
-  release check 1,040 pass, 0 fail, 0 unavailable, complete.
-- Orchestration: agents run as GPT-6.1-Sol (high) via T3 `delegate_task`; web design work by
-  Claude Opus 5.5 (high) only (user rule). Briefs under `local-data/runtime-probe/*/brief-*.md`.
+- M36 implementation: explicit `--snes-version usa|japan`; omission assumes USA
+  with a warning. Japanese SFC kana codec and Japanese DS name transfer via
+  `--ds-version japan`. Unrepresentable names retain target spelling, report
+  losses and return via sidecar; shared ASCII blanks/digits transfer normally.
+- Code commits: `33f41a8` codec/version API; `67b0a9e` DS-origin restoration
+  into different templates; `34960ae` unknown-target preservation and JIS wave
+  glyph. Evidence and native residual regressions follow in the branch log.
+- Static map: 155 USA spans (94 exact, 52 relocated equivalents, nine localized
+  differences), 25 gameplay-table spans exact; standard equip restrictions match.
+- Native JP early/mid/late/NG+ descendants and independent kana opening;
+  `data/snes_japan_corpus.json` has five native sources and 13 version-declared
+  pairs, kept separate because raw SNES bytes cannot identify their codec.
+  All 13 native event residual sets are classified, including NG+ `060`/`1FB`.
+- Final-code T2: 24/24 regional cases. Played SFC-origin names: all 48 bytes
+  exact through USA/JP DS; DS-origin: all 128 bytes exact, including different
+  DS templates. Converted Gina dialogue/200G, forest battle (+6 EXP/+2 TP),
+  normal save and fresh reload pass with all captured regions and names exact.
+- T0 exit0: 4051 private / 2793 public tests, both 100% statements/branches;
+  release 1040 pass, zero fail/unavailable, passed and complete. Real exit codes:
+  `local-data/runtime-probe/versions-20261025/m36/finish-checks-evidence/`.
+  The frozen release baseline remains unchanged at 1040 cases.
 
-## Next
+## Handoff to lead
 
-1. Japanese Super Famicom (ROM local; needs a kana tile codec and a SNES version policy).
-   Steam: step 1 done (`docs/research/steam-save-format-step1.md`); waits on the owner's
-   executable, a key-handling decision and a Windows/Proton test host.
-2. Owner: re-enable the CI workflow for M29.
-4. Release: the user's call.
+- M36 engine is closed in the milestone/evidence records. Final T0 and shutdown
+  audit: `m36/finish-checks-evidence/` and `m36/finish-shutdown-audit.json`.
+- Lead: review/cherry-pick this branch; no push/tag/publish/deploy was authorized.
+- Design owner: wire browser version controls and inspection bridge. Python API
+  accepts SelectedFile.version and inspect(..., snesVersion="japan"); worker
+  inspect lambda currently forwards only bytes/filename. All inherited `web/`
+  edits were reverted; page support wording remains USA SNES until those controls
+  are wired. Private handoff: `m36/design-owner-note.md`; report: `m36/report.md`.
 
-## Known gaps to watch
+## Unchanged limits
 
-- No native replay with identical inputs for the M18 routes; Third Eye dodge rate unsampled.
-- Stored derived stats the source menu would not reproduce are carried as stored.
-- Browser page: mobile, the Safari app, screen readers and real drag-and-drop untested.
-- Version guard: name clues only; a renamed party evades it; JP saves not yet produced in play.
-- Reports record absolute file paths (user is fine with that for now).
+- No independent full JP campaign replay, hardware, other revisions/hacks or
+  exhaustive semantic comparison of localized code. M29 CI remains open.
+- Browser mobile, Safari app, screen readers and drag-and-drop remain untested.
+- Raw saves/ROMs/sessions stay ignored; runtime sessions are never deleted.

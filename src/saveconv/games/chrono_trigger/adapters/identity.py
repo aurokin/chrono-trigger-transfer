@@ -7,7 +7,7 @@ names likewise cannot rule out a different region, a re-release or a ROM hack.
 
 VERSION_WARNING_PREFIX = "Version check:"
 VALIDATED_VERSIONS = (
-    "Validated games: Chrono Trigger (USA) SNES; "
+    "Validated games: Chrono Trigger (USA/Japan) SNES/Super Famicom; "
     "(USA/Europe) (En,Fr) and (Japan) (En,Ja) DS."
 )
 

@@ -316,6 +316,14 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   code), so it warns, never refuses, when names do not decode in the USA codecs; zero
   warnings on all 193 corpus slots; supported versions stated in README and release notes.
 
+- [x] **M36 Japanese Super Famicom.** Done October 25. ROM span/table mapping, explicit SNES
+  version selection and kana codec implemented. Native early/mid/late/NG+
+  descendants plus an independent kana opening; 13 pairs pass T1, 24 converted
+  regional cases pass T2, both source-platform name returns pass after play.
+  Converted Japanese dialogue/200G, a forest battle (+6 EXP/+2 TP), native save
+  and fresh reload pass with exact names and captured state; recorded in
+  [M36 validation](../docs/implementation/japanese-sfc-validation.md).
+
 ## Later: more versions
 
 The long-term goal is more game versions. The converter works on battery save files, not

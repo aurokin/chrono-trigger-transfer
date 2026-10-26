@@ -41,13 +41,13 @@ Preview either direction with your own paths:
 
 ```sh
 ct-convert snes-to-ds \
-  --snes source.srm --snes-slot 1 \
+  --snes source.srm --snes-slot 1 --snes-version usa \
   --ds-template my-ds-save.sav --ds-slot 1 \
   --dry-run --json-report forward.report.json
 
 ct-convert ds-to-snes \
   --ds source.sav --ds-slot 1 \
-  --snes-template my-snes-save.srm --snes-slot 1 \
+  --snes-template my-snes-save.srm --snes-slot 1 --snes-version usa \
   --dry-run --json-report reverse.report.json
 ```
 
@@ -69,16 +69,22 @@ refusals, report details and recovery after an interrupted write.
 
 ## Supported scope and limits
 
-- Validated games: **Chrono Trigger (USA)** for SNES and **Chrono Trigger (USA/Europe)
-  (En,Fr)** and **Chrono Trigger (Japan) (En,Ja)** for DS. Japanese Super Famicom,
-  other regions, re-releases, revisions and ROM hacks are unverified; exact game hashes and tested emulator versions are in
+- Validated games: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Trigger (USA/Europe)
+  (En,Fr)** and **Chrono Trigger (Japan) (En,Ja)** for DS. Other regions, re-releases, revisions and ROM hacks are unverified; exact game hashes and tested emulator versions are in
   [declared versions](data/declared_versions.json).
-  A `Version check:` warning means the selected source or destination has name
-  bytes outside the validated text formats. It appears on stderr, in the JSON
+  Choose `--snes-version usa` or `--snes-version japan` for the SNES source or
+  destination. Omission assumes USA and warns; names and checksums cannot identify
+  region reliably. A `Version check:` warning can also indicate name bytes outside
+  the selected text format. It appears on stderr, in the JSON
   report and in the browser summary. It does not identify a cartridge region or
   block conversion. An unsupported custom name can also trigger it. A run without
   warnings does **not** establish that a save comes from a supported version:
   other versions can write identical-looking saves.
+- Japanese SFC kana names map to Japanese DS with `--snes-version japan` and
+  `--ds-version japan` on SNES → DS. A USA/EU DS destination keeps its own names
+  with a reported loss and exact sidecar return. Shared blank/digit names transfer
+  directly. See [Japanese SFC evidence](docs/implementation/japanese-sfc-validation.md).
+  Use the CLI for Japanese SFC until the page's version controls are wired.
 - English, French and Japanese DS names are supported, including native French accents
   and six-letter USA/EU names. Japanese DS entry has five positions. A name SNES
   cannot hold keeps the destination name, reports the loss, and travels in the restoration file for an exact return. See the

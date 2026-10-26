@@ -183,23 +183,29 @@ rebuilds the slot cards, keeps the chosen slot if it is still usable and announc
 kana-opening.srm as the Japanese Super Famicom version. 1 of 3 slots can be used."
 
 **Nudges** (brass note under the cards, polite live region):
-- **Names don't fit the chosen version**, from each saved slot's `versionCheck` (the engine
-  checks all seven names and the Epoch, not just the party): "Some names in slot 1 can't be
-  read as the USA SNES version. If this save is from the Japanese Super Famicom, choose
-  Japan." (or the reverse). It names the slots concerned ("slots 1 and 2"; "this save" when
-  every saved slot of several fails). When the other version's reading fails too: "… can't be
+- **Names don't fit the chosen version**, from each saved slot's `versionCheck.signals` (the
+  engine checks all seven names and the Epoch, not just the party; a `name_encoding` signal
+  names the version that reads every name in `suggestedVersion`, or null): "Some names in
+  slot 1 can't be read as the USA SNES version. If this save is from the Japanese Super
+  Famicom, choose Japan." (or the reverse). It names the slots concerned ("slots 1 and 2";
+  "this save" when every saved slot of several fails). With no suggested version: "… can't be
   read as either SNES version. Check that this is an in-game save from a supported version."
-  Until the other reading has arrived, the page assumes it may fit. The real kana-opening save
-  needs this: its party "いロノ" reads as a plausible "N!a" in USA; only the other names show
-  the mismatch. The wording follows the engine's `problems` text but uses the page's
-  contractions and choice names. Engines without `versionCheck` fall back to party names
-  the engine couldn't read (`<0xE5>`, shown as "�").
+  The real kana-opening save needs this: its party "いロノ" reads as a plausible "N!a" in USA;
+  only the other names show the mismatch. The wording follows the engine's `problems` text
+  but uses the page's contractions and choice names; no engine text is parsed. Fallbacks for
+  older engines: `versionCheck.ok` without signals (the other version is assumed to fit until
+  its own reading fails too), and without `versionCheck` the party names the engine couldn't
+  read (`<0xE5>`, shown as "�").
+- **On the SNES save to continue on** the converter refuses to write into a slot whose names it
+  can't read (a wrong version garbles names in the game), so the nudge says so before
+  Convert: "Some names in slot 1 can't be read as the USA SNES version, so the converter won't
+  write into that slot. If this save is from the Japanese Super Famicom, choose Japan." ("into
+  those slots", "into it" for the whole save). A source's clue stops the conversion only under
+  some profiles, so its nudge doesn't promise that.
 - **DS names unreadable** (a DS file has no version choice, so the note sits under the file
   card): "Some names in slot 1 can't be read as DS text. Check that this is an in-game save
   from a supported DS version." On a DS save to continue on it joins the version note.
-- The note shows on either box. On the save to continue on it matters as much: converting
-  into a Japanese Super Famicom file read as USA writes names in the wrong lettering, and the
-  engine only warns.
+- The note shows on either box.
 - On the save to continue on, when the chosen source slot's party names can't be shown by the
   destination's version: kana into a USA/European DS or a USA SNES ("Your names are in
   Japanese, which only the Japanese DS version can show. On this version the slot keeps its
@@ -207,19 +213,36 @@ kana-opening.srm as the Japanese Super Famicom version. 1 of 3 slots can be used
   Japanese Super Famicom ("The Super Famicom version has no Latin letters for names, so …").
   Party names only, by Unicode script, so it is advice; the result's losses are the record.
 
-**Version refusals.** When the source's names caused the refusal, the engine's `error` names
-the fix itself ("The names in this save look like they are from the Japanese Super Famicom
-version. Choose 'Japan · Super Famicom' for this file and try again."). The page then adds no
-hint of its own, only a primary button with the same words: **Choose Japan · Super Famicom
-for kana-opening.srm**. It switches that file's version (the result clears, as after any
-change), keeps the chosen slot if still usable, announces the new reading and moves focus to
-the newly chosen radio; the player converts again. The file and version come from the
-detail's "Version check: source|destination slot N: SNES names … outside the USA|JAPAN name
-table" line, the source's first, and only if that file is still read in that version.
-When `error` doesn't mention a version (older engines' generic message), the brass hint
-remains: "kana-opening.srm is set to the USA SNES version, but some of its names don't fit
-it. If it comes from the Japanese Super Famicom, choose Japan under the file and convert
-again." A DS-name refusal has no button: a DS file has no version to change.
+**Version refusals.** A version refusal carries its signal on the result (`kind: "version"`,
+`role`, `platform`, `chosenVersion`, `suggestedVersion`, `reason`). The page reads only those
+fields; it never matches the engine's wording.
+- **Which file.** The engine's `error` says "this save", so the page puts the file first:
+  "**kana-opening.srm** (the save to continue on): The names in this save look like they are
+  from the Japanese Super Famicom version. Choose 'Japan · Super Famicom' for this file and try
+  again." The message itself is the engine's, so there is one voice.
+- **Which panel.** That file's panel turns to the refusal colour (red panel border; its name
+  note, which says the same thing in the page's words, turns red) until the result clears. A
+  destination refusal is therefore shown on the destination panel, next to the radios that fix it.
+- **One click.** With a `suggestedVersion` (and the file still shown and read in
+  `chosenVersion`), a primary button with the engine's words: **Choose Japan · Super Famicom
+  for kana-opening.srm**. It switches that file's version (the result clears, as after any
+  change), keeps the chosen slot if still usable, announces the new reading and moves focus to
+  the newly chosen radio in that file's panel; the player converts again. It works the same
+  for the save to continue from and the save to continue on.
+- **No suggestion** (no SNES version reads every name, or a DS file): no button. The engine's
+  plain guidance stands ("The names in this save could not be read in the selected version.
+  Check its version and save again in a supported game."), and the marked panel's note says
+  "can't be read as either SNES version".
+- Refusals without `kind` (older engines' generic message, concrete slot/checksum/story/
+  restoration errors) are shown as sent, with no file prefix or button.
+
+**Version warnings on success.** A warning whose fields say `kind: "version"`, `reason:
+"name_encoding"` is replaced by the page's sentence naming the file: "kana-opening.srm is set to
+the USA SNES version, but some of its names don't fit it. If it comes from the Japanese Super
+Famicom, choose Japan under the file and convert again." (or "Some names in chrono-ds.sav can't
+be read as DS text. …", or "… can't be read as either SNES version. …"). The engine's technical
+detail stays under it. Other warnings, including an assumed USA reading, show the engine's
+`text`.
 
 **Accessibility.** Native radios in a fieldset with legend; the hint is each radio's
 description; the name reading is part of the label ("USA, SNES, Names read as N!a").
@@ -237,7 +260,8 @@ changes). Disabled while converting.
   stricter brief.)
 - `load(onProgress)` starts immediately on page load; files can be chosen meanwhile.
 - `inspect` runs per file once the engine is ready, with `snesVersion` set to the file's
-  chosen version; an SNES file is then read in the other version too (see Game version). A
+  chosen version and `role` set to the box it is in (the role only labels the signals; the
+  page knows which panel a reading belongs to, so readings kept across a swap stay valid); an SNES file is then read in the other version too (see Game version). A
   file replaced or swapped during inspection is tracked by identity so a late answer can't
   land in the wrong panel; an engine that ignores `snesVersion` gives identical readings, and
   the name lines simply stay hidden.
@@ -263,13 +287,16 @@ in a restoration file on the way to DS), `refuse` (convert refusal), `early` (DS
 with nothing lost but a restoration file that keeps DS map progress), `empty` (all slots
 empty), `unreadable` (inspect fails); a restoration file whose name contains `other` makes
 convert refuse, as the real engine does. Versions: `sfc` in an SNES name is a Japanese Super
-Famicom save (kana read as Japan, unreadable bytes read as USA; converting it as USA refuses
-with a "Version check" detail, as the real engine does); `jp` in a DS name is a Japanese DS save
-with kana names. Read as USA, the `sfc` party looks like plausible Latin ("N!a", like the real
-save) and `versionCheck` carries the problem; as the save to continue on it converts with a
-destination "Version check" warning (sample "DS to Super Famicom"). `garbled` in a DS name
-fails slot 1's `versionCheck` (sample "DS names unreadable"). With `mockv1=1` the `sfc`
-refusal has the old generic message, to show the page hint. `transferred` uses the real
+Famicom save (kana read as Japan, unreadable bytes read as USA, with a signal suggesting
+Japan); converting it as USA refuses in either box with the engine's message and top-level
+signal, as the real engine does (samples "Super Famicom to Japanese DS", "DS to Super
+Famicom"). `mangled` in an SNES name is a save no SNES version reads (no suggestion; sample
+"SNES names unreadable"). `jp` in a DS name is a Japanese DS save with kana names. Read as USA,
+the `sfc` party looks like plausible Latin ("N!a", like the real save) and `versionCheck`
+carries the problem. `garbled` in a DS name fails slot 1's `versionCheck`; as the save to
+continue from it converts with a DS version warning (sample "DS names unreadable"). Signals
+take the inspect `role`; convert returns `versionSignals`. With `mockv1=1` the `sfc` refusal
+has the old generic message and no signal fields. `transferred` uses the real
 keys and order (`ds_history` on a return trip to DS). Names that the destination version can't show become eight identical name
 losses plus "Original names before text conversion" in the restoration file, as in the real
 engine. Samples "Super Famicom to Japanese DS" and "Japanese DS to SNES" load them. `mockdelay=<ms>` sets the fake load time,
@@ -343,7 +370,7 @@ because emulators differ.
   refusal's version button moves focus to the radio it chose. The name notes are polite live
   regions that only speak when their text changes.
 - Contrast and target size: axe-core (WCAG 2.0/2.1/2.2 A and AA plus best practice) reports
-  no violations in 35 states (round 4: version checks, refusal fix, labels) at desktop and mobile width,
+  no violations in 38 states (round 5: structured signals, destination refusal and fix) at desktop and mobile width,
   light and dark. A keyboard-only run chooses both versions with arrow keys and converts.
   Links and small buttons have 24px minimum targets. Focus rings are 3px with offset in both
   schemes.
@@ -377,10 +404,11 @@ file", not "sidecar"; "the save to continue on", not "template").
 
 State-specific strings are in the States table above and in `app.js` next to the code
 that shows them. Engine messages (`error`, admission `problems`, `losses`, `warnings`,
-`reason`) are shown verbatim; the page adds framing only. Two exceptions keep one voice: the
-name nudge is written by the page from `versionCheck` (so it can name slots and the page's
-choices), and a name warning the page can pin to a file is replaced by the page's hint. The
-technical detail always stays available.
+`reason`) are shown verbatim; the page adds framing only (a version refusal is prefixed with
+the file it is about). Two exceptions keep one voice: the name nudge is written by the page
+from `versionCheck` (so it can name slots and the page's choices), and a version name warning
+is replaced by the page's sentence naming the file. Both are chosen from the engine's
+structured fields, never its wording. The technical detail always stays available.
 
 ## Decisions and rejected alternatives
 
@@ -415,9 +443,13 @@ technical detail always stays available.
 - Resolved in round 4 (engine round 3): `slots[].versionCheck` drives the name nudge, the
   wrong-version refusal has its own plain message, and every `summary.transferred` key is
   documented and labelled.
-- The page finds the file behind a version refusal by matching the detail's "Version check:
-  source|destination slot N: SNES names … name table" wording. A structured field on the
-  refusal (`{role, suggestedVersion}`) would remove that dependency on the technical text.
+- Resolved in round 5 (engine round 4): version refusals and warnings carry structured
+  signal fields, and inspection takes a `role`; the page no longer reads any engine wording.
+  The engine's refusal says "this save" for either file, so the page names the file before it.
+- A version refusal's top-level signal is the first name clue (source first). If a DS source
+  had an unreadable-name clue that did not itself stop the conversion and the SNES destination
+  did, the message and fields would describe the DS file, and the page would offer no button.
+  Not seen in practice; mentioned for the engine owner.
 - The name loss text ("A name was adjusted to fit the destination game's text format.") is
   reported once per name; the page groups identical entries ("(8 times)").
 

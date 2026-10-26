@@ -3,7 +3,8 @@
 // window.MockSaveEngine with ?mock=1). Files are read into memory, handed to the engine,
 // and results are offered as downloads; nothing is sent anywhere.
 // Works with contract v1 and v2 engines: later fields (keepStorySource, sidecarHolds, structured
-// warnings, per-slot versionCheck) are used when present, and their absence falls back to v1 behaviour.
+// warnings, per-slot versionCheck, version signals) are used when present, and their absence falls
+// back to v1 behaviour. Version clues are read from the engine's structured signals, never its wording.
 // Game versions: an SNES save can't say whether the USA or the Japanese (Super Famicom) game
 // wrote it, and the version decides how its names are read, so the player chooses it per file;
 // a DS destination also has a version, which only matters for names.
@@ -63,11 +64,13 @@
     engineStage: null,
     saves: { source: newSave(), destination: newSave() },
     sidecar: null, // { bytes, filename }
+    refused: null, // the save a shown version refusal is about, so its panel can be marked
     busy: false,
     objectUrls: [],
   };
 
   const otherRole = (role) => (role === "source" ? "destination" : "source");
+  const ROLE_NOUN = { source: "the save to continue from", destination: "the save to continue on" };
   // Where a save currently sits (files can be swapped while being read), or null once replaced.
   const roleOf = (save) => ["source", "destination"].find((role) => state.saves[role] === save) ?? null;
   const hasSaveExtension = (name) => SAVE_EXTENSIONS.some((ext) => name.toLowerCase().endsWith(ext));
@@ -189,9 +192,12 @@
     if (save.bytes && state.engineState === "ready") await inspect(current);
   }
 
+  // The role only labels the engine's signals; the page knows which panel a reading belongs to, so a
+  // reading kept across a swap stays valid.
   async function readSave(save, version) {
+    const role = roleOf(save) ?? "source";
     try {
-      return await state.engine.inspect({ bytes: save.bytes, filename: save.file.name, snesVersion: version });
+      return await state.engine.inspect({ bytes: save.bytes, filename: save.file.name, snesVersion: version, role });
     } catch (error) {
       return { ok: false, error: `Something went wrong while reading it (${error?.message ?? error}).` };
     }
@@ -471,33 +477,54 @@
     return differ ? readings : [];
   }
 
-  // Saved slots whose names don't fit a reading. The engine's versionCheck covers all seven names and
-  // the Epoch; engines without it leave only the party names, which help only when they hold bytes
-  // the engine couldn't read (the Japanese party name いロノ reads as a plausible "N!a" in USA).
-  const misfitSlots = (info) =>
-    savedSlots(info).filter((slot) => (slot.versionCheck ? slot.versionCheck.ok === false : hasUnreadable(slot.party ?? [])));
+  // A slot's name clues: the engine's versionCheck signals, which cover all seven names and the Epoch
+  // and say which other SNES version (if any) reads every name. Older engines give only `ok`, and v1
+  // engines only the party names, which help only when they hold bytes the engine couldn't read (the
+  // Japanese party name いロノ reads as a plausible "N!a" in USA); their clue has no known suggestion.
+  function nameClues(slot) {
+    const check = slot.versionCheck;
+    if (check?.signals) return check.signals.filter((signal) => signal.reason === "name_encoding");
+    const fails = check ? check.ok === false : hasUnreadable(slot.party ?? []);
+    return fails ? [{ suggestedVersion: undefined }] : [];
+  }
+
+  const misfitSlots = (info) => savedSlots(info).filter((slot) => nameClues(slot).length);
+
+  // The SNES version that reads every name of the misfit slots, or null when neither does. Without
+  // signals, assume the other version fits until its own reading says otherwise.
+  function suggestedFor(save, misfits) {
+    const suggestions = misfits.flatMap(nameClues).map((clue) => clue.suggestedVersion);
+    if (!suggestions.includes(undefined)) {
+      const value = suggestions.find(Boolean);
+      return VERSIONS.snes.find((version) => version.value === value) ?? null;
+    }
+    const other = VERSIONS.snes.find(({ value }) => value !== save.version);
+    const otherReading = save.readings[other.value];
+    return otherReading && misfitSlots(otherReading).length ? null : other;
+  }
 
   const joinWords = (words) => (words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : words[0]);
 
   // A nudge before converting when names don't fit the chosen reading. The wording follows the
   // engine's own versionCheck problems but names this page's choices and the slots concerned.
-  function misreadNote(save) {
+  // The converter refuses to write into an SNES slot whose names it can't read, so the save to
+  // continue on says so; a source's clue only sometimes stops the conversion.
+  function misreadNote(save, role) {
     const misfits = misfitSlots(save.info);
     if (!misfits.length) return "";
     const several = misfits.length > 1;
-    const where = several && misfits.length === savedSlots(save.info).length
-      ? "Some names in this save"
-      : `Some names in slot${several ? "s" : ""} ${joinWords(misfits.map((slot) => slot.index))}`;
+    const whole = several && misfits.length === savedSlots(save.info).length;
+    const where = whole ? "Some names in this save" : `Some names in slot${several ? "s" : ""} ${joinWords(misfits.map((slot) => slot.index))}`;
     if (save.info.platform === "ds") {
       return `${where} can't be read as DS text. Check that this is an in-game save from a supported DS version.`;
     }
-    // Until the other reading arrives, assume it may fit: there are only two SNES versions.
-    const other = VERSIONS.snes.find(({ value }) => value !== save.version);
-    const otherReading = save.readings[other.value];
-    if (otherReading && misfitSlots(otherReading).length) {
-      return `${where} can't be read as either SNES version. Check that this is an in-game save from a supported version.`;
+    const target = whole ? "it" : several ? "those slots" : "that slot";
+    const stops = role === "destination" ? `, so the converter won't write into ${target}` : "";
+    const suggested = suggestedFor(save, misfits);
+    if (!suggested) {
+      return `${where} can't be read as either SNES version${stops}. Check that this is an in-game save from a supported version.`;
     }
-    return `${where} can't be read as the ${versionOf(save).name} version. If this save is from the ${other.name}, choose ${other.label}.`;
+    return `${where} can't be read as the ${versionOf(save).name} version${stops}. If this save is from the ${suggested.name}, choose ${suggested.label}.`;
   }
 
   // Advice when the names coming in can't be shown by the destination's version. It reads only the
@@ -531,7 +558,7 @@
     const panel = $(`#panel-${role}`);
     const fieldset = $(".version", panel);
     // A file without a version choice (a DS save to continue from) still gets its names checked.
-    setNote($(".names-note", panel), fieldset.hidden && save.info ? misreadNote(save) : "");
+    setNote($(".names-note", panel), fieldset.hidden && save.info ? misreadNote(save, role) : "");
     if (fieldset.hidden) return;
     const readings = save.info.platform === "snes" ? nameReadings(save) : [];
     for (const option of fieldset.querySelectorAll(".version-option")) {
@@ -551,7 +578,7 @@
         );
       }
     }
-    const text = [misreadNote(save), role === "destination" ? incomingNamesNote() : ""].filter(Boolean).join(" ");
+    const text = [misreadNote(save, role), role === "destination" ? incomingNamesNote() : ""].filter(Boolean).join(" ");
     setNote($(".version-note", panel), text);
   }
 
@@ -562,12 +589,12 @@
     const panel = $(`#panel-${role}`);
     const input = $(".file-input", panel);
     const badge = $(".platform-badge", panel);
-    const roleText = role === "source" ? "the save to continue from" : "the save to continue on";
     panel.classList.toggle("has-file", Boolean(save.file));
     panel.classList.toggle("has-error", Boolean(save.error));
+    panel.classList.toggle("is-refused", Boolean(save.file) && state.refused === save);
     $(".file-card", panel).hidden = !save.file;
     $(".file-name", panel).textContent = save.file?.name ?? "";
-    input.setAttribute("aria-label", save.file ? `Change ${roleText} (now ${save.file.name})` : `Choose ${roleText}`);
+    input.setAttribute("aria-label", save.file ? `Change ${ROLE_NOUN[role]} (now ${save.file.name})` : `Choose ${ROLE_NOUN[role]}`);
     input.disabled = state.busy;
     const platform = save.info?.platform;
     badge.dataset.platform = platform ?? (save.error ? "none" : "reading");
@@ -642,8 +669,7 @@
     const missing = [];
     for (const role of ["source", "destination"]) {
       const save = state.saves[role];
-      const noun = role === "source" ? "the save to continue from" : "the save to continue on";
-      if (!save.file || save.error) missing.push({ text: noun, focus: () => $(`#${role}-file`) });
+      if (!save.file || save.error) missing.push({ text: ROLE_NOUN[role], focus: () => $(`#${role}-file`) });
       else if (!save.info) missing.push({ text: `the converter to read ${save.file.name}`, focus: null });
       else if (!save.info.slots.some((slot) => !slotProblem(role, slot))) {
         const text = role === "source" ? "a save with a slot you can continue from" : "a save with a normal in-game save in one of its slots";
@@ -720,6 +746,7 @@
     for (const url of state.objectUrls) URL.revokeObjectURL(url);
     state.objectUrls = [];
     $("#result").hidden = true;
+    state.refused = null;
   }
 
   function offerDownload(link, file, nameElement) {
@@ -748,7 +775,8 @@
       first?.focus()?.focus();
       return;
     }
-    const { source, destination } = state.saves;
+    // The files as sent, so the result can find them even if the panels change meanwhile.
+    const saves = { ...state.saves };
     // The version is sent wherever the page shows the choice, so the default is a visible choice too.
     const selected = (role) => {
       const save = state.saves[role];
@@ -777,34 +805,40 @@
       };
     }
     state.busy = false;
+    state.refused = result.kind === "version" ? saves[result.role] ?? null : null;
     render();
-    showResult(result, request);
+    showResult(result, request, saves);
   }
 
-  function showResult(result, request) {
+  function showResult(result, request, saves) {
     const section = $("#result");
     const title = $("#result-title");
     section.classList.toggle("is-success", result.ok);
     section.classList.toggle("is-failure", !result.ok);
     $("#result-success").hidden = !result.ok;
     $("#result-failure").hidden = result.ok;
-    if (result.ok) fillSuccess(result, request);
+    if (result.ok) fillSuccess(result, request, saves);
     else {
       title.textContent = "This save couldn't be converted";
-      $("#failure-message").textContent = result.error;
-      // When the source's names caused the refusal, the engine's message already says which version
-      // to choose; the page adds its hint only to messages that don't mention the version.
-      const clue = versionClue(result.detail);
-      const hint = clue && !/\bversion\b/i.test(result.error ?? "") ? versionHint(result.detail) : "";
-      $("#failure-hint").textContent = hint;
-      $("#failure-hint").hidden = !hint;
-      $("#failure-fix").hidden = !clue;
-      if (clue) {
+      const message = $("#failure-message");
+      message.replaceChildren();
+      // The engine's version message says "this save"; the page names the file it is about.
+      const about = result.kind === "version" ? saves[result.role] : null;
+      if (about?.file) {
+        message.append(Object.assign(document.createElement("strong"), { textContent: about.file.name }), ` (${ROLE_NOUN[result.role]}): `);
+      }
+      message.append(result.error ?? "");
+      // The engine's message already says which version to choose; the button makes it one click.
+      const fix = versionFix(result, saves);
+      $("#failure-fix").hidden = !fix;
+      if (fix) {
         const button = $("#failure-fix-button");
-        button.textContent = `Choose ${clue.other.label} · ${clue.other.sub} for ${clue.save.file.name}`;
+        button.textContent = `Choose ${fix.version.label} · ${fix.version.sub} for ${fix.save.file.name}`;
         button.onclick = async () => {
-          await chooseVersion(clue.role, clue.other.value);
-          $(`#panel-${clue.role} .version input[value="${clue.other.value}"]`)?.focus();
+          const role = roleOf(fix.save);
+          if (!role) return;
+          await chooseVersion(role, fix.version.value);
+          $(`#panel-${role} .version input[value="${fix.version.value}"]`)?.focus();
         };
       }
       $("#failure-detail").textContent = result.detail ?? "";
@@ -814,24 +848,33 @@
     title.focus();
   }
 
-  // The converter's "Version check:" lines name the file (source or destination) and the SNES name
-  // table its names don't fit. Returns that file and the other SNES version, the source's first as
-  // the engine's refusal prefers it, or null when no line concerns a file read in that version.
-  function versionClue(detail) {
-    const lines = (detail ?? "").matchAll(/Version check: (source|destination) slot \d+: SNES names contain bytes outside the (USA|JAPAN) name table/g);
-    const clues = [...lines]
-      .map(([, role, table]) => ({ role, save: state.saves[role], table: table.toLowerCase() }))
-      .filter(({ save, table }) => save.info?.platform === "snes" && save.version === table);
-    const clue = clues.find(({ role }) => role === "source") ?? clues[0];
-    if (!clue) return null;
-    return { role: clue.role, save: clue.save, other: VERSIONS.snes.find(({ value }) => value !== clue.save.version) };
+  // A version refusal carries its signal on the result itself: which file (`role`), the version it
+  // was read in and the one that reads all its names (`suggestedVersion`, null when none does).
+  // The switch is offered only while that file is still shown and still read in that version.
+  function versionFix(result, saves) {
+    if (result.kind !== "version" || result.reason !== "name_encoding") return null;
+    const save = saves[result.role];
+    if (!save || !roleOf(save) || save.info?.platform !== result.platform || save.version !== result.chosenVersion) return null;
+    const version = VERSIONS[result.platform]?.find((choice) => choice.value === result.suggestedVersion);
+    return version ? { save, version } : null;
   }
 
-  function versionHint(detail) {
-    const clue = versionClue(detail);
-    if (!clue) return "";
-    return `${clue.save.file.name} is set to the ${versionOf(clue.save).name} version, but some of its names don't fit it. ` +
-      `If it comes from the ${clue.other.name}, choose ${clue.other.label} under the file and convert again.`;
+  // The engine's name warning says "a selected save"; the page names the file and the fix instead.
+  // Other warnings, and version notes it has no wording for (an assumed USA reading), stay as sent.
+  function nameWarning(warning, saves) {
+    if (warning.kind !== "version" || warning.reason !== "name_encoding") return null;
+    const file = saves[warning.role]?.file?.name;
+    if (!file) return null;
+    if (warning.platform === "ds") {
+      return `Some names in ${file} can't be read as DS text. Check that it is an in-game save from a supported DS version.`;
+    }
+    const chosen = VERSIONS.snes.find((choice) => choice.value === warning.chosenVersion);
+    const suggested = VERSIONS.snes.find((choice) => choice.value === warning.suggestedVersion);
+    if (!chosen || !suggested) {
+      return `Some names in ${file} can't be read as either SNES version. Check that it is an in-game save from a supported version.`;
+    }
+    return `${file} is set to the ${chosen.name} version, but some of its names don't fit it. ` +
+      `If it comes from the ${suggested.name}, choose ${suggested.label} under the file and convert again.`;
   }
 
   // The same loss can be reported once per name; show it once with a count.
@@ -857,7 +900,7 @@
     return details;
   }
 
-  function fillSuccess(result, request) {
+  function fillSuccess(result, request, saves) {
     const [fromKey, toKey] = result.direction.split("-to-");
     const from = PLATFORM_NAME[fromKey];
     const to = PLATFORM_NAME[toKey];
@@ -897,8 +940,7 @@
     );
 
     const notes = (summary.warnings ?? []).map(asWarning).map((warning) => {
-      // The engine's name warning can't say which file; when the page can, its hint replaces it.
-      const item = listItem(versionHint(warning.detail) || sentence(warning.text));
+      const item = listItem(nameWarning(warning, saves) ?? sentence(warning.text));
       if (warning.detail) item.append(technicalDetail(warning.detail));
       return item;
     });
@@ -991,6 +1033,7 @@
       jpds: [fake("chrono-ds-jp.sav", 65536), fake("chrono.srm", 8192), null],
       garbled: [fake("chrono-ds-garbled.sav", 65536), fake("chrono.srm", 8192), null],
       tosfc: [fake("chrono-ds.sav", 65536), fake("chrono-sfc.srm", 8192), null],
+      mangled: [fake("chrono-ds.sav", 65536), fake("chrono-mangled.srm", 8192), null],
       return: [fake("chrono-continued.srm", 8192), fake("chrono-ds.dsv", 65658), fake("chrono-continued.srm.saveconv.sidecar.json", 2048)],
       finished: [fake("chrono-finished.srm", 8192), fake("chrono-ds.sav", 65536), null],
       refuse: [fake("chrono-refuse.srm", 8192), fake("chrono-ds.sav", 65536), null],

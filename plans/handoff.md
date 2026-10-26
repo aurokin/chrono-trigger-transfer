@@ -57,9 +57,12 @@ under 80 lines. Dated handoffs from before the process change are in
    Steam: M37 part A merged (container); native controls on herb
    (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`, not yet run) wait until
    a Steam game may run there; then M38–M41.
-2. In flight (Sol 6.1 high, briefs `local-data/runtime-probe/pending-20261025/`): QA-WEB
-   (Firefox/WebKit/mobile/drag-drop/a11y), M18R (native replay, ports 55920–29), TE (Third
-   Eye dodge, ports 55930–39), M38A (Steam adapter offline, no game launch), CLEAN3.
+2. Oct 25 Sol round (briefs `local-data/runtime-probe/pending-20261025/`): merged CLEAN3
+   (DeSmuME truncated-payload crash in browser inspect fixed; 0 broken links), QA-WEB
+   (Firefox/WebKit/mobile/drag-drop/axe: 89 cases, 68 downloads match CLI; 3 page findings
+   sent to Opus design round 6, brief `web-20261025/brief-design6.md`), M38A (Steam adapter,
+   offline). In flight: M18R (ports 55920–29), TE (ports 55930–39), WD6. Deploy after WD6
+   (CLEAN3's web.py fix is not yet live).
 3. Release: the user's call.
 
 ## Known gaps to watch

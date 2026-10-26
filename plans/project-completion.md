@@ -331,6 +331,12 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     turned off before the hold and is to be restored.
   - [ ] **M38 Steam adapter, IR and writer.** Map the payload to the canonical IR; write one
     slot of an existing Steam save; sidecar for DS-only state the Steam port lacks.
+    *Part A done (Oct 25, offline):* experimental read-only adapter with provisional IR
+    (characters, stats, gear, techs, names, inventory, party, location; gold/time/story
+    null) and a bounded one-slot writer; all 44 archived slots round-trip byte-exactly; not
+    wired into CLI, browser or release check
+    ([validation](../docs/implementation/steam-adapter-validation.md)). Remaining: native
+    acceptance on herb, gold/time encoding, story state, item mapping, sidecar.
   - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.

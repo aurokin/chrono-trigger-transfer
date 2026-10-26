@@ -1,0 +1,1937 @@
+{
+  "version": 1,
+  "date": "2026-10-26",
+  "task": "DIV",
+  "status": "complete",
+  "conclusion": "Both reported divergences are control/input artifacts; no converter defect established. Clean byte controls reproduce the predicted outcomes and retain them in game-written saves after fresh load.",
+  "conversion_code_changed": false,
+  "frozen_release_cases_changed": false,
+  "full_route_gap_closed": false,
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div",
+  "repository": {
+    "worktree": "/Users/auro/.t3/worktrees/chrono_trigger_transfer/t3-03625588",
+    "base_commit": "7cc8c7c9b2ef8d688736610d1cff5d52aa1609de",
+    "branch": "t3/execute-runtime-probe-brief"
+  },
+  "inputs": [
+    {
+      "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/native/frozen/clone-world.srm",
+      "base_sha256": "51f261039781260d95d3f82d92c2be492c7c48b391f96fa8f3736358bcebb4b5",
+      "sha256": "51f261039781260d95d3f82d92c2be492c7c48b391f96fa8f3736358bcebb4b5",
+      "changes": [],
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native",
+      "checksums_valid": [
+        true,
+        false,
+        false
+      ],
+      "only_disclosed_bytes_changed": true
+    },
+    {
+      "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/converted/frozen/clone-world.srm",
+      "base_sha256": "dd79bc8086b65fb8a6698d2c51f54cf275c4c5495d1f915b3c1c97a9d9824eef",
+      "sha256": "dd79bc8086b65fb8a6698d2c51f54cf275c4c5495d1f915b3c1c97a9d9824eef",
+      "changes": [],
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted",
+      "checksums_valid": [
+        true,
+        false,
+        false
+      ],
+      "only_disclosed_bytes_changed": true
+    },
+    {
+      "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/native/frozen/clone-world.srm",
+      "base_sha256": "51f261039781260d95d3f82d92c2be492c7c48b391f96fa8f3736358bcebb4b5",
+      "sha256": "9662071a7439d3db52694a59ec62b21a1c706fcebae6d937783e4124cfae7d3e",
+      "changes": [
+        {
+          "offset": "0x102",
+          "before": 99,
+          "after": 1
+        },
+        {
+          "offset": "0x109",
+          "before": 99,
+          "after": 1
+        },
+        {
+          "offset": "0x1ff0",
+          "before": 37,
+          "after": 195
+        },
+        {
+          "offset": "0x1ff1",
+          "before": 142,
+          "after": 43
+        }
+      ],
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room",
+      "checksums_valid": [
+        true,
+        false,
+        false
+      ],
+      "only_disclosed_bytes_changed": true
+    },
+    {
+      "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/converted/frozen/clone-world.srm",
+      "base_sha256": "dd79bc8086b65fb8a6698d2c51f54cf275c4c5495d1f915b3c1c97a9d9824eef",
+      "sha256": "874bc2c77f1183181760c3ca89f351400724aaeac243462933ce414834ef584d",
+      "changes": [
+        {
+          "offset": "0x2a",
+          "before": 0,
+          "after": 191
+        },
+        {
+          "offset": "0x2b",
+          "before": 0,
+          "after": 200
+        },
+        {
+          "offset": "0x12a",
+          "before": 0,
+          "after": 99
+        },
+        {
+          "offset": "0x12b",
+          "before": 0,
+          "after": 99
+        },
+        {
+          "offset": "0x1ff0",
+          "before": 5,
+          "after": 40
+        },
+        {
+          "offset": "0x1ff1",
+          "before": 154,
+          "after": 198
+        }
+      ],
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full",
+      "checksums_valid": [
+        true,
+        false,
+        false
+      ],
+      "only_disclosed_bytes_changed": true
+    },
+    {
+      "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/native.sav",
+      "base_sha256": "ea200afc0a91320377bf3f23e3824608822038e0776162dc3f1e84cad25d2c82",
+      "sha256": "ea200afc0a91320377bf3f23e3824608822038e0776162dc3f1e84cad25d2c82",
+      "changes": [],
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native",
+      "checksums_valid": [
+        true,
+        false,
+        false
+      ],
+      "only_disclosed_bytes_changed": true
+    },
+    {
+      "base": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/native.sav",
+      "base_sha256": "ea200afc0a91320377bf3f23e3824608822038e0776162dc3f1e84cad25d2c82",
+      "sha256": "6ad977836ec46977a8c42063b6e7b4c5e292613b136c699e19bc544ee3882b08",
+      "changes": [
+        {
+          "offset": "0x28",
+          "before": 232,
+          "after": 229
+        },
+        {
+          "offset": "0x318",
+          "before": 5,
+          "after": 2
+        }
+      ],
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca",
+      "checksums_valid": [
+        true,
+        false,
+        false
+      ],
+      "only_disclosed_bytes_changed": true
+    }
+  ],
+  "q07": {
+    "classification": "inventory-capacity-dependent input divergence",
+    "source_counts": [
+      {
+        "label": "source-ds",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "counts_snes_ids": {
+          "0xb": 0,
+          "0xbf": 0,
+          "0xc8": 0
+        }
+      },
+      {
+        "label": "current-conversion",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/current-cli.srm",
+        "sha256": "6724daaad5bb97552fd992ab0f51aa225897422bc1e91c04cd3e8a410484b180",
+        "counts_snes_ids": {
+          "0xb": 0,
+          "0xbf": 0,
+          "0xc8": 0
+        }
+      },
+      {
+        "label": "converted-clone",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/converted/frozen/clone-world.srm",
+        "sha256": "dd79bc8086b65fb8a6698d2c51f54cf275c4c5495d1f915b3c1c97a9d9824eef",
+        "counts_snes_ids": {
+          "0xb": 0,
+          "0xbf": 0,
+          "0xc8": 0
+        }
+      },
+      {
+        "label": "native-clone",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q07/native/frozen/clone-world.srm",
+        "sha256": "51f261039781260d95d3f82d92c2be492c7c48b391f96fa8f3736358bcebb4b5",
+        "counts_snes_ids": {
+          "0xb": 0,
+          "0xbf": 99,
+          "0xc8": 99
+        }
+      }
+    ],
+    "cause": "Full stacks refuse quantity selection. Later timed d-pad and confirm inputs act in different menu states.",
+    "stock": {
+      "address": "0xcc2cdf",
+      "size": 17,
+      "hex": "0b 18 27 36 40 4c 69 85 bd be bf c6 c7 c8 c0 c1 00",
+      "sha256": "38e02abe785b21f151af45efd5f15f363cd8f0a1387bab03244663a0c7f66201"
+    },
+    "rom": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "routine_evidence": {
+      "shop_9_pointer": {
+        "address": "0xcc2c7f",
+        "size": 2,
+        "hex": "df 2c",
+        "sha256": "1b3b7c1ec189b2952e63a441a00baf29394f7092d81a51cf7d951efed9c4726f"
+      },
+      "shop_9_stock": {
+        "address": "0xcc2cdf",
+        "size": 17,
+        "hex": "0b 18 27 36 40 4c 69 85 bd be bf c6 c7 c8 c0 c1 00",
+        "sha256": "38e02abe785b21f151af45efd5f15f363cd8f0a1387bab03244663a0c7f66201"
+      },
+      "clear_cursors": {
+        "address": "0xc2dae1",
+        "size": 8,
+        "hex": "c2 30 9c 40 10 9c 42 10",
+        "sha256": "70d6a18f929b96e42d774c853ade98cc02359b5293fb2b15be5fe181b4fd19f9"
+      },
+      "capacity_guard": {
+        "address": "0xc2d59d",
+        "size": 30,
+        "hex": "ad ca 04 18 6d 82 0d 85 00 a9 62 38 e5 00 90 29 1a 8d ca 04 20 b2 fc a5 37 05 38 d0 0c a5",
+        "sha256": "34939d03fe725b869ec1c860fac77cb4decefff685f446af8401688df89c3dca"
+      },
+      "failure_sound": {
+        "address": "0xc2d5d6",
+        "size": 3,
+        "hex": "4c cc ea",
+        "sha256": "a80f076876888bb58b17491c363b89d28583e0d03bd076a920aebac9ef04d842"
+      },
+      "lookup_stock_owned": {
+        "address": "0xc2d7f1",
+        "size": 29,
+        "hex": "e2 20 7b a5 54 8d 40 10 18 6d 41 10 aa 8e 26 0d bd 20 10 8d ca 04 bd 00 10 8d c9 04 20",
+        "sha256": "78f6a8520573a337819b859dfa7ecbdcea9809b757ac4d04287bb614f65eca67"
+      }
+    },
+    "results": {
+      "v3-shop-native": {
+        "initial_gold": 166151,
+        "final_gold": 141151,
+        "spent": 25000,
+        "initial_counts": {
+          "0xb": 0,
+          "0xbf": 99,
+          "0xc8": 99
+        },
+        "final_counts": {
+          "0xb": 1,
+          "0xbf": 99,
+          "0xc8": 99
+        },
+        "acquired": {
+          "0xb": 1,
+          "0xbf": 0,
+          "0xc8": 0
+        },
+        "endpoint": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native/replay-end-summary.json",
+          "sha256": "02e54b08c19414a624d272dba32589f954560d7466a90751a58d75b9a139f34b"
+        },
+        "freeze": {
+          "label": "restocked-world",
+          "epoch": 1793002822.196057,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native/frozen/restocked-world.srm",
+          "sha256": "1d0e0df3750cca84dda5f6e7bd29090ea67b71f58b35611eff72189b234d6a89",
+          "slot": 1,
+          "save_count": 53,
+          "baseline": "input",
+          "baseline_sha256": "51f261039781260d95d3f82d92c2be492c7c48b391f96fa8f3736358bcebb4b5",
+          "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=7973",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native/frozen/restocked-world-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-reload",
+          "boot": {
+            "capture": "boot-0",
+            "regions": {
+              "location": "exact",
+              "inventory": "exact",
+              "characters": "exact",
+              "roster": "exact",
+              "joined": "exact",
+              "events": "exact",
+              "gold": "exact",
+              "names": "exact",
+              "techs": "exact",
+              "save_count": "exact"
+            },
+            "passed": true
+          },
+          "strict_compare_passed": true,
+          "qualified_items_and_gold_exact": true,
+          "result": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-reload/reload-result.json",
+            "sha256": "dd86d59dce953568646e86302ae283ceeb5ae65a5436a5a8ff3ccc06369e5517"
+          }
+        },
+        "audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native/actions.jsonl",
+            "sha256": "f231197530151e03352d56b4ad0f12763539dea9c5410ddeb28e54613fb066a2"
+          },
+          "start_frame": 604,
+          "end_frame": 5974,
+          "steps": 267,
+          "frames": 5370,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "e15a2a70fdeebef508144604bf86ef0eeda4e72e269f1232f88930972c5f6c91"
+        }
+      },
+      "v3-shop-converted": {
+        "initial_gold": 47233,
+        "final_gold": 9233,
+        "spent": 38000,
+        "initial_counts": {
+          "0xb": 0,
+          "0xbf": 0,
+          "0xc8": 0
+        },
+        "final_counts": {
+          "0xb": 0,
+          "0xbf": 50,
+          "0xc8": 20
+        },
+        "acquired": {
+          "0xb": 0,
+          "0xbf": 50,
+          "0xc8": 20
+        },
+        "endpoint": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted/replay-end-summary.json",
+          "sha256": "2ec82f54e449a6746a7275cb746cd5be5ababaa4e1e4618cf9cc8aa2e000e88a"
+        },
+        "freeze": {
+          "label": "restocked-world",
+          "epoch": 1793002822.195921,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted/frozen/restocked-world.srm",
+          "sha256": "aa436372eb9f6ff3513810dde530174084760d2499a37e5cc820f63ccee45d08",
+          "slot": 1,
+          "save_count": 103,
+          "baseline": "input",
+          "baseline_sha256": "dd79bc8086b65fb8a6698d2c51f54cf275c4c5495d1f915b3c1c97a9d9824eef",
+          "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=7973",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted/frozen/restocked-world-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-reload",
+          "boot": {
+            "capture": "boot-0",
+            "regions": {
+              "location": "exact",
+              "inventory": "exact",
+              "characters": "exact",
+              "roster": "exact",
+              "joined": "exact",
+              "events": "exact",
+              "gold": "exact",
+              "names": "exact",
+              "techs": "exact",
+              "save_count": "exact"
+            },
+            "passed": true
+          },
+          "strict_compare_passed": true,
+          "qualified_items_and_gold_exact": true,
+          "result": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-reload/reload-result.json",
+            "sha256": "c0d745164841f74bf254fe0d34c678ee755bdb94561ce5d84c313a3a965e5dec"
+          }
+        },
+        "audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted/actions.jsonl",
+            "sha256": "5a31102ba71ab7eb7f25a9c43b24711bfced84ecd3e2811323c2cbc205735864"
+          },
+          "start_frame": 604,
+          "end_frame": 5974,
+          "steps": 267,
+          "frames": 5370,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "e15a2a70fdeebef508144604bf86ef0eeda4e72e269f1232f88930972c5f6c91"
+        }
+      },
+      "v3-shop-native-room": {
+        "initial_gold": 166151,
+        "final_gold": 128151,
+        "spent": 38000,
+        "initial_counts": {
+          "0xb": 0,
+          "0xbf": 1,
+          "0xc8": 1
+        },
+        "final_counts": {
+          "0xb": 0,
+          "0xbf": 51,
+          "0xc8": 21
+        },
+        "acquired": {
+          "0xb": 0,
+          "0xbf": 50,
+          "0xc8": 20
+        },
+        "endpoint": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room/replay-end-summary.json",
+          "sha256": "3d14a508701d665bfb1519bb86383fefc3a3d4eaa354dc30cd5b85ecd36daca7"
+        },
+        "freeze": {
+          "label": "restocked-world",
+          "epoch": 1793002822.220303,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room/frozen/restocked-world.srm",
+          "sha256": "e375b8e5b7e042523bd7ae7cf8afdae2fe6e58641c8dccb2347a9ca6e690e2d9",
+          "slot": 1,
+          "save_count": 53,
+          "baseline": "input",
+          "baseline_sha256": "9662071a7439d3db52694a59ec62b21a1c706fcebae6d937783e4124cfae7d3e",
+          "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=7973",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room/frozen/restocked-world-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room-reload",
+          "boot": {
+            "capture": "boot-0",
+            "regions": {
+              "location": "exact",
+              "inventory": "exact",
+              "characters": "exact",
+              "roster": "exact",
+              "joined": "exact",
+              "events": "exact",
+              "gold": "exact",
+              "names": "exact",
+              "techs": "exact",
+              "save_count": "exact"
+            },
+            "passed": true
+          },
+          "strict_compare_passed": true,
+          "qualified_items_and_gold_exact": true,
+          "result": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room-reload/reload-result.json",
+            "sha256": "8dc3dacc3697962fa34784f5fe0df6c31eb2afafb81f25572653eb11599bd8a9"
+          }
+        },
+        "audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-native-room/actions.jsonl",
+            "sha256": "de48529896c42a3139b915c1b8b9adb2da5935cc01b18eb5dee6d86c85b6bc89"
+          },
+          "start_frame": 604,
+          "end_frame": 5974,
+          "steps": 267,
+          "frames": 5370,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "e15a2a70fdeebef508144604bf86ef0eeda4e72e269f1232f88930972c5f6c91"
+        }
+      },
+      "v3-shop-converted-full": {
+        "initial_gold": 47233,
+        "final_gold": 22233,
+        "spent": 25000,
+        "initial_counts": {
+          "0xb": 0,
+          "0xbf": 99,
+          "0xc8": 99
+        },
+        "final_counts": {
+          "0xb": 1,
+          "0xbf": 99,
+          "0xc8": 99
+        },
+        "acquired": {
+          "0xb": 1,
+          "0xbf": 0,
+          "0xc8": 0
+        },
+        "endpoint": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full/replay-end-summary.json",
+          "sha256": "48c5f76795f61d52536f6441179054f6a1d717edcad8de82462892f82a42eb09"
+        },
+        "freeze": {
+          "label": "restocked-world",
+          "epoch": 1793002822.262859,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full/frozen/restocked-world.srm",
+          "sha256": "8a434a7a6ab905f29744e70f9205999483c7046ec2f5457e9ae9bdbb61f2a772",
+          "slot": 1,
+          "save_count": 103,
+          "baseline": "input",
+          "baseline_sha256": "874bc2c77f1183181760c3ca89f351400724aaeac243462933ce414834ef584d",
+          "status": "GET_STATUS PAUSED Snes9x,game,crc32=2d206bf7,frame=7973",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full/frozen/restocked-world-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full-reload",
+          "boot": {
+            "capture": "boot-0",
+            "regions": {
+              "location": "exact",
+              "inventory": "exact",
+              "characters": "exact",
+              "roster": "exact",
+              "joined": "exact",
+              "events": "exact",
+              "gold": "exact",
+              "names": "exact",
+              "techs": "exact",
+              "save_count": "exact"
+            },
+            "passed": true
+          },
+          "strict_compare_passed": true,
+          "qualified_items_and_gold_exact": true,
+          "result": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full-reload/reload-result.json",
+            "sha256": "db6a594383a4e655c2ccac5639cb8129cb8d145547b668a2273426944d154cf3"
+          }
+        },
+        "audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-shop-converted-full/actions.jsonl",
+            "sha256": "3c3840165728548a4953ab372e440253c432bb22c09e81be1ae2eddf2f5af928"
+          },
+          "start_frame": 604,
+          "end_frame": 5974,
+          "steps": 267,
+          "frames": 5370,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "e15a2a70fdeebef508144604bf86ef0eeda4e72e269f1232f88930972c5f6c91"
+        }
+      }
+    }
+  },
+  "q09": {
+    "classification": "confiscation-owner-history mismatch in roster-only native control",
+    "meaning": "0B6 is Lucca\u2019s gear-confiscated flag; the chest with owner character 2 clears it.",
+    "source_and_controls": [
+      {
+        "label": "source-snes",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave11-crono_gone/chrono_trigger.srm",
+        "sha256": "f76e3ee1d3688bfba81e12c70dd914bd7b4e3116f1d4463861d18db105aa15e5",
+        "events": {
+          "0xaf": 64,
+          "0xb5": 1,
+          "0xb6": 1,
+          "0xb7": 1,
+          "0xba": 1,
+          "0xc7": 1,
+          "0xc8": 2,
+          "0xc9": 3
+        },
+        "stash_events": "82681899856424998e653698",
+        "roster": "010203828105048380",
+        "ds_2137": null
+      },
+      {
+        "label": "native-original",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+        "events": {
+          "0xaf": 64,
+          "0xb5": 1,
+          "0xb6": 1,
+          "0xb7": 0,
+          "0xba": 1,
+          "0xc7": 1,
+          "0xc8": 5,
+          "0xc9": 2
+        },
+        "stash_events": "07200a100620081003200610",
+        "roster": "010502858104820380",
+        "ds_2137": 128
+      },
+      {
+        "label": "native-roster-control",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/native.sav",
+        "sha256": "ea200afc0a91320377bf3f23e3824608822038e0776162dc3f1e84cad25d2c82",
+        "events": {
+          "0xaf": 64,
+          "0xb5": 1,
+          "0xb6": 1,
+          "0xb7": 0,
+          "0xba": 1,
+          "0xc7": 1,
+          "0xc8": 5,
+          "0xc9": 2
+        },
+        "stash_events": "07200a100620081003200610",
+        "roster": "010203828105048380",
+        "ds_2137": 128
+      },
+      {
+        "label": "converted",
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/converted.sav",
+        "sha256": "50117a7cf7ce508d7c99674c1ff2585995833424c40778788f7a7e078105e8ae",
+        "events": {
+          "0xaf": 64,
+          "0xb5": 1,
+          "0xb6": 1,
+          "0xb7": 1,
+          "0xba": 1,
+          "0xc7": 1,
+          "0xc8": 2,
+          "0xc9": 3
+        },
+        "stash_events": "07200e100a200a1013200b10",
+        "roster": "010203828105048380",
+        "ds_2137": 128
+      }
+    ],
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "direct_0b6_writers": [
+      {
+        "script": "0x10d",
+        "script_sha256": "f26fb1ad9c2efebe59e992ee156d3b750613485d803f482032ec7bfd521f7b93",
+        "functions": [
+          [
+            8,
+            0
+          ]
+        ],
+        "offset": "0x5d1",
+        "bytes": "56 01 b6 00",
+        "kind": "write",
+        "detail": "= 01"
+      },
+      {
+        "script": "0x10f",
+        "script_sha256": "3048c8b82013d4d243a8bb1b849294fb5b8317db5bc9fb9b88daf40e430b6d17",
+        "functions": [
+          [
+            9,
+            1
+          ]
+        ],
+        "offset": "0x392",
+        "bytes": "56 00 b6 00",
+        "kind": "write",
+        "detail": "= 00"
+      },
+      {
+        "script": "0x116",
+        "script_sha256": "4463241937a0c295c9cbef7bf4e6fe3b52594eee1d8ebe8ebd99a0dd4622eca7",
+        "functions": [
+          [
+            6,
+            1
+          ]
+        ],
+        "offset": "0x2e4",
+        "bytes": "56 00 b6 00",
+        "kind": "write",
+        "detail": "= 00"
+      },
+      {
+        "script": "0x117",
+        "script_sha256": "a49371c2ea8812c683e0849836ddb6cd38f60568a2388f218ea990a6517f4ba0",
+        "functions": [
+          [
+            6,
+            1
+          ]
+        ],
+        "offset": "0x355",
+        "bytes": "56 00 b6 00",
+        "kind": "write",
+        "detail": "= 00"
+      }
+    ],
+    "script_location_bindings_shared_with_snes": {
+      "0x10d": [
+        "0x173"
+      ],
+      "0x10f": [
+        "0x175"
+      ],
+      "0x116": [
+        "0x1bb"
+      ],
+      "0x117": [
+        "0x1bc"
+      ]
+    },
+    "reader_search": {
+      "scripts": 645,
+      "function_spans": 33009,
+      "undecoded_spans": 25,
+      "direct_event_read_hits": 0,
+      "absolute_table_offset_b6_hits": 0,
+      "limitation": "25 spans do not fully decode; engine readers are not exhaustively traced.",
+      "full_record": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-static.json",
+        "sha256": "30178499b3b0509a31ced1d1fd58972ab2259cc6766ea475be945247fb43214a"
+      }
+    },
+    "owner_test": {
+      "script": "PS_BIN/Atel/Atel_0278.dat (0x116)",
+      "object": 6,
+      "function": 1,
+      "condition_offset": "0x2DF",
+      "condition": "event 0C8 == 02",
+      "clear_offset": "0x2E4"
+    },
+    "prior_native_later_clear": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/native-vsync",
+      "before": {
+        "label": "robo-guard-qualified-r2",
+        "frame": 52183,
+        "0B6": 1
+      },
+      "after": {
+        "label": "all-gear-r2",
+        "frame": 52838,
+        "0B6": 0
+      },
+      "owner_0C9": 2,
+      "captures": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/native-vsync/captures/robo-guard-qualified-r2/events.bin",
+          "sha256": "ffe87116ff5dbd5bd32649910f891ea8b361f23e382652e81092180973b56498"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/m18-replay2/q09/native-vsync/captures/all-gear-r2/events.bin",
+          "sha256": "6dc1a2fd69500a479fb5e476cb2c3e3069c13be1760a99cc3d915e69afdb221c"
+        }
+      ]
+    },
+    "planner_review": {
+      "campaign_story": "Carries 0C7..0C9 unchanged from source.",
+      "confiscation_stash": "Translates only 0BB..0C6 and DS weapon/accessory block at 216D..2178.",
+      "blackbird_latch": "DS slot 2137 is 80 in both starting saves, separate from the owner predicate.",
+      "ds_history_and_sidecar": "Do not own or replace shared owner events 0C7..0C9."
+    },
+    "results": {
+      "v3-bird-native": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native",
+        "initial": {
+          "where": {
+            "map": "0x173",
+            "tuple": [
+              21,
+              10,
+              0
+            ],
+            "field_xy": [
+              21.5,
+              10.99609375
+            ],
+            "world_xy": null
+          },
+          "frame": 2224,
+          "events": {
+            "0xaf": 64,
+            "0xb5": 1,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0000-game-261026-020520.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/initial-summary.json",
+            "sha256": "893580cfe64ab086f234c8e6e528412ae5824af01af637426e8eca526d9f0810"
+          }
+        },
+        "gear1-restored": {
+          "where": {
+            "map": "0x1bc",
+            "tuple": [
+              8,
+              35,
+              0
+            ],
+            "field_xy": [
+              9.5,
+              39.49609375
+            ],
+            "world_xy": null
+          },
+          "frame": 7389,
+          "events": {
+            "0xaf": 96,
+            "0xb5": 1,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0001-game-261026-021052.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/gear1-restored-summary.json",
+            "sha256": "58c99de86abd9306f694c9be57940b873a55a0493297de8c333218fd8480b4cd"
+          }
+        },
+        "after-gear1": {
+          "where": {
+            "map": "0x171",
+            "tuple": [
+              35,
+              17,
+              1
+            ],
+            "field_xy": [
+              35.5,
+              17.93359375
+            ],
+            "world_xy": null
+          },
+          "frame": 8600,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0002-game-261026-021322.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/after-gear1-summary.json",
+            "sha256": "aaf6350b1cdf0cf92caa1a6b7bb3f2d443827ae371fbc53770e85fea4f54d6a6"
+          }
+        },
+        "post-first-fight": {
+          "where": {
+            "map": "0x171",
+            "tuple": [
+              35,
+              17,
+              1
+            ],
+            "field_xy": [
+              35.5,
+              17.875
+            ],
+            "world_xy": null
+          },
+          "frame": 16766,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0003-game-261026-022338.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/post-first-fight-summary.json",
+            "sha256": "860687e407505a4b32e5275f5b70a593fa985322d13165d30ef44fec83af70aa"
+          }
+        },
+        "mainhall-guards": {
+          "where": {
+            "map": "0x170",
+            "tuple": [
+              27,
+              16,
+              0
+            ],
+            "field_xy": [
+              27.5390625,
+              16.9765625
+            ],
+            "world_xy": null
+          },
+          "frame": 27163,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0004-game-261026-023321.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/mainhall-guards-summary.json",
+            "sha256": "4bf4906d5f9a1cc834fa1c53dacb148cbd05c16d2b49b333f8b0c70ef90c5023"
+          }
+        },
+        "gear2-fight-end": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              26,
+              0
+            ],
+            "field_xy": [
+              56.4375,
+              26.37109375
+            ],
+            "world_xy": null
+          },
+          "frame": 31192,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0005-game-261026-023755.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/gear2-fight-end-summary.json",
+            "sha256": "94487963abd35f69ebbd6fad688d264e8a534eb13e51c658b9a2c853cfc10d38"
+          }
+        },
+        "pre-chest": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              24,
+              0
+            ],
+            "field_xy": [
+              55.4375,
+              22.6875
+            ],
+            "world_xy": null
+          },
+          "frame": 33506,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0007-game-261026-024142.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/pre-chest-summary.json",
+            "sha256": "3da778fc98bbc8936a92b13eb3c29363ea5748c967b19838b739edcb99d8e8f1"
+          }
+        },
+        "second-gear": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              24,
+              0
+            ],
+            "field_xy": [
+              55.4375,
+              21.8125
+            ],
+            "world_xy": null
+          },
+          "frame": 33957,
+          "events": {
+            "0xaf": 99,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0008-game-261026-024227.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/second-gear-summary.json",
+            "sha256": "e123969f2ce1234e5a85b96b52d2cfcae33c275979d6c7cc18b64ccecf980e0b"
+          }
+        },
+        "replay-end": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              24,
+              0
+            ],
+            "field_xy": [
+              55.4375,
+              21.8125
+            ],
+            "world_xy": null
+          },
+          "frame": 33957,
+          "events": {
+            "0xaf": 99,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0009-game-261026-024230.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/replay-end-summary.json",
+            "sha256": "ef1edd34333a073601d1544fefb8a6407db24d68f70e934f25098bb4d2c012a4"
+          }
+        },
+        "cell-save-end": {
+          "where": {
+            "map": "0x173",
+            "tuple": [
+              21,
+              10,
+              2
+            ],
+            "field_xy": [
+              21.5,
+              10.99609375
+            ],
+            "world_xy": null
+          },
+          "frame": 40964,
+          "events": {
+            "0xaf": 99,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 5,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/screenshots/0015-game-261026-025418.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/cell-save-end-summary.json",
+            "sha256": "02652fcf5959d296b1274338fefbb674dc2f55413ed15f43849d82cd909cabe2"
+          }
+        },
+        "audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/actions.jsonl",
+            "sha256": "3c40ac1f42b6bac4328c44f482b909c79ce579d5881cf31d8db37df055de2b23"
+          },
+          "start_frame": 0,
+          "end_frame": 33957,
+          "steps": 1556,
+          "frames": 33957,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "89dabd5f09062eb5628d0a03d9cfd7039ed563704c90d7797a3d64b81c1a5fa9"
+        },
+        "freeze": {
+          "label": "two-gear-cell",
+          "epoch": 1793004859.8826702,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/frozen/two-gear-cell.sav",
+          "sha256": "11bef4c88a1f5baf1aa31f61e3a6f97cea33de12cf14d133466498bda3c727c5",
+          "slot": 1,
+          "save_count": 99,
+          "baseline": "input",
+          "baseline_sha256": "ea200afc0a91320377bf3f23e3824608822038e0776162dc3f1e84cad25d2c82",
+          "status": "GET_STATUS PAUSED melonDS DS,game,crc32=c2004ce1,frame=40964",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/frozen/two-gear-cell-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-native-reload",
+          "boot": {
+            "capture": "boot-1",
+            "regions": {
+              "events": "exact",
+              "locals": "exact",
+              "location_primary": "exact",
+              "location_secondary": "exact",
+              "location_tertiary": "unexpected_differences",
+              "roster_joined": "exact",
+              "inventory": "exact",
+              "gold": "exact",
+              "characters": "unexpected_differences",
+              "names": "exact",
+              "techs": "exact"
+            },
+            "passed": false
+          },
+          "strict_compare_passed": false,
+          "result": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-native-reload/reload-result.json",
+            "sha256": "e02d0c8bf53252f291db73189dfccb60ca5272b5ee75dea56277aad7ce07492e"
+          },
+          "event_0B6": 1,
+          "regions": [
+            {
+              "name": "events",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "locals",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "location_primary",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "location_secondary",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "location_tertiary",
+              "passed": false,
+              "actual_differences": [
+                {
+                  "offset": 2,
+                  "saved": 25,
+                  "runtime": 21
+                },
+                {
+                  "offset": 3,
+                  "saved": 11,
+                  "runtime": 10
+                },
+                {
+                  "offset": 4,
+                  "saved": 4,
+                  "runtime": 2
+                }
+              ]
+            },
+            {
+              "name": "roster_joined",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "inventory",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "gold",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "characters",
+              "passed": false,
+              "actual_differences": [
+                {
+                  "offset": 7,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 26,
+                  "saved": 153,
+                  "runtime": 0
+                },
+                {
+                  "offset": 27,
+                  "saved": 119,
+                  "runtime": 0
+                },
+                {
+                  "offset": 94,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 95,
+                  "saved": 85,
+                  "runtime": 0
+                },
+                {
+                  "offset": 103,
+                  "saved": 134,
+                  "runtime": 0
+                },
+                {
+                  "offset": 122,
+                  "saved": 146,
+                  "runtime": 0
+                },
+                {
+                  "offset": 123,
+                  "saved": 23,
+                  "runtime": 0
+                }
+              ]
+            },
+            {
+              "name": "names",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "techs",
+              "passed": true,
+              "actual_differences": []
+            }
+          ]
+        },
+        "cell_replay_audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-native/actions.jsonl",
+            "sha256": "3c40ac1f42b6bac4328c44f482b909c79ce579d5881cf31d8db37df055de2b23"
+          },
+          "start_frame": 0,
+          "end_frame": 40964,
+          "steps": 1939,
+          "frames": 40964,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "49ec977bab614fd84ffbae6884d208b3fdf65ab8ed7d0edea7a6026d7ff28dd4"
+        },
+        "qualified_event_exact": true
+      },
+      "v3-bird-owner-lucca": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca",
+        "initial": {
+          "where": {
+            "map": "0x173",
+            "tuple": [
+              21,
+              10,
+              0
+            ],
+            "field_xy": [
+              21.5,
+              10.99609375
+            ],
+            "world_xy": null
+          },
+          "frame": 2224,
+          "events": {
+            "0xaf": 64,
+            "0xb5": 1,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0000-game-261026-020520.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/initial-summary.json",
+            "sha256": "11a4fa7e1f7353acd37dffde1cd9e1c859e83ff4bc628a2ced7cf999d46f205b"
+          }
+        },
+        "gear1-restored": {
+          "where": {
+            "map": "0x1bc",
+            "tuple": [
+              8,
+              35,
+              0
+            ],
+            "field_xy": [
+              9.5,
+              39.49609375
+            ],
+            "world_xy": null
+          },
+          "frame": 7389,
+          "events": {
+            "0xaf": 96,
+            "0xb5": 1,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0001-game-261026-021057.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/gear1-restored-summary.json",
+            "sha256": "43d09e78b02e984f11374f4a8af1aabf8ccbc0b13252e2fcf67d0cd448988844"
+          }
+        },
+        "after-gear1": {
+          "where": {
+            "map": "0x171",
+            "tuple": [
+              35,
+              17,
+              1
+            ],
+            "field_xy": [
+              35.5,
+              17.93359375
+            ],
+            "world_xy": null
+          },
+          "frame": 8600,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0002-game-261026-021326.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/after-gear1-summary.json",
+            "sha256": "853eb53eeb0835cc3fbc37711d689d0a61a58fe29d31b7128f74156bed66e058"
+          }
+        },
+        "post-first-fight": {
+          "where": {
+            "map": "0x171",
+            "tuple": [
+              35,
+              17,
+              1
+            ],
+            "field_xy": [
+              35.5,
+              17.875
+            ],
+            "world_xy": null
+          },
+          "frame": 16766,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0003-game-261026-022340.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/post-first-fight-summary.json",
+            "sha256": "d6c078eb206d98cd2afe9b68e821266c2e6fc7eee3f4ae9a0d70b5d3c8813346"
+          }
+        },
+        "mainhall-guards": {
+          "where": {
+            "map": "0x170",
+            "tuple": [
+              27,
+              16,
+              0
+            ],
+            "field_xy": [
+              27.5390625,
+              16.9765625
+            ],
+            "world_xy": null
+          },
+          "frame": 27163,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0004-game-261026-023327.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/mainhall-guards-summary.json",
+            "sha256": "e1c2764f4b028b5e561e89a07b1cfbbf142d2c83aac6486a45b69ba3a93ea21c"
+          }
+        },
+        "gear2-fight-end": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              26,
+              0
+            ],
+            "field_xy": [
+              56.4375,
+              26.37109375
+            ],
+            "world_xy": null
+          },
+          "frame": 31192,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0005-game-261026-023801.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/gear2-fight-end-summary.json",
+            "sha256": "678314974933d09d67f11cc51d7eb09359ddfeaf2938851cb4d7a6a93c00775a"
+          }
+        },
+        "pre-chest": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              24,
+              0
+            ],
+            "field_xy": [
+              55.4375,
+              22.6875
+            ],
+            "world_xy": null
+          },
+          "frame": 33506,
+          "events": {
+            "0xaf": 97,
+            "0xb5": 0,
+            "0xb6": 1,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0007-game-261026-024145.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/pre-chest-summary.json",
+            "sha256": "506d0f3d5459a4f40909cd9f68ad29e8e913f5a1c7c2cc9a10ce347e953707ae"
+          }
+        },
+        "second-gear": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              24,
+              0
+            ],
+            "field_xy": [
+              55.4375,
+              21.8125
+            ],
+            "world_xy": null
+          },
+          "frame": 33957,
+          "events": {
+            "0xaf": 99,
+            "0xb5": 0,
+            "0xb6": 0,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0008-game-261026-024232.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/second-gear-summary.json",
+            "sha256": "1c09108be92240116cdc10f6441b0b66821cabe794a40ec19778faa8530b693e"
+          }
+        },
+        "replay-end": {
+          "where": {
+            "map": "0x1bb",
+            "tuple": [
+              56,
+              24,
+              0
+            ],
+            "field_xy": [
+              55.4375,
+              21.8125
+            ],
+            "world_xy": null
+          },
+          "frame": 33957,
+          "events": {
+            "0xaf": 99,
+            "0xb5": 0,
+            "0xb6": 0,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0009-game-261026-024234.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/replay-end-summary.json",
+            "sha256": "bfb0c2bb9b5ed02384a982ce1846f02c62d4db6c14b10e5774aa73e3c0ae6e97"
+          }
+        },
+        "cell-save-end": {
+          "where": {
+            "map": "0x170",
+            "tuple": [
+              20,
+              28,
+              2
+            ],
+            "field_xy": [
+              20.3125,
+              28.3125
+            ],
+            "world_xy": null
+          },
+          "frame": 40964,
+          "events": {
+            "0xaf": 99,
+            "0xb5": 0,
+            "0xb6": 0,
+            "0xb7": 0,
+            "0xc7": 1,
+            "0xc8": 2,
+            "0xc9": 2
+          },
+          "shot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/screenshots/0015-game-261026-025525.png",
+          "record": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/cell-save-end-summary.json",
+            "sha256": "697de9da11d97df620985802f513ebe9a2605317629d37d0bca107171e0c58b6"
+          }
+        },
+        "audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/actions.jsonl",
+            "sha256": "5bc37584eff02641f814f16be5a0b58578c9ffd756fe4e0742a84d5996a7f5fd"
+          },
+          "start_frame": 0,
+          "end_frame": 33957,
+          "steps": 1556,
+          "frames": 33957,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "89dabd5f09062eb5628d0a03d9cfd7039ed563704c90d7797a3d64b81c1a5fa9"
+        },
+        "freeze": {
+          "label": "two-gear-cell",
+          "epoch": 1793005233.386921,
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/frozen/two-gear-cell.sav",
+          "sha256": "099f802faa0b9b183495475b10debdab0f2cf9fbe8bd2e6f06b199574f3ab45b",
+          "slot": 1,
+          "save_count": 99,
+          "baseline": "input",
+          "baseline_sha256": "6ad977836ec46977a8c42063b6e7b4c5e292613b136c699e19bc544ee3882b08",
+          "status": "GET_STATUS PAUSED melonDS DS,game,crc32=c2004ce1,frame=42784",
+          "inputs": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/frozen/two-gear-cell-inputs.jsonl"
+        },
+        "reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-owner-lucca-reload",
+          "boot": {
+            "capture": "boot-1",
+            "regions": {
+              "events": "exact",
+              "locals": "exact",
+              "location_primary": "exact",
+              "location_secondary": "exact",
+              "location_tertiary": "unexpected_differences",
+              "roster_joined": "exact",
+              "inventory": "exact",
+              "gold": "exact",
+              "characters": "unexpected_differences",
+              "names": "exact",
+              "techs": "exact"
+            },
+            "passed": false
+          },
+          "strict_compare_passed": false,
+          "result": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-owner-lucca-reload/reload-result.json",
+            "sha256": "6819323a17d9c7697ef8d1ed30f34d1b4c59742643406089ed6c49dcd114fc1a"
+          },
+          "event_0B6": 0,
+          "regions": [
+            {
+              "name": "events",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "locals",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "location_primary",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "location_secondary",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "location_tertiary",
+              "passed": false,
+              "actual_differences": [
+                {
+                  "offset": 2,
+                  "saved": 25,
+                  "runtime": 21
+                },
+                {
+                  "offset": 3,
+                  "saved": 11,
+                  "runtime": 10
+                },
+                {
+                  "offset": 4,
+                  "saved": 4,
+                  "runtime": 2
+                }
+              ]
+            },
+            {
+              "name": "roster_joined",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "inventory",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "gold",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "characters",
+              "passed": false,
+              "actual_differences": [
+                {
+                  "offset": 7,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 26,
+                  "saved": 153,
+                  "runtime": 0
+                },
+                {
+                  "offset": 27,
+                  "saved": 119,
+                  "runtime": 0
+                },
+                {
+                  "offset": 94,
+                  "saved": 104,
+                  "runtime": 0
+                },
+                {
+                  "offset": 95,
+                  "saved": 85,
+                  "runtime": 0
+                },
+                {
+                  "offset": 103,
+                  "saved": 134,
+                  "runtime": 0
+                },
+                {
+                  "offset": 122,
+                  "saved": 146,
+                  "runtime": 0
+                },
+                {
+                  "offset": 123,
+                  "saved": 23,
+                  "runtime": 0
+                }
+              ]
+            },
+            {
+              "name": "names",
+              "passed": true,
+              "actual_differences": []
+            },
+            {
+              "name": "techs",
+              "passed": true,
+              "actual_differences": []
+            }
+          ]
+        },
+        "cell_replay_audit": {
+          "actions": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/actions.jsonl",
+            "sha256": "5bc37584eff02641f814f16be5a0b58578c9ffd756fe4e0742a84d5996a7f5fd"
+          },
+          "start_frame": 0,
+          "end_frame": 40964,
+          "steps": 1939,
+          "frames": 40964,
+          "gaps": [],
+          "end_reached": true,
+          "tokens_match_reference": true,
+          "tokens_sha256": "49ec977bab614fd84ffbae6884d208b3fdf65ab8ed7d0edea7a6026d7ff28dd4"
+        },
+        "qualified_event_exact": true,
+        "additional_save_inputs": {
+          "reason": "Identical continuation missed the cell entrance; freeze refused unchanged capped-count save. Ordinary route/nav and menu save completed the persistence check. No same-input endpoint claim.",
+          "logs": [
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-cell.log",
+              "sha256": "fee767d154b9e87c825e277dc4a41ed83ac219733d6e847158c0f455b6e33657"
+            },
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-route-cell.log",
+              "sha256": "f97476bd8d43b71238c315bc979a1bbcd2d84ba197cd88b2a0eec4df52c41d43"
+            },
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-nav-save.log",
+              "sha256": "e832093f9641623214bd09800a3d0b1294c010c2fcd5eea2bc10a462e44b3b1c"
+            },
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-save.log",
+              "sha256": "678e0e3aef98198028730527162979627b1bbc55e8d7355eb988da746d78c1c7"
+            },
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-menu-save.log",
+              "sha256": "f7f693416671176399df1ea80019135a456d70a4590ebdd0d298a84b5ca4bc0f"
+            },
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-menu-confirm.log",
+              "sha256": "28c57f264e7d11073262b95ced52228e7e14696cc3917e7dce0b7936236fe94a"
+            },
+            {
+              "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-bird-menu-saved.log",
+              "sha256": "84a0a3b0dba2b05f7a72d537c691cbfc50c5474fa41916f09c930a6729c16388"
+            }
+          ],
+          "confirmed_save": {
+            "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-bird-owner-lucca/confirmed-cell-save-summary.json",
+            "sha256": "b3549fab2022c78e55ce357e88968ad8ae54e66b715d81b8b3c1cea62dc1117d"
+          }
+        }
+      }
+    },
+    "native_frozen_bytes_match_m18r2": true
+  },
+  "t0": {
+    "ruff": {
+      "exit_code": 0,
+      "log": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-t0-ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    "basedpyright": {
+      "exit_code": 0,
+      "log": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-t0-types.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      }
+    },
+    "xenon": {
+      "exit_code": 0,
+      "log": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-t0-complexity.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "pytest_private": {
+      "exit_code": 0,
+      "passed": 4220,
+      "skipped": 5,
+      "coverage_percent": 100,
+      "data_root": "/Users/auro/code/chrono_trigger_transfer/local-data",
+      "log": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-t0-private.log",
+        "sha256": "7d14c68edd2eddb5e87b401e40b6099dbd6aa2c906e8b88664510433fee2400d"
+      }
+    },
+    "pytest_absent": {
+      "exit_code": 0,
+      "passed": 2913,
+      "skipped": 1312,
+      "coverage_percent": 100,
+      "data_root": "/nonexistent",
+      "log": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-t0-absent.log",
+        "sha256": "ea386ea5682247483362a479d9cf2520a121fa919730ce996c64184e7dbedcd0"
+      }
+    },
+    "release_check": {
+      "run": false,
+      "reason": "Evidence-only changes; conversion code and frozen cases unchanged."
+    },
+    "execution_record": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-t0-results.json",
+      "sha256": "c03b1c0c9dec3ba7cdb8123406cdd7ff9de2086f59f7f632602a24bfa97b0f22"
+    }
+  },
+  "recovery": {
+    "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/recovery-stop.json",
+    "sha256": "c8db664d6a2334c64c2ada7986b2da2eeb5c49ea7d12ad4f3078f64b40fc8581"
+  },
+  "excluded_attempts": [
+    {
+      "paths": [
+        "bird-native",
+        "bird-owner-lucca",
+        "bird-native-r2",
+        "bird-owner-lucca-r2"
+      ],
+      "reason": "Synthetic rearmed second chest (0AF bit 1 cleared), not primary original-input proof."
+    },
+    {
+      "paths": [
+        "native-low-cap",
+        "converted-full-cap",
+        "native-low-cap-r2",
+        "converted-full-cap-r2",
+        "native-count-only"
+      ],
+      "reason": "Exploratory Full Tonic/Heal controls; final reciprocal controls target only Full Tonic/Shelter."
+    },
+    {
+      "paths": [
+        "native-tonic-count",
+        "native-both-counts"
+      ],
+      "reason": "Replay driver interrupted during recovery; incomplete."
+    },
+    {
+      "paths": [
+        "v3-shop-freeze.log",
+        "shop-r2-save.log"
+      ],
+      "reason": "Attempted menu save did not advance count; freeze correctly refused. Later confirmed saves supersede these."
+    },
+    {
+      "paths": [
+        "v3-shop-reload.log"
+      ],
+      "reason": "Original driver retained already-exited emulator PIDs as zombies; ports free. Reload retry verifies actual exit and reaps its own children."
+    },
+    {
+      "paths": [
+        "v3-bird-native-reload",
+        "v4-bird-reload.log"
+      ],
+      "reason": "Readiness assertion did not stop the shell from starting native reload before edited lane stopped; edited lane had no frozen save yet. Retained. Both final reloads were rerun only after harness shutdown and all ten ports were confirmed free."
+    }
+  ],
+  "reproduction": {
+    "working_directory": "/Users/auro/.t3/worktrees/chrono_trigger_transfer/t3-03625588",
+    "setup": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3.py setup",
+    "replay": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3.py all",
+    "scripts": [
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3.py",
+        "sha256": "5247380975e59accbad9f8fbd46a5c61fdc782167cccd198d02115213534b076"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-drive.py",
+        "sha256": "c9cee328bef42b10045134a3ba276c421b1312cb0a2c33d29621476fefe7a514"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-reload.py",
+        "sha256": "09931ddc8df381a6e2cd0bb3ff94788bd66cdc9da382b169c30fda8d3194fd76"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-static.py",
+        "sha256": "b755c6242f87dfc6438e515910a54ff39610cc2d11ef89eed9cc80e4ff69ccb6"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-q07-source.py",
+        "sha256": "a9b4797bbac0a7f18e9ac6aab8f8ad3082884b6c8379730d89f2338e6780c9d7"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/build-data.py",
+        "sha256": "a5510765056e1fbc53594c365fadb3eca2f09b529bc5f316cadcefd0d6e6449d"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v3-cell.py",
+        "sha256": "b7e8162b017a5227b2fa7511d5908df0917e12e01adf663b1845151afec81591"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-build-data.py",
+        "sha256": "221a694598717c4d65ef573397175e41eafd6537e1e19fe53aefc0d3a75d8610"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-reload.py",
+        "sha256": "701288dc13cc2cb3e01c5a183894fec5915cb462e9fee8eeabbb393292178c01"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-stop-leftovers.py",
+        "sha256": "653e9fb52d6446e823f76a4f5a70b0ff7913689a784821d13083287fe2d47acc"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-confirm-and-stop.py",
+        "sha256": "33f95261a6d37ba30319266bf24a4414ee5a31ab7ebfd6d74e10bab6958338b8"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-final-reloads.py",
+        "sha256": "b8697cdcfb88b5ddbb08be157b08eebf096f2ecf5f9e067d7460ea754c0b8808"
+      }
+    ],
+    "note": "Session directories are immutable evidence. For another run, change the session prefix, retain all previous attempts, and use only free assigned ports."
+  },
+  "limitations": [
+    "These experiments do not complete the full M18 routes.",
+    "Roster-only matching after confiscation does not match stash owners or confiscated gear.",
+    "No independent native DS run choosing the target party before confiscation was newly played.",
+    "This is not an exhaustive engine-reader analysis or broad statistical RNG study."
+  ],
+  "prior_worktree": "/Users/auro/.t3/worktrees/chrono_trigger_transfer/t3-64191d5e",
+  "recovery_current_turn": {
+    "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-recovery-stop.json",
+    "sha256": "e1ded37c296e90e0729af155230344aa961400c746b338b198ec737af0532bca"
+  },
+  "final_session_status": {
+    "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/div/v4-final-session-status.json",
+    "sha256": "c2a0fc36ae244f7323e917e92c887dca02daf7aededa38c6db86fc4677d59eb3"
+  }
+}

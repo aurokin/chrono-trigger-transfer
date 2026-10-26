@@ -52,6 +52,7 @@ and dated evidence have separate homes.
 - [M18 native replay](implementation/m18-native-replay-validation.md): identical-input segments for #5, #6, #7 and #9; full-route replay remains unverified.
 - [M18 matched-party full replay](implementation/m18-full-replay-validation.md): all four routes remain incomplete; retained checkpoints, synchronization and unresolved differences.
 - [Time Egg divergence](implementation/time-egg-divergence-validation.md): party-controlled Gaspar replay, award predicates, native recovery and both conversion directions.
+- [M18 divergence causes](implementation/m18-divergence-validation.md): Blackbird chest ownership and inventory-capacity effects on the restock replay.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Optional title New Game+ unlock](implementation/title-unlock-validation.md) — opt-in ownership, source proofs and native/runtime checks.
 - [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 candidate.

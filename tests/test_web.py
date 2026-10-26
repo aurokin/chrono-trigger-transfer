@@ -219,7 +219,11 @@ def test_empty_party_and_capped_timer() -> None:
 
 
 @pytest.mark.parametrize(
-    ("raw", "name"), [(b"", "bad"), (bytes(8192), "broken.dsv"), (bytes(32768), "wrong.sav")]
+    ("raw", "name"),
+    [(b"", "bad"), (bytes(8192), "broken.dsv"), (bytes(32768), "wrong.sav")],
+    # Short IDs: pytest exports the test ID in an environment variable, which
+    # Windows limits to 32,767 characters.
+    ids=["empty", "zeroed-dsv", "zeroed-sav"],
 )
 def test_inspect_rejects_non_save(raw: bytes, name: str) -> None:
     assert web.inspect(raw, name)["ok"] is False

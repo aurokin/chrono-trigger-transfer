@@ -181,6 +181,7 @@ def test_name_refusals_have_actionable_message_and_separate_detail(reverse: bool
         bad = patch(save("ds-raw", 0), {ds.NAME_OFFSET: 0x81, ds.NAME_OFFSET + 1: 0})
         source = _selected(bad.raw, "ds-raw")
         target = _selected(japanese_save(), "snes-raw")
+        target["version"] = "japan"
     else:
         source = _selected(japanese_save(name="いロノ"), "snes-raw")
         bad = patch(save("ds-raw", 0), {ds.NAME_OFFSET: 0x81, ds.NAME_OFFSET + 1: 0})
@@ -785,6 +786,19 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
         args += ["--target-profile", "chrono_trigger.snes.default"]
     assert main(args) == 0
     assert cli_output.read_bytes() == output
+
+
+def test_destination_guard_refusal_names_destination_over_source_clue() -> None:
+    bad_source = patch(save("ds-raw", 0), {ds.NAME_OFFSET: 0x81, ds.NAME_OFFSET + 1: 0})
+    result = web.convert(
+        _selected(bad_source.raw, "ds-raw"),
+        _selected(japanese_save(name="いロノ"), "snes-raw"),
+    )
+    assert result["ok"] is False, result
+    assert result["role"] == "destination" and result["platform"] == "snes"
+    assert result["suggestedVersion"] == "japan"
+    signals = cast(list[dict[str, object]], result["versionSignals"])
+    assert any(signal["role"] == "source" for signal in signals)
 
 
 def test_version_clues_do_not_override_checksum_refusal() -> None:

@@ -600,6 +600,20 @@ def _version_refusal(signal: dict[str, object]) -> str:
     )
 
 
+def _causing_signal(detail: str, name_signals: list[dict[str, object]]) -> dict[str, object]:
+    """Prefer the SNES destination clue when its name guard is what refused.
+
+    A source name clue only warns, so reporting it would describe the wrong file.
+    """
+
+    if "destination names cannot be read" in detail:
+        return next(
+            (s for s in name_signals if s["role"] == "destination" and s["platform"] == "snes"),
+            name_signals[0],
+        )
+    return name_signals[0]
+
+
 def _failure(
     detail: str,
     signals: list[dict[str, object]],
@@ -607,7 +621,7 @@ def _failure(
     concrete = _refusal(detail)
     name_signals = [s for s in signals if s["reason"] == "name_encoding"]
     if concrete is None and name_signals:
-        signal = name_signals[0]
+        signal = _causing_signal(detail, name_signals)
         return {
             "ok": False,
             "error": _version_refusal(signal),

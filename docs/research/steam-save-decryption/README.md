@@ -1,5 +1,8 @@
 # Steam Archive Research — Deferred
 
+**Current M37 work:** see the [outer container validation](../../implementation/steam-container-validation.md).
+The archive account below is historical; native controls are pending herb availability.
+
 Steam is a supporting research corpus, not a supported conversion format or an
 active delivery track. The current product is SNES ↔ DS transport; the PC (Steam)
 release is a candidate for later work under

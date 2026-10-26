@@ -167,3 +167,13 @@ Evidence has distinct roles: tests check code contracts, offline checks reproduc
 frozen byte comparisons, static traces settle byte meanings, and played routes
 establish observed behavior. The [evidence guide](../implementation/evidence-guide.md)
 leads to the detailed records.
+
+## Steam container research (M37, October 25)
+
+The experimental outer container derives its tables from the owner's pinned Steam
+executable at runtime and round-trips all 46 archived files exactly. Strict
+slot/meta framing is validated; common's transform remains unverified. No Steam
+payload writes or CLI integration are available. Native controls await the lead
+releasing herb for Steam use; no game started. Chrono Trigger's Cloud setting
+remains off after the refused probe and needs restoration when UI work is permitted.
+See [validation](../implementation/steam-container-validation.md).

@@ -1,0 +1,530 @@
+{
+  "milestone": "M37",
+  "date": "2026-10-25",
+  "status": "Part A complete; Part B pending herb availability",
+  "module": "src/saveconv/games/chrono_trigger/adapters/steam_container.py",
+  "executable": {
+    "steam_build_id": "11890051",
+    "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "key_handling": "Derived only in memory from owner-supplied executable; no tables or seed distributed"
+  },
+  "archive": [
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/01_millenialfair.bin",
+      "sha256": "ed5acc0cd25e99c9f077f8088d44c0c04cfba0e2b42f4b4a50ec16886732e919",
+      "encrypted_size": 7896,
+      "transformed_sha256": "e624d9f1beba16b397eccaccadf03c25eb549a140d733bb6d74024849ad8d15c",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/02_thequeenreturns.bin",
+      "sha256": "88ef8e475ca1090aacfb8ccdb646b1dff15d175c938dca60678f17498715e60a",
+      "encrypted_size": 7896,
+      "transformed_sha256": "b3455cd02db7fc8f4b8a9ef99e2b814182bf1779bd7de44572f846f65c1a1c29",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/03_avanishedprincess.bin",
+      "sha256": "b0c893edd326e2c96f6184b58669177e0f517a8155c3f4d5413397eb1987ffba",
+      "encrypted_size": 7896,
+      "transformed_sha256": "1d31b5282fee739da3c3c6b82aa19a9004e570ce1c8ac8cd9d3cc9637d5beceb",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/04_homecoming.bin",
+      "sha256": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a",
+      "encrypted_size": 7896,
+      "transformed_sha256": "d49961b650cee102cdcb04e39ca4e380d04e2d924f39366ed42a9d40688ee589",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/05_thetrial.bin",
+      "sha256": "67fc7d683ea4016b98d168e78d5064ecdfe39e716dd896f8e1f777ef323ac76c",
+      "encrypted_size": 7896,
+      "transformed_sha256": "a159efa2fbc0c02e7d1a95330aed2dde3a8ae94e4defcb4b8385fc8a9d382ce8",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/06_beyondtheruins.bin",
+      "sha256": "21661dc23a55937d8beb9e6d2d8221f0a6a7624223c8d597e53b57f0785f0e66",
+      "encrypted_size": 7896,
+      "transformed_sha256": "f13d932380df6bd67662c7401d7e966b856ae1a126acbfbbb6bbb476191486d4",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/07_beyondtheruins2.bin",
+      "sha256": "f9bd44eae754d012389739816daf686766dcbd1115c65e3c5c92fbc6e2e422f7",
+      "encrypted_size": 7896,
+      "transformed_sha256": "d3e177122d1258965040fbb87ef43b539516f19e2f9a147a0dbf052a3be4de4a",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/08_thederelictfactory.bin",
+      "sha256": "27fed47e5ad5a550219d16b7a1f87d6ecd707b70545116fbeab8bb2b3c35a8a6",
+      "encrypted_size": 7896,
+      "transformed_sha256": "1e168b6a88530ab21f92c680afcdacd2d64be94d3c1431ca9675f08a3f656c3a",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/09_theendoftime.bin",
+      "sha256": "819ab47917e2f5c9e6151683fa3151afa9361183240dbd102ccc723ae477d92f",
+      "encrypted_size": 7896,
+      "transformed_sha256": "9aa26b079438092ee5b0e0d33bb1d7d0677925e7d9e1cdc91d2fe7ddfec28bb4",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/10_fiendishfolk.bin",
+      "sha256": "c22d6a1fca54ac94a4220917695fd437990e66527d9e3cfed33ddc97fb053b7c",
+      "encrypted_size": 7896,
+      "transformed_sha256": "5b14ebf17254d529c3c40ff8e39c2b07eb6929fc4dcd05aebdb0f6cfa4c2b67f",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/11_theheroappears.bin",
+      "sha256": "e7a13dd6398c257b3242756ba5dcb7ba8afbc37f08078108f9fbd789590f0638",
+      "encrypted_size": 7896,
+      "transformed_sha256": "f70f0045e7b22c54d0c880278848420965030122ea4e5dbda1c484769495c6f4",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/12_tataandthefrog.bin",
+      "sha256": "0ce96c1b229b62746745e850706b0df43441107c984dee1bb17bf0c47ee31eae",
+      "encrypted_size": 7896,
+      "transformed_sha256": "21e57052c9603fc6dee149c7362cfd5a0004849fc9e8c462f4995a26c2576236",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/13_therareredrock.bin",
+      "sha256": "eff5fb01732040628ebcbd2733dc197a739c7209d0a52482835c6962ffb66261",
+      "encrypted_size": 7896,
+      "transformed_sha256": "b32137b23c29428259fc06a2d35f39079cb128fa28e2f39e2878362fab3efc4b",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+      "sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+      "encrypted_size": 7896,
+      "transformed_sha256": "29688eb0688f8050ccb5a747189716022f2707873896544918a3de0f50ab444e",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+      "sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+      "encrypted_size": 7896,
+      "transformed_sha256": "f844c482326ccd91a6854002c004c9a4d2e4fc6c36e11f484737734a5fdd4aef",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+      "sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+      "encrypted_size": 7896,
+      "transformed_sha256": "65682d13d5bbace73771f2d8526d4d1018facc35dfefef3b2aada8e4e0deee48",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/17_thefiendlordskeep2.bin",
+      "sha256": "58532990774f1bad3110312f671fda9e51027ef38dd592eaaa169e02e49144af",
+      "encrypted_size": 7896,
+      "transformed_sha256": "59ca2109bc20c51e8ec2156a78d4e9380d72fd6a8a1d1284068e7958ed156dd8",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/18_forwardtothepast.bin",
+      "sha256": "6c8e1b61a15da59113b38bc43a1b4e8731a068a3dbb7c9873738da1e40299b7f",
+      "encrypted_size": 7896,
+      "transformed_sha256": "6e1ef6ac8ee77897d81f55318ad5e54c2b3f92c28625c682fa2d79ce8a5f9e75",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/19_unnaturalselection.bin",
+      "sha256": "c79f3f0e8669142bdc65a2ebd8461bb6c5aecb08a51d76d73b57f43a201ae84b",
+      "encrypted_size": 7896,
+      "transformed_sha256": "4b87524c587ec56b302e7bb043d02de48fde620b20d656385471b6f518691d80",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/20_unnaturalselection2.bin",
+      "sha256": "43723d9a53e7d08ee54cbd5c2d4b7a366dec68331999e3a87b1c2096dd8bf745",
+      "encrypted_size": 7896,
+      "transformed_sha256": "50bdd39e8bacf645920e2932796a760b7ae8c84d4558a0240629443c5a6f58e2",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/21_themagickingdom.bin",
+      "sha256": "41e09336515b03b375a56003fa2e20f6cd4c6f221d8a9ac853a214c4314cb867",
+      "encrypted_size": 7896,
+      "transformed_sha256": "6630e585d50bfb58a950164a02b02e3a6dbba69313dc4aca0c4bdf6f3b199fe9",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/22_tobreaktheseal.bin",
+      "sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+      "encrypted_size": 7896,
+      "transformed_sha256": "7b7e22158c04079077b431ab838477d7bb2166d44cee82a49eb6ca30746821c0",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/23_theguruofwoe.bin",
+      "sha256": "347d016ffc26db3b381cf9b1031e8a519e6c3088c98531dcda7ca4ac3b1e4a15",
+      "encrypted_size": 7896,
+      "transformed_sha256": "9c94a8983d079c02527d20932f1be23e805e78503f20d5501ba4a1ed419abf36",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/24_whatliesbeyond.bin",
+      "sha256": "a46e73331e82dcf0c72da7cbed9fb9888a9aacf46ad4aa6fc6f7eb07b76035bb",
+      "encrypted_size": 7896,
+      "transformed_sha256": "8249a2f9bd9c0edb043cbf31eaf4fe656a888527a361773862a62a4ca17ade74",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/25_lavosbeckons.bin",
+      "sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099",
+      "encrypted_size": 7896,
+      "transformed_sha256": "d7999dad12cbca93214cfa2d4321a7b578751ef8e278b884bfdc0dd6a8437589",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/25x_lavosbeckons.bin",
+      "sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+      "encrypted_size": 7896,
+      "transformed_sha256": "f047774a812cad168bedffa3a48a0df8b18c652c93c18037882d0a0e99d5edd8",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+      "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+      "encrypted_size": 7896,
+      "transformed_sha256": "cc21a74a974551b52e2f8747235bb5a9bad5947b05b1dd413b4b56f3df86a4c3",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/26_thenewking_beforemagusfight.bin",
+      "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+      "encrypted_size": 7896,
+      "transformed_sha256": "a2062a8fbcd89987da530d724a41569d2e8ea22332670a42675ff67afb283d5f",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+      "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+      "encrypted_size": 7896,
+      "transformed_sha256": "8f8f71660fc1d32009a4699610727afda7aa033306d438ebb2bbb378f007c43f",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+      "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+      "encrypted_size": 7896,
+      "transformed_sha256": "f644451724ea5fb383a30e44829442358f97fefd6548e218fe33d47289d953d6",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour_beforeblackomen.bin",
+      "sha256": "d702a065e024b20d441be394ca46b5e1f686ee513d98e88618b592a2c2e6a43b",
+      "encrypted_size": 7896,
+      "transformed_sha256": "7bfd0e313fb54f892b4a627a616e0367d9ad39a3e53e425f054d2935e382365f",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+      "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+      "encrypted_size": 7896,
+      "transformed_sha256": "a2aa3a7f6039af08442a2948bc2779479b5caacd1e05d00ce722f9c29f7292a7",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X01_thedreamproject.bin",
+      "sha256": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8",
+      "encrypted_size": 7896,
+      "transformed_sha256": "c2f948a328c4f2d22451ef1e658e41cd6c3a610fd4a913d631e9d9853292d1b6",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X02_thesuccessorofguardia.bin",
+      "sha256": "22163e9f2595b66c3c7dc56206d7c706a604d2f7530329e2ae88600bd0d9a040",
+      "encrypted_size": 7896,
+      "transformed_sha256": "3b33d3abaea0b5de412c2fed9c43523cf59d194975f639cd036d7e866609ba4a",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X03_goodnight.bin",
+      "sha256": "31cdbcf06004a6675896ec115972d2f33436a3bcd75243c73870117bc06d0e96",
+      "encrypted_size": 7896,
+      "transformed_sha256": "7dcf7da1239830e2ddc6a65f3e44e3dca2fbef653633c7e42ef21bf59362b6bb",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X04_thelegendaryhero.bin",
+      "sha256": "fa671b0ed3a77b5e695bd887adea9119e70e64ecf45430644bc99640b8e397b6",
+      "encrypted_size": 7896,
+      "transformed_sha256": "66df18755a635fb1b10617e62bb82147cdaa52daf7cf3ddcd2120fdaa7b814c7",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X05_theunknownpast.bin",
+      "sha256": "1b7ffcb8ad60c964d769fec82e1f5cc8e08dc2b08502ecd59167f0a28ef5851d",
+      "encrypted_size": 7896,
+      "transformed_sha256": "6c715a83a383cfdd0e63ab3924a305e1527e5b624ff7ed7bb496f7f4a2a1dd4b",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X06_peopleofthetimes.bin",
+      "sha256": "41b36dc3299ab8b666ce3c1a20d06a9ed0b530a4fab92c5c60af71c4d8dde619",
+      "encrypted_size": 7896,
+      "transformed_sha256": "d2c682627d6e00553378492f4cb43d7f49c3e5848d9bd7156476c61b3ef1e754",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X07_theoath.bin",
+      "sha256": "5f96916acf8c63cdcd92c7cdbf431644ff01b9e5341267935c4c9c4ffa5b3382",
+      "encrypted_size": 7896,
+      "transformed_sha256": "eb450522d6cbbc267f7c365e40c6cb1e54d77ff473660d0f525548570f909e50",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X08_dinoage.bin",
+      "sha256": "bee8532affb6ccc409c52496a156099e46d25bf458aab64680448141bb7886a2",
+      "encrypted_size": 7896,
+      "transformed_sha256": "884aa983f7d2297345baf5eec474ba42106120857f403d2f850b37ca2d2ca5a2",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X09_whattheprophetseeks.bin",
+      "sha256": "08ec3675033b4c7982a4f4b7f88b778fb77ffa9e7e4442fca0eeedf07b401a36",
+      "encrypted_size": 7896,
+      "transformed_sha256": "33e3d6bd09deb37986b2ab3012dc6813c13a0a9f7af9fc47926ef8b3a30f98c6",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X10_memorylane.bin",
+      "sha256": "1a9871c191a745ae1d666acf9af3c114a232f4bfad1a95983cd51b3438b216af",
+      "encrypted_size": 7896,
+      "transformed_sha256": "c988816e30a1b963aefc34bb483bfa8066e53839fa91e93b286406c9c9f4b833",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X11_reunion.bin",
+      "sha256": "67e2d8ad6e52d945d35ee0ab42185a051645d20c950e87ed0d03dcf72d4c04a5",
+      "encrypted_size": 7896,
+      "transformed_sha256": "bfe77dec659e6a888e1d3aef24c5bc2a45a5f9fdd34b6e6bf17a8444517df811",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7882,
+      "padding_length": 2,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/X12_dreamsepilogue.bin",
+      "sha256": "10e34923019492da4614efe8023e3956607e7652e7d6f0482beb0fb258cfc770",
+      "encrypted_size": 7904,
+      "transformed_sha256": "9f1f7e085e7bc1e206291eb0e75544712deb592096759d928fb1ac3a7822261f",
+      "transform_roundtrip_exact": true,
+      "logical_length": 7889,
+      "padding_length": 3,
+      "framed_roundtrip_exact": true
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/common.bin",
+      "sha256": "7c3dda2275ff758b23a651c569b56c6a0cb3d6184216cedb656b0bfab7b13978",
+      "encrypted_size": 42,
+      "transformed_sha256": "82a561df82b62b1457a8160cd43c5080129d3cfa82f7ced57e54be837e97b53d",
+      "transform_roundtrip_exact": true,
+      "framing": "unverified; non-aligned body; strict parser refuses"
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/meta.bin",
+      "sha256": "cfe8098a46da8f0c3ef9b0b526cb6805ec9dfc398f136d253efa2487fb25820c",
+      "encrypted_size": 464,
+      "transformed_sha256": "e34db101a85655c287e7c8fe1de83f3aaa5a97dfbbcb8599ee6168a2dd463cad",
+      "transform_roundtrip_exact": true,
+      "logical_length": 447,
+      "padding_length": 5,
+      "framed_roundtrip_exact": true
+    }
+  ],
+  "checks": {
+    "ruff": {
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "exit_code": 0
+    },
+    "xenon": {
+      "exit_code": 0
+    },
+    "pytest_private": {
+      "exit_code": 0,
+      "passed": 4080,
+      "skipped": 5,
+      "line_branch_coverage_percent": 100
+    },
+    "pytest_without_private": {
+      "exit_code": 0,
+      "passed": 2817,
+      "skipped": 1268,
+      "line_branch_coverage_percent": 100
+    },
+    "release": {
+      "exit_code": 0,
+      "cases_pass": 1040,
+      "cases_fail": 0,
+      "unavailable": 0,
+      "passed": true,
+      "complete": true
+    }
+  },
+  "herb": {
+    "host": "auro@herb.home.arpa",
+    "prefix": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx",
+    "native_save_folder": null,
+    "original_user_tree_regular_files": 0,
+    "original_app_613830_userdata_save_files": 0,
+    "backup": "local-data/runtime-probe/versions-20261025/m37/original-prefix-user.tar.gz",
+    "backup_sha256": "880383065d314208667ff9a5b98b22bc50056bc220ddae03abb66328405f7c36",
+    "launch_attempts": 1,
+    "game_started": false,
+    "result": "Steam refused launch: another Steam session playing Control Ultimate Edition. Prompt canceled; owner suspended further Steam launches.",
+    "input_daemon_stopped": true,
+    "cloud_original": true,
+    "cloud_current": false,
+    "cleanup_pending": "Restore per-game Cloud when lead permits Steam UI work",
+    "evidence_root": "local-data/runtime-probe/versions-20261025/m37/",
+    "launch_refusal_screenshot": "local-data/runtime-probe/versions-20261025/m37/launched.png",
+    "pending_harness": "local-data/runtime-probe/versions-20261025/m37/native-herb.sh",
+    "pending_plan": "local-data/runtime-probe/versions-20261025/m37/native-plan.md"
+  },
+  "not_verified": [
+    "Native save folder path and controlled saves",
+    "meta/common/key.save changes",
+    "Native loading of unchanged roundtrip",
+    "One-byte edit acceptance or repair",
+    "Payload integrity or gameplay",
+    "Gold/time encoding and metadata indexing"
+  ]
+}

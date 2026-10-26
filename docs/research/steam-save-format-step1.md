@@ -1,6 +1,11 @@
 # Steam step 1 — payload map and feasibility
 
-**Update (Oct 25):** the owner's executable (Steam build 11890051, SHA-256 `8fe9d75e…`, in
+**M37 update (Oct 25):** the owner authorized runtime table extraction. The
+[outer container module](../implementation/steam-container-validation.md) now
+reproduces all archived transforms and exact ciphertext round trips; native
+controls remain pending herb availability. No payload writer is established.
+
+**Earlier update (Oct 25):** the owner's executable (Steam build 11890051, SHA-256 `8fe9d75e…`, in
 `data/version_assets.json`) is now local. With it the existing decrypt script reproduces all
 46 archived decryptions byte for byte, so fresh decryption is no longer blocked. The key
 handling, writer and test-host decisions below still stand.

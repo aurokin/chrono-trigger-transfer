@@ -150,3 +150,18 @@ Sessions, screenshots and output saves belong to
   converted directions, Japanese Robo dialogue/party UI and Arena introduction,
   native saves/fresh reloads, and all eight full name records exact after a played
   sidecar return. Boundaries and retained failed attempts: `data/ds_japan_validation.json`.
+
+## Steam container controls (M37, October 25)
+
+Pending: the owner suspended Steam launches until the lead releases herb.
+
+- Planned source: new native game on herb, pinned Steam build 11890051; no conversion.
+- Question: which slot/meta/common files change on first save, a controlled gold/item
+  change, and another slot? Does a freshly launched game accept an unchanged outer
+  decrypt/encrypt round trip and a single bounded gold edit in a scratch slot?
+- Method: back up the whole save folder (or record its absence) and copy the backup
+  locally before launch; disable per-game Cloud temporarily, preserve every snapshot
+  and screenshot under `local-data/runtime-probe/versions-20261025/m37/`. Use installed
+  input/screenshot tools only; restore original saves and Cloud after clean exit.
+- Pass: native load/control/save/fresh-reload, with file hashes and visible values;
+  record refusal or repair separately. Container byte checks alone do not pass gameplay.

@@ -313,6 +313,12 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   - [ ] **M37 Steam container and native controls.** Cipher from the user's executable,
     decrypt/encrypt round trips, framing; a herb harness and controlled native saves;
     what the game accepts (round-trip files, benign edits) and what meta/common need.
+    *Part A done (Oct 25):* runtime-derived cipher pinned to build 11890051; exact
+    transforms and ciphertext returns for all 44 archived slots, meta and common; strict
+    slot/meta length framing, common framing unverified
+    ([validation](../docs/implementation/steam-container-validation.md)). Native controls
+    on herb wait until a Steam game may run there; Chrono Trigger's Steam Cloud setting was
+    turned off before the hold and is to be restored.
   - [ ] **M38 Steam adapter, IR and writer.** Map the payload to the canonical IR; write one
     slot of an existing Steam save; sidecar for DS-only state the Steam port lacks.
   - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.

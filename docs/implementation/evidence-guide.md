@@ -307,3 +307,9 @@ instructions.
 The [research guide](../research/README.md) covers ROM/corpus investigations and
 deferred Steam work. [Fixture provenance](fixture-provenance.md) describes local
 inputs; the [test plan](test-plan.md) describes software checks and played results.
+
+## Steam container (M37)
+
+- [Outer container validation](steam-container-validation.md): executable-derived
+  transform and strict slot/meta framing; common and native controls remain
+  unverified. [Record](../../data/steam_container_validation.json).

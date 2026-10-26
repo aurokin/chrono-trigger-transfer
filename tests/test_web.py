@@ -24,6 +24,7 @@ def _selected(raw: bytes, fmt: StoryFormat, slot: int = 1) -> web.SelectedFile:
         "bytes": raw,
         "filename": "adventure.sav" if fmt == "ds-raw" else "adventure.srm",
         "slot": slot,
+        "version": "usa",
     }
 
 

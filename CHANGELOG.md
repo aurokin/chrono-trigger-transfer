@@ -2,6 +2,11 @@
 
 ## 1.0.0 — release candidate (October 24, 2026)
 
+- Add Japanese Super Famicom support with explicit SNES version selection, a
+  ROM-derived kana codec, same-language Japanese DS transfer, and reported name
+  fallback with exact sidecar returns for USA/EU DS. Omitted SNES version assumes
+  USA with a warning. Native corpus and runtime evidence are in M36.
+
 - Continue the shared Chrono Trigger campaign between SNES and Nintendo DS in
   either direction, from world-map and save-point saves through the final battle
   (`D6`), including a New Game+ playthrough. Patch one selected destination slot;

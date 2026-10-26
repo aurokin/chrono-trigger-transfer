@@ -24,7 +24,7 @@ from saveconv.games.chrono_trigger.adapters.ds_settings import (
     validate_settings_record,
     write_settings_checksum,
 )
-from saveconv.games.chrono_trigger.ds_names import encode_name
+from saveconv.games.chrono_trigger.ds_names import decode_name, encode_name
 from saveconv.games.chrono_trigger.writers.file_writes import validate_file_write
 
 
@@ -67,12 +67,19 @@ class DsSlotWriter:
         has_file_writes = any(write.space == "file" for write in plan.writes)
         if has_file_writes:
             validate_settings_record(raw_bytes)
+        retained = {feature.field for feature in plan.preserved_target_features}
         out = bytearray(raw_bytes)
         slot_base = ds_abs(target_slot, 0)
         for write in plan.writes:
             encoded = self._encode_write(write)
             start = (slot_base if write.space == "slot" else 0) + write.offset
             if write.space == "file" and raw_bytes[start] != 0:
+                continue
+            # A retained-name write enables sidecar restoration. Until its value changes,
+            # preserve the native bytes, including padding; ordinary name writes still
+            # enforce the DS blank-name safety encoding.
+            if (write.encoding == "ds_name" and write.field in retained
+                    and decode_name(bytes(out[start:start + write.length])) == write.value_preview):
                 continue
             out[start : start + write.length] = encoded
         result = write_ds_slot_checksum(bytes(out), target_slot)

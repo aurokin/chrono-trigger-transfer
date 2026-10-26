@@ -174,3 +174,15 @@ both directions convert with CLI-identical bytes and the browser sends no upload
 GET requests).
 The Vercel token is read through the owner's secret wrapper; it is never stored in the
 repository.
+
+## M36 version-field handoff
+
+The Python API accepts `SelectedFile.version` (`usa|japan` for SNES;
+`usa|europe|japan` for a forward DS destination). Inspection accepts
+`snesVersion="japan"`. Omitting the SNES choice assumes USA with a visible warning.
+The existing worker's conversion call forwards nested version fields, but its
+inspection lambda still forwards only bytes and filename. The design owner needs
+to wire a version control and forward `request.get("snesVersion", "usa")` to
+inspection. M36 tests Python API/CLI byte parity. The page still advertises USA
+SNES support; version controls, engine.js inspection forwarding and support
+wording await the design owner. No web design files or deployments changed.

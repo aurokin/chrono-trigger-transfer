@@ -24,6 +24,7 @@ from saveconv.games.chrono_trigger.ir import (
     PositionDict,
 )
 from saveconv.games.chrono_trigger.silver_points_state import build_silver_points_state
+from saveconv.games.chrono_trigger.snes_japanese import DECODE, ENCODE, SnesVersion
 from saveconv.games.chrono_trigger.verified_party import PARTY_INACTIVE_IDS
 
 FILE_SIZE: Final[int] = 0x2000
@@ -175,6 +176,12 @@ class SnesSaveAdapter:
 
     format_id = "snes-raw"
 
+    def __init__(self, *, version: SnesVersion = "usa") -> None:
+        self.version: SnesVersion = version
+
+    def _region(self) -> str | None:
+        return "Japan" if self.version == "japan" else None
+
     def parse(self, raw_bytes: bytes) -> SnesSaveFile:
         """Parse a raw 0x2000-byte SNES SRAM file."""
 
@@ -195,7 +202,7 @@ class SnesSaveAdapter:
         validate_slot_index(slot_index)
         slot = save_file.slots[slot_index]
         empty_slot = is_empty_slot(slot.data)
-        names = decode_slot_names(slot.data)
+        names = decode_slot_names(slot.data, version=self.version)
         party = decode_party(slot.data)
         characters = (
             decode_empty_character_stats() if empty_slot else decode_character_stats(slot.data)
@@ -220,12 +227,16 @@ class SnesSaveAdapter:
         elif names_have_unknown_bytes(names):
             warnings.append("unsupported SNES name bytes rendered as placeholder text")
             affected = ", ".join(
-                label for label, name in zip((*CHARACTER_NAMES, "Epoch"), names, strict=True)
+                label
+                for label, name in zip((*CHARACTER_NAMES, "Epoch"), names, strict=True)
                 if "<0x" in name
             )
-            warnings.append(name_warning(
-                f"SNES names contain bytes outside the USA name table ({affected})"
-            ))
+            warnings.append(
+                name_warning(
+                    f"SNES names contain bytes outside the {self.version.upper()} "
+                    f"name table ({affected})"
+                )
+            )
         save_count = slot.data[SAVE_COUNT_OFFSET]
         gold = read_u24le(slot.data, GOLD_OFFSET)
         position = None if empty_slot else build_position(slot.data)
@@ -257,7 +268,7 @@ class SnesSaveAdapter:
             "source": {
                 "format": self.format_id,
                 "slot": slot_index,
-                "region": None,
+                "region": self._region(),
             },
             "parser_version": "v1",
             "checksum_valid": checksum_valid,
@@ -512,18 +523,21 @@ def write_snes_slot_checksum(raw_bytes: bytes, slot_index: int) -> bytes:
     return bytes(out)
 
 
-def decode_snes_name(name_bytes: bytes) -> str:
+def decode_snes_name(name_bytes: bytes, *, version: SnesVersion = "usa") -> str:
     """Decode the five glyph positions in a six-byte SNES name field."""
 
     decoded: list[str] = []
     for value in name_bytes[: NAME_ENTRY_SIZE - 1]:
         if value == 0x00:
             break
-        decoded.append(NAME_DECODE_TABLE.get(value, f"<0x{value:02X}>"))
+        table = DECODE if version == "japan" else NAME_DECODE_TABLE
+        decoded.append(table.get(value, f"<0x{value:02X}>"))
     return "".join(decoded).rstrip(" ")
 
 
-def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
+def encode_snes_name(
+    text: str, *, length: int = NAME_ENTRY_SIZE, version: SnesVersion = "usa"
+) -> bytes:
     """Encode one Unicode name into the supported SNES save-name byte set."""
 
     if length < 2:
@@ -531,11 +545,11 @@ def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
     encoded: list[int] = []
     index = 0
     while index < len(text):
-        if text.startswith("...", index):
+        if version == "usa" and text.startswith("...", index):
             encoded.append(0xF1)
             index += 3
             continue
-        value = NAME_ENCODE_TABLE.get(text[index])
+        value = (ENCODE if version == "japan" else NAME_ENCODE_TABLE).get(text[index])
         if value is None:
             raise SnesAdapterError(f"unsupported SNES name character: {text[index]!r}")
         encoded.append(value)
@@ -543,15 +557,15 @@ def encode_snes_name(text: str, *, length: int = NAME_ENTRY_SIZE) -> bytes:
     capacity = min(NAME_ENTRY_SIZE - 1, length - 1)
     if len(encoded) > capacity:
         raise SnesAdapterError(f"SNES name exceeds glyph capacity: {len(encoded)} > {capacity}")
-    # Native confirmation rejects zero-length names: dialogue expansion would
-    # decrement a zero byte count and read past the name. Backspace-created FF
-    # blanks are valid glyphs; use that native representation for an empty name.
+    # A zero byte count underflows dialogue expansion. FF is a blank glyph in
+    # both renderers; use five nonzero blanks for canonical empty. JP entry trims
+    # all-FF candidates, but native JP cross-loads retain USA blank name fields.
     if not encoded:
         encoded = [0xFF] * capacity
     return bytes(encoded) + b"\x00" * (length - len(encoded))
 
 
-def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
+def decode_slot_names(slot_bytes: bytes, *, version: SnesVersion = "usa") -> tuple[str, ...]:
     """Decode all eight name entries from a slot."""
 
     return tuple(
@@ -559,7 +573,8 @@ def decode_slot_names(slot_bytes: bytes) -> tuple[str, ...]:
             slot_bytes[
                 NAME_AREA_OFFSET + index * NAME_ENTRY_SIZE : NAME_AREA_OFFSET
                 + (index + 1) * NAME_ENTRY_SIZE
-            ]
+            ],
+            version=version,
         )
         for index in range(8)
     )

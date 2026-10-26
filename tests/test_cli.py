@@ -1160,6 +1160,8 @@ def test_main_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
         main(
             [
                 "snes-to-ds",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -1214,6 +1216,8 @@ def test_main_auto_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
         main(
             [
                 "auto-snes-to-ds",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.ds.default",
                 "--snes",
@@ -1290,6 +1294,8 @@ def test_main_auto_snes_to_ds_returns_error_when_finalize_fails(
         main(
             [
                 "auto-snes-to-ds",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.ds.default",
                 "--snes",
@@ -1419,6 +1425,8 @@ def test_main_ds_to_snes_writes_output_and_report(
         main(
             [
                 "ds-to-snes",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.snes.default",
                 "--ds",
@@ -1474,6 +1482,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         main(
             [
                 "ds-to-snes",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.snes.default",
                 "--ds",
@@ -1500,6 +1510,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         main(
             [
                 "ds-to-snes",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.snes.default",
                 "--ds",
@@ -1520,6 +1532,8 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
         main(
             [
                 "ds-to-snes",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.snes.default",
                 "--ds",
@@ -1559,6 +1573,8 @@ def test_main_ds_to_snes_skips_outcome_summary_when_helper_returns_none(
         main(
             [
                 "ds-to-snes",
+                "--snes-version",
+                "usa",
                 "--target-profile",
                 "chrono_trigger.snes.default",
                 "--ds",

@@ -24,10 +24,12 @@ from saveconv.games.chrono_trigger.planners import ds_history
 from saveconv.games.chrono_trigger.planners.ds_bag import DS_CATEGORIES
 from saveconv.games.chrono_trigger.planners.snes_bag import ORDER_FIELD, ORDER_FIELDS
 
-_SCALARS = frozenset(("canonical.resources.gold", "canonical.resources.save_count",
-                      "canonical.progress.timer"))
-_NAMES = frozenset(("canonical.names.epoch", *(f"canonical.names.characters.{n}"
-                                            for n in CHARACTER_NAMES)))
+_SCALARS = frozenset(
+    ("canonical.resources.gold", "canonical.resources.save_count", "canonical.progress.timer")
+)
+_NAMES = frozenset(
+    ("canonical.names.epoch", *(f"canonical.names.characters.{n}" for n in CHARACTER_NAMES))
+)
 
 
 def _integer(value: object, minimum: int, maximum: int, label: str) -> int:
@@ -70,7 +72,10 @@ def _name(value: str, platform: str, label: str) -> None:
 
     try:
         if platform == "snes":
-            encode_snes_name(value)
+            try:
+                encode_snes_name(value)
+            except SnesAdapterError:
+                encode_snes_name(value, version="japan")
         elif "\x00" in value or len(encode_name(value)) > NAME_TEXT_LENGTH:
             raise ValueError("embedded terminator or name exceeds native byte capacity")
     except (SnesAdapterError, ValueError) as exc:

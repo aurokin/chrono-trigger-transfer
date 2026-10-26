@@ -69,7 +69,13 @@ class SnesSlotWriter:
             # A name field that already reads as the planned text keeps its bytes: SNES has
             # two blanks (0xEF and 0xFF) that read the same, and re-encoding would rewrite a
             # returning save's original spelling.
-            if write.encoding == "snes_text" and decode_snes_name(current) == write.value_preview:
+            if (
+                write.encoding in {"snes_text", "snes_jp_text"}
+                and decode_snes_name(
+                    current, version=("japan" if write.encoding == "snes_jp_text" else "usa")
+                )
+                == write.value_preview
+            ):
                 continue
             out[start : start + write.length] = self._encode_write(write)
         return write_snes_slot_checksum(bytes(out), target_slot)
@@ -108,11 +114,18 @@ class SnesSlotWriter:
                 "SNES slot write is out of bounds: "
                 f"offset=0x{write.offset:X}, length=0x{write.length:X}"
             )
-        if write.encoding not in {"snes_text", "u8", "u16le", "u24le", "snes_timer"}:
+        if write.encoding not in {
+            "snes_text",
+            "snes_jp_text",
+            "u8",
+            "u16le",
+            "u24le",
+            "snes_timer",
+        }:
             raise SnesSlotWriterError(f"unsupported SNES slot write encoding: {write.encoding!r}")
 
     def _encode_write(self, write: PatchWrite) -> bytes:
-        if write.encoding == "snes_text":
+        if write.encoding in {"snes_text", "snes_jp_text"}:
             return self._encode_snes_text_write(write)
         if write.encoding == "u8":
             return self._encode_u8_write(write)
@@ -134,7 +147,11 @@ class SnesSlotWriter:
                 f"{write.field!r}, got {write.length}"
             )
         try:
-            return encode_snes_name(value, length=write.length)
+            return encode_snes_name(
+                value,
+                length=write.length,
+                version=("japan" if write.encoding == "snes_jp_text" else "usa"),
+            )
         except SaveconvError as exc:
             raise SnesSlotWriterError(str(exc)) from exc
 

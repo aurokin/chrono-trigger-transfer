@@ -106,6 +106,7 @@ def test_cli_and_browser_warn_on_selected_input(
         f"{src}-to-{dst}", f"--{src}", str(source_path), f"--{src}-slot", "1",
         f"--{dst}-template", str(target_path), f"--{dst}-slot", "3",
         "--target-profile", f"chrono_trigger.{dst}.default",
+        "--snes-version", "usa",
         "--json-report", str(report_path), "--out", str(output_path),
     ]
     assert main(args) == 0
@@ -114,8 +115,8 @@ def test_cli_and_browser_warn_on_selected_input(
     warnings = [w for w in report["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
     result = web.convert(
-        {"bytes": source.raw, "filename": "source", "slot": 1},
-        {"bytes": target.raw, "filename": "target", "slot": 3},
+        {"bytes": source.raw, "filename": "source", "slot": 1, "version": "usa"},
+        {"bytes": target.raw, "filename": "target", "slot": 3, "version": "usa"},
         keepDestinationStory=True,
     )
     assert result["ok"] is True, result

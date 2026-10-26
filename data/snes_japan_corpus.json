@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "purpose": "Version-specific JP SFC native corpus. Kept separate because SNES bytes cannot identify their codec; every SNES entry explicitly declares japan. Ancestors are proven cross-load descendants, not independent Japanese campaigns. Native payloads remain ignored.",
+  "native_sources": [
+    {
+      "id": "fair_pre",
+      "counter": "0x3",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-fair_pre/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "4e51a6b1ed97babea5dd5073caa14a578e74d7f64c031f1d4764d0887b137f87",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      }
+    },
+    {
+      "id": "mel6C",
+      "counter": "0x6c",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-mel6C/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "3c4b335b9767b5c956f19f4591b62dd1c2b89988448c41598d097167983e328b",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+          "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      }
+    },
+    {
+      "id": "srm_lavos_s1",
+      "counter": "0xd6",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-srm_lavos_s1/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "8d9ee3237c1427b04b149109cdb09b4f6d698ad1dd3888a0386cd58f01c64a0c",
+        "save_kind": "field",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+          "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      }
+    },
+    {
+      "id": "ngplus",
+      "counter": "0x03",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-ngplus-v2/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "e77657feed6f01400ffcf47c0d5a2d8b02441a54d09b53e48ded48fe7fd9c492",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/frozen/ngplus-world.srm",
+          "sha256": "872b4c59413b8ce7cf4ff34257ffd0918b6cf7eafe87f89e3f4bd89b95e82cc1",
+          "slot": 1
+        },
+        "qualification": "Native JP New Game+ descendant; exact load, normal movement/save, freeze and fresh reload."
+      }
+    },
+    {
+      "id": "kana03",
+      "counter": "0x03",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+        "slot": 1,
+        "sha256": "03aa7a6421bcb89d3137053cf01541361405cc8d3b028fb4a96103d6893b88ab",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "independent": true,
+          "seed": "zero-filled 8 KiB cartridge SRAM; no USA campaign ancestor",
+          "seed_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+          "session": "local-data/runtime-probe/versions-20261025/m36/jp-independent"
+        },
+        "qualification": "Native Japanese opening, custom Crono いロノ and Lucca ぱ; normal first world save count 1 and fresh reload."
+      }
+    }
+  ],
+  "points": [
+    {
+      "id": "jp_sfc_fair_pre_usa",
+      "counter": "0x3",
+      "provenance": "JP native descendant paired with the recorded fair_pre DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-fair_pre/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "4e51a6b1ed97babea5dd5073caa14a578e74d7f64c031f1d4764d0887b137f87",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "slot": 1,
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "save_kind": "world"
+      },
+      "ds_version": "usa",
+      "ancestor_pair": "fair_pre"
+    },
+    {
+      "id": "jp_sfc_fair_pre_europe",
+      "counter": "0x3",
+      "provenance": "JP native descendant paired with the recorded eu_fair_pre DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-fair_pre/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "4e51a6b1ed97babea5dd5073caa14a578e74d7f64c031f1d4764d0887b137f87",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "15317d94e4f6a2ed9233e2863774bb7838e10ca57f45c5e2f321e44ea550d88a",
+        "save_kind": "world",
+        "version": "Europe YQUP revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "slot": 1,
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "save_kind": "world"
+        }
+      },
+      "ds_version": "europe",
+      "ancestor_pair": "eu_fair_pre"
+    },
+    {
+      "id": "jp_sfc_fair_pre_japan",
+      "counter": "0x3",
+      "provenance": "JP native descendant paired with the recorded jp_fair_pre DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-fair_pre/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "4e51a6b1ed97babea5dd5073caa14a578e74d7f64c031f1d4764d0887b137f87",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "2ca88398f9637a6f0cc563b9fdbfa5109f3d76e272c48206f3448145b655dd08",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "slot": 1,
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "save_kind": "world"
+        }
+      },
+      "ds_version": "japan",
+      "ancestor_pair": "jp_fair_pre"
+    },
+    {
+      "id": "jp_sfc_mel6C_usa",
+      "counter": "0x6c",
+      "provenance": "JP native descendant paired with the recorded mel6C DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-mel6C/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "3c4b335b9767b5c956f19f4591b62dd1c2b89988448c41598d097167983e328b",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+          "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "slot": 1,
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "save_kind": "world"
+      },
+      "ds_version": "usa",
+      "ancestor_pair": "mel6C"
+    },
+    {
+      "id": "jp_sfc_mel6C_europe",
+      "counter": "0x6c",
+      "provenance": "JP native descendant paired with the recorded eu_mel6C DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-mel6C/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "3c4b335b9767b5c956f19f4591b62dd1c2b89988448c41598d097167983e328b",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+          "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "c8b257aad6c3c20e03508e3310197c6fd1b393f02d8a060779ae2fc181a2324a",
+        "save_kind": "world",
+        "version": "Europe YQUP revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "slot": 1,
+          "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+          "save_kind": "world"
+        }
+      },
+      "ds_version": "europe",
+      "ancestor_pair": "eu_mel6C"
+    },
+    {
+      "id": "jp_sfc_mel6C_japan",
+      "counter": "0x6c",
+      "provenance": "JP native descendant paired with the recorded jp_mel6C DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-mel6C/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "3c4b335b9767b5c956f19f4591b62dd1c2b89988448c41598d097167983e328b",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam69-save33-01/frozen/native-melchior-exam6c-world-count34-v1.srm",
+          "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "slot": 1,
+          "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+          "save_kind": "world"
+        }
+      },
+      "ds_version": "japan",
+      "ancestor_pair": "jp_mel6C"
+    },
+    {
+      "id": "jp_sfc_srm_lavos_s1_usa",
+      "counter": "0xd6",
+      "provenance": "JP native descendant paired with the recorded srm_lavos_s1 DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-srm_lavos_s1/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "8d9ee3237c1427b04b149109cdb09b4f6d698ad1dd3888a0386cd58f01c64a0c",
+        "save_kind": "field",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+          "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "slot": 1,
+        "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+        "save_kind": "field"
+      },
+      "ds_version": "usa",
+      "ancestor_pair": "srm_lavos_s1"
+    },
+    {
+      "id": "jp_sfc_srm_lavos_s1_europe",
+      "counter": "0xd6",
+      "provenance": "JP native descendant paired with the recorded eu_srm_lavos_s1 DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-srm_lavos_s1/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "8d9ee3237c1427b04b149109cdb09b4f6d698ad1dd3888a0386cd58f01c64a0c",
+        "save_kind": "field",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+          "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "894b0ae3c0aa1e4f0cb1c3950c52acc6c59157ca710a437f7b6fc867a775f804",
+        "save_kind": "field",
+        "version": "Europe YQUP revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+          "slot": 1,
+          "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+          "save_kind": "field"
+        }
+      },
+      "ds_version": "europe",
+      "ancestor_pair": "eu_srm_lavos_s1"
+    },
+    {
+      "id": "jp_sfc_srm_lavos_s1_japan",
+      "counter": "0xd6",
+      "provenance": "JP native descendant paired with the recorded jp_srm_lavos_s1 DS source; native event residuals recorded in snes_japan_validation.json.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-srm_lavos_s1/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "8d9ee3237c1427b04b149109cdb09b4f6d698ad1dd3888a0386cd58f01c64a0c",
+        "save_kind": "field",
+        "version": "japan",
+        "ancestry": {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave16-lavos/chrono_trigger.srm",
+          "sha256": "cc5fa36da8185128e510c63f637842c77cf09dde413a196c3ab770656abff203",
+          "slot": 1
+        },
+        "qualification": "Native JP retail load, movement (world) or save-point save, freeze and fresh process reload; no state/memory edits."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-srm_lavos_s1/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "f7511f31d406d466713363b22c3fc9fbc356401e19221353137fd320a4c1abd1",
+        "save_kind": "field",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": {
+          "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+          "slot": 1,
+          "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+          "save_kind": "field"
+        }
+      },
+      "ds_version": "japan",
+      "ancestor_pair": "jp_srm_lavos_s1"
+    },
+    {
+      "id": "jp_sfc_ngplus_usa",
+      "counter": "0x03",
+      "provenance": "Native New Game+ descendants of recorded USA ancestors. Region-specific normal save and fresh reload.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-ngplus-v2/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "e77657feed6f01400ffcf47c0d5a2d8b02441a54d09b53e48ded48fe7fd9c492",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/frozen/ngplus-world.srm",
+          "sha256": "872b4c59413b8ce7cf4ff34257ffd0918b6cf7eafe87f89e3f4bd89b95e82cc1",
+          "slot": 1
+        },
+        "qualification": "Native JP New Game+ descendant; exact load, normal movement/save, freeze and fresh reload."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+        "slot": 1,
+        "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4",
+        "save_kind": "world"
+      },
+      "ds_version": "usa"
+    },
+    {
+      "id": "jp_sfc_ngplus_europe",
+      "counter": "0x03",
+      "provenance": "Native New Game+ descendants of recorded USA ancestors. Region-specific normal save and fresh reload.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-ngplus-v2/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "e77657feed6f01400ffcf47c0d5a2d8b02441a54d09b53e48ded48fe7fd9c492",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/frozen/ngplus-world.srm",
+          "sha256": "872b4c59413b8ce7cf4ff34257ffd0918b6cf7eafe87f89e3f4bd89b95e82cc1",
+          "slot": 1
+        },
+        "qualification": "Native JP New Game+ descendant; exact load, normal movement/save, freeze and fresh reload."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "4f9a5585fc220640d7feac3460fffffd5dbff69194760bd21f48641d80f21a5e",
+        "save_kind": "world"
+      },
+      "ds_version": "europe"
+    },
+    {
+      "id": "jp_sfc_ngplus_japan",
+      "counter": "0x03",
+      "provenance": "Native New Game+ descendants of recorded USA ancestors. Region-specific normal save and fresh reload.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-native-ngplus-v2/frozen/smoke-save.srm",
+        "slot": 1,
+        "sha256": "e77657feed6f01400ffcf47c0d5a2d8b02441a54d09b53e48ded48fe7fd9c492",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "path": "local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/frozen/ngplus-world.srm",
+          "sha256": "872b4c59413b8ce7cf4ff34257ffd0918b6cf7eafe87f89e3f4bd89b95e82cc1",
+          "slot": 1
+        },
+        "qualification": "Native JP New Game+ descendant; exact load, normal movement/save, freeze and fresh reload."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-v2-native_ngplus/frozen/smoke-save.sav",
+        "slot": 1,
+        "sha256": "a854e9423a292fc0083462c901c228f27de913294d17e59ed6cd535dad01f101",
+        "save_kind": "world"
+      },
+      "ds_version": "japan"
+    },
+    {
+      "id": "jp_sfc_kana03_japan",
+      "counter": "0x03",
+      "provenance": "Independent native Japanese openings on each platform, with custom kana and default kanji names.",
+      "snes": {
+        "path": "local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+        "slot": 1,
+        "sha256": "03aa7a6421bcb89d3137053cf01541361405cc8d3b028fb4a96103d6893b88ab",
+        "save_kind": "world",
+        "version": "japan",
+        "ancestry": {
+          "independent": true,
+          "seed": "zero-filled 8 KiB cartridge SRAM; no USA campaign ancestor",
+          "seed_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+          "session": "local-data/runtime-probe/versions-20261025/m36/jp-independent"
+        },
+        "qualification": "Native Japanese opening, custom Crono いロノ and Lucca ぱ; normal first world save count 1 and fresh reload."
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+        "slot": 1,
+        "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+        "save_kind": "world",
+        "version": "Japan YQUJ revision 0",
+        "ancestry": "Erased cartridge -> native Japanese new game, native keyboard and opening, first populated save, count-checked resave and fresh reload; no USA save ancestor."
+      },
+      "ds_version": "japan"
+    }
+  ],
+  "unpaired": []
+}

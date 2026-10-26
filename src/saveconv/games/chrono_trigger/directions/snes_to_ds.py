@@ -47,6 +47,7 @@ from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar
 from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
 from saveconv.games.chrono_trigger.sidecar_validation import validate_sidecar_entries
+from saveconv.games.chrono_trigger.snes_japanese import SnesVersion
 from saveconv.games.chrono_trigger.story_report import (
     STORY_PLANNERS,
     build_story_export,
@@ -378,8 +379,14 @@ class SnesToDsDirection:
     target_format = SnesToDsDirectionSpec.target_format
     default_target_profile = SnesToDsDirectionSpec.default_target_profile
 
-    def __init__(self) -> None:
-        self._snes_adapter = SnesSaveAdapter()
+    def __init__(
+        self,
+        *,
+        snes_version: SnesVersion = "usa",
+        ds_version: Literal["usa", "europe", "japan"] = "usa",
+    ) -> None:
+        self._ds_version = ds_version
+        self._snes_adapter = SnesSaveAdapter(version=snes_version)
         self._ds_adapter = DsSaveAdapter()
         self._dsv_adapter = DsDsvAdapter()
         self._writer = DsSlotWriter()
@@ -404,6 +411,10 @@ class SnesToDsDirection:
             raise TypeError("SNES-to-DS direction expects ChronoTriggerIr source")
         if not isinstance(target, ChronoTriggerIr):
             raise TypeError("SNES-to-DS direction expects ChronoTriggerIr target")
+        if self._ds_version == "japan":
+            target = replace(
+                target, meta={**target.meta, "source": {**target.meta["source"], "region": "Japan"}}
+            )
         validate_sidecar_entries(sidecar_entries, "ds-raw")
         plan = build_profiled_plan(
             source=source,
@@ -421,8 +432,13 @@ class SnesToDsDirection:
                     "use build_plan_from_bytes or supply both slot buffers"
                 )
             plan = apply_campaign_story(
-                plan, source_slot=source_slot_bytes, source_format="snes-raw", source_ir=source,
-                template_slot=template_slot_bytes, template_format="ds-raw", target=target,
+                plan,
+                source_slot=source_slot_bytes,
+                source_format="snes-raw",
+                source_ir=source,
+                template_slot=template_slot_bytes,
+                template_format="ds-raw",
+                target=target,
                 profile=profile,
                 ds_cycle_marker=ds_history.captured_marker(sidecar_entries),
             )

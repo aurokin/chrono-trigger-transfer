@@ -9,7 +9,7 @@ The implementation patches a selected template slot in either direction. By defa
 campaign profiles carry the source's story, location and party with the player state; the
 `*.default` profiles keep the template's.
 
-USA SNES, USA/European DS (English/French, revision 0) and Japanese DS
+USA SNES / Japanese Super Famicom, USA/European DS (English/French, revision 0) and Japanese DS
 (Japanese/English, revision 0) are validated.
 [M32 evidence](../implementation/european-ds-validation.md) records ROM equivalence,
 native EU saves and cross-loads, bidirectional differential/load checks and gameplay.
@@ -17,7 +17,9 @@ The DS name codec now reads all 16 bytes and native French accents; unrepresenta
 reverse names keep the destination spelling and return exactly through the sidecar.
 [M33 evidence](../implementation/japanese-ds-validation.md) adds relocated JP
 ROM spans, native bilingual corpus, load/play and exact kana/kanji name returns.
-Japanese Super Famicom and other revisions remain unverified.
+[M36](../implementation/japanese-sfc-validation.md) adds Japanese SFC with explicit
+version choice, kana names, native corpus/ancestry, cross-loads and bidirectional
+DS continuation. Other revisions remain unverified.
 
 ## Implemented capabilities
 

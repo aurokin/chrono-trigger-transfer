@@ -6,13 +6,13 @@ destination save. The `*.default` profiles keep the destination's story instead.
 
 ## Supported versions
 
-Validated: **Chrono Trigger (USA)** for SNES and **Chrono Trigger (USA/Europe) (En,Fr)**
+Validated: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Trigger (USA/Europe) (En,Fr)**
 and **Chrono Trigger (Japan) (En,Ja)** for DS, with hashes in
 [declared versions](../../data/declared_versions.json).
-Japanese Super Famicom, other regions, re-releases, revisions and ROM hacks are unverified.
+Other regions, re-releases, revisions and ROM hacks are unverified.
 
 A `Version check:` warning names the selected source or destination slot and the
-name fields that look different: bytes outside the USA SNES name table, invalid
+name fields that look different: bytes outside the selected SNES name table, invalid
 DS name codes. The CLI prints it on stderr and puts it in the JSON report's `warnings`; the browser shows it in the summary. It is
 an encoding clue, not a region identification, and does not itself refuse a
 conversion. Unsupported custom names or edited data can also trigger it. Native French
@@ -28,6 +28,33 @@ transliteration. JP DS saves store language in the adventure slot (`0x2208`) as
 well as settings (`+0x2C`). Conversion preserves the DS template's language; set
 it in game before making the template. JP native name entry has five positions.
 See [Japanese DS validation](japanese-ds-validation.md).
+
+## Choosing the SNES version
+
+Use `--snes-version usa` for USA SNES and `--snes-version japan` for retail
+Japanese Super Famicom, in either direction. It chooses the SNES source decoder
+or destination encoder. Omitting it assumes USA and reports that assumption;
+there is no automatic region detection. The two ROMs share their slot layout,
+checksum and file markers, and many name bytes are valid in both codecs with
+different meanings. Explicit selection does not authenticate a ROM or hack.
+
+For Japanese SFC → Japanese DS, also choose `--ds-version japan` to transfer
+kana/kanji names that both games can hold. The forward DS version defaults to
+`usa` (`europe` uses the same name policy). Non-ASCII Japanese names going to
+USA/EU DS retain the destination spelling, report each loss and capture the
+original for an exact return. Shared blank/digit/punctuation names transfer.
+USA/EU DS Latin names going to Japanese SFC retain the destination where the
+kana codec cannot represent them; the DS originals return through the sidecar.
+All supported return-trip rules still keep played names when the player renames
+them. No transliteration or silent truncation is applied.
+
+Japanese SFC names have five glyph positions in six bytes: kana, voiced and
+semi-voiced forms, digits, punctuation and the default `魔王`. The DS template
+continues to own language. See [M36 validation](japanese-sfc-validation.md).
+The Python browser API exposes `SelectedFile.version` for the SNES file and
+DS destination (`usa`, `europe`, `japan`), and `inspect(..., snesVersion="japan")`.
+The page's version controls/inspection bridge need the design owner's wiring;
+this branch does not publish or deploy the page.
 
 ## Install and find the common path
 

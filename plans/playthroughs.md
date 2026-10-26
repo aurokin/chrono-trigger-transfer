@@ -421,3 +421,29 @@ Native equipment actions recompute effective stats; total-TP semantics remain
 unproved. All test state is retained outside the game folder; prefix restoration
 is hash-exact, Cloud stays ON and Steam offline. M38 still lacks story transport,
 portable item mapping and sidecars; this does not close M38/M39/M40.
+
+## STEAM-M38C — converted Cathedral story consumer (October 26, 2026)
+
+Question: Does the native DS corpus `post_organ` (counter 15, world 1F1 at
+25,35; Crono/Lucca/Frog) continue on Steam with its party, gear, inventory,
+419 G and open organ passage? Source is `early-arc-20260928/ds-runtime/post-organ-game-saved.sav`
+slot 1; target is STEAM-M38B's native-200 slot 2 in its retained existing-slot
+folder snapshot. Use the internal experimental DS -> Steam planner, inspect the
+load chapter and menus, enter the Cathedral and consume the transferred organ
+flag by traversing the already-open passage, return to the world, save normally
+and fresh-process reload. Classify every observed/re-saved difference. No state
+or game file other than saves and executable-derived cipher tables is read.
+Pass requires the actual game-written save and a fresh reload; archive correlation
+alone is insufficient. Steam remains offline and Cloud ON. Back up the complete
+prefix user tree, preserve all attempts in `pending-20261025/steam-m38c/` and
+`~/workspace/ct-m37/m38c-20261026/`, stop the owned game/input daemon and verify
+hash-exact prefix restoration. No emulator controls are needed for this question.
+
+Answer STEAM-M38C: [validation](../docs/implementation/steam-m38c-validation.md)
+and [JSON](../data/steam_m38c_validation.json). Converted slot 2 loaded with the
+source chapter, party, gear/stats, bag and 419 G; the party traversed the open
+organ passage, returned to the world, saved and fresh-process reloaded to field
+control. Events/player state stayed exact in the native save; travel/time and
+unowned runtime changes are classified separately. Prefix restore is hash-exact,
+Cloud ON/Steam OFFLINE unchanged. Late/NG+, native field saves, reverse transport,
+sidecars and matched native T1 remain unverified; M38 stays open.

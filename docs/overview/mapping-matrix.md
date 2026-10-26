@@ -27,6 +27,19 @@ loss and sidecar restoration. `--ds-version japan` enables same-language transfe
 Both name writers retain equal fallback spellings byte-for-byte and permit bound
 sidecar originals to return into a different template. No new save offsets are owned.
 
+## Experimental Steam boundary
+
+Steam remains outside the registered CLI/browser profiles. The internal
+[M38C early DS → Steam experiment](../implementation/steam-m38c-validation.md)
+owns enumerated player/story/loader fields under a separate marker, only at
+first-cycle counters `03..21`, with shared items, coherent gear/stats and bounded
+names. Save-point inputs additionally require identical unowned locals; native
+acceptance covers one world-save Cathedral continuation only. Local variables,
+excluded event scratch, Arena script bytes, gaps and resource upper bytes remain
+template-owned. Other slots and meta/common are never written by the direction.
+General story/item identities, vehicles, late/NG+, reverse transport and Steam
+sidecars remain provisional or unimplemented; the JSON record gives each limit.
+
 ## Legend
 
 - **Implemented** — mapped by current code and supported by repository evidence;

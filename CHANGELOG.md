@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — release candidate (updated October 26, 2026)
+## 1.0.0 — October 26, 2026
 
 - Add Japanese Super Famicom support with explicit SNES version selection, a
   ROM-derived kana codec, same-language Japanese DS transfer, and reported name

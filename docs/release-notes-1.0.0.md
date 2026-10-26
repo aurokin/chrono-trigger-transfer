@@ -1,6 +1,7 @@
-# 1.0.0 release candidate
+# 1.0.0
 
-Prepared October 24, 2026; updated October 26. This candidate has not been tagged or published.
+Released October 26, 2026 (tag `v1.0.0`; prepared from October 24). The wheel and
+source archive are attached to the GitHub release; no package index upload.
 
 ## Scope
 
@@ -86,7 +87,7 @@ The release gate requires lint, type and complexity checks plus 100% branch
 coverage with and without private data. The frozen offline release check reproduces 1,040
 passes, zero failures and zero unavailable cases, including 98 frozen campaign
 cases. These comparisons establish the recorded byte invariants; they do not
-replay gameplay. The candidate's packaging and installation checks are recorded
+replay gameplay. The release's packaging and installation checks are recorded
 in the [RC audit](implementation/rc-audit-validation.md), separately from historical gameplay evidence.
 
 Detailed evidence: [campaign differential](implementation/campaign-differential-validation.md),

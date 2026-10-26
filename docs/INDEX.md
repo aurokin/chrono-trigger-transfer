@@ -55,7 +55,7 @@ and dated evidence have separate homes.
 - [M18 divergence causes](implementation/m18-divergence-validation.md): Blackbird chest ownership and inventory-capacity effects on the restock replay.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Optional title New Game+ unlock](implementation/title-unlock-validation.md) — opt-in ownership, source proofs and native/runtime checks.
-- [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 candidate.
+- [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 release.
 - [RC audit](implementation/rc-audit-validation.md): isolated wheel installation, artifact contents, metadata and documentation checks.
 - [Browser QA](implementation/web-page-qa-validation.md): Firefox/WebKit, emulated mobile profiles, drag/drop and accessibility checks; physical devices and spoken output untested.
 - [European DS and French names](implementation/european-ds-validation.md): M32 ROM equivalence, codec, native corpus and continuation evidence.

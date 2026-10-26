@@ -14,8 +14,8 @@ your computer.
 
 Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.
 Supply your own battery saves; saves, ROMs and emulator states are not distributed.
-Version **1.0.0 is a release candidate**; these commands install a locally built or
-provided wheel, without assuming a published package:
+Version **1.0.0** (October 26, 2026). Download the wheel attached to the `v1.0.0`
+GitHub release (or build it from a checkout, below) and install it:
 
 ```sh
 python3.13 -m venv .venv

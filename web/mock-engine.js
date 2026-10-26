@@ -10,11 +10,14 @@
 //                                          still keeps DS map progress)
 //   SNES name contains     "sfc"        -> a Japanese Super Famicom save: kana names when read
 //                                          as Japan; as USA the party reads as plausible Latin
-//                                          letters but versionCheck flags the other names, and
-//                                          convert refuses, as the real converter does
-//                                          (as the save to continue on: converts with a warning)
+//                                          letters but versionCheck flags the other names (with a
+//                                          signal suggesting Japan), and convert refuses in either
+//                                          box, as the real converter does
+//                          "mangled"    -> slot 1's names can't be read in either SNES version
+//                                          (no suggested version); convert refuses in either box
 //   DS name contains       "jp"         -> a Japanese DS save with kana names
-//                          "garbled"    -> slot 1's names can't be read as DS text (versionCheck)
+//                          "garbled"    -> slot 1's names can't be read as DS text (versionCheck);
+//                                          as the save to continue from it converts with a warning
 //   any save name contains "empty"      -> every slot is empty
 //                          "unreadable" -> inspect fails (not a Chrono Trigger save)
 //   restoration file name  "other"      -> convert refuses (the file belongs to another save)
@@ -22,8 +25,9 @@
 // Query options: mockdelay=<ms> sets the fake loading time (default 2600),
 // mockfail=1 makes loading fail, mockv1=1 answers in the contract v1 shape (no
 // keepStorySource, versionCheck or sidecarHolds, warnings as strings, DS names full-width).
-// Versions: inspect takes snesVersion ("usa" | "japan"); convert takes an optional version on
-// source and destination. Names follow the real converter's rules: a USA/Europe DS or a USA SNES
+// Versions: inspect takes snesVersion ("usa" | "japan") and role, which labels its version signals;
+// convert takes an optional version on source and destination and returns versionSignals, version
+// warnings carrying their signal's fields, and version refusals with the primary signal on top. Names follow the real converter's rules: a USA/Europe DS or a USA SNES
 // keeps its own names in place of kana, a Japanese SNES keeps its own in place of Latin letters,
 // and each kept name is a loss with the original in the restoration file.
 (() => {
@@ -56,7 +60,7 @@
     finishedGame: false,
     campaignSource: { ok: true, problems: [] },
     keepStorySource: { ok: true, problems: [] },
-    versionCheck: { ok: true, problems: [], detail: null },
+    versionCheck: { ok: true, problems: [], detail: null, signals: [] },
     ...overrides,
   });
 
@@ -76,7 +80,7 @@
       ok: false,
       problems: [state === "empty" ? "This slot is empty." : "No usable save in this slot (never saved, or unreadable)."],
     },
-    versionCheck: { ok: null, problems: [], detail: null },
+    versionCheck: { ok: null, problems: [], detail: null, signals: [] },
   });
 
   // Mock names for a Japanese save, as each SNES version reads them. Like the real independent
@@ -86,14 +90,29 @@
     japan: [["いロノ", "マール", "ルッカ"], ["ロボ", "カエル", "エイラ"]],
     usa: [["N!a", "cE6", "jOM"], ["!<0x48>", "zO6", "OM2"]],
   };
+  // A name clue as the engine reports it; inspect and convert add the role and the slot.
+  const nameSignal = (platform, chosenVersion, suggestedVersion) =>
+    ({ kind: "version", platform, chosenVersion, suggestedVersion, reason: "name_encoding" });
+
   const SFC_CHECK = {
-    japan: () => ({ ok: true, problems: [], detail: null }),
+    japan: () => ({ ok: true, problems: [], detail: null, signals: [] }),
     usa: (names) => ({
       ok: false,
       problems: ["Some names cannot be read as the USA SNES version. If this save is from the Japanese Super Famicom, choose Japan."],
       detail: `Version check: SNES names contain bytes outside the USA name table (${names}). Save region is unconfirmed. (mock)`,
+      signals: [nameSignal("snes", "usa", "japan")],
     }),
   };
+
+  // Names neither SNES version can read (a damaged or unsupported save): no version is suggested.
+  const mangledCheck = (snesVersion) => ({
+    ok: false,
+    problems: [snesVersion === "usa"
+      ? "Some names cannot be read as the USA SNES version. If this save is from the Japanese Super Famicom, choose Japan."
+      : "Some names cannot be read as the Japanese Super Famicom version. If this save is from the USA SNES version, choose USA."],
+    detail: `Version check: SNES names contain bytes outside the ${snesVersion.toUpperCase()} name table (Crono, Lucca, Epoch). Save region is unconfirmed. (mock)`,
+    signals: [nameSignal("snes", snesVersion, null)],
+  });
 
   const sfcSlots = (snesVersion) => [
     saved({
@@ -118,6 +137,22 @@
       chapter: "Magus's Castle",
       location: "world",
     }),
+    blank("empty"),
+  ];
+
+  const mangledSlots = (snesVersion) => [
+    saved({
+      party: ["Cr<0xEF>no", "Marle", "Lu<0xF3>ca"],
+      versionCheck: mangledCheck(snesVersion),
+      leaderLevel: 9,
+      playtime: "3:12",
+      saveCount: 11,
+      gold: 1720,
+      counter: "0x30",
+      chapter: "The Courtroom",
+      location: "save point",
+    }),
+    blank("empty"),
     blank("empty"),
   ];
 
@@ -171,6 +206,7 @@
     ok: false,
     problems: ["Some names cannot be read as supported DS text. Check that this is an in-game save from a supported DS version."],
     detail: "Version check: DS names contain invalid Shift_JIS bytes (Lucca, Epoch). Save region is unconfirmed. (mock)",
+    signals: [nameSignal("ds", null, null)],
   };
 
   const dsSlots = (name) => [
@@ -207,7 +243,7 @@
       onProgress?.({ stage: "ready", fraction: 1 });
     },
 
-    async inspect({ bytes, filename, snesVersion = "usa" }) {
+    async inspect({ bytes, filename, snesVersion = "usa", role = "source" }) {
       await wait(250);
       const kind = platformOf(filename);
       const name = filename.toLowerCase();
@@ -220,7 +256,7 @@
       const slots = name.includes("empty")
         ? [blank("empty"), blank("empty"), blank("empty")]
         : kind.platform === "snes"
-          ? name.includes("sfc") ? sfcSlots(snesVersion) : snesSlots(name)
+          ? name.includes("sfc") ? sfcSlots(snesVersion) : name.includes("mangled") ? mangledSlots(snesVersion) : snesSlots(name)
           : dsSlots(name);
       return {
         ok: true,
@@ -228,7 +264,9 @@
         titleNewGamePlusUnlocked: kind.platform === "snes" && name.includes("finished"),
         slots: slots.map((slot, i) => {
           const { keepStorySource, versionCheck, ...v1Slot } = slot;
-          return v1 ? { index: i + 1, ...v1Slot } : { index: i + 1, ...slot };
+          if (v1) return { index: i + 1, ...v1Slot };
+          const signals = versionCheck.signals.map((signal) => ({ ...signal, role, slot: i + 1 }));
+          return { index: i + 1, ...slot, versionCheck: { ...versionCheck, signals } };
         }),
       };
     },
@@ -237,37 +275,48 @@
       await wait(900);
       const from = platformOf(source.filename);
       const to = platformOf(destination.filename);
+      // The selected files' version clues, source first, as the real engine lists them.
+      const clues = [[source, from, "source"], [destination, to, "destination"]].flatMap(([file, kind, role]) => fileClues(file, kind, role));
+      const versionSignals = clues.map(({ signal }) => signal);
+      const refusal = (fields) => (v1 ? fields : { ...fields, versionSignals });
       if (source.filename.toLowerCase().includes("refuse")) {
-        return {
+        return refusal({
           ok: false,
           error:
             "This save can't be continued on the other version yet: its story has reached a point the converter has not been validated for. To move your party and items without the story, turn on “Keep the destination’s story”.",
           detail:
             "ConversionRefused: campaign profile chrono_trigger.ds.campaign does not admit source counter 0xD7 (limit 0xD6).\n  source: slot 1, counter 0xD7, location field\n  fallback: --target-profile chrono_trigger.ds.default",
-        };
+        });
       }
       if (sidecar?.filename.toLowerCase().includes("other")) {
-        return {
+        return refusal({
           ok: false,
           error:
             "The restoration file doesn't belong to this save: it was made for a different or later playthrough. Remove it under “More options”, or add the one saved with this playthrough's earlier conversion.",
           detail: "SidecarError: --sidecar-in does not bind: lineage play time 23:10 is ahead of the source (18:42).",
-        };
+        });
       }
-      const snesFile = from.platform === "snes" ? source : destination;
-      const sfc = snesFile === source && source.filename.toLowerCase().includes("sfc");
-      if (sfc && snesFile.version !== "japan") {
-        return {
+      // Unreadable SNES names stop the conversion: a source's can't be carried, and writing into a
+      // destination read in the wrong version would garble its names in the game.
+      const stop = clues.find(({ signal }) => signal.reason === "name_encoding" && signal.platform === "snes");
+      if (stop) {
+        const { signal } = stop;
+        return refusal({
           ok: false,
           // Engines before the version checks gave only a generic message.
           error: v1
             ? "The conversion could not be completed. Check the selected slots and use a supported in-game save; see the details for the reason."
-            : "The names in this save look like they are from the Japanese Super Famicom version. Choose 'Japan · Super Famicom' for this file and try again.",
-          detail:
-            "warning: Version check: source slot 1: SNES names contain bytes outside the USA name table (Marle, Lucca, Robo, Frog, Magus, Epoch). (mock)\n" +
-            "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: History transport requires complete character, equipment, name, tech, gold and save-count writes (mock)",
-        };
+            : VERSION_REFUSALS[signal.suggestedVersion ?? "none"],
+          detail: `warning: ${stop.detail}\nerror: cannot apply conversion plan with error-level issues: ${
+            signal.role === "source"
+              ? "canonical.progress.story_state: History transport requires complete character, equipment, name, tech, gold and save-count writes (mock)"
+              : `canonical.names: The destination names cannot be read as SNES version ${signal.chosenVersion}. Converting with the wrong version can garble names in the game. (mock)`
+          }`,
+          ...(v1 ? {} : signal),
+        });
       }
+      const snesFile = from.platform === "snes" ? source : destination;
+      const sfc = snesFile === source && source.filename.toLowerCase().includes("sfc");
       const direction = `${from.platform}-to-${to.platform}`;
       const stem = destination.filename.replace(/\.[^.]+$/, "");
       const ext = destination.filename.slice(destination.filename.lastIndexOf("."));
@@ -315,19 +364,8 @@
         losses = [...losses, ...Array.from({ length: 8 }, () => ({ what: "A name was adjusted to fit the destination game's text format", detail: why }))];
         sidecarHolds = [...sidecarHolds, "Original names before text conversion"];
       }
-      // A Japanese save to continue on, read as USA: converting works, the engine warns.
-      if (snesFile === destination && destination.filename.toLowerCase().includes("sfc") && destination.version !== "japan") {
-        warnings = [...warnings, {
-          text: "A selected save has names outside the validated text formats. USA/Japan SNES and USA/Europe/Japan DS are validated; its region is unconfirmed.",
-          detail: "Version check: destination slot 1: SNES names contain bytes outside the USA name table (Marle, Lucca, Robo, Frog, Magus, Epoch). (mock)",
-        }];
-      }
-      if (!snesFile.version) {
-        warnings = [...warnings, {
-          text: "Choose the SNES game's version. USA is assumed until you choose.",
-          detail: "Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. (mock)",
-        }];
-      }
+      // The clues that didn't stop the conversion (DS names, an assumed USA reading) are warnings.
+      warnings = [...warnings, ...clues.map(({ text, detail, signal }) => ({ text, detail, ...signal }))];
 
       let sidecarUsed = { status: "none", reason: "No restoration file was added." };
       if (sidecar) sidecarUsed = { status: "applied", reason: "Restored 4 DS-only items and Lucca's gear from your earlier trip." };
@@ -355,9 +393,46 @@
         sidecar: sidecarBytes ? { bytes: sidecarBytes, filename: `${outputName}.saveconv.sidecar.json` } : null,
         report: { bytes: new TextEncoder().encode(report), filename: `${outputName}.report.json` },
         summary,
+        ...(v1 ? {} : { versionSignals }),
       };
     },
   };
+
+  const VERSION_REFUSALS = {
+    japan: "The names in this save look like they are from the Japanese Super Famicom version. Choose 'Japan · Super Famicom' for this file and try again.",
+    usa: "The names in this save do not fit the Japanese Super Famicom version. Choose 'USA · SNES' for this file and try again.",
+    none: "The names in this save could not be read in the selected version. Check its version and save again in a supported game.",
+  };
+  const NAME_WARNING =
+    "A selected save has names outside the validated text formats. USA/Japan SNES and USA/Europe/Japan DS are validated; its region is unconfirmed.";
+
+  // Version clues for one selected file, each with the warning text and detail the engine pairs
+  // with it. Only slot 1 of the mock's scenario saves has names that don't fit.
+  function fileClues(file, kind, role) {
+    const name = file.filename.toLowerCase();
+    const at = { role, slot: file.slot };
+    const clues = [];
+    if (kind.platform === "snes") {
+      const version = file.version ?? "usa";
+      const check = file.slot !== 1 ? null
+        : name.includes("sfc") ? SFC_CHECK[version]("Marle, Lucca, Robo, Frog, Magus, Epoch")
+        : name.includes("mangled") ? mangledCheck(version) : null;
+      for (const signal of check?.signals ?? []) {
+        clues.push({ text: NAME_WARNING, detail: check.detail.replace("Version check:", `Version check: ${role} slot ${file.slot}:`), signal: { ...signal, ...at } });
+      }
+      if (!file.version) {
+        clues.push({
+          text: "Choose the SNES game's version. USA is assumed until you choose.",
+          detail: `Version check: ${role} slot ${file.slot}: SNES name encoding defaults to USA; region cannot be detected reliably. (mock)`,
+          signal: { kind: "version", platform: "snes", chosenVersion: "usa", suggestedVersion: null, reason: "assumed_version", ...at },
+        });
+      }
+    } else if (name.includes("garbled") && file.slot === 1) {
+      const signal = { ...nameSignal("ds", file.version ?? null, null), ...at };
+      clues.push({ text: NAME_WARNING, detail: GARBLED_DS.detail.replace("Version check:", `Version check: ${role} slot 1:`), signal });
+    }
+    return clues;
+  }
 
   window.MockSaveEngine = MockSaveEngine;
 })();

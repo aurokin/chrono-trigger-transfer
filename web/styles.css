@@ -335,6 +335,9 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
   font-size: 0.9rem; padding: 0.45rem 0.65rem; border-radius: 6px;
   background: var(--warn-bg); border-left: 3px solid var(--brass);
 }
+/* The file a shown version refusal is about: its name note turns to the refusal's colour. */
+.panel.is-refused { border-color: var(--danger); }
+.panel.is-refused .version-note, .panel.is-refused .names-note { background: var(--danger-bg); border-left-color: var(--danger); }
 
 /* ---------- Direction column ---------- */
 
@@ -595,7 +598,6 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
   background: var(--danger-bg); border-left: 4px solid var(--danger);
   max-width: 70ch;
 }
-.failure-hint { max-width: 70ch; padding: 0.6rem 0.9rem; border-radius: var(--radius-small); background: var(--warn-bg); border-left: 4px solid var(--brass); }
 .failure-detail summary, .engine-error summary { cursor: pointer; color: var(--link); width: fit-content; }
 pre {
   font-family: var(--font-mono); font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere;

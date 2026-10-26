@@ -56,13 +56,15 @@ and dated evidence have separate homes.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Optional title New Game+ unlock](implementation/title-unlock-validation.md) — opt-in ownership, source proofs and native/runtime checks.
 - [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 candidate.
+- [RC audit](implementation/rc-audit-validation.md): isolated wheel installation, artifact contents, metadata and documentation checks.
+- [Browser QA](implementation/web-page-qa-validation.md): Firefox/WebKit, emulated mobile profiles, drag/drop and accessibility checks; physical devices and spoken output untested.
 - [European DS and French names](implementation/european-ds-validation.md): M32 ROM equivalence, codec, native corpus and continuation evidence.
 - [Japanese SFC](implementation/japanese-sfc-validation.md): M36 explicit version selection, kana codec, native corpus and continuation.
 - [Japanese DS](implementation/japanese-ds-validation.md): M33 relocated ROM evidence, bilingual native corpus and exact Japanese-name returns.
 - [Other versions evaluation](research/other-versions-evaluation.md): effort and viability of other Chrono Trigger versions.
 - [Steam save format, step 1](research/steam-save-format-step1.md): payload map, container and owner decisions.
-- [Steam outer container](implementation/steam-container-validation.md): M37 executable-derived transform, strict framing and pending native controls.
-- [Steam payload adapter](implementation/steam-adapter-validation.md): M38A provisional IR, bounded experimental writer and pending native controls.
+- [Steam outer container](implementation/steam-container-validation.md): experimental M37 executable-derived transform, strict framing and pending native controls; unsupported by CLI/browser.
+- [Steam payload adapter](implementation/steam-adapter-validation.md): experimental M38A provisional IR and bounded writer; no registered conversion profile or native acceptance evidence.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

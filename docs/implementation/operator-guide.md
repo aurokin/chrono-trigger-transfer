@@ -10,6 +10,8 @@ Validated: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Tr
 and **Chrono Trigger (Japan) (En,Ja)** for DS, with hashes in
 [declared versions](../../data/declared_versions.json).
 Other regions, re-releases, revisions and ROM hacks are unverified.
+Steam research is experimental and unsupported: no Steam conversion command,
+browser path or registered profile is available in 1.0.0.
 
 A `Version check:` warning names the selected source or destination slot and the
 name fields that look different: bytes outside the selected SNES name table, invalid
@@ -24,6 +26,10 @@ without a version warning. Check which game produced both inputs before proceedi
 Names,
 language choices and shared container markers cannot reliably identify region;
 a run without warnings does not establish compatibility with a declared version.
+
+A refused real write can exit before creating `--json-report`; read stderr for
+the reason. Use `--dry-run --json-report PATH` to retain a plan/report for this
+destination-name refusal.
 
 Japanese names that USA SNES cannot represent keep the SNES template's name and
 produce a reported loss; the restoration file returns the exact DS name, without
@@ -56,8 +62,9 @@ semi-voiced forms, digits, punctuation and the default `魔王`. The DS template
 continues to own language. See [M36 validation](japanese-sfc-validation.md).
 The Python browser API exposes `SelectedFile.version` for the SNES file and
 DS destination (`usa`, `europe`, `japan`), and `inspect(..., snesVersion="japan")`.
-The page's version controls/inspection bridge need the design owner's wiring;
-this branch does not publish or deploy the page.
+The browser's per-file controls supply these choices for inspection and
+conversion. An unreadable SNES destination offers a one-click version switch
+when the alternate codec reads every name; this is a text clue, not region proof.
 
 ## Install and find the common path
 

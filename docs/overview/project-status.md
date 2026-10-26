@@ -1,10 +1,10 @@
 # Project status
 
-Updated October 25, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
+Updated October 26, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
 [Milestones](../../plans/project-completion.md)
 
 **Campaign transport is the default and passes the paired differential and load smoke
-through `D6`; all milestones M1–M18 are complete.**
+through `D6`; all milestones M1–M36 are complete.**
 The implementation patches a selected template slot in either direction. By default the
 campaign profiles carry the source's story, location and party with the player state; the
 `*.default` profiles keep the template's.
@@ -149,19 +149,25 @@ campaign profiles (`test_campaign_legacy_cases.py`); the records stand as histor
 
 ## What remains
 
-All [milestones](../../plans/project-completion.md) are checked. M12–M14 played
+All [M1–M36 milestones](../../plans/project-completion.md) are checked; the
+experimental Steam track M37–M41 remains in progress. M12–M14 played
 story continuation, the ending and New Game+, and DS-only content after a round
 trip. M15 supplies twelve native first-cycle DS late-game pairs through `D6`;
 M17's review findings are fixed; M18 smokes the late pairs and plays ten converted
 late saves through continuation and return. Publishing a release is the user's call.
 The evidence records retain scenario-specific limits and unverified behavior.
+M18 routes #5, #6, #7 and #9 have matched-party replay checkpoints, but no complete
+native replay with identical inputs. The two replay differences were traced to
+native-control history, with byte controls reversing both effects
+([record](../implementation/m18-divergence-validation.md)).
 
 ## Engineering baseline
 
 The suite requires 100% statement and branch coverage and passes with and without the
 private saves (which skip when absent). Ruff, basedpyright and Xenon pass. The GitHub
-workflow is manual-only; when run, it builds and installs the wheel and runs the suite on
-Linux, macOS and Windows (M16). Hypothesis property tests damage saves, `.dsv` wrappers
+workflow is manual-only; its October 25 run at `f8c1db8` passed installed-wheel tests on
+Linux, macOS and Windows (M29; Windows skips POSIX-only harness tests).
+Hypothesis property tests damage saves, `.dsv` wrappers
 and file sizes. Process-kill recovery is qualified on synthetic fixtures
 ([record](../../data/process_kill_recovery_qualification.json)).
 
@@ -170,12 +176,15 @@ frozen byte comparisons, static traces settle byte meanings, and played routes
 establish observed behavior. The [evidence guide](../implementation/evidence-guide.md)
 leads to the detailed records.
 
-## Steam container research (M37, October 25)
+## Experimental Steam research (M37/M38A, October 25)
 
 The experimental outer container derives its tables from the owner's pinned Steam
 executable at runtime and round-trips all 46 archived files exactly. Strict
-slot/meta framing is validated; common's transform remains unverified. No Steam
-payload writes or CLI integration are available. Native controls await the lead
+slot/meta framing is validated; common's transform remains unverified. M38A adds
+a provisional plaintext payload reader and bounded experimental writer, with
+no registered profile or CLI/browser conversion. Steam remains unsupported in
+1.0.0; native acceptance is unverified. Native controls await the lead
 releasing herb for Steam use; no game started. Chrono Trigger's Cloud setting
 remains off after the refused probe and needs restoration when UI work is permitted.
-See [validation](../implementation/steam-container-validation.md).
+See [container validation](../implementation/steam-container-validation.md) and
+[payload validation](../implementation/steam-adapter-validation.md).

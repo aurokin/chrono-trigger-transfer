@@ -1,5 +1,8 @@
 # Static browser page
 
+Supported conversions are SNES/Super Famicom ↔ DS only. Steam modules are
+experimental research, with no browser path or registered conversion profile.
+
 The page runs the shipping `saveconv` wheel locally with Pyodide. The UI calls
 `window.SaveEngine.load(onProgress)`, `inspect({bytes, filename, snesVersion, role})`, and
 `convert({source, destination, sidecar, keepDestinationStory, unlockNewGamePlus})`.
@@ -265,6 +268,13 @@ CDN loading, or downloads. Runtime load time and heap measurements depend on the
 browser, network, cache state, and device; JavaScript heap alone excludes much of
 WebAssembly memory. The private engine report records the measured environment
 and evidence without distributing saves.
+
+The [October 25 browser QA](web-page-qa-validation.md) records 89 cases and 68
+CLI byte comparisons across Firefox/WebKit flows, emulated iPhone 15/Pixel 7
+profiles, drag/drop, refusal recovery and accessibility checks. Its three page
+findings (error cause, stale announcer and button contrast) were fixed in design
+round 6 (`85b1c44`). The QA measurements precede that fix. Physical devices, the
+Safari app and spoken screen-reader output remain untested.
 
 ## Current hosting (Vercel)
 

@@ -61,7 +61,9 @@ under 80 lines. Dated handoffs from before the process change are in
    (DeSmuME truncated-payload crash in browser inspect fixed; 0 broken links), QA-WEB
    (Firefox/WebKit/mobile/drag-drop/axe: 89 cases, 68 downloads match CLI; 3 page findings
    sent to Opus design round 6, brief `web-20261025/brief-design6.md`), M38A (Steam adapter,
-   offline). In flight: M18R (ports 55920–29), TE (ports 55930–39), WD6. Deploy after WD6
+   offline), M18R (identical-input segments for routes 5/6/7/9; no full route, gap open).
+   In flight: EGG (ports 55940–49: on route 7 the converted D3 save got a Time Egg, the
+   native did not; possible unset flag), TE (ports 55930–39), WD6. Deploy after WD6
    (CLEAN3's web.py fix is not yet live).
 3. Release: the user's call.
 

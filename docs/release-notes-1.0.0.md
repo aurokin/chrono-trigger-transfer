@@ -101,7 +101,11 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
   its cause is not isolated. A converted SNES New Game+ start with event `0x060=00`
   plays on DS through the opening to Manolia Cathedral's save point with every
   other event equal to a native run.
-- The M18 routes have no native replay with identical inputs.
+- M18 routes #5, #6, #7 and #9 have matched-party native replay checkpoints,
+  including the Time Egg award on #7. Full-route native replays through Ocean
+  Palace/confiscation, Blackbird/Magus and Death Peak/revival remain unverified;
+  continuations required predicate synchronization and include unresolved
+  differences ([record](implementation/m18-full-replay-validation.md)).
 - Battle dodge does not use the stored Third Eye evade on either platform: both
   rebuild evade in battle (ROM traces). Sampled with Crono at level 67 against
   three Hetakes, 100 attacks per group: 93 dodges on native and converted DS, 93 on

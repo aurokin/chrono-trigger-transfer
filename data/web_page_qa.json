@@ -1,0 +1,860 @@
+{
+  "schema_version": 1,
+  "tested_at_utc": "2026-10-26",
+  "tested_commit": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+  "branch": "t3/qa-web-runtime-probe",
+  "scope": "Read-only local/live browser QA; no product code, design files, deployment or main-checkout tracked files changed.",
+  "environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "playwright": "1.62.1",
+    "axe_core": "4.14.0",
+    "desktop_viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "mobile_profiles": [
+      "iPhone 15 (WebKit)",
+      "Pixel 7 (Chromium)"
+    ],
+    "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web"
+  },
+  "build_and_live_audit": {
+    "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+    "assets": [
+      {
+        "path": "manifest.json",
+        "status": 200,
+        "live_sha256": "565801bf2c2df03856ba8ec662d41a00c37de3edb4dc4e862c343442b0c0b97c",
+        "local_sha256": "565801bf2c2df03856ba8ec662d41a00c37de3edb4dc4e862c343442b0c0b97c",
+        "matches": true
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "live_sha256": "dfe52fe134fbe7f553c05fae2ed98ac7e41f80393c2094ed09f59502a9f32fe3",
+        "local_sha256": "dfe52fe134fbe7f553c05fae2ed98ac7e41f80393c2094ed09f59502a9f32fe3",
+        "matches": true
+      },
+      {
+        "path": "app.js",
+        "status": 200,
+        "live_sha256": "0b790fe479609e973d9580bdc8a06103c5467221e98b801989b36f39966ad04d",
+        "local_sha256": "0b790fe479609e973d9580bdc8a06103c5467221e98b801989b36f39966ad04d",
+        "matches": true
+      },
+      {
+        "path": "styles.css",
+        "status": 200,
+        "live_sha256": "e609e15381d8ab2a74d75fe9d40ceecdc74a41c4eb0e3f7845908c316aeac0a7",
+        "local_sha256": "e609e15381d8ab2a74d75fe9d40ceecdc74a41c4eb0e3f7845908c316aeac0a7",
+        "matches": true
+      },
+      {
+        "path": "engine.js",
+        "status": 200,
+        "live_sha256": "c8e9635ffeedbdc67005a39c440dc403d095420ba06f1064feb5096cdba2e915",
+        "local_sha256": "c8e9635ffeedbdc67005a39c440dc403d095420ba06f1064feb5096cdba2e915",
+        "matches": true
+      }
+    ],
+    "manifest": {
+      "wheel": "saveconv-1.0.0-py3-none-any.whl",
+      "sha256": "b45af95b3a0c56bc4d410b68da97b8d586f50331524f8608ede47f854936ba6b"
+    }
+  },
+  "suite_count": 24,
+  "case_count": 89,
+  "cli_byte_comparisons": 68,
+  "axe_scans": 389,
+  "axe_violations_after_settle": 0,
+  "suites": [
+    {
+      "label": "flows-firefox-local-desktop-settled",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 8,
+      "case_names": [
+        "forward",
+        "reverse",
+        "return",
+        "dsv",
+        "title",
+        "keep",
+        "jp-source",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 8,
+      "axe_scans": 33,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-firefox-local-desktop-settled.json",
+      "evidence_sha256": "2f1c1692bed1fd0b4ae118a16403439940021b328bca3ef618bd6c65ab262c9a"
+    },
+    {
+      "label": "flows-firefox-live-desktop-settled",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 8,
+      "case_names": [
+        "forward",
+        "reverse",
+        "return",
+        "dsv",
+        "title",
+        "keep",
+        "jp-source",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 8,
+      "axe_scans": 33,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-firefox-live-desktop-settled.json",
+      "evidence_sha256": "c71dfeedf83d942459108ba21600b135f5c3524d5da40945595b2f592f77ff4d"
+    },
+    {
+      "label": "flows-webkit-local-desktop-settled",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 8,
+      "case_names": [
+        "forward",
+        "reverse",
+        "return",
+        "dsv",
+        "title",
+        "keep",
+        "jp-source",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 8,
+      "axe_scans": 33,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-webkit-local-desktop-settled.json",
+      "evidence_sha256": "7c88df36e0fa11769e4cce42b5f78657876a015ea57e38b342500f677e1deb68"
+    },
+    {
+      "label": "flows-webkit-live-desktop-settled",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 8,
+      "case_names": [
+        "forward",
+        "reverse",
+        "return",
+        "dsv",
+        "title",
+        "keep",
+        "jp-source",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 8,
+      "axe_scans": 33,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-webkit-live-desktop-settled.json",
+      "evidence_sha256": "6ff62bcfb04231f9b561683035fbb806721ca629f95ea60fe90c94f2e2fd8abd"
+    },
+    {
+      "label": "flows-chromium-local-Pixel-7",
+      "browser": "chromium",
+      "browser_version": "153.0.8010.12",
+      "site": "http://127.0.0.1:8800",
+      "device": "Pixel 7",
+      "case_count": 3,
+      "case_names": [
+        "forward",
+        "reverse",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 3,
+      "axe_scans": 13,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-chromium-local-Pixel-7.json",
+      "evidence_sha256": "9a1a3137fc820ef762b3968d5eabad78da88ff6ff850204c9cd0a8076dfdcd6b"
+    },
+    {
+      "label": "flows-chromium-live-Pixel-7",
+      "browser": "chromium",
+      "browser_version": "153.0.8010.12",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "Pixel 7",
+      "case_count": 3,
+      "case_names": [
+        "forward",
+        "reverse",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 3,
+      "axe_scans": 13,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-chromium-live-Pixel-7.json",
+      "evidence_sha256": "726f75cf98f3f2b21824e6857d3584ef8f4116156a3d062b93394f9ac52d99b5"
+    },
+    {
+      "label": "flows-webkit-local-iPhone-15",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "http://127.0.0.1:8800",
+      "device": "iPhone 15",
+      "case_count": 3,
+      "case_names": [
+        "forward",
+        "reverse",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 3,
+      "axe_scans": 13,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-webkit-local-iPhone-15.json",
+      "evidence_sha256": "827079e4a64cdbf418b6a7d1df53db3dec24e79faa6f9d6f1fdca080ddb3a6ea"
+    },
+    {
+      "label": "flows-webkit-live-iPhone-15",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "iPhone 15",
+      "case_count": 3,
+      "case_names": [
+        "forward",
+        "reverse",
+        "jp-destination"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 3,
+      "axe_scans": 13,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-webkit-live-iPhone-15.json",
+      "evidence_sha256": "0e27382bcf0f8a9df834c1c9a9e241fb36620a0c28ba32c57ed255336847e483"
+    },
+    {
+      "label": "drag-chromium-local-desktop",
+      "browser": "chromium",
+      "browser_version": "153.0.8010.12",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 2,
+      "case_names": [
+        "datatransfer-drop",
+        "cdp-drop"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 14,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/drag-chromium-local-desktop.json",
+      "evidence_sha256": "e39e265a3136f2a4fdcc1ecc26ead18cb944443c979a752cfc405545982e42ca"
+    },
+    {
+      "label": "drag-chromium-live-desktop",
+      "browser": "chromium",
+      "browser_version": "153.0.8010.12",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 2,
+      "case_names": [
+        "datatransfer-drop",
+        "cdp-drop"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 14,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/drag-chromium-live-desktop.json",
+      "evidence_sha256": "e1cb4c00e287ef14b490f3e0b9b13b010dbccba536c091441443f35bf83e6d1d"
+    },
+    {
+      "label": "drag-firefox-local-desktop",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "datatransfer-drop"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 8,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/drag-firefox-local-desktop.json",
+      "evidence_sha256": "a7e379136153246c96d06bc09ce17cb8b37043a933b8ae1cafa5454140ad86d2"
+    },
+    {
+      "label": "drag-firefox-live-desktop",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "datatransfer-drop"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 8,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/drag-firefox-live-desktop.json",
+      "evidence_sha256": "8554c3601de2b4f9a875b4092b59456baf992285a4e22862489c8fc47ea56aab"
+    },
+    {
+      "label": "drag-webkit-local-desktop",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "datatransfer-drop"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 8,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/drag-webkit-local-desktop.json",
+      "evidence_sha256": "7742b462e02cc385ef84fb838a6d2debfaeb598f70b433fa8c431192fd81f5af"
+    },
+    {
+      "label": "drag-webkit-live-desktop",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "datatransfer-drop"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 8,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/drag-webkit-live-desktop.json",
+      "evidence_sha256": "3c4fe46a221554d3ca2023aa7f5d791dc7d1efe5f0f7c727ba0e9d30639cd39c"
+    },
+    {
+      "label": "keyboard-firefox-local-desktop-wait-for-slots",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "keyboard-refusal-fix"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 5,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/keyboard-firefox-local-desktop-wait-for-slots.json",
+      "evidence_sha256": "ad5222e8b42314f140eb3eb0940026e4e5c0ea7da52313cb8144aa6af57281f2"
+    },
+    {
+      "label": "keyboard-webkit-local-desktop-option-tab",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "keyboard-refusal-fix"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 5,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/keyboard-webkit-local-desktop-option-tab.json",
+      "evidence_sha256": "38a645b6586af3b344b4ab68aa30ca65eb9137006f68c982d97a845f6230112d"
+    },
+    {
+      "label": "keyboard-firefox-live-desktop",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "keyboard-refusal-fix"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 5,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/keyboard-firefox-live-desktop.json",
+      "evidence_sha256": "42480499469a2e867048021020c0f328e8eba32fe8d9806d59dbed9bed274f57"
+    },
+    {
+      "label": "keyboard-webkit-live-desktop",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 1,
+      "case_names": [
+        "keyboard-refusal-fix"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 1,
+      "axe_scans": 5,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/keyboard-webkit-live-desktop.json",
+      "evidence_sha256": "ac43f6dde95ab233ce3707ad840159273fb344d2db15d3bd8eb02ca285903ac2"
+    },
+    {
+      "label": "failures-chromium-local-desktop",
+      "browser": "chromium",
+      "browser_version": "153.0.8010.12",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 7,
+      "case_names": [
+        "offline-after-ready",
+        "blocked-cdn",
+        "invalid-manifest",
+        "wrong-hash",
+        "corrupt-wheel",
+        "zero-byte",
+        "eight-megabytes"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 26,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-chromium-local-desktop.json",
+      "evidence_sha256": "10a07a51b11ec988b4a7f73ae9bd01224ce4c87afac62c3ef276c282e01e6fea"
+    },
+    {
+      "label": "failures-firefox-local-desktop-diagnostic",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 7,
+      "case_names": [
+        "offline-after-ready",
+        "blocked-cdn",
+        "invalid-manifest",
+        "wrong-hash",
+        "corrupt-wheel",
+        "zero-byte",
+        "eight-megabytes"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 25,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-firefox-local-desktop-diagnostic.json",
+      "evidence_sha256": "6e716fe2429664730a3760183b3d9504f7f13123855d7fa1d957119a100c4978"
+    },
+    {
+      "label": "failures-webkit-local-desktop-diagnostic",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "http://127.0.0.1:8800",
+      "device": "desktop",
+      "case_count": 7,
+      "case_names": [
+        "offline-after-ready",
+        "blocked-cdn",
+        "invalid-manifest",
+        "wrong-hash",
+        "corrupt-wheel",
+        "zero-byte",
+        "eight-megabytes"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 25,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-webkit-local-desktop-diagnostic.json",
+      "evidence_sha256": "3098cc71aac0c913c68550e137e7a2cdf622c9a6a7ec2a6f7f676197780e18f9"
+    },
+    {
+      "label": "failures-chromium-live-desktop",
+      "browser": "chromium",
+      "browser_version": "153.0.8010.12",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 4,
+      "case_names": [
+        "offline-after-ready",
+        "blocked-cdn",
+        "zero-byte",
+        "eight-megabytes"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 17,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-chromium-live-desktop.json",
+      "evidence_sha256": "4c120159759bd8f593d8a680d614ab57db6a57cc619baad3922dcea3ebc52a19"
+    },
+    {
+      "label": "failures-firefox-live-desktop",
+      "browser": "firefox",
+      "browser_version": "155.0",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 4,
+      "case_names": [
+        "offline-after-ready",
+        "blocked-cdn",
+        "zero-byte",
+        "eight-megabytes"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 16,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-firefox-live-desktop.json",
+      "evidence_sha256": "e44e3ffe6440c9ed396d98399227476fa8c7710b7b9c1cd49c3c0e95ae9596f4"
+    },
+    {
+      "label": "failures-webkit-live-desktop",
+      "browser": "webkit",
+      "browser_version": "26.5",
+      "site": "https://chrono-trigger-save-transport.vercel.app",
+      "device": "desktop",
+      "case_count": 4,
+      "case_names": [
+        "offline-after-ready",
+        "blocked-cdn",
+        "zero-byte",
+        "eight-megabytes"
+      ],
+      "passed": true,
+      "cli_byte_comparisons": 2,
+      "axe_scans": 16,
+      "axe_violations": 0,
+      "overflow_states": 0,
+      "page_errors": [],
+      "non_get_requests": [],
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-webkit-live-desktop.json",
+      "evidence_sha256": "cdfa44659d24497bbef91b15f9f159f13af4159966b3b83da95ded3f408e79da"
+    }
+  ],
+  "findings": [
+    {
+      "id": "QA-WEB-01",
+      "severity": "medium",
+      "title": "Firefox and WebKit initialization details lose the actual error message",
+      "status": "reported; design-owned files unchanged",
+      "reproduction": "Run failures with Firefox or WebKit on the local build; intercept manifest.json with sha256=invalid, replace its digest with 64 zeroes, or flip wheel byte 100. Open Technical detail after the engine error.",
+      "expected": "Technical detail retains the invalid-manifest or failed-integrity cause from Error.message.",
+      "observed": "Error.message is correct when caught directly from SaveEngine.load(), but the displayed detail contains stack frames only. app.js chooses error.stack over error; these engines do not put the message in Error.stack. The visible paragraph suggests checking the internet for all three integrity failures. Initialization safely refuses and reload recovers.",
+      "code_reference": "web/app.js:152",
+      "evidence": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-firefox-local-desktop-diagnostic.json",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/failures-webkit-local-desktop-diagnostic.json"
+      ],
+      "recommendation": "The design owner can include both String(error) and its stack in the technical detail."
+    },
+    {
+      "id": "QA-WEB-02",
+      "severity": "low",
+      "title": "The live announcer remains Converting after success or refusal",
+      "status": "reported; design-owned files unchanged",
+      "reproduction": "Select usa.sav as source and kana.srm as destination, both slot 1 with USA selected. Convert, inspect #announcer after refusal, apply the one-click Japan fix and convert again. Inspect it after success.",
+      "expected": "A completed operation replaces its progress announcement with the outcome, or clears it once the result receives focus.",
+      "observed": "#announcer remains Converting… in both final states. Result headings receive focus and correctly expose refusal/success; the final result is not published through the live announcer. Actual spoken output was not tested.",
+      "code_reference": "web/app.js:796",
+      "evidence": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/keyboard-firefox-local-desktop-wait-for-slots.json",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/keyboard-webkit-local-desktop-option-tab.json"
+      ],
+      "recommendation": "The design owner can update or clear the progress live region when showResult finishes."
+    },
+    {
+      "id": "QA-WEB-03",
+      "severity": "low",
+      "title": "Convert button has brief contrast dips during its busy-to-ready color transition",
+      "status": "reported; settled states pass",
+      "reproduction": "Run the un-delayed desktop flow harness and scan immediately after result visibility, before the 150 ms button color transition ends.",
+      "expected": "Button text maintains 4.5:1 contrast throughout its transition.",
+      "observed": "Five immediate axe scans measured #convert-label at 2.87–2.98:1. The stylesheet transitions foreground and background together over 150 ms. Repeating all four desktop suites after a 250 ms settle produced zero violations.",
+      "code_reference": "web/styles.css:500",
+      "evidence": [
+        {
+          "suite": "flows-firefox-local-desktop",
+          "state": "reverse-success",
+          "rule": "color-contrast",
+          "targets": [
+            [
+              "#convert-label"
+            ]
+          ],
+          "summaries": [
+            "Fix any of the following:\n  Element has insufficient color contrast of 2.87 (foreground color: #746f82, background color: #262268, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-firefox-local-desktop.json"
+        },
+        {
+          "suite": "flows-firefox-local-desktop",
+          "state": "dsv-success",
+          "rule": "color-contrast",
+          "targets": [
+            [
+              "#convert-label"
+            ]
+          ],
+          "summaries": [
+            "Fix any of the following:\n  Element has insufficient color contrast of 2.98 (foreground color: #767284, background color: #262268, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-firefox-local-desktop.json"
+        },
+        {
+          "suite": "flows-firefox-live-desktop",
+          "state": "reverse-success",
+          "rule": "color-contrast",
+          "targets": [
+            [
+              "#convert-label"
+            ]
+          ],
+          "summaries": [
+            "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #747082, background color: #252167, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-firefox-live-desktop.json"
+        },
+        {
+          "suite": "flows-firefox-live-desktop",
+          "state": "jp-destination-success",
+          "rule": "color-contrast",
+          "targets": [
+            [
+              "#convert-label"
+            ]
+          ],
+          "summaries": [
+            "Fix any of the following:\n  Element has insufficient color contrast of 2.97 (foreground color: #757184, background color: #252168, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-firefox-live-desktop.json"
+        },
+        {
+          "suite": "flows-webkit-live-desktop",
+          "state": "forward-success",
+          "rule": "color-contrast",
+          "targets": [
+            [
+              "#convert-label"
+            ]
+          ],
+          "summaries": [
+            "Fix any of the following:\n  Element has insufficient color contrast of 2.93 (foreground color: #837f90, background color: #353174, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/qa-web/results/flows-webkit-live-desktop.json"
+        }
+      ],
+      "recommendation": "The design owner can avoid transitioning both text/background colors through a low-contrast midpoint."
+    }
+  ],
+  "harness_corrections": [
+    "The first Firefox keyboard run looked for a visible slots fieldset while it still held skeletons; rerun waits for real radio inputs.",
+    "WebKit uses Option-Tab for all-control traversal under the current default; plain Tab skipped the file pickers. No system setting changed.",
+    "Fault assertions now inspect Error.message directly as well as the rendered detail so missing UI diagnostics do not mask the safe refusal or reload recovery."
+  ],
+  "offline_webkit_isolation": {
+    "onlineBuffer": {
+      "name": "source.srm",
+      "size": 8192,
+      "bytes": 8192
+    },
+    "preloadedReadOffline": {
+      "name": "source.srm",
+      "error": "NotReadableError: The I/O read operation failed.",
+      "stack": ""
+    },
+    "preloadedConversionMatchesCli": true,
+    "offlineBuffer": {
+      "name": "source.srm",
+      "error": "NotReadableError: The I/O read operation failed.",
+      "stack": ""
+    },
+    "offlinePath": {
+      "name": "source.srm",
+      "error": "NotReadableError: The I/O read operation failed.",
+      "stack": ""
+    },
+    "syntheticFile": {
+      "error": "NotReadableError: The I/O read operation failed."
+    },
+    "pathAfterOnline": {
+      "name": "source.srm",
+      "size": 8192,
+      "bytes": 8192
+    }
+  },
+  "limitations": [
+    "No physical iPhone/Android device, Safari application, VoiceOver or screen reader audio; ARIA snapshots/mutation events establish structure, text and focus only.",
+    "Native OS file dialogs were bypassed using Playwright file attachment; page navigation, refusal fix and download activation were keyboard-driven.",
+    "WebKit setOffline(true) makes even a standalone browser-created File.arrayBuffer() reject NotReadableError, including files attached while online. It works again when online. Pre-read file bytes still convert/download with CLI parity. This does not establish Safari behavior during real disconnection.",
+    "Synthetic DataTransfer drops are untrusted browser events; Chromium CDP drops were trusted. No OS Finder drag or touch drag was performed.",
+    "No gameplay, campaign replay, hardware testing, performance/memory profiling, new revision/hack coverage, deployment or release check in this findings-only task."
+  ],
+  "checks": [
+    {
+      "name": "ruff",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "env": {},
+      "exit_code": 0,
+      "seconds": 0.0664980411529541
+    },
+    {
+      "name": "types",
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "env": {},
+      "exit_code": 0,
+      "seconds": 3.190063953399658
+    },
+    {
+      "name": "complexity",
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "env": {},
+      "exit_code": 0,
+      "seconds": 0.5394070148468018
+    },
+    {
+      "name": "private",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "env": {
+        "SAVECONV_LOCAL_DATA": "/Users/auro/code/chrono_trigger_transfer/local-data"
+      },
+      "exit_code": 0,
+      "seconds": 113.85923314094543
+    },
+    {
+      "name": "no-private",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "env": {
+        "SAVECONV_LOCAL_DATA": "/nonexistent"
+      },
+      "exit_code": 0,
+      "seconds": 64.12070202827454
+    }
+  ],
+  "private_tests": {
+    "passed": 4191,
+    "skipped": 5,
+    "coverage_percent": 100
+  },
+  "without_private_tests": {
+    "passed": 2885,
+    "skipped": 1311,
+    "coverage_percent": 100
+  }
+}

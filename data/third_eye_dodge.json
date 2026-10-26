@@ -1,0 +1,3940 @@
+{
+  "version": 1,
+  "date": "2026-10-25",
+  "written_utc": "2026-10-26T05:42:20.209719+00:00",
+  "question": "plans/playthroughs.md#te--third-eye-battle-dodge-sampling-october-25-2026",
+  "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+  "status": "sampled_with_limits",
+  "groups": [
+    {
+      "id": "ds-forest-native",
+      "platform": "ds",
+      "control_role": "native DS game-written New Game+ control",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native",
+      "input_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+        "sha256": "622aac9ae7c0ec3fd0ebcbe1d277dd2c63afa7c914bcae3f04153d01774caef4"
+      },
+      "measurement_baseline": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/frozen/third-eye-equipped.sav",
+        "sha256": "14e3446f9f6af41be7d5babc9e628e5581d97706fb0f146a88ea73017e511fbf"
+      },
+      "n": 100,
+      "dodges": 93,
+      "hits": 7,
+      "dodge_fraction": 0.93,
+      "wilson_95": [
+        0.8625048526092651,
+        0.9656807389327273
+      ],
+      "uniform_index_reference_within_wilson_95": true,
+      "sample_files": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/ds-forest-native-measured01.jsonl",
+          "sha256": "6c6187ea18627765645173cae6f1dc6c80bf86d69e9b354b498d74a9589dffc0"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/ds-forest-native-measured02.jsonl",
+          "sha256": "7685baf737d3da8df19e56213aba269002bc87cb62f95400891c2249a16672cc"
+        }
+      ],
+      "trials": [
+        {
+          "frame": 7464,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7640,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8040,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8232,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8408,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 2
+        },
+        {
+          "frame": 8824,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9000,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9416,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9608,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 4
+        },
+        {
+          "frame": 10024,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10200,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10600,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10792,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10984,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11384,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11592,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11992,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12184,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12600,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12792,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13192,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13400,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13800,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13976,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 14152,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14568,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14760,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15160,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15336,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15528,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15928,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16104,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16280,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16696,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16872,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17288,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17464,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17880,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18056,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18232,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18632,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18824,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19240,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19416,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19592,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20232,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20648,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20840,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21240,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21416,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21592,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21992,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22168,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22344,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22760,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22936,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23352,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23528,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23928,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24120,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24296,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24696,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 24888,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25064,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25464,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25656,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26056,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26248,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26648,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26824,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27000,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27416,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27592,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 2
+        },
+        {
+          "frame": 28008,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28184,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28600,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28792,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 4
+        },
+        {
+          "frame": 29208,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29608,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29784,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29976,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30376,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30552,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30728,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31144,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31320,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31736,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32152,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32328,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32504,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32920,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 33112,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 33512,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 33688,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 34104,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 34280,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 34456,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 34872,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 35048,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 35224,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "ds67-return",
+      "platform": "ds",
+      "control_role": "DS -> SNES -> DS converted round trip",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-return",
+      "input_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-roundtrip.sav",
+        "sha256": "2bcb40103eb20010e1f142b660fe1dc972af8b554650f857d90f570f61cda4c6"
+      },
+      "measurement_baseline": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-roundtrip.sav",
+        "sha256": "2bcb40103eb20010e1f142b660fe1dc972af8b554650f857d90f570f61cda4c6"
+      },
+      "n": 100,
+      "dodges": 93,
+      "hits": 7,
+      "dodge_fraction": 0.93,
+      "wilson_95": [
+        0.8625048526092651,
+        0.9656807389327273
+      ],
+      "uniform_index_reference_within_wilson_95": true,
+      "sample_files": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/ds67-return-measured01.jsonl",
+          "sha256": "3f6cb93f50f30bc5a9496de68d5b2588e9fa02bd0a1b5bd9341e48ed8e047b66"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/ds67-return-measured02.jsonl",
+          "sha256": "17f0484939bb0d3b5fa2e478004b7743ec310699edaa03c09ed0f999e2ba7184"
+        }
+      ],
+      "trials": [
+        {
+          "frame": 5155,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5331,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5731,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5923,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6099,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 2
+        },
+        {
+          "frame": 6515,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6691,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7107,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7299,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 4
+        },
+        {
+          "frame": 7715,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7891,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8291,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8483,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8659,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9075,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9267,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9683,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9875,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10291,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10483,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10883,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11091,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11491,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11667,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 11843,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12259,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12435,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12851,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13027,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13203,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13619,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13795,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13971,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14387,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14563,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14979,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15155,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15571,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15747,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15923,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16323,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16515,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16915,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17107,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17283,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17923,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18339,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18531,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18931,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19107,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19283,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19683,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19859,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20035,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20435,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20627,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21027,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21219,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21619,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21811,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21987,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22387,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 22563,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22755,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23155,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23347,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23747,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23923,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24339,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24515,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24691,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25107,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25283,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 2
+        },
+        {
+          "frame": 25699,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25875,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26291,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26467,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 4
+        },
+        {
+          "frame": 26899,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27299,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27475,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27651,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28067,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28243,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28419,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28835,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29011,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29427,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29843,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30019,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30195,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30611,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30787,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31203,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 31379,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31795,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31971,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32147,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32563,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32739,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32915,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "snes-ds67",
+      "platform": "snes",
+      "control_role": "native DS -> SNES converted",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-ds67",
+      "input_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-to-snes.srm",
+        "sha256": "6edc8713d80829809e0045de561b8b2142bfec81e5742883cf6dd54bde6fc8df"
+      },
+      "measurement_baseline": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-to-snes.srm",
+        "sha256": "6edc8713d80829809e0045de561b8b2142bfec81e5742883cf6dd54bde6fc8df"
+      },
+      "n": 100,
+      "dodges": 94,
+      "hits": 6,
+      "dodge_fraction": 0.94,
+      "wilson_95": [
+        0.8752318455410406,
+        0.9722138760368118
+      ],
+      "uniform_index_reference_within_wilson_95": true,
+      "sample_files": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/snes-ds67-measured01.jsonl",
+          "sha256": "aea63113761f8a95be1dbf45ed5da8d386f3e066444e64cab0da344207dc4c94"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/snes-ds67-measured02.jsonl",
+          "sha256": "df39522a2cffdfa6ea7260f439d399e331a2926a224ad086597a8238625b42f9"
+        }
+      ],
+      "trials": [
+        {
+          "frame": 3762,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 4050,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 4258,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 4450,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 4738,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 4930,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5218,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5410,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5618,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5890,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6098,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6290,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6578,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6770,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 7058,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7250,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7522,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7730,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7922,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8194,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8402,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8674,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8866,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9154,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9362,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9618,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9826,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10098,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10306,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 10498,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10786,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10978,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11234,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11442,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11634,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11906,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12098,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12306,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12562,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12770,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13042,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13250,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13522,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13714,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13922,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14194,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14386,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14674,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14866,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15058,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15410,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15714,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15922,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16178,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16370,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16578,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16850,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17042,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17234,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17506,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17698,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17986,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18194,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18450,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18642,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18850,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19106,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 19298,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19506,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19778,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19986,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20258,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20466,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20722,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20914,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21122,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21394,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21586,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 21858,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22050,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22322,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22530,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 22802,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23074,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23282,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23490,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23762,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23954,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24162,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24450,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24658,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24914,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25202,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25410,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25602,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25890,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26082,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26338,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 26546,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26818,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        }
+      ]
+    },
+    {
+      "id": "snes67-control",
+      "platform": "snes",
+      "control_role": "SNES game-written New Game+ native-equivalent control; earlier DS -> SNES ancestry",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control",
+      "input_save": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/t3-story-20261017/m13/c2-snes10-ngplus-check/input.save",
+        "sha256": "8c004b0a144a797598a9fe0a970da739f4edf64d6a08ca1baac8ab2fd27874ef"
+      },
+      "measurement_baseline": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control/frozen/third-eye-corrected.srm",
+        "sha256": "f096b2e9bdffa60c8c2015765bd17dfd3e9edf4bade33d24a2bba2990be653fc"
+      },
+      "n": 100,
+      "dodges": 93,
+      "hits": 7,
+      "dodge_fraction": 0.93,
+      "wilson_95": [
+        0.8625048526092651,
+        0.9656807389327273
+      ],
+      "uniform_index_reference_within_wilson_95": true,
+      "sample_files": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/samples/snes67-control-measured01.jsonl",
+          "sha256": "b574dcc32a9f7a6da8e1188ed8834e93b2159ca0e3b5ceaeb149d3beacdf8c1d"
+        }
+      ],
+      "trials": [
+        {
+          "frame": 4330,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 4522,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5018,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 5226,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5418,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 5882,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6074,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6522,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6746,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 6938,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7386,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 7594,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8058,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8266,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8458,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 8938,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9130,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9338,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9786,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 9994,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 10442,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 10634,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11098,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11306,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11498,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 11946,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12154,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12602,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 12794,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13258,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13450,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 13898,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14106,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14554,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 14762,
+          "actor_slot": 5,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 14954,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15402,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 15594,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16042,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16234,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16442,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 16890,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17082,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17290,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17738,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 17930,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18394,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 18602,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19050,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19242,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19434,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 19882,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20090,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20538,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20746,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 20938,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 21658,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22122,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22330,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22778,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 22970,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23178,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23626,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 23818,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24026,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24458,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 24650,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25114,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25322,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25770,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 25962,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26170,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 26634,
+          "actor_slot": 3,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 26826,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27018,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27466,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 27674,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28122,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28330,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28778,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 28970,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29162,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29626,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 29818,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 30266,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30474,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 30922,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 31130,
+          "actor_slot": 4,
+          "result": "hit",
+          "damage": 3
+        },
+        {
+          "frame": 31578,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32042,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32234,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32442,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 32906,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 33098,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 33306,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 33754,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 33962,
+          "actor_slot": 4,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 34394,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 34858,
+          "actor_slot": 3,
+          "result": "dodge",
+          "damage": 0
+        },
+        {
+          "frame": 35066,
+          "actor_slot": 5,
+          "result": "dodge",
+          "damage": 0
+        }
+      ]
+    }
+  ],
+  "prediction": {
+    "rom_prediction": {
+      "battle_base_evade": 33,
+      "third_eye_modifier_evade": 82,
+      "attacker_hit": 8,
+      "threshold": 9,
+      "hit_comparison": "roll <= floor(100 * 8 / floor(33 * 5 / 2))",
+      "rng": "permutation of 0..255 indexed by native RNG stream; raw byte modulo 100",
+      "hit_table_entries": 30,
+      "dodge_table_entries": 226,
+      "table_entries": 256,
+      "predicted_dodge_for_uniform_table_index": 0.8828125,
+      "qualifier": "Marginal reference over all 256 RNG table indices; encounter decisions consume the shared deterministic stream too. This does not assert IID attack rolls."
+    },
+    "addresses": {
+      "snes": {
+        "third_eye_modifier": "C1DEF0..C1DF1B",
+        "level_adjustment": "C1DFD3..C1E005",
+        "probability": "C1DC64..C1DCAC",
+        "roll": "C1AF22..C1AF78",
+        "random_table": "FDBA61..FDBB60",
+        "accuracy_operands": "C1D174..C1D19F",
+        "result_type_3_damage_5_miss": "C1DD72..C1DE83 and C1E8E2..C1E975",
+        "result_table": "7EAD9C + 4*target slot",
+        "actor_action": "7EAE90..7EAE93"
+      },
+      "ds": {
+        "third_eye_modifier": "overlay3 02129F6C..0212A078",
+        "probability": "overlay3 02129310..021294BC",
+        "roll": "overlay3 0214186C..02141AA0",
+        "random_table": "ARM9 020556D4..020557D3",
+        "random_table_getter": "ARM9 0202E778..0202E780",
+        "accuracy_operands": "overlay3 0213083C..0213092C",
+        "result_table": "*[02118C10] + 0x13 + 4*target slot",
+        "tech_property": "*[02118C10] + 0x161",
+        "actor_action": "*[02118C10] + 0x109..0x10C",
+        "result_descriptor": "*[0207B518] + 0x9192 + 4*target slot",
+        "miss_result_writer": "overlay3 0212C0D4..0212C120: type 5 at context+15, zero amount at +13/+14",
+        "unsigned_compare_carry": "ARM9 020304FC..02030540; bit 0 set when threshold >= roll"
+      }
+    },
+    "table_sha256": "87263fd92818551fe2fbdb3fd8d59b50c3db8ebddd9f9356ec21ab2a96cf0ccf",
+    "tables_equal": true,
+    "prior_trace": "local-data/runtime-probe/release-20261024/rom/rom-evidence.json",
+    "counter_validation": {
+      "snes_result": "target type at AD9E+4*slot, amount at AD9C+4*slot",
+      "ds_result": "target type at context+15+4*slot, amount at context+13+4*slot",
+      "actor_correspondence": "action actor byte equals low nibble of target descriptor byte 0",
+      "resolution_frames": 16
+    }
+  },
+  "protocol": {
+    "target_n_per_primary_group": 100,
+    "character": "Crono",
+    "level": 67,
+    "party": [
+      "Crono"
+    ],
+    "base_evade": 33,
+    "equipped_menu_evade": 66,
+    "accessory_snes_id": "0xA8",
+    "accessory_ds_id": "0x3014",
+    "encounter": {
+      "map": "0x13",
+      "enemy_id": "0x5E",
+      "count": 3,
+      "enemy_level": 1,
+      "enemy_hit": 8
+    },
+    "gear": "Wooden Sword, Hide Cap, Hide Tunic, Third Eye (shared items only)",
+    "input": "Neutral 16-frame steps during measurement; no commands, healing, memory writes or save edits",
+    "outcome": "Result type 3 = damage, type 5 = miss for property type 3 using hit/evade selectors 3A/3B; other targets and drain effects excluded",
+    "event_detection": "Fresh result table / actor-action / descriptor changes; a return to zero rearms identical repeated outcomes. First in-flight result is baseline, not counted. Full raw context retained.",
+    "interval": "95% Wilson binomial interval, descriptive: native pseudo-random sequence is deterministic and serially consumed; same-stream controls are paired, not independent replicates.",
+    "pilot_policy": "Tool-validation pilots and Magic Cave samples excluded from the four primary estimates."
+  },
+  "checks": {
+    "ruff": {
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "exit_code": 0
+    },
+    "xenon": {
+      "exit_code": 0
+    },
+    "pytest_private": {
+      "exit_code": 0,
+      "passed": 4191,
+      "skipped": 5,
+      "coverage_percent": 100,
+      "log": "pytest-private.log"
+    },
+    "pytest_public_isolated": {
+      "exit_code": 0,
+      "passed": 2885,
+      "skipped": 1311,
+      "coverage_percent": 100,
+      "log": "pytest-public-isolated.log"
+    },
+    "conversion_code_changed": false,
+    "release_check_required": false,
+    "note": "Public suite rerun with isolated COVERAGE_FILE after first parallel test runs shared the default coverage file; the isolated result is authoritative for public coverage."
+  },
+  "limitations": [
+    "SNES native-equivalent control was written by the SNES ending/New Game+ after earlier DS -> SNES conversion; no independent full native-SNES-origin level-67 playthrough.",
+    "One character, one ordinary physical attack class and one encounter; no non-USA ROMs, special statuses, magic, other levels or unequipped-accessory baseline.",
+    "Paired controls and repeated deterministic inputs do not add independent sample size.",
+    "No claim of statistical equivalence or exact universal dodge probability from interval overlap. Multiple independently timed encounter starts would improve a long-run rate estimate."
+  ],
+  "resolution_audit": {
+    "ds-forest-native": {
+      "fine_n": 100,
+      "coarse": {
+        "32": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            }
+          ]
+        },
+        "64": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 32,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 48,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            }
+          ]
+        }
+      }
+    },
+    "ds67-return": {
+      "fine_n": 100,
+      "coarse": {
+        "32": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            }
+          ]
+        },
+        "64": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 32,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 48,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            }
+          ]
+        }
+      }
+    },
+    "snes-ds67": {
+      "fine_n": 100,
+      "coarse": {
+        "32": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 94,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 94,
+              "same_outcome_sequence": true
+            }
+          ]
+        },
+        "64": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 94,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 94,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 32,
+              "n": 100,
+              "dodges": 94,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 48,
+              "n": 100,
+              "dodges": 94,
+              "same_outcome_sequence": true
+            }
+          ]
+        }
+      }
+    },
+    "snes67-control": {
+      "fine_n": 100,
+      "coarse": {
+        "32": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            }
+          ]
+        },
+        "64": {
+          "all_phases_match": true,
+          "phases": [
+            {
+              "phase_frames": 0,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 16,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 32,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            },
+            {
+              "phase_frames": 48,
+              "n": 100,
+              "dodges": 93,
+              "same_outcome_sequence": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "counter_audit": {
+    "ds-forest-native": {
+      "counted_events": 100,
+      "actor_descriptor_mismatch_frames": [],
+      "initial_measured_hp": 999,
+      "final_measured_hp": 978,
+      "measured_hit_damage": 21,
+      "hp_loss": 21,
+      "hp_loss_matches_counted_damage": true,
+      "minimum_observed_complete_nonzero_run_frames": 160,
+      "sample_step_frames": 16
+    },
+    "ds67-return": {
+      "counted_events": 100,
+      "actor_descriptor_mismatch_frames": [],
+      "initial_measured_hp": 999,
+      "final_measured_hp": 978,
+      "measured_hit_damage": 21,
+      "hp_loss": 21,
+      "hp_loss_matches_counted_damage": true,
+      "minimum_observed_complete_nonzero_run_frames": 160,
+      "sample_step_frames": 16
+    },
+    "snes-ds67": {
+      "counted_events": 100,
+      "actor_descriptor_mismatch_frames": [],
+      "initial_measured_hp": 993,
+      "final_measured_hp": 975,
+      "measured_hit_damage": 18,
+      "hp_loss": 18,
+      "hp_loss_matches_counted_damage": true,
+      "minimum_observed_complete_nonzero_run_frames": 176,
+      "sample_step_frames": 16
+    },
+    "snes67-control": {
+      "counted_events": 100,
+      "actor_descriptor_mismatch_frames": [],
+      "initial_measured_hp": 999,
+      "final_measured_hp": 978,
+      "measured_hit_damage": 21,
+      "hp_loss": 21,
+      "hp_loss_matches_counted_damage": true,
+      "minimum_observed_complete_nonzero_run_frames": 176,
+      "sample_step_frames": 16
+    }
+  },
+  "boot_comparisons": [
+    {
+      "session": "ds-forest-native",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/comparisons/boot-1-vs-622aac9ae7c0-slot1.json",
+      "raw_passed": false,
+      "nonexact_regions": [
+        {
+          "name": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 87,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 100,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 117,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 69,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 86,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 68,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 228,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 133,
+              "runtime": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session": "ds67-return",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-return/comparisons/boot-1-vs-2bcb40103eb2-slot1.json",
+      "raw_passed": false,
+      "nonexact_regions": [
+        {
+          "name": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session": "snes-ds67",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-ds67/comparisons/boot-0-vs-6edc8713d808-slot1.json",
+      "raw_passed": false,
+      "nonexact_regions": [
+        {
+          "name": "techs",
+          "differences": [
+            {
+              "offset": 40,
+              "saved": 128,
+              "runtime": 0
+            },
+            {
+              "offset": 43,
+              "saved": 128,
+              "runtime": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session": "snes67-control",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control/comparisons/boot-0-vs-8c004b0a144a-slot1.json",
+      "raw_passed": true,
+      "nonexact_regions": []
+    },
+    {
+      "session": "ds-forward",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forward/comparisons/boot-1-vs-7886b51137b3-slot1.json",
+      "raw_passed": false,
+      "nonexact_regions": [
+        {
+          "name": "locals",
+          "differences": [
+            {
+              "offset": 16,
+              "saved": 0,
+              "runtime": 6
+            },
+            {
+              "offset": 18,
+              "saved": 24,
+              "runtime": 1
+            },
+            {
+              "offset": 20,
+              "saved": 22,
+              "runtime": 11
+            },
+            {
+              "offset": 22,
+              "saved": 0,
+              "runtime": 60
+            },
+            {
+              "offset": 30,
+              "saved": 0,
+              "runtime": 1
+            },
+            {
+              "offset": 34,
+              "saved": 5,
+              "runtime": 0
+            },
+            {
+              "offset": 38,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "session": "snes-reverse",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-reverse/comparisons/boot-0-vs-cdd550e1a375-slot1.json",
+      "raw_passed": false,
+      "nonexact_regions": [
+        {
+          "name": "location",
+          "differences": [
+            {
+              "offset": 14,
+              "saved": 2,
+              "runtime": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "boot_qualifications": {
+    "ds": "Eight documented character scratch bytes are zeroed on native load; no full raw pass is claimed where present.",
+    "snes-ds67": "Initial tech-region offsets 40 and 43 (slot 458 and 45B) change 80 -> 00: derived Blue/Gold Rock triple-group masks (11/14), recomputed for solo party; character_rules.json rock_triples contract. Fresh game-written endpoint reload is exact.",
+    "cap_checks": "Initial field location/locals residuals are retained as raw failures; the cap verdict concerns only equipment-derived character fields."
+  },
+  "menu_checks": [
+    {
+      "direction": "forward",
+      "source": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hardening-20261024/p2/gold-owner-snes2/frozen/caps-equipped.srm",
+      "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/forward.sav",
+      "source_values": {
+        "base_evade": 52,
+        "stored_current_evade": 104,
+        "accessory": 168
+      },
+      "output_values": {
+        "base_evade": 52,
+        "stored_current_evade": 99,
+        "accessory": 12308
+      },
+      "loaded_and_menu_recomputed": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/ds-forward-pre-menu.json",
+          "current_evade": 99,
+          "derived_drift": {}
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/ds-forward-reequipped.json",
+          "current_evade": 99,
+          "derived_drift": {}
+        }
+      ],
+      "passed": true,
+      "source_sha256": "8d465c0abce94a92f65f52a70248000163401f282484ad815bbba97ed4745d58",
+      "output_sha256": "7886b51137b325ec711d572836745e5b3cefdb1e5ed0b7c12690ade48699f308"
+    },
+    {
+      "direction": "reverse",
+      "source": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hardening-20261024/p2/gold-owner-ds2/frozen/third-eye.sav",
+      "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/reverse.srm",
+      "source_values": {
+        "base_evade": 90,
+        "stored_current_evade": 99,
+        "accessory": 12308
+      },
+      "output_values": {
+        "base_evade": 90,
+        "stored_current_evade": 180,
+        "accessory": 168
+      },
+      "loaded_and_menu_recomputed": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/snes-reverse-pre-menu.json",
+          "current_evade": 180,
+          "derived_drift": {}
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/snes-reverse-post-menu.json",
+          "current_evade": 180,
+          "derived_drift": {}
+        }
+      ],
+      "passed": true,
+      "source_sha256": "75446b2a8448a6f989cfa28bc00986dac691d58125ae1402403adc99eecb0dfc",
+      "output_sha256": "cdd550e1a375d90584b9abb40539f63fdaaa0a5f146be20f94a678579c9b8067"
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "artifact": "ds-native-slot2-as1.sav",
+      "reason": "Unused preparatory copy of native DS slot 2 into slot 1; never launched or counted, no item values changed. Primary controls use game-written saves and converter outputs."
+    },
+    {
+      "session": "snes67-control",
+      "artifact": "frozen/third-eye-equipped.srm",
+      "reason": "Preparation selection error: this first freeze wears Wallet (A9), despite its label. Corrected through menu to Third Eye (A8), frozen as third-eye-corrected.srm before any measured attack."
+    },
+    {
+      "sessions": [
+        "snes-forest-native",
+        "sn38-return",
+        "ds-sn38"
+      ],
+      "reason": "Magic Cave pilot uses different level, party and enemy composition; small samples and incomplete battle endpoints are retained but excluded from the primary estimates."
+    },
+    {
+      "files": "samples/*-pilot*",
+      "reason": "Counter validation: descriptor-only counting retains stale target values; early DS mirror-address attempts do not read the relocated result context. Excluded in full."
+    }
+  ],
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye",
+  "conversions": [
+    {
+      "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-roundtrip.conversion.json",
+      "record_sha256": "0b0c96470d14bef7f2e75a070b85937f132361351bacfdfcf2819490d3679dbc",
+      "command": [
+        "uv",
+        "run",
+        "ct-convert",
+        "snes-to-ds",
+        "--snes",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-to-snes.srm",
+        "--snes-slot",
+        "1",
+        "--snes-version",
+        "usa",
+        "--ds-template",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/frozen/third-eye-equipped.sav",
+        "--ds-slot",
+        "1",
+        "--out",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-roundtrip.sav",
+        "--json-report",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-roundtrip.report.json"
+      ],
+      "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+      "time": 1792989649.4180028,
+      "exit": 0
+    },
+    {
+      "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-to-snes.conversion.json",
+      "record_sha256": "0a5b313c279b474cd738d900b885fd6723013c2bfc41c7af26e9d10ccc60ec3f",
+      "command": [
+        "uv",
+        "run",
+        "ct-convert",
+        "ds-to-snes",
+        "--ds",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/frozen/third-eye-equipped.sav",
+        "--ds-slot",
+        "1",
+        "--snes-template",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-forest-native/frozen/third-eye-equipped.srm",
+        "--snes-slot",
+        "1",
+        "--snes-version",
+        "usa",
+        "--out",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-to-snes.srm",
+        "--json-report",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-to-snes.report.json"
+      ],
+      "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+      "time": 1792989649.2781491,
+      "exit": 0
+    },
+    {
+      "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/forward.conversion.json",
+      "record_sha256": "c72958a7e7ea3c35f0c9b5ed77a61b9adde0393df0529a52b6568d09d5764873",
+      "command": [
+        "uv",
+        "run",
+        "ct-convert",
+        "snes-to-ds",
+        "--snes",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hardening-20261024/p2/gold-owner-snes2/frozen/caps-equipped.srm",
+        "--snes-slot",
+        "1",
+        "--snes-version",
+        "usa",
+        "--ds-template",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hardening-20261024/p2/gold-owner-ds2/frozen/third-eye.sav",
+        "--ds-slot",
+        "1",
+        "--out",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/forward.sav",
+        "--json-report",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/forward.report.json"
+      ],
+      "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+      "time": 1792989113.203906,
+      "exit": 0
+    },
+    {
+      "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/reverse.conversion.json",
+      "record_sha256": "1141771c14ee5bc5466fee3f092e821cc49fc6150d304d8435ad3ecedbecc161",
+      "command": [
+        "uv",
+        "run",
+        "ct-convert",
+        "ds-to-snes",
+        "--ds",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hardening-20261024/p2/gold-owner-ds2/frozen/third-eye.sav",
+        "--ds-slot",
+        "1",
+        "--snes-template",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/hardening-20261024/p2/gold-owner-snes2/frozen/caps-equipped.srm",
+        "--snes-slot",
+        "1",
+        "--snes-version",
+        "usa",
+        "--out",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/reverse.srm",
+        "--json-report",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/reverse.report.json"
+      ],
+      "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+      "time": 1792989113.3903182,
+      "exit": 0
+    },
+    {
+      "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-roundtrip.conversion.json",
+      "record_sha256": "dbbca1f9c19e72007902efc33b6c3230fe752725a9b27aea41b23749dacc32ba",
+      "command": [
+        "uv",
+        "run",
+        "ct-convert",
+        "ds-to-snes",
+        "--ds",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-to-ds.sav",
+        "--ds-slot",
+        "1",
+        "--snes-template",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-forest-native/frozen/third-eye-equipped.srm",
+        "--snes-slot",
+        "1",
+        "--snes-version",
+        "usa",
+        "--out",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-roundtrip.srm",
+        "--json-report",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-roundtrip.report.json"
+      ],
+      "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+      "time": 1792989918.155894,
+      "exit": 0
+    },
+    {
+      "record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-to-ds.conversion.json",
+      "record_sha256": "65788dcc7ee25e84143f57c4a39fe63101172ba0b5648477eb9304459ce7cc36",
+      "command": [
+        "uv",
+        "run",
+        "ct-convert",
+        "snes-to-ds",
+        "--snes",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-forest-native/frozen/third-eye-equipped.srm",
+        "--snes-slot",
+        "1",
+        "--snes-version",
+        "usa",
+        "--ds-template",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/frozen/third-eye-equipped.sav",
+        "--ds-slot",
+        "1",
+        "--out",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-to-ds.sav",
+        "--json-report",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/sn38-to-ds.report.json"
+      ],
+      "head": "f179d07ad2a26c581ac2e60840f0e35658d5d098",
+      "time": 1792989918.0126421,
+      "exit": 0
+    }
+  ],
+  "analysis_scripts": [
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/build_evidence.py",
+      "sha256": "722cbc3267f3accf481e788d88d7dd8e71729fb478afd83151245b35db6d2aca"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/audit_samples.py",
+      "sha256": "0919190278550382429e50bfc8a494dbf65a2235679d79fbe977318da5399b2c"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/build_endpoints.py",
+      "sha256": "f8be8c71619670ae012f9684e6e60dc022ba7d38f8352f20368199626ae7e2f5"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/check_resolution.py",
+      "sha256": "ec6ba0b522660da35844f4e397a5499392e1b60295384dec86c9f2376911be0f"
+    }
+  ],
+  "runtime_assets": [
+    {
+      "platform": "ds",
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "core_sha256": "74ba0dcd5f79a8ae9f91f091d53145dc09e72e1dc298721f763ea1df073d43a2",
+      "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+    },
+    {
+      "platform": "snes",
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "core_sha256": "8ed333ac04544cc6ab67ceb445d095f7600bb17586d4887d99117fbd1ef776f6",
+      "executable_sha256": "31936a0bfc3a2b35343331b6b1567e06af2e6c305a05c2f5dc2d83796dc8bab4"
+    }
+  ],
+  "endpoints": {
+    "ds-forest-native": {
+      "frozen_save": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/frozen/sampled-save.sav",
+      "sha256": "48887d2d36e1a46c488cc5a8bf4f8b296e22fe394dff02a7c15ee9061c4b7c10",
+      "freeze_record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native/frozen/sampled-save.json",
+      "before": {
+        "level": 67,
+        "current_hp": 999,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 12308,
+        "next_level_exp": 17119,
+        "gold": 400,
+        "save_count": 99
+      },
+      "after": {
+        "level": 67,
+        "current_hp": 978,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 12308,
+        "next_level_exp": 17110,
+        "gold": 448,
+        "save_count": 99
+      },
+      "saved_battle_exp": 9,
+      "gold_delta": 48,
+      "save_counter_saturated": true,
+      "save_evidence_note": "DS counter saturates at 99; changed EXP, gold, frozen hash and fresh load corroborate the new in-game save.",
+      "fresh_reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native-reload",
+      "fresh_reload_completed": true,
+      "raw_reload_comparison": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds-forest-native-reload/comparisons/boot-1-vs-48887d2d36e1-slot1.json",
+        "passed": false,
+        "nonexact_regions": [
+          {
+            "name": "characters",
+            "differences": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          }
+        ]
+      },
+      "derived_stats_match_game_and_save": true,
+      "observation": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/ds-forest-native-reload-verified.json"
+    },
+    "ds67-return": {
+      "frozen_save": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-return/frozen/sampled-save.sav",
+      "sha256": "c10d8208952dc3d1964dd8dd845fef23def728ed1e759d341291662030de09c2",
+      "freeze_record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-return/frozen/sampled-save.json",
+      "before": {
+        "level": 67,
+        "current_hp": 999,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 12308,
+        "next_level_exp": 17119,
+        "gold": 400,
+        "save_count": 99
+      },
+      "after": {
+        "level": 67,
+        "current_hp": 978,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 12308,
+        "next_level_exp": 17110,
+        "gold": 448,
+        "save_count": 99
+      },
+      "saved_battle_exp": 9,
+      "gold_delta": 48,
+      "save_counter_saturated": true,
+      "save_evidence_note": "DS counter saturates at 99; changed EXP, gold, frozen hash and fresh load corroborate the new in-game save.",
+      "fresh_reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-return-reload",
+      "fresh_reload_completed": true,
+      "raw_reload_comparison": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/ds67-return-reload/comparisons/boot-1-vs-c10d8208952d-slot1.json",
+        "passed": false,
+        "nonexact_regions": [
+          {
+            "name": "characters",
+            "differences": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          }
+        ]
+      },
+      "derived_stats_match_game_and_save": true,
+      "observation": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/ds67-return-reload-verified.json"
+    },
+    "snes-ds67": {
+      "frozen_save": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-ds67/frozen/sampled-save.srm",
+      "sha256": "baa9c0bf4e715549106b395b6c95d6d33d00fcae9a0d7ee5d084e2f87e26c577",
+      "freeze_record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-ds67/frozen/sampled-save.json",
+      "before": {
+        "level": 67,
+        "current_hp": 999,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 168,
+        "next_level_exp": 17119,
+        "gold": 400,
+        "save_count": 99
+      },
+      "after": {
+        "level": 67,
+        "current_hp": 975,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 168,
+        "next_level_exp": 17110,
+        "gold": 448,
+        "save_count": 100
+      },
+      "saved_battle_exp": 9,
+      "gold_delta": 48,
+      "save_counter_saturated": false,
+      "save_evidence_note": "SNES save counter advanced exactly one; frozen hash and fresh load corroborate the in-game save.",
+      "fresh_reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-ds67-reload",
+      "fresh_reload_completed": true,
+      "raw_reload_comparison": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes-ds67-reload/comparisons/boot-0-vs-baa9c0bf4e71-slot1.json",
+        "passed": true,
+        "nonexact_regions": []
+      },
+      "derived_stats_match_game_and_save": true,
+      "observation": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/snes-ds67-reload-verified.json"
+    },
+    "snes67-control": {
+      "frozen_save": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control/frozen/sampled-save.srm",
+      "sha256": "cd653c25cd729bf0ad7b1c8f185557a76a72784b2aea649f7f89d5367d6e89cd",
+      "freeze_record": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control/frozen/sampled-save.json",
+      "before": {
+        "level": 67,
+        "current_hp": 999,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 168,
+        "next_level_exp": 17119,
+        "gold": 400,
+        "save_count": 3
+      },
+      "after": {
+        "level": 67,
+        "current_hp": 978,
+        "max_hp": 999,
+        "base_evade": 33,
+        "current_evade": 66,
+        "accessory": 168,
+        "next_level_exp": 17110,
+        "gold": 448,
+        "save_count": 4
+      },
+      "saved_battle_exp": 9,
+      "gold_delta": 48,
+      "save_counter_saturated": false,
+      "save_evidence_note": "SNES save counter advanced exactly one; frozen hash and fresh load corroborate the in-game save.",
+      "fresh_reload_session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control-reload",
+      "fresh_reload_completed": true,
+      "raw_reload_comparison": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/snes67-control-reload/comparisons/boot-0-vs-cd653c25cd72-slot1.json",
+        "passed": true,
+        "nonexact_regions": []
+      },
+      "derived_stats_match_game_and_save": true,
+      "observation": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/third-eye/observations/snes67-control-reload-verified.json"
+    }
+  },
+  "cleanup": {
+    "checked_utc": "2026-10-26T05:42:15.685919+00:00",
+    "all_owned_sessions_stopped": true,
+    "session_count": 15,
+    "sessions": {
+      "ds-forest-native": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds-forest-native-reload": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds-forward": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds-native": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds-sn38": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds67-return": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds67-return-reload": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "sn38-return": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes-ds67": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes-ds67-reload": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes-forest-native": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes-native": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes-reverse": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes67-control": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "snes67-control-reload": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    "assigned_ports_free": {
+      "55930": true,
+      "55931": true,
+      "55932": true,
+      "55933": true,
+      "55934": true,
+      "55935": true,
+      "55936": true,
+      "55937": true,
+      "55938": true,
+      "55939": true
+    }
+  },
+  "battle_covariates": {
+    "ds-forest-native": {
+      "player": {
+        "character_id": 0,
+        "level": 67,
+        "battle_evade": 33,
+        "battle_max_hp": 999,
+        "battle_defense": 107,
+        "status_current_group3": 0,
+        "status_permanent_group3": 64
+      },
+      "enemies": [
+        {
+          "slot": 3,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 4,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 5,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        }
+      ]
+    },
+    "ds67-return": {
+      "player": {
+        "character_id": 0,
+        "level": 67,
+        "battle_evade": 33,
+        "battle_max_hp": 999,
+        "battle_defense": 107,
+        "status_current_group3": 0,
+        "status_permanent_group3": 64
+      },
+      "enemies": [
+        {
+          "slot": 3,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 4,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 5,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        }
+      ]
+    },
+    "snes-ds67": {
+      "player": {
+        "character_id": 0,
+        "level": 67,
+        "battle_evade": 33,
+        "battle_max_hp": 999,
+        "battle_defense": 107,
+        "status_current_group3": 0,
+        "status_permanent_group3": 64
+      },
+      "enemies": [
+        {
+          "slot": 3,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 4,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 5,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        }
+      ]
+    },
+    "snes67-control": {
+      "player": {
+        "character_id": 0,
+        "level": 67,
+        "battle_evade": 33,
+        "battle_max_hp": 999,
+        "battle_defense": 107,
+        "status_current_group3": 0,
+        "status_permanent_group3": 64
+      },
+      "enemies": [
+        {
+          "slot": 3,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 4,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        },
+        {
+          "slot": 5,
+          "enemy_id": 94,
+          "level": 1,
+          "hit": 8,
+          "current_hp": 14
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "ds_native_vs_roundtrip": {
+      "same_100_actor_outcome_damage_results": true,
+      "dodge_fraction_difference": 0.0,
+      "independent_replicates": false
+    },
+    "snes_converted_minus_control": {
+      "dodge_fraction_difference": 0.009999999999999898,
+      "wilson_intervals_overlap": true
+    },
+    "snes_converted_minus_native_ds": {
+      "dodge_fraction_difference": 0.009999999999999898,
+      "wilson_intervals_overlap": true
+    }
+  },
+  "verdict": "No Third Eye converter defect demonstrated in the sampled condition; rates and intervals are descriptive, not an equivalence proof."
+}

@@ -84,7 +84,8 @@ refusals, report details and recovery after an interrupted write.
   `--ds-version japan` on SNES → DS. A USA/EU DS destination keeps its own names
   with a reported loss and exact sidecar return. Shared blank/digit names transfer
   directly. See [Japanese SFC evidence](docs/implementation/japanese-sfc-validation.md).
-  Use the CLI for Japanese SFC until the page's version controls are wired.
+  On the browser page, choose the version under each file (USA or Japan for SNES;
+  USA, Europe or Japan for the DS save you continue on).
 - English, French and Japanese DS names are supported, including native French accents
   and six-letter USA/EU names. Japanese DS entry has five positions. A name SNES
   cannot hold keeps the destination name, reports the loss, and travels in the restoration file for an exact return. See the

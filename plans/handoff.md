@@ -66,13 +66,14 @@ under 80 lines. Dated handoffs from before the process change are in
    defect (roster swaps reverse it; both directions award one Egg and reload exactly).
    Future identical-input replays must match active parties. TE: Third Eye dodge 93–94/100
    in all four groups (no defect). M18R2: matched-party checkpoints on routes 5/6/7/9, no full route; release
-   notes narrowed. In flight: DIV (ports 55920–29) on two M18R2 divergences: route 9 event
-   `0B6` cleared only on the converted DS save; route 7 restock buys different items.
+   notes narrowed. DIV: both M18R2 divergences are native-control history (route 9 `0B6`
+   = Lucca's confiscation flag, native kept a different stash owner; route 7 full 99-stacks
+   change shop inputs), reproduced and reversed with byte controls; no converter defect.
 3. Release: the user's call.
 
 ## Known gaps to watch
 
-- No full-route native replay with identical inputs for the M18 routes; DIV in flight.
+- No full-route native replay with identical inputs for the M18 routes.
 - Stored derived stats the source menu would not reproduce are carried as stored.
 - Browser page: mobile, the Safari app, screen readers and real drag-and-drop untested.
 - Version guard: name clues only; a renamed party evades it; JP saves not yet produced in play.

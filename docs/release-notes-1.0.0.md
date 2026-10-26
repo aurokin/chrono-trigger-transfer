@@ -104,8 +104,11 @@ Detailed evidence: [campaign differential](implementation/campaign-differential-
 - M18 routes #5, #6, #7 and #9 have matched-party native replay checkpoints,
   including the Time Egg award on #7. Full-route native replays through Ocean
   Palace/confiscation, Blackbird/Magus and Death Peak/revival remain unverified;
-  continuations required predicate synchronization and include unresolved
-  differences ([record](implementation/m18-full-replay-validation.md)).
+  continuations required predicate synchronization
+  ([record](implementation/m18-full-replay-validation.md)). The two observed
+  differences trace to the native controls' own history (a different confiscated
+  gear owner; full item stacks in a shop), reproduced and reversed with byte
+  controls, not to the converter ([divergences](implementation/m18-divergence-validation.md)).
 - Battle dodge does not use the stored Third Eye evade on either platform: both
   rebuild evade in battle (ROM traces). Sampled with Crono at level 67 against
   three Hetakes, 100 attacks per group: 93 dodges on native and converted DS, 93 on

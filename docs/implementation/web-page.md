@@ -1,10 +1,10 @@
 # Static browser page
 
 The page runs the shipping `saveconv` wheel locally with Pyodide. The UI calls
-`window.SaveEngine.load(onProgress)`, `inspect({bytes, filename})`, and
+`window.SaveEngine.load(onProgress)`, `inspect({bytes, filename, snesVersion})`, and
 `convert({source, destination, sidecar, keepDestinationStory, unlockNewGamePlus})`.
 Input and output bytes are `Uint8Array`s. Python's corresponding API is
-`saveconv.web.inspect(raw, filename)` and `convert(source, destination, ...)`;
+`saveconv.web.inspect(raw, filename, snesVersion="usa")` and `convert(source, destination, ...)`;
 its download artifacts use JSON-serializable integer byte arrays.
 
 ## Conversion and file handling
@@ -60,6 +60,60 @@ sidecar captures, and is empty when no restoration file was written. It names on
 captured history regions, items, equipment, names and clamped values. Warnings
 pair a plain-language `text` with the original technical `detail`; informational
 campaign scope statements are omitted from the warning list.
+
+### Per-slot version check
+
+Every inspection slot includes `versionCheck: {ok, problems, detail}`. On a readable,
+populated, checksum-valid slot, `ok` is a boolean, `problems` is a list of
+plain-language name-encoding clues, and `detail` is the original adapter warning
+text (newline-separated if there is more than one), or `null` when there are no
+clues. The check covers **all seven character names and the Epoch**, including
+characters outside the active party. It uses the selected SNES codec (`usa` or
+`japan`) or the shared supported DS text decoder. Empty and invalid slots return
+`{ok: null, problems: [], detail: null}` because their names were not checked.
+
+`ok: true` means the names decode in that text format; it does not establish the
+game's region. The USA and Japanese SNES tables overlap: the Japanese name
+`いロノ` reads as plausible Latin `N!a` under USA. Other names can still make that
+slot's check fail. The page can compare both explicit readings and use
+`versionCheck.problems` for its proactive version hint. These clues do not change
+`campaignSource`, `keepStorySource`, or conversion admission.
+
+Conversion refusals return `{ok: false, error, detail}`. `error` is plain language;
+`detail` retains the CLI's technical warnings and refusal. When an unreadable
+USA-selected SNES name leads to refusal, the message is: “The names in this save
+look like they are from the Japanese Super Famicom version. Choose
+'Japan · Super Famicom' for this file and try again.” An unreadable DS source has
+a DS-specific message asking for an in-game save from a supported DS version.
+Existing concrete slot, checksum and story refusals take precedence over name
+clues. A name warning alone does not force a refusal; a reverse conversion can
+replace a template's unreadable names with valid source names.
+
+### Transferred summary keys
+
+`summary.transferred` lists report field groups that received explicit writes,
+plus `story` for a campaign conversion. It describes groups, not a promise that
+every value in a group transferred; review `losses`, `warnings`, and restoration
+details too. The exhaustive keys for the browser's campaign/default profiles,
+including sidecar returns, are:
+
+| Key | Suggested page label | Meaning |
+|---|---|---|
+| `names` | Character and Epoch names | Name writes supported by the chosen text format or restored from the sidecar. |
+| `resources` | Gold and save count | Gold and save count; campaign writes can also include Silver Points and cat food. |
+| `party` | Party | Active party order; campaign conversions also carry roster and availability. |
+| `characters` | Character stats and equipment | Levels, experience, HP, MP, technique points, derived stats and equipment. |
+| `inventory` | Items | Shared inventory and campaign key items; eligible DS-only items can return from the sidecar. |
+| `progress` | Play time and location | Play time, plus campaign story/location/vehicle writes and eligible restored progress. |
+| `techs` | Learned techniques | Technique counts, single/double/triple technique masks and magic access. |
+| `ds_history` | Restored DS history | DS-only history restored from a bound restoration file, and campaign cycle state. |
+| `story` | Story and location | Added for a campaign profile; absent when keeping the destination's story. |
+
+The report orders `names`, `resources`, `party`, `characters`, `inventory`, and
+`progress` first when present, then remaining groups alphabetically; the browser
+appends `story`. `title_unlock` is deliberately excluded from this list and
+reported through `summary.newGamePlus` instead. Group keys are preserved from the
+shipping report so the page can supply its own labels.
 
 ## Runtime and privacy
 
@@ -175,14 +229,14 @@ GET requests).
 The Vercel token is read through the owner's secret wrapper; it is never stored in the
 repository.
 
-## M36 version-field handoff
+## Version-field contract
 
 The Python API accepts `SelectedFile.version` (`usa|japan` for SNES;
 `usa|europe|japan` for a forward DS destination). Inspection accepts
 `snesVersion="japan"`. Omitting the SNES choice assumes USA with a visible warning.
-The existing worker's conversion call forwards nested version fields, but its
-inspection lambda still forwards only bytes and filename. The design owner needs
-to wire a version control and forward `request.get("snesVersion", "usa")` to
-inspection. M36 tests Python API/CLI byte parity. The page still advertises USA
-SNES support; version controls, engine.js inspection forwarding and support
-wording await the design owner. No web design files or deployments changed.
+The worker forwards nested conversion version fields and the inspection request's
+`snesVersion` (default `usa`). The page's per-file version controls supply these
+values; SNES saves cannot reliably identify their own version. Inspection's
+`versionCheck` checks the selected reading over all eight names. Python tests
+cover API/CLI byte parity and both version-declared native corpora. Design files
+and deployments are owned separately from this engine contract.

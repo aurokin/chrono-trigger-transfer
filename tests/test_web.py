@@ -10,6 +10,7 @@ from typing import cast
 import pytest
 
 from games.chrono_trigger.planners.story_saves import patch, save, slot_base
+from games.chrono_trigger.test_snes_japanese import japanese_save
 from games.chrono_trigger.test_title_unlock import fixture as title_fixture
 from saveconv import web
 from saveconv.cli import main
@@ -52,6 +53,7 @@ def test_inspect_saved_custom_names_and_independent_title_gate(fmt: StoryFormat)
     assert slots[0]["finishedGame"] is True
     assert slots[0]["campaignSource"] == {"ok": True, "problems": []}
     assert slots[0]["keepStorySource"] == {"ok": True, "problems": []}
+    assert slots[0]["versionCheck"] == {"ok": True, "problems": [], "detail": None}
     json.dumps(result)
 
 
@@ -64,9 +66,11 @@ def test_inspect_empty_damaged_and_field_slots(fmt: StoryFormat) -> None:
     result = web.inspect(bytes(raw), "save")
     slots = cast(list[dict[str, object]], result["slots"])
     assert slots[1]["state"] == "empty"
+    assert slots[1]["versionCheck"] == {"ok": None, "problems": [], "detail": None}
     raw[slot_base(fmt, 0) + 9] ^= 1
     damaged = cast(list[dict[str, object]], web.inspect(bytes(raw), "save")["slots"])
     assert damaged[0]["state"] == "invalid"
+    assert damaged[0]["versionCheck"] == {"ok": None, "problems": [], "detail": None}
     assert (
         damaged[0]["keepStorySource"]
         == damaged[0]["campaignSource"]
@@ -91,6 +95,111 @@ def test_ds_unused_native_marker_and_invalid_record() -> None:
     assert (
         cast(list[dict[str, object]], web.inspect(raw_bytes, "x")["slots"])[0]["state"] == "invalid"
     )
+
+
+@pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
+@pytest.mark.parametrize("name_index", range(8), ids=[*snes.CHARACTER_NAMES, "Epoch"])
+def test_inspect_version_check_reads_every_name_in_each_slot(
+    fmt: StoryFormat, name_index: int
+) -> None:
+    original = save(fmt, 1, roster=bytes((0, *([0x80] * 8))))
+    start, stride, value = (ds.NAME_OFFSET, 16, 0x81) if fmt == "ds-raw" else (0x5B0, 6, 0x80)
+    changed = patch(
+        original, {start + name_index * stride: value, start + name_index * stride + 1: 0}
+    )
+    slots = cast(list[dict[str, object]], web.inspect(changed.raw, "save")["slots"])
+    check = cast(dict[str, object], slots[1]["versionCheck"])
+    assert check["ok"] is False
+    assert check["problems"] and "Some names cannot be read" in str(check["problems"])
+    label = "Epoch" if name_index == 7 else snes.CHARACTER_NAMES[name_index]
+    assert label in str(check["detail"])
+    assert "Version check:" in str(check["detail"])
+    if name_index:
+        assert slots[1]["party"] == ["Hero"]
+    before = cast(list[dict[str, object]], web.inspect(original.raw, "save")["slots"])
+    assert slots[0]["versionCheck"] == before[0]["versionCheck"]
+    assert slots[2]["versionCheck"] == before[2]["versionCheck"]
+
+
+def test_japanese_names_flagged_even_when_active_party_looks_latin() -> None:
+    raw = bytearray(japanese_save(name="いロノ"))
+    raw[snes.PARTY_OFFSET : snes.PARTY_OFFSET + 9] = bytes((0, *([0x80] * 8)))
+    source = snes.write_snes_checksums(bytes(raw))
+    wrong = cast(list[dict[str, object]], web.inspect(source, "jp.srm")["slots"])[0]
+    assert wrong["party"] == ["N!a"]
+    check = cast(dict[str, object], wrong["versionCheck"])
+    assert check["ok"] is False
+    assert "choose Japan" in str(check["problems"])
+    assert "Epoch" in str(check["detail"]) and "Marle" in str(check["detail"])
+    correct = cast(
+        list[dict[str, object]], web.inspect(source, "jp.srm", snesVersion="japan")["slots"]
+    )[0]
+    assert correct["versionCheck"] == {"ok": True, "problems": [], "detail": None}
+    usa = patch(save("snes-raw", 0), {snes.NAME_AREA_OFFSET: 0x13})
+    wrong_japan = cast(
+        list[dict[str, object]], web.inspect(usa.raw, "usa.srm", snesVersion="japan")["slots"]
+    )[0]
+    assert "choose USA" in str(cast(dict[str, object], wrong_japan["versionCheck"])["problems"])
+
+
+@pytest.mark.parametrize(
+    ("manifest", "version"),
+    [("sample_corpus.json", "usa"), ("snes_japan_corpus.json", "japan")],
+)
+def test_inspect_whole_corpus_has_no_version_problems(
+    manifest: str, version: snes.SnesVersion
+) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    local = Path(os.environ.get("SAVECONV_LOCAL_DATA", repo / "local-data"))
+    corpus = load_corpus(repo / "data" / manifest)
+    records = [record for point in corpus.points for record in (point.snes, point.ds)]
+    records.extend(record for _, _, record in corpus.unpaired)
+    checked = 0
+    for record in records:
+        raw = record.file(local)
+        if raw is None:
+            continue
+        result = web.inspect(raw, record.path, snesVersion=version)
+        assert result["ok"] is True, record.path
+        slot = cast(list[dict[str, object]], result["slots"])[record.slot - 1]
+        assert slot["state"] == "saved", (record.path, record.slot)
+        assert slot["versionCheck"] == {"ok": True, "problems": [], "detail": None}, (
+            record.path, record.slot, slot["versionCheck"]
+        )
+        checked += 1
+    if not checked:
+        pytest.skip("private native corpus unavailable")
+    assert checked == len(records)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_name_refusals_have_actionable_message_and_separate_detail(reverse: bool) -> None:
+    if reverse:
+        bad = patch(save("ds-raw", 0), {ds.NAME_OFFSET: 0x81, ds.NAME_OFFSET + 1: 0})
+        source = _selected(bad.raw, "ds-raw")
+        target = _selected(japanese_save(), "snes-raw")
+    else:
+        source = _selected(japanese_save(name="いロノ"), "snes-raw")
+        bad = patch(save("ds-raw", 0), {ds.NAME_OFFSET: 0x81, ds.NAME_OFFSET + 1: 0})
+        target = _selected(bad.raw, "ds-raw")
+    result = web.convert(source, target)
+    assert result["ok"] is False
+    if reverse:
+        assert result["error"] == (
+            "The names in this DS save could not be read. Check that it is an in-game "
+            "save from a supported DS version and try again."
+        )
+        assert "DS names contain invalid Shift_JIS" in str(result["detail"])
+    else:
+        assert result["error"] == (
+            "The names in this save look like they are from the Japanese Super Famicom "
+            "version. Choose 'Japan · Super Famicom' for this file and try again."
+        )
+        assert "SNES names contain bytes outside the USA name table" in str(result["detail"])
+        source["version"] = "japan"
+        assert web.convert(source, _selected(save("ds-raw", 0).raw, "ds-raw"))["ok"] is True
+    assert "Version check:" in str(result["detail"])
+    assert "canonical.progress.story_state" in str(result["detail"])
 
 
 def test_empty_party_and_capped_timer() -> None:
@@ -289,9 +398,26 @@ def test_loss_summary_keeps_technical_detail_separate(field: str) -> None:
     assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
 
 
-@pytest.mark.parametrize("detail", ["checksum", "marker", "wrapper", "unknown failure"])
+@pytest.mark.parametrize(
+    "detail",
+    [
+        "checksum", "marker", "wrapper", "unknown failure",
+        "warning: Version check: source slot 1: "
+        "SNES names contain bytes outside the JAPAN name table",
+    ],
+)
 def test_refusal_messages(detail: str) -> None:
     assert web._refusal(detail)  # pyright: ignore[reportPrivateUsage]
+
+
+def test_version_warning_does_not_hide_unrelated_refusal() -> None:
+    detail = (
+        "warning: Version check: SNES names contain bytes outside the USA name table\n"
+        "error: unsupported story counter"
+    )
+    assert web._refusal(detail) == (  # pyright: ignore[reportPrivateUsage]
+        "This story position is beyond the supported campaign."
+    )
 
 
 @pytest.mark.parametrize("reverse", [False, True])

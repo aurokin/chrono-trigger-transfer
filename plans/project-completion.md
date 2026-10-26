@@ -254,7 +254,9 @@ polish and cleanup continuing. Briefs: `local-data/runtime-probe/release-2026102
   2,549 tests passed, 1,311 skipped, POSIX-only harness tests excluded by design). The
   first runs found two test-only Windows defects, fixed: JSON read without UTF-8
   (cp1252 default) and a 32 KB parameter in a test ID (environment variable limit).
-  The workflow was re-enabled for these runs and disabled again.
+  The workflow was re-enabled for these runs and disabled again. Release head `9ff9a70`
+  (tag `v1.0.0`) passed again in run 40390046434 after one more long-ID test fix and a
+  collection guard that refuses such IDs on every platform.
 
 ## Release features (from October 25)
 

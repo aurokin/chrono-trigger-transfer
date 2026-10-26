@@ -6,7 +6,7 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## State
 
-- **1.0.0 release candidate** on master. Closed: M1–M36, including M29 (manual CI run
+- **1.0.0 released** (tag `v1.0.0`). Closed: M1–M36, including M29 (manual CI run
   40270190399 green on Linux, macOS and Windows; workflow disabled again). Publishing is the
   user's call; the user chose a release over more game versions once gaps are verified.
 - Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
@@ -47,12 +47,14 @@ under 80 lines. Dated handoffs from before the process change are in
 
 ## Next
 
-1. Release: the user's call. RCA (Oct 26, `docs/implementation/rc-audit-validation.md`): no
-   blockers; the installed wheel passes all 1,040 release cases; docs corrected.
+1. **1.0.0 released Oct 26** (user approved): tag `v1.0.0` on `9ff9a70`, GitHub release with
+   wheel and sdist (private repo; no package index upload). CI green on all platforms (run
+   40390046434); release check 1,040/1,040; RCA found no blockers. Live page = same code.
 2. Steam: M37 part A (container) and M38 part A (offline adapter, bounded writer, not in
    the release surface) merged. Native controls on herb
-   (`local-data/runtime-probe/versions-20261025/m37/native-herb.sh`, not yet run) wait until
-   a Steam game may run there; then M38 remainder, M39–M41.
+   run now in flight (STEAM-N, Sol): herb in Steam offline mode, since Control plays on
+   haste under the same account; brief `pending-20261025/brief-steam-native.md`. It must
+   restore Steam online and per-game Cloud ON after removing test saves. Then M39–M41.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

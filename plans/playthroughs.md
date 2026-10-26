@@ -232,3 +232,23 @@ sessions are stopped and their assigned ports are free.
 - Evidence: `local-data/runtime-probe/pending-20261025/m18-replay/`, ports
   55920–55929; result `data/m18_native_replay.json` and
   `docs/implementation/m18-native-replay-validation.md`.
+
+## Time Egg divergence root cause (October 25)
+
+Question EGG: why does the M18 #7 identical-input continuation award the Time Egg
+only to the DS D3 → SNES conversion? Compare the original native SNES D3 slot,
+the native DS `m15-d3-time-egg-pre-award.sav`, and the converted output; decode
+the End of Time award branch on both ROMs and watch its state in owned sessions
+under `local-data/runtime-probe/pending-20261025/egg/` (ports 55940–55949).
+Replay the recorded segment, then isolate candidate causes by changing only
+converter-owned save bytes and repairing checksums; never write game memory.
+Pass: identify the exact branch and source of each differing predicate, qualify
+in-game saves and fresh reloads for the comparable outcomes, and check SNES → DS
+if the same predicate applies. A converter defect requires a focused fix and
+regression; otherwise document the independent native-history/input divergence.
+
+Answer: [EGG validation](../docs/implementation/time-egg-divergence-validation.md)
+and [JSON](../data/time_egg_divergence.json). No converter defect: the party's
+Gaspar dialogue changes timed movement and whether the fixed script reaches the
+award and save point. Clean roster swaps reverse the result; unmodified native
+recovery and both conversion directions retain their first Egg after save/reload.

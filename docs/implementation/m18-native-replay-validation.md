@@ -43,6 +43,12 @@ Events `0x07C`, `0x0D8`, `0x1CF`, `0x1ED` differ. The causal history flag,
 actor collision or NPC timing is unresolved; no converter defect is established.
 The earlier common saves supply the qualified comparison.
 
+The [Time Egg follow-up](time-egg-divergence-validation.md) resolves this
+continuation: neither D3 input already holds the Egg. Different active parties
+select different Gaspar dialogue, and the fixed script subsequently misses the
+native award interaction and save point. Clean roster-only interventions swap
+the result; no converter defect was found. The full-route gap remains open.
+
 A #9 extension restores Marle's four pieces exactly from each own stash, then
 enters a guard battle with different commands selected for different parties.
 RAM is captured; no post-battle save/reload qualifies it. #5's extension reaches

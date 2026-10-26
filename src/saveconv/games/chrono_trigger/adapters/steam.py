@@ -1,7 +1,7 @@
 """Read-only experimental Steam logical-payload adapter, independent of crypto.
 
-The archive establishes structure and plausible values, not native semantics or
-integrity. No canonical value from this adapter is confirmed for conversion.
+The archive establishes structure and plausible values, not general integrity.
+Native resource controls establish the low-24-bit gold and elapsed-seconds fields.
 """
 
 from __future__ import annotations
@@ -144,7 +144,7 @@ class SteamPayloadAdapter:
         return SteamPayload(data, names, roster, numeric_fields(roster) + name_fields)
 
     def extract_ir(self, payload: SteamPayload, slot_index: int = 0) -> ChronoTriggerIr:
-        """Emit schema-shaped candidates with field evidence and unknown gold/time."""
+        """Emit schema-shaped fields with confidence and preserved opaque state."""
         if not 0 <= slot_index < 21:
             raise ValueError("Experimental Steam slot index must be in 0..20")
         data = payload.data
@@ -171,8 +171,7 @@ class SteamPayloadAdapter:
                 "canonical.progress.world": "provisional",
                 "canonical.progress.position": "provisional",
                 "canonical.progress.story_state": "unknown",
-                "canonical.progress.timer": "unknown",
-                "canonical.resources.gold": "unknown",
+                "canonical.progress.timer": "confirmed",
                 "canonical.resources.save_count": "unknown",
                 "native.events": "provisional",
                 "native.extended_script": "provisional",
@@ -193,11 +192,11 @@ class SteamPayloadAdapter:
                     "slot": slot_index,
                     "region": None,
                 },
-                "parser_version": "steam-m38a-v1",
+                "parser_version": "steam-m38b-v1",
                 "checksum_valid": None,
                 "warnings": [
-                    "Experimental archive candidates; native semantics/integrity unverified",
-                    "Gold, timer and save count are unknown; portable item mapping disabled",
+                    "Experimental fields; most native semantics and general integrity unverified",
+                    "Resource upper bytes/save count are unknown; portable item mapping disabled",
                 ],
             },
             canonical={
@@ -213,7 +212,9 @@ class SteamPayloadAdapter:
                     {name: _character(data, i) for i, name in enumerate(CHARACTER_NAMES)},
                 ),
                 "resources": {
-                    "gold": None,
+                    "gold": int.from_bytes(
+                        data[payload.roster_offset + 11 : payload.roster_offset + 14], "little"
+                    ),
                     "save_count": None,
                     "silver_points": data[0x253],
                     "cat_food": data[0x260],
@@ -227,7 +228,11 @@ class SteamPayloadAdapter:
                 "progress": {
                     "world": {"map_id": locations[0]["map_id"]},
                     "position": {"x": locations[0]["x"], "y": locations[0]["y"]},
-                    "timer": None,
+                    "timer": {
+                        "seconds": int.from_bytes(
+                            data[payload.roster_offset + 15 : payload.roster_offset + 18], "little"
+                        )
+                    },
                     "story_state": None,
                 },
                 "techs": techs,
@@ -245,12 +250,10 @@ class SteamPayloadAdapter:
                         "events": list(data[0x201:0x401]),
                         "extended_script": list(data[0x1E66 + delta : 0x1EB6 + delta]),
                         "story_counter": data[0x201],
-                        "gold_encoding_unknown": data[
-                            payload.roster_offset + 11 : payload.roster_offset + 15
-                        ].hex(),
-                        "timer_encoding_unknown": data[
-                            payload.roster_offset + 15 : payload.roster_offset + 19
-                        ].hex(),
+                        "resource_upper_bytes_unknown": {
+                            "gold": data[payload.roster_offset + 14],
+                            "timer": data[payload.roster_offset + 18],
+                        },
                         "save_mode_candidate": data[0x1E0C + delta],
                         "world_entrance_candidate": [
                             int.from_bytes(data[o + delta : o + delta + 2], "little")

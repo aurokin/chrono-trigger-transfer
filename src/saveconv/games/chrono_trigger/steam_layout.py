@@ -1,7 +1,7 @@
 """Archive-derived Steam payload fields, never a production capability profile.
 
 Offsets describe logical plaintext, excluding the outer header/alignment/footer.
-Every semantic mapping remains provisional until controlled native changes exist.
+Most semantic mappings remain provisional; resource controls are recorded separately.
 """
 
 from dataclasses import dataclass
@@ -15,6 +15,7 @@ FORMAT_ID = "steam-payload-experimental"
 PROFILE_ID = "chrono_trigger.steam.payload_experimental"
 OWNERSHIP = "steam_payload_experimental"
 EVIDENCE = "data/steam_adapter_validation.json#field_map"
+RESOURCE_EVIDENCE = "data/steam_m38b_validation.json#resources"
 
 CHARACTER_SCALARS = {
     "tech_flags": (3, 1),
@@ -64,7 +65,7 @@ TECH_ARRAYS = {
 
 @dataclass(frozen=True, slots=True)
 class SteamField:
-    """An exact field boundary and its archive evidence; no implicit write range."""
+    """An exact field boundary and its evidence; no implicit write range."""
 
     path: str
     offset: int
@@ -107,6 +108,23 @@ def numeric_fields(roster_offset: int) -> tuple[SteamField, ...]:
             SteamField("canonical.resources.silver_points", 0x253, 1, "u8le"),
             SteamField("canonical.resources.cat_food", 0x260, 1, "u8le"),
             SteamField("canonical.techs.magic_access_mask", 0x3E1, 1, "u8le"),
+            # Each value excludes its following independent opaque byte.
+            SteamField(
+                "canonical.resources.gold",
+                roster_offset + 11,
+                3,
+                "u24le",
+                RESOURCE_EVIDENCE,
+                "confirmed",
+            ),
+            SteamField(
+                "canonical.progress.timer.seconds",
+                roster_offset + 15,
+                3,
+                "u24le",
+                RESOURCE_EVIDENCE,
+                "confirmed",
+            ),
         )
     )
     return tuple(fields)

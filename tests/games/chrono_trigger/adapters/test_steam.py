@@ -78,16 +78,16 @@ def test_ir_dynamic_layout_and_unknown_encodings(epoch: str) -> None:
     )
     assert ir.meta["checksum_valid"] is None
     assert ir.canonical["names"]["epoch"] == epoch
-    assert ir.canonical["resources"]["gold"] is None
+    assert ir.canonical["resources"]["gold"] == 0xA5A5A5
     assert ir.canonical["resources"]["save_count"] is None
-    assert ir.canonical["progress"]["timer"] is None
+    assert ir.canonical["progress"]["timer"] == {"seconds": 0xA5A5A5}
     assert ir.canonical["progress"]["story_state"] is None
     native = ir.native["source"]["format_specific"]
     assert native["story_counter"] == 0x4C
     assert native["roster_offset"] == 0xB0F + len(epoch.encode()) - 5
     assert native["tech_counts_match_masks"] is True
     assert native["unknown_party_ids"] == []
-    assert set(ir.confidence.values()) == {"unknown", "provisional"}
+    assert set(ir.confidence.values()) == {"unknown", "provisional", "confirmed"}
     assert len(ir.opaque["unknown_regions"]) > 1
     assert WRITER.apply_plan(raw, plan()) == raw
 
@@ -109,6 +109,51 @@ def test_player_state_candidates() -> None:
         "item_id": 0x22,
         "quantity": 3,
     }
+
+
+@pytest.mark.parametrize("epoch", ["Epoch", "時の翼あ"])
+@pytest.mark.parametrize("gold, seconds", [(0, 0), (65540, 65530), (0xFFFFFF, 0xFFFFFF)])
+def test_resource_writes_preserve_independent_upper_bytes(
+    epoch: str, gold: int, seconds: int
+) -> None:
+    raw = bytearray(generated_payload(epoch))
+    roster = ADAPTER.parse(bytes(raw)).roster_offset
+    raw[roster + 14] = 1
+    raw[roster + 18] = 2
+    writes = (
+        PatchWrite(
+            "slot", "canonical.resources.gold", roster + 11, 3, "u24le", "native control", gold
+        ),
+        PatchWrite(
+            "slot",
+            "canonical.progress.timer.seconds",
+            roster + 15,
+            3,
+            "u24le",
+            "native control",
+            seconds,
+        ),
+    )
+    out = WRITER.apply_plan(bytes(raw), plan(*writes))
+    expected = bytearray(raw)
+    expected[roster + 11 : roster + 14] = gold.to_bytes(3, "little")
+    expected[roster + 15 : roster + 18] = seconds.to_bytes(3, "little")
+    assert out == expected
+    ir = ADAPTER.extract_ir(ADAPTER.parse(out))
+    assert ir.canonical["resources"]["gold"] == gold
+    assert ir.canonical["progress"]["timer"] == {"seconds": seconds}
+    assert ir.native["source"]["format_specific"]["resource_upper_bytes_unknown"] == {
+        "gold": 1,
+        "timer": 2,
+    }
+    assert ir.confidence["canonical.resources.gold"] == "confirmed"
+    assert ir.confidence["canonical.progress.timer"] == "confirmed"
+    for invalid in (
+        replace(writes[0], length=4, encoding="u32le"),
+        replace(writes[0], value_preview=0x1000000),
+    ):
+        with pytest.raises(ValueError):
+            WRITER.apply_plan(bytes(raw), plan(invalid))
 
 
 @pytest.mark.parametrize(
@@ -179,7 +224,7 @@ def test_bounded_edits_preserve_every_other_byte_and_dynamic_names() -> None:
 @pytest.mark.parametrize(
     "write, message",
     [
-        (replace(hp_write(), field="canonical.resources.gold"), "ownership"),
+        (replace(hp_write(), field="canonical.resources.save_count"), "ownership"),
         (replace(hp_write(), space="file"), "ownership"),
         (replace(hp_write(), offset=0x437), "boundary"),
         (replace(hp_write(), length=1), "boundary"),

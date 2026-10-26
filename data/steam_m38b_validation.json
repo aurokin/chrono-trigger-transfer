@@ -1,0 +1,1520 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-26",
+  "milestone": "M38B",
+  "status": "selected_native_controls_passed; M38 not closed",
+  "host": "herb.home.arpa",
+  "branch": "t3/steam-m38b-test",
+  "base_commit": "fde0117c6093be9d81245781958dd91307f09fe9",
+  "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b",
+  "remote_evidence_root": "/home/auro/workspace/ct-m37/m38b-20261026",
+  "final_remote_artifacts": {
+    "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/final-artifacts.tar.gz",
+    "sha256": "2c5347e672ee50ceee7b6f0ac408c2486ea779306da0146ac213d8575db71ec0",
+    "includes": "All regular evidence files and retained post-test trees; transient input.sock and archive itself excluded"
+  },
+  "question": "Which Steam resources and bounded write families survive native display, save and fresh process reload?",
+  "preflight": {
+    "steam_offline": true,
+    "cloud_on": true,
+    "evidence": "preflight.png",
+    "prefix_backup_copied_locally_before_runtime": true,
+    "exe_source": "Owner executable only; runtime-derived cipher never printed or committed",
+    "other_game_files_read": false,
+    "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "executable_hash_evidence": "herb-executable.sha256",
+    "steam_client_pid": 98468
+  },
+  "resources": {
+    "gold": {
+      "offset": "R+11 (normal 0xB1A)",
+      "width": 3,
+      "encoding": "u24le",
+      "confidence": "confirmed",
+      "native_actions": [
+        {
+          "action": "starting control",
+          "gold": 600
+        },
+        {
+          "action": "buy Padded Vest for 300",
+          "gold": 300
+        },
+        {
+          "action": "buy Bronze Helm for 200",
+          "gold": 100
+        },
+        {
+          "action": "sell Bronze Helm for 100",
+          "gold": 200
+        }
+      ],
+      "saved_gold": 200,
+      "raw_intervention": {
+        "before": 200,
+        "requested": 65540,
+        "method": "Explicit raw scratch intervention, not writer ownership",
+        "native_purchase": 300,
+        "native_result": 65240,
+        "native_saved_and_fresh_reload": true
+      },
+      "evidence": [
+        "purchased-300.png",
+        "purchased-100.png",
+        "sold-200.png",
+        "native-200-saved.png",
+        "resources-slots.png",
+        "resources-bought65240.png",
+        "resources-saved.png",
+        "resources-fresh-menu.png"
+      ]
+    },
+    "timer": {
+      "offset": "R+15 (normal 0xB1E)",
+      "width": 3,
+      "encoding": "u24le seconds",
+      "confidence": "confirmed",
+      "controls": [
+        "Native timer 859 to 876 seconds, both displayed 00h14",
+        "Raw intervention 3590 displayed 00h59, then native 01h00/01h02",
+        "Writer 65530 to native 65552 seconds, third-byte carry, fresh reload 18h12"
+      ],
+      "evidence": [
+        "save-a.png",
+        "repeat-saved.png",
+        "resources-slots.png",
+        "resources-menu.png",
+        "resources-saved.png",
+        "writer-resource-slots.png",
+        "writer-resource-menu.png",
+        "writer-resource-fresh-menu.png"
+      ],
+      "not_verified": [
+        "Upper range/saturation",
+        "Pause and background timing rules",
+        "NG+ counter/coupling"
+      ]
+    },
+    "upper_bytes": {
+      "offsets": [
+        "R+14",
+        "R+18"
+      ],
+      "confidence": "unknown semantics; independently preserved",
+      "intervention": [
+        1,
+        2
+      ],
+      "native_display": "200 G / 00h17 list, then 00h18 menu; not full-width u32 values",
+      "native_resave_values": [
+        1,
+        2
+      ],
+      "not_proved": "These bytes are not gold/time bits in tested controls. Their correlation with archive NG+ labels does not establish an NG+ counter. No NG cycle played.",
+      "evidence": [
+        "highbytes-load-list.png",
+        "highbytes-menu.png",
+        "highbytes-saved.png"
+      ]
+    },
+    "save_count": {
+      "confidence": "unknown",
+      "control": "Two stationary same-slot native saves differ only in timer bytes, not a count in the logical payload. No common/global save-count meaning was tested.",
+      "snapshots": [
+        "timer-a",
+        "timer-b"
+      ]
+    },
+    "observations": [
+      {
+        "snapshot": "native-installed",
+        "gold": 600,
+        "seconds": 587,
+        "gold_upper_byte_unknown": 0,
+        "timer_upper_byte_unknown": 0
+      },
+      {
+        "snapshot": "timer-a",
+        "gold": 600,
+        "seconds": 859,
+        "gold_upper_byte_unknown": 0,
+        "timer_upper_byte_unknown": 0
+      },
+      {
+        "snapshot": "timer-b",
+        "gold": 600,
+        "seconds": 876,
+        "gold_upper_byte_unknown": 0,
+        "timer_upper_byte_unknown": 0
+      },
+      {
+        "snapshot": "native-200",
+        "gold": 200,
+        "seconds": 1069,
+        "gold_upper_byte_unknown": 0,
+        "timer_upper_byte_unknown": 0
+      },
+      {
+        "snapshot": "resources-installed",
+        "gold": 65540,
+        "seconds": 3590,
+        "gold_upper_byte_unknown": 0,
+        "timer_upper_byte_unknown": 0
+      },
+      {
+        "snapshot": "resources-resaved",
+        "gold": 65240,
+        "seconds": 3723,
+        "gold_upper_byte_unknown": 0,
+        "timer_upper_byte_unknown": 0
+      },
+      {
+        "snapshot": "highbytes-installed",
+        "gold": 200,
+        "seconds": 1069,
+        "gold_upper_byte_unknown": 1,
+        "timer_upper_byte_unknown": 2
+      },
+      {
+        "snapshot": "highbytes-resaved",
+        "gold": 200,
+        "seconds": 1086,
+        "gold_upper_byte_unknown": 1,
+        "timer_upper_byte_unknown": 2
+      },
+      {
+        "snapshot": "resource-writer-installed",
+        "gold": 65540,
+        "seconds": 65530,
+        "gold_upper_byte_unknown": 1,
+        "timer_upper_byte_unknown": 2
+      },
+      {
+        "snapshot": "resource-writer-resaved",
+        "gold": 65540,
+        "seconds": 65552,
+        "gold_upper_byte_unknown": 1,
+        "timer_upper_byte_unknown": 2
+      },
+      {
+        "snapshot": "resource-writer-fresh",
+        "gold": 65540,
+        "seconds": 65552,
+        "gold_upper_byte_unknown": 1,
+        "timer_upper_byte_unknown": 2
+      }
+    ],
+    "writer_probe": {
+      "writer": "SteamPayloadWriter",
+      "baseline_sha256": "5a152b737dbb9c1da02b0d11a590e57fe456d90dfa94b4cf4f433e6e4a0840da",
+      "fields": {
+        "canonical.resources.gold": 65540,
+        "canonical.progress.timer.seconds": 65530
+      },
+      "preserved_upper_bytes": [
+        1,
+        2
+      ],
+      "changed_offsets": [
+        2842,
+        2844,
+        2846,
+        2847
+      ]
+    },
+    "writer_load_display_save_fresh_reload": "passed; upper bytes 1/2 preserved",
+    "writer_extension": "Two exact dynamic-offset three-byte fields; no ownership of adjacent upper bytes; storage bounds only, gameplay caps not claimed"
+  },
+  "bounded_families": {
+    "proof": {
+      "baseline_sha256": "b2631cd7b44028e25f635a7192092154bc70f3e8e24d86d53512179e7324f8f0",
+      "writer": "SteamPayloadWriter",
+      "fields": [
+        {
+          "path": "canonical.names.characters.Crono",
+          "value": "Crown",
+          "offset": 2775,
+          "length": 5
+        },
+        {
+          "path": "native.inventory.armor.0.quantity",
+          "value": 3,
+          "offset": 2023,
+          "length": 1
+        },
+        {
+          "path": "native.inventory.helmet.0.item_id",
+          "value": 8194,
+          "offset": 2171,
+          "length": 2
+        },
+        {
+          "path": "native.inventory.helmet.0.quantity",
+          "value": 1,
+          "offset": 2173,
+          "length": 1
+        },
+        {
+          "path": "canonical.characters.Crono.equipment.armor",
+          "value": 4098,
+          "offset": 1118,
+          "length": 2
+        },
+        {
+          "path": "canonical.characters.Crono.stats.current_magic",
+          "value": 6,
+          "offset": 1137,
+          "length": 1
+        },
+        {
+          "path": "canonical.characters.Crono.total_tp",
+          "value": 5,
+          "offset": 1098,
+          "length": 4
+        },
+        {
+          "path": "canonical.characters.Crono.next_tech_tp",
+          "value": 90,
+          "offset": 1126,
+          "length": 2
+        },
+        {
+          "path": "canonical.techs.counts.0",
+          "value": 1,
+          "offset": 2729,
+          "length": 1
+        },
+        {
+          "path": "canonical.techs.single_masks.0",
+          "value": 128,
+          "offset": 2736,
+          "length": 1
+        }
+      ],
+      "changed_offsets": [
+        1098,
+        1118,
+        1126,
+        1137,
+        2023,
+        2171,
+        2172,
+        2173,
+        2729,
+        2736,
+        2778,
+        2779
+      ]
+    },
+    "baseline": "Native first-cycle native-200 snapshot, save_01.bin",
+    "loaded_displayed_saved_fresh_reloaded": true,
+    "main_name": {
+      "before": "Crono",
+      "after": "Crown",
+      "repeated_name_unchanged": "Crono",
+      "confidence": "Selected ASCII menu case confirmed; general names remain provisional",
+      "evidence": [
+        "families-slots.png",
+        "families-equipment.png",
+        "families-fresh-equipment.png"
+      ]
+    },
+    "inventory": {
+      "quantity_case": "Padded Vest bag stock 1 to 3",
+      "new_entry": "Previously empty helmet record to Bronze Helm x1; ID 0x2002 established by native buy/sell",
+      "evidence": [
+        "families-helm-stock.png",
+        "families-armor-stock.png",
+        "families-fresh-helm.png",
+        "families-fresh-armor.png"
+      ],
+      "limits": [
+        "Armor/helmet categories only",
+        "Portable SNES/DS item mapping not established"
+      ]
+    },
+    "equipment_stat": {
+      "requested": "Armor 0x1001 to 0x1002; stored current_magic 5 to 6",
+      "load_and_fresh_values": {
+        "armor_label": "Padded Vest",
+        "magic": 6,
+        "defense": 16
+      },
+      "native_equipment_control": {
+        "action": "Equip inserted Bronze Helm normally",
+        "defense_after": 26,
+        "magic_after": 5,
+        "evidence": [
+          "native-gear-choice.png",
+          "native-gear-recomputed.png"
+        ]
+      },
+      "finding": "Gear ID change alone leaves stale effective defense; native equipment action recomputes effective stats. A low-level accepted edit is not a coherent equipment planner.",
+      "evidence": [
+        "families-equipment.png",
+        "families-fresh-equipment.png"
+      ]
+    },
+    "tech_tp": {
+      "learned": "Cyclone learned after count=1 and mask=0x80",
+      "next_tech_tp": 90,
+      "display": "Wind Slash TP needed 90",
+      "total_tp_write": 5,
+      "total_tp_semantics": "Provisional: stored value retained, but no displayed/earned total-TP or battle consumer control",
+      "evidence": [
+        "families-tech-selected.png",
+        "families-tp.png",
+        "families-fresh-tp.png"
+      ],
+      "not_verified": [
+        "Native technique learning/battle use",
+        "TP accumulation and full mask/count coupling"
+      ]
+    }
+  },
+  "party": {
+    "source": {
+      "source": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/09_theendoftime.bin",
+      "sha256": "819ab47917e2f5c9e6151683fa3151afa9361183240dbd102ccc723ae477d92f",
+      "origin": "Existing uncontrolled community archive; not a paired native corpus checkpoint",
+      "story_counter": 76,
+      "roster": [
+        0,
+        1,
+        2,
+        130,
+        129,
+        3,
+        128,
+        128,
+        128
+      ],
+      "joined_mask_candidate": 248
+    },
+    "native_control": "Swap Marle with recruited reserve Robo in native party menu",
+    "native_control_active": [
+      "Crono",
+      "Robo",
+      "Lucca"
+    ],
+    "native_control_output": "save_00.bin (UI slot 1; save menu default selected 1, separate from loaded slot 2)",
+    "writer_proof": {
+      "writer": "SteamPayloadWriter",
+      "source_snapshot": "party-native-swapped",
+      "source_file": "save_00.bin",
+      "target_file": "save_01.bin",
+      "baseline_sha256": "976a962f3903761e186cf46a57401f674d3a1d82b298ea8a54b4bb61f7044993",
+      "before_roster": [
+        0,
+        3,
+        2,
+        130,
+        129,
+        1,
+        128,
+        128,
+        128
+      ],
+      "after_roster": [
+        0,
+        2,
+        1,
+        130,
+        129,
+        3,
+        128,
+        128,
+        128
+      ],
+      "changed_offsets": [
+        2832,
+        2833,
+        2836
+      ]
+    },
+    "writer_active": [
+      "Crono",
+      "Lucca",
+      "Marle"
+    ],
+    "writer_reserve": "Robo",
+    "writer_ui_slot": 2,
+    "load_display_native_save_fresh_reload": true,
+    "unselected_save_00_preserved_through_writer": true,
+    "evidence": [
+      "party-native-menu.png",
+      "party-native-swapped.png",
+      "party-native-saved.png",
+      "party-writer-slot2-selected.png",
+      "party-writer-menu.png",
+      "party-writer-save2-selected.png",
+      "party-writer-saved.png",
+      "party-fresh-real-slots.png",
+      "party-fresh-menu-verified.png"
+    ],
+    "limits": [
+      "Community archive with uncontrolled/edited-looking TP candidate 9999999; not a natural paired corpus point",
+      "Joined-mask semantics, other roster positions and forced-party consumers remain provisional"
+    ]
+  },
+  "ir_confidence_table": [
+    {
+      "fields": [
+        "canonical.resources.gold",
+        "canonical.progress.timer.seconds"
+      ],
+      "confidence": "confirmed",
+      "scope": "Three-byte storage/read interpretation and selected native writer controls; following bytes unowned"
+    },
+    {
+      "fields": [
+        "canonical.resources.save_count",
+        "native.source.format_specific.resource_upper_bytes_unknown"
+      ],
+      "confidence": "unknown",
+      "scope": "No semantics assigned"
+    },
+    {
+      "fields": [
+        "canonical.names",
+        "canonical.inventory",
+        "canonical.party",
+        "canonical.characters",
+        "canonical.techs"
+      ],
+      "confidence": "provisional family-wide",
+      "scope": "Only enumerated menu/load/save/reload cases confirmed; not global promotion"
+    },
+    {
+      "fields": [
+        "canonical.progress.story_state",
+        "portable_item_mapping",
+        "sidecar"
+      ],
+      "confidence": "unknown/not implemented",
+      "scope": "M38 still open"
+    }
+  ],
+  "metadata_common": {
+    "writer_install_changes": {
+      "families-installed": [
+        "save_01.bin"
+      ],
+      "resource-writer-installed": [
+        "save_01.bin"
+      ],
+      "party-writer-installed": [
+        "save_01.bin"
+      ]
+    },
+    "writer_native_resave_changes": {
+      "families-resaved": [
+        "common.bin",
+        "meta.bin",
+        "save_01.bin"
+      ],
+      "resource-writer-resaved": [
+        "common.bin",
+        "meta.bin",
+        "save_01.bin"
+      ],
+      "party-writer-resaved": [
+        "common.bin",
+        "meta.bin",
+        "save_01.bin"
+      ]
+    },
+    "semantics": "Meta/common exact on installation; native saves may rewrite them. Common framing, new-slot import and Cloud behavior remain unverified."
+  },
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-cloud-offline-final.png"
+  },
+  "snapshots": {
+    "families-closed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/families-closed.tar.gz",
+      "archive_sha256": "cf4d020631a576fa2470dd8017ecdf1bab9585e7ce278dd5089cfd4b36e1dbdb",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "fba9d9a992b118d891370ee6f9d8ca5c503919ff2afee11c2122b47570891a07"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "796dd6448a8fa019c6d70eddf33a48d5a4643173a3e4bd611e3845dfcb805e1b"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "5717f7706b71f21e46aa3d5cb634497e5df5cd4482ea6c9a1b73e9f27d342160"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "146331456f207cf7d444dca1ef2214c0592d0c41c792a7e5db3dae514a69600a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "families-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/families-installed.tar.gz",
+      "archive_sha256": "f34b85c3fa3abcbfcc2a173d3ac3084b1d746d7bcc91a858e866f010905d45d2",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "7c04a390f568d4b312d7a1e34ed39d602b5792dfd904a0c3f9f95887494237e3"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "fbab0d2f231b4b2e9d5edd2b1ef3647f745d8fa9221c05679c7a8dd1852ef89e"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "20c44c564319f7034a35fd2f79afee4b840d1606fa54f0853b816d3c8e1c5752"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "146331456f207cf7d444dca1ef2214c0592d0c41c792a7e5db3dae514a69600a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "families-resaved": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/families-resaved.tar.gz",
+      "archive_sha256": "cf4d020631a576fa2470dd8017ecdf1bab9585e7ce278dd5089cfd4b36e1dbdb",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "fba9d9a992b118d891370ee6f9d8ca5c503919ff2afee11c2122b47570891a07"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "796dd6448a8fa019c6d70eddf33a48d5a4643173a3e4bd611e3845dfcb805e1b"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "5717f7706b71f21e46aa3d5cb634497e5df5cd4482ea6c9a1b73e9f27d342160"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "146331456f207cf7d444dca1ef2214c0592d0c41c792a7e5db3dae514a69600a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "highbytes-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/highbytes-installed.tar.gz",
+      "archive_sha256": "bbef8c02e6ce370a55cafb73377d30148f9644559275d59ec1657ff2a85fb249",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "c90f2dda5e3701b0dfff0a7de8648cbfb13966b1ee600e55b1a4d5d46133b2bf"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "90b02c3a6c7e52b2d3914c91e3703af692a129edcf2ec69b1fef04589e0c277e"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "c9dd8b789ff2320284d628fdc3fb74ad5fa4432ac2c9515ce146916d9b830eb7"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "highbytes-resaved": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/highbytes-resaved.tar.gz",
+      "archive_sha256": "ad2e5c4cd8ca1802170f7cff8dfec62d7253d9baf36b947b94eb2e2a3ef25b66",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "43081c4acef324c83fef0181bc0c620987c9bb24d0b66d63c35cf8d4ef0b18d8"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "3fad0ae0894fc3a574e48a080ff125b64ed5e4b1ea12d1af8e26c2c5ea1b1cd3"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "5a152b737dbb9c1da02b0d11a590e57fe456d90dfa94b4cf4f433e6e4a0840da"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "native-200": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/native-200.tar.gz",
+      "archive_sha256": "0523eefe94a15d631a6ab22612b4192fefd7863b570728182c36f53705add3f6",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "7c04a390f568d4b312d7a1e34ed39d602b5792dfd904a0c3f9f95887494237e3"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "fbab0d2f231b4b2e9d5edd2b1ef3647f745d8fa9221c05679c7a8dd1852ef89e"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "b2631cd7b44028e25f635a7192092154bc70f3e8e24d86d53512179e7324f8f0"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "146331456f207cf7d444dca1ef2214c0592d0c41c792a7e5db3dae514a69600a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "native-gear-recomputed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/native-gear-recomputed.tar.gz",
+      "archive_sha256": "b297c7689b19f2d7c1d13ad7647194c4d3ee5d555bfb5e11d0fbc6078e833577",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "012acb3842066273068371de6311097a3815e962d7deb5d497cc44901917505b"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "0dc45c7159c2f961f99415a60fa34bbbb01499fd6011ee73a31269e17115a5cc"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "93fba794597f5632d7952b0925cc2d304a01cb178c034e0403880d3e0ec1074a"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "146331456f207cf7d444dca1ef2214c0592d0c41c792a7e5db3dae514a69600a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "native-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/native-installed.tar.gz",
+      "archive_sha256": "2dca4e0b7998e35e78da55a474fb452283b031946ece4e631b67b8513ce09cb7",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "0cd0d8b1776b713e9aa3c05b7379a4b84e45b8398b42d0008742d279bdf5ae9b"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "f354ae5c38f92d4c7b38305e3ea8649db65745246a644d03cab58a0fbeff2796"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "a0952d195f08fb69024f801c8180459c64456286b31968d18f2ce3a7587294fd"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "7df37481c6cde7d6321ff9baf6212e07e65f376f8b9a16c76f64aace66b39ddb"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "party-baseline-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/party-baseline-installed.tar.gz",
+      "archive_sha256": "1a62b1be59ade248e65607f4b82db374678c7c15107ecfecdbbde3ff13d83dc4",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "64c281a21aff4fea38e5d59c96057b5553e27b5dc78d1eee1314b447f7f049d8"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "e6f1906bf3489a2fadc10ba301265043f84c413504e8f2709daf51447733004b"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "819ab47917e2f5c9e6151683fa3151afa9361183240dbd102ccc723ae477d92f"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "party-native-swapped": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/party-native-swapped.tar.gz",
+      "archive_sha256": "d149e37ca69ffdceb13c09117f22175e1e68448e56dba7c4b149de1378c76481",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "04af3a6a62730c634cfe2da5af9773af2c9c9db36f2d1746e95f2f54a03b751e"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "5b068ade2a56483332b9c6aeb4abb4e3a0c23e1e301fa3592662b4f0c296d3da"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "976a962f3903761e186cf46a57401f674d3a1d82b298ea8a54b4bb61f7044993"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "819ab47917e2f5c9e6151683fa3151afa9361183240dbd102ccc723ae477d92f"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "party-writer-fresh": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/party-writer-fresh.tar.gz",
+      "archive_sha256": "aa8c12b5698cbfce23a95d07acbcb6503f31155a656021c561713b1a9a3e66d7",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "9b8ddd4470a9b5770913ba3b60c8afdf642f835b72ec4611ed7afe923d18a941"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "f5ff9fae601d4e76a27559f7592d3554942360e9fda48dc4bf63497dae01f8bb"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "976a962f3903761e186cf46a57401f674d3a1d82b298ea8a54b4bb61f7044993"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "0e6464158a72e5e114b5a11dfef218e36e28f8ad2239e9c171e159c651d9db6c"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "party-writer-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/party-writer-installed.tar.gz",
+      "archive_sha256": "8a6db09a2510f4499d0783adde2e19c09f6228b16ad74fce2305d73d47ca1f5b",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "04af3a6a62730c634cfe2da5af9773af2c9c9db36f2d1746e95f2f54a03b751e"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "5b068ade2a56483332b9c6aeb4abb4e3a0c23e1e301fa3592662b4f0c296d3da"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "976a962f3903761e186cf46a57401f674d3a1d82b298ea8a54b4bb61f7044993"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "e75732122fc337b3eff69825038536234d535f9f3a6d966782a6286a8753a98d"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "party-writer-resaved": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/party-writer-resaved.tar.gz",
+      "archive_sha256": "84199e436524fd82fbf7fd058c9cd278c4b540956210cc7b95ae38a65b5fc56b",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "4e01e132c117a3b0ee6066517f7d14e0736b8ef5f313e4eccd7fd852bc944f50"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "f5ff9fae601d4e76a27559f7592d3554942360e9fda48dc4bf63497dae01f8bb"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "976a962f3903761e186cf46a57401f674d3a1d82b298ea8a54b4bb61f7044993"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "0e6464158a72e5e114b5a11dfef218e36e28f8ad2239e9c171e159c651d9db6c"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resource-writer-fresh": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/resource-writer-fresh.tar.gz",
+      "archive_sha256": "0632a77834f6626bf55acc8dc351121ecdadf92ddd49e6b18af889e0412fb324",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "64c281a21aff4fea38e5d59c96057b5553e27b5dc78d1eee1314b447f7f049d8"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "e6f1906bf3489a2fadc10ba301265043f84c413504e8f2709daf51447733004b"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "392c21fb4007ac6811fb1c489dda2fb3d92230d72d740acbd6731e28f7cff842"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resource-writer-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/resource-writer-installed.tar.gz",
+      "archive_sha256": "c1b32540dede5976bb94895c524942ca74b719495757cc1d5bda91c6e655cfe0",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "43081c4acef324c83fef0181bc0c620987c9bb24d0b66d63c35cf8d4ef0b18d8"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "3fad0ae0894fc3a574e48a080ff125b64ed5e4b1ea12d1af8e26c2c5ea1b1cd3"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "ffdc58f4a0e9bc0e15910dbe37bdfb4062150f5850dcd54de1255c712a4c7b97"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resource-writer-resaved": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/resource-writer-resaved.tar.gz",
+      "archive_sha256": "2d3b1ca150a1617ddf6d6ea25532f6f3c5d95c42debfbd4c9994e29dbd816858",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "1d3ca8c756b85516f6d26eac438bd057d9e9c73d82a4cef045d9429e48a3babc"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "e6f1906bf3489a2fadc10ba301265043f84c413504e8f2709daf51447733004b"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "392c21fb4007ac6811fb1c489dda2fb3d92230d72d740acbd6731e28f7cff842"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resources-installed": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/resources-installed.tar.gz",
+      "archive_sha256": "e2006b228605ea6e0644bd65103f81db8a950387b12e5de8bf90b51a1a37db4a",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "012acb3842066273068371de6311097a3815e962d7deb5d497cc44901917505b"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "0dc45c7159c2f961f99415a60fa34bbbb01499fd6011ee73a31269e17115a5cc"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "27c341b687fd6c5dbf9cc75761877c1a9e17479cb82f7271a7ba0feaf04a193b"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "146331456f207cf7d444dca1ef2214c0592d0c41c792a7e5db3dae514a69600a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "resources-resaved": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/resources-resaved.tar.gz",
+      "archive_sha256": "6e4ef8498b248a3d2ea0e84614c35dd6323aaa3e7a5f662f4448dbd088c0c7f4",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "41bfd6e29acc7d5ca05ef8ef28ce55c737b9f3b686399cf329b9c949d8dce04e"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "90b02c3a6c7e52b2d3914c91e3703af692a129edcf2ec69b1fef04589e0c277e"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "0f49435e0ea08553110814fc4382a98f4ff8c05ac0a08b69142f345cfa54ba5e"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "527a3b929d6f13c77cb895dc23bc45471bfee4f712a90b5100a024309c6f3d3e"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "timer-a": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/timer-a.tar.gz",
+      "archive_sha256": "90d493cb74fee4a95e773d7083de1d0cd3ccc0d55b55bdfa9008fbf2f55780de",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "b8bdc3d64102b7fda7453301f1daa2bdbbc19461a59f7ec0ebab0fd58b98a18c"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "5ee81d464302a62752ad856d31f34057dabdde56752dd8758505c368e2b5b854"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "2e1ff55b9697a3749f8c21dff0d1ae414e7c32ec43158857f2e4fc04b0ec472c"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "9a4b1cbf837431099544d94ddf1de516897cf3f4dabc6d7febd210b14880753b"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    },
+    "timer-b": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/snapshots/timer-b.tar.gz",
+      "archive_sha256": "d7af5056599f76f9ae699d6f786f9b4155077f8f94c7d513394e7300a34a28ba",
+      "files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "7144839c89cbcaa9deb51f75bd7e0deab32c5ee541120b713ccdf3a9a2f763aa"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "6fa7541713b3a9089cb1a6f865ba8da389fae9e69668a10ad6d6619b29022dd0"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "87744c6ba2e361b081ee948ab1f03d0efe3881484322b819aa3584e152240a9e"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "94392303054dc10fe72feac65a49cf1b52a4c947dcae23a4be65eb5144c6c07a"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "9a4b1cbf837431099544d94ddf1de516897cf3f4dabc6d7febd210b14880753b"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "ruff": {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 0.02,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/ruff.log"
+    },
+    "basedpyright": {
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 3.25,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/basedpyright.log"
+    },
+    "xenon": {
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 0.53,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/xenon.log"
+    },
+    "pytest-private": {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+      "exit_code": 0,
+      "elapsed_seconds": 103.4,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/pytest-private.log",
+      "passed": 4226,
+      "skipped": 5,
+      "line_branch_coverage_percent": 100
+    },
+    "pytest-without-private": {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "local_data": "/nonexistent",
+      "exit_code": 0,
+      "elapsed_seconds": 55.77,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/pytest-without-private.log",
+      "passed": 2919,
+      "skipped": 1312,
+      "line_branch_coverage_percent": 100
+    },
+    "release-check": {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "saveconv.games.chrono_trigger.release_check",
+        "--local-data",
+        "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "--output",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/release-check-complete.json"
+      ],
+      "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/release-check-complete.log",
+      "initial_attempt_complete": false,
+      "initial_attempt_reason": "Environment override is not used by release_check; reran with explicit --local-data.",
+      "passed": true,
+      "complete": true,
+      "totals": {
+        "manifests": {
+          "pass": 58,
+          "fail": 0,
+          "unavailable": 0
+        },
+        "cases": {
+          "pass": 1040,
+          "fail": 0,
+          "unavailable": 0
+        }
+      }
+    }
+  },
+  "m38_remaining": [
+    "Campaign story state and location/era/Epoch consumers",
+    "Steam to SNES/DS item identity mapping",
+    "DS-only bound sidecar policy/implementation",
+    "Full character/tech/roster/name consumer semantics and coherent planner",
+    "Resource upper-byte/NG meaning, save count and meta/common semantics",
+    "Cross-platform Steam directions and paired corpus/native gameplay"
+  ],
+  "m39_proposed_corpus": {
+    "candidate_points": [
+      "Opening/fair (08)",
+      "End of Time (4C)",
+      "5D",
+      "6C",
+      "88",
+      "BD",
+      "D6",
+      "New Game+"
+    ],
+    "method": [
+      "Earn natural first-cycle Steam controls; retain community/edited probes only as stress controls",
+      "Pair with matched SNES/DS history/input checkpoints, not story counter alone",
+      "Cover world/save-point saves, eras, party/recruit transitions, shops/techs, late game and NG cycle",
+      "Freeze save hashes/provenance and displayed state; native save and fresh-process reload on both platforms",
+      "Run T1 and classify every residual as matched state, player variance, DS-only or unknown before promotion"
+    ],
+    "prerequisites": [
+      "Story/item semantics and planner ownership",
+      "Separate DS-only sidecar design",
+      "Retain M38B controls as regression evidence without treating them as natural corpus pairs"
+    ]
+  },
+  "not_verified": [
+    "Natural NG+ transition/high-byte meaning",
+    "General integrity beyond recorded controls",
+    "Battle/tech consumption, earned TP, base-stat growth",
+    "Unicode/Epoch/repeated-name dialogue consumers",
+    "Natural paired Steam/DS campaign progression, story transport, DS-only sidecars",
+    "Online Steam Cloud server state/sync, haste or other Steam sessions",
+    "CLI/browser Steam conversion (deliberately unavailable)"
+  ]
+}

@@ -49,7 +49,7 @@ class SteamPayloadWriter:
 
     This low-level research writer checks byte ownership, not cross-field game
     semantics. It is deliberately unavailable to CLI, profiles and directions.
-    Gold/time, story buffers, identity bytes and all unlisted ranges are refused.
+    Resource upper bytes, story buffers, identity bytes and unlisted ranges are refused.
     """
 
     format_id = FORMAT_ID

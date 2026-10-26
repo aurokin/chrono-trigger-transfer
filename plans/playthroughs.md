@@ -397,3 +397,27 @@ and [JSON](../data/steam_native_validation.json). The offline launch, first
 were preserved outside the game folder; the original prefix/userdata state
 was restored, Cloud returned ON and Steam remained offline. Broader M38/M40
 controls and general gold/time/global/integrity semantics remain open.
+
+## STEAM-M38B — bounded families and resource semantics (October 26)
+
+Question: which additional enumerated Steam fields survive native load, displayed
+consumption, native save and a fresh-process reload? Use STEAM-N2's native first-cycle
+save and, if useful, explicitly labelled archived controls. Observe native purchases,
+sales, elapsed time and sequential saves; test high gold/coupled upper bytes only as
+declared edited controls. Probe same-byte-length names, recruited party ordering,
+native inventory counts/new entries, gear, stats and early tech/TP. Preserve every
+attempt, meta/common and unselected files during installation. Steam stays offline,
+Cloud ON; stop on sign-in/update/online prompts. Evidence roots: local
+`pending-20261025/steam-m38b/`, herb `~/workspace/ct-m37/m38b-20261026/`.
+Pass only individually evidenced cases, retain unknown semantics, then exit the
+game, move all test state to evidence and hash-verify the pre-test prefix restore.
+
+Answer STEAM-M38B: [validation](../docs/implementation/steam-m38b-validation.md)
+and [JSON](../data/steam_m38b_validation.json). Gold and elapsed seconds are
+three-byte values; following independent opaque bytes survive native resave.
+Selected name, bag count/new gear entry, equipment/effective stat, tech/countdown,
+recruited-party and resource writer cases pass load/display/save/fresh-reload.
+Native equipment actions recompute effective stats; total-TP semantics remain
+unproved. All test state is retained outside the game folder; prefix restoration
+is hash-exact, Cloud stays ON and Steam offline. M38 still lacks story transport,
+portable item mapping and sidecars; this does not close M38/M39/M40.

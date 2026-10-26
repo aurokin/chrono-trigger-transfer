@@ -66,6 +66,7 @@ and dated evidence have separate homes.
 - [Steam outer container](implementation/steam-container-validation.md): experimental M37 executable-derived transform, strict framing and pending native controls; unsupported by CLI/browser.
 - [Steam payload adapter](implementation/steam-adapter-validation.md): experimental M38A provisional IR and bounded writer; no registered conversion profile.
 - [Steam native controls](implementation/steam-native-validation.md): offline native saves, resource control, existing-slot no-op and one bounded HP load/save/fresh-reload case; broader acceptance remains open.
+- [Steam M38B controls](implementation/steam-m38b-validation.md): native resource encodings, additional bounded writer cases, stat recomputation and remaining corpus work.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

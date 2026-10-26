@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import cast
 
 from saveconv.core.plans.conversion_plan import (
@@ -107,6 +108,7 @@ class NamesPlanner:
                 accepted.append(write)
                 continue
             target_name = _target_name(target, write.field)
+            accepted.extend(_retained_ds_writes(source_ir, target, write, target_name))
             reason = f"name cannot be represented in DS: {problem}; preserving target name"
             losses.append(
                 PlanLoss(
@@ -173,8 +175,21 @@ def _target_name(target: object, field: str) -> str | None:
 def _target_name_problem(source: ChronoTriggerIr, target: object, name: str) -> str | None:
     if (
         source.meta["source"]["region"] == "Japan"
+        and not name.isascii()
         and isinstance(target, ChronoTriggerIr)
         and target.meta["source"]["region"] != "Japan"
     ):
         return "Japanese SFC name retained for an exact return; DS destination is not Japan"
     return _ds_name_problem(name)
+
+
+def _retained_ds_writes(
+    source: ChronoTriggerIr, target: object, write: PatchWrite, name: str | None
+) -> tuple[PatchWrite, ...]:
+    # A bound DS original needs an owned name write even when JP->USA keeps a fallback.
+    if source.meta["source"]["region"] != "Japan" or name is None:
+        return ()
+    assert isinstance(target, ChronoTriggerIr)
+    if target.confidence.get("canonical.names") != "confirmed":
+        return ()
+    return (replace(write, value_preview=name),)

@@ -54,8 +54,9 @@ def names(raw: bytes, version: SnesVersion = "japan", slot: int = 0) -> tuple[st
 
 @pytest.mark.parametrize(
     ("text", "raw"),
-    (*_DEFAULTS, (
-        "がぱヴ゛゜", "4b6a68e7f000"),
+    (
+        *_DEFAULTS,
+        ("がぱヴ゛゜", "4b6a68e7f000"),
         ("あいうえお", "abada9afb100"),
         ("01234", "737475767700"),
         ("", "ffffffffff00"),
@@ -229,3 +230,113 @@ def test_omitted_version_warns_without_claiming_detection(
     assert result["ok"] is True
     warnings = cast(list[dict[str, str]], cast(dict[str, object], result["summary"])["warnings"])
     assert any("Choose the SNES" in warning["text"] for warning in warnings)
+
+
+def test_ds_origin_names_return_into_a_different_template_and_retained_bytes_stay_exact() -> None:
+    original = bytearray(save("ds-raw", 0).raw)
+    start = ds.ds_abs(0, ds.NAME_OFFSET)
+    original[start : start + 16] = bytes.fromhex("48851f726f7300").ljust(16, b"\x00")  # Héros
+    original = ds.write_ds_slot_checksum(bytes(original), 0)
+    to_snes = DsToSnesDirection(snes_version="japan").execute_conversion(
+        source_bytes=original,
+        source_slot=0,
+        target_bytes=japanese_save(),
+        target_slot=0,
+        profile=get_write_target_profile(),
+        policy=compatible_policy(),
+    )
+    assert to_snes.output_bytes is not None
+    sidecar = parse_sidecar_document(
+        build_sidecar_document(
+            to_snes.report.meta,
+            to_snes.report.sidecar_captures,
+            to_snes.export_lineage,
+            to_snes.export_story,
+        ).to_dict()
+    )
+    target = bytearray(save("ds-raw", 0).raw)
+    # Native history after a terminator must stay byte-exact when a name is retained.
+    target[start + 5 : start + 16] = bytes.fromhex("00abcdef00123456007890")
+    target = ds.write_ds_slot_checksum(bytes(target), 0)
+    direction = SnesToDsDirection(snes_version="japan")
+    retained = direction.execute_conversion(
+        source_bytes=to_snes.output_bytes,
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_target_profile(),
+        policy=compatible_policy(),
+    )
+    assert retained.output_bytes is not None
+    assert retained.output_bytes[start : start + 16] == target[start : start + 16]
+    returned = direction.execute_conversion(
+        source_bytes=to_snes.output_bytes,
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_target_profile(),
+        policy=compatible_policy(),
+        sidecar_entries=sidecar.entries,
+    )
+    assert returned.output_bytes is not None
+    assert returned.output_bytes[start : start + 128] == original[start : start + 128]
+    assert any(
+        item.field == "canonical.names.characters.Crono" and item.status == "restored"
+        for item in returned.report.sidecar_restorations
+    )
+
+
+def test_japanese_source_preserves_unknown_destination_names_without_encoding_them() -> None:
+    target = bytearray(save("ds-raw", 0).raw)
+    start = ds.ds_abs(0, ds.NAME_OFFSET)
+    target[start : start + 16] = b"\x81\x00".ljust(16, b"\x00")
+    target = ds.write_ds_slot_checksum(bytes(target), 0)
+    execution = SnesToDsDirection(snes_version="japan").execute_conversion(
+        source_bytes=japanese_save(),
+        source_slot=0,
+        target_bytes=target,
+        target_slot=0,
+        profile=get_target_profile("chrono_trigger.ds.default"),
+        policy=compatible_policy(),
+    )
+    assert execution.output_bytes is not None
+    assert execution.output_bytes[start : start + 128] == target[start : start + 128]
+
+
+@pytest.mark.parametrize("text", ["", "12345"])
+def test_shared_blank_and_digit_names_do_not_require_a_japanese_ds_destination(text: str) -> None:
+    source = japanese_save(name=text)
+    forward = SnesToDsDirection(snes_version="japan").execute_conversion(
+        source_bytes=source,
+        source_slot=0,
+        target_bytes=save("ds-raw", 0).raw,
+        target_slot=0,
+        profile=get_target_profile(),
+        policy=compatible_policy(),
+    )
+    assert forward.output_bytes is not None
+    ir = ds.DsSaveAdapter().extract_ir(ds.DsSaveAdapter().parse(forward.output_bytes), 0)
+    assert ir.canonical["names"]["characters"]["Crono"] == text
+    assert all(loss.field != "canonical.names.characters.Crono" for loss in forward.report.losses)
+
+
+def test_incomplete_ds_name_evidence_cannot_create_a_retained_name_write() -> None:
+    from saveconv.games.chrono_trigger.planners.names import NamesPlanner
+
+    raw = japanese_save()
+    source = snes.SnesSaveAdapter(version="japan").extract_ir(snes.SnesSaveAdapter().parse(raw), 0)
+    target = save("ds-raw", 0).ir
+    target.canonical["names"]["characters"]["Crono"] = None
+    target.confidence["canonical.names"] = "unknown"
+    plan = NamesPlanner().build_plan(
+        source=source,
+        source_slot=0,
+        target=target,
+        target_slot=0,
+        profile=get_target_profile(),
+        policy=compatible_policy(),
+    )
+    assert not plan.writes
+    assert not any(
+        entry.field == "canonical.names.characters.Crono" for entry in plan.sidecar_captures
+    )

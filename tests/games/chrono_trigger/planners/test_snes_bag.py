@@ -65,7 +65,7 @@ def _export(profile: str) -> tuple[Save, Save, tuple[SidecarCapture, ...]]:
         result.export_lineage,
         result.export_story,
     ).to_dict()
-    schema = json.loads(Path("schemas/conversion-sidecar.schema.json").read_text())
+    schema = json.loads(Path("schemas/conversion-sidecar.schema.json").read_text(encoding="utf-8"))
     jsonschema.validate(document, schema)
     entries = parse_sidecar_document(json.loads(json.dumps(document))).entries
     capture = next(entry for entry in entries if entry.field == FULL_ORDER_FIELD)

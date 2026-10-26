@@ -222,7 +222,7 @@ def test_omitted_version_warns_without_claiming_detection(
         == 0
     )
     assert "defaults to USA" in capsys.readouterr().err
-    payload = json.loads(report.read_text())
+    payload = json.loads(report.read_text(encoding="utf-8"))
     assert any("defaults to USA" in warning for warning in payload["warnings"])
     result = web.convert(
         {"bytes": source.read_bytes(), "filename": "source", "slot": 1},

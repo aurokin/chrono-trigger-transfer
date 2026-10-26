@@ -2708,7 +2708,7 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
 
     from saveconv.games.chrono_trigger.adapters.ds_dsv import wrap_dsv
 
-    schema = json.loads(Path("schemas/conversion-report.schema.json").read_text())
+    schema = json.loads(Path("schemas/conversion-report.schema.json").read_text(encoding="utf-8"))
     monkeypatch.chdir(tmp_path)
     ds_path, snes_path = Path("DS 名.sav"), Path("SNES 名.srm")
     _write_ds_raw_fixture(ds_path)
@@ -2727,7 +2727,7 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
     ]
     assert main(args + (["--dry-run"] if dry_run else [])) == 0
     capsys.readouterr()
-    report = json.loads(Path("report.json").read_text())
+    report = json.loads(Path("report.json").read_text(encoding="utf-8"))
     jsonschema.validate(report, schema)
     assert report["meta"]["source_file"] == {
         "path": str(source_path.resolve()), "sha256": hashlib.sha256(source_bytes).hexdigest(),
@@ -2764,7 +2764,7 @@ def test_output_provenance_names_replaced_symlink_not_its_old_target(
         sidecar_input=SidecarInput(),
     ) == 0
     capsys.readouterr()
-    report = json.loads(report_path.read_text())
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["meta"]["output_file"] == {
         "path": str(output), "sha256": hashlib.sha256(b"new save").hexdigest(),
     }

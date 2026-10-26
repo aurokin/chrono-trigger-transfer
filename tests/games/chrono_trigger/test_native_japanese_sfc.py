@@ -32,10 +32,10 @@ _REPO = Path(__file__).resolve().parents[3]
 _LOCAL = Path(os.environ.get("SAVECONV_LOCAL_DATA", _REPO / "local-data"))
 _MANIFEST = _REPO / "data/snes_japan_corpus.json"
 _CORPUS = load_corpus(_MANIFEST)
-_REGIONS = {p["id"]: p["ds_version"] for p in json.loads(_MANIFEST.read_text())["points"]}
+_REGIONS = {p["id"]: p["ds_version"] for p in json.loads(_MANIFEST.read_text(encoding="utf-8"))["points"]}
 _RESIDUALS = {
     p["id"]: p["native_event_differences"]
-    for p in json.loads((_REPO / "data/snes_japan_validation.json").read_text())["t1"][
+    for p in json.loads((_REPO / "data/snes_japan_validation.json").read_text(encoding="utf-8"))["t1"][
         "native_pair_event_residuals"
     ]
 }
@@ -106,7 +106,7 @@ def test_native_version_pairs_carry_owned_story_and_vehicles(
 
 
 def _kana_native() -> bytes:
-    manifest = json.loads(_MANIFEST.read_text())
+    manifest = json.loads(_MANIFEST.read_text(encoding="utf-8"))
     entry = next(p["snes"] for p in manifest["native_sources"] if p["id"] == "kana03")
     path = _LOCAL / Path(entry["path"]).relative_to("local-data")
     if not path.exists():

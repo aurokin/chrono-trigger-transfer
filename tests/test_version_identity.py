@@ -129,7 +129,7 @@ def test_cli_and_browser_warn_on_selected_input(
     ]
     assert main(args) == 0
     assert f"{role} slot {1 if role == 'source' else 3}:" in capsys.readouterr().err
-    report = json.loads(report_path.read_text())
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     warnings = [w for w in report["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
     result = web.convert(
@@ -178,7 +178,7 @@ def test_dsv_destination_and_source_only_reverse_report(
         == 0
     )
     assert "source slot 1:" in capsys.readouterr().err
-    assert "Version check:" in report_path.read_text()
+    assert "Version check:" in report_path.read_text(encoding="utf-8")
 
 
 def test_corpus_has_no_version_warning() -> None:
@@ -228,7 +228,7 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     assert not output.exists()
     report = tmp_path / "report.json"
     assert main([*args, "--dry-run", "--json-report", str(report)]) == 2
-    assert "Version check:" in report.read_text()
+    assert "Version check:" in report.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(
@@ -270,5 +270,5 @@ def test_wrong_destination_version_cli_refuses_without_output_and_reports_dry_ru
     assert "Choose --snes-version japan" in capsys.readouterr().err
     assert not output.exists()
     assert main([*args, "--dry-run"]) == 2
-    assert json.loads(report.read_text())["status"] == "error"
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "error"
     assert target_path.read_bytes() == target.raw

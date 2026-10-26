@@ -239,7 +239,7 @@ def test_cli_unlock_paths(
         args.append("--dry-run")
     assert main(args) == 0
     captured = capsys.readouterr()
-    payload = cast(dict[str, object], json.loads(report.read_text()))
+    payload = cast(dict[str, object], json.loads(report.read_text(encoding="utf-8")))
     _check_cli_result(mode, target_fmt, out, payload, captured.out, captured.err)
 
 
@@ -535,4 +535,4 @@ def test_file_write_plan_and_report_validate_against_schemas(fmt: StoryFormat) -
     schema_root = Path(__file__).resolve().parents[3] / "schemas"
     report = build_conversion_report(plan).to_dict()
     for name, payload in (("conversion-plan", plan.to_dict()), ("conversion-report", report)):
-        jsonschema.validate(payload, json.loads((schema_root / f"{name}.schema.json").read_text()))
+        jsonschema.validate(payload, json.loads((schema_root / f"{name}.schema.json").read_text(encoding="utf-8")))

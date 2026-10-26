@@ -53,8 +53,8 @@ under 80 lines. Dated handoffs from before the process change are in
 2. Steam: M37 closed Oct 26 (native controls on herb, Steam offline; no-op and HP edit
    accepted; `docs/implementation/steam-native-validation.md`). M38 part A merged (offline
    adapter, bounded writer, not in the release surface) and part B (gold/time fields, more
-   write families accepted natively; `steam-m38b-validation.md`) merged. Next: M38C (story
-   state, item mapping, DS ↔ Steam planners and a converted save played on herb), M39–M41. Herb Steam stays
+   write families accepted natively) and C (early DS → Steam played on herb;
+   `steam-m38c-validation.md`) merged. Next: M38D (Steam → DS, mid/late coverage, sidecar). Herb Steam stays
    offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen

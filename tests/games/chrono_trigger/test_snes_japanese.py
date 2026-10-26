@@ -13,6 +13,7 @@ from games.chrono_trigger.planners.story_saves import save
 from saveconv import web
 from saveconv.cli import main
 from saveconv.cli_identity import selected_identity_warnings
+from saveconv.core.errors import SaveconvError
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.core.sidecars.document import build_sidecar_document, parse_sidecar_document
 from saveconv.games.chrono_trigger.adapters import ds, snes
@@ -351,11 +352,13 @@ def test_japanese_wave_glyph_uses_the_ds_jis_spelling() -> None:
     assert snes.encode_snes_name(text, version="japan") == bytes.fromhex("fc0000000000")
 
 
-def test_unknown_japanese_target_name_stays_opaque_without_an_invalid_sidecar_capture() -> None:
+def test_unknown_japanese_target_name_refuses_before_writing() -> None:
     target = bytearray(japanese_save())
     target[snes.NAME_AREA_OFFSET] = 0x13
     target = snes.write_snes_checksums(bytes(target))
-    result = DsToSnesDirection(snes_version="japan").execute_conversion(
+    direction = DsToSnesDirection(snes_version="japan")
+    result = direction.execute_conversion(
+        dry_run=True,
         source_bytes=save("ds-raw", 0).raw,
         source_slot=0,
         target_bytes=target,
@@ -363,8 +366,16 @@ def test_unknown_japanese_target_name_stays_opaque_without_an_invalid_sidecar_ca
         profile=get_write_target_profile("chrono_trigger.snes.default"),
         policy=compatible_policy(),
     )
-    assert result.output_bytes is not None
-    assert result.output_bytes[0x5B0:0x5B6] == target[0x5B0:0x5B6]
+    assert result.output_bytes is None
+    assert result.report.status == "error"
+    assert "Check --snes-version usa or --snes-version japan" in result.report.issues[-1].message
+    with pytest.raises(SaveconvError, match="destination names cannot be read"):
+        direction.execute_conversion(
+            source_bytes=save("ds-raw", 0).raw, source_slot=0,
+            target_bytes=target, target_slot=0,
+            profile=get_write_target_profile("chrono_trigger.snes.default"),
+            policy=compatible_policy(),
+        )
     assert not any(
         entry.field == "canonical.names.characters.Crono"
         for entry in result.report.sidecar_captures

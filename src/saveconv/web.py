@@ -12,9 +12,10 @@ import tempfile
 import unicodedata
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from typing import NotRequired, TypedDict, cast
+from typing import Literal, NotRequired, TypedDict, cast
 
 from saveconv.cli import main
+from saveconv.cli_identity import selected_identity_warnings
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
@@ -34,6 +35,17 @@ class InputFile(TypedDict):
 class SelectedFile(InputFile):
     slot: int
     version: NotRequired[str]
+
+
+Role = Literal["source", "destination"]
+
+
+class VersionChoiceError(SaveconvError):
+    """An invalid explicit version choice, with its file identity intact."""
+
+    def __init__(self, message: str, signal: dict[str, object]) -> None:
+        super().__init__(message)
+        self.signal = signal
 
 
 class Artifact(TypedDict):
@@ -75,15 +87,66 @@ def _blank_slot(index: int, state: str, problems: list[str]) -> dict[str, object
         "finishedGame": False,
         "campaignSource": {"ok": False, "problems": problems},
         "keepStorySource": {"ok": False, "problems": problems},
-        "versionCheck": {"ok": None, "problems": [], "detail": None},
+        "versionCheck": {"ok": None, "problems": [], "detail": None, "signals": []},
     }
 
 
-def _version_check(ir: ChronoTriggerIr) -> dict[str, object]:
+def _version_signal(
+    platform: str,
+    version: str | None,
+    slot: int | None,
+    role: Role,
+    reason: str,
+    suggested: str | None = None,
+) -> dict[str, object]:
+    return {
+        "kind": "version",
+        "role": role,
+        "platform": platform,
+        "chosenVersion": version,
+        "suggestedVersion": suggested,
+        "slot": slot,
+        "reason": reason,
+    }
+
+
+def _suggest_name_version(data: bytes, version: snes.SnesVersion) -> snes.SnesVersion | None:
+    alternate: snes.SnesVersion = "japan" if version == "usa" else "usa"
+    return (
+        None
+        if snes.names_have_unknown_bytes(snes.decode_slot_names(data, version=alternate))
+        else alternate
+    )
+
+
+def _version_check(
+    ir: ChronoTriggerIr,
+    data: bytes,
+    fmt: StoryFormat,
+    version: snes.SnesVersion,
+    slot: int,
+    role: Role,
+) -> dict[str, object]:
     """Expose the adapters' checks of all seven characters and the Epoch."""
 
     details = [w for w in ir.meta["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
+    suggested = _suggest_name_version(data, version) if details and fmt == "snes-raw" else None
+    signals = (
+        [
+            _version_signal(
+                fmt.removesuffix("-raw"),
+                version if fmt == "snes-raw" else None,
+                slot,
+                role,
+                "name_encoding",
+                suggested,
+            )
+        ]
+        if details
+        else []
+    )
     return {
+        "signals": signals,
         "ok": not details,
         "problems": [_plain_name_problem(detail) for detail in details],
         "detail": "\n".join(details) or None,
@@ -128,7 +191,11 @@ def _player_summary(ir: ChronoTriggerIr) -> dict[str, object]:
 
 
 def _slot(
-    raw: bytes, fmt: StoryFormat, index: int, version: snes.SnesVersion = "usa"
+    raw: bytes,
+    fmt: StoryFormat,
+    index: int,
+    version: snes.SnesVersion = "usa",
+    role: Role = "source",
 ) -> dict[str, object]:
     adapter = ds.DsSaveAdapter() if fmt == "ds-raw" else snes.SnesSaveAdapter(version=version)
     save = adapter.parse(raw)
@@ -184,24 +251,34 @@ def _slot(
             # The default profiles do not admit or transport the source's story.
             # Player values and destination-dependent constraints are checked at conversion.
             "keepStorySource": {"ok": True, "problems": []},
-            "versionCheck": _version_check(ir),
+            "versionCheck": _version_check(ir, data, fmt, version, index + 1, role),
         }
     )
     return result
 
 
-def inspect(raw: bytes, filename: str, snesVersion: snes.SnesVersion = "usa") -> dict[str, object]:
+def inspect(
+    raw: bytes, filename: str, snesVersion: snes.SnesVersion = "usa", role: Role = "source"
+) -> dict[str, object]:
     """Inspect three slots without modifying the supplied battery save."""
 
     try:
         normalized, fmt, wrapper = _load(bytes(raw), filename)
+        if fmt == "snes-raw" and snesVersion not in {"usa", "japan"}:
+            signal = _version_signal("snes", snesVersion, None, role, "invalid_choice")
+            return {
+                "ok": False,
+                "error": "Choose SNES version usa or japan.",
+                **signal,
+                "versionSignals": [signal],
+            }
         title_offset = 0x7859 if fmt == "ds-raw" else 0x1FE2
         return {
             "ok": True,
             "platform": fmt.removesuffix("-raw"),
             "wrapper": wrapper,
             "titleNewGamePlusUnlocked": bool(normalized[title_offset]),
-            "slots": [_slot(normalized, fmt, index, snesVersion) for index in range(3)],
+            "slots": [_slot(normalized, fmt, index, snesVersion, role) for index in range(3)],
         }
     except SaveconvError:
         return {
@@ -328,7 +405,11 @@ def _title_unlock_summary(report: dict[str, object], requested: bool) -> dict[st
     return {"requested": True, "applied": applied, "reason": reason, "detail": detail}
 
 
-def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
+def _summary(
+    report: dict[str, object],
+    unlock: bool,
+    version_warnings: dict[str, dict[str, object]] | None = None,
+) -> dict[str, object]:
     outcome = cast(dict[str, object], report["outcome_summary"])
     sidecar = cast(dict[str, object], report["sidecar"])
     used = cast(dict[str, object] | None, sidecar["input"])
@@ -345,7 +426,11 @@ def _summary(report: dict[str, object], unlock: bool) -> dict[str, object]:
             {"what": _plain_loss(str(loss["field"])), "detail": loss["reason"]} for loss in losses
         ],
         "warnings": [
-            {"text": _plain_warning(warning), "detail": warning}
+            {
+                "text": _plain_warning(warning),
+                "detail": warning,
+                **(version_warnings or {}).get(warning, {}),
+            }
             for warning in warnings
             if not warning.startswith("Campaign story transport:")
         ],
@@ -367,11 +452,29 @@ def _version_arguments(
     snes_file = source if src == "snes" else destination
     if "version" in snes_file:
         if snes_file["version"] not in {"usa", "japan"}:
-            raise SaveconvError("Choose SNES version usa or japan.")
+            raise VersionChoiceError(
+                "Choose SNES version usa or japan.",
+                _version_signal(
+                    "snes",
+                    snes_file["version"],
+                    snes_file["slot"],
+                    "source" if src == "snes" else "destination",
+                    "invalid_choice",
+                ),
+            )
         args += ["--snes-version", snes_file["version"]]
     if dst == "ds" and "version" in destination:
         if destination["version"] not in {"usa", "europe", "japan"}:
-            raise SaveconvError("Choose DS version usa, europe or japan.")
+            raise VersionChoiceError(
+                "Choose DS version usa, europe or japan.",
+                _version_signal(
+                    "ds",
+                    destination["version"],
+                    destination["slot"],
+                    "destination",
+                    "invalid_choice",
+                ),
+            )
         args += ["--ds-version", destination["version"]]
     return args
 
@@ -427,7 +530,7 @@ def _arguments(
     return args, output, report, direction
 
 
-def _refusal(detail: str) -> str:
+def _refusal(detail: str) -> str | None:
     for key, message in (
         ("different platforms", "Choose a SNES save and a DS save."),
         ("slot from", "Choose a save slot from 1 to 3."),
@@ -441,34 +544,87 @@ def _refusal(detail: str) -> str:
     ):
         if key in detail:
             return message
-    # CLI warnings precede the plan refusal. A template clue must not distract from
-    # unreadable source names; valid source names may replace an unreadable template.
-    source_clues = "\n".join(
-        line for line in detail.splitlines() if f"{VERSION_WARNING_PREFIX} source slot " in line
-    )
-    for key, message in (
-        (
-            "DS names contain invalid Shift_JIS",
+    return None
+
+
+def _conversion_version_warnings(
+    source: SelectedFile,
+    destination: SelectedFile,
+) -> dict[str, dict[str, object]]:
+    warnings: dict[str, dict[str, object]] = {}
+    for selected, role in ((source, "source"), (destination, "destination")):
+        role = cast(Role, role)
+        raw, fmt, _ = _load(bytes(selected["bytes"]), selected["filename"])
+        version = cast(snes.SnesVersion, selected.get("version", "usa"))
+        details = selected_identity_warnings(raw, fmt, selected["slot"] - 1, role, version)
+        suggested = None
+        if details and fmt == "snes-raw":
+            data = snes.extract_slots(raw)[selected["slot"] - 1].data
+            suggested = _suggest_name_version(data, version)
+        for detail in details:
+            warnings[detail] = _version_signal(
+                fmt.removesuffix("-raw"),
+                version if fmt == "snes-raw" else selected.get("version"),
+                selected["slot"],
+                role,
+                "name_encoding",
+                suggested,
+            )
+        if fmt == "snes-raw" and "version" not in selected:
+            assumption = selected_identity_warnings(raw, fmt, selected["slot"] - 1, role, None)[-1]
+            warnings[assumption] = _version_signal(
+                "snes", "usa", selected["slot"], role, "assumed_version"
+            )
+    return warnings
+
+
+def _version_refusal(signal: dict[str, object]) -> str:
+    if signal["platform"] == "ds":
+        return (
             "The names in this DS save could not be read. Check that it is an in-game "
-            "save from a supported DS version and try again.",
-        ),
-        (
-            "SNES names contain bytes outside the USA name table",
+            "save from a supported DS version and try again."
+        )
+    if signal["suggestedVersion"] == "japan":
+        return (
             "The names in this save look like they are from the Japanese Super Famicom "
-            "version. Choose 'Japan · Super Famicom' for this file and try again.",
-        ),
-        (
-            "SNES names contain bytes outside the JAPAN name table",
+            "version. Choose 'Japan · Super Famicom' for this file and try again."
+        )
+    if signal["suggestedVersion"] == "usa":
+        return (
             "The names in this save do not fit the Japanese Super Famicom version. "
-            "Check the version selected for this file and try again.",
-        ),
-    ):
-        if key in source_clues:
-            return message
+            "Choose 'USA · SNES' for this file and try again."
+        )
     return (
-        "The conversion could not be completed. Check the selected slots and use "
-        "a supported in-game save; see the details for the reason."
+        "The names in this save could not be read in the selected version. "
+        "Check its version and save again in a supported game."
     )
+
+
+def _failure(
+    detail: str,
+    signals: list[dict[str, object]],
+) -> dict[str, object]:
+    concrete = _refusal(detail)
+    name_signals = [s for s in signals if s["reason"] == "name_encoding"]
+    if concrete is None and name_signals:
+        signal = name_signals[0]
+        return {
+            "ok": False,
+            "error": _version_refusal(signal),
+            "detail": detail,
+            **signal,
+            "versionSignals": signals,
+        }
+    return {
+        "ok": False,
+        "error": concrete
+        or (
+            "The conversion could not be completed. Check the selected slots and use "
+            "a supported in-game save; see the details for the reason."
+        ),
+        "detail": detail,
+        "versionSignals": signals,
+    }
 
 
 def convert(
@@ -485,6 +641,7 @@ def convert(
     """
 
     stderr = io.StringIO()
+    version_warnings: dict[str, dict[str, object]] = {}
     try:
         with tempfile.TemporaryDirectory(prefix="saveconv-web-") as directory:
             args, output, report_path, direction = _arguments(
@@ -494,6 +651,7 @@ def convert(
                 keepDestinationStory,
                 sidecar,
             )
+            version_warnings = _conversion_version_warnings(source, destination)
             if unlockNewGamePlus:
                 args.append("--unlock-new-game-plus")
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
@@ -508,7 +666,16 @@ def convert(
                 "output": _artifact(output),
                 "sidecar": _artifact(restoration) if restoration.exists() else None,
                 "report": _artifact(report_path),
-                "summary": _summary(report, unlockNewGamePlus),
+                "summary": _summary(report, unlockNewGamePlus, version_warnings),
+                "versionSignals": list(version_warnings.values()),
             }
+    except VersionChoiceError as exc:
+        return {
+            "ok": False,
+            "error": str(exc),
+            "detail": str(exc),
+            **exc.signal,
+            "versionSignals": [exc.signal],
+        }
     except (SaveconvError, OSError) as exc:
-        return {"ok": False, "error": _refusal(str(exc)), "detail": str(exc)}
+        return _failure(str(exc), list(version_warnings.values()))

@@ -183,3 +183,29 @@ Pending: the owner suspended Steam launches until the lead releases herb.
   input/screenshot tools only; restore original saves and Cloud after clean exit.
 - Pass: native load/control/save/fresh-reload, with file hashes and visible values;
   record refusal or repair separately. Container byte checks alone do not pass gameplay.
+
+## WE4 — wrong-version SNES destination (October 25, 2026)
+
+Question: when DS → SNES writes the independent Japanese `kana-opening.srm`
+(M36) using `--snes-version usa`, do the names or other sampled state become
+wrong on the Japanese ROM in the pinned Snes9x core? Compare the native Japanese
+save and the same conversion with `--snes-version japan`; inspect menu names,
+make a normal save and fresh reload, and classify captured-state differences.
+Use the early native USA DS `fair_pre` source and the Japanese DS `jp_fair_pre`
+source separately, ports 55910–55919. Preserve all attempts and results under
+`local-data/runtime-probe/web-20261025/engine4/`. Pass for warning-only behavior:
+no wrong names or unexplained sampled-state changes. Otherwise refuse the
+unreadable destination codec consistently in CLI and browser, with no false
+refusals under the corpus's declared codecs.
+
+WE4 answer: warning-only behavior fails. The USA-selected output writes Latin
+name bytes that render as unrelated kana on JP SFC; both the USA DS and Japanese
+DS early sources reproduce it. Correct Japan selection retains the intended
+native Japanese names. The USA/Japan-selected outputs differ only in the 48-byte
+name block and slot checksum. All four native/converted cases boot, save and
+freshly reload with ten captured regions exact; no other effect was established
+by those checks. The shared reverse planner now refuses unreadable destination
+names for both CLI and browser, including dry runs and keep-story profiles.
+Evidence: `local-data/runtime-probe/web-20261025/engine4/runtime-results.json`,
+`pre-guard-conversions.json`, and `corpus-runtime-audit.json`. All eight owned
+sessions are stopped and their assigned ports are free.

@@ -6,7 +6,13 @@ from dataclasses import dataclass, field, replace
 
 from saveconv.core.byte_diff import build_changed_ranges
 from saveconv.core.errors import PlanResolutionError, SaveconvError
-from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, SidecarCapture
+from saveconv.core.plans.conversion_plan import (
+    AppliedDecision,
+    BlockedFieldGroup,
+    ConversionPlan,
+    PlanIssue,
+    SidecarCapture,
+)
 from saveconv.core.plans.report import ConversionReport, build_conversion_report
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
@@ -24,6 +30,8 @@ from saveconv.games.chrono_trigger.adapters.ds import (
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     SnesSaveAdapter,
+    decode_slot_names,
+    names_have_unknown_bytes,
 )
 from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
@@ -152,6 +160,32 @@ def _build_byte_diff_summary(before_bytes: bytes, after_bytes: bytes) -> dict[st
     }
 
 
+def _guard_destination_names(
+    plan: ConversionPlan, slot: bytes, version: SnesVersion
+) -> ConversionPlan:
+    """A wrong codec can write valid bytes that render as unrelated glyphs in game."""
+
+    if not names_have_unknown_bytes(decode_slot_names(slot, version=version)):
+        return plan
+    alternate: SnesVersion = "japan" if version == "usa" else "usa"
+    if names_have_unknown_bytes(decode_slot_names(slot, version=alternate)):
+        action = "Check --snes-version usa or --snes-version japan and save again in the game."
+    else:
+        action = f"Choose --snes-version {alternate} for this destination and try again."
+    reason = (
+        f"The destination names cannot be read as SNES version {version}. "
+        f"{action} Converting with the wrong version can garble names in the game."
+    )
+    return replace(
+        plan,
+        blocked_field_groups=(*plan.blocked_field_groups, BlockedFieldGroup("names", reason)),
+        issues=(*plan.issues, PlanIssue(
+            field_group="names", field="canonical.names", classification="blocked",
+            severity="error", message=reason, default_action="blocked",
+        )),
+    )
+
+
 class DsToSnesDirection:
     """Build reverse plans, reports, and the minimal SNES write surface."""
 
@@ -206,6 +240,8 @@ class DsToSnesDirection:
             )
         if sidecar_entries:
             plan = apply_sidecar_restoration(plan, source=source, entries=sidecar_entries)
+        if template_slot_bytes is not None:
+            plan = _guard_destination_names(plan, template_slot_bytes, self._snes_adapter.version)
         if source_slot_bytes is not None:
             plan = replace(
                 plan, sidecar_captures=plan.sidecar_captures + ds_history.capture(source_slot_bytes)

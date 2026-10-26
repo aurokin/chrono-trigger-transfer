@@ -62,8 +62,9 @@ under 80 lines. Dated handoffs from before the process change are in
    (Firefox/WebKit/mobile/drag-drop/axe: 89 cases, 68 downloads match CLI; 3 page findings
    sent to Opus design round 6, brief `web-20261025/brief-design6.md`), M38A (Steam adapter,
    offline), M18R (identical-input segments for routes 5/6/7/9; no full route, gap open).
-   In flight: EGG (ports 55940–49: on route 7 the converted D3 save got a Time Egg, the
-   native did not; possible unset flag), TE (ports 55930–39).
+   EGG: the route-7 Time Egg divergence is party-dependent Gaspar dialogue, not a converter
+   defect (roster swaps reverse it; both directions award one Egg and reload exactly).
+   Future identical-input replays must match active parties. In flight: TE (ports 55930–39).
 3. Release: the user's call.
 
 ## Known gaps to watch

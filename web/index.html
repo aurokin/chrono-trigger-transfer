@@ -20,6 +20,8 @@
       <button type="button" class="link-button" data-sample="early">DS to SNES, nothing lost</button>
       <button type="button" class="link-button" data-sample="sfc">Super Famicom to Japanese DS</button>
       <button type="button" class="link-button" data-sample="jpds">Japanese DS to SNES</button>
+      <button type="button" class="link-button" data-sample="garbled">DS names unreadable</button>
+      <button type="button" class="link-button" data-sample="tosfc">DS to Super Famicom</button>
       <button type="button" class="link-button" data-sample="return">Return trip</button>
       <button type="button" class="link-button" data-sample="finished">Finished game</button>
       <button type="button" class="link-button" data-sample="refuse">Refusal</button>
@@ -101,6 +103,7 @@
             <label for="source-file" class="change-file">Change</label>
           </div>
           <p class="panel-error" role="alert" hidden></p>
+          <p class="names-note" aria-live="polite" hidden></p>
           <fieldset class="version" hidden>
             <legend></legend>
             <p class="version-hint" id="source-version-hint"></p>
@@ -139,6 +142,7 @@
             <label for="destination-file" class="change-file">Change</label>
           </div>
           <p class="panel-error" role="alert" hidden></p>
+          <p class="names-note" aria-live="polite" hidden></p>
           <fieldset class="version" hidden>
             <legend></legend>
             <p class="version-hint" id="destination-version-hint"></p>
@@ -241,6 +245,7 @@
       <div class="result-failure" id="result-failure" hidden>
         <p class="failure-message" id="failure-message"></p>
         <p class="failure-hint" id="failure-hint" hidden></p>
+        <p class="failure-fix" id="failure-fix" hidden><button type="button" class="button primary" id="failure-fix-button"></button></p>
         <p>Nothing was written, and your files are unchanged.</p>
         <details class="failure-detail">
           <summary>Technical detail</summary>

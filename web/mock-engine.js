@@ -9,16 +9,19 @@
 //                          "early"      -> DS -> SNES with nothing lost (the restoration file
 //                                          still keeps DS map progress)
 //   SNES name contains     "sfc"        -> a Japanese Super Famicom save: kana names when read
-//                                          as Japan, unreadable bytes when read as USA (convert
-//                                          then refuses, as the real converter does)
+//                                          as Japan; as USA the party reads as plausible Latin
+//                                          letters but versionCheck flags the other names, and
+//                                          convert refuses, as the real converter does
+//                                          (as the save to continue on: converts with a warning)
 //   DS name contains       "jp"         -> a Japanese DS save with kana names
+//                          "garbled"    -> slot 1's names can't be read as DS text (versionCheck)
 //   any save name contains "empty"      -> every slot is empty
 //                          "unreadable" -> inspect fails (not a Chrono Trigger save)
 //   restoration file name  "other"      -> convert refuses (the file belongs to another save)
 //
 // Query options: mockdelay=<ms> sets the fake loading time (default 2600),
 // mockfail=1 makes loading fail, mockv1=1 answers in the contract v1 shape (no
-// keepStorySource or sidecarHolds, warnings as strings, DS names full-width).
+// keepStorySource, versionCheck or sidecarHolds, warnings as strings, DS names full-width).
 // Versions: inspect takes snesVersion ("usa" | "japan"); convert takes an optional version on
 // source and destination. Names follow the real converter's rules: a USA/Europe DS or a USA SNES
 // keeps its own names in place of kana, a Japanese SNES keeps its own in place of Latin letters,
@@ -53,6 +56,7 @@
     finishedGame: false,
     campaignSource: { ok: true, problems: [] },
     keepStorySource: { ok: true, problems: [] },
+    versionCheck: { ok: true, problems: [], detail: null },
     ...overrides,
   });
 
@@ -72,17 +76,29 @@
       ok: false,
       problems: [state === "empty" ? "This slot is empty." : "No usable save in this slot (never saved, or unreadable)."],
     },
+    versionCheck: { ok: null, problems: [], detail: null },
   });
 
-  // Mock names for a Japanese save, as each SNES version reads them. Invented byte readings.
+  // Mock names for a Japanese save, as each SNES version reads them. Like the real independent
+  // Japanese save, the USA reading of the party looks like Latin letters ("N!a" is いロノ); only the
+  // engine's check of all eight names shows they don't fit. Slot 2 also has a byte USA can't read.
   const SFC_NAMES = {
-    japan: [["クロノ", "マール", "ルッカ"], ["ロボ", "カエル", "エイラ"]],
-    usa: [["N!a", "c<0xE5>6", "<0x6A>OM"], ["!<0x48>", "<0x8A>O6", "OM2"]],
+    japan: [["いロノ", "マール", "ルッカ"], ["ロボ", "カエル", "エイラ"]],
+    usa: [["N!a", "cE6", "jOM"], ["!<0x48>", "zO6", "OM2"]],
+  };
+  const SFC_CHECK = {
+    japan: () => ({ ok: true, problems: [], detail: null }),
+    usa: (names) => ({
+      ok: false,
+      problems: ["Some names cannot be read as the USA SNES version. If this save is from the Japanese Super Famicom, choose Japan."],
+      detail: `Version check: SNES names contain bytes outside the USA name table (${names}). Save region is unconfirmed. (mock)`,
+    }),
   };
 
   const sfcSlots = (snesVersion) => [
     saved({
       party: SFC_NAMES[snesVersion][0],
+      versionCheck: SFC_CHECK[snesVersion]("Marle, Lucca, Robo, Frog, Magus, Epoch"),
       leaderLevel: 12,
       playtime: "4:31",
       saveCount: 14,
@@ -93,6 +109,7 @@
     }),
     saved({
       party: SFC_NAMES[snesVersion][1],
+      versionCheck: SFC_CHECK[snesVersion]("Crono, Marle, Lucca, Robo, Frog, Ayla, Magus, Epoch"),
       leaderLevel: 33,
       playtime: "16:20",
       saveCount: 51,
@@ -150,9 +167,16 @@
   // DS saves store Latin names full-width; v2 engines normalize them for display.
   const dsName = (name) => (v1 ? [...name].map((ch) => String.fromCodePoint(ch.codePointAt(0) + 0xfee0)).join("") : name);
 
+  const GARBLED_DS = {
+    ok: false,
+    problems: ["Some names cannot be read as supported DS text. Check that this is an in-game save from a supported DS version."],
+    detail: "Version check: DS names contain invalid Shift_JIS bytes (Lucca, Epoch). Save region is unconfirmed. (mock)",
+  };
+
   const dsSlots = (name) => [
     saved({
       party: name.includes("jp") ? ["クロノ", "マール"] : ["Crono", "Marle"].map(dsName),
+      ...(name.includes("garbled") ? { versionCheck: GARBLED_DS } : {}),
       leaderLevel: 6,
       playtime: "1:58",
       saveCount: 7,
@@ -203,7 +227,7 @@
         ...kind,
         titleNewGamePlusUnlocked: kind.platform === "snes" && name.includes("finished"),
         slots: slots.map((slot, i) => {
-          const { keepStorySource, ...v1Slot } = slot;
+          const { keepStorySource, versionCheck, ...v1Slot } = slot;
           return v1 ? { index: i + 1, ...v1Slot } : { index: i + 1, ...slot };
         }),
       };
@@ -235,8 +259,10 @@
       if (sfc && snesFile.version !== "japan") {
         return {
           ok: false,
-          error:
-            "The conversion could not be completed. Check the selected slots and use a supported in-game save; see the details for the reason.",
+          // Engines before the version checks gave only a generic message.
+          error: v1
+            ? "The conversion could not be completed. Check the selected slots and use a supported in-game save; see the details for the reason."
+            : "The names in this save look like they are from the Japanese Super Famicom version. Choose 'Japan · Super Famicom' for this file and try again.",
           detail:
             "warning: Version check: source slot 1: SNES names contain bytes outside the USA name table (Marle, Lucca, Robo, Frog, Magus, Epoch). (mock)\n" +
             "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: History transport requires complete character, equipment, name, tech, gold and save-count writes (mock)",
@@ -250,9 +276,10 @@
       const finished = source.filename.toLowerCase().includes("finished");
       const early = source.filename.toLowerCase().includes("early");
 
-      const transferred = keepDestinationStory
-        ? ["characters", "techniques", "equipment", "inventory", "gold", "play time"]
-        : ["story", "location", "party", "characters", "techniques", "equipment", "inventory", "key items", "gold", "play time"];
+      // The real report's groups, in its order; the engine appends "story" for a campaign conversion.
+      const transferred = ["names", "resources", "party", "characters", "inventory", "progress", "techs"];
+      if (sidecar && !toSnes) transferred.push("ds_history");
+      if (!keepDestinationStory) transferred.push("story");
 
       let losses = [];
       let sidecarHolds = [];
@@ -287,6 +314,13 @@
           : "SNES names allow at most five supported glyphs; unsupported SNES name character: 'C'; keeping destination name; original DS name stored in the restoration file (mock)";
         losses = [...losses, ...Array.from({ length: 8 }, () => ({ what: "A name was adjusted to fit the destination game's text format", detail: why }))];
         sidecarHolds = [...sidecarHolds, "Original names before text conversion"];
+      }
+      // A Japanese save to continue on, read as USA: converting works, the engine warns.
+      if (snesFile === destination && destination.filename.toLowerCase().includes("sfc") && destination.version !== "japan") {
+        warnings = [...warnings, {
+          text: "A selected save has names outside the validated text formats. USA/Japan SNES and USA/Europe/Japan DS are validated; its region is unconfirmed.",
+          detail: "Version check: destination slot 1: SNES names contain bytes outside the USA name table (Marle, Lucca, Robo, Frog, Magus, Epoch). (mock)",
+        }];
       }
       if (!snesFile.version) {
         warnings = [...warnings, {

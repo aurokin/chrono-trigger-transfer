@@ -23,6 +23,7 @@ from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.inventory_state import inspect_inventory
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict
 from saveconv.games.chrono_trigger.planners.campaign_story import save_kind_problems
+from saveconv.games.chrono_trigger.steam_cycle import require_first_cycle
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, OWNERSHIP, SteamField
 from saveconv.games.chrono_trigger.steam_story import (
     LOAD_FIELDS,
@@ -30,6 +31,7 @@ from saveconv.games.chrono_trigger.steam_story import (
     STORY_PROFILE,
     story_fields,
 )
+from saveconv.games.chrono_trigger.steam_vehicles import VEHICLE_FIELDS
 from saveconv.games.chrono_trigger.story_state import extract_story_record
 
 SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {0x5D, 0x6C}
@@ -40,17 +42,15 @@ def _early_gate(slot: bytes, template: SteamPayload) -> None:
     problems = save_kind_problems(record)
     if problems:
         raise ValueError("Unsupported DS save kind: " + "; ".join(problems))
+    require_first_cycle(slot, "ds-raw")
+    require_first_cycle(template.data, FORMAT_ID, template.delta)
     for events in (slot[0x228:0x428], template.data[0x201:0x401]):
-        if events[0] not in SUPPORTED_COUNTERS or events[0x1CF] & 0x10 or events[0x1FB]:
+        if events[0] not in SUPPORTED_COUNTERS:
             raise ValueError("Steam experiment requires early first-cycle or sampled 5D/6C state")
         if any(events[0x21:0x2C]):
             raise ValueError("DS-exclusive event history is not owned")
-    for ds_offset, steam_offset in (
-        (0x204C, 0x1E0E),
-        (0x204D, 0x1E0F),
-        (0x2064, 0x1E24),
-        (0x2070, 0x1E2E),
-    ):
+    for name in ("state", "previous_state", "selector", "epoch.flags", "dactyl.flags"):
+        ds_offset, steam_offset, _ = VEHICLE_FIELDS[name]
         if slot[ds_offset] or template.data[steam_offset + template.delta]:
             raise ValueError("Vehicle state is not supported by the early Steam experiment")
 
@@ -69,8 +69,8 @@ def _coupled_gate(slot: bytes, template: SteamPayload) -> None:
         for count, mask in zip(slot[0xC68:0xC6F], slot[0xC6F:0xC76], strict=True)
     ):
         raise ValueError("Tech counts and learned masks disagree")
-    if slot[0x205E] or any(slot[0x2134:0x2138]):
-        raise ValueError("DS selector/Arena script state is not owned")
+    if any(slot[0x2134:0x2138]):
+        raise ValueError("DS Arena script state is not owned")
     if slot[0x3F7] & 0x80 and slot[0x28:0x228] != template.data[1:0x201]:
         raise ValueError("Field-save locals differ; their transport is not owned")
 

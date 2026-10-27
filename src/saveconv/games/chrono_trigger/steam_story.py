@@ -6,6 +6,7 @@ every event's native consumer. The historical early-story marker stays internal.
 """
 
 from saveconv.games.chrono_trigger.steam_layout import SteamField
+from saveconv.games.chrono_trigger.steam_vehicles import observations as vehicle_observations
 from saveconv.games.chrono_trigger.story_state import EXCLUDED_EVENTS
 
 STORY_PROFILE = "chrono_trigger.steam.early_story_experimental"
@@ -61,6 +62,7 @@ def story_observations(data: bytes, delta: int, roster: int) -> dict[str, object
         "new_game_plus": bool(data[0x3D0] & 0x10),
         "roster": list(data[roster : roster + 9]),
         "joined_mask": data[roster + 9],
+        "vehicles_provisional": vehicle_observations(data, delta),
         "load_state": {
             name: int.from_bytes(data[offset + delta : offset + delta + size], "little")
             for name, (_, offset, size) in LOAD_FIELDS.items()

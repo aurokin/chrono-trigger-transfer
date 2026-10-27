@@ -99,8 +99,8 @@ def test_save_point_field_keeps_field_loader_and_script_latch() -> None:
     "offset,value,message",
     [
         (0x228, 0x22, "early first-cycle"),
-        (0x3F7, 0x10, "early first-cycle"),
-        (0x423, 0x45, "early first-cycle"),
+        (0x3F7, 0x10, "first-cycle"),
+        (0x423, 0x45, "first-cycle"),
         (0x249, 1, "exclusive event"),
         (0x204C, 2, "Vehicle"),
         (0x2064, 0x80, "Vehicle"),
@@ -171,8 +171,8 @@ def test_story_writer_requires_its_separate_marker_and_ownership() -> None:
         (0xD38, 0x7F, "party"),
         (0xD41, 0, "party"),
         (0xC68, 1, "Tech counts"),
-        (0x205E, 2, "selector/Arena"),
-        (0x2134, 1, "selector/Arena"),
+        (0x205E, 2, "Vehicle"),
+        (0x2134, 1, "Arena"),
         (0x3F7, 0x80, "locals differ"),
     ],
 )

@@ -1,0 +1,779 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-CLOUD",
+  "date": "2026-10-27",
+  "milestone": "M40",
+  "status": "offline_research_complete_online_procedure_requires_native_confirmation",
+  "milestone_closed": false,
+  "scope": {
+    "code_changed": false,
+    "steam_or_game_launched": false,
+    "steam_settings_changed": false,
+    "remote_operations": "Read-only SSH/scp on herb; public Valve/Microsoft documentation retrieval. No Steam Cloud account requests.",
+    "account_cloud_state_verified": false,
+    "native_online_checks_run": false,
+    "handoff_or_milestones_changed": false,
+    "no_push_tag_publish_or_deploy": true
+  },
+  "confidence_labels": {
+    "established": "Supported by cited primary documentation, recorded local-client observations, prior native checks, or executable code; scope is identified per finding.",
+    "proposed_precaution": "Operator procedure derived from evidence; complete procedure not executed in this research session.",
+    "needs_native_check": "Unobserved behavior; native check ID identifies how to establish it.",
+    "unknown": "No safe conclusion from these offline sources."
+  },
+  "private_evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud",
+  "sources": [
+    {
+      "id": "valve-cloud",
+      "kind": "primary_documentation",
+      "title": "Steamworks Steam Cloud",
+      "url": "https://partner.steamgames.com/doc/features/cloud",
+      "accessed": "2026-10-27",
+      "sections": [
+        "Steam Cloud Overview",
+        "Notes and Best Practices",
+        "Steam Auto-Cloud",
+        "Root Paths",
+        "Root Overrides"
+      ],
+      "supports": [
+        "Session-boundary Auto-Cloud scans and sync",
+        "Per-game Cloud disable",
+        "Client-created steam_autocloud.vdf",
+        "Root/path/pattern/platform/recursion configuration",
+        "Windows known-folder resolution"
+      ],
+      "does_not_establish": "Chrono Trigger-specific reconciliation decision tree or newest-file-wins rule"
+    },
+    {
+      "id": "valve-support",
+      "kind": "primary_documentation",
+      "title": "Steam Support: Steam Cloud",
+      "url": "https://help.steampowered.com/en/faqs/view/68d2-35ab-09a9-7678",
+      "accessed": "2026-10-27",
+      "retrieval": "Indexed full text from web search; direct page renderer returned image-only content.",
+      "supports": [
+        "Per-game Properties/General Cloud toggle",
+        "userdata and cloud_log.txt locations",
+        "Offline play postpones sync and can cause a conflict",
+        "Conflicting local/remote edits require a user choice",
+        "Steam Support cannot recover lost saves"
+      ],
+      "does_not_establish": "Every local edit triggers a prompt, exact prompt timing after re-enable, or which set wins automatically"
+    },
+    {
+      "id": "valve-proton",
+      "kind": "primary_documentation",
+      "title": "Valve Proton FAQ: How does Proton manage WINE prefixes?",
+      "url": "https://github.com/ValveSoftware/Proton/wiki/Proton-FAQ#how-does-proton-manage-wine-prefixes",
+      "accessed": "2026-10-27",
+      "supports": [
+        "Per-game steamapps/compatdata/<appid>/pfx directory in the relevant Steam library"
+      ],
+      "does_not_establish": "This account cross-device Cloud transfer or a particular Steam Deck filesystem"
+    },
+    {
+      "id": "microsoft-documents",
+      "kind": "primary_documentation",
+      "title": "PowerShell about_PSModulePath: Documents location",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath",
+      "accessed": "2026-10-27",
+      "supports": [
+        "Documents redirection/OneDrive possibility",
+        "Environment.GetFolderPath(MyDocuments) to locate Windows Documents"
+      ]
+    },
+    {
+      "id": "native-controls",
+      "kind": "prior_native_evidence",
+      "document": "docs/implementation/steam-native-validation.md",
+      "record": "data/steam_native_validation.json",
+      "private_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/",
+      "supports": [
+        "UI manual slots 1 and 2 map to save_00.bin and save_01.bin",
+        "Existing listed-slot no-op and HP edit load/save/fresh-reload with meta/common preserved during installation",
+        "Normal game saves rewrite meta/common",
+        "Restoration left only original marker and no app userdata",
+        "Cloud restored ON while client remained offline"
+      ],
+      "limits": "No online sync or native Windows/Steam Deck import proof"
+    },
+    {
+      "id": "serializer",
+      "kind": "prior_executable_and_cpu_emulation_evidence",
+      "document": "docs/research/steam-save-serializer.md",
+      "record": "data/steam_save_serializer.json",
+      "private_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/",
+      "executable_build": "11890051",
+      "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+      "supports": [
+        "Slot filename permutation",
+        "Menu listing independent of nonzero meta timestamps",
+        "Common global state and last-selection member",
+        "Native metadata timestamp parser defect",
+        "Menu default selection depends on mode and common/volatile index"
+      ],
+      "independent_read_this_session": "Read retained disassembly at 0x59B4D0..0x59B510, 0x613B22..0x613B60, 0x622DEA and metadata latest-selector entry. No executable/game bytes copied into tracked artifacts.",
+      "limits": "Code evidence does not establish all menu-mode sequences or Cloud client internals"
+    },
+    {
+      "id": "appinfo",
+      "kind": "local_client_cached_configuration",
+      "fingerprint": {
+        "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/appinfo.vdf",
+        "origin": "herb:~/.local/share/Steam/appcache/appinfo.vdf",
+        "bytes": 7948463,
+        "sha256": "00ddbe44bf4404bb9e30a48a3af93946cac6f8d48f9b45f3e59bf59004c774fd"
+      },
+      "format": "Binary appinfo magic 0x07564429; indexed key strings",
+      "entry_offset": 3450984,
+      "entry_size_field": 3806,
+      "string_table_offset": 7842466,
+      "private_decoded_output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/appinfo-613830.json",
+      "private_parser": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/inspect_appinfo.py"
+    },
+    {
+      "id": "logs-current",
+      "kind": "local_client_log",
+      "fingerprint": {
+        "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/cloud_log.txt",
+        "origin": "herb:~/.local/share/Steam/logs/cloud_log.txt",
+        "bytes": 86280,
+        "sha256": "cd4acb8660f3b63615145c2d9d90ca48718d7491988b5fb399efddf4c2caf649"
+      },
+      "private_app_filtered_copy": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/cloud_log.613830.txt",
+      "line_numbers": "Refer to original raw log; filtered copy retains original numbers."
+    },
+    {
+      "id": "logs-previous",
+      "kind": "local_client_log",
+      "fingerprint": {
+        "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/cloud_log.previous.txt",
+        "origin": "herb:~/.local/share/Steam/logs/cloud_log.previous.txt",
+        "bytes": 1048558,
+        "sha256": "19b06136c27feccf88a4f3c141a8aa246914f6d1dfd78b3b0fd387dbbc33eb30"
+      },
+      "private_app_filtered_copy": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/cloud_log.previous.613830.txt"
+    },
+    {
+      "id": "cache",
+      "kind": "retained_local_client_cache",
+      "fingerprint": {
+        "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/remotecache-m39c.vdf",
+        "origin": "herb:~/workspace/ct-m37/m39c-20261027/posttest-userdata/44310206/613830/remotecache.vdf",
+        "bytes": 1106,
+        "sha256": "11e244775e16733b72ff850e3672a1048e2b41e06eb8da9685259b8679c696fd"
+      }
+    },
+    {
+      "id": "folder-inspection",
+      "kind": "read_only_filesystem_observation",
+      "fingerprint": {
+        "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/herb-inspection.txt",
+        "origin": "Read-only find/ls/cat of retained caches and live Chrono Trigger save folder",
+        "bytes": 3376,
+        "sha256": "ab2b1c71d358e565ed550170dbf2f16d8c1cf1f5523b66162412c9a52793b0c6"
+      },
+      "archive_comparison": {
+        "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/archived-files.txt",
+        "origin": "Read-only sha1sum and stat -c %n_%s_%Y of herb:~/workspace/ct-m37/m39c-20261027/test-save-folder-final/*.bin",
+        "bytes": 837,
+        "sha256": "a62349cabcb07084c50bff06a1f2b5a35be6555129e1d78b8a5f5e89ec5e78ba"
+      }
+    }
+  ],
+  "auto_cloud": {
+    "confidence": "established",
+    "appid": 613830,
+    "configuration_source": "appinfo",
+    "runtime_source": "logs-previous:5255 and logs-current:32",
+    "root": "WinMyDocuments",
+    "subdirectory": "My Games/Chrono Trigger",
+    "pattern": "*.bin",
+    "platform_restriction": "Windows",
+    "recursive_field_present": false,
+    "recursive_behavior": "No recursive flag is configured; nested directories were not probed. Keep backups wholly outside root regardless.",
+    "root_overrides_present": false,
+    "byte_quota_per_user": 10485760,
+    "max_files_per_user": 128,
+    "eligible_top_level_files": [
+      "save_00.bin",
+      "save_01.bin",
+      "save_03.bin",
+      "save_20.bin",
+      "other save_XX.bin files",
+      "meta.bin",
+      "common.bin",
+      "ANY other filename ending .bin, including backup.bin"
+    ],
+    "non_matching_examples": [
+      "steam_autocloud.vdf",
+      "UserDefault.xml",
+      "continued.bin.saveconv.sidecar.json",
+      "report.json"
+    ],
+    "precaution": "Keep all backups, converter intermediates, reports, restoration sidecars and research outside the root; never rely on the game ignoring a matching file to prevent upload.",
+    "marker": {
+      "filename": "steam_autocloud.vdf",
+      "observed_keys": [
+        "accountid"
+      ],
+      "role": "Client account marker, not a slot manifest or Cloud enable switch.",
+      "preserve": "Keep target account marker; do not substitute another account marker or delete it to control sync."
+    },
+    "proton_interpretation": "The Windows-only rule is actually evaluated on the Windows game running under Proton on herb, resolving WinMyDocuments inside its prefix. This is not evidence of a separate LinuxHome root or proven cross-device transfer."
+  },
+  "paths": {
+    "windows": {
+      "confidence": "established_root_definition_needs_native_ct_check",
+      "save_folder": "<actual Windows Documents known folder>\\My Games\\Chrono Trigger",
+      "powershell_locate": "Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\\Chrono Trigger'",
+      "default_example": "C:\\Users\\<user>\\Documents\\My Games\\Chrono Trigger",
+      "warning": "Known-folder redirection can move Documents; use the real folder and confirm with a controlled native save before replacement.",
+      "cloud_cache": "<Steam installation>\\userdata\\<account-id>\\613830\\remotecache.vdf",
+      "cloud_log": "<Steam installation>\\logs\\cloud_log.txt",
+      "check": "N5"
+    },
+    "linux_proton": {
+      "confidence": "established_on_herb",
+      "save_folder": "<active Steam library>/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/",
+      "observed_absolute": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/",
+      "logged_alias": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/My Documents/My Games/Chrono Trigger/",
+      "observed_symlink": "My Documents -> ./Documents",
+      "cloud_cache": "<Steam client root>/userdata/<account-id>/613830/remotecache.vdf",
+      "cloud_log": "<Steam client root>/logs/cloud_log.txt",
+      "warning": "Game library/prefix and Steam client userdata need not be on the same disk. A custom STEAM_COMPAT_DATA_PATH may relocate the prefix."
+    },
+    "steam_deck": {
+      "confidence": "proton_path_inference_needs_device_check",
+      "locate": "In Desktop Mode inspect the active app-613830 prefix and follow its Documents/My Documents mapping. Use the linux_proton suffix. Account for alternate libraries and custom prefix paths.",
+      "default_example": "/home/deck/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/",
+      "default_example_verified_on_deck": false,
+      "check": "N5"
+    },
+    "install_target": "Only the actual Documents/prefix save folder. No userdata/.../remote directory is an established game-load target for this Auto-Cloud title.",
+    "account_isolation": "Save path has no account-ID component; do not assume Windows/Proton user-folder saves are separated merely by switching Steam accounts."
+  },
+  "cache_findings": {
+    "confidence": "established_local_observation",
+    "live_app_userdata_present_at_inspection": false,
+    "retained_cache_top_level": {
+      "ChangeNumber": "0",
+      "OSType": "0"
+    },
+    "entries": [
+      {
+        "path": "My Games/Chrono Trigger/save_00.bin",
+        "observed_fields": {
+          "root": "2",
+          "size": "7896",
+          "localtime": "1793128855",
+          "time": "1793128855",
+          "remotetime": "0",
+          "sha": "db25d7b87b10ce85f5a43b123a77b44de357604c",
+          "syncstate": "3",
+          "persiststate": "0",
+          "platformstosync2": "1"
+        },
+        "archive_comparison": {
+          "sha1_matches": true,
+          "size_matches": true,
+          "localtime_equals_mtime_seconds": true,
+          "time_equals_mtime_seconds": true,
+          "remote_content_verified": false
+        }
+      },
+      {
+        "path": "My Games/Chrono Trigger/common.bin",
+        "observed_fields": {
+          "root": "2",
+          "size": "42",
+          "localtime": "1793128940",
+          "time": "1793128940",
+          "remotetime": "0",
+          "sha": "4cd60daa376485be48b14f6385a6ddddb3d2c66c",
+          "syncstate": "3",
+          "persiststate": "0",
+          "platformstosync2": "1"
+        },
+        "archive_comparison": {
+          "sha1_matches": true,
+          "size_matches": true,
+          "localtime_equals_mtime_seconds": true,
+          "time_equals_mtime_seconds": true,
+          "remote_content_verified": false
+        }
+      },
+      {
+        "path": "My Games/Chrono Trigger/meta.bin",
+        "observed_fields": {
+          "root": "2",
+          "size": "464",
+          "localtime": "1793128855",
+          "time": "1793128855",
+          "remotetime": "0",
+          "sha": "e81643bc76ed09f182625bebb28d15c784499997",
+          "syncstate": "3",
+          "persiststate": "0",
+          "platformstosync2": "1"
+        },
+        "archive_comparison": {
+          "sha1_matches": true,
+          "size_matches": true,
+          "localtime_equals_mtime_seconds": true,
+          "time_equals_mtime_seconds": true,
+          "remote_content_verified": false
+        }
+      },
+      {
+        "path": "My Games/Chrono Trigger/save_03.bin",
+        "observed_fields": {
+          "root": "2",
+          "size": "7896",
+          "localtime": "1793128502",
+          "time": "1793128502",
+          "remotetime": "0",
+          "sha": "30e48180acb47b8a9c8e33d9dc694ff04b14def3",
+          "syncstate": "3",
+          "persiststate": "0",
+          "platformstosync2": "1"
+        },
+        "archive_comparison": {
+          "sha1_matches": true,
+          "size_matches": true,
+          "localtime_equals_mtime_seconds": true,
+          "time_equals_mtime_seconds": true,
+          "remote_content_verified": false
+        }
+      }
+    ],
+    "field_interpretation": {
+      "root": "Value 2 is observed alongside the documented/logged WinMyDocuments rule; no general root enum mapping is claimed.",
+      "size": "Exact file byte size in all four archived comparisons.",
+      "localtime_and_time": "Both equal archived filesystem mtime in seconds in all four entries.",
+      "remotetime": "All zero; no nonzero server timestamp comparison available.",
+      "sha": "40-hex SHA-1 matching all four archived encrypted files. This is a client content digest, not a game integrity checksum.",
+      "syncstate_persiststate_platformstosync2": "Values 3/0/1 observed respectively. Full client enum semantics not reverse-engineered; do not edit them.",
+      "ChangeNumber": "Zero here; log mentions local/global change numbers, but this offline history does not establish a server baseline."
+    },
+    "limits": [
+      "Cache records do not prove uploads, server state, or rollback retention.",
+      "Missing current cache after prior restoration is not evidence of an empty account Cloud store.",
+      "Client caching/scan activity happens while per-game Cloud is disabled as well as offline."
+    ],
+    "recommendation": "Back up cache for diagnostics; do not edit/delete/restore a stale cache to force reconciliation."
+  },
+  "observed_client_sequences": [
+    {
+      "source": "logs-previous",
+      "original_lines": "5483-5503",
+      "expected": "Offline test creates new matching native files; Auto-Cloud should discover eligible paths without completing network sync.",
+      "observed": "Launch watches zero files. Exit evaluates *.bin, discovers five (save_00, save_01, save_03, meta, common), records persist actions, then fails network sync with login=false/offlineMode=true and saves remotecache.",
+      "establishes": "Offline additions are locally scanned/cached. It does not establish eventual upload/merge behavior."
+    },
+    {
+      "source": "logs-previous",
+      "original_lines": "5562-5573",
+      "input_context": "Prior existing-slot no-op/native controls; selected file save_01.bin installed outside the game.",
+      "observed": "ValidateCache reports SHA mismatch and marks local changes before watching the save folder; sync fails offline.",
+      "establishes": "Content-difference detection is present; size and mtime alone are not a proven winner-selection rule. No independent same-mtime/older-mtime test was performed."
+    },
+    {
+      "source": "logs-current",
+      "original_lines": "3-26",
+      "observed": "Persist/skip messages followed by failed offline sync; later launch logs four SHA mismatches, failed offline sync, file watches and cache save.",
+      "establishes": "Persist/AutoCloud-complete messages cannot be interpreted as successful server upload."
+    }
+  ],
+  "reconciliation_matrix": [
+    {
+      "case": "Local ciphertext replaced while offline, mtime newer than server/baseline",
+      "established": "Matching files are candidates; retained logs demonstrate hash-based change marking.",
+      "outcome": "unknown",
+      "precaution": "Do not assume newest wins; validate with Cloud OFF.",
+      "check": "N1"
+    },
+    {
+      "case": "Local ciphertext replaced while offline, mtime older than server/baseline",
+      "established": "No controlled older-time local edit has been observed.",
+      "outcome": "unknown",
+      "precaution": "Do not preserve an old copied mtime as a sync strategy.",
+      "check": "N1"
+    },
+    {
+      "case": "Different bytes, same size, same mtime",
+      "established": "Cache includes SHA-1 and logs contain SHA mismatch detection, but the conditions under which content is rehashed are unproved.",
+      "outcome": "unknown",
+      "precaution": "Never rely on a timestamp/size collision to hide or force an import.",
+      "check": "N1"
+    },
+    {
+      "case": "Identical bytes, changed mtime only",
+      "established": "No controlled observation; ordinary native saves may also change ciphertext padding.",
+      "outcome": "unknown",
+      "precaution": "Touching a file is not an established upload command.",
+      "check": "N1"
+    },
+    {
+      "case": "New matching file added while offline, Cloud disabled",
+      "established": "Retained native launch/exit logs show zero watched files becoming five cached matching files.",
+      "outcome": "Local discovery established; server creation, naming collisions and later reconciliation unknown.",
+      "precaution": "Create a native populated manual slot rather than adding an untested index; keep extra .bin files outside root.",
+      "check": "N2"
+    },
+    {
+      "case": "Both local and remote sets changed since last sync",
+      "established": "Valve documents conflicts when it cannot choose between divergent changes.",
+      "outcome": "General possibility established; CT-specific prompt granularity and timing unknown.",
+      "precaution": "Back up both sets; select verified local upload only if clear; cancel ambiguity.",
+      "check": "N3"
+    },
+    {
+      "case": "Local matching file removed offline or restored from a partial folder",
+      "established": "No CT deletion/tombstone/server-recreation control.",
+      "outcome": "unknown",
+      "precaution": "Restore complete folder snapshots offline; do not delete caches or unwanted files online as cleanup.",
+      "check": "N2"
+    },
+    {
+      "case": "Cloud re-enabled or client reconnects before the game runs",
+      "established": "Valve documents session-boundary sync; logs also show init/eval sync attempts.",
+      "outcome": "Exact first reconciliation timing and default direction unknown.",
+      "precaution": "Back up accepted local set and eligible-file inventory before re-enabling or reconnecting; do not assume a first-launch grace period.",
+      "check": "N3"
+    },
+    {
+      "case": "Windows save transferred by Cloud to Proton/Deck",
+      "established": "Windows root is mapped into Proton on herb; no separate Linux root configured.",
+      "outcome": "Path compatibility supported; actual cross-device transfer unverified.",
+      "precaution": "Compare downloaded encrypted-file hashes and load/save/fresh-reload on each device after approved sync.",
+      "check": "N5"
+    }
+  ],
+  "metadata_and_selection": {
+    "default_install_policy": "Preserve target meta.bin/common.bin and every unselected slot exactly during installation; explicitly select the populated imported slot in the game.",
+    "manual_mapping": {
+      "native_verified": {
+        "1": "save_00.bin",
+        "2": "save_01.bin"
+      },
+      "code_established": "20 manual internal indices 0..19; index 3 maps to save_20.bin, all other manual indices format directly; Resume internal index 20 maps to save_03.bin.",
+      "native_special_mapping_check": "N4"
+    },
+    "meta": {
+      "format": "Encrypted framed JSON with 21 slotInfos savedTime strings.",
+      "role": "Timestamp/latest selection; per-slot preview and existence in the traced menu path come from the slot file.",
+      "code_va": [
+        "0x622A9A",
+        "0x622DEA",
+        "0x622E70",
+        "0x69E673..0x69E6C2",
+        "0x69E770..0x69E84C"
+      ],
+      "saved_time_vs_cloud_time": "Game-saved timestamp text is distinct from filesystem mtime/cache timestamps. The inspected Auto-Cloud rule describes filenames; no evidence says the Steam client decodes meta or uses its JSON values for conflicts.",
+      "native_defect": "Native digit-grouped time strings parse through atoll as the leading group (e.g. 1); prior native snapshots show old values rewritten as 1. Ties can retain an earlier slot.",
+      "policy": "Do not patch timestamps merely to make the import latest or to influence Cloud. Missing/zero-meta menu behavior has code evidence, but general new-slot import remains native-unverified."
+    },
+    "common": {
+      "format": "Version-15 wrapper; 27-byte logical body.",
+      "members": {
+        "0x2": "Global New Game+ unlock",
+        "0x3": "Last-selected internal slot",
+        "0x17..0x1A": "Ending-gallery mask (u32be)"
+      },
+      "other_state": "Options and unknown members are global, target-owned.",
+      "menu_mode_behavior": "Modes 2/3 force slot index 0; 0/4/5 use volatile index; mode 1 uses persisted common index; out-of-range indices fall back to 0. Successful ordinary load/save updates both indices.",
+      "code_va": [
+        "0x59D899..0x59DAA2",
+        "0x613B22..0x613B60",
+        "0x615C22..0x615C3F",
+        "0x622795..0x6227B2"
+      ],
+      "policy": "Preserve whole file; default selection after every menu transition is not guaranteed by a common index alone. Exact cause of M38B slot-1-default observation remains unproved."
+    },
+    "normal_game_save": "May rewrite meta/common/Resume in addition to the selected manual file; these are eligible for subsequent Cloud upload and must be included in accepted-folder backups."
+  },
+  "operator_procedure": [
+    {
+      "step": 1,
+      "action": "Prepare and back up before reconciliation",
+      "confidence": "proposed_precaution",
+      "details": [
+        "Close Chrono Trigger on all devices and stop simultaneous CT play. The owner coordinates the account window.",
+        "Copy the entire existing save folder outside the Auto-Cloud root before intentional reconciliation, preserving files, names and mtimes. Record path, byte size, mtime and SHA-256 for every file; include UserDefault.xml, marker and companion files.",
+        "If a known online baseline is wanted, obtain owner approval separately, finish its sync, and freeze that post-sync folder as an additional snapshot. Keep the original local snapshot too.",
+        "Offline-only import is possible; unknown server contents must remain unknown. Do not reconnect herb during this task."
+      ],
+      "online_required": false,
+      "optional_online_substep_requires_separate_approval": true,
+      "checks": [
+        "N3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": "Disable per-game Cloud and quiesce installation",
+      "confidence": "established_control_with_proposed_sequence",
+      "details": [
+        "With game closed open Library > Chrono Trigger > Properties > General and turn per-game Cloud OFF; verify displayed state.",
+        "Offline Mode by itself defers sync, it is not a permanent no-upload policy. Remain offline if that is the owner-prepared state.",
+        "For a general user installation, exit Steam before replacing files; back up app-613830 userdata/cache and app-filtered logs if present.",
+        "This research did not exit/restart the owner client or toggle any setting."
+      ],
+      "online_required": false,
+      "sources": [
+        "valve-cloud",
+        "valve-support",
+        "native-controls"
+      ]
+    },
+    {
+      "step": 3,
+      "action": "Locate the actual save folder and a confirmed populated manual slot",
+      "confidence": "established_on_herb_needs_windows_deck_check",
+      "details": [
+        "Resolve the platform path above; verify it by a native save if the path/slot mapping is uncertain.",
+        "Prefer UI slot 1/save_00.bin or UI slot 2/save_01.bin. Record the chosen UI/file pair. Never use save_03.bin as the presumed fourth manual slot.",
+        "If no populated slot exists, with Cloud OFF run the native game, create one, load it in a fresh process, exit and freeze the resulting complete folder as the target template.",
+        "Missing meta/common and arbitrary new filenames are outside this established replacement recipe."
+      ],
+      "online_required": false,
+      "checks": [
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "step": 4,
+      "action": "Install only the validated selected-file output",
+      "confidence": "established_for_prior_sampled_proton_imports",
+      "details": [
+        "Use an output validated for the supported experimental conversion scope and the target executable; no Steam CLI/browser support is implied.",
+        "With game and Steam closed replace just the chosen encrypted save_XX.bin. Record output and installed SHA-256 and require equality.",
+        "Require pre/post hash equality for meta.bin, common.bin, unselected saves, UserDefault.xml and steam_autocloud.vdf during installation.",
+        "Keep raw source, reports, sidecars, backups and alternative outputs outside the sync root. Do not edit meta, common, marker or remotecache to affect selection/sync."
+      ],
+      "online_required": false,
+      "sources": [
+        "native-controls",
+        "serializer"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "Load, play, save and fresh-reload with Cloud OFF",
+      "confidence": "established_pattern_needs_each_output_acceptance",
+      "details": [
+        "Start Steam normally in the owner-prepared network state; check per-game Cloud remains OFF before launching. Do not accept an unexpected reconnect/sign-in request as part of the offline recipe.",
+        "Use Load and explicitly choose the recorded manual slot, not Continue/Resume/latest/default. Check chapter/location, party, HP/MP, equipment, inventory and relevant story behavior.",
+        "Play to a valid save location and deliberately select the same manual slot in the save dialog. Exit the game; start a new game process and load that slot again.",
+        "After successful reload exit the game, freeze/hash the complete accepted folder in an external location. Native writes can change meta/common/Resume; compare unselected manual saves separately.",
+        "If any discrepancy occurs, keep Cloud OFF and retain the failed folder for recovery/research."
+      ],
+      "online_required": false,
+      "checks": [
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "step": 6,
+      "action": "Optional promotion to Cloud after owner approval",
+      "confidence": "needs_native_check",
+      "details": [
+        "Keep every other CT client closed. Obtain separate owner approval before going online or enabling Cloud in this account.",
+        "While Cloud remains OFF retain the accepted local folder and inspect all top-level *.bin files: every matched file must be intentional, including unselected saves, meta/common and Resume.",
+        "If accessible, download and hash the current server files separately through the owner account Remote Storage page before enabling sync. The portal is authenticated; no server snapshot was retrieved in this session.",
+        "Re-enabling/reconnect may reconcile immediately. If a conflict appears and the local set is clearly the backed-up accepted set, choose the local/upload-to-Cloud direction. If ambiguous or an error occurs cancel/stop and keep the backed-up copies; do not select cloud download by date alone.",
+        "If no conflict appears, do not manufacture one by deleting remotecache, changing marker IDs, making files read-only, creating sentinel saves, or touching timestamps. Inspect the actual resulting state.",
+        "Require successful app-613830 sync log/status plus downloaded remote file hashes matching the intended accepted set. A generic Persisting/AutoCloud-complete line is insufficient.",
+        "Only after confirming the server set, sync a second backed-up device, verify downloaded bytes and fresh-load the expected manual slot. Wait for exit sync before another device plays.",
+        "If remote downloads or prompt direction cannot be verified, report promotion unconfirmed and preserve the external accepted backup; native check remains open."
+      ],
+      "online_required": true,
+      "owner_approval_required": true,
+      "checks": [
+        "N1",
+        "N2",
+        "N3",
+        "N5",
+        "N6"
+      ]
+    }
+  ],
+  "recovery": {
+    "confidence": "proposed_precaution_needs_rehearsal",
+    "online_approval_required_for_server_reconciliation": true,
+    "local_steps": [
+      "Stop game, disable per-game Cloud, exit Steam. Preserve the failed folder, cache/logs and accepted backup separately before restoring.",
+      "Restore the complete chosen pre-import or accepted-folder snapshot, including its own meta/common and unselected files. Keep target account identity; do not import another account marker.",
+      "Do not restore a stale remotecache as a way to tell the server which files win; retain it as diagnostics. Do not merge metadata from one history with slots from another.",
+      "Fresh-load the chosen manual slot with Cloud OFF and verify the restored behavior. Keep the accepted import separately if returning to the original native baseline.",
+      "If files were already overwritten online, use retained external backups. Server version-history recovery is unestablished; Steam Support documents that lost saves cannot be recovered by Support.",
+      "Any restoration of Cloud or cross-device state is a separate approved application of the promotion procedure; do not reconnect simply to check recovery."
+    ],
+    "check": "N6"
+  },
+  "native_checks": [
+    {
+      "id": "N1",
+      "title": "Conflict decision matrix for replacement mtime, size and content",
+      "online_required": true,
+      "owner_approval_required": true,
+      "status": "not_run",
+      "setup": "Owner-approved isolated window, all other CT clients closed, expendable native slot copies and full local/server backups; perform on Windows and Proton, recording exact client builds.",
+      "variants": [
+        "Changed ciphertext of equal size with mtime newer than synchronized baseline",
+        "Changed ciphertext of equal size with older mtime",
+        "Changed ciphertext of equal size with exactly equal mtime",
+        "Identical ciphertext with changed mtime",
+        "Changed file size using a valid longer-name/native save",
+        "Remote unchanged vs remote independently changed since baseline; changes with client exited vs offline running",
+        "Repeat relevant variants with per-game Cloud OFF vs ON during offline staging, then approved reconnect/re-enable"
+      ],
+      "record": [
+        "Before/after local and server size/mtime/SHA-256 and cache SHA-1/state/change numbers",
+        "Prompt presence/time, local/remote direction and whole-set/per-file granularity",
+        "Client log validation/hash/transfer decisions",
+        "Fresh-load result and unselected-file hashes"
+      ],
+      "pass_rule": "Document actual outcomes for every tested variant; no universal precedence rule from one success."
+    },
+    {
+      "id": "N2",
+      "title": "Offline additions, unwanted matching files and deletions",
+      "online_required": true,
+      "owner_approval_required": true,
+      "status": "not_run",
+      "variants": [
+        "Add a valid newly populated manual slot offline",
+        "In isolated test only, add a harmless distinct copy named backup.bin to verify broad upload eligibility",
+        "Separate isolated baseline with local deletion of one synchronized file",
+        "Test same logical path already existing remotely",
+        "If nested backup guidance is ever needed, test recursive behavior separately"
+      ],
+      "pass_rule": "Record local discovery, remote addition/deletion/recreation and whether untouched server slots survive; restore approved baseline after each case. Never test using irreplaceable saves."
+    },
+    {
+      "id": "N3",
+      "title": "First reconciliation and explicit conflict directions",
+      "online_required": true,
+      "owner_approval_required": true,
+      "status": "not_run",
+      "variants": [
+        "Re-enable Cloud while client online, no game running",
+        "Reconnect offline client with per-game Cloud already ON",
+        "Reconnect with per-game Cloud OFF, enable only afterward",
+        "Both sides changed: separately choose local upload and remote download on expendable baselines",
+        "No prompt case: inspect actual bytes rather than assume local precedence"
+      ],
+      "pass_rule": "Capture prompt/status/log timing, compare all synced-file hashes, confirm an error/ambiguity can be safely cancelled before continuing, and retain external recovery copy."
+    },
+    {
+      "id": "N4",
+      "title": "Metadata, menu selection and special slot native controls",
+      "online_required": false,
+      "owner_approval_required_for_online": true,
+      "status": "not_run_by_this_task",
+      "variants": [
+        "Same slot-2 payload with common selected index 0 vs 1; record menu mode and load/save selection before and after a successful load",
+        "Existing meta vs zero timestamp vs missing meta with Cloud OFF",
+        "Missing common with Cloud OFF; confirm defaults and unrelated global changes",
+        "Grouped vs plain savedTime strings, menu latest selection and subsequent native rewrite",
+        "UI manual slot 4/file save_20.bin and Resume/file save_03.bin mapping"
+      ],
+      "pass_rule": "Validate listing, explicit loading, save destination and fresh reload without assuming CPU codec proof covers native startup; retain full folder snapshots."
+    },
+    {
+      "id": "N5",
+      "title": "Native Windows and Steam Deck path/import plus Windows-Proton Cloud transfer",
+      "online_required": true,
+      "owner_approval_required": true,
+      "status": "not_run",
+      "offline_substeps": [
+        "Windows known-folder path discovery and existing-slot load/save/fresh-reload",
+        "Steam Deck active prefix path/symlink confirmation and existing-slot acceptance with Cloud OFF"
+      ],
+      "online_substeps": [
+        "Windows to Proton/Deck transfer with source exit sync completed",
+        "Proton/Deck to Windows return transfer, comparing ciphertext and all companion files",
+        "Fresh-load verified manual slot on each destination and inspect global/default-selection effects"
+      ],
+      "pass_rule": "Exact transferred bytes match intended accepted set and gameplay load/save/fresh-reload succeeds on each device; OS labels alone do not pass."
+    },
+    {
+      "id": "N6",
+      "title": "Recovery rehearsal and removal of rejected test state from eventual sync",
+      "online_required": true,
+      "owner_approval_required": true,
+      "status": "not_run",
+      "offline_substeps": [
+        "Restore complete original snapshot after a rejected import with Cloud OFF; explicitly load original manual slot",
+        "Restore accepted import snapshot from external backup after a simulated local overwrite; keep cache snapshots as diagnostics only"
+      ],
+      "online_substeps": [
+        "Approved local-set promotion after previous cloud-download overwrite",
+        "Approved original-baseline restoration to server after an unwanted expendable upload; verify exact final server inventory and no second-device contamination"
+      ],
+      "pass_rule": "Demonstrate recoverable local and server state using retained backups; make no promise of server version-history recovery."
+    }
+  ],
+  "reproduction": {
+    "private_cached_appinfo": "python3 /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/inspect_appinfo.py",
+    "private_build_record": "python3 /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/build_record.py",
+    "log_review": "Inspect original app-613830 line ranges listed in observed_client_sequences; private filtered copies preserve raw line numbers. Other apps are not evidence for Chrono Trigger.",
+    "cache_review": "Compare each cache entry sha/size/localtime/time against archived-files.txt (sha1sum and stat from retained native folder). All four matched; no remote server checks were made.",
+    "executable_review": "Use retained swarm-ser/all-code.txt and data/steam_save_serializer.json, pinned to build/hash above. Only derived addresses, semantics and hashes are committed.",
+    "network_boundary": "All remote host operations were read-only; all copied client files and analysis scripts remain in the ignored scratch. Public documentation retrieval sent no repository/game content."
+  },
+  "limits": [
+    "No online Cloud upload/download/conflict/delete/recovery control executed. Exact reconciliation algorithm remains unknown.",
+    "No native Windows or Steam Deck game launch, save import or cross-device sync performed.",
+    "No claim that matching filesystem timestamps or game metadata dates force upload or a prompt.",
+    "Native check matrix includes both offline and online substeps; every online substep requires separate owner authorization.",
+    "Existing-slot sample success does not establish all converted story states or close M40.",
+    "No src, tests, web, handoff or milestone edits. Research findings do not register or release Steam conversion support."
+  ],
+  "t0": {
+    "status": "passed",
+    "date": "2026-10-27",
+    "ruff": {
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "xenon": {
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0
+    },
+    "pytest_private": {
+      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+      "exit_code": 0,
+      "passed": 4420,
+      "skipped": 5,
+      "seconds": 111.25,
+      "coverage_percent": 100.0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/t0-private.log",
+      "log_sha256": "d31cf7658b3dc535248157e46e3654118effd550ed01837c343843a4253f2157"
+    },
+    "pytest_absent": {
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "passed": 3113,
+      "skipped": 1312,
+      "seconds": 62.76,
+      "coverage_percent": 100.0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/t0-absent.log",
+      "log_sha256": "6d0c40df4a2331efae12d8b347ca65b4fc960f3867a2ec086cfc79adbf75fc03"
+    },
+    "release_check": {
+      "required": false,
+      "reason": "Research-only Markdown/JSON; no conversion code changes."
+    }
+  }
+}

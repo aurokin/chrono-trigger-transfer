@@ -57,7 +57,8 @@ under 80 lines. Dated handoffs from before the process change are in
    5D/6C, exact-export sidecar) and E (played-return guards, vehicle map; NG+/vehicles still
    refused) merged. M39A: natural Steam corpus through `4C` (21 saves, DS-paired; herb restored).
    STEAM-UNK explained 228 of 258 unknowns (30 guarded); STEAM-NAT played six converted
-   outputs and played returns natively. Next: M39B (Steam play past 4C), prison unknowns. Herb Steam stays
+   outputs and played returns natively; STEAM-PRISON left the last 30 guarded (needs native
+   controls or the Steam Atel scripts). In flight: M39B (Steam play past 4C on herb). Herb Steam stays
    offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen

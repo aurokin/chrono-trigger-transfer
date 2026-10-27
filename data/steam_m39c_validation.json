@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "milestone": "M39C",
+  "date": "2026-10-27",
+  "status": "Partial checkpoint: fresh-loaded pre-boss Heckran save; later campaign and converted-output play outstanding. Runtime session ongoing.",
+  "question": "STEAM-M39C in plans/playthroughs.md",
+  "branch": "t3/steam-m39-test-probe",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39c",
+  "remote_evidence_root": "herb:~/workspace/ct-m37/m39c-20261027/",
+  "source": {
+    "milestone": "M39B",
+    "snapshot": "local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+    "container_sha256": "2158c81d11ceb0c40caa6eeec9625078d01b94ef2779bb7619140ab312992dfb"
+  },
+  "coverage": {
+    "qualified_point_ids": [
+      "medina4e-cave-loop",
+      "heckran4e-pre-qualified"
+    ],
+    "semantic_comparisons": 3244,
+    "classification_counts": {
+      "matched state": 2915,
+      "player variance": 274,
+      "DS-only": 0,
+      "unknown": 55
+    },
+    "experimental_attempts": 4,
+    "refusals": 4,
+    "native_converted_outputs_played": 0,
+    "new_DS_runtime_sessions": 0
+  },
+  "run": {
+    "pretest_backup": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/pretest-prefix-user.tar.gz",
+      "sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f"
+    },
+    "pretest_offline_cloud_on": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/pretest-steam.png",
+      "sha256": "be843e8fbab664475aa96701085e2652a3113cb1526bc03dd4a2467c9e5a9d7a"
+    },
+    "actions": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl",
+      "sha256": "3365322f5b6288c0ad99d4b3eafc55240eb150a7829b53288a05275ee5752edf"
+    },
+    "read_only_navigation": "Owned executable-derived actor position layout, read-only /proc memory. Party-to-actor bindings vary by map; ordinary keyboard movement only. SNES collision model supplies route suggestions, current/water transitions require native correction. No memory or save edits.",
+    "mistakes": "Initial map48 entrance misidentified as boss chamber; reached world and froze loop. Initial actor1 assumption failed on map47, corrected via character-to-actor binding. Premature battle-end interpretations, item/cursor timing errors and failed save snapshot remain retained; qualification follows actual manual hash plus field/menu reload."
+  },
+  "points": [
+    {
+      "id": "medina4e-cave-loop",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/medina4e-cave-loop.tar.gz",
+        "sha256": "7fb425ba0195987db67cceb6cf3bb061606fd3a94c968765cb083a011b6502d4"
+      },
+      "container_sha256": "3f90463fc505f539b3e996cd693a37e43673085e47a796fd7569229b04e5adee",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 11,
+            "current_hp": 202,
+            "max_hp": 202,
+            "current_mp": 16,
+            "max_mp": 28
+          },
+          "Marle": {
+            "level": 11,
+            "current_hp": 175,
+            "max_hp": 175,
+            "current_mp": 22,
+            "max_mp": 32
+          },
+          "Lucca": {
+            "level": 10,
+            "current_hp": 179,
+            "max_hp": 179,
+            "current_mp": 28,
+            "max_mp": 30
+          }
+        },
+        "gold": 2252,
+        "ui_time_hhmm": "11:18",
+        "timer_seconds": 40730,
+        "map_id": "0x1f0",
+        "position": {
+          "x": 85,
+          "y": 57
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/loop-fresh-field.png",
+            "sha256": "d8ed6a11bd7ce25aea847b8b804366d281b7c3165627a8068296504f7ca9c7d0"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/loop-fresh-menu.png",
+            "sha256": "7b3b85b43ff73da705e7637c50ce1de4b1a4e0f4c09b3e6b0a445dd800a9bbe4"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/medina4e-cave-loop-comparison.json",
+        "sha256": "f7872db24c19f9aa0c9b37b3e0c15bdc587c0ef2e899ee046d71bcd24d77b10c"
+      }
+    },
+    {
+      "id": "heckran4e-pre-qualified",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran4e-pre-qualified.tar.gz",
+        "sha256": "ad3321ded59bcbb9f090804ecd4b8a23a8df3c7a86c312d44505559b8ee860f7"
+      },
+      "container_sha256": "c139631ff3f41a04da93036a4adaed7327e066c224ff13a861bc2aed985a2dd2",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 217,
+            "max_hp": 217,
+            "current_mp": 30,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 186,
+            "max_hp": 186,
+            "current_mp": 34,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 11,
+            "current_hp": 192,
+            "max_hp": 192,
+            "current_mp": 32,
+            "max_mp": 32
+          }
+        },
+        "gold": 2907,
+        "ui_time_hhmm": "11:42",
+        "timer_seconds": 42138,
+        "map_id": "0x31",
+        "position": {
+          "x": 22,
+          "y": 37
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/preboss-fresh-field.png",
+            "sha256": "e68fef26f66a32216aa991d88262a0d59c0fd5c7b63c9a5ebc170c0771c261aa"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/preboss-fresh-menu.png",
+            "sha256": "7cb957fba18ba6999ead15c98432810ad748e88eb67b3fa375d81ac71088f0fa"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran4e-pre-qualified-comparison.json",
+        "sha256": "63af52621f8572d3790c94302179eea171a0d9fb11f93991cbf63cdd321612e0"
+      }
+    }
+  ],
+  "resume": {
+    "last_qualified_point": "heckran4e-pre-qualified",
+    "snapshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran4e-pre-qualified.tar.gz",
+      "sha256": "ad3321ded59bcbb9f090804ecd4b8a23a8df3c7a86c312d44505559b8ee860f7"
+    },
+    "container_sha256": "c139631ff3f41a04da93036a4adaed7327e066c224ff13a861bc2aed985a2dd2",
+    "steps": [
+      "Verify existing Steam OFFLINE, Cloud ON, no other game, then fresh full prefix-user backup matching original 5378581e...ef7ff2f. Stop on any sign-in/update/online prompt.",
+      "Restore this whole snapshot folder after backup. Launch existing Steam client and Load Game, manual slot1, Yes; no Resume.",
+      "Heckran pre-boss map31 (22,37), C/M/L12/12/11, full217/186/192 HP,30/34/32 MP,2907G,11:42. Exit via(24,36) to passage2F(52,33); north toward(52,29) triggers Heckran. Restore the prefix after play.",
+      "If navigating from earlier world checkpoint: map30 is entrance, not boss. River31 southwest exit(16,62) leads2F(57,49);2F exit(37,46) leads same map(16,55); go north around sealed box to exit(16,33), entering river31(5,48). Western staircase enters water; proceed south/east/north against current, align river staircasex26,y48, then ascend. Save point(22.5,37.996) left of final stairs."
+    ]
+  },
+  "cleanup": {
+    "status": "Pending while runtime continues; full baseline backup retained. Steam never restarted/switched online; no display/KDE/CRT changes."
+  },
+  "validation": {
+    "status": "All T0 checks exit0; both pytest modes100% line/branch coverage.",
+    "conversion_code_changed": false,
+    "release_check": "Not required: no conversion code changed.",
+    "exit_codes": {
+      "ruff": 0,
+      "basedpyright": 0,
+      "xenon": 0,
+      "pytest-private": 0,
+      "pytest-without-private": 0
+    },
+    "pytest_private": {
+      "passed": 4317,
+      "skipped": 5,
+      "seconds": 111.58,
+      "coverage_percent": 100
+    },
+    "pytest_without_private": {
+      "passed": 3010,
+      "skipped": 1312,
+      "seconds": 61.35,
+      "coverage_percent": 100
+    },
+    "logs": [
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/pytest-private.log",
+        "sha256": "8382cdb04d8e0a3c2a5015e78f1f063447754e8ca5cbc0cdad36c6c12cd50b41"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/pytest-without-private.log",
+        "sha256": "1212615ce70aad39c8bd5aa266db890542fdc21dbbed1821cb78066054d32741"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "not_verified": [
+    "Heckran victory,5D,6C,Epoch and V1/V2",
+    "At least two converted native outputs, one each direction",
+    "New DS fresh loads of paired checkpoints",
+    "Whole-payload/opaque/local/global parity,NG+,Cloud sync and haste"
+  ]
+}

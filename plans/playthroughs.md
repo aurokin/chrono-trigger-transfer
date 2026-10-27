@@ -584,3 +584,25 @@ bookmarks. Herb restored hash-exactly, owned runtimes stopped, original Steam
 OFFLINE and Cloud ON. Later campaign, two-direction native converted-output
 play and Epoch V1/V2 remain open. See [validation](../docs/implementation/steam-m39b-validation.md)
 and [resume/evidence record](../data/steam_m39b_validation.json).
+
+
+## STEAM-M39C — natural Medina continuation
+
+Question: does the same unedited first-cycle Steam campaign continue from the
+qualified Medina world `4E` save through Heckran, Zenan/Frog, Denadoro `5D`,
+Magus `6C` and naturally reachable Epoch states? Freeze manual world/save-point
+saves at safe opportunities, fresh-load each in a new process, pair with the DS
+corpus, compare the enumerated adapter state and attempt both experimental
+directions. Where gates admit them, play at least one output each direction,
+save and fresh-load. Record V1/V2 only when naturally earned; no save edits.
+
+Source: M39B `snapshots/medina4e-world.tar.gz`, manual `save_00.bin` SHA-256
+`2158c81d11ceb0c40caa6eeec9625078d01b94ef2779bb7619140ab312992dfb`.
+Pass rule: retained native manual saves with displayed field/menu reload proof;
+all residuals classified or explicitly unknown, prior corpus entries unchanged.
+Use herb's existing OFFLINE Steam client, Cloud ON. Back up the full prefix
+user tree before restoring; stop on sign-in/update/online prompts. At stop move
+all test saves to retained evidence, restore baseline hashes, stop only owned
+game/input processes. DS ports 55960–55969. Scratch: main-checkout ignored
+`local-data/runtime-probe/pending-20261025/steam-m39c/`, herb
+`~/workspace/ct-m37/m39c-20261027/`.

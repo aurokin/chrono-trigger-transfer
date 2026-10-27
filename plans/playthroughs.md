@@ -552,3 +552,35 @@ clears. Native unknown rewrites are classified; no mapped player repair found.
 Prefix restoration is hash-exact, all owned runtimes stopped, Steam OFFLINE and
 Cloud ON. Nine admitted plans, vehicle/NG+ questions and distinct-name dialogue
 semantics remain open; no broader milestone closure or source-code change.
+
+## STEAM-M39B — natural End of Time magic and later campaign
+
+Question: continuing M39A's unedited `eot4c-recruits` manual slot 1, does
+native Steam progression through magic `4D` and later reachable campaign
+transitions (targets `5D`, `6C`, `88`, `BD`) produce world/save-point saves
+that retain displayed state after a fresh process, and how do equal-counter
+DS adapter/IR pairs and both experimental conversions behave? Freeze each
+transition with hashes, displayed state and fresh-load proof. Classify every
+semantic residual; independent histories are not expected to match exactly.
+Play at least one admitted output per direction from this stretch if guards
+permit. On naturally obtaining the Epoch, record native vehicle fields for
+M38E V1/V2 without edits. No source-code or game-memory changes.
+
+Pass: retained native saves and fresh-process field/menu evidence, complete
+residual classifications and honest guard/native-load limitations. Back up
+herb's prefix user tree before restoring the exact `4C` native save; retain
+every attempt, stop only owned game/input processes, move all test saves to
+evidence, restore pre-test hashes, leave Steam OFFLINE and Cloud ON. Stop on
+any sign-in/update/online prompt. Evidence: `pending-20261025/steam-m39b/`
+locally, `~/workspace/ct-m37/m39b-20261027/` on herb.
+
+Answer STEAM-M39B: **partial checkpoint**, two native manual saves freshly
+loaded: magic `4D` and Medina world `4E`. All 3,244 comparisons classified
+(2,917 matched, 276 player variance, 51 unknown); four direction attempts
+refuse under the existing story gate, so no converted output was played.
+Cave battles and water/navigation attempts remain exploratory, without a
+qualified field save. Resume the exact Medina manual save, not its diagnostic
+bookmarks. Herb restored hash-exactly, owned runtimes stopped, original Steam
+OFFLINE and Cloud ON. Later campaign, two-direction native converted-output
+play and Epoch V1/V2 remain open. See [validation](../docs/implementation/steam-m39b-validation.md)
+and [resume/evidence record](../data/steam_m39b_validation.json).

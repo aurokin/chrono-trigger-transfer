@@ -61,10 +61,12 @@ def _names(data: bytes) -> tuple[tuple[str, ...], tuple[SteamField, ...], int]:
         if offset >= len(data):
             raise ValueError("Truncated Steam name length")
         length = data[offset]
-        # Only one-byte lengths are established; do not guess a general varint codec.
-        if length >= 128 or offset + 1 + length > len(data):
+        # Serializer uses u8 byte lengths and strlen, not varints.
+        if offset + 1 + length > len(data):
             raise ValueError("Unsupported or truncated Steam name length")
         text = data[offset + 1 : offset + 1 + length].decode("utf-8")
+        if "\0" in text:
+            raise ValueError("Steam names cannot contain embedded NUL")
         names.append(text)
         fields.append(SteamField(label, offset + 1, length, "utf8"))
         offset += 1 + length
@@ -175,6 +177,8 @@ class SteamPayloadAdapter:
                 "canonical.progress.story_state.cathedral_organ_passage_open": "confirmed",
                 "canonical.progress.timer": "confirmed",
                 "canonical.resources.save_count": "unknown",
+                "native.clear_save_generation_count": "confirmed",
+                "native.ending_completion_count": "confirmed",
                 "native.events": "provisional",
                 "native.extended_script": "provisional",
             }
@@ -194,11 +198,11 @@ class SteamPayloadAdapter:
                     "slot": slot_index,
                     "region": None,
                 },
-                "parser_version": "steam-m39a-v1",
+                "parser_version": "steam-integration-v1",
                 "checksum_valid": None,
                 "warnings": [
                     "Experimental fields; most native semantics and general integrity unverified",
-                    "Resource upper bytes/save count are unknown; portable item mapping disabled",
+                    "Completion counters are independent; Steam has no ordinary save count",
                 ],
             },
             canonical={
@@ -252,10 +256,8 @@ class SteamPayloadAdapter:
                         "events": list(data[0x201:0x401]),
                         "extended_script": list(data[0x1E66 + delta : 0x1EB6 + delta]),
                         "story_counter": data[0x201],
-                        "resource_upper_bytes_unknown": {
-                            "gold": data[payload.roster_offset + 14],
-                            "timer": data[payload.roster_offset + 18],
-                        },
+                        "clear_save_generation_count": data[payload.roster_offset + 14],
+                        "ending_completion_count": data[payload.roster_offset + 18],
                         "save_mode_candidate": data[0x1E0C + delta],
                         "world_entrance_candidate": [
                             int.from_bytes(data[o + delta : o + delta + 2], "little")

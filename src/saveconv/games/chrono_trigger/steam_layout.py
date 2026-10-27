@@ -1,66 +1,73 @@
-"""Archive-derived Steam payload fields, never a production capability profile.
+"""Serializer-backed Steam payload fields, never a production capability profile.
 
 Offsets describe logical plaintext, excluding the outer header/alignment/footer.
-Most semantic mappings remain provisional; resource controls are recorded separately.
+Storage is established by data/steam_save_serializer.json; unknown semantics stay opaque.
 """
 
 from dataclasses import dataclass
 
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
+from saveconv.games.chrono_trigger.steam_serializer import STORAGE_FIELDS
 
-NAMES_OFFSET = 0xAD6
-NORMAL_ROSTER_OFFSET = 0xB0F
-NORMAL_LENGTH = 7882
+_STORAGE = {field.name: field for field in STORAGE_FIELDS}
+NAMES_OFFSET = _STORAGE["names"].offset
+NORMAL_ROSTER_OFFSET = _STORAGE["roster"].offset
+NORMAL_LENGTH = max(
+    field.offset + (field.count - 1) * field.stride + field.width for field in STORAGE_FIELDS
+)
 FORMAT_ID = "steam-payload-experimental"
 PROFILE_ID = "chrono_trigger.steam.payload_experimental"
 OWNERSHIP = "steam_payload_experimental"
-EVIDENCE = "data/steam_adapter_validation.json#field_map"
+EVIDENCE = "data/steam_save_serializer.json#slot_fields"
 RESOURCE_EVIDENCE = "data/steam_m38b_validation.json#resources"
 PROGRESSION_EVIDENCE = "data/steam_unknowns.json#magus"
 
+_CHARACTER_BASE = _STORAGE["character.opaque_00"].offset
 CHARACTER_SCALARS = {
-    "tech_flags": (3, 1),
-    "max_hp": (4, 2),
-    "current_hp": (6, 2),
-    "max_mp": (8, 2),
-    "current_mp": (10, 2),
-    "base_max_hp": (12, 2),
-    "level": (21, 1),
-    "exp": (22, 4),
-    "total_tp": (26, 4),
-    "next_level_exp": (52, 2),
-    "next_tech_tp": (54, 2),
+    key: (_STORAGE[f"character.{key}"].offset - _CHARACTER_BASE, _STORAGE[f"character.{key}"].width)
+    for key in (
+        "tech_flags",
+        "max_hp",
+        "current_hp",
+        "max_mp",
+        "current_mp",
+        "base_max_hp",
+        "level",
+        "exp",
+        "total_tp",
+        "next_level_exp",
+        "next_tech_tp",
+    )
 }
 STAT_FIELDS = {
-    **{
-        f"base_{name}": 14 + i
-        for i, name in enumerate(("power", "stamina", "speed", "magic", "hit", "evade", "magdef"))
-    },
-    **{
-        f"baseline_{name}": 56 + i
-        for i, name in enumerate(("power", "stamina", "hit", "evade", "magic", "magdef"))
-    },
-    **{
-        f"current_{name}": 62 + i
-        for i, name in enumerate(
-            ("power", "stamina", "speed", "magic", "hit", "evade", "magdef", "attack", "defense")
-        )
-    },
+    field.name.removeprefix("character."): field.offset - _CHARACTER_BASE
+    for field in STORAGE_FIELDS
+    if field.name.startswith(("character.base_", "character.baseline_", "character.current_"))
+    and field.width == 1
 }
-EQUIPMENT_FIELDS = {"weapon": 44, "armor": 46, "helmet": 48, "accessory": 50}
-INVENTORY = (
-    ("weapon", 0x698, 111),
-    ("armor", 0x7E5, 50),
-    ("helmet", 0x87B, 39),
-    ("accessory", 0x8F0, 59),
-    ("consumable", 0x9A1, 43),
-    ("key_item", 0xA22, 45),
+EQUIPMENT_FIELDS = {
+    key: _STORAGE[f"character.equipment.{key}"].offset - _CHARACTER_BASE
+    for key in ("weapon", "armor", "helmet", "accessory")
+}
+INVENTORY = tuple(
+    (category, _STORAGE[f"inventory.{label}.id"].offset, _STORAGE[f"inventory.{label}.id"].count)
+    for category, label in (
+        ("weapon", "weapons"),
+        ("armor", "armor"),
+        ("helmet", "helmets"),
+        ("accessory", "accessories"),
+        ("consumable", "consumables"),
+        ("key_item", "keys"),
+    )
 )
 TECH_ARRAYS = {
-    "counts": (0xAA9, 7),
-    "single_masks": (0xAB0, 7),
-    "dual_masks": (0xAB7, 15),
-    "triple_masks": (0xAC6, 15),
+    key: (_STORAGE[label].offset, _STORAGE[label].count)
+    for key, label in (
+        ("counts", "tech_counts"),
+        ("single_masks", "single_masks"),
+        ("dual_masks", "dual_masks"),
+        ("triple_masks", "triple_masks"),
+    )
 }
 
 
@@ -74,6 +81,7 @@ class SteamField:
     encoding: str
     evidence: str = EVIDENCE
     confidence: str = "provisional"
+    mask: int = 0xFF
 
 
 def numeric_fields(roster_offset: int) -> tuple[SteamField, ...]:
@@ -118,7 +126,7 @@ def numeric_fields(roster_offset: int) -> tuple[SteamField, ...]:
             SteamField("canonical.resources.silver_points", 0x253, 1, "u8le"),
             SteamField("canonical.resources.cat_food", 0x260, 1, "u8le"),
             SteamField("canonical.techs.magic_access_mask", 0x3E1, 1, "u8le"),
-            # Each value excludes its following independent opaque byte.
+            # Each resource excludes its following independent completion counter.
             SteamField(
                 "canonical.resources.gold",
                 roster_offset + 11,

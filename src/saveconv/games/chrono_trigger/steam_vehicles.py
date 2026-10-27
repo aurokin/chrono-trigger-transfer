@@ -1,8 +1,8 @@
-"""Read-only packed vehicle correspondence from the M38E archive comparison.
+"""Serializer-backed packed vehicle correspondence with bounded Epoch admission.
 
-DS inserts alignment bytes into this block. Steam 0x1E20 is Epoch X, not
-DS 0x205E's selector; the selector candidate is Steam 0x1E1F. Correlation does
-not qualify nonzero vehicle consumers or grant these fields writer ownership.
+DS alignment differs: Steam 1E1F is the selector, 1E20 is Epoch X. Storage and
+sampled engine consumers are established (data/steam_extras.json); converted
+native acceptance and all transition/Dactyl consumers remain unverified.
 """
 
 # name -> (DS slot offset, unshifted Steam offset, width)
@@ -24,8 +24,34 @@ VEHICLE_FIELDS = {
 
 
 def observations(data: bytes, delta: int) -> dict[str, int]:
-    """Decode candidates for inspection, keeping their native values and uncertainty."""
+    """Decode the thirteen packed fields without inferring missing state."""
     return {
         name: int.from_bytes(data[offset + delta : offset + delta + size], "little")
         for name, (_, offset, size) in VEHICLE_FIELDS.items()
     }
+
+
+def require_supported(values: dict[str, int], map_id: int) -> None:
+    """Bound storage-backed Epoch continuation; transitions and Dactyl stay refused.
+
+    State 2 need not have aboard bit 40: native field saves disprove that rule.
+    Only present/wings/aboard/member-count flags and shared location IDs qualify.
+    """
+    if values["state"] not in (0, 2) or values["previous_state"] not in (0, 2):
+        raise ValueError("Vehicle transition or Dactyl state is not owned")
+    if values["selector"] not in (0, 2) or values["epoch.flags"] & ~0xE3:
+        raise ValueError("Vehicle selector or Epoch transition flags are not owned")
+    if values["dactyl.flags"] not in (0, 0x80) or values["unused.flags"]:
+        raise ValueError("Vehicle Dactyl/unused flags are not owned")
+    if values["unused.x"] or values["unused.y"]:
+        raise ValueError("Vehicle unused record is not owned")
+    active = values["state"] == 2 or values["selector"] == 2
+    present = bool(values["epoch.flags"] & 0x80)
+    if active and (not present or values["selector"] != 2):
+        raise ValueError("Vehicle active Epoch requires presence and selector 2")
+    if values["epoch.flags"] and not present:
+        raise ValueError("Vehicle Epoch flags lack presence")
+    if present and (
+        map_id > 0x1FF or values["epoch.location"] not in (*range(0x1F0, 0x200), 0x1D9, 0x10D0)
+    ):
+        raise ValueError("Vehicle location outside the established shared map domain")

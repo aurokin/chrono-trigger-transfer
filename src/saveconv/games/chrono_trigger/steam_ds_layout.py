@@ -93,7 +93,9 @@ def _story() -> list[SteamField]:
             offset = 0x2129 + int(field.path.rpartition(".")[2])
         else:
             offset = LOAD_FIELDS[field.path.rpartition(".")[2]][0]
-        fields.append(SteamField(field.path, offset, field.length, _encoding(field.length)))
+        fields.append(
+            SteamField(field.path, offset, field.length, _encoding(field.length), mask=field.mask)
+        )
     return fields
 
 

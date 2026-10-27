@@ -150,7 +150,9 @@ def test_reverse_refuses_unsupported_steam_state(offset: int, value: int, messag
         convert_steam_to_ds(bytes(steam), source())
 
 
-@pytest.mark.parametrize("counter", [0x27, 0x2D, 0x2E, 0x33, 0x34, 0x37, 0x3C, 0x4C, 0x5D, 0x6C])
+@pytest.mark.parametrize(
+    "counter", [0x27, 0x2D, 0x2E, 0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x5D, 0x6C]
+)
 def test_sampled_midgame_first_cycle_roundtrip(counter: int) -> None:
     slot = source_slot()
     slot[0x228] = counter
@@ -196,7 +198,7 @@ def test_prison_and_console_history_uses_each_source_without_normalizing(
     assert ds.DsSaveAdapter().parse(output).slots[0].data[0x228 + event] == steam_value
 
 
-@pytest.mark.parametrize("counter", [0x22, 0x28, 0x35, 0x4D, 0x5C, 0x6D])
+@pytest.mark.parametrize("counter", [0x22, 0x28, 0x35, 0x4F, 0x5C, 0x6D])
 def test_script_evidence_does_not_enable_unsampled_counters(counter: int) -> None:
     slot = source_slot()
     slot[0x228] = counter
@@ -337,5 +339,5 @@ def test_steam_exact_return_refuses_different_dynamic_name_layout() -> None:
 def test_reverse_refuses_unproved_steam_names(name: str) -> None:
     from games.chrono_trigger.adapters.test_steam import generated_payload
 
-    with pytest.raises(ValueError, match="printable ASCII"):
+    with pytest.raises(ValueError, match=r"printable ASCII|embedded NUL"):
         convert_steam_to_ds(generated_payload(name), source())

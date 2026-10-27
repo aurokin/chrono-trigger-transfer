@@ -36,7 +36,7 @@ def ds_original() -> bytes:
     slot[0x20B4] = 0x49
     slot[0xD8A] = 0x21
     slot[0x209D] = 0x40
-    slot[0x21DD] = 0x32  # Arena record: deliberately outside played restoration ownership.
+    slot[0x21DD] = 0x32  # Captured Arena record must survive play on Steam.
     slot[0xC98:0xCA8] = (
         encode_name("\uff23\uff52\uff4f\uff4e\uff4f").ljust(12, b"\0").ljust(16, b"\x19")
     )
@@ -118,7 +118,7 @@ def test_ds_return_keeps_played_shared_values_and_restores_only_bounded_losses(
     assert restored[0xD4C:0xD50] == restored[0x21E8:0x21EC]
     assert int.from_bytes(restored[0x478:0x47C], "little") == 20
     assert restored[0x20B4] == 0xC9 and restored[0xD8A] == 0x23 and restored[0x209D] == 0x41
-    assert restored[0x21DD] == 0x77 and restored[0x28] == 0x55 and restored[0xD48] == 0
+    assert restored[0x21DD] == 0x32 and restored[0x28] == 0x55 and restored[0xD48] == 0
     if renamed:
         assert decode_name(restored[0xC98:0xCA8]) == "Hello"
         assert plan.sidecar_restorations[0].status == "played_value_kept"

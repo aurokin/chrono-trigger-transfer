@@ -4,17 +4,21 @@ No integrity bytes are invented. Caller retains the container's header, alignmen
 and footer through SteamCipher. Native acceptance is limited to recorded cases.
 """
 
+from dataclasses import replace
+
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, error_summary
-from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
+from saveconv.games.chrono_trigger.adapters.steam import SteamPayload, SteamPayloadAdapter
 from saveconv.games.chrono_trigger.steam_layout import (
     FORMAT_ID,
     OWNERSHIP,
     PROFILE_ID,
     SteamField,
 )
+from saveconv.games.chrono_trigger.steam_masks import PORT_OWNERSHIP, merge_mask
 from saveconv.games.chrono_trigger.steam_story import (
     STORY_OWNERSHIP,
     STORY_PROFILE,
+    port_return_fields,
     story_fields,
 )
 
@@ -24,6 +28,8 @@ def _encode(write: PatchWrite, field: SteamField) -> bytes:
     if field.encoding == "utf8":
         if not isinstance(value, str):
             raise ValueError("Steam name write requires text")
+        if "\0" in value:
+            raise ValueError("Steam name write cannot contain embedded NUL")
         encoded = value.encode("utf-8")
     else:
         if type(value) is not int or not 0 <= value < (1 << (8 * field.length)):
@@ -54,6 +60,18 @@ def _validate_story_ownership(plan: ConversionPlan) -> None:
         raise ValueError("Steam story edits require explicit early-story ownership")
 
 
+def _owned_fields(payload: SteamPayload, plan: ConversionPlan) -> dict[str, SteamField]:
+    fields = {item.path: item for item in payload.fields}
+    if plan.meta.target_profile == STORY_PROFILE:
+        fields.update((item.path, item) for item in story_fields(payload.delta))
+    if PORT_OWNERSHIP in plan.owned_field_groups:
+        fields.update((item.path, item) for item in port_return_fields(payload.delta))
+        key = "native.extended_script.0"
+        if key in fields:
+            fields[key] = replace(fields[key], mask=fields[key].mask | 0x04)
+    return fields
+
+
 class SteamPayloadWriter:
     """Apply only exact, enumerated candidate fields to the supplied slot bytes.
 
@@ -69,9 +87,7 @@ class SteamPayloadWriter:
         _validate_story_ownership(plan)
         adapter = SteamPayloadAdapter()
         payload = adapter.parse(raw_bytes)
-        fields = {item.path: item for item in payload.fields}
-        if plan.meta.target_profile == STORY_PROFILE:
-            fields.update((item.path, item) for item in story_fields(payload.delta))
+        fields = _owned_fields(payload, plan)
         out = bytearray(raw_bytes)
         touched: set[int] = set()
         for write in plan.writes:
@@ -92,6 +108,9 @@ class SteamPayloadWriter:
                 for region in plan.preserve_regions
             ):
                 raise ValueError("Steam write overlaps an explicit preserve region")
-            out[field.offset : field.offset + field.length] = _encode(write, field)
+            encoded = _encode(write, field)
+            if field.length == 1:
+                encoded = bytes([merge_mask(encoded[0], raw_bytes[field.offset], field.mask)])
+            out[field.offset : field.offset + field.length] = encoded
             touched.update(positions)
         return bytes(out)

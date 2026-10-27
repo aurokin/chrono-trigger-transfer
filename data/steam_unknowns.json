@@ -1,0 +1,4954 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-UNK / M39A unknown residual audit",
+  "date": "2026-10-27",
+  "status": "All258 original unknown residuals accounted for;30 remain semantically unknown; no new native conversion acceptance or story gate widening.",
+  "original_manifest": {
+    "path": "data/steam_corpus.json",
+    "sha256": "9ec521a6ce076291f89988a84ccc94bdeb1cee83aed525033f29f99b2c60d386",
+    "paired_comparisons": 34062,
+    "original_matched": 32740,
+    "original_player_variance": 1064,
+    "original_unknown": 258,
+    "modified": false
+  },
+  "input_scope": {
+    "pairs": 21,
+    "archives": 44,
+    "checksum_valid_ds_corpus_slots": 82,
+    "inputs_verified_by_hash": true,
+    "archive_scope": "44 independent community saves; not new paired T1 and not authoritative native provenance",
+    "steam_inputs": "Only save files and the owner executable; no other Steam game files read",
+    "exe_build": "11890051",
+    "sources": [
+      "data/steam_corpus.json",
+      "data/sample_corpus.json",
+      "data/steam_adapter_validation.json",
+      "data/steam_m38c_validation.json",
+      "data/steam_m38e_validation.json"
+    ],
+    "not_in_scope": [
+      "Opaque bytes outside1622 shared paths",
+      "meta/common/container/global semantics",
+      "Resource upper-byte or save-count meanings",
+      "Later Steam story/NG+/vehicle native consumers"
+    ]
+  },
+  "classification_definitions": {
+    "native_default_difference": "Native initialization differs; exact bounded cause established by executable code and retained saves. No automatic normalization.",
+    "DS_correspondence": "Named DS field/storage/producer evidence plus aligned Steam saves. Apart from explicitly confirmed masks, this is provisional Steam meaning, not complete Steam consumer parity or safe ownership.",
+    "runtime_or_save_context": "Saved context or DS runtime-handshake evidence explains why equality is not required. Steam consumers remain bounded/unproven as stated per field.",
+    "still_unknown": "DS access sites/distributions recorded, but individual meaning or Steam causal equivalence is not established."
+  },
+  "classification_counts": {
+    "native_default_difference": 21,
+    "DS_correspondence": 196,
+    "runtime_or_save_context": 11,
+    "still_unknown": 30
+  },
+  "remaining_unknown_fields": [
+    "native.events.400",
+    "native.events.401",
+    "native.events.409",
+    "native.events.88"
+  ],
+  "fields": {
+    "canonical.characters.Magus.next_level_exp": {
+      "classification": "native_default_difference",
+      "meaning": "Steam initializes remaining EXP to XP[37]=7940; DS retains its join-template 9200=XP[40]. Both start level37, totalEXP97780. The 1260 difference is stored native initial state, not a shifted field or different EXP curve.",
+      "evidence": "magus",
+      "limits": "Developer intent and Steam join-time scaling/future Magus gameplay unverified. Carry source value; never recompute it from level or total EXP.",
+      "residual_count": 21,
+      "observed_distributions": null
+    },
+    "native.events.84": {
+      "classification": "DS_correspondence",
+      "meaning": "Fair/trial facts: DS 0E versus Steam08 differs at cat/lunch bits02/04; bit08 is shared Telepod setup.",
+      "evidence": "data/fair_history_evidence.json; docs/implementation/fair-history-validation.md",
+      "limits": "DS meanings and aligned saved state established; Steam jury/choice consumers not independently traced here. Independent histories, not a platform encoding correction.",
+      "residual_count": 19,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          8,
+          128
+        ],
+        "steam_archive_values": [
+          3,
+          11
+        ],
+        "ds_paired_values": [
+          0,
+          14,
+          128
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          5,
+          8,
+          9,
+          11,
+          14,
+          128
+        ],
+        "residual_count": 19
+      }
+    },
+    "native.events.85": {
+      "classification": "DS_correspondence",
+      "meaning": "Fair/trial flags: Steam92 versus DSB4 differs at02 Pendant-first,04 check-Marle-first,20 candy dragging. Both retain80 exhibit access and10 testimony-flow state. Steam natural fair08=1A agrees with the paired pendant-first DS control.",
+      "evidence": "data/fair_history_evidence.json; data/fair_history_native_controls.json",
+      "limits": "No Steam jury replay or all-branch consumer parity claim. Do not force independent plays to identical facts.",
+      "residual_count": 19,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          26,
+          146
+        ],
+        "steam_archive_values": [
+          132,
+          140
+        ],
+        "ds_paired_values": [
+          0,
+          26,
+          180
+        ],
+        "ds_corpus_values": [
+          0,
+          12,
+          132,
+          179,
+          180,
+          221
+        ],
+        "residual_count": 19
+      }
+    },
+    "native.events.81": {
+      "classification": "DS_correspondence",
+      "meaning": "Guilty-vote tally: Steam1 versus DS3. DS stores the summed guilty votes and uses it for prison dialogue and the Ether parcel. Different cat/candy histories are direct inputs to this tally.",
+      "evidence": "data/trial_prison_evidence.json; data/native_trial_controls.json",
+      "limits": "The Steam tally is corroboration, not a replay of each juror. Random vote and trial answers also matter; no exact causal vote reconstruction claimed.",
+      "residual_count": 12,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          1
+        ],
+        "steam_archive_values": [
+          0,
+          1
+        ],
+        "ds_paired_values": [
+          0,
+          3
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "residual_count": 12
+      }
+    },
+    "native.events.358": {
+      "classification": "DS_correspondence",
+      "meaning": "Inn-return byte tuple at166/168/16A/16C = map/X/Y/facing in DS scripts. Paired DS history retains117,39,12 from600AD inn, while Steam is initially zero then12,56,8 from1000AD-area return state; facing is recorded independently.",
+      "evidence": "data/early_arc_native_controls.json#inn_return_tuple_evidence",
+      "limits": "Positive DS producer/consumer paths plus aligned Steam values, not exhaustive Steam consumer proof. Do not treat adjacent high bytes as a word or infer a specific inn action solely from a saved tuple.",
+      "residual_count": 18,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          12
+        ],
+        "steam_archive_values": [
+          0,
+          1,
+          117
+        ],
+        "ds_paired_values": [
+          0,
+          117
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          12,
+          117
+        ],
+        "residual_count": 18
+      }
+    },
+    "native.events.360": {
+      "classification": "DS_correspondence",
+      "meaning": "Inn-return byte tuple at166/168/16A/16C = map/X/Y/facing in DS scripts. Paired DS history retains117,39,12 from600AD inn, while Steam is initially zero then12,56,8 from1000AD-area return state; facing is recorded independently.",
+      "evidence": "data/early_arc_native_controls.json#inn_return_tuple_evidence",
+      "limits": "Positive DS producer/consumer paths plus aligned Steam values, not exhaustive Steam consumer proof. Do not treat adjacent high bytes as a word or infer a specific inn action solely from a saved tuple.",
+      "residual_count": 18,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          56
+        ],
+        "steam_archive_values": [
+          0,
+          9,
+          39
+        ],
+        "ds_paired_values": [
+          0,
+          39
+        ],
+        "ds_corpus_values": [
+          0,
+          9,
+          39,
+          56
+        ],
+        "residual_count": 18
+      }
+    },
+    "native.events.362": {
+      "classification": "DS_correspondence",
+      "meaning": "Inn-return byte tuple at166/168/16A/16C = map/X/Y/facing in DS scripts. Paired DS history retains117,39,12 from600AD inn, while Steam is initially zero then12,56,8 from1000AD-area return state; facing is recorded independently.",
+      "evidence": "data/early_arc_native_controls.json#inn_return_tuple_evidence",
+      "limits": "Positive DS producer/consumer paths plus aligned Steam values, not exhaustive Steam consumer proof. Do not treat adjacent high bytes as a word or infer a specific inn action solely from a saved tuple.",
+      "residual_count": 18,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          8
+        ],
+        "steam_archive_values": [
+          0,
+          3,
+          12
+        ],
+        "ds_paired_values": [
+          0,
+          12
+        ],
+        "ds_corpus_values": [
+          0,
+          3,
+          8,
+          12
+        ],
+        "residual_count": 18
+      }
+    },
+    "native.events.364": {
+      "classification": "DS_correspondence",
+      "meaning": "Inn-return byte tuple at166/168/16A/16C = map/X/Y/facing in DS scripts. Paired DS history retains117,39,12 from600AD inn, while Steam is initially zero then12,56,8 from1000AD-area return state; facing is recorded independently.",
+      "evidence": "data/early_arc_native_controls.json#inn_return_tuple_evidence",
+      "limits": "Positive DS producer/consumer paths plus aligned Steam values, not exhaustive Steam consumer proof. Do not treat adjacent high bytes as a word or infer a specific inn action solely from a saved tuple.",
+      "residual_count": 6,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          1
+        ],
+        "steam_archive_values": [
+          0,
+          1,
+          3
+        ],
+        "ds_paired_values": [
+          0,
+          1
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          3
+        ],
+        "residual_count": 6
+      }
+    },
+    "native.events.255": {
+      "classification": "DS_correspondence",
+      "meaning": "FF&10 opens the Cathedral organ passage. Same-counter native Steam cathedral15->organ15 changes only FF00->10 in all512 event bytes, then matches DS. Later Steam1E versus DS16 differs only at08: DS Cathedral scriptB3 object46 controls that separate switch state, not the organ-open bit.",
+      "evidence": "organ",
+      "limits": "Confirmed Steam organ mask10 only, corroborated by M38C native converted passage traversal. Other FF bits and switch consumers remain provisional; do not promote the whole byte.",
+      "residual_count": 16,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          16,
+          30
+        ],
+        "steam_archive_values": [
+          0,
+          23,
+          151
+        ],
+        "ds_paired_values": [
+          0,
+          16,
+          22
+        ],
+        "ds_corpus_values": [
+          0,
+          16,
+          22,
+          150,
+          151,
+          158,
+          159
+        ],
+        "residual_count": 16
+      }
+    },
+    "native.events.254": {
+      "classification": "DS_correspondence",
+      "meaning": "Cathedral dungeon route flags: Steam10 versus DS08. DS scriptB3 object52 sets10; object31 sets08. Its initialization/continuous map logic reads the masked18 pair. Different dungeon switch/battle routes, not different organ state.",
+      "evidence": "ds_script_accesses",
+      "limits": "DS command roles established; exact Steam object scheduling and individual switch/encounter naming unverified. Keep source state, not an equality mask.",
+      "residual_count": 15,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          16
+        ],
+        "steam_archive_values": [
+          0,
+          238
+        ],
+        "ds_paired_values": [
+          0,
+          8
+        ],
+        "ds_corpus_values": [
+          0,
+          8,
+          110,
+          238
+        ],
+        "residual_count": 15
+      }
+    },
+    "native.events.408": {
+      "classification": "DS_correspondence",
+      "meaning": "Prison guard-loot flag198&02: office2e Steam11 versus DS13; the retained Steam guard interaction subsequently changes11->13. DS script19A object9 sets02 before five Mid-Potion award attempts.",
+      "evidence": "data/trial_prison_evidence.json; steam_transition_office",
+      "limits": "Flag records the award attempt, not a guaranteed inventory increase at capacity. No Steam capacity control performed.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          17,
+          19,
+          31
+        ],
+        "steam_archive_values": [
+          0,
+          147,
+          159,
+          175
+        ],
+        "ds_paired_values": [
+          0,
+          19,
+          31
+        ],
+        "ds_corpus_values": [
+          0,
+          19,
+          29,
+          31,
+          45,
+          47,
+          159,
+          173
+        ],
+        "residual_count": 1
+      }
+    },
+    "native.events.411": {
+      "classification": "DS_correspondence",
+      "meaning": "Prison interaction flags: both hold19B&80 (first Ether parcel collected). Difference40 is DS script1BD object22 affirmative interaction state; initial extra04 is object17 loot state, cleared by the same native Steam office interval.",
+      "evidence": "ds_script_accesses; steam_transition_office",
+      "limits": "DS positive read/write paths, not all-branch Steam parity. Bit40 interaction is not named beyond its script/object; no invented exact historical action or item count.",
+      "residual_count": 11,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          192,
+          196
+        ],
+        "steam_archive_values": [
+          0,
+          192,
+          200
+        ],
+        "ds_paired_values": [
+          0,
+          128
+        ],
+        "ds_corpus_values": [
+          0,
+          64,
+          128,
+          192,
+          200,
+          201
+        ],
+        "residual_count": 11
+      }
+    },
+    "native.events.400": {
+      "classification": "still_unknown",
+      "meaning": "Prison route/guard state at190/191/199. DS decoded scripts read and modify each differing bit and the native Steam office interval changes19027->07 and191C6->C0. Individual meaning/cross-platform consumers and exact causal history remain unresolved.",
+      "evidence": "ds_script_accesses; steam_transition_office",
+      "limits": "Do not call these harmless runtime scratch, discard them, normalize them, or assert matched histories. Existing experimental story gate beyond21 remains closed.",
+      "residual_count": 10,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          3,
+          7,
+          39
+        ],
+        "steam_archive_values": [
+          0,
+          71
+        ],
+        "ds_paired_values": [
+          0,
+          3,
+          39,
+          119
+        ],
+        "ds_corpus_values": [
+          0,
+          3,
+          7,
+          39,
+          71,
+          119
+        ],
+        "residual_count": 10
+      }
+    },
+    "native.events.401": {
+      "classification": "still_unknown",
+      "meaning": "Prison route/guard state at190/191/199. DS decoded scripts read and modify each differing bit and the native Steam office interval changes19027->07 and191C6->C0. Individual meaning/cross-platform consumers and exact causal history remain unresolved.",
+      "evidence": "ds_script_accesses; steam_transition_office",
+      "limits": "Do not call these harmless runtime scratch, discard them, normalize them, or assert matched histories. Existing experimental story gate beyond21 remains closed.",
+      "residual_count": 10,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          192,
+          198
+        ],
+        "steam_archive_values": [
+          0,
+          200
+        ],
+        "ds_paired_values": [
+          0,
+          198,
+          205
+        ],
+        "ds_corpus_values": [
+          0,
+          15,
+          192,
+          198,
+          200,
+          205
+        ],
+        "residual_count": 10
+      }
+    },
+    "native.events.409": {
+      "classification": "still_unknown",
+      "meaning": "Prison route/guard state at190/191/199. DS decoded scripts read and modify each differing bit and the native Steam office interval changes19027->07 and191C6->C0. Individual meaning/cross-platform consumers and exact causal history remain unresolved.",
+      "evidence": "ds_script_accesses; steam_transition_office",
+      "limits": "Do not call these harmless runtime scratch, discard them, normalize them, or assert matched histories. Existing experimental story gate beyond21 remains closed.",
+      "residual_count": 9,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          32,
+          36
+        ],
+        "steam_archive_values": [
+          0,
+          58,
+          62,
+          190
+        ],
+        "ds_paired_values": [
+          0,
+          32,
+          46
+        ],
+        "ds_corpus_values": [
+          0,
+          32,
+          36,
+          42,
+          46,
+          164,
+          174,
+          182,
+          190
+        ],
+        "residual_count": 9
+      }
+    },
+    "native.events.88": {
+      "classification": "still_unknown",
+      "meaning": "Factory Crane Room console route: Steam05 versus DS25 differs at20. DS script2A object9 fn1/2 sets58&20 on its local06==08 path. Exact Steam consumer and route equivalence remain unproven.",
+      "evidence": "data/campaign_differential.json#route_story_entries; ds_script_accesses",
+      "limits": "A DS writer and earlier SNES/DS route evidence do not establish the Steam console consumer. No gate widening.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          4,
+          5
+        ],
+        "steam_archive_values": [
+          0,
+          5,
+          101,
+          133,
+          229
+        ],
+        "ds_paired_values": [
+          0,
+          4,
+          37
+        ],
+        "ds_corpus_values": [
+          0,
+          4,
+          5,
+          37,
+          101,
+          133,
+          165,
+          229
+        ],
+        "residual_count": 1
+      }
+    },
+    "native.events.3": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask20 -> chest21 map0x47 tile[14, 32]; mask40 -> chest22 map0x47 tile[14, 6]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 10,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          96
+        ],
+        "steam_archive_values": [
+          0,
+          255
+        ],
+        "ds_paired_values": [
+          0
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          255
+        ],
+        "residual_count": 10
+      }
+    },
+    "native.events.5": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask02 -> chest33 map0x82 tile[34, 8]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 16,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          2
+        ],
+        "steam_archive_values": [
+          0,
+          242,
+          243,
+          254,
+          255
+        ],
+        "ds_paired_values": [
+          0
+        ],
+        "ds_corpus_values": [
+          0,
+          127,
+          241,
+          255
+        ],
+        "residual_count": 16
+      }
+    },
+    "native.events.14": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask20 -> chest109 map0xd4 tile[24, 37]; mask40 -> chest110 map0xd4 tile[13, 14]; mask80 -> chest111 map0xd4 tile[24, 48]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 6,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0
+        ],
+        "steam_archive_values": [
+          0,
+          224,
+          231,
+          255
+        ],
+        "ds_paired_values": [
+          0,
+          224
+        ],
+        "ds_corpus_values": [
+          0,
+          96,
+          224,
+          255
+        ],
+        "residual_count": 6
+      }
+    },
+    "native.events.15": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask80 -> chest119 map0xdf tile[42, 28]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 3,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0
+        ],
+        "steam_archive_values": [
+          0,
+          2,
+          3,
+          131,
+          191
+        ],
+        "ds_paired_values": [
+          0,
+          128
+        ],
+        "ds_corpus_values": [
+          0,
+          63,
+          128,
+          130,
+          255
+        ],
+        "residual_count": 3
+      }
+    },
+    "native.events.16": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask02 -> chest121 map0xe5 tile[34, 6]; mask04 -> chest122 map0xe6 tile[27, 49]; mask08 -> chest123 map0xe6 tile[9, 47]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0
+        ],
+        "steam_archive_values": [
+          0,
+          14,
+          254
+        ],
+        "ds_paired_values": [
+          0,
+          14
+        ],
+        "ds_corpus_values": [
+          0,
+          14,
+          127,
+          190,
+          254,
+          255
+        ],
+        "residual_count": 1
+      }
+    },
+    "native.events.17": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask01 -> chest128 map0xe9 tile[19, 40]; mask02 -> chest129 map0xe9 tile[19, 41]; mask04 -> chest130 map0xea tile[41, 40]; mask08 -> chest131 map0xeb tile[46, 21]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          8
+        ],
+        "steam_archive_values": [
+          0,
+          112,
+          120,
+          127,
+          248,
+          255
+        ],
+        "ds_paired_values": [
+          0,
+          7
+        ],
+        "ds_corpus_values": [
+          0,
+          7,
+          47,
+          255
+        ],
+        "residual_count": 1
+      }
+    },
+    "native.events.19": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask08 -> chest147 map0x103 tile[62, 40]; mask10 -> chest148 map0x103 tile[62, 41]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0
+        ],
+        "steam_archive_values": [
+          0,
+          24,
+          224,
+          248,
+          255
+        ],
+        "ds_paired_values": [
+          0,
+          24
+        ],
+        "ds_corpus_values": [
+          0,
+          24,
+          56,
+          216,
+          255
+        ],
+        "residual_count": 1
+      }
+    },
+    "native.events.27": {
+      "classification": "DS_correspondence",
+      "meaning": "Chest collection flags: mask01 -> chest208 map0x158 tile[4, 4]",
+      "evidence": "chests; data/rescue_treasure_evidence.json#ds_mapping",
+      "limits": "DS overlay4 index/table binding; all513 shared map indices match the SNES table. Steam pickup meanings are aligned candidates backed by natural progression; no per-chest Steam reopen/empty consumer tests or item-effect identity claimed.",
+      "residual_count": 5,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0
+        ],
+        "steam_archive_values": [
+          0,
+          1,
+          255
+        ],
+        "ds_paired_values": [
+          0,
+          1
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          3,
+          255
+        ],
+        "residual_count": 5
+      }
+    },
+    "native.events.463": {
+      "classification": "runtime_or_save_context",
+      "meaning": "Save-point occupancy mask1CF&80: the two mismatches pair Steam field saves with DS world saves. Native DS4C clears80 off the save tile after load, independently of conversion.",
+      "evidence": "data/steam_corpus.json; data/ds_field_route_residue.json",
+      "limits": "Occupancy can change on load/movement; it is not a permanent story flag. Other bits, including NG+10, are separate and remain guarded.",
+      "residual_count": 2,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          128
+        ],
+        "steam_archive_values": [
+          0,
+          16,
+          128,
+          144,
+          192
+        ],
+        "ds_paired_values": [
+          0,
+          128
+        ],
+        "ds_corpus_values": [
+          0,
+          16,
+          128,
+          144,
+          192,
+          208
+        ],
+        "residual_count": 2
+      }
+    },
+    "native.load_state.mode": {
+      "classification": "runtime_or_save_context",
+      "meaning": "Loader mode: Steam field modes3/2 versus DS world mode5 at the two mixed-kind pairs. The paired corpus,44 archives and82 DS slots all use only2/3/5.",
+      "evidence": "data/steam_m38c_validation.json; data/steam_corpus.json",
+      "limits": "Mode equality alone does not establish compatible locals, entrances or a field-save continuation. Existing locals refusal retained.",
+      "residual_count": 2,
+      "observed_distributions": {
+        "steam_paired_values": [
+          2,
+          3,
+          5
+        ],
+        "steam_archive_values": [
+          2,
+          3,
+          5
+        ],
+        "ds_paired_values": [
+          2,
+          3,
+          5
+        ],
+        "ds_corpus_values": [
+          2,
+          3,
+          5
+        ],
+        "residual_count": 2
+      }
+    },
+    "native.load_state.world_flags": {
+      "classification": "runtime_or_save_context",
+      "meaning": "Saved loader flag02 versus00 in the Cathedral field/world pair. DS flag02 participates in matcher-reset handling; native world saves can also retain02.",
+      "evidence": "data/ds_world_mode_read_validation.json; data/steam_corpus.json",
+      "limits": "Steam full flag consumers untraced. Do not simplify02 to field-only, identify saved flags with active working flags, or normalize the byte.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          2
+        ],
+        "steam_archive_values": [
+          0,
+          2
+        ],
+        "ds_paired_values": [
+          0,
+          2
+        ],
+        "ds_corpus_values": [
+          0,
+          2
+        ],
+        "residual_count": 1
+      }
+    },
+    "native.extended_script.0": {
+      "classification": "runtime_or_save_context",
+      "meaning": "DS extended-script byte0 bit80 is a script input-wait handshake, unconditionally cleared by the DS field-object initializer. It is present at five DS paired saves, absent from every native Steam pair and all44 archives (Steam byte0 values0/1 only).",
+      "evidence": "data/ds_field_route_residue.json",
+      "limits": "Observed serialization/runtime difference, not proof that Steam has no counterpart. Steam bit80 semantics remain unknown; do not infer a safe normalization/write or widen field/NG+ gates. Bit01 is a separate guarded NG+ latch.",
+      "residual_count": 5,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0
+        ],
+        "steam_archive_values": [
+          0,
+          1
+        ],
+        "ds_paired_values": [
+          0,
+          128
+        ],
+        "ds_corpus_values": [
+          0,
+          1,
+          128,
+          129
+        ],
+        "residual_count": 5
+      }
+    },
+    "native.events.493": {
+      "classification": "runtime_or_save_context",
+      "meaning": "Song/transition latch1ED: Arris Steam field save1 versus DS world0. DS script writers set/clear it around map/audio transitions; it is not a currently-playing-song identifier.",
+      "evidence": "ds_script_accesses; docs/implementation/campaign-differential-validation.md",
+      "limits": "The exact Steam producer/consumer is untraced; retain source native value and current field/locals gates.",
+      "residual_count": 1,
+      "observed_distributions": {
+        "steam_paired_values": [
+          0,
+          1
+        ],
+        "steam_archive_values": [
+          0,
+          1
+        ],
+        "ds_paired_values": [
+          0,
+          1
+        ],
+        "ds_corpus_values": [
+          0,
+          1
+        ],
+        "residual_count": 1
+      }
+    }
+  },
+  "residuals": [
+    {
+      "point": "opening03",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "fair08",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "lucca12",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "lucca12",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "lucca12",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.255",
+      "steam": 0,
+      "ds": 16,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.358",
+      "steam": 0,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.360",
+      "steam": 0,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.362",
+      "steam": 0,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.364",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral15",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "organ15",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "organ15",
+      "field": "native.events.358",
+      "steam": 0,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "organ15",
+      "field": "native.events.360",
+      "steam": 0,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "organ15",
+      "field": "native.events.362",
+      "steam": 0,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "organ15",
+      "field": "native.events.364",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "organ15",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "organ15",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.358",
+      "steam": 0,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.360",
+      "steam": 0,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.362",
+      "steam": 0,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.364",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.463",
+      "steam": 128,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.load_state.mode",
+      "steam": 3,
+      "ds": 5,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "cathedral-field15",
+      "field": "native.load_state.world_flags",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "rescue1c",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.358",
+      "steam": 0,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.360",
+      "steam": 0,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.362",
+      "steam": 0,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.364",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "rescue1c",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.358",
+      "steam": 0,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.360",
+      "steam": 0,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.362",
+      "steam": 0,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.364",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "marle21v",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.358",
+      "steam": 0,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.360",
+      "steam": 0,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.362",
+      "steam": 0,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.364",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "return27v",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "prison2d",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.408",
+      "steam": 17,
+      "ds": 19,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.411",
+      "steam": 196,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e",
+      "field": "native.extended_script.0",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 198,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.extended_script.0",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "future33",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.14",
+      "steam": 0,
+      "ds": 224,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.extended_script.0",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.14",
+      "steam": 0,
+      "ds": 224,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.27",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.463",
+      "steam": 128,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.493",
+      "steam": 1,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.load_state.mode",
+      "steam": 2,
+      "ds": 5,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.14",
+      "steam": 0,
+      "ds": 224,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.27",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.14",
+      "steam": 0,
+      "ds": 224,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.15",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.27",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.14",
+      "steam": 0,
+      "ds": 224,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.15",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.27",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.extended_script.0",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "canonical.characters.Magus.next_level_exp",
+      "steam": 7940,
+      "ds": 9200,
+      "original_classification": "unknown",
+      "classification": "native_default_difference"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.14",
+      "steam": 0,
+      "ds": 224,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.15",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.16",
+      "steam": 0,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.17",
+      "steam": 8,
+      "ds": 7,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.19",
+      "steam": 0,
+      "ds": 24,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.254",
+      "steam": 16,
+      "ds": 8,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.255",
+      "steam": 30,
+      "ds": 22,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.27",
+      "steam": 0,
+      "ds": 1,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.3",
+      "steam": 96,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.358",
+      "steam": 12,
+      "ds": 117,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.360",
+      "steam": 56,
+      "ds": 39,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.362",
+      "steam": 8,
+      "ds": 12,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.411",
+      "steam": 192,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.5",
+      "steam": 2,
+      "ds": 0,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.81",
+      "steam": 1,
+      "ds": 3,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.84",
+      "steam": 8,
+      "ds": 14,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.85",
+      "steam": 146,
+      "ds": 180,
+      "original_classification": "unknown",
+      "classification": "DS_correspondence"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.88",
+      "steam": 5,
+      "ds": 37,
+      "original_classification": "unknown",
+      "classification": "still_unknown"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.extended_script.0",
+      "steam": 0,
+      "ds": 128,
+      "original_classification": "unknown",
+      "classification": "runtime_or_save_context"
+    }
+  ],
+  "magus": {
+    "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "steam_xp_table": {
+      "file_offset": "0x398250",
+      "virtual_address": "0x799250",
+      "count": 100,
+      "entry_width": 4,
+      "matches_ds_recorded_table": true,
+      "sha256": "ee3f938dfec55d4d5569a85203d04e1b1a184d8a1d146932afe26c6193b717b4"
+    },
+    "initializer": {
+      "character_index": 6,
+      "record_stride": 288,
+      "record_offset": "0x6C0",
+      "level_instruction": "0x4B8CBB",
+      "level_runtime_offset": "0x48",
+      "level": 37,
+      "total_exp_instruction": "0x4B8CC5",
+      "total_exp_runtime_offset": "0x4C",
+      "total_exp": 97780,
+      "next_exp_instruction": "0x4B8CD9",
+      "next_exp_runtime_offset": "0x9C",
+      "next_level_exp": 7940
+    },
+    "level_up": {
+      "new_threshold_read_instruction": "0x4B8F1A",
+      "next_exp_write_instruction": "0x4B8F24",
+      "runtime_next_exp_offset": "0x9C"
+    },
+    "ds_join_template": {
+      "level": 37,
+      "next_level_exp": 9200
+    },
+    "ds_level_37_threshold": 7940,
+    "ds_level_40_threshold": 9200,
+    "ds_xp_table": {
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "arm9_sha256": "4c5b89f97ef65ff14f0da9b3b27412857f875e8b2f9bd4b29233ce2379dddfb5",
+      "address": "0x0205540C",
+      "count": 100,
+      "entry_width": 2,
+      "matches_recorded_table": true
+    },
+    "snes_xp_table": {
+      "rom_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+      "address": "0xCC2632",
+      "count": 100,
+      "entry_width": 2,
+      "matches_recorded_table": true
+    },
+    "paired_values": {
+      "steam": 7940,
+      "ds": 9200,
+      "level": 37,
+      "total_exp": 97780,
+      "pairs": 21
+    },
+    "archive_records": [
+      {
+        "id": "01_millenialfair.bin",
+        "counter": 8,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "02_thequeenreturns.bin",
+        "counter": 18,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "03_avanishedprincess.bin",
+        "counter": 21,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "04_homecoming.bin",
+        "counter": 39,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "05_thetrial.bin",
+        "counter": 46,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "06_beyondtheruins.bin",
+        "counter": 51,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "07_beyondtheruins2.bin",
+        "counter": 55,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "08_thederelictfactory.bin",
+        "counter": 60,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "09_theendoftime.bin",
+        "counter": 76,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "10_fiendishfolk.bin",
+        "counter": 78,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "11_theheroappears.bin",
+        "counter": 90,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "12_tataandthefrog.bin",
+        "counter": 93,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "13_therareredrock.bin",
+        "counter": 108,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "14_footprintsfollow.bin",
+        "counter": 120,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "15_themasamune.bin",
+        "counter": 126,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "16_thefiendlordskeep.bin",
+        "counter": 136,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "17_thefiendlordskeep2.bin",
+        "counter": 137,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "18_forwardtothepast.bin",
+        "counter": 142,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "19_unnaturalselection.bin",
+        "counter": 147,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "20_unnaturalselection2.bin",
+        "counter": 152,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "21_themagickingdom.bin",
+        "counter": 159,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "22_tobreaktheseal.bin",
+        "counter": 171,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "23_theguruofwoe.bin",
+        "counter": 180,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "24_whatliesbeyond.bin",
+        "counter": 187,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "25_lavosbeckons.bin",
+        "counter": 195,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "25x_lavosbeckons.bin",
+        "counter": 198,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "26_thenewking.bin",
+        "counter": 207,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "26_thenewking_beforemagusfight.bin",
+        "counter": 210,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": false,
+        "table_threshold": 7940
+      },
+      {
+        "id": "27_thetimeegg.bin",
+        "counter": 212,
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 7940,
+        "joined": true,
+        "table_threshold": 7940
+      },
+      {
+        "id": "28_thefatedhour.bin",
+        "counter": 213,
+        "level": 40,
+        "exp": 125143,
+        "next_level_exp": 6897,
+        "joined": true,
+        "table_threshold": 9200
+      },
+      {
+        "id": "28_thefatedhour_beforeblackomen.bin",
+        "counter": 213,
+        "level": 56,
+        "exp": 344404,
+        "next_level_exp": 1476,
+        "joined": true,
+        "table_threshold": 17440
+      },
+      {
+        "id": "29_dreamsend.bin",
+        "counter": 214,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": true,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X01_thedreamproject.bin",
+        "counter": 8,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X02_thesuccessorofguardia.bin",
+        "counter": 39,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X03_goodnight.bin",
+        "counter": 77,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X04_thelegendaryhero.bin",
+        "counter": 84,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X05_theunknownpast.bin",
+        "counter": 105,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X06_peopleofthetimes.bin",
+        "counter": 126,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X07_theoath.bin",
+        "counter": 132,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X08_dinoage.bin",
+        "counter": 141,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X09_whattheprophetseeks.bin",
+        "counter": 159,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X10_memorylane.bin",
+        "counter": 162,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": false,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X11_reunion.bin",
+        "counter": 212,
+        "level": 64,
+        "exp": 485836,
+        "next_level_exp": 22004,
+        "joined": true,
+        "table_threshold": 22520
+      },
+      {
+        "id": "X12_dreamsepilogue.bin",
+        "counter": 213,
+        "level": 65,
+        "exp": 531038,
+        "next_level_exp": 2,
+        "joined": true,
+        "table_threshold": 23200
+      }
+    ],
+    "policy": "Carry the stored remaining EXP with level and totalEXP in both directions; existing ownership suffices. Steam initializer uses the level37 threshold; why the old DS template used the level40 threshold is not established. No developer-intent or general difficulty/rebalancing claim."
+  },
+  "organ": {
+    "native_interval": [
+      "cathedral15",
+      "organ15"
+    ],
+    "counter_before_after": [
+      21,
+      21
+    ],
+    "full512_event_changes": [
+      {
+        "event": 255,
+        "before": 0,
+        "after": 16
+      }
+    ],
+    "ds_post_organ_value": 16,
+    "passage_mask": 16,
+    "later_switch_difference": 8,
+    "ds_script": {
+      "id": "0xB1",
+      "object": 13,
+      "function": 1,
+      "set_mask10_offset": "0x6C5",
+      "passage_test_offset": "0x375"
+    },
+    "native_converted_consumer": "data/steam_m38c_validation.json#native: open passage traversed, saved and fresh-loaded",
+    "policy": "Read-only boolean confirmed for mask10; whole FF byte remains provisional. Same chapter counter does not specify organ history."
+  },
+  "steam_transition_office": {
+    "from": "office2e",
+    "to": "office2e-silver-v2",
+    "event_changes": [
+      {
+        "event": 3,
+        "before": 0,
+        "after": 96
+      },
+      {
+        "event": 400,
+        "before": 39,
+        "after": 7
+      },
+      {
+        "event": 401,
+        "before": 198,
+        "after": 192
+      },
+      {
+        "event": 408,
+        "before": 17,
+        "after": 19
+      },
+      {
+        "event": 411,
+        "before": 196,
+        "after": 192
+      }
+    ],
+    "limit": "Native interval contains multiple interactions; it is not an isolated producer test for every changed bit."
+  },
+  "chests": {
+    "overlay4_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+    "snes_index_comparison": {
+      "entries": 513,
+      "all_equal": true
+    },
+    "index_offset": "0x1f424",
+    "table_offset": "0x1fe9c",
+    "rows": [
+      {
+        "event": 3,
+        "mask": 32,
+        "chest_index": 21,
+        "maps": [
+          "0x47"
+        ],
+        "tile": [
+          14,
+          32
+        ],
+        "reward_encoding": 4
+      },
+      {
+        "event": 3,
+        "mask": 64,
+        "chest_index": 22,
+        "maps": [
+          "0x47"
+        ],
+        "tile": [
+          14,
+          6
+        ],
+        "reward_encoding": 16396
+      },
+      {
+        "event": 5,
+        "mask": 2,
+        "chest_index": 33,
+        "maps": [
+          "0x82"
+        ],
+        "tile": [
+          34,
+          8
+        ],
+        "reward_encoding": 3
+      },
+      {
+        "event": 14,
+        "mask": 32,
+        "chest_index": 109,
+        "maps": [
+          "0xd4"
+        ],
+        "tile": [
+          24,
+          37
+        ],
+        "reward_encoding": 4
+      },
+      {
+        "event": 14,
+        "mask": 64,
+        "chest_index": 110,
+        "maps": [
+          "0xd4"
+        ],
+        "tile": [
+          13,
+          14
+        ],
+        "reward_encoding": 19
+      },
+      {
+        "event": 14,
+        "mask": 128,
+        "chest_index": 111,
+        "maps": [
+          "0xd4"
+        ],
+        "tile": [
+          24,
+          48
+        ],
+        "reward_encoding": 12311
+      },
+      {
+        "event": 15,
+        "mask": 128,
+        "chest_index": 119,
+        "maps": [
+          "0xdf"
+        ],
+        "tile": [
+          42,
+          28
+        ],
+        "reward_encoding": 16386
+      },
+      {
+        "event": 16,
+        "mask": 2,
+        "chest_index": 121,
+        "maps": [
+          "0xe5"
+        ],
+        "tile": [
+          34,
+          6
+        ],
+        "reward_encoding": 16396
+      },
+      {
+        "event": 16,
+        "mask": 4,
+        "chest_index": 122,
+        "maps": [
+          "0xe6"
+        ],
+        "tile": [
+          27,
+          49
+        ],
+        "reward_encoding": 47
+      },
+      {
+        "event": 16,
+        "mask": 8,
+        "chest_index": 123,
+        "maps": [
+          "0xe6"
+        ],
+        "tile": [
+          9,
+          47
+        ],
+        "reward_encoding": 4102
+      },
+      {
+        "event": 17,
+        "mask": 1,
+        "chest_index": 128,
+        "maps": [
+          "0xe9"
+        ],
+        "tile": [
+          19,
+          40
+        ],
+        "reward_encoding": 16396
+      },
+      {
+        "event": 17,
+        "mask": 2,
+        "chest_index": 129,
+        "maps": [
+          "0xe9"
+        ],
+        "tile": [
+          19,
+          41
+        ],
+        "reward_encoding": 16388
+      },
+      {
+        "event": 17,
+        "mask": 4,
+        "chest_index": 130,
+        "maps": [
+          "0xea"
+        ],
+        "tile": [
+          41,
+          40
+        ],
+        "reward_encoding": 15
+      },
+      {
+        "event": 17,
+        "mask": 8,
+        "chest_index": 131,
+        "maps": [
+          "0xeb"
+        ],
+        "tile": [
+          46,
+          21
+        ],
+        "reward_encoding": 35
+      },
+      {
+        "event": 19,
+        "mask": 8,
+        "chest_index": 147,
+        "maps": [
+          "0x103"
+        ],
+        "tile": [
+          62,
+          40
+        ],
+        "reward_encoding": 32968
+      },
+      {
+        "event": 19,
+        "mask": 16,
+        "chest_index": 148,
+        "maps": [
+          "0x103"
+        ],
+        "tile": [
+          62,
+          41
+        ],
+        "reward_encoding": 16389
+      },
+      {
+        "event": 27,
+        "mask": 1,
+        "chest_index": 208,
+        "maps": [
+          "0x158"
+        ],
+        "tile": [
+          4,
+          4
+        ],
+        "reward_encoding": 16389
+      }
+    ]
+  },
+  "ds_script_access_method": "Positive accesses from fully decoded DS function spans using the existing DS decoder; representative object/function plus alias count. These are operand-level references, not an all-branch control-flow proof or a Steam script audit.",
+  "ds_script_accesses": [
+    {
+      "event": 88,
+      "script": 42,
+      "offset": 1048,
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe",
+      "object_function": [
+        9,
+        1
+      ],
+      "function_alias_count": 2
+    },
+    {
+      "event": 88,
+      "script": 42,
+      "offset": 1093,
+      "mask": 32,
+      "kind": "set",
+      "script_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe",
+      "object_function": [
+        9,
+        1
+      ],
+      "function_alias_count": 2
+    },
+    {
+      "event": 88,
+      "script": 42,
+      "offset": 1219,
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe",
+      "object_function": [
+        11,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 411,
+      "script": 158,
+      "offset": 874,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "4e778e268d2f8032d6ba8fabf6cd6d7cc4b89708e64361e37dce7e5448e992bc",
+      "object_function": [
+        0,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 177,
+      "offset": 885,
+      "mask": 16,
+      "kind": "test",
+      "script_sha256": "ac9b718ce83d0e37d3f91c573cefbf0ba1a213559bb9fee03b6f421d69158de4",
+      "object_function": [
+        0,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 177,
+      "offset": 1721,
+      "mask": 16,
+      "kind": "test",
+      "script_sha256": "ac9b718ce83d0e37d3f91c573cefbf0ba1a213559bb9fee03b6f421d69158de4",
+      "object_function": [
+        13,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 177,
+      "offset": 1733,
+      "mask": 16,
+      "kind": "set",
+      "script_sha256": "ac9b718ce83d0e37d3f91c573cefbf0ba1a213559bb9fee03b6f421d69158de4",
+      "object_function": [
+        13,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 254,
+      "script": 179,
+      "offset": 1799,
+      "mask": 255,
+      "kind": "read",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 179,
+      "offset": 1815,
+      "mask": 8,
+      "kind": "clear",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 179,
+      "offset": 2015,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        0,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 254,
+      "script": 179,
+      "offset": 2030,
+      "mask": 255,
+      "kind": "read",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        0,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 254,
+      "script": 179,
+      "offset": 3718,
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        31,
+        2
+      ],
+      "function_alias_count": 14
+    },
+    {
+      "event": 255,
+      "script": 179,
+      "offset": 4456,
+      "mask": 8,
+      "kind": "clear",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        46,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 179,
+      "offset": 4463,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        46,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 255,
+      "script": 179,
+      "offset": 4482,
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        46,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 254,
+      "script": 179,
+      "offset": 4867,
+      "mask": 16,
+      "kind": "set",
+      "script_sha256": "901bb81748fb6771bb36267c03ad8714b0c03016658fe6a4100bad52fba35a37",
+      "object_function": [
+        52,
+        2
+      ],
+      "function_alias_count": 14
+    },
+    {
+      "event": 411,
+      "script": 331,
+      "offset": 387,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "088d3a9d49d02f4e1a0b132c4482db698e97bb37ee489b2d933cab4fec73674b",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 409,
+      "offset": 955,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+      "object_function": [
+        2,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 409,
+      "offset": 974,
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+      "object_function": [
+        2,
+        1
+      ],
+      "function_alias_count": 15
+    },
+    {
+      "event": 409,
+      "script": 409,
+      "offset": 2096,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+      "object_function": [
+        16,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 409,
+      "offset": 2127,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+      "object_function": [
+        17,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 408,
+      "script": 410,
+      "offset": 948,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b1782af04bb66632e256c26441be14b4f150cd3490219c105b50493ccbed1e02",
+      "object_function": [
+        9,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 408,
+      "script": 410,
+      "offset": 960,
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b1782af04bb66632e256c26441be14b4f150cd3490219c105b50493ccbed1e02",
+      "object_function": [
+        9,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 411,
+      "offset": 561,
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "eaadf9454aca9909d9ef4af013fbd723b05e575b2e131613e325a4f39872fb57",
+      "object_function": [
+        3,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 401,
+      "script": 411,
+      "offset": 564,
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "eaadf9454aca9909d9ef4af013fbd723b05e575b2e131613e325a4f39872fb57",
+      "object_function": [
+        3,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 401,
+      "script": 444,
+      "offset": 1190,
+      "mask": 1,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 444,
+      "offset": 1193,
+      "mask": 2,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 444,
+      "offset": 1196,
+      "mask": 4,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 411,
+      "script": 444,
+      "offset": 1205,
+      "mask": 4,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 444,
+      "offset": 1613,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        1,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 1618,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        1,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 444,
+      "offset": 1640,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        1,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 1659,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        1,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 444,
+      "offset": 1668,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        1,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 3932,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        25,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 444,
+      "offset": 3945,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        25,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 3963,
+      "mask": 64,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        25,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 401,
+      "script": 444,
+      "offset": 3966,
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        25,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 4216,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        29,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 444,
+      "offset": 4244,
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        29,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 444,
+      "offset": 4278,
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        29,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 4297,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        29,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 409,
+      "script": 444,
+      "offset": 4319,
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        29,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 400,
+      "script": 444,
+      "offset": 4340,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "object_function": [
+        30,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 925,
+      "mask": 1,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        1,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 1191,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        5,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1675,
+      "mask": 16,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        9,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1698,
+      "mask": 16,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        9,
+        1
+      ],
+      "function_alias_count": 15
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1705,
+      "mask": 16,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        10,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1728,
+      "mask": 16,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        10,
+        1
+      ],
+      "function_alias_count": 15
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1735,
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        11,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1758,
+      "mask": 32,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        11,
+        1
+      ],
+      "function_alias_count": 15
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1765,
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        12,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 445,
+      "offset": 1788,
+      "mask": 32,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        12,
+        1
+      ],
+      "function_alias_count": 15
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 1840,
+      "mask": 1,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        15,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 1916,
+      "mask": 1,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        15,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 1946,
+      "mask": 1,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        15,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 1964,
+      "mask": 1,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        15,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 1997,
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        16,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2006,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        16,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2082,
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        16,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2112,
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        16,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2130,
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        16,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2159,
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2168,
+      "mask": 4,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2224,
+      "mask": 4,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 411,
+      "script": 445,
+      "offset": 2232,
+      "mask": 4,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 411,
+      "script": 445,
+      "offset": 2239,
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2254,
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 401,
+      "script": 445,
+      "offset": 2272,
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        17,
+        3
+      ],
+      "function_alias_count": 13
+    },
+    {
+      "event": 411,
+      "script": 445,
+      "offset": 2400,
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        22,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 411,
+      "script": 445,
+      "offset": 2438,
+      "mask": 64,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "object_function": [
+        22,
+        1
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 447,
+      "offset": 100,
+      "mask": 32,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 447,
+      "offset": 103,
+      "mask": 16,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 448,
+      "offset": 100,
+      "mask": 32,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    },
+    {
+      "event": 400,
+      "script": 448,
+      "offset": 103,
+      "mask": 16,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "object_function": [
+        0,
+        0
+      ],
+      "function_alias_count": 1
+    }
+  ],
+  "implementation": {
+    "confirmed": [
+      "canonical.characters.*.next_level_exp (field meaning only; no arithmetic recomputation)",
+      "canonical.progress.story_state.cathedral_organ_passage_open (mask10 only)"
+    ],
+    "broad_character_story_confidence": "provisional",
+    "planner_ownership_changed": false,
+    "refusals_retained": [
+      "counter22..5C except existing5D/6C samples",
+      "mismatched field locals",
+      "NG+",
+      "vehicles",
+      "exclusive/unrepresentable state"
+    ],
+    "production_surface_changed": false,
+    "frozen_release_cases_changed": false,
+    "native_outputs_loaded": 0,
+    "base_commit": "c2ad1fab1d918788c7598114953d68faa0a4e122",
+    "branch": "t3/implement-steam-unknown-probe"
+  },
+  "reproduce": {
+    "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk",
+    "commands": [
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/inspect_saves.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/rom_events.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/chests.py",
+      "uv run --with capstone python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/exp_code.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/build_evidence.py"
+    ],
+    "scripts": [
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/inspect_saves.py",
+        "sha256": "4835e0ff66ad94b4067d83a8fa41e567bffe941e7af9c52b8400dfd811473d89"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/rom_events.py",
+        "sha256": "bf694b56869fc004270bbd4da035fd87ef98c5252165cbdb8e3d7bf82635b2b6"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/chests.py",
+        "sha256": "3802d718c92b0a48876e80a13b4143324e97d58c3b1660fbda74b7dc170aa69d"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/exp_code.py",
+        "sha256": "b4dc757ba6eb6172757d1f797a0eff33fd0eb72566e1884eff005c85c20516c7"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/build_evidence.py",
+        "sha256": "07264c4d23204191d5a1569597b5a835013433a8228d08ca056e63c3fb6de275"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/finalize_evidence.py",
+        "sha256": "0b416bc271967d018caa46b8cfc715ef0c107e147bd961cfbf20e7c64df583a5"
+      }
+    ],
+    "finalize_command": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/finalize_evidence.py"
+  },
+  "validation": {
+    "status": "All T0 commands exit0; both test suites100% line/branch coverage; release check1040/1040 passed and complete.",
+    "commands": {
+      "ruff": {
+        "exit_code": 0,
+        "seconds": 0.03,
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data"
+      },
+      "basedpyright": {
+        "exit_code": 0,
+        "seconds": 3.3,
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data"
+      },
+      "xenon": {
+        "exit_code": 0,
+        "seconds": 0.52,
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data"
+      },
+      "release-check": {
+        "exit_code": 0,
+        "seconds": 4.16,
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--local-data",
+          "/Users/auro/code/chrono_trigger_transfer/local-data",
+          "--output",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/release-check.json"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data"
+      },
+      "pytest-private": {
+        "exit_code": 0,
+        "seconds": 110.82,
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "passed": 4317,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "pytest-without-private": {
+        "exit_code": 0,
+        "seconds": 61.12,
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/nonexistent",
+        "passed": 3010,
+        "skipped": 1312,
+        "coverage_percent": 100
+      }
+    },
+    "release_check": {
+      "passed": true,
+      "complete": true,
+      "cases": {
+        "pass": 1040,
+        "fail": 0,
+        "unavailable": 0
+      },
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/release-check.json",
+      "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+    },
+    "logs": [
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/release-check.log",
+        "sha256": "3fd8239639de2f259e812ed6c5432aa56bf13c74595adbbf44db078075bda008"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/pytest-private.log",
+        "sha256": "381de52f3b1795f482d9d9f57e329be1421e611d3fa4bba6827dfeaed4dcb7f3"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/pytest-without-private.log",
+        "sha256": "e6fa4e73d1aabf284f4f0dc0449042b6a396432c947966fdac7fb55956d378fc"
+      }
+    ],
+    "check_results": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-unk/checks/check-results.json",
+      "sha256": "d244eefd5a2a19c27bfa45c993bc9023245ad7ca3d93f5e86a422898583a6bcd"
+    }
+  },
+  "evidence_sources": [
+    {
+      "path": "data/steam_m38e_validation.json",
+      "sha256": "0ca9e20a02337bcd58a88fbb42c6112238cfe4a9c5739133bb07f2997f6d4631"
+    },
+    {
+      "path": "data/character_rules.json",
+      "sha256": "5300573f232289a4a93e4ee1c29ae0113d85e4d5c19a7ba2616950f5ab87019c"
+    },
+    {
+      "path": "data/early_arc_native_controls.json",
+      "sha256": "27c617c20b26420e0292b11a70fc53f129f6dc50d6968cae784984ad70e9ef31"
+    },
+    {
+      "path": "data/fair_history_evidence.json",
+      "sha256": "31b87b292239ca6f049f9db8005debb16e687530b20f7f4e96fa8862cf136236"
+    },
+    {
+      "path": "data/rescue_treasure_evidence.json",
+      "sha256": "14264c6a30a820fe2613e260642106ea58e597f7beedc6b5dcb2385e047c7f1a"
+    },
+    {
+      "path": "data/trial_prison_evidence.json",
+      "sha256": "e0d5e11d00b21122eb0e6f5ade6184111399ac3bac48630eed6cf607079258e3"
+    },
+    {
+      "path": "data/ds_field_route_residue.json",
+      "sha256": "602b988e681dc34c8f9addb4b0e97060c035a54866f3d1d63c3d4c234204951f"
+    },
+    {
+      "path": "data/ds_world_mode_read_validation.json",
+      "sha256": "d797f67bca917a17328851dd72fec04a65f333257bf7bfbcf82789356744ccc0"
+    }
+  ]
+}

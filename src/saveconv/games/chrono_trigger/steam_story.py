@@ -56,6 +56,9 @@ def story_observations(data: bytes, delta: int, roster: int) -> dict[str, object
     return {
         "counter": data[0x201],
         "events": list(data[0x201:0x401]),
+        # Native same-counter organ action changes only FF&10; the rest of FF
+        # includes independent dungeon switches and remains provisional.
+        "cathedral_organ_passage_open": bool(data[0x300] & 0x10),
         "extended_script": list(data[0x1E66 + delta : 0x1EB6 + delta]),
         "era_mask": data[0x1E75 + delta],
         "reveal_mask": data[0x1EA3 + delta],

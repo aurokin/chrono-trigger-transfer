@@ -62,11 +62,16 @@ adapters read the files.
 ## Inputs
 
 The converter reads save files. One exception, decided by the user on October 25, 2026:
-Steam (PC) support may read the user's own `Chrono Trigger.exe` at run time to derive the
-save cipher tables, so no key material ships with the converter. Research may also analyze
-the executable's code, like ROM evidence (user decision, October 27). Key material is never
-committed, printed or logged, and no other game files are read. Steam play tests run on
-herb (the owner's Linux gaming box with Steam and Proton), also approved by the user.
+Steam (PC) support reads the user's own `Chrono Trigger.exe` at run time to derive the save
+cipher tables, so no key material ships with the converter. Steam play tests run on herb (the
+owner's Linux gaming box with Steam and Proton), also approved by the user.
+
+Research may analyze anything the user owns: ROMs, the executable's code, the Steam game's
+data files (for example its script resources) and saves. Printing, logging or sending this
+material to model providers during analysis is fine. The boundary is publication (user
+decision, October 27, 2026): never commit, push, ship or publish material the user does not
+own, such as ROM, executable or game-file bytes, key material or raw saves. Keep it under
+ignored `local-data/`; commit only derived findings, offsets, hashes and provenance.
 
 ## Hygiene
 

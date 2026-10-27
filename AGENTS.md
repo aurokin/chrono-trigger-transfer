@@ -42,7 +42,7 @@
 - Keep adapters, planners, writers, and direction orchestration separate.
 - Apply only explicit conversion-plan writes.
 - Use `schemas/` and `data/` as the machine-readable source of truth when possible.
-- Inputs are save files, plus one exception (user decision, Oct 25, 2026): Steam support may read the user's own `Chrono Trigger.exe` at run time to derive the save cipher tables, and research may analyze its code (user decision, Oct 27). Never ship, commit, print or log key material, and never read other game files.
+- Inputs: the converter reads save files, plus the user's own Steam `Chrono Trigger.exe` at run time to derive the save cipher tables (no key material ships). Research may analyze anything the user owns: ROMs, the executable, the Steam game's data files, saves. Printing, logging or sending this to model providers during analysis is fine. The boundary is publication (user decision, Oct 27, 2026): never commit, push, ship or publish material the user does not own (ROM/executable/game-file bytes, key material, raw saves); keep it under ignored `local-data/`.
 
 ## Process Rules
 

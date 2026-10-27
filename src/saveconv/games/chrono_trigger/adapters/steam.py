@@ -172,6 +172,7 @@ class SteamPayloadAdapter:
                 "canonical.progress.world": "provisional",
                 "canonical.progress.position": "provisional",
                 "canonical.progress.story_state": "provisional",
+                "canonical.progress.story_state.cathedral_organ_passage_open": "confirmed",
                 "canonical.progress.timer": "confirmed",
                 "canonical.resources.save_count": "unknown",
                 "native.events": "provisional",
@@ -193,7 +194,7 @@ class SteamPayloadAdapter:
                     "slot": slot_index,
                     "region": None,
                 },
-                "parser_version": "steam-m38c-v1",
+                "parser_version": "steam-m39a-v1",
                 "checksum_valid": None,
                 "warnings": [
                     "Experimental fields; most native semantics and general integrity unverified",

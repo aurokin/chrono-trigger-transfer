@@ -87,6 +87,42 @@ def test_reverse_all_character_fields_and_only_selected_slot() -> None:
     assert after[0x21E8:0x21EC] == after[0xD4C:0xD50]
 
 
+def test_magus_native_default_difference_is_carried_in_both_directions() -> None:
+    slot = source_slot()
+    start = ds.STATUS_BLOCK_OFFSET + 6 * ds.STATUS_BLOCK_SIZE
+    slot[start + ds.CHAR_LEVEL_OFFSET] = 37
+    slot[start + ds.CHAR_EXP_OFFSET : start + ds.CHAR_EXP_OFFSET + 4] = (97780).to_bytes(
+        4, "little"
+    )
+    slot[start + ds.CHAR_NEXT_LEVEL_EXP_OFFSET : start + ds.CHAR_NEXT_LEVEL_EXP_OFFSET + 2] = (
+        9200
+    ).to_bytes(2, "little")
+    original = source(slot)
+    _, steam = convert_ds_to_steam(original, template())
+    assert (
+        SteamPayloadAdapter()
+        .extract_ir(SteamPayloadAdapter().parse(steam))
+        .canonical["characters"]["Magus"]
+        .get("next_level_exp")
+        == 9200
+    )
+    native_steam = bytearray(steam)
+    native_steam[0x674:0x676] = (7940).to_bytes(2, "little")
+    _, result = convert_steam_to_ds(bytes(native_steam), original)
+    character = (
+        ds.DsSaveAdapter()
+        .extract_ir(ds.DsSaveAdapter().parse(result), 0)
+        .canonical["characters"]["Magus"]
+    )
+    assert (character.get("level"), character.get("exp"), character.get("next_level_exp")) == (
+        37,
+        97780,
+        7940,
+    )
+    _, returned = convert_ds_to_steam(result, steam)
+    assert returned == native_steam
+
+
 @pytest.mark.parametrize("source_index,target_index", [(-1, 0), (21, 0), (0, -1), (0, 3)])
 def test_reverse_refuses_invalid_slot_identity(source_index: int, target_index: int) -> None:
     _, steam = convert_ds_to_steam(source(), template())

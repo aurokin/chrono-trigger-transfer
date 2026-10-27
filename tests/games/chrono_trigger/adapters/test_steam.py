@@ -112,6 +112,39 @@ def test_player_state_candidates() -> None:
     }
 
 
+@pytest.mark.parametrize("epoch", ["Epoch", "Renamed"])
+@pytest.mark.parametrize("event, opened", [(0, False), (8, False), (0x10, True), (0x1E, True)])
+def test_organ_observation_distinguishes_passage_from_other_switches(
+    epoch: str, event: int, opened: bool
+) -> None:
+    raw = bytearray(generated_payload(epoch))
+    raw[0x300] = event
+    ir = ADAPTER.extract_ir(ADAPTER.parse(bytes(raw)))
+    story = ir.canonical["progress"]["story_state"]
+    assert story is not None
+    assert story["cathedral_organ_passage_open"] is opened
+    path = "canonical.progress.story_state.cathedral_organ_passage_open"
+    assert ir.confidence[path] == "confirmed"
+    assert ir.confidence["canonical.progress.story_state"] == "provisional"
+    assert ir.confidence["native.events"] == "provisional"
+
+
+@pytest.mark.parametrize("remaining", [7940, 9200])
+def test_native_next_exp_values_remain_stored_state(remaining: int) -> None:
+    raw = bytearray(generated_payload())
+    raw[0x655] = 37
+    raw[0x674:0x676] = remaining.to_bytes(2, "little")
+    payload = ADAPTER.parse(bytes(raw))
+    ir = ADAPTER.extract_ir(payload)
+    assert ir.canonical["characters"]["Magus"].get("next_level_exp") == remaining
+    for name in ("Crono", "Marle", "Lucca", "Robo", "Frog", "Ayla", "Magus"):
+        path = f"canonical.characters.{name}.next_level_exp"
+        field = next(field for field in payload.fields if field.path == path)
+        assert field.confidence == ir.confidence[path] == "confirmed"
+        assert field.evidence == "data/steam_unknowns.json#magus"
+        assert ir.confidence[f"canonical.characters.{name}.exp"] == "provisional"
+
+
 @pytest.mark.parametrize("epoch", ["Epoch", "時の翼あ"])
 @pytest.mark.parametrize("gold, seconds", [(0, 0), (65540, 65530), (0xFFFFFF, 0xFFFFFF)])
 def test_resource_writes_preserve_independent_upper_bytes(
@@ -226,6 +259,12 @@ def test_bounded_edits_preserve_every_other_byte_and_dynamic_names() -> None:
     "write, message",
     [
         (replace(hp_write(), field="canonical.resources.save_count"), "ownership"),
+        (
+            replace(
+                hp_write(), field="canonical.progress.story_state.cathedral_organ_passage_open"
+            ),
+            "ownership",
+        ),
         (replace(hp_write(), space="file"), "ownership"),
         (replace(hp_write(), offset=0x437), "boundary"),
         (replace(hp_write(), length=1), "boundary"),

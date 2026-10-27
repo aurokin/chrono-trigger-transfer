@@ -16,6 +16,7 @@ PROFILE_ID = "chrono_trigger.steam.payload_experimental"
 OWNERSHIP = "steam_payload_experimental"
 EVIDENCE = "data/steam_adapter_validation.json#field_map"
 RESOURCE_EVIDENCE = "data/steam_m38b_validation.json#resources"
+PROGRESSION_EVIDENCE = "data/steam_unknowns.json#magus"
 
 CHARACTER_SCALARS = {
     "tech_flags": (3, 1),
@@ -82,7 +83,16 @@ def numeric_fields(roster_offset: int) -> tuple[SteamField, ...]:
         start = 0x430 + index * 0x58
         prefix = f"canonical.characters.{name}"
         for key, (offset, size) in CHARACTER_SCALARS.items():
-            fields.append(SteamField(f"{prefix}.{key}", start + offset, size, f"u{size * 8}le"))
+            fields.append(
+                SteamField(
+                    f"{prefix}.{key}",
+                    start + offset,
+                    size,
+                    f"u{size * 8}le",
+                    PROGRESSION_EVIDENCE if key == "next_level_exp" else EVIDENCE,
+                    "confirmed" if key == "next_level_exp" else "provisional",
+                )
+            )
         for key, offset in STAT_FIELDS.items():
             fields.append(SteamField(f"{prefix}.stats.{key}", start + offset, 1, "u8le"))
         for key, offset in EQUIPMENT_FIELDS.items():

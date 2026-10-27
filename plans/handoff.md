@@ -54,8 +54,8 @@ under 80 lines. Dated handoffs from before the process change are in
    accepted; `docs/implementation/steam-native-validation.md`). M38 part A merged (offline
    adapter, bounded writer, not in the release surface) and part B (gold/time fields, more
    write families accepted natively), C (early DS → Steam played on herb) and D (Steam → DS,
-   5D/6C, exact-export sidecar; `steam-m38d-validation.md`) merged. In flight: M38E (offline:
-   played-return, vehicles, NG+ gates) and M39A (natural Steam corpus play on herb). Herb Steam stays
+   5D/6C, exact-export sidecar) and E (played-return guards, vehicle map; NG+/vehicles still
+   refused; `steam-m38e-validation.md`) merged. In flight: M39A (natural Steam corpus on herb). Herb Steam stays
    offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen

@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "milestone": "M39B",
+  "date": "2026-10-27",
+  "status": "partial checkpoint; only magic 4D and Medina 4E qualify. Assigned later campaign and converted-output native checks incomplete.",
+  "question": "STEAM-M39B in plans/playthroughs.md",
+  "branch": "t3/steam-m39b-test",
+  "base_commit": "e84ca02f603d68bf4c041db31693502829ba39e9",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39b",
+  "remote_evidence_root": "herb:~/workspace/ct-m37/m39b-20261027/",
+  "source": {
+    "milestone": "M39A",
+    "snapshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/eot4c-recruits.tar.gz",
+      "sha256": "54e3103954d31b01f75e2295f4793d6e8f63c32c73879fcfc303fb9a79b50a6c"
+    },
+    "file": "save_00.bin",
+    "sha256": "df928133e94bc9c777c22476ddb1ec384fb0c334279518fbe2966ef7e89dca16",
+    "history": "Same natural first-cycle game; exact native seed restored after pre-test backup. No save edits or converted output installed."
+  },
+  "run": {
+    "actions": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/actions.jsonl",
+      "sha256": "55d4a68fcd6d08792a0f2357f77cd0027c53e4b9331f6a22ceaef780b83d36e1"
+    },
+    "steam_original_pid": 98468,
+    "pretest_offline_cloud_on": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/pretest-steam.png",
+      "sha256": "82e8826b31fbc3f6a402f1a5af044c3f48e5212ea7592fcc3b3fa57bab935bbb"
+    },
+    "settings": "No display/KDE/CRT or game settings changed. Controls inspected read-only; Movement Run.",
+    "payload_boundary": "Only save files and the approved Chrono Trigger.exe read; cipher derived in memory without printing, logging or recording key material. Owned SNES ROM collision map read as navigation reference. No other Steam game files read."
+  },
+  "coverage": {
+    "qualified_point_ids": [
+      "eot4d-magic",
+      "medina4e-world"
+    ],
+    "qualified_points": 2,
+    "semantic_comparisons": 3244,
+    "classification_counts": {
+      "matched state": 2917,
+      "player variance": 276,
+      "DS-only": 0,
+      "unknown": 51
+    },
+    "experimental_attempts": 4,
+    "plans_admitted": 0,
+    "refusals": 4,
+    "converted_outputs_installed_or_played": 0,
+    "new_DS_runtime_sessions": 0,
+    "same_counter_same_party_pairs": 2,
+    "same_save_kind_pairs": 1,
+    "fresh_Steam_reload_scope": "Both qualified manual saves, field and menu; no whole-payload runtime comparison."
+  },
+  "findings": [
+    {
+      "severity": "scope limitation",
+      "finding": "Both directions refuse all new checkpoints at 4D/4E. Existing early/5D/6C gate prevents the requested converted-output native play from these points. No gate/source change requested solely from these refusals.",
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39b/eot4d-magic-comparison.json",
+          "sha256": "05553880eb954721517630b0655dd4c64cfa541cfa531dcec2f9c2948ebf48bb"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39b/medina4e-world-comparison.json",
+          "sha256": "8dc3a734f94b5b1ebf59c13e8a570cac829a3297d71fbade916df04f48af0589"
+        }
+      ]
+    },
+    {
+      "severity": "qualification limitation",
+      "finding": "Medina world4E and DS Heckran field4E differ in save context, dungeon progress and independent history; equal counter/party do not establish load portability or matched-history parity."
+    },
+    {
+      "severity": "unknowns retained",
+      "finding": "Every residual is enumerated. Native Magus initialization is player variance with prior executable evidence; remaining event/history/extended-script residuals remain unknown. No converter defect established."
+    },
+    {
+      "severity": "navigation diagnostic",
+      "finding": "Native bookmark/Resume attempts returned to map entrances or the EOT save-point area rather than the diagnostic coordinate. Bookmark previews also retained earlier displayed resources. Cause and full serialization behavior unestablished; none qualify as corpus evidence.",
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39b/cave-bookmark.png",
+          "sha256": "7f69fb29b3a87f261d6552f287e756fd69b53b28d3d15bb2680400a3c719fc9b"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39b/cave-resume.png",
+          "sha256": "95b03d55ce4d311b3ec51c85dc65aa2d26ebc9545fd83bdcdd2508b437e24cb7"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39b/gate-bookmark-title.png",
+          "sha256": "5f8225315a04ba768008e99146a84bf04762b303f44090fcab7a60dbe30f47aa"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39b/medina-pillar.png",
+          "sha256": "fc9429ae4e32b6ea0e7a10f30581d3099243b312a4166f9d547552255e813845"
+        }
+      ]
+    }
+  ],
+  "gameplay": {
+    "qualified": "Magic ceremony after corrected clockwise laps; optional Spekkio fight declined. Gaspar post-grant talk, native spring heal, Medina pillar and friendly residence exit.",
+    "exploratory": "Heckran Cave entrance Underlings, three Octoblobs, two cave enemies, three slimes and a four-enemy group won with ordinary input; no observed KO/game over. Lightning, Ice, Fire, Aura and Antipode used. Loot/navigation/auto-mode timing attempts retained.",
+    "last_displayed_state": {
+      "menu": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39b/final-cave-menu.png",
+        "sha256": "d8c8654f6b42bfe351a14092abbf19743d622bcc17a8eac208920f77c9aafe43"
+      },
+      "party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "levels": [
+        11,
+        11,
+        11
+      ],
+      "hp": [
+        52,
+        99,
+        89
+      ],
+      "max_hp": [
+        202,
+        175,
+        192
+      ],
+      "mp": [
+        13,
+        21,
+        20
+      ],
+      "gold": 2432,
+      "time": "11:35",
+      "status": "Exploratory only, unsaved as a qualified world/save-point checkpoint."
+    },
+    "operator_limitations": [
+      "Failed Spekkio laps and many navigation misses retained.",
+      "Native auto battle was toggled during a menu attempt near a battle transition, then disabled; idle intervals caused damage.",
+      "Navigation bookmarks/Resume diagnostics are excluded; their map-entry reloads mean exploratory battle history is not one uninterrupted replay.",
+      "Same-counter Medina pair is mixed world/field. No new DS runtime/reload was performed.",
+      "Native cave water route was not resolved to a qualified save point before this partial stop."
+    ]
+  },
+  "excluded_snapshots": {
+    "ids": [
+      "cave-current-position",
+      "final-cave-diagnostic",
+      "gate-position-diagnostic",
+      "heckran-navigation-diagnostic",
+      "river-entry-diagnostic"
+    ],
+    "policy": "All retained privately. Navigation/bookmark/current-folder snapshots and unverified UI attempts are not corpus checkpoints. In particular final-cave-diagnostic manual save_00 remains the qualified Medina save; it does not capture the displayed cave progression."
+  },
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png",
+    "verification": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/herb-final/cleanup-verification.json",
+      "sha256": "251a8ff45e64adc66544720d073c0b93aebafbd47b5741d9c2a6c27f49344d9c"
+    },
+    "cloud_offline_screenshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/cleanup-final.png",
+      "sha256": "93f60fbbe7d4fb9ccacbb904a4791524021813527f6afdc922645ffd17eac8ce"
+    },
+    "retained_test_saves": "local-data/runtime-probe/pending-20261025/steam-m39b/herb-final/test-save-folder-final",
+    "restore_scope": "Whole prefix Windows user tree; file hashes, sizes, modes, types and symlink targets. Test saves and app userdata moved outside the prefix; Steam never restarted or switched online."
+  },
+  "resume": {
+    "last_qualified_point": "medina4e-world",
+    "snapshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+      "sha256": "6df76a287b52514827ea1e6f51749f1fd59c3d820c85fe053ae288c61ee0eea1"
+    },
+    "manual_file": "save_00.bin",
+    "container_sha256": "2158c81d11ceb0c40caa6eeec9625078d01b94ef2779bb7619140ab312992dfb",
+    "counter": "0x4e",
+    "map": "0x1f0",
+    "position": {
+      "x": 116,
+      "y": 47
+    },
+    "display": {
+      "active_party": [
+        "Crono",
+        "Marle",
+        "Lucca"
+      ],
+      "characters": {
+        "Crono": {
+          "level": 11,
+          "current_hp": 202,
+          "max_hp": 202,
+          "current_mp": 28,
+          "max_mp": 28
+        },
+        "Marle": {
+          "level": 11,
+          "current_hp": 175,
+          "max_hp": 175,
+          "current_mp": 32,
+          "max_mp": 32
+        },
+        "Lucca": {
+          "level": 10,
+          "current_hp": 179,
+          "max_hp": 179,
+          "current_mp": 30,
+          "max_mp": 30
+        }
+      },
+      "gold": 1587,
+      "ui_time_hhmm": "10:58",
+      "timer_seconds": 39489,
+      "map_id": "0x1f0",
+      "position": {
+        "x": 116,
+        "y": 47
+      }
+    },
+    "steps": [
+      "Verify herb authorization, existing Steam OFFLINE/Cloud ON, and absence of another game; stop on any sign-in/update/online prompt.",
+      "Create a fresh evidence directory and back up the complete prefix-user tree; verify current baseline against the original 5378581e...ef7ff2f archive.",
+      "Restore snapshots/medina4e-world.tar.gz into the Chrono Trigger save folder after backup. Launch through the existing client; Load Game, manual slot1, Yes. Do not use Resume or diagnostic folders as the qualified source.",
+      "At Medina world (116,47), C/M/L levels11/11/10, 1587G,10:58, full active HP/MP. Go south around the residence, west over the narrow land route, then north into Heckran Cave. No cave battles are part of this manual save.",
+      "Win cave encounters with magic; pause between decisions. The cave river is map49; the DS save-point control is at(22,37). Main boss entrance is map48 at(7,27); reaching it does not itself qualify a save. Obtain a normal field save, freeze and fresh-reload before adding it.",
+      "Continue Heckran, Zenan/Zombor and Tata5D; attempt admitted conversions at5D in both directions, play and fresh-reload them. Continue6C/88/BD and observe Epoch V1/V2 only when naturally reached."
+    ]
+  },
+  "not_verified": [
+    "Heckran victory,5D,6C,88,BD or later Steam campaign/recruits/Frog/Masamune/Magus/Epoch",
+    "At least two native converted outputs (one each direction) from this stretch",
+    "New DS fresh-process control loads at4D/4E",
+    "Whole-payload parity, residual history/opaque locals, NG+, vehiclesV1/V2, unowned globals/container semantics",
+    "Steam online Cloud sync or the owner session on haste"
+  ],
+  "validation": {
+    "status": "All T0 checks exit0; independent evidence audit passed.",
+    "exit_codes": {
+      "ruff": 0,
+      "basedpyright": 0,
+      "xenon": 0,
+      "pytest-private": 0,
+      "pytest-without-private": 0
+    },
+    "pytest_private": {
+      "passed": 4317,
+      "skipped": 5,
+      "seconds": 105.46,
+      "line_branch_coverage_percent": 100,
+      "data_root": "/Users/auro/code/chrono_trigger_transfer/local-data"
+    },
+    "pytest_without_private": {
+      "passed": 3010,
+      "skipped": 1312,
+      "seconds": 59.1,
+      "line_branch_coverage_percent": 100,
+      "data_root": "/nonexistent"
+    },
+    "logs": [
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39b/checks-20261027-partial/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39b/checks-20261027-partial/pytest-private.log",
+        "sha256": "61d589c0bef3ff33a3ff34f38d064eed06b3f09de743b6958d2b061db8e9cf51"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39b/checks-20261027-partial/pytest-without-private.log",
+        "sha256": "e3d48ee731dcd1141bc594a7b1a6a7d9d0b8d6c7fe96ff642842873d0f5cd701"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39b/checks-20261027-partial/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39b/checks-20261027-partial/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "check_results": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/checks-20261027-partial/check-results.json",
+      "sha256": "6d40c8ca92c1451c49a2a988a57cc181f437c5251e3dae059d8a0caab97589d6"
+    },
+    "audit": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/audit-result.json",
+      "sha256": "db307e3f24a8569284e0dac907b62a778a3308ad7d59ee0ad2798e4f75097481"
+    },
+    "audit_script": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/audit.py",
+      "sha256": "506673a7e980bc1f6a8e9afbab27343d4460b91246c04cb24349e439fdf0d53c"
+    },
+    "comparison_script": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/compare.py",
+      "sha256": "fc052a277b473c602d061b427e94db73f64d41b5ef500ff145ee65d8efaced57"
+    },
+    "record_builder": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39b/build_record.py",
+      "sha256": "ccf81cca5eeccdc7c5b51cfd48a3e0c7233863228b420f235925efb8dff2810f"
+    },
+    "conversion_code_changed": false,
+    "release_check": "Not run: no conversion code changed."
+  }
+}

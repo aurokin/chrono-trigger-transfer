@@ -606,3 +606,33 @@ all test saves to retained evidence, restore baseline hashes, stop only owned
 game/input processes. DS ports 55960–55969. Scratch: main-checkout ignored
 `local-data/runtime-probe/pending-20261025/steam-m39c/`, herb
 `~/workspace/ct-m37/m39c-20261027/`.
+
+## STEAM-CHK — integrated native acceptance (October 27)
+
+Question: do the fourteen ordered checks in `data/steam_integration.json#native_checks`
+pass with the integrated experimental converter? Begin with the four regenerated
+M38E played returns (same logical hashes), inspect menus/names/resources, traverse
+an established consumer, save and load in a fresh process. Then attempt each
+remaining checklist row in order, keeping all story/local/cycle guards and recording
+missing native acquisition prerequisites separately from failures. Include default
+manual-slot selection/common, gear stat recomputation, Arena guard, and observable
+vehicle/late/NG+ preconditions. Each newly converted output needs its own native
+load, consumer, save and fresh reload before it qualifies.
+
+Evidence: main-checkout ignored `pending-20261025/steam-chk/`, herb
+`~/workspace/ct-m37/chk-20261027/`; only DS ports 55960–55969. Full prefix backup
+must match `5378581e…ef7ff2f`, Steam remains OFFLINE and Cloud ON; stop on any
+sign-in/update/online prompt. Move all test saves into evidence, restore the prefix
+hash-exactly and close only owned runtimes. A refusal never authorizes a bypass.
+
+Answer STEAM-CHK: **partial native qualification**. All four regenerated played
+returns and both `4D→Medina 4E` directions passed native consumer/save/fresh reload.
+The common/default helper incorrectly admitted Resume index 20 for a manual menu;
+fixed to `0..19` with a regression test and native mode-1/common-20/default-0 proof.
+Copied serializer controls establish zero/missing metadata behavior, `3↔20` file
+mapping and native timestamp collapse. Native Padded Vest equip/save/fresh reload
+and level/reserve progression remain bounded cases. Remaining checklist consumers
+are explicitly partial, not run, or missing admitted native controls; no gates
+widened. See [validation](../docs/implementation/steam-native-checks-validation.md)
+and [fourteen-row record](../data/steam_native_checks.json). Herb restored to the
+original full-prefix hash, Steam stayed OFFLINE/Cloud ON; only owned runtimes used.

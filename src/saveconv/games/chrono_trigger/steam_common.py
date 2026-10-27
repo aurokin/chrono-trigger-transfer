@@ -22,11 +22,11 @@ class SteamCommon:
         return int.from_bytes(self.container.payload[17:21], "big")
 
     def default_slot(self, menu_mode: int, volatile_index: int) -> int:
-        """Mirror 613B22's menu-mode dispatch; common alone is not the default."""
+        """Mirror 613B22's manual-menu dispatch, excluding Resume index 20."""
         if menu_mode not in range(6):
             raise ValueError("Unknown Steam save menu mode")
         index = self.last_selected_slot if menu_mode == 1 else volatile_index
-        return 0 if menu_mode in (2, 3) or not 0 <= index < 21 else index
+        return 0 if menu_mode in (2, 3) or not 0 <= index < 20 else index
 
 
 def decode_common(raw: bytes, cipher: SteamCipher) -> SteamCommon:

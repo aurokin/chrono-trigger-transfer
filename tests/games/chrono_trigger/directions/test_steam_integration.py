@@ -18,7 +18,7 @@ from saveconv.games.chrono_trigger.adapters.steam_container import SteamCipher, 
 from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
 from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
 from saveconv.games.chrono_trigger.ds_names import encode_name
-from saveconv.games.chrono_trigger.steam_common import decode_common, slot_filename
+from saveconv.games.chrono_trigger.steam_common import SteamCommon, decode_common, slot_filename
 from saveconv.games.chrono_trigger.steam_cycle import initial_ng_plus_candidate, require_first_cycle
 from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
 from saveconv.games.chrono_trigger.steam_masks import EXTENDED_MASKS
@@ -79,7 +79,7 @@ def test_common_prefix_endian_boolean_default_dispatch_and_opaque_preservation()
     assert common.container == container
     assert common.new_game_plus_unlocked and common.ending_gallery_mask == 0x01234567
     assert common.last_selected_slot == 20
-    assert [common.default_slot(mode, 3) for mode in range(6)] == [3, 20, 0, 0, 3, 3]
+    assert [common.default_slot(mode, 3) for mode in range(6)] == [3, 0, 0, 0, 3, 3]
     assert common.default_slot(0, 21) == common.default_slot(5, -1) == 0
     body[2], body[3] = 0, 255
     invalid_index = replace(container, payload=bytes(body))
@@ -98,6 +98,18 @@ def test_common_prefix_endian_boolean_default_dispatch_and_opaque_preservation()
     for index in (-1, 21):
         with pytest.raises(ValueError, match="internal slot"):
             slot_filename(index)
+
+
+@pytest.mark.parametrize("index,expected", [(19, 19), (20, 0)])
+def test_manual_menu_default_excludes_resume(index: int, expected: int) -> None:
+    body = bytearray(27)
+    body[3] = index
+    common = SteamCommon(SteamContainer(bytes(body), b"", bytes(8)))
+    assert common.default_slot(1, 4) == expected
+    for mode in (0, 4, 5):
+        assert common.default_slot(mode, index) == expected
+    for mode in (2, 3):
+        assert common.default_slot(mode, index) == 0
 
 
 def test_full_identity_maps_match_reviewed_ids_in_both_directions() -> None:

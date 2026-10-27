@@ -46,21 +46,13 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
 1. **1.0.0 released Oct 26** (user approved): tag `v1.0.0` on `9ff9a70`, GitHub release with
    wheel and sdist (private repo; no package index upload). CI green on all platforms (run
    40390046434); release check 1,040/1,040; RCA found no blockers. Live page = same code.
-2. Steam: M37 closed Oct 26 (native controls on herb, Steam offline; no-op and HP edit
-   accepted; `docs/implementation/steam-native-validation.md`). M38 part A merged (offline
-   adapter, bounded writer, not in the release surface) and part B (gold/time fields, more
-   write families accepted natively), C (early DS → Steam played on herb) and D (Steam → DS,
-   5D/6C, exact-export sidecar) and E (played-return guards, vehicle map; NG+/vehicles still
-   refused) merged. M39A: natural Steam corpus through `4C` (21 saves, DS-paired; herb restored).
-   STEAM-UNK explained 228 of 258 unknowns; STEAM-NAT played six converted outputs and
-   played returns natively. M39B partial: native 4D/4E; resume from the Medina save
-   (`steam-m39b-validation.md`). PRISON2 resolved the last 30 from Steam scripts. Oct 27
-   swarm (`docs/research/steam-*.md`) + SW-INT integrated into the experimental converter
-   (`steam-integration-validation.md`; 14 ordered herb checks). M39C: natural Steam corpus to
-   Tata `5D`, both 5D conversions played (`steam-m39c-validation.md` has resume steps).
-   STEAM-CHK/ARCH: 7 more outputs and D5 Epoch round trips pass natively; NG+ needs latch/count
-   mapping, late Steam→DS save-disable at B4, late field locals, Arena prerequisites. Herb Steam stays
-   offline while Control plays on haste; never restart or sign out the client there.
+2. Steam (experimental, not in CLI/browser): M37 closed; M38 parts A–E and the Oct 27 swarm
+   integration merged (`steam-integration-validation.md`); natural corpus to Tata `5D`
+   (`steam-m39c-validation.md` has resume steps); converted outputs, played returns and D5 Epoch
+   round trips pass natively (`steam-{native-conversions,native-checks,archive-native}-validation.md`).
+   Open: NG+ latch/count mapping, late Steam → DS save-disable at B4, late field locals, Arena
+   prerequisites, Cloud import (M40), M41. Herb Steam stays offline (Control on haste); never
+   restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

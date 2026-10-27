@@ -1,0 +1,2458 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-PRISON",
+  "date": "2026-10-27",
+  "status": "Offline code evidence narrows DS meanings and confirms a platform-specific opcode31 implementation; all30 Steam branch residuals remain unresolved and existing experimental gates stay unchanged.",
+  "base_commit": "e84ca02f603d68bf4c041db31693502829ba39e9",
+  "branch": "t3/implement-steam-prison-brief",
+  "decision": {
+    "equivalent_residuals_proven": 0,
+    "platform_specific_residuals_proven": 0,
+    "still_unknown_residuals": 30,
+    "planner_ownership_changed": false,
+    "counter_gates_changed": false,
+    "conversion_code_changed": false,
+    "frozen_release_cases_changed": false,
+    "new_native_outputs_loaded": 0
+  },
+  "input_scope": {
+    "pairs": 21,
+    "steam_archives": 44,
+    "checksum_valid_ds_corpus_slots": 82,
+    "hashes_reverified": true,
+    "executable_build": 11890051,
+    "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "steam_game_files_read": [
+      "Chrono Trigger.exe"
+    ],
+    "steam_other_inputs": "Save containers in retained snapshots and archived saves; no other Steam game files read.",
+    "corpus_scope": "Independent native routes, plus community archives without new native provenance. Correlation is not causal equivalence."
+  },
+  "fields": {
+    "0x190": {
+      "residuals": 10,
+      "differing_masks": [
+        32,
+        112
+      ],
+      "classification": "still_unknown_on_Steam",
+      "DS_meaning": "Bits10/20 are paired object-interaction state in script1BD objects9/10 and11/12; their initializers test the bit and their interaction functions set it then call object7 functions9/10. Scripts1BF/1C0 object0 initialization clear both. Bit40 is script1BC object25 route/actor state, set together with191&08 and199&40; objects1/25/29/30 consume it. Precise player-visible names are not assigned without tracing those object calls.",
+      "Steam_evidence": "Script opcode65/66/16 bank/index handling and payload mapping match for these valid operands; native office2e -> office2e-silver-v2 changes27 ->07, a20 clear. A direct engine reader at55F103 tests190&04 on map47, proving a prison consumer but not parity for the differing bits10/20/40.",
+      "decision": "Keep all differing bits exact; no field discard, normalization or ownership/gate expansion. External Steam script bodies are not in the allowed executable input."
+    },
+    "0x191": {
+      "residuals": 10,
+      "differing_masks": [
+        6,
+        13
+      ],
+      "classification": "still_unknown_on_Steam",
+      "DS_meaning": "Bits01/02/04 track script1BD objects15/16/17, separately from their19B loot flags; initialization and interaction paths consume/set them, while script1BC object0 clears all three at4A6/4A9/4AC. Bit08 belongs to script1BC object25 route state, set atF7E and consumed by objects1/25. Initialization/interaction consumers are established at script level; no exact knockout/kill claim.",
+      "Steam_evidence": "Native office interval C6 ->C0 clears bits02/04, consistent with a map-entry reset without proving the actual Steam script. Direct map48 engine readers/writers at55F410/4CE and55F4D8/596 use191&40/80, corroborating other bits in this byte; these are not the residual masks.",
+      "decision": "Preserve; guard retained. Direct evidence for bits40/80 must not be generalized to bits01/02/04/08."
+    },
+    "0x199": {
+      "residuals": 9,
+      "differing_masks": [
+        10
+      ],
+      "classification": "still_unknown_on_Steam",
+      "DS_meaning": "Bit02 controls script199 object2 initial presence/interaction and objects16/17; object2 fn1/2 sets it at3CE. Bit08 controls script1BC object29 state: initialization tests it at1094, interaction sets it at10B6, and fn3/4 at10DF. The latter branch also sets40. These are separate persistent interactions, not a homogeneous scratch byte.",
+      "Steam_evidence": "Paired later Steam24 versus DS2E differs at02/08. Steam archives contain3A/3E/BE, so both differing bits are representable in Steam saves. Generic VM and serialization map indices unchanged; specific Steam scripts and causal histories remain unverified.",
+      "decision": "Preserve; no forced bit additions/removals or gate change."
+    },
+    "0x058": {
+      "residuals": 1,
+      "differing_masks": [
+        32
+      ],
+      "classification": "still_unknown_on_Steam",
+      "DS_meaning": "Factory Crane Room script2A object9 fn1/2 tests20 at418; local06==08 at440 takes the branch setting20 at445. Object11 initializer tests20 at4C3 before opcode91. Bit40 has a distinct test/path.",
+      "Steam_evidence": "eot4c-recruits Steam05 versus DS25; archives include65/E5 with20 set. Shared opcode semantics and representability do not prove the Steam crane command sequence or its consumer.",
+      "decision": "Keep exact source history under existing experimental gates; do not set20 merely because the Factory was completed."
+    }
+  },
+  "reproduced_residuals": [
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 39,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 32
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 198,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 6
+    },
+    {
+      "point": "future33",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "future33",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "future33",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 112
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 13
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 10
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.88",
+      "steam": 5,
+      "ds": 37,
+      "reason": "different history or encoding; same counter alone does not establish equivalence",
+      "xor": 32
+    }
+  ],
+  "ds_access_method": {
+    "recognized_commands": [
+      "16 test",
+      "53/54 read",
+      "56 write immediate",
+      "58/59 write local",
+      "65 set bit",
+      "66 clear bit"
+    ],
+    "boundary_rule": "Existing DS decoder; only functions whose complete function-table interval decodes without unknown/overrun are scanned. Shared function pointers retain all aliases. Command-level scan is not an exhaustive data-flow proof; indexed or other memory-writing opcodes may add accesses.",
+    "all_target_accesses": 163,
+    "scripts": 14,
+    "differing_mask_accesses": 55
+  },
+  "ds_differing_mask_accesses": [
+    {
+      "event": "0x058",
+      "script": "0x02A",
+      "offset": "0x418",
+      "object_functions": [
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe"
+    },
+    {
+      "event": "0x058",
+      "script": "0x02A",
+      "offset": "0x445",
+      "object_functions": [
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "mask": 32,
+      "kind": "set",
+      "script_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe"
+    },
+    {
+      "event": "0x058",
+      "script": "0x02A",
+      "offset": "0x4C3",
+      "object_functions": [
+        [
+          11,
+          0
+        ]
+      ],
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe"
+    },
+    {
+      "event": "0x199",
+      "script": "0x199",
+      "offset": "0x3BB",
+      "object_functions": [
+        [
+          2,
+          0
+        ]
+      ],
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a"
+    },
+    {
+      "event": "0x199",
+      "script": "0x199",
+      "offset": "0x3CE",
+      "object_functions": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ]
+      ],
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a"
+    },
+    {
+      "event": "0x199",
+      "script": "0x199",
+      "offset": "0x830",
+      "object_functions": [
+        [
+          16,
+          0
+        ]
+      ],
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a"
+    },
+    {
+      "event": "0x199",
+      "script": "0x199",
+      "offset": "0x84F",
+      "object_functions": [
+        [
+          17,
+          0
+        ]
+      ],
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a"
+    },
+    {
+      "event": "0x191",
+      "script": "0x19B",
+      "offset": "0x231",
+      "object_functions": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          3,
+          15
+        ]
+      ],
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "eaadf9454aca9909d9ef4af013fbd723b05e575b2e131613e325a4f39872fb57"
+    },
+    {
+      "event": "0x191",
+      "script": "0x19B",
+      "offset": "0x234",
+      "object_functions": [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          3,
+          15
+        ]
+      ],
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "eaadf9454aca9909d9ef4af013fbd723b05e575b2e131613e325a4f39872fb57"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BC",
+      "offset": "0x4A6",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 1,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BC",
+      "offset": "0x4A9",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 2,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BC",
+      "offset": "0x4AC",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 4,
+      "kind": "clear",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x199",
+      "script": "0x1BC",
+      "offset": "0x64D",
+      "object_functions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0x652",
+      "object_functions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BC",
+      "offset": "0x668",
+      "object_functions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0x67B",
+      "object_functions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x199",
+      "script": "0x1BC",
+      "offset": "0x684",
+      "object_functions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0xF5C",
+      "object_functions": [
+        [
+          25,
+          0
+        ]
+      ],
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BC",
+      "offset": "0xF69",
+      "object_functions": [
+        [
+          25,
+          0
+        ]
+      ],
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0xF7B",
+      "object_functions": [
+        [
+          25,
+          3
+        ],
+        [
+          25,
+          4
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          25,
+          15
+        ]
+      ],
+      "mask": 64,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BC",
+      "offset": "0xF7E",
+      "object_functions": [
+        [
+          25,
+          3
+        ],
+        [
+          25,
+          4
+        ],
+        [
+          25,
+          5
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          25,
+          7
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          11
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          25,
+          13
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          25,
+          15
+        ]
+      ],
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0x1078",
+      "object_functions": [
+        [
+          29,
+          0
+        ]
+      ],
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x199",
+      "script": "0x1BC",
+      "offset": "0x1094",
+      "object_functions": [
+        [
+          29,
+          0
+        ]
+      ],
+      "mask": 8,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x199",
+      "script": "0x1BC",
+      "offset": "0x10B6",
+      "object_functions": [
+        [
+          29,
+          1
+        ]
+      ],
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0x10C9",
+      "object_functions": [
+        [
+          29,
+          1
+        ]
+      ],
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x199",
+      "script": "0x1BC",
+      "offset": "0x10DF",
+      "object_functions": [
+        [
+          29,
+          3
+        ],
+        [
+          29,
+          4
+        ],
+        [
+          29,
+          5
+        ],
+        [
+          29,
+          6
+        ],
+        [
+          29,
+          7
+        ],
+        [
+          29,
+          8
+        ],
+        [
+          29,
+          9
+        ],
+        [
+          29,
+          10
+        ],
+        [
+          29,
+          11
+        ],
+        [
+          29,
+          12
+        ],
+        [
+          29,
+          13
+        ],
+        [
+          29,
+          14
+        ],
+        [
+          29,
+          15
+        ]
+      ],
+      "mask": 8,
+      "kind": "set",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BC",
+      "offset": "0x10F4",
+      "object_functions": [
+        [
+          30,
+          0
+        ]
+      ],
+      "mask": 64,
+      "kind": "test",
+      "script_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x39D",
+      "object_functions": [
+        [
+          1,
+          0
+        ]
+      ],
+      "mask": 1,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x4A7",
+      "object_functions": [
+        [
+          5,
+          1
+        ]
+      ],
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x68B",
+      "object_functions": [
+        [
+          9,
+          0
+        ]
+      ],
+      "mask": 16,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6A2",
+      "object_functions": [
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          15
+        ]
+      ],
+      "mask": 16,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6A9",
+      "object_functions": [
+        [
+          10,
+          0
+        ]
+      ],
+      "mask": 16,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6C0",
+      "object_functions": [
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
+        ]
+      ],
+      "mask": 16,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6C7",
+      "object_functions": [
+        [
+          11,
+          0
+        ]
+      ],
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6DE",
+      "object_functions": [
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ]
+      ],
+      "mask": 32,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6E5",
+      "object_functions": [
+        [
+          12,
+          0
+        ]
+      ],
+      "mask": 32,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BD",
+      "offset": "0x6FC",
+      "object_functions": [
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "mask": 32,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x730",
+      "object_functions": [
+        [
+          15,
+          0
+        ]
+      ],
+      "mask": 1,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x77C",
+      "object_functions": [
+        [
+          15,
+          1
+        ]
+      ],
+      "mask": 1,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x79A",
+      "object_functions": [
+        [
+          15,
+          1
+        ]
+      ],
+      "mask": 1,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x7AC",
+      "object_functions": [
+        [
+          15,
+          3
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          15,
+          15
+        ]
+      ],
+      "mask": 1,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x7CD",
+      "object_functions": [
+        [
+          16,
+          0
+        ]
+      ],
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x7D6",
+      "object_functions": [
+        [
+          16,
+          0
+        ]
+      ],
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x822",
+      "object_functions": [
+        [
+          16,
+          1
+        ]
+      ],
+      "mask": 2,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x840",
+      "object_functions": [
+        [
+          16,
+          1
+        ]
+      ],
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x852",
+      "object_functions": [
+        [
+          16,
+          3
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          16,
+          13
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          15
+        ]
+      ],
+      "mask": 2,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x86F",
+      "object_functions": [
+        [
+          17,
+          0
+        ]
+      ],
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x878",
+      "object_functions": [
+        [
+          17,
+          0
+        ]
+      ],
+      "mask": 4,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x8B0",
+      "object_functions": [
+        [
+          17,
+          1
+        ]
+      ],
+      "mask": 4,
+      "kind": "test",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x8CE",
+      "object_functions": [
+        [
+          17,
+          1
+        ]
+      ],
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x191",
+      "script": "0x1BD",
+      "offset": "0x8E0",
+      "object_functions": [
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          17,
+          5
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          17,
+          7
+        ],
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          9
+        ],
+        [
+          17,
+          10
+        ],
+        [
+          17,
+          11
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          17,
+          14
+        ],
+        [
+          17,
+          15
+        ]
+      ],
+      "mask": 4,
+      "kind": "set",
+      "script_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BF",
+      "offset": "0x64",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 32,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1BF",
+      "offset": "0x67",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 16,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1C0",
+      "offset": "0x64",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 32,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642"
+    },
+    {
+      "event": "0x190",
+      "script": "0x1C0",
+      "offset": "0x67",
+      "object_functions": [
+        [
+          0,
+          0
+        ]
+      ],
+      "mask": 16,
+      "kind": "clear",
+      "script_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642"
+    }
+  ],
+  "executable": {
+    "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "build": 11890051,
+    "ranges": {
+      "field_script_loader": {
+        "start": "0x5606e0",
+        "end_exclusive": "0x560828",
+        "sha256": "c4ff2fc87bf8d42e03046d946b81d244658b4910e8df213e3d62014cabf1b204",
+        "bytes": 328
+      },
+      "field_initializer": {
+        "start": "0x560830",
+        "end_exclusive": "0x560eef",
+        "sha256": "168760b72fd82c58198b0f5c792441dffdbaab76510c57d06c4eaf9c69411359",
+        "bytes": 1727
+      },
+      "opcode_dispatch_prefix": {
+        "start": "0x5619e0",
+        "end_exclusive": "0x5619fd",
+        "sha256": "ea7ac595f6b79b146a41a7d59ac76d3011fb56ddeaa1189ef7a778e8bb184210",
+        "bytes": 29
+      },
+      "input31": {
+        "start": "0x566360",
+        "end_exclusive": "0x566465",
+        "sha256": "d78f516f729aac2d42f32d43a86206f2995d53b1e4cbb0cd96e54e66e7f156db",
+        "bytes": 261
+      },
+      "event_test16": {
+        "start": "0x565ad0",
+        "end_exclusive": "0x565cb8",
+        "sha256": "31a18e69ccb2201c9afcbf4be7af8d71ac5421c5df932853324e34f762e42874",
+        "bytes": 488
+      },
+      "event_set65": {
+        "start": "0x568ad0",
+        "end_exclusive": "0x568c1a",
+        "sha256": "708e539a84850192588a7174f541ae73b2682986588a95e87e678670dc547a43",
+        "bytes": 330
+      },
+      "event_clear66": {
+        "start": "0x568c20",
+        "end_exclusive": "0x568d71",
+        "sha256": "8b87e23a8c4c1c9491b9fce003b913558c02117dfab86c22e6992274bdd10b17",
+        "bytes": 337
+      },
+      "snapshot_export": {
+        "start": "0x612c80",
+        "end_exclusive": "0x6130e0",
+        "sha256": "2378bc77dc8a755a029a9bbf37c661cb912671651cc5035ae211b370369cf81d",
+        "bytes": 1120
+      },
+      "snapshot_import": {
+        "start": "0x6130e0",
+        "end_exclusive": "0x613590",
+        "sha256": "a304f6aff77195239c4861d22749ae2483801dffebdfa81a26719ccb3615f172",
+        "bytes": 1200
+      },
+      "payload_event_reader": {
+        "start": "0x59bd10",
+        "end_exclusive": "0x59bd80",
+        "sha256": "8a0e41b0446a8e2f858e9dae60499ce095e33408b56d5e1734eaab4031fd07e5",
+        "bytes": 112
+      },
+      "payload_event_writer": {
+        "start": "0x59cad0",
+        "end_exclusive": "0x59cb2e",
+        "sha256": "075d2b400c7372c51511b577819b8b0eccdacfb48390ae514b70ecb41ad2a403",
+        "bytes": 94
+      },
+      "payload_ext_reader": {
+        "start": "0x59c8c0",
+        "end_exclusive": "0x59c8e0",
+        "sha256": "b2040663ccd44e4fbe91ef87bf9246b286c670edef44cb68d699c00bf23304a7",
+        "bytes": 32
+      },
+      "payload_ext_writer": {
+        "start": "0x59d696",
+        "end_exclusive": "0x59d6af",
+        "sha256": "376b9ee2a0e4607f411d33179e6b70b487c4082b89fd89addc10d3f304597cf7",
+        "bytes": 25
+      },
+      "prison_engine": {
+        "start": "0x55f080",
+        "end_exclusive": "0x55fc34",
+        "sha256": "0105f6e9ae3628e2600e7017355cd928b8aa63ae83b31ae30816c8e02004bc5f",
+        "bytes": 2996
+      }
+    },
+    "instruction_assertions": [
+      {
+        "address": "0x560dba",
+        "mnemonic": "and",
+        "operands": "dword ptr [eax + 0x6798], 0xffffff3b"
+      },
+      {
+        "address": "0x560698",
+        "mnemonic": "call",
+        "operands": "0x560830"
+      },
+      {
+        "address": "0x560e7c",
+        "mnemonic": "call",
+        "operands": "0x563a20"
+      },
+      {
+        "address": "0x560e88",
+        "mnemonic": "call",
+        "operands": "0x5619e0"
+      },
+      {
+        "address": "0x568b2f",
+        "mnemonic": "and",
+        "operands": "ecx, 0xf"
+      },
+      {
+        "address": "0x568bf5",
+        "mnemonic": "mov",
+        "operands": "dword ptr [edx + eax*4 + 0x110b0], ecx"
+      },
+      {
+        "address": "0x568d4c",
+        "mnemonic": "mov",
+        "operands": "dword ptr [edx + eax*4 + 0x110b0], ecx"
+      },
+      {
+        "address": "0x565b45",
+        "mnemonic": "or",
+        "operands": "eax, 0x100"
+      },
+      {
+        "address": "0x565b69",
+        "mnemonic": "mov",
+        "operands": "eax, dword ptr [ecx + eax*4 + 0x110b0]"
+      },
+      {
+        "address": "0x613035",
+        "mnemonic": "lea",
+        "operands": "ecx, [ebx + 0x7ae8]"
+      },
+      {
+        "address": "0x613040",
+        "mnemonic": "lea",
+        "operands": "edx, [esi + 0x6770]"
+      },
+      {
+        "address": "0x613372",
+        "mnemonic": "lea",
+        "operands": "ecx, [edi + 0x6770]"
+      },
+      {
+        "address": "0x61337d",
+        "mnemonic": "lea",
+        "operands": "edx, [ebx + 0x7ae8]"
+      },
+      {
+        "address": "0x55f103",
+        "mnemonic": "test",
+        "operands": "byte ptr [ecx + 0x116f0], 4"
+      },
+      {
+        "address": "0x55f410",
+        "mnemonic": "test",
+        "operands": "byte ptr [ecx + 0x116f4], 0x40"
+      },
+      {
+        "address": "0x55f4ce",
+        "mnemonic": "or",
+        "operands": "dword ptr [eax + 0x116f4], 0x40"
+      },
+      {
+        "address": "0x55f4d8",
+        "mnemonic": "test",
+        "operands": "byte ptr [eax + 0x116f4], 0x80"
+      },
+      {
+        "address": "0x55f596",
+        "mnemonic": "or",
+        "operands": "dword ptr [eax + 0x116f4], 0x80"
+      }
+    ],
+    "opcode_dispatch_table": "0x563620",
+    "opcode_handlers": {
+      "0x16": {
+        "case": "0x561e39",
+        "handler": "0x565ad0"
+      },
+      "0x31": {
+        "case": "0x5621ca",
+        "handler": "0x566360"
+      },
+      "0x53": {
+        "case": "0x5624c6",
+        "handler": "0x567f00"
+      },
+      "0x54": {
+        "case": "0x5624d2",
+        "handler": "0x567ff0"
+      },
+      "0x56": {
+        "case": "0x5624ea",
+        "handler": "0x568190"
+      },
+      "0x58": {
+        "case": "0x562539",
+        "handler": "0x568230"
+      },
+      "0x59": {
+        "case": "0x562545",
+        "handler": "0x568310"
+      },
+      "0x65": {
+        "case": "0x5626f4",
+        "handler": "0x568ad0"
+      },
+      "0x66": {
+        "case": "0x562700",
+        "handler": "0x568c20"
+      }
+    },
+    "initializer_mask_checked_inputs": 256,
+    "script_path_file_offset": "0x39EA30",
+    "script_path_virtual_address": "0x79FA30",
+    "script_path": "Game/field/atel/Atel_%04d.dat",
+    "input31_has_calls": false,
+    "input31_direct_ext0_access": false,
+    "interpretation": {
+      "event_bank": "Opcode16 high condition bit selects100 bank;65/66 rotate bit7 into the bank and use low-nibble bit index. For the actual00..07/80..87 bit operands used here, bank/index and OR/AND operations agree with DS. No claim for malformed or other opcode modes.",
+      "event_runtime": "global game root +110B0 +4*event index; serialized through snapshot+800 +4*index to payload+201 +index. Snapshot save-model constructor at4B1BDF..4B1C02 receives root+110B0 as first pointer.",
+      "ext_runtime": "global game root +6798 +4*index = live save-model(root+28)+6770 +4*index; export613035..613053 and import613372..613390 copy exactly50 dwords to/from snapshot+7AE8. Reader59C8C0..59C8DE and writer59D696..59D6AD expand/pack50 bytes without bit masking. Payload offsets1E66+name_delta come from the independently hash-checked adapter/corpus map.",
+      "external_script_boundary": "5606E0 formats Game/field/atel/Atel_%04d.dat using script ID at object+BB4, passes it to loader59A9C0, then copies its returned bytes to byte-memory+12000. No complete Steam prison/Factory script body was recovered from the executable. The traced loader fetches named external resources; none of those game files was read. Handler equivalence cannot certify a specific script body.",
+      "native_prison_engine": "55F080 dispatches map47 to55F0E1 (190&04 reader55F103), map48 to55F3F2 (191&40/80 read/write branches55F410..55F596). These corroborate prison-byte use, but not any of the differing masks."
+    }
+  },
+  "extended_script_bit7": {
+    "classification": "platform_specific_opcode31_implementation; shared_initializer_clear",
+    "DS": {
+      "rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+      "overlay4_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+      "dispatch_table": "0x213ee30",
+      "opcode": "0x31",
+      "handler": "0x021248A4",
+      "initializer_range": [
+        "0x02121BC8",
+        "0x02121BE4"
+      ],
+      "initializer_sha256": "51c04168b779bc08284fd1eeb6044921e70df16ab582fe3bed88c8fd816004a5",
+      "handler_sha256": "c2da9be251d006018bcdc88ccee509f358a519cb6f4de63d5f87d57a6cc2ad55",
+      "meaning": "Opcode31 input-wait handshake tests/sets ext0 bit80, uses companion40 and input mask80; detailed consumers/control flow remain in data/ds_field_route_residue.json."
+    },
+    "Steam": {
+      "opcode": "0x31",
+      "dispatch_case": "0x5621CA",
+      "handler": "0x566360..0x566464",
+      "finding": "Complete handler has no calls and no ext0 direct access; it branches on field object+BC1 and current script-object bytes+151/+152 (root+6940+154*object+151/152), otherwise using the script branch operand. Thus the DS opcode31 ext0 handshake is not implemented by this Steam handler. General indexed ext operations still exist; no assertion that bit7 can never be set.",
+      "initializer": "560830..560EEE clears runtime ext0 bitsC4 at560DBA with AND FFFFFF3B before initial object dispatch at560E7C/560E88. All256 low-byte inputs checked; bit0 preserved. Upstream call560698 enters this initializer before ordinary dispatch5606A3. This is an object-initializer proof, not a whole-game universal fresh-load proof."
+    },
+    "observations": {
+      "steam_pair_ext0": [
+        0
+      ],
+      "steam_archive_ext0": [
+        0,
+        1
+      ],
+      "ds_pair_ext0": [
+        0,
+        128
+      ],
+      "ds_corpus_ext0": [
+        0,
+        1,
+        128,
+        129
+      ]
+    },
+    "policy": "No new normalization, ownership or field-load acceptance claim. Keep bit0 and every other bit under the existing policy. Native Steam acceptance of a DS latch value is untested."
+  },
+  "native_transition": {
+    "from": "office2e",
+    "to": "office2e-silver-v2",
+    "counter": "0x2E",
+    "events": {
+      "0x190": [
+        39,
+        7
+      ],
+      "0x191": [
+        198,
+        192
+      ],
+      "0x199": [
+        32,
+        32
+      ]
+    },
+    "interpretation": "One retained native interval demonstrates mutable state; DS entry resets provide a plausible route mechanism, not proof of the actual Steam actions or script equivalence."
+  },
+  "counter_gate_checks": [
+    {
+      "point": "return27v",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "return27v",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "prison2d",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "prison2d",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "office2e",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "office2e",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future33",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future33",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future33-trann-ready",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future33-trann-ready",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future3c-robo",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "future3c-robo",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "factory3c-b1",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "factory3c-b1",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "eot4c-recruits",
+      "direction": "ds-to-steam",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    },
+    {
+      "point": "eot4c-recruits",
+      "direction": "steam-to-ds",
+      "result": "refused",
+      "reason": "Steam experiment requires early first-cycle or sampled 5D/6C state"
+    }
+  ],
+  "next_evidence_needed": [
+    "M39B-owned native Steam isolated interactions for the differing masks, with saved-before/after/fresh-reload controls and matched DS actions.",
+    "Alternatively, explicit authorization to inspect the specific Steam Atel script files, followed by their producer/consumer and object-call comparison. This task did not request or assume that authorization."
+  ],
+  "not_verified": [
+    "Steam prison/Factory branch-specific script parity or matched histories",
+    "Player-visible exact labels of the prison actors/calls",
+    "Steam opcode31 gameplay behavior and DS-latch field-load acceptance",
+    "Native converted outputs or any T2/T3 play",
+    "Every initializer caller/alternate load path; later campaign, NG+, vehicles, Cloud, opaque locals/global state"
+  ],
+  "reproduction": {
+    "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison",
+    "commands": [
+      "uv run --with capstone python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/executable_probe.py",
+      "uv run --with capstone python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/ds_probe.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/save_probe.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/run_checks.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/build_record.py"
+    ],
+    "artifacts": [
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/pe.py",
+        "sha256": "31c545aea1e7b3bf3afa78ad4bab973b19e2d0663882270fcb2c54f6cac753df"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/show.py",
+        "sha256": "fbec3a33776135ae25832dcfd33c7bb4a570f71d58a2a8940253686ca0c45d75"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/scan.py",
+        "sha256": "ea98222bbe948a02cb8d6e30566a034e0cde773d7431880eaa572954b072b6c3"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/executable_probe.py",
+        "sha256": "1fe76eae6ff9230a95cb9b06ddff501fecb8f36748184112b66e5adb16b2f500"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/ds_probe.py",
+        "sha256": "f46fe62401ab7100f562d00481d211a0160c916d967655591841ca09a31122bf"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/save_probe.py",
+        "sha256": "59f653d8abad804e91d36219c0bcd7a3435b2b7ea52528456ba0f4ae0e265626"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/run_checks.py",
+        "sha256": "e7cf38c9c3fcf138a47b8ae4415ebd0fbddd4c7578dc2c3c7ea1fb5793f5d2dc"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/build_record.py",
+        "sha256": "9dcb55399e4364ad98430da1112038fbd16f66a2a654f580f565cbbd44fa7acf"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/executable-evidence.json",
+        "sha256": "8ff952f1720f0705574a4d1a9a7e945f34733b3823310bc987426468e3bd688c"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/bounded-code.txt",
+        "sha256": "cdb523d2e84c773773cd32e227a986157f1dd0499ba244ef722978890f042476"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/ds-accesses.json",
+        "sha256": "b1e54176eed772936a0d1d18aa55330a1c4c6915ed56449963c2222266ffa0f8"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/ds-windows.json",
+        "sha256": "33df9318385baaba4a1c4b7a87e8c75cc67f54e8db2cb8173bae2505bbf8f565"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/ds-handshake.json",
+        "sha256": "338a178b635dc9c05a67c7b55e03d2aa830374b9fd77fc4a781921822e001cce"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/save-evidence.json",
+        "sha256": "5deeb405d2bdc68b451fb526e6881f14e41f2fe4ff084235596efd481f213981"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/results.json",
+        "sha256": "28770c40f0d47b1f05c4f11fdffd0c166cd38a2770f061ef26c12e6eff6962ce"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/release-check.json",
+        "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+      }
+    ]
+  },
+  "validation": {
+    "checks": {
+      "ruff": {
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 0.07,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/ruff.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "basedpyright": {
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 3.24,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/basedpyright.log",
+        "log_sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      "xenon": {
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 0.54,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/xenon.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "release-check": {
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--local-data",
+          "/Users/auro/code/chrono_trigger_transfer/local-data",
+          "--output",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/release-check.json"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 2.88,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/release-check.log",
+        "log_sha256": "621b7abdfc92e997f58721e462ffa132a3512e2d413ec2500617aa7ff15457f9"
+      },
+      "pytest-private": {
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 108.0,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/pytest-private.log",
+        "passed": 4317,
+        "skipped": 5,
+        "line_branch_coverage_percent": 100,
+        "log_sha256": "1e3856a79a940dc00946b62a03398101e9935bb90453893a376c737620414c43"
+      },
+      "pytest-without-private": {
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/nonexistent",
+        "exit_code": 0,
+        "seconds": 61.16,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/pytest-without-private.log",
+        "passed": 3010,
+        "skipped": 1312,
+        "line_branch_coverage_percent": 100,
+        "log_sha256": "6784b66caaaaaf283cc6dd88743ba960dd742a700831f90ce63211f97c500737"
+      }
+    },
+    "release_check": {
+      "passed": true,
+      "complete": true,
+      "cases": {
+        "pass": 1040,
+        "fail": 0,
+        "unavailable": 0
+      },
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison/checks/release-check.json",
+      "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+    }
+  },
+  "output_hygiene": {
+    "incident": "A scratch string probe mishandled missing NUL delimiters and emitted an overbroad executable dump to tool output. Treat that transcript as potentially containing cipher material. The probe was replaced with an exact-literal assertion; subsequent traces are bounded to .text.",
+    "committed_content": "Curated interpreted findings, addresses, hashes and provenance only; no binary payloads or cipher constants."
+  },
+  "evidence_sources": [
+    {
+      "path": "data/steam_unknowns.json",
+      "sha256": "ee0ec4cc67dff94299e7a3cb7401fbadaff283c09306c20f4e6e8d01461e93a8"
+    },
+    {
+      "path": "data/steam_corpus.json",
+      "sha256": "9ec521a6ce076291f89988a84ccc94bdeb1cee83aed525033f29f99b2c60d386"
+    },
+    {
+      "path": "data/steam_m38e_validation.json",
+      "sha256": "0ca9e20a02337bcd58a88fbb42c6112238cfe4a9c5739133bb07f2997f6d4631"
+    },
+    {
+      "path": "data/ds_field_route_residue.json",
+      "sha256": "602b988e681dc34c8f9addb4b0e97060c035a54866f3d1d63c3d4c234204951f"
+    },
+    {
+      "path": "data/trial_prison_evidence.json",
+      "sha256": "e0d5e11d00b21122eb0e6f5ade6184111399ac3bac48630eed6cf607079258e3"
+    }
+  ]
+}

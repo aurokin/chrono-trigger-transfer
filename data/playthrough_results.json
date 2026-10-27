@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "Reliability-phase gameplay (M11-M15, M18, M32, M33): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32) and m33/ (M33). M36 Japanese SFC continuation is recorded in data/snes_japan_validation.json.",
+  "scope": "Reliability-phase gameplay (M11-M15, M18, M32, M33): one record per question in plans/playthroughs.md. Saves and sessions stay under ignored local-data/runtime-probe/t3-story-20261017/ (M11-M14), t3-late-20261023/ (M18), and versions-20261025/m32/ (M32) and m33/ (M33). M36 Japanese SFC continuation is recorded in data/snes_japan_validation.json. Steam experimental native conversion follow-up is recorded in data/steam_native_conversions.json.",
   "results": [
     {
       "question": "M12 #3",
@@ -757,6 +757,37 @@
       },
       "result": "pass",
       "evidence": "data/snes_japan_validation.json"
+    },
+    {
+      "question": "STEAM-NAT",
+      "date": "2026-10-27",
+      "profile": "Experimental DS/Steam internal APIs; no registered profile",
+      "direction": "ds-to-steam and steam-to-ds",
+      "source": {
+        "corpus": "data/steam_corpus.json",
+        "counters": [
+          "0x03",
+          "0x08",
+          "0x15",
+          "0x1C"
+        ],
+        "scope": "Six admitted M39A outputs; four retained M38E returns; new played returns and separate M38B-derived name stress control"
+      },
+      "session": "local-data/runtime-probe/pending-20261025/steam-nat/",
+      "played": "Opening Marle collision, joined-Marle mother interaction, transferred Cathedral passage and rescued-Leene dialogue; in-game saves and fresh-process reloads. Returned DS names/history and distinct Steam name retention inspected.",
+      "checks": {
+        "evidence": "data/steam_native_conversions.json",
+        "validation": "docs/implementation/steam-native-conversions-validation.md",
+        "raw_ds_reload": "Exit2 retained: eight documented opaque character-byte clears; no all-byte pass claim.",
+        "cleanup": "Whole herb prefix restored hash-exactly; owned runtimes stopped; Steam offline, Cloud ON."
+      },
+      "passed": true,
+      "not_verified": [
+        "Remaining nine M39A offline plans",
+        "Steam vehicle and NG+ consumers",
+        "Distinct repeated Marle-name and dialogue field-selection semantics",
+        "Online Cloud sync"
+      ]
     }
   ]
 }

@@ -505,3 +505,50 @@ Prefix restoration is hash-exact in both phases; owned runtimes stopped,
 original Steam remains OFFLINE and Cloud ON. Broader M39 remains open.
 See [M39A evidence](../docs/implementation/steam-m39a-validation.md) and
 [corpus manifest](../data/steam_corpus.json).
+
+## STEAM-NAT — converted outputs and played returns (October 27, 2026)
+
+Question: do at least six admitted M39A conversions, covering both directions
+and early counters, load with the source chapter/location, party, equipment,
+items and gold, consume a progress-dependent interaction, save normally and
+fresh-process reload? Start with paired `opening03`, `lucca12` and `organ15`
+in both directions; add other admitted points if a consumer is unsuitable.
+The DS opening attempt remained load/menu-only; replace it with `fair08`
+DS -> Steam, using the joined-Marle mother/name interaction as its consumer.
+For E2's independent-name clause, use M38B's retained, game-written
+`native-gear-recomputed` slot 2 (`Crown` primary, `Crono` repeated) as an
+explicit stress control: export to DS, save there, return through the played
+API and load/save/fresh-reload on Steam. This is derived from M38B's bounded
+name/gear edits, not an unedited corpus point. Distinct-name dialogue consumers
+remain unqualified unless actually observed.
+Sources/templates and their hashes are in `data/steam_corpus.json`; install only
+the converted selected slot. Use herb's existing offline Steam client (Cloud ON)
+and isolated melonDS DS runtime sessions on ports 55960–55969. Preserve native
+controls and all raw comparisons; unknown load normalization is not a pass.
+
+Also answer M38E E1/E2: load the three retained DS played-return outputs
+(`post_organ`, `tata5D`, `mel6C`) and the Steam return from native DS play;
+inspect names/history, party/resources and relevant story consumers, save and
+fresh-load. Where possible, capture a new export, play it on the destination,
+return with `capture_played_return`/`restore_played_return`, and load the return
+natively. Vehicle/NG+ questions V1/V2/N1/N2 remain open unless naturally reachable
+within first-cycle/no-active-vehicle scope; no gate or source-code changes.
+
+Pass requires retained game-written saves, fresh-process reload evidence and
+classified differences, including any native repairs. Evidence roots are
+`pending-20261025/steam-nat/` locally and `~/workspace/ct-m37/nat-20261027/`
+on herb. Back up the complete prefix user tree first; stop only owned processes,
+move all test saves to evidence and restore its pre-test hashes. Steam is never
+restarted, signed out or switched online; stop on any such prompt.
+
+Answer STEAM-NAT: [validation](../docs/implementation/steam-native-conversions-validation.md)
+and [JSON](../data/steam_native_conversions.json). Six admitted M39A outputs
+at `03`, `08`, `15`, `1C` play/save/fresh-load in both directions. All four
+archived M38E returns save/fresh-load; E1 name bytes remain exact with no lost
+history bits. Two new played-return API outputs load natively, and a separate
+M38B-derived `Crown`/`Crono` stress return retains independent names after
+native save/fresh-load. Raw DS exit-2 comparisons retain the eight known opaque
+clears. Native unknown rewrites are classified; no mapped player repair found.
+Prefix restoration is hash-exact, all owned runtimes stopped, Steam OFFLINE and
+Cloud ON. Nine admitted plans, vehicle/NG+ questions and distinct-name dialogue
+semantics remain open; no broader milestone closure or source-code change.

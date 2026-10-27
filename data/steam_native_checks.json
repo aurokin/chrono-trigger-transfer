@@ -1,0 +1,1002 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-CHK",
+  "date": "2026-10-27",
+  "status": "Partial native qualification; one scoped helper defect fixed; no gates widened",
+  "all_14_native_passed": false,
+  "question": "STEAM-CHK in plans/playthroughs.md",
+  "base_commit": "e4ebeeb0d63ca5f78dbcf9e4c6ddf4042d6d34db",
+  "branch": "t3/steam-checksum-probe",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-chk",
+  "remote_evidence_root": "herb:~/workspace/ct-m37/chk-20261027/",
+  "input_audit": {
+    "path": "local-data/runtime-probe/pending-20261025/steam-chk/input-audit.json",
+    "sha256": "2695e3647a5fec2b2be7b3f3cbcad782d7a4cf7e0c63edf3db95325f1f1a1f6a",
+    "size": 16345
+  },
+  "herb_evidence_copy": {
+    "manifest": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-chk/herb-evidence-manifest.json",
+      "sha256": "f3d3ff9d97b022f0fd3353ca29613a9bf047ed1e18651c4bf671d360b7a80829",
+      "size": 265
+    },
+    "regular_file_verification": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-chk/herb-file-verification.json",
+      "sha256": "efde28f9230259658b0b99d3380e311b53c9acd7c76bea6a23efd707bb0c8f7d",
+      "size": 83237
+    },
+    "regular_files": 324,
+    "all_content_hashes_match": true
+  },
+  "native_checks": [
+    {
+      "order": 1,
+      "id": "RETURN-BASELINES",
+      "status": "bounded_native_pass",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/post_organ-return-slot.bin",
+          "sha256": "7459b7e657dacd9eaaa6577b23e596a99bc26cd52c0b39fb0177ca480f47a486",
+          "logical_slot_only": true,
+          "platform": "DS"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/tata5D-return-slot.bin",
+          "sha256": "bc6bc4689788a42cfe1905817eaaf09996e7eacbca8495e888900ba418b2de8f",
+          "logical_slot_only": true,
+          "platform": "DS"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/mel6C-return-slot.bin",
+          "sha256": "bf428676200db4cbfda070d7208feaf5ee9bc8cd4e562bb9b819c32cc6a156f9",
+          "logical_slot_only": true,
+          "platform": "DS"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/steam-return-slot.bin",
+          "sha256": "f0e25511f47417c6b5f4fa3216daca70f88407ac055a09a9df3311c6f8e8dc60",
+          "logical_slot_only": true,
+          "platform": "Steam"
+        }
+      ],
+      "gate": "existing gates apply",
+      "new_gate_support": false,
+      "native_completed": true,
+      "observed": [
+        "All four M38E played returns regenerated through integrated current APIs; four logical hashes identical to M38E. DS files preserve original globals/unselected slots; Steam framing uses original header/padding.",
+        "Post-organ DS: open Cathedral passage; native save count6->7, fresh process reload. Tata DS: won entrance encounter118EXP/360G, crossed completed Tata route without repetition, native count29->30 and fresh reload. Melchior DS: native dialogue/shop, no purchase, count34->35 and fresh reload.",
+        "Steam-origin return: manual2 loaded, Cathedral81->82 passage traversed, world/manual2 save, fresh process manual2 load and menu. All character/bag/tech/names/events exact after play; eight changed logical bytes classified, 0D/1E19 remain unknown.",
+        "Six DS initial/fresh captures have exactly the eight predeclared opaque character clears; ten other regions exact. All seven saved character records stat coherent. Other DS slots exact.",
+        "Steam install changed only save01; native save changed common framing but common logical body exact (index1, unlock/options/gallery retained), metadata selected timestamp and Resume naturally rewritten."
+      ],
+      "not_verified": [
+        "Whole Steam payload RAM parity; opaque selected bytes0D and1E19 semantics; arbitrary histories; Cloud sync"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/baseline-preparation.json",
+          "sha256": "24d12321f81b91c1a4e081889426ea9b013c9aa9ef56946fdfd70aa52d919917",
+          "size": 1782
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-save-review.json",
+          "sha256": "0c393fc390513da4f18934b318c2d0d62385c46511622ae6773258038bd27d31",
+          "size": 12052
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/baseline-steam-diff-classification.json",
+          "sha256": "0072349adbf6afeb7f3975cce47c830b21e3cc6285e1175f0e4fca2e56bd4201",
+          "size": 924
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/baseline-steam-folder-review.json",
+          "sha256": "311391348258b65b6e520c306b65f2ff8594d32d9648dfd62acc0b40a1572dd6",
+          "size": 2525
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "EARLY-4D-4E-ARRIS",
+      "status": "partial_native_and_guard_refusals",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/eot4d-magic.tar.gz",
+          "sha256": "fe11ef692e6b52fc70b50d5e524536f7494408257e1da3afd85bee5c536c569b",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4d"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+          "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+          "sha256": "6df76a287b52514827ea1e6f51749f1fd59c3d820c85fe053ae288c61ee0eea1",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4e"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+          "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/arris34-pre-guardian.tar.gz",
+          "sha256": "c06b3b0ea4d08b4e8549d4886c1c95dcbe9dc69212e55966320eb3c3a508fc9f",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x34"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+          "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "gate": "existing gates apply",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Six original paired attempts reproduced: 4D both directions and Steam4E->DS planned; DS4E->Steam and both Arris directions refused mismatched field locals. No bypass or counter edits.",
+        "4D both directions: post-grant Gaspar dialogue, Medina gate/arrival/exit dialogue, natural4D->4E world save and fresh process reload. Steam Lightning/Ice/Fire menus inspected; DS saved tech region matches at load. Characters and gold exact, all seven stat coherent; unselected DS slots exact.",
+        "4D DS boot tertiary location rewrite31,16,1->24,22,2 reproduces on original native DS control; eight opaque character clears unchanged. Fresh world reload has only known eight clears.",
+        "Steam4E->DS loaded with ten exact mapped regions and eight known opaque clears. Won both opening Heckran encounters (physical, then elemental magic), no KO observed; returned to world, native count25->26/f37eb34b..., fresh process reload. Crono EXP2663->2803, gold1587->2012, dual_masks[5]00->80; all seven saved stats coherent and unselected slots exact. Fresh load retains ten exact regions/eight known clears. Save-point/boss not qualified."
+      ],
+      "not_verified": [
+        "Heckran save point/boss and matched native boss control; Arris independent three-console consumer20/40/80; DS4E field source needs matching locals or a newly acquired world save"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/early-preparation.json",
+          "sha256": "8c4326169bc1ca2885b15ef239332c70119465e3b47410e8591aa1335a331e8e",
+          "size": 5616
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/early-native-save-review.json",
+          "sha256": "c870cb52082f482dd1c05d2150d4a70413b58b396d45bd836d3470aa23c9e053",
+          "size": 2143
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-eot4d-boot-0-review.json",
+          "sha256": "759e90c11afbb65f2e737ee5eefa752b05bbe6269dc424dc1b99fc2ba1f7c27f",
+          "size": 1556
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-eot4d-native-control-boot-0-review.json",
+          "sha256": "759e90c11afbb65f2e737ee5eefa752b05bbe6269dc424dc1b99fc2ba1f7c27f",
+          "size": 1556
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-eot4d-reload-boot-0-review.json",
+          "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685",
+          "size": 1311
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-medina4e-boot-0-review.json",
+          "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685",
+          "size": 1311
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-medina4e-reload-boot-0-review.json",
+          "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685",
+          "size": 1311
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-save-review-final.json",
+          "sha256": "fcf73ab8f9a7c21ff40488b4e8aee40de5a696f08bf5e0b98eab86fdc9906a89",
+          "size": 16777
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "SER-COMMON-LISTING",
+      "status": "partial_native_with_fixed_defect",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/party-writer-save_01.bin",
+          "sha256": "e75732122fc337b3eff69825038536234d535f9f3a6d966782a6286a8753a98d"
+        }
+      ],
+      "gate": "existing gates apply",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Native common index20 with manual Load default0 agrees with executable613B5B (<20), whereas pre-fix helper returned20. Fixed manual bound to0..19; Resume filename mapping remainsvalid20->save03.",
+        "Copied control: commonindex3, zero21timestamps; Load menu mode1 selects3/manual4 and loads file20. In-game Save menu mode0, volatile0 selects0 despite common3, reproducing M38B default distinction. Explicit manual4 native save changes only save20 among slots; common logical body unchanged, native metadata timestamp changes.",
+        "Missing-meta startup Resume mode3 loaded distinct file03 native5D world600 payload. Explicit edited copied-folder controls are serializer experiments, not natural campaign evidence.",
+        "Copied timestamp control native save: untouched plain2000000000 rewrites as2,000,000,000; grouped1,999,999,999 rewrites as1, confirming native parse/collapse. Only selected save20 changed among slots. Mode1/common20/volatile255/selected0 captured directly."
+      ],
+      "not_verified": [
+        "Most-recent timestamp tie choice on native path; missing-file controls and new-slot importer semantics; every mode/callback branch"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/listing-preparation.json",
+          "sha256": "383765706301671855141ab8fcecbd9b7605857ecd6c1d2c0981ff71a28fbf7b",
+          "size": 2368
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/listing-save4-review.json",
+          "sha256": "6036278bce39c2abe636cb9e6c6fb54fd03563315d2b90b7ce1ba2259295dc21",
+          "size": 2481
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/timestamps-preparation.json",
+          "sha256": "463e7db6c670b64352d4017005bf5ed1fe6454f9c8cb5deeca6170ebcc924f24",
+          "size": 444
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gear-timestamps-review.json",
+          "sha256": "025dbc4a629c441a9f26252a7e8f6954e32119beb614a25ce34082044b60bdd7",
+          "size": 5141
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/timestamps-load-bounds-globals.json",
+          "sha256": "10e926ca887bbe88f85cf3fb21fcf4f76dc6b6e7b4c604370cb1705459a903e0",
+          "size": 311
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/zero-meta-list-globals.json",
+          "sha256": "c84334bb31f291665c9df1e4f8f7f37708f7df154bbb13646decdf19e5cf8953",
+          "size": 310
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/zero-meta-save-menu-globals.json",
+          "sha256": "52d09b52b7b1acbfeadbd506ec110765a0c4f6bfc191d31366e9e67c8bd6368d",
+          "size": 308
+        }
+      ],
+      "fix": {
+        "file": "src/saveconv/games/chrono_trigger/steam_common.py",
+        "behavior": "default_slot now excludes Resume index20 from manual defaults;19 remainsvalid",
+        "regression": "tests/games/chrono_trigger/directions/test_steam_integration.py::test_manual_menu_default_excludes_resume"
+      }
+    },
+    {
+      "order": 4,
+      "id": "TABLES-EQUIP-PROGRESSION",
+      "status": "partial_native_progression",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/families-save_01.bin",
+          "sha256": "20c44c564319f7034a35fd2f79afee4b840d1606fa54f0853b816d3c8e1c5752"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "gate": "Later recruitment/extension scenarios first require qualified story/location checkpoints; no blanket counter widening.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Tata returned DS battle gives Lucca12->13 (HP205->220, MP34->36), EXP4508->4626 and remaining4->986. Active characters gain118EXP/8TP; reserve Frog/Robo each gain88EXP, with respective countdown reductions. Native save/fresh reload retained; all seven effective-stat records coherent.",
+        "Steam4E->DS opening encounters additionally retain140CronoEXP/425G and native dual_masks[5]00->80 through save/fresh reload; native table identifies this as the first Marle/Lucca dual tech. This does not qualify eighth-tech or rock effects.",
+        "Generated integration tests for full347item/124tech tables, HP earrings/Third Eye and effective fields pass under T0.",
+        "Ordinary native equip of bag PaddedVest1002 in converted4D->4E world changes Crono defense72->50, HP217 unchanged. Native manual4 save and fresh-process equipment display retain50/217. All seven saved records stat coherent; other characters/gold exact. This was a copied serializer folder, not a new item-acquisition or battle control."
+      ],
+      "not_verified": [
+        "New native equip/unequip controls for all listed gear, both converted directions and special-effect battles; multiple-level/eighth-tech gains; natural Magus recruitment thresholds; all five gemstones and extension gear controls"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-save-review.json",
+          "sha256": "0c393fc390513da4f18934b318c2d0d62385c46511622ae6773258038bd27d31",
+          "size": 12052
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gear-timestamps-review.json",
+          "sha256": "025dbc4a629c441a9f26252a7e8f6954e32119beb614a25ce34082044b60bdd7",
+          "size": 5141
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "PORT-FD05-EXT0",
+      "status": "partial_observation_software_guards",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/eot4c-recruits.tar.gz",
+          "sha256": "54e3103954d31b01f75e2295f4793d6e8f63c32c73879fcfc303fb9a79b50a6c",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4c"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/ds-eot4c-native/frozen/eot4c-native.sav",
+          "sha256": "a2dd228e9b68a131435bdf2211f5592799460af49e23e9919e9d320ea087cdea",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/eot4d-magic.tar.gz",
+          "sha256": "fe11ef692e6b52fc70b50d5e524536f7494408257e1da3afd85bee5c536c569b",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4d"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+          "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "gate": "existing gates apply",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Read-only native root+693C was0 in retained4D and serializer snapshots. Ordinary4D conversion consumers pass; generated port mask/refusal and sidecar tests pass in T0."
+      ],
+      "not_verified": [
+        "Actual FD05 before/after with condition both0/nonzero; native FD06/07 setters, Steam16A ext0&04 and distinct DS11B handshake consumers. Zero samples do not establish setter values or shared ownership"
+      ],
+      "evidence": []
+    },
+    {
+      "order": 6,
+      "id": "TREASURE-343",
+      "status": "not_run_native",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/arris34-pre-guardian.tar.gz",
+          "sha256": "c06b3b0ea4d08b4e8549d4886c1c95dcbe9dc69212e55966320eb3c3a508fc9f",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x34"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+          "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "gate": "Extension-area checkpoint admission remains required; identity is not full route qualification.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "All343 treasure identity rows and set/clear/unknown-byte preservation pass generated integration tests."
+      ],
+      "not_verified": [
+        "Collected/uncollected opposite-history native chest tests both directions; event20/21 boundary and record342 reward/reopen/save/reload; extension-area admission"
+      ],
+      "evidence": []
+    },
+    {
+      "order": 7,
+      "id": "VEHICLES-V1-V2",
+      "status": "partial_walking_only",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+          "sha256": "6df76a287b52514827ea1e6f51749f1fd59c3d820c85fe053ae288c61ee0eea1",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4e"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+          "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/25_lavosbeckons.bin",
+          "sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "gate": "Current counter/locals gates still apply. Late native vehicle checkpoints require separate admission; Dactyl/transition controls are not enabled.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Converted baseline and4D world walking/field/world consumers saved and freshly reloaded. Existing native Steam lineage ends5D; no naturally acquired Epoch/Dactyl checkpoint in this run.",
+        "Historical vehicle values inspected as diagnostics only; actual converter refusals retained without bypass. State2/selector2 without40 remains a generated supported-domain test, not native flight proof."
+      ],
+      "not_verified": [
+        "Natural Epoch grant/park/board/wings/flight/landing/docking and Dactyl; deliberately different13-field templates both directions; eligible active/parked native save/reload"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/input-audit.json",
+          "sha256": "2695e3647a5fec2b2be7b3f3cbcad782d7a4cf7e0c63edf3db95325f1f1a1f6a",
+          "size": 16345
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "LATE-L1-PORT-FLAGS",
+      "status": "blocked_native_prerequisites",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+          "sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+          "sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/17_thefiendlordskeep2.bin",
+          "sha256": "58532990774f1bad3110312f671fda9e51027ef38dd592eaaa169e02e49144af",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking_beforemagusfight.bin",
+          "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "gate": "Late counters remain closed pending matched native controls; no current public profile admits them.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Historical7E/88/89/CF/D2/D4 archive inputs hashed/inspected; current API refusals retained. No matched natural84->87,89->8A,D2->D3 transition pair acquired."
+      ],
+      "not_verified": [
+        "Native late bit setters/next consumers and bound-sidecar round trip; independent completion-count refusal controls in native histories"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "id": "LATE-L2-BLACKBIRD",
+      "status": "blocked_native_prerequisites",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+          "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "gate": "Current CF admission still refuses; isolated guard correction is not CF gameplay proof.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Retained native DS CF input and historical Steam CF input still refuse; no stash or Arena guard bypass. Generated12-piece/latch/domain tests pass."
+      ],
+      "not_verified": [
+        "Matched pre-capture/liveCF/post-restoration party; all12stashpieces/gold recovery in multiple orders and native reload; extension gear recovery"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "id": "LATE-L3-L4-QUESTS",
+      "status": "blocked_native_prerequisites",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+          "sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+          "sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/17_thefiendlordskeep2.bin",
+          "sha256": "58532990774f1bad3110312f671fda9e51027ef38dd592eaaa169e02e49144af",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking_beforemagusfight.bin",
+          "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "gate": "Late/ending gates remain closed; current candidate matrices are static evidence only.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Historical late archives remain diagnostics; no matched CB/D3 quest checkpoint or uncompletedD6 acquired."
+      ],
+      "not_verified": [
+        "Gaspar Egg/Clone/DeathPeak, six sidequest reward/exits, D6 and independent endings native controls followed by converted save/reload"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "id": "EXTRAS-ARENA-HISTORY",
+      "status": "blocked_native_prerequisites",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+          "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+          "slot": 1,
+          "provenance": "public: GameFAQs Chrono Trigger DS save 22851 (raw save extracted from the download)"
+        }
+      ],
+      "gate": "Existing D6 input requires late-checkpoint qualification; an early training control must be acquired naturally from the early native lineage, never by regressing or editing D6.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "22851 slot1 input kept unchanged at D6. Event1FB=4F independently fails first-cycle guard (event1CF=80,ext0=00,ext0E=06); qualifying D6 alone cannot admit this fixture. This does not diagnose a unique cycle. No early training control acquired and no counter regressed.",
+        "Generated Arena guard, clock shift/overflow, monster-record restoration, first-cycle ending union and Blackbird-bit separation tests pass in T0; not native Arena qualification."
+      ],
+      "not_verified": [
+        "Naturally acquired admitted4C/4E training or qualified late checkpoint; captured training -> Steam play/native save -> restore onto different DS monster/history -> DS fresh reload"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/input-audit.json",
+          "sha256": "2695e3647a5fec2b2be7b3f3cbcad782d7a4cf7e0c63edf3db95325f1f1a1f6a",
+          "size": 16345
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/arena-fixture-preconditions.json",
+          "sha256": "ba1791f3667b946a805c9f50482562bf6aebe38dfc895fb69fc908435a503b68",
+          "size": 247
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "id": "EXTRAS-SANCTUM-VORTEX",
+      "status": "blocked_native_prerequisites",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/X12_dreamsepilogue.bin",
+          "sha256": "10e34923019492da4614efe8023e3956607e7652e7d6f0482beb0fb258cfc770",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "gate": "Late/extra-area checkpoint admission and native chest/reward controls are prerequisites.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Historical X12 has D5/clear12/ending12 and remains diagnostic; current API refuses (name representability first in this input). No extra-area checkpoint admitted."
+      ],
+      "not_verified": [
+        "Matched Sanctum/Vortex mutable-progress controls, shadow/chest rewards, DreamDevourer battle/ending, DS2167 latches separately"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/input-audit.json",
+          "sha256": "2695e3647a5fec2b2be7b3f3cbcad782d7a4cf7e0c63edf3db95325f1f1a1f6a",
+          "size": 16345
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "id": "N1-N2-COUNTERS-NGPLUS",
+      "status": "blocked_native_prerequisites",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/X01_thedreamproject.bin",
+          "sha256": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "gate": "Still-refusing gate. No native NG+ output is authorized by the candidate predicate.",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "29_dreamsend already clear1/ending1, so cannot serve as uncompletedD6. X01 counter08/clear2/ending2 satisfies diagnostic candidate predicate but first-cycle guard/conversion refuse. Both independent counts inspected; no globals written by conversion."
+      ],
+      "not_verified": [
+        "Native before/after ending, cancel/accept clear save, titleNG+, first-world/ordinary save and second cycle; native roster/gear/reset behavior; any NG+ admission"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/input-audit.json",
+          "sha256": "2695e3647a5fec2b2be7b3f3cbcad782d7a4cf7e0c63edf3db95325f1f1a1f6a",
+          "size": 16345
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/gate-input-probes.json",
+          "sha256": "c98d9cb2713fffb1a85ebf4bf7830744e30fe15eed6d8f96c64932979bc3bda0",
+          "size": 11418
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "id": "SER-NAMES-BOUNDS",
+      "status": "passed_read_only_generated_scope",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "gate": "existing gates apply",
+      "new_gate_support": false,
+      "native_completed": false,
+      "observed": [
+        "Generated u8 name lengths0/127/128/255 parse and complete no-op write exactly; invalidUTF8, embeddedNUL and truncated bounds refuse. Existing native same-length returned names survived check1."
+      ],
+      "not_verified": [
+        "Native UTF8 rename/growth controls; suffix relocation/growth production writer; special3/20 variable-length native save/reload. No such writer or installer added"
+      ],
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-chk/names-bounds-probe.json",
+          "sha256": "d139a265e33390b568f173af1257ded84e2488c43ac0aef881d67043489c6aa8",
+          "size": 1162
+        }
+      ]
+    }
+  ],
+  "gates": {
+    "newly_supported_openings": [],
+    "retain_existing": "Existing sampled counters only;4D now has new two-direction bounded consumer/save/fresh-reload acceptance. No scope/profile changes.",
+    "must_stay_closed": [
+      "late unsampled counters",
+      "Arris/other field-locals mismatch",
+      "active late Epoch/Dactyl and transitions",
+      "native Arena played-return qualification",
+      "Sanctum/Vortex/extension consumers",
+      "NG+ and cross-cycle sidecars",
+      "variable-length names/new-slot installer/global writes"
+    ]
+  },
+  "validation": {
+    "t0": [
+      {
+        "id": "ruff",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "SAVECONV_LOCAL_DATA": null,
+        "exit_code": 0,
+        "seconds": 0.02,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-chk/checks/ruff.log"
+      },
+      {
+        "id": "types",
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "SAVECONV_LOCAL_DATA": null,
+        "exit_code": 0,
+        "seconds": 3.14,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-chk/checks/types.log"
+      },
+      {
+        "id": "complexity",
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "SAVECONV_LOCAL_DATA": null,
+        "exit_code": 0,
+        "seconds": 0.46,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-chk/checks/complexity.log"
+      },
+      {
+        "id": "pytest-private",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "SAVECONV_LOCAL_DATA": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 108.43,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-chk/checks/pytest-private.log"
+      },
+      {
+        "id": "pytest-absent",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "SAVECONV_LOCAL_DATA": "/nonexistent",
+        "exit_code": 0,
+        "seconds": 63.62,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-chk/checks/pytest-absent.log"
+      }
+    ],
+    "private_pytest": {
+      "passed": 4422,
+      "skipped": 5,
+      "coverage_lines": 12640,
+      "coverage_branches": 3778,
+      "coverage_percent": 100
+    },
+    "absent_pytest": {
+      "passed": 3115,
+      "skipped": 1312,
+      "coverage_lines": 12640,
+      "coverage_branches": 3778,
+      "coverage_percent": 100
+    },
+    "release": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-chk/checks/release-complete.json",
+        "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51",
+        "size": 118558
+      },
+      "passed": true,
+      "complete": true,
+      "cases_passed": 1040
+    },
+    "conversion_code_changed": true
+  },
+  "runtime_limitations": [
+    "No whole-payload Steam RAM parity claim. DS raw mismatches retained/classified per capture; no broad mask.",
+    "Input/navigation/menu timing failures and abandoned attempts retained; original native DS control distinguishes4D spawn rewrite.",
+    "Private readonly globals tool early live_map/live_location fields used an invalid pointer chain; these fields are excluded from conclusions. Actors/common/menu fields use separately established layouts.",
+    "Initial prefix extraction with Python data filter normalized two symlink targets and stripped group-write from two original files; retained failed restore then re-extracted trusted own backup with GNU tar -p. Final archive hash and complete manifest match original exactly.",
+    "No unknown locals, story counters, completion markers or gameplay state edited for admission. Serializer copied-folder controls explicitly edit globals/meta for the requested test only."
+  ],
+  "owned_ds_cleanup": {
+    "artifact": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-chk/ds-cleanup-status.json",
+      "sha256": "7036154ae2ad4cf76d285ddc6cc80357658e308c75d7c809504d15af74928a97",
+      "size": 1691
+    },
+    "sessions": 11,
+    "all_stopped_ports_free": true
+  },
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png"
+  },
+  "publication": "Only derived findings, offsets, hashes and provenance tracked. Raw saves/game bytes/tool scripts and runtime sessions stay ignored. No push/tag/publish/deploy.",
+  "native_converted_outputs_qualified_within_recorded_consumers": 7,
+  "native_outputs": [
+    {
+      "id": "post-organ",
+      "platform": "ds",
+      "ui_slot": 1,
+      "save": "local-data/runtime-probe/pending-20261025/steam-chk/ds-post-organ/frozen/returned-native.sav",
+      "sha256": "0bb8e0c438e717d244adbb31d0993d6397d924cd38c67f02da0d5240017bffca",
+      "save_count": 7,
+      "fresh_process_reload": true,
+      "unselected_slots_exact": true,
+      "session": "ds-post-organ",
+      "fresh_session": "ds-post-organ-reload"
+    },
+    {
+      "id": "tata5d",
+      "platform": "ds",
+      "ui_slot": 1,
+      "save": "local-data/runtime-probe/pending-20261025/steam-chk/ds-tata/frozen/returned-native.sav",
+      "sha256": "f38e3d684e1e7434daa4dfd51018c1aadaf2ade0069b3870762648c8ed408923",
+      "save_count": 30,
+      "fresh_process_reload": true,
+      "unselected_slots_exact": true,
+      "session": "ds-tata",
+      "fresh_session": "ds-tata-reload"
+    },
+    {
+      "id": "mel6c",
+      "platform": "ds",
+      "ui_slot": 1,
+      "save": "local-data/runtime-probe/pending-20261025/steam-chk/ds-mel/frozen/returned-native.sav",
+      "sha256": "d8431efe46531dbb64043f53f43a5313d89b9b450a19d8a948631358a2c181b0",
+      "save_count": 35,
+      "fresh_process_reload": true,
+      "unselected_slots_exact": true,
+      "session": "ds-mel",
+      "fresh_session": "ds-mel-reload"
+    },
+    {
+      "id": "eot4d",
+      "platform": "ds",
+      "ui_slot": 1,
+      "save": "local-data/runtime-probe/pending-20261025/steam-chk/ds-eot4d/frozen/medina-native.sav",
+      "sha256": "d1e6d52cf2406431fdec25e9081e5637c90b4364b92a7d5a1b0decace8034f90",
+      "save_count": 25,
+      "fresh_process_reload": true,
+      "unselected_slots_exact": true,
+      "session": "ds-eot4d",
+      "fresh_session": "ds-eot4d-reload"
+    },
+    {
+      "id": "medina4e",
+      "platform": "ds",
+      "ui_slot": 1,
+      "save": "local-data/runtime-probe/pending-20261025/steam-chk/ds-medina4e/frozen/heckran-encounters-native.sav",
+      "sha256": "f37eb34b6dbe5f2dd2d28fa2efebe1bb410f31e4d0a49fe74e3d131dd7b696cf",
+      "save_count": 26,
+      "fresh_process_reload": true,
+      "unselected_slots_exact": true,
+      "session": "ds-medina4e",
+      "fresh_session": "ds-medina4e-reload"
+    },
+    {
+      "id": "steam-origin-return",
+      "platform": "steam",
+      "ui_slot": 2,
+      "archive": "snapshots/baseline-steam-native.tar.gz",
+      "slot_file": "save_01.bin",
+      "native_container_sha256": "dcf8f4d446f4d0f9cb93c61e32ccc3c2e010fd6127898c98f0c1c1d2e4f2acc9",
+      "fresh_process_reload": true
+    },
+    {
+      "id": "eot4d",
+      "platform": "steam",
+      "ui_slot": 1,
+      "archive": "snapshots/early4d-native-medina.tar.gz",
+      "slot_file": "save_00.bin",
+      "native_container_sha256": "6d46a18b4352e5ca5ba760ea6171d903d6bf9ead79f35b23bf61e9cbcb663411",
+      "fresh_process_reload": true
+    }
+  ]
+}

@@ -815,6 +815,30 @@
         "Whole-payload Steam RAM parity, opaque/local/global semantics, arbitrary histories and NG+",
         "Online Cloud synchronization and haste"
       ]
+    },
+    {
+      "question": "STEAM-CHK",
+      "date": "2026-10-27",
+      "direction": "Experimental DS to Steam and Steam to DS",
+      "profile": "Internal experimental APIs; no public Steam profile",
+      "session": "local-data/runtime-probe/pending-20261025/steam-chk",
+      "played": "Four regenerated played returns; both 4D outputs through Medina 4E; 4E DS opening Heckran encounters, world save and fresh reload; copied Steam serializer controls and native Padded Vest equip/save/fresh reload.",
+      "checks": {
+        "record": "data/steam_native_checks.json",
+        "returned_baselines": 4,
+        "4D_converted_native_save_fresh_reload": 2,
+        "defect": "Manual menu default now excludes Resume index 20; persisted/volatile 19/20 regression test.",
+        "cleanup": "Herb prefix/archive hash 5378581e...ef7ff2f restored; Steam PID 98468 OFFLINE/Cloud ON; owned Steam game/input processes stopped.",
+        "converted_outputs_with_bounded_consumer_save_fresh_reload": 7,
+        "owned_DS_sessions_stopped_ports_free": 11
+      },
+      "result": "Partial native qualification; no gates widened",
+      "not_verified": [
+        "Full Heckran boss and Arris three-console acceptance",
+        "Full gear effects/progression, port setters and 343 native chest consumers",
+        "Natural Epoch/Dactyl, late/Blackbird/quests, Arena/extras, ending/NG+ native qualification",
+        "Whole Steam RAM/opaque locals parity, variable-length writing, new-slot/global installation and online Cloud synchronization"
+      ]
     }
   ]
 }

@@ -70,6 +70,7 @@ and dated evidence have separate homes.
 - [Steam M38C continuation](implementation/steam-m38c-validation.md): provisional story/item correspondence and one internal early DS → Steam Cathedral continuation, saved and fresh-loaded on herb.
 - [Steam M38D return and scope](implementation/steam-m38d-validation.md): internal reverse transport, sampled mid-game controls and conservative exact-export sidecars; M38 remains open.
 - [Steam M38E played returns](implementation/steam-m38e-validation.md): guarded names/history recovery after play, packed vehicle observations and retained NG+ gates; offline only.
+- [Steam integrated native checks](implementation/steam-native-checks-validation.md): returned baselines, two-direction 4D continuation, serializer controls, a manual-default fix and explicit remaining native prerequisites; no gates widened.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

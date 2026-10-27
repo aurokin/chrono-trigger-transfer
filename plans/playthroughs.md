@@ -494,9 +494,14 @@ matched state, player variance, DS-only or unknown. Equal counter alone is not a
 matched-history claim. Preserve all attempts, restore the pre-test prefix by
 hash, stop only owned game/input processes, keep Steam OFFLINE and Cloud ON.
 
-Result: **partial**, 14 unedited world/save-point checkpoints freshly loaded on
-Steam through counter `33`; End of Time `4C` and Robo were not reached. All paired
-residuals are classified; native DS `33` save/reload has the retained eight-byte
-character qualification. Prefix restoration is hash-exact; owned runtimes stopped.
+Result: **assigned native stretch completed**, 21 unedited world/save-point
+checkpoints freshly loaded on Steam through End of Time `4C`, including Robo
+and Factory. All 34,062 paired semantic comparisons are classified: 32,740 matched,
+1,064 player variance, 258 unknown. Both directions attempted on every pair:
+15 offline plans, 27 expected guard refusals; converted outputs were not played.
+Native DS `33` and pure-native `4C` controls freshly reload with explicit raw
+exit-2 qualifications (eight and thirteen byte differences respectively).
+Prefix restoration is hash-exact in both phases; owned runtimes stopped,
+original Steam remains OFFLINE and Cloud ON. Broader M39 remains open.
 See [M39A evidence](../docs/implementation/steam-m39a-validation.md) and
 [corpus manifest](../data/steam_corpus.json).

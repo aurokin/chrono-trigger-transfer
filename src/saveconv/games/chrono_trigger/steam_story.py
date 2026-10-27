@@ -8,12 +8,14 @@ source-owned history. The historical early-story marker stays internal.
 """
 
 from saveconv.games.chrono_trigger.steam_layout import SteamField
+from saveconv.games.chrono_trigger.steam_masks import EXTENDED_MASKS
+from saveconv.games.chrono_trigger.steam_vehicles import VEHICLE_FIELDS
 from saveconv.games.chrono_trigger.steam_vehicles import observations as vehicle_observations
 from saveconv.games.chrono_trigger.story_state import EXCLUDED_EVENTS
 
 STORY_PROFILE = "chrono_trigger.steam.early_story_experimental"
 STORY_OWNERSHIP = "steam_early_story_experimental"
-STORY_EVIDENCE = "data/steam_m38c_validation.json"
+STORY_EVIDENCE = "data/steam_integration.json#ownership"
 # Exact DS slot offsets and packed Steam offsets. Only these loader fields are owned.
 LOAD_FIELDS = {
     "mode": (0x204A, 0x1E0C, 1),
@@ -24,6 +26,11 @@ LOAD_FIELDS = {
     "entrance_y8": (0x2054, 0x1E15, 2),
     "epoch_flags": (0x2064, 0x1E24, 1),
     "dactyl_flags": (0x2070, 0x1E2E, 1),
+    **{
+        name.replace(".", "_"): field
+        for name, field in VEHICLE_FIELDS.items()
+        if name not in ("state", "previous_state", "epoch.flags", "dactyl.flags")
+    },
 }
 
 
@@ -46,9 +53,15 @@ def story_fields(delta: int) -> tuple[SteamField, ...]:
             for name, (_, offset, size) in LOAD_FIELDS.items()
         ),
         *(
-            SteamField(f"native.extended_script.{i}", 0x1E66 + delta + i, 1, "u8le", STORY_EVIDENCE)
-            for i in range(80)
-            if i not in range(11, 15)
+            SteamField(
+                f"native.extended_script.{i}",
+                0x1E66 + delta + i,
+                1,
+                "u8le",
+                STORY_EVIDENCE,
+                mask=mask,
+            )
+            for i, mask in EXTENDED_MASKS.items()
         ),
     )
 
@@ -73,3 +86,18 @@ def story_observations(data: bytes, delta: int, roster: int) -> dict[str, object
             for name, (_, offset, size) in LOAD_FIELDS.items()
         },
     }
+
+
+def port_return_fields(delta: int) -> tuple[SteamField, ...]:
+    """Sidecar-only Steam bits, never source values from a DS conversion."""
+    return tuple(
+        SteamField(
+            f"native.steam_port.extended_{index}",
+            0x1E66 + delta + index,
+            1,
+            "u8le",
+            STORY_EVIDENCE,
+            mask=mask,
+        )
+        for index, mask in ((0, 0x04), (5, 0x07))
+    )

@@ -1,9 +1,10 @@
 """Bounded internal DS/Steam returns after play, separate from exact-slot recovery.
 
 Shared state always comes from the returning save through the normal experimental
-planner. Only unchanged name projections and DS history bitsets have a played
-restoration rule. Unknown Steam bytes, locals, save counts and exclusive progress
-stay template-owned. Snapshots contain private save data and must remain ignored.
+planner. Unchanged names, DS history and Arena records have bounded restoration
+rules; Steam port flags require the original completion-counter tuple. Unknown
+bytes, locals and unrelated exclusive progress stay template-owned. Snapshots
+contain private save data and must remain ignored.
 """
 
 from dataclasses import replace
@@ -31,13 +32,16 @@ from saveconv.games.chrono_trigger.ds_names import decode_name
 from saveconv.games.chrono_trigger.planners.ds_cycle import HISTORY_REGIONS
 from saveconv.games.chrono_trigger.steam_cycle import require_first_cycle
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
+from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
+from saveconv.games.chrono_trigger.steam_masks import PORT_OWNERSHIP, merge_mask
 from saveconv.games.chrono_trigger.steam_sidecar import (
     capture_exact_return,
     restore_exact_return,
     validate_return_identity,
     validate_slot,
 )
+from saveconv.games.chrono_trigger.steam_story import port_return_fields
 from saveconv.games.chrono_trigger.writers.steam_payload_writer import SteamPayloadWriter
 
 GROUP = "steam_played_return_experimental"
@@ -210,7 +214,9 @@ def _continuation(sidecar: SidecarDocument, exported: bytes, returning: bytes) -
         before, after = adapter.parse(exported), adapter.parse(returning)
         for shift in (14, 18):
             if exported[before.roster_offset + shift] != returning[after.roster_offset + shift]:
-                raise SidecarError("Steam resource upper bytes changed; cycle semantics unknown")
+                raise SidecarError(
+                    "Steam completion counters/upper bytes changed; cycle transition unqualified"
+                )
 
 
 def _outcome(
@@ -270,6 +276,21 @@ def _ds_values(
                 else "The destination already holds every captured history bit",
             )
         )
+    replacements.update(
+        (offset, ("native.ds_exclusive", value))
+        for offset, value in ds_exclusive_values(original, output).items()
+        if output[offset] != value
+    )
+    outcomes.append(
+        SidecarRestoration(
+            "native.ds_exclusive",
+            "restored",
+            "captured",
+            "omitted",
+            None,
+            "Captured Arena state restored; training clock shifted to freeze Steam time",
+        )
+    )
     writes = tuple(
         write
         for write in plan.writes
@@ -283,6 +304,11 @@ def _ds_values(
         result[offset] = value
     result[:4] = ds.compute_slot_checksum(bytes(result)).to_bytes(4, "little")
     return replace(plan, writes=writes, sidecar_restorations=tuple(outcomes)), bytes(result)
+
+
+def _port_latch(write: PatchWrite, captured: int) -> int:
+    assert isinstance(write.value_preview, int)
+    return write.value_preview | captured
 
 
 def _steam_values(
@@ -308,7 +334,43 @@ def _steam_values(
         replace(write, value_preview=values[write.field]) if write.field in values else write
         for write in plan.writes
     )
-    result_plan = replace(plan, writes=writes, sidecar_restorations=tuple(outcomes))
+    port_writes: list[PatchWrite] = []
+    for field in port_return_fields(target.delta):
+        index = int(field.path.rpartition("_")[2])
+        captured = original[0x1E66 + original_payload.delta + index] & field.mask
+        if captured:
+            original_counts = tuple(original[original_payload.roster_offset + i] for i in (14, 18))
+            target_counts = tuple(template[target.roster_offset + i] for i in (14, 18))
+            if original_counts != target_counts:
+                raise SidecarError("Steam port restoration requires matching completion counters")
+        value = merge_mask(captured, template[field.offset], field.mask)
+        # Preserve any new Steam-only bits already in this destination cycle.
+        value |= template[field.offset] & field.mask
+        if index == 0:
+            writes = tuple(
+                replace(write, value_preview=_port_latch(write, captured))
+                if write.offset == field.offset
+                else write
+                for write in writes
+            )
+            continue
+        port_writes.append(
+            PatchWrite(
+                "slot",
+                field.path,
+                field.offset,
+                field.length,
+                field.encoding,
+                PORT_OWNERSHIP,
+                value,
+            )
+        )
+    result_plan = replace(
+        plan,
+        writes=(*writes, *port_writes),
+        owned_field_groups=(*plan.owned_field_groups, PORT_OWNERSHIP),
+        sidecar_restorations=tuple(outcomes),
+    )
     return result_plan, SteamPayloadWriter().apply_plan(template, result_plan)
 
 
@@ -359,6 +421,6 @@ def restore_played_return(
         owned_field_groups=(*plan.owned_field_groups, GROUP),
         warnings=(
             *plan.warnings,
-            "Played return restores bounded names/history; unknown bytes stay template-owned",
+            "Played return restores names/history, Arena and port flags; opaque bytes stay local",
         ),
     ), output

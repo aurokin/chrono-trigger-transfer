@@ -176,10 +176,8 @@ def test_resource_writes_preserve_independent_upper_bytes(
     ir = ADAPTER.extract_ir(ADAPTER.parse(out))
     assert ir.canonical["resources"]["gold"] == gold
     assert ir.canonical["progress"]["timer"] == {"seconds": seconds}
-    assert ir.native["source"]["format_specific"]["resource_upper_bytes_unknown"] == {
-        "gold": 1,
-        "timer": 2,
-    }
+    assert ir.native["source"]["format_specific"]["clear_save_generation_count"] == 1
+    assert ir.native["source"]["format_specific"]["ending_completion_count"] == 2
     assert ir.confidence["canonical.resources.gold"] == "confirmed"
     assert ir.confidence["canonical.progress.timer"] == "confirmed"
     for invalid in (
@@ -196,7 +194,7 @@ def test_resource_writes_preserve_independent_upper_bytes(
         (b"", "envelope"),
         (bytes(8000), "envelope"),
         (generated_payload()[: 0xAD6 + 10], "name length"),
-        (generated_payload()[:0xAD6] + b"\x80" + bytes(140), "name length"),
+        (generated_payload()[:0xAD6] + b"\xff" + bytes(140), "name length"),
         (generated_payload()[:0xAD6] + b"\x01A" + bytes(8), "Truncated"),
         (generated_payload() + b"\x00", "dynamic name layout"),
         (generated_payload()[:0x430] + b"\x07" + generated_payload()[0x431:], "identity"),
@@ -205,7 +203,7 @@ def test_resource_writes_preserve_independent_upper_bytes(
         "empty",
         "wrong-prefix",
         "short-name",
-        "varint",
+        "truncated-u8-length",
         "missing-length",
         "trailing-byte",
         "wrong-character-id",
@@ -273,6 +271,7 @@ def test_bounded_edits_preserve_every_other_byte_and_dynamic_names() -> None:
         (replace(hp_write(), value_preview=-1), "integer"),
         (replace(hp_write(), value_preview=65536), "integer"),
         (PatchWrite("slot", "canonical.names.epoch", 0xAFF, 5, "utf8", "m38", 1), "text"),
+        (PatchWrite("slot", "canonical.names.epoch", 0xAFF, 5, "utf8", "m38", "A\0BCD"), "NUL"),
         (
             PatchWrite("slot", "canonical.names.epoch", 0xAFF, 5, "utf8", "m38", "longer"),
             "byte length",

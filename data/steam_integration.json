@@ -1,0 +1,2073 @@
+{
+  "schema_version": 1,
+  "task": "SW-INT",
+  "date": "2026-10-27",
+  "status": "Experimental offline integration; no new native acceptance or milestone closure",
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int",
+  "branch": "t3/runtime-probe-swarm",
+  "sources": [
+    {
+      "path": "data/steam_save_serializer.json",
+      "sha256": "809d787ccb959cd288b545bc8eae4e682a87e1cfaae96e936e42ba89fa3dc902"
+    },
+    {
+      "path": "data/steam_tables.json",
+      "sha256": "e59a47630b75f0651a5acf4c03f962435d493ea38e7cd5bbb3930f4d717b571f"
+    },
+    {
+      "path": "data/steam_early.json",
+      "sha256": "ea458bb0c01f2d14cef08cc7fd3a5452841066b18d2a1cfe42d149a55eb1d770"
+    },
+    {
+      "path": "data/steam_late_story.json",
+      "sha256": "5efe45f58c7566c4117990cc9822518c23db5fb91ac515e11012e76a4b587c02"
+    },
+    {
+      "path": "data/steam_extras.json",
+      "sha256": "aebaabd6397d6ad5b14add8a8939e85027795f6830eef3c2aaf6d3d3504401f6"
+    }
+  ],
+  "ownership": {
+    "serializer": "230 code-backed descriptors cover every version3 logical byte; only enumerated semantic fields writable; two independent counters read-only in native IR",
+    "common": "u16le version15 plus ordinary frame; body27; unlock/index/gallery read-only, exact opaque bytes retained; menu mode and volatile index required for default dispatch",
+    "items": "All347 indexed rows have bidirectional identity; all124 tech descriptors and seven character IDs retained. Named reviewed rows admitted except Arena consumables and explicit placeholders; dummy/unknown/category mismatches refused.",
+    "stats": "Reuse DS normal-domain derivation after base/gear validation; retain stale-source refusal. All ten effective fields recomputed, seven records/countdowns carried including native Magus7940 vs9200.",
+    "events": "Existing shared event ownership retained. All343 treasure records match; remove SNES-only21..2B exclusion for DS/Steam.",
+    "extended_masks": {
+      "0": 128,
+      "10": 255,
+      "14": 128,
+      "15": 255,
+      "16": 127,
+      "17": 255,
+      "18": 248,
+      "19": 251,
+      "20": 255,
+      "21": 223,
+      "22": 255,
+      "23": 255,
+      "24": 255,
+      "25": 252,
+      "26": 184,
+      "27": 255,
+      "28": 255,
+      "29": 131,
+      "30": 255,
+      "31": 253,
+      "32": 255,
+      "33": 63,
+      "34": 7,
+      "35": 15,
+      "36": 7,
+      "40": 255,
+      "42": 31,
+      "46": 1,
+      "47": 3,
+      "48": 62,
+      "49": 1,
+      "61": 255,
+      "62": 130,
+      "68": 255,
+      "69": 255,
+      "70": 255,
+      "71": 255,
+      "72": 255,
+      "73": 255,
+      "74": 255,
+      "75": 255,
+      "76": 255,
+      "77": 255,
+      "78": 255,
+      "79": 255
+    },
+    "port_state": "DS bytes2..5 and Steam2..4 must be zero. Steam ext5 only07 allowed and preserved; ext0 shared80 only, Steam04 and DS02 stay local. Unknown extended masks remain template-owned.",
+    "late": "Reviewed stash/quest/Vortex/Sanctum/shared latch masks only; late story counters remain refused. Steam ext5&07/ext0&04 recovered by original-counter-bound played sidecar, retaining target bits.",
+    "blackbird": "Shared ext0E&80 copied under mask; Arena0C never confounded with80. Validate all12 stash u16 items while latch active; lower unknown bits stay local.",
+    "arena": "No Steam record synthesized; bound DS played return restores Arena PROGRESS_REGIONS only, shifts nonzero u32 training clocks by finalDSseconds-capturedDSseconds, excludes timer mirror; inside29B and overflow refuse.",
+    "ds_endings": "20F6..20F8 remains in the first-cycle history OR-merge, separate from extended stage0A/completion22 and common gallery.",
+    "vehicles": "All13 packed fields owned under bounded storage-backed walking/parked/active Epoch rules. State/previous0or2, selector0or2, present80 when active, known flagsE3 only, dormant Dactyl00/80, unused record zero, shared map domain. No aboard40 requirement for field state2; other transition/Dactyl cases refuse.",
+    "ng_plus": "initial_ng_plus_candidate checks markers/count bounds only; require_first_cycle remains unconditional for cycle/ending markers; N1/N2 required.",
+    "counters_admitted": [
+      "0x03",
+      "0x04",
+      "0x05",
+      "0x06",
+      "0x07",
+      "0x08",
+      "0x09",
+      "0x0A",
+      "0x0B",
+      "0x0C",
+      "0x0D",
+      "0x0E",
+      "0x0F",
+      "0x10",
+      "0x11",
+      "0x12",
+      "0x13",
+      "0x14",
+      "0x15",
+      "0x16",
+      "0x17",
+      "0x18",
+      "0x19",
+      "0x1A",
+      "0x1B",
+      "0x1C",
+      "0x1D",
+      "0x1E",
+      "0x1F",
+      "0x20",
+      "0x21",
+      "0x27",
+      "0x2D",
+      "0x2E",
+      "0x33",
+      "0x34",
+      "0x37",
+      "0x3C",
+      "0x4C",
+      "0x4D",
+      "0x4E",
+      "0x5D",
+      "0x6C"
+    ],
+    "new_counters": [
+      "0x4D",
+      "0x4E"
+    ],
+    "unchanged_boundaries": [
+      "No CLI/browser/profile/release-check changes",
+      "Per-name byte lengths unchanged",
+      "Field-local equality retained",
+      "Opaque bytes/global/common/meta/other slots preserved"
+    ]
+  },
+  "early_candidate_rows": [
+    {
+      "counter": 48,
+      "script": 0,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 42,
+      "script": 0,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 52,
+      "script": 4,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 53,
+      "script": 4,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 55,
+      "script": 4,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 54,
+      "script": 7,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 39,
+      "script": 28,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 10,
+      "script": 28,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 12,
+      "script": 28,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 45,
+      "script": 31,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 93,
+      "script": 34,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 66,
+      "script": 41,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 64,
+      "script": 41,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 8,
+      "script": 74,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 6,
+      "script": 74,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 51,
+      "script": 114,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 63,
+      "script": 117,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 102,
+      "script": 124,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 21,
+      "script": 177,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 105,
+      "script": 186,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 96,
+      "script": 188,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 27,
+      "script": 190,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 15,
+      "script": 240,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 18,
+      "script": 240,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 28,
+      "script": 240,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 16,
+      "script": 242,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 33,
+      "script": 242,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 74,
+      "script": 283,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 72,
+      "script": 283,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 74,
+      "script": 283,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 73,
+      "script": 283,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 75,
+      "script": 283,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 76,
+      "script": 284,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 77,
+      "script": 284,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 3,
+      "script": 324,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 3,
+      "script": 324,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 84,
+      "script": 334,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 36,
+      "script": 334,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 60,
+      "script": 347,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 69,
+      "script": 347,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 111,
+      "script": 364,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 46,
+      "script": 410,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 46,
+      "script": 411,
+      "shared_command_graph": true,
+      "admitted_counter": true
+    },
+    {
+      "counter": 78,
+      "script": 417,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 108,
+      "script": 421,
+      "shared_command_graph": false,
+      "admitted_counter": true
+    },
+    {
+      "counter": 81,
+      "script": 428,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 90,
+      "script": 465,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 87,
+      "script": 465,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 90,
+      "script": 466,
+      "shared_command_graph": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 87,
+      "script": 466,
+      "shared_command_graph": true,
+      "admitted_counter": false
+    }
+  ],
+  "late_candidate_rows": [
+    {
+      "counter": 135,
+      "script": 37,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 150,
+      "script": 57,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 151,
+      "script": 57,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 171,
+      "script": 58,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 159,
+      "script": 62,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 152,
+      "script": 68,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 204,
+      "script": 99,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 174,
+      "script": 163,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 153,
+      "script": 166,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 132,
+      "script": 186,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 162,
+      "script": 201,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 165,
+      "script": 203,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 168,
+      "script": 204,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 189,
+      "script": 206,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 201,
+      "script": 222,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 204,
+      "script": 223,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 195,
+      "script": 223,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 198,
+      "script": 223,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 203,
+      "script": 227,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 203,
+      "script": 228,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 203,
+      "script": 229,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 203,
+      "script": 230,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 136,
+      "script": 246,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 138,
+      "script": 253,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 137,
+      "script": 255,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 207,
+      "script": 269,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 213,
+      "script": 283,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 212,
+      "script": 296,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 126,
+      "script": 363,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 120,
+      "script": 366,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 125,
+      "script": 366,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 141,
+      "script": 366,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 117,
+      "script": 370,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 114,
+      "script": 371,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 124,
+      "script": 378,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 147,
+      "script": 382,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 144,
+      "script": 382,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 210,
+      "script": 402,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 207,
+      "script": 402,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 205,
+      "script": 403,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 211,
+      "script": 406,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 129,
+      "script": 421,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 214,
+      "script": 458,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 214,
+      "script": 459,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 214,
+      "script": 460,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 214,
+      "script": 461,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 214,
+      "script": 462,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 214,
+      "script": 463,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 123,
+      "script": 490,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 142,
+      "script": 491,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 187,
+      "script": 499,
+      "whole_function_identical": false,
+      "admitted_counter": false
+    },
+    {
+      "counter": 186,
+      "script": 499,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 180,
+      "script": 504,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 183,
+      "script": 504,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 180,
+      "script": 505,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 183,
+      "script": 505,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    },
+    {
+      "counter": 123,
+      "script": 639,
+      "whole_function_identical": true,
+      "admitted_counter": false
+    }
+  ],
+  "offline_probes": {
+    "native_pair_count": 23,
+    "archive_count": 44,
+    "points": [
+      {
+        "id": "opening03",
+        "counter": "0x3",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/opening03-ds-to-steam.bin",
+            "sha256": "7d503c9ce07746dda404df392ebfe273e805e31fd5ac29c9bf7b7f6bfbaffb9f",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/opening03-steam-to-ds.sav",
+            "sha256": "3b3cf35f2c5b79eea3fd7464c201aaaba3d5546591c83d2dab35155cb8f96cfb",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "fair08",
+        "counter": "0x8",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/fair08-ds-to-steam.bin",
+            "sha256": "86449c10584f7ef805837aca18c63f7fa05445c921cfdffbd0b9872357d52645",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/fair08-steam-to-ds.sav",
+            "sha256": "d981753a7633ad515748a1b508203ddf85ea9981aa22392019905fa701c5fb89",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "lucca12",
+        "counter": "0x12",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/lucca12-ds-to-steam.bin",
+            "sha256": "6c5da7b62f970ad41133c4b83766716dbe92cd261d7484458c26fbc50f6e155c",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/lucca12-steam-to-ds.sav",
+            "sha256": "796974d7967f06aec98a3c60e4f7805fae560cf246aa3bb0dba5cda51d548f2c",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "cathedral15",
+        "counter": "0x15",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/cathedral15-ds-to-steam.bin",
+            "sha256": "cfce82630ff7fe623130fa2e486600eb27f30a1c4f35bb771a91bec347dcdbd7",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/cathedral15-steam-to-ds.sav",
+            "sha256": "9281de7822ec170a9766d00c1330a2ea6f7e26793939ed6181ec241946a5e2c2",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "organ15",
+        "counter": "0x15",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/organ15-ds-to-steam.bin",
+            "sha256": "0f597040ab9db68a90056dfbd2bb7699524b4c238dfab7bb1d7c4293732bf1be",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/organ15-steam-to-ds.sav",
+            "sha256": "3be78693ab183788ec221279d39316934381135ad379125ba58282d4e88aaa2e",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "cathedral-field15",
+        "counter": "0x15",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/cathedral-field15-ds-to-steam.bin",
+            "sha256": "f021d82ef2fe51cb8907c17089cd509bc418bfb0c0d0f4746d3b968a90cc1a47",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          }
+        ]
+      },
+      {
+        "id": "rescue1c",
+        "counter": "0x1c",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/rescue1c-ds-to-steam.bin",
+            "sha256": "61b7229bc9cf4527850273aca504e51a3536d6359b03a02ad29954cb57249461",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/rescue1c-steam-to-ds.sav",
+            "sha256": "f79a0d71940b728c2ff9becfb598b00dd454af62492b24992ae5be70e23dc413",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "marle21v",
+        "counter": "0x21",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/marle21v-ds-to-steam.bin",
+            "sha256": "add671439ce17adbcc2e8ebad7d790efe4ace6e377a536da580631a4b37ca0ec",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/marle21v-steam-to-ds.sav",
+            "sha256": "d83f74a619d12830fb739551154e6545609f8c554db78fc8a4db51e4f82d7c7a",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "return27v",
+        "counter": "0x27",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/return27v-ds-to-steam.bin",
+            "sha256": "01ca1566885cfa0db3282e4816e9656d28886f52c3523036900098ffb8db7b0a",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/return27v-steam-to-ds.sav",
+            "sha256": "3a0460ef382c5a66937c2ee46b915e8f975605a35f42a3c325982618d4cd4800",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "prison2d",
+        "counter": "0x2d",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/prison2d-ds-to-steam.bin",
+            "sha256": "a5e032e1936e00900c89e6d7fe8b8acfb37c19565317da59432f19356740da42",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/prison2d-steam-to-ds.sav",
+            "sha256": "f40366f4fb7bcc852901abef721823ad136836341537c19fd34f0f48ed1a2316",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "office2e",
+        "counter": "0x2e",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/office2e-ds-to-steam.bin",
+            "sha256": "4ec6cf8b60c735704a4d93b1b0bc97c8f95b08388e93c4b83025b80a60e9a7f6",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/office2e-steam-to-ds.sav",
+            "sha256": "9d5ed1fdd59af7622c5251a77b673703e50706d39310214afc9f211ec61c593e",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "office2e-silver-v2",
+        "counter": "0x2e",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/office2e-silver-v2-ds-to-steam.bin",
+            "sha256": "42e88f19261e3ac81063c4c97979309008d8d19c1ccb5cab11bb98ddbc55b049",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/office2e-silver-v2-steam-to-ds.sav",
+            "sha256": "67e8460c23ae200be9d7d5c9bdbdfb7c28e16992f29d7465acaf44f8736ba043",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "future33",
+        "counter": "0x33",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future33-ds-to-steam.bin",
+            "sha256": "07af2f2aecb9857224833f78081608b8e057d89e79a56667d36afa07007bf5e7",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future33-steam-to-ds.sav",
+            "sha256": "bcb3929faa0dd94a53c486a14aed8f4f5b5a4027e51345d9291f3ce6d32558f9",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "future33-trann-ready",
+        "counter": "0x33",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future33-trann-ready-ds-to-steam.bin",
+            "sha256": "39fe00f96ab8a311f4dfd311419d88166886eebc125240d2c40b69e29f74cc96",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future33-trann-ready-steam-to-ds.sav",
+            "sha256": "4e3051871fea4a7bc71d8f22d2488607508a68e3f84c31e344cb1d6a741cdb9d",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "future33-site16-crossed",
+        "counter": "0x33",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future33-site16-crossed-ds-to-steam.bin",
+            "sha256": "84850803c01e4825d3d42f8dbc2f4f36ea43794e07d95b2a3b83a6943b57968c",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future33-site16-crossed-steam-to-ds.sav",
+            "sha256": "8cbb9c4d0cf6d6dda2b0ed88ae39e954f21da85860440faea4c057646b2d1e70",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "arris34-pre-guardian",
+        "counter": "0x34",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          }
+        ]
+      },
+      {
+        "id": "arris37-bikekey-field",
+        "counter": "0x37",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/arris37-bikekey-field-ds-to-steam.bin",
+            "sha256": "b2a8fbcf55bff88c61322dd113943061c7740f7a31499e21bd4a3500d01f916c",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          }
+        ]
+      },
+      {
+        "id": "future37-arris-supplied",
+        "counter": "0x37",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future37-arris-supplied-ds-to-steam.bin",
+            "sha256": "4d80ab663f37ca2a2e893d06a790081b336fdce8b669e0ad7c561af86a94886a",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future37-arris-supplied-steam-to-ds.sav",
+            "sha256": "2dfc5a314af1700ee3f331cffcd162a0fe2482054715b2b6d6a39b5abb7cd986",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "future3c-robo",
+        "counter": "0x3c",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future3c-robo-ds-to-steam.bin",
+            "sha256": "46ca975e01c45cd01763bd9317756ef32cb0373f8fbf997a2151246f34ba4d22",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/future3c-robo-steam-to-ds.sav",
+            "sha256": "e9282a1db75dc2a475c912ad7a6fb3a1a5733ec5cf556135285e78ad8eda8517",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "factory3c-b1",
+        "counter": "0x3c",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/factory3c-b1-ds-to-steam.bin",
+            "sha256": "a85b1be76efe206ecb2ef8d90e0351a1fa2a04c982d6bf6b7f0b4c495365468f",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/factory3c-b1-steam-to-ds.sav",
+            "sha256": "7a01748cb7935ea71208665cef757fd9332d8cb72066c31ed87e1fe9d857399b",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "eot4c-recruits",
+        "counter": "0x4c",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          }
+        ]
+      },
+      {
+        "id": "eot4d-magic",
+        "counter": "0x4d",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/eot4d-magic-ds-to-steam.bin",
+            "sha256": "836b9fc7705387f0c3998efcb3d61eea74f69239859d81a94a10d679c5e0f3a5",
+            "writes": 1602
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/eot4d-magic-steam-to-ds.sav",
+            "sha256": "3da0c5d8759d685d1ef114860affeee4029eb3f3b9b9105f881287236de348b8",
+            "writes": 1601
+          }
+        ]
+      },
+      {
+        "id": "medina4e-world",
+        "counter": "0x4e",
+        "common_last_selected_slot": 0,
+        "attempts": [
+          {
+            "direction": "ds-to-steam",
+            "status": "refused",
+            "reason": "Field-save locals differ; their transport is not owned"
+          },
+          {
+            "direction": "steam-to-ds",
+            "status": "offline_plan",
+            "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/medina4e-world-steam-to-ds.sav",
+            "sha256": "b4d64bb1ed60526bae09536d012fde2e6c1bbcf528d08877b877d5d6c0d14a29",
+            "writes": 1601
+          }
+        ]
+      }
+    ],
+    "archives": [
+      {
+        "name": "01_millenialfair.bin",
+        "logical_sha256": "45ab90e97f6707d323c206e3380d80f40de20c7e1028a9688d67e8d336bf0e2e"
+      },
+      {
+        "name": "02_thequeenreturns.bin",
+        "logical_sha256": "bc48d432fd18a38b7ba34c894a5587d4bfcccaedf18aa2fb5f450cfcb4478e16"
+      },
+      {
+        "name": "03_avanishedprincess.bin",
+        "logical_sha256": "273460a9254f913baa815baed00830415dfd4f4b7dd91db25a69e57f7050c602"
+      },
+      {
+        "name": "04_homecoming.bin",
+        "logical_sha256": "fc1743f8f502e1489b4e840ac5baa2b68f9a01011bfbc2777da66dddd3e9f1f0"
+      },
+      {
+        "name": "05_thetrial.bin",
+        "logical_sha256": "1ea5c0752cf87966805b8d65021ced476a0f264bf1964254731c403f19ec0e06"
+      },
+      {
+        "name": "06_beyondtheruins.bin",
+        "logical_sha256": "65e4423c991c67db8fb5d728a110afbf935851fc566bdd81f2dfb88be14712e0"
+      },
+      {
+        "name": "07_beyondtheruins2.bin",
+        "logical_sha256": "59e86735e622ea82cb4894c842770cf7b26e8ccc2bfce70e6d94f8a6d9beaf4f"
+      },
+      {
+        "name": "08_thederelictfactory.bin",
+        "logical_sha256": "76f64beaed37e7b430101d57e007f99fb0ac70d3cc4699b21f2567ee4b7c9134"
+      },
+      {
+        "name": "09_theendoftime.bin",
+        "logical_sha256": "5e1df288169bcc9923c2050a201d7ab8ccd9c4d44e6eac61c9803d42fa560e06"
+      },
+      {
+        "name": "10_fiendishfolk.bin",
+        "logical_sha256": "9182a34dedc29ba2133435ffdaf82c5d8a49a8d6bacc5f955cb6dedfe22614ee"
+      },
+      {
+        "name": "11_theheroappears.bin",
+        "logical_sha256": "ccb1ee9cf2ad3faa210c16ab76cadf41d4baa13174288171e43d74bdc3aaf27b"
+      },
+      {
+        "name": "12_tataandthefrog.bin",
+        "logical_sha256": "db5480a9623bf339f59b6418e471fdb37622a30f0079d57a1b55b0ea925bba26"
+      },
+      {
+        "name": "13_therareredrock.bin",
+        "logical_sha256": "54c8cc07a046847e16c3618f3fe8010bd6ef58e9056df784d0f2a6fd6c163af0"
+      },
+      {
+        "name": "14_footprintsfollow.bin",
+        "logical_sha256": "3141885d39669b83a03ac9c1ba649550a326ef3db5e60171b690ee14e1e61807"
+      },
+      {
+        "name": "15_themasamune.bin",
+        "logical_sha256": "57cde9ea80d9ad16674ba6ea2e90bf6115897bb964f35d95e4b18de9f8006b96"
+      },
+      {
+        "name": "16_thefiendlordskeep.bin",
+        "logical_sha256": "a511e9df95ee2c1a59091caa4c9df1d2bbd12cd66ef8bbdc3b01786497691fcc"
+      },
+      {
+        "name": "17_thefiendlordskeep2.bin",
+        "logical_sha256": "b29e64882e7eb4758699f15750ff9059dada265e5a04a0ac7d5911cea610e38f"
+      },
+      {
+        "name": "18_forwardtothepast.bin",
+        "logical_sha256": "8eeb18694a04fde13163195b08f959caabddc6aecec7c129a1913417f59a4e21"
+      },
+      {
+        "name": "19_unnaturalselection.bin",
+        "logical_sha256": "2dd02fcbfa1708b9368c702016ba6e3585bd8a6bc999e7ed27ddc10d5774ee68"
+      },
+      {
+        "name": "20_unnaturalselection2.bin",
+        "logical_sha256": "cc71f2abea679741562ce3c1e918c8c3a88fe150e21f3629cf81cf899d7d9d26"
+      },
+      {
+        "name": "21_themagickingdom.bin",
+        "logical_sha256": "9357275f82479681fe10ce1e4c957150f7ef09ab7495ac1b67706bea90c9b58c"
+      },
+      {
+        "name": "22_tobreaktheseal.bin",
+        "logical_sha256": "d834da351bcb684c2eb4ff03f3f0e492053e8e365e5e2ca097c0fd7643645746"
+      },
+      {
+        "name": "23_theguruofwoe.bin",
+        "logical_sha256": "a1a364b6c32dfafcb158d2866754b9fb4ba93fdc474966a906322f65dcd12a69"
+      },
+      {
+        "name": "24_whatliesbeyond.bin",
+        "logical_sha256": "9f8fffbbe4f13942a341b7eca3c7ef4d9ea340ad218bef336aee9faf80ed7424"
+      },
+      {
+        "name": "25_lavosbeckons.bin",
+        "logical_sha256": "3d3c2be0b04bdeee19e3672fae052dc385dbdc2d78c8a4ea1d3f14d844382113"
+      },
+      {
+        "name": "25x_lavosbeckons.bin",
+        "logical_sha256": "3cd3036733f67517609a682c7c246fe18a556e9c3fff881f6dcb0e9da7f8bbae"
+      },
+      {
+        "name": "26_thenewking.bin",
+        "logical_sha256": "95ed70475e7a1e98665e4a51bbbd35247d3054e1cc156a977879b4ce90802610"
+      },
+      {
+        "name": "26_thenewking_beforemagusfight.bin",
+        "logical_sha256": "f0a91b8f0f8812148819e0167a6704e9da50d0b2097317e084a3090e291ebc7b"
+      },
+      {
+        "name": "27_thetimeegg.bin",
+        "logical_sha256": "03b95dff1bead9b726c809ea43f46624de84b13e18b14c79cf7aaa2379b1f88f"
+      },
+      {
+        "name": "28_thefatedhour.bin",
+        "logical_sha256": "a5ba5670ff510b76853960f96a96a22a207268b275900f1e2c4fd2b43d787a7b"
+      },
+      {
+        "name": "28_thefatedhour_beforeblackomen.bin",
+        "logical_sha256": "5b72acbf0f1598edd08ee2744ad6670eddf17b48e6dbbd88ef083eaac1c6c6e9"
+      },
+      {
+        "name": "29_dreamsend.bin",
+        "logical_sha256": "932b290e63307e06bbbc2bd466e88230d6b75f6148ce44cfab80988e0b6b8f82"
+      },
+      {
+        "name": "X01_thedreamproject.bin",
+        "logical_sha256": "77615ac135b409900d3b4a39304f46b6ff0bace1b9ff11d64d5ba3bda595071c"
+      },
+      {
+        "name": "X02_thesuccessorofguardia.bin",
+        "logical_sha256": "cf9e13d14871fc36356066a196f8d279c777ca2b3d580d3f0e03731938e78328"
+      },
+      {
+        "name": "X03_goodnight.bin",
+        "logical_sha256": "53dff76c8467c78f0b88db0d0b5b08e5d01027922dffaec2ad3598640ca86494"
+      },
+      {
+        "name": "X04_thelegendaryhero.bin",
+        "logical_sha256": "2f7c11596bf1df1065b4566fe1d658557f9cee35bcc718a72f83c5a286f7a412"
+      },
+      {
+        "name": "X05_theunknownpast.bin",
+        "logical_sha256": "c724f02f7932314d6d27b779189d39c7fddb88ac423d76ac0af6ab6d66616e79"
+      },
+      {
+        "name": "X06_peopleofthetimes.bin",
+        "logical_sha256": "608d83e4bf188e2b6b6aa586c28fa3d9902de0d4aae5fce635f7314e422db2d6"
+      },
+      {
+        "name": "X07_theoath.bin",
+        "logical_sha256": "7438b6f0c553cf3da2112f57fda34d7b1193e6f0d1ff63132aed500e5d00be80"
+      },
+      {
+        "name": "X08_dinoage.bin",
+        "logical_sha256": "fd4216aaed09f87a2f0a5acb064fc4bcd740b944f58660221e0f792c32cbd3b0"
+      },
+      {
+        "name": "X09_whattheprophetseeks.bin",
+        "logical_sha256": "4536391c1486cd496d1cd1ae22f5258d61ae4e46e88d12553f2e3f1ded971ded"
+      },
+      {
+        "name": "X10_memorylane.bin",
+        "logical_sha256": "c016d33a69a1a31b530c5a1f439f3083d0cbeee99821d872a457c51d26ab0885"
+      },
+      {
+        "name": "X11_reunion.bin",
+        "logical_sha256": "9f56ef47753d078d3c5dcaeb25a237a639f61557956ea58cf59de4b3fe1c3e5c"
+      },
+      {
+        "name": "X12_dreamsepilogue.bin",
+        "logical_sha256": "c5f30ae469a75d7bc1c5e0e3d76090cac291de9565a26cacd6834ea005bc754e"
+      }
+    ],
+    "native_acceptance": false
+  },
+  "native_check_protocol": {
+    "coordination": "No herb access/game/Steam/emulator ran for SW-INT. M39C owns the live herb session; start only after explicit ownership handoff. Never restart/sign out the existing offline client.",
+    "before": "Follow runtime harness ownership/assigned ports; write the playthrough question; hash and back up complete prefix user tree and save folder. Preserve Cloud marker and global files. Use manual Load Game, not an unqualified bookmark/Resume.",
+    "evidence": "Each action: native source control, pre-conversion and converted bytes/hash, exact party/history/inputs, screenshots, normal save, fresh-process reload, all mapped/unowned diffs classified. Save sidecars privately. Never delete runtime evidence.",
+    "gates": "A refused exact input is a recorded prerequisite, never permission to disable the guard. Later controls specify acquisition steps because qualified matched native inputs do not yet exist; record their eventual paths/hashes before candidate admission.",
+    "after": "Stop only owned sessions/daemons. Restore all pre-test files/types/modes/symlinks hash-exactly, move test outputs to evidence, retain existing Steam PID and offline/Cloud state."
+  },
+  "native_checks": [
+    {
+      "order": 1,
+      "id": "RETURN-BASELINES",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/post_organ-return-slot.bin",
+          "sha256": "7459b7e657dacd9eaaa6577b23e596a99bc26cd52c0b39fb0177ca480f47a486",
+          "logical_slot_only": true,
+          "platform": "DS"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/tata5D-return-slot.bin",
+          "sha256": "bc6bc4689788a42cfe1905817eaaf09996e7eacbca8495e888900ba418b2de8f",
+          "logical_slot_only": true,
+          "platform": "DS"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/mel6C-return-slot.bin",
+          "sha256": "bf428676200db4cbfda070d7208feaf5ee9bc8cd4e562bb9b819c32cc6a156f9",
+          "logical_slot_only": true,
+          "platform": "DS"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38e/steam-return-slot.bin",
+          "sha256": "f0e25511f47417c6b5f4fa3216daca70f88407ac055a09a9df3311c6f8e8dc60",
+          "logical_slot_only": true,
+          "platform": "Steam"
+        }
+      ],
+      "steps": [
+        "Regenerate the four M38E played returns using the current APIs and original snapshots listed in data/steam_m38e_validation.json#native_archive_returns; keep sidecars ignored.",
+        "Wrap DS logical slots in their original valid files and recompute selected checksum. Frame Steam logical slot using its original decrypted container header/padding; do not install a bare logical-slot file.",
+        "Load each selected slot, inspect names/menu/history/resources; traverse its already established next interaction, save and fresh-process reload."
+      ],
+      "pass_criteria": [
+        "Played HP/gold/items/timer and source countdowns survive; original glyph/repeated-name projections restore only under unchanged names.",
+        "Unselected slots and global files remain exact before native save; classify every post-save rewrite."
+      ],
+      "depends_on": [],
+      "gate": "existing gates apply",
+      "status": "not_run"
+    },
+    {
+      "order": 2,
+      "id": "EARLY-4D-4E-ARRIS",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/eot4d-magic.tar.gz",
+          "sha256": "fe11ef692e6b52fc70b50d5e524536f7494408257e1da3afd85bee5c536c569b",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4d"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+          "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+          "sha256": "6df76a287b52514827ea1e6f51749f1fd59c3d820c85fe053ae288c61ee0eea1",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4e"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+          "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/arris34-pre-guardian.tar.gz",
+          "sha256": "c06b3b0ea4d08b4e8549d4886c1c95dcbe9dc69212e55966320eb3c3a508fc9f",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x34"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+          "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "steps": [
+        "Use the offline attempts and hashed outputs in offline_probes.points. Refusals from mismatched field locals remain refusals: acquire a native template with equal 512-byte locals or create the next ordinary world save on the source platform.",
+        "At 4D inspect Lightning/Ice/Fire and Gaspar post-grant talk, then enter Medina; at 4E enter Heckran, reach the ordinary save point, and continue to the boss using matching parties.",
+        "At Arris replay the three consoles independently with native controls; record A4 masks20/40/80 and tile/input outcomes. Never swap20/40 by actor number. Save/fresh-reload both directions."
+      ],
+      "pass_criteria": [
+        "No unknown-local write or counter normalization; spells, dialogue, console tiles and progression agree with the native control."
+      ],
+      "depends_on": [
+        "RETURN-BASELINES"
+      ],
+      "gate": "existing gates apply",
+      "status": "not_run"
+    },
+    {
+      "order": 3,
+      "id": "SER-COMMON-LISTING",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/party-writer-save_01.bin",
+          "sha256": "e75732122fc337b3eff69825038536234d535f9f3a6d966782a6286a8753a98d"
+        }
+      ],
+      "steps": [
+        "Snapshot the complete folder. Compare common version15/body27 and last-selected index after manual slot1 and slot2 loads; capture menu mode/callback and volatile index, including title-return.",
+        "In an isolated copied test folder compare existing-slot listing with zero/missing meta, then plain-decimal/grouped timestamps and tie selection. Preserve untouched metadata strings.",
+        "Verify internal3 maps save_20.bin and Resume20 maps save_03.bin with separately labeled new-slot/missing-file controls; do not implement an importer from menu visibility alone."
+      ],
+      "pass_criteria": [
+        "common index/menu-mode dispatch matches 613B22; native grouped timestamps parse to1 and ties select earlier index. Distinguish native metadata collapse from converter changes.",
+        "Common/global unlock/options/gallery remain read-only and byte-preserved by conversion."
+      ],
+      "depends_on": [],
+      "gate": "existing gates apply",
+      "status": "not_run"
+    },
+    {
+      "order": 4,
+      "id": "TABLES-EQUIP-PROGRESSION",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38b/families-save_01.bin",
+          "sha256": "20c44c564319f7034a35fd2f79afee4b840d1606fa54f0853b816d3c8e1c5752"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "steps": [
+        "Native equip/unequip Padded Vest, Bronze Helm, Power Glove, HP earrings and Third Eye; get a matched DS control, convert each way, inspect, battle, save and fresh-reload.",
+        "Acquire natural below-threshold saves for single/multiple level and tech gains, eighth tech and reserve progression. Carry total EXP/TP, remaining countdowns, masks/access and six baselines together.",
+        "At native pre/first Magus recruit compare Steam37/97780/7940 and DS37/97780/9200, then cross the remaining threshold after conversion. Exercise all five gemstones and active/reserve swaps.",
+        "Test reviewed extension equipment and quest keys with native obtained controls. Keep Arena consumables, placeholders and dummy rows refused; separate disclosed malformed cap probes."
+      ],
+      "pass_criteria": [
+        "All ten derived fields match base+gear formulas and native menus; no stale-source acceptance, HP repair, baseline reset or countdown reconstruction.",
+        "Each newly exercised special effect and rock mask has its own battle/reload evidence; table identity alone does not pass that consumer."
+      ],
+      "depends_on": [],
+      "gate": "Later recruitment/extension scenarios first require qualified story/location checkpoints; no blanket counter widening.",
+      "status": "not_run"
+    },
+    {
+      "order": 5,
+      "id": "PORT-FD05-EXT0",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/eot4c-recruits.tar.gz",
+          "sha256": "54e3103954d31b01f75e2295f4793d6e8f63c32c73879fcfc303fb9a79b50a6c",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4c"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/ds-eot4c-native/frozen/eot4c-native.sav",
+          "sha256": "a2dd228e9b68a131435bdf2211f5592799460af49e23e9919e9d320ea087cdea",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/eot4d-magic.tar.gz",
+          "sha256": "fe11ef692e6b52fc70b50d5e524536f7494408257e1da3afd85bee5c536c569b",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4d"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+          "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "steps": [
+        "Freeze before/after actual FD05 at End of Time11B object9/function1, conditioning root+693C both zero/nonzero with disclosed native controls. Separately obtain the native FD06/07 setters and Steam16A ext0&04.",
+        "Compare DS11B object37 handshake ext0&02/ext0E&01 separately. Reload actual setters; do not infer their values from counter4A or a zero sample.",
+        "Confirm ordinary conversions keep Steam ext0&04 and DS transient handshake template-owned; nonzero bytes2..4 (either port), DS byte5 and unknown Steam byte5 bits refuse."
+      ],
+      "pass_criteria": [
+        "No port-state bit crosses into shared ownership. Any future FD05/06/07 sidecar policy names its consumer and descent rule first."
+      ],
+      "depends_on": [],
+      "gate": "existing gates apply",
+      "status": "not_run"
+    },
+    {
+      "order": 6,
+      "id": "TREASURE-343",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/arris34-pre-guardian.tar.gz",
+          "sha256": "c06b3b0ea4d08b4e8549d4886c1c95dcbe9dc69212e55966320eb3c3a508fc9f",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x34"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d06/frozen/arris-pre-guardian.sav",
+          "sha256": "7d72170a2b4106d91f538bbcba4e42d1fff3fa3c77c413f62b43564809035084",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "steps": [
+        "Use data/steam_early.json#treasure_records to choose a normal collected and uncollected chest and reviewed extension-area records; include the boundary between event20/21 and the last record342.",
+        "Use matched native saves with opposite target chest history, convert both directions, open/reopen the chest, inspect reward/inventory, save and fresh-reload."
+      ],
+      "pass_criteria": [
+        "All343 indices use event1+(record>>3), bit1<<(record&7); collected chests stay empty and uncollected rewards occur once. Extension chest play remains a separate native requirement."
+      ],
+      "depends_on": [],
+      "gate": "Extension-area checkpoint admission remains required; identity is not full route qualification.",
+      "status": "not_run"
+    },
+    {
+      "order": 7,
+      "id": "VEHICLES-V1-V2",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+          "sha256": "6df76a287b52514827ea1e6f51749f1fd59c3d820c85fe053ae288c61ee0eea1",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x4e"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d16/frozen/heckran-pre.sav",
+          "sha256": "c82e52080c2402211077debacdbc93c9a23d5852c8749d92709a4ebbae670fbd",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/25_lavosbeckons.bin",
+          "sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "steps": [
+        "Resume the M39 native lineage only after M39C relinquishes herb. Freeze natural Epoch grant, parking across eras, boarding, wings, flight/landing and End-of-Time docking; freeze Dactyl independently.",
+        "For each eligible checkpoint transfer all13 fields onto a deliberately different vehicle template in both directions. Include native field state2/selector2 without aboard40; never require40 there.",
+        "Test transition flags10/08/04, state3/4/5, unused records and map IDs beyond1FF as refused controls. Save/fresh-reload eligible walking/parked/active Epoch outputs."
+      ],
+      "pass_criteria": [
+        "Coordinates/selector/location remain distinct and exact; no absent Epoch, teleport, boarding repair or lost parked Dactyl. Active Epoch presence80 and selector2 agree; no40 implication.",
+        "Archive observations are diagnostic only; no late counter or field-local gate bypass is accepted as support."
+      ],
+      "depends_on": [],
+      "gate": "Current counter/locals gates still apply. Late native vehicle checkpoints require separate admission; Dactyl/transition controls are not enabled.",
+      "status": "not_run"
+    },
+    {
+      "order": 8,
+      "id": "LATE-L1-PORT-FLAGS",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+          "sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+          "sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/17_thefiendlordskeep2.bin",
+          "sha256": "58532990774f1bad3110312f671fda9e51027ef38dd592eaaa169e02e49144af",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking_beforemagusfight.bin",
+          "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "steps": [
+        "Acquire matched native before/after Magic Cave84->87, Magus89->8A and North CapeD2->D3; use the archives only as diagnostic anchors until histories are matched.",
+        "Record ext5 masks02/04/01, all shared events/items and fresh reload; then qualify DS-derived candidate outputs preserving the native Steam mask07.",
+        "Return a Steam-origin sidecar within unchanged completion counters and first-cycle markers onto a template with different late bits; require captured|target bits. Change each completion counter independently as refusal controls."
+      ],
+      "pass_criteria": [
+        "Native setters and next consumers work; Steam-only bits never come from DS zero. Counter-mismatched or cycle-crossing restoration refuses."
+      ],
+      "depends_on": [],
+      "gate": "Late counters remain closed pending matched native controls; no current public profile admits them.",
+      "status": "not_run"
+    },
+    {
+      "order": 9,
+      "id": "LATE-L2-BLACKBIRD",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+          "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+          "slot": 1
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "steps": [
+        "Use native pre-capture, liveCF and post-restoration saves with identical parties; freeze all12 u16 stash pieces and gold, including pieces absent from the current bag.",
+        "After qualifying these checkpoints, convert each way and recover chests in multiple orders; include extension gear with established DS/Steam identity and an invalid/dummy stash refusal. Save/fresh-reload."
+      ],
+      "pass_criteria": [
+        "ext0E&80 sets/clears with Blackbird; low7 retain separate owners, Arena0C is never mistaken for80, all12 stashed items and gold return once."
+      ],
+      "depends_on": [],
+      "gate": "Current CF admission still refuses; isolated guard correction is not CF gameplay proof.",
+      "status": "not_run"
+    },
+    {
+      "order": 10,
+      "id": "LATE-L3-L4-QUESTS",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+          "sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+          "sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/17_thefiendlordskeep2.bin",
+          "sha256": "58532990774f1bad3110312f671fda9e51027ef38dd592eaaa169e02e49144af",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking_beforemagusfight.bin",
+          "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/27_thetimeegg.bin",
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "steps": [
+        "Acquire matched CB/D3 parties/history: Gaspar first talk/callout/Egg grant, Clone and Death Peak revival. Check07C,0D8,057,0AB with keys and party, not counter alone.",
+        "Acquire matched Geno Mainframe, Sun Keep, Ozzie, Giants Claw, Northern Ruins and Fiona/Lara states. Continue actual reward/exits, then D6 and independent normal/alternate endings.",
+        "Native controls precede candidate conversions; save/fresh-reload every next consumer in both directions."
+      ],
+      "pass_criteria": [
+        "Dialogue, flags, keys/rewards, party and exits agree; every residual is classified and no opaque locals/vehicles/cycle history is inferred."
+      ],
+      "depends_on": [],
+      "gate": "Late/ending gates remain closed; current candidate matrices are static evidence only.",
+      "status": "not_run"
+    },
+    {
+      "order": 11,
+      "id": "EXTRAS-ARENA-HISTORY",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+          "sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+          "slot": 1,
+          "provenance": "public: GameFAQs Chrono Trigger DS save 22851 (raw save extracted from the download)"
+        }
+      ],
+      "steps": [
+        "Preserve the 22851 slot1 mid-training record as-is. Its D6 counter remains gated: first qualify that late checkpoint, then use an ordinary save location without editing its counter. Alternatively acquire native first-cycle training at admitted4C/4E from the early DS lineage; freeze its own path/hash. Capture species/form/stats/wins/losses/item/prize/start/end and DS seconds.",
+        "Export with capture_played_return, play and save on Steam, then return onto a DS template containing a different monster and endings history; use restore_played_return.",
+        "Inspect remaining training duration and record contents, endings bitset union, active Blackbird bit independent of Arena; save/fresh-reload on DS. Test training timestamp overflow and inside29B as refusals."
+      ],
+      "pass_criteria": [
+        "Training start/end shift by finalDSseconds-originalDSseconds for nonzero timestamps; zero stays zero; remaining duration is frozen over Steam play.",
+        "Original Arena record wins over another template monster, returned shared state wins, DS endings history OR-merges only in guarded first cycle."
+      ],
+      "depends_on": [],
+      "gate": "Existing D6 input requires late-checkpoint qualification; an early training control must be acquired naturally from the early native lineage, never by regressing or editing D6.",
+      "status": "not_run"
+    },
+    {
+      "order": 12,
+      "id": "EXTRAS-SANCTUM-VORTEX",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/X12_dreamsepilogue.bin",
+          "sha256": "10e34923019492da4614efe8023e3956607e7652e7d6f0482beb0fb258cfc770",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "steps": [
+        "Acquire matched native Sanctum quest acceptance/completion and reversible puzzle/counter in both eras; Vortex entry/puzzle and all three terminal shadow rewards.",
+        "Continue Gaspar, Dream Devourer approach/battle/extra ending/reward after native controls; track stage0A separately from completion22 masks01/04/02 and DS endings-seen20F6..20F8.",
+        "Qualify DS2167 bits02/80 at NizbelII and Ocean Palace separately from dungeon progress. Use deliberately different progress templates in both conversion directions."
+      ],
+      "pass_criteria": [
+        "Only reviewed masks copy source-exact mutable progress (including clears); unknown indices25..27 hex stay template-owned. No quest-progress OR-merge or inference of title/NG+ from stage/completion."
+      ],
+      "depends_on": [],
+      "gate": "Late/extra-area checkpoint admission and native chest/reward controls are prerequisites.",
+      "status": "not_run"
+    },
+    {
+      "order": 13,
+      "id": "N1-N2-COUNTERS-NGPLUS",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/X01_thedreamproject.bin",
+          "sha256": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8",
+          "provenance": "uncontrolled historical archive; diagnostic until native matched control"
+        }
+      ],
+      "steps": [
+        "Acquire an uncompleted nativeD6 control from the M39 lineage; 29_dreamsend already has both counters1 and is not the before-ending control. Back up/hash complete global folder.",
+        "Freeze before ending, after ending before clear-save choice, cancel, accept clear-save, titleNG+, first world save, ordinary save/reload, second ending/cycle. Record R+0E and R+12 independently, event1CF/1FB, ext0/5, names/gear/roster/magic, common/meta.",
+        "Confirm clear-save generation and ending completion increment on their distinct native actions/cap99 and survive reset. Verify initializer markers1FB45/ext0=1/1CF10 and actual equipment/roster processing.",
+        "Only after N1 qualification, review a new NG+ capability: already-unlocked Steam template plus matched DS NG+ input, both directions, independent counter differences, first/second-cycle sidecars and fresh reload. Keep globals template-owned."
+      ],
+      "pass_criteria": [
+        "initial_ng_plus_candidate is a diagnostic only; all NG+ conversions still refuse today. Counts/markers are not unique cycle IDs.",
+        "Future admission needs native no-repair continuation, explicit cross-cycle history rules and both independent counts; flipping flags alone never passes."
+      ],
+      "depends_on": [],
+      "gate": "Still-refusing gate. No native NG+ output is authorized by the candidate predicate.",
+      "status": "not_run"
+    },
+    {
+      "order": 14,
+      "id": "SER-NAMES-BOUNDS",
+      "inputs": [
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m39a/snapshots/opening03.tar.gz",
+          "sha256": "68703cb8465d72700fc89a9d9d611ddc96b8f60ca3b6e08904b6eeff0d5c870d",
+          "kind": "native Steam folder archive",
+          "slot_file": "save_00.bin",
+          "counter": "0x3"
+        },
+        {
+          "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "kind": "DS independent-history pair",
+          "slot": 1
+        }
+      ],
+      "steps": [
+        "Keep conversions same-length per field; exercise read-only u8 names at lengths0/127/128/255 with generated public records and embeddedNUL/truncation refusals.",
+        "Before any future growth writer, acquire native UTF-8 rename controls, relocate every suffix field, rebuild framing/alignment and test load/save/fresh-reload and special internal3/20 slots."
+      ],
+      "pass_criteria": [
+        "Parser accepts complete u8 lengths and rejects invalidUTF8/NUL/bounds; no variable-length production writer or global/new-slot installer is inferred."
+      ],
+      "depends_on": [],
+      "gate": "existing gates apply",
+      "status": "not_run"
+    }
+  ],
+  "validation": {
+    "ruff": {
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0,
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "basedpyright": {
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/basedpyright.log",
+      "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+    },
+    "xenon": {
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0,
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/xenon.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pytest_private": {
+      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+      "exit_code": 0,
+      "passed": 4420,
+      "skipped": 5,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100,
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/pytest-private.log",
+      "sha256": "60951f946d5176bc44a64a0e9d3b6ed1430914add43d91ce3f031e94aa5dffd7"
+    },
+    "pytest_absent": {
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "passed": 3113,
+      "skipped": 1312,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100,
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/pytest-absent.log",
+      "sha256": "b6d403a3871230bf34044ec237961750f263b14e67dcaf8cdbca96a18e134a8f"
+    },
+    "release_check": {
+      "command": "uv run python -m saveconv.games.chrono_trigger.release_check --local-data /Users/auro/code/chrono_trigger_transfer/local-data --output /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/release-check.json",
+      "exit_code": 0,
+      "passed": true,
+      "complete": true,
+      "cases": {
+        "pass": 1040,
+        "fail": 0,
+        "unavailable": 0
+      },
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/release-check.json",
+      "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+    },
+    "generated_integration_cases": 67,
+    "frozen_case_changes": 0,
+    "native_outputs_loaded": 0,
+    "meaning": "Software checks and offline probes do not establish native converted gameplay."
+  },
+  "not_verified": [
+    "No new native load/save/reload/gameplay",
+    "No matched T1 histories across23 independent pairs",
+    "Late/NG+/active Epoch/extension-special-effect native acceptance",
+    "Port flag consumers, full indirect script accesses and opaque locals",
+    "New-slot creation, global title/common/meta writes, variable-length writes or Cloud behavior"
+  ],
+  "publication_audit": "Only derived findings/offsets/ID maps, hashes, provenance and generated tests tracked. No game/resource/save bytes, keys or private tools. Raw outputs and executable stay ignored.",
+  "reproduction": {
+    "cwd": "this worktree",
+    "offline_probes": {
+      "command": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/probe.py",
+      "sha256": "a8c005f3d57d81a1b6eb9cc1d548b02a2637227461fc34c163e74eeb96196f81"
+    },
+    "record_builder": {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-int/build_record.py",
+      "sha256": "0645e15e45d44b4b55942f412c8bc84e019d79aa722ef0c2a722fa6dbbe8719c",
+      "note": "Builder emits evidence; final validation/log hashes are recorded after completed checks."
+    }
+  }
+}

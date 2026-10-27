@@ -1,8 +1,6 @@
 # Handoff
 
-Updated October 25, 2026. Overwrite this file at the end of each session; keep it
-under 80 lines. Dated handoffs from before the process change are in
-[archive/](archive/).
+Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
 
 ## State
 

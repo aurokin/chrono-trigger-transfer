@@ -478,3 +478,30 @@ Sidecars recover unchanged exports exactly; played/resaved exports refuse recove
 All owned runtimes stop, prefix restoration is hash-exact, Steam stays OFFLINE and
 Cloud ON. Paired T1, played-return policy, vehicles and broader late/NG+ scope remain
 open, so M38 cannot close.
+
+## STEAM-M39A — natural opening through first End of Time recruits
+
+Question: do unedited first-cycle Steam saves earned from a new game through
+Cathedral and End of Time retain displayed state after a fresh-process reload,
+and how do they compare with existing DS corpus points at equal counters?
+Source: new game begun on herb October 26, resumed live in Truce Canyon after a
+provider interruption. No conversion is installed during this natural run.
+Freeze opening/fair 08, Cathedral around 15, recruit transitions and End of Time
+4C where reached; record party, resources, story counter, hashes and history
+limits. Compare adapter/IR fields and run both experimental directions offline.
+Pass: native saved state reloads; each comparison residual is classified as
+matched state, player variance, DS-only or unknown. Equal counter alone is not a
+matched-history claim. Preserve all attempts, restore the pre-test prefix by
+hash, stop only owned game/input processes, keep Steam OFFLINE and Cloud ON.
+
+Result: **assigned native stretch completed**, 21 unedited world/save-point
+checkpoints freshly loaded on Steam through End of Time `4C`, including Robo
+and Factory. All 34,062 paired semantic comparisons are classified: 32,740 matched,
+1,064 player variance, 258 unknown. Both directions attempted on every pair:
+15 offline plans, 27 expected guard refusals; converted outputs were not played.
+Native DS `33` and pure-native `4C` controls freshly reload with explicit raw
+exit-2 qualifications (eight and thirteen byte differences respectively).
+Prefix restoration is hash-exact in both phases; owned runtimes stopped,
+original Steam remains OFFLINE and Cloud ON. Broader M39 remains open.
+See [M39A evidence](../docs/implementation/steam-m39a-validation.md) and
+[corpus manifest](../data/steam_corpus.json).

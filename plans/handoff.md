@@ -40,8 +40,8 @@ under 80 lines. Dated handoffs from before the process change are in
   on haste under the same Steam account, so Steam on herb stays in offline mode (owner set
   it; never restart or sign out the client). CT Cloud is ON; pre-test prefix backup
   (archive SHA-256 5378581e…) and all Steam evidence are in `~/workspace/ct-m37/` on herb.
-- Orchestration: agents run as GPT-6.1-Sol (high) via T3 `delegate_task`; web design work by
-  Claude Opus 5.5 (high) only (user rule). Briefs under `local-data/runtime-probe/*/brief-*.md`.
+- Orchestration: Sol 6.1 high agents via T3 `delegate_task`; web design by Opus 5.5 high only.
+  Briefs: `local-data/runtime-probe/*/brief-*.md`.
 
 ## Next
 

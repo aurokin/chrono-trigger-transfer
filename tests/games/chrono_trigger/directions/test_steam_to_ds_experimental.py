@@ -150,13 +150,84 @@ def test_reverse_refuses_unsupported_steam_state(offset: int, value: int, messag
         convert_steam_to_ds(bytes(steam), source())
 
 
-@pytest.mark.parametrize("counter", [0x5D, 0x6C])
+@pytest.mark.parametrize("counter", [0x27, 0x2D, 0x2E, 0x33, 0x34, 0x37, 0x3C, 0x4C, 0x5D, 0x6C])
 def test_sampled_midgame_first_cycle_roundtrip(counter: int) -> None:
     slot = source_slot()
     slot[0x228] = counter
     _, steam = convert_ds_to_steam(source(slot), template())
     _, out = convert_steam_to_ds(steam, source())
     assert ds.DsSaveAdapter().parse(out).slots[0].data[0x228] == counter
+
+
+@pytest.mark.parametrize(
+    "event,mask",
+    [
+        (0x58, 0x20),
+        (0x190, 0x10),
+        (0x190, 0x20),
+        (0x190, 0x40),
+        (0x191, 0x01),
+        (0x191, 0x02),
+        (0x191, 0x04),
+        (0x191, 0x08),
+        (0x199, 0x02),
+        (0x199, 0x08),
+    ],
+)
+@pytest.mark.parametrize("is_set", [False, True])
+def test_prison_and_console_history_uses_each_source_without_normalizing(
+    event: int, mask: int, is_set: bool
+) -> None:
+    slot = source_slot()
+    slot[0x228] = 0x2E
+    ds_value = (0xA5 & ~mask) | (mask if is_set else 0)
+    slot[0x228 + event] = ds_value
+    original = source(slot)
+    target = bytearray(template())
+    target[0x201] = 0x3C
+    target[0x201 + event] = ds_value ^ 0xFF
+    _, steam = convert_ds_to_steam(original, bytes(target))
+    assert steam[0x201 + event] == ds_value
+
+    played = bytearray(steam)
+    steam_value = (0x5A & ~mask) | (0 if is_set else mask)
+    played[0x201 + event] = steam_value
+    _, output = convert_steam_to_ds(bytes(played), original)
+    assert ds.DsSaveAdapter().parse(output).slots[0].data[0x228 + event] == steam_value
+
+
+@pytest.mark.parametrize("counter", [0x22, 0x28, 0x35, 0x4D, 0x5C, 0x6D])
+def test_script_evidence_does_not_enable_unsampled_counters(counter: int) -> None:
+    slot = source_slot()
+    slot[0x228] = counter
+    with pytest.raises(ValueError, match="sampled campaign state"):
+        convert_ds_to_steam(source(slot), template())
+    _, steam = convert_ds_to_steam(source(), template())
+    unsupported = bytearray(steam)
+    unsupported[0x201] = counter
+    with pytest.raises(ValueError, match="sampled campaign state"):
+        convert_steam_to_ds(bytes(unsupported), source())
+
+
+def test_new_field_checkpoint_keeps_latch_and_checks_locals_in_both_directions() -> None:
+    slot = source_slot()
+    slot[0x228] = 0x4C
+    slot[0x428:0x42A] = b"\x18\x00"
+    slot[0x3F7] = 0x80
+    slot[0x2129] = 0x80
+    with pytest.raises(ValueError, match="locals differ"):
+        convert_ds_to_steam(source(slot), template())
+    target = bytearray(template())
+    target[1:0x201] = slot[0x28:0x228]
+    _, steam = convert_ds_to_steam(source(slot), bytes(target))
+    assert steam[0x1E66] == 0x80
+    mismatched = source_slot()
+    mismatched[0x28] = slot[0x28] ^ 1
+    with pytest.raises(ValueError, match="locals differ"):
+        convert_steam_to_ds(steam, source(mismatched))
+    mismatched[0x28] = slot[0x28]
+    _, output = convert_steam_to_ds(steam, source(mismatched))
+    assert ds.DsSaveAdapter().parse(output).slots[0].data[0x2129] == 0x80
 
 
 @pytest.mark.parametrize("origin", ["ds", "steam"])

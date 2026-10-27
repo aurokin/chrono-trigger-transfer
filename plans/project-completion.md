@@ -353,8 +353,11 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     DS → Steam direction (counters 03–21, first cycle, coherent gear/stats); the DS
     `post_organ` save converted into a native Steam slot played on herb through the
     Cathedral organ passage, saved and reloaded with all owned bytes exact
-    ([validation](../docs/implementation/steam-m38c-validation.md)). Remaining: Steam → DS,
-    mid/late/NG+/vehicle coverage, sidecar, paired T1.
+    ([validation](../docs/implementation/steam-m38c-validation.md)).
+    *Part D done (Oct 26):* internal Steam → DS (native DS continuation at counter 15),
+    forward checkpoints 5D and 6C played natively on herb, and an exact-export Steam sidecar
+    ([validation](../docs/implementation/steam-m38d-validation.md)). Remaining: restoration
+    after the exported save is played, vehicles, late/NG+ coverage, paired T1 (M39).
   - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.

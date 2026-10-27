@@ -160,7 +160,7 @@
       "kind": "retained_local_client_cache",
       "fingerprint": {
         "local_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-cloud/remotecache-m39c.vdf",
-        "origin": "herb:~/workspace/ct-m37/m39c-20261027/posttest-userdata/44310206/613830/remotecache.vdf",
+        "origin": "herb:~/workspace/ct-m37/m39c-20261027/posttest-userdata/<steam-account-id>/613830/remotecache.vdf",
         "bytes": 1106,
         "sha256": "11e244775e16733b72ff850e3672a1048e2b41e06eb8da9685259b8679c696fd"
       }

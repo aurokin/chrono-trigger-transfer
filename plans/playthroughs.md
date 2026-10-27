@@ -636,3 +636,34 @@ are explicitly partial, not run, or missing admitted native controls; no gates
 widened. See [validation](../docs/implementation/steam-native-checks-validation.md)
 and [fourteen-row record](../data/steam_native_checks.json). Herb restored to the
 original full-prefix hash, Steam stayed OFFLINE/Cloud ON; only owned runtimes used.
+
+## Steam archive controls (STEAM-ARCH, October 27)
+
+- Sources: the 44 archived community Steam saves in
+  `local-data/agent-ingest/claude-findings/saves/steam/`, especially
+  `23_theguruofwoe`, `25_lavosbeckons`, `26_thenewking`, `27_thetimeegg`,
+  `28_thefatedhour`, `29_dreamsend` and X01–X12; DS native late corpus and
+  GameFAQs 22851 Arena control. All results are archive-sourced, separate from
+  the natural Steam corpus.
+- Questions: do parked/winged Epoch states survive native boarding, era travel,
+  landing/docking, save and fresh reload? Do candidate late and NG+ transfers
+  continue the next story consumer, preserve independent completion counters,
+  and save/reload? Does a DS Arena played return preserve records and training?
+- Method: herb Steam stays offline with Cloud as found; back up the complete
+  prefix user tree first. Candidate late/NG+ admission is diagnostic until both
+  native directions pass. Preserve every session/save under
+  `local-data/runtime-probe/pending-20261025/steam-arch/` and herb
+  `~/workspace/ct-m37/arch-20261027/`; DS ports 55960–55969 only.
+- Pass: record all thirteen vehicle fields and cycle markers before/after native
+  play and fresh reload, classify repairs and opaque residuals, verify each
+  actual consumer. Open only specifically qualified gates; otherwise retain
+  refusals. Restore the original prefix with exact hashes and retain all saves.
+
+Answer STEAM-ARCH: **partial qualification; no gates widened**. Conditional D5
+Epoch round trips pass native consumers/save/fresh reload; B4 has a DS save-state
+gap, later matched fields still refuse locals, and NG+ diagnostics lose independent
+markers/counters. Arena recordkeeping needs EOT entry and the training fixture has
+additional inventory prerequisites; no training sidecar consumer passed. See the
+[validation](../docs/implementation/steam-archive-native-validation.md) and
+[derived record](../data/steam_archive_native.json). All owned runtimes are stopped;
+herb's complete prefix is hash-restored, with Steam OFFLINE and Cloud ON.

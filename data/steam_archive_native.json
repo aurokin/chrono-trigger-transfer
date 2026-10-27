@@ -1,0 +1,4320 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-ARCH",
+  "date": "2026-10-27",
+  "status": "Archive-sourced native checks; bounded passes and explicit unqualified gates",
+  "archive_sourced": true,
+  "natural_corpus_entries_added": 0,
+  "base_commit": "c4f51c5b89fea3510df2a3fad528d756b94f8d41",
+  "branch": "t3/steam-architecture-probe",
+  "evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch",
+  "remote_evidence_root": "~/workspace/ct-m37/arch-20261027",
+  "question": "plans/playthroughs.md#steam-archive-controls-steam-arch-october-27",
+  "archive_input_count": 44,
+  "archive_hashes_verified": true,
+  "inputs": [
+    {
+      "file": "01_millenialfair.bin",
+      "ciphertext_sha256": "ed5acc0cd25e99c9f077f8088d44c0c04cfba0e2b42f4b4a50ec16886732e919",
+      "logical_sha256": "45ab90e97f6707d323c206e3380d80f40de20c7e1028a9688d67e8d336bf0e2e",
+      "counter": 8,
+      "primary_map": 496,
+      "primary_xy": [
+        53,
+        29
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 700,
+      "seconds": 1279,
+      "active_party": [
+        0,
+        1,
+        128
+      ]
+    },
+    {
+      "file": "02_thequeenreturns.bin",
+      "ciphertext_sha256": "88ef8e475ca1090aacfb8ccdb646b1dff15d175c938dca60678f17498715e60a",
+      "logical_sha256": "bc48d432fd18a38b7ba34c894a5587d4bfcccaedf18aa2fb5f450cfcb4478e16",
+      "counter": 18,
+      "primary_map": 497,
+      "primary_xy": [
+        49,
+        38
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 419,
+      "seconds": 2685,
+      "active_party": [
+        0,
+        2,
+        128
+      ]
+    },
+    {
+      "file": "03_avanishedprincess.bin",
+      "ciphertext_sha256": "b0c893edd326e2c96f6184b58669177e0f517a8155c3f4d5413397eb1987ffba",
+      "logical_sha256": "273460a9254f913baa815baed00830415dfd4f4b7dd91db25a69e57f7050c602",
+      "counter": 21,
+      "primary_map": 131,
+      "primary_xy": [
+        17,
+        41
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 4894,
+      "seconds": 4107,
+      "active_party": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "file": "04_homecoming.bin",
+      "ciphertext_sha256": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a",
+      "logical_sha256": "fc1743f8f502e1489b4e840ac5baa2b68f9a01011bfbc2777da66dddd3e9f1f0",
+      "counter": 39,
+      "primary_map": 496,
+      "primary_xy": [
+        49,
+        37
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 2988,
+      "seconds": 5068,
+      "active_party": [
+        0,
+        1,
+        129
+      ]
+    },
+    {
+      "file": "05_thetrial.bin",
+      "ciphertext_sha256": "67fc7d683ea4016b98d168e78d5064ecdfe39e716dd896f8e1f777ef323ac76c",
+      "logical_sha256": "1ea5c0752cf87966805b8d65021ced476a0f264bf1964254731c403f19ec0e06",
+      "counter": 46,
+      "primary_map": 29,
+      "primary_xy": [
+        13,
+        10
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 5071,
+      "seconds": 6569,
+      "active_party": [
+        0,
+        2,
+        129
+      ]
+    },
+    {
+      "file": "06_beyondtheruins.bin",
+      "ciphertext_sha256": "21661dc23a55937d8beb9e6d2d8221f0a6a7624223c8d597e53b57f0785f0e66",
+      "logical_sha256": "65e4423c991c67db8fb5d728a110afbf935851fc566bdd81f2dfb88be14712e0",
+      "counter": 51,
+      "primary_map": 498,
+      "primary_xy": [
+        33,
+        51
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 3646,
+      "seconds": 7253,
+      "active_party": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "07_beyondtheruins2.bin",
+      "ciphertext_sha256": "f9bd44eae754d012389739816daf686766dcbd1115c65e3c5c92fbc6e2e422f7",
+      "logical_sha256": "59e86735e622ea82cb4894c842770cf7b26e8ccc2bfce70e6d94f8a6d9beaf4f",
+      "counter": 55,
+      "primary_map": 498,
+      "primary_xy": [
+        63,
+        45
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 5836,
+      "seconds": 9180,
+      "active_party": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "08_thederelictfactory.bin",
+      "ciphertext_sha256": "27fed47e5ad5a550219d16b7a1f87d6ecd707b70545116fbeab8bb2b3c35a8a6",
+      "logical_sha256": "76f64beaed37e7b430101d57e007f99fb0ac70d3cc4699b21f2567ee4b7c9134",
+      "counter": 60,
+      "primary_map": 498,
+      "primary_xy": [
+        115,
+        37
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 8251,
+      "seconds": 10410,
+      "active_party": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "file": "09_theendoftime.bin",
+      "ciphertext_sha256": "819ab47917e2f5c9e6151683fa3151afa9361183240dbd102ccc723ae477d92f",
+      "logical_sha256": "5e1df288169bcc9923c2050a201d7ab8ccd9c4d44e6eac61c9803d42fa560e06",
+      "counter": 76,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 10881,
+      "seconds": 13277,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "10_fiendishfolk.bin",
+      "ciphertext_sha256": "c22d6a1fca54ac94a4220917695fd437990e66527d9e3cfed33ddc97fb053b7c",
+      "logical_sha256": "9182a34dedc29ba2133435ffdaf82c5d8a49a8d6bacc5f955cb6dedfe22614ee",
+      "counter": 78,
+      "primary_map": 49,
+      "primary_xy": [
+        22,
+        37
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 17261,
+      "seconds": 14710,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "11_theheroappears.bin",
+      "ciphertext_sha256": "e7a13dd6398c257b3242756ba5dcb7ba8afbc37f08078108f9fbd789590f0638",
+      "logical_sha256": "ccb1ee9cf2ad3faa210c16ab76cadf41d4baa13174288171e43d74bdc3aaf27b",
+      "counter": 90,
+      "primary_map": 497,
+      "primary_xy": [
+        31,
+        96
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 17921,
+      "seconds": 16691,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "12_tataandthefrog.bin",
+      "ciphertext_sha256": "0ce96c1b229b62746745e850706b0df43441107c984dee1bb17bf0c47ee31eae",
+      "logical_sha256": "db5480a9623bf339f59b6418e471fdb37622a30f0079d57a1b55b0ea925bba26",
+      "counter": 93,
+      "primary_map": 149,
+      "primary_xy": [
+        59,
+        11
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 23196,
+      "seconds": 18047,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "13_therareredrock.bin",
+      "ciphertext_sha256": "eff5fb01732040628ebcbd2733dc197a739c7209d0a52482835c6962ffb66261",
+      "logical_sha256": "54c8cc07a046847e16c3618f3fe8010bd6ef58e9056df784d0f2a6fd6c163af0",
+      "counter": 108,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 26160,
+      "seconds": 19570,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "14_footprintsfollow.bin",
+      "ciphertext_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+      "logical_sha256": "3141885d39669b83a03ac9c1ba649550a326ef3db5e60171b690ee14e1e61807",
+      "counter": 120,
+      "primary_map": 499,
+      "primary_xy": [
+        68,
+        90
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 26160,
+      "seconds": 20413,
+      "active_party": [
+        0,
+        5,
+        1
+      ]
+    },
+    {
+      "file": "15_themasamune.bin",
+      "ciphertext_sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+      "logical_sha256": "57cde9ea80d9ad16674ba6ea2e90bf6115897bb964f35d95e4b18de9f8006b96",
+      "counter": 126,
+      "primary_map": 496,
+      "primary_xy": [
+        87,
+        66
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 26160,
+      "seconds": 22378,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "16_thefiendlordskeep.bin",
+      "ciphertext_sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+      "logical_sha256": "a511e9df95ee2c1a59091caa4c9df1d2bbd12cd66ef8bbdc3b01786497691fcc",
+      "counter": 136,
+      "primary_map": 497,
+      "primary_xy": [
+        84,
+        60
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 2,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 28749,
+      "seconds": 24334,
+      "active_party": [
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "file": "17_thefiendlordskeep2.bin",
+      "ciphertext_sha256": "58532990774f1bad3110312f671fda9e51027ef38dd592eaaa169e02e49144af",
+      "logical_sha256": "b29e64882e7eb4758699f15750ff9059dada265e5a04a0ac7d5911cea610e38f",
+      "counter": 137,
+      "primary_map": 174,
+      "primary_xy": [
+        56,
+        52
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 2,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 42014,
+      "seconds": 27494,
+      "active_party": [
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "file": "18_forwardtothepast.bin",
+      "ciphertext_sha256": "6c8e1b61a15da59113b38bc43a1b4e8731a068a3dbb7c9873738da1e40299b7f",
+      "logical_sha256": "8eeb18694a04fde13163195b08f959caabddc6aecec7c129a1913417f59a4e21",
+      "counter": 142,
+      "primary_map": 499,
+      "primary_xy": [
+        73,
+        37
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 45014,
+      "seconds": 28799,
+      "active_party": [
+        0,
+        4,
+        3
+      ]
+    },
+    {
+      "file": "19_unnaturalselection.bin",
+      "ciphertext_sha256": "c79f3f0e8669142bdc65a2ebd8461bb6c5aecb08a51d76d73b57f43a201ae84b",
+      "logical_sha256": "2dd02fcbfa1708b9368c702016ba6e3585bd8a6bc999e7ed27ddc10d5774ee68",
+      "counter": 147,
+      "primary_map": 499,
+      "primary_xy": [
+        106,
+        72
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 840,
+        "dactyl.y": 592,
+        "dactyl.flags": 128,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 45014,
+      "seconds": 29401,
+      "active_party": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "file": "20_unnaturalselection2.bin",
+      "ciphertext_sha256": "43723d9a53e7d08ee54cbd5c2d4b7a366dec68331999e3a87b1c2096dd8bf745",
+      "logical_sha256": "cc71f2abea679741562ce3c1e918c8c3a88fe150e21f3629cf81cf899d7d9d26",
+      "counter": 152,
+      "primary_map": 304,
+      "primary_xy": [
+        7,
+        16
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 840,
+        "dactyl.y": 592,
+        "dactyl.flags": 128,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 45014,
+      "seconds": 30859,
+      "active_party": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "file": "21_themagickingdom.bin",
+      "ciphertext_sha256": "41e09336515b03b375a56003fa2e20f6cd4c6f221d8a9ac853a214c4314cb867",
+      "logical_sha256": "9357275f82479681fe10ce1e4c957150f7ef09ab7495ac1b67706bea90c9b58c",
+      "counter": 159,
+      "primary_map": 500,
+      "primary_xy": [
+        79,
+        74
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 952,
+        "dactyl.y": 768,
+        "dactyl.flags": 128,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 45014,
+      "seconds": 32498,
+      "active_party": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "22_tobreaktheseal.bin",
+      "ciphertext_sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+      "logical_sha256": "d834da351bcb684c2eb4ff03f3f0e492053e8e365e5e2ca097c0fd7643645746",
+      "counter": 171,
+      "primary_map": 499,
+      "primary_xy": [
+        65,
+        64
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 43464,
+      "seconds": 35139,
+      "active_party": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "23_theguruofwoe.bin",
+      "ciphertext_sha256": "347d016ffc26db3b381cf9b1031e8a519e6c3088c98531dcda7ca4ac3b1e4a15",
+      "logical_sha256": "a1a364b6c32dfafcb158d2866754b9fb4ba93fdc474966a906322f65dcd12a69",
+      "counter": 180,
+      "primary_map": 392,
+      "primary_xy": [
+        34,
+        27
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 600,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 500
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 12249,
+      "seconds": 37893,
+      "active_party": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "24_whatliesbeyond.bin",
+      "ciphertext_sha256": "a46e73331e82dcf0c72da7cbed9fb9888a9aacf46ad4aa6fc6f7eb07b76035bb",
+      "logical_sha256": "9f8fffbbe4f13942a341b7eca3c7ef4d9ea340ad218bef336aee9faf80ed7424",
+      "counter": 187,
+      "primary_map": 380,
+      "primary_xy": [
+        42,
+        41
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 600,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 500
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 25449,
+      "seconds": 40999,
+      "active_party": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "25_lavosbeckons.bin",
+      "ciphertext_sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099",
+      "logical_sha256": "3d3c2be0b04bdeee19e3672fae052dc385dbdc2d78c8a4ea1d3f14d844382113",
+      "counter": 195,
+      "primary_map": 404,
+      "primary_xy": [
+        9,
+        23
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 600,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 500
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 11749,
+      "seconds": 41788,
+      "active_party": [
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "file": "25x_lavosbeckons.bin",
+      "ciphertext_sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+      "logical_sha256": "3cd3036733f67517609a682c7c246fe18a556e9c3fff881f6dcb0e9da7f8bbae",
+      "counter": 198,
+      "primary_map": 413,
+      "primary_xy": [
+        13,
+        6
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 600,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 500
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 37799,
+      "seconds": 44329,
+      "active_party": [
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "file": "26_thenewking.bin",
+      "ciphertext_sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+      "logical_sha256": "95ed70475e7a1e98665e4a51bbbd35247d3054e1cc156a977879b4ce90802610",
+      "counter": 207,
+      "primary_map": 371,
+      "primary_xy": [
+        21,
+        10
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 1096,
+        "epoch.y": 348,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 502
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 0,
+      "seconds": 45752,
+      "active_party": [
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "26_thenewking_beforemagusfight.bin",
+      "ciphertext_sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+      "logical_sha256": "f0a91b8f0f8812148819e0167a6704e9da50d0b2097317e084a3090e291ebc7b",
+      "counter": 210,
+      "primary_map": 425,
+      "primary_xy": [
+        21,
+        27
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 1160,
+        "epoch.y": 408,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 502
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 43799,
+      "seconds": 47692,
+      "active_party": [
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "27_thetimeegg.bin",
+      "ciphertext_sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+      "logical_sha256": "03b95dff1bead9b726c809ea43f46624de84b13e18b14c79cf7aaa2379b1f88f",
+      "counter": 212,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 1248,
+        "epoch.y": 160,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 473
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 43799,
+      "seconds": 48234,
+      "active_party": [
+        6,
+        5,
+        4
+      ]
+    },
+    {
+      "file": "28_thefatedhour.bin",
+      "ciphertext_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+      "logical_sha256": "a5ba5670ff510b76853960f96a96a22a207268b275900f1e2c4fd2b43d787a7b",
+      "counter": 213,
+      "primary_map": 496,
+      "primary_xy": [
+        52,
+        30
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 496
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 53557,
+      "active_party": [
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "file": "28_thefatedhour_beforeblackomen.bin",
+      "ciphertext_sha256": "d702a065e024b20d441be394ca46b5e1f686ee513d98e88618b592a2c2e6a43b",
+      "logical_sha256": "5b72acbf0f1598edd08ee2744ad6670eddf17b48e6dbbd88ef083eaac1c6c6e9",
+      "counter": 213,
+      "primary_map": 496,
+      "primary_xy": [
+        89,
+        59
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 712,
+        "epoch.y": 472,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 496
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 308979,
+      "seconds": 102986,
+      "active_party": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "file": "29_dreamsend.bin",
+      "ciphertext_sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+      "logical_sha256": "932b290e63307e06bbbc2bd466e88230d6b75f6148ce44cfab80988e0b6b8f82",
+      "counter": 214,
+      "primary_map": 474,
+      "primary_xy": [
+        11,
+        59
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 656,
+        "epoch.y": 520,
+        "epoch.flags": 163,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 502
+      },
+      "cycle": {
+        "event_1CF": 192,
+        "event_1FB": 79,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 1,
+        "ending_completion_count": 1
+      },
+      "gold": 14059,
+      "seconds": 117076,
+      "active_party": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "file": "X01_thedreamproject.bin",
+      "ciphertext_sha256": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8",
+      "logical_sha256": "77615ac135b409900d3b4a39304f46b6ff0bace1b9ff11d64d5ba3bda595071c",
+      "counter": 8,
+      "primary_map": 496,
+      "primary_xy": [
+        53,
+        29
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 2,
+        "ending_completion_count": 2
+      },
+      "gold": 150705,
+      "seconds": 792,
+      "active_party": [
+        0,
+        1,
+        128
+      ]
+    },
+    {
+      "file": "X02_thesuccessorofguardia.bin",
+      "ciphertext_sha256": "22163e9f2595b66c3c7dc56206d7c706a604d2f7530329e2ae88600bd0d9a040",
+      "logical_sha256": "cf9e13d14871fc36356066a196f8d279c777ca2b3d580d3f0e03731938e78328",
+      "counter": 39,
+      "primary_map": 496,
+      "primary_xy": [
+        53,
+        31
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 2,
+        "ending_completion_count": 2
+      },
+      "gold": 156234,
+      "seconds": 3254,
+      "active_party": [
+        0,
+        1,
+        129
+      ]
+    },
+    {
+      "file": "X03_goodnight.bin",
+      "ciphertext_sha256": "31cdbcf06004a6675896ec115972d2f33436a3bcd75243c73870117bc06d0e96",
+      "logical_sha256": "53dff76c8467c78f0b88db0d0b5b08e5d01027922dffaec2ad3598640ca86494",
+      "counter": 77,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 4,
+        "ending_completion_count": 4
+      },
+      "gold": 162009,
+      "seconds": 7281,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "X04_thelegendaryhero.bin",
+      "ciphertext_sha256": "fa671b0ed3a77b5e695bd887adea9119e70e64ecf45430644bc99640b8e397b6",
+      "logical_sha256": "2f7c11596bf1df1065b4566fe1d658557f9cee35bcc718a72f83c5a286f7a412",
+      "counter": 84,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 4,
+        "ending_completion_count": 4
+      },
+      "gold": 178004,
+      "seconds": 8068,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "X05_theunknownpast.bin",
+      "ciphertext_sha256": "1b7ffcb8ad60c964d769fec82e1f5cc8e08dc2b08502ecd59167f0a28ef5851d",
+      "logical_sha256": "c724f02f7932314d6d27b779189d39c7fddb88ac423d76ac0af6ab6d66616e79",
+      "counter": 105,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 6,
+        "ending_completion_count": 6
+      },
+      "gold": 188153,
+      "seconds": 14521,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "X06_peopleofthetimes.bin",
+      "ciphertext_sha256": "41b36dc3299ab8b666ce3c1a20d06a9ed0b530a4fab92c5c60af71c4d8dde619",
+      "logical_sha256": "608d83e4bf188e2b6b6aa586c28fa3d9902de0d4aae5fce635f7314e422db2d6",
+      "counter": 126,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 7,
+        "ending_completion_count": 7
+      },
+      "gold": 188153,
+      "seconds": 15853,
+      "active_party": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "X07_theoath.bin",
+      "ciphertext_sha256": "5f96916acf8c63cdcd92c7cdbf431644ff01b9e5341267935c4c9c4ffa5b3382",
+      "logical_sha256": "7438b6f0c553cf3da2112f57fda34d7b1193e6f0d1ff63132aed500e5d00be80",
+      "counter": 132,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 8,
+        "ending_completion_count": 8
+      },
+      "gold": 188962,
+      "seconds": 16790,
+      "active_party": [
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "file": "X08_dinoage.bin",
+      "ciphertext_sha256": "bee8532affb6ccc409c52496a156099e46d25bf458aab64680448141bb7886a2",
+      "logical_sha256": "fd4216aaed09f87a2f0a5acb064fc4bcd740b944f58660221e0f792c32cbd3b0",
+      "counter": 141,
+      "primary_map": 464,
+      "primary_xy": [
+        23,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 9,
+        "ending_completion_count": 9
+      },
+      "gold": 206627,
+      "seconds": 18918,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "X09_whattheprophetseeks.bin",
+      "ciphertext_sha256": "08ec3675033b4c7982a4f4b7f88b778fb77ffa9e7e4442fca0eeedf07b401a36",
+      "logical_sha256": "4536391c1486cd496d1cd1ae22f5258d61ae4e46e88d12553f2e3f1ded971ded",
+      "counter": 159,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 952,
+        "dactyl.y": 768,
+        "dactyl.flags": 128,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 10,
+        "ending_completion_count": 10
+      },
+      "gold": 206627,
+      "seconds": 20688,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "X10_memorylane.bin",
+      "ciphertext_sha256": "1a9871c191a745ae1d666acf9af3c114a232f4bfad1a95983cd51b3438b216af",
+      "logical_sha256": "c016d33a69a1a31b530c5a1f439f3083d0cbeee99821d872a457c51d26ab0885",
+      "counter": 162,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 952,
+        "dactyl.y": 768,
+        "dactyl.flags": 128,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 6,
+        "clear_save_generation": 11,
+        "ending_completion_count": 11
+      },
+      "gold": 206627,
+      "seconds": 21964,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "X11_reunion.bin",
+      "ciphertext_sha256": "67e2d8ad6e52d945d35ee0ab42185a051645d20c950e87ed0d03dcf72d4c04a5",
+      "logical_sha256": "9f56ef47753d078d3c5dcaeb25a237a639f61557956ea58cf59de4b3fe1c3e5c",
+      "counter": 212,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 1160,
+        "epoch.y": 424,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 392,
+        "dactyl.y": 744,
+        "dactyl.flags": 128,
+        "epoch.location": 473
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 79,
+        "extended_0": 1,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 12,
+        "ending_completion_count": 12
+      },
+      "gold": 264407,
+      "seconds": 28600,
+      "active_party": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "file": "X12_dreamsepilogue.bin",
+      "ciphertext_sha256": "10e34923019492da4614efe8023e3956607e7652e7d6f0482beb0fb258cfc770",
+      "logical_sha256": "c5f30ae469a75d7bc1c5e0e3d76090cac291de9565a26cacd6834ea005bc754e",
+      "counter": 213,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 496,
+        "epoch.y": 248,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 392,
+        "dactyl.y": 744,
+        "dactyl.flags": 128,
+        "epoch.location": 473
+      },
+      "cycle": {
+        "event_1CF": 144,
+        "event_1FB": 79,
+        "extended_0": 1,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 12,
+        "ending_completion_count": 12
+      },
+      "gold": 277572,
+      "seconds": 38935,
+      "active_party": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "diagnostic_guard_overrides": {
+    "scope": "private process-local mocks; not committed to converter code",
+    "families": [
+      "story-counter whitelist",
+      "first-cycle guard",
+      "port-state guard"
+    ],
+    "retained": [
+      "field-locals equality",
+      "bounded vehicles",
+      "names/item/stat coherence",
+      "writer ownership and selected-slot checks"
+    ],
+    "warning": "A diagnostic load never qualifies the bypassed gate."
+  },
+  "late_matched_matrix": [
+    {
+      "source": "23_theguruofwoe.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s30/frozen/m15-b4-mtwo-first-save.sav",
+      "ds_sha256": "95b4a36caa0a9650fc00564e1a417637ceada0d9d4eab45aaf02da88220a2542",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 0,
+      "status": "diagnostic plan",
+      "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/23_theguruofwoe-steam-to-ds.sav",
+      "sha256": "6e889226f746be27e221d1849e20dfb38e800cd79a3e49612b5f04ae68b6062c"
+    },
+    {
+      "source": "23_theguruofwoe.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s30/frozen/m15-b4-mtwo-first-save.sav",
+      "ds_sha256": "95b4a36caa0a9650fc00564e1a417637ceada0d9d4eab45aaf02da88220a2542",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 0,
+      "status": "diagnostic plan",
+      "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/23_theguruofwoe-ds-to-steam.payload",
+      "sha256": "482fe52bbaac05eecaae75841b8f5802b630d0f148283c79555605be0f54b531"
+    },
+    {
+      "source": "25_lavosbeckons.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s32/frozen/m15-c3-ocean-palace-opening.sav",
+      "ds_sha256": "6cf919daa3ad028af08f9f99ef7eb3506747c8dcb15bc8638da69c7edf8cb94a",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 2,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "25_lavosbeckons.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s32/frozen/m15-c3-ocean-palace-opening.sav",
+      "ds_sha256": "6cf919daa3ad028af08f9f99ef7eb3506747c8dcb15bc8638da69c7edf8cb94a",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 2,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "25x_lavosbeckons.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s32/frozen/m15-c6-ocean-palace-pre-twins-rested.sav",
+      "ds_sha256": "40b01c1307d8f036f8abfcacb4614adebc2f44e94d7ccbbb67601cefb6bc2189",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 1,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "25x_lavosbeckons.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s32/frozen/m15-c6-ocean-palace-pre-twins-rested.sav",
+      "ds_sha256": "40b01c1307d8f036f8abfcacb4614adebc2f44e94d7ccbbb67601cefb6bc2189",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 1,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "26_thenewking.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+      "ds_sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 8,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "26_thenewking.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+      "ds_sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 8,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "27_thetimeegg.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s36/frozen/m15-d4-time-egg.sav",
+      "ds_sha256": "80b35fde2a5c7cdd6c553919d4b0a481d72dceddddb82e8357ac0bf6c9adb401",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 2,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "27_thetimeegg.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s36/frozen/m15-d4-time-egg.sav",
+      "ds_sha256": "80b35fde2a5c7cdd6c553919d4b0a481d72dceddddb82e8357ac0bf6c9adb401",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 2,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "28_thefatedhour.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+      "ds_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": false,
+      "locals_differ": 3,
+      "status": "diagnostic plan",
+      "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/28_thefatedhour-steam-to-ds.sav",
+      "sha256": "7bec4d8bc7302b8948ab1013282fb26b90f5df5ff8190c97eb0dede758550e50"
+    },
+    {
+      "source": "28_thefatedhour.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+      "ds_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": false,
+      "locals_differ": 3,
+      "status": "diagnostic plan",
+      "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/28_thefatedhour-ds-to-steam.payload",
+      "sha256": "db34cd0fc149bf165e2042a9fe1e10b01a5f6880e3eb4161238933df07562f25"
+    },
+    {
+      "source": "29_dreamsend.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s67/frozen/m15-d6-lavos-savepoint-native.sav",
+      "ds_sha256": "a33e82483fb0e4af3d009629c54db0dc4a942f827aff1fa12427a8272141b158",
+      "direction": "steam-to-ds",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 4,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    },
+    {
+      "source": "29_dreamsend.bin",
+      "ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s67/frozen/m15-d6-lavos-savepoint-native.sav",
+      "ds_sha256": "a33e82483fb0e4af3d009629c54db0dc4a942f827aff1fa12427a8272141b158",
+      "direction": "ds-to-steam",
+      "overrides": [
+        "counter",
+        "first_cycle",
+        "port_state"
+      ],
+      "same_map": true,
+      "locals_differ": 4,
+      "status": "refused",
+      "reason": "Field-save locals differ; their transport is not owned"
+    }
+  ],
+  "native_steam_saves": [
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/b4-ds-to-steam-fresh.tar.gz",
+      "archive_sha256": "fcca68e42cfb31f478f77cabe4c3c598a3f7e7c5bdf8a404ccdcc1a927c9b675",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "62244b3d151595d7d55e7128b1c0136e5696e28de97e3b9dd16f794fe43d376b",
+      "logical_sha256": "26c4ddea56d7f33d724b8ac1a92bdcb485464aa327fcae49836ea52576115655",
+      "counter": 180,
+      "primary_map": 392,
+      "primary_xy": [
+        34,
+        27
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 600,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 560,
+        "dactyl.y": 640,
+        "dactyl.flags": 128,
+        "epoch.location": 500
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 9083,
+      "seconds": 40588,
+      "active_party": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/b4-ds-to-steam-native.tar.gz",
+      "archive_sha256": "a44d9e53aaff2bee9bff7294ebf77e91b673947b1a0121212529b3de3860977f",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "62244b3d151595d7d55e7128b1c0136e5696e28de97e3b9dd16f794fe43d376b",
+      "logical_sha256": "26c4ddea56d7f33d724b8ac1a92bdcb485464aa327fcae49836ea52576115655",
+      "counter": 180,
+      "primary_map": 392,
+      "primary_xy": [
+        34,
+        27
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 600,
+        "epoch.flags": 128,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 560,
+        "dactyl.y": 640,
+        "dactyl.flags": 128,
+        "epoch.location": 500
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 9083,
+      "seconds": 40588,
+      "active_party": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-d2-world.tar.gz",
+      "archive_sha256": "e29013256e3eaa93e03e399a4ca1121e3e0e2d11a592d90f38bc2c53a60cf4d1",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+      "logical_sha256": "535e39e07b307ed586b32cbffd9e1f2c8feacab1d9d2fe22f0e0a98c72539da7",
+      "counter": 210,
+      "primary_map": 502,
+      "primary_xy": [
+        145,
+        53
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 1160,
+        "epoch.y": 408,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 502
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 6,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 43799,
+      "seconds": 48267,
+      "active_party": [
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-eot-fresh.tar.gz",
+      "archive_sha256": "04e4afbf6f39b332896b077012d531486ae87749e31711881687dac0d666068d",
+      "slot_file": "save_08.bin",
+      "ciphertext_sha256": "db22585c2d37898948b6404220c1739b3e9b310af0d223a02a0006253ef8bf22",
+      "logical_sha256": "f54a902e5af89b6471305bb55b24f25ac81e80fd57d267aec0646ed6285b027e",
+      "counter": 213,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 473
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 54174,
+      "active_party": [
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch-eot.tar.gz",
+      "archive_sha256": "4d847f84c4cd4fa128952e575d7372a614bc67621029e0426512d6d50071f5e2",
+      "slot_file": "save_08.bin",
+      "ciphertext_sha256": "db22585c2d37898948b6404220c1739b3e9b310af0d223a02a0006253ef8bf22",
+      "logical_sha256": "f54a902e5af89b6471305bb55b24f25ac81e80fd57d267aec0646ed6285b027e",
+      "counter": 213,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 473
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 54174,
+      "active_party": [
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz",
+      "archive_sha256": "f4b377b7b270d1e147993ad4a5484dc4513ff580c5dedb873640dbd7ce9a7b2c",
+      "slot_file": "save_04.bin",
+      "ciphertext_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+      "logical_sha256": "5308fb3d16e68deee3df3a572bc2bf0b765ede4fd9f746b1c0aaf04aaeff5741",
+      "counter": 213,
+      "primary_map": 497,
+      "primary_xy": [
+        50,
+        34
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 497
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 53818,
+      "active_party": [
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-ng-first-world.tar.gz",
+      "archive_sha256": "4cd8c4ee6c0688e58fe6c11d90cc5dcfa9105c1c2382c65aa8fd94d35a16b37d",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "f806c3d08b52c77befb63de7f96a5de43c299ec24ed04da1d2e9d0e1ed7448f9",
+      "logical_sha256": "181165360c3ec7cb7d15dc8e52d22e7b2f25e580299fe4613430a98bb1bb125f",
+      "counter": 3,
+      "primary_map": 496,
+      "primary_xy": [
+        55,
+        35
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 1,
+        "ending_completion_count": 1
+      },
+      "gold": 400,
+      "seconds": 815,
+      "active_party": [
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-ng-fresh.tar.gz",
+      "archive_sha256": "ef22e3623f6901aabdb10ef8dccb709361665a8c84e19c1677f85044fbecab7f",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "f806c3d08b52c77befb63de7f96a5de43c299ec24ed04da1d2e9d0e1ed7448f9",
+      "logical_sha256": "181165360c3ec7cb7d15dc8e52d22e7b2f25e580299fe4613430a98bb1bb125f",
+      "counter": 3,
+      "primary_map": 496,
+      "primary_xy": [
+        55,
+        35
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 1,
+        "ending_completion_count": 1
+      },
+      "gold": 400,
+      "seconds": 815,
+      "active_party": [
+        0,
+        128,
+        128
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/ng-return-fresh-loaded.tar.gz",
+      "archive_sha256": "6ca7fc4d6312e2adc9e83d5ffc3338f8dfa45bcbd52e74372c6998be011160e0",
+      "slot_file": "save_01.bin",
+      "ciphertext_sha256": "8590003943c73c818081867690440766d943c983ee0b77bf212f418156fb877d",
+      "logical_sha256": "2f7b3dd6b12cea86f29f56614382a5e7cf0de3d5bfe15b7e57fa41f6d144fe3f",
+      "counter": 8,
+      "primary_map": 496,
+      "primary_xy": [
+        53,
+        31
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 2,
+        "ending_completion_count": 2
+      },
+      "gold": 150705,
+      "seconds": 915,
+      "active_party": [
+        0,
+        1,
+        128
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/ng-return-native.tar.gz",
+      "archive_sha256": "9b09753a9868ff45152c4e1a07d76a92418fe4a71262f99c95a2a69db61c6323",
+      "slot_file": "save_01.bin",
+      "ciphertext_sha256": "8590003943c73c818081867690440766d943c983ee0b77bf212f418156fb877d",
+      "logical_sha256": "2f7b3dd6b12cea86f29f56614382a5e7cf0de3d5bfe15b7e57fa41f6d144fe3f",
+      "counter": 8,
+      "primary_map": 496,
+      "primary_xy": [
+        53,
+        31
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "steam_port_2": 0,
+        "steam_port_5": 0,
+        "clear_save_generation": 2,
+        "ending_completion_count": 2
+      },
+      "gold": 150705,
+      "seconds": 915,
+      "active_party": [
+        0,
+        1,
+        128
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/reverse-d5-epoch600.tar.gz",
+      "archive_sha256": "3b4ed0cde55d210ce4309f39c5fae8129c98eb6e1ba303070682dcfd8766f124",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "b4fd5b462ee0e658447b8f2b874462e1266e54084495e7a72e08cd6c104a5f84",
+      "logical_sha256": "d59366a4dd06e05f02cc08660ba10ddd0f925c053b91f5b72a3fa333f6508c65",
+      "counter": 213,
+      "primary_map": 497,
+      "primary_xy": [
+        50,
+        34
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 497
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 53726,
+      "active_party": [
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/snapshots/reverse-d5-fresh.tar.gz",
+      "archive_sha256": "fb2d4d81d0f9c347841ad589d2283d68f2c648ebbd25b15ef486240408af35be",
+      "slot_file": "save_00.bin",
+      "ciphertext_sha256": "b4fd5b462ee0e658447b8f2b874462e1266e54084495e7a72e08cd6c104a5f84",
+      "logical_sha256": "d59366a4dd06e05f02cc08660ba10ddd0f925c053b91f5b72a3fa333f6508c65",
+      "counter": 213,
+      "primary_map": 497,
+      "primary_xy": [
+        50,
+        34
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 497
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "steam_port_2": 1,
+        "steam_port_5": 7,
+        "clear_save_generation": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 53726,
+      "active_party": [
+        6,
+        5,
+        3
+      ]
+    }
+  ],
+  "native_ds_saves": [
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-arena-control2/frozen/arena-training-world.sav",
+      "sha256": "0835af0e44747704a7401a332171b0c8524a086aa95c7ca34398f1981aaabdc1",
+      "counter": 211,
+      "primary_map": 502,
+      "primary_xy": [
+        145,
+        51
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 1160,
+        "epoch.y": 408,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 560,
+        "dactyl.y": 640,
+        "dactyl.flags": 128,
+        "epoch.location": 502
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 0,
+        "extended_0": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 47233,
+      "seconds": 47926,
+      "save_count": 99,
+      "active_party": [
+        6,
+        5,
+        2
+      ],
+      "arena_training": {
+        "start": 0,
+        "end": 0
+      },
+      "qualification": "negative Arena recordkeeping control; no saved training"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-d5/frozen/d5-epoch-landed.sav",
+      "sha256": "7dbe41ec8f6312d6bc0400c416d72a3bd298f7e8abcbf7eab02232c60aa4a793",
+      "counter": 213,
+      "primary_map": 496,
+      "primary_xy": [
+        50,
+        34
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 496
+      },
+      "cycle": {
+        "event_1CF": 0,
+        "event_1FB": 10,
+        "extended_0": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 53595,
+      "save_count": 35,
+      "active_party": [
+        6,
+        5,
+        3
+      ],
+      "arena_training": {
+        "start": 0,
+        "end": 0
+      },
+      "qualification": "native in-game save; loader residuals and diagnostic lineage remain explicit"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-d5-reload/frozen/d5-eot-native-saved.sav",
+      "sha256": "c438658b359ecc492ece9eb742ae77504492e9dd48918a33e02a49cc0c2e949b",
+      "counter": 213,
+      "primary_map": 464,
+      "primary_xy": [
+        24,
+        22
+      ],
+      "vehicles": {
+        "state": 2,
+        "previous_state": 2,
+        "selector": 2,
+        "epoch.x": 400,
+        "epoch.y": 272,
+        "epoch.flags": 160,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 600,
+        "dactyl.y": 472,
+        "dactyl.flags": 128,
+        "epoch.location": 473
+      },
+      "cycle": {
+        "event_1CF": 128,
+        "event_1FB": 10,
+        "extended_0": 128,
+        "ending_completion_count": 0
+      },
+      "gold": 71379,
+      "seconds": 53749,
+      "save_count": 36,
+      "active_party": [
+        6,
+        5,
+        3
+      ],
+      "arena_training": {
+        "start": 0,
+        "end": 0
+      },
+      "qualification": "native in-game save; loader residuals and diagnostic lineage remain explicit"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-ng-diagnostic/frozen/ng-diagnostic-world.sav",
+      "sha256": "948b30088984c07578236d5ef61ac5b16efdab148ba98ca50a8ebff0914ca931",
+      "counter": 8,
+      "primary_map": 496,
+      "primary_xy": [
+        53,
+        31
+      ],
+      "vehicles": {
+        "state": 0,
+        "previous_state": 0,
+        "selector": 0,
+        "epoch.x": 624,
+        "epoch.y": 416,
+        "epoch.flags": 0,
+        "unused.x": 0,
+        "unused.y": 0,
+        "unused.flags": 0,
+        "dactyl.x": 0,
+        "dactyl.y": 0,
+        "dactyl.flags": 0,
+        "epoch.location": 0
+      },
+      "cycle": {
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 0,
+        "ending_completion_count": 0
+      },
+      "gold": 150705,
+      "seconds": 821,
+      "save_count": 35,
+      "active_party": [
+        0,
+        1,
+        128
+      ],
+      "arena_training": {
+        "start": 0,
+        "end": 0
+      },
+      "qualification": "native in-game save; loader residuals and diagnostic lineage remain explicit"
+    }
+  ],
+  "validation": {
+    "t0": [
+      {
+        "id": "ruff",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "SAVECONV_LOCAL_DATA": null,
+        "exit_code": 0,
+        "seconds": 0.02,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/checks-final/ruff.log"
+      },
+      {
+        "id": "types",
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "SAVECONV_LOCAL_DATA": null,
+        "exit_code": 0,
+        "seconds": 3.1,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/checks-final/types.log"
+      },
+      {
+        "id": "complexity",
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "SAVECONV_LOCAL_DATA": null,
+        "exit_code": 0,
+        "seconds": 0.46,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/checks-final/complexity.log"
+      },
+      {
+        "id": "pytest-private",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "SAVECONV_LOCAL_DATA": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 108.51,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/checks-final/pytest-private.log"
+      },
+      {
+        "id": "pytest-absent",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "SAVECONV_LOCAL_DATA": "/nonexistent",
+        "exit_code": 0,
+        "seconds": 63.95,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/checks-final/pytest-absent.log"
+      }
+    ],
+    "private_pytest": "4422 passed, 5 skipped; 100% line and branch coverage",
+    "absent_private_pytest": "3115 passed, 1312 skipped; 100% line and branch coverage",
+    "release": {
+      "passed": true,
+      "complete": true,
+      "passed_cases": 1040,
+      "failed_cases": 0,
+      "unavailable_cases": 0,
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/checks/release.json"
+    }
+  },
+  "publication": {
+    "no_converter_source_changes": true,
+    "no_profiles_cli_browser_changes": true,
+    "no_push_tag_publish_deploy": true,
+    "tracked_material": "Derived observations, hashes and provenance only; raw payloads, screenshots and tools remain ignored."
+  },
+  "gate_decisions": {
+    "vehicles": {
+      "open": false,
+      "verdict": "Bounded D5 winged Epoch consumers pass conditionally in both directions; V1/V2 prerequisites incomplete",
+      "passes": [
+        "Native Steam boarding, flight, era travel, landing, save, fresh reload",
+        "Native Steam End of Time docking, save, fresh reload",
+        "Diagnostic Steam to DS boarding, flight, landing, save, fresh reload",
+        "Chained played DS to Steam boarding, flight, era travel, landing, save, fresh reload"
+      ],
+      "missing": [
+        "Independent natural DS D5 history/T1",
+        "Native grant and pre-wings consumer",
+        "Dactyl boarding/parking",
+        "Transition states and pending flags"
+      ],
+      "evidence": [
+        "snapshots/native-epoch600.tar.gz",
+        "snapshots/native-epoch-eot.tar.gz",
+        "snapshots/native-eot-fresh.tar.gz",
+        "ds-d5/frozen/d5-epoch-landed.sav",
+        "ds-d5-reload",
+        "snapshots/reverse-d5-epoch600.tar.gz",
+        "snapshots/reverse-d5-fresh.tar.gz"
+      ],
+      "transient_observation": {
+        "epoch_flags": "F3",
+        "saved_epoch_flags": "A0",
+        "source": "herb-evidence.tar.gz:arch-20261027/eot-off-core.json",
+        "qualification": "Transient flags are not a story counter or admitted serialized state"
+      }
+    },
+    "late": {
+      "open": false,
+      "verdict": "B4 directions asymmetric; matched C3/C6/CF/D4/D6 retain locals refusals; D5 consumers bounded",
+      "b4": {
+        "map": "188",
+        "primary_xy": [
+          34,
+          27
+        ],
+        "locals_differ": 0,
+        "ds_to_steam": "native load, save and fresh reload pass",
+        "steam_to_ds": "native load/field/battle reached; Save disabled at initial loaded position; no native save/fresh qualification",
+        "native_ds_control": "Save enabled at the same primary loaded coordinates",
+        "observed_differences": [
+          "Native DS source extended[0]=80; archive Steam and converted DS extended[0]=00",
+          "Primary mode DS control=0 versus diagnostic=3"
+        ],
+        "caution": "Not a proven one-byte fix; 21,52 are stale tertiary coordinates, not primary current location"
+      },
+      "consumers": [
+        "Native Steam Lucca solar-energy dialogue",
+        "Diagnostic DS Gaspar late advice"
+      ],
+      "missing": [
+        "L1 native Steam-only setter before/after controls",
+        "Ocean Palace/Twins continuation",
+        "Blackbird confiscation/chest order/restoration",
+        "Death Peak revival",
+        "D6 ending/quest continuation"
+      ],
+      "native_d2": "Ordinary world native save retained; North Cape not reached",
+      "evidence": [
+        "late-native-template-search.json",
+        "late-matched-matrix.json",
+        "ds-b4-diagnostic/captures/b4-save-refused/capture.json",
+        "ds-b4-native-control/captures/save-menu-control/capture.json",
+        "b4-fresh-field-proof.png"
+      ]
+    },
+    "ng_plus": {
+      "open": false,
+      "verdict": "Guard-only diagnostic loses independent latch/counter semantics despite native save/fresh reload",
+      "steam_to_ds": {
+        "source": "X01_thedreamproject.bin",
+        "source_event_1CF": 16,
+        "source_event_1FB": 69,
+        "source_extended_0": 1,
+        "source_clear_save_generation": 2,
+        "source_ending_completion_count": 2,
+        "diagnostic_ds_extended_0": 0,
+        "diagnostic_ds_ending_completion_count": 0,
+        "native_world_save_and_fresh_reload": true
+      },
+      "ds_to_steam": {
+        "source": "ds-ng-diagnostic/frozen/ng-diagnostic-world.sav",
+        "target": "X01_thedreamproject.bin",
+        "native_world_save_and_fresh_reload": true,
+        "observation": "Steam target latch=1 and both counts=2 retained rather than DS ending count=0; no cycle transport qualification"
+      },
+      "native_new_cycle": {
+        "source": "29_dreamsend.bin",
+        "title_ng_plus_selected": true,
+        "first_world_counter": 3,
+        "event_1CF": 16,
+        "event_1FB": 69,
+        "extended_0": 1,
+        "clear_save_generation": 1,
+        "ending_completion_count": 1,
+        "active_crono_level": 61,
+        "active_crono_hp": 999,
+        "active_crono_mp": 99,
+        "gold": 400,
+        "native_save_and_fresh_reload": true
+      },
+      "missing": [
+        "Ending with cancel versus accept clear-data save",
+        "Independent clear-save and ending counter increments",
+        "Second ending/cycle",
+        "Complete equipment/roster initialization comparison",
+        "Completed-save converted consumer",
+        "Global title/common/meta semantics"
+      ],
+      "evidence": [
+        "ng-selected.png",
+        "snapshots/native-ng-first-world.tar.gz",
+        "snapshots/native-ng-fresh.tar.gz",
+        "ds-ng-diagnostic/frozen/ng-diagnostic-world.sav",
+        "ds-ng-fresh",
+        "snapshots/ng-return-native.tar.gz",
+        "snapshots/ng-return-fresh-loaded.tar.gz",
+        "ng-return-fresh-proof.png"
+      ]
+    },
+    "arena": {
+      "open": false,
+      "verdict": "No native played-return qualification: recordkeeping and source admission prerequisites remain",
+      "public_fixture": {
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "counter": "D6",
+        "event_1FB": "4F",
+        "training_start": 113747,
+        "training_end": 114347,
+        "seconds": 113770,
+        "remaining_seconds": 577,
+        "status": "Unchanged; late/cycle/local prerequisites not admitted",
+        "inventory_gate": {
+          "status": "refused",
+          "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+        },
+        "independent_inventory_findings": [
+          {
+            "character": "Crono",
+            "status": "coherent"
+          },
+          {
+            "character": "Marle",
+            "status": "coherent"
+          },
+          {
+            "character": "Lucca",
+            "status": "coherent"
+          },
+          {
+            "character": "Robo",
+            "status": "coherent"
+          },
+          {
+            "character": "Frog",
+            "status": "coherent"
+          },
+          {
+            "character": "Ayla",
+            "status": "coherent"
+          },
+          {
+            "character": "Magus",
+            "status": "coherent"
+          },
+          {
+            "category": "consumable",
+            "id": 16404,
+            "quantity": 1,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16405,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16416,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16413,
+            "quantity": 1,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16412,
+            "quantity": 1,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16415,
+            "quantity": 1,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16406,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16407,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16408,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16409,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16410,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "consumable",
+            "id": 16411,
+            "quantity": 2,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "key_item",
+            "id": 20504,
+            "quantity": 1,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          },
+          {
+            "category": "key_item",
+            "id": 20502,
+            "quantity": 1,
+            "status": "refused",
+            "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+          }
+        ],
+        "boot": {
+          "qualified": false,
+          "reason": "Default load cursor selected slot 3, not intended slot 1; detected by gold/inventory identity check",
+          "loaded_gold": 1332066,
+          "intended_slot_1_gold": 810276,
+          "loaded_counter": "D5",
+          "intended_counter": "D6",
+          "frozen_save_written": false
+        }
+      },
+      "first_cycle_control": {
+        "source": "local-data/runtime-probe/hardening-20261024/p1b/b-arena-source/frozen/b-post-menu-saved.sav",
+        "counter": "D3",
+        "event_1FB": 0,
+        "initial_training": 0,
+        "acquisition": "Native Arena first visit and Flame Smidge acquisition",
+        "initial_hp": 1500,
+        "initial_trust": 15,
+        "initial_wins": 0,
+        "training_item": "Dusk Eye",
+        "training_era": "Prehistory",
+        "training_dispatched": true,
+        "recordkeeping_prerequisite": {
+          "native_message": "Stable Master says records cannot be kept when entering from somewhere other than the End of Time",
+          "evidence": "ds-arena-native-save/screenshots/0010-game-261027-172708.png",
+          "negative_control": "ds-arena-control2/frozen/arena-training-world.sav",
+          "record_zero_after_ordinary_save": true,
+          "training_sidecar_qualified": false,
+          "next_control": "Unchanged public 22851 EOT fixture with existing nonzero training"
+        },
+        "native_world_save": {
+          "path": "ds-arena-control2/frozen/arena-training-world.sav",
+          "qualification": "Negative control only; monster/training bytes remain zero; never exported to native Steam as training evidence",
+          "training_start": 0,
+          "training_end": 0,
+          "file_changed_bytes": 3,
+          "save_count": 99,
+          "save_count_capped": true
+        }
+      },
+      "missing": [
+        "Eligible EOT-entry first-cycle monster/training save with admitted inventory",
+        "Native DS export -> Steam play/save/fresh reload -> sidecar restore onto different DS progress -> native Arena consumer and fresh reload"
+      ],
+      "native_training_sidecar_return": false,
+      "guard_fix_control": {
+        "native_ds": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "native_ds_extended_0E": 128,
+        "same_byte_arena_mask": 12,
+        "shared_confiscation_mask": 128,
+        "result": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      }
+    }
+  },
+  "harness_limitations": [
+    {
+      "where_map": "0x29b",
+      "navigation_reported_map": "0x9b",
+      "cause": "navigation.live.Driver.map_id masks all locations with 0x1FF; DS Arena exceeds that range",
+      "source": "src/saveconv/games/chrono_trigger/navigation/live.py:125",
+      "command_log": "command-logs/1793143581939484000-nav.log",
+      "result": "stopped; no movement; control/dialogue must be reviewed independently",
+      "change_made": false
+    }
+  ],
+  "runtime_cleanup": [
+    {
+      "session": "ds-arena-control",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-arena-control2",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-arena-native-save",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-arena-training-fixture",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-b4-diagnostic",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-b4-native-control",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-d5",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-d5-eot-fresh",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-d5-reload",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-eot-native",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-ng-diagnostic",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    },
+    {
+      "session": "ds-ng-fresh",
+      "exit_code": 0,
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      }
+    }
+  ],
+  "excluded_readonly_observations": [
+    "The private read_core.py map_id_word added at core+2E100 is an unqualified stale mirror; no conclusion uses it."
+  ],
+  "loader_review": {
+    "known_opaque_character_clears": [
+      7,
+      26,
+      27,
+      94,
+      95,
+      103,
+      122,
+      123
+    ],
+    "b4_native_and_diagnostic_common_rewrites": {
+      "locals": "1FE:03->00",
+      "tertiary_xy": "21,52->34,27",
+      "tertiary_mode": "08->00 native, 08->03 diagnostic"
+    },
+    "d5_eot_played_fresh_rewrites": {
+      "locals": [
+        "20:01->00",
+        "1FE:03->00"
+      ],
+      "tertiary_x": "38->24"
+    },
+    "classification": "Loader repairs are reported, not silently accepted as arbitrary-history equivalence; B4 native control reproduces its shared rewrites."
+  },
+  "reproduction": {
+    "diagnostic_prepare": "uv run python <evidence_root>/prepare_candidates.py",
+    "matched_late_matrix": "uv run python <evidence_root>/late_matrix.py",
+    "reverse_d5": "uv run python <evidence_root>/prepare_reverse.py",
+    "arena": "prepare_arena.py is a retained draft expecting a nonzero native training source that was never obtained; its native Steam/return leg was not run",
+    "steam_native_actions": "actions.jsonl; each UI action captured; snapshots retain actual native save files",
+    "ds_native_actions": "Each retained session actions.jsonl and command-logs/; native frozen save required for save claims",
+    "warning": "Private diagnostic mocks are research only, not a supported CLI/profile."
+  },
+  "ds_loader_comparisons": [
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-b4-diagnostic-boot-1-review.json",
+        "sha256": "fd1e4d8cca2af1d55cee612bab94aa94311226ff9e6dbddc2e622073866a8fe1"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": [
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": [
+            {
+              "offset": 2,
+              "saved": 21,
+              "runtime": 34
+            },
+            {
+              "offset": 3,
+              "saved": 52,
+              "runtime": 27
+            },
+            {
+              "offset": 4,
+              "saved": 8,
+              "runtime": 3
+            }
+          ]
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-b4-native-control-boot-1-review.json",
+        "sha256": "82c7cab6583ae7590d2feb10330d3c3fed6cf6f60277e88f033f0d553bd5213f"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": [
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": [
+            {
+              "offset": 2,
+              "saved": 21,
+              "runtime": 34
+            },
+            {
+              "offset": 3,
+              "saved": 52,
+              "runtime": 27
+            },
+            {
+              "offset": 4,
+              "saved": 8,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-d5-boot-0-review.json",
+        "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": []
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": []
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-d5-eot-fresh-boot-0-review.json",
+        "sha256": "4cdf889da82cb98849b4916c63bf33fd9bae4d33b7a4d05c12fd715d832cb674"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": [
+            {
+              "offset": 32,
+              "saved": 1,
+              "runtime": 0
+            },
+            {
+              "offset": 510,
+              "saved": 3,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": [
+            {
+              "offset": 2,
+              "saved": 38,
+              "runtime": 24
+            }
+          ]
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-d5-reload-boot-0-review.json",
+        "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": []
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": []
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-eot-native-boot-1-review.json",
+        "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": []
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": []
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-ng-diagnostic-boot-0-review.json",
+        "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": []
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": []
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    },
+    {
+      "artifact": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds-ng-fresh-boot-0-review.json",
+        "sha256": "5feffe3e8a75bbb6a583eef351ce1b29b81c3da84fe641f3388f941db3bba685"
+      },
+      "regions": [
+        {
+          "region": "events",
+          "differences": []
+        },
+        {
+          "region": "locals",
+          "differences": []
+        },
+        {
+          "region": "location_primary",
+          "differences": []
+        },
+        {
+          "region": "location_secondary",
+          "differences": []
+        },
+        {
+          "region": "location_tertiary",
+          "differences": []
+        },
+        {
+          "region": "roster_joined",
+          "differences": []
+        },
+        {
+          "region": "inventory",
+          "differences": []
+        },
+        {
+          "region": "gold",
+          "differences": []
+        },
+        {
+          "region": "characters",
+          "differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "region": "names",
+          "differences": []
+        },
+        {
+          "region": "techs",
+          "differences": []
+        }
+      ]
+    }
+  ],
+  "evidence_artifacts": [
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/build_record.py",
+      "sha256": "a68b85d4cdd09b497f7c444b557bff6b853014657c5bb67d5a7647d3c0be8881"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/cleanup_herb.py",
+      "sha256": "233323667015973d187e3df77336702e2e11ffcad12ed82b269e2bbcb0c0ce92"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ds_rt.py",
+      "sha256": "4ec37c6ab95c37e1115192d663f86bd780fd9f7f177ece76be629fbeeed70048"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/finalize_record.py",
+      "sha256": "a67ccbdb24e3b6d1d9923cbf6f54a7a41064799cd6d68b6b4a1ac26c5d3dc23e"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/install_folder.py",
+      "sha256": "55c202515abeed1f0a5c4756622abae5bcedf973b4a6739ee4cf1a18fae97507"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/late_matrix.py",
+      "sha256": "dd0e5fd77cf736e70a58ba0af58dde4db1ce6fb34588d7e1daed34f713a1adca"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/prepare_arena.py",
+      "sha256": "00aa8e6957bdf4e5d8900f965e10ac4dbcdec8a578b4b278f7234b7d60c98ae9"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/prepare_candidates.py",
+      "sha256": "7e40d9d471e0265aa8e95725fabb97807fab4b76c6aca93095fcfe289487abc2"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/prepare_reverse.py",
+      "sha256": "6f1b0d2593673b2c05fdde63d28c73b7fa1feaebb6db759cc3a2811152317596"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/read_core.py",
+      "sha256": "72243017a45313c2ad6d411e6050e86dc20be2fe7dabf6daecab27ae27802672"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/read_globals.py",
+      "sha256": "60cc779c6dd5f68b1f03eb4a81cdb96edca838a3df1325b19e4ecf7ee6117d21"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/review_ds.py",
+      "sha256": "cfe50d4ef23cbaeee922d7fd9913ea6d9d66376b8f89cd2c955473b79f064f32"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/run_t0.py",
+      "sha256": "14e691bce288f347eb6820818a18fb122ef53c0625ec075de203d0cb6eef389c"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/run_t0_final.py",
+      "sha256": "772e127e5ccef0efeb5ad7d9d9ef23891579d5916f49dca55153c5246cd11ee1"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/ui.py",
+      "sha256": "a72dd31bcaac9c3a17220171289b4378f957ab9d0cab8aefdeec1e861e03e11c"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/verify_cleanup.py",
+      "sha256": "043ac57456627481c644704e5cb53dfdefd0d329c2f5f894968fbf8b797f842e"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/actions.jsonl",
+      "sha256": "c11b0852ad3c380088ccf45f1f71c22b12509cb82b5ee5c2537bf2c0f77b94e8"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/late-matched-matrix.json",
+      "sha256": "87a7b18beef7b3588bca43994bfc185af71af8902274362f7ac849e298237082"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/diagnostic-preparation.json",
+      "sha256": "16543e6a37cb009a7ec9d6eb0e7d91e9778ddb668843ac156a012f0cdcd45310"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/reverse-preparation.json",
+      "sha256": "055a67da02d20c488a4cf038bce6cf665bbbdc682f1146292a17a7675479a62b"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/blackbird-arena-guard-control.json",
+      "sha256": "948f7db5817eae85dd26fbbdb0ef35e99bb5a277d0b8ddf48879c4ce4c5223c6"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/arena-entry-prerequisite.json",
+      "sha256": "f3cd983da6a53ba7ba8336cba42565c20dfc24829e4e8c1e0fe269f99fb360b5"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/arena-navigation-limit.json",
+      "sha256": "223639af69cf2755915d024f559bed6a09162ed396b1a12325079ca334b13b18"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/arena-fixture-inventory-gate.json",
+      "sha256": "69c824b001b1e57f658c1777e587819b3904148addc04590fa3c8af77bc0d314"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/arena-fixture-coherence-control.json",
+      "sha256": "93d2ed669a29d2316ab227ebb1bdd4daf56d172af4dcbfbf45fad8ccc5e608f9"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/sessions-cleanup.json",
+      "sha256": "d04e647929399d2713b6e86067969dea14e1ce0a0959a5571ede7e41626db990"
+    }
+  ],
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png"
+  },
+  "herb_evidence_copy": {
+    "remote_archive": "~/workspace/ct-m37/arch-20261027-evidence.tar.gz",
+    "local_archive": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-arch/herb-evidence.tar.gz",
+    "sha256": "211e441f522a621dcdfced2f3b9cc80684e2d00ead612d53d349f76c7f122c86",
+    "remote_and_local_archive_equal": true,
+    "regular_files_read_and_hashed": 297,
+    "inactive_input_socket_omitted": true
+  }
+}

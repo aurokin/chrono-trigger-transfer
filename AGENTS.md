@@ -42,7 +42,7 @@
 - Keep adapters, planners, writers, and direction orchestration separate.
 - Apply only explicit conversion-plan writes.
 - Use `schemas/` and `data/` as the machine-readable source of truth when possible.
-- Inputs are save files, plus one exception (user decision, Oct 25, 2026): Steam support may read the user's own `Chrono Trigger.exe` at run time to derive the save cipher tables. Never ship, commit, print or log key material, and never read other game files.
+- Inputs are save files, plus one exception (user decision, Oct 25, 2026): Steam support may read the user's own `Chrono Trigger.exe` at run time to derive the save cipher tables, and research may analyze its code (user decision, Oct 27). Never ship, commit, print or log key material, and never read other game files.
 
 ## Process Rules
 

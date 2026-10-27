@@ -63,7 +63,8 @@ adapters read the files.
 
 The converter reads save files. One exception, decided by the user on October 25, 2026:
 Steam (PC) support may read the user's own `Chrono Trigger.exe` at run time to derive the
-save cipher tables, so no key material ships with the converter. Key material is never
+save cipher tables, so no key material ships with the converter. Research may also analyze
+the executable's code, like ROM evidence (user decision, October 27). Key material is never
 committed, printed or logged, and no other game files are read. Steam play tests run on
 herb (the owner's Linux gaming box with Steam and Proton), also approved by the user.
 

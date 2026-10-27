@@ -57,7 +57,9 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
    (`steam-m39b-validation.md`). PRISON2 resolved the last 30 from Steam scripts. Oct 27
    swarm (`docs/research/steam-*.md`) + SW-INT integrated into the experimental converter
    (`steam-integration-validation.md`; 14 ordered herb checks). M39C: natural Steam corpus to
-   Tata `5D`, both 5D conversions played (`steam-m39c-validation.md` has resume steps). Herb Steam stays
+   Tata `5D`, both 5D conversions played (`steam-m39c-validation.md` has resume steps).
+   STEAM-CHK/ARCH: 7 more outputs and D5 Epoch round trips pass natively; NG+ needs latch/count
+   mapping, late Steam→DS save-disable at B4, late field locals, Arena prerequisites. Herb Steam stays
    offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen

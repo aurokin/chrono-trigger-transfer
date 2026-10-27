@@ -368,6 +368,9 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     control; 34,062 comparisons classified (258 unknown); both directions planned or refused
     as expected; converted outputs not yet played
     ([validation](../docs/implementation/steam-m39a-validation.md), `data/steam_corpus.json`).
+    *Unknowns (Oct 27, offline):* 228 of the 258 explained (21 native defaults, e.g. Magus's
+    next-level EXP; 196 provisional DS correspondences; 11 runtime differences); 30 remain
+    unknown and guarded ([validation](../docs/implementation/steam-unknowns-validation.md)).
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
   - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.

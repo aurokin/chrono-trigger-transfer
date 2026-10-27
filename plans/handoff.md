@@ -56,7 +56,8 @@ under 80 lines. Dated handoffs from before the process change are in
    write families accepted natively), C (early DS → Steam played on herb) and D (Steam → DS,
    5D/6C, exact-export sidecar) and E (played-return guards, vehicle map; NG+/vehicles still
    refused) merged. M39A: natural Steam corpus through `4C` (21 saves, DS-paired; herb restored).
-   Next: native checks (converted M39A pairs, M38E E1–N2) on herb; resolve the 258 unknowns. Herb Steam stays
+   STEAM-UNK explained 228 of 258 unknowns (30 guarded). In flight: STEAM-NAT (converted
+   M39A pairs and played returns loaded natively on herb). Herb Steam stays
    offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen

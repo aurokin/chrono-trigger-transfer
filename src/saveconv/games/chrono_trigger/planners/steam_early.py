@@ -34,7 +34,20 @@ from saveconv.games.chrono_trigger.steam_story import (
 from saveconv.games.chrono_trigger.steam_vehicles import VEHICLE_FIELDS
 from saveconv.games.chrono_trigger.story_state import extract_story_record
 
-SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {0x5D, 0x6C}
+# M39A's native pairs and PRISON2's script comparison establish these additional
+# checkpoints. Intermediate counters are still unsampled; do not fill the gaps.
+SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {
+    0x27,
+    0x2D,
+    0x2E,
+    0x33,
+    0x34,
+    0x37,
+    0x3C,
+    0x4C,
+    0x5D,
+    0x6C,
+}
 
 
 def _early_gate(slot: bytes, template: SteamPayload) -> None:
@@ -46,7 +59,9 @@ def _early_gate(slot: bytes, template: SteamPayload) -> None:
     require_first_cycle(template.data, FORMAT_ID, template.delta)
     for events in (slot[0x228:0x428], template.data[0x201:0x401]):
         if events[0] not in SUPPORTED_COUNTERS:
-            raise ValueError("Steam experiment requires early first-cycle or sampled 5D/6C state")
+            raise ValueError(
+                "Steam experiment requires early first-cycle or sampled campaign state"
+            )
         if any(events[0x21:0x2C]):
             raise ValueError("DS-exclusive event history is not owned")
     for name in ("state", "previous_state", "selector", "epoch.flags", "dactyl.flags"):
@@ -219,7 +234,7 @@ def plan_ds_to_steam(
         owned_field_groups=(OWNERSHIP, STORY_OWNERSHIP),
         writes=_writes(fields, values),
         warnings=(
-            "Experimental DS/Steam correspondence; first-cycle 03..21 and sampled 5D/6C only",
+            "Experimental DS/Steam correspondence; first-cycle 03..21 and sampled checkpoints only",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
             "Save count, histories, locals and resource upper bytes stay template-owned",
         ),

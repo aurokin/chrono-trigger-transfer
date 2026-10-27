@@ -1,0 +1,1910 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-PRISON2",
+  "date": "2026-10-27",
+  "base_commit": "1b97f52d39e0bbefe009b5a31a0c1b27c6c6a8f4",
+  "branch": "t3/steam-prison2-probe",
+  "status": "All30 residuals have shared Steam/DS script-state semantics; exact native histories remain unmatched. Eight sampled experimental counters added; no normalization or production surface change.",
+  "decision": {
+    "residual_records": 30,
+    "shared_bit_semantics": 10,
+    "unknown_encoding_residuals": 0,
+    "causal_native_histories_proven": false,
+    "new_supported_counters": [
+      39,
+      45,
+      46,
+      51,
+      52,
+      55,
+      60,
+      76
+    ],
+    "intermediate_counters_enabled": false,
+    "production_surface_changed": false,
+    "frozen_release_cases_changed": false,
+    "native_outputs_loaded": 0
+  },
+  "inputs": {
+    "steam_build": 11890051,
+    "executable_path": "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+    "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "resources_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/input/resources.bin",
+    "resources_remote": "herb:/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/resources.bin",
+    "resources_sha256": "09914bf4a8944c0708c947e7eb5683aee4ed48bc6d5d1d75fa07b68131653c7e",
+    "resources_bytes": 437164935,
+    "remote_and_local_hashes_match": true,
+    "ds_rom_path": "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/ds/Chrono Trigger (USA) (En,Fr) [NDS].nds",
+    "ds_rom_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "paired_saves_reverified": 21,
+    "steam_archives_reverified": 44,
+    "ds_slots_reverified": 82,
+    "scope": "Original M39A21 pairs selected by retained STEAM-PRISON IDs; current manifest also has later M39B4D/4E pairs, which do not expand this task."
+  },
+  "recovery": {
+    "loader_virtual_address": "0x5606E0",
+    "path_format": "Game/field/atel/Atel_%04d.dat",
+    "file_reader_virtual_address": "0x59A9C0",
+    "archive_reader_virtual_address": "0x4B9DD0",
+    "archive_initialize_virtual_address": "0x4B9A40",
+    "inflate_wrapper_virtual_address": "0x4BA1B0",
+    "container_magic": "ARC1",
+    "index_offset": 437066847,
+    "index_stored_bytes": 98088,
+    "index_inflated_bytes": 409328,
+    "index_sha256": "772a0f45c0f5386efc4f39f33b53f1ad6299d8424cdaefeae95f78eac338e76a",
+    "entries": 9509,
+    "extracted_Atel_numbered_files": 648,
+    "valid_function_table_envelopes": 645,
+    "method": "Followed executable loader to resources.bin index, applied executable-derived archive transform only in ignored scratch, checked file size/magic/inflated lengths and gzip integrity. No archive cipher constants or payload bytes are recorded here."
+  },
+  "scripts": [
+    {
+      "script": 42,
+      "steam_sha256": "c8caa51fa76918186df45aa69ca7647cc0f43e0a85134514970d8755c931260e",
+      "ds_sha256": "e615a631ad8b844ee5ec25a42e00cb838d1d85b2b846af14f47699c16935d5fe",
+      "steam_size": 1679,
+      "ds_size": 1675,
+      "identical": false,
+      "complete_unique_function_spans": 57,
+      "resource_name": "Game/field/atel/Atel_0042.dat",
+      "archive_offset": 25115240,
+      "compressed_length": 951,
+      "verified_branches": 63
+    },
+    {
+      "script": 409,
+      "steam_sha256": "cac53f483badb55a1b7427dadd99a16ca7bdcc6a753ae3b1ba0ac7d189318c13",
+      "ds_sha256": "f24eb33f9ac408853e8be7bb74f1ae3e4c0ef338a412aeccddc4e48f8f40040a",
+      "steam_size": 2438,
+      "ds_size": 2436,
+      "identical": false,
+      "complete_unique_function_spans": 70,
+      "resource_name": "Game/field/atel/Atel_0409.dat",
+      "archive_offset": 25342929,
+      "compressed_length": 1380,
+      "verified_branches": 102
+    },
+    {
+      "script": 411,
+      "steam_sha256": "eaadf9454aca9909d9ef4af013fbd723b05e575b2e131613e325a4f39872fb57",
+      "ds_sha256": "eaadf9454aca9909d9ef4af013fbd723b05e575b2e131613e325a4f39872fb57",
+      "steam_size": 845,
+      "ds_size": 845,
+      "identical": true,
+      "complete_unique_function_spans": 37,
+      "resource_name": "Game/field/atel/Atel_0411.dat",
+      "archive_offset": 25345183,
+      "compressed_length": 513,
+      "verified_branches": 21
+    },
+    {
+      "script": 444,
+      "steam_sha256": "7bfc38a4ab153e5e65a2b90c73496d9bc53f60679122311144961ff0e9e1eb6d",
+      "ds_sha256": "64bb8beaf43180815f30ee7faa7b64ca378df7239c08ab58f1350a1064dd4833",
+      "steam_size": 4731,
+      "ds_size": 4727,
+      "identical": false,
+      "complete_unique_function_spans": 147,
+      "resource_name": "Game/field/atel/Atel_0444.dat",
+      "archive_offset": 25360313,
+      "compressed_length": 2660,
+      "verified_branches": 200
+    },
+    {
+      "script": 445,
+      "steam_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "ds_sha256": "b058a7895c8a39eb2baf44d5ea0f11de330227b97e50b15450ed64600dbbd700",
+      "steam_size": 2489,
+      "ds_size": 2489,
+      "identical": true,
+      "complete_unique_function_spans": 77,
+      "resource_name": "Game/field/atel/Atel_0445.dat",
+      "archive_offset": 25362973,
+      "compressed_length": 1275,
+      "verified_branches": 146
+    },
+    {
+      "script": 447,
+      "steam_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "ds_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "steam_size": 116,
+      "ds_size": 116,
+      "identical": true,
+      "complete_unique_function_spans": 6,
+      "resource_name": "Game/field/atel/Atel_0447.dat",
+      "archive_offset": 25365110,
+      "compressed_length": 59,
+      "verified_branches": 0
+    },
+    {
+      "script": 448,
+      "steam_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "ds_sha256": "b078e34fad131e27c610fed41d70405113c72ee6316ef053dcaa4f7b29211642",
+      "steam_size": 116,
+      "ds_size": 116,
+      "identical": true,
+      "complete_unique_function_spans": 6,
+      "resource_name": "Game/field/atel/Atel_0448.dat",
+      "archive_offset": 25365169,
+      "compressed_length": 59,
+      "verified_branches": 0
+    }
+  ],
+  "branch_comparison": {
+    "complete_unique_function_spans": 400,
+    "verified_relative_branches": 532,
+    "unpaired_branches": 0,
+    "differing_command_sites": [
+      {
+        "script": 42,
+        "object_function": [
+          0,
+          0
+        ],
+        "steam_offset": 587,
+        "kind": "inserted_fd04"
+      },
+      {
+        "script": 42,
+        "object_function": [
+          0,
+          0
+        ],
+        "steam_offset": 639,
+        "kind": "inserted_fd04"
+      },
+      {
+        "script": 42,
+        "object_function": [
+          0,
+          0
+        ],
+        "steam_offset": 548,
+        "ds_offset": 548,
+        "kind": "relocated_branch",
+        "steam_target": 610,
+        "ds_target": 608
+      },
+      {
+        "script": 42,
+        "object_function": [
+          0,
+          0
+        ],
+        "steam_offset": 566,
+        "ds_offset": 566,
+        "kind": "relocated_branch",
+        "steam_target": 604,
+        "ds_target": 602
+      },
+      {
+        "script": 42,
+        "object_function": [
+          0,
+          0
+        ],
+        "steam_offset": 610,
+        "ds_offset": 608,
+        "kind": "relocated_branch",
+        "steam_target": 643,
+        "ds_target": 639
+      },
+      {
+        "script": 409,
+        "object_function": [
+          0,
+          0
+        ],
+        "steam_offset": 753,
+        "ds_offset": 753,
+        "kind": "input_command_changed_2d_to_31"
+      },
+      {
+        "script": 409,
+        "object_function": [
+          2,
+          1
+        ],
+        "steam_offset": 993,
+        "ds_offset": 993,
+        "kind": "e7_operand_changed"
+      },
+      {
+        "script": 409,
+        "object_function": [
+          3,
+          0
+        ],
+        "steam_offset": 1022,
+        "kind": "inserted_ff93"
+      },
+      {
+        "script": 409,
+        "object_function": [
+          3,
+          0
+        ],
+        "steam_offset": 1012,
+        "ds_offset": 1012,
+        "kind": "relocated_branch",
+        "steam_target": 1121,
+        "ds_target": 1119
+      },
+      {
+        "script": 444,
+        "object_function": [
+          20,
+          0
+        ],
+        "steam_offset": 2806,
+        "kind": "inserted_fd04"
+      },
+      {
+        "script": 444,
+        "object_function": [
+          20,
+          0
+        ],
+        "steam_offset": 2841,
+        "kind": "inserted_fd04"
+      },
+      {
+        "script": 444,
+        "object_function": [
+          20,
+          0
+        ],
+        "steam_offset": 2733,
+        "ds_offset": 2733,
+        "kind": "relocated_branch",
+        "steam_target": 2813,
+        "ds_target": 2811
+      },
+      {
+        "script": 444,
+        "object_function": [
+          20,
+          0
+        ],
+        "steam_offset": 2813,
+        "ds_offset": 2811,
+        "kind": "relocated_branch",
+        "steam_target": 2843,
+        "ds_target": 2839
+      }
+    ],
+    "rules": "Paired object/function table aliases; complete spans compared command by command. Retained every semantic exception; branch targets mapped across Steam-only inserted commands. All other command operands identical.",
+    "decoder_corrections": "Scratch decoder uses2-byte2D/FD and5-byteE6; E6 lengths verified in both engines. Complete span decoding alone does not establish instruction boundaries; all532 recognized relative branch targets also checked."
+  },
+  "bit_decisions": [
+    {
+      "event": 88,
+      "mask": 32,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Factory script2A object9 console local06==08 branch sets it; object11 initialization tests it. Completing the Factory does not imply the bit.",
+      "paired_direct_accesses": 3,
+      "access_kinds": {
+        "test": 2,
+        "set": 1
+      },
+      "residual_records": 1,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 400,
+      "mask": 16,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BD objects9/10 share this interaction latch; scripts1BF/1C0 clear it on entry.",
+      "paired_direct_accesses": 6,
+      "access_kinds": {
+        "test": 2,
+        "set": 2,
+        "clear": 2
+      },
+      "residual_records": 9,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 400,
+      "mask": 32,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BD objects11/12 share this interaction latch; scripts1BF/1C0 clear it on entry.",
+      "paired_direct_accesses": 6,
+      "access_kinds": {
+        "test": 2,
+        "set": 2,
+        "clear": 2
+      },
+      "residual_records": 10,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 400,
+      "mask": 64,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BC object25 route state; consumers in objects1/25/29/30.",
+      "paired_direct_accesses": 7,
+      "access_kinds": {
+        "test": 6,
+        "set": 1
+      },
+      "residual_records": 9,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 401,
+      "mask": 1,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BD object15 state, distinct from its19B loot flag; script1BC clears on entry.",
+      "paired_direct_accesses": 6,
+      "access_kinds": {
+        "clear": 1,
+        "test": 3,
+        "set": 2
+      },
+      "residual_records": 9,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 401,
+      "mask": 2,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BD object16 state, distinct from its19B loot flag; script1BC clears on entry.",
+      "paired_direct_accesses": 8,
+      "access_kinds": {
+        "set": 4,
+        "clear": 1,
+        "test": 3
+      },
+      "residual_records": 1,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 401,
+      "mask": 4,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BD object17 state, distinct from its19B loot flag; script1BC clears on entry.",
+      "paired_direct_accesses": 7,
+      "access_kinds": {
+        "set": 4,
+        "clear": 1,
+        "test": 2
+      },
+      "residual_records": 10,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 401,
+      "mask": 8,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BC object25 route state, coupled to190&40.",
+      "paired_direct_accesses": 3,
+      "access_kinds": {
+        "test": 2,
+        "set": 1
+      },
+      "residual_records": 9,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 409,
+      "mask": 2,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script199 object2 interaction state, consumed by its initializer and objects16/17.",
+      "paired_direct_accesses": 4,
+      "access_kinds": {
+        "test": 3,
+        "set": 1
+      },
+      "residual_records": 9,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    },
+    {
+      "event": 409,
+      "mask": 8,
+      "decision": "shared_script_state; carry exact source history",
+      "meaning": "Script1BC object29 interaction state; initialization and functions1/3 consume/set it.",
+      "paired_direct_accesses": 5,
+      "access_kinds": {
+        "test": 3,
+        "set": 2
+      },
+      "residual_records": 9,
+      "qualification": "Same storage index, masks, branch structure and bit writers; exact native action history and player-visible actor names are not established."
+    }
+  ],
+  "paired_accesses": [
+    {
+      "script": 42,
+      "object_function": [
+        9,
+        1
+      ],
+      "ds_offset": 1048,
+      "steam_offset": 1052,
+      "event": 88,
+      "mask": 32,
+      "kind": "test"
+    },
+    {
+      "script": 42,
+      "object_function": [
+        9,
+        1
+      ],
+      "ds_offset": 1093,
+      "steam_offset": 1097,
+      "event": 88,
+      "mask": 32,
+      "kind": "set"
+    },
+    {
+      "script": 42,
+      "object_function": [
+        11,
+        0
+      ],
+      "ds_offset": 1219,
+      "steam_offset": 1223,
+      "event": 88,
+      "mask": 32,
+      "kind": "test"
+    },
+    {
+      "script": 409,
+      "object_function": [
+        2,
+        0
+      ],
+      "ds_offset": 955,
+      "steam_offset": 955,
+      "event": 409,
+      "mask": 2,
+      "kind": "test"
+    },
+    {
+      "script": 409,
+      "object_function": [
+        2,
+        1
+      ],
+      "ds_offset": 974,
+      "steam_offset": 974,
+      "event": 409,
+      "mask": 2,
+      "kind": "set"
+    },
+    {
+      "script": 409,
+      "object_function": [
+        16,
+        0
+      ],
+      "ds_offset": 2096,
+      "steam_offset": 2098,
+      "event": 409,
+      "mask": 2,
+      "kind": "test"
+    },
+    {
+      "script": 409,
+      "object_function": [
+        17,
+        0
+      ],
+      "ds_offset": 2127,
+      "steam_offset": 2129,
+      "event": 409,
+      "mask": 2,
+      "kind": "test"
+    },
+    {
+      "script": 411,
+      "object_function": [
+        3,
+        3
+      ],
+      "ds_offset": 561,
+      "steam_offset": 561,
+      "event": 401,
+      "mask": 2,
+      "kind": "set"
+    },
+    {
+      "script": 411,
+      "object_function": [
+        3,
+        3
+      ],
+      "ds_offset": 564,
+      "steam_offset": 564,
+      "event": 401,
+      "mask": 4,
+      "kind": "set"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 1190,
+      "steam_offset": 1190,
+      "event": 401,
+      "mask": 1,
+      "kind": "clear"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 1193,
+      "steam_offset": 1193,
+      "event": 401,
+      "mask": 2,
+      "kind": "clear"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 1196,
+      "steam_offset": 1196,
+      "event": 401,
+      "mask": 4,
+      "kind": "clear"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        1,
+        0
+      ],
+      "ds_offset": 1613,
+      "steam_offset": 1613,
+      "event": 409,
+      "mask": 8,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        1,
+        0
+      ],
+      "ds_offset": 1618,
+      "steam_offset": 1618,
+      "event": 400,
+      "mask": 64,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        1,
+        0
+      ],
+      "ds_offset": 1640,
+      "steam_offset": 1640,
+      "event": 401,
+      "mask": 8,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        1,
+        0
+      ],
+      "ds_offset": 1659,
+      "steam_offset": 1659,
+      "event": 400,
+      "mask": 64,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        1,
+        0
+      ],
+      "ds_offset": 1668,
+      "steam_offset": 1668,
+      "event": 409,
+      "mask": 8,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        25,
+        0
+      ],
+      "ds_offset": 3932,
+      "steam_offset": 3936,
+      "event": 400,
+      "mask": 64,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        25,
+        0
+      ],
+      "ds_offset": 3945,
+      "steam_offset": 3949,
+      "event": 401,
+      "mask": 8,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        25,
+        3
+      ],
+      "ds_offset": 3963,
+      "steam_offset": 3967,
+      "event": 400,
+      "mask": 64,
+      "kind": "set"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        25,
+        3
+      ],
+      "ds_offset": 3966,
+      "steam_offset": 3970,
+      "event": 401,
+      "mask": 8,
+      "kind": "set"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        29,
+        0
+      ],
+      "ds_offset": 4216,
+      "steam_offset": 4220,
+      "event": 400,
+      "mask": 64,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        29,
+        0
+      ],
+      "ds_offset": 4244,
+      "steam_offset": 4248,
+      "event": 409,
+      "mask": 8,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        29,
+        1
+      ],
+      "ds_offset": 4278,
+      "steam_offset": 4282,
+      "event": 409,
+      "mask": 8,
+      "kind": "set"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        29,
+        1
+      ],
+      "ds_offset": 4297,
+      "steam_offset": 4301,
+      "event": 400,
+      "mask": 64,
+      "kind": "test"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        29,
+        3
+      ],
+      "ds_offset": 4319,
+      "steam_offset": 4323,
+      "event": 409,
+      "mask": 8,
+      "kind": "set"
+    },
+    {
+      "script": 444,
+      "object_function": [
+        30,
+        0
+      ],
+      "ds_offset": 4340,
+      "steam_offset": 4344,
+      "event": 400,
+      "mask": 64,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        1,
+        0
+      ],
+      "ds_offset": 925,
+      "steam_offset": 925,
+      "event": 401,
+      "mask": 1,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        5,
+        1
+      ],
+      "ds_offset": 1191,
+      "steam_offset": 1191,
+      "event": 401,
+      "mask": 2,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        9,
+        0
+      ],
+      "ds_offset": 1675,
+      "steam_offset": 1675,
+      "event": 400,
+      "mask": 16,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        9,
+        1
+      ],
+      "ds_offset": 1698,
+      "steam_offset": 1698,
+      "event": 400,
+      "mask": 16,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        10,
+        0
+      ],
+      "ds_offset": 1705,
+      "steam_offset": 1705,
+      "event": 400,
+      "mask": 16,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        10,
+        1
+      ],
+      "ds_offset": 1728,
+      "steam_offset": 1728,
+      "event": 400,
+      "mask": 16,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        11,
+        0
+      ],
+      "ds_offset": 1735,
+      "steam_offset": 1735,
+      "event": 400,
+      "mask": 32,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        11,
+        1
+      ],
+      "ds_offset": 1758,
+      "steam_offset": 1758,
+      "event": 400,
+      "mask": 32,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        12,
+        0
+      ],
+      "ds_offset": 1765,
+      "steam_offset": 1765,
+      "event": 400,
+      "mask": 32,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        12,
+        1
+      ],
+      "ds_offset": 1788,
+      "steam_offset": 1788,
+      "event": 400,
+      "mask": 32,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        15,
+        0
+      ],
+      "ds_offset": 1840,
+      "steam_offset": 1840,
+      "event": 401,
+      "mask": 1,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        15,
+        1
+      ],
+      "ds_offset": 1916,
+      "steam_offset": 1916,
+      "event": 401,
+      "mask": 1,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        15,
+        1
+      ],
+      "ds_offset": 1946,
+      "steam_offset": 1946,
+      "event": 401,
+      "mask": 1,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        15,
+        3
+      ],
+      "ds_offset": 1964,
+      "steam_offset": 1964,
+      "event": 401,
+      "mask": 1,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        16,
+        0
+      ],
+      "ds_offset": 1997,
+      "steam_offset": 1997,
+      "event": 401,
+      "mask": 2,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        16,
+        0
+      ],
+      "ds_offset": 2006,
+      "steam_offset": 2006,
+      "event": 401,
+      "mask": 2,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        16,
+        1
+      ],
+      "ds_offset": 2082,
+      "steam_offset": 2082,
+      "event": 401,
+      "mask": 2,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        16,
+        1
+      ],
+      "ds_offset": 2112,
+      "steam_offset": 2112,
+      "event": 401,
+      "mask": 2,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        16,
+        3
+      ],
+      "ds_offset": 2130,
+      "steam_offset": 2130,
+      "event": 401,
+      "mask": 2,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        17,
+        0
+      ],
+      "ds_offset": 2159,
+      "steam_offset": 2159,
+      "event": 401,
+      "mask": 4,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        17,
+        0
+      ],
+      "ds_offset": 2168,
+      "steam_offset": 2168,
+      "event": 401,
+      "mask": 4,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        17,
+        1
+      ],
+      "ds_offset": 2224,
+      "steam_offset": 2224,
+      "event": 401,
+      "mask": 4,
+      "kind": "test"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        17,
+        1
+      ],
+      "ds_offset": 2254,
+      "steam_offset": 2254,
+      "event": 401,
+      "mask": 4,
+      "kind": "set"
+    },
+    {
+      "script": 445,
+      "object_function": [
+        17,
+        3
+      ],
+      "ds_offset": 2272,
+      "steam_offset": 2272,
+      "event": 401,
+      "mask": 4,
+      "kind": "set"
+    },
+    {
+      "script": 447,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 100,
+      "steam_offset": 100,
+      "event": 400,
+      "mask": 32,
+      "kind": "clear"
+    },
+    {
+      "script": 447,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 103,
+      "steam_offset": 103,
+      "event": 400,
+      "mask": 16,
+      "kind": "clear"
+    },
+    {
+      "script": 448,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 100,
+      "steam_offset": 100,
+      "event": 400,
+      "mask": 32,
+      "kind": "clear"
+    },
+    {
+      "script": 448,
+      "object_function": [
+        0,
+        0
+      ],
+      "ds_offset": 103,
+      "steam_offset": 103,
+      "event": 400,
+      "mask": 16,
+      "kind": "clear"
+    }
+  ],
+  "scan_limits": {
+    "steam_script_count": 648,
+    "ds_script_count": 645,
+    "steam_undecodable_spans": 27,
+    "ds_undecodable_spans": 23,
+    "steam_unique_sites": 55,
+    "ds_unique_sites": 55,
+    "rule": "Complete function spans only; direct recognized event opcodes, not exhaustive indirect data flow."
+  },
+  "port_differences": {
+    "fd04": "Four Steam-only sites (Factory0 init twice; prison1BC object20 init twice). Handler569A91 copies current actor position/facing into runtime+1099C/+109A0/+109A4 (hex); no target event write.",
+    "ff93": "Steam script199 object3 initializer adds a transition. Dispatch5724D6 calls572880; its complete handler changes per-interpreter transition arrays/state and script PC, with no event access.",
+    "e7": "Script199 object2 function1, after setting199&02, changes the second coordinate operand. Handler571D90 stores doubled coordinate targets at presentation structure+8/+C (second target68 on DS versus70 on Steam); completion5744B0..5745A4 tracks those targets. This is a port-specific presentation difference, not an event mask/index remap.",
+    "input": "Script199 object0 init at2F1 uses DS2D versus Steam31, both conditional input commands. Shared prison1BC object18 initializer also uses31 atA3D. Steam31 uses per-object interaction state; DS31 uses extended byte0 bits80/40. No matched-input outcome claim."
+  },
+  "extended_script_bit7": {
+    "decision": "Platform-specific runtime handshake, preserved exactly in offline conversion; no normalization introduced.",
+    "steam_initializer": "560DBA clearsC4 of extended0 before object dispatch; all256 byte inputs checked.",
+    "ds_initializer": "02121BD4 clears80 before initial field dispatch.",
+    "steam_wait31": "566360..566465 has no calls/direct extended0 access; uses interpreterBC1 and actor6A91/6A92.",
+    "ds_wait31": "021248A4..02124922 sets80, tests/clears40, then clears80 on successful completion.",
+    "steam_script31_sites": 126,
+    "ds_script31_sites": 112,
+    "steam_direct_ext0_sites": 170,
+    "ds_direct_ext0_sites": 169,
+    "explicit_high_bit_writers_in_decoded_spans": 0,
+    "scope": "Recognized3A/3D/3E/45/46/6E/74/78 accesses in complete decoded spans: no immediate/indirect byte0 writes and no explicit set/clear ofbits6/7 found.27 Steam and23 DS spans elsewhere remain undecoded; no universal absence or whole-load call-graph claim."
+  },
+  "offline_conversion": {
+    "attempts": 26,
+    "planned": 21,
+    "refused": 5,
+    "checks": [
+      {
+        "point": "return27v",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "182b4aa0ad204cdadf5de97de5adc4bee28329078062252b8d2d7b380d3762de",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/return27v.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "return27v",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "3a0460ef382c5a66937c2ee46b915e8f975605a35f42a3c325982618d4cd4800",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/return27v.steam-to-ds.sav"
+      },
+      {
+        "point": "prison2d",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "979f3a7b6e2682e6463d452bed34bccc502352c87faf1c101df7c616531480f7",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/prison2d.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "prison2d",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "f40366f4fb7bcc852901abef721823ad136836341537c19fd34f0f48ed1a2316",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/prison2d.steam-to-ds.sav"
+      },
+      {
+        "point": "office2e",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "d68e9f9f624255c167b58f7d2c610387ae59901d8b64ab370e3e2d0c251d34ae",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/office2e.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "office2e",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "9d5ed1fdd59af7622c5251a77b673703e50706d39310214afc9f211ec61c593e",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/office2e.steam-to-ds.sav"
+      },
+      {
+        "point": "office2e-silver-v2",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "d68e9f9f624255c167b58f7d2c610387ae59901d8b64ab370e3e2d0c251d34ae",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/office2e-silver-v2.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "office2e-silver-v2",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "67e8460c23ae200be9d7d5c9bdbdfb7c28e16992f29d7465acaf44f8736ba043",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/office2e-silver-v2.steam-to-ds.sav"
+      },
+      {
+        "point": "future33",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "add981ecf3f8d42c3aece6fbf1a6979d325ce5aa00e91a6f1deff7486cd8a09f",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future33.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "future33",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "bcb3929faa0dd94a53c486a14aed8f4f5b5a4027e51345d9291f3ce6d32558f9",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future33.steam-to-ds.sav"
+      },
+      {
+        "point": "future33-trann-ready",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "0fbc25a454f74ceb457684328912f603bbb36959e438d2dccf14d22044114cb2",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future33-trann-ready.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "future33-trann-ready",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "4e3051871fea4a7bc71d8f22d2488607508a68e3f84c31e344cb1d6a741cdb9d",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future33-trann-ready.steam-to-ds.sav"
+      },
+      {
+        "point": "future33-site16-crossed",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "10bed56041c3e3704dc59f094904a4f09834ad4784ec439258330581bda33dfd",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future33-site16-crossed.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "future33-site16-crossed",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "8cbb9c4d0cf6d6dda2b0ed88ae39e954f21da85860440faea4c057646b2d1e70",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future33-site16-crossed.steam-to-ds.sav"
+      },
+      {
+        "point": "arris34-pre-guardian",
+        "direction": "ds-to-steam",
+        "result": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "point": "arris34-pre-guardian",
+        "direction": "steam-to-ds",
+        "result": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "point": "arris37-bikekey-field",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "632016433559367cca11ec2ca0ed80a2550e0377fdb54465b1a4efc263aaec6b",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/arris37-bikekey-field.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "arris37-bikekey-field",
+        "direction": "steam-to-ds",
+        "result": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "point": "future37-arris-supplied",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "4230ac5113ad6d5cfb149553b8977a50b40e97c9859a65efd0baa7508be00bbf",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future37-arris-supplied.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "future37-arris-supplied",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "2dfc5a314af1700ee3f331cffcd162a0fe2482054715b2b6d6a39b5abb7cd986",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future37-arris-supplied.steam-to-ds.sav"
+      },
+      {
+        "point": "future3c-robo",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "305bff646b6a8cf2a0c346e645b3576e7f730fd5d5ce26357c2d1c3cf3cb8bed",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future3c-robo.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "future3c-robo",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "e9282a1db75dc2a475c912ad7a6fb3a1a5733ec5cf556135285e78ad8eda8517",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/future3c-robo.steam-to-ds.sav"
+      },
+      {
+        "point": "factory3c-b1",
+        "direction": "ds-to-steam",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "0bafd58c5496511d6543e5cbd9580461ed6d5d0e31075390edea871f37f4d94a",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/factory3c-b1.ds-to-steam.payload.bin"
+      },
+      {
+        "point": "factory3c-b1",
+        "direction": "steam-to-ds",
+        "result": "planned",
+        "source_history_exact": true,
+        "output_sha256": "7a01748cb7935ea71208665cef757fd9332d8cb72066c31ed87e1fe9d857399b",
+        "output": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/outputs/factory3c-b1.steam-to-ds.sav"
+      },
+      {
+        "point": "eot4c-recruits",
+        "direction": "ds-to-steam",
+        "result": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "point": "eot4c-recruits",
+        "direction": "steam-to-ds",
+        "result": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      }
+    ],
+    "result": "Each planned output has exact source058/190/191/199 and extended0 values; Steam unowned bytes and DS bytes outside the selected slot are unchanged.",
+    "retained_guards": [
+      "unsampled counters",
+      "first-cycle/NG+",
+      "vehicles",
+      "mismatched field-save locals",
+      "exclusive content/items",
+      "incoherent player state",
+      "unsupported names"
+    ]
+  },
+  "residuals": [
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 39,
+      "xor": 32,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "office2e-silver-v2",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 198,
+      "xor": 6,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33-trann-ready",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future33-site16-crossed",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "arris34-pre-guardian",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "arris37-bikekey-field",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future37-arris-supplied",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "future3c-robo",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "factory3c-b1",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.400",
+      "steam": 7,
+      "ds": 119,
+      "xor": 112,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.401",
+      "steam": 192,
+      "ds": 205,
+      "xor": 13,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.409",
+      "steam": 36,
+      "ds": 46,
+      "xor": 10,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    },
+    {
+      "point": "eot4c-recruits",
+      "field": "native.events.88",
+      "steam": 5,
+      "ds": 37,
+      "xor": 32,
+      "original_reason": "different history or encoding; same counter alone does not establish equivalence",
+      "classification": "Shared script history; source value retained, exact causal action unproven"
+    }
+  ],
+  "executable": {
+    "executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "windows": {
+      "field_loader": {
+        "start": "0x5606e0",
+        "end_exclusive": "0x560828",
+        "sha256": "c4ff2fc87bf8d42e03046d946b81d244658b4910e8df213e3d62014cabf1b204"
+      },
+      "file_reader": {
+        "start": "0x59a9c0",
+        "end_exclusive": "0x59aa6b",
+        "sha256": "3e011c1db45edd77cc76a3396c204a2b060f068156f333e3d50445a2cac5e2fa"
+      },
+      "archive_initialize": {
+        "start": "0x4b9a40",
+        "end_exclusive": "0x4b9dcc",
+        "sha256": "b9c96f2bed91c96354b93010b0a89eb82678ffa56b099584e125576921ba39e1"
+      },
+      "archive_resource_read": {
+        "start": "0x4b9dd0",
+        "end_exclusive": "0x4b9f58",
+        "sha256": "5d9367d12a556b802caaa88b4b9cbd779d9d20445a376f6318eb70f8f4674b06"
+      },
+      "archive_lookup": {
+        "start": "0x4b9fa0",
+        "end_exclusive": "0x4ba1a2",
+        "sha256": "7808dd7ffd2722902e05c0cfb1b31ae217ea82d41433183a4efa06f81a064504"
+      },
+      "inflate_wrapper": {
+        "start": "0x4ba1b0",
+        "end_exclusive": "0x4ba20a",
+        "sha256": "341fefd9ba477e475854eb231dd574cefd1a0bd1802083d3c350d17a3a8739f3"
+      },
+      "script_initializer": {
+        "start": "0x560830",
+        "end_exclusive": "0x560eef",
+        "sha256": "168760b72fd82c58198b0f5c792441dffdbaab76510c57d06c4eaf9c69411359"
+      },
+      "script_wait31": {
+        "start": "0x566360",
+        "end_exclusive": "0x566465",
+        "sha256": "d78f516f729aac2d42f32d43a86206f2995d53b1e4cbb0cd96e54e66e7f156db"
+      },
+      "fd_handler": {
+        "start": "0x569a40",
+        "end_exclusive": "0x569b54",
+        "sha256": "31fa5b6482d60a1e3ccacb93b962d7e9a8187393666a1c82e45ed47029bbd953"
+      },
+      "transition_ff93": {
+        "start": "0x572880",
+        "end_exclusive": "0x5728f4",
+        "sha256": "ac50db76a484110605848f40f2d0ddb4f4d44759f5ca93a17dd728878489e74c"
+      },
+      "e7_handler": {
+        "start": "0x571d90",
+        "end_exclusive": "0x571e2d",
+        "sha256": "e3ce699505045b8e83a23c4f216e17373e4e4b868474a338d95fe42c1563a403"
+      },
+      "e7_completion": {
+        "start": "0x5744b0",
+        "end_exclusive": "0x5745a4",
+        "sha256": "7d91aed4ae362d26d67157cd4389d0678d5bc501efc99ad4ecb12a987d58f35b"
+      },
+      "e6_handler": {
+        "start": "0x571cf0",
+        "end_exclusive": "0x571d90",
+        "sha256": "015305e9e8c6d8b7f35f41b952c01cfd2f9798f2bae8d71b7bcd1dcf00478e7f"
+      },
+      "extended_memory_commands": {
+        "start": "0x56225d",
+        "end_exclusive": "0x5623a1",
+        "sha256": "d86de31fe74abb71886001c87c607fcf3e452f8db3fe31f73c7b06205ce7d8ec"
+      }
+    },
+    "instruction_assertions": 11,
+    "initializer_checked_values": 256,
+    "ds_overlay4_sha256": "017e0056c8c3165b21283f0d262526d6fe9b9297b696822473d20be7da6e5304",
+    "ds_e6_length": 5,
+    "steam_e6_length": 5,
+    "steam_fd_length": 2,
+    "steam_e7_length": 3
+  },
+  "not_verified": [
+    "Native acceptance, play, save and fresh reload of the21 new planned outputs",
+    "Identical-input causal replay for the30 original residual values",
+    "Every Steam/DS VM handler or indirect event access",
+    "Every script outside the seven targeted scripts; undecodable spans remain",
+    "Later campaign, NG+, vehicles, opaque locals, global/container history or Cloud"
+  ],
+  "reproduction": {
+    "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2",
+    "commands": [
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/extract.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/compare.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/analyze.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/branches.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/handshake.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/save_probe.py",
+      "uv run --with capstone python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/code_proof.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/run_checks.py",
+      "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/build_record.py"
+    ],
+    "artifacts": [
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/extract.py",
+        "sha256": "cac19932c99bdbc8c475d91968f59ad5b586617bc08312154d78aa86e8bb249d"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/compare.py",
+        "sha256": "232c1b09ac40236ea774c6acfd153eddea97230fa6c6be26831d2949adb1f967"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/analyze.py",
+        "sha256": "b0b280aafb099eec29a06c6a5621aae08a21df01326eb3f973c3422d4e034243"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/branches.py",
+        "sha256": "30808caeb034c7d6b2e0d7c5b8760763b5b72b09f3854be849104b78a27aba3a"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/handshake.py",
+        "sha256": "775e798224e189235c4669359f74a34270fa10e281aea543db810893ed0f35fb"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/code_proof.py",
+        "sha256": "fbb92da0fd1996f19a385d634e562773e28c8c3ccd6d10875e8b66ca7de22d9d"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/save_probe.py",
+        "sha256": "e9bcd62b7218c7037cfaaf41fbe132c0007cfe3e5b326a848b0a0d30c109c499"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/run_checks.py",
+        "sha256": "e7cf38c9c3fcf138a47b8ae4415ebd0fbddd4c7578dc2c3c7ea1fb5793f5d2dc"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/build_record.py",
+        "sha256": "34a48fafdeceac6233751f66dacbdf5d28e6f0f41b69629b48ae22bd884be18d"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/analysis.json",
+        "sha256": "203237882a404c3f355299ed3a406532b3dc5c6a0ee8eb9eab42518f7eeb7691"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/branches.json",
+        "sha256": "8c79fccb146d45d382bccda3330c46253739267a7eb4d84d2ce55102906a2676"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/handshake.json",
+        "sha256": "9107eff69a784eaa8a41ebb577e2476dd81bbf7a202f51c853353c8b0ce729ff"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/code-proof.json",
+        "sha256": "a9f316d022e85d4bdcff517a33a095cc94fbab88ab02cec6bab46c3966ce4a48"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/save-evidence.json",
+        "sha256": "a7caf11d72ca558fd71220d016b1c6a717c1c1445f2a8e69fa9ba02759275810"
+      }
+    ]
+  },
+  "validation": {
+    "status": "All six T0/release commands exit0; both suites100% line/branch coverage.",
+    "commands": {
+      "ruff": {
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 0.02,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/ruff.log"
+      },
+      "basedpyright": {
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 3.03,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/basedpyright.log"
+      },
+      "xenon": {
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 0.45,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/xenon.log"
+      },
+      "release-check": {
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--local-data",
+          "/Users/auro/code/chrono_trigger_transfer/local-data",
+          "--output",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/release-check.json"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 2.81,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/release-check.log"
+      },
+      "pytest-private": {
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "exit_code": 0,
+        "seconds": 106.32,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/pytest-private.log",
+        "passed": 4352,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "pytest-without-private": {
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/nonexistent",
+        "exit_code": 0,
+        "seconds": 61.83,
+        "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/pytest-without-private.log",
+        "passed": 3045,
+        "skipped": 1312,
+        "coverage_percent": 100
+      }
+    },
+    "release_check": {
+      "passed": true,
+      "complete": true,
+      "cases": {
+        "pass": 1040,
+        "fail": 0,
+        "unavailable": 0
+      },
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/release-check.json",
+      "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+    },
+    "logs": [
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/pytest-private.log",
+        "sha256": "fc144c531a7c14273f239f0029f4a3e0422aae179f30ba9c6f45516677699959"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/pytest-without-private.log",
+        "sha256": "7063089b25b27a3c41d251c5bb4a7436c6cc18c9e3f466ab0a2c34f90ab6c0b5"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/release-check.log",
+        "sha256": "2446010fbbc6fce29123884d481af3718694fdcf038e2c36e0e8d64b9fff4948"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-prison2/checks/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "publication_boundary": "Only derived findings, offsets, hashes and provenance; raw game assets, scripts, saves, disassembly and archive transform material remain in ignored main-checkout local-data. No Steam/game/emulator process started; only remote filesystem reads."
+}

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "milestone": "M39C",
   "date": "2026-10-27",
-  "status": "Partial checkpoint: fresh-loaded pre-boss Heckran save; later campaign and converted-output play outstanding. Runtime session ongoing.",
+  "status": "Partial checkpoint: native Heckran victory51 freshly loaded; later campaign and converted-output play outstanding. Runtime session ongoing.",
   "question": "STEAM-M39C in plans/playthroughs.md",
   "branch": "t3/steam-m39-test-probe",
   "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39c",
@@ -15,17 +15,18 @@
   "coverage": {
     "qualified_point_ids": [
       "medina4e-cave-loop",
-      "heckran4e-pre-qualified"
+      "heckran4e-pre-qualified",
+      "heckran51-world"
     ],
-    "semantic_comparisons": 3244,
+    "semantic_comparisons": 4866,
     "classification_counts": {
-      "matched state": 2915,
-      "player variance": 274,
+      "matched state": 4379,
+      "player variance": 407,
       "DS-only": 0,
-      "unknown": 55
+      "unknown": 80
     },
-    "experimental_attempts": 4,
-    "refusals": 4,
+    "experimental_attempts": 6,
+    "refusals": 6,
     "native_converted_outputs_played": 0,
     "new_DS_runtime_sessions": 0
   },
@@ -40,10 +41,11 @@
     },
     "actions": {
       "path": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl",
-      "sha256": "3365322f5b6288c0ad99d4b3eafc55240eb150a7829b53288a05275ee5752edf"
+      "sha256": "73fabcac8064af006e4f2ca31f8504b86379d018153134e3b938cd2d7686151d"
     },
     "read_only_navigation": "Owned executable-derived actor position layout, read-only /proc memory. Party-to-actor bindings vary by map; ordinary keyboard movement only. SNES collision model supplies route suggestions, current/water transitions require native correction. No memory or save edits.",
-    "mistakes": "Initial map48 entrance misidentified as boss chamber; reached world and froze loop. Initial actor1 assumption failed on map47, corrected via character-to-actor binding. Premature battle-end interpretations, item/cursor timing errors and failed save snapshot remain retained; qualification follows actual manual hash plus field/menu reload."
+    "mistakes": "Initial map48 entrance misidentified as boss chamber; reached world and froze loop. Initial actor1 assumption failed on map47, corrected via character-to-actor binding. Premature battle-end interpretations, item/cursor timing errors and failed save snapshot remain retained; qualification follows actual manual hash plus field/menu reload.",
+    "heckran_battle": "First attempt won with no observed KO,1500G reward. Native Water II after cursor-induced attack during taunt retained. Read-only current/max HP candidate tracked1494,1391,1025,920,653,281,179/2100; no memory writes."
   },
   "points": [
     {
@@ -173,27 +175,91 @@
         "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran4e-pre-qualified-comparison.json",
         "sha256": "63af52621f8572d3790c94302179eea171a0d9fb11f93991cbf63cdd321612e0"
       }
+    },
+    {
+      "id": "heckran51-world",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran51-world.tar.gz",
+        "sha256": "e7e2fe9888ad695bc156ecf083faa4d94c14346eaccbe4ba5c9b578ee7d8a6c5"
+      },
+      "container_sha256": "e34c4ea59c77679ce85c44cf1c002b3399f3aed4c4e081a08ccac01819d3c1d9",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 197,
+            "max_hp": 217,
+            "current_mp": 6,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 118,
+            "max_hp": 186,
+            "current_mp": 20,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 11,
+            "current_hp": 89,
+            "max_hp": 192,
+            "current_mp": 22,
+            "max_mp": 32
+          }
+        },
+        "gold": 4407,
+        "ui_time_hhmm": "12:07",
+        "timer_seconds": 43622,
+        "map_id": "0x1f0",
+        "position": {
+          "x": 44,
+          "y": 49
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-fresh-field.png",
+            "sha256": "e6b66ce9f2a931a21a54d788e3c88211a55b218ef352db13640f92de1510512d"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-fresh-menu.png",
+            "sha256": "28f32580569d639abc9e7a83d8066fa2e24200b1f4402c3a5be3da20e612c597"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-world-comparison.json",
+        "sha256": "4bf9ce18c631890db2cc002fcec58057e21dbdfad42f03c3a71b58f6f0624449"
+      }
     }
   ],
   "resume": {
-    "last_qualified_point": "heckran4e-pre-qualified",
+    "last_qualified_point": "heckran51-world",
     "snapshot": {
-      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran4e-pre-qualified.tar.gz",
-      "sha256": "ad3321ded59bcbb9f090804ecd4b8a23a8df3c7a86c312d44505559b8ee860f7"
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran51-world.tar.gz",
+      "sha256": "e7e2fe9888ad695bc156ecf083faa4d94c14346eaccbe4ba5c9b578ee7d8a6c5"
     },
-    "container_sha256": "c139631ff3f41a04da93036a4adaed7327e066c224ff13a861bc2aed985a2dd2",
+    "container_sha256": "e34c4ea59c77679ce85c44cf1c002b3399f3aed4c4e081a08ccac01819d3c1d9",
     "steps": [
       "Verify existing Steam OFFLINE, Cloud ON, no other game, then fresh full prefix-user backup matching original 5378581e...ef7ff2f. Stop on any sign-in/update/online prompt.",
       "Restore this whole snapshot folder after backup. Launch existing Steam client and Load Game, manual slot1, Yes; no Resume.",
-      "Heckran pre-boss map31 (22,37), C/M/L12/12/11, full217/186/192 HP,30/34/32 MP,2907G,11:42. Exit via(24,36) to passage2F(52,33); north toward(52,29) triggers Heckran. Restore the prefix after play.",
-      "If navigating from earlier world checkpoint: map30 is entrance, not boss. River31 southwest exit(16,62) leads2F(57,49);2F exit(37,46) leads same map(16,55); go north around sealed box to exit(16,33), entering river31(5,48). Western staircase enters water; proceed south/east/north against current, align river staircasex26,y48, then ascend. Save point(22.5,37.996) left of final stairs."
+      "Latest51 world save: map1F0(44,49), C/M/L12/12/11,197/118/89 HP,6/20/22 MP,4407G,12:07. Native Heckran won and vortex exited. Use a Shelter or native healing before later fights.",
+      "Continue to fair gate/End of Time and Truce Canyon600AD, Jerky/Zenan/Zombor/Tata5D, then attempt admitted conversions in both directions. Later6C/Epoch still outstanding. Keep prefix backup/restore and offline rules."
     ]
   },
   "cleanup": {
     "status": "Pending while runtime continues; full baseline backup retained. Steam never restarted/switched online; no display/KDE/CRT changes."
   },
   "validation": {
-    "status": "All T0 checks exit0; both pytest modes100% line/branch coverage.",
+    "status": "All T0 exit0; both pytest modes100% line/branch coverage.",
     "conversion_code_changed": false,
     "release_check": "Not required: no conversion code changed.",
     "exit_codes": {
@@ -203,43 +269,43 @@
       "pytest-private": 0,
       "pytest-without-private": 0
     },
+    "logs": [
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/pytest-private.log",
+        "sha256": "4cad9853cb5a891f14e83d62e5299c5986006d1eeb8c079cbab011dd099e0e99"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/pytest-without-private.log",
+        "sha256": "bb4de6e95e887b2635481d8c9363502545acb4299a82ce356b9992ad52234fb4"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
     "pytest_private": {
       "passed": 4317,
       "skipped": 5,
-      "seconds": 111.58,
+      "seconds": 105.52,
       "coverage_percent": 100
     },
     "pytest_without_private": {
       "passed": 3010,
       "skipped": 1312,
-      "seconds": 61.35,
+      "seconds": 62.49,
       "coverage_percent": 100
-    },
-    "logs": [
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/basedpyright.log",
-        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/pytest-private.log",
-        "sha256": "8382cdb04d8e0a3c2a5015e78f1f063447754e8ca5cbc0cdad36c6c12cd50b41"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/pytest-without-private.log",
-        "sha256": "1212615ce70aad39c8bd5aa266db890542fdc21dbbed1821cb78066054d32741"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/ruff.log",
-        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-partial/xenon.log",
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      }
-    ]
+    }
   },
   "not_verified": [
-    "Heckran victory,5D,6C,Epoch and V1/V2",
+    "Zenan/Zombor/Tata5D,6C,Epoch and V1/V2",
     "At least two converted native outputs, one each direction",
     "New DS fresh loads of paired checkpoints",
     "Whole-payload/opaque/local/global parity,NG+,Cloud sync and haste"

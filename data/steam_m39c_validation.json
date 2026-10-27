@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "milestone": "M39C",
+  "date": "2026-10-27",
+  "status": "Bounded M39C run complete through native Tata 5D and two played converted outputs; later campaign coverage remains open.",
+  "question": "STEAM-M39C in plans/playthroughs.md",
+  "branch": "t3/steam-m39-test-probe",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39c",
+  "remote_evidence_root": "herb:~/workspace/ct-m37/m39c-20261027/",
+  "source": {
+    "milestone": "M39B",
+    "snapshot": "local-data/runtime-probe/pending-20261025/steam-m39b/snapshots/medina4e-world.tar.gz",
+    "container_sha256": "2158c81d11ceb0c40caa6eeec9625078d01b94ef2779bb7619140ab312992dfb"
+  },
+  "coverage": {
+    "qualified_point_ids": [
+      "medina4e-cave-loop",
+      "heckran4e-pre-qualified",
+      "heckran51-world",
+      "zenan57-world",
+      "zombor5a-world",
+      "tata5d-world-final"
+    ],
+    "semantic_comparisons": 9732,
+    "classification_counts": {
+      "matched state": 8818,
+      "player variance": 756,
+      "DS-only": 0,
+      "unknown": 158
+    },
+    "experimental_attempts": 12,
+    "refusals": 10,
+    "native_converted_outputs_played": 2,
+    "new_DS_runtime_sessions": 2
+  },
+  "run": {
+    "pretest_backup": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/pretest-prefix-user.tar.gz",
+      "sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f"
+    },
+    "pretest_offline_cloud_on": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/pretest-steam.png",
+      "sha256": "be843e8fbab664475aa96701085e2652a3113cb1526bc03dd4a2467c9e5a9d7a"
+    },
+    "actions": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl",
+      "sha256": "303c967aa6a725a1e16c513059917de14921ad629af3cbc8aa671b0f9c36bc6f"
+    },
+    "read_only_navigation": "Owned executable-derived actor position layout, read-only /proc memory. Party-to-actor bindings vary by map; ordinary keyboard movement only. SNES collision model supplies route suggestions, current/water transitions require native correction. No memory or save edits.",
+    "mistakes": "Initial map48 entrance misidentified as boss chamber; reached world and froze loop. Initial actor1 assumption failed on map47, corrected via character-to-actor binding. Premature battle-end interpretations, item/cursor timing errors and failed save snapshot remain retained; qualification follows actual manual hash plus field/menu reload.",
+    "zenan_battles": "Two Ozzie fights without KO, then Zombor first-attempt win with Crono/Lucca KO and Marle5HP. Read-only max/current candidates0xf9103b/3d legs0/800 and0xf9133b/3d upper863,508,199,67,0/960 corroborated progression; no writes. Menu/target errors and ineffective combined attack retained. Diagonal up-left crossed staggered corpse obstacles nearx27,y9.",
+    "heckran_battle": "First attempt won with no observed KO,1500G reward. Native Water II after cursor-induced attack during taunt retained. Read-only current/max HP candidate tracked1494,1391,1025,920,653,281,179/2100; no memory writes.",
+    "natural_tata": "Native Shelter after Zombor, Tata scene, Goblin/Ogan fight using Fire on hammer, return encounter; both won without observed KO. Earlier misnamed freezes still containing 5A are retained and excluded.",
+    "excluded_manual_freezes": [
+      "heckran4e-pre",
+      "tata5d-world",
+      "tata5d-world-qualified",
+      "denadoro-route-diagnostic",
+      "denadoro-route-qualified-diagnostic"
+    ],
+    "actor_layout_limit": "Natural actor base 0xf7b318; converted process moved to 0xf7b098, rediscovered read-only. Absolute offsets are process-specific; no RAM writes."
+  },
+  "points": [
+    {
+      "id": "medina4e-cave-loop",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/medina4e-cave-loop.tar.gz",
+        "sha256": "7fb425ba0195987db67cceb6cf3bb061606fd3a94c968765cb083a011b6502d4"
+      },
+      "container_sha256": "3f90463fc505f539b3e996cd693a37e43673085e47a796fd7569229b04e5adee",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 11,
+            "current_hp": 202,
+            "max_hp": 202,
+            "current_mp": 16,
+            "max_mp": 28
+          },
+          "Marle": {
+            "level": 11,
+            "current_hp": 175,
+            "max_hp": 175,
+            "current_mp": 22,
+            "max_mp": 32
+          },
+          "Lucca": {
+            "level": 10,
+            "current_hp": 179,
+            "max_hp": 179,
+            "current_mp": 28,
+            "max_mp": 30
+          }
+        },
+        "gold": 2252,
+        "ui_time_hhmm": "11:18",
+        "timer_seconds": 40730,
+        "map_id": "0x1f0",
+        "position": {
+          "x": 85,
+          "y": 57
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/loop-fresh-field.png",
+            "sha256": "d8ed6a11bd7ce25aea847b8b804366d281b7c3165627a8068296504f7ca9c7d0"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/loop-fresh-menu.png",
+            "sha256": "7b3b85b43ff73da705e7637c50ce1de4b1a4e0f4c09b3e6b0a445dd800a9bbe4"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/medina4e-cave-loop-comparison.json",
+        "sha256": "f7872db24c19f9aa0c9b37b3e0c15bdc587c0ef2e899ee046d71bcd24d77b10c"
+      }
+    },
+    {
+      "id": "heckran4e-pre-qualified",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran4e-pre-qualified.tar.gz",
+        "sha256": "ad3321ded59bcbb9f090804ecd4b8a23a8df3c7a86c312d44505559b8ee860f7"
+      },
+      "container_sha256": "c139631ff3f41a04da93036a4adaed7327e066c224ff13a861bc2aed985a2dd2",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 217,
+            "max_hp": 217,
+            "current_mp": 30,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 186,
+            "max_hp": 186,
+            "current_mp": 34,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 11,
+            "current_hp": 192,
+            "max_hp": 192,
+            "current_mp": 32,
+            "max_mp": 32
+          }
+        },
+        "gold": 2907,
+        "ui_time_hhmm": "11:42",
+        "timer_seconds": 42138,
+        "map_id": "0x31",
+        "position": {
+          "x": 22,
+          "y": 37
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/preboss-fresh-field.png",
+            "sha256": "e68fef26f66a32216aa991d88262a0d59c0fd5c7b63c9a5ebc170c0771c261aa"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/preboss-fresh-menu.png",
+            "sha256": "7cb957fba18ba6999ead15c98432810ad748e88eb67b3fa375d81ac71088f0fa"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran4e-pre-qualified-comparison.json",
+        "sha256": "63af52621f8572d3790c94302179eea171a0d9fb11f93991cbf63cdd321612e0"
+      }
+    },
+    {
+      "id": "heckran51-world",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran51-world.tar.gz",
+        "sha256": "e7e2fe9888ad695bc156ecf083faa4d94c14346eaccbe4ba5c9b578ee7d8a6c5"
+      },
+      "container_sha256": "e34c4ea59c77679ce85c44cf1c002b3399f3aed4c4e081a08ccac01819d3c1d9",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 197,
+            "max_hp": 217,
+            "current_mp": 6,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 118,
+            "max_hp": 186,
+            "current_mp": 20,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 11,
+            "current_hp": 89,
+            "max_hp": 192,
+            "current_mp": 22,
+            "max_mp": 32
+          }
+        },
+        "gold": 4407,
+        "ui_time_hhmm": "12:07",
+        "timer_seconds": 43622,
+        "map_id": "0x1f0",
+        "position": {
+          "x": 44,
+          "y": 49
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-fresh-field.png",
+            "sha256": "e6b66ce9f2a931a21a54d788e3c88211a55b218ef352db13640f92de1510512d"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-fresh-menu.png",
+            "sha256": "28f32580569d639abc9e7a83d8066fa2e24200b1f4402c3a5be3da20e612c597"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-world-comparison.json",
+        "sha256": "4bf9ce18c631890db2cc002fcec58057e21dbdfad42f03c3a71b58f6f0624449"
+      }
+    },
+    {
+      "id": "zenan57-world",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/zenan57-world.tar.gz",
+        "sha256": "a9d5be3f45ec30eeb78d1827d91a78dbfb85eba9b27a2403cf5125c74f15c80d"
+      },
+      "container_sha256": "0645e1723239242f02829ae66e5395163e3f17d6d829a865237df37843a19a86",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 217,
+            "max_hp": 217,
+            "current_mp": 30,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 72,
+            "max_hp": 186,
+            "current_mp": 34,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 11,
+            "current_hp": 192,
+            "max_hp": 192,
+            "current_mp": 32,
+            "max_mp": 32
+          }
+        },
+        "gold": 4561,
+        "ui_time_hhmm": "12:45",
+        "timer_seconds": 45953,
+        "map_id": "0x1f1",
+        "position": {
+          "x": 31,
+          "y": 56
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zenan57-fresh-field.png",
+            "sha256": "c00b052e1c0e33ed4a24b20c7f8a1b0126acc4664a86e8d80904228eacdbfc15"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zenan57-fresh-menu.png",
+            "sha256": "b5b611b4e3fcf06851ac42311aaf3bd0220d3cb4763b633bd5642826f07d1a5b"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zenan57-world-comparison.json",
+        "sha256": "b1fc5f489d5d8e7bc1b3808a09e3e6133bb0a4b24a09f257ebe175a211ce42be"
+      }
+    },
+    {
+      "id": "zombor5a-world",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/zombor5a-world.tar.gz",
+        "sha256": "511491d20f4ec9f36f66ee6e3bba0db51b45435a2a2feb638b3bc47b927bba09"
+      },
+      "container_sha256": "a7c4b35822f77b44158bbe65d61f281af8d16ee93044bdc44d0acdf0ec2f4f12",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 1,
+            "max_hp": 217,
+            "current_mp": 12,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 5,
+            "max_hp": 186,
+            "current_mp": 0,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 1,
+            "max_hp": 205,
+            "current_mp": 14,
+            "max_mp": 34
+          }
+        },
+        "gold": 6361,
+        "ui_time_hhmm": "13:30",
+        "timer_seconds": 48623,
+        "map_id": "0x1f1",
+        "position": {
+          "x": 31,
+          "y": 65
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zombor5a-fresh-field.png",
+            "sha256": "26aadd0dc3e336e5e80fee03560035f58b8ce8cf8a76197dbf20997f107af3dd"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zombor5a-fresh-menu.png",
+            "sha256": "b5673018ec08210e40cb4bef4ef03a98cfe0f5b1c3f0c5209511fbd2cd833a2e"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zombor5a-world-comparison.json",
+        "sha256": "8f654be2da0bbeee2c02ff1669cbb171fe807bf473202ec229d138393f8682dc"
+      }
+    },
+    {
+      "id": "tata5d-world-final",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz",
+        "sha256": "038213cb3b8d18e4fc8033224dc25fbb9355f9f1562e0aa0d40ac152a483cb6b"
+      },
+      "container_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 50,
+            "max_hp": 217,
+            "current_mp": 30,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 126,
+            "max_hp": 200,
+            "current_mp": 34,
+            "max_mp": 36
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 147,
+            "max_hp": 205,
+            "current_mp": 32,
+            "max_mp": 34
+          }
+        },
+        "gold": 6881,
+        "ui_time_hhmm": "13:50",
+        "timer_seconds": 49804,
+        "map_id": "0x1f1",
+        "position": {
+          "x": 53,
+          "y": 73
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/tata5d-fresh-field.png",
+            "sha256": "f81e3273d1ae786543e39be53784d05151c0231021c66eed80118069f4734fe1"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/tata5d-fresh-menu.png",
+            "sha256": "e3ae3b1f7e06f8bb73645b01694696ffb9195e32ad53c5e34d5ab3e7d45d91e2"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/tata5d-world-final-comparison.json",
+        "sha256": "771aa29070873afba7c27a5547d4c687b3617a4748949f2ed8f9ed9bfb3c8cdc"
+      }
+    }
+  ],
+  "resume": {
+    "last_qualified_point": "tata5d-world-final",
+    "snapshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz",
+      "sha256": "038213cb3b8d18e4fc8033224dc25fbb9355f9f1562e0aa0d40ac152a483cb6b"
+    },
+    "container_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+    "steps": [
+      "Verify existing Steam OFFLINE, Cloud ON, no other game, then fresh full prefix-user backup matching original 5378581e...ef7ff2f. Stop on any sign-in/update/online prompt.",
+      "Restore this whole snapshot folder after backup. Launch existing Steam client and Load Game, manual slot1, Yes; no Resume.",
+      "Latest natural 5D world save: map 1F1 (53,73), C/M/L 12/13/12, HP 50/126/147, MP 30/34/32, 6881 G, 13:50. Heal before combat; one Shelter remains in this native chain.",
+      "From world (53,73), north enters Denadoro map 91. Tata scene is complete. Continue toward summit/Masamune, then later 6C; V1/V2 only after the Epoch exists naturally. Lucca Fire burns Ogan hammers. Retain offline, whole-prefix backup/restore and native-only rules."
+    ]
+  },
+  "cleanup": {
+    "status": "Herb prefix restored hash-exactly; evidence copied locally; owned game/input daemon closed; original Steam process remains OFFLINE, Cloud ON. DS stop verification recorded below.",
+    "herb_verification": {
+      "prefix_manifest_equal": true,
+      "prefix_regular_file_count": 27,
+      "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+      "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+      "game_process_absent": true,
+      "input_daemon_absent": true,
+      "original_steam_pid": 98468,
+      "original_steam_pid_alive": true,
+      "save_folder_files": [
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ],
+      "userdata_app_directories": [],
+      "cloud_on_offline_evidence": "cleanup-final.png"
+    },
+    "verification_artifact": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/cleanup-verification.json",
+      "sha256": "251a8ff45e64adc66544720d073c0b93aebafbd47b5741d9c2a6c27f49344d9c"
+    },
+    "visual_evidence": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/cleanup-final.png",
+      "sha256": "df9a3e4880c17d77772013b72a77caf707cdb3d73a9625a770557a2c939964f6"
+    },
+    "local_archive": {
+      "archive": "m39c-evidence-final-20261027.tar.gz",
+      "sha256": "dd2dbed22433447a1b6d10b54b7cde5cbc7b615fa113395787266f22e0bd2990",
+      "verified_regular_files": 606,
+      "all_manifest_files_verified": true
+    },
+    "local_verification_artifact": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/local-evidence-copy-verification.json",
+      "sha256": "e3624b84794b1c3424d25dae3e84aab6cbb4e6b42c29a35be432f5a5f4c5e254"
+    },
+    "ds": {
+      "ds-from-steam5d": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ds-from-steam5d-reload": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "ownership": "Only assigned UDP55960 sessions stopped via harness; stop records report emulator and caffeinate exited."
+    }
+  },
+  "validation": {
+    "status": "All required T0 checks passed with real exit codes; 100% line/branch coverage in both pytest modes.",
+    "conversion_code_changed": false,
+    "release_check": "Not required: no conversion code changed.",
+    "exit_codes": {
+      "ruff": 0,
+      "basedpyright": 0,
+      "xenon": 0,
+      "pytest-private": 0,
+      "pytest-without-private": 0
+    },
+    "logs": [
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-final/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-final/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-final/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-final/pytest-private.log",
+        "sha256": "a64cd28e2d194a97b4d009fdef62c5783efbf706f35307c1b75c3ecfa3872799"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-final/pytest-without-private.log",
+        "sha256": "b7c9817ce5e1cca518300efeecbf22767f23b490fca6c4b223069fb60a948ed2"
+      }
+    ]
+  },
+  "not_verified": [
+    "6C, later campaign, Epoch and vehicle V1/V2",
+    "New fresh-process DS loads of the six independent reference corpus files",
+    "Whole-payload Steam RAM parity, opaque/local/global semantics, arbitrary histories and NG+",
+    "Online Cloud synchronization and haste"
+  ],
+  "offline_roundtrips": {
+    "ds_steam_ds": {
+      "exact_whole_file": false,
+      "changed_bytes": 76,
+      "sha256": "bee6d0d0d44633b14620c4780405a5a85f0c6328ddc05dee0b118ffe1f3107d8",
+      "field_changes": [
+        {
+          "path": "canonical.names.characters.Crono",
+          "encoding": "ds_name",
+          "changed_bytes": 10,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.characters.Marle",
+          "encoding": "ds_name",
+          "changed_bytes": 10,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.characters.Lucca",
+          "encoding": "ds_name",
+          "changed_bytes": 10,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.characters.Robo",
+          "encoding": "ds_name",
+          "changed_bytes": 8,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.characters.Frog",
+          "encoding": "ds_name",
+          "changed_bytes": 8,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.characters.Ayla",
+          "encoding": "ds_name",
+          "changed_bytes": 8,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.characters.Magus",
+          "encoding": "ds_name",
+          "changed_bytes": 10,
+          "normalized_semantics_equal": true
+        },
+        {
+          "path": "canonical.names.epoch",
+          "encoding": "ds_name",
+          "changed_bytes": 10,
+          "normalized_semantics_equal": true
+        }
+      ],
+      "unclassified_slot_offsets": [],
+      "slot_changed_bytes": 76,
+      "classification": {
+        "name_width_normalization": 74,
+        "selected_slot_checksum": 2
+      },
+      "normalized_semantics_equal": true
+    },
+    "steam_ds_steam": {
+      "exact_whole_logical_payload": true,
+      "changed_bytes": 0,
+      "sha256": "1d24c3bed5037cdcd712e86d5e1b4e07273b78ed81896341c6d209741e0bb68f"
+    },
+    "limit": "Same-point experimental offline round trips onto each original template; no container/global/history extension.",
+    "artifact": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/five-d-roundtrips.json",
+      "sha256": "f748a72e15ad127df1b4bacb4ed3beaa4e69d17f8f5f45cdf1b23523902ba2ff"
+    }
+  },
+  "converted_native_plays": [
+    {
+      "direction": "DS to Steam",
+      "input_plan": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/tata5d-world-final-ds_to_steam-plan.json",
+        "sha256": "a7faa01215889d3a56408ad182e1f9ceeabf6b06c732eb357bae06827bbde28e"
+      },
+      "install": {
+        "payload_sha256": "c3992681fd56891ad2680f785e37d905f3e7367072090ac9b9b36cf739383c16",
+        "container_sha256": "8719a05d0d98bc80a524a6da10979e209a00fc9473ec8245a54b3980a5b07b86",
+        "folder_sha256": "1b956cc7b6b6308c09d0f1ec5fbbfec2b6b5757d496d526d4679bd7ff6e00b19",
+        "template_snapshot": "snapshots/tata5d-world-final.tar.gz",
+        "method": "Converter output sealed with template header/padding; all sibling files preserved."
+      },
+      "native_save": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/converted-steam5d-native-save.tar.gz",
+        "sha256": "8f635abfb3d3d8cdd48592ca22d7e5d55871286bd4bdeb8652773fb0d0b654e0"
+      },
+      "manual_container_sha256": "18c01a6c16dbd8c393996ade6662b91ac6e8d04f8d747461fde7f6db1454110d",
+      "saved_state": {
+        "counter": "0x5d",
+        "map_id": "0x1f1",
+        "position": {
+          "x": 53,
+          "y": 78
+        },
+        "gold": 4834,
+        "timer_seconds": 19405,
+        "characters": {
+          "Crono": {
+            "level": 13,
+            "current_hp": 171,
+            "max_hp": 232,
+            "current_mp": 32,
+            "max_mp": 32
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 195,
+            "max_hp": 200,
+            "current_mp": 36,
+            "max_mp": 36
+          },
+          "Lucca": {
+            "level": 13,
+            "current_hp": 173,
+            "max_hp": 220,
+            "current_mp": 32,
+            "max_mp": 36
+          }
+        }
+      },
+      "result": "Pass for manual load, ordinary encounter, Tata route without repeated scene, native save and fresh-process displayed-state reload. Whole RAM parity not assessed.",
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/converted-steam5d-field.png",
+          "sha256": "1a4adb01813df2daded18cab5718c5ae531d0675e1c5b46e1f4c8981249dcf7f"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/converted-steam5d-menu.png",
+          "sha256": "e8edbff772291f39209d2447574f3d3065d9179469f97478769f0ccbef55d53a"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/converted-steam-tata-cross-complete.png",
+          "sha256": "e14dca1cf2f7afb6642938996fccd39b0ddf949f64511c7491b9956906a82b28"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/converted-steam5d-native-save-ui.png",
+          "sha256": "72c41b36048914cd4cd20d61f136a1678bea4772a05cd6f747489bfed5eaec87"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/converted-steam5d-fresh-reload-field.png",
+          "sha256": "48ff20b177c431823ff3a57e0d4bfee5e44e8dfb3c0630962f8e3c2145b907ba"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/converted-steam5d-fresh-reload-menu.png",
+          "sha256": "261baceb8e375e43c86636aad7f9da0c94544c4a585eba94c17f44e4501807d7"
+        }
+      ]
+    },
+    {
+      "native_save": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d/frozen/converted-5d-native-save.sav",
+        "sha256": "7c6893301a273108bbcca1e8d160caca012b91f06a448aaf7304f87258192e94"
+      },
+      "freeze_record": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d/frozen/converted-5d-native-save.json",
+        "sha256": "bbfbeb84e35915e40a4466619f45771cabc9633ed3902b5d65e220c4d7c0dff8"
+      },
+      "save_count": 30,
+      "baseline_save_count": 29,
+      "other_slots_unchanged": true,
+      "saved_state": {
+        "counter": "0x5D",
+        "world": {
+          "map_id": 497
+        },
+        "position": {
+          "x": 54,
+          "y": 74
+        },
+        "timer": {
+          "seconds": 49914
+        },
+        "gold": 7241,
+        "characters": {
+          "Crono": {
+            "level": 13,
+            "current_hp": 50,
+            "max_hp": 232,
+            "current_mp": 30,
+            "max_mp": 32
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 126,
+            "max_hp": 200,
+            "current_mp": 34,
+            "max_mp": 36
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 134,
+            "max_hp": 205,
+            "current_mp": 32,
+            "max_mp": 34
+          }
+        }
+      },
+      "played_story_event_differences": [
+        {
+          "event_offset": 494,
+          "before": 16,
+          "after": 29,
+          "classification": "native-play update; semantic role unknown"
+        }
+      ],
+      "fresh_reload": {
+        "raw_harness_exit_code": 2,
+        "raw_harness_passed": false,
+        "qualified_result": "Bounded pass with unchanged predeclared eight-byte native-clear qualification; all ten other mapped regions exact; field screenshot inspected.",
+        "review": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-fresh-reload-review.json",
+          "sha256": "d44e479b6c859c1d95520dc7b743bc054840ecfaaca1321dfef70c7ac073f24f"
+        },
+        "log": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-fresh-reload.log",
+          "sha256": "2512da02864d6faea1f360709cf9d9b1f4ea30fab91caf974c9449415f5e1a12"
+        }
+      },
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d/screenshots/0000-game-261027-131618.png",
+          "sha256": "d66e54daceb31f1b73a7fee36310a1ef8fb679f7077c765d0418a4d78a2ffd35"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d/screenshots/0002-game-261027-132459.png",
+          "sha256": "ea3deb6e5cda46499c6360d574cea4f0d4ccddafee9cef268816e97542991b0e"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d/screenshots/0005-game-261027-132958.png",
+          "sha256": "b81d8cf4b8910df7cc71e92379ac25f16bfa77d6d51ffabc48f07b5566a47a52"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d-reload/screenshots/0000-game-261027-133311.png",
+          "sha256": "727d24936e07d41f0d47cfe62d770aaba7128b56bb4df39249aba4c353f1fdc4"
+        }
+      ],
+      "direction": "Steam to DS",
+      "input_plan": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/tata5d-world-final-steam_to_ds-plan.json",
+        "sha256": "05d35c60c699211737d33cb0c090e440e78693a082e7ac748b48b59701b74dfc"
+      },
+      "session": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d",
+      "fresh_session": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-from-steam5d-reload",
+      "initial_boot_review": {
+        "diff_count": 8,
+        "diffs": [
+          {
+            "offset": 7,
+            "saved": 104,
+            "runtime": 0,
+            "region_offset": "0x7"
+          },
+          {
+            "offset": 26,
+            "saved": 153,
+            "runtime": 0,
+            "region_offset": "0x1a"
+          },
+          {
+            "offset": 27,
+            "saved": 119,
+            "runtime": 0,
+            "region_offset": "0x1b"
+          },
+          {
+            "offset": 94,
+            "saved": 104,
+            "runtime": 0,
+            "region_offset": "0x5e"
+          },
+          {
+            "offset": 95,
+            "saved": 85,
+            "runtime": 0,
+            "region_offset": "0x5f"
+          },
+          {
+            "offset": 103,
+            "saved": 134,
+            "runtime": 0,
+            "region_offset": "0x67"
+          },
+          {
+            "offset": 122,
+            "saved": 146,
+            "runtime": 0,
+            "region_offset": "0x7a"
+          },
+          {
+            "offset": 123,
+            "saved": 23,
+            "runtime": 0,
+            "region_offset": "0x7b"
+          }
+        ],
+        "other_regions": "exact per ds-boot.log",
+        "classification": "Exact eight predeclared offsets within complete characters region, all saved\u2192zero; no widened mask. data/native_tata_reload_cases.json."
+      },
+      "initial_boot_review_artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/ds-converted-boot-review.json",
+        "sha256": "482ae9b16dfdd4fa67d46bc8121ba35c860d2473dccfc288796a8ed431f27f5b"
+      },
+      "result": "Pass for bounded Tata route without repeated scene, ordinary encounter, native world save and qualified fresh-process reload. Raw initial eight-byte RAM mismatch retained; no wider mask.",
+      "save_input_failure": "First helper sequence did not increment count (29 vs expected 30); explicit save-menu selection and overwrite succeeded. Failed attempt retained; no converter defect inferred."
+    }
+  ]
+}

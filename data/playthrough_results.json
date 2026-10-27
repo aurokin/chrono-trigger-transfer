@@ -788,6 +788,33 @@
         "Distinct repeated Marle-name and dialogue field-selection semantics",
         "Online Cloud sync"
       ]
+    },
+    {
+      "question": "STEAM-M39C",
+      "date": "2026-10-27",
+      "direction": "Natural Steam; experimental DS to Steam and Steam to DS",
+      "profile": "Experimental internal APIs; no registered Steam campaign profile",
+      "source": {
+        "corpus": "data/steam_corpus.json",
+        "natural_start": "M39B Medina 4E",
+        "natural_end": "M39C Tata 5D"
+      },
+      "session": "local-data/runtime-probe/pending-20261025/steam-m39c",
+      "played": "Natural Heckran, Zenan/Zombor and Tata; both converted 5D outputs crossed completed Tata route and won ordinary encounters, saved natively and freshly reloaded.",
+      "checks": {
+        "record": "data/steam_m39c_validation.json",
+        "native_checkpoints": 6,
+        "converted_outputs": 2,
+        "initial_ds_reload": "Raw eight-byte opaque character mismatch retained and classified using predeclared offsets.",
+        "cleanup": "Herb restored hash-exactly; owned runtimes stopped; original Steam offline, Cloud ON."
+      },
+      "result": "bounded pass; campaign coverage partial",
+      "not_verified": [
+        "6C, later campaign, Epoch and vehicle V1/V2",
+        "New fresh-process DS loads of the six independent reference corpus files",
+        "Whole-payload Steam RAM parity, opaque/local/global semantics, arbitrary histories and NG+",
+        "Online Cloud synchronization and haste"
+      ]
     }
   ]
 }

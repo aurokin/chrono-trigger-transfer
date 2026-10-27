@@ -375,6 +375,9 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     Steam at 03/08/15/1C, Steam → DS at 15/1C) with story consumers (Marle, Cathedral, Leene);
     archived and newly played returns load natively on their origin platforms
     ([validation](../docs/implementation/steam-native-conversions-validation.md)).
+    *Scripts (Oct 27):* the last 30 unknowns (prison, Factory) resolved from the decoded Steam
+    scripts against DS; sampled counters 27–4C enabled in the experimental planners
+    ([validation](../docs/implementation/steam-prison2-validation.md)); native play pending.
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
   - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.

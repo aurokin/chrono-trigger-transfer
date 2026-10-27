@@ -1,7 +1,8 @@
-"""Provisional DS-corresponding Steam story observations and early write boundaries.
+"""Provisional DS-corresponding Steam story observations and sampled write boundaries.
 
-These boundaries belong only to the internal M38C experiment. Correlation across
-independent archives does not establish every event's native consumer.
+These boundaries belong only to the internal M38C/M38D experiments. The planner
+gates early and sampled mid-game counters; archive correlation does not establish
+every event's native consumer. The historical early-story marker stays internal.
 """
 
 from saveconv.games.chrono_trigger.steam_layout import SteamField
@@ -24,7 +25,7 @@ LOAD_FIELDS = {
 
 
 def story_fields(delta: int) -> tuple[SteamField, ...]:
-    """Enumerate early story bytes; resource/tech aliases keep their existing fields."""
+    """Enumerate story bytes; resource/tech aliases keep their existing fields."""
     return (
         *(
             SteamField(f"native.events.{i}", 0x201 + i, 1, "u8le", STORY_EVIDENCE)

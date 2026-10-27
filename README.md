@@ -108,8 +108,9 @@ refusals, report details and recovery after an interrupted write.
   `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
   Automatic template selection needs a separate local save catalog.
 - Steam support is experimental research and is not supported by the CLI or
-  browser. An [internal early DS → Steam experiment](docs/implementation/steam-m38c-validation.md)
-  has one played continuation; no Steam conversion profile is registered.
+  browser. The [internal DS ↔ Steam experiment](docs/implementation/steam-m38d-validation.md)
+  covers selected first-cycle checkpoints and exact unchanged-export recovery;
+  no Steam conversion profile is registered.
 
 All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes
 native paired saves, automated load/save/reload and targeted play, including the

@@ -447,3 +447,34 @@ control. Events/player state stayed exact in the native save; travel/time and
 unowned runtime changes are classified separately. Prefix restore is hash-exact,
 Cloud ON/Steam OFFLINE unchanged. Late/NG+, native field saves, reverse transport,
 sidecars and matched native T1 remain unverified; M38 stays open.
+
+## STEAM-M38D — reverse Cathedral and mid-game consumers (October 26, 2026)
+
+Question: Does STEAM-M38C's game-written Cathedral continuation return to DS
+onto `post_organ` slot 1 with matching chapter, Crono/Lucca/Frog, gear, bag and
+419 G, traverse the transferred open organ passage, save and fresh-reload?
+Use melonDS DS through the runtime harness, port 55950, retaining all sessions
+under `pending-20261025/steam-m38d/`. Also test DS first-cycle mid-game corpus
+world checkpoints on Steam, starting with `tata5D` and `mel6C`, using M38B's
+native-200 existing slot 2 template. Inspect party/recruits/resources, consume
+a progress-dependent dialogue or access event, then save and fresh-process
+reload each admitted checkpoint. Admit no vehicles, NG+ or exclusive history;
+unsupported source fields must refuse rather than be guessed. Each new range
+requires an actual native continuation. Steam stays OFFLINE and Cloud ON;
+back up and hash-restore the entire prefix user tree and preserve unselected
+files during installation. Never restart Steam or touch another agent's process.
+Record exact DS -> Steam -> DS differences and conservative sidecar returns
+separately from played evidence. Pass requires game-written saves and fresh
+loads; software checks alone cannot close M38.
+
+Answer STEAM-M38D: [validation](../docs/implementation/steam-m38d-validation.md)
+and [JSON](../data/steam_m38d_validation.json). Steam's counter-15 continuation
+returns to DS with matching party/gear/bag/gold, traverses the open organ passage,
+saves and fresh-loads; raw exit-2 comparisons retain the eight previously qualified
+opaque DS cleanup triples. Forward 5D traverses Denadoro without repeating Tata;
+6C consumes Melchior's material-request/shop response. Both save/fresh-load with
+player state unchanged. The exact café proprietor hotspot remains unqualified.
+Sidecars recover unchanged exports exactly; played/resaved exports refuse recovery.
+All owned runtimes stop, prefix restoration is hash-exact, Steam stays OFFLINE and
+Cloud ON. Paired T1, played-return policy, vehicles and broader late/NG+ scope remain
+open, so M38 cannot close.

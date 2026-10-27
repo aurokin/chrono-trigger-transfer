@@ -1,0 +1,4958 @@
+{
+  "schema_version": 1,
+  "task": "SW-SER",
+  "date": "2026-10-27",
+  "scope": "research_only_no_converter_changes",
+  "status": "complete_version_3_storage_map_with_explicit_semantic_unknowns",
+  "executable": {
+    "build": "11890051",
+    "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "image_base": "0x400000"
+  },
+  "private_evidence_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser",
+  "reproduction": [
+    "uv pip install capstone==5.0.9 unicorn==2.1.4",
+    "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/emulate.py",
+    "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/mutations.py",
+    "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/native_slots.py",
+    "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/globals_probe.py",
+    "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/common_emulation.py",
+    "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/build_record.py"
+  ],
+  "notation": {
+    "S": "0x7C34-byte intermediate snapshot, created at 0x59A5A0; serializer 0x59CAD0; loader 0x59BD10",
+    "C": "global/common struct at root+0x68DC; writer 0x59DB50, loader 0x59D930",
+    "root": "pointer in executable VA 0x81B4C4",
+    "R": "end of ten length-prefixed names; baseline 0xB0F; every baseline offset >=R shifts by delta=R-0xB0F",
+    "map_scope": "Every serialized byte is covered; unknown names are deliberate. Struct packing confidence is distinct from gameplay semantics and cross-platform write ownership. All addresses are preferred-image virtual addresses."
+  },
+  "functions": {
+    "snapshot_pack": "0x59CAD0..0x59D7A4",
+    "snapshot_unpack": "0x59BD10..0x59CA10",
+    "capture_live_state": "0x612C80..0x6130DE",
+    "restore_live_state": "0x6130F0..0x613576",
+    "container_pack": "0x5D1ED0..0x5D204C",
+    "container_unpack": "0x5D2050..0x5D210A",
+    "common_load": "0x59D7B0..0x59D920",
+    "common_write": "0x59DA30..0x59DB42",
+    "meta_load": "0x622B20..0x622E6C",
+    "meta_write": "0x622E70..0x62314E",
+    "filename": "0x59B4D0..0x59B510",
+    "menu_population": "0x69E5D0..0x69E765",
+    "ordinary_save": "0x622750..0x622810"
+  },
+  "supersedes": "Empirical storage-boundary hypotheses in data/steam_save_map.json and early Steam records; does not supersede their native gameplay evidence or existing capability gates",
+  "names_order": [
+    "Crono",
+    "Marle",
+    "Lucca",
+    "Robo",
+    "Frog",
+    "Ayla",
+    "Magus",
+    "Epoch",
+    "repeated Crono",
+    "repeated Marle"
+  ],
+  "slot_fields": [
+    {
+      "name": "format_version",
+      "offset": "0x0",
+      "width": 1,
+      "encoding": "u8",
+      "source": "constant 3",
+      "storage_confidence": "established",
+      "semantic_confidence": "established",
+      "writer_pcs": [
+        "0x59caf6"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 1
+    },
+    {
+      "name": "locals",
+      "offset": "0x1",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+4*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb03"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 512,
+      "stride": 1,
+      "runtime_stride": 4,
+      "note": "Existing matched-locals guards remain; packing proof does not establish safe relocation.",
+      "source_width": 4
+    },
+    {
+      "name": "events",
+      "offset": "0x201",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x800+4*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb25"
+      ],
+      "recommended_ownership": "existing_campaign_plan_only",
+      "count": 512,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x401",
+      "offset": "0x401",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1000",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb3b",
+        "0x59cb4c"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x403",
+      "offset": "0x403",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1004",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb57"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x404",
+      "offset": "0x404",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1008",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb62"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x405",
+      "offset": "0x405",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x100c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb6d"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x406",
+      "offset": "0x406",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1010",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb78",
+        "0x59cb85"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x408",
+      "offset": "0x408",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1014",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb90"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x409",
+      "offset": "0x409",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1018",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cb9b"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x40a",
+      "offset": "0x40a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x101c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cba6"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x40b",
+      "offset": "0x40b",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1020",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cbb1",
+        "0x59cbbe"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x40d",
+      "offset": "0x40d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1024",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cbc9"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x40e",
+      "offset": "0x40e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1028",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cbd4"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x40f",
+      "offset": "0x40f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x102c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cbdf"
+      ],
+      "recommended_ownership": "existing_enumerated_fields_only",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x410",
+      "offset": "0x410",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1030",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cbea"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x411",
+      "offset": "0x411",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1034",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cbf5"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x412",
+      "offset": "0x412",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1038",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x413",
+      "offset": "0x413",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x103c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x414",
+      "offset": "0x414",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1040",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x415",
+      "offset": "0x415",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1044",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x416",
+      "offset": "0x416",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1048",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x417",
+      "offset": "0x417",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x104c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x418",
+      "offset": "0x418",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1050",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x419",
+      "offset": "0x419",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1054",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x41a",
+      "offset": "0x41a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1058",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x41b",
+      "offset": "0x41b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x105c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x41c",
+      "offset": "0x41c",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1060",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x41d",
+      "offset": "0x41d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1064",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x41e",
+      "offset": "0x41e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1068",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x41f",
+      "offset": "0x41f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x106c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x420",
+      "offset": "0x420",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1070",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x421",
+      "offset": "0x421",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1074",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x422",
+      "offset": "0x422",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1078",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x423",
+      "offset": "0x423",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x107c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x424",
+      "offset": "0x424",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1080",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x425",
+      "offset": "0x425",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1084",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x426",
+      "offset": "0x426",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1088",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x427",
+      "offset": "0x427",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x108c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x428",
+      "offset": "0x428",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1090",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x429",
+      "offset": "0x429",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1094",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x42a",
+      "offset": "0x42a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1098",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x42b",
+      "offset": "0x42b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x109c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x42c",
+      "offset": "0x42c",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10a0",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x42d",
+      "offset": "0x42d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10a4",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x42e",
+      "offset": "0x42e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10a8",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "location_or_context.0x42f",
+      "offset": "0x42f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10ac",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc05"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_00",
+      "offset": "0x430",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10c0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc24"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_01",
+      "offset": "0x431",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10c4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc2a"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_02",
+      "offset": "0x432",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10c8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc32"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.tech_flags",
+      "offset": "0x433",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10cc+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc3a"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.max_hp",
+      "offset": "0x434",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10d0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc42",
+        "0x59cc4c"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_hp",
+      "offset": "0x436",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10d4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc54",
+        "0x59cc5e"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.max_mp",
+      "offset": "0x438",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10d8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc66",
+        "0x59cc70"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_mp",
+      "offset": "0x43a",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10dc+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc78",
+        "0x59cc82"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_max_hp",
+      "offset": "0x43c",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10e0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc8a",
+        "0x59cc94"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_power",
+      "offset": "0x43e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10e4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cc9c"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_stamina",
+      "offset": "0x43f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10e8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cca4"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_speed",
+      "offset": "0x440",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10ec+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccac"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_magic",
+      "offset": "0x441",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10f0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccb4"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_hit",
+      "offset": "0x442",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10f4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccbc"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_evade",
+      "offset": "0x443",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10f8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccc4"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.base_magdef",
+      "offset": "0x444",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10fc+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cccc"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.level",
+      "offset": "0x445",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1100+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccd4"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.exp",
+      "offset": "0x446",
+      "width": 4,
+      "encoding": "u32le",
+      "source": "S+0x1104+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccdc",
+        "0x59cce6",
+        "0x59ccee",
+        "0x59ccf6"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.total_tp",
+      "offset": "0x44a",
+      "width": 4,
+      "encoding": "u32le",
+      "source": "S+0x1108+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ccfe",
+        "0x59cd08",
+        "0x59cd10",
+        "0x59cd18"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_1e",
+      "offset": "0x44e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x110c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd20"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_1f",
+      "offset": "0x44f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1110+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd28"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_20",
+      "offset": "0x450",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1114+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd30"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_21",
+      "offset": "0x451",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1118+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd38"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_22",
+      "offset": "0x452",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x111c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd40"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_23",
+      "offset": "0x453",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1120+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd48"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_24",
+      "offset": "0x454",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1124+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd50"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_25",
+      "offset": "0x455",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1128+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd58"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_26",
+      "offset": "0x456",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x112c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd60"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_27",
+      "offset": "0x457",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1130+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd68"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_28",
+      "offset": "0x458",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1134+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd70"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_29",
+      "offset": "0x459",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1138+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd78"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_2a",
+      "offset": "0x45a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x113c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd80"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_2b",
+      "offset": "0x45b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1140+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd88"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.equipment.weapon",
+      "offset": "0x45c",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1144+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cd93",
+        "0x59cda0"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.equipment.armor",
+      "offset": "0x45e",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1148+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cdab",
+        "0x59cdb8"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.equipment.helmet",
+      "offset": "0x460",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x114c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cdc3",
+        "0x59cdd0"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.equipment.accessory",
+      "offset": "0x462",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1150+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cddb",
+        "0x59cde8"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.next_level_exp",
+      "offset": "0x464",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1154+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cdf3",
+        "0x59ce00"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.next_tech_tp",
+      "offset": "0x466",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1158+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce0b",
+        "0x59ce18"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.baseline_power",
+      "offset": "0x468",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x115c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce23"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.baseline_stamina",
+      "offset": "0x469",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1160+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce2e"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.baseline_hit",
+      "offset": "0x46a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1164+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce39"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.baseline_evade",
+      "offset": "0x46b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1168+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce44"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.baseline_magic",
+      "offset": "0x46c",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x116c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce4f"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.baseline_magdef",
+      "offset": "0x46d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1170+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce5a"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_power",
+      "offset": "0x46e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1174+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce65"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_stamina",
+      "offset": "0x46f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1178+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce70"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_speed",
+      "offset": "0x470",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x117c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce7b"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_magic",
+      "offset": "0x471",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1180+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce86"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_hit",
+      "offset": "0x472",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1184+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce91"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_evade",
+      "offset": "0x473",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1188+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ce9c"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_magdef",
+      "offset": "0x474",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x118c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cea7"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_attack",
+      "offset": "0x475",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1190+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ceb2"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.current_defense",
+      "offset": "0x476",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1194+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cebd"
+      ],
+      "recommended_ownership": "existing_coupled_character_plan_only",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_47",
+      "offset": "0x477",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1198+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cec8"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_48",
+      "offset": "0x478",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x119c+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ced3"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_49",
+      "offset": "0x479",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11a0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cede"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_4a",
+      "offset": "0x47a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11a4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cee9"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_4b",
+      "offset": "0x47b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11a8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cef7"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_4c",
+      "offset": "0x47c",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11ac+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59ceff"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_4d",
+      "offset": "0x47d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11b0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf07"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_4e",
+      "offset": "0x47e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11b4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf0f"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_4f",
+      "offset": "0x47f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11b8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf17"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_50",
+      "offset": "0x480",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11bc+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf1f"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_51",
+      "offset": "0x481",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11c0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf27"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_52",
+      "offset": "0x482",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11c4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf2f"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_53",
+      "offset": "0x483",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11c8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf37"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_54",
+      "offset": "0x484",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11cc+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf3f"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_55",
+      "offset": "0x485",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11d0+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf47"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_56",
+      "offset": "0x486",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11d4+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf4f"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "character.opaque_57",
+      "offset": "0x487",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x11d8+0x120*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf57"
+      ],
+      "recommended_ownership": "preserve",
+      "count": 7,
+      "stride": 88,
+      "runtime_stride": 288,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.weapons.id",
+      "offset": "0x698",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x18a0+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf78",
+        "0x59cf81"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 111,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.weapons.quantity",
+      "offset": "0x69a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x18a4+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf89"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 111,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.armor.id",
+      "offset": "0x7e5",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x1dd4+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf78",
+        "0x59cf81"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 50,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.armor.quantity",
+      "offset": "0x7e7",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x1dd8+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf89"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 50,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.helmets.id",
+      "offset": "0x87b",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x202c+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf78",
+        "0x59cf81"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 39,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.helmets.quantity",
+      "offset": "0x87d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2030+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf89"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 39,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.accessories.id",
+      "offset": "0x8f0",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x2200+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf78",
+        "0x59cf81"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 59,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.accessories.quantity",
+      "offset": "0x8f2",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2204+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf89"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 59,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.consumables.id",
+      "offset": "0x9a1",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x24c4+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf78",
+        "0x59cf81"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 43,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.consumables.quantity",
+      "offset": "0x9a3",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x24c8+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf89"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 43,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.keys.id",
+      "offset": "0xa22",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x26c8+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf78",
+        "0x59cf81"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 45,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "inventory.keys.quantity",
+      "offset": "0xa24",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x26cc+12*i",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cf89"
+      ],
+      "recommended_ownership": "existing_validated_inventory_plan_only",
+      "count": 45,
+      "stride": 3,
+      "runtime_stride": 12,
+      "source_width": 4
+    },
+    {
+      "name": "tech_counts",
+      "offset": "0xaa9",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x28e4",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cfa2"
+      ],
+      "recommended_ownership": "existing_coupled_tech_plan_only",
+      "count": 7,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "single_masks",
+      "offset": "0xab0",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2900",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59cff3"
+      ],
+      "recommended_ownership": "existing_coupled_tech_plan_only",
+      "count": 7,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "dual_masks",
+      "offset": "0xab7",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x291c",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d045"
+      ],
+      "recommended_ownership": "existing_coupled_tech_plan_only",
+      "count": 15,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "triple_masks",
+      "offset": "0xac6",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2958",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d065"
+      ],
+      "recommended_ownership": "existing_coupled_tech_plan_only",
+      "count": 15,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "tech_extra_unknown",
+      "offset": "0xad5",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2994",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d074"
+      ],
+      "recommended_ownership": "preserve",
+      "source_width": 4
+    },
+    {
+      "name": "names",
+      "offset": "0xad6",
+      "width": 57,
+      "encoding": "10 repetitions of u8 byte_length then byte_length non-NUL string bytes",
+      "source": "S+0x2998+0x18*i, ten std::string objects",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d0a3",
+        "0x59d0b4"
+      ],
+      "recommended_ownership": "conditional_variable_length_extension",
+      "note": "This width is the first archived slot only. Actual name region ends at R; baseline R=0xB0F, delta=R-0xB0F. Serializer uses strlen, not object size, and loader accepts a full u8 prefix. Preserve valid UTF-8, forbid embedded NUL and lengths >255; rebuild suffix offsets/framing. Main/repeated names remain independently stored.",
+      "source_width": "std::string"
+    },
+    {
+      "name": "roster",
+      "offset": "0xb0f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2a88",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d0d5"
+      ],
+      "recommended_ownership": "existing_campaign_plan_only",
+      "dynamic_offset": "R+0x0",
+      "count": 9,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "menu_or_settings_bytes",
+      "offset": "0xb3d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b34",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d2fb"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x2e",
+      "count": 13,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "minimap_reserved",
+      "offset": "0xb4c",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2bf4",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d3aa"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x3d",
+      "count": 4800,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "world_context",
+      "offset": "0x1e44",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7868",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d65b"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1335",
+      "count": 16,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "area_registry",
+      "offset": "0x1e56",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x78ac",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d68d"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1347",
+      "count": 16,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "extended_script",
+      "offset": "0x1e66",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7ae8",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d6a6"
+      ],
+      "recommended_ownership": "existing_campaign_plan_only",
+      "dynamic_offset": "R+0x1357",
+      "count": 80,
+      "stride": 1,
+      "runtime_stride": 4,
+      "source_width": 4
+    },
+    {
+      "name": "joined_mask",
+      "offset": "0xb18",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2aac",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d137"
+      ],
+      "recommended_ownership": "existing_campaign_plan_only",
+      "dynamic_offset": "R+0x9",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b19",
+      "offset": "0xb19",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ab0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d142"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0xa",
+      "source_width": 4
+    },
+    {
+      "name": "gold",
+      "offset": "0xb1a",
+      "width": 3,
+      "encoding": "u24le",
+      "source": "S+0x2ab4",
+      "storage_confidence": "established",
+      "semantic_confidence": "established",
+      "writer_pcs": [
+        "0x59d14d",
+        "0x59d15a",
+        "0x59d165"
+      ],
+      "recommended_ownership": "existing_resource_plan",
+      "dynamic_offset": "R+0xb",
+      "source_width": 4
+    },
+    {
+      "name": "clear_save_generation_count",
+      "offset": "0xb1d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ab8",
+      "storage_confidence": "established",
+      "semantic_confidence": "established",
+      "writer_pcs": [
+        "0x59d170"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0xe",
+      "source_width": 4
+    },
+    {
+      "name": "elapsed_seconds",
+      "offset": "0xb1e",
+      "width": 3,
+      "encoding": "u24le",
+      "source": "S+0x2ac0",
+      "storage_confidence": "established",
+      "semantic_confidence": "established",
+      "writer_pcs": [
+        "0x59d17c",
+        "0x59d183",
+        "0x59d18a"
+      ],
+      "recommended_ownership": "existing_resource_plan",
+      "dynamic_offset": "R+0xf",
+      "source_width": 8
+    },
+    {
+      "name": "ending_completion_count",
+      "offset": "0xb21",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ac8",
+      "storage_confidence": "established",
+      "semantic_confidence": "established",
+      "writer_pcs": [
+        "0x59d195"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x12",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_byte_after_completion_count",
+      "offset": "0xb22",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2acc",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d1a0"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_byte_after_completion_count_2",
+      "offset": "0xb23",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ad0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d1ab"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x14",
+      "source_width": 4
+    },
+    {
+      "name": "music_candidate",
+      "offset": "0xb24",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x2ad4",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d1b6",
+        "0x59d1c3"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x15",
+      "source_width": 4
+    },
+    {
+      "name": "name_masks_candidate",
+      "offset": "0xb26",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x2ad8",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d1ce",
+        "0x59d1db"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x17",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b28",
+      "offset": "0xb28",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ae0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d1e6"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x19",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b29",
+      "offset": "0xb29",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2ae4",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d1f4"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1a",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b2a",
+      "offset": "0xb2a",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2ae8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d202"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1b",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b2b",
+      "offset": "0xb2b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2aec",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d20d"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1c",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b2c",
+      "offset": "0xb2c",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2af0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d21b"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1d",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b2d",
+      "offset": "0xb2d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2af4",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d226"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1e",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b2e",
+      "offset": "0xb2e",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2af8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d234"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1f",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b2f",
+      "offset": "0xb2f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2afc",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d23f"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x20",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b30",
+      "offset": "0xb30",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b00",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d24d"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x21",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b31",
+      "offset": "0xb31",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b04",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d258"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x22",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b32",
+      "offset": "0xb32",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b08",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d26d"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x23",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b33",
+      "offset": "0xb33",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b0c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d27e"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x24",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b34",
+      "offset": "0xb34",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b10",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d28c"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x25",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b35",
+      "offset": "0xb35",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b14",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d297"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x26",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b36",
+      "offset": "0xb36",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b18",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2a5"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x27",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b37",
+      "offset": "0xb37",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b1c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2b0"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x28",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b38",
+      "offset": "0xb38",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b20",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2be"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x29",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b39",
+      "offset": "0xb39",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b24",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2c9"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x2a",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b3a",
+      "offset": "0xb3a",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b28",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2d7"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x2b",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b3b",
+      "offset": "0xb3b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b2c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2e2"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x2c",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b3c",
+      "offset": "0xb3c",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x2b30",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d2f0"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x2d",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_0b4a",
+      "offset": "0xb4a",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b6c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d38a"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x3b",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_0b4b",
+      "offset": "0xb4b",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b70",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d395"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x3c",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e0c",
+      "offset": "0x1e0c",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x76f4",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d3c0"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x12fd",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e0d",
+      "offset": "0x1e0d",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x76f8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d3ca"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x12fe",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e0e",
+      "offset": "0x1e0e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x76fc",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d3d5"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x12ff",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e0f",
+      "offset": "0x1e0f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7700",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d3e0"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1300",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e10",
+      "offset": "0x1e10",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7704",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d3eb"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1301",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e11",
+      "offset": "0x1e11",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7708",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d3f6"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1302",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e12",
+      "offset": "0x1e12",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x770c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d401"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1303",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e13",
+      "offset": "0x1e13",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7710",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d40c",
+        "0x59d419"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1304",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e15",
+      "offset": "0x1e15",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7714",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d424",
+        "0x59d431"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1306",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e17",
+      "offset": "0x1e17",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7718",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d43c",
+        "0x59d449"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1308",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e19",
+      "offset": "0x1e19",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x771c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d454",
+        "0x59d461"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x130a",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e1b",
+      "offset": "0x1e1b",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7720",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d46c",
+        "0x59d479"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x130c",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e1d",
+      "offset": "0x1e1d",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7724",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d484",
+        "0x59d491"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x130e",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e1f",
+      "offset": "0x1e1f",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7728",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d49c"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1310",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e20",
+      "offset": "0x1e20",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x772c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d4a7",
+        "0x59d4b4"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1311",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e22",
+      "offset": "0x1e22",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7730",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d4bf",
+        "0x59d4cc"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1313",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e24",
+      "offset": "0x1e24",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7780",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d4d7"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1315",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e25",
+      "offset": "0x1e25",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7784",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d4e2",
+        "0x59d4ef"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1316",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e27",
+      "offset": "0x1e27",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7788",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d4fa",
+        "0x59d507"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1318",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e29",
+      "offset": "0x1e29",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x77d8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d512"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x131a",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e2a",
+      "offset": "0x1e2a",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x77dc",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d51d",
+        "0x59d52a"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x131b",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e2c",
+      "offset": "0x1e2c",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x77e0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d535",
+        "0x59d542"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x131d",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e2e",
+      "offset": "0x1e2e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7830",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d54d"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x131f",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e2f",
+      "offset": "0x1e2f",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7834",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d563",
+        "0x59d570"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1320",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e31",
+      "offset": "0x1e31",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7838",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d57b"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1322",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e32",
+      "offset": "0x1e32",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x783c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d586",
+        "0x59d593"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1323",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e34",
+      "offset": "0x1e34",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7840",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d59e",
+        "0x59d5ab"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1325",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e36",
+      "offset": "0x1e36",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7844",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d5b6",
+        "0x59d5c3"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1327",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e38",
+      "offset": "0x1e38",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7848",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d5ce",
+        "0x59d5db"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1329",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e3a",
+      "offset": "0x1e3a",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x784c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d5e6",
+        "0x59d5f3"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x132b",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e3c",
+      "offset": "0x1e3c",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7850",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d5fe",
+        "0x59d60b"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x132d",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e3e",
+      "offset": "0x1e3e",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7854",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d616"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x132f",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e3f",
+      "offset": "0x1e3f",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x7858",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d621",
+        "0x59d62e"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1330",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e41",
+      "offset": "0x1e41",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x785c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d639"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1332",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e42",
+      "offset": "0x1e42",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7860",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d644"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1333",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e43",
+      "offset": "0x1e43",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7864",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d64f"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1334",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1e54",
+      "offset": "0x1e54",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x78a8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d670",
+        "0x59d681"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x1345",
+      "source_width": 4
+    },
+    {
+      "name": "load_context_boolean",
+      "offset": "0x1eb6",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "S+0x10b0",
+      "storage_confidence": "established",
+      "semantic_confidence": "provisional",
+      "writer_pcs": [
+        "0x59d6b9"
+      ],
+      "recommended_ownership": "existing_campaign_plan_only",
+      "dynamic_offset": "R+0x13a7",
+      "source_width": 1
+    },
+    {
+      "name": "opaque_1eb7",
+      "offset": "0x1eb7",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10b4",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d6c3",
+        "0x59d6d0"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13a8",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1eb9",
+      "offset": "0x1eb9",
+      "width": 2,
+      "encoding": "u16le",
+      "source": "S+0x10b8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d6db",
+        "0x59d6e8"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13aa",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ebb",
+      "offset": "0x1ebb",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x10bc",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d6f3"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13ac",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ebc",
+      "offset": "0x1ebc",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b88",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d6fe"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13ad",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ebd",
+      "offset": "0x1ebd",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b78",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d709"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13ae",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ebe",
+      "offset": "0x1ebe",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b98",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d714"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13af",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ebf",
+      "offset": "0x1ebf",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b84",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d71f"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b0",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec0",
+      "offset": "0x1ec0",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2b9c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d72a"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b1",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec1",
+      "offset": "0x1ec1",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ba0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d735"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b2",
+      "source_width": 4
+    },
+    {
+      "name": "load_mode_2_normalized_to_0",
+      "offset": "0x1ec2",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2bb4",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d740"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b3",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec3",
+      "offset": "0x1ec3",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2ba8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d74b"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b4",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec4",
+      "offset": "0x1ec4",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2bc4",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d756"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b5",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec5",
+      "offset": "0x1ec5",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7c28",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d761"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b6",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec6",
+      "offset": "0x1ec6",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7c2c",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d76c"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b7",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec7",
+      "offset": "0x1ec7",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x7c30",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d777"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b8",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec8",
+      "offset": "0x1ec8",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2bc8",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d782"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13b9",
+      "source_width": 4
+    },
+    {
+      "name": "opaque_1ec9",
+      "offset": "0x1ec9",
+      "width": 1,
+      "encoding": "u8",
+      "source": "S+0x2bc0",
+      "storage_confidence": "established",
+      "semantic_confidence": "unknown",
+      "writer_pcs": [
+        "0x59d78d"
+      ],
+      "recommended_ownership": "preserve",
+      "dynamic_offset": "R+0x13ba",
+      "source_width": 4
+    }
+  ],
+  "common_fields": [
+    {
+      "name": "option_mode_unknown",
+      "offset": "0x0",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x8",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_unknown",
+      "offset": "0x1",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0xc",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "global_new_game_plus_unlock",
+      "offset": "0x2",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "C+0x4",
+      "semantic_confidence": "established",
+      "recommended_ownership": "explicit_opt_in_global_write_only"
+    },
+    {
+      "name": "last_selected_internal_slot",
+      "offset": "0x3",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x10",
+      "semantic_confidence": "established",
+      "recommended_ownership": "explicit_opt_in_global_write_only"
+    },
+    {
+      "name": "option_raw_byte",
+      "offset": "0x4",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x14",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "startup_cleared_boolean",
+      "offset": "0x5",
+      "width": 1,
+      "encoding": "bool_u8_nonzero_to_1",
+      "source": "C+0x15",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_06",
+      "offset": "0x6",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x18",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_07",
+      "offset": "0x7",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x1c",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_08",
+      "offset": "0x8",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x20",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_09",
+      "offset": "0x9",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x24",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_0a",
+      "offset": "0xa",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x28",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_0b",
+      "offset": "0xb",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x2c",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_0c",
+      "offset": "0xc",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x30",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_0d",
+      "offset": "0xd",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x34",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_0e",
+      "offset": "0xe",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x38",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_0f",
+      "offset": "0xf",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x3c",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_10",
+      "offset": "0x10",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x40",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_11",
+      "offset": "0x11",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x44",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_12",
+      "offset": "0x12",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x48",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_13",
+      "offset": "0x13",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x4c",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_14",
+      "offset": "0x14",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x50",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_15",
+      "offset": "0x15",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x54",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "name": "option_byte_16",
+      "offset": "0x16",
+      "width": 1,
+      "encoding": "u8",
+      "source": "C+0x58",
+      "semantic_confidence": "unknown",
+      "recommended_ownership": "preserve"
+    },
+    {
+      "offset": "0x17",
+      "width": 4,
+      "encoding": "u32be",
+      "source": "C+0x5C",
+      "name": "ending_gallery_unlock_mask",
+      "semantic_confidence": "established",
+      "recommended_ownership": "preserve"
+    }
+  ],
+  "covered_slot_bytes_baseline": 7882,
+  "framing": {
+    "save_and_meta": "8-byte randomized header, CBC-encrypted aligned body; body=logical bytes, 0..7 rand()-generated alignment bytes, u32le logical length",
+    "common": "u16le plaintext version 15, then the same framed encrypted container; logical body 27 bytes; observed file size 42",
+    "evidence": [
+      "0x5D1F07..0x5D1FA7",
+      "0x5D1FAB..0x5D2010",
+      "0x59DA75..0x59DAA2",
+      "0x59D899..0x59D8D4"
+    ],
+    "confidence": "established",
+    "integrity": "No checksum/MAC in the traced serializers, framing wrapper or snapshot decoder; random alignment bytes are not integrity data. CBC block routine is not authentication. This does not audit cloud/OS storage layers.",
+    "loader_checks": [
+      "encrypted total length >=12 and divisible by 8 at 0x5D206C",
+      "footer logical length > decrypted_body_length-12 and <= decrypted_body_length at 0x5D20CF",
+      "slot version must be 1,2,3 at 0x59BD1E..0x59BD46",
+      "common plaintext version must be 15 and file length >=2 at 0x59D894..0x59D8AA",
+      "meta JSON parser success, slotInfos array type 4; at most 21 elements; savedTime parsed by CRT atoll at 0x622D38..0x622DFA"
+    ],
+    "parser_policy": "Keep existing stricter framing/bounds/UTF-8 checks. Native snapshot loader has no preflight bound for core fields or string lengths; optional suffix reads alone are length guarded. Do not adopt its weak malformed-file handling."
+  },
+  "counter_findings": {
+    "confidence": "established",
+    "gold_next_byte": {
+      "offset": "R+0x0E",
+      "runtime": "S+0x2AB8 -> root+0x1A28",
+      "role": "clear-save generation counter; incremented and capped at 99 while making the post-ending clear save",
+      "evidence": [
+        "0x6B1C40 loads selected manual save",
+        "0x6B1D49 ORs event 0x1FB with 0x45",
+        "0x6B1D50..0x6B1D81 increments live counter, copies it into selected-slot snapshot",
+        "0x613538 special load-context value when this counter equals 1"
+      ]
+    },
+    "time_next_byte": {
+      "offset": "R+0x12",
+      "runtime": "S+0x2AC8 -> root+0x1A38",
+      "role": "ending completion counter; incremented and capped at 99 by ending exit; clear save copies live value",
+      "evidence": [
+        "0x6BADBC..0x6BADD5",
+        "0x6B1D30..0x6B1D5D",
+        "0x6BAEDD first-completion branch"
+      ]
+    },
+    "new_game_plus": "0x6B43AC..0x6B43C5 and 0x6BCDAC..0x6BCDC5 call reset 0x4B72F0 for mode 4. Reset saves both counters at 0x4B7346/0x4B734F and restores at 0x4B73EF/0x4B73FB; sets event 0x1CF=0x10 and extended byte0=1. Counts need not equal each other or the NG latches.",
+    "ordinary_save_count": "No ordinary-save increment in the complete 0x622750 capture/pack path; neither counter is DS ordinary save count. Full storage map contains no untraced byte in which to infer a new count. Do not synthesize a counter from two stationary saves.",
+    "correction": "The old candidate u16 clear count at R+0x13 is actually two separate serialized u8 members S+0x2ACC and S+0x2AD0. Their meanings remain unknown.",
+    "recommended_change": "Read the two counters separately; preserve both during resource writes; retain NG+ guards and consider refusing nonzero counters under a strictly uncompleted first-cycle policy. Never impose equality. Do not copy DS save count to either.",
+    "native_control": "Freeze before ending, ending exit without clear save, clear-save acceptance, repeat or cancel clear-save prompt, fresh load and NG+ start; exercise distinct counter values in a disclosed stress control."
+  },
+  "slot_identity_and_listing": {
+    "confidence": "established",
+    "internal_slots": 21,
+    "manual_internal_indices": "0..19",
+    "resume_internal_index": 20,
+    "filename_rule": "swap internal index 3 with 20, then format save_%02d.bin; internal 20 -> save_03.bin, internal 3 -> save_20.bin; all others unchanged",
+    "filename_evidence": "0x59B4E3..0x59B500",
+    "payload_identity": "0x59CAD0 receives only S and output length pointer; filename selection is in its caller, not an explicit serializer slot argument. Preserve all opaque snapshot fields; their complete gameplay meanings remain unproven.",
+    "listing": "0x69E673..0x69E687 reads each file independently through decrypt+snapshot decode. Valid slots populate menu even with zero or missing metadata timestamp; zero gets fallback Unix time 0x5867C7F0 at 0x69E6A7..0x69E6C2. Metadata does not provide character/party/level preview; those come from the slot.",
+    "meta_requirement": "meta.bin need not list a nonzero timestamp to load a valid file in this menu path. Missing/invalid metadata leaves zero-initialized 21 timestamps. Startup normally creates defaults; new-slot import still needs native isolated confirmation.",
+    "common_requirement": "Startup defaults common on failed/unsupported version. Common supplies last-selected index and global unlock/options, not per-slot existence. Preserve its unrelated globals.",
+    "default_slot": "ordinary save sets volatile root+0xC110 for manual indices and persisted C+0x10 (root+0x68EC) to selected index at 0x622795..0x6227B2. Load does the same at 0x615C22..0x615C3F. Menu uses one of these indices, bounds it to 0..19, otherwise chooses 0 at 0x613B2A..0x613B60 / 0x618AA1..0x618AD7. Importing slot bytes alone changes neither index. Complete initial-mode branch: modes 2/3 force index0; modes0/4/5 use volatile root+0xC110; mode1 and modes>5 use persisted root+0x68EC. This selection precedes bounds fallback. Tables are at 0x613D5C/0x613D64 and 0x618D80/0x618D88.",
+    "m38b_explanation": "The slot payload alone does not set menu selection. Common/volatile selection and forced-zero modes give concrete slot-1-default mechanisms. However successful normal load updates both indices; preserved common alone does not fully explain the recorded after-loading-slot2 observation. Exact M38B cause remains provisional until the menu mode and callback sequence are captured.",
+    "recommended_change": "Keep existing-slot imports as selected-file-only by default. Offer separate explicit opt-in to update common last-selected index; do not silently touch global unlock, options, timestamps or other slots.",
+    "native_control": "With game closed, install identical slot-2 payload with common index 0 vs1; fresh-load/title/menu/save default; then test metadata missing, timestamp0 and valid payload, and the internal3/file20 plus internal20/file03 mapping. Capture menu mode +0x2CC and resulting +0x2E4 selection before and after the successful slot2 load; distinguish modes2/3 forced0 from stale volatile/persisted indices."
+  },
+  "meta": {
+    "encoding": "framed encrypted JSON object containing slotInfos, an array of up to 21 objects with savedTime strings",
+    "runtime": "21 signed 64-bit epoch seconds at metadata object+8+8*i",
+    "writer": "_time64 at imported IAT 0x785374; 0x622A9A changes selected timestamp then 0x622E70 writes 21 entries",
+    "reader": "CRT atoll at IAT 0x785264; ignores trailing non-digit text",
+    "locale_finding": "Native stored strings contain digit-grouping commas. atoll parses 1,793,050,206 as 1. Native snapshots demonstrate old full timestamps collapsing to string 1 after the next metadata rewrite; this is game behavior, not converter damage. The most-recent selector uses loaded signed64 timestamps (0x69E770..0x69E84C), so collapsed ties retain earlier indices.",
+    "confidence": "established",
+    "recommended_change": "When a future opt-in metadata writer exists, emit plain decimal strings and preserve untouched entry strings exactly. Read both literal and parsed forms for diagnostics; do not attribute game timestamp collapse to save corruption.",
+    "native_control": "Compare fresh menu order/latest selection for grouped vs plain timestamp strings, verify display/order and game-written rewrite; do not normalize existing metadata without explicit ownership."
+  },
+  "loader_repairs": {
+    "snapshot": [
+      "nonzero boolean fields R+0x1A, R+0x1B, odd relative offsets 0x1D..0x2D, and 0x1EB6+delta become1 at load/serialize",
+      "0x1EC2+delta value2 becomes0 at 0x59C981..0x59C986",
+      "v1/v2 accepted by native decoder; optional suffix depends on length and version (0x59C990..0x59CA08); version3 always emitted. Older-version read support is not granted by this map."
+    ],
+    "live_apply": [
+      "0x615DD0 special map coordinate corrections: map0x135 x13,y17 ->x14; map0x17C y>42 ->42; map0x1D0 y>22 ->22; called only selected load modes1,2,3 in 0x615E30",
+      "0x615E59 clears S+0x2B38 when S+0x2B84>0 before restore; semantic purpose unknown",
+      "0x6124A0 copies runtime context except +0x68 forced0; this is a live-state copy rule, not a packed padding byte",
+      "0x613538 sets post-load context from clear-save-generation counter==1; no whole-character stat regeneration in examined snapshot decode/restore path",
+      "0x560DBA initializer C4 mask clear was independently proved by PRISON2; event/script consumers and later loader phases remain outside this serializer proof"
+    ],
+    "recommended_change": "Classify these exact native repairs in comparisons; preserve input unless a planner explicitly owns a normalization. CPU codec emulation is not a full game-load test."
+  },
+  "ownership_summary": {
+    "retain": "All existing explicit character/inventory/tech/resource/story writes keep their current coherence, sample-counter, locals, vehicle and NG gates. Storage proof alone cannot relax story/exclusive-content guards.",
+    "enable_after_implementation_review": [
+      "version15 common reader/writer using plaintext2-byte prefix and framed body",
+      "opt-in common default-slot update with all other bytes preserved",
+      "bounded variable UTF-8 name lengths with suffix relocation and randomized framing",
+      "two independent clear counters as native observations, separate from ordinary DS save count",
+      "recognize randomized alignment bytes as padding; still preserve on same-length edits"
+    ],
+    "preserve": "All fields labelled unknown, options, minimap, gallery, common/global unlock and clear counters remain unowned by default; global writes require separately explicit capability/plan ownership.",
+    "sidecar": "Continue exact-only snapshot restoration for unowned bytes. Counter evidence does not authorize played NG+ restoration or rewinding counters; keep descent guards and per-field ownership."
+  },
+  "evidence": {
+    "archived_slots": [
+      {
+        "file": "01_millenialfair.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "02_thequeenreturns.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "03_avanishedprincess.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "04_homecoming.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "05_thetrial.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "06_beyondtheruins.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "07_beyondtheruins2.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "08_thederelictfactory.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "09_theendoftime.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "10_fiendishfolk.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "11_theheroappears.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "12_tataandthefrog.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "13_therareredrock.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "14_footprintsfollow.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "15_themasamune.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "16_thefiendlordskeep.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "17_thefiendlordskeep2.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "18_forwardtothepast.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "19_unnaturalselection.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "20_unnaturalselection2.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "21_themagickingdom.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "22_tobreaktheseal.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "23_theguruofwoe.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "24_whatliesbeyond.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "25_lavosbeckons.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "25x_lavosbeckons.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "26_thenewking.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "26_thenewking_beforemagusfight.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "27_thetimeegg.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "28_thefatedhour.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "28_thefatedhour_beforeblackomen.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "29_dreamsend.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X01_thedreamproject.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X02_thesuccessorofguardia.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X03_goodnight.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X04_thelegendaryhero.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X05_theunknownpast.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X06_peopleofthetimes.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X07_theoath.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X08_dinoage.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X09_whattheprophetseeks.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X10_memorylane.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X11_reunion.bin",
+        "input_length": 7882,
+        "output_length": 7882,
+        "status": 0,
+        "differences": []
+      },
+      {
+        "file": "X12_dreamsepilogue.bin",
+        "input_length": 7889,
+        "output_length": 7889,
+        "status": 0,
+        "differences": []
+      }
+    ],
+    "native_corpus_slots": [
+      {
+        "id": "opening03",
+        "container_sha256": "1cf2653570e6d53feba0c7838345ff432e922dc925d5bdd96f0b63ba72ead52c",
+        "logical_sha256": "a59cf765484f6336b73a845f4f077958832ee94e79f758a4a7f307be36694044",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "fair08",
+        "container_sha256": "03e55ae03e1148b794c65558e32a1a75e836d983f7f2dcf194aee554a75c24ea",
+        "logical_sha256": "1d5ee7fea0ef535c008ff3098612e651f13add2fdc7b985e37c1cb74dc3b5ba1",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "lucca12",
+        "container_sha256": "c428449c70cfff748ab1dd9121a77f9f0fc47fdf837cb6f6c5b590d36ce8c548",
+        "logical_sha256": "6ac0527a797744a0a4390a9d11b5dd3ef7c9f7d0c81205b318b2ab1b8eef98ca",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "cathedral15",
+        "container_sha256": "d765344b7020bbc49d8769f6d54075757de8521c8365738255609bffc7094696",
+        "logical_sha256": "70b387fc2e13d9dfff32e78d9389eb5ef1d32e2324b00c6aaf1131cf8b5e2a87",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "organ15",
+        "container_sha256": "0628e3e146e029413eb95103af49b03e31c48078c31bd91da44e3ee6dd15a503",
+        "logical_sha256": "0a812aa1019b6ee6f9d92131fa76474c9df89b087d8d669e64f227e63dd56dd4",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "cathedral-field15",
+        "container_sha256": "3d6cf37cb75b4d39578f42791198c2242c75d16ed9722277d2fa8ae53fe22db0",
+        "logical_sha256": "69a152751cf39c84f0d74698369daeaa5fcbb43c92f68664f1de3b22e9781fa5",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "rescue1c",
+        "container_sha256": "d7b9ba4c02ae479ef28422978f625fdd51d6b1369cb5f59648a7b7f44ec4e1dd",
+        "logical_sha256": "47fe9ac2822498b8e06bc1023946c097ea25489cb2be7a4c16242b11008ac3bc",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "marle21v",
+        "container_sha256": "7146ce5fcc0e1c6a3bdb790cd2b90b6f87a2d72ee87b2d93cd9eebe77ebb6667",
+        "logical_sha256": "6c28f15e00ac4cae3d07a40b36dbb44d925ebfe8396b82888ea0f38a69dbfed9",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "return27v",
+        "container_sha256": "bbd72d14e0943157b8258862f8c8cf32c7edede434644b7fc06eab40ed09de06",
+        "logical_sha256": "1a178dea75c43958d3d047f204fa6fa8dac1ee7185d3349d86dd4fb60e0865a0",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "prison2d",
+        "container_sha256": "140386d1d7e2cd6da6fdff32a4374d57d1d2d96f08fd9be78f66fae0fcd6feb8",
+        "logical_sha256": "3bf1bd6a1a6373a8507fe994e515be36d62cae88c9cb65eb8626929f786b1861",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "office2e",
+        "container_sha256": "8ecca3664efece95897d096bd91d44b0532e4b936f3f452c4d58a2fd63261790",
+        "logical_sha256": "757c2db37d2430911b45c3e56fd7b51f6d18df79ced38db0e0f57fa56bbaba70",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "office2e-silver-v2",
+        "container_sha256": "4c436b7f5171e4e78bb19dcba8e1152ffdb551395a8e5ce93e4e844ea473b19d",
+        "logical_sha256": "33d9e0068562568e88efa4de49a1d5838ca0fc89077fcd98ab67c555141467f2",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "future33",
+        "container_sha256": "66e39c19f60406b4c6d0917d354820f52e5040cd2435c2eea30d2465bb8cae77",
+        "logical_sha256": "6dd119d7416819bef5c2ac5e04bcf20a44651b666fe4a886d362d828e7a5f348",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "future33-trann-ready",
+        "container_sha256": "3b1e96e98f05cc66ef3a4bd13cb740bbfa04805f9f6a79aa710afd76dfaa6e2b",
+        "logical_sha256": "c0b295e4b01ef64fded66eed30dc6be687bd47dc416de2093f1aab920b90bf5d",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "future33-site16-crossed",
+        "container_sha256": "851cf3bee8121371c2ba09f9b4ed81a1e358fed335beec2e1435752e628575a5",
+        "logical_sha256": "e21f22089a717d38d0c59cfc42cc1df8a0c70f28d4fa58b89b18297969e2129d",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "arris34-pre-guardian",
+        "container_sha256": "458835136c9c0f9f935a653b26cdf5ed1619408a7791c6407838610b3fa44740",
+        "logical_sha256": "4a89625952fea400fc103e16e93d917899e7d9d1ef02cd19c391d2c657bfc57a",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "arris37-bikekey-field",
+        "container_sha256": "8a46fa8e90bd893cdd0d35185873b591fbaacf78fb33f45a34e3d0726c7921f2",
+        "logical_sha256": "981b7d165bad8b47414523662beb2d6d0bf31f9eb548a9e7990008b6aa62f4ae",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "future37-arris-supplied",
+        "container_sha256": "343fe544225d9309e59a7c79a2244ded9a6211775e66b26dddae9185b740a511",
+        "logical_sha256": "9d10a0c787d4b1b3987a1891c458ac2ba08d684d554da28d4920fe4c05fe838e",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "future3c-robo",
+        "container_sha256": "55eae4448f96f5635d28c0c0f7cd74c7f3a6e9a96aea67fd9e65f92c09319785",
+        "logical_sha256": "204a5cc1f8e94addf3e19abf837b6dcaca8175ece7140e55e3e50a2456dc18b4",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "factory3c-b1",
+        "container_sha256": "ff24a82a0e3b09d75e9a8761c51a4b679433559d26cd32e1c6dc4e200fac1350",
+        "logical_sha256": "67a63cbe0d797d37f8895967e138718bfa7658d3b95f405825dcdd58587ee5dd",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "eot4c-recruits",
+        "container_sha256": "df928133e94bc9c777c22476ddb1ec384fb0c334279518fbe2966ef7e89dca16",
+        "logical_sha256": "560e60762da0fef2e1e6f59fd4bc259f152c5c94bf8a715b542387d1dfb47579",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "eot4d-magic",
+        "container_sha256": "fbd9ecf690cc8afff1df89f0bda3820b2de0b642bd9bf3dfbcf8cdda65096339",
+        "logical_sha256": "9c12c4f158434c42dbb1fb4e7c7e8d1ac600abc011ba793a6547c23db9499fa6",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "id": "medina4e-world",
+        "container_sha256": "2158c81d11ceb0c40caa6eeec9625078d01b94ef2779bb7619140ab312992dfb",
+        "logical_sha256": "6898b790cc135c9ea6e7390b6d4fe168a42911a9d6436ea015e60a73e8b16dce",
+        "length": 7882,
+        "loader_status": 0,
+        "roundtrip_exact": true
+      }
+    ],
+    "isolated_mutations": [
+      {
+        "seed": 0,
+        "result": "exact_except_documented_boolean_normalization",
+        "sha256": "40070a49383e0e26341b002bbb60c1fd19218438878de98f86116adc84b42c5e"
+      },
+      {
+        "seed": 1,
+        "result": "exact_except_documented_boolean_normalization",
+        "sha256": "d0ec7580c61f65a20e46e1ec9336df848c2e53c48f9f496147d37949dc67fd97"
+      },
+      {
+        "seed": 2,
+        "result": "exact_except_documented_boolean_normalization",
+        "sha256": "83e47d8ed51e6f7be9676857f2c784203260155cba11bf07555d81610480f4bc"
+      },
+      {
+        "seed": 3,
+        "result": "exact_except_documented_boolean_normalization",
+        "sha256": "f8744e881972c46941a989e501950357cb8d0bdcb21d101f6d4dba4c2bc1bedf"
+      },
+      {
+        "offset": "0xb1d",
+        "value": 0,
+        "serialized_value": 0,
+        "status": 0
+      },
+      {
+        "offset": "0xb1d",
+        "value": 1,
+        "serialized_value": 1,
+        "status": 0
+      },
+      {
+        "offset": "0xb1d",
+        "value": 2,
+        "serialized_value": 2,
+        "status": 0
+      },
+      {
+        "offset": "0xb1d",
+        "value": 99,
+        "serialized_value": 99,
+        "status": 0
+      },
+      {
+        "offset": "0xb1d",
+        "value": 255,
+        "serialized_value": 255,
+        "status": 0
+      },
+      {
+        "offset": "0xb21",
+        "value": 0,
+        "serialized_value": 0,
+        "status": 0
+      },
+      {
+        "offset": "0xb21",
+        "value": 1,
+        "serialized_value": 1,
+        "status": 0
+      },
+      {
+        "offset": "0xb21",
+        "value": 2,
+        "serialized_value": 2,
+        "status": 0
+      },
+      {
+        "offset": "0xb21",
+        "value": 99,
+        "serialized_value": 99,
+        "status": 0
+      },
+      {
+        "offset": "0xb21",
+        "value": 255,
+        "serialized_value": 255,
+        "status": 0
+      },
+      {
+        "offset": "0x1ec2",
+        "value": 0,
+        "serialized_value": 0,
+        "status": 0
+      },
+      {
+        "offset": "0x1ec2",
+        "value": 1,
+        "serialized_value": 1,
+        "status": 0
+      },
+      {
+        "offset": "0x1ec2",
+        "value": 2,
+        "serialized_value": 0,
+        "status": 0
+      },
+      {
+        "offset": "0x1ec2",
+        "value": 99,
+        "serialized_value": 99,
+        "status": 0
+      },
+      {
+        "offset": "0x1ec2",
+        "value": 255,
+        "serialized_value": 255,
+        "status": 0
+      },
+      {
+        "version": 0,
+        "status": 1
+      },
+      {
+        "version": 1,
+        "status": 0
+      },
+      {
+        "version": 2,
+        "status": 0
+      },
+      {
+        "version": 3,
+        "status": 0
+      },
+      {
+        "version": 4,
+        "status": 1
+      },
+      {
+        "version": 255,
+        "status": 1
+      }
+    ],
+    "common_codec_emulations": [
+      {
+        "snapshot_sha256": "54a8d17fcb7dcb6b86d7d28ba41917ab818db3aaf356c63cd923ac00fd677986",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "snapshot_sha256": "145a6758e1b3fe28e395abe7bb14fab9cbef55a975ee654ce9ce640832ef864d",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "snapshot_sha256": "2dca4e0b7998e35e78da55a474fb452283b031946ece4e631b67b8513ce09cb7",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "snapshot_sha256": "b799d4b1771a5abac01e7f2dd082c7b2d7217143373858bb90f12455953435a8",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "snapshot_sha256": "319e9f08afef3487eb7455a2a6f5b602425d6308231f4cec38585e5049a1a99d",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "snapshot_sha256": "88277c3abe2f7121ba44ddd5a7dbb51796d31d2758f2917407c28565de9ebfc4",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "snapshot_sha256": "3e5abf3c0d4f9341b079845f299fd87e5b72840d0057c6b9e8de1ca6e7d28ea7",
+        "logical_length": 27,
+        "status": 0,
+        "roundtrip_exact": true
+      },
+      {
+        "synthetic_seed": 0,
+        "result": "exact_except_two_boolean_normalizations",
+        "logical_length": 27,
+        "status": 0
+      },
+      {
+        "synthetic_seed": 1,
+        "result": "exact_except_two_boolean_normalizations",
+        "logical_length": 27,
+        "status": 0
+      },
+      {
+        "synthetic_seed": 2,
+        "result": "exact_except_two_boolean_normalizations",
+        "logical_length": 27,
+        "status": 0
+      },
+      {
+        "synthetic_seed": 3,
+        "result": "exact_except_two_boolean_normalizations",
+        "logical_length": 27,
+        "status": 0
+      }
+    ],
+    "native_global_snapshots": [
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/title-only.tar.gz",
+        "snapshot_sha256": "54a8d17fcb7dcb6b86d7d28ba41917ab818db3aaf356c63cd923ac00fd677986",
+        "common_sha256": "c59d291b271cfa20ac4db9b1adbfaa75270fbf658e8b4c62d8f077e812ce0b1a",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 0,
+        "ending_mask": 0,
+        "slot_files": [],
+        "meta_nonzero_entries": {}
+      },
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/first-manual.tar.gz",
+        "snapshot_sha256": "145a6758e1b3fe28e395abe7bb14fab9cbef55a975ee654ce9ce640832ef864d",
+        "common_sha256": "30eb1a2b7a13efed12242d8071c83eaebdea1fbb7f2e26df3baad2a12f9a2e8e",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 0,
+        "ending_mask": 0,
+        "slot_files": [
+          "./save_03.bin",
+          "./save_00.bin"
+        ],
+        "meta_nonzero_entries": {
+          "0": {
+            "stored_string": "1,793,050,206",
+            "game_atoll_result": 1
+          },
+          "20": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          }
+        }
+      },
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/second-slot.tar.gz",
+        "snapshot_sha256": "2dca4e0b7998e35e78da55a474fb452283b031946ece4e631b67b8513ce09cb7",
+        "common_sha256": "0cd0d8b1776b713e9aa3c05b7379a4b84e45b8398b42d0008742d279bdf5ae9b",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 1,
+        "ending_mask": 0,
+        "slot_files": [
+          "./save_03.bin",
+          "./save_00.bin",
+          "./save_01.bin"
+        ],
+        "meta_nonzero_entries": {
+          "0": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          },
+          "1": {
+            "stored_string": "1,793,050,345",
+            "game_atoll_result": 1
+          },
+          "20": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          }
+        }
+      },
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/resource-same-slot.tar.gz",
+        "snapshot_sha256": "b799d4b1771a5abac01e7f2dd082c7b2d7217143373858bb90f12455953435a8",
+        "common_sha256": "dce6342993a0efd5f48409c6478de0571c036f48ac9feef369144a3df9161ca3",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 0,
+        "ending_mask": 0,
+        "slot_files": [
+          "./save_03.bin",
+          "./save_00.bin"
+        ],
+        "meta_nonzero_entries": {
+          "0": {
+            "stored_string": "1,793,050,342",
+            "game_atoll_result": 1
+          },
+          "20": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          }
+        }
+      },
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/resource-fresh-closed.tar.gz",
+        "snapshot_sha256": "319e9f08afef3487eb7455a2a6f5b602425d6308231f4cec38585e5049a1a99d",
+        "common_sha256": "ab0a0fe38eeeb6222babb46eff2e66a932db408d49d8a71158aae595bc16241e",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 0,
+        "ending_mask": 0,
+        "slot_files": [
+          "./save_03.bin",
+          "./save_00.bin",
+          "./save_01.bin"
+        ],
+        "meta_nonzero_entries": {
+          "0": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          },
+          "1": {
+            "stored_string": "1,793,050,688",
+            "game_atoll_result": 1
+          },
+          "20": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          }
+        }
+      },
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/no-op-resaved.tar.gz",
+        "snapshot_sha256": "88277c3abe2f7121ba44ddd5a7dbb51796d31d2758f2917407c28565de9ebfc4",
+        "common_sha256": "795f97967e85a6fe7601087e56c05276ee17b2b877486e34cf0a43c53b6de115",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 1,
+        "ending_mask": 0,
+        "slot_files": [
+          "./save_03.bin",
+          "./save_00.bin",
+          "./save_01.bin"
+        ],
+        "meta_nonzero_entries": {
+          "0": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          },
+          "1": {
+            "stored_string": "1,793,050,511",
+            "game_atoll_result": 1
+          },
+          "20": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          }
+        }
+      },
+      {
+        "snapshot": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-native2/snapshots/hp69-resaved.tar.gz",
+        "snapshot_sha256": "3e5abf3c0d4f9341b079845f299fd87e5b72840d0057c6b9e8de1ca6e7d28ea7",
+        "common_sha256": "ed25e89a4fe52bdcdb70cea966b00e76e80261390fae98ffd9d9a2643741aa7a",
+        "version": 15,
+        "logical_length": 27,
+        "global_unlock": 0,
+        "last_selected_slot": 1,
+        "ending_mask": 0,
+        "slot_files": [
+          "./save_03.bin",
+          "./save_00.bin",
+          "./save_01.bin"
+        ],
+        "meta_nonzero_entries": {
+          "0": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          },
+          "1": {
+            "stored_string": "1,793,050,688",
+            "game_atoll_result": 1
+          },
+          "20": {
+            "stored_string": "1",
+            "game_atoll_result": 1
+          }
+        }
+      }
+    ]
+  },
+  "limits": [
+    "No game, Steam, emulator or remote host was run; no new native herb controls.",
+    "Every packed slot byte and current common field has a code-backed storage/source mapping; many opaque fields, option meanings and indirect gameplay consumers remain semantically unknown.",
+    "CPU emulator hooks malloc and std::string assignment; does not execute OS file I/O, Cocos menus, full game bootstrap, cloud or every live restore consumer.",
+    "No implementation, CLI/browser integration, production ownership or milestone closure is claimed."
+  ],
+  "t0": {
+    "date": "2026-10-27",
+    "ruff": {
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0
+    },
+    "basedpyright": {
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "result": "0 errors, 0 warnings, 0 notes"
+    },
+    "xenon": {
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0
+    },
+    "pytest_private": {
+      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+      "exit_code": 0,
+      "passed": 4352,
+      "skipped": 5,
+      "line_and_branch_coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/t0-private.log",
+      "log_sha256": "8d6232865e6c97d567e86404eb6ca21e7b3cfc4db454ef5d168936e020aab60d"
+    },
+    "pytest_absent": {
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "passed": 3045,
+      "skipped": 1312,
+      "line_and_branch_coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/swarm-ser/t0-absent.log",
+      "log_sha256": "6716ce9e2f499a5e590739a201e0b22e56c398b288ed475cb7ff5e4330030a0a"
+    },
+    "release_check": "Not required or run: no conversion code changed."
+  }
+}

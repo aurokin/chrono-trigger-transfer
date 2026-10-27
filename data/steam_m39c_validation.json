@@ -2,7 +2,7 @@
   "schema_version": 1,
   "milestone": "M39C",
   "date": "2026-10-27",
-  "status": "Partial checkpoint: native Heckran victory51 freshly loaded; later campaign and converted-output play outstanding. Runtime session ongoing.",
+  "status": "Partial checkpoint: native Zombor victory5A freshly loaded;5D/6C and converted-output play outstanding. Runtime session ongoing.",
   "question": "STEAM-M39C in plans/playthroughs.md",
   "branch": "t3/steam-m39-test-probe",
   "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39c",
@@ -16,17 +16,19 @@
     "qualified_point_ids": [
       "medina4e-cave-loop",
       "heckran4e-pre-qualified",
-      "heckran51-world"
+      "heckran51-world",
+      "zenan57-world",
+      "zombor5a-world"
     ],
-    "semantic_comparisons": 4866,
+    "semantic_comparisons": 8110,
     "classification_counts": {
-      "matched state": 4379,
-      "player variance": 407,
+      "matched state": 7321,
+      "player variance": 657,
       "DS-only": 0,
-      "unknown": 80
+      "unknown": 132
     },
-    "experimental_attempts": 6,
-    "refusals": 6,
+    "experimental_attempts": 10,
+    "refusals": 10,
     "native_converted_outputs_played": 0,
     "new_DS_runtime_sessions": 0
   },
@@ -41,10 +43,11 @@
     },
     "actions": {
       "path": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl",
-      "sha256": "73fabcac8064af006e4f2ca31f8504b86379d018153134e3b938cd2d7686151d"
+      "sha256": "ef5d52a1dd1240f0816c460327a1852230744798f5ab1c541270064713c89cfd"
     },
     "read_only_navigation": "Owned executable-derived actor position layout, read-only /proc memory. Party-to-actor bindings vary by map; ordinary keyboard movement only. SNES collision model supplies route suggestions, current/water transitions require native correction. No memory or save edits.",
     "mistakes": "Initial map48 entrance misidentified as boss chamber; reached world and froze loop. Initial actor1 assumption failed on map47, corrected via character-to-actor binding. Premature battle-end interpretations, item/cursor timing errors and failed save snapshot remain retained; qualification follows actual manual hash plus field/menu reload.",
+    "zenan_battles": "Two Ozzie fights without KO, then Zombor first-attempt win with Crono/Lucca KO and Marle5HP. Read-only max/current candidates0xf9103b/3d legs0/800 and0xf9133b/3d upper863,508,199,67,0/960 corroborated progression; no writes. Menu/target errors and ineffective combined attack retained. Diagonal up-left crossed staggered corpse obstacles nearx27,y9.",
     "heckran_battle": "First attempt won with no observed KO,1500G reward. Native Water II after cursor-induced attack during taunt retained. Read-only current/max HP candidate tracked1494,1391,1025,920,653,281,179/2100; no memory writes."
   },
   "points": [
@@ -239,27 +242,155 @@
         "path": "local-data/runtime-probe/pending-20261025/steam-m39c/heckran51-world-comparison.json",
         "sha256": "4bf9ce18c631890db2cc002fcec58057e21dbdfad42f03c3a71b58f6f0624449"
       }
+    },
+    {
+      "id": "zenan57-world",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/zenan57-world.tar.gz",
+        "sha256": "a9d5be3f45ec30eeb78d1827d91a78dbfb85eba9b27a2403cf5125c74f15c80d"
+      },
+      "container_sha256": "0645e1723239242f02829ae66e5395163e3f17d6d829a865237df37843a19a86",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 217,
+            "max_hp": 217,
+            "current_mp": 30,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 72,
+            "max_hp": 186,
+            "current_mp": 34,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 11,
+            "current_hp": 192,
+            "max_hp": 192,
+            "current_mp": 32,
+            "max_mp": 32
+          }
+        },
+        "gold": 4561,
+        "ui_time_hhmm": "12:45",
+        "timer_seconds": 45953,
+        "map_id": "0x1f1",
+        "position": {
+          "x": 31,
+          "y": 56
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zenan57-fresh-field.png",
+            "sha256": "c00b052e1c0e33ed4a24b20c7f8a1b0126acc4664a86e8d80904228eacdbfc15"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zenan57-fresh-menu.png",
+            "sha256": "b5b611b4e3fcf06851ac42311aaf3bd0220d3cb4763b633bd5642826f07d1a5b"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zenan57-world-comparison.json",
+        "sha256": "b1fc5f489d5d8e7bc1b3808a09e3e6133bb0a4b24a09f257ebe175a211ce42be"
+      }
+    },
+    {
+      "id": "zombor5a-world",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/zombor5a-world.tar.gz",
+        "sha256": "511491d20f4ec9f36f66ee6e3bba0db51b45435a2a2feb638b3bc47b927bba09"
+      },
+      "container_sha256": "a7c4b35822f77b44158bbe65d61f281af8d16ee93044bdc44d0acdf0ec2f4f12",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 12,
+            "current_hp": 1,
+            "max_hp": 217,
+            "current_mp": 12,
+            "max_mp": 30
+          },
+          "Marle": {
+            "level": 12,
+            "current_hp": 5,
+            "max_hp": 186,
+            "current_mp": 0,
+            "max_mp": 34
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 1,
+            "max_hp": 205,
+            "current_mp": 14,
+            "max_mp": 34
+          }
+        },
+        "gold": 6361,
+        "ui_time_hhmm": "13:30",
+        "timer_seconds": 48623,
+        "map_id": "0x1f1",
+        "position": {
+          "x": 31,
+          "y": 65
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zombor5a-fresh-field.png",
+            "sha256": "26aadd0dc3e336e5e80fee03560035f58b8ce8cf8a76197dbf20997f107af3dd"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zombor5a-fresh-menu.png",
+            "sha256": "b5673018ec08210e40cb4bef4ef03a98cfe0f5b1c3f0c5209511fbd2cd833a2e"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39c/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/zombor5a-world-comparison.json",
+        "sha256": "8f654be2da0bbeee2c02ff1669cbb171fe807bf473202ec229d138393f8682dc"
+      }
     }
   ],
   "resume": {
-    "last_qualified_point": "heckran51-world",
+    "last_qualified_point": "zombor5a-world",
     "snapshot": {
-      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/heckran51-world.tar.gz",
-      "sha256": "e7e2fe9888ad695bc156ecf083faa4d94c14346eaccbe4ba5c9b578ee7d8a6c5"
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/zombor5a-world.tar.gz",
+      "sha256": "511491d20f4ec9f36f66ee6e3bba0db51b45435a2a2feb638b3bc47b927bba09"
     },
-    "container_sha256": "e34c4ea59c77679ce85c44cf1c002b3399f3aed4c4e081a08ccac01819d3c1d9",
+    "container_sha256": "a7c4b35822f77b44158bbe65d61f281af8d16ee93044bdc44d0acdf0ec2f4f12",
     "steps": [
       "Verify existing Steam OFFLINE, Cloud ON, no other game, then fresh full prefix-user backup matching original 5378581e...ef7ff2f. Stop on any sign-in/update/online prompt.",
       "Restore this whole snapshot folder after backup. Launch existing Steam client and Load Game, manual slot1, Yes; no Resume.",
-      "Latest51 world save: map1F0(44,49), C/M/L12/12/11,197/118/89 HP,6/20/22 MP,4407G,12:07. Native Heckran won and vortex exited. Use a Shelter or native healing before later fights.",
-      "Continue to fair gate/End of Time and Truce Canyon600AD, Jerky/Zenan/Zombor/Tata5D, then attempt admitted conversions in both directions. Later6C/Epoch still outstanding. Keep prefix backup/restore and offline rules."
+      "Latest5A world save: map1F1(31,65), C/M/L12/12/12,1/5/1HP,12/0/14MP,6361G,13:30. Native Zombor won first attempt with Crono/Lucca KO. Use a Shelter immediately on world map to restore all HP/MP.",
+      "Continue to Denadoro entrance world(53,73), native Tata cutscene and forced Goblin/Ogan fights toward5D, then admitted conversion checks. Lucca Fire burns Ogan hammer.6C/Epoch remain outstanding. Keep prefix backup/restore and offline rules."
     ]
   },
   "cleanup": {
     "status": "Pending while runtime continues; full baseline backup retained. Steam never restarted/switched online; no display/KDE/CRT changes."
   },
   "validation": {
-    "status": "All T0 exit0; both pytest modes100% line/branch coverage.",
+    "status": "T0 passed",
     "conversion_code_changed": false,
     "release_check": "Not required: no conversion code changed.",
     "exit_codes": {
@@ -271,41 +402,31 @@
     },
     "logs": [
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/basedpyright.log",
-        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/pytest-private.log",
-        "sha256": "4cad9853cb5a891f14e83d62e5299c5986006d1eeb8c079cbab011dd099e0e99"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/pytest-without-private.log",
-        "sha256": "bb4de6e95e887b2635481d8c9363502545acb4299a82ce356b9992ad52234fb4"
-      },
-      {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/ruff.log",
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-zombor/ruff.log",
         "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
       },
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-heckran/xenon.log",
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-zombor/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-zombor/xenon.log",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-zombor/pytest-private.log",
+        "sha256": "fd92cb5840f159e72550b69ade51fb17d2e388b9d40d1592d7cec8cef2bb534b"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39c/checks-20261027-zombor/pytest-without-private.log",
+        "sha256": "a03c7a10e2e40738c81de9ba55f20f92c6705963c4627b745cb9f5e969d1922b"
       }
     ],
-    "pytest_private": {
-      "passed": 4317,
-      "skipped": 5,
-      "seconds": 105.52,
-      "coverage_percent": 100
-    },
-    "pytest_without_private": {
-      "passed": 3010,
-      "skipped": 1312,
-      "seconds": 62.49,
-      "coverage_percent": 100
-    }
+    "pytest-private": "4317 passed, 5 skipped in 103.06s (0:01:43)",
+    "pytest-without-private": "3010 passed, 1312 skipped in 59.03s"
   },
   "not_verified": [
-    "Zenan/Zombor/Tata5D,6C,Epoch and V1/V2",
+    "Tata5D,6C,Epoch and V1/V2",
     "At least two converted native outputs, one each direction",
     "New DS fresh loads of paired checkpoints",
     "Whole-payload/opaque/local/global parity,NG+,Cloud sync and haste"

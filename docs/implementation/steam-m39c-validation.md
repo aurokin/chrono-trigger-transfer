@@ -1,60 +1,57 @@
-# Steam M39C — Heckran victory checkpoint
+# Steam M39C — native Zombor checkpoint
 
-October 27, 2026. **Partial: native Heckran victory `51` qualifies; the later campaign
-and converted-output play remain open.** [JSON](../../data/steam_m39c_validation.json)
-records the source, hashes, comparisons and exact resume route. Three entries append
-to the [corpus](../../data/steam_corpus.json), preserving all 23 earlier entries.
-Private evidence is in main-checkout
-`local-data/runtime-probe/pending-20261025/steam-m39c/`, mirrored on herb under
-`~/workspace/ct-m37/m39c-20261027/`.
+October 27, 2026. **Partial: five native checkpoints qualify through Zombor `5A`;
+`5D`/`6C` and converted-output play remain open.** [JSON](../../data/steam_m39c_validation.json)
+records hashes, residuals and resume instructions. Five entries append to the
+[corpus](../../data/steam_corpus.json), preserving all 23 earlier entries. Private
+evidence: main-checkout `local-data/runtime-probe/pending-20261025/steam-m39c/`,
+mirrored on herb at `~/workspace/ct-m37/m39c-20261027/`.
 
-**Qualified native saves:** the exact M39B Medina manual save continued through
-four encounters and a navigation loop to another Medina world `4E` save:
-C/M/L levels 11/11/10, 2,252 G, 11:18. After its fresh manual load, four bugs,
-four slimes, three bats and three Octoblobs plus a vase were defeated without an
-observed knockout. Native Aura healing and one Shelter produced the pre-boss
-field `4E` save: map `31`, (22,37), C/M/L levels 12/12/11, full HP 217/186/192
-and MP 30/34/32, 2,907 G, 11:42. All three manual saves loaded in new Steam game
-processes with field/menu inspection; this is displayed-state qualification,
-not whole-payload RAM parity. Heckran then fell on the first attempt without
-an observed KO (1,500 G reward). The vortex world `51` save freshly loads at
-(44,49), C/M/L12/12/11, HP197/118/89, MP6/20/22, 4,407 G,12:07. Native
-Water II after a cursor-induced attack during the taunt and two Potion target
-errors are retained. No bookmark, Resume, save edit or converted input
-was used in this run.
+**Qualified native saves:** the exact M39B Medina manual source continued to a
+cave-loop world `4E` save (C/M/L11/11/10, 2,252 G,11:18), then the pre-Heckran
+field `4E` save (map31,(22,37),12/12/11,full HP/MP,2,907 G,11:42). Heckran fell
+on the first attempt without an observed KO; the vortex world `51` save loads
+at (44,49),HP197/118/89,MP6/20/22,4,407 G,12:07. The native fair/End of Time/
+Truce Canyon route, kitchen supplies and captain's Golden Helm yielded world
+`57` at1F1(31,56),12/12/11,HP217/72/192,MP30/34/32,4,561 G,12:45. After a
+Shelter, two Ozzie fights, five Potions and Zombor, world `5A` loads at
+1F1(31,65),12/12/12,HP1/5/1,MP12/0/14,6,361 G,13:30. Zombor was won on the
+first attempt with Crono/Lucca KO and Marle surviving5HP; native field restoration
+sets KO members to1HP. Two Mid-Potions, magic, healing and automatic physical
+attacks were used across the bridge fights. Menu/target mistakes and ineffective
+attacks remain retained. All five manual saves loaded in new game processes with
+field/menu inspection. No bookmark, Resume, converted source, save edit or memory
+write was used. This qualifies displayed state, not whole-payload RAM parity.
 
-**Comparisons:** 4,866 enumerated semantic comparisons yield **4,379 matched,
-407 player variance, 80 unknown**. All residuals remain enumerated. Native Magus
-initialization uses the earlier executable-backed classification. The world
-loop pair is mixed world/DS field; the pre-boss pair has the same counter,
-party, save kind and map but independent native histories. Existing DS
-provenance was used without new DS runtime loads. Opaque bytes, unowned locals
-and global/container semantics remain unassessed. Both experimental directions
-refuse all three `4E`/`51` points under the existing early/`5D`/`6C` gate; no source or gate
-changed and no converter defect is established.
+**Comparisons:** 8,110 enumerated comparisons yield **7,321 matched,657 player
+variance,132 unknown**; residuals remain enumerated. Magus initialization retains
+the earlier executable-backed classification. The cave-loop pair mixes world and
+DS field saves; other same-counter/party pairs still have independent histories.
+Existing DS provenance was used without new DS runtime loads. Opaque bytes,
+unowned locals and global/container semantics remain unassessed. Both directions
+refuse all five points under the unchanged early/`5D`/`6C` gate. No converter defect
+is established, and no conversion code changed.
 
-**Navigation finding:** map `30` is the entrance, not the boss chamber. The main
-river route uses exit (16,62), not the Magic Scarf side-room exit (29,62), then
-passage `2F` (57,49) → (37,46) → (16,55) → sealed-box exit (16,33). River `31`
-(5,48) leads down the western staircase into water. Follow the current south,
-east and north, then ascend at x≈26, y≈48. The save point is left of the final
-stairs; approach (22.5,37.996) from below/right. Read-only process positions and
-map-specific party-to-actor bindings helped route ordinary keyboard input.
-Initial map/actor assumptions, current drift, menu timing errors, unintended
-item use, premature battle-end interpretations and failed save attempts are
-retained. The failed `heckran4e-pre` snapshot still contains the earlier world
-manual file and is excluded.
+**Route findings:** cave map30 is the entrance, not the boss chamber. Main river
+exit(16,62) leads passage2F(57,49)→(37,46)→(16,55)→sealed-box exit(16,33), then
+river31(5,48). Follow the western staircase into water, south/east/north against
+the current, ascend near(26,48), then approach save point(22.5,37.996) from below/
+right. The castle kitchen uses the lower east corridor, not the upper balcony.
+Diagonal up-left crosses the staggered bridge corpses near(27,9). Read-only native
+actor positions and map-specific character bindings guided ordinary inputs.
+Failed routes/saves and timing errors remain evidence; stale `heckran4e-pre`
+manual contents are excluded. Read-only boss HP candidates corroborated native
+battle progression; the JSON records their offsets and limits.
 
-**Resume:** `snapshots/heckran51-world.tar.gz`, manual `save_00.bin` SHA-256
-`e34c4ea59c77679ce85c44cf1c002b3399f3aed4c4e081a08ccac01819d3c1d9`.
-After a fresh full-prefix backup, restore the folder and choose **Load Game,
-manual slot1, Yes**. Use native healing, then fair gate/End of Time/Truce Canyon
-600AD, Jerky/Zenan/Zombor/Tata5D. Both earlier M39C checkpoints remain retained.
-The JSON records the full resume and corrected cave route.
+**Resume:** restore `snapshots/zombor5a-world.tar.gz` after a fresh whole-prefix
+backup, then **Load Game,manual slot1,Yes**. Manual SHA-256:
+`a7c4b35822f77b44158bbe65d61f281af8d16ee93044bdc44d0acdf0ec2f4f12`.
+Use a Shelter immediately, then continue toward Denadoro world(53,73), Tata and
+`5D`; Lucca's Fire burns Ogan hammers. Attempt both admitted conversion directions.
 
-**Checkpoint status:** runtime continues. The pre-test archive matches
-`5378581e…ef7ff2f`; Steam remains OFFLINE, Cloud ON, without client restart or
-display/KDE/CRT changes. Final restoration and local copying remain mandatory
-before the session ends. T0 exits are all zero: ruff, basedpyright, xenon; private pytest 4,317 passed/5 skipped; absent-private 3,010 passed/1,312 skipped. Both reach 100% line/branch coverage. No conversion code changed; release check not rerun.
-Unverified: `5D`/`6C`, Epoch/V1/V2, both requested converted
-native outputs, new DS reloads, NG+, opaque/global parity, online sync and haste.
+**Checkpoint status:** runtime continues; final prefix restoration/copying remains
+mandatory. The pre-test archive matches `5378581e…ef7ff2f`; Steam stays OFFLINE,
+Cloud ON, without client restart or display changes. T0 exits are all zero: ruff, basedpyright, xenon; private pytest4,317 passed/5
+skipped; absent-private3,010 passed/1,312 skipped;100% line/branch coverage. Unverified: `5D`/`6C`,Epoch/V1/V2, both
+converted native outputs, new DS loads, NG+, opaque/global parity, online sync and
+haste. No release check is required for these evidence-only changes.

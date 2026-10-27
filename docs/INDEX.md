@@ -68,6 +68,7 @@ and dated evidence have separate homes.
 - [Steam native controls](implementation/steam-native-validation.md): offline native saves, resource control, existing-slot no-op and one bounded HP load/save/fresh-reload case; broader acceptance remains open.
 - [Steam M38B controls](implementation/steam-m38b-validation.md): native resource encodings, additional bounded writer cases, stat recomputation and remaining corpus work.
 - [Steam M38C continuation](implementation/steam-m38c-validation.md): provisional story/item correspondence and one internal early DS → Steam Cathedral continuation, saved and fresh-loaded on herb.
+- [Steam M38D return and scope](implementation/steam-m38d-validation.md): internal reverse transport, sampled mid-game controls and conservative exact-export sidecars; M38 remains open.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

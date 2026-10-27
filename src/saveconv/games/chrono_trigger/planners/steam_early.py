@@ -1,6 +1,6 @@
-"""Internal DS -> Steam experiment: early first-cycle, shared-item continuation.
+"""Internal DS -> Steam experiment: sampled first-cycle, shared-item continuation.
 
-The narrow gate prevents late story, NG+, vehicle and exclusive-content guesses.
+The narrow gate prevents unsampled story, NG+, vehicle and exclusive-content guesses.
 No production profile, CLI command or release scenario enables this planner.
 """
 
@@ -32,6 +32,8 @@ from saveconv.games.chrono_trigger.steam_story import (
 )
 from saveconv.games.chrono_trigger.story_state import extract_story_record
 
+SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {0x5D, 0x6C}
+
 
 def _early_gate(slot: bytes, template: SteamPayload) -> None:
     record = extract_story_record(slot, "ds-raw")
@@ -39,8 +41,8 @@ def _early_gate(slot: bytes, template: SteamPayload) -> None:
     if problems:
         raise ValueError("Unsupported DS save kind: " + "; ".join(problems))
     for events in (slot[0x228:0x428], template.data[0x201:0x401]):
-        if not 3 <= events[0] <= 0x21 or events[0x1CF] & 0x10 or events[0x1FB]:
-            raise ValueError("Steam experiment requires early first-cycle source and template")
+        if events[0] not in SUPPORTED_COUNTERS or events[0x1CF] & 0x10 or events[0x1FB]:
+            raise ValueError("Steam experiment requires early first-cycle or sampled 5D/6C state")
         if any(events[0x21:0x2C]):
             raise ValueError("DS-exclusive event history is not owned")
     for ds_offset, steam_offset in (
@@ -217,7 +219,7 @@ def plan_ds_to_steam(
         owned_field_groups=(OWNERSHIP, STORY_OWNERSHIP),
         writes=_writes(fields, values),
         warnings=(
-            "Experimental DS/Steam item and story correspondence; early first cycle only",
+            "Experimental DS/Steam correspondence; first-cycle 03..21 and sampled 5D/6C only",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
             "Save count, histories, locals and resource upper bytes stay template-owned",
         ),

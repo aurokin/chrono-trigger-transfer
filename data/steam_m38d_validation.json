@@ -1,0 +1,2560 @@
+{
+  "milestone": "M38D",
+  "date": "2026-10-26",
+  "status": "Native early reverse plus sampled forward continuations; exact-export recovery; M38 open",
+  "evidence_roots": {
+    "local": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d",
+    "herb": "~/workspace/ct-m37/m38d-20261026/"
+  },
+  "scope": {
+    "registered_profile": false,
+    "cli_browser_release_integration": false,
+    "forward_counters": [
+      "03..21",
+      "5D",
+      "6C"
+    ],
+    "reverse_native_counter": "15",
+    "vehicles": "refused; packed Epoch semantics remain unestablished",
+    "ng_plus": "refused",
+    "mapping_evidence": [
+      "data/steam_adapter_validation.json",
+      "data/steam_m38b_validation.json",
+      "data/steam_m38c_validation.json"
+    ]
+  },
+  "reverse": {
+    "source": "steam-m38c/snapshots/played-native.tar.gz",
+    "source_sha256": "6542d9789335528827c75276573ce2c2f298e1c15c1396b73ed35418bd69dc74",
+    "template": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+    "output_sha256": "79305039da5d84145b2a4a66e4ed7272c12fbc034ea071352284118d566f64e3",
+    "writes": 1623,
+    "party": [
+      "Crono",
+      "Lucca",
+      "Frog"
+    ],
+    "gold": 419,
+    "consumer": "Cathedral 81 -> open organ passage -> 82 -> world 1F1",
+    "save": {
+      "path": "ds-reverse2/frozen/reverse-native.sav",
+      "sha256": "94f757b1bf1a4fd48664fc2230bc0d962fd336371f6745310c595b28d4729c21",
+      "count_before": 6,
+      "count_after": 7
+    },
+    "fresh_reload": "ds-reverse-reload",
+    "reviewed_loads": [
+      {
+        "session": "ds-reverse2",
+        "raw_harness_exit": 2,
+        "exception": "Same eight opaque DS cleanup offsets already independently observed in native_tata_runtime_validation.json; no transported field differs",
+        "differences": [
+          {
+            "slot_offset": "0x463",
+            "character_span_offset": "0x7",
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x476",
+            "character_span_offset": "0x1a",
+            "saved": 153,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x477",
+            "character_span_offset": "0x1b",
+            "saved": 119,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4ba",
+            "character_span_offset": "0x5e",
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4bb",
+            "character_span_offset": "0x5f",
+            "saved": 85,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4c3",
+            "character_span_offset": "0x67",
+            "saved": 134,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4d6",
+            "character_span_offset": "0x7a",
+            "saved": 146,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4d7",
+            "character_span_offset": "0x7b",
+            "saved": 23,
+            "runtime": 0
+          }
+        ]
+      },
+      {
+        "session": "ds-reverse-reload",
+        "raw_harness_exit": 2,
+        "exception": "Same eight opaque DS cleanup offsets already independently observed in native_tata_runtime_validation.json; no transported field differs",
+        "differences": [
+          {
+            "slot_offset": "0x463",
+            "character_span_offset": "0x7",
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x476",
+            "character_span_offset": "0x1a",
+            "saved": 153,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x477",
+            "character_span_offset": "0x1b",
+            "saved": 119,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4ba",
+            "character_span_offset": "0x5e",
+            "saved": 104,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4bb",
+            "character_span_offset": "0x5f",
+            "saved": 85,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4c3",
+            "character_span_offset": "0x67",
+            "saved": 134,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4d6",
+            "character_span_offset": "0x7a",
+            "saved": 146,
+            "runtime": 0
+          },
+          {
+            "slot_offset": "0x4d7",
+            "character_span_offset": "0x7b",
+            "saved": 23,
+            "runtime": 0
+          }
+        ]
+      }
+    ],
+    "native_differences": [
+      {
+        "offset": "0x0",
+        "before": 251,
+        "after": 130,
+        "classification": "selected DS record checksum",
+        "plan_field": null
+      },
+      {
+        "offset": "0x3a",
+        "before": 241,
+        "after": 130,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x3b",
+        "before": 1,
+        "after": 0,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x3c",
+        "before": 4,
+        "after": 0,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x3e",
+        "before": 4,
+        "after": 0,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x42",
+        "before": 6,
+        "after": 10,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x226",
+        "before": 3,
+        "after": 0,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x42a",
+        "before": 25,
+        "after": 27,
+        "classification": "traveled location tuple / world entrance",
+        "plan_field": "native.locations.0.x"
+      },
+      {
+        "offset": "0x42b",
+        "before": 39,
+        "after": 36,
+        "classification": "traveled location tuple / world entrance",
+        "plan_field": "native.locations.0.y"
+      },
+      {
+        "offset": "0x430",
+        "before": 7,
+        "after": 8,
+        "classification": "traveled location tuple / world entrance",
+        "plan_field": "native.locations.1.x"
+      },
+      {
+        "offset": "0xd42",
+        "before": 146,
+        "after": 0,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0xd48",
+        "before": 6,
+        "after": 7,
+        "classification": "native save count +1",
+        "plan_field": null
+      },
+      {
+        "offset": "0xd4c",
+        "before": 124,
+        "after": 183,
+        "classification": "elapsed play time and mirror",
+        "plan_field": "canonical.progress.timer.seconds"
+      },
+      {
+        "offset": "0xff5",
+        "before": 0,
+        "after": 32,
+        "classification": "unowned native locals/runtime rewrite; individual semantics unresolved",
+        "plan_field": null
+      },
+      {
+        "offset": "0x2052",
+        "before": 200,
+        "after": 216,
+        "classification": "traveled location tuple / world entrance",
+        "plan_field": "native.load_state.entrance_x8"
+      },
+      {
+        "offset": "0x2054",
+        "before": 56,
+        "after": 32,
+        "classification": "traveled location tuple / world entrance",
+        "plan_field": "native.load_state.entrance_y8"
+      },
+      {
+        "offset": "0x20b4",
+        "before": 72,
+        "after": 73,
+        "classification": "native DS music history (Cathedral music visited)",
+        "plan_field": null
+      },
+      {
+        "offset": "0x21e8",
+        "before": 124,
+        "after": 183,
+        "classification": "elapsed play time and mirror",
+        "plan_field": "canonical.progress.timer.seconds"
+      }
+    ],
+    "screenshots": [
+      "ds-reverse2/screenshots/0001-game-261026-171235.png",
+      "ds-reverse2/screenshots/0002-game-261026-171342.png",
+      "ds-reverse2/screenshots/0003-game-261026-171412.png",
+      "ds-reverse2/screenshots/0004-game-261026-171442.png",
+      "ds-reverse2/screenshots/0005-game-261026-171458.png",
+      "ds-reverse2/screenshots/0006-game-261026-171526.png",
+      "ds-reverse2/screenshots/0011-game-261026-171902.png",
+      "ds-reverse-reload/screenshots/0001-game-261026-172412.png"
+    ],
+    "owned_sessions_stopped": true,
+    "port": 55950,
+    "port_free": true,
+    "final_orchestration_reproduces_native_tested_output_exactly": true
+  },
+  "roundtrip": [
+    {
+      "id": "post_organ",
+      "source": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+      "source_file_sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+      "source_slot_sha256": "f27ed0198246487908a289ffedb6b9a2734614d229921ac29d1c5efea197e9c6",
+      "counter": 21,
+      "no_sidecar_differences": 76,
+      "buckets": {
+        "DS checksum recomputation": 2,
+        "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged": 74
+      },
+      "differences": [
+        {
+          "offset": "0x0",
+          "original": 80,
+          "returned": 238,
+          "classification": "DS checksum recomputation"
+        },
+        {
+          "offset": "0x1",
+          "original": 118,
+          "returned": 94,
+          "classification": "DS checksum recomputation"
+        },
+        {
+          "offset": "0xc98",
+          "original": 130,
+          "returned": 67,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc99",
+          "original": 98,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9a",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9b",
+          "original": 146,
+          "returned": 110,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9c",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9d",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9e",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9f",
+          "original": 142,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca1",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca8",
+          "original": 130,
+          "returned": 77,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca9",
+          "original": 108,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcaa",
+          "original": 130,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcab",
+          "original": 129,
+          "returned": 108,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcac",
+          "original": 130,
+          "returned": 101,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcad",
+          "original": 146,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcae",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcaf",
+          "original": 140,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb1",
+          "original": 133,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb8",
+          "original": 130,
+          "returned": 76,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb9",
+          "original": 107,
+          "returned": 117,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcba",
+          "original": 130,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbb",
+          "original": 149,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbc",
+          "original": 130,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbd",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbe",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbf",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc1",
+          "original": 129,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc8",
+          "original": 130,
+          "returned": 82,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc9",
+          "original": 113,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcca",
+          "original": 130,
+          "returned": 98,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccb",
+          "original": 143,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccc",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccd",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcce",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccf",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcd8",
+          "original": 130,
+          "returned": 70,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcd9",
+          "original": 101,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcda",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdb",
+          "original": 146,
+          "returned": 103,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdc",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdd",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcde",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdf",
+          "original": 135,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xce8",
+          "original": 130,
+          "returned": 65,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xce9",
+          "original": 96,
+          "returned": 121,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcea",
+          "original": 130,
+          "returned": 108,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xceb",
+          "original": 153,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcec",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xced",
+          "original": 140,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcee",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcef",
+          "original": 129,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcf8",
+          "original": 130,
+          "returned": 77,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcf9",
+          "original": 108,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfa",
+          "original": 130,
+          "returned": 103,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfb",
+          "original": 129,
+          "returned": 117,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfc",
+          "original": 130,
+          "returned": 115,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfd",
+          "original": 135,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfe",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcff",
+          "original": 149,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd00",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd01",
+          "original": 147,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd08",
+          "original": 130,
+          "returned": 69,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd09",
+          "original": 100,
+          "returned": 112,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0a",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0b",
+          "original": 144,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0c",
+          "original": 130,
+          "returned": 104,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0d",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0e",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0f",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd10",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd11",
+          "original": 136,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        }
+      ],
+      "sidecar_return_exact": true,
+      "restoration_write_count": 74,
+      "other_slots_and_file_bytes_exact": true
+    },
+    {
+      "id": "tata5D",
+      "source": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+      "source_file_sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+      "source_slot_sha256": "3a9d1bd22670da52a2e02109676a06acd6fbd0bd03d4452696283746ac20ed7c",
+      "counter": 93,
+      "no_sidecar_differences": 76,
+      "buckets": {
+        "DS checksum recomputation": 2,
+        "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged": 74
+      },
+      "differences": [
+        {
+          "offset": "0x0",
+          "original": 0,
+          "returned": 158,
+          "classification": "DS checksum recomputation"
+        },
+        {
+          "offset": "0x1",
+          "original": 212,
+          "returned": 188,
+          "classification": "DS checksum recomputation"
+        },
+        {
+          "offset": "0xc98",
+          "original": 130,
+          "returned": 67,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc99",
+          "original": 98,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9a",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9b",
+          "original": 146,
+          "returned": 110,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9c",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9d",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9e",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9f",
+          "original": 142,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca1",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca8",
+          "original": 130,
+          "returned": 77,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca9",
+          "original": 108,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcaa",
+          "original": 130,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcab",
+          "original": 129,
+          "returned": 108,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcac",
+          "original": 130,
+          "returned": 101,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcad",
+          "original": 146,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcae",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcaf",
+          "original": 140,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb1",
+          "original": 133,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb8",
+          "original": 130,
+          "returned": 76,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb9",
+          "original": 107,
+          "returned": 117,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcba",
+          "original": 130,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbb",
+          "original": 149,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbc",
+          "original": 130,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbd",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbe",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbf",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc1",
+          "original": 129,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc8",
+          "original": 130,
+          "returned": 82,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc9",
+          "original": 113,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcca",
+          "original": 130,
+          "returned": 98,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccb",
+          "original": 143,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccc",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccd",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcce",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccf",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcd8",
+          "original": 130,
+          "returned": 70,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcd9",
+          "original": 101,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcda",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdb",
+          "original": 146,
+          "returned": 103,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdc",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdd",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcde",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdf",
+          "original": 135,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xce8",
+          "original": 130,
+          "returned": 65,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xce9",
+          "original": 96,
+          "returned": 121,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcea",
+          "original": 130,
+          "returned": 108,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xceb",
+          "original": 153,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcec",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xced",
+          "original": 140,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcee",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcef",
+          "original": 129,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcf8",
+          "original": 130,
+          "returned": 77,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcf9",
+          "original": 108,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfa",
+          "original": 130,
+          "returned": 103,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfb",
+          "original": 129,
+          "returned": 117,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfc",
+          "original": 130,
+          "returned": 115,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfd",
+          "original": 135,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfe",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcff",
+          "original": 149,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd00",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd01",
+          "original": 147,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd08",
+          "original": 130,
+          "returned": 69,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd09",
+          "original": 100,
+          "returned": 112,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0a",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0b",
+          "original": 144,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0c",
+          "original": 130,
+          "returned": 104,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0d",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0e",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0f",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd10",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd11",
+          "original": 136,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        }
+      ],
+      "sidecar_return_exact": true,
+      "restoration_write_count": 74,
+      "other_slots_and_file_bytes_exact": true
+    },
+    {
+      "id": "mel6C",
+      "source": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+      "source_file_sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+      "source_slot_sha256": "d6e1bf25b7fd7e0c39b40a2b9cabb9c40bc1345d7e6205cf9dc836e6d12639b0",
+      "counter": 108,
+      "no_sidecar_differences": 76,
+      "buckets": {
+        "DS checksum recomputation": 2,
+        "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged": 74
+      },
+      "differences": [
+        {
+          "offset": "0x0",
+          "original": 175,
+          "returned": 77,
+          "classification": "DS checksum recomputation"
+        },
+        {
+          "offset": "0x1",
+          "original": 223,
+          "returned": 200,
+          "classification": "DS checksum recomputation"
+        },
+        {
+          "offset": "0xc98",
+          "original": 130,
+          "returned": 67,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc99",
+          "original": 98,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9a",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9b",
+          "original": 146,
+          "returned": 110,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9c",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9d",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9e",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xc9f",
+          "original": 142,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca1",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca8",
+          "original": 130,
+          "returned": 77,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xca9",
+          "original": 108,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcaa",
+          "original": 130,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcab",
+          "original": 129,
+          "returned": 108,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcac",
+          "original": 130,
+          "returned": 101,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcad",
+          "original": 146,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcae",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcaf",
+          "original": 140,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb1",
+          "original": 133,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb8",
+          "original": 130,
+          "returned": 76,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcb9",
+          "original": 107,
+          "returned": 117,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcba",
+          "original": 130,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbb",
+          "original": 149,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbc",
+          "original": 130,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbd",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbe",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcbf",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc0",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc1",
+          "original": 129,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc8",
+          "original": 130,
+          "returned": 82,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcc9",
+          "original": 113,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcca",
+          "original": 130,
+          "returned": 98,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccb",
+          "original": 143,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccc",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccd",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcce",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xccf",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcd8",
+          "original": 130,
+          "returned": 70,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcd9",
+          "original": 101,
+          "returned": 114,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcda",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdb",
+          "original": 146,
+          "returned": 103,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdc",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdd",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcde",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcdf",
+          "original": 135,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xce8",
+          "original": 130,
+          "returned": 65,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xce9",
+          "original": 96,
+          "returned": 121,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcea",
+          "original": 130,
+          "returned": 108,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xceb",
+          "original": 153,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcec",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xced",
+          "original": 140,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcee",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcef",
+          "original": 129,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcf8",
+          "original": 130,
+          "returned": 77,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcf9",
+          "original": 108,
+          "returned": 97,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfa",
+          "original": 130,
+          "returned": 103,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfb",
+          "original": 129,
+          "returned": 117,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfc",
+          "original": 130,
+          "returned": 115,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfd",
+          "original": 135,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcfe",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xcff",
+          "original": 149,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd00",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd01",
+          "original": 147,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd08",
+          "original": 130,
+          "returned": 69,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd09",
+          "original": 100,
+          "returned": 112,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0a",
+          "original": 130,
+          "returned": 111,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0b",
+          "original": 144,
+          "returned": 99,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0c",
+          "original": 130,
+          "returned": 104,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0d",
+          "original": 143,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0e",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd0f",
+          "original": 131,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd10",
+          "original": 130,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        },
+        {
+          "offset": "0xd11",
+          "original": 136,
+          "returned": 0,
+          "classification": "DS glyph width/padding normalization to ASCII; logical NFKC name unchanged"
+        }
+      ],
+      "sidecar_return_exact": true,
+      "restoration_write_count": 74,
+      "other_slots_and_file_bytes_exact": true
+    }
+  ],
+  "steam_roundtrip": {
+    "source": "Steam M38C played-native save_01.bin logical slot",
+    "without_sidecar_differences": 0,
+    "with_sidecar_exact": true,
+    "binding": "exact exported DS selected-slot SHA-256 and reversed format/slot identity",
+    "excluded": "outer Steam header/alignment/global files are caller-owned"
+  },
+  "sidecar": {
+    "format": "saveconv.restoration-sidecar version 2; native.steam_exact_return.slot_v1",
+    "binding": "Reversed format/profile/selected-slot identities plus exact exported logical-slot SHA-256",
+    "ownership": "Explicit u8 snapshot writes to one same-layout selected slot; DS checksum recomputed; surrounding files/Steam framing stay caller-owned",
+    "captures": "Selected original logical slot only; contains private save bytes, never executable/cipher data",
+    "exact_return_tests": "Generated DS history/glyph/runtime bytes; Steam independent resource upper byte and repeated name; actual three DS slots and real Steam continuation",
+    "played_return": "Refused after any native resave or play change; no attempt to merge stale opaque state",
+    "protection_tests": [
+      "wrong slot/profile/game",
+      "unknown captures",
+      "invalid hex or source record/checksum",
+      "dynamic Steam name layout length mismatch",
+      "modified exported slot"
+    ],
+    "generated_ds_cases": "Distinct DS music-history byte 0x20B4=49 and save count=69 restored onto template values=0; Steam independent upper byte=17 and repeated Crono name=Other restored onto unrelated valid template"
+  },
+  "checks": {
+    "ruff": {
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 0.02,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/ruff-final.log"
+    },
+    "basedpyright": {
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 3.02,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/basedpyright-final.log"
+    },
+    "xenon": {
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 0.45,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/xenon-final.log"
+    },
+    "pytest-private": {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "local_data": "/Users/auro/code/chrono_trigger_transfer/local-data",
+      "exit_code": 0,
+      "elapsed_seconds": 103.34,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/pytest-private-final.log"
+    },
+    "pytest-without-private": {
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "local_data": "/nonexistent",
+      "exit_code": 0,
+      "elapsed_seconds": 57.33,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/pytest-without-private-final.log"
+    },
+    "release-check": {
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "saveconv.games.chrono_trigger.release_check",
+        "--local-data",
+        "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "--output",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/release-check-final.json"
+      ],
+      "local_data": null,
+      "exit_code": 0,
+      "elapsed_seconds": 2.96,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/release-check-final.log"
+    }
+  },
+  "release": {
+    "manifests": {
+      "pass": 58,
+      "fail": 0,
+      "unavailable": 0
+    },
+    "cases": {
+      "pass": 1040,
+      "fail": 0,
+      "unavailable": 0
+    },
+    "passed": true,
+    "complete": true
+  },
+  "limits": [
+    "No matched native Steam/DS T1 pairs",
+    "No vehicle, NG+ or exclusive-content transport",
+    "No played-return sidecar merge",
+    "No new-slot/meta/common/Cloud online import semantics",
+    "Native reverse load comparisons retain the eight previously qualified DS opaque cleanup resets, not a raw all-region pass"
+  ],
+  "m38_can_close": false,
+  "m39_needs": [
+    "Naturally paired native checkpoints: opening, Cathedral, End of Time/recruits, 5D, 6C, 88, BD, D6 and NG+",
+    "Matched source party, history, inventory and inputs; native save and fresh reload on both platforms",
+    "World and field/save-point checkpoints, recruit and era/vehicle transitions; classify every residual",
+    "Separate edited/community stress controls from natural paired evidence; establish played-return preservation and vehicle layout before broadening"
+  ],
+  "native_attempt_limits": [
+    "5D Inn/cafe route includes cancelled Bookmark and settings view (no setting changed), no native save is claimed for tata-native-first snapshot",
+    "Exact cafe proprietor hotspot not qualified; explicit follow-up remains for M39",
+    "Initial DS launch refused behind stale macOS reopen-windows modal; retired ds-reverse retained and stopped; ds-reverse2 is accepted run",
+    "Raw DS boot/reload exit 2 is retained and reviewed with exact eight native-control cleanup triples; not reported as raw harness pass",
+    "First release check lacked explicit --local-data and was incomplete; final explicit command is 1040/1040 complete",
+    "One intermediate test process overlapped the final orchestration refactor: tests passed but coverage was 99.97%; log retained at pytest-without-private-intermediate-refactor.log. The complete final runner reran on stable final source and all six checks exited 0."
+  ],
+  "midgame": [
+    {
+      "id": "tata5D",
+      "installed_source_file_sha256": "b4f906454098141f8ceedb9ee959e49641580152035485365de500a0fd69ddde",
+      "native_file_sha256": "f0fb6a9e9bfbb0b0ed74635379d50ad3c860a9d8e6abd959560af3818c217e76",
+      "installed_counter": 93,
+      "native_counter": 93,
+      "native_primary_map": "0x1f1",
+      "native_primary_xy": [
+        40,
+        70
+      ],
+      "native_secondary_map": "0x8a",
+      "native_tertiary_map": "0x8a",
+      "gold": 4474,
+      "elapsed_before": {
+        "seconds": 18986
+      },
+      "elapsed_after": {
+        "seconds": 20451
+      },
+      "only_selected_file_changed_during_install": [
+        "save_01.bin"
+      ],
+      "unselected_manual_slot_preserved_by_native_save": true,
+      "native_changed_folder_files": [
+        "common.bin",
+        "meta.bin",
+        "save_03.bin",
+        "save_01.bin"
+      ],
+      "native_added_folder_files": [],
+      "characters_gear_tech_bag_names_roster_joined_gold_exact": true,
+      "native_differences": [
+        {
+          "offset": "0xd",
+          "before": 0,
+          "after": 4,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0xf",
+          "before": 0,
+          "after": 28,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x13",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x19",
+          "before": 25,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1b",
+          "before": 46,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1d",
+          "before": 1,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1f",
+          "before": 0,
+          "after": 6,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x21",
+          "before": 56,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x23",
+          "before": 44,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x25",
+          "before": 42,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x27",
+          "before": 20,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x2b",
+          "before": 6,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x39",
+          "before": 192,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x3b",
+          "before": 64,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x3f",
+          "before": 3,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x403",
+          "before": 53,
+          "after": 40,
+          "field": "native.locations.0.x",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x404",
+          "before": 73,
+          "after": 70,
+          "field": "native.locations.0.y",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x405",
+          "before": 1,
+          "after": 2,
+          "field": "native.locations.0.facing",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x406",
+          "before": 145,
+          "after": 138,
+          "field": "native.locations.1.map_id",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x408",
+          "before": 20,
+          "after": 4,
+          "field": "native.locations.1.x",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x409",
+          "before": 31,
+          "after": 29,
+          "field": "native.locations.1.y",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x40b",
+          "before": 145,
+          "after": 138,
+          "field": "native.locations.2.map_id",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x40d",
+          "before": 19,
+          "after": 4,
+          "field": "native.locations.2.x",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x40e",
+          "before": 30,
+          "after": 27,
+          "field": "native.locations.2.y",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x40f",
+          "before": 0,
+          "after": 4,
+          "field": "native.locations.2.facing",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0xb1e",
+          "before": 42,
+          "after": 227,
+          "field": "canonical.progress.timer.seconds",
+          "classification": "elapsed play time"
+        },
+        {
+          "offset": "0xb1f",
+          "before": 74,
+          "after": 79,
+          "field": "canonical.progress.timer.seconds",
+          "classification": "elapsed play time"
+        },
+        {
+          "offset": "0xb24",
+          "before": 6,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e13",
+          "before": 168,
+          "after": 64,
+          "field": "native.load_state.entrance_x8",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x1e15",
+          "before": 72,
+          "after": 48,
+          "field": "native.load_state.entrance_y8",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0x1e17",
+          "before": 0,
+          "after": 64,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e18",
+          "before": 0,
+          "after": 1,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e19",
+          "before": 0,
+          "after": 48,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1a",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1b",
+          "before": 0,
+          "after": 64,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1c",
+          "before": 0,
+          "after": 1,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1d",
+          "before": 0,
+          "after": 48,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1e",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e3e",
+          "before": 30,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1eb7",
+          "before": 128,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1eb8",
+          "before": 24,
+          "after": 4,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1eba",
+          "before": 45,
+          "after": 27,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        }
+      ],
+      "buckets": {
+        "unowned native locals/runtime rewrite; exact semantics unresolved": 28,
+        "traveled location / world entrance": 12,
+        "elapsed play time": 2
+      },
+      "native_continuation": "Denadoro entrance / waterfall traversal and ordinary exit; no Tata scene repeated, then inn/cafe visits",
+      "fresh_reload": "tata-fresh-menu-verified.png",
+      "fresh_reload_verified": true,
+      "cafe_owner_hotspot": "Not qualified; no direct Steam predicate or matched coordinates proof; do not count as proprietor clue",
+      "screenshots": [
+        "tata-slots.png",
+        "tata-field-menu.png",
+        "tata-consumer.png",
+        "tata-trigger-crossing.png",
+        "tata-predicate.png",
+        "tata-native-saved.png",
+        "tata-fresh-list.png",
+        "tata-fresh-menu-verified.png"
+      ]
+    },
+    {
+      "id": "mel6C",
+      "installed_source_file_sha256": "616e2b455cbc01c61b3a7e6e0c42d838ad194fa15c10a558dd78788ee79b08fe",
+      "native_file_sha256": "86bef323d1d8df8aafc556438ed1562102ede50a2dcf075474cb4ef8d0a96939",
+      "installed_counter": 108,
+      "native_counter": 108,
+      "native_primary_map": "0x1f0",
+      "native_primary_xy": [
+        87,
+        65
+      ],
+      "native_secondary_map": "0x28",
+      "native_tertiary_map": "0x28",
+      "gold": 11182,
+      "elapsed_before": {
+        "seconds": 21446
+      },
+      "elapsed_after": {
+        "seconds": 21887
+      },
+      "only_selected_file_changed_during_install": [
+        "save_01.bin"
+      ],
+      "unselected_manual_slot_preserved_by_native_save": true,
+      "native_changed_folder_files": [
+        "common.bin",
+        "meta.bin",
+        "save_03.bin",
+        "save_01.bin"
+      ],
+      "native_added_folder_files": [],
+      "characters_gear_tech_bag_names_roster_joined_gold_exact": true,
+      "native_differences": [
+        {
+          "offset": "0x13",
+          "before": 0,
+          "after": 35,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x15",
+          "before": 0,
+          "after": 29,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x17",
+          "before": 0,
+          "after": 1,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x19",
+          "before": 25,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1b",
+          "before": 46,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1d",
+          "before": 1,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x21",
+          "before": 56,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x23",
+          "before": 44,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x25",
+          "before": 42,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x27",
+          "before": 20,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x2b",
+          "before": 6,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x39",
+          "before": 192,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x3b",
+          "before": 64,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x3f",
+          "before": 3,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x408",
+          "before": 36,
+          "after": 35,
+          "field": "native.locations.1.x",
+          "classification": "traveled location / world entrance"
+        },
+        {
+          "offset": "0xb1e",
+          "before": 198,
+          "after": 127,
+          "field": "canonical.progress.timer.seconds",
+          "classification": "elapsed play time"
+        },
+        {
+          "offset": "0xb1f",
+          "before": 83,
+          "after": 85,
+          "field": "canonical.progress.timer.seconds",
+          "classification": "elapsed play time"
+        },
+        {
+          "offset": "0xb24",
+          "before": 6,
+          "after": 1,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e17",
+          "before": 0,
+          "after": 184,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e18",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e19",
+          "before": 0,
+          "after": 8,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1a",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1b",
+          "before": 0,
+          "after": 184,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1c",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1d",
+          "before": 0,
+          "after": 8,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e1e",
+          "before": 0,
+          "after": 2,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1e3e",
+          "before": 30,
+          "after": 1,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1eb7",
+          "before": 128,
+          "after": 0,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1eb8",
+          "before": 24,
+          "after": 36,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        },
+        {
+          "offset": "0x1eba",
+          "before": 45,
+          "after": 28,
+          "field": null,
+          "classification": "unowned native locals/runtime rewrite; exact semantics unresolved"
+        }
+      ],
+      "buckets": {
+        "unowned native locals/runtime rewrite; exact semantics unresolved": 27,
+        "traveled location / world entrance": 1,
+        "elapsed play time": 2
+      },
+      "native_continuation": "Reentered workshop 028; Melchior offered to repair the Masamune if the material was found, then shop offer; opened shop and canceled without any purchase; ordinary exit to source world tile",
+      "consumer_correspondence": "docs/implementation/native-melchior-postload-ds-validation.md; same response, different shop choice path (Steam opened then canceled, DS selected No)",
+      "fresh_reload_verified": true,
+      "screenshots": [
+        "mel-load-list.png",
+        "mel-field-menu.png",
+        "mel-house-entry.png",
+        "mel-dialogue-full.png",
+        "mel-dialogue-page2.png",
+        "mel-shop-choice.png",
+        "mel-shop-cancelled.png",
+        "mel-world-return.png",
+        "mel-native-saved.png",
+        "mel-fresh-slots.png",
+        "mel-fresh-menu-verified.png"
+      ],
+      "fresh_reload": "mel-fresh-menu-verified.png"
+    }
+  ],
+  "reproduce": {
+    "reverse_and_native_output": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/prepare.py",
+    "sampled_forward_outputs": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/prepare_mid.py",
+    "byte_roundtrips": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/roundtrip.py",
+    "steam_native_differences": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/analyze_steam.py",
+    "checks": "uv run python /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/run_checks.py",
+    "public_tests": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q tests/games/chrono_trigger/directions/test_steam_to_ds_experimental.py --no-cov",
+    "native_input_logs": [
+      "actions.jsonl",
+      "ds-reverse2/actions.jsonl",
+      "ds-reverse-reload/actions.jsonl"
+    ]
+  },
+  "converter_sources": [
+    {
+      "path": "src/saveconv/games/chrono_trigger/directions/steam_to_ds_experimental.py",
+      "sha256": "1830ea7f17d872d977fa9d0e3ad194f9d4f03c623b131af365047d7d63e26718"
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/planners/steam_to_ds.py",
+      "sha256": "b38b5f8df392bf2f029e649ec88c5371043822357c267e535a7c0f2978b7708b"
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/steam_ds_layout.py",
+      "sha256": "acaa97520c9b90c444f1c9da4d3c645cc60ddfbbaa104f128baf69f80306ba8d"
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/steam_sidecar.py",
+      "sha256": "d0ea3221901ad43ea036f8ec9c21923813a936f3722eb9f885e21a7732f0323c"
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/planners/steam_early.py",
+      "sha256": "84dc138cb3f39bb1bd06d78846258009c0a2f6fb9e5285dfbafff73f9dbbfe8d"
+    },
+    {
+      "path": "src/saveconv/games/chrono_trigger/steam_story.py",
+      "sha256": "fcaa6d58aca24957bbb4cb30cd117fa8f8235ff9a48415fd9f0e8ecb57633feb"
+    }
+  ],
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png"
+  },
+  "frozen_case_changes": false,
+  "completed_at_utc": "2026-10-26T23:58:42.113410+00:00",
+  "validation_counts": {
+    "private": {
+      "passed": 4276,
+      "skipped": 5,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100
+    },
+    "without_private": {
+      "passed": 2969,
+      "skipped": 1312,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100
+    }
+  }
+}

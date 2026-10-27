@@ -56,8 +56,9 @@ under 80 lines. Dated handoffs from before the process change are in
    refused) merged. M39A: natural Steam corpus through `4C` (21 saves, DS-paired; herb restored).
    STEAM-UNK explained 228 of 258 unknowns; STEAM-NAT played six converted outputs and
    played returns natively. M39B partial: native 4D/4E; resume from the Medina save
-   (`steam-m39b-validation.md`). PRISON2: decoded Steam scripts match DS for the 30; sampled
-   counters 27–4C enabled experimentally (21 new plans, not yet played). In flight: M39C. Herb Steam stays
+   (`steam-m39b-validation.md`). PRISON2 resolved the last 30 from Steam scripts. Oct 27
+   swarm (`docs/research/steam-*.md`) + SW-INT integrated into the experimental converter
+   (`steam-integration-validation.md`; 14 ordered herb checks). In flight: M39C. Herb Steam stays
    offline while Control plays on haste; never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen

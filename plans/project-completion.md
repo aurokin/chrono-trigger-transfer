@@ -378,6 +378,11 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     *Scripts (Oct 27):* the last 30 unknowns (prison, Factory) resolved from the decoded Steam
     scripts against DS; sampled counters 27–4C enabled in the experimental planners
     ([validation](../docs/implementation/steam-prison2-validation.md)); native play pending.
+    *Swarm (Oct 27):* executable and script analysis (save serializer, tables, early and late
+    scripts, extras and vehicles; `docs/research/steam-*.md`) integrated into the experimental
+    converter: serializer field map, ID maps, stat coherence, masked story ownership, Arena
+    guard fix, vehicle fields, sidecar preservation; late/NG+ gates still closed
+    ([validation](../docs/implementation/steam-integration-validation.md)). Native checks next.
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
   - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.

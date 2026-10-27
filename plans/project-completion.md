@@ -363,6 +363,11 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     Remaining: native loads of played returns, vehicle and NG+ native controls, late
     coverage, paired T1 (M39).
   - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
+    *Part A done (Oct 27):* a natural first-cycle Steam game on herb through End of Time `4C`:
+    21 world/save-point saves across 14 counters, each freshly reloaded and paired with a DS
+    control; 34,062 comparisons classified (258 unknown); both directions planned or refused
+    as expected; converted outputs not yet played
+    ([validation](../docs/implementation/steam-m39a-validation.md), `data/steam_corpus.json`).
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
   - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.

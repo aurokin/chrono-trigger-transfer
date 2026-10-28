@@ -1,0 +1,2580 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-E2E",
+  "date": "2026-10-28",
+  "completed_at_utc": "2026-10-28T14:57:22.068856+00:00",
+  "base_commit": "7b8fb7115180b7939341d3ac8c813bb654adada5",
+  "branch": "t3/steam-e2e-test-subagent",
+  "acceptance": "blocked: P1 played Arena return; other five bounded round trips and two-step native import pass",
+  "source_changes": false,
+  "wheel": {
+    "path": "local-data/runtime-probe/pending-20261025/steam-e2e/dist/saveconv-1.0.0-py3-none-any.whl",
+    "sha256": "7e3d72dc729a1d88e6a517a37f43f29ff975d771302f1fd6e063e2d408f40cce",
+    "size": 400908
+  },
+  "installation": {
+    "python": "3.13.16 (main, Oct  1 2026, 20:59:14) [Clang 22.1.3 ]",
+    "executable": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/python",
+    "package_file": "/home/auro/workspace/ct-m37/e2e-20261028/venv/lib/python3.13/site-packages/saveconv/__init__.py",
+    "version": "1.0.0"
+  },
+  "steam_build": 11890051,
+  "steam_executable_sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+  "runtime_policy": {
+    "steam_pid": 98468,
+    "offline": true,
+    "cloud_on": true,
+    "no_client_restart": true,
+    "authorization": "Brief explicitly overrides operator guide Cloud-OFF/client-exit procedure. No online acceptance inferred.",
+    "initial_proof": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/preflight.png",
+      "sha256": "9919c2364afaf8c22f628f47d3fc68b6637b555c52e3f3e31f8df379e14a7ed0",
+      "size": 219632
+    },
+    "ds_ports": [
+      55960,
+      55961,
+      55962
+    ]
+  },
+  "scenario_results": [
+    {
+      "id": "early",
+      "status": "pass_with_documented_loader_differences",
+      "source": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/early.sav",
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "size": 65536
+      },
+      "source_slot": 1,
+      "steam_manual_slot": 1,
+      "source_state": {
+        "counter": "03",
+        "map": "1F0",
+        "save_count": 1,
+        "gold": 400,
+        "timer_seconds": 237,
+        "cycle_1cf": "00",
+        "cycle_1fb": "00"
+      },
+      "cli_forward": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/early-dry.json",
+            "sha256": "d6db47f1ff265914f17a3e1b5cde99a57bfe73b3e19b7244fa18ba71659d8d6a",
+            "size": 417310
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/early-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/early-write.json",
+            "sha256": "ae194fa4e7d359361a940bd98907d952a9edc9063429a20c7f62541b874a1d97",
+            "size": 1231
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/early-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/early-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/early-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        }
+      },
+      "folder_export": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-export/save_00.bin",
+        "sha256": "bc485d1d9c86722026df7dfe0b104f7f5162cfc56d5c53e7638b14ac6195c117",
+        "size": 7896
+      },
+      "native_steam": {
+        "consumer": "Mother grants 200 G on Steam; DS Gato victory grants 15 Silver Points.",
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-consumer1.png",
+            "sha256": "8ef55a5d31c26c0dec200de1e9061e99f7ceae87536535db2ef30d4d16fdb855",
+            "size": 166242
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-fresh-identity.png",
+            "sha256": "ebe22c004b6188db1874ccb1433212ae06e639e8dc756578991f28c6865fb64e",
+            "size": 520038
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-ds/screenshots/0009-game-261028-082615.png",
+            "sha256": "bfcebf09e1997ee4cb06de6d10623b9b072ac5f41bc208423fa2d3e1b17a14cb",
+            "size": 54547
+          }
+        ],
+        "save_snapshot": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snapshots/early-native-saved.tar.gz",
+          "sha256": "4b6c0a7b851fc1161188ec9dd8e0e11cb8a05fa68e301337c54d572ec6df345b",
+          "size": 64518
+        },
+        "fresh_field_and_identity": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-fresh-world.png",
+            "sha256": "d3ea84029d85e46ff6c8319a419d13f43733852e1d3586c14016420ec3263558",
+            "size": 160835
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-fresh-identity.png",
+            "sha256": "ebe22c004b6188db1874ccb1433212ae06e639e8dc756578991f28c6865fb64e",
+            "size": 520038
+          }
+        ],
+        "fresh_process_events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-fresh-events.json",
+          "sha256": "e2b85cc20c2caf2a18ecd22ef47373718b4104759755d87ecb99b06d46fe97da",
+          "size": 363
+        }
+      },
+      "cli_ds_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/early-return-dry.json",
+            "sha256": "53675d9c6023cbb21f3bf8a7b931a4b6116cdfde9e0aa38356a17f4d37f47d80",
+            "size": 452422
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/early-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/early-export.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/early-return-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/early-return-write.json",
+            "sha256": "e5c5470db6e8b66e0ca7f20a2cb13cef1ff42dadf050e030befa0ff7d3dda7e8",
+            "size": 1291
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/early-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/early-export.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/early-returned.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/early-return-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/early-returned.sav.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-returned.sav",
+          "sha256": "5028be3bb6ef60a42f23954ee4e89ee967f94ae9ba0a80a5aecc13c03eb72fff",
+          "size": 65536
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-export.saveconv.sidecar.json",
+          "sha256": "870ced7ff6565113bba9e7c8bb324bf4eff8b92ac0cf42348c5894792a2ebcce",
+          "size": 37517
+        }
+      },
+      "native_ds": {
+        "initial": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-ds/comparisons/boot-0-vs-5028be3bb6ef-slot1.json",
+            "sha256": "9161e92afa04ccf6799e7e561cf8af5860af562a88d480107d88ae92fd25c099",
+            "size": 6735
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        },
+        "saved": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-ds/frozen/early-played.sav",
+          "sha256": "5daa1f65c9c13b8ffbea21bd86b3a11137fcdd58794e45b2c7e6979091dbc7d8",
+          "size": 65536
+        },
+        "saved_state": {
+          "counter": "03",
+          "map": "1F0",
+          "save_count": 2,
+          "gold": 600,
+          "timer_seconds": 623,
+          "cycle_1cf": "00",
+          "cycle_1fb": "00"
+        },
+        "fresh": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-ds-fresh/comparisons/boot-0-vs-5daa1f65c9c1-slot1.json",
+            "sha256": "5c17fb146c29fde60287ad02e10f394fe40ee7aba6e83e1d75ad3553498e0bcd",
+            "size": 6819
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        }
+      },
+      "cli_played_steam_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/early-played-dry.json",
+            "sha256": "c67579420a4a06b94fd5df5c17c478bc53fbd5c193f1a651ea640acefd782e5f",
+            "size": 419092
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/early-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/early-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/early-returned.sav.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/early-played-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/early-played-write.json",
+            "sha256": "1f2397752927f88449852d3dc1f7186452503e9fa72d4497951807816df10b8f",
+            "size": 1472
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/early-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/early-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/early-returned.sav.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/early-played-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/early-played-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/early-played-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-played-export/save_00.bin",
+          "sha256": "0d629cc231a10a3b23e660abd77d4eacdbf4a6661813aab0a8dd96756666129c",
+          "size": 7896
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-returned.sav.saveconv.sidecar.json",
+          "sha256": "7fb51e758f60e2577ecfa8076e82bb3acbf6342b79e1cea6ced06681679d4282",
+          "size": 37549
+        }
+      },
+      "final_native_steam_load": {
+        "passed": true,
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-played-field.png",
+            "sha256": "b446cb67f64a05b53b21c6911198321e907b36718f1292b9cbfb3acb8d9f8e50",
+            "size": 139765
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/early-played-identity.png",
+            "sha256": "22b3f84d75cbdb5cadc46ff2cd544d9b97ee762c43d3bcbd7fcbc4fdb937ff27",
+            "size": 519925
+          }
+        ],
+        "install": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-played-final-install.json",
+          "sha256": "aa4e9bd96b9f2ce145be7fb52509b1665697a9f8c43521e2f7141f65e6e56a2d",
+          "size": 463
+        },
+        "events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/early-played-final-events.json",
+          "sha256": "edf13f4d5345a7aaafac0afe48a149fd6285f8f3289b0c719c8e7413e2ebdb32",
+          "size": 363
+        }
+      }
+    },
+    {
+      "id": "mid",
+      "status": "pass_with_documented_loader_differences",
+      "source": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/mid.sav",
+        "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "size": 65536
+      },
+      "source_slot": 1,
+      "steam_manual_slot": 1,
+      "source_state": {
+        "counter": "6C",
+        "map": "1F0",
+        "save_count": 34,
+        "gold": 11182,
+        "timer_seconds": 21446,
+        "cycle_1cf": "00",
+        "cycle_1fb": "00"
+      },
+      "cli_forward": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/mid-dry.json",
+            "sha256": "765e563df29e3abe164d5e86ab19a2c69adab5b473bf280954623b8978110e59",
+            "size": 417526
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/mid.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/mid-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/mid-write.json",
+            "sha256": "9dcb9b7db39e597271eddbab5a7789b0d2ec18ad9d4192acba39551923374076",
+            "size": 1221
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/mid.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/mid-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/mid-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/mid-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        }
+      },
+      "folder_export": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-export/save_00.bin",
+        "sha256": "11c2698cf0c801d3b873bf679b179bbd975a9b8efcb6e7be51237b3cacf40b49",
+        "size": 7896
+      },
+      "native_steam": {
+        "consumer": "Melchior offers Masamune repair when Dreamstone is found, both ports.",
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-story-dialogue.png",
+            "sha256": "3e99b6fb9cc2188ae12c82a4695bc15b46ad3550c73026994cd58a9d7ef65dbf",
+            "size": 189855
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds2/screenshots/0002-game-261028-082056.png",
+            "sha256": "0d4c866f7841f73194dadce25d43f3cbad5416164d8af528198afe25e2984503",
+            "size": 40528
+          }
+        ],
+        "save_snapshot": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snapshots/mid-native-saved.tar.gz",
+          "sha256": "2ed292a6b0513460ca087715324a98566628ed215e23126b94b89094db919698",
+          "size": 64516
+        },
+        "fresh_field_and_identity": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-fresh-world.png",
+            "sha256": "ac6342e7e04f13bae9fc155f36e0c3028a89b695788a9356d3d2c1df72f11593",
+            "size": 117823
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-fresh-identity.png",
+            "sha256": "29e8c16f6b2a17f3a4c5b95c9c0ab3917ed89ca15dc1148da443fb3f254c0ac0",
+            "size": 538867
+          }
+        ],
+        "fresh_process_events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-fresh-events.json",
+          "sha256": "bad2cf4adbde91360974e198fd69ade96365fb0f84dc5f1aeafb7d100f0c84f3",
+          "size": 365
+        }
+      },
+      "cli_ds_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/mid-return-dry.json",
+            "sha256": "a2493ef6fdcc60bad545f18ca04cf3e20d8804cdddd8ea25085e5d7ae23d93df",
+            "size": 452636
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/mid-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/mid.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/mid-export.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/mid-return-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/mid-return-write.json",
+            "sha256": "868f24320ecc63289c0b3ae9fe2f30940c1dad984143e3bfde450d4c25ff518b",
+            "size": 1277
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/mid-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/mid.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/mid-export.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/mid-returned.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/mid-return-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/mid-returned.sav.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-returned.sav",
+          "sha256": "d9142f0cd435d3c091010cf7d3861d1045677094d7ccc880995708d9d2a7e2d2",
+          "size": 65536
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-export.saveconv.sidecar.json",
+          "sha256": "d64d384941418519e42db85155b52de84b2f8e86ab03a55e168e970d57aaddef",
+          "size": 37528
+        }
+      },
+      "native_ds": {
+        "initial": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds2/comparisons/boot-0-vs-d9142f0cd435-slot1.json",
+            "sha256": "d3decdc76767d796731200a57a4e502d2197240619369135e47c68ce61959f7d",
+            "size": 6721
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        },
+        "saved": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds2/frozen/mid-played.sav",
+          "sha256": "23229d79761757cd349a45c588f8bd3cf106a60082d6410521d9c13c1e3a195d",
+          "size": 65536
+        },
+        "saved_state": {
+          "counter": "6C",
+          "map": "1F0",
+          "save_count": 35,
+          "gold": 11182,
+          "timer_seconds": 21677,
+          "cycle_1cf": "00",
+          "cycle_1fb": "00"
+        },
+        "fresh": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds-fresh/comparisons/boot-0-vs-23229d797617-slot1.json",
+            "sha256": "35c19566371a2e1c1d075dcb4ca60fe20b63909cb0556d99fc5cba5e2d64cc36",
+            "size": 6791
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        }
+      },
+      "cli_played_steam_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/mid-played-dry.json",
+            "sha256": "51b1b4418605793f9a1935bdbfdae3cd5dceab93e6e08128f2f11c8b93c7fb8d",
+            "size": 419302
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/mid-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/mid-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/mid-returned.sav.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/mid-played-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/mid-played-write.json",
+            "sha256": "09da09345594febc87e7300761e52ea9792b4a757bb6a4a3952fede57cc1019f",
+            "size": 1458
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/mid-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/mid-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/mid-returned.sav.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/mid-played-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/mid-played-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/mid-played-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-played-export/save_00.bin",
+          "sha256": "fd24ccbdc8cee7b6c0aa24b47a9024f7ed3733a714ed9d9a611083d8785d2329",
+          "size": 7896
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-returned.sav.saveconv.sidecar.json",
+          "sha256": "d0775bc462a24e152262d8c6644a31af9a81567465eefac9c4a4f13941af59e0",
+          "size": 37561
+        }
+      },
+      "final_native_steam_load": {
+        "passed": true,
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-played-field.png",
+            "sha256": "dec62676339b3b073dcd6535bc3f65c0ada500762b829c10a65a4fdf0ca4cc44",
+            "size": 120544
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/mid-played-identity.png",
+            "sha256": "9b8a9174d5459d844398095fd8c200dc390160ef3959bf25aad7f8560d32806f",
+            "size": 538839
+          }
+        ],
+        "install": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-played-final-install.json",
+          "sha256": "7ff9378f871fd63b4bdc4a51a2f9b398e0b5c4a1352498a604c331e15070e966",
+          "size": 459
+        },
+        "events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/mid-played-final-events.json",
+          "sha256": "645e15a3c8f6595279662a157d89edb3cab2656cee7f02964ed5441954b34af2",
+          "size": 365
+        }
+      }
+    },
+    {
+      "id": "late",
+      "status": "pass_with_documented_loader_differences",
+      "source": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/late.sav",
+        "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "size": 65536
+      },
+      "source_slot": 1,
+      "steam_manual_slot": 1,
+      "source_state": {
+        "counter": "D3",
+        "map": "1F6",
+        "save_count": 99,
+        "gold": 47233,
+        "timer_seconds": 47880,
+        "cycle_1cf": "00",
+        "cycle_1fb": "00"
+      },
+      "cli_forward": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/late-dry.json",
+            "sha256": "285ec301bfb0f2b043fa4ce390523b2156f00e46e8af3d43bc9ea9782bb22924",
+            "size": 417690
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/late.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/late-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/late-write.json",
+            "sha256": "5d0da1d534612f639ebf4121ad2f4bb27e1a5dc8c134cd87f90efe086d0ab4b3",
+            "size": 1226
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/late.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/late-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/late-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/late-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        }
+      },
+      "folder_export": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-export/save_00.bin",
+        "sha256": "d4a439e848dc5f9460d29788de4cd0b13f2571807255e51a4b0f8e64c6c8d761",
+        "size": 7896
+      },
+      "native_steam": {
+        "consumer": "Last Village Commons post-D2 North Cape clue, both ports.",
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-clue-key.png",
+            "sha256": "e99e95aff0295ea8510b97f55b86f080dc9f83e6c41f41a10d7ebefb0b180f46",
+            "size": 183019
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-ds/screenshots/0002-game-261028-082705.png",
+            "sha256": "fa61f0bcfc9b82c37f7ac993d640fe4f337a221bbfb34fc00a22710a0c1341c1",
+            "size": 48214
+          }
+        ],
+        "save_snapshot": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snapshots/late-native-saved.tar.gz",
+          "sha256": "703dc7b52b59f4ab00a3e508172baddb82737d0789786e31d72d53840cdc260b",
+          "size": 64518
+        },
+        "fresh_field_and_identity": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-fresh-world.png",
+            "sha256": "af746920a28b11a274adee311cffd2a4b9c82a6cb7eb1693c69d9aff48da9870",
+            "size": 69796
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-fresh-identity.png",
+            "sha256": "d8f5004c085a097a720e48a48e1b4cee457766d280229776cf76d52d2313e197",
+            "size": 551140
+          }
+        ],
+        "fresh_process_events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-fresh-events.json",
+          "sha256": "e43ca2fd69ca4a92f42d7b152ce64995623888a93666c042eb970d1e69d26027",
+          "size": 372
+        }
+      },
+      "cli_ds_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/late-return-dry.json",
+            "sha256": "bdca71edfa5bf2b4d17237ac4b55f763033ed54b35e313d5766e5cbd1de31710",
+            "size": 452802
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/late-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/late.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/late-export.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/late-return-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/late-return-write.json",
+            "sha256": "288051aa45557c6049aceb9efb03ceedc597bd9cf6bf47003bbbab5135850c05",
+            "size": 1284
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/late-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/late.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/late-export.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/late-returned.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/late-return-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/late-returned.sav.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-returned.sav",
+          "sha256": "602683106a315cfd6dc12678f3be627b7b4255837fe49793a3de5f4ee51b9183",
+          "size": 65536
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-export.saveconv.sidecar.json",
+          "sha256": "648c09a22ad1b29628ca6687b65c71553469ade0aea76abf0e83eb17d8129194",
+          "size": 37533
+        }
+      },
+      "native_ds": {
+        "initial": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-ds/comparisons/boot-1-vs-602683106a31-slot1.json",
+            "sha256": "47922a07e3a221df54b5e9c3df2fd74f08121049d31f10b65330e64902670411",
+            "size": 6721
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        },
+        "saved": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-ds/frozen/late-played.sav",
+          "sha256": "04d62fe7b71544dc9a94cf9e4e0c9a02f49d2e577683b030e899762ab5ad82bf",
+          "size": 65536
+        },
+        "saved_state": {
+          "counter": "D3",
+          "map": "1F6",
+          "save_count": 99,
+          "gold": 47233,
+          "timer_seconds": 48172,
+          "cycle_1cf": "00",
+          "cycle_1fb": "00"
+        },
+        "fresh": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-ds-fresh/comparisons/boot-1-vs-04d62fe7b715-slot1.json",
+            "sha256": "9e0798f158bae67d904a8543f15dba0fe07a3994409114985400c9c606a4c70d",
+            "size": 6805
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        }
+      },
+      "cli_played_steam_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/late-played-dry.json",
+            "sha256": "94d9a2d50cccb1bd48e70fb8690b1ddc5e79a5972651ad8f3227f443333e1352",
+            "size": 419468
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/late-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/late-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/late-returned.sav.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/late-played-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/late-played-write.json",
+            "sha256": "671b674019673abe1f7f0f0b0ddb60df22cf1fac4258fe25adabd1eb412775ca",
+            "size": 1465
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/late-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/late-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/late-returned.sav.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/late-played-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/late-played-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/late-played-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-played-export/save_00.bin",
+          "sha256": "fa6ea5cdc3868d25382c72da46641232b1a8e0d698d28387a5a3301a83dc3eb3",
+          "size": 7896
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-returned.sav.saveconv.sidecar.json",
+          "sha256": "1ced0066f19d84607eaefcac27b8b03dfb20c2210a2daced80f374894625eebd",
+          "size": 37566
+        }
+      },
+      "final_native_steam_load": {
+        "passed": true,
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-played-field.png",
+            "sha256": "832de50d6ceaefd69fd4bdad76173092c1ca4081beda41e210db951e03c3c651",
+            "size": 70564
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/late-played-identity.png",
+            "sha256": "d8f5004c085a097a720e48a48e1b4cee457766d280229776cf76d52d2313e197",
+            "size": 551140
+          }
+        ],
+        "install": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-played-final-install.json",
+          "sha256": "c3a057b603b2a4a9c04b8ce047d588a75e0ab9436d9b1c3979026c2cc74fa17c",
+          "size": 461
+        },
+        "events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/late-played-final-events.json",
+          "sha256": "fe2b698da194fc93c371f998400f72f77a31c987822d017f23b2c68b21ae6b15",
+          "size": 372
+        }
+      }
+    },
+    {
+      "id": "cf",
+      "status": "pass_with_documented_loader_differences",
+      "source": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/cf.sav",
+        "sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+        "size": 65536
+      },
+      "source_slot": 1,
+      "steam_manual_slot": 1,
+      "source_state": {
+        "counter": "CF",
+        "map": "173",
+        "save_count": 99,
+        "gold": 0,
+        "timer_seconds": 46017,
+        "cycle_1cf": "80",
+        "cycle_1fb": "00"
+      },
+      "cli_forward": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/cf-dry.json",
+            "sha256": "4f7a4b5b86edccf61988de9972da6500eaedb3698618b846b62f751c51d2e179",
+            "size": 418895
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/cf.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/cf-template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/cf-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/cf-write.json",
+            "sha256": "3dd18f6d1f6954790595fb1591d4c67e01bd25789eb4971df498a5e183c0da9a",
+            "size": 1219
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/cf.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/cf-template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/cf-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/cf-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/cf-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        }
+      },
+      "folder_export": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-export/save_00.bin",
+        "sha256": "53dd2ef1612ca05f89c576f308a7eb05607a80dc1688034c10109c7f8ae84349",
+        "size": 7896
+      },
+      "native_steam": {
+        "consumer": "Steam exterior/cloud sequence and cell duct hint set B3 bit40; DS enters duct178 and returns to cell. Confiscation remains active.",
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-upper-room.png",
+            "sha256": "b9691363dbdce8bc935c976a1f5fbdabc9955f15c2f06ed7dc7a760730852bb1",
+            "size": 158885
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-hint-set.png",
+            "sha256": "c41e5522d3f2d638b4886519ea98f61fda2075eef177c5ea46e14f5d6aa52d0b",
+            "size": 145127
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-ds/screenshots/0000-game-261028-083536.png",
+            "sha256": "1a5d6c0eb6c4474f0f45e4592f94afcea12c12fc24e1fd0993387624c37a24e5",
+            "size": 28424
+          }
+        ],
+        "save_snapshot": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snapshots/cf-native-saved.tar.gz",
+          "sha256": "ac472ea28cf679c84346e7b7ea61d7fd13bb6e681b0fbd732f232be5690eb962",
+          "size": 64522
+        },
+        "fresh_field_and_identity": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-fresh-cell.png",
+            "sha256": "d4e006ceec784715b3ac1033d46d9897cb7aabb2eba6809f8b50de70029d8a70",
+            "size": 23832
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-fresh-identity.png",
+            "sha256": "c6d1f5e5ee00b3450040ae713704e4b8890dfd01648d3869df435c9a0e6accf7",
+            "size": 546251
+          }
+        ],
+        "fresh_process_events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-fresh-events.json",
+          "sha256": "687ce3a15157bc9063c0cdfff9018e211bfbe5538704bafdbf2fe7a16e48ec8f",
+          "size": 370
+        }
+      },
+      "cli_ds_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/cf-return-dry.json",
+            "sha256": "946b64f7c9c38f6e81a44640a7bcfc93d96b63822941e0482b9fe1310a9bb4ee",
+            "size": 453970
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/cf-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/cf.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/cf-export.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/cf-return-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/cf-return-write.json",
+            "sha256": "d5aab0c135a54503fac92a5b68d6cf7b121909ce5cfd44c86a2ec62626274d6e",
+            "size": 1270
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/cf-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/cf.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/cf-export.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/cf-returned.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/cf-return-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/cf-returned.sav.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-returned.sav",
+          "sha256": "1f26f5cef6197de85c3701d729b39a9068924880756acf729e86398c0f661126",
+          "size": 65536
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-export.saveconv.sidecar.json",
+          "sha256": "7c060c7098bc1d2b3fd93d95fe83911e963ebb8c18458c93d739479d35d31f8a",
+          "size": 37533
+        }
+      },
+      "native_ds": {
+        "initial": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-ds/comparisons/boot-1-vs-1f26f5cef619-slot1.json",
+            "sha256": "f38856f853e99edbfe10cda6ff87861f826ccf280f5232d22caf89799f332f07",
+            "size": 7101
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "locals": [
+              {
+                "offset": 52,
+                "saved": 0,
+                "runtime": 2
+              }
+            ],
+            "location_tertiary": [
+              {
+                "offset": 2,
+                "saved": 25,
+                "runtime": 21
+              },
+              {
+                "offset": 3,
+                "saved": 4,
+                "runtime": 10
+              },
+              {
+                "offset": 4,
+                "saved": 0,
+                "runtime": 2
+              }
+            ],
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        },
+        "saved": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-ds/frozen/cf-played.sav",
+          "sha256": "575e8d82fa150725d7307660cff7dfe57471ddc7dccd86348c0671bd7bfd862e",
+          "size": 65536
+        },
+        "saved_state": {
+          "counter": "CF",
+          "map": "173",
+          "save_count": 99,
+          "gold": 0,
+          "timer_seconds": 46513,
+          "cycle_1cf": "80",
+          "cycle_1fb": "00"
+        },
+        "fresh": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-ds-fresh/comparisons/boot-1-vs-575e8d82fa15-slot1.json",
+            "sha256": "e5472a8f28d9d72642a09fa818fc0dad012c4d9aaca940b582e8f736cd47feb5",
+            "size": 7456
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "locals": [
+              {
+                "offset": 40,
+                "saved": 1,
+                "runtime": 0
+              },
+              {
+                "offset": 42,
+                "saved": 1,
+                "runtime": 0
+              },
+              {
+                "offset": 48,
+                "saved": 1,
+                "runtime": 0
+              },
+              {
+                "offset": 510,
+                "saved": 3,
+                "runtime": 0
+              }
+            ],
+            "location_tertiary": [
+              {
+                "offset": 2,
+                "saved": 22,
+                "runtime": 21
+              },
+              {
+                "offset": 3,
+                "saved": 4,
+                "runtime": 10
+              },
+              {
+                "offset": 4,
+                "saved": 1,
+                "runtime": 2
+              }
+            ],
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        }
+      },
+      "cli_played_steam_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/cf-played-dry.json",
+            "sha256": "55f2544e592cb99d82bdb148c06a345f747eb18ddab64320eeaf2e33fbb4c068",
+            "size": 420668
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/cf-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/cf-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/cf-returned.sav.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/cf-played-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/cf-played-write.json",
+            "sha256": "cb21e26ca2b245b4f91e6766c51cbcf706a52fe6e6926886a87613a39362e2a1",
+            "size": 1451
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/cf-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/cf-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/cf-returned.sav.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/cf-played-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/cf-played-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/cf-played-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-played-export/save_00.bin",
+          "sha256": "f56b8228e950fb225731b70df5525a4d8ebfe293793fd23261e1c69f369bfb37",
+          "size": 7896
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-returned.sav.saveconv.sidecar.json",
+          "sha256": "5b7817828fe39ae236afbda389cc5a5d2cb4dca3752437116b4dc21d456b607a",
+          "size": 37566
+        }
+      },
+      "final_native_steam_load": {
+        "passed": true,
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-played-field.png",
+            "sha256": "d4e006ceec784715b3ac1033d46d9897cb7aabb2eba6809f8b50de70029d8a70",
+            "size": 23832
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/cf-played-identity.png",
+            "sha256": "8f63c17bd5033b83ca87124c16c5d965b475837d57e7461af815eee4b70eae43",
+            "size": 546253
+          }
+        ],
+        "install": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-played-final-install.json",
+          "sha256": "9c194f8dc858efcac70e5fe5c70abf547277d4b004aa280b7b23db1206705a4c",
+          "size": 457
+        },
+        "events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cf-played-final-events.json",
+          "sha256": "1f9f321ac0fde03daed60a6460d8616abedd37d6cd11091b3455459bf5e68706",
+          "size": 370
+        }
+      }
+    },
+    {
+      "id": "ng",
+      "status": "pass_with_documented_loader_differences",
+      "source": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/ng.sav",
+        "sha256": "5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167",
+        "size": 65536
+      },
+      "source_slot": 1,
+      "steam_manual_slot": 1,
+      "source_state": {
+        "counter": "03",
+        "map": "1F0",
+        "save_count": 64,
+        "gold": 400,
+        "timer_seconds": 122,
+        "cycle_1cf": "10",
+        "cycle_1fb": "45"
+      },
+      "cli_forward": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/ng-dry.json",
+            "sha256": "4f44b3df89f284457998168e263ab5c6477f9967000f40f8b3f4a81d6d29bc4e",
+            "size": 417746
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/ng.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/ng-template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/ng-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/ng-write.json",
+            "sha256": "17df3d851fca2fecf6a3fbb344bce87bfe822d8676a7e6a70f04ad1419a60bd0",
+            "size": 1219
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/ng.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/ng-template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/ng-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/ng-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/ng-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+        }
+      },
+      "folder_export": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-export/save_00.bin",
+        "sha256": "b5d3df6e64d5d1bd63c956d3f9997d0336061c56d49fda60be1da94d0c26178b",
+        "size": 7896
+      },
+      "native_steam": {
+        "consumer": "Active New Game+ world movement/menu, native save and fresh reload; level53 Crono at counter03.",
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-fresh-identity.png",
+            "sha256": "d91044da5096b27ca8f01aff349fa4b722fba884c4bbd2ef5f50356b73e7e97c",
+            "size": 521344
+          }
+        ],
+        "save_snapshot": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snapshots/ng-native-saved.tar.gz",
+          "sha256": "fb20f0fe99968d65f00e1a63a6bf71e4bb05de69b9cdb2ab365e6ad81e85af87",
+          "size": 64501
+        },
+        "fresh_field_and_identity": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-fresh-world.png",
+            "sha256": "94d0664215b97bbe4f46f8029cb148b9732b8184a501e8d8a47f1ab6b56a92cb",
+            "size": 158214
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-fresh-identity.png",
+            "sha256": "d91044da5096b27ca8f01aff349fa4b722fba884c4bbd2ef5f50356b73e7e97c",
+            "size": 521344
+          }
+        ],
+        "fresh_process_events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-fresh-events.json",
+          "sha256": "da7ed1e53dde7c3b5650b7277ef00c0ec1e337175627ef3b4560efce9b7c369f",
+          "size": 365
+        }
+      },
+      "cli_ds_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/ng-return-dry.json",
+            "sha256": "5da96669e01e2c2a6061ea54ab98116e35c80cc0cf184b1219647a3bad7aeea0",
+            "size": 453094
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/ng-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/ng.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/ng-export.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/ng-return-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/ng-return-write.json",
+            "sha256": "d7916925be4b2c3b836fa2ae3b8cbea09988a4aafcdf4b83014e69c4373f21cd",
+            "size": 1270
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/ng-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/ng.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/ng-export.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/ng-returned.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/ng-return-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/ng-returned.sav.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-returned.sav",
+          "sha256": "0681b5603b9c3729aa546e628953ba172aa0e5c7ee4145ea7c0cebe5c78c61fb",
+          "size": 65536
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-export.saveconv.sidecar.json",
+          "sha256": "ee065820e338a2f6c300fc84a2d9425bdfa4e7201b0e4723e1d8c53a8a743bb4",
+          "size": 37538
+        }
+      },
+      "native_ds": {
+        "initial": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-ds/comparisons/boot-0-vs-0681b5603b9c-slot1.json",
+            "sha256": "82cb5b4c204dc636b8d6919a2abdcb122ae0f66bda5d7ccbbc6cf866eeff2b71",
+            "size": 6693
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        },
+        "saved": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-ds/frozen/ng-played.sav",
+          "sha256": "7c9a4ff0fa9d819c007391135b8a6b5f0144b2c5ba5325bb475ab7140f9674ea",
+          "size": 65536
+        },
+        "saved_state": {
+          "counter": "03",
+          "map": "1F0",
+          "save_count": 65,
+          "gold": 400,
+          "timer_seconds": 204,
+          "cycle_1cf": "10",
+          "cycle_1fb": "45"
+        },
+        "fresh": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-ds-fresh/comparisons/boot-0-vs-7c9a4ff0fa9d-slot1.json",
+            "sha256": "dc3f2fcb1241936b947f0924f6e9736b8b9ae72b8619fde90006a322945288c9",
+            "size": 6777
+          },
+          "raw_harness_passed": false,
+          "qualified_load": true,
+          "differences": {
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Established eight DS character clears; CF additionally has recorded facing/scratch-local clears and tertiary refresh. No unclassified residuals."
+        }
+      },
+      "cli_played_steam_return": {
+        "dry_run": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/ng-played-dry.json",
+            "sha256": "de76c3bcd64fbf65c59cd936725ce76ddaca4b73b7371959c1188be02cd741b3",
+            "size": 419517
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/ng-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/ng-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/ng-returned.sav.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/ng-played-dry.report.json",
+          "exit": 0,
+          "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "write": {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/ng-played-write.json",
+            "sha256": "447b203e3c788a9f15fef4795b17176925b433450a36d5a18463eff642c7fb79",
+            "size": 1451
+          },
+          "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/ng-played.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/ng-native-saved --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/ng-returned.sav.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/ng-played-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/ng-played-write.report.json",
+          "exit": 0,
+          "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/ng-played-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\nwarning: Played return restores names/history, Arena and port flags; opaque bytes stay local\n"
+        },
+        "output": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-played-export/save_00.bin",
+          "sha256": "6ff9cab11b5b3bf3f10ea286767439c754dae971b917889b922c091b39c44340",
+          "size": 7896
+        },
+        "explicit_sidecar": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-returned.sav.saveconv.sidecar.json",
+          "sha256": "985916a93e14f30d180f4a80db02b2b6d6505171955599f731807fcb06c459b9",
+          "size": 37571
+        }
+      },
+      "final_native_steam_load": {
+        "passed": true,
+        "proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-played-field.png",
+            "sha256": "dc91f4e8a5d290a7190d259029e20aabc35d74e120365a9284ace07c0e299c02",
+            "size": 159235
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/ng-played-identity.png",
+            "sha256": "c5a02d3d935dd2844cbf0b30b4a14ed00345e7349e98d2a2514b4ce440c3cdfe",
+            "size": 521341
+          }
+        ],
+        "install": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-played-final-install.json",
+          "sha256": "98d1215e8f83e41f8b413746d7c71e6a42e685c7d2a40ac2ffdb8b9eb79064ea",
+          "size": 457
+        },
+        "events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/ng-played-final-events.json",
+          "sha256": "ca5920dc199d35f431566dadb29ab027ad0b84bdf83edf89d66e14c78d5b06b3",
+          "size": 365
+        }
+      }
+    },
+    {
+      "id": "arena",
+      "status": "blocked_at_played_cli_return",
+      "source": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/arena.sav",
+        "sha256": "b68fefe2b90ceb6e48114807c876cb327ded3eae01ba32d150011ce12f511c56",
+        "size": 65536
+      },
+      "forward_dry": {
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/arena-dry.json",
+          "sha256": "e466d81ea292ebebac0f1aec51fc1354a88eda02f4519d3c345167df914b498a",
+          "size": 419458
+        },
+        "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/arena.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/arena-dry.report.json",
+        "exit": 0,
+        "stderr": "warning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+      },
+      "forward_write": {
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/arena-write.json",
+          "sha256": "a20d78a1d00c69745bc24b6116a33de748b6a4a73372ce909105827105f6d569",
+          "size": 1231
+        },
+        "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/arena.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/arena-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/arena-write.report.json",
+        "exit": 0,
+        "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/arena-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+      },
+      "losses": [
+        {
+          "field": "native.inventory.arena.4015",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        },
+        {
+          "field": "native.inventory.arena.4016",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        },
+        {
+          "field": "native.inventory.arena.4017",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        },
+        {
+          "field": "native.inventory.arena.4018",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        },
+        {
+          "field": "native.inventory.arena.4019",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        },
+        {
+          "field": "native.inventory.arena.401A",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        },
+        {
+          "field": "native.inventory.arena.401B",
+          "source_value": 1,
+          "written_value": 0,
+          "reason": "Arena consumable omitted from Steam; retain the bound DS return sidecar"
+        }
+      ],
+      "native_steam": {
+        "save_snapshot": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snapshots/arena-native-saved.tar.gz",
+          "sha256": "95b8f7a219031c816ffaf1d08d8deb498795f0e75427cc78471fb9e56c224931",
+          "size": 64501
+        },
+        "fresh_proof": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/arena-fresh-world.png",
+            "sha256": "aee5dd82cb8f9da80dcb0bc825dd78aa6e43c92c2676ec4465261ef5aa5b4a2a",
+            "size": 164393
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-e2e/arena-fresh-identity.png",
+            "sha256": "7c6192e495d63ac4e2b95e50d657e158dbc25da6a8969a0d1e05f64b51852987",
+            "size": 539069
+          }
+        ],
+        "events": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/arena-fresh-events.json",
+          "sha256": "61c2f013c9c400b8d93a9d8ae59cff6b0d568d6a6e0d010b91d7584fae21c136",
+          "size": 364
+        }
+      },
+      "played_return_dry": {
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/arena-return-dry.json",
+          "sha256": "10bdb95f0b8fb2e3cf673c83a235abc9582b1854024e80d9d94ae3fafb30d317",
+          "size": 816
+        },
+        "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/arena-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/arena.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/arena-export.saveconv.sidecar.json --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/arena-return-dry.report.json",
+        "exit": 2,
+        "stderr": "error: Export does not reproduce the source's planned shared values\n"
+      },
+      "played_return_write": {
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/arena-return-write.json",
+          "sha256": "dc25db72039090f44535cba9b9aa3be310878d7658bd3b7ceb19e26424633fe7",
+          "size": 881
+        },
+        "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/arena-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/arena.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/arena-export.saveconv.sidecar.json --out /home/auro/workspace/ct-m37/e2e-20261028/arena-returned.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/arena-return-write.report.json",
+        "exit": 2,
+        "stderr": "error: Export does not reproduce the source's planned shared values\n"
+      },
+      "unchanged_exact_return": {
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/arena-exact-return.json",
+          "sha256": "180c642eb2ea3d6d4cbcd3297294f6069f1547a9bfd5b94fe9709ab343ae3bbc",
+          "size": 1871
+        },
+        "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/arena-export --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/arena.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/arena-exact-return.report.json --sidecar-in /home/auro/workspace/ct-m37/e2e-20261028/arena-export.saveconv.sidecar.json",
+        "exit": 0,
+        "stderr": "warning: Original slot snapshot; restore only from the byte-identical exported logical slot\nwarning: Exact recovery sidecar supports an unchanged next export only; it cannot authorize restoration after further play\n"
+      },
+      "unbound_control_dry_run": {
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/arena-unbound-played.json",
+          "sha256": "cdeba30b29915f9d5cad687b44f1610a68c4781e947a518837509a3d1f423dc7",
+          "size": 405065
+        },
+        "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert steam-to-ds --steam /home/auro/workspace/ct-m37/e2e-20261028/arena-native-saved --steam-slot 1 --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/arena.sav --ds-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/arena-unbound-played.report.json --sidecar off",
+        "exit": 0,
+        "stderr": "warning: Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission\nwarning: DS histories, save lineage, opaque flags and unknown locals remain template-owned\n"
+      },
+      "diagnosis": {
+        "monster_record_equal": true,
+        "monster_record_sha256": "39e49567f8a727254a93effef8ae087430fc941097833745ed8165b2a9aa7dc8",
+        "source_container_sha256": "1368c67e8ee568f4b13011ef3b5f2164e7666d076ddf0d0a9d1a86d6e439ebc2",
+        "api_restore_with_capture_false": "succeeds; diagnostic only, not CLI acceptance",
+        "next_capture_error": "Export does not reproduce the source's planned shared values",
+        "normalized_projection_differences": [
+          {
+            "offset": "0x0B20",
+            "restored": 21,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B21",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B22",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B24",
+            "restored": 22,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B25",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B26",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B28",
+            "restored": 23,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B29",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B2A",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B2C",
+            "restored": 24,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B2D",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B2E",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B30",
+            "restored": 25,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B31",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B32",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B34",
+            "restored": 26,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B35",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B36",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B38",
+            "restored": 27,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B39",
+            "restored": 64,
+            "reproduced_without_restoration": 0
+          },
+          {
+            "offset": "0x0B3A",
+            "restored": 1,
+            "reproduced_without_restoration": 0
+          }
+        ],
+        "all_differences_are_restored_arena_inventory": true,
+        "training_remaining_original": 346,
+        "training_remaining_restored": 346,
+        "diagnostic_output_sha256": "b1ed7a2eef76bca1abb8df43c7870e7b1b33f0e616266f869641469c387a880f",
+        "no_diagnostic_save_written": true
+      },
+      "diagnosis_artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/arena-diagnosis.json",
+        "sha256": "7c8abdddc5a499a6868971e5f5f80ee1b520fb09c47c216797bea44e274382ef",
+        "size": 2869
+      },
+      "ds_native_and_final_steam": "not reached: CLI returned no save; no internal API bypass accepted"
+    }
+  ],
+  "folder_byte_invariants": [
+    {
+      "case": "early",
+      "input_sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+      "output_sha256": "bc485d1d9c86722026df7dfe0b104f7f5162cfc56d5c53e7638b14ac6195c117",
+      "template_manifest": {
+        "save_00.bin": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3",
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+      },
+      "output_manifest": {
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "save_00.bin": "bc485d1d9c86722026df7dfe0b104f7f5162cfc56d5c53e7638b14ac6195c117",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      },
+      "selected_changed": true,
+      "unselected_and_companions_exact": true,
+      "sidecar_beside_output": true,
+      "sidecar_not_inside": true
+    },
+    {
+      "case": "mid",
+      "input_sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+      "output_sha256": "11c2698cf0c801d3b873bf679b179bbd975a9b8efcb6e7be51237b3cacf40b49",
+      "template_manifest": {
+        "save_00.bin": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3",
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+      },
+      "output_manifest": {
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "save_00.bin": "11c2698cf0c801d3b873bf679b179bbd975a9b8efcb6e7be51237b3cacf40b49",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      },
+      "selected_changed": true,
+      "unselected_and_companions_exact": true,
+      "sidecar_beside_output": true,
+      "sidecar_not_inside": true
+    },
+    {
+      "case": "late",
+      "input_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+      "output_sha256": "d4a439e848dc5f9460d29788de4cd0b13f2571807255e51a4b0f8e64c6c8d761",
+      "template_manifest": {
+        "save_00.bin": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3",
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+      },
+      "output_manifest": {
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "save_00.bin": "d4a439e848dc5f9460d29788de4cd0b13f2571807255e51a4b0f8e64c6c8d761",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      },
+      "selected_changed": true,
+      "unselected_and_companions_exact": true,
+      "sidecar_beside_output": true,
+      "sidecar_not_inside": true
+    },
+    {
+      "case": "cf",
+      "input_sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+      "output_sha256": "53dd2ef1612ca05f89c576f308a7eb05607a80dc1688034c10109c7f8ae84349",
+      "template_manifest": {
+        "save_00.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3",
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+      },
+      "output_manifest": {
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "save_00.bin": "53dd2ef1612ca05f89c576f308a7eb05607a80dc1688034c10109c7f8ae84349",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      },
+      "selected_changed": true,
+      "unselected_and_companions_exact": true,
+      "sidecar_beside_output": true,
+      "sidecar_not_inside": true
+    },
+    {
+      "case": "ng",
+      "input_sha256": "5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167",
+      "output_sha256": "b5d3df6e64d5d1bd63c956d3f9997d0336061c56d49fda60be1da94d0c26178b",
+      "template_manifest": {
+        "save_00.bin": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3",
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+      },
+      "output_manifest": {
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "save_00.bin": "b5d3df6e64d5d1bd63c956d3f9997d0336061c56d49fda60be1da94d0c26178b",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      },
+      "selected_changed": true,
+      "unselected_and_companions_exact": true,
+      "sidecar_beside_output": true,
+      "sidecar_not_inside": true
+    },
+    {
+      "case": "arena",
+      "input_sha256": "b68fefe2b90ceb6e48114807c876cb327ded3eae01ba32d150011ce12f511c56",
+      "output_sha256": "b964c61ad79cdaad6fa4d7c7adf55c0db85a4e75af6c6203ced714394d34bd69",
+      "template_manifest": {
+        "save_00.bin": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3",
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+      },
+      "output_manifest": {
+        "UserDefault.xml": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973",
+        "common.bin": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317",
+        "meta.bin": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2",
+        "save_00.bin": "b964c61ad79cdaad6fa4d7c7adf55c0db85a4e75af6c6203ced714394d34bd69",
+        "save_01.bin": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "save_02.bin": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c",
+        "save_03.bin": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb",
+        "save_04.bin": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "save_05.bin": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+        "save_06.bin": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea",
+        "save_20.bin": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "steam_autocloud.vdf": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      },
+      "selected_changed": true,
+      "unselected_and_companions_exact": true,
+      "sidecar_beside_output": true,
+      "sidecar_not_inside": true
+    }
+  ],
+  "two_step_snes": {
+    "source": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/inputs/late-source.srm",
+      "sha256": "b26f41cf31c11b6518f109e6264e4edd6f04097eb3b6d8b3bce3b3e6237f7d71",
+      "size": 8192
+    },
+    "ds_template": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/inputs/late.sav",
+      "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+      "size": 65536
+    },
+    "hop1": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/snes-late-ds.json",
+        "sha256": "53ded7c0056ea0a804d26242fb6b2a26779e0c248b420dc26f6ea0af574958d0",
+        "size": 1004
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert snes-to-ds --snes /home/auro/workspace/ct-m37/e2e-20261028/inputs/late-source.srm --snes-slot 1 --snes-version usa --ds-template /home/auro/workspace/ct-m37/e2e-20261028/inputs/late.sav --ds-slot 1 --out /home/auro/workspace/ct-m37/e2e-20261028/snes-late-ds.sav --json-report /home/auro/workspace/ct-m37/e2e-20261028/snes-late-ds.report.json",
+      "exit": 0,
+      "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/snes-late-ds.sav.saveconv.sidecar.json (keep it with the output)\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    "intermediate": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snes-late-ds.sav",
+      "sha256": "43303cba0dd44425acd01d355a47a7be6818a079c48dc0168efb8215c29c8d60",
+      "size": 65536
+    },
+    "automatic_first_hop_sidecar_refusal": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/snes-late-auto-sidecar-refusal.json",
+        "sha256": "10fb09c76f7fd327370b07450e1c5185a1e0e0d6c21b2ef43c51199e6cd21668",
+        "size": 705
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/snes-late-ds.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/snes-late-auto-sidecar-refusal.report.json",
+      "exit": 2,
+      "stderr": "error: Sidecar requires an internal DS/Steam conversion\n"
+    },
+    "workaround": "Copy only snes-late-ds.sav to snes-late-hop2.sav; retain the original SNES/DS sidecar at the first pathname. The second hop auto-captures its separate DS/Steam sidecar.",
+    "hop2": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/snes-late-steam.json",
+        "sha256": "558f58b7ea15e19681e06a4430f76885492b37df3e6d53ab76de858fa2e65406",
+        "size": 1249
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/snes-late-hop2.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out /home/auro/workspace/ct-m37/e2e-20261028/snes-late-export --json-report /home/auro/workspace/ct-m37/e2e-20261028/snes-late-steam.report.json",
+      "exit": 0,
+      "stderr": "restoration sidecar: /home/auro/workspace/ct-m37/e2e-20261028/snes-late-export.saveconv.sidecar.json (keep outside the Steam save folder)\nwarning: Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only\nwarning: Completed D6 field admission qualifies title NG+ startup; world D6 is separate\nwarning: DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match\nwarning: Save lineage, histories, unknown locals and clear-save generation stay template-owned\n"
+    },
+    "output": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snes-late-export/save_00.bin",
+      "sha256": "ace690d7cede184938e51ba588725a3646a3c8d0af8604302e6135f0e7b9dea4",
+      "size": 7896
+    },
+    "native_load": {
+      "proof": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/snes-route-field.png",
+          "sha256": "37f7b5310e69c7d90a3e8b89ef3d34378cd1907bc4fc97da4c0080b80536e874",
+          "size": 68092
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-e2e/snes-route-identity.png",
+          "sha256": "9918a99e660e2129efb5cbfc12dcf1b9f0c88b8c9807666d97809f8a8a04c700",
+          "size": 552484
+        }
+      ],
+      "events": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snes-route-final-events.json",
+        "sha256": "0075f77fe3eec99f89e5b6c149f2c8854e67e8cc74eb36834296ddce1aad2bb3",
+        "size": 373
+      },
+      "install": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/snes-route-final-install.json",
+        "sha256": "db265d93cb883ce206d9f294606875bdf8d0040cd872e6ee426fee6e6e1191c8",
+        "size": 458
+      }
+    },
+    "three_platform_loss_restoration": "not established"
+  },
+  "refusals": {
+    "refuse-executable-v2": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/refuse-executable-v2.json",
+        "sha256": "e42730f1cd28715c2f4d250121dd7959899552a1be4479f4957575d206fce4dc",
+        "size": 811
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe /home/auro/workspace/ct-m37/e2e-20261028/unknown.exe --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/refuse-executable-v2.report.json",
+      "exit": 2,
+      "stderr": "error: Unsupported Chrono Trigger executable; expected Steam build 11890051 (SHA-256 8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7). Unknown builds have not been proven compatible.\n"
+    },
+    "refuse-resume-v2": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/refuse-resume-v2.json",
+        "sha256": "a96e63d9c76b9c64c1307c63a490acd95a33a9a8d20cbe55c9e805de49b85c83",
+        "size": 704
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template/save_03.bin --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/refuse-resume.report.json",
+      "exit": 2,
+      "stderr": "error: --steam-slot 1 requires save_00.bin, not save_03.bin\n"
+    },
+    "refuse-live-output-v2": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/refuse-live-output-v2.json",
+        "sha256": "b0b9cac594f2c141c2a95e149ac50278c3ca84a15be24fc847505638c9cab9d0",
+        "size": 958
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --out '/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/new-output' --json-report /home/auro/workspace/ct-m37/e2e-20261028/refuse-live-output.report.json",
+      "exit": 2,
+      "stderr": "error: Output paths must be outside Steam save folders: /home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/new-output\n"
+    },
+    "refuse-source51": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/refuse-source51.json",
+        "sha256": "aee41bcbe9469d23477969e7e9e040a70f4251edc7493dcd5ad6414018994cb6",
+        "size": 719
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/unsupported51.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/refuse-source51.report.json",
+      "exit": 2,
+      "stderr": "error: Steam experiment requires early first-cycle or sampled campaign state\n"
+    },
+    "refuse-template-story": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/refuse-template-story.json",
+        "sha256": "87607a447c5c93a310f9aba9297892bd7a5645d489fb3f90b3b0f457a94c0d1b",
+        "size": 723
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/early.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/scope-template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/refuse-template-story.report.json",
+      "exit": 2,
+      "stderr": "error: Steam experiment requires early first-cycle or sampled campaign state\n"
+    },
+    "refuse-incompatible-source-v2": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/refuse-incompatible-source-v2.json",
+        "sha256": "73d1b7967aebf15ee63fd871c9371dbd32b93a3f7a83fb0c2cd1efd9ef605e7a",
+        "size": 745
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/bad-scope.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/refuse-incompatible-source-v2.report.json",
+      "exit": 2,
+      "stderr": "error: Field-save locals differ; their transport is not owned (map 194; words 6, 8, 11, 255)\n"
+    }
+  },
+  "findings": [
+    {
+      "id": "E2E-1",
+      "priority": "P1",
+      "title": "Played Arena return fails when CLI captures the next sidecar",
+      "reproduction_commands": [
+        "arena-write",
+        "arena-return-dry",
+        "arena-return-write"
+      ],
+      "expected": "Restore source Arena consumables and frozen training through the bound sidecar; write returned DS save.",
+      "actual": "Exit2 before output, Export does not reproduce the source's planned shared values.",
+      "code_evidence": [
+        "src/saveconv/games/chrono_trigger/directions/steam.py:74",
+        "src/saveconv/games/chrono_trigger/steam_played_return.py:148",
+        "src/saveconv/games/chrono_trigger/steam_played_return.py:116"
+      ],
+      "mechanism": "After restore_played_return, execute captures a new played sidecar. Its ordinary Steam\u2192DS reproduction removes the restored Arena items; normalized projection retains their 21 bytes and rejects them.",
+      "diagnosis_artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/arena-diagnosis.json",
+        "sha256": "7c8abdddc5a499a6868971e5f5f80ee1b520fb09c47c216797bea44e274382ef",
+        "size": 2869
+      },
+      "recommendation": "CLEAN4/lead should define a reproducible next-sidecar baseline or explicit exact-only contract after played Arena restoration; retain identity and loss safeguards."
+    },
+    {
+      "id": "E2E-2",
+      "priority": "P2",
+      "title": "Two-step SNES route auto-discovers incompatible first-hop sidecar",
+      "reproduction_command": "snes-late-auto-sidecar-refusal",
+      "actual": "Exit2: Sidecar requires an internal DS/Steam conversion.",
+      "documentation_location": "README.md, Experimental Steam CLI, final paragraph; operator-guide.md, three-platform travel paragraph",
+      "exact_text_to_add": "Before the DS\u2192Steam hop, copy only the intermediate DS save to a fresh pathname with no adjacent SNES/DS sidecar. Keep the original intermediate save and its sidecar for the SNES return. The Steam hop writes its own DS/Steam sidecar. Sidecars belong to one platform pair; do not pass a SNES/DS sidecar to a Steam command. Three-platform loss restoration is not guaranteed."
+    },
+    {
+      "id": "E2E-3",
+      "priority": "P3",
+      "title": "Successful scope warning omits admitted CF and Arena",
+      "actual": "Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only",
+      "exact_text_to_use": "Experimental DS/Steam: sampled fields, qualified worlds, C3, bounded CF cell, NG+ and saved Arena training; all independent admission guards still apply."
+    },
+    {
+      "id": "E2E-4",
+      "priority": "documentation clarification",
+      "title": "Brief requires a different offline import procedure than the guide",
+      "documentation_location": "operator-guide.md, Locate and import, steps2/5/6 and recovery",
+      "actual": "Guide requires Cloud OFF and exiting Steam; brief requires leaving Cloud ON and never closing/restarting client. Followed explicit task override.",
+      "exact_text_proposed_for_owner_review": "The recorded herb-only offline test exception leaves per-game Cloud ON while Steam is already OFFLINE and the client stays running. Close only Chrono Trigger, back up the complete actual save folder, replace only the selected populated manual slot, then explicitly Load/save/fresh-load. This exception does not establish online reconciliation, Windows or Deck acceptance. Keep the conservative Cloud-OFF procedure for general use."
+    },
+    {
+      "id": "E2E-5",
+      "priority": "P3",
+      "title": "Resume rejection names a filename mismatch without identifying Resume",
+      "actual": "--steam-slot 1 requires save_00.bin, not save_03.bin",
+      "exact_message_proposed": "save_03.bin is Resume and cannot be selected. Choose a populated manual slot; manual slots 1/2 use save_00.bin/save_01.bin and manual slot4 uses save_20.bin."
+    }
+  ],
+  "validation": [
+    {
+      "name": "ruff",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "docs"
+      ],
+      "environment": {},
+      "exit": 0,
+      "seconds": 0.07,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/t0-ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "size": 19
+      }
+    },
+    {
+      "name": "types",
+      "command": [
+        "uv",
+        "run",
+        "basedpyright"
+      ],
+      "environment": {},
+      "exit": 0,
+      "seconds": 3.49,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/t0-types.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c",
+        "size": 30
+      }
+    },
+    {
+      "name": "complexity",
+      "command": [
+        "uv",
+        "run",
+        "xenon",
+        "--max-absolute",
+        "C",
+        "--max-modules",
+        "B",
+        "--max-average",
+        "A",
+        "src",
+        "tests"
+      ],
+      "environment": {},
+      "exit": 0,
+      "seconds": 0.57,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/t0-complexity.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    {
+      "name": "private",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "environment": {
+        "SAVECONV_LOCAL_DATA": "/Users/auro/code/chrono_trigger_transfer/local-data",
+        "COVERAGE_FILE": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/.coverage-private"
+      },
+      "exit": 0,
+      "seconds": 136.3,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/t0-private.log",
+        "sha256": "b6aa7f2d63b3e5344748c332865f0cf1ab1aa8896e4ba0319c7b90fa19cd4f16",
+        "size": 21988
+      },
+      "passed": 4623,
+      "skipped": 5,
+      "line_and_branch_coverage_percent": 100
+    },
+    {
+      "name": "absent",
+      "command": [
+        "uv",
+        "run",
+        "pytest",
+        "-q"
+      ],
+      "environment": {
+        "SAVECONV_LOCAL_DATA": "/nonexistent",
+        "COVERAGE_FILE": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/.coverage-absent"
+      },
+      "exit": 0,
+      "seconds": 89.07,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/t0-absent.log",
+        "sha256": "27dfbcbabe97ea496058723c73fd626552c817fdfda8cfe5acad05fac9a28a8b",
+        "size": 135411
+      },
+      "passed": 3314,
+      "skipped": 1314,
+      "line_and_branch_coverage_percent": 100
+    }
+  ],
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png",
+    "visual_proof": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/cleanup-final.png",
+      "sha256": "9ad913db7b5b6050beed285d20824876b43a658459e78a1989bfffa72be798f0",
+      "size": 219587
+    },
+    "verification_retry": "Initial immediate post-kill process check failed; a fresh check proved both archive hashes identical, input/game absent and Steam alive. No second restore was needed."
+  },
+  "owned_ds_status": [
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/cf-ds",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55961
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/cf-ds-fresh",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55961
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/early-ds",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55960
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/early-ds-fresh",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55960
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/late-ds",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55962
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/late-ds-fresh",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55962
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55960
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds-fresh",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55961
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/mid-ds2",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55961
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/ng-ds",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55960
+    },
+    {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-e2e/ng-ds-fresh",
+      "status": {
+        "running": false,
+        "record": null,
+        "port_free": true
+      },
+      "port": 55960
+    }
+  ],
+  "host_tool_incident": {
+    "command": "mise where python@3.13.16",
+    "unexpected_behavior": "mise pruned older installed versions before returning Python path; no explicit prune/uninstall command requested",
+    "removed_versions": [
+      "npm:agent-browser@0.33.2",
+      "core:ruby@4.0.6",
+      "npm:vercel@58.9.1",
+      "gem:fastlane@2.237.0",
+      "github:steipete/goplaces@0.4.4",
+      "npm:skills@1.5.22",
+      "npm:linearis@2026.7.0",
+      "aqua:pypa/pipx@1.16.6",
+      "aqua:astral-sh/uv@0.12.3",
+      "aqua:aws/aws-cli@2.36.21",
+      "core:node@24.19.0",
+      "npm:@vue/typescript-plugin@3.3.9",
+      "core:python@3.14.7",
+      "core:bun@1.3.14",
+      "npm:typescript-language-server@5.3.0",
+      "core:go@1.26.5",
+      "github:steipete/gogcli@0.34.1",
+      "npm:hunkdiff@0.18.0",
+      "go:github.com/xdevplatform/xurl@1.3.1",
+      "pipx:basedpyright@1.39.9",
+      "pipx:ruff@0.16.2",
+      "vfox:mise-plugins/vfox-gcloud@580.0.0"
+    ],
+    "response": "No further mise commands; used existing absolute Python interpreter; no installation/restoration attempted."
+  },
+  "not_verified": [
+    "Arena DS gameplay/save/fresh-reload and final Steam return: blocked by E2E-1.",
+    "New title New Game+ initialization in this run; active NG+ continuation is tested.",
+    "Whole-Steam-RAM parity, every story consumer/counter, Windows or physical Steam Deck.",
+    "Online Cloud reconciliation/conflicts; Steam remained OFFLINE with Cloud ON.",
+    "End-to-end restoration of all losses across SNES/DS/Steam.",
+    "Pre-test userdata/cache was not independently snapshotted this run; final cache is retained privately and removed to the prior documented empty app-cache baseline. Only full prefix restoration is hash-proven."
+  ],
+  "publication": {
+    "pushed": false,
+    "tagged": false,
+    "published": false,
+    "deployed": false,
+    "raw_saves_or_game_bytes_tracked": false
+  },
+  "completed_ng_start_probe": {
+    "source": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/inputs/completed.sav",
+      "sha256": "358db7b0fda3d20455ade32358dda5526eae2ecd3885dd0bc3380e118cf7752f",
+      "size": 65536
+    },
+    "template": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/completed-template/save_00.bin",
+      "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+      "size": 7896
+    },
+    "dry_run": {
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-e2e/herb-final/commands/completed-dry.json",
+        "sha256": "cb054aa8f30794960cd55321d46a66f208aa353830dcfe56feadcb3668489a48",
+        "size": 737
+      },
+      "command": "/home/auro/workspace/ct-m37/e2e-20261028/venv/bin/ct-convert ds-to-steam --ds /home/auro/workspace/ct-m37/e2e-20261028/inputs/completed.sav --ds-slot 1 --steam-template /home/auro/workspace/ct-m37/e2e-20261028/completed-template --steam-slot 1 --steam-exe '/home/auro/.local/share/Steam/steamapps/common/Chrono Trigger/Chrono Trigger.exe' --dry-run --json-report /home/auro/workspace/ct-m37/e2e-20261028/completed-dry.report.json",
+      "exit": 2,
+      "stderr": "error: Field-save locals differ; their transport is not owned (map 1DA; words 13, 15, 255)\n"
+    },
+    "status": "refused by independent field-local guard; no converted output/native title startup",
+    "reason": "map1DA words13,15,255 differ; source not patched to manufacture admission"
+  }
+}

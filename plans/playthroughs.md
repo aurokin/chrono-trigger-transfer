@@ -808,3 +808,27 @@ played bound returns. Only ports55960–55969; herb offline/Cloud ON, no client
 restart or display changes. Restore the entire pre-test prefix by hashes and
 retain/copy every test save outside its live folder. Record only derived evidence;
 never push, tag, publish or deploy. Lead owns milestone/handoff updates.
+
+## STEAM-E2E — installed CLI acceptance (October 28, 2026)
+
+Question: does a wheel built from master `7b8fb711` support the documented user
+journey on offline herb with Cloud ON: DS world saves at 03, 6C and D3, the CF
+cell, bounded NG+ and Arena, native Steam play/save/fresh-load, Steam→DS native
+play/save/fresh-load, and a bound played return to Steam? Also load the real
+SNES→DS→Steam route. Use source hashes and full commands in ignored
+`pending-20261025/steam-e2e/`, herb `~/workspace/ct-m37/e2e-20261028/`; DS ports
+55960–55969. Consumers: early household/fair interaction, Melchior story dialogue,
+Last Village North Cape clue, and Blackbird cell hint/vent or gear recovery.
+Pass each stage only after an ordinary save and fresh-process reload; distinguish
+CLI refusals from native failures. Retain every session/save and restore the
+pre-test full prefix. Record exact documentation fixes without editing the guide.
+
+Answer STEAM-E2E: installed-wheel journeys at 03, 6C, D3, CF and active NG+ save
+and freshly reload in Steam and DS; bound played returns export for native Steam
+loading. Arena's native Steam leg passes, but its played CLI return refuses while
+capturing the next sidecar: the ordinary conversion omits the seven consumables
+that restoration just restored (21 differing bytes). The unchanged exact-return
+dry-run passes. The documented three-platform route also discovers the unrelated first-hop
+sidecar and refuses; a separate intermediate source pathname permits the hop.
+Final stage results, refusal reproductions and cleanup: `data/steam_e2e.json` and
+`docs/implementation/steam-e2e-validation.md`. No gates or conversion code changed.

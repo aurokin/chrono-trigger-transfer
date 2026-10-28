@@ -1,4 +1,4 @@
-"""Internal M38C entry point; deliberately absent from CLI/browser registries."""
+"""Bounded DS -> Steam entry point used by the experimental CLI, without file I/O."""
 
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.games.chrono_trigger.adapters.ds import DsSaveAdapter

@@ -92,7 +92,7 @@ class SteamPayloadWriter:
     """Apply only exact, enumerated candidate fields to the supplied slot bytes.
 
     This low-level research writer checks byte ownership, not cross-field game
-    semantics. It is deliberately unavailable to the CLI and registered profiles.
+    semantics. The experimental CLI reaches it through the gated direction planner.
     Only the separate early-story marker grants the M38C story boundaries.
     """
 

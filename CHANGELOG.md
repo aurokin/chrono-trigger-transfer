@@ -4,12 +4,17 @@
 
 - Add bounded experimental `ds-to-steam` and `steam-to-ds` CLI commands using the
   owner's hash-pinned build 11890051 executable to derive the cipher in memory.
-  Retain existing first-cycle, sampled-story and feature refusals. No Steam
+  Admit bounded early/sampled saves, qualified worlds through D6, Ocean Palace C3,
+  the idle Blackbird CF cell, NG+ and Arena training under the documented gates. No Steam
   support is added to the browser or published 1.0.0 artifacts.
 - Create fresh encrypted slot files or template-folder copies, preserving
   `meta.bin`, `common.bin`, Resume and other slots. Add dry runs, JSON gate reports,
   guarded return sidecars, and Windows/Proton/Steam Deck import/recovery guidance.
   Default-slot selection and Cloud state are preserved; no installer is added.
+- Refuse outputs/reports inside recognizable Steam save roots even in single-file
+  mode; check prospective sidecar collisions on dry runs. Check the original DS
+  template's story/vehicle admission before reverse writes and require printable
+  ASCII names of at most six characters in both directions.
 
 ## 1.0.0 — October 26, 2026
 

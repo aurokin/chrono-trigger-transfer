@@ -78,6 +78,7 @@ and dated evidence have separate homes.
 - [Steam field locals](implementation/steam-locals-validation.md): bounded coordinate rebases, complete offline refusal catalogue, retained vehicle limits and prepared Algetty consumer checks.
 - [Steam world continuation](implementation/steam-world-validation.md): archive-derived world saves, scoped admission, converted consumers, bound returns and herb restoration.
 - [Steam late continuation](implementation/steam-late2-validation.md): Last Village world admission, symmetric Arena losses, the complete counter matrix and remaining Blackbird/Death Peak qualification.
+- [Independent Steam review](implementation/steam-review-validation.md): output-root guards, original-template admission, symmetric names, dry-run sidecar checks and recorded-output replay.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

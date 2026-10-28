@@ -50,15 +50,22 @@ runs and returns. Only `Chrono Trigger.exe` SHA-256
 material stays in memory. No executable or key ships with the package.
 
 These commands retain the experimental planners' gates: first-cycle counters
-`03–21`, plus sampled `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`. Every source and
-template must also pass local/script-state, save-kind, name, equipment/stat,
-inventory, roster and vehicle checks. Unsampled/late checkpoints and NG+ remain
-closed, as do active Arena, Arena consumables and unsupported vehicle states.
+`03–21`, plus sampled `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, world-map counters
+`5D–C2`, `C4–CE`, `D0–D6`, the Ocean Palace `C3` point and the idle Blackbird
+cell `CF` point with live confiscation. Bounded NG+ startup/continuation and saved
+Arena training are admitted. For ordinary conversions, story, cycle, port-state
+and vehicle gates apply to both original inputs; field-local compatibility also
+depends on the template. Exact snapshot recovery follows the sidecar policy below.
+Transported names, equipment/stats, inventory and roster must pass their source
+checks. Arena consumables are omitted with reported losses and kept in the return
+sidecar. Other field checkpoints, active Arena and unsupported vehicles remain closed.
 A counter in the list alone does not promise admission or native qualification.
 Do not bypass a refusal by editing its counter or flags. Names must map through
 admitted printable ASCII and match each existing Steam name's UTF-8 byte length.
 Broader glyph/variable-length support is not enabled. See
 [CLI validation](steam-cli-validation.md) and the detailed linked native evidence.
+The [world](steam-world-validation.md) and [late-scope](steam-late2-validation.md)
+records supersede the earlier gate matrix's closed world/Blackbird ranges.
 
 Work with backed-up saves outside the live Steam folder. These examples first
 write only a report:
@@ -96,6 +103,10 @@ Outputs, reports and sidecars must be fresh, outside all input/output trees;
 no in-place write or new-slot installer is provided. Refusals exit 2. Planner,
 sidecar and executable refusals are included in a requested JSON report; early
 path/read/structure or write failures may have stderr only.
+The CLI also refuses writes inside any ancestor folder containing both `meta.bin`
+and `common.bin`, including in single-file mode. This conservative guard cannot
+identify every possible live save root; keep all work outside the live folder.
+When a dry run includes `--out`, it checks the prospective sidecar path too.
 
 `meta.bin`/`common.bin` are never edited. This preserves dates, global unlocks,
 options and last-selected index; Continue/default selection can still point to
@@ -116,7 +127,8 @@ flags; shared progress comes from the played source. Unchanged exports restore
 the original selected slot exactly. An exact recovery emits an **exact-only**
 sidecar for the next hop, with an explicit warning; it cannot restore after further
 play. This avoids claiming a played baseline that the existing API cannot reproduce.
-Native Arena-return qualification remains open. Three-platform travel uses a
+Bounded native Arena-return evidence is in the [gate record](steam-gates-validation.md).
+Three-platform travel uses a
 real DS save as the intermediate template, with separate sidecars for each hop;
 there is no direct SNES/Steam command or three-platform loss-restoration guarantee.
 

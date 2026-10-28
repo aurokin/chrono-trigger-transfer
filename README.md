@@ -118,8 +118,9 @@ refusals, report details and recovery after an interrupted write.
   `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, world-map counters `5D–C2`, `C4–CE`, `D0–D6`,
   the Ocean Palace point `C3`, the idle Blackbird cell point `CF` with live confiscation, a bounded
   New Game+ start from a completed save, and saved Arena training (its consumables
-  travel as reported losses and return through the sidecar), subject to save-kind,
-  local-state, vehicle, item, stat, roster and name gates on **both** saves. This
+  travel as reported losses and return through the sidecar), subject to story,
+  cycle, local-state and vehicle gates on **both** saves, plus source save-kind,
+  item, stat, roster and name checks. This
   is a planner boundary, not native qualification of every counter or route. Names
   must fit the existing individual UTF-8 byte lengths and the admitted ASCII
   mapping. Other mid/late states, unsupported vehicle transitions, active Arena
@@ -127,7 +128,8 @@ refusals, report details and recovery after an interrupted write.
   [gate matrix](docs/implementation/steam-gates-validation.md) and
   [world-save evidence](docs/implementation/steam-world-validation.md) and
   [late-scope evidence](docs/implementation/steam-late2-validation.md).
-  [Steam evidence](docs/implementation/steam-cli-validation.md) records limits.
+  [Steam evidence](docs/implementation/steam-cli-validation.md) and the
+  [independent review](docs/implementation/steam-review-validation.md) record limits.
 
 All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes
 native paired saves, automated load/save/reload and targeted play, including the

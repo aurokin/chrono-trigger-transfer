@@ -143,6 +143,14 @@ def test_refuses_unproved_name_encodings(name: str) -> None:
         convert_ds_to_steam(source(slot), template())
 
 
+@pytest.mark.parametrize("name", ["Cr\non", "Cr\ton", "Cr\x7fon", "Renamed"])
+def test_forward_names_use_the_same_printable_six_character_domain_as_reverse(name: str) -> None:
+    slot = source_slot()
+    slot[0xD08:0xD18] = encode_name(name).ljust(16, b"\0")
+    with pytest.raises(ValueError, match="printable ASCII names of at most six"):
+        convert_ds_to_steam(source(slot), template(name))
+
+
 def test_refuses_changed_individual_name_lengths_and_resource_overflow() -> None:
     with pytest.raises(ValueError, match="byte length"):
         convert_ds_to_steam(source(), template("Renamed"))
@@ -150,6 +158,13 @@ def test_refuses_changed_individual_name_lengths_and_resource_overflow() -> None
     slot[0xD4C:0xD50] = (0x1000000).to_bytes(4, "little")
     with pytest.raises(ValueError, match="in-range"):
         convert_ds_to_steam(source(slot), template())
+
+
+def test_forward_refuses_an_active_arena_steam_template() -> None:
+    target = bytearray(template())
+    target[0x401:0x403] = (0x29B).to_bytes(2, "little")
+    with pytest.raises(ValueError, match="Steam Arena location is not owned"):
+        convert_ds_to_steam(source(), bytes(target))
 
 
 def test_story_writer_requires_its_separate_marker_and_ownership() -> None:

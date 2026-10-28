@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "task": "M41-REVIEW",
+  "date": "2026-10-28",
+  "completed_at_utc": "2026-10-28T11:43:56.314881+00:00",
+  "base_commit": "1d3bdd77d7557f01f3d9b616e516a42e53848feb",
+  "branch": "t3/review-m41-brief",
+  "status": "Independent offline review complete; confirmed findings fixed and validated; lead owns milestone/release decisions",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/m41-review",
+  "scope": {
+    "code": [
+      "src/saveconv/cli_steam.py",
+      "src/saveconv/cli_steam_io.py",
+      "src/saveconv/games/chrono_trigger/adapters/steam.py",
+      "src/saveconv/games/chrono_trigger/adapters/steam_container.py",
+      "src/saveconv/games/chrono_trigger/directions/ds_to_steam_experimental.py",
+      "src/saveconv/games/chrono_trigger/directions/steam.py",
+      "src/saveconv/games/chrono_trigger/directions/steam_to_ds_experimental.py",
+      "src/saveconv/games/chrono_trigger/planners/steam_early.py",
+      "src/saveconv/games/chrono_trigger/planners/steam_to_ds.py",
+      "src/saveconv/games/chrono_trigger/steam_common.py",
+      "src/saveconv/games/chrono_trigger/steam_cycle.py",
+      "src/saveconv/games/chrono_trigger/steam_ds_layout.py",
+      "src/saveconv/games/chrono_trigger/steam_exclusive.py",
+      "src/saveconv/games/chrono_trigger/steam_field.py",
+      "src/saveconv/games/chrono_trigger/steam_layout.py",
+      "src/saveconv/games/chrono_trigger/steam_masks.py",
+      "src/saveconv/games/chrono_trigger/steam_played_return.py",
+      "src/saveconv/games/chrono_trigger/steam_serializer.py",
+      "src/saveconv/games/chrono_trigger/steam_sidecar.py",
+      "src/saveconv/games/chrono_trigger/steam_story.py",
+      "src/saveconv/games/chrono_trigger/steam_tables.py",
+      "src/saveconv/games/chrono_trigger/steam_vehicles.py",
+      "src/saveconv/games/chrono_trigger/writers/steam_payload_writer.py"
+    ],
+    "tests": "Steam adapter/container, direction, restoration and CLI tests; full T0 suite",
+    "docs": [
+      "README.md",
+      "docs/implementation/operator-guide.md",
+      "CHANGELOG.md",
+      "data/declared_versions.json",
+      "docs/implementation/steam-gates-validation.md",
+      "docs/implementation/steam-world-validation.md",
+      "docs/implementation/steam-late2-validation.md",
+      "docs/implementation/steam-cli-validation.md"
+    ],
+    "review_method": "Read-only code/contract audit followed by public generated reproductions, focused fixes, malformed-input sweep and private recorded-output replay. No external review service, native game or emulator."
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P2",
+      "status": "fixed",
+      "title": "Single-file mode allowed fresh artifacts inside a recognizable Steam save root",
+      "reproduction": {
+        "script": "reproduce.py",
+        "inputs": "Public generated DS source and encrypted Steam test slot, fake cipher seam; selected save_00.bin beside opaque meta.bin/common.bin",
+        "command": "ds-to-steam --ds source.sav --ds-slot 1 --steam-template Steam-save-root/save_00.bin --steam-slot 1 --steam-exe owner.exe --out Steam-save-root/stray.bin",
+        "before": "Exit 0; stray.bin and its sidecar created inside the save folder. Existing files unchanged.",
+        "after": "Exit 2 before writes; no output or sidecar"
+      },
+      "fix": "Refuse prospective artifacts under any resolved ancestor containing both meta.bin and common.bin, independent of selected input mode.",
+      "regressions": [
+        "tests/test_cli_steam.py::test_single_file_mode_refuses_artifacts_inside_steam_save_root",
+        "tests/test_cli_steam.py::test_output_guard_recognizes_nested_and_symlinked_unrelated_steam_folders"
+      ],
+      "limit": "Conservative signature guard, not complete live-root detection; online Cloud behavior was not tested."
+    },
+    {
+      "id": "R2",
+      "severity": "P2",
+      "status": "fixed",
+      "title": "Reverse admission skipped original DS template story/save-kind/vehicle boundaries; forward allowed Steam Arena templates",
+      "reproduction": {
+        "script": "reproduce.py",
+        "inputs": "Generated admitted Steam payload and checksum-valid DS template from source_slot(); separately set counter 22, map 29B, off-save-point map 018, or vehicle state 1",
+        "before": "Reverse returned an admitted output because overwritten shared fields hid the original template state; forward also accepted Steam map 29B.",
+        "after": "All original-input cases refuse before output application"
+      },
+      "fix": "Share require_admitted_state between directions before output writes; check Arena map 29B on both original platforms; retain encoded-output coherence checks.",
+      "regressions": [
+        "tests/games/chrono_trigger/directions/test_steam_to_ds_experimental.py::test_reverse_checks_original_ds_template_before_overwriting_shared_state",
+        "tests/games/chrono_trigger/directions/test_ds_to_steam_experimental.py::test_forward_refuses_an_active_arena_steam_template"
+      ],
+      "compatibility": "One historical D6 completed Steam-to-DS pair now refuses its ordinary D6 field template; 107 other recorded pairs preserve their output hashes. No source gate widened."
+    },
+    {
+      "id": "R3",
+      "severity": "P2",
+      "status": "fixed",
+      "title": "Forward names admitted control characters and more than six ASCII characters",
+      "reproduction": {
+        "script": "reproduce.py",
+        "inputs": "Generated DS character name containing LF or Epoch name Renamed, with a matching Steam name byte length",
+        "before": "Forward accepted while reverse and documentation require nonempty printable ASCII names of at most six characters",
+        "after": "Forward refuses LF/TAB/DEL and seven-letter names after DS width normalization"
+      },
+      "fix": "Apply the reverse printable/six-character domain to normalized forward names.",
+      "regressions": [
+        "tests/games/chrono_trigger/directions/test_ds_to_steam_experimental.py::test_forward_names_use_the_same_printable_six_character_domain_as_reverse"
+      ],
+      "limit": "No game-load, dialogue or native rejection effect was reproduced."
+    },
+    {
+      "id": "R4",
+      "severity": "P2",
+      "status": "fixed",
+      "title": "Dry run omitted a prospective sidecar collision",
+      "reproduction": {
+        "test": "tests/test_cli_steam.py::test_dry_run_checks_the_prospective_sidecar_path",
+        "before": "Existing <out>.saveconv.sidecar.json: dry run with --out exited 0 but the real write exited 2, in auto/required/off modes",
+        "after": "Both dry and real commands exit 2; existing sidecar unchanged; output absent"
+      },
+      "fix": "Include the prospective sidecar path in dry-run path validation when --out is given."
+    },
+    {
+      "id": "R5",
+      "severity": "P3",
+      "status": "fixed",
+      "title": "Current Steam scope and CLI comments were stale",
+      "evidence": "Operator guide and declared version still closed late worlds, NG+ and Arena; direction/writer comments said the CLI could not use them.",
+      "fix": "Update current scope and source/template distinctions, cite newer world/late/Arena evidence, document path/dry-run guards and correct obsolete comments. Historical gate records are retained as dated evidence."
+    }
+  ],
+  "validation": {
+    "focused": {
+      "exit_code": 0,
+      "passed": 279,
+      "added_regressions": 17,
+      "log": "focused.log"
+    },
+    "t0": {
+      "ruff": {
+        "command": "uv run ruff check src tests docs",
+        "exit_code": 0
+      },
+      "types": {
+        "command": "uv run basedpyright",
+        "exit_code": 0
+      },
+      "complexity": {
+        "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+        "exit_code": 0
+      },
+      "private": {
+        "command": "SAVECONV_LOCAL_DATA=<scratch>/private-data COVERAGE_FILE=<scratch>/.coverage-private uv run pytest -q",
+        "exit_code": 0,
+        "passed": 4623,
+        "skipped": 5,
+        "line_coverage_percent": 100,
+        "branch_coverage_percent": 100
+      },
+      "public": {
+        "command": "SAVECONV_LOCAL_DATA=/nonexistent COVERAGE_FILE=<scratch>/.coverage-public uv run pytest -q",
+        "exit_code": 0,
+        "passed": 3314,
+        "skipped": 1314,
+        "line_coverage_percent": 100,
+        "branch_coverage_percent": 100
+      },
+      "private_output_isolation": "Read original private inputs through a scratch symlink mirror; the CLI private-test output directory is scratch-owned, not the original m41-cli/tests."
+    },
+    "release": {
+      "command": "uv run python -m saveconv.games.chrono_trigger.release_check --local-data <scratch>/private-data --output <scratch>/release-check.json",
+      "exit_code": 0,
+      "passed": true,
+      "complete": true,
+      "cases_pass": 1040,
+      "cases_fail": 0,
+      "cases_unavailable": 0,
+      "scope": "Frozen SNES/DS catalog; excludes Steam"
+    },
+    "mutation": {
+      "seed": "0x20261028",
+      "cases": 2000,
+      "counts": {
+        "accepted": 1789,
+        "ValueError": 203,
+        "DsAdapterError": 1,
+        "UnicodeDecodeError": 7
+      },
+      "unexpected": []
+    },
+    "recorded_replay": {
+      "script": "replay_recorded.py",
+      "records": [
+        "data/steam_gates.json",
+        "data/steam_world.json",
+        "data/steam_late2.json"
+      ],
+      "recorded_successful_pairs": 108,
+      "historical_output_hash_exact": 107,
+      "unowned_and_other_slot_exact": 107,
+      "exact_sidecar_return": 107,
+      "newly_refused": [
+        {
+          "source": "29_dreamsend.bin",
+          "source_sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "template": "m15-d6-lavos-savepoint-native",
+          "template_sha256": "a33e82483fb0e4af3d009629c54db0dc4a942f827aff1fa12427a8272141b158",
+          "reason": "Ordinary D6 field template remains outside admitted scope; original-input gate now enforces this."
+        }
+      ],
+      "limit": "Replay exact outputs/sidecars, not a new natural paired T1 or native load qualification."
+    }
+  },
+  "unconfirmed_concerns": [
+    {
+      "concern": "Live save roots without the meta.bin/common.bin signature cannot be identified by this guard.",
+      "evidence": "cli_steam_io._require_outside_steam_folders is deliberately signature-based; operator procedure still requires backups and external output paths.",
+      "confirmed_defect": false
+    },
+    {
+      "concern": "All combinations of preserved opaque Steam loader/local state and distant templates lack native qualification.",
+      "evidence": "SteamPayloadWriter enumerates owned fields and preserves remaining serializer fields; existing gate/world/late evidence qualifies bounded inputs, not arbitrary payloads. No new native rejection was reproduced.",
+      "confirmed_defect": false
+    }
+  ],
+  "not_verified": [
+    "Fresh native load/play/save/reload of fixes",
+    "Windows or Steam Deck acceptance",
+    "Online Steam Cloud reconciliation/recovery",
+    "Every counter/route and template/local-state combination",
+    "Full Blackbird escape or new final boss/ending play",
+    "Cryptographic authentication of sidecar descent"
+  ],
+  "reviewed_without_confirmed_defect": [
+    "Pinned executable SHA-256 enforced before derivation; derived tables have no CLI/report serialization path",
+    "Exclusive fresh-output publication and rollback diagnostics; input and companion preservation",
+    "Exact-only sidecar fallback, snapshot hashes, slot/profile binding, cycle/lineage guards and played shared-state precedence"
+  ],
+  "evidence_records": [
+    "data/steam_cli.json",
+    "data/steam_gates.json",
+    "data/steam_world.json",
+    "data/steam_late2.json"
+  ],
+  "artifacts": {
+    "reproduction-before.log": {
+      "sha256": "4b808457bf1b06aa61b13a132b74eb4de1ba65aec2c02f761f04d43cefae60ab"
+    },
+    "reproduction-after.log": {
+      "sha256": "203ed8c0c618cbd5c95782fbd80bb7da6533d5fc71fdb12c2a88cef3558b0201"
+    },
+    "arena-template-before.log": {
+      "sha256": "caf893d9633d7b3a9a079541cc6f9f61966506255fa7847531b71fcb8a72cb24"
+    },
+    "dry-run-before.log": {
+      "sha256": "3fef9586cb61eabd3fd9e4b6883fe8dd62df65836959db2a76abdc61507b0f0e"
+    },
+    "focused.log": {
+      "sha256": "7462d5fefbff5e6accbcac5a33dad119ba7ae65aa0614e9120f0718c82e59645"
+    },
+    "baseline-public.log": {
+      "sha256": "640a3ce83f4c89c3001a86dc44a23be577d3c21c1f26b574169475ecf01a7040"
+    },
+    "t0-private.log": {
+      "sha256": "a35c3f4fa239a7db7f4eeafe9783069379bdbd40bf0c5642e1e0372b87ada9e7"
+    },
+    "t0-public.log": {
+      "sha256": "b6c7817a10fa6134c83f2db56b776dcf0b5ed90a877d5ba3612df0109c8c7c09"
+    },
+    "t0-ruff.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "t0-types.log": {
+      "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+    },
+    "t0-xenon.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "release-check.json": {
+      "sha256": "a76d3df234a167e9e7881ccd3419c8f20a6bf2266f6da222cb548e34999c6cf0"
+    },
+    "release-check.log": {
+      "sha256": "cfe20f6ec89c66ec3034260a45358bd6a04d31a31c3153f38572439b31f8feca"
+    },
+    "fuzz-before.json": {
+      "sha256": "d20feaf068c0d7a82d0b660b6c1fe7d3b2b19d19ad492558508bbb0ed09cada4"
+    },
+    "fuzz-after.json": {
+      "sha256": "1c1d2983e559fa56be734274e44a9dad309d0e1e73d6469f448d8ef13a6bcb5a"
+    },
+    "recorded-replay.json": {
+      "sha256": "8b5bab03d287ef4fb4d01d796106890b5ac64b147f38c9ce9e4b620511405e4b"
+    },
+    "recorded-replay.log": {
+      "sha256": "6afa13587a615fb02378cd5973e2e39237b6d091d81133ab31dc0af6868b8334"
+    }
+  },
+  "publication": "Only source, generated regression data, derived findings, offsets/hashes/provenance tracked. No raw saves, executable/game bytes or key material. Commit on review branch only; no push/tag/publish/deploy. Lead owns handoff/milestone changes."
+}

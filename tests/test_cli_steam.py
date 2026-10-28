@@ -413,6 +413,53 @@ def test_path_guard_rejects_parent_output_and_dangling_symlink(tmp_path: Path) -
         validate_paths([], [output])
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("artifact", ["save", "report"])
+def test_single_file_mode_refuses_artifacts_inside_steam_save_root(
+    inputs: Inputs, reverse: bool, artifact: str
+) -> None:
+    before = folder_snapshot(inputs.steam)
+    output = (inputs.steam if artifact == "save" else inputs.root) / "new-output"
+    report = (inputs.steam if artifact == "report" else inputs.root) / "review.json"
+    assert (
+        main(
+            [
+                *inputs.command(reverse=reverse, folder=False),
+                "--out", str(output), "--json-report", str(report),
+            ]
+        )
+        == 2
+    )
+    assert folder_snapshot(inputs.steam) == before
+    assert not output.exists() and not report.exists()
+    assert not sidecar_path_for(output).exists()
+
+
+def test_output_guard_recognizes_nested_and_symlinked_unrelated_steam_folders(
+    tmp_path: Path,
+) -> None:
+    saves = tmp_path / "other-steam-root"
+    saves.mkdir()
+    for name in ("meta.bin", "common.bin"):
+        (saves / name).write_bytes(b"opaque")
+    alias = tmp_path / "alias"
+    alias.symlink_to(saves, target_is_directory=True)
+    for output in (saves / "nested" / "report.json", alias / "new.bin"):
+        with pytest.raises(SaveconvError, match="Steam save folders"):
+            validate_paths([], [output])
+
+
+@pytest.mark.parametrize("mode", ["auto", "required", "off"])
+def test_dry_run_checks_the_prospective_sidecar_path(inputs: Inputs, mode: str) -> None:
+    output = inputs.root / "new-output"
+    sidecar_path_for(output).write_bytes(b"existing sidecar")
+    command = [*inputs.command(), "--out", str(output), "--sidecar", mode]
+    assert main([*command, "--dry-run"]) == 2
+    assert main(command) == 2
+    assert not output.exists()
+    assert sidecar_path_for(output).read_bytes() == b"existing sidecar"
+
+
 def test_wrong_manual_file_is_refused(inputs: Inputs) -> None:
     command = inputs.command(folder=False)
     command[command.index("--steam-slot") + 1] = "4"

@@ -151,6 +151,25 @@ def test_reverse_refuses_unsupported_steam_state(offset: int, value: int, messag
 
 
 @pytest.mark.parametrize(
+    "offset,raw,message",
+    [
+        (0x228, b"\x22", "sampled campaign state"),
+        (0x428, b"\x9b\x02", "Arena location"),
+        (0x428, b"\x18\x00", "save kind"),
+        (0x204C, b"\x01", "Vehicle transition"),
+    ],
+)
+def test_reverse_checks_original_ds_template_before_overwriting_shared_state(
+    offset: int, raw: bytes, message: str
+) -> None:
+    _, steam = convert_ds_to_steam(source(), template())
+    target = source_slot()
+    target[offset : offset + len(raw)] = raw
+    with pytest.raises(ValueError, match=message):
+        convert_steam_to_ds(steam, source(target))
+
+
+@pytest.mark.parametrize(
     "counter", [0x27, 0x2D, 0x2E, 0x33, 0x34, 0x37, 0x3C, 0x4C, 0x4D, 0x4E, 0x5D, 0x6C]
 )
 def test_sampled_midgame_first_cycle_roundtrip(counter: int) -> None:

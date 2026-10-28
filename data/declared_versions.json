@@ -49,8 +49,8 @@
       "build_id": "11890051",
       "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
       "selection": "--steam-exe PATH (required; other executable hashes refused)",
-      "scope": "Experimental CLI only: existing manual slots, first-cycle counters 03..21 and sampled 27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C, subject to all planner gates. Native acceptance and feature qualification remain bounded; no browser or Cloud installer.",
-      "evidence": "data/steam_cli.json"
+      "scope": "Experimental CLI only: existing manual slots; counters 03..21 and sampled 27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C; worlds 5D..C2, C4..CE and D0..D6; bounded C3 Ocean Palace and CF Blackbird cell points, NG+ and Arena training, subject to all planner gates. Native acceptance is bounded by the cited evidence; no browser or Cloud installer.",
+      "evidence": "data/steam_review.json (current scope; links CLI, gates, world and late evidence)"
     }
   ],
   "emulators": [

@@ -11,6 +11,17 @@ from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import validate_distinct_paths
 
 
+def _require_outside_steam_folders(path: Path) -> None:
+    """Keep artifacts out of recognizable save roots, including file-mode inputs.
+
+    Both backups and live roots can contain meta/common; neither is an output
+    destination. Their presence is a conservative guard, not live-folder detection.
+    """
+    for parent in path.resolve().parents:
+        if all((parent / name).exists() for name in ("meta.bin", "common.bin")):
+            raise SaveconvError(f"Output paths must be outside Steam save folders: {path}")
+
+
 def validate_paths(inputs: Sequence[Path], outputs: Sequence[Path]) -> None:
     """Reject aliases, existing outputs, and writes within input/output folders."""
     validate_distinct_paths(
@@ -19,6 +30,7 @@ def validate_paths(inputs: Sequence[Path], outputs: Sequence[Path]) -> None:
     for path in outputs:
         if path.exists() or path.is_symlink():
             raise SaveconvError(f"Use a fresh output path; already exists: {path}")
+        _require_outside_steam_folders(path)
         for other in (*inputs, *outputs):
             if other == path:
                 continue

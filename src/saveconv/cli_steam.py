@@ -15,7 +15,11 @@ from saveconv.core.json_input import read_json
 from saveconv.core.plans.conversion_plan import ConversionPlan, PlanIssue, PlanMeta
 from saveconv.core.plans.report import ConversionReport, FileProvenance, build_conversion_report
 from saveconv.core.policies.mismatch_policy import SidecarMode
-from saveconv.core.sidecars.document import SidecarDocument, parse_sidecar_document
+from saveconv.core.sidecars.document import (
+    SidecarDocument,
+    parse_sidecar_document,
+    sidecar_path_for,
+)
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
 from saveconv.games.chrono_trigger.adapters.steam_container import (
     EXECUTABLE_SHA256,
@@ -65,6 +69,8 @@ def _paths(args: argparse.Namespace) -> _Paths:
     if sidecars.input_path is not None:
         inputs.append(sidecars.input_path)
     outputs = [path for path in (output, report, sidecars.output_path) if path is not None]
+    if args.dry_run and output is not None:
+        outputs.append(sidecar_path_for(output))
     validate_paths(inputs, outputs)
     return paths
 

@@ -98,10 +98,19 @@ def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
         raise ValueError("Steam experiment requires early first-cycle or sampled campaign state")
 
 
-def _early_gate(slot: bytes, template: SteamPayload) -> None:
+def require_admitted_state(slot: bytes, template: SteamPayload) -> None:
+    """Check story, cycle and vehicle boundaries on the original inputs both ways.
+
+    Reverse conversion must check its DS template before shared writes replace
+    its story. Encoded-output validation alone cannot enforce that boundary.
+    """
     record = extract_story_record(slot, "ds-raw")
-    if record.locations[0].map_id == 0x29B:
-        raise ValueError("DS Arena location is not owned")
+    for platform, map_id in (
+        ("DS", record.locations[0].map_id),
+        ("Steam", int.from_bytes(template.data[0x401:0x403], "little")),
+    ):
+        if map_id == 0x29B:
+            raise ValueError(f"{platform} Arena location is not owned")
     problems = save_kind_problems(record)
     if problems:
         raise ValueError("Unsupported DS save kind: " + "; ".join(problems))
@@ -251,8 +260,14 @@ def _name_values(source: DsSaveFile, source_slot: int) -> dict[str, str]:
         }
     )
     normalized = {key: unicodedata.normalize("NFKC", text or "") for key, text in values.items()}
-    if any(not text.isascii() or not text for text in normalized.values()):
-        raise ValueError("Only nonempty ASCII names after DS width normalization are owned")
+    if any(
+        not 1 <= len(text) <= 6 or not text.isascii() or not text.isprintable()
+        for text in normalized.values()
+    ):
+        raise ValueError(
+            "Only nonempty printable ASCII names of at most six characters "
+            "after DS width normalization are owned"
+        )
     return normalized
 
 
@@ -318,7 +333,7 @@ def plan_ds_to_steam(
     validate_slot_record(slot, role="source", slot_index=source_slot)
     if source.checksum_status.expected[source_slot] != source.checksum_status.actual[source_slot]:
         raise ValueError("Invalid selected DS source checksum")
-    _early_gate(slot, template)
+    require_admitted_state(slot, template)
     _coupled_gate(slot, template)
     ir = DsSaveAdapter().extract_ir(source, source_slot)
     normalized = steam_field.normalized_values(slot, "ds-raw", FORMAT_ID, 0xD38)

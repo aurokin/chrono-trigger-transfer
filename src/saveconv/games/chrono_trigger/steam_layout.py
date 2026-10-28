@@ -1,4 +1,4 @@
-"""Serializer-backed Steam payload fields, never a production capability profile.
+"""Serializer-backed Steam payload fields; CLI admission belongs to the planners.
 
 Offsets describe logical plaintext, excluding the outer header/alignment/footer.
 Storage is established by data/steam_save_serializer.json; unknown semantics stay opaque.

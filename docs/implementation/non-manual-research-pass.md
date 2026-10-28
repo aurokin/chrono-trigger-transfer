@@ -19,14 +19,14 @@ The original aggregate output is retained in
 
 DS structure and visible names/resources were corroborated with:
 
-- [SaveData.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs)
-- [General.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/General.cs)
-- [Character.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs)
+- `local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs` (ignored local provenance)
+- `local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/General.cs` (ignored local provenance)
+- `local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs` (ignored local provenance)
 
 SNES slot/checksum/name structure was corroborated with:
 
-- [SramConstants.cs](../../local-data/references/EpochEditor/src/EpochEditor.SramUtilities/SramConstants.cs)
-- [GameSlot.cs](../../local-data/references/EpochEditor/src/EpochEditor.SramUtilities/GameSlot.cs)
+- `local-data/references/EpochEditor/src/EpochEditor.SramUtilities/SramConstants.cs` (ignored local provenance)
+- `local-data/references/EpochEditor/src/EpochEditor.SramUtilities/GameSlot.cs` (ignored local provenance)
 
 These local checkouts are evidence inputs, not distributable project payloads.
 

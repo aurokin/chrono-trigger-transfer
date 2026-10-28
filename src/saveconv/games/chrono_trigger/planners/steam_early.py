@@ -1,8 +1,9 @@
-"""Internal DS -> Steam experiment with reviewed DS/Steam item identity.
+"""Bounded DS -> Steam planner with reviewed DS/Steam item identity.
 
 The gate admits sampled fields, qualified worlds, C3 and cycle tuples while retaining
 independent vehicle, locals, item and exclusive-content checks.
-The experimental Steam CLI uses this planner; the browser does not.
+The experimental Steam CLI uses this planner; the browser does not. The historical
+module name stays stable for callers of its admission functions and counter sets.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ from saveconv.games.chrono_trigger.steam_cycle import (
     ending_write,
     require_supported_cycle,
 )
+from saveconv.games.chrono_trigger.steam_ds_layout import LOCATION_OFFSETS, TECH_ARRAYS
 from saveconv.games.chrono_trigger.steam_layout import (
     FORMAT_ID,
     NORMAL_ROSTER_OFFSET,
@@ -70,7 +72,7 @@ SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {
 # corpus and the Tata, Ioka, Zeal Palace and Gaspar consumers qualify this boundary;
 # field saves still need the sampled counters above and matching/proven locals.
 # See data/steam_world.json for the range decisions and native evidence.
-WORLD_COUNTERS = frozenset((*range(0x5D, 0xC3), *range(0xC4, 0xCF), *range(0xD0, 0xD6), 0xD6))
+WORLD_COUNTERS = frozenset((*range(0x5D, 0xC3), *range(0xC4, 0xCF), *range(0xD0, 0xD7)))
 
 
 def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
@@ -290,7 +292,7 @@ def _story_values(slot: bytes, fields: tuple[SteamField, ...], template: bytes) 
     )
     values.update({f"native.roster.{i}": slot[0xD38 + i] for i in range(9)})
     values["native.joined_mask"] = slot[0xD41]
-    for i, source in enumerate((0x428, 0x42E, 0x434)):
+    for i, source in enumerate(LOCATION_OFFSETS):
         for key, offset, size in (("map_id", 0, 2), ("x", 2, 1), ("y", 3, 1), ("facing", 4, 1)):
             values[f"native.locations.{i}.{key}"] = int.from_bytes(
                 slot[source + offset : source + offset + size], "little"
@@ -359,12 +361,7 @@ def plan_ds_to_steam(
         ("canonical.progress.timer.seconds", 0xD4C, 4),
     ):
         values[key] = int.from_bytes(slot[offset : offset + size], "little")
-    for key, offset, count in (
-        ("counts", 0xC68, 7),
-        ("single_masks", 0xC6F, 7),
-        ("dual_masks", 0xC76, 15),
-        ("triple_masks", 0xC85, 15),
-    ):
+    for key, (offset, count) in TECH_ARRAYS.items():
         values.update({f"canonical.techs.{key}.{i}": slot[offset + i] for i in range(count)})
     return ConversionPlan(
         PlanMeta("chrono-trigger", "ds-raw", FORMAT_ID, STORY_PROFILE, source_slot, target_slot),

@@ -1,13 +1,14 @@
-# Steam Archive Research — Deferred
+# Steam Archive Research — Historical
 
-**Current M37 work:** see the [outer container validation](../../implementation/steam-container-validation.md).
-The archive account below is historical; native controls are pending herb availability.
+This is the historical archive investigation, retained for provenance. The later
+[container validation](../../implementation/steam-container-validation.md) and
+[CLI validation](../../implementation/steam-cli-validation.md) supersede its
+unresolved container questions and deferred-track status. Current admission and
+remaining platform limits are in the [operator guide](../../implementation/operator-guide.md#experimental-steam-cli).
 
-Steam is a supporting research corpus, not a supported conversion format or an
-active delivery track. The current product is SNES ↔ DS transport; the PC (Steam)
-release is a candidate for later work under
-[more versions](../../../plans/project-completion.md#later-more-versions). See the
-[roadmap](../../overview/roadmap.md) and [deferred extensions](../../future/phases-and-architecture.md).
+At the time of this pass, Steam served as a supporting research corpus and was
+not a supported conversion format. The observations below describe that earlier
+boundary; they do not define the current planner's write ownership.
 
 ## What was established
 
@@ -42,5 +43,5 @@ cross-version correlation. Later independent DS evidence identifies `0x0D41`
 as a joined-character mask; the Steam field remains provisional.
 
 Raw saves, the executable, extracted payloads, scripts and reference checkouts
-remain ignored under `local-data/`. None of these findings expand shipping
-write ownership or authorize a Steam implementation.
+remain ignored under `local-data/`. These initial findings alone do not expand
+write ownership; the later validation records establish the bounded Steam implementation.

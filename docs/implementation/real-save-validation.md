@@ -55,7 +55,7 @@ Additional preserved supporting DS artifacts outside that canonical working subs
 - `chrono_trigger_desmume_flash_extracted.bin`
 
 These are now classified in the local Stream A disposition note:
-- [archive-usage-plan.md](../../local-data/agent-ingest/claude-findings/archive-usage-plan.md)
+- `local-data/agent-ingest/claude-findings/archive-usage-plan.md` (ignored local provenance)
 
 ## What Real Saves Confirmed
 

@@ -1,10 +1,11 @@
 """Provisional DS-corresponding Steam story observations and sampled write boundaries.
 
-These boundaries belong only to the internal M38C/M38D experiments. The planner
-gates early and sampled campaign counters; archive correlation does not establish
-every event's native consumer. PRISON2 establishes the prison/Factory residual
-masks through both games' scripts (data/steam_prison2.json); their values remain
-source-owned history. The historical early-story marker stays internal.
+The CLI planners gate sampled field saves, qualified worlds and bounded cycle
+states independently of these byte boundaries. Archive correlation does not
+establish every event's native consumer. PRISON2 establishes the prison/Factory
+residual masks through both games' scripts (data/steam_prison2.json); their values
+remain source-owned history. Historical profile and ownership IDs stay stable
+for existing reports and restoration sidecars.
 """
 
 from saveconv.games.chrono_trigger.steam_layout import SteamField

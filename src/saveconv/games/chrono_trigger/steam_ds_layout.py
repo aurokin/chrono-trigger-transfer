@@ -20,6 +20,15 @@ _SCALARS = {
 }
 
 
+TECH_ARRAYS = {
+    "counts": (0xC68, 7),
+    "single_masks": (0xC6F, 7),
+    "dual_masks": (0xC76, 15),
+    "triple_masks": (0xC85, 15),
+}
+LOCATION_OFFSETS = (0x428, 0x42E, 0x434)
+
+
 def _characters() -> list[SteamField]:
     fields: list[SteamField] = []
     for index, name in enumerate(CHARACTER_NAMES):
@@ -55,16 +64,11 @@ def _inventory() -> list[SteamField]:
 
 def _story() -> list[SteamField]:
     fields: list[SteamField] = []
-    for key, offset, count in (
-        ("counts", 0xC68, 7),
-        ("single_masks", 0xC6F, 7),
-        ("dual_masks", 0xC76, 15),
-        ("triple_masks", 0xC85, 15),
-    ):
+    for key, (offset, count) in TECH_ARRAYS.items():
         fields.extend(
             SteamField(f"canonical.techs.{key}.{i}", offset + i, 1, "u8") for i in range(count)
         )
-    for i, offset in enumerate((0x428, 0x42E, 0x434)):
+    for i, offset in enumerate(LOCATION_OFFSETS):
         for key, shift, size in (("map_id", 0, 2), ("x", 2, 1), ("y", 3, 1), ("facing", 4, 1)):
             fields.append(
                 SteamField(f"native.locations.{i}.{key}", offset + shift, size, _encoding(size))

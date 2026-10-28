@@ -115,7 +115,8 @@ refusals, report details and recovery after an interrupted write.
   any other executable is refused. Cipher material is derived in memory and never
   shipped. The browser page continues to support SNES/DS only.
   Steam admission covers first-cycle story counters `03–21` and sampled
-  `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, the Ocean Palace point `C3`, a bounded
+  `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, world-map counters `5D–C2`, `C4–CE` and `D6`,
+  the Ocean Palace point `C3`, a bounded
   New Game+ start from a completed save, and saved Arena training (its consumables
   travel as reported losses and return through the sidecar), subject to save-kind,
   local-state, vehicle, item, stat, roster and name gates on **both** saves. This
@@ -123,7 +124,8 @@ refusals, report details and recovery after an interrupted write.
   must fit the existing individual UTF-8 byte lengths and the admitted ASCII
   mapping. Other mid/late states, unsupported vehicle transitions, active Arena
   locations and unknown local/script state are refused; see the
-  [gate matrix](docs/implementation/steam-gates-validation.md).
+  [gate matrix](docs/implementation/steam-gates-validation.md) and
+  [world-save evidence](docs/implementation/steam-world-validation.md).
   [Steam evidence](docs/implementation/steam-cli-validation.md) records limits.
 
 All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes

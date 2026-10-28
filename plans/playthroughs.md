@@ -762,3 +762,32 @@ record/countdown, save and fresh-reload. Pass requires all three criteria within
 an explicitly bounded scope; record refusals and missing consumers as closed.
 DS ports 55960–55969; retain every runtime session and restore herb's prefix backup.
 Results: `data/steam_gates.json`, `docs/implementation/steam-gates-validation.md`.
+
+## STEAM-WORLD — mid/late world continuation (October 28, 2026)
+
+Question: can the archived Steam saves in `5D–9F`, `A0–C2`, `C4–CE`,
+`CF`/Blackbird aftermath, `D0–D3`, `D4–D5` and `D6` reach an ordinary world
+save without changing the story counter, and do both conversion directions
+continue through a chapter consumer, save and freshly reload? Sources are the
+44 labelled M38E archives, available DS corpus world saves and new archive-derived
+Steam world saves; prepared STEAM-LOCALS Algetty outputs additionally test the
+proved coordinate rebase and script `1F1` object 10 branch. No speculative local
+ownership: diagnostic world-counter admission is labelled until all three M41
+criteria pass. Per range require all available world inputs' offline counterpart
+classification and exact/played bound returns, plus a converted native consumer,
+ordinary save and fresh reload per direction. Retain refused/unreachable cases.
+Private evidence: `pending-20261025/steam-world/`, herb
+`~/workspace/ct-m37/world-20261027/`; DS ports 55960–55969 only. Preserve the
+original offline Steam client/Cloud ON and restore the full pre-test prefix by
+hash; stop all owned runtimes. Never push, tag, publish or deploy.
+C6 follow-up: the converted DS output uses the Zeal/Ocean Palace teleporter; its
+bound Steam return may consume Palace map191/script0D9 object9 at(39,33), whose
+post-BB dialogue71 says Ocean Palace is complete, then save/fresh-reload on the
+world. Paired startup/talk spans and counter>=BB selection must be proved first.
+Result: worlds `5D–C2`, `C4–CE` and `D6` qualify; `CF`, `D0–D3` and
+`D4–D5` remain closed with explicit reachability/inventory/consumer gaps.
+Both C6 ports selected post-BB dialogue `71`; extra DS save `86→87` fresh-loads.
+D6 Gaspar `E0`, world saves/fresh reloads and actual bound returns pass both ways.
+Algetty prepared consumers pass at the bounded point only. All owned sessions stop;
+herb's full prefix restores hash-exactly with Steam still OFFLINE and Cloud ON.
+See `data/steam_world.json` and `docs/implementation/steam-world-validation.md`.

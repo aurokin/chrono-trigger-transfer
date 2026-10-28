@@ -76,6 +76,7 @@ and dated evidence have separate homes.
 - [Steam native qualification](implementation/steam-val-validation.md): both-direction C3/D6 saving, converted NG+ startup, persisted first-cycle Arena training and the remaining closed gates.
 - [Steam gate acceptance](implementation/steam-gates-validation.md): bounded C3/NG+/Arena admission, complete available offline sweep, sidecar policy and explicit remaining gates.
 - [Steam field locals](implementation/steam-locals-validation.md): bounded coordinate rebases, complete offline refusal catalogue, retained vehicle limits and prepared Algetty consumer checks.
+- [Steam world continuation](implementation/steam-world-validation.md): archive-derived world saves, scoped admission, converted consumers, bound returns and herb restoration.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

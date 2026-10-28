@@ -23628,6 +23628,768 @@
         "classification": "unknown",
         "note": "Opaque bytes, unowned locals and global/container semantics not assessed."
       }
+    },
+    {
+      "id": "archive-9f-world",
+      "milestone": "M41",
+      "counter": "0x9f",
+      "kind": "world",
+      "origin": "archive-derived",
+      "archive_source": "21_themagickingdom.bin",
+      "provenance": "Archive21 already on the world map; ordinary native save without travel/story advancement, then fresh game process and manual slot1 load.",
+      "native_unedited": true,
+      "ui_slot": 1,
+      "file": "save_00.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native9f-world.tar.gz",
+        "sha256": "3723fd03e70a7063e9990d92f76f36ea0064842f4ee7225016aa86028bf46d2b"
+      },
+      "container_sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+      "logical_sha256": "3bb806f527447e21589e80a6bc020de79f60630cc50bde7741d53b638373ecd0",
+      "folder_files": [
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8"
+        },
+        {
+          "name": "save_02.bin",
+          "size": 7896,
+          "sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c"
+        },
+        {
+          "name": "save_20.bin",
+          "size": 7896,
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb"
+        },
+        {
+          "name": "save_04.bin",
+          "size": 7896,
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7"
+        },
+        {
+          "name": "save_05.bin",
+          "size": 7896,
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728"
+        },
+        {
+          "name": "save_06.bin",
+          "size": 7896,
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "fd57ce3942305b7565d278074526467f357197ee20db5c0a1f34a85d3f5dc317"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "415c0858b2dd53288e50333f0fb5f2542b7ef2d54108c9040f61da2028722fa2"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        },
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Frog",
+          "Ayla"
+        ],
+        "gold": 45014,
+        "timer_seconds": 32525,
+        "map_id": "0x1f4",
+        "position": {
+          "x": 79,
+          "y": 74
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/fresh9f-field.png",
+            "sha256": "97ac81c9ad0a797fa197f76ecfe494fcdb4d3aeb74487ec696ae8b4b20847735"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/fresh9f-menu.png",
+            "sha256": "35a9efa9c05aa843a95e8a1a2d669f8fb2edf97499a0fa277ac6283157fd6bec"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "enhasa_magickingdom_s1",
+        "path": "local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "slot": 1,
+        "sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": true,
+        "history_match": "independent archive/native histories; reference only, not an identical-play differential",
+        "new_ds_fresh_reload_in_this_run": false
+      },
+      "comparison": "data/steam_world.json records conversion counterpart classification and bound returns; native reference state differences are not conversion defects."
+    },
+    {
+      "id": "archive-ab-world",
+      "milestone": "M41",
+      "counter": "0xab",
+      "kind": "world",
+      "origin": "archive-derived",
+      "archive_source": "22_tobreaktheseal.bin",
+      "provenance": "Archive22 already on the world map; ordinary native slot2 save without travel/story advancement. Fresh manual slot2 verified in ab-confirm-verified.png; earlier adjacent-slot attempts are excluded.",
+      "native_unedited": true,
+      "ui_slot": 2,
+      "file": "save_01.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/nativeab-world.tar.gz",
+        "sha256": "2ba0a4a74516beb0db8d55f7903a75e6eb40554e3a74d2e1042b4638086937d3"
+      },
+      "container_sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab",
+      "logical_sha256": "b1b85258deb9c6be1d385a4008b606f9442ebfdd6d4ff8fda0623970309d628f",
+      "folder_files": [
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab"
+        },
+        {
+          "name": "save_02.bin",
+          "size": 7896,
+          "sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c"
+        },
+        {
+          "name": "save_20.bin",
+          "size": 7896,
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf"
+        },
+        {
+          "name": "save_04.bin",
+          "size": 7896,
+          "sha256": "f0c3da610f58687f33746efd5a79f7eac5a039af84eef263e566edc450b54cbb"
+        },
+        {
+          "name": "save_05.bin",
+          "size": 7896,
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7"
+        },
+        {
+          "name": "save_06.bin",
+          "size": 7896,
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728"
+        },
+        {
+          "name": "save_07.bin",
+          "size": 7896,
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "dd9da2bd8d6f338ece43933e691f9355fd8d5b2668f5d6fdd1a9a17b4886a535"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "e1712b834e8ff4c637116389b325d6db2069b142739c5013ee79b10fe4a84549"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        },
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Frog",
+          "Ayla"
+        ],
+        "gold": 43464,
+        "timer_seconds": 35165,
+        "map_id": "0x1f3",
+        "position": {
+          "x": 65,
+          "y": 64
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/nativeab-fresh-field-correct.png",
+            "sha256": "bdbde268dfdcb52a7ad7e73ed020350c411d36357c6baece36911e76fca82a74"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/nativeab-fresh-menu-correct.png",
+            "sha256": "0fc7716df3c7b3dd716dd926d1a335892f17ac45213a571aa7ba16a27d9cc5a5"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "enhasa_breaktheseal_s1",
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "slot": 1,
+        "sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": true,
+        "history_match": "independent archive/native histories; reference only, not an identical-play differential",
+        "new_ds_fresh_reload_in_this_run": false
+      },
+      "comparison": "data/steam_world.json records conversion counterpart classification and bound returns; native reference state differences are not conversion defects."
+    },
+    {
+      "id": "archive-d5-epoch600-world",
+      "milestone": "M41",
+      "counter": "0xd5",
+      "kind": "world",
+      "origin": "archive-derived",
+      "archive_source": "28_thefatedhour.bin",
+      "provenance": "Prior STEAM-ARCH native archive28 continuation: board winged Epoch, change era, land in600AD, ordinary manual slot5 world save and fresh process reload; unchanged D5 story counter. Recorded in data/steam_archive_native.json.",
+      "native_unedited": true,
+      "ui_slot": 5,
+      "file": "save_04.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz",
+        "sha256": "f4b377b7b270d1e147993ad4a5484dc4513ff580c5dedb873640dbd7ce9a7b2c"
+      },
+      "container_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+      "logical_sha256": "5308fb3d16e68deee3df3a572bc2bf0b765ede4fd9f746b1c0aaf04aaeff5741",
+      "folder_files": [
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "2200d01962f2d9681a104df71c291280748d3a9668b86983c5c06937931fd327"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "802ac8883fa190568bb424a07cbe0d92776701b0a701618f3cf01b5993db3e85"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "347d016ffc26db3b381cf9b1031e8a519e6c3088c98531dcda7ca4ac3b1e4a15"
+        },
+        {
+          "name": "save_02.bin",
+          "size": 7896,
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea"
+        },
+        {
+          "name": "save_04.bin",
+          "size": 7896,
+          "sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051"
+        },
+        {
+          "name": "save_05.bin",
+          "size": 7896,
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728"
+        },
+        {
+          "name": "save_06.bin",
+          "size": 7896,
+          "sha256": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8"
+        },
+        {
+          "name": "save_07.bin",
+          "size": 7904,
+          "sha256": "10e34923019492da4614efe8023e3956607e7652e7d6f0482beb0fb258cfc770"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        },
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Magus",
+          "Ayla",
+          "Robo"
+        ],
+        "gold": 71379,
+        "timer_seconds": 53818,
+        "map_id": "0x1f1",
+        "position": {
+          "x": 50,
+          "y": 34
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-arch/epoch600-fresh-field.png",
+            "sha256": "6d0bc515cf84364b3366475730f422c65b8ebdc2bf00a61c85e47ba0fb555e6a"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-arch/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "enhasa_thetimeegg_s1",
+        "path": "local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "slot": 1,
+        "sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": false,
+        "history_match": "independent archive/native histories; reference only, not an identical-play differential",
+        "new_ds_fresh_reload_in_this_run": false
+      },
+      "comparison": "data/steam_world.json records conversion counterpart classification and bound returns; native reference state differences are not conversion defects."
+    },
+    {
+      "id": "archive-d2-world",
+      "milestone": "M41",
+      "counter": "0xd2",
+      "kind": "world",
+      "origin": "archive-derived",
+      "archive_source": "26_thenewking_beforemagusfight.bin",
+      "provenance": "STEAM-ARCH archive D2 source walked out of the Last Village hut and saved natively without counter advancement. This run imported the retained exact native-d2-world slot into manual5 and fresh-loaded it, matching field/menu and displayed player state.",
+      "native_unedited": true,
+      "ui_slot": 5,
+      "file": "save_04.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz",
+        "sha256": "1fc3fa3b16d8f14f7d422021ae621405baf641aa4524ffc6d466036198866452"
+      },
+      "container_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+      "logical_sha256": "535e39e07b307ed586b32cbffd9e1f2c8feacab1d9d2fe22f0e0a98c72539da7",
+      "folder_files": [
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "f2bd7bd6b22d3554a55168c18afa64c97398ce2904dc9ce97c17f29463a15c85"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "a46e73331e82dcf0c72da7cbed9fb9888a9aacf46ad4aa6fc6f7eb07b76035bb"
+        },
+        {
+          "name": "save_02.bin",
+          "size": 7896,
+          "sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c"
+        },
+        {
+          "name": "save_20.bin",
+          "size": 7896,
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf"
+        },
+        {
+          "name": "save_04.bin",
+          "size": 7896,
+          "sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1"
+        },
+        {
+          "name": "save_05.bin",
+          "size": 7896,
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7"
+        },
+        {
+          "name": "save_06.bin",
+          "size": 7896,
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728"
+        },
+        {
+          "name": "save_07.bin",
+          "size": 7896,
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea"
+        },
+        {
+          "name": "save_08.bin",
+          "size": 7896,
+          "sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab"
+        },
+        {
+          "name": "save_09.bin",
+          "size": 7896,
+          "sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "7538960320b39119a0abd3a1a58721ddb4f8af76551f71694f7787ece9b12d5f"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "728d62d3813bd02e3309363828ff418023f9e143e36ffe7979d3aef64b73e1d6"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        },
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Ayla",
+          "Lucca",
+          "Marle"
+        ],
+        "gold": 43799,
+        "timer_seconds": 48267,
+        "map_id": "0x1f6",
+        "position": {
+          "x": 145,
+          "y": 53
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d2-fresh-field.png",
+            "sha256": "fa19fd32aed7d1821c8d1701c370eb212cbced46c7ae4672d2a8915af3885074"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d2-fresh-proof.png",
+            "sha256": "77b0a2298e5f38b8c8bd5f89bd966ca68a2b54f6e8fd4ba26c306c41cf38521e"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "gamefaqs18490_s2",
+        "path": "local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "slot": 2,
+        "sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": true,
+        "history_match": "independent archive/native histories; reference only, not an identical-play differential",
+        "new_ds_fresh_reload_in_this_run": false
+      },
+      "comparison": "data/steam_world.json records conversion counterpart classification and bound returns; native reference state differences are not conversion defects."
+    },
+    {
+      "id": "archive-d6-medina-world",
+      "milestone": "M41",
+      "counter": "0xd6",
+      "kind": "world",
+      "origin": "archive-derived",
+      "archive_source": "29_dreamsend.bin",
+      "provenance": "Archive29 native ordinary continuation: return gate1DA to End of Time, Medina gate and house exit, native manual slot1 world save; verified fresh process manual slot1 load. Story counter remains D6; completion markers retain this archive history. No battle, memory or save edits.",
+      "native_unedited": true,
+      "ui_slot": 1,
+      "file": "save_00.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d6-world.tar.gz",
+        "sha256": "809f554b8de507d57ee6afd811760bc9426d78305dc504f3b10f9da2c6d45a4f"
+      },
+      "container_sha256": "9a200746242755d1c0b1d567ba0fbd86da6c8b350b78fd4755bcc712901cc5a1",
+      "logical_sha256": "ab68ca34a482239d50cb67a6bb1bd7313ac0aa0531c6f62c32bbde526a9acf23",
+      "folder_files": [
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "9a200746242755d1c0b1d567ba0fbd86da6c8b350b78fd4755bcc712901cc5a1"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "a46e73331e82dcf0c72da7cbed9fb9888a9aacf46ad4aa6fc6f7eb07b76035bb"
+        },
+        {
+          "name": "save_02.bin",
+          "size": 7896,
+          "sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c"
+        },
+        {
+          "name": "save_20.bin",
+          "size": 7896,
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf"
+        },
+        {
+          "name": "save_04.bin",
+          "size": 7896,
+          "sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1"
+        },
+        {
+          "name": "save_05.bin",
+          "size": 7896,
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7"
+        },
+        {
+          "name": "save_06.bin",
+          "size": 7896,
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728"
+        },
+        {
+          "name": "save_07.bin",
+          "size": 7896,
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea"
+        },
+        {
+          "name": "save_08.bin",
+          "size": 7896,
+          "sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab"
+        },
+        {
+          "name": "save_09.bin",
+          "size": 7896,
+          "sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "a0cc89a2316d1a93dcba3c1f8370d77022bd1aabeef58c66b939f6998c55d849"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "b8f2f5c1d1d84afced3ee88b9b9d0df3747a86717911b96d5709e67ad68bca62"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        },
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "b1d4787f2df087474cc8dc9783ecdc72b95643927186d97294ce3028238e502e"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Lucca",
+          "Robo",
+          "Magus"
+        ],
+        "gold": 14059,
+        "timer_seconds": 118178,
+        "map_id": "0x1f0",
+        "position": {
+          "x": 116,
+          "y": 47
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d6-world-fresh-field.png",
+            "sha256": "fbcec1e49dfbca414c74df8a3c3b4b1496f4a7196dd84b7be0ae95b30211edc3"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d6-world-fresh-proof.png",
+            "sha256": "1c4274f7c666185217af9ff36b20f0f8adb799cec132aca17817ad2590bd58c4"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "srm_lavos_s1",
+        "path": "local-data/runtime-probe/m15-native-ds/s68/frozen/m15-d6-lavos-savepoint-resaved.sav",
+        "slot": 1,
+        "sha256": "c6e4aea4f5c8902b2941448620aa86f4b3a1d0b89a68b2134c178e79578ea8ce",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": true,
+        "history_match": "independent archive/native histories; reference only, not an identical-play differential",
+        "new_ds_fresh_reload_in_this_run": false
+      },
+      "comparison": "data/steam_world.json records conversion counterpart classification and bound returns; native reference state differences are not conversion defects."
+    },
+    {
+      "id": "archive-c6-zeal-world",
+      "milestone": "M41",
+      "counter": "0xc6",
+      "kind": "world",
+      "origin": "archive-derived",
+      "archive_source": "25x_lavosbeckons.bin",
+      "provenance": "Archive25x C6 ordinary native retreat from Ocean Palace via southern lift, teleporter and Zeal Palace south exit. Native manual slot1 world save, fresh process manual slot1 load and displayed party/resources verified. Story counter remains C6; no memory/save edits. DS reference is an independent earlier AB world, not a paired C6 native history.",
+      "native_unedited": true,
+      "ui_slot": 1,
+      "file": "save_00.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-c6-world-manual.tar.gz",
+        "sha256": "2ffdcbe975c84815a2b35e94f061652b6624e736e38a5101eb92daf547b7afd9"
+      },
+      "container_sha256": "9bbc69b7e5ca1befc610e6766e40fe46284e752a278cffb0570886aea767c8e6",
+      "logical_sha256": "3300b3721d89e07fd43b3cbad37bc046b0438678f849d49cb73c37659c37e5b7",
+      "folder_files": [
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "9bbc69b7e5ca1befc610e6766e40fe46284e752a278cffb0570886aea767c8e6"
+        },
+        {
+          "name": "save_01.bin",
+          "size": 7896,
+          "sha256": "a46e73331e82dcf0c72da7cbed9fb9888a9aacf46ad4aa6fc6f7eb07b76035bb"
+        },
+        {
+          "name": "save_02.bin",
+          "size": 7896,
+          "sha256": "a5ea988dfa62228a57117da24a80e5270f1d7a10b7d8a5a152fd126c5a590d6c"
+        },
+        {
+          "name": "save_20.bin",
+          "size": 7896,
+          "sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf"
+        },
+        {
+          "name": "save_04.bin",
+          "size": 7896,
+          "sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1"
+        },
+        {
+          "name": "save_05.bin",
+          "size": 7896,
+          "sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7"
+        },
+        {
+          "name": "save_06.bin",
+          "size": 7896,
+          "sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728"
+        },
+        {
+          "name": "save_07.bin",
+          "size": 7896,
+          "sha256": "b99b4f086030b39ea9ea54d51371fe63380db60b172059d26ee73ac00ff22eea"
+        },
+        {
+          "name": "save_08.bin",
+          "size": 7896,
+          "sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab"
+        },
+        {
+          "name": "save_09.bin",
+          "size": 7896,
+          "sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "0ceb845e06a0c2d649656ba7917a15cc6e86db06082963ccc1b63ba6caf792c1"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "a7917662d80c36d68a784da01d7881e0acd7261bb88cabbb9cfd38c62f9d1e8a"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        },
+        {
+          "name": "UserDefault.xml",
+          "size": 165,
+          "sha256": "b8a56e6517adf992747736eb4e892f36d71874a850f6be8ea57e1aec5f673973"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "c33e2795e1cc7ad1a8e4c89183c627ed12e563f7d0874a7c9a2eba42b140dff2"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Robo",
+          "Ayla"
+        ],
+        "gold": 37799,
+        "timer_seconds": 45353,
+        "map_id": "0x1f5",
+        "position": {
+          "x": 101,
+          "y": 51
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-fresh-field.png",
+            "sha256": "13552e295e2eb920949886fde66d44ad7267a80f78c3ace5f09485b049ca01b6"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-fresh-proof.png",
+            "sha256": "b63169bc204bf8bfcc98c9bf4335f073882a247972df1c4912f4cc71eccc3ac8"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "enhasa_breaktheseal_s1",
+        "path": "local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "slot": 1,
+        "sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": false,
+        "history_match": "independent archive/native histories; reference only, not an identical-play differential",
+        "new_ds_fresh_reload_in_this_run": false
+      },
+      "comparison": "data/steam_world.json records conversion counterpart classification and bound returns; native reference state differences are not conversion defects."
     }
   ],
   "findings": [

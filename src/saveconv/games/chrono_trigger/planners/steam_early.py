@@ -1,8 +1,8 @@
 """Internal DS -> Steam experiment with reviewed DS/Steam item identity.
 
-The gate admits sampled story, C3 and qualified cycle tuples while retaining
+The gate admits sampled fields, qualified worlds, C3 and cycle tuples while retaining
 independent vehicle, locals, item and exclusive-content checks.
-No production profile, CLI command or release scenario enables this planner.
+The experimental Steam CLI uses this planner; the browser does not.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from saveconv.games.chrono_trigger.steam_vehicles import (
     observations,
     require_supported,
 )
-from saveconv.games.chrono_trigger.story_state import extract_story_record
+from saveconv.games.chrono_trigger.story_state import WORLD_MAP_IDS, extract_story_record
 
 # M39A's native pairs and PRISON2's script comparison establish these additional
 # checkpoints. Intermediate counters are still unsampled; do not fill the gaps.
@@ -61,13 +61,21 @@ SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {
     0x5D,
     0x6C,
 }
+# World saves do not restore a field-local bank. The complete available world
+# corpus and the Tata, Ioka, Zeal Palace and Gaspar consumers qualify this boundary;
+# field saves still need the sampled counters above and matching/proven locals.
+# See data/steam_world.json for the range decisions and native evidence.
+WORLD_COUNTERS = frozenset((*range(0x5D, 0xC3), *range(0xC4, 0xCF), 0xD6))
 
 
 def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
-    """Keep the played C3 point and completed NG+ sources separate from late play."""
+    """Admit qualified worlds independently of bounded field/title checkpoints."""
     events, location = (0x228, 0x428) if format_id == "ds-raw" else (0x201, 0x401)
     counter = data[events]
     map_id = int.from_bytes(data[location : location + 2], "little")
+    world = (
+        counter in WORLD_COUNTERS and map_id in WORLD_MAP_IDS and not data[events + 0x1CF] & 0x80
+    )
     c3 = counter == 0xC3 and map_id == 0x194
     completed = (
         counter == 0xD6
@@ -76,7 +84,7 @@ def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
         and data[events + 0x1FB] & 0x45 == 0x45
         and ending_count(data, format_id, roster) > 0
     )
-    if counter not in SUPPORTED_COUNTERS and not (c3 or completed):
+    if counter not in SUPPORTED_COUNTERS and not (world or c3 or completed):
         raise ValueError("Steam experiment requires early first-cycle or sampled campaign state")
 
 
@@ -337,8 +345,8 @@ def plan_ds_to_steam(
         writes=(*_writes(fields, values), ending_write(endings, FORMAT_ID, template.roster_offset)),
         losses=_arena_losses(slot),
         warnings=(
-            "Experimental DS/Steam correspondence; sampled checkpoints, C3 and qualified NG+ only",
-            "Completed D6 admission qualifies title NG+ startup, not final-encounter continuation",
+            "Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only",
+            "Completed D6 field admission qualifies title NG+ startup; world D6 is separate",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
             "Save lineage, histories, unknown locals and clear-save generation stay template-owned",
         ),

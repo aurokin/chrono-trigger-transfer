@@ -685,3 +685,12 @@ Cloud ON; stop on sign-in/update/online prompts. Back up the whole prefix-user
 tree first, move all test saves to evidence at the end and restore it hash-exactly.
 Private evidence: `pending-20261025/steam-m39d/`, herb
 `~/workspace/ct-m37/m39d-20261027/`. DS ports 55960–55969 only.
+
+Answer STEAM-M39D: **partial checkpoint**. Native Denadoro field5D was saved
+and freshly loaded; 1,600 semantic comparisons were classified. DS→Steam has an
+offline plan; Steam→DS refuses differing unowned field locals. Two Masamune
+attempts won the first phase and lost the fused fight. No later qualified save or
+converted-output play resulted. Prefix restored hash-exactly; owned runtimes
+stopped; original Steam remains OFFLINE/Cloud ON. Exact resume and evidence are
+in [the validation record](../data/steam_m39d_validation.json). The later campaign
+and vehicle question remains open.

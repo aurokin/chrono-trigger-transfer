@@ -839,6 +839,35 @@
         "Natural Epoch/Dactyl, late/Blackbird/quests, Arena/extras, ending/NG+ native qualification",
         "Whole Steam RAM/opaque locals parity, variable-length writing, new-slot/global installation and online Cloud synchronization"
       ]
+    },
+    {
+      "question": "STEAM-M39D",
+      "date": "2026-10-27",
+      "direction": "Natural Steam; offline experimental DS to Steam and Steam to DS",
+      "profile": "Internal experimental APIs; no gate widened",
+      "source": {
+        "corpus": "data/steam_corpus.json",
+        "natural_start": "M39C Tata5D",
+        "qualified_end": "M39D Denadoro field5D"
+      },
+      "session": "local-data/runtime-probe/pending-20261025/steam-m39d",
+      "played": "Six Denadoro encounters, native manual field save and fresh-process reload. Two later attempts won lower ambush and first Masa/Mune phase, then lost to fused boss. No later qualified save.",
+      "checks": {
+        "record": "data/steam_m39d_validation.json",
+        "qualified_native_checkpoints": 1,
+        "semantic_comparisons": 1600,
+        "offline_plans": 1,
+        "refusals": 1,
+        "converted_outputs_played": 0,
+        "cleanup": "Prefix restored hash-exactly; owned processes stopped; original Steam OFFLINE, Cloud ON; all476 remote files copied and hash-verified."
+      },
+      "result": "Partial checkpoint; requested later campaign and converted play remain open",
+      "not_verified": [
+        "Masamune victory, Frog/Melchior6C, Magus, prehistory, Epoch and V1/V2",
+        "Native converted-output play in either direction in M39D",
+        "New DS reference reloads",
+        "Opaque bytes, unowned locals, globals, NG+, Cloud sync and haste"
+      ]
     }
   ]
 }

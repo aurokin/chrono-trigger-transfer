@@ -2,7 +2,7 @@
   "schema_version": 1,
   "milestone": "M39D",
   "date": "2026-10-27",
-  "status": "Partial checkpoint; native Denadoro field5D freshly loaded. Runtime continues.",
+  "status": "Partial result; one fresh-loaded native Denadoro field5D checkpoint. Both Masamune attempts lost; M39D remains open. Runtime closed and owner prefix restored.",
   "question": "STEAM-M39D in plans/playthroughs.md",
   "branch": "t3/steam-m39d-test",
   "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39d",
@@ -39,10 +39,21 @@
     },
     "actions": {
       "path": "local-data/runtime-probe/pending-20261025/steam-m39d/actions.jsonl",
-      "sha256": "6dc73b3d96e36c76512e100d59994e47d37d6a2796882bde535f5b53e9e933f2"
+      "sha256": "80ddd12d5c9ecdd531622599004cdc95c20b5bfb51ec9eff5965cf60c7cc0da9"
     },
     "method": "Natural first-cycle continuation; ordinary keyboard input. Read-only executable-derived actor positions and owned SNES collision map guide navigation; no save or memory writes.",
-    "mistakes": "Lower river detour, stale actor-base candidate, inventory swaps, disabled Fire Whirl selections and target/menu timing mistakes retained. Six entrance/climb encounters won without observed KO. Field object at summit ladder passed along upper edge, not fought."
+    "mistakes": "Lower river detour, stale read-only actor-base candidate, inventory/target/menu timing mistakes retained. Six entrance/climb encounters won without observed KO before the qualified save. Two later attempts each won the lower three-Ogan/Freelancer encounter and first Masa/Mune phase, then lost to fused Masa/Mune. These native control failures establish no converter defect.",
+    "read_only_battle_diagnostics": "Native target HP candidates read from /proc/<owned-game-pid>/mem with O_RDONLY, cross-checked against displayed spell damage. No memory writes. One fused-boss reading was 2123/3600 before the fourth Antipode Bomb.",
+    "helper_failure": {
+      "command": "python3 battle2.py retry-vacuum-aura-recover2 6 h x x x",
+      "observed": "burst.py raised KeyError: h after battle2.py had unpaused; the helper exited without restoring Pause. Next recovery command was delayed and Marle was KO by the next inspection.",
+      "expected": "Reject unmapped keys before unpausing; restore paused state if command execution fails.",
+      "scope": "Ignored test input helper only; no converter defect.",
+      "evidence_script": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/burst.py",
+        "sha256": "e98d3009718cc296478fe499bce7fab6e9ae8b0e1229a69c1db6792159289a5f"
+      }
+    }
   },
   "points": [
     {
@@ -118,15 +129,58 @@
     },
     "container_sha256": "0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce",
     "steps": [
-      "Verify existing Steam OFFLINE, Cloud ON; stop on sign-in/update/online prompt. Make a fresh whole prefix-user backup and verify original5378581e...ef7ff2f before installing any snapshot.",
-      "Restore the whole recorded snapshot folder, launch through existing offline client, Load Game > manual slot1 > Yes; never Resume.",
-      "Current qualified save: map95(59,10), C/M/L13/13/12, full232/200/205HP,26/32/25MP,8286G,14:14. Six Denadoro encounters won; Masamune not yet fought.",
-      "Continue southwest through map95 exit(63,29) to map8F(1,4), then cave entrance(16,3) to map97. Higher route completed:91 north exit11,1 >8E >92 >8F east >93 >96 >90 >94 >95. River shortcut via91 north exit19 is lower and cannot climb to main route.",
-      "Steam game currently running from the recorded fresh reload. Prefix not yet restored; do not run another owner session. Complete cleanup with retained scripts and original baseline when done."
+      "Owner prefix is restored and owned game/input daemon stopped. Verify existing Steam OFFLINE and Cloud ON; stop on sign-in/update/online prompt. Make a fresh whole prefix-user backup before installing any snapshot; original baseline archive SHA256 is 5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f.",
+      "Restore the whole denadoro5d-savepoint snapshot folder, launch through the existing offline client, Load Game > manual slot1 > Yes; never Resume. Verify manual SHA256 0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce.",
+      "Qualified state: map95(59,10), C/M/L13/13/12, full232/200/205HP,26/32/25MP,8286G,14:14. Both later boss attempts lost and were not included as qualified campaign progress.",
+      "Continue southwest through map95 exit(63,29) to map8F(1,4). Move right toward x5 then down toward y18 for the delayed three-Ogan/Freelancer ambush. Win naturally, then climb at(12,16) to(12,8): release/repress or a short lateral nudge may be needed at the ladder transition. Cave entrance(16,3) reaches map97(5,28). Slow interior travel to(8,8), then north approaches sword trigger. Heal natively first; no cave manual savepoint was found.",
+      "Use H shoulder to cycle ready battle characters. Verify the active character, selected command and target visually. Wind Slash is Crono first row RIGHT, not Cyclone left. Healing targets follow screen positions; Aura from Marle defaults to herself and D selected Crono in this formation. SPACE pauses combat; verify Pause is visible. Avoid helpers that unpause before validating their key mapping.",
+      "For a stronger retry, consider collecting/buying improved native equipment or leveling before Masamune. This was not tested. The source party had Crono Steel Saber, Marle Bronze Bow and Lucca weapon31 at the observed menu inspection.",
+      "After victory freeze the first safe manual world save, close/new-process/manual reload, pair the matching DS corpus and run both experimental directions. Continue Frog/Melchior6C, Magus/prehistory/Epoch; play admitted converted outputs both directions. No gate widened in this session.",
+      "At session end move all test saves into evidence, restore the fresh original prefix backup hash-exactly, close only owned game/input processes, retain all evidence and leave original Steam OFFLINE/Cloud ON."
     ]
   },
   "cleanup": {
-    "status": "Runtime ongoing; full prefix-user baseline retained. Steam remains OFFLINE, Cloud ON."
+    "status": "Verified complete",
+    "verification": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/remote/cleanup-verification.json",
+      "sha256": "251a8ff45e64adc66544720d073c0b93aebafbd47b5741d9c2a6c27f49344d9c"
+    },
+    "details": {
+      "prefix_manifest_equal": true,
+      "prefix_regular_file_count": 27,
+      "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+      "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+      "game_process_absent": true,
+      "input_daemon_absent": true,
+      "original_steam_pid": 98468,
+      "original_steam_pid_alive": true,
+      "save_folder_files": [
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ],
+      "userdata_app_directories": [],
+      "cloud_on_offline_evidence": "cleanup-final.png"
+    },
+    "visual": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/cleanup-final.png",
+      "sha256": "866ef06e94743793436b04529528616126b536f113bcfb1351f5bdb8c3b0f422"
+    },
+    "remote_copy": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/evidence-copy-verification.json",
+      "sha256": "48c2246952deec00c1046245a4685c538504c7533559c3be71ed471cbb102283"
+    },
+    "remote_archive": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/herb-evidence.tar.gz",
+      "sha256": "ce32e4163b4b9da3d4f5fee0bd154f023487e12a3058b319a9fbfc2e41fa36a8"
+    },
+    "remote_manifest": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/remote/evidence-manifest.json",
+      "sha256": "0382991b04a6966f1e866f252866b91d4fa0b25e1373bbd08f9501a2d9b586d4"
+    },
+    "test_save_disposition": "Every live test save moved to remote/test-save-folder-final or remote/posttest-userdata; all remote regular evidence files copied locally and verified. No raw payload committed."
   },
   "validation": {
     "status": "All required T0 checks exit0;100% coverage with and without private data",
@@ -150,32 +204,96 @@
     },
     "logs": [
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/basedpyright.log",
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-closeout/basedpyright.log",
         "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
       },
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/pytest-private.log",
-        "sha256": "39ccfeceb868790320bd905b9f06fdec20a88310152260f736d6d5f4eb977b25"
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-closeout/pytest-private.log",
+        "sha256": "4872ca7998e43815f905a2ae6babceb53628b7d4f29334fb59d5b567e59b698c"
       },
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/pytest-without-private.log",
-        "sha256": "d2f316f00f0983319ae451088bd86d7771402ceca3ee1a24c4bbe0367109134e"
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-closeout/pytest-without-private.log",
+        "sha256": "50bbc4eadaa23141886c263c83ed7914f4e1084a47d404422a00e7100b903168"
       },
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/ruff.log",
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-closeout/ruff.log",
         "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
       },
       {
-        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/xenon.log",
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-closeout/xenon.log",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     ],
     "release_check": "Not run; no conversion-code changes."
   },
   "not_verified": [
-    "Later Masamune/Frog/Magus/prehistory/Epoch and V1/V2",
+    "Masamune victory, Frog/Melchior6C, Magus, prehistory, Epoch and V1/V2",
     "Native converted-output play in either direction in M39D",
     "New DS reference reloads",
     "Opaque bytes, unowned locals, globals, NG+, Cloud sync and haste"
+  ],
+  "battle_attempts": [
+    {
+      "attempt": 1,
+      "outcome": "First phase won; fused phase party defeat after wrong-column Cyclone selection failed to interrupt Vacuum Wave.",
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/phase1-final-bolt.png",
+          "sha256": "1e5f28b283d7d2e8335b50b8b19cc0f4cda78ea03825efc41e8700a221d8e6e4"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/vacuum-landed.png",
+          "sha256": "9c61aa4079f86b7b4072e9d00718ff492fd7b665abe460e6421595fd7491ea5e"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/marle-last-standing.png",
+          "sha256": "757b9a9cfbced5ca4440405719878dfab0516e1ed915992c0dddeffc2beac736"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "outcome": "First phase won with all alive; three explicit Wind Slash dissipation messages. Later missed charge, target mistakes and helper KeyError after unpause delayed recovery; party defeat. Lucca revived Marle before final defeat. No later qualified save.",
+      "evidence": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-phase1-complete.png",
+          "sha256": "e92cb7d27ca9f09452a7019b491b82cdc4436bad6b5e7caae288e19558438ed6"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-windslash-second.png",
+          "sha256": "a78f0cd8e61d5a3da1e4446dcda3ca6885cdbdc858b8b82c3b785fe9ea86a3d1"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-charge3-interrupt.png",
+          "sha256": "57b266163ec39a465da044eaac60ff44e504f14b1fb7dc4f9b2a896360a959c9"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-charge4-interrupt.png",
+          "sha256": "08cb42f5836a1a755f10c6837ce22fc02db86c63a8ba667aecbf71cae9aaf000"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-vacuum-result.png",
+          "sha256": "8031a2170665fb52a0f46303f8392d06e0739e745aa1bd39b07c69c0a13b968d"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-revive-marle.png",
+          "sha256": "7f53853e4500b901cd8d389e6adad381d9f9113c419c1914a7fd0bc5d6947376"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-m39d/retry-gameover-result.png",
+          "sha256": "757b9a9cfbced5ca4440405719878dfab0516e1ed915992c0dddeffc2beac736"
+        }
+      ]
+    }
+  ],
+  "excluded_snapshots": [
+    {
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/snapshots/post-boss-attempts-unqualified.tar.gz",
+        "sha256": "e5894794f1d9994a700040f5b9ab1bd2d3d13e311cb39e5cfe8404db3b538652"
+      },
+      "reason": "End-of-session folder after both native boss defeats; retained for audit only. Resume from qualified manual field5D, not bookmark/Resume.",
+      "retained_manual_sha256": "0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce"
+    }
   ]
 }

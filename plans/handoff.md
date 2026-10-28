@@ -50,9 +50,10 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
    integration merged (`steam-integration-validation.md`); natural corpus to Tata `5D`
    (`steam-m39c-validation.md` has resume steps); converted outputs, played returns and D5 Epoch
    round trips pass natively (`steam-{native-conversions,native-checks,archive-native}-validation.md`).
-   Open: NG+ latch/count mapping, late Steam → DS save-disable at B4, late field locals, Arena
-   prerequisites, Cloud import (M40), M41. Herb Steam stays offline (Control on haste); never
-   restart or sign out the client there.
+   Oct 27: gate criteria set (project-completion M41); C3, bounded NG+ and Arena opened
+   (`steam-gates-validation.md`); `ds-to-steam`/`steam-to-ds` in the CLI (`steam-cli-validation.md`,
+   unreleased; not in the browser). In flight: STEAM-LOCALS (mid/late ranges). Herb Steam stays
+   offline (Control on haste); never restart or sign out the client there.
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

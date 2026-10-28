@@ -4,7 +4,7 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
 
 ## State
 
-- **1.0.0 released** (tag `v1.0.0`). Closed: M1–M36, including M29 (manual CI run
+- **1.1.0 released** (tag `v1.1.0`, Steam CLI); 1.0.0 before it. Closed: M1–M36, including M29 (manual CI run
   40270190399 green on Linux, macOS and Windows; workflow disabled again). Further
   publishing (e.g. a package index) is the user's call.
 - Records: `docs/implementation/{release-readiness,hardening,title-unlock,m18-late-play}-validation.md`,
@@ -54,8 +54,9 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
    (`steam-gates-validation.md`); `ds-to-steam`/`steam-to-ds` in the CLI (`steam-cli-validation.md`,
    unreleased; not in the browser). Story 03–D6 open (world saves; C3/CF points; NG+, Arena;
    `steam-late2-validation.md`). M38, M39, M41 closed. Open: M40 online Cloud/Windows/Deck
-   import (after the owner's Control work). **1.1.0 candidate** `7b2969f`: CLEAN4, STEAM-E2E,
-   E2E-FIX, RCA2, WD7 merged; CI 40722714690 green on all platforms; awaiting owner go-ahead.
+   import (after the owner's Control work). **1.1.0 released Oct 28**: tag `v1.1.0` on
+   `e8bcdbb` (CI 40722714690 green on `7b2969f`; later commits docs only), GitHub release with
+   wheel/sdist. Page redeploy pending a `secrets-bootstrap` (stale Proton Pass session).
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

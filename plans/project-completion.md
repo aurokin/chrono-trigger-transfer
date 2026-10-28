@@ -335,7 +335,7 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     (70 → 69) load, display, save and reload in a fresh process; installing a slot keeps
     meta/common, native saves rewrite them. Test saves moved out; prefix restored; Cloud ON;
     Steam left offline ([validation](../docs/implementation/steam-native-validation.md)).
-  - [ ] **M38 Steam adapter, IR and writer.** Map the payload to the canonical IR; write one
+  - [x] **M38 Steam adapter, IR and writer.** Map the payload to the canonical IR; write one
     slot of an existing Steam save; sidecar for DS-only state the Steam port lacks.
     *Part A done (Oct 25, offline):* experimental read-only adapter with provisional IR
     (characters, stats, gear, techs, names, inventory, party, location; gold/time/story
@@ -386,6 +386,13 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
   - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.
+    *Progress (Oct 28):* `ds-to-steam`/`steam-to-ds` in the CLI (not the browser: Steam needs
+    the user's executable); gates open under the acceptance criteria below for counters 03–21,
+    sampled 27–6C, world saves 5D–C2, C4–CE, D0–D6, the Ocean Palace `C3` and idle Blackbird
+    cell `CF` points, bounded NG+ and Arena training
+    ([world](../docs/implementation/steam-world-validation.md),
+    [late](../docs/implementation/steam-late2-validation.md),
+    [CLI](../docs/implementation/steam-cli-validation.md)). Remaining: independent review.
   - **Steam gate acceptance (lead decision, Oct 27).** An experimental Steam gate (a story range,
     vehicles, NG+, Arena) opens when, for its scope: (1) T1: every available natural or archive
     Steam save and DS corpus save in scope converts both ways offline with every residual

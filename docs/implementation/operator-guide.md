@@ -10,8 +10,10 @@ Validated: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Tr
 and **Chrono Trigger (Japan) (En,Ja)** for DS, with hashes in
 [declared versions](../../data/declared_versions.json).
 Other regions, re-releases, revisions and ROM hacks are unverified.
-Steam research is experimental and unsupported: no Steam conversion command,
-browser path or registered profile is available in 1.0.0.
+The published 1.0.0 artifacts cover SNES/DS. The current checkout also provides
+bounded experimental Steam CLI commands using build **11890051** and the owner's
+executable; see [Steam below](#experimental-steam-cli). Steam is unavailable in
+the browser.
 
 A `Version check:` warning names the selected source or destination slot and the
 name fields that look different: bytes outside the selected SNES name table, invalid
@@ -37,6 +39,134 @@ transliteration. JP DS saves store language in the adventure slot (`0x2208`) as
 well as settings (`+0x2C`). Conversion preserves the DS template's language; set
 it in game before making the template. JP native name entry has five positions.
 See [Japanese DS validation](japanese-ds-validation.md).
+
+## Experimental Steam CLI
+
+Install the current checkout as described in the README, or prefix commands with
+`uv run`. Steam needs `--steam-exe PATH` on **every** conversion, including dry
+runs and returns. Only `Chrono Trigger.exe` SHA-256
+`8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`
+(build 11890051) is admitted. Unknown/updated executables are refused; cipher
+material stays in memory. No executable or key ships with the package.
+
+These commands retain the experimental planners' gates: first-cycle counters
+`03–21`, plus sampled `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`. Every source and
+template must also pass local/script-state, save-kind, name, equipment/stat,
+inventory, roster and vehicle checks. Unsampled/late checkpoints and NG+ remain
+closed, as do active Arena, Arena consumables and unsupported vehicle states.
+A counter in the list alone does not promise admission or native qualification.
+Do not bypass a refusal by editing its counter or flags. Names must map through
+admitted printable ASCII and match each existing Steam name's UTF-8 byte length.
+Broader glyph/variable-length support is not enabled. See
+[CLI validation](steam-cli-validation.md) and the detailed linked native evidence.
+
+Work with backed-up saves outside the live Steam folder. These examples first
+write only a report:
+
+```sh
+ct-convert ds-to-steam \
+  --ds source.sav --ds-slot 1 \
+  --steam-template steam-folder-backup --steam-slot 2 \
+  --steam-exe "/path/to/Chrono Trigger.exe" \
+  --dry-run --json-report forward.report.json
+
+ct-convert steam-to-ds \
+  --steam steam-folder-backup --steam-slot 2 \
+  --ds-template my-ds-save.sav --ds-slot 1 \
+  --steam-exe "/path/to/Chrono Trigger.exe" \
+  --dry-run --json-report reverse.report.json
+```
+
+Replace `--dry-run` with `--out new-steam-folder` or `--out continued.sav` and
+choose a fresh report path. DS slots are 1–3; DS input is raw `.sav`, while a
+reverse DS template may be `.sav` or valid `.dsv` (its wrapper is preserved).
+Steam slots are **manual slots 1–20 as shown in-game**. Slots 1/2 use
+`save_00.bin`/`save_01.bin`; slot 4 uses **`save_20.bin`**; remaining manual slots
+use their zero-based index. **`save_03.bin` is Resume**, excluded from the CLI.
+The special filename mapping has code and manual-4 native evidence; the documented
+import recipe uses natively established slots 1/2.
+
+A Steam argument may name a folder or the selected `save_NN.bin`; a filename
+must agree with `--steam-slot`. A folder template produces a **new folder** with
+only the selected encrypted slot changed. It must be flat, contain existing
+`meta.bin`/`common.bin`, and have no links or subdirectories. All companions,
+Resume, markers and other slots are copied byte-for-byte. A file template
+produces one new encrypted file; install it only as the selected `save_NN.bin`.
+Outputs, reports and sidecars must be fresh, outside all input/output trees;
+no in-place write or new-slot installer is provided. Refusals exit 2. Planner,
+sidecar and executable refusals are included in a requested JSON report; early
+path/read/structure or write failures may have stderr only.
+
+`meta.bin`/`common.bin` are never edited. This preserves dates, global unlocks,
+options and last-selected index; Continue/default selection can still point to
+another slot. Always choose the imported slot explicitly through **Load** and
+recheck the selected slot in the Save dialog. No global NG+ installer is enabled.
+
+By default every successful export captures a guarded return sidecar:
+`<out>.saveconv.sidecar.json`, **beside** a folder output rather than inside it.
+It contains private slot snapshots; keep it outside Cloud's save root along with
+reports and backups. `--sidecar-in PATH` supplies it explicitly after a copy or
+rename; otherwise discovery uses the source file/folder path. `--sidecar off`
+reads/writes no sidecar and cannot be combined with `--sidecar-in`.
+`required` captures the same complete snapshots and refuses an unusable input.
+Steam sidecars refuse malformed or unbound inputs even when discovered; they do
+not silently fall back to a lossy conversion. Changed exports use the existing
+bounded played-value policy for names, DS history/Arena storage and Steam port
+flags; shared progress comes from the played source. Unchanged exports restore
+the original selected slot exactly. An exact recovery emits an **exact-only**
+sidecar for the next hop, with an explicit warning; it cannot restore after further
+play. This avoids claiming a played baseline that the existing API cannot reproduce.
+Native Arena-return qualification remains open. Three-platform travel uses a
+real DS save as the intermediate template, with separate sidecars for each hop;
+there is no direct SNES/Steam command or three-platform loss-restoration guarantee.
+
+### Locate and import on Windows, Linux or Steam Deck
+
+The [Cloud/import research](../research/steam-cloud-import.md) distinguishes
+established offline behavior from proposed precautions and unverified online
+reconciliation. The CLI creates reviewable files and does not control Steam,
+Cloud, metadata or installation.
+
+1. Close Chrono Trigger on every device. Back up and hash the **whole** local save
+   folder somewhere outside it. On Windows, find the actual Documents known
+   folder (it may be redirected):
+   `Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\Chrono Trigger'`.
+   On Linux/Deck, use the active Steam library's
+   `steamapps/compatdata/613830/pfx/drive_c/users/steamuser/Documents/My Games/Chrono Trigger/`,
+   including any custom library/compatdata path. Inspect it in Desktop Mode on
+   Deck; the host's `~/Documents` is not the Proton location. Windows/Deck device
+   acceptance has not been established by this CLI work.
+2. With the game closed, disable per-game Cloud under Properties → General and
+   verify OFF; Offline Mode alone only delays later sync. Exit Steam before
+   replacing files. Preserve app-613830 userdata/cache separately if present;
+   `userdata/<steam-account-id>/613830/remote` is **not** the installation target.
+3. Choose an already populated manual slot 1 or 2. If needed, create and fresh-load
+   it in-game with Cloud OFF, exit, then back up that complete folder. Convert
+   against this backup. Review the dry-run report and the real output's hash.
+4. Replace **only** the selected `save_00.bin` or `save_01.bin` in the actual save
+   folder and verify its installed hash. Keep existing meta/common, other slots,
+   Resume and account marker. No metadata timestamp edit is required for the
+   established existing-slot imports. Keep all backups/reports/sidecars outside
+   the folder: its top-level `*.bin` files are eligible for Cloud synchronization,
+   including stray `.bin` backups.
+5. Start Steam with per-game Cloud still OFF. Explicitly Load the imported manual
+   slot. Check party, location, resources and equipment, play a relevant consumer,
+   save to that same slot, exit, and fresh-load. Freeze and hash the accepted whole
+   folder separately. Native saves may update meta/common/Resume. Offline Proton
+   imports have sampled evidence; each new conversion still needs this acceptance.
+6. Leave Cloud OFF until any online promotion is intentionally authorized and
+   backed up. Re-enabling may reconcile immediately; timestamps do not guarantee
+   precedence. If a conflict cannot clearly identify the verified local set,
+   cancel it. Do not delete caches or touch timestamps to force upload. Confirm
+   successful app-613830 sync and remote downloaded hashes before opening another
+   device; otherwise promotion remains unconfirmed. First reconnect, conflict
+   handling and Windows ↔ Proton/Deck sync remain unverified.
+
+For recovery, close the game, disable Cloud and exit Steam. Retain the failed
+folder/logs externally, restore the **complete** chosen backup with its companion
+files, and fresh-load with Cloud OFF. Do not merge conflicting meta/common files
+or restore a stale cache as a sync command. Recover from your external backup if
+sync already replaced a file; server-history recovery is unverified.
 
 ## Choosing the SNES version
 

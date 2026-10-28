@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Add bounded experimental `ds-to-steam` and `steam-to-ds` CLI commands using the
+  owner's hash-pinned build 11890051 executable to derive the cipher in memory.
+  Retain existing first-cycle, sampled-story and feature refusals. No Steam
+  support is added to the browser or published 1.0.0 artifacts.
+- Create fresh encrypted slot files or template-folder copies, preserving
+  `meta.bin`, `common.bin`, Resume and other slots. Add dry runs, JSON gate reports,
+  guarded return sidecars, and Windows/Proton/Steam Deck import/recovery guidance.
+  Default-slot selection and Cloud state are preserved; no installer is added.
+
 ## 1.0.0 — October 26, 2026
 
 - Add Japanese Super Famicom support with explicit SNES version selection, a

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "date": "2026-10-25",
-  "scope": "Game and emulator versions covered by release evidence (M10, M32, M33 and M36). The converter reads saves only (planned Steam support may also read the user's own Chrono Trigger.exe for the save cipher tables; process.md, Inputs) and cannot authenticate a ROM region. SNES encoding must be chosen explicitly; omission assumes USA with a warning. Other revisions and ROM hacks remain unverified.",
+  "date": "2026-10-27",
+  "scope": "Game and emulator versions covered by release evidence (M10, M32, M33 and M36). The converter reads saves and, for the bounded experimental Steam CLI commands, the user's own pinned Chrono Trigger.exe for in-memory save cipher derivation (process.md, Inputs) and cannot authenticate a ROM region. SNES encoding must be chosen explicitly; omission assumes USA with a warning. Other revisions and ROM hacks remain unverified.",
   "games": [
     {
       "platform": "snes",
@@ -41,6 +41,16 @@
       "revision": 0,
       "sha256": "55edcd1e823d2a066a0eb2f81cc7f554ecc6dd213ab9205b512e791f62b6afce",
       "evidence": "data/ds_japan_validation.json"
+    },
+    {
+      "platform": "steam",
+      "title": "Chrono Trigger (Steam, PC)",
+      "file": "Chrono Trigger.exe",
+      "build_id": "11890051",
+      "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+      "selection": "--steam-exe PATH (required; other executable hashes refused)",
+      "scope": "Experimental CLI only: existing manual slots, first-cycle counters 03..21 and sampled 27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C, subject to all planner gates. Native acceptance and feature qualification remain bounded; no browser or Cloud installer.",
+      "evidence": "data/steam_cli.json"
     }
   ],
   "emulators": [
@@ -67,13 +77,15 @@
   "save_formats": [
     "SNES raw .srm (8 KB, 3 slots)",
     "DS raw .sav",
-    "DS .dsv wrapper (forward template only)"
+    "DS .dsv wrapper (forward template only)",
+    "Steam encrypted version-3 manual slot; optional flat template folder copied unchanged except selected slot"
   ],
   "evidence": [
     "docs/implementation/campaign-differential-validation.md (T1 and T2 with exactly these files, October 16-17)",
     "data/runtime_harness_qualification.json",
     "data/ds_europe_validation.json (M32 ROM equivalence, native corpus, differential, load and gameplay)",
     "data/ds_japan_validation.json (M33 relocated ROM evidence, bilingual native corpus, differential, load and Japanese-name gameplay)",
-    "data/snes_japan_validation.json (M36 Japanese SFC codec, explicit version policy, ROM spans/tables, native corpus and continuation)"
+    "data/snes_japan_validation.json (M36 Japanese SFC codec, explicit version policy, ROM spans/tables, native corpus and continuation)",
+    "data/steam_cli.json (M41 bounded CLI wiring and generated/private offline replay; no new native or Cloud qualification)"
   ]
 }

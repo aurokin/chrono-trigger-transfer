@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "milestone": "M41-CLI",
+  "date": "2026-10-27",
+  "status": "Implemented bounded experimental CLI; no gates widened or M40/M41 closure claimed",
+  "branch": "t3/implement-m41-cli",
+  "base_commit": "7ae4487bf886fe5065d4347c37448dbf24a5e430",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/m41-cli",
+  "commands": [
+    "ds-to-steam",
+    "steam-to-ds"
+  ],
+  "executable": {
+    "build_id": "11890051",
+    "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+    "policy": "Required hash match before in-memory derivation; no cipher material serialized or bundled"
+  },
+  "scope": {
+    "counter_gate_hex": [
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "0A",
+      "0B",
+      "0C",
+      "0D",
+      "0E",
+      "0F",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "1A",
+      "1B",
+      "1C",
+      "1D",
+      "1E",
+      "1F",
+      "20",
+      "21",
+      "27",
+      "2D",
+      "2E",
+      "33",
+      "34",
+      "37",
+      "3C",
+      "4C",
+      "4D",
+      "4E",
+      "5D",
+      "6C"
+    ],
+    "other_gates": "All existing first-cycle, save-kind, field-local/script, item/stat/roster/name/vehicle checks retained on both saves",
+    "steam_slots": "Manual UI 1..20; index 3 -> save_20.bin; Resume index 20/save_03.bin excluded",
+    "folder_output": "Fresh flat copy; selected encrypted slot changed, all companions unchanged; no metadata/default-slot edits",
+    "snes_route": "Two steps through a real user-supplied DS template; no direct command",
+    "browser": "SNES/DS only"
+  },
+  "generated_tests": {
+    "cases": 52,
+    "file": "tests/test_cli_steam.py",
+    "cipher": "Injected public generated tables, no executable needed",
+    "behaviors": [
+      "both directions and dry runs",
+      "all sidecar modes",
+      "exact and played returns",
+      "explicit/discovered sidecars",
+      "wrong-slot and malformed refusals",
+      "manual 4 and 20 mappings",
+      "DS slot 3 and unselected bytes",
+      "DS wrapper preservation",
+      "folder companion hashes",
+      "fresh paths, alias/tree guards and dangling links",
+      "partial-stage/publication rollback, racing writes and rollback-failure retained paths",
+      "structured executable/planner refusal reports matching report schema"
+    ]
+  },
+  "private_inputs": [
+    {
+      "path": "local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+      "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+      "size": 4508248
+    },
+    {
+      "path": "local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+      "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+      "size": 65536
+    },
+    {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m38d/steam-source.bin",
+      "sha256": "6542d9789335528827c75276573ce2c2f298e1c15c1396b73ed35418bd69dc74",
+      "size": 7896
+    },
+    {
+      "path": "local-data/agent-ingest/claude-findings/saves/steam/04_homecoming.bin",
+      "sha256": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a",
+      "size": 7896
+    }
+  ],
+  "private_replays": [
+    {
+      "id": "native",
+      "provenance": "Retained native rewrite from the M38C converted continuation, not an independent natural pair",
+      "operations": [
+        "ds-to-steam",
+        "steam-to-ds with discovered return sidecar",
+        "steam-to-ds direct",
+        "ds-to-steam with discovered return sidecar"
+      ],
+      "ds_roundtrip_whole_file_exact": true,
+      "steam_roundtrip_encrypted_file_exact": true,
+      "artifacts": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/forward/save_01.bin",
+          "sha256": "503908de000df11b8efd65cdc7a94b7a82427dd2d2fc1645d32c552b81e50102",
+          "size": 7896
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/forward/save_01.bin.saveconv.sidecar.json",
+          "sha256": "e60ed99b1f56a34431fa89fff196c072b0da23c906eebc6915490d54007e04bd",
+          "size": 37520
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/returned.sav",
+          "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+          "size": 65536
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/returned.sav.saveconv.sidecar.json",
+          "sha256": "672adfcf0db3ece5144cf72f39945b2f933195b800be7a0541c06b40bcca5c8b",
+          "size": 16409
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/reverse.sav",
+          "sha256": "79305039da5d84145b2a4a66e4ed7272c12fbc034ea071352284118d566f64e3",
+          "size": 65536
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/reverse.sav.saveconv.sidecar.json",
+          "sha256": "87e5eca897144df2e2edd2da4c492a609dbe6ecbda36c4fec267038ceb127752",
+          "size": 37552
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/save_01.bin",
+          "sha256": "6542d9789335528827c75276573ce2c2f298e1c15c1396b73ed35418bd69dc74",
+          "size": 7896
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/steam-return.bin",
+          "sha256": "6542d9789335528827c75276573ce2c2f298e1c15c1396b73ed35418bd69dc74",
+          "size": 7896
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/native-x3y5nqv4/steam-return.bin.saveconv.sidecar.json",
+          "sha256": "87eaf0a0b14905c9aea2e74585dd87e0310df5437a07e50219c27d0f16b3f308",
+          "size": 21134
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "provenance": "Community archive 04_homecoming; separate history from DS source",
+      "operations": [
+        "ds-to-steam",
+        "steam-to-ds with discovered return sidecar",
+        "steam-to-ds direct",
+        "ds-to-steam with discovered return sidecar"
+      ],
+      "ds_roundtrip_whole_file_exact": true,
+      "steam_roundtrip_encrypted_file_exact": true,
+      "artifacts": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/forward/save_01.bin",
+          "sha256": "76374c084dfc21581323226d65cbc941d5b4e7797cbbc4054fb4550541174343",
+          "size": 7896
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/forward/save_01.bin.saveconv.sidecar.json",
+          "sha256": "4f81147287a50b927efb6a8e4e9ce8b4c4dcc0ab91cd584e4471d211bbf65800",
+          "size": 37520
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/returned.sav",
+          "sha256": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+          "size": 65536
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/returned.sav.saveconv.sidecar.json",
+          "sha256": "b1c9d43cc9a341eb3d9a070468bce17730a8e3fab70021b30b0f74b7b75c4191",
+          "size": 16409
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/reverse.sav",
+          "sha256": "e23cfa34f278248ea5e465d8402882a18a451a1642c2072c7cdd478cafaeedd2",
+          "size": 65536
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/reverse.sav.saveconv.sidecar.json",
+          "sha256": "814657c6ce2e8dfdbe34a131dc01bf28c790a6b60f52f375d4fcf52c38777d8e",
+          "size": 37555
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/save_01.bin",
+          "sha256": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a",
+          "size": 7896
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/steam-return.bin",
+          "sha256": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a",
+          "size": 7896
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/m41-cli/tests/archive-p6v5sj_t/steam-return.bin.saveconv.sidecar.json",
+          "sha256": "7689fd320a9d90c10224442ba38ccacbdd67c4460e5d954cefc1e66a3cabc2b3",
+          "size": 21134
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "exact-reexport-baseline",
+      "severity": "documented limitation",
+      "reproducer": "Generated ds_original() -> convert_ds_to_steam -> capture_played_return -> restore_played_return unchanged -> capture_played_return on the recovered DS record",
+      "observed": "Final played capture refuses: Export does not reproduce the source's planned shared values",
+      "evidence": "Original DS timer mirror 0x21E8/0x21E9 is 00/00; ordinary Steam->DS re-export refreshes it to 81/0D; names/checksum normalization is also present but excluded by that policy",
+      "resolution": "Unchanged exact recovery emits an exact-only next-hop sidecar with an explicit warning. No fabricated played baseline and no internal API edits",
+      "followup_for_lead": "If played restoration after exact recovery is required, qualify a public re-export capture API handling proven mirror normalization; current CLI refuses that use"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ruff",
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0,
+      "log": {
+        "path": "local-data/runtime-probe/pending-20261025/m41-cli/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "size": 19
+      }
+    },
+    {
+      "id": "types",
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "log": {
+        "path": "local-data/runtime-probe/pending-20261025/m41-cli/types.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c",
+        "size": 30
+      }
+    },
+    {
+      "id": "complexity",
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0,
+      "log": {
+        "path": "local-data/runtime-probe/pending-20261025/m41-cli/complexity.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    {
+      "id": "pytest-private",
+      "command": "SAVECONV_LOCAL_DATA=<owner-local-data> uv run pytest -q",
+      "exit_code": 0,
+      "log": {
+        "path": "local-data/runtime-probe/pending-20261025/m41-cli/pytest-private.log",
+        "sha256": "21418439c13873204d876d05cb2544338f8108dbb3952cc1430c85948a5424c0",
+        "size": 21828
+      }
+    },
+    {
+      "id": "pytest-without-private",
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "log": {
+        "path": "local-data/runtime-probe/pending-20261025/m41-cli/pytest-without-private.log",
+        "sha256": "29203432fca7618626d960ec950825c6ade43deabe01074646a6fb2eca2240dc",
+        "size": 135251
+      }
+    },
+    {
+      "id": "release-check",
+      "command": "uv run python -m saveconv.games.chrono_trigger.release_check --local-data <owner-local-data> --output <scratch>/release-check.json",
+      "exit_code": 0,
+      "log": {
+        "path": "local-data/runtime-probe/pending-20261025/m41-cli/release-check.log",
+        "sha256": "bebbbc192ce9a0bd24816d21c11d0ad7fa01da2ad0d67b2761e47e3919461c25",
+        "size": 189
+      }
+    }
+  ],
+  "t0": {
+    "private": {
+      "passed": 4503,
+      "skipped": 5,
+      "line_and_branch_coverage_percent": 100
+    },
+    "without_private": {
+      "passed": 3194,
+      "skipped": 1314,
+      "line_and_branch_coverage_percent": 100
+    }
+  },
+  "release_replay": {
+    "passed": true,
+    "complete": true,
+    "cases": {
+      "pass": 1040,
+      "fail": 0,
+      "unavailable": 0
+    },
+    "steam_cases_added": 0,
+    "scope": "Existing frozen SNES/DS catalog only; completeness does not include Steam qualification"
+  },
+  "installed_wheel_smoke": {
+    "build_exit_code": 0,
+    "install_exit_code": 0,
+    "help_exit_code": 0,
+    "unknown_executable_exit_code": 2,
+    "structured_refusal": true,
+    "wheel": {
+      "path": "local-data/runtime-probe/pending-20261025/m41-cli/dist/saveconv-1.0.0-py3-none-any.whl",
+      "sha256": "d199b2a76bfd071ac084ea4cdc663962a930f9fa85fcf0c635dd2e0d4bbe075e",
+      "size": 396816
+    },
+    "summary": {
+      "path": "local-data/runtime-probe/pending-20261025/m41-cli/installed-smoke.json",
+      "sha256": "6274a16cf07c8c0cf55726a52b4a5d2ce9a0620531db4a659d41352fc3d7cea8",
+      "size": 180
+    }
+  },
+  "not_verified": [
+    "New native gameplay, load/save/fresh-reload or wider gates",
+    "Online Cloud reconciliation, conflicts or recovery",
+    "New-slot installation or global common/meta changes",
+    "Native Windows or Steam Deck acceptance",
+    "Three-platform restoration of all platform-only losses",
+    "Played return after exact-only re-export"
+  ],
+  "ownership": "No experimental internals, browser design files, handoff or completion plan edited",
+  "publication": "No push, tag, publish, deployment, or game/Steam session"
+}

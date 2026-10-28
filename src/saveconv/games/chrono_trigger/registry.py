@@ -79,6 +79,16 @@ def build_registry() -> DirectionRegistry:
             default_target_profile=ds_to_snes.default_target_profile,
         )
     )
+    from saveconv.games.chrono_trigger.planners.steam_to_ds import PROFILE as ds_profile
+    from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
+    from saveconv.games.chrono_trigger.steam_story import STORY_PROFILE
+
+    registry.register(
+        DirectionRegistration("chrono_trigger.ds_to_steam", "ds-raw", FORMAT_ID, STORY_PROFILE)
+    )
+    registry.register(
+        DirectionRegistration("chrono_trigger.steam_to_ds", FORMAT_ID, "ds-raw", ds_profile)
+    )
     return registry
 
 

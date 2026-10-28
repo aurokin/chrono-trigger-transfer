@@ -1,0 +1,508 @@
+"""Steam CLI behavior with public generated saves and an injected test cipher."""
+
+import json
+import os
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+import jsonschema
+import pytest
+
+from games.chrono_trigger.directions.test_ds_to_steam_experimental import source, template
+from games.chrono_trigger.directions.test_steam_played_return import ds_original
+from saveconv.cli import main
+from saveconv.cli_steam_io import folder_snapshot, validate_paths, write_fresh
+from saveconv.core.errors import SaveconvError
+from saveconv.core.sidecars.document import parse_sidecar_document, sidecar_path_for
+from saveconv.games.chrono_trigger.adapters import ds
+from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
+from saveconv.games.chrono_trigger.adapters.steam_container import SteamCipher, SteamContainer
+from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam import execute
+from saveconv.games.chrono_trigger.steam_common import slot_filename
+from saveconv.games.chrono_trigger.steam_sidecar import capture_exact_return
+
+
+@dataclass(frozen=True)
+class Inputs:
+    root: Path
+    ds: Path
+    steam: Path
+    exe: Path
+    cipher: SteamCipher
+
+    def command(self, *, reverse: bool = False, folder: bool = True, slot: int = 1) -> list[str]:
+        steam_path = self.steam if folder else self.steam / slot_filename(slot - 1)
+        return [
+            "steam-to-ds" if reverse else "ds-to-steam",
+            "--ds-template" if reverse else "--ds",
+            str(self.ds),
+            "--ds-slot",
+            "1",
+            "--steam" if reverse else "--steam-template",
+            str(steam_path),
+            "--steam-slot",
+            str(slot),
+            "--steam-exe",
+            str(self.exe),
+        ]
+
+    def logical(self, name: str = "save_00.bin") -> bytes:
+        return self.cipher.decrypt((self.steam / name).read_bytes()).payload
+
+    def encrypt(self, payload: bytes) -> bytes:
+        return self.cipher.encrypt(
+            SteamContainer(payload, bytes(-(len(payload) + 4) % 8), b"testhead")
+        )
+
+
+@pytest.fixture
+def inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Inputs:
+    cipher = SteamCipher(list(range(1042)), b"testmask")
+
+    def load_cipher(path: Path) -> SteamCipher:
+        return cipher
+
+    monkeypatch.setattr(SteamCipher, "from_executable", staticmethod(load_cipher))
+    folder = tmp_path / "steam"
+    folder.mkdir()
+    ds_path = tmp_path / "source.sav"
+    ds_path.write_bytes(ds_original())
+    result = Inputs(tmp_path, ds_path, folder, tmp_path / "owner.exe", cipher)
+    result.exe.write_bytes(b"test seam, not an executable")
+    _, payload = convert_ds_to_steam(source(), template())
+    for index in range(20):
+        (folder / slot_filename(index)).write_bytes(result.encrypt(payload))
+    (folder / "save_03.bin").write_bytes(b"opaque resume")
+    (folder / "common.bin").write_bytes(b"opaque common")
+    (folder / "meta.bin").write_bytes(b"opaque meta")
+    (folder / "steam_autocloud.vdf").write_bytes(b"generated marker")
+    return result
+
+
+@pytest.mark.parametrize("slot", [1, 2, 4, 20])
+def test_folder_output_changes_only_selected_file_and_keeps_companions(
+    inputs: Inputs,
+    slot: int,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    before = folder_snapshot(inputs.steam)
+    output = inputs.root / "converted"
+    report = inputs.root / "report.json"
+    assert (
+        main([*inputs.command(slot=slot), "--out", str(output), "--json-report", str(report)]) == 0
+    )
+    assert folder_snapshot(inputs.steam) == before
+    after = folder_snapshot(output)
+    selected = slot_filename(slot - 1)
+    assert {name: value for name, value in after.items() if name != selected} == {
+        name: value for name, value in before.items() if name != selected
+    }
+    expected = execute(
+        inputs.ds.read_bytes(),
+        inputs.logical(selected),
+        to_steam=True,
+        ds_slot=0,
+        steam_slot=slot - 1,
+    ).output
+    assert inputs.cipher.decrypt(after[selected]).payload == expected
+    sidecar = parse_sidecar_document(json.loads(sidecar_path_for(output).read_text()))
+    assert sidecar.export.target_slot == slot - 1
+    payload = json.loads(report.read_text())
+    assert payload["meta"]["steam"]["slot_file"] == selected
+    assert payload["meta"]["steam"]["build_id"] == "11890051"
+    jsonschema.validate(
+        payload,
+        json.loads(
+            (
+                Path(__file__).resolve().parents[1] / "schemas/conversion-report.schema.json"
+            ).read_text()
+        ),
+    )
+    assert payload["meta"]["output_file"]["sha256"]
+    assert "testmask" not in report.read_text()
+    assert "restoration sidecar:" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("mode", ["auto", "required", "off"])
+def test_file_output_and_dry_run(inputs: Inputs, reverse: bool, mode: str) -> None:
+    output = inputs.root / ("return.sav" if reverse else "converted.bin")
+    report = inputs.root / "dry.json"
+    command = [
+        *inputs.command(reverse=reverse, folder=False),
+        "--sidecar",
+        mode,
+        "--out",
+        str(output),
+    ]
+    assert main([*command, "--dry-run", "--json-report", str(report)]) == 0
+    assert not output.exists() and not sidecar_path_for(output).exists()
+    assert json.loads(report.read_text())["sidecar_written"] is None
+    assert main(command) == 0
+    assert output.is_file()
+    assert sidecar_path_for(output).exists() == (mode != "off")
+    if reverse:
+        before, after = inputs.ds.read_bytes(), output.read_bytes()
+        assert before[: ds.SLOT_BASE] == after[: ds.SLOT_BASE]
+        assert before[ds.SLOT_BASE + ds.SLOT_SIZE :] == after[ds.SLOT_BASE + ds.SLOT_SIZE :]
+        assert (
+            ds.DsSaveAdapter().parse(after).checksum_status.expected[0]
+            == (ds.DsSaveAdapter().parse(after).checksum_status.actual[0])
+        )
+
+
+def test_discovered_and_explicit_sidecars_restore_exact_original(inputs: Inputs) -> None:
+    exported = inputs.root / "export"
+    assert main([*inputs.command(), "--out", str(exported)]) == 0
+    returned = inputs.root / "returned.sav"
+    command = inputs.command(reverse=True)
+    command[command.index(str(inputs.steam))] = str(exported)
+    assert main([*command, "--out", str(returned)]) == 0
+    assert returned.read_bytes() == inputs.ds.read_bytes()
+    assert json.loads(sidecar_path_for(returned).read_text())["entries"]
+    report = inputs.root / "explicit.json"
+    # Copy/rename the exported slot and provide its folder sidecar explicitly.
+    moved = inputs.root / "moved"
+    moved.mkdir()
+    (moved / "save_00.bin").write_bytes((exported / "save_00.bin").read_bytes())
+    command[command.index(str(exported))] = str(moved / "save_00.bin")
+    assert (
+        main(
+            [
+                *command,
+                "--sidecar-in",
+                str(sidecar_path_for(exported)),
+                "--dry-run",
+                "--json-report",
+                str(report),
+            ]
+        )
+        == 0
+    )
+    assert json.loads(report.read_text())["sidecar"]["input"]["origin"] == "explicit"
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_played_returns_keep_shared_changes_and_emit_next_sidecar(
+    inputs: Inputs,
+    reverse: bool,
+) -> None:
+    if reverse:
+        exported = inputs.root / "export.sav"
+        assert main([*inputs.command(reverse=True), "--out", str(exported)]) == 0
+        played = bytearray(exported.read_bytes())
+        played[ds.ds_abs(0, 0xD44) : ds.ds_abs(0, 0xD48)] = (300).to_bytes(4, "little")
+        exported.write_bytes(ds.write_ds_slot_checksum(bytes(played), 0))
+        command = inputs.command(folder=False)
+        command[command.index(str(inputs.ds))] = str(exported)
+        output = inputs.root / "return.bin"
+        assert main([*command, "--out", str(output)]) == 0
+        assert inputs.cipher.decrypt(output.read_bytes()).payload[0xB1A:0xB1D] == (300).to_bytes(
+            3, "little"
+        )
+    else:
+        exported = inputs.root / "export"
+        assert main([*inputs.command(), "--out", str(exported)]) == 0
+        path = exported / "save_00.bin"
+        container = inputs.cipher.decrypt(path.read_bytes())
+        played = bytearray(container.payload)
+        played[0xB1A:0xB1D] = (300).to_bytes(3, "little")
+        path.write_bytes(inputs.cipher.encrypt(replace(container, payload=bytes(played))))
+        command = inputs.command(reverse=True)
+        command[command.index(str(inputs.steam))] = str(exported)
+        output = inputs.root / "return.sav"
+        assert main([*command, "--out", str(output)]) == 0
+        assert output.read_bytes()[ds.ds_abs(0, 0xD44) : ds.ds_abs(0, 0xD48)] == (300).to_bytes(
+            4, "little"
+        )
+    assert sidecar_path_for(output).is_file()
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_old_exact_only_sidecar_can_return_without_new_capture(
+    inputs: Inputs, reverse: bool
+) -> None:
+    original = inputs.logical() if reverse else inputs.ds.read_bytes()
+    target = inputs.ds.read_bytes() if reverse else inputs.logical()
+    exported = execute(original, target, to_steam=not reverse, ds_slot=0, steam_slot=0)
+    ds_record = inputs.ds.read_bytes()[ds.SLOT_BASE : ds.SLOT_BASE + ds.SLOT_SIZE]
+    output_record = (
+        ds.DsSaveAdapter().parse(exported.output).slots[0].data if reverse else exported.output
+    )
+    sidecar = capture_exact_return(exported.plan, original if reverse else ds_record, output_record)
+    result = execute(
+        exported.output,
+        original if reverse else inputs.ds.read_bytes(),
+        to_steam=reverse,
+        ds_slot=0,
+        steam_slot=0,
+        sidecar=sidecar,
+        capture=False,
+    )
+    assert result.output == (original if reverse else inputs.ds.read_bytes())
+    assert result.sidecar is None
+
+
+@pytest.mark.parametrize("reason", ["counter", "cycle", "locals", "item", "bad-sidecar", "cipher"])
+def test_refusal_is_reported_and_writes_no_save(
+    inputs: Inputs,
+    reason: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    args = inputs.command()
+    slot = bytearray(inputs.ds.read_bytes()[ds.SLOT_BASE : ds.SLOT_BASE + ds.SLOT_SIZE])
+    if reason == "counter":
+        slot[0x228] = 0xD6
+    elif reason == "cycle":
+        slot[0x423] = 0x45
+    elif reason == "locals":
+        slot[0x428:0x42A] = b"\x18\x00"
+        slot[0x3F7] = 0x80
+        slot[0x204A] = 3
+        slot[0x2050] = 2
+        slot[0x2129] = 0x80
+        slot[0x28] = 1
+    elif reason == "item":
+        slot[0xB08:0xB0C] = b"\x14\x40\x01\x00"
+    elif reason == "bad-sidecar":
+        sidecar_path_for(inputs.ds).write_text("{}")
+    else:
+
+        def refuse(path: Path) -> SteamCipher:
+            raise ValueError("Unsupported Chrono Trigger executable; expected Steam build 11890051")
+
+        monkeypatch.setattr(SteamCipher, "from_executable", staticmethod(refuse))
+    inputs.ds.write_bytes(source(slot))
+    output, report = inputs.root / "out", inputs.root / "refusal.json"
+    assert main([*args, "--out", str(output), "--json-report", str(report)]) == 2
+    assert not output.exists() and not sidecar_path_for(output).exists()
+    payload = json.loads(report.read_text())
+    assert payload["status"] == "error"
+    assert payload["issues"][0]["severity"] == "error"
+    assert "error:" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "problem",
+    [
+        "out",
+        "sidecar",
+        "report",
+        "inside",
+        "alias",
+        "missing-out",
+        "missing-source",
+        "off-input",
+    ],
+)
+def test_rejects_unsafe_paths_and_missing_inputs(
+    inputs: Inputs,
+    problem: str,
+) -> None:
+    output, report = inputs.root / "out", inputs.root / "report.json"
+    command = inputs.command()
+    if problem == "out":
+        output.mkdir()
+    elif problem == "sidecar":
+        sidecar_path_for(output).write_text("old sidecar")
+    elif problem == "report":
+        report.write_text("old report")
+    elif problem == "inside":
+        output = inputs.steam / "new.bin"
+    elif problem == "alias":
+        output = inputs.ds
+    elif problem == "missing-source":
+        inputs.ds.unlink()
+    elif problem == "off-input":
+        command += ["--sidecar", "off", "--sidecar-in", str(inputs.root / "sidecar.json")]
+    if problem != "missing-out":
+        command += ["--out", str(output)]
+    assert main([*command, "--json-report", str(report)]) == 2
+    assert not sidecar_path_for(output).exists() or problem == "sidecar"
+
+
+def test_dsv_template_preserves_wrapper_and_unselected_slots(inputs: Inputs) -> None:
+    adapter = DsDsvAdapter()
+    inputs.ds.write_bytes(adapter.wrap(inputs.ds.read_bytes()))
+    output = inputs.root / "output.dsv"
+    assert main([*inputs.command(reverse=True), "--out", str(output)]) == 0
+    assert adapter.parse(output.read_bytes()).footer == adapter.parse(inputs.ds.read_bytes()).footer
+    assert len(output.read_bytes()) == len(inputs.ds.read_bytes())
+
+
+def test_ambiguous_dsv_template_is_refused(inputs: Inputs) -> None:
+    adapter = DsDsvAdapter()
+    raw = bytearray(adapter.wrap(inputs.ds.read_bytes()))
+    raw[-36:-32] = (len(raw) * 2).to_bytes(4, "little")
+    inputs.ds.write_bytes(raw)
+    assert main([*inputs.command(reverse=True), "--dry-run"]) == 2
+
+
+@pytest.mark.parametrize("kind", ["nested", "symlink", "missing-common", "missing-meta"])
+def test_folder_snapshot_never_drops_content(inputs: Inputs, kind: str) -> None:
+    if kind == "nested":
+        (inputs.steam / "nested").mkdir()
+    elif kind == "symlink":
+        (inputs.steam / "link").symlink_to(inputs.ds)
+    else:
+        (inputs.steam / ("common.bin" if kind == "missing-common" else "meta.bin")).unlink()
+    assert main([*inputs.command(), "--out", str(inputs.root / "out")]) == 2
+
+
+@pytest.mark.parametrize("folder_output", [False, True])
+@pytest.mark.parametrize("phase", ["stage", "publish"])
+def test_fresh_transaction_rolls_back_partial_output(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    folder_output: bool,
+    phase: str,
+) -> None:
+    output, report = tmp_path / "out", tmp_path / "report.json"
+    files = [(report, b"report")]
+    if not folder_output:
+        files.append((output, b"save"))
+    if phase == "stage":
+        import saveconv.cli_steam_io as io
+
+        original = io.tempfile.mkstemp
+
+        def fail_stage(*, prefix: str, dir: Path) -> tuple[int, str]:
+            if prefix == ".out." or dir == output:
+                raise OSError("staging failed")
+            return original(prefix=prefix, dir=dir)
+
+        monkeypatch.setattr(io.tempfile, "mkstemp", fail_stage)
+    else:
+        original_link = os.link
+
+        def fail_publish(source: Path, target: Path) -> None:
+            if target != report:
+                raise OSError("publish failed")
+            original_link(source, target)
+
+        monkeypatch.setattr(os, "link", fail_publish)
+    with pytest.raises(OSError, match="failed"):
+        write_fresh(
+            files,
+            folder=output if folder_output else None,
+            members={"save_00.bin": b"save"} if folder_output else None,
+        )
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_transaction_never_overwrites_a_file_that_appears_after_validation(tmp_path: Path) -> None:
+    output = tmp_path / "out"
+    validate_paths([], [output])
+    output.write_bytes(b"racing writer")
+    with pytest.raises(FileExistsError):
+        write_fresh([(output, b"converted")])
+    assert output.read_bytes() == b"racing writer"
+    with pytest.raises(SaveconvError, match="already exists"):
+        validate_paths([], [output])
+
+
+def test_path_guard_rejects_parent_output_and_dangling_symlink(tmp_path: Path) -> None:
+    with pytest.raises(SaveconvError, match="trees"):
+        validate_paths([tmp_path / "future" / "input"], [tmp_path / "future"])
+    output = tmp_path / "dangling"
+    output.symlink_to(tmp_path / "absent")
+    with pytest.raises(SaveconvError, match="already exists"):
+        validate_paths([], [output])
+
+
+def test_wrong_manual_file_is_refused(inputs: Inputs) -> None:
+    command = inputs.command(folder=False)
+    command[command.index("--steam-slot") + 1] = "4"
+    assert main([*command, "--dry-run"]) == 2
+
+
+def test_missing_executable_is_reported(inputs: Inputs, monkeypatch: pytest.MonkeyPatch) -> None:
+    def missing(path: Path) -> SteamCipher:
+        raise FileNotFoundError(path)
+
+    monkeypatch.setattr(SteamCipher, "from_executable", staticmethod(missing))
+    assert main([*inputs.command(), "--dry-run"]) == 2
+
+
+@pytest.mark.parametrize("ds_slot,steam_slot", [(-1, 0), (3, 0), (0, -1), (0, 20)])
+def test_orchestration_validates_manual_indices(ds_slot: int, steam_slot: int) -> None:
+    with pytest.raises(ValueError, match="manual slot"):
+        execute(source(), template(), to_steam=True, ds_slot=ds_slot, steam_slot=steam_slot)
+
+
+def test_selected_third_ds_slot_roundtrip_preserves_all_other_bytes(inputs: Inputs) -> None:
+    before = bytearray(inputs.ds.read_bytes())
+    before[ds.ds_abs(2, 0) : ds.ds_abs(2, 0) + ds.SLOT_SIZE] = before[
+        ds.ds_abs(0, 0) : ds.ds_abs(0, 0) + ds.SLOT_SIZE
+    ]
+    inputs.ds.write_bytes(ds.write_ds_slot_checksum(bytes(before), 2))
+    exported = inputs.root / "export"
+    command = inputs.command(slot=4)
+    command[command.index("--ds-slot") + 1] = "3"
+    assert main([*command, "--out", str(exported)]) == 0
+    command = inputs.command(reverse=True, slot=4)
+    command[command.index("--ds-slot") + 1] = "3"
+    command[command.index(str(inputs.steam))] = str(exported)
+    output = inputs.root / "returned.sav"
+    assert main([*command, "--out", str(output)]) == 0
+    assert output.read_bytes() == inputs.ds.read_bytes()
+
+
+def test_return_sidecar_refuses_other_slot_even_when_source_bytes_match(inputs: Inputs) -> None:
+    exported = inputs.root / "export"
+    assert main([*inputs.command(), "--out", str(exported)]) == 0
+    command = inputs.command(reverse=True, slot=2)
+    command[command.index(str(inputs.steam))] = str(exported)
+    assert main([*command, "--dry-run"]) == 2
+
+
+@pytest.mark.parametrize("folder_output", [False, True])
+def test_rollback_failure_identifies_retained_outputs(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    folder_output: bool,
+) -> None:
+    report, output = tmp_path / "report.json", tmp_path / "out"
+    original_link, original_unlink = os.link, Path.unlink
+
+    def fail_publish(source: Path, target: Path) -> None:
+        if target != report:
+            raise OSError("publish failed")
+        original_link(source, target)
+
+    def fail_rollback(path: Path, missing_ok: bool = False) -> None:
+        if path == report:
+            raise OSError("rollback failed")
+        original_unlink(path, missing_ok=missing_ok)
+
+    monkeypatch.setattr(os, "link", fail_publish)
+    monkeypatch.setattr(Path, "unlink", fail_rollback)
+    files = [(report, b"report")]
+    if not folder_output:
+        files.append((output, b"save"))
+    with pytest.raises(SaveconvError, match=r"partial outputs retained at:.*report\.json"):
+        write_fresh(
+            files,
+            folder=output if folder_output else None,
+            members={"save_00.bin": b"save"} if folder_output else None,
+        )
+    assert report.read_bytes() == b"report"
+    assert not output.exists()
+
+
+def test_rollback_retains_an_output_folder_if_another_writer_added_content(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    output = tmp_path / "out"
+
+    def fail_publish(source: Path, target: Path) -> None:
+        (output / "other-writer").write_bytes(b"keep")
+        raise OSError("publish failed")
+
+    monkeypatch.setattr(os, "link", fail_publish)
+    with pytest.raises(SaveconvError, match=r"partial outputs retained at:.*out"):
+        write_fresh([], folder=output, members={"save_00.bin": b"save"})
+    assert list(output.iterdir()) == [output / "other-writer"]

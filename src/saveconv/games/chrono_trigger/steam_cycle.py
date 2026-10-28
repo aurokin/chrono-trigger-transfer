@@ -1,10 +1,8 @@
-"""Conservative first-cycle guard for the internal Steam experiment.
+"""Bounded cycle continuation qualified under the lead's Steam gate criteria.
 
-Archive NG+ markers correlate with DS but have no qualified Steam cycle-start
-consumer. Any nonzero event 0x1FB is refused, including ending bits outside 0x45.
-The clear-save generation and ending counters are independent and non-unique;
-they never authorize a new-cycle transition. N1/N2 in steam_integration.json
-must qualify the reset, equipment/roster processing and both native counters.
+Native initializers still start a new cycle. Conversion carries existing markers
+and independent completion counts; it never synthesizes a reset from those counts.
+See data/steam_gates.json and the native title/start/save/reload cases in steam_val.json.
 """
 
 from dataclasses import replace
@@ -16,27 +14,26 @@ from saveconv.games.chrono_trigger.steam_common import SteamCommon
 from saveconv.games.chrono_trigger.steam_layout import SteamField
 
 
-def require_first_cycle(data: bytes, format_id: str, delta: int = 0) -> None:
-    """Reject any observed cycle/NG+ marker, including the independent script latch."""
-    events, script = (0x228, 0x2129) if format_id == "ds-raw" else (0x201, 0x1E66 + delta)
-    if data[events + 0x1CF] & 0x10 or data[events + 0x1FB] or data[script] & 1:
-        raise ValueError("Steam experiment requires first-cycle event and extended-script state")
+def require_supported_cycle(data: bytes, format_id: str, delta: int = 0) -> None:
+    """Admit native first-cycle, completed and ongoing NG+ marker combinations.
 
-
-def initial_ng_plus_candidate(data: bytes, roster: int, delta: int = 0) -> bool:
-    """A consistent initial Steam marker tuple, never permission to convert.
-
-    N1/N2 must establish native counters, reset, roster/gear and second-cycle
-    descent before this predicate can become a capability. Counts are not IDs.
+    1FB's 0A bits are ordinary late quest state, not proof of NG+. Completion
+    uses the 45 mask and a bounded ending count; the active-cycle latch has a
+    separate counterpart on each platform. Unknown or inconsistent tuples refuse.
     """
-    return (
-        data[0x3D0] & 0x10 == 0x10
-        and data[0x3FC] == 0x45
-        and data[0x1E66 + delta] == 1
-        and data[0x1E6B + delta] == 0
-        and 1 <= data[roster + 14] <= 99
-        and 1 <= data[roster + 18] <= 99
-    )
+    ds_source = format_id == "ds-raw"
+    events, script = (0x228, 0x2129) if ds_source else (0x201, 0x1E66 + delta)
+    marker = data[events + 0x1FB]
+    active = bool(data[events + 0x1CF] & 0x10)
+    latch = bool(data[script] & 1)
+    roster = 0 if ds_source else 0xB0F + delta
+    count = ending_count(data, format_id, roster)
+    if (
+        marker not in (0, 0x0A, 0x45, 0x4F)
+        or active != latch
+        or ((active or marker & 0x45) and (marker & 0x45 != 0x45 or not count))
+    ):
+        raise ValueError("Unqualified Steam cycle marker/count combination")
 
 
 # Steam clear-save generation has no DS slot counterpart. In particular DS D48
@@ -85,8 +82,8 @@ def apply_ds_title(
 ) -> ConversionPlan:
     """Prepare the monotonic DS file latch from slot or decoded common proof.
 
-    The caller still enforces the closed first-cycle gate before returning any
-    result. This mapping does not authorize NG+ or initialize a new cycle.
+    The caller validates the admitted cycle tuple before returning any result.
+    This mapping does not initialize a new cycle.
     """
     proof = source[0x3D0] & 0x10 or source[0x3FC] & 0x45 == 0x45
     if not (proof or (common is not None and common.new_game_plus_unlocked)):

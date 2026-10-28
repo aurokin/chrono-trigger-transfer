@@ -8,6 +8,7 @@ from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
 from saveconv.games.chrono_trigger.steam_masks import merge_mask
 from saveconv.games.chrono_trigger.steam_story import story_fields
+from saveconv.games.chrono_trigger.steam_tables import ARENA_ITEMS
 
 PROFILE = "chrono_trigger.ds.steam_experimental"
 OWNERSHIP = "steam_to_ds_experimental"
@@ -29,6 +30,12 @@ def plan_steam_to_ds(
     ):
         raise ValueError("Only nonempty printable ASCII Steam names of at most six characters")
     values = _source_values(source)
+    if any(
+        value in ARENA_ITEMS
+        for path, value in values.items()
+        if path.startswith("native.inventory.") and path.endswith(".item_id")
+    ):
+        raise ValueError("Steam Arena-exclusive inventory is not owned")
     normalized = steam_field.normalized_values(
         source.data, FORMAT_ID, "ds-raw", source.roster_offset
     )
@@ -59,7 +66,7 @@ def plan_steam_to_ds(
             ending_write(ending_count(source.data, FORMAT_ID, source.roster_offset), "ds-raw"),
         ),
         warnings=(
-            "Experimental Steam/DS correspondence; no vehicle or exclusive-state transport",
+            "Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission",
             "DS histories, save lineage, opaque flags and unknown locals remain template-owned",
         ),
     )

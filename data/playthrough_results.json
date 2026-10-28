@@ -868,6 +868,26 @@
         "New DS reference reloads",
         "Opaque bytes, unowned locals, globals, NG+, Cloud sync and haste"
       ]
+    },
+    {
+      "question": "STEAM-GATE",
+      "date": "2026-10-27",
+      "direction": "Both internal DS/Steam directions",
+      "profile": "Experimental only; bounded C3/NG+/Arena gates opened",
+      "session": "local-data/runtime-probe/pending-20261025/steam-gate",
+      "played": "Both converted D6 outputs entered1DB, revealed Lavos and reached body dialogue; no final-boss completion. Arena qualification and exact cleanup are recorded in the linked result. Prior C3/NG+ native controls count under the lead criteria.",
+      "checks": {
+        "record": "data/steam_gates.json",
+        "offline_input_directions": 179,
+        "native_d6_both_directions": true,
+        "arena": "qualified_bounded_native_roundtrip"
+      },
+      "result": "Bounded C3, NG+ and Arena admission opened; other broad scopes retain explicit missing evidence.",
+      "not_verified": [
+        "Converted Blackbird and Death Peak gameplay (local guards refuse candidates)",
+        "Final boss completion, any second ending, arbitrary late histories",
+        "Production CLI/browser/Steam installer, locked common.bin native unlock, online Cloud sync/haste"
+      ]
     }
   ]
 }

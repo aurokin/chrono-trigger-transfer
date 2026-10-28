@@ -24,7 +24,7 @@ from saveconv.core.sidecars.document import (
     build_sidecar_document,
     sidecar_binding_problem,
 )
-from saveconv.games.chrono_trigger.adapters import ds
+from saveconv.games.chrono_trigger.adapters import ds, ds_settings
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
 from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
 from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
@@ -33,7 +33,7 @@ from saveconv.games.chrono_trigger.planners.ds_cycle import HISTORY_REGIONS
 from saveconv.games.chrono_trigger.steam_cycle import (
     ending_count,
     generation_field,
-    require_first_cycle,
+    require_supported_cycle,
 )
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
 from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
@@ -70,7 +70,14 @@ def _ds_file(slot: bytes, index: int) -> bytes:
     raw[4 : 4 + len(ds.FILE_HEADER_MARKER_BYTES)] = ds.FILE_HEADER_MARKER_BYTES
     start = ds.ds_abs(index, 0)
     raw[start : start + ds.SLOT_SIZE] = slot
-    return bytes(raw)
+    # This temporary file only feeds a logical-slot API. Give its settings the
+    # native structural header so completed-slot title mapping can run; callers
+    # discard this wrapper and never install its globals in a user's save.
+    settings = ds.SETTINGS_RECORD_OFFSET
+    raw[settings + 4 : settings + 0x24] = ds_settings.SETTINGS_MARKER
+    raw[settings + 0x24 : settings + 0x28] = ds.SETTINGS_RECORD_SIZE.to_bytes(4, "little")
+    raw[settings + 0x28 : settings + 0x2A] = (0xB).to_bytes(2, "little")
+    return ds_settings.write_settings_checksum(bytes(raw))
 
 
 def _convert(
@@ -211,6 +218,17 @@ def _continuation(sidecar: SidecarDocument, exported: bytes, returning: bytes) -
     if problem:
         raise SidecarError(problem)
     event_offset = 0x228 if format_id == "ds-raw" else 0x201
+    script = (
+        0x2129 if format_id == "ds-raw" else 0x1E66 + SteamPayloadAdapter().parse(returning).delta
+    )
+    exported_script = (
+        0x2129 if format_id == "ds-raw" else 0x1E66 + SteamPayloadAdapter().parse(exported).delta
+    )
+    if (
+        returning[event_offset + 0x1FB] & 0x45 != exported[event_offset + 0x1FB] & 0x45
+        or returning[script] & 1 != exported[exported_script] & 1
+    ):
+        raise SidecarError("Played return cannot cross a new-cycle transition")
     if returning[event_offset] < exported[event_offset]:
         raise SidecarError("Story counter regressed from the exported baseline")
     if format_id == FORMAT_ID:
@@ -275,7 +293,7 @@ def _ds_values(
                 original[start : start + size].hex(),
                 "",
                 None,
-                "History OR-merged within the guarded first cycle; template bits retained"
+                "History OR-merged within the guarded continuing cycle; template bits retained"
                 if added
                 else "The destination already holds every captured history bit",
             )
@@ -404,7 +422,7 @@ def restore_played_return(
     """Return one logical slot and all explicit writes, preserving played shared state.
 
     Identity binds both slots and profiles; timer, every EXP and DS save count must
-    not regress. All ordinary first-cycle/story/vehicle/coherence gates still apply.
+    not regress. All ordinary cycle/story/vehicle/coherence gates still apply.
     This establishes plausible descent, never cryptographic proof of save identity.
     """
     validate_return_identity(sidecar, source_slot=source_slot, target_slot=target_slot)
@@ -426,7 +444,7 @@ def restore_played_return(
         (template_slot, sidecar.export.source_format),
     ):
         delta = SteamPayloadAdapter().parse(slot).delta if format_id == FORMAT_ID else 0
-        require_first_cycle(slot, format_id, delta)
+        require_supported_cycle(slot, format_id, delta)
     _continuation(sidecar, exported, returning_slot)
     plan, output = _convert(
         returning_slot, template_slot, sidecar.export.target_format, source_slot, target_slot

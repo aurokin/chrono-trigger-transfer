@@ -22625,6 +22625,1009 @@
         "classification": "unknown",
         "note": "Opaque bytes, unowned locals and global/container semantics not assessed."
       }
+    },
+    {
+      "id": "denadoro5d-savepoint",
+      "milestone": "M39D",
+      "counter": "0x5d",
+      "kind": "field",
+      "provenance": "Exact M39C Tata5D manual load; native Shelter, six Denadoro entrance/climb encounters won without observed KO, native Potion healing. Lower river detour, menu/inventory/target mistakes and field-object obstruction retained. No bookmark/Resume, conversion input, save or memory edits. Ordinary manual field save at map95(59,10), freshly loaded.",
+      "native_unedited": true,
+      "ui_slot": 1,
+      "file": "save_00.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/snapshots/denadoro5d-savepoint.tar.gz",
+        "sha256": "de5428c2e70ec8129c458786e143d61581d15101d03355afbbddba45888659ef"
+      },
+      "container_sha256": "0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce",
+      "logical_sha256": "dabe5ae9fe31f12671b48b2f72cc348bdb8b0576eb1f272be303daa1113e6d33",
+      "folder_files": [
+        {
+          "name": "UserDefault.xml",
+          "size": 199,
+          "sha256": "f3ad711cc0d55a2fe183d1b222063caacc9b326a6d9bc8055a0627f5d16de031"
+        },
+        {
+          "name": "common.bin",
+          "size": 42,
+          "sha256": "38162cc91acfacf87b3282fa911eed6e55ae67f258badcb9902afb7903942736"
+        },
+        {
+          "name": "meta.bin",
+          "size": 464,
+          "sha256": "6b1153833b55f092842a0d017e91b001e6e53d0c3a788452b92f859b9ac0e4e6"
+        },
+        {
+          "name": "save_00.bin",
+          "size": 7896,
+          "sha256": "0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce"
+        },
+        {
+          "name": "save_03.bin",
+          "size": 7896,
+          "sha256": "63f7829aed23ad5cecc992b74c703ac738083ff283414214422880ffc0b28524"
+        },
+        {
+          "name": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ],
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 13,
+            "current_hp": 232,
+            "max_hp": 232,
+            "current_mp": 26,
+            "max_mp": 32
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 200,
+            "max_hp": 200,
+            "current_mp": 32,
+            "max_mp": 36
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 205,
+            "max_hp": 205,
+            "current_mp": 25,
+            "max_mp": 34
+          }
+        },
+        "gold": 8286,
+        "ui_time_hhmm": "14:14",
+        "timer_seconds": 51294,
+        "map_id": "0x95",
+        "position": {
+          "x": 59,
+          "y": 10
+        }
+      },
+      "fresh_process_reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39d/denadoro5d-fresh-field.png",
+            "sha256": "ffbfe4a789951aaa094dc87f43f968b606ef665600f30a76609840731593e5fc"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39d/denadoro5d-fresh-menu.png",
+            "sha256": "940d4e4e20db73a5e52d43ac372a13eda9e305dfe637f35b5970a210a9a1c977"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39d/actions.jsonl"
+      },
+      "ds_pair": {
+        "corpus_point_id": "tata5D",
+        "path": "local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "slot": 1,
+        "sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+        "save_kind": "world"
+      },
+      "pairing": {
+        "counter_equal": true,
+        "party_equal": true,
+        "history_match": "partial; independent plays, classified below",
+        "history_details": "Exact M39C Tata5D manual load; native Shelter, six Denadoro entrance/climb encounters won without observed KO, native Potion healing. Lower river detour, menu/inventory/target mistakes and field-object obstruction retained. No bookmark/Resume, conversion input, save or memory edits. Ordinary manual field save at map95(59,10), freshly loaded.",
+        "new_ds_fresh_reload_in_this_run": false,
+        "save_kind_match": false,
+        "limitation": "Independent native histories; this pair may mix world/field. Same counter and party do not establish matched history."
+      },
+      "classification_counts": {
+        "matched state": 1478,
+        "player variance": 92,
+        "DS-only": 0,
+        "unknown": 30
+      },
+      "residuals": [
+        {
+          "field": "canonical.characters.Crono.current_hp",
+          "steam": 232,
+          "ds": 222,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.current_mp",
+          "steam": 26,
+          "ds": 32,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.equipment.armor",
+          "steam": 4099,
+          "ds": 4102,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.equipment.helmet",
+          "steam": 8195,
+          "ds": 8197,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.equipment.weapon",
+          "steam": 4,
+          "ds": 15,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.exp",
+          "steam": 4595,
+          "ds": 4904,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.next_level_exp",
+          "steam": 725,
+          "ds": 416,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.next_tech_tp",
+          "steam": 57,
+          "ds": 130,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.stats.current_attack",
+          "steam": 39,
+          "ds": 41,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.stats.current_defense",
+          "steam": 57,
+          "ds": 77,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Crono.total_tp",
+          "steam": 9999999,
+          "ds": 216,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Frog.current_hp",
+          "steam": 188,
+          "ds": 216,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Frog.current_mp",
+          "steam": 27,
+          "ds": 31,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Frog.exp",
+          "steam": 3962,
+          "ds": 4198,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Frog.next_level_exp",
+          "steam": 258,
+          "ds": 240,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Frog.total_tp",
+          "steam": 2162700,
+          "ds": 44,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.current_mp",
+          "steam": 25,
+          "ds": 32,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.equipment.armor",
+          "steam": 4101,
+          "ds": 4102,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.exp",
+          "steam": 4037,
+          "ds": 4508,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.next_level_exp",
+          "steam": 183,
+          "ds": 4,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.next_tech_tp",
+          "steam": 57,
+          "ds": 120,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.stats.current_defense",
+          "steam": 53,
+          "ds": 60,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Lucca.total_tp",
+          "steam": 9999999,
+          "ds": 127,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Magus.next_level_exp",
+          "steam": 7940,
+          "ds": 9200,
+          "classification": "player variance",
+          "reason": "Native unrecruited Magus initialization differs by version; executable evidence in data/steam_unknowns.json. No conversion defect inferred."
+        },
+        {
+          "field": "canonical.characters.Marle.current_mp",
+          "steam": 32,
+          "ds": 36,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Marle.equipment.armor",
+          "steam": 4101,
+          "ds": 4102,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Marle.exp",
+          "steam": 4845,
+          "ds": 5142,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Marle.next_level_exp",
+          "steam": 475,
+          "ds": 209,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Marle.next_tech_tp",
+          "steam": 37,
+          "ds": 110,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Marle.stats.current_defense",
+          "steam": 53,
+          "ds": 60,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Marle.total_tp",
+          "steam": 9999999,
+          "ds": 167,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.base_max_hp",
+          "steam": 280,
+          "ds": 295,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.current_hp",
+          "steam": 250,
+          "ds": 280,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.current_mp",
+          "steam": 26,
+          "ds": 30,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.equipment.weapon",
+          "steam": 46,
+          "ds": 47,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.exp",
+          "steam": 4372,
+          "ds": 5386,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.level",
+          "steam": 13,
+          "ds": 14,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.max_hp",
+          "steam": 280,
+          "ds": 295,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.max_mp",
+          "steam": 30,
+          "ds": 32,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.next_level_exp",
+          "steam": 948,
+          "ds": 1222,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.next_tech_tp",
+          "steam": 142,
+          "ds": 68,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.base_magdef",
+          "steam": 16,
+          "ds": 17,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.base_power",
+          "steam": 26,
+          "ds": 27,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.base_stamina",
+          "steam": 31,
+          "ds": 33,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.current_attack",
+          "steam": 45,
+          "ds": 49,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.current_defense",
+          "steam": 79,
+          "ds": 81,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.current_magdef",
+          "steam": 16,
+          "ds": 17,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.current_power",
+          "steam": 26,
+          "ds": 27,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.stats.current_stamina",
+          "steam": 33,
+          "ds": 35,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.characters.Robo.total_tp",
+          "steam": 786432,
+          "ds": 86,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.progress.timer.seconds",
+          "steam": 51294,
+          "ds": 18986,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.resources.gold",
+          "steam": 8286,
+          "ds": 4474,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "canonical.resources.silver_points",
+          "steam": 0,
+          "ds": 5,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.events.116",
+          "steam": 3,
+          "ds": 0,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.14",
+          "steam": 0,
+          "ds": 224,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.15",
+          "steam": 0,
+          "ds": 128,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.16",
+          "steam": 0,
+          "ds": 14,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.17",
+          "steam": 8,
+          "ds": 7,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.19",
+          "steam": 0,
+          "ds": 24,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.2",
+          "steam": 18,
+          "ds": 2,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.216",
+          "steam": 16,
+          "ds": 0,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.254",
+          "steam": 16,
+          "ds": 8,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.255",
+          "steam": 30,
+          "ds": 22,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.27",
+          "steam": 0,
+          "ds": 1,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.3",
+          "steam": 96,
+          "ds": 0,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.358",
+          "steam": 12,
+          "ds": 117,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.360",
+          "steam": 56,
+          "ds": 39,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.362",
+          "steam": 8,
+          "ds": 12,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.4",
+          "steam": 1,
+          "ds": 129,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.400",
+          "steam": 7,
+          "ds": 119,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.401",
+          "steam": 192,
+          "ds": 205,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.409",
+          "steam": 164,
+          "ds": 174,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.410",
+          "steam": 7,
+          "ds": 71,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.411",
+          "steam": 192,
+          "ds": 128,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.430",
+          "steam": 191,
+          "ds": 183,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.463",
+          "steam": 128,
+          "ds": 0,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.5",
+          "steam": 2,
+          "ds": 0,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.81",
+          "steam": 1,
+          "ds": 3,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.84",
+          "steam": 8,
+          "ds": 14,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.85",
+          "steam": 146,
+          "ds": 180,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.events.88",
+          "steam": 5,
+          "ds": 37,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.inventory.accessory.0.item_id",
+          "steam": 0,
+          "ds": 12311,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.accessory.0.quantity",
+          "steam": 0,
+          "ds": 1,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.armor.1.item_id",
+          "steam": 0,
+          "ds": 4099,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.armor.1.quantity",
+          "steam": 0,
+          "ds": 1,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.armor.2.item_id",
+          "steam": 4098,
+          "ds": 4101,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.armor.2.quantity",
+          "steam": 1,
+          "ds": 2,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.armor.4.item_id",
+          "steam": 0,
+          "ds": 4098,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.armor.4.quantity",
+          "steam": 0,
+          "ds": 1,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.0.item_id",
+          "steam": 0,
+          "ds": 16395,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.0.quantity",
+          "steam": 0,
+          "ds": 3,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.1.item_id",
+          "steam": 16395,
+          "ds": 16388,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.1.quantity",
+          "steam": 5,
+          "ds": 3,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.2.item_id",
+          "steam": 16385,
+          "ds": 16389,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.2.quantity",
+          "steam": 55,
+          "ds": 2,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.3.item_id",
+          "steam": 16394,
+          "ds": 16396,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.3.quantity",
+          "steam": 4,
+          "ds": 2,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.4.item_id",
+          "steam": 16388,
+          "ds": 16394,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.4.quantity",
+          "steam": 8,
+          "ds": 6,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.5.item_id",
+          "steam": 0,
+          "ds": 16385,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.5.quantity",
+          "steam": 0,
+          "ds": 2,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.6.item_id",
+          "steam": 16401,
+          "ds": 16386,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.6.quantity",
+          "steam": 1,
+          "ds": 17,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.7.item_id",
+          "steam": 0,
+          "ds": 16401,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.consumable.7.quantity",
+          "steam": 0,
+          "ds": 1,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.helmet.0.item_id",
+          "steam": 8197,
+          "ds": 8195,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.weapon.2.item_id",
+          "steam": 3,
+          "ds": 19,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.weapon.3.item_id",
+          "steam": 35,
+          "ds": 46,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.weapon.4.item_id",
+          "steam": 0,
+          "ds": 4,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.inventory.weapon.4.quantity",
+          "steam": 0,
+          "ds": 1,
+          "classification": "player variance",
+          "reason": "independent natural plays: saved player/resource/tech/item state differs; no causal identity claimed"
+        },
+        {
+          "field": "native.load_state.entrance_y8",
+          "steam": 576,
+          "ds": 584,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.load_state.mode",
+          "steam": 3,
+          "ds": 5,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.load_state.world_flags",
+          "steam": 2,
+          "ds": 0,
+          "classification": "unknown",
+          "reason": "different history or encoding; same counter alone does not establish equivalence"
+        },
+        {
+          "field": "native.locations.0.map_id",
+          "steam": 149,
+          "ds": 497,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.0.x",
+          "steam": 59,
+          "ds": 53,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.0.y",
+          "steam": 10,
+          "ds": 73,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.1.map_id",
+          "steam": 148,
+          "ds": 145,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.1.x",
+          "steam": 6,
+          "ds": 20,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.2.facing",
+          "steam": 1,
+          "ds": 0,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.2.map_id",
+          "steam": 149,
+          "ds": 145,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.2.x",
+          "steam": 60,
+          "ds": 19,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        },
+        {
+          "field": "native.locations.2.y",
+          "steam": 2,
+          "ds": 30,
+          "classification": "player variance",
+          "reason": "different travel/save position"
+        }
+      ],
+      "full_private_comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/denadoro5d-savepoint-comparison.json",
+        "sha256": "d55be20b505ce0c982ace63588afaea9ae6a8651f046e6d4f0e3f73bfb5d9125"
+      },
+      "experimental_directions": {
+        "ds_to_steam": {
+          "status": "planned offline; native output not loaded",
+          "output_sha256": "bdb0f2ed3d6de25a14acdb7de0cde04a5af56661a516510e1126549252d3dce8",
+          "write_count": 1602,
+          "changed_bytes": 149,
+          "plan_warnings": [
+            "Experimental DS/Steam correspondence; first-cycle 03..21 and sampled checkpoints only",
+            "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
+            "Save count, histories, locals and Steam completion counters stay template-owned"
+          ]
+        },
+        "steam_to_ds": {
+          "status": "refused",
+          "reason": "Field-save locals differ; their transport is not owned"
+        }
+      },
+      "uncompared_steam_bytes": {
+        "classification": "unknown",
+        "note": "Opaque bytes, unowned locals and global/container semantics not assessed."
+      }
     }
   ],
   "findings": [
@@ -23402,5 +24405,6 @@
     "M39B_status": "partial checkpoint; later targets and converted native output play remain open"
   },
   "m39b_validation": "data/steam_m39b_validation.json",
-  "m39c_validation": "data/steam_m39c_validation.json"
+  "m39c_validation": "data/steam_m39c_validation.json",
+  "m39d_validation": "data/steam_m39d_validation.json"
 }

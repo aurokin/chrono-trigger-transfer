@@ -686,3 +686,31 @@ Script-proven C3/D6 primary-tile/local normalization also saves (`98→99`) and
 fresh-reloads on DS with only the eight known character clears. Late/NG+ gates
 remain closed. See `docs/implementation/steam-fix-validation.md` and
 `data/steam_fix.json`; no herb or native Arena-return check ran.
+
+
+## STEAM-M39D — natural Denadoro through later campaign
+
+Question: can the unchanged first-cycle M39C Tata `5D` manual save continue
+through Denadoro/Masamune, Frog, Magus's castle, prehistory and the Epoch,
+providing native Steam/DS comparisons and played conversions at admitted gates?
+Source: M39C `snapshots/tata5d-world-final.tar.gz`, manual SHA-256
+`d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b`.
+Use normal native input only; freeze manual saves at safe transitions, close the
+game and fresh-load each before corpus inclusion. Pair existing native DS points,
+enumerate residuals and try both experimental directions without widening gates.
+At least one converted output each direction must play/save/fresh-reload where
+admitted. Record vehicle state before/after natural Epoch grant and wings if reached.
+Preserve all sessions and failed attempts. Herb's existing Steam stays OFFLINE,
+Cloud ON; stop on sign-in/update/online prompts. Back up the whole prefix-user
+tree first, move all test saves to evidence at the end and restore it hash-exactly.
+Private evidence: `pending-20261025/steam-m39d/`, herb
+`~/workspace/ct-m37/m39d-20261027/`. DS ports 55960–55969 only.
+
+Answer STEAM-M39D: **partial checkpoint**. Native Denadoro field5D was saved
+and freshly loaded; 1,600 semantic comparisons were classified. DS→Steam has an
+offline plan; Steam→DS refuses differing unowned field locals. Two Masamune
+attempts won the first phase and lost the fused fight. No later qualified save or
+converted-output play resulted. Prefix restored hash-exactly; owned runtimes
+stopped; original Steam remains OFFLINE/Cloud ON. Exact resume and evidence are
+in [the validation record](../data/steam_m39d_validation.json). The later campaign
+and vehicle question remains open.

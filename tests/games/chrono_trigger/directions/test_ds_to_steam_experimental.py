@@ -18,6 +18,7 @@ from saveconv.games.chrono_trigger.steam_story import STORY_PROFILE
 def source_slot() -> bytearray:
     slot = ds_slot()
     slot[0x228] = 0x15
+    slot[0xD54:0xD56] = bytes(2)
     slot[0x327] = 0x10
     slot[0x428:0x42D] = b"\xf1\x01\x19\x23\x02"
     slot[0xD38:0xD41] = bytes((0, 2, 4, 1, 0x80, 0x80, 0x80, 0x80, 0x80))
@@ -56,6 +57,7 @@ def template(epoch: str = "Epoch") -> bytes:
     delta = ADAPTER.parse(bytes(raw)).delta
     raw[0x201:0x401] = bytes(512)
     raw[0x201] = 8
+    raw[0xB1D + delta] = raw[0xB21 + delta] = 0
     raw[0x1E0C + delta : 0x1E36 + delta] = bytes(0x2A)
     raw[0x1E66 + delta : 0x1EB6 + delta] = bytes(80)
     return bytes(raw)
@@ -78,8 +80,8 @@ def test_transfers_story_bag_stats_and_preserves_every_unowned_byte() -> None:
         i for write in conversion.writes for i in range(write.offset, write.offset + write.length)
     }
     assert all(a == b for i, (a, b) in enumerate(zip(before, after, strict=True)) if i not in owned)
-    assert after[0xB1D] == before[0xB1D] == 0xA5
-    assert after[0xB21] == before[0xB21] == 0xA5
+    assert after[0xB1D] == before[0xB1D] == 0
+    assert after[0xB21] == before[0xB21] == 0
 
 
 def test_save_point_field_keeps_field_loader_and_script_latch() -> None:

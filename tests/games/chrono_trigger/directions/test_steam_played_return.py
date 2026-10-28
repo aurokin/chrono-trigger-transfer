@@ -154,7 +154,7 @@ def test_steam_return_guards_repeated_names_and_preserves_unknown_template_bytes
     payload = SteamPayloadAdapter().parse(restored)
     assert payload.names[8] == ("Hello" if renamed else "Other")
     assert plan.sidecar_restorations[0].status == ("played_value_kept" if renamed else "restored")
-    assert restored[0xB1D] == restored[0xB21] == 0xA5
+    assert restored[0xB1D] == 17 and restored[0xB21] == 23
     assert int.from_bytes(restored[0xB1A:0xB1D], "little") == 300
     assert int.from_bytes(restored[0xB1E:0xB21], "little") == 4000
     assert SteamPayloadWriter().apply_plan(template(), plan) == restored
@@ -185,8 +185,8 @@ def test_repeated_name_restoration_refuses_an_unrepresentable_individual_length(
     [
         (0xB1E, 0, "below the exported"),
         (0x201, 8, "counter regressed"),
-        (0xB1D, 0, "upper bytes changed"),
-        (0xB21, 0, "upper bytes changed"),
+        (0xB1D, 1, "upper bytes changed"),
+        (0xB21, 1, "upper bytes changed"),
         (0x3D0, 0x10, "first-cycle"),
         (0x3FC, 0x45, "first-cycle"),
         (0x1E66, 1, "first-cycle"),

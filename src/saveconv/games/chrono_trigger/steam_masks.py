@@ -5,7 +5,7 @@ Mutable shared quest state is source-exact under masks, never history OR-merging
 """
 
 EXTENDED_MASKS = {
-    0: 0x80,
+    0: 0x81,
     10: 0xFF,
     14: 0x80,
     15: 0xFF,

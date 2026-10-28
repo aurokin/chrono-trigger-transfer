@@ -30,7 +30,11 @@ from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import co
 from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
 from saveconv.games.chrono_trigger.ds_names import decode_name
 from saveconv.games.chrono_trigger.planners.ds_cycle import HISTORY_REGIONS
-from saveconv.games.chrono_trigger.steam_cycle import require_first_cycle
+from saveconv.games.chrono_trigger.steam_cycle import (
+    ending_count,
+    generation_field,
+    require_first_cycle,
+)
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
 from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
@@ -334,7 +338,22 @@ def _steam_values(
         replace(write, value_preview=values[write.field]) if write.field in values else write
         for write in plan.writes
     )
-    port_writes: list[PatchWrite] = []
+    if ending_count(returning, "ds-raw") != ending_count(
+        original, FORMAT_ID, original_payload.roster_offset
+    ):
+        raise SidecarError("Steam clear-save generation requires an unchanged ending count")
+    generation = generation_field(target.roster_offset)
+    port_writes: list[PatchWrite] = [
+        PatchWrite(
+            "slot",
+            generation.path,
+            generation.offset,
+            generation.length,
+            generation.encoding,
+            GROUP,
+            original[original_payload.roster_offset + 14],
+        )
+    ]
     for field in port_return_fields(target.delta):
         index = int(field.path.rpartition("_")[2])
         captured = original[0x1E66 + original_payload.delta + index] & field.mask

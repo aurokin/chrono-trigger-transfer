@@ -667,3 +667,22 @@ additional inventory prerequisites; no training sidecar consumer passed. See the
 [validation](../docs/implementation/steam-archive-native-validation.md) and
 [derived record](../data/steam_archive_native.json). All owned runtimes are stopped;
 herb's complete prefix is hash-restored, with Steam OFFLINE and Cloud ON.
+
+## Steam implementation fixes — STEAM-FIX (October 27)
+
+Question: Why does the STEAM-ARCH B4 `23_theguruofwoe` Steam → DS diagnostic
+refuse Save on map `188`, primary `(34,27)`, while native DS
+`m15-b4-mtwo-first-save.sav` permits it? Trace the DS loader/scripts, compare
+native repairs, then test only the proven planner correction in melonDS DS.
+Pass: converted identity verified, normal in-game save advances the selected
+slot's save count once, fresh process reloads that frozen save at the expected
+map/tile with owned state retained. Native/NG+/late gates remain separate.
+Sessions and all failed attempts stay under ignored
+`local-data/runtime-probe/pending-20261025/steam-fix/`; ports `55970..55979`.
+
+Answer: the original B4 output saves at `(34,27)` (`96→97`) and fresh-reloads;
+the older refusal capture is off-point at `(21,51)`, latch zero. No B4 patch.
+Script-proven C3/D6 primary-tile/local normalization also saves (`98→99`) and
+fresh-reloads on DS with only the eight known character clears. Late/NG+ gates
+remain closed. See `docs/implementation/steam-fix-validation.md` and
+`data/steam_fix.json`; no herb or native Arena-return check ran.

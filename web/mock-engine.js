@@ -226,7 +226,8 @@
   ];
 
   const MockSaveEngine = {
-    version: "1.0.0",
+    // Not a release number: the page shows the version from the build manifest (assets/site-version.js).
+    version: "mock",
 
     async load(onProgress) {
       const steps = [

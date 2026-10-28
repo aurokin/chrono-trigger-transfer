@@ -46,7 +46,7 @@ Engine status (loading → ready, or error)
             notes · check it in the game · technical report · convert another
    Failure: plain message · "Nothing was written" · technical detail · convert another
 Footer: help page, validated versions, project link (when configured), non-affiliation,
-        MIT license (help page), version
+        MIT license (help page), version (from the build manifest; see Help page and outside links)
 ```
 
 The direction is never asked for: it follows from the two files' platforms (shown as
@@ -316,13 +316,24 @@ file in an emulator; what to check in the game; the restoration file; return tri
 other options (keep the destination's story, New Game+); choosing the game version
 (`#game-version`, linked from the SNES version hint); supported versions; known limits;
 privacy; license (with the MIT text under a disclosure). Facts come from
-README.md, the operator guide and the 1.0.0 release notes, restated for players; nothing
-on it names CLI flags or profiles. The converter page links to it from the footer, the
+README.md, the operator guide and the release notes, restated for players; nothing
+on it names CLI flags or profiles. Supported versions says Steam (PC) saves are converted
+only by the command-line version, because it needs the player's own Steam game program;
+the page offers no Steam support. The converter page links to it from the footer, the
 restoration-file option ("More about return trips") and the result checklist.
 
 `assets/site-links.js` holds the only outside URLs (`project`, `manual`, `releaseNotes`),
 all `null` today. Any element with `data-site-link="<key>"` starts hidden and is shown with
 that URL when the key is set, so publishing the repository later is a one-file change.
+
+`assets/site-version.js` fills the footer version on both pages from `manifest.json`: the
+version in the wheel's name (`saveconv-<version>-py3-none-any.whl`), which
+`scripts/build_web.py` builds from `pyproject.toml`. It is the same wheel the engine verifies
+and installs, so a release needs no design-file edit. The label (`data-site-version`, its
+separator inside, number in `data-site-version-number`) starts hidden and appears once the
+manifest is read, before the engine is ready and even if the engine fails; without a build
+(`web/` served as is) it stays hidden. The page no longer reads `SaveEngine.version`; the
+mock's `version` is `"mock"`, not a release number.
 
 The emulator steps (find the file named after the game, back it up, rename the new one to
 match, load from the game's menu, never load an older save state) are ordinary emulator
@@ -407,7 +418,7 @@ file", not "sidecar"; "the save to continue on", not "template").
 | New Game+ | Unlock "New Game +" on the title screen — Your playthrough's own New Game+ progress always moves. This also adds the "New Game +" choice to the destination file's title screen, which normally appears only after finishing the game on that file. It only takes effect when the slot you continue from has finished the game. |
 | Restoration | Restoration file, for a return trip — Bringing a playthrough back to the version it came from? Add the restoration file that was saved alongside that earlier conversion (its name ends in .saveconv.sidecar.json). It puts back what the other version couldn't hold, such as DS-only items. |
 | Engine error | The converter couldn't start. Check your internet connection and reload the page. (The first visit downloads the converter itself; your saves are never sent anywhere.) |
-| Footer | Help and known limits: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, choosing the game version, and what is supported. · Validated with Chrono Trigger (USA) on SNES, Chrono Trigger (Japan) on Super Famicom, and Chrono Trigger (USA) (En,Fr), (Europe) (En,Fr) and (Japan) (En,Ja) on DS. Other versions are untested. Emulator save states are not supported, only in-game saves. · (when configured) Source code and the full manual for the command-line version. · A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. MIT license · Version 1.0.0 |
+| Footer | Help and known limits: the restoration file, return trips, replacing the save file in an emulator, what to check in the game, choosing the game version, and what is supported. · Validated with Chrono Trigger (USA) on SNES, Chrono Trigger (Japan) on Super Famicom, and Chrono Trigger (USA) (En,Fr), (Europe) (En,Fr) and (Japan) (En,Ja) on DS. Other versions are untested. Emulator save states are not supported, only in-game saves. · (when configured) Source code and the full manual for the command-line version. · A fan-made tool, not affiliated with or endorsed by Square Enix. Chrono Trigger is a trademark of its owner. No game content is included. MIT license · Version [from the build manifest, e.g. 1.1.0] |
 | Vacant slot | Empty. / No usable save in this slot (never saved, or unreadable). (+ destination: To use it, make a normal in-game save here first.) |
 | Restoration card | Also download the restoration file — It keeps what the SNES version has no place for: [sidecarHolds] / It keeps details the SNES version has no place for. — Keep it in the same folder as the converted save. If you bring this playthrough back to DS, add it under "More options" and those details are put back. |
 

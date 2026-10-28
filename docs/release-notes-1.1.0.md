@@ -1,8 +1,8 @@
-# 1.1.0 release candidate
+# 1.1.0
 
-Prepared October 28, 2026. Local candidate only; tagging and publication remain
-with the owner. [Changelog](../CHANGELOG.md) ·
-[Candidate audit](implementation/rc-audit-1.1.0-validation.md)
+Released October 28, 2026 (tag `v1.1.0`). The wheel and source archive are attached to
+the GitHub release; no package index upload. [Changelog](../CHANGELOG.md) ·
+[Release audit](implementation/rc-audit-1.1.0-validation.md)
 
 ## Scope
 
@@ -91,6 +91,7 @@ separate offline/native evidence.
 - The SNES/DS M18 full routes still lack identical-input native replay. Existing
   reported loss/clamp, DS-only-state and version-selection rules remain.
 - Browser physical devices, the Safari app and spoken screen-reader output remain
-  untested. No browser deployment or live-site update is part of this candidate.
-- New Windows/Linux CI on this candidate was not run. Historical 1.0.0 cross-platform
-  CI is not evidence for this exact head.
+  untested. The browser page was redeployed with the 1.1.0 package; its features are
+  unchanged (SNES/DS only).
+- CI on the release candidate passed on Linux, macOS and Windows (run 40722714690,
+  `7b2969f`); later commits change only docs and plans.

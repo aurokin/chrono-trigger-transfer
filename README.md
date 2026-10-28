@@ -16,8 +16,8 @@ your computer.
 Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.
 The Steam commands also require your own pinned `Chrono Trigger.exe` (build 11890051).
 Supply your own battery saves; saves, ROMs and emulator states are not distributed.
-Version **1.1.0 release candidate** (October 2026), prepared for local review;
-publication is pending the owner's decision. Build a wheel with `uv build` and install it:
+Version **1.1.0** (October 28, 2026). Download the wheel attached to the `v1.1.0`
+GitHub release (or build it from a checkout with `uv build`) and install it:
 
 ```sh
 python3.13 -m venv .venv
@@ -110,7 +110,7 @@ refusals, report details and recovery after an interrupted write.
   `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
   Automatic template selection needs a separate local save catalog.
 - **Steam (PC), build 11890051:** bounded **CLI** commands
-  `ds-to-steam` and `steam-to-ds` are included in the 1.1.0 candidate.
+  `ds-to-steam` and `steam-to-ds` are included in 1.1.0.
   Supply your own `Chrono Trigger.exe`
   with SHA-256 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`;
   any other executable is refused. Cipher material is derived in memory and never

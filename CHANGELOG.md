@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 — October 2026
+## 1.1.0 — October 28, 2026
 
 - Add bounded `ds-to-steam` and `steam-to-ds` CLI commands using the
   owner's hash-pinned build 11890051 executable to derive the cipher in memory.

@@ -178,15 +178,15 @@ frozen byte comparisons, static traces settle byte meanings, and played routes
 establish observed behavior. The [evidence guide](../implementation/evidence-guide.md)
 leads to the detailed records.
 
-## Steam CLI in the 1.1.0 candidate
+## Steam CLI in 1.1.0
 
 `ds-to-steam` and `steam-to-ds` require the user's own build **11890051**
 `Chrono Trigger.exe`, SHA-256
 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`.
 The cipher tables are derived in memory; none ship. Unknown executables refuse.
 Steam is CLI-only; SNES ↔ Steam uses two conversions through a real DS template.
-The browser remains SNES/DS-only, and its deployed 1.0.0 version is unchanged by
-this candidate. [Release notes](../release-notes-1.1.0.md) define the full scope.
+The browser remains SNES/DS-only; it was redeployed with the 1.1.0 package, features
+unchanged. [Release notes](../release-notes-1.1.0.md) define the full scope.
 
 Admission includes first-cycle `03–21` and sampled
 `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, worlds `5D–C2`, `C4–CE`, `D0–D6`,

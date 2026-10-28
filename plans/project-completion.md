@@ -386,6 +386,16 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
   - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.
+  - **Steam gate acceptance (lead decision, Oct 27).** An experimental Steam gate (a story range,
+    vehicles, NG+, Arena) opens when, for its scope: (1) T1: every available natural or archive
+    Steam save and DS corpus save in scope converts both ways offline with every residual
+    classified; (2) T2/T3: at least one converted output per direction loads natively, plays
+    through a story consumer for that scope, saves and fresh-reloads; (3) A → B → A restores all
+    owned state, through the sidecar where needed. NG+ uses the M13/M30 bar: a completed save
+    converted each way offers New Game+ on the title, starts a new cycle with the carried state,
+    and its cycle markers and counters survive save and fresh reload. Archive-sourced saves count
+    (labelled as such) where the natural corpus has not reached. Not required: final-boss or
+    second-ending play after conversion, or every map in a range.
 - [x] **M34 SNES bag order on return.** A SNES → DS → SNES trip keeps every item but
   regroups the SNES bag by DS category (found on the owner's own save); capture the SNES
   order in the sidecar and restore it on the return. *Done (Oct 25):* merged `ec87a47`;

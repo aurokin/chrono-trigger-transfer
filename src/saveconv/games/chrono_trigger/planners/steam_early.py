@@ -65,7 +65,7 @@ SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {
 # corpus and the Tata, Ioka, Zeal Palace and Gaspar consumers qualify this boundary;
 # field saves still need the sampled counters above and matching/proven locals.
 # See data/steam_world.json for the range decisions and native evidence.
-WORLD_COUNTERS = frozenset((*range(0x5D, 0xC3), *range(0xC4, 0xCF), 0xD6))
+WORLD_COUNTERS = frozenset((*range(0x5D, 0xC3), *range(0xC4, 0xCF), *range(0xD0, 0xD4), 0xD6))
 
 
 def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:

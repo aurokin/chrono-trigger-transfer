@@ -1,0 +1,2638 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-LATE2",
+  "date": "2026-10-28",
+  "updated_at_utc": "2026-10-28T10:34:55.165544+00:00",
+  "checkpoint_commit": "1282a11",
+  "status": "D0-D3 world qualification complete; D4-D5 and CF native work in progress",
+  "input_manifest": {
+    "archive_hashes_verified": 44,
+    "natural_steam_hashes_verified": 36,
+    "ds_hashes_verified": 105
+  },
+  "policy": {
+    "arena": "Both directions omit the thirteen known Arena consumables with individual reported losses, capture original slots in bound sidecars, and restore frozen counts in free entries while preserving played ordinary gains. Invalid quantities, duplicates, category mismatches and dummy/unmapped entries refuse.",
+    "dummy": "Source-specific refusal of gamefaqs22851_s2 does not block the valid range; no item or story edits manufacture admission.",
+    "cf": "Only Blackbird field/save-point scope considered. No same-counter CF world fabricated; normal escape writes D2 before world control."
+  },
+  "gate_matrix": [
+    {
+      "counter": "03",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "04",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "05",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "06",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "07",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "08",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "09",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "0A",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "0B",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "0C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "0D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "0E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "0F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "10",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "11",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "12",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "13",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "14",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "15",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "16",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "17",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "18",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "19",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "1A",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "1B",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "1C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "1D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "1E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "1F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "20",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "21",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "22",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "23",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "24",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "25",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "26",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "27",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "28",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "29",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "2A",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "2B",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "2C",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "2D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "2E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "2F",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "30",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "31",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "32",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "33",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "34",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "35",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "36",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "37",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "38",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "39",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "3A",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "3B",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "3C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "3D",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "3E",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "3F",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "40",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "41",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "42",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "43",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "44",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "45",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "46",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "47",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "48",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "49",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "4A",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "4B",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "4C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "4D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "4E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "4F",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "50",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "51",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "52",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "53",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "54",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "55",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "56",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "57",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "58",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "59",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "5A",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "5B",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "5C",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "5D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "5E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "5F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "60",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "61",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "62",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "63",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "64",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "65",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "66",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "67",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "68",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "69",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "6A",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "6B",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "6C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "bounded sampled",
+      "native_every_counter": false
+    },
+    {
+      "counter": "6D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "6E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "6F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "70",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "71",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "72",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "73",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "74",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "75",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "76",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "77",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "78",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "79",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "7A",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "7B",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "7C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "7D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "7E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "7F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "80",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "81",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "82",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "83",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "84",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "85",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "86",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "87",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "88",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "89",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "8A",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "8B",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "8C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "8D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "8E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "8F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "90",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "91",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "92",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "93",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "94",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "95",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "96",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "97",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "98",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "99",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "9A",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "9B",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "9C",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "9D",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "9E",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "9F",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A0",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A1",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A2",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A3",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A4",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A5",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A6",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A7",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A8",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "A9",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "AA",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "AB",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "AC",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "AD",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "AE",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "AF",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B0",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B1",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B2",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B3",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B4",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B5",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B6",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B7",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B8",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "B9",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "BA",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "BB",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "BC",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "BD",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "BE",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "BF",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C0",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C1",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C2",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C3",
+      "ordinary_world": "closed",
+      "field": "C3/194 only",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C4",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C5",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C6",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C7",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C8",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "C9",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "CA",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "CB",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "CC",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "CD",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "CE",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "CF",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D0",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D1",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D2",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D3",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D4",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D5",
+      "ordinary_world": "closed",
+      "field": "closed",
+      "native_every_counter": false
+    },
+    {
+      "counter": "D6",
+      "ordinary_world": "admitted subject to all independent guards",
+      "field": "completed D6/1DA title-source only",
+      "native_every_counter": false
+    }
+  ],
+  "range_decisions": [
+    {
+      "range": "D0-D3",
+      "kind": "ordinary world",
+      "decision": "open",
+      "criteria": {
+        "all_valid_available_inputs": true,
+        "native_consumer_each_direction": true,
+        "save_fresh_reload_each_direction": true,
+        "exact_and_played_bound_returns": true
+      },
+      "exception": "Unmapped/dummy source remains refused"
+    },
+    {
+      "range": "D4-D5",
+      "kind": "ordinary world",
+      "decision": "closed pending native completion"
+    },
+    {
+      "range": "CF",
+      "kind": "Blackbird save-point field",
+      "decision": "closed pending proven locals and both native consumers"
+    }
+  ],
+  "offline_candidate": {
+    "mode": "candidate",
+    "rows": [
+      {
+        "direction": "steam-to-ds",
+        "source": "28_thefatedhour.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "source_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "origin": "archive",
+        "counter": "D5",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 400,
+          "epoch.y": 272,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "0d713a8ec21030d463e2d9bed404f8ff8ab51a8e51762647308f4c8a13071295",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 625,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "28_thefatedhour_beforeblackomen.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour_beforeblackomen.bin",
+        "source_sha256": "d702a065e024b20d441be394ca46b5e1f686ee513d98e88618b592a2c2e6a43b",
+        "origin": "archive",
+        "counter": "D5",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 712,
+          "epoch.y": 472,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1599,
+          "arena_omitted_bound_sidecar": 2
+        },
+        "output_sha256": "01ff65ec5b2b91b25b9f16c7e3a8aa067cca3437171ec49dc8a96799a22fbb5f",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 904,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d5-epoch600-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz#save_04.bin",
+        "source_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+        "origin": "archive-derived",
+        "counter": "D5",
+        "map": "1F1",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 400,
+          "epoch.y": 272,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 497
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "40560bd77569a0ba5509eae4d775fd5fc9b168c0ec3d34285f2123f8fffa4a00",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 625,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d2-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "source_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "origin": "archive-derived",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "gamefaqs18490_s2",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "template_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "67d5cb96e6b845717e7550075c134452e0e17e172876c699f18f2253f324c07d",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 1006,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "enhasa_thetimeegg_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "source_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "origin": "corpus",
+        "counter": "D3",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "b1632d12b8624ef078f7df7e638819ad59df9fb0cbe9a4a6a051129a3b459b1c",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 471,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "gamefaqs18490_s2",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "source_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "origin": "corpus",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "45",
+          "active": true,
+          "latch": true,
+          "ending_count": 13
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 392,
+          "dactyl.y": 720,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1585,
+          "arena_omitted_bound_sidecar": 16
+        },
+        "output_sha256": "5bc8c0484886a1882fa6e47b6d284a177d05c8ae5ec9a1b02b761cb4fa644da1",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 904,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "gamefaqs22851_s2",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "source_sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "origin": "corpus",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "45",
+          "active": true,
+          "latch": true,
+          "ending_count": 12
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 400,
+          "dactyl.y": 720,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned",
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-clone-acquired",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s36/frozen/m15-d4-clone-acquired.sav",
+        "source_sha256": "d30cf42a702f64a9ac4ca99936110e3c9f268fea8a75c818731f92d30088eada",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F0",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 440,
+          "epoch.y": 280,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "300627e71cc9cc0cc24fb4c528e78575f88cea8baa994f16c6914e84b2fd9e4f",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 573,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-death-peak-restocked-ready",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-death-peak-restocked-ready.sav",
+        "source_sha256": "c3468109a76d9536602d88347fe79665f696c301a1179d897616a7649ca04430",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1152,
+          "epoch.y": 416,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "bb4baa69449aa1524a68311e7a7ebe05dcc6cd1195c517e973b15614cc804586",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 571,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-resupplied-village",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-resupplied-village.sav",
+        "source_sha256": "d4e5793503798c54b446b2856796d81e4b1ab09c6113428456522120d7e36034",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1152,
+          "epoch.y": 416,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "9852262679a1abff1c5f3af3d778a2ad535db33d9b5cea70b63b64e47bbb2afe",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 573,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d5-last-village-magus",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "source_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "origin": "native-late",
+        "counter": "D5",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "db34cd0fc149bf165e2042a9fe1e10b01a5f6880e3eb4161238933df07562f25",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 547,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      }
+    ],
+    "archives_hash_verified": 44,
+    "natural_hash_verified": 36,
+    "ds_hash_verified": 105
+  },
+  "offline_stock": {
+    "mode": "stock",
+    "rows": [
+      {
+        "direction": "steam-to-ds",
+        "source": "28_thefatedhour.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "source_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "origin": "archive",
+        "counter": "D5",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 400,
+          "epoch.y": 272,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "28_thefatedhour_beforeblackomen.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour_beforeblackomen.bin",
+        "source_sha256": "d702a065e024b20d441be394ca46b5e1f686ee513d98e88618b592a2c2e6a43b",
+        "origin": "archive",
+        "counter": "D5",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 712,
+          "epoch.y": 472,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d5-epoch600-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz#save_04.bin",
+        "source_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+        "origin": "archive-derived",
+        "counter": "D5",
+        "map": "1F1",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 400,
+          "epoch.y": 272,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 497
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d2-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "source_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "origin": "archive-derived",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "gamefaqs18490_s2",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "template_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "67d5cb96e6b845717e7550075c134452e0e17e172876c699f18f2253f324c07d",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 1006,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "enhasa_thetimeegg_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "source_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "origin": "corpus",
+        "counter": "D3",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "b1632d12b8624ef078f7df7e638819ad59df9fb0cbe9a4a6a051129a3b459b1c",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 471,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "gamefaqs18490_s2",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "source_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "origin": "corpus",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "45",
+          "active": true,
+          "latch": true,
+          "ending_count": 13
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 392,
+          "dactyl.y": 720,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1585,
+          "arena_omitted_bound_sidecar": 16
+        },
+        "output_sha256": "5bc8c0484886a1882fa6e47b6d284a177d05c8ae5ec9a1b02b761cb4fa644da1",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 904,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "gamefaqs22851_s2",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "source_sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "origin": "corpus",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "45",
+          "active": true,
+          "latch": true,
+          "ending_count": 12
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 400,
+          "dactyl.y": 720,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned",
+        "attempts": 1
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-clone-acquired",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s36/frozen/m15-d4-clone-acquired.sav",
+        "source_sha256": "d30cf42a702f64a9ac4ca99936110e3c9f268fea8a75c818731f92d30088eada",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F0",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 440,
+          "epoch.y": 280,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-death-peak-restocked-ready",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-death-peak-restocked-ready.sav",
+        "source_sha256": "c3468109a76d9536602d88347fe79665f696c301a1179d897616a7649ca04430",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1152,
+          "epoch.y": 416,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-resupplied-village",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-resupplied-village.sav",
+        "source_sha256": "d4e5793503798c54b446b2856796d81e4b1ab09c6113428456522120d7e36034",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1152,
+          "epoch.y": 416,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d5-last-village-magus",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "source_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "origin": "native-late",
+        "counter": "D5",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80
+      }
+    ],
+    "archives_hash_verified": 44,
+    "natural_hash_verified": 36,
+    "ds_hash_verified": 105
+  },
+  "d0_d3_native": {
+    "steam_to_ds": {
+      "source": "archive-d2-world",
+      "source_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-from-steam.sav",
+        "sha256": "170bcc28248b8c5844d089c567e37a73d834fb5982196fb9b7c75dc0aa0c5c43"
+      },
+      "consumer": "Last Village Commons map1A8 script192 object12 selects post-D2 North Cape clue62",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-ds/screenshots/0007-game-261028-035236.png",
+        "sha256": "3f6297573107530ecaf1e61143bf487841839277b5286ea9df52c5d799d6ba2a"
+      },
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-ds/frozen/d2-clue-world.sav",
+        "sha256": "fcb56bbb71cba8c70ad236133da74f6799e50901ac0fc501fdcb6dc5cb4f5c49"
+      },
+      "fresh_session": "d3-ds-fresh",
+      "load_classifications": [
+        {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-ds/comparisons/boot-1-vs-170bcc28248b-slot1.json",
+            "sha256": "67f0819167a377dc29b34d4facbda4668b072d7f1a2bc4e83e774824089736b8"
+          },
+          "raw_passed": false,
+          "differences": {
+            "characters": [
+              7,
+              26,
+              27,
+              94,
+              95,
+              103,
+              122,
+              123
+            ]
+          },
+          "classification": "Eight established opaque DS character clears only"
+        },
+        {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-ds-fresh/comparisons/boot-1-vs-fcb56bbb71cb-slot1.json",
+            "sha256": "c2713e2ea8b49fc8b5b8a0cc90f13591484246bd28766fe40ab91a3fccfcbac4"
+          },
+          "raw_passed": false,
+          "differences": {
+            "characters": [
+              7,
+              26,
+              27,
+              94,
+              95,
+              103,
+              122,
+              123
+            ]
+          },
+          "classification": "Eight established opaque DS character clears only"
+        }
+      ]
+    },
+    "ds_to_steam": {
+      "source": "enhasa_thetimeegg_s1",
+      "source_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-from-ds.bin",
+        "sha256": "5269d69caf4c6493fe1ed82c95751776ffc4226a507683b10f0cdf60a360750e"
+      },
+      "consumer": "Same Commons post-D2 North Cape clue62 at sourceD3",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-clue-complete.png",
+        "sha256": "26536f228b456feb465f4b6b67c539ac9278135863729300b6f91ba2ea91dcaf"
+      },
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/snapshots/d3-clue-steam-saved.tar.gz",
+        "sha256": "678ae50eeb88edaf60f15425e2b75389818dee11d25aa6851e117d78e9f4429f"
+      },
+      "saved_counter": "D3",
+      "saved_map": "1F6",
+      "fresh_screenshots": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-retry-file-list.png",
+          "sha256": "f18e7a449e97ee79c69c4d68a0598e9ee8ba63c0112229122d921c8648b3ec31"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-retry-file-confirm.png",
+          "sha256": "24d7ff96e72f0b5a0bcbf2ae394937ee91f63c7cab5cbf0dafed4b1126dfacca"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-retry-world.png",
+          "sha256": "af746920a28b11a274adee311cffd2a4b9c82a6cb7eb1693c69d9aff48da9870"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d3-retry-identity.png",
+          "sha256": "69ad81b3eba656e9d9db682570a5250d0556644647bab93b16e7b7b04fbf371d"
+        }
+      ],
+      "fresh_pid": 943286,
+      "explicit_manual_slot": 1
+    },
+    "played_returns": [
+      {
+        "direction": "ds-to-steam",
+        "original_sha256": "535e39e07b307ed586b32cbffd9e1f2c8feacab1d9d2fe22f0e0a98c72539da7",
+        "played_sha256": "0a26c603ccb884331ac8fa49b217706bca1afd2eec37fd2d1085270bebeb8be1",
+        "output_sha256": "2e70fd1a421a07a3a2a5f08cb4f152426e92efe7c8379cc56bf62cfca9fb89e2",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": [
+          "world counters D0-D5 only"
+        ]
+      },
+      {
+        "direction": "steam-to-ds",
+        "original_sha256": "68d80b64d9e5b7a6b60ae97c47794e1c0d0b1dcbd0bde47aa95460ee29210eab",
+        "played_sha256": "471daaaf467998d95f97b61a4fa26b4e14f5e4406dc81df10d2dc64bf38edfe9",
+        "output_sha256": "aa3962182cd774f560d654a2819cf4b280e96d749f98e52e7bac5fd4e87a1edf",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": [
+          "world counters D0-D5 only"
+        ]
+      }
+    ]
+  },
+  "cf_candidate": {
+    "admitted": false,
+    "patch": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-unqualified-candidate.patch",
+      "sha256": "c1685385dfe8701b34aad9f308e0bf9ee7003d80b99def70a89968fb9c7c4bb1"
+    },
+    "static_proof": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-static-proof.json",
+      "sha256": "20ba99a727b0d5d37fcfaeaca39a4a3e154e06924ce8faf47147e1f438dfb041"
+    },
+    "offline_rows": [
+      {
+        "direction": "steam-to-ds",
+        "source": "26_thenewking.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+        "source_sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "origin": "archive",
+        "counter": "CF",
+        "map": "173",
+        "template": "srm_crono_gone_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "template_sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1096,
+          "epoch.y": 348,
+          "epoch.flags": 128,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601,
+          "script_regenerated_local_word": 5
+        },
+        "output_sha256": "3f72ce135bb58b028e73ded7217ca9df04a493b0f1b9ef2524c406ea045452be",
+        "writes": 1607,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 534,
+          "unowned_preserved": 8020,
+          "unclassified": 0
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "srm_crono_gone_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s34/frozen/m15-cf-blackbird-cell-reloaded.sav",
+        "source_sha256": "cdbca8e8e909a078eccced1475cde4f7b2931e4d5f6bd36d4b0b6c779211b688",
+        "origin": "corpus",
+        "counter": "CF",
+        "map": "173",
+        "template": "26_thenewking.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+        "template_sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 348,
+          "epoch.flags": 128,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601,
+          "script_regenerated_local_word": 5
+        },
+        "output_sha256": "66e7751e481240af8bd09e9fc9f2097a633696dfc8f1e8aaea5864bee9fbca8c",
+        "writes": 1608,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 456,
+          "unowned_preserved": 5750,
+          "unclassified": 0
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-cf-blackbird-cell",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s33/frozen/m15-cf-blackbird-cell.sav",
+        "source_sha256": "d58b8939f7dc14da36ac8b232fff0cff8f3e1207bee04209245034405e1b5162",
+        "origin": "native-late",
+        "counter": "CF",
+        "map": "173",
+        "template": "26_thenewking.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/26_thenewking.bin",
+        "template_sha256": "d218e755406127cefe0f783e421817a740b18762e8adfba5cb9a5f032fce79cf",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 348,
+          "epoch.flags": 128,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601,
+          "script_regenerated_local_word": 5
+        },
+        "output_sha256": "26dc437fd7ff7883a9de2f1048eab16f8c79778ffc8940e29220ebdb74cc5df5",
+        "writes": 1608,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 455,
+          "unowned_preserved": 5750,
+          "unclassified": 0
+        }
+      }
+    ],
+    "native_attempts": [
+      "cf-ds2",
+      "cf-native-control"
+    ],
+    "reason": "Candidate local rules are not shipped without proven engine/scratch lifetimes and native consumer/save/fresh reload per direction. Upper vent reached, gear recovery not completed. Native control also retains facingword26 after attempted moves; no converter defect established."
+  },
+  "validation": {
+    "arena_checkpoint": {
+      "ruff": 0,
+      "types": 0,
+      "complexity": 0,
+      "private": 0,
+      "absent": 0,
+      "release": 0
+    },
+    "release_checkpoint": {
+      "passed": true,
+      "complete": true,
+      "cases_passed": 1040,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/arena-checkpoint-release-complete.json",
+        "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+      }
+    },
+    "d3_checkpoint": {
+      "exits": {
+        "ruff": 0,
+        "types": 0,
+        "complexity": 0,
+        "private": 0,
+        "absent": 0,
+        "release": 0
+      },
+      "private_passed": 4589,
+      "private_skipped": 5,
+      "absent_passed": 3280,
+      "absent_skipped": 1314,
+      "coverage_percent": 100,
+      "release_cases_passed": 1040,
+      "release_passed": true,
+      "release_complete": true
+    }
+  },
+  "cleanup": {
+    "status": "pending; native D4/D5 work ongoing",
+    "backup_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "steam_original_pid": 98468,
+    "steam_offline": true,
+    "cloud_on": true
+  },
+  "not_verified": [
+    "CF both-direction recovery/native gate; D4/D5 both-direction helper/save/fresh reload not yet finished",
+    "Every individual counter/route, broad field locals, unknown vehicle transitions",
+    "Independent natural Steam late campaign, Windows/Deck, online Cloud reconciliation"
+  ],
+  "publication": "Derived code, tests, offsets, hashes and provenance only. No game bytes, raw saves or cipher material tracked; no push/tag/publish/deploy."
+}

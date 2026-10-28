@@ -11,6 +11,7 @@ from collections.abc import Mapping
 from typing import cast
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.games.chrono_trigger import steam_field
 from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
     DsSaveFile,
@@ -21,7 +22,12 @@ from saveconv.games.chrono_trigger.equipment_stats import derive
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict
 from saveconv.games.chrono_trigger.planners.campaign_story import save_kind_problems
-from saveconv.games.chrono_trigger.steam_cycle import require_first_cycle
+from saveconv.games.chrono_trigger.steam_cycle import (
+    CYCLE_OWNERSHIP,
+    ending_count,
+    ending_write,
+    require_first_cycle,
+)
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, OWNERSHIP, SteamField
 from saveconv.games.chrono_trigger.steam_masks import merge_mask, require_port_state
 from saveconv.games.chrono_trigger.steam_story import (
@@ -100,8 +106,7 @@ def _coupled_gate(slot: bytes, template: SteamPayload) -> None:
     if any(template.data[start + 11 : start + 14]) or template.data[start + 14] & 0x7F:
         raise ValueError("Steam Arena/unknown script state is not owned")
     _require_stash(slot)
-    if slot[0x3F7] & 0x80 and slot[0x28:0x228] != template.data[1:0x201]:
-        raise ValueError("Field-save locals differ; their transport is not owned")
+    steam_field.require_matching_locals(slot, template.data)
 
 
 def _require_stash(slot: bytes) -> None:
@@ -263,7 +268,15 @@ def plan_ds_to_steam(
     _early_gate(slot, template)
     _coupled_gate(slot, template)
     ir = DsSaveAdapter().extract_ir(source, source_slot)
-    fields = template.fields + story_fields(template.delta)
+    normalized = steam_field.normalized_values(slot, "ds-raw", FORMAT_ID, 0xD38)
+    local_indices = tuple(
+        int(path.rpartition(".")[2]) for path in normalized if path.startswith("native.locals.")
+    )
+    fields = (
+        template.fields
+        + story_fields(template.delta)
+        + steam_field.local_fields(FORMAT_ID, local_indices)
+    )
     values: dict[str, int | str] = {}
     characters = cast(Mapping[str, CharacterCanonicalDict], ir.canonical["characters"])
     for name, character in characters.items():
@@ -271,6 +284,8 @@ def plan_ds_to_steam(
     values.update(_inventory_values(slot))
     values.update(_name_values(source, source_slot))
     values.update(_story_values(slot, fields, template.data))
+    values.update(normalized)
+    endings = ending_count(slot, "ds-raw")
     for key, offset, size in (
         ("canonical.resources.gold", 0xD44, 4),
         ("canonical.progress.timer.seconds", 0xD4C, 4),
@@ -285,11 +300,11 @@ def plan_ds_to_steam(
         values.update({f"canonical.techs.{key}.{i}": slot[offset + i] for i in range(count)})
     return ConversionPlan(
         PlanMeta("chrono-trigger", "ds-raw", FORMAT_ID, STORY_PROFILE, source_slot, target_slot),
-        owned_field_groups=(OWNERSHIP, STORY_OWNERSHIP),
-        writes=_writes(fields, values),
+        owned_field_groups=(OWNERSHIP, STORY_OWNERSHIP, CYCLE_OWNERSHIP, steam_field.OWNERSHIP),
+        writes=(*_writes(fields, values), ending_write(endings, FORMAT_ID, template.roster_offset)),
         warnings=(
             "Experimental DS/Steam correspondence; first-cycle 03..21 and sampled checkpoints only",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
-            "Save count, histories, locals and Steam completion counters stay template-owned",
+            "Save lineage, histories, unknown locals and clear-save generation stay template-owned",
         ),
     )

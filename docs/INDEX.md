@@ -72,6 +72,7 @@ and dated evidence have separate homes.
 - [Steam M38E played returns](implementation/steam-m38e-validation.md): guarded names/history recovery after play, packed vehicle observations and retained NG+ gates; offline only.
 - [Steam integrated native checks](implementation/steam-native-checks-validation.md): returned baselines, two-direction 4D continuation, serializer controls, a manual-default fix and explicit remaining native prerequisites; no gates widened.
 - [Steam archive native checks](implementation/steam-archive-native-validation.md): bounded D5 Epoch round trips, late field-save and NG+ gaps, Arena controls and explicit gate decisions.
+- [Steam implementation fixes](implementation/steam-fix-validation.md): ending/latch mappings, bounded late field normalization, B4 save/reload correction and offline Arena sidecar checks.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

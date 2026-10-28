@@ -7,7 +7,13 @@ and footer through SteamCipher. Native acceptance is limited to recorded cases.
 from dataclasses import replace
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, error_summary
+from saveconv.games.chrono_trigger import steam_field
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayload, SteamPayloadAdapter
+from saveconv.games.chrono_trigger.steam_cycle import (
+    CYCLE_OWNERSHIP,
+    ending_field,
+    generation_field,
+)
 from saveconv.games.chrono_trigger.steam_layout import (
     FORMAT_ID,
     OWNERSHIP,
@@ -64,6 +70,15 @@ def _owned_fields(payload: SteamPayload, plan: ConversionPlan) -> dict[str, Stea
     fields = {item.path: item for item in payload.fields}
     if plan.meta.target_profile == STORY_PROFILE:
         fields.update((item.path, item) for item in story_fields(payload.delta))
+    if CYCLE_OWNERSHIP in plan.owned_field_groups:
+        field = ending_field(FORMAT_ID, payload.roster_offset)
+        fields[field.path] = field
+        generation = generation_field(payload.roster_offset)
+        fields[generation.path] = generation
+    if steam_field.OWNERSHIP in plan.owned_field_groups:
+        fields.update(
+            (item.path, item) for item in steam_field.local_fields(FORMAT_ID, (7, 8, 9, 10, 11))
+        )
     if PORT_OWNERSHIP in plan.owned_field_groups:
         fields.update((item.path, item) for item in port_return_fields(payload.delta))
         key = "native.extended_script.0"

@@ -1,7 +1,9 @@
 """Internal reverse transport, subject to the same gates as the forward experiment."""
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.games.chrono_trigger import steam_field
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayload
+from saveconv.games.chrono_trigger.steam_cycle import CYCLE_OWNERSHIP, ending_count, ending_write
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
 from saveconv.games.chrono_trigger.steam_masks import merge_mask
@@ -27,6 +29,13 @@ def plan_steam_to_ds(
     ):
         raise ValueError("Only nonempty printable ASCII Steam names of at most six characters")
     values = _source_values(source)
+    normalized = steam_field.normalized_values(
+        source.data, FORMAT_ID, "ds-raw", source.roster_offset
+    )
+    values.update(normalized)
+    local_indices = tuple(
+        int(path.rpartition(".")[2]) for path in normalized if path.startswith("native.locals.")
+    )
     # Byte-exact original glyph widths/padding are kept by an exact-return sidecar.
     writes = tuple(
         PatchWrite(
@@ -40,15 +49,18 @@ def plan_steam_to_ds(
             if field.length == 1
             else values[field.path],
         )
-        for field in ds_fields()
+        for field in ds_fields() + steam_field.local_fields("ds-raw", local_indices)
     )
     return ConversionPlan(
         PlanMeta("chrono-trigger", FORMAT_ID, "ds-raw", PROFILE, source_slot, target_slot),
-        owned_field_groups=(OWNERSHIP,),
-        writes=writes,
+        owned_field_groups=(OWNERSHIP, CYCLE_OWNERSHIP, steam_field.OWNERSHIP),
+        writes=(
+            *writes,
+            ending_write(ending_count(source.data, FORMAT_ID, source.roster_offset), "ds-raw"),
+        ),
         warnings=(
             "Experimental Steam/DS correspondence; no vehicle or exclusive-state transport",
-            "DS histories, save count, opaque flags and locals remain template-owned",
+            "DS histories, save lineage, opaque flags and unknown locals remain template-owned",
         ),
     )
 

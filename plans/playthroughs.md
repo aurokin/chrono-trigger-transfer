@@ -832,3 +832,30 @@ dry-run passes. The documented three-platform route also discovers the unrelated
 sidecar and refuses; a separate intermediate source pathname permits the hop.
 Final stage results, refusal reproductions and cleanup: `data/steam_e2e.json` and
 `docs/implementation/steam-e2e-validation.md`. No gates or conversion code changed.
+
+## STEAM-E2E-FIX — installed CLI defect rechecks (October 28, 2026)
+
+Question: with a fresh wheel, does the saved-training Arena source export to
+Steam, play/save/fresh-load, return through its sidecar to DS, play/save/fresh-load,
+and export through the new sidecar for native Steam loading? Do the seven
+consumables and frozen training survive the played return? Does SNES → real DS
+→ Steam load without moving the intermediate save or removing its adjacent
+first-hop sidecar? Can an admitted completed D6 source start title New Game+,
+reach an ordinary world save and fresh-load? Use unchanged inputs, retain any
+refusal and identify derived completed sources. Steam stays OFFLINE, Cloud ON,
+PID98468 alive; no client restart or host settings changes. Evidence roots:
+`pending-20261025/e2e-fix/` locally and `~/workspace/ct-m37/e2efix-20261028/` on herb;
+DS ports55960–55969. Restore full prefix and separately capture userdata/cache.
+
+Answer STEAM-E2E-FIX: fresh installed wheel passes the Arena Steam save/reload,
+played DS return with next sidecar, DS save/reload and played final Steam export/
+native load. Seven consumables and the monster match; 346 seconds remaining is
+frozen across Steam, then falls to319 after27 native DS seconds. Both raw DS
+loads differ only at the established eight character-byte clears. The SNES D3
+route retains its intermediate pathname and adjacent sidecar, then loads/saves
+natively in Steam. An admitted retained DS completed output derived from native
+Steam29 starts title NG+, world-saves and freshly reloads with carried stats;
+the original native DS completed locals13/15/255 still refuse. No gate widened.
+All76 prefix members and userdata state restored; owned processes/sessions stopped,
+Steam still OFFLINE/Cloud ON. Stage limits, commands and proofs:
+`data/steam_e2e_fix.json`, `docs/implementation/steam-e2e-fix-validation.md`.

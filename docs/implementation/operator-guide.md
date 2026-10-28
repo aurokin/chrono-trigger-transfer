@@ -120,17 +120,23 @@ reports and backups. `--sidecar-in PATH` supplies it explicitly after a copy or
 rename; otherwise discovery uses the source file/folder path. `--sidecar off`
 reads/writes no sidecar and cannot be combined with `--sidecar-in`.
 `required` captures the same complete snapshots and refuses an unusable input.
-Steam sidecars refuse malformed or unbound inputs even when discovered; they do
-not silently fall back to a lossy conversion. Changed exports use the existing
-bounded played-value policy for names, DS history/Arena storage and Steam port
+Steam sidecars refuse malformed or unbound DS/Steam inputs even when discovered.
+An automatically discovered sidecar for a different platform pair is ignored
+with a warning and a report note; an explicit wrong-pair `--sidecar-in` refuses.
+Changed exports use the existing bounded played-value policy for names,
+DS history/Arena storage and Steam port
 flags; shared progress comes from the played source. Unchanged exports restore
 the original selected slot exactly. An exact recovery emits an **exact-only**
 sidecar for the next hop, with an explicit warning; it cannot restore after further
 play. This avoids claiming a played baseline that the existing API cannot reproduce.
-Bounded native Arena-return evidence is in the [gate record](steam-gates-validation.md).
-Three-platform travel uses a
-real DS save as the intermediate template, with separate sidecars for each hop;
-there is no direct SNES/Steam command or three-platform loss-restoration guarantee.
+Bounded native Arena-return evidence is in the [gate record](steam-gates-validation.md);
+[installed CLI rechecks](steam-e2e-fix-validation.md) cover a played return and its next hop.
+Three-platform travel uses a real DS save as the intermediate template, with
+separate sidecars for each hop.
+For SNES → DS → Steam, pass the intermediate DS save at its original path; the
+Steam command ignores its adjacent SNES/DS sidecar and writes its own DS/Steam
+sidecar. Retain both. Never pass the first hop's sidecar explicitly to the Steam
+hop. There is no direct SNES/Steam command or three-platform loss-restoration guarantee.
 
 ### Locate and import on Windows, Linux or Steam Deck
 
@@ -148,9 +154,10 @@ Cloud, metadata or installation.
    including any custom library/compatdata path. Inspect it in Desktop Mode on
    Deck; the host's `~/Documents` is not the Proton location. Windows/Deck device
    acceptance has not been established by this CLI work.
-2. With the game closed, disable per-game Cloud under Properties → General and
-   verify OFF; Offline Mode alone only delays later sync. Exit Steam before
-   replacing files. Preserve app-613830 userdata/cache separately if present;
+2. For the normal online-client procedure, with the game closed, disable per-game
+   Cloud under Properties → General and verify OFF; Offline Mode alone only delays
+   later sync. Exit Steam before replacing files. Preserve app-613830 userdata/cache
+   separately if present;
    `userdata/<steam-account-id>/613830/remote` is **not** the installation target.
 3. Choose an already populated manual slot 1 or 2. If needed, create and fresh-load
    it in-game with Cloud OFF, exit, then back up that complete folder. Convert
@@ -174,8 +181,21 @@ Cloud, metadata or installation.
    device; otherwise promotion remains unconfirmed. First reconnect, conflict
    handling and Windows ↔ Proton/Deck sync remain unverified.
 
-For recovery, close the game, disable Cloud and exit Steam. Retain the failed
-folder/logs externally, restore the **complete** chosen backup with its companion
+For a client that is **already in Offline Mode**, the recorded herb procedure
+keeps Steam running and per-game Cloud ON: close only Chrono Trigger, back up and
+hash the complete actual save folder and app-613830 userdata/cache, convert
+outside that folder, then replace only the selected populated manual slot as in
+step 4. Explicitly Load, play, save and fresh-load by restarting only the game;
+freeze the accepted folder. Keep the client offline throughout. For offline
+recovery, close only the game, retain the failed folder/logs, and restore the
+complete backup and any separately captured userdata/cache while Steam stays
+offline. This procedure does not verify later online reconciliation; reconnecting
+or re-enabling sync remains a separate, unverified promotion step. Neither
+procedure establishes native Windows or Deck acceptance.
+
+For recovery with the normal online-client procedure, close the game, disable
+Cloud and exit Steam. Retain the failed folder/logs externally, restore the
+**complete** chosen backup with its companion
 files, and fresh-load with Cloud OFF. Do not merge conflicting meta/common files
 or restore a stale cache as a sync command. Recover from your external backup if
 sync already replaced a file; server-history recovery is unverified.

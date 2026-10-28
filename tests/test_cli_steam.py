@@ -13,7 +13,12 @@ from games.chrono_trigger.directions.test_steam_played_return import ds_original
 from saveconv.cli import main
 from saveconv.cli_steam_io import folder_snapshot, validate_paths, write_fresh
 from saveconv.core.errors import SaveconvError
-from saveconv.core.sidecars.document import parse_sidecar_document, sidecar_path_for
+from saveconv.core.plans.conversion_plan import PlanMeta
+from saveconv.core.sidecars.document import (
+    build_sidecar_document,
+    parse_sidecar_document,
+    sidecar_path_for,
+)
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 from saveconv.games.chrono_trigger.adapters.steam_container import SteamCipher, SteamContainer
@@ -183,11 +188,54 @@ def test_discovered_and_explicit_sidecars_restore_exact_original(inputs: Inputs)
     assert json.loads(report.read_text())["sidecar"]["input"]["origin"] == "explicit"
 
 
+def _seed_arena(inputs: Inputs, reverse: bool) -> None:
+    if reverse:
+        original = bytearray(inputs.logical())
+        original[0x9A4:0x9AA] = b"\x14\x40\x09\x20\x40\x02"
+        (inputs.steam / "save_00.bin").write_bytes(inputs.encrypt(bytes(original)))
+    else:
+        original = bytearray(inputs.ds.read_bytes())
+        start = ds.ds_abs(0, 0xB0C)
+        original[start : start + 8] = b"\x14\x40\x09\0\x20\x40\x02\0"
+        inputs.ds.write_bytes(ds.write_ds_slot_checksum(bytes(original), 0))
+
+
+def _check_following_arena_hop(inputs: Inputs, reverse: bool, output: Path) -> None:
+    restored = (
+        inputs.cipher.decrypt(output.read_bytes()).payload
+        if reverse
+        else (ds.DsSaveAdapter().parse(output.read_bytes()).slots[0].data)
+    )
+    start, stride = (0x9A4, 3) if reverse else (0xB0C, 4)
+    assert restored[start : start + 3] == b"\x14\x40\x09"
+    assert restored[start + stride : start + stride + 3] == b"\x20\x40\x02"
+    # The next sidecar must validate after further play, not merely serialize.
+    played_again = bytearray(restored)
+    timer, width = (0xB1E, 3) if reverse else (0xD4C, 4)
+    played_again[timer : timer + width] = (5000).to_bytes(width, "little")
+    if not reverse:
+        played_again = ds.DsSaveAdapter().parse(source(played_again)).slots[0].data
+    next_sidecar = parse_sidecar_document(json.loads(sidecar_path_for(output).read_text()))
+    following = execute(
+        bytes(played_again) if reverse else source(played_again),
+        inputs.ds.read_bytes() if reverse else inputs.logical(),
+        to_steam=not reverse,
+        ds_slot=0,
+        steam_slot=0,
+        sidecar=next_sidecar,
+    )
+    assert following.sidecar is not None
+
+
 @pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("arena", [False, True])
 def test_played_returns_keep_shared_changes_and_emit_next_sidecar(
     inputs: Inputs,
     reverse: bool,
+    arena: bool,
 ) -> None:
+    if arena:
+        _seed_arena(inputs, reverse)
     if reverse:
         exported = inputs.root / "export.sav"
         assert main([*inputs.command(reverse=True), "--out", str(exported)]) == 0
@@ -217,6 +265,64 @@ def test_played_returns_keep_shared_changes_and_emit_next_sidecar(
             4, "little"
         )
     assert sidecar_path_for(output).is_file()
+    if arena:
+        _check_following_arena_hop(inputs, reverse, output)
+
+
+@pytest.mark.parametrize("mode", ["auto", "required"])
+@pytest.mark.parametrize("explicit", [False, True])
+def test_other_platform_pair_is_ignored_only_when_discovered(
+    inputs: Inputs,
+    mode: str,
+    explicit: bool,
+) -> None:
+    document = build_sidecar_document(
+        PlanMeta("chrono-trigger", "snes-sram", "ds-raw", "chrono_trigger.ds.campaign", 0, 0),
+        (),
+        {},
+    )
+    adjacent = sidecar_path_for(inputs.ds)
+    adjacent.write_text(json.dumps(document.to_dict()))
+    report, output = inputs.root / "report.json", inputs.root / "export"
+    command = [
+        *inputs.command(),
+        "--sidecar",
+        mode,
+        "--out",
+        str(output),
+        "--json-report",
+        str(report),
+    ]
+    if explicit:
+        command += ["--sidecar-in", str(adjacent)]
+    assert main(command) == (2 if explicit else 0)
+    payload = json.loads(report.read_text())
+    assert payload["sidecar"]["input"]["status"] == "ignored"
+    assert output.exists() is not explicit
+    if not explicit:
+        assert "different platform pair" in payload["sidecar"]["input"]["reason"]
+        assert any("different platform pair" in warning for warning in payload["warnings"])
+
+
+def test_scope_warning_names_bounded_cf_and_saved_arena(
+    inputs: Inputs,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    assert main([*inputs.command(), "--dry-run"]) == 0
+    warning = capsys.readouterr().err
+    assert "bounded CF cell" in warning and "saved Arena training" in warning
+
+
+def test_resume_refusal_identifies_the_slot_and_manual_alternatives(
+    inputs: Inputs,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    command = inputs.command(folder=False)
+    command[command.index(str(inputs.steam / "save_00.bin"))] = str(inputs.steam / "save_03.bin")
+    assert main([*command, "--dry-run"]) == 2
+    error = capsys.readouterr().err
+    assert "save_03.bin is the Resume slot" in error
+    assert "1/2 use save_00.bin/save_01.bin" in error and "slot 4 uses save_20.bin" in error
 
 
 @pytest.mark.parametrize("reverse", [False, True])
@@ -425,7 +531,10 @@ def test_single_file_mode_refuses_artifacts_inside_steam_save_root(
         main(
             [
                 *inputs.command(reverse=reverse, folder=False),
-                "--out", str(output), "--json-report", str(report),
+                "--out",
+                str(output),
+                "--json-report",
+                str(report),
             ]
         )
         == 2

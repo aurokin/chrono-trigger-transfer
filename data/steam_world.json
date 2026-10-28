@@ -1,0 +1,4223 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-WORLD",
+  "date": "2026-10-28",
+  "completed_at_utc": null,
+  "status": "Partial checkpoint: world admission through C2 qualified; later native checks and mandatory herb restoration still in progress",
+  "base_commit": "729818c57264aa9463c9495595533b0ae14b98c7",
+  "branch": "t3/implement-steam-world-probe",
+  "acceptance": "plans/project-completion.md M41 gate criteria1..3; world saves only; archive-derived sources count and chained lineage is explicit; no final-boss/second-ending requirement.",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-world",
+  "herb_root": "~/workspace/ct-m37/world-20261027",
+  "matrix": [
+    {
+      "id": "mid",
+      "counters": "5D..9F",
+      "save_kind": "world",
+      "decision": "open",
+      "stock_summary": {
+        "pass": 23
+      },
+      "counter_only_summary": {
+        "pass": 23
+      },
+      "reason": "Prior two-direction Tata consumers count; all23 available world directions pass."
+    },
+    {
+      "id": "seal",
+      "counters": "A0..C2",
+      "save_kind": "world",
+      "decision": "open",
+      "stock_summary": {
+        "pass": 3
+      },
+      "counter_only_summary": {
+        "pass": 3
+      },
+      "reason": "Both Ioka refugee consumers/save/fresh reload and actual bound returns pass."
+    },
+    {
+      "id": "ocean-aftermath",
+      "counters": "C4..CE",
+      "save_kind": "world",
+      "decision": "closed",
+      "stock_summary": {
+        "refused": 1
+      },
+      "counter_only_summary": {
+        "pass": 1
+      },
+      "reason": "C6 native world/T1 passes; converted save/fresh/return consumer pending."
+    },
+    {
+      "id": "blackbird",
+      "counters": "CF..CF",
+      "save_kind": "world",
+      "decision": "closed",
+      "stock_summary": {},
+      "counter_only_summary": {},
+      "reason": "No realizable same-counter ordinary CF world in corpus; normal escape forces D2."
+    },
+    {
+      "id": "time-egg",
+      "counters": "D0..D3",
+      "save_kind": "world",
+      "decision": "closed",
+      "stock_summary": {
+        "refused": 4
+      },
+      "counter_only_summary": {
+        "pass": 3,
+        "refused": 1
+      },
+      "reason": "One DS public world has an unmapped/dummy inventory item; new Last Village consumer not completed."
+    },
+    {
+      "id": "death-peak",
+      "counters": "D4..D5",
+      "save_kind": "world",
+      "decision": "closed",
+      "stock_summary": {
+        "refused": 7
+      },
+      "counter_only_summary": {
+        "pass": 6,
+        "refused": 1
+      },
+      "reason": "Steam pre-Black-Omen world has Arena-exclusive inventory; no new Death Peak helper consumer completed."
+    },
+    {
+      "id": "final",
+      "counters": "D6..D6",
+      "save_kind": "world",
+      "decision": "closed",
+      "stock_summary": {
+        "refused": 1
+      },
+      "counter_only_summary": {
+        "pass": 1
+      },
+      "reason": "DS world Gaspar/save/fresh and bound return pass; Steam return consumer/save/fresh pending."
+    }
+  ],
+  "native_world_points": [
+    {
+      "id": "archive-9f-world",
+      "counter": "0x9f",
+      "origin": "archive-derived",
+      "archive": "21_themagickingdom.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native9f-world.tar.gz",
+        "sha256": "3723fd03e70a7063e9990d92f76f36ea0064842f4ee7225016aa86028bf46d2b"
+      },
+      "file": "save_00.bin",
+      "container_sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+      "logical_sha256": "3bb806f527447e21589e80a6bc020de79f60630cc50bde7741d53b638373ecd0",
+      "fresh_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/fresh9f-field.png",
+            "sha256": "97ac81c9ad0a797fa197f76ecfe494fcdb4d3aeb74487ec696ae8b4b20847735"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/fresh9f-menu.png",
+            "sha256": "35a9efa9c05aa843a95e8a1a2d669f8fb2edf97499a0fa277ac6283157fd6bec"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      }
+    },
+    {
+      "id": "archive-ab-world",
+      "counter": "0xab",
+      "origin": "archive-derived",
+      "archive": "22_tobreaktheseal.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/nativeab-world.tar.gz",
+        "sha256": "2ba0a4a74516beb0db8d55f7903a75e6eb40554e3a74d2e1042b4638086937d3"
+      },
+      "file": "save_01.bin",
+      "container_sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab",
+      "logical_sha256": "b1b85258deb9c6be1d385a4008b606f9442ebfdd6d4ff8fda0623970309d628f",
+      "fresh_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/nativeab-fresh-field-correct.png",
+            "sha256": "bdbde268dfdcb52a7ad7e73ed020350c411d36357c6baece36911e76fca82a74"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/nativeab-fresh-menu-correct.png",
+            "sha256": "0fc7716df3c7b3dd716dd926d1a335892f17ac45213a571aa7ba16a27d9cc5a5"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      }
+    },
+    {
+      "id": "archive-d5-epoch600-world",
+      "counter": "0xd5",
+      "origin": "archive-derived",
+      "archive": "28_thefatedhour.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz",
+        "sha256": "f4b377b7b270d1e147993ad4a5484dc4513ff580c5dedb873640dbd7ce9a7b2c"
+      },
+      "file": "save_04.bin",
+      "container_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+      "logical_sha256": "5308fb3d16e68deee3df3a572bc2bf0b765ede4fd9f746b1c0aaf04aaeff5741",
+      "fresh_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-arch/epoch600-fresh-field.png",
+            "sha256": "6d0bc515cf84364b3366475730f422c65b8ebdc2bf00a61c85e47ba0fb555e6a"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-arch/actions.jsonl"
+      }
+    },
+    {
+      "id": "archive-d2-world",
+      "counter": "0xd2",
+      "origin": "archive-derived",
+      "archive": "26_thenewking_beforemagusfight.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz",
+        "sha256": "1fc3fa3b16d8f14f7d422021ae621405baf641aa4524ffc6d466036198866452"
+      },
+      "file": "save_04.bin",
+      "container_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+      "logical_sha256": "535e39e07b307ed586b32cbffd9e1f2c8feacab1d9d2fe22f0e0a98c72539da7",
+      "fresh_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d2-fresh-field.png",
+            "sha256": "fa19fd32aed7d1821c8d1701c370eb212cbced46c7ae4672d2a8915af3885074"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d2-fresh-proof.png",
+            "sha256": "77b0a2298e5f38b8c8bd5f89bd966ca68a2b54f6e8fd4ba26c306c41cf38521e"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      }
+    },
+    {
+      "id": "archive-d6-medina-world",
+      "counter": "0xd6",
+      "origin": "archive-derived",
+      "archive": "29_dreamsend.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d6-world.tar.gz",
+        "sha256": "809f554b8de507d57ee6afd811760bc9426d78305dc504f3b10f9da2c6d45a4f"
+      },
+      "file": "save_00.bin",
+      "container_sha256": "9a200746242755d1c0b1d567ba0fbd86da6c8b350b78fd4755bcc712901cc5a1",
+      "logical_sha256": "ab68ca34a482239d50cb67a6bb1bd7313ac0aa0531c6f62c32bbde526a9acf23",
+      "fresh_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d6-world-fresh-field.png",
+            "sha256": "fbcec1e49dfbca414c74df8a3c3b4b1496f4a7196dd84b7be0ae95b30211edc3"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/native-d6-world-fresh-proof.png",
+            "sha256": "1c4274f7c666185217af9ff36b20f0f8adb799cec132aca17817ad2590bd58c4"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      }
+    },
+    {
+      "id": "archive-c6-zeal-world",
+      "counter": "0xc6",
+      "origin": "archive-derived",
+      "archive": "25x_lavosbeckons.bin",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-c6-world-manual.tar.gz",
+        "sha256": "2ffdcbe975c84815a2b35e94f061652b6624e736e38a5101eb92daf547b7afd9"
+      },
+      "file": "save_00.bin",
+      "container_sha256": "9bbc69b7e5ca1befc610e6766e40fe46284e752a278cffb0570886aea767c8e6",
+      "logical_sha256": "3300b3721d89e07fd43b3cbad37bc046b0438678f849d49cb73c37659c37e5b7",
+      "fresh_reload": {
+        "status": "Native fresh-process manual-slot load; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-fresh-field.png",
+            "sha256": "13552e295e2eb920949886fde66d44ad7267a80f78c3ace5f09485b049ca01b6"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-fresh-proof.png",
+            "sha256": "b63169bc204bf8bfcc98c9bf4335f073882a247972df1c4912f4cc71eccc3ac8"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-world/actions.jsonl"
+      }
+    }
+  ],
+  "offline_sweep": {
+    "input_manifest_hashes_verified": true,
+    "archive_inputs": 44,
+    "natural_steam_inputs": 30,
+    "archive_derived_steam_inputs": 6,
+    "ds_inputs": 105,
+    "world_source_directions": 39,
+    "summary": {
+      "pass": 26,
+      "refused": 13
+    },
+    "method": "Keep source state intact; try real counterpart templates. Compare every mapped shared encoded value, classify proven coordinate rebases/Arena policy, assert template-unowned and other-slot preservation and exact whole-slot bound-sidecar return. Repeat with one second of simulated elapsed time in both DS mirrors. Native independent histories are source variance, not identical-play evidence. Refusals remain failures, never successful conversions.",
+    "rows": [
+      {
+        "direction": "steam-to-ds",
+        "source": "14_footprintsfollow.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "source_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "origin": "archive",
+        "counter": "78",
+        "map": "1F3",
+        "template": "snes_save38_ayla",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+        "template_sha256": "b24838b8343c234adbfc4a5c1e546d571e79022682c09a4701cd88734401f4d5",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "e8f509d948cf6b3b2860da385c7011605fe76e11b73e8c884373d2c728efd903",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 333,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "15_themasamune.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+        "source_sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+        "origin": "archive",
+        "counter": "7E",
+        "map": "1F0",
+        "template": "snes_save39_kino",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "template_sha256": "0c994ea27ca24b5fd6671b59b26ca865864ee5aae66296580f3fabc74c2e1374",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "415f0e99cd2350b3af848d6595df10eeef4222982bcff5508306ae1cbd629162",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 439,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "16_thefiendlordskeep.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+        "source_sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+        "origin": "archive",
+        "counter": "88",
+        "map": "1F1",
+        "template": "enhasa_maguscastle_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "template_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "d29f8c4221430765ac50dd5496cab10e31f3d8afb1ae6fd5bb355863cb7aeb01",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 421,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "18_forwardtothepast.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/18_forwardtothepast.bin",
+        "source_sha256": "6c8e1b61a15da59113b38bc43a1b4e8731a068a3dbb7c9873738da1e40299b7f",
+        "origin": "archive",
+        "counter": "8E",
+        "map": "1F3",
+        "template": "enhasa_maguscastle_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "template_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "0795180a991bb83027021c99a645f6cafb640a4234b2834ee778882029d360c3",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 468,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "19_unnaturalselection.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/19_unnaturalselection.bin",
+        "source_sha256": "c79f3f0e8669142bdc65a2ebd8461bb6c5aecb08a51d76d73b57f43a201ae84b",
+        "origin": "archive",
+        "counter": "93",
+        "map": "1F3",
+        "template": "enhasa_maguscastle_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "template_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 840,
+          "dactyl.y": 592,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "62bc13ec9b22506ef6bfed6bd9cc77ac60c28d7e748416c4a37616242bcd4855",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 479,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "21_themagickingdom.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/21_themagickingdom.bin",
+        "source_sha256": "41e09336515b03b375a56003fa2e20f6cd4c6f221d8a9ac853a214c4314cb867",
+        "origin": "archive",
+        "counter": "9F",
+        "map": "1F4",
+        "template": "enhasa_magickingdom_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "template_sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 952,
+          "dactyl.y": 768,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "06968454c0853d766308e5f07284ba99c1b5a38ce1061420dac6525985f96d40",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 438,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "22_tobreaktheseal.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/22_tobreaktheseal.bin",
+        "source_sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "origin": "archive",
+        "counter": "AB",
+        "map": "1F3",
+        "template": "enhasa_breaktheseal_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "template_sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "b187c2fd04507c9f12f36c39f858a4ad0962429826c9d884750a10796313c515",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 466,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "28_thefatedhour.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "source_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "origin": "archive",
+        "counter": "D5",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 400,
+          "epoch.y": 272,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 105
+        }
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "28_thefatedhour_beforeblackomen.bin",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour_beforeblackomen.bin",
+        "source_sha256": "d702a065e024b20d441be394ca46b5e1f686ee513d98e88618b592a2c2e6a43b",
+        "origin": "archive",
+        "counter": "D5",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 712,
+          "epoch.y": 472,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "refused",
+        "reason": "Steam Arena-exclusive inventory is not owned",
+        "attempts": 105,
+        "refusal_counts": {
+          "Steam Arena-exclusive inventory is not owned": 105
+        }
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "tata5d-world-final",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "source_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "origin": "natural",
+        "counter": "5D",
+        "map": "1F1",
+        "template": "earring",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "template_sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "ca181a1253964e84afb677d010ba077bf8f4d3d875f0a453cdcedcf040f41d2e",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 281,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-9f-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native9f-world.tar.gz#save_00.bin",
+        "source_sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+        "origin": "archive-derived",
+        "counter": "9F",
+        "map": "1F4",
+        "template": "enhasa_magickingdom_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "template_sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 952,
+          "dactyl.y": 768,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "272dd5f61f577211a6e4c4ad09829b60a0f9dd494610f0abd2216151727ac0ff",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 438,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-ab-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/nativeab-world.tar.gz#save_01.bin",
+        "source_sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab",
+        "origin": "archive-derived",
+        "counter": "AB",
+        "map": "1F3",
+        "template": "enhasa_breaktheseal_s1",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "template_sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "fea4ed93e21860542ecc6115dc36759d4520b8cb124be128a6bd22f68158b449",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 466,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d5-epoch600-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz#save_04.bin",
+        "source_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+        "origin": "archive-derived",
+        "counter": "D5",
+        "map": "1F1",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 400,
+          "epoch.y": 272,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 497
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 105
+        }
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d2-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "source_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "origin": "archive-derived",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "gamefaqs18490_s2",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "template_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 105
+        }
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-d6-medina-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d6-world.tar.gz#save_00.bin",
+        "source_sha256": "9a200746242755d1c0b1d567ba0fbd86da6c8b350b78fd4755bcc712901cc5a1",
+        "origin": "archive-derived",
+        "counter": "D6",
+        "map": "1F0",
+        "template": "m15-d5-last-village-magus",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "cycle": {
+          "event_1fb": "4F",
+          "active": false,
+          "latch": false,
+          "ending_count": 1
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 656,
+          "epoch.y": 520,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 4304
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 105
+        }
+      },
+      {
+        "direction": "steam-to-ds",
+        "source": "archive-c6-zeal-world",
+        "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-c6-world-manual.tar.gz#save_00.bin",
+        "source_sha256": "9bbc69b7e5ca1befc610e6766e40fe46284e752a278cffb0570886aea767c8e6",
+        "origin": "archive-derived",
+        "counter": "C6",
+        "map": "1F5",
+        "template": "gamefaqs18490_s2",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "template_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 600,
+          "epoch.flags": 128,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 600,
+          "dactyl.y": 472,
+          "dactyl.flags": 128,
+          "epoch.location": 500
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 105,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 105
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "earring",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+        "source_sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+        "origin": "corpus",
+        "counter": "5D",
+        "map": "1F1",
+        "template": "tata5d-world-final",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "bef987e6878cb60b94bc8870cf491c52d504dbc31d5cff7fa62fb4a400755bfc",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 203,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "tata5D",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+        "source_sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+        "origin": "corpus",
+        "counter": "5D",
+        "map": "1F1",
+        "template": "tata5d-world-final",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "c3992681fd56891ad2680f785e37d905f3e7367072090ac9b9b36cf739383c16",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 151,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "summit60",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+        "source_sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+        "origin": "corpus",
+        "counter": "60",
+        "map": "1F1",
+        "template": "tata5d-world-final",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "96a58d16240220c7a5a1c39726fa8ba5b50af1253ba2961dd4f0e1816aaceb3f",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 218,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "medal66",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+        "source_sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+        "origin": "corpus",
+        "counter": "66",
+        "map": "1F1",
+        "template": "tata5d-world-final",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "5536334124d0b82eae8e63c1444e3f99422822974805b5313b619a7ca4881871",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 221,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "hilt69",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+        "source_sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+        "origin": "corpus",
+        "counter": "69",
+        "map": "1F1",
+        "template": "tata5d-world-final",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "31ad51315b6c4490e38d00433718d236b0dbd597833a3638e85525e4ee9bb130",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 233,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "hilt69b",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+        "source_sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+        "origin": "corpus",
+        "counter": "69",
+        "map": "1F1",
+        "template": "tata5d-world-final",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+        "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "bde31a97304d1d8c9ba0c6e2051fdc98364870430dcfe110c082fe4e45af2a41",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 234,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "mel6C",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+        "source_sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+        "origin": "corpus",
+        "counter": "6C",
+        "map": "1F0",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "35f8c11326247b1182ae17593dc8d9ff57e1e144ddde4ac0333ab7b906f975fe",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 298,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "mel6Cpost",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+        "source_sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+        "origin": "corpus",
+        "counter": "6C",
+        "map": "1F0",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "a940bf50879bbd94db40c80b984008ec62ab6d4deef4c3081a6505de2190415a",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 298,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "snes_save37_prehistory",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+        "source_sha256": "d83d1b8cda1adceb03e1f9df2e19d28af234d021449327f88d5f03b3a5ed8ab6",
+        "origin": "corpus",
+        "counter": "6F",
+        "map": "1F3",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "7f06dfb7be54abfd11be5b7842d71b33ea88f620f72d4ca7132a5c44c454ad2a",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 259,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "snes_save38_ayla",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+        "source_sha256": "b24838b8343c234adbfc4a5c1e546d571e79022682c09a4701cd88734401f4d5",
+        "origin": "corpus",
+        "counter": "78",
+        "map": "1F3",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "49df5704f90b9ab14b80b8a723f65555efc6046b1b4f219bd56325955c46eb41",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 255,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "snes_save39_kino",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+        "source_sha256": "0c994ea27ca24b5fd6671b59b26ca865864ee5aae66296580f3fabc74c2e1374",
+        "origin": "corpus",
+        "counter": "7B",
+        "map": "1F3",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "8bd295e7fcb5200cfdf7270ea629594e9901c6c1ea70111104c592f1e464ae4b",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 244,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "enhasa_maguscastle_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+        "source_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+        "origin": "corpus",
+        "counter": "88",
+        "map": "1F1",
+        "template": "16_thefiendlordskeep.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+        "template_sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "f6037f9ad3dd664a2cd0f21b9abcefd806f0d3d9babb05a18b5d11e1fbcafc7d",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 344,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "enhasa_magickingdom_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+        "source_sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+        "origin": "corpus",
+        "counter": "9F",
+        "map": "1F4",
+        "template": "21_themagickingdom.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/21_themagickingdom.bin",
+        "template_sha256": "41e09336515b03b375a56003fa2e20f6cd4c6f221d8a9ac853a214c4314cb867",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 952,
+          "dactyl.y": 768,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "f90ebcb2669d0901f75a1aee6204f588570a5f128b41fa80610ed1c475b8ed4b",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 360,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "enhasa_breaktheseal_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+        "source_sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+        "origin": "corpus",
+        "counter": "AB",
+        "map": "1F3",
+        "template": "22_tobreaktheseal.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/22_tobreaktheseal.bin",
+        "template_sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 952,
+          "dactyl.y": 768,
+          "dactyl.flags": 128,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "4ac7f9061d71327d5e9d8a20507a06fbc75fc14b84234855bf18678b6900ae95",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 388,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "enhasa_thetimeegg_s1",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+        "source_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+        "origin": "corpus",
+        "counter": "D3",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "eu_mel6C",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+        "source_sha256": "c8b257aad6c3c20e03508e3310197c6fd1b393f02d8a060779ae2fc181a2324a",
+        "origin": "corpus",
+        "counter": "6C",
+        "map": "1F0",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "c9bfe79f008360adc5011b649b782ba4ab86fac27b65c324e4ccac312a58120b",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 298,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "jp_mel6C",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+        "source_sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+        "origin": "corpus",
+        "counter": "6C",
+        "map": "1F0",
+        "template": "14_footprintsfollow.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+        "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+        "cycle": {
+          "event_1fb": "00",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 624,
+          "epoch.y": 416,
+          "epoch.flags": 0,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 0,
+          "dactyl.y": 0,
+          "dactyl.flags": 0,
+          "epoch.location": 0
+        },
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "c9bfe79f008360adc5011b649b782ba4ab86fac27b65c324e4ccac312a58120b",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 298,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "gamefaqs18490_s2",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+        "source_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+        "origin": "corpus",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "45",
+          "active": true,
+          "latch": true,
+          "ending_count": 13
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 392,
+          "dactyl.y": 720,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "gamefaqs22851_s2",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+        "source_sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+        "origin": "corpus",
+        "counter": "D2",
+        "map": "1F6",
+        "template": "archive-d2-world",
+        "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+        "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+        "cycle": {
+          "event_1fb": "45",
+          "active": true,
+          "latch": true,
+          "ending_count": 12
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 400,
+          "dactyl.y": 720,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-clone-acquired",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s36/frozen/m15-d4-clone-acquired.sav",
+        "source_sha256": "d30cf42a702f64a9ac4ca99936110e3c9f268fea8a75c818731f92d30088eada",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F0",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 440,
+          "epoch.y": 280,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 496
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-death-peak-restocked-ready",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-death-peak-restocked-ready.sav",
+        "source_sha256": "c3468109a76d9536602d88347fe79665f696c301a1179d897616a7649ca04430",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1152,
+          "epoch.y": 416,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d4-resupplied-village",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-resupplied-village.sav",
+        "source_sha256": "d4e5793503798c54b446b2856796d81e4b1ab09c6113428456522120d7e36034",
+        "origin": "native-late",
+        "counter": "D4",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1152,
+          "epoch.y": 416,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      },
+      {
+        "direction": "ds-to-steam",
+        "source": "m15-d5-last-village-magus",
+        "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+        "source_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+        "origin": "native-late",
+        "counter": "D5",
+        "map": "1F6",
+        "template": "28_thefatedhour.bin",
+        "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+        "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+        "cycle": {
+          "event_1fb": "0A",
+          "active": false,
+          "latch": false,
+          "ending_count": 0
+        },
+        "vehicles": {
+          "state": 0,
+          "previous_state": 0,
+          "selector": 0,
+          "epoch.x": 1160,
+          "epoch.y": 408,
+          "epoch.flags": 160,
+          "unused.x": 0,
+          "unused.y": 0,
+          "unused.flags": 0,
+          "dactyl.x": 560,
+          "dactyl.y": 640,
+          "dactyl.flags": 128,
+          "epoch.location": 502
+        },
+        "status": "refused",
+        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
+        "attempts": 80,
+        "refusal_counts": {
+          "Steam experiment requires early first-cycle or sampled campaign state": 80
+        }
+      }
+    ],
+    "counter_only_diagnostic": {
+      "overrides": [
+        "world counter whitelist only; all locals, vehicles, cycle, name, item, stat, roster and port guards retained"
+      ],
+      "summary": {
+        "pass": 37,
+        "refused": 2
+      },
+      "rows": [
+        {
+          "direction": "steam-to-ds",
+          "source": "14_footprintsfollow.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "source_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "origin": "archive",
+          "counter": "78",
+          "map": "1F3",
+          "template": "snes_save38_ayla",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+          "template_sha256": "b24838b8343c234adbfc4a5c1e546d571e79022682c09a4701cd88734401f4d5",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "e8f509d948cf6b3b2860da385c7011605fe76e11b73e8c884373d2c728efd903",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 333,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "15_themasamune.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/15_themasamune.bin",
+          "source_sha256": "41c29fb58358a351afcf940513b5fa3776f0d56abcfe1c91205c337d0647b782",
+          "origin": "archive",
+          "counter": "7E",
+          "map": "1F0",
+          "template": "snes_save39_kino",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+          "template_sha256": "0c994ea27ca24b5fd6671b59b26ca865864ee5aae66296580f3fabc74c2e1374",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "415f0e99cd2350b3af848d6595df10eeef4222982bcff5508306ae1cbd629162",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 439,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "16_thefiendlordskeep.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+          "source_sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+          "origin": "archive",
+          "counter": "88",
+          "map": "1F1",
+          "template": "enhasa_maguscastle_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+          "template_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "d29f8c4221430765ac50dd5496cab10e31f3d8afb1ae6fd5bb355863cb7aeb01",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 421,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "18_forwardtothepast.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/18_forwardtothepast.bin",
+          "source_sha256": "6c8e1b61a15da59113b38bc43a1b4e8731a068a3dbb7c9873738da1e40299b7f",
+          "origin": "archive",
+          "counter": "8E",
+          "map": "1F3",
+          "template": "enhasa_maguscastle_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+          "template_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "0795180a991bb83027021c99a645f6cafb640a4234b2834ee778882029d360c3",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 468,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "19_unnaturalselection.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/19_unnaturalselection.bin",
+          "source_sha256": "c79f3f0e8669142bdc65a2ebd8461bb6c5aecb08a51d76d73b57f43a201ae84b",
+          "origin": "archive",
+          "counter": "93",
+          "map": "1F3",
+          "template": "enhasa_maguscastle_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+          "template_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 840,
+            "dactyl.y": 592,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "62bc13ec9b22506ef6bfed6bd9cc77ac60c28d7e748416c4a37616242bcd4855",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 479,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "21_themagickingdom.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/21_themagickingdom.bin",
+          "source_sha256": "41e09336515b03b375a56003fa2e20f6cd4c6f221d8a9ac853a214c4314cb867",
+          "origin": "archive",
+          "counter": "9F",
+          "map": "1F4",
+          "template": "enhasa_magickingdom_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+          "template_sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 952,
+            "dactyl.y": 768,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "06968454c0853d766308e5f07284ba99c1b5a38ce1061420dac6525985f96d40",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 438,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "22_tobreaktheseal.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/22_tobreaktheseal.bin",
+          "source_sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+          "origin": "archive",
+          "counter": "AB",
+          "map": "1F3",
+          "template": "enhasa_breaktheseal_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+          "template_sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "b187c2fd04507c9f12f36c39f858a4ad0962429826c9d884750a10796313c515",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 466,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "28_thefatedhour.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "source_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "origin": "archive",
+          "counter": "D5",
+          "map": "1F0",
+          "template": "m15-d5-last-village-magus",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+          "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 400,
+            "epoch.y": 272,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 496
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "0d713a8ec21030d463e2d9bed404f8ff8ab51a8e51762647308f4c8a13071295",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 625,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "28_thefatedhour_beforeblackomen.bin",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour_beforeblackomen.bin",
+          "source_sha256": "d702a065e024b20d441be394ca46b5e1f686ee513d98e88618b592a2c2e6a43b",
+          "origin": "archive",
+          "counter": "D5",
+          "map": "1F0",
+          "template": "m15-d5-last-village-magus",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+          "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 712,
+            "epoch.y": 472,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 496
+          },
+          "status": "refused",
+          "reason": "Steam Arena-exclusive inventory is not owned",
+          "attempts": 105,
+          "refusal_counts": {
+            "Steam Arena-exclusive inventory is not owned": 105
+          }
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "tata5d-world-final",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "source_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "origin": "natural",
+          "counter": "5D",
+          "map": "1F1",
+          "template": "earring",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+          "template_sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "ca181a1253964e84afb677d010ba077bf8f4d3d875f0a453cdcedcf040f41d2e",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 281,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "archive-9f-world",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native9f-world.tar.gz#save_00.bin",
+          "source_sha256": "9de855558a63bc978d6260f64b07297870538174735eba4e5d44227847798418",
+          "origin": "archive-derived",
+          "counter": "9F",
+          "map": "1F4",
+          "template": "enhasa_magickingdom_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+          "template_sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 952,
+            "dactyl.y": 768,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "272dd5f61f577211a6e4c4ad09829b60a0f9dd494610f0abd2216151727ac0ff",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 438,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "archive-ab-world",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/nativeab-world.tar.gz#save_01.bin",
+          "source_sha256": "7e7568c99a2e5d50f2dc959c0cd52df2551386f6e0b7f4ca5b20a5a7ddef1fab",
+          "origin": "archive-derived",
+          "counter": "AB",
+          "map": "1F3",
+          "template": "enhasa_breaktheseal_s1",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+          "template_sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "fea4ed93e21860542ecc6115dc36759d4520b8cb124be128a6bd22f68158b449",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 466,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "archive-d5-epoch600-world",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-arch/snapshots/native-epoch600.tar.gz#save_04.bin",
+          "source_sha256": "e2eda39d77ca1024aff2ef3eff90184e7f05cde5b3cae70db102a97cf6d0e051",
+          "origin": "archive-derived",
+          "counter": "D5",
+          "map": "1F1",
+          "template": "m15-d5-last-village-magus",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+          "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 400,
+            "epoch.y": 272,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 497
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "40560bd77569a0ba5509eae4d775fd5fc9b168c0ec3d34285f2123f8fffa4a00",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 625,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "archive-d2-world",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+          "source_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+          "origin": "archive-derived",
+          "counter": "D2",
+          "map": "1F6",
+          "template": "gamefaqs18490_s2",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+          "template_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1160,
+            "epoch.y": 408,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "67d5cb96e6b845717e7550075c134452e0e17e172876c699f18f2253f324c07d",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 1006,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "archive-d6-medina-world",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d6-world.tar.gz#save_00.bin",
+          "source_sha256": "9a200746242755d1c0b1d567ba0fbd86da6c8b350b78fd4755bcc712901cc5a1",
+          "origin": "archive-derived",
+          "counter": "D6",
+          "map": "1F0",
+          "template": "m15-d5-last-village-magus",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+          "template_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+          "cycle": {
+            "event_1fb": "4F",
+            "active": false,
+            "latch": false,
+            "ending_count": 1
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 656,
+            "epoch.y": 520,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 4304
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "4c42a7ec15b1c7cc3ce14e37d8727934675ade4fb4e078c3c82c7b321f580af9",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 841,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "archive-c6-zeal-world",
+          "source_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-c6-world-manual.tar.gz#save_00.bin",
+          "source_sha256": "9bbc69b7e5ca1befc610e6766e40fe46284e752a278cffb0570886aea767c8e6",
+          "origin": "archive-derived",
+          "counter": "C6",
+          "map": "1F5",
+          "template": "gamefaqs18490_s2",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+          "template_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 600,
+            "epoch.flags": 128,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 600,
+            "dactyl.y": 472,
+            "dactyl.flags": 128,
+            "epoch.location": 500
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "532b635d67897e0417903dac3ff9b04b22c15b15061decb32a77dbfad5c8a390",
+          "writes": 1602,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 1034,
+            "unowned_preserved": 8030,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "earring",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d22/frozen/silver-earring.sav",
+          "source_sha256": "113674422326f741fde00cebd4af41c5f533a0dc624ab3199e8cb2054dfdd6d8",
+          "origin": "corpus",
+          "counter": "5D",
+          "map": "1F1",
+          "template": "tata5d-world-final",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "bef987e6878cb60b94bc8870cf491c52d504dbc31d5cff7fa62fb4a400755bfc",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 203,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "tata5D",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-tata-control-20261007/ds-tata-01/frozen/native-tata-5d-world.sav",
+          "source_sha256": "9c54c413b04af90ebcebcd1405cf8c0fa6734c14795b87d6c6b25fe8080fc81e",
+          "origin": "corpus",
+          "counter": "5D",
+          "map": "1F1",
+          "template": "tata5d-world-final",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "c3992681fd56891ad2680f785e37d905f3e7367072090ac9b9b36cf739383c16",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 151,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "summit60",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-01/frozen/native-summit-60-world.sav",
+          "source_sha256": "25ea7b4e840358c5ff295c262e8629886a2879a359fff348d8f57f2b6524b7d4",
+          "origin": "corpus",
+          "counter": "60",
+          "map": "1F1",
+          "template": "tata5d-world-final",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "96a58d16240220c7a5a1c39726fa8ba5b50af1253ba2961dd4f0e1816aaceb3f",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 218,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "medal66",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hero66-01/frozen/native-hero66-world.sav",
+          "source_sha256": "e1bd519bae554543b63dee972b01304e58354cc7e17e94b56833b4db61a3fd96",
+          "origin": "corpus",
+          "counter": "66",
+          "map": "1F1",
+          "template": "tata5d-world-final",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "5536334124d0b82eae8e63c1444e3f99422822974805b5313b619a7ca4881871",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 221,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "hilt69",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-recovery-01/frozen/native-hilt69-world32.sav",
+          "source_sha256": "606b24fe146115a7825a2bece2babf8f033a6c318d183330f41d0788b8ad1761",
+          "origin": "corpus",
+          "counter": "69",
+          "map": "1F1",
+          "template": "tata5d-world-final",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "31ad51315b6c4490e38d00433718d236b0dbd597833a3638e85525e4ee9bb130",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 233,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "hilt69b",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world32-reload-01/frozen/native-hilt69-world33.sav",
+          "source_sha256": "a26fe258b83889dff331ffb69f2a63c0b3a8529b870409f2c8a5fde7affc44b7",
+          "origin": "corpus",
+          "counter": "69",
+          "map": "1F1",
+          "template": "tata5d-world-final",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz#save_00.bin",
+          "template_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "bde31a97304d1d8c9ba0c6e2051fdc98364870430dcfe110c082fe4e45af2a41",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 234,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "mel6C",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+          "source_sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+          "origin": "corpus",
+          "counter": "6C",
+          "map": "1F0",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "35f8c11326247b1182ae17593dc8d9ff57e1e144ddde4ac0333ab7b906f975fe",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 298,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "mel6Cpost",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt6C-world34-reload-20261015T1511-v1/frozen/native-hilt6C-postload-world35.sav",
+          "source_sha256": "145276d38b1fdcbdf8f2f63fd883cd24d839533812a81bf0703198ad1a98fee3",
+          "origin": "corpus",
+          "counter": "6C",
+          "map": "1F0",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "a940bf50879bbd94db40c80b984008ec62ab6d4deef4c3081a6505de2190415a",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 298,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "snes_save37_prehistory",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-6F.sav",
+          "source_sha256": "d83d1b8cda1adceb03e1f9df2e19d28af234d021449327f88d5f03b3a5ed8ab6",
+          "origin": "corpus",
+          "counter": "6F",
+          "map": "1F3",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "7f06dfb7be54abfd11be5b7842d71b33ea88f620f72d4ca7132a5c44c454ad2a",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 259,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "snes_save38_ayla",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-78.sav",
+          "source_sha256": "b24838b8343c234adbfc4a5c1e546d571e79022682c09a4701cd88734401f4d5",
+          "origin": "corpus",
+          "counter": "78",
+          "map": "1F3",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "49df5704f90b9ab14b80b8a723f65555efc6046b1b4f219bd56325955c46eb41",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 255,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "snes_save39_kino",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s01/frozen/m15-7B.sav",
+          "source_sha256": "0c994ea27ca24b5fd6671b59b26ca865864ee5aae66296580f3fabc74c2e1374",
+          "origin": "corpus",
+          "counter": "7B",
+          "map": "1F3",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "8bd295e7fcb5200cfdf7270ea629594e9901c6c1ea70111104c592f1e464ae4b",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 244,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "enhasa_maguscastle_s1",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s16/frozen/m15-88-native.sav",
+          "source_sha256": "bfb543a5e7a7d55f51317257d25a6c73946425ac1a3c0757d3ebfdfc731995c8",
+          "origin": "corpus",
+          "counter": "88",
+          "map": "1F1",
+          "template": "16_thefiendlordskeep.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/16_thefiendlordskeep.bin",
+          "template_sha256": "471f00cc63717cd3b90418ab9ae62d6538e2fba515477867be75715416b4bbf1",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "f6037f9ad3dd664a2cd0f21b9abcefd806f0d3d9babb05a18b5d11e1fbcafc7d",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 344,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "enhasa_magickingdom_s1",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s28/frozen/m15-9f-magic-kingdom.sav",
+          "source_sha256": "314e581531cd3d007aaf435b743223bc6914b4582f0973c731f5f09789efe8e1",
+          "origin": "corpus",
+          "counter": "9F",
+          "map": "1F4",
+          "template": "21_themagickingdom.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/21_themagickingdom.bin",
+          "template_sha256": "41e09336515b03b375a56003fa2e20f6cd4c6f221d8a9ac853a214c4314cb867",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 952,
+            "dactyl.y": 768,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "f90ebcb2669d0901f75a1aee6204f588570a5f128b41fa80610ed1c475b8ed4b",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 360,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "enhasa_breaktheseal_s1",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s29/frozen/m15-ab-break-the-seal.sav",
+          "source_sha256": "0c9c57b63104c6323860debe974f40b31a7d9d56bcf594c0ac704b470d03b2c6",
+          "origin": "corpus",
+          "counter": "AB",
+          "map": "1F3",
+          "template": "22_tobreaktheseal.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/22_tobreaktheseal.bin",
+          "template_sha256": "529d55ca45e6f12a80ca3b7c27ad5ed80bd485d12139800d9c95482adf792da8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 952,
+            "dactyl.y": 768,
+            "dactyl.flags": 128,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "4ac7f9061d71327d5e9d8a20507a06fbc75fc14b84234855bf18678b6900ae95",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 388,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "enhasa_thetimeegg_s1",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s35/frozen/m15-d3-time-egg-pre-award.sav",
+          "source_sha256": "f2e2196bfe1631b13f5e97732f56793106f84fe94353966dcc0c9001208a4bc7",
+          "origin": "corpus",
+          "counter": "D3",
+          "map": "1F6",
+          "template": "archive-d2-world",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+          "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1160,
+            "epoch.y": 408,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 560,
+            "dactyl.y": 640,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "b1632d12b8624ef078f7df7e638819ad59df9fb0cbe9a4a6a051129a3b459b1c",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 471,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "eu_mel6C",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m32/eu-native-mel6C/frozen/smoke-save.sav",
+          "source_sha256": "c8b257aad6c3c20e03508e3310197c6fd1b393f02d8a060779ae2fc181a2324a",
+          "origin": "corpus",
+          "counter": "6C",
+          "map": "1F0",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "c9bfe79f008360adc5011b649b782ba4ab86fac27b65c324e4ccac312a58120b",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 298,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "jp_mel6C",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-qualified-mel6C/frozen/smoke-save.sav",
+          "source_sha256": "22d5bc02c72d74c1fde41cc6facf99deea334ffb9c977b8d5827ae62347bbb5e",
+          "origin": "corpus",
+          "counter": "6C",
+          "map": "1F0",
+          "template": "14_footprintsfollow.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/14_footprintsfollow.bin",
+          "template_sha256": "c5c22a0c93c37af34c71aca2d3152606f7f1338c7b65230463dbf11c9cdfbee8",
+          "cycle": {
+            "event_1fb": "00",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 624,
+            "epoch.y": 416,
+            "epoch.flags": 0,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 0,
+            "dactyl.y": 0,
+            "dactyl.flags": 0,
+            "epoch.location": 0
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "c9bfe79f008360adc5011b649b782ba4ab86fac27b65c324e4ccac312a58120b",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 298,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "gamefaqs18490_s2",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.18490.raw.sav",
+          "source_sha256": "d46c138ae5146ae10fa4f0b2a3bb86197e5c95ab6260d30c35baf0d2afdd3a99",
+          "origin": "corpus",
+          "counter": "D2",
+          "map": "1F6",
+          "template": "archive-d2-world",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+          "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+          "cycle": {
+            "event_1fb": "45",
+            "active": true,
+            "latch": true,
+            "ending_count": 13
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1160,
+            "epoch.y": 408,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 392,
+            "dactyl.y": 720,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1585,
+            "arena_omitted_bound_sidecar": 16
+          },
+          "output_sha256": "5bc8c0484886a1882fa6e47b6d284a177d05c8ae5ec9a1b02b761cb4fa644da1",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 904,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "gamefaqs22851_s2",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/saves/chrono-trigger-ds/public-candidates/gamefaqs/chrono-trigger.22851.raw.sav",
+          "source_sha256": "95e69f7e05a488dceeb440f775d2974e232f5440d90aa31172f9e91d8a1dc7d1",
+          "origin": "corpus",
+          "counter": "D2",
+          "map": "1F6",
+          "template": "archive-d2-world",
+          "template_path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/native-d2-world-fresh.tar.gz#save_04.bin",
+          "template_sha256": "d4410246f5ecddc40d4c93ef1b385fc4be403e7376e84d65e22f69da744246a1",
+          "cycle": {
+            "event_1fb": "45",
+            "active": true,
+            "latch": true,
+            "ending_count": 12
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1160,
+            "epoch.y": 408,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 400,
+            "dactyl.y": 720,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "refused",
+          "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned",
+          "attempts": 80,
+          "refusal_counts": {
+            "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned": 59,
+            "Steam experiment requires early first-cycle or sampled campaign state": 21
+          }
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "m15-d4-clone-acquired",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s36/frozen/m15-d4-clone-acquired.sav",
+          "source_sha256": "d30cf42a702f64a9ac4ca99936110e3c9f268fea8a75c818731f92d30088eada",
+          "origin": "native-late",
+          "counter": "D4",
+          "map": "1F0",
+          "template": "28_thefatedhour.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 440,
+            "epoch.y": 280,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 560,
+            "dactyl.y": 640,
+            "dactyl.flags": 128,
+            "epoch.location": 496
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "300627e71cc9cc0cc24fb4c528e78575f88cea8baa994f16c6914e84b2fd9e4f",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 573,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "m15-d4-death-peak-restocked-ready",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-death-peak-restocked-ready.sav",
+          "source_sha256": "c3468109a76d9536602d88347fe79665f696c301a1179d897616a7649ca04430",
+          "origin": "native-late",
+          "counter": "D4",
+          "map": "1F6",
+          "template": "28_thefatedhour.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1152,
+            "epoch.y": 416,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 560,
+            "dactyl.y": 640,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "bb4baa69449aa1524a68311e7a7ebe05dcc6cd1195c517e973b15614cc804586",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 571,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "m15-d4-resupplied-village",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s38/frozen/m15-d4-resupplied-village.sav",
+          "source_sha256": "d4e5793503798c54b446b2856796d81e4b1ab09c6113428456522120d7e36034",
+          "origin": "native-late",
+          "counter": "D4",
+          "map": "1F6",
+          "template": "28_thefatedhour.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1152,
+            "epoch.y": 416,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 560,
+            "dactyl.y": 640,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "9852262679a1abff1c5f3af3d778a2ad535db33d9b5cea70b63b64e47bbb2afe",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 573,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "m15-d5-last-village-magus",
+          "source_path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s45/frozen/m15-d5-last-village-magus.sav",
+          "source_sha256": "9828fdf95ceeda44f758cbcbee49903a5984b68ea0a96b29dd37ceca8723fa49",
+          "origin": "native-late",
+          "counter": "D5",
+          "map": "1F6",
+          "template": "28_thefatedhour.bin",
+          "template_path": "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/28_thefatedhour.bin",
+          "template_sha256": "1b6e6b6c4ca2640a955a4a1a16b1779729f28ecaee0af5b10e8a6885cad14bb7",
+          "cycle": {
+            "event_1fb": "0A",
+            "active": false,
+            "latch": false,
+            "ending_count": 0
+          },
+          "vehicles": {
+            "state": 0,
+            "previous_state": 0,
+            "selector": 0,
+            "epoch.x": 1160,
+            "epoch.y": 408,
+            "epoch.flags": 160,
+            "unused.x": 0,
+            "unused.y": 0,
+            "unused.flags": 0,
+            "dactyl.x": 560,
+            "dactyl.y": 640,
+            "dactyl.flags": 128,
+            "epoch.location": 502
+          },
+          "status": "pass",
+          "counterpart_comparisons": {
+            "exact_counterpart": 1601
+          },
+          "output_sha256": "db34cd0fc149bf165e2042a9fe1e10b01a5f6880e3eb4161238933df07562f25",
+          "writes": 1603,
+          "exact_sidecar_roundtrip": true,
+          "synthetic_elapsed_played_return": true,
+          "unowned_exact": true,
+          "selected_slot_only": true,
+          "classified_residuals": {
+            "source_owned_transported": 547,
+            "unowned_preserved": 5760,
+            "unclassified": 0
+          },
+          "attempts": 1,
+          "refusal_counts": {}
+        }
+      ]
+    }
+  },
+  "ab_native": {
+    "steam_to_ds": {
+      "preparation": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/world-exports.json",
+        "sha256": "8d7cd15b5bedf30be401651eddc8c2de71ce5a0cf19087258aa50d550a6bc161"
+      },
+      "session": "ab-ds",
+      "frozen": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/ab-ds/frozen/ab-ioka-consumer.sav",
+        "sha256": "753b3a644d17a277b6508bc046c3201774e59297ef71d1c78597066c467c32d4"
+      },
+      "fresh": "ab-ds-fresh",
+      "consumer": "Ioka script172 object18 talkFA, counterAB; post-A8 refugee occupants.",
+      "loader_residuals": "Only eight established opaque character clears."
+    },
+    "ds_to_steam": {
+      "preparation": {
+        "source": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/m15-native-ds/s30/frozen/m15-ab-chief-rested.sav",
+        "source_sha256": "938cf446b8385e6e29d57769358bbd170321bf0aa20498c9830b0ea1faa52fdf",
+        "output_sha256": "0d686b4708bc55936e592f2cc0294292cf94e161cf8965d7a4ae5cf354d343e7",
+        "logical_sha256": "768c266a4c72056e4e667afd00ff0a3afd9991d848c44a4b08aca24689bfb536",
+        "counter": "0xab",
+        "map": "0x1f3",
+        "position": [
+          60,
+          63
+        ],
+        "overrides": [
+          "world counter only"
+        ]
+      },
+      "source": "Native DS AB chief-rested world, independent of Steam archive22",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/ab-ioka-consumer-saved.tar.gz",
+        "sha256": "20771baa111d18983aa5de8020c083bf9267c33561b9c75c7dbb5e7861371480"
+      },
+      "saved_file": "save_01.bin",
+      "fresh_screens": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/ab-consumer-fresh-confirm.png",
+          "sha256": "918d717cb3e2ca01ce4263aab33b2a37e7ff6dd5ef8b96ab71f7fd6eb6aecd88"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/ab-consumer-fresh-field.png",
+          "sha256": "992cfd75b07cdbd4903f46823b9de6b94e9930539c0ab3dca3705e8afda7e7d3"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/ab-consumer-fresh-proof.png",
+          "sha256": "2578b1c6c0796240a6ad090dd1e1973796791a9d5bb01427b06a936668a8d34f"
+        }
+      ],
+      "consumer": "Ioka post-A8 refugee dialogueFA; native save/fresh manual slot2; intro-hung first retry excluded."
+    },
+    "played_returns": [
+      {
+        "id": "ab-steam-ds",
+        "returning_sha256": "fda7df790d38380d42f56671ff8c202fb0755b3992abffd938a5d568d0c735e0",
+        "restored_sha256": "cb7195d6c56d4325396bae037d4b952ad2496be64020f1b3fff981c9de2db901",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "classified": true,
+        "writes": 1606,
+        "overrides": [
+          "world counter admission only"
+        ]
+      },
+      {
+        "id": "ab-ds-steam",
+        "returning_sha256": "564e7883b7f362f788b774be74366c32b8fbd3cfbf4c1a9cecc3d7f0f68d11b0",
+        "restored_sha256": "1a9da2b19fdc15597e2780cae2770f7845100823e33258cff7fd890b0e69a9c9",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "classified": true,
+        "writes": 1722,
+        "overrides": [
+          "world counter admission only"
+        ]
+      }
+    ]
+  },
+  "algetty": {
+    "scope": "Prepared STEAM-LOCALS point only; counter-only B4/BB diagnostics do not open field gates",
+    "steam_to_ds": "algetty-ds: BB branch003C Skyway/Dalton, ordinary save95->96, fresh algetty-ds-fresh",
+    "ds_to_steam": "B4 branch008C Mudbeast den/Mt.Woe; snapshots/algetty-b4-saved.tar.gz#save_00.bin, fresh algetty-fresh-proof.png",
+    "played_returns": [
+      {
+        "export": "algetty-from-steam.sav",
+        "returning_sha256": "3d729ba5c49f63282f242f756bf70b945139d12bbef5142347c48a3e942d0a3c",
+        "restored_sha256": "81d1b4214db714bd840a80408c5a59accf7ec664f5c26ddfaab4141dd2e6282d",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1600,
+          "script_proven_point_rebase": 1,
+          "script_regenerated_local_word": 2
+        },
+        "classified": true,
+        "writes": 1608,
+        "overrides": [
+          "B4/BB counter only"
+        ]
+      },
+      {
+        "export": "algetty-from-ds.bin",
+        "returning_sha256": "6456b7b23cd8ce79e576305fa56ae32bd5a9fbe12e52359e318a3daa9ba00e99",
+        "restored_sha256": "fda518a960651ca85c0810b1011a858c0fae87a21e81e48c72e67b208d19bf61",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1600,
+          "script_proven_point_rebase": 1,
+          "script_regenerated_local_word": 2
+        },
+        "classified": true,
+        "writes": 1724,
+        "overrides": [
+          "B4/BB counter only"
+        ]
+      }
+    ],
+    "loader_residuals": "Eight established character clears; tertiary refresh/facing reported separately, no new ownership."
+  },
+  "cf_reachability": {
+    "source": "26_thenewking.bin",
+    "ordinary_route": "Blackbird escape ->1A8 startup disables explore atCF, writes D2 at Steam script192+038C ->179 ->world1F6",
+    "counter_census": "Direct immediate counter census has CF writers at10D+0925 and192+03AF, D2 at192+038C; no immediate D0/D1 setter. This does not exclude dynamic engine writers.",
+    "decision": "No CF/D0/D1 world fabricated. Normal Blackbird aftermath world evidence startsD2."
+  },
+  "d6_native": {
+    "steam_to_ds": "d6-ds: converted archive D6 Medina world ->EOT GasparE0 Black Omen/bucket/world dialogue ->Medina ->ordinary world save",
+    "frozen": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-ds/frozen/d6-gaspar-world.sav",
+      "sha256": "62fe858ed283c8532c460d0ad640254c0a0a9b4226a8574d4119c2b9d0162a74"
+    },
+    "fresh_session": "d6-ds-fresh",
+    "fresh_loader_residuals": "Only eight established opaque character clears; all other mapped regions exact.",
+    "bound_return": {
+      "lineage": "archive Steam D6 world -> converted DS -> native Gaspar/world save -> bound played return to Steam",
+      "source": "archive-d6-medina-world",
+      "original_sha256": "9a200746242755d1c0b1d567ba0fbd86da6c8b350b78fd4755bcc712901cc5a1",
+      "played_ds_sha256": "905b2f865737f2a4401b1cd3967d1a8fa7259913e6217cb865e0d33bcdcc1b80",
+      "output_sha256": "4b6b96e55dc396192b7869dbc782b26ddd7b3f20e3263c84b1d3b4e138453204",
+      "logical_sha256": "59cb9c2590da3344b23e134842dad779feb5825fdc6a2e268a4c91eb8b052f18",
+      "comparison": {
+        "exact_counterpart": 1601
+      },
+      "overrides": [
+        "world counter only"
+      ]
+    },
+    "steam_return": "pending"
+  },
+  "validation": {
+    "date": "2026-10-28",
+    "checks": {
+      "ruff": {
+        "exit": 0
+      },
+      "basedpyright": {
+        "exit": 0
+      },
+      "xenon": {
+        "exit": 0
+      },
+      "pytest_private": {
+        "exit": 0,
+        "passed": 4568,
+        "skipped": 5,
+        "coverage_percent": 100,
+        "log": "checks/resume-checkpoint-private.log"
+      },
+      "pytest_absent": {
+        "exit": 0,
+        "passed": 3259,
+        "skipped": 1314,
+        "coverage_percent": 100,
+        "log": "checks/resume-checkpoint-absent.log"
+      },
+      "release": {
+        "exit": 0,
+        "passed": true,
+        "complete": true,
+        "cases_passed": 1040,
+        "log": "checks/resume-checkpoint-release-complete.json"
+      }
+    },
+    "note": "Resumed full T0 at world admission 5D..C2; checkpoint retains in-progress later ranges and cleanup explicitly."
+  },
+  "cleanup": {},
+  "not_verified": [
+    "Full CF escape/battles, Death Peak helper, new completed Last Village consumer",
+    "Independent natural DS C6/D6 world histories; current late outputs use explicit chained return lineage",
+    "Broad field locals, unbounded vehicle transitions/Dactyl, other cycle tuples",
+    "Whole-payload Steam RAM parity, online Cloud reconciliation, Windows/Deck, second ending/final boss completion"
+  ],
+  "publication": {
+    "no_push_tag_publish_deploy": true,
+    "tracked_material": "Derived findings, offsets, hashes, provenance, code and synthetic tests only; no game bytes, key material or raw saves."
+  }
+}

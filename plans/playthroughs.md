@@ -791,3 +791,20 @@ D6 Gaspar `E0`, world saves/fresh reloads and actual bound returns pass both way
 Algetty prepared consumers pass at the bounded point only. All owned sessions stop;
 herb's full prefix restores hash-exactly with Steam still OFFLINE and Cloud ON.
 See `data/steam_world.json` and `docs/implementation/steam-world-validation.md`.
+
+## STEAM-LATE2 — Blackbird and final world gaps (October 28, 2026)
+
+Question: do the available CF Blackbird save-point saves and D0–D5 ordinary
+world saves meet all three M41 criteria under the lead's Arena loss/sidecar
+policy and source-specific dummy-item refusal? Use archive Steam CF/D2/D5 and
+native M15 DS CF/D3/D4 inputs, with hashes and lineage in `data/steam_late2.json`.
+For D0–D3, play the Last Village Commons post-D2 North Cape clue, exit to the
+world, save and fresh-load both converted directions. For D4–D5, play the first
+Death Peak helper's tree transformation, retreat, save and fresh-load both ways.
+For CF, prove locals and stash/latches before converting; recover confiscated
+gear or follow the escape route, save and fresh-load both ways. Diagnostic
+counter overrides do not open gates. Preserve all failed attempts and exact plus
+played bound returns. Only ports55960–55969; herb offline/Cloud ON, no client
+restart or display changes. Restore the entire pre-test prefix by hashes and
+retain/copy every test save outside its live folder. Record only derived evidence;
+never push, tag, publish or deploy. Lead owns milestone/handoff updates.

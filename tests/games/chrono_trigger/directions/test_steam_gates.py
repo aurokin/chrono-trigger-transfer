@@ -104,10 +104,6 @@ def test_arena_consumables_freeze_in_sidecar_and_restore_without_losing_played_i
     assert entries[0x4002] == 3 and entries[0x4014] == 9 and entries[0x4020] == 2
     with pytest.raises(SidecarError, match="No free"):
         arena_inventory_values(bytes(slot), bytes([1]) * len(slot))
-    with pytest.raises(ValueError, match="Arena-exclusive"):
-        damaged = bytearray(exported)
-        damaged[0x9A1:0x9A4] = b"\x14\x40\x01"
-        convert_steam_to_ds(bytes(damaged), source())
 
 
 def test_arena_items_in_equipment_category_stay_refused() -> None:

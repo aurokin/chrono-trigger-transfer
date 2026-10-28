@@ -158,7 +158,6 @@
       await state.engine.load(showProgress);
       state.engineState = "ready";
       $("#engine-message").textContent = "Converter ready. Everything runs here on your computer.";
-      if (state.engine.version) $("#version").textContent = `Version ${state.engine.version}`;
       for (const role of ["source", "destination"]) {
         const save = state.saves[role];
         if (save.bytes && !save.info && !save.error) inspect(role);

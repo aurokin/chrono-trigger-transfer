@@ -2,13 +2,14 @@
   "schema_version": 1,
   "task": "STEAM-LATE2",
   "date": "2026-10-28",
-  "updated_at_utc": "2026-10-28T10:53:49.627256+00:00",
-  "checkpoint_commit": "1282a11",
-  "status": "D0-D5 world qualification complete; CF native recovery in progress",
+  "updated_at_utc": "2026-10-28T11:19:34.484795+00:00",
+  "checkpoint_commit": "3629faf",
+  "status": "D0-D5 ordinary worlds and bounded CF Blackbird cell qualified",
   "input_manifest": {
     "archive_hashes_verified": 44,
-    "natural_steam_hashes_verified": 36,
-    "ds_hashes_verified": 105
+    "natural_steam_hashes_verified": 30,
+    "ds_hashes_verified": 105,
+    "archive_derived_steam_hashes_verified": 6
   },
   "policy": {
     "arena": "Both directions omit the thirteen known Arena consumables with individual reported losses, capture original slots in bound sidecars, and restore frozen counts in free entries while preserving played ordinary gains. Invalid quantities, duplicates, category mismatches and dummy/unmapped entries refuse.",
@@ -1243,7 +1244,7 @@
     {
       "counter": "CF",
       "ordinary_world": "closed",
-      "field": "closed",
+      "field": "CF/173 cell (21,10), live confiscation and idle guards only",
       "native_every_counter": false
     },
     {
@@ -1316,7 +1317,14 @@
     {
       "range": "CF",
       "kind": "Blackbird save-point field",
-      "decision": "closed pending proven locals and both native consumers"
+      "decision": "open",
+      "criteria": {
+        "all_three_available_inputs": true,
+        "native_first_gear_consumer_each_direction": true,
+        "save_fresh_reload_each_direction": true,
+        "exact_and_played_bound_returns": true
+      },
+      "limits": "Map173 primary(21,10), field latch, AF40, BA exactly01, shared extended0E80, distinct captured owners1..5 matching active party set; getter high bytes zero and word255 idle0/3. No ordinary CF worlds, mid-field positions or later full-return latch."
     }
   ],
   "offline_candidate": {
@@ -1852,8 +1860,9 @@
       }
     ],
     "archives_hash_verified": 44,
-    "natural_hash_verified": 36,
-    "ds_hash_verified": 105
+    "natural_hash_verified": 30,
+    "ds_hash_verified": 105,
+    "archive_derived_hash_verified": 6
   },
   "offline_stock": {
     "mode": "stock",
@@ -2388,7 +2397,8 @@
       }
     ],
     "archives_hash_verified": 44,
-    "natural_hash_verified": 36,
+    "natural_hash_verified": 30,
+    "archive_derived_hash_verified": 6,
     "ds_hash_verified": 105
   },
   "d0_d3_native": {
@@ -2500,9 +2510,7 @@
         "comparison": {
           "exact_counterpart": 1601
         },
-        "overrides": [
-          "world counters D0-D5 only"
-        ]
+        "overrides": []
       },
       {
         "direction": "steam-to-ds",
@@ -2512,23 +2520,1099 @@
         "comparison": {
           "exact_counterpart": 1601
         },
-        "overrides": [
-          "world counters D0-D5 only"
-        ]
+        "overrides": []
       }
     ]
   },
-  "cf_candidate": {
-    "admitted": false,
-    "patch": {
-      "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-unqualified-candidate.patch",
-      "sha256": "c1685385dfe8701b34aad9f308e0bf9ee7003d80b99def70a89968fb9c7c4bb1"
+  "validation": {
+    "arena_checkpoint": {
+      "ruff": 0,
+      "types": 0,
+      "complexity": 0,
+      "private": 0,
+      "absent": 0,
+      "release": 0
     },
-    "static_proof": {
-      "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-static-proof.json",
-      "sha256": "20ba99a727b0d5d37fcfaeaca39a4a3e154e06924ce8faf47147e1f438dfb041"
+    "release_checkpoint": {
+      "passed": true,
+      "complete": true,
+      "cases_passed": 1040,
+      "artifact": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/arena-checkpoint-release-complete.json",
+        "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+      }
     },
-    "offline_rows": [
+    "d3_checkpoint": {
+      "exits": {
+        "ruff": 0,
+        "types": 0,
+        "complexity": 0,
+        "private": 0,
+        "absent": 0,
+        "release": 0
+      },
+      "private_passed": 4589,
+      "private_skipped": 5,
+      "absent_passed": 3280,
+      "absent_skipped": 1314,
+      "coverage_percent": 100,
+      "release_cases_passed": 1040,
+      "release_passed": true,
+      "release_complete": true
+    },
+    "d4_checkpoint": {
+      "checks": {
+        "ruff": 0,
+        "types": 0,
+        "complexity": 0,
+        "private": 0,
+        "absent": 0,
+        "release": 0
+      },
+      "private_passed": 4589,
+      "private_skipped": 5,
+      "absent_passed": 3280,
+      "absent_skipped": 1314,
+      "coverage_percent": 100,
+      "release_cases_passed": 1040,
+      "release_passed": true,
+      "release_complete": true
+    },
+    "qualified_final": {
+      "checks": {
+        "ruff": 0,
+        "types": 0,
+        "complexity": 0,
+        "private": 0,
+        "absent": 0,
+        "release": 0
+      },
+      "private_passed": 4606,
+      "private_skipped": 5,
+      "absent_passed": 3297,
+      "absent_skipped": 1314,
+      "coverage_percent": 100,
+      "release": {
+        "passed": true,
+        "complete": true,
+        "cases_passed": 1040,
+        "artifact": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/qualified-final-release.json",
+          "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
+        }
+      },
+      "logs": {
+        "ruff": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/qualified-final-ruff.log",
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        "types": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/qualified-final-types.log",
+          "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+        },
+        "complexity": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/qualified-final-complexity.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "private": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/qualified-final-private.log",
+          "sha256": "159885578550407f28b1b8848f92bbb696ac56069889cf0c14fc7a7f7eb89bbd"
+        },
+        "absent": {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/qualified-final-absent.log",
+          "sha256": "98ae4034263d7aa6d8d10fdf2e297a41c1627151d24de08d5be8246a8ee971c8"
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "status": "complete",
+    "verification": {
+      "prefix_manifest_equal": true,
+      "prefix_regular_file_count": 27,
+      "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+      "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+      "game_process_absent": true,
+      "input_daemon_absent": true,
+      "original_steam_pid": 98468,
+      "original_steam_pid_alive": true,
+      "save_folder_files": [
+        {
+          "path": "steam_autocloud.vdf",
+          "size": 51,
+          "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+        }
+      ],
+      "userdata_app_directories": [],
+      "cloud_on_offline_evidence": "cleanup-final.png"
+    },
+    "verification_artifact": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-late2/herb-evidence/late2-20261028/cleanup-verification.json",
+      "sha256": "251a8ff45e64adc66544720d073c0b93aebafbd47b5741d9c2a6c27f49344d9c"
+    },
+    "screenshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-late2/cleanup-final.png",
+      "sha256": "b899140299afa9da564d082582d11234915d7f4e8c13bb7ee40514f89ccb1005"
+    },
+    "local_full_evidence_archive": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-late2/herb-evidence.tar.gz",
+      "sha256": "c3cf8cc632ac2ba65c57b1f16a0bf70f2fdea2318028f23ff43a03b6793ba9da"
+    },
+    "all_test_saves_retained_outside_live_folder": true,
+    "remote_and_local_archive_hashes_equal": true,
+    "owned_ds_sessions_stopped": true,
+    "owned_ds_session_statuses": [
+      {
+        "session": "cf-ds",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "cf-ds-fresh",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "cf-ds2",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "cf-native-control",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "d3-ds",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "d3-ds-fresh",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "d4-ds",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "d4-ds-fresh",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      },
+      {
+        "session": "d4-native-control",
+        "state": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        },
+        "port_free": true
+      }
+    ]
+  },
+  "not_verified": [
+    "Every individual counter or route; broad field locals and unknown vehicle transitions",
+    "All three Blackbird recovery chests or complete escape; only first-owner four-piece recovery in both directions",
+    "Universal field-loader ordering, all implicit readers or global equivalence of word255 zero/three; scope remains native-qualified idle cell only",
+    "Independent natural Steam late campaign, Windows/Deck, online Cloud reconciliation"
+  ],
+  "publication": "Derived code, tests, offsets, hashes and provenance only. No game bytes, raw saves or cipher material tracked; no push/tag/publish/deploy.",
+  "d4_d5_native": {
+    "steam_to_ds": {
+      "source": "28_thefatedhour.bin",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-from-steam.sav",
+        "sha256": "6c1ac69dd1338561d206b780dd7bfe4a83ff3622cdec2e9aa130ac7e4d014a62"
+      },
+      "consumer": "First Death Peak helper transforms to shelter tree; event7C 0A -> 0E, counterD5 retained",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds/screenshots/0034-game-261028-044921.png",
+        "sha256": "2a93fe4df7b4dc8c72e1c6cd502758d14c8f4232f50d5736c7ddcc2a240a11ed"
+      },
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds/frozen/death-peak-tree-world.sav",
+        "sha256": "a775e24c23ec7d7c91abb8995dcb3f21ba0b6d2b56e08a3e5bd0f9142f0d37e2"
+      },
+      "fresh_comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds-fresh/comparisons/boot-1-vs-a775e24c23ec-slot1.json",
+        "sha256": "f3538c429fd45eee481b6fd3e1f13a83906be82bd671e37a70a16110a5d94a3d"
+      },
+      "classification": "Every compared region exact except eight established opaque character clears"
+    },
+    "ds_to_steam": {
+      "source": "m15-d4-death-peak-restocked-ready",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-from-ds.bin",
+        "sha256": "8792e7c236487afbe9c0402c9e2be5fd0f4f128b8ecd4a57d8cb410a9d8c8592"
+      },
+      "consumer": "Same first Death Peak helper; event7C 03 -> 07, counterD4 retained",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-after-white.png",
+        "sha256": "4ba9fe8517b2e69150733c957afb5909149df5e8594d90b85cbbc1c1d86be315"
+      },
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/snapshots/d4-helper-steam-saved.tar.gz",
+        "sha256": "7667a501a274ad12d648907abc1c2d84152b9cf51eceec439b22192581dae40c"
+      },
+      "saved_counter": "D4",
+      "saved_map": "1F2",
+      "fresh_screenshots": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-list.png",
+          "sha256": "17827bc902bc4a947a6e679de082ab33640a6cfd52f0fdc7ebfdba91f1491788"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-confirm.png",
+          "sha256": "13272c1696d2a8c7e28c8094bcc9993535ef64a1fa7083d441ef57dd93c94771"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-world.png",
+          "sha256": "a5e72197fd01f76b3ea6682891ff50f8532f02aae0470dd484c7c02067bda7db"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-identity.png",
+          "sha256": "fd182ea6bda3c1dc9c221861f901ba600261979169b12c7301a0c60396dd9bce"
+        }
+      ],
+      "fresh_pid": 949461,
+      "explicit_manual_slot": 1
+    },
+    "played_returns": [
+      {
+        "direction": "ds-to-steam",
+        "original_sha256": "a5ba5670ff510b76853960f96a96a22a207268b275900f1e2c4fd2b43d787a7b",
+        "played_sha256": "c8eb3500063d85f879da94fafc34ffe24fde6e6be018e659b9a32a4ca2d26d46",
+        "output_sha256": "736d7c80d4169d703f1afa85f9711c05f3fbe22ad21b215f399460aa6fe89d4c",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": []
+      },
+      {
+        "direction": "steam-to-ds",
+        "original_sha256": "45749872a50bc01dc0cf072bcb19c6ed94f25594f5c38bfe2516e191cdb53427",
+        "played_sha256": "70843d6fceba441df1bf37d0c70ae8a1d7e151aa8f4e096dbb33871fb47d9047",
+        "output_sha256": "56f300aca93af65d8e8d19766a81f26ff9356b07be3dd89fbf6873e807588fe8",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": []
+      }
+    ]
+  },
+  "cf_static": {
+    "report": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-research/report.md",
+      "sha256": "835a2b223f41274a6d6a7883ed9407e7634c8972f7813bda77a37c00915591bc"
+    },
+    "engine_proof": {
+      "assertions_passed": true,
+      "meaning": "Word255 low byte is the active party-follow handshake. Initial DA overwrites it with1/2 when working flag154 bit0 is clear; resumed DA waits below3.",
+      "saved_offsets": {
+        "ds_slot_relative": "0x226",
+        "steam_logical": "0x1FF"
+      },
+      "ds": {
+        "dispatch_table": "0213EE30",
+        "opcode": "DA",
+        "handler": "0212CB1C",
+        "range_end_exclusive": "0212CCCE",
+        "sha256": "f1d7c4ccc603ac12cbec729472227b28e7653910d4d3dd79f0c54f031a633780",
+        "local_pointer": "[game+4]",
+        "word255_low_byte": "locals+0x1FE",
+        "working_flag": "game+0x154 bit0"
+      },
+      "steam": {
+        "dispatch_case": "5632F7",
+        "handler": "56F8F0",
+        "range_end_exclusive": "56FAA1",
+        "sha256": "493fdba2158d30314cf13ab3c2dda6fae78f2fc67ca90a3f9008db46eb17208f",
+        "word255_low_byte": "root+0x120A8",
+        "working_flag": "root+0x2E154 bit0"
+      },
+      "not_proven": [
+        "Every loader clear/order for working flag154",
+        "Equivalence of idle0/3 for movement reader573E1F",
+        "All implicit readers of discarded scratch"
+      ],
+      "recommendation": "Keep destination local only inside the fixed CF/173 native-qualified scope; retain per-source/per-target idle checks and native consumer/save/reload tests; do not copy/zero the bank."
+    },
+    "paired_functions": [
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 0,
+        "function": 0,
+        "ds_range": [
+          "0181",
+          "01AF"
+        ],
+        "steam_range": [
+          "0181",
+          "01AF"
+        ],
+        "ds_sha256": "0ba7e08ae262a8da3b1b3a5b69cfeb2fb8cfcba2058b50b89543bc797a33d8b6",
+        "steam_sha256": "0ba7e08ae262a8da3b1b3a5b69cfeb2fb8cfcba2058b50b89543bc797a33d8b6",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 6,
+        "function": 0,
+        "ds_range": [
+          "053F",
+          "0573"
+        ],
+        "steam_range": [
+          "053F",
+          "0573"
+        ],
+        "ds_sha256": "845948bb91a61ed84ce69807d603ce79bce5b403fd4e86b158cec41654a4418a",
+        "steam_sha256": "845948bb91a61ed84ce69807d603ce79bce5b403fd4e86b158cec41654a4418a",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 8,
+        "function": 0,
+        "ds_range": [
+          "05A4",
+          "0946"
+        ],
+        "steam_range": [
+          "05A4",
+          "0946"
+        ],
+        "ds_sha256": "a05fe379041cdc351c25644d8dad8431796f155116616137989a2d116e975022",
+        "steam_sha256": "a05fe379041cdc351c25644d8dad8431796f155116616137989a2d116e975022",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 9,
+        "function": 2,
+        "ds_range": [
+          "0A55",
+          "0B8B"
+        ],
+        "steam_range": [
+          "0A55",
+          "0B8B"
+        ],
+        "ds_sha256": "f0f6a961c1353c14bd43afe527d00b17f1ee49af699638f8c7870b2b0a29978e",
+        "steam_sha256": "4439384bfabb5bfd0c9c7d6566315868b0f71dd74c8e721e2fd584d032d7e73e",
+        "commands_equal": false,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 9,
+        "function": 3,
+        "ds_range": [
+          "0B8B",
+          "0C9F"
+        ],
+        "steam_range": [
+          "0B8B",
+          "0C9F"
+        ],
+        "ds_sha256": "00ab7db1f5475abc8a56617743c390b4212b232e7ddeabd1a771b69e0a406085",
+        "steam_sha256": "00ab7db1f5475abc8a56617743c390b4212b232e7ddeabd1a771b69e0a406085",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 10,
+        "function": 2,
+        "ds_range": [
+          "0CA5",
+          "0CB6"
+        ],
+        "steam_range": [
+          "0CA5",
+          "0CB6"
+        ],
+        "ds_sha256": "a560e0216b8c19c4fc83022b118eeb274316997c4262c554103a55048d5a8fac",
+        "steam_sha256": "a560e0216b8c19c4fc83022b118eeb274316997c4262c554103a55048d5a8fac",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 11,
+        "function": 0,
+        "ds_range": [
+          "0CB6",
+          "0D7E"
+        ],
+        "steam_range": [
+          "0CB6",
+          "0D7E"
+        ],
+        "ds_sha256": "2504d86d76fe5e11935b0d2aff5d48242d5e1219da0c43f385a5082358210491",
+        "steam_sha256": "2504d86d76fe5e11935b0d2aff5d48242d5e1219da0c43f385a5082358210491",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "object": 11,
+        "function": 1,
+        "ds_range": [
+          "0D7E",
+          "0DCD"
+        ],
+        "steam_range": [
+          "0D7E",
+          "0DCD"
+        ],
+        "ds_sha256": "53d5700b065b9bb57c6b68924b34ea473d3ae28794d0cfb88f97482d98a133cd",
+        "steam_sha256": "53d5700b065b9bb57c6b68924b34ea473d3ae28794d0cfb88f97482d98a133cd",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "178",
+        "script": "112",
+        "object": 0,
+        "function": 0,
+        "ds_range": [
+          "04A1",
+          "04B9"
+        ],
+        "steam_range": [
+          "04A1",
+          "04B9"
+        ],
+        "ds_sha256": "4b31be76ae94fad6a2e4966bc5fae23c30092aef2fbd9e0cedcfb18e68e754ba",
+        "steam_sha256": "4b31be76ae94fad6a2e4966bc5fae23c30092aef2fbd9e0cedcfb18e68e754ba",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "1BC",
+        "script": "117",
+        "object": 0,
+        "function": 4,
+        "ds_range": [
+          "01AD",
+          "02A6"
+        ],
+        "steam_range": [
+          "01AD",
+          "02A6"
+        ],
+        "ds_sha256": "7d191782b2afc21772d33133e3eb5c70b6ad67f7102ab5f0ee56fb44f8ac43cc",
+        "steam_sha256": "7d191782b2afc21772d33133e3eb5c70b6ad67f7102ab5f0ee56fb44f8ac43cc",
+        "commands_equal": true,
+        "both_decoded": true
+      },
+      {
+        "map": "1BC",
+        "script": "117",
+        "object": 6,
+        "function": 1,
+        "ds_range": [
+          "0323",
+          "0383"
+        ],
+        "steam_range": [
+          "0323",
+          "0383"
+        ],
+        "ds_sha256": "73e932718a27040706acc6c81e61d962b09fbb0073b8d84fdc3d14fcdfa5391a",
+        "steam_sha256": "73e932718a27040706acc6c81e61d962b09fbb0073b8d84fdc3d14fcdfa5391a",
+        "commands_equal": true,
+        "both_decoded": true
+      }
+    ],
+    "paired_maps": [
+      {
+        "map": "16E",
+        "script": "108",
+        "sha256_ds": "4e322d758162248b68c2d8afef9246992f6ca1f3c1c6691031dbd8d07d33e4e8",
+        "sha256_steam": "dbc6fabf2c6055dbaee9938aed7db0accd1bd0f5961a143527d14a83c835567c",
+        "identical": false,
+        "exits": []
+      },
+      {
+        "map": "171",
+        "script": "10B",
+        "sha256_ds": "881ad8c0fb21a0622b9bbbce0b2ec506a5fa8ac03e814afc9049ef9f92661eb0",
+        "sha256_steam": "881ad8c0fb21a0622b9bbbce0b2ec506a5fa8ac03e814afc9049ef9f92661eb0",
+        "identical": true,
+        "exits": [
+          {
+            "x": 47,
+            "y": 32,
+            "w": 2,
+            "h": 1,
+            "dest": "170",
+            "dest_x": 16,
+            "dest_y": 6
+          },
+          {
+            "x": 55,
+            "y": 27,
+            "w": 2,
+            "h": 1,
+            "dest": "177",
+            "dest_x": 28,
+            "dest_y": 28
+          },
+          {
+            "x": 39,
+            "y": 27,
+            "w": 2,
+            "h": 1,
+            "dest": "176",
+            "dest_x": 4,
+            "dest_y": 28
+          },
+          {
+            "x": 42,
+            "y": 15,
+            "w": 2,
+            "h": 1,
+            "dest": "1BC",
+            "dest_x": 10,
+            "dest_y": 43
+          },
+          {
+            "x": 52,
+            "y": 15,
+            "w": 2,
+            "h": 1,
+            "dest": "1BD",
+            "dest_x": 22,
+            "dest_y": 43
+          },
+          {
+            "x": 42,
+            "y": 2,
+            "w": 2,
+            "h": 1,
+            "dest": "178",
+            "dest_x": 21,
+            "dest_y": 4
+          },
+          {
+            "x": 42,
+            "y": 1,
+            "w": 2,
+            "h": 1,
+            "dest": "178",
+            "dest_x": 21,
+            "dest_y": 4
+          }
+        ]
+      },
+      {
+        "map": "178",
+        "script": "112",
+        "sha256_ds": "68cf024a0f34aad442879741cb998a329844d13eb1f7124505494dcfc0532e4c",
+        "sha256_steam": "68cf024a0f34aad442879741cb998a329844d13eb1f7124505494dcfc0532e4c",
+        "identical": true,
+        "exits": [
+          {
+            "x": 7,
+            "y": 51,
+            "w": 1,
+            "h": 1,
+            "dest": "170",
+            "dest_x": 7,
+            "dest_y": 38
+          },
+          {
+            "x": 46,
+            "y": 33,
+            "w": 1,
+            "h": 1,
+            "dest": "170",
+            "dest_x": 22,
+            "dest_y": 11
+          },
+          {
+            "x": 21,
+            "y": 3,
+            "w": 1,
+            "h": 1,
+            "dest": "171",
+            "dest_x": 42,
+            "dest_y": 3
+          },
+          {
+            "x": 12,
+            "y": 46,
+            "w": 1,
+            "h": 1,
+            "dest": "175",
+            "dest_x": 57,
+            "dest_y": 2
+          },
+          {
+            "x": 52,
+            "y": 45,
+            "w": 1,
+            "h": 1,
+            "dest": "174",
+            "dest_x": 38,
+            "dest_y": 2
+          },
+          {
+            "x": 54,
+            "y": 38,
+            "w": 1,
+            "h": 1,
+            "dest": "173",
+            "dest_x": 22,
+            "dest_y": 4
+          },
+          {
+            "x": 10,
+            "y": 26,
+            "w": 1,
+            "h": 1,
+            "dest": "1BA",
+            "dest_x": 39,
+            "dest_y": 19
+          },
+          {
+            "x": 53,
+            "y": 16,
+            "w": 1,
+            "h": 1,
+            "dest": "177",
+            "dest_x": 21,
+            "dest_y": 19
+          },
+          {
+            "x": 44,
+            "y": 7,
+            "w": 1,
+            "h": 1,
+            "dest": "1BD",
+            "dest_x": 22,
+            "dest_y": 35
+          },
+          {
+            "x": 17,
+            "y": 7,
+            "w": 1,
+            "h": 1,
+            "dest": "1BC",
+            "dest_x": 8,
+            "dest_y": 35
+          }
+        ]
+      },
+      {
+        "map": "1BB",
+        "script": "116",
+        "sha256_ds": "4463241937a0c295c9cbef7bf4e6fe3b52594eee1d8ebe8ebd99a0dd4622eca7",
+        "sha256_steam": "4463241937a0c295c9cbef7bf4e6fe3b52594eee1d8ebe8ebd99a0dd4622eca7",
+        "identical": true,
+        "exits": [
+          {
+            "x": 55,
+            "y": 30,
+            "w": 2,
+            "h": 1,
+            "dest": "170",
+            "dest_x": 27,
+            "dest_y": 14
+          }
+        ]
+      },
+      {
+        "map": "1BC",
+        "script": "117",
+        "sha256_ds": "a49371c2ea8812c683e0849836ddb6cd38f60568a2388f218ea990a6517f4ba0",
+        "sha256_steam": "a49371c2ea8812c683e0849836ddb6cd38f60568a2388f218ea990a6517f4ba0",
+        "identical": true,
+        "exits": [
+          {
+            "x": 8,
+            "y": 34,
+            "w": 1,
+            "h": 1,
+            "dest": "178",
+            "dest_x": 17,
+            "dest_y": 8
+          }
+        ]
+      },
+      {
+        "map": "173",
+        "script": "10D",
+        "sha256_ds": "f26fb1ad9c2efebe59e992ee156d3b750613485d803f482032ec7bfd521f7b93",
+        "sha256_steam": "9dcfbeb0e5e0103bbd01149d5e84ca9d9e52a3cf764e0d6ed82fb6160f7c362c",
+        "identical": false,
+        "exits": [
+          {
+            "x": 25,
+            "y": 3,
+            "w": 1,
+            "h": 1,
+            "dest": "16C",
+            "dest_x": 18,
+            "dest_y": 40
+          }
+        ]
+      }
+    ],
+    "ownership": {
+      "regenerated_words": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "destination_local_words": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        255
+      ],
+      "destination_local_low_bytes_of_words": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        26
+      ],
+      "other_bytes": "Must match. Full-bank copying and whole-word facing/animation exceptions are not owned."
+    },
+    "lifetime": "10D0186..01A9 regenerates party getters; 0549..0552 coordinates/save-point tests. AF40 skips confiscation0676..07F1, so its captured gear/gold temporaries stay local. Animation switches are assigned before calls0CCC..0DC4. Script112 and117 are byte-identical across ports. Recovery reads the transported event/extended stash, not old cell temporaries.",
+    "word255_limit": "Paired DA readers/writers establish the party-follow handshake, but not all loader ordering or global0/3 equivalence. Native consumer/save/reload qualification bounds this exception to the tested idle cell; no normalization or copying of255."
+  },
+  "cf_native": {
+    "route": [
+      "173 cell duct22,6 from22,7/up+A",
+      "178 exit17,7",
+      "1BC first chest10,39; guard battle completed",
+      "178 return54,38",
+      "173 cell save point21,10"
+    ],
+    "steam_to_ds": {
+      "source": "26_thenewking.bin",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-from-steam.sav",
+        "sha256": "5f0201919854f19dce5fe0a44b3e354f00260921e65e428f96aa92f4823751b1"
+      },
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-ds2/screenshots/0026-game-261028-050534.png",
+        "sha256": "c8cd40192d2d55d1b643952361f8c31d6b3fcb2e3426fa3b0a5ed8c3addd663f"
+      },
+      "post_dialogue_capture": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-ds2/captures/first-gear-complete/capture.json",
+        "sha256": "ef6968f436a17c9533a8d8fa758f1bdf2c7bc0f894395710763556edfa4c79f5"
+      },
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-ds2/frozen/first-gear-cell.sav",
+        "sha256": "6086d0e9b59bc7f5e9751d609a033ad65ea70ef5bf5c94dc4e090086df29c5be"
+      },
+      "gear": {
+        "owner": 5,
+        "expected": {
+          "helmet": 8201,
+          "armor": 4108,
+          "weapon": 69,
+          "accessory": 12312
+        },
+        "actual": {
+          "weapon": 69,
+          "armor": 4108,
+          "helmet": 8201,
+          "accessory": 12312
+        },
+        "all_four_equal": true,
+        "counter": "CF",
+        "af": "61",
+        "confiscation_flag_cleared": true,
+        "ba": "01"
+      },
+      "fresh_session": "cf-ds-fresh",
+      "load_comparisons": [
+        {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-ds-fresh/comparisons/boot-1-vs-6086d0e9b59b-slot1.json",
+            "sha256": "0ee01be093efe8bc018c281ddd6bf51073dc39ec60fe73b83182afc24e9a9307"
+          },
+          "raw_passed": false,
+          "differences": {
+            "locals": [
+              40,
+              42,
+              48,
+              510
+            ],
+            "location_tertiary": [
+              2,
+              3,
+              4
+            ],
+            "characters": [
+              7,
+              26,
+              27,
+              94,
+              95,
+              103,
+              122,
+              123
+            ]
+          }
+        }
+      ],
+      "fresh_reload_classification": {
+        "raw_harness_passed": false,
+        "qualified_native_reload": true,
+        "unclassified_differences": [],
+        "classifications": {
+          "locals": {
+            "offsets": [
+              40,
+              42,
+              48,
+              510
+            ],
+            "saved": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "runtime": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "meaning": "Destination-local one-byte animation switches20,21,24 and party-follow255 cleared on native DS field reload. The natural M15 s33/s34 native reload pair also reaches zero scratch/255; no global loader-order equivalence inferred."
+          },
+          "location_tertiary": {
+            "offsets": [
+              2,
+              3,
+              4
+            ],
+            "meaning": "Established field-loader tertiary refresh to the primary save-point tuple; equality asserted."
+          },
+          "characters": {
+            "offsets": [
+              7,
+              26,
+              27,
+              94,
+              95,
+              103,
+              122,
+              123
+            ],
+            "meaning": "Eight established opaque DS character clears."
+          }
+        },
+        "shared_story_roster_inventory_gold_names_techs_and_all_equipment": "exact"
+      },
+      "initial_load_comparisons": [
+        {
+          "artifact": {
+            "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-ds2/comparisons/boot-3-vs-5f0201919854-slot1.json",
+            "sha256": "3bee3a3ebea918b5d2b010d611c4e925a4d66d51f759f09b681de4e4de5e9727"
+          },
+          "raw_passed": false,
+          "differences": {
+            "locals": [
+              {
+                "offset": 52,
+                "saved": 0,
+                "runtime": 2
+              }
+            ],
+            "location_tertiary": [
+              {
+                "offset": 2,
+                "saved": 22,
+                "runtime": 21
+              },
+              {
+                "offset": 3,
+                "saved": 4,
+                "runtime": 10
+              },
+              {
+                "offset": 4,
+                "saved": 1,
+                "runtime": 2
+              }
+            ],
+            "characters": [
+              {
+                "offset": 7,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 26,
+                "saved": 153,
+                "runtime": 0
+              },
+              {
+                "offset": 27,
+                "saved": 119,
+                "runtime": 0
+              },
+              {
+                "offset": 94,
+                "saved": 104,
+                "runtime": 0
+              },
+              {
+                "offset": 95,
+                "saved": 85,
+                "runtime": 0
+              },
+              {
+                "offset": 103,
+                "saved": 134,
+                "runtime": 0
+              },
+              {
+                "offset": 122,
+                "saved": 146,
+                "runtime": 0
+              },
+              {
+                "offset": 123,
+                "saved": 23,
+                "runtime": 0
+              }
+            ]
+          },
+          "classification": "Facing getter26 low byte refreshed0->2; tertiary tuple refreshed to primary; eight established opaque character clears; all other compared bytes exact."
+        }
+      ]
+    },
+    "ds_to_steam": {
+      "source": "srm_crono_gone_s1",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-from-ds.bin",
+        "sha256": "ea5914011d943fd517fed4905a65362a45f0c29fff9a9a1d4172706f100da25f"
+      },
+      "prerequisite": "Upper cloud-view movie then cell25,7 hint sets B340. No front-door interaction needed.",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-steam-recover-gear.png",
+        "sha256": "8d845af69fdf35ecb85f26762f03b41a15eade72708ab2408571bd9ec9dc32e6"
+      },
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/snapshots/cf-gear-steam-saved.tar.gz",
+        "sha256": "1963d04ac0308bfdf4096aa279995727ae41d70f9bed6ed5ad1c3f8c2c3fa806"
+      },
+      "gear": {
+        "owner": 1,
+        "expected": {
+          "helmet": 8199,
+          "armor": 4106,
+          "weapon": 23,
+          "accessory": 12313
+        },
+        "actual": {
+          "weapon": 23,
+          "armor": 4106,
+          "helmet": 8199,
+          "accessory": 12313
+        },
+        "all_four_equal": true,
+        "counter": "CF",
+        "af": "61",
+        "confiscation_flag_cleared": true,
+        "ba": "01"
+      },
+      "fresh_pid": 960390,
+      "explicit_manual_slot": 1,
+      "fresh_screenshots": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-fresh-main-menu.png",
+          "sha256": "99a48c31419fbbd47fdc876d2ba4def91f9739e2d759cee900dcc5a01080e5ef"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-fresh-confirm.png",
+          "sha256": "8e49ae8fee66b7b718d6191391dcbd3f867f4e62adc3ba94bd1396973185d80e"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-fresh-cell.png",
+          "sha256": "d4e006ceec784715b3ac1033d46d9897cb7aabb2eba6809f8b50de70029d8a70"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/cf-fresh-identity.png",
+          "sha256": "0409a26458916eca1f07f086871117fcb74f902cedb2ddf858bb2a022b7e677f"
+        }
+      ],
+      "fresh_events": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/herb-evidence/late2-20261028/cf-fresh-qualified-events.json",
+        "sha256": "f9e38ea8a01f52cf624ef55bfe978169c3dc3a875312b71ec8ab85ebf873aea5"
+      }
+    },
+    "offline": [
       {
         "direction": "steam-to-ds",
         "source": "26_thenewking.bin",
@@ -2677,161 +3761,31 @@
         }
       }
     ],
-    "native_attempts": [
-      "cf-ds2",
-      "cf-native-control"
-    ],
-    "reason": "Candidate local rules are not shipped without proven engine/scratch lifetimes and native consumer/save/fresh reload per direction. Upper vent reached, gear recovery not completed. Native control also retains facingword26 after attempted moves; no converter defect established."
-  },
-  "validation": {
-    "arena_checkpoint": {
-      "ruff": 0,
-      "types": 0,
-      "complexity": 0,
-      "private": 0,
-      "absent": 0,
-      "release": 0
-    },
-    "release_checkpoint": {
-      "passed": true,
-      "complete": true,
-      "cases_passed": 1040,
-      "artifact": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/arena-checkpoint-release-complete.json",
-        "sha256": "f53e6d26d45e5906bc66a515a28202924668883b1575bc272bb8f32685a1bc51"
-      }
-    },
-    "d3_checkpoint": {
-      "exits": {
-        "ruff": 0,
-        "types": 0,
-        "complexity": 0,
-        "private": 0,
-        "absent": 0,
-        "release": 0
-      },
-      "private_passed": 4589,
-      "private_skipped": 5,
-      "absent_passed": 3280,
-      "absent_skipped": 1314,
-      "coverage_percent": 100,
-      "release_cases_passed": 1040,
-      "release_passed": true,
-      "release_complete": true
-    },
-    "d4_checkpoint": {
-      "checks": {
-        "ruff": 0,
-        "types": 0,
-        "complexity": 0,
-        "private": 0,
-        "absent": 0,
-        "release": 0
-      },
-      "private_passed": 4589,
-      "private_skipped": 5,
-      "absent_passed": 3280,
-      "absent_skipped": 1314,
-      "coverage_percent": 100,
-      "release_cases_passed": 1040,
-      "release_passed": true,
-      "release_complete": true
-    }
-  },
-  "cleanup": {
-    "status": "pending; native D4/D5 work ongoing",
-    "backup_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
-    "steam_original_pid": 98468,
-    "steam_offline": true,
-    "cloud_on": true
-  },
-  "not_verified": [
-    "CF both-direction recovery/native gate not yet finished",
-    "Every individual counter/route, broad field locals, unknown vehicle transitions",
-    "Independent natural Steam late campaign, Windows/Deck, online Cloud reconciliation"
-  ],
-  "publication": "Derived code, tests, offsets, hashes and provenance only. No game bytes, raw saves or cipher material tracked; no push/tag/publish/deploy.",
-  "d4_d5_native": {
-    "steam_to_ds": {
-      "source": "28_thefatedhour.bin",
-      "output": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-from-steam.sav",
-        "sha256": "6c1ac69dd1338561d206b780dd7bfe4a83ff3622cdec2e9aa130ac7e4d014a62"
-      },
-      "consumer": "First Death Peak helper transforms to shelter tree; event7C 0A -> 0E, counterD5 retained",
-      "consumer_screenshot": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds/screenshots/0034-game-261028-044921.png",
-        "sha256": "2a93fe4df7b4dc8c72e1c6cd502758d14c8f4232f50d5736c7ddcc2a240a11ed"
-      },
-      "saved": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds/frozen/death-peak-tree-world.sav",
-        "sha256": "a775e24c23ec7d7c91abb8995dcb3f21ba0b6d2b56e08a3e5bd0f9142f0d37e2"
-      },
-      "fresh_comparison": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds-fresh/comparisons/boot-1-vs-a775e24c23ec-slot1.json",
-        "sha256": "f3538c429fd45eee481b6fd3e1f13a83906be82bd671e37a70a16110a5d94a3d"
-      },
-      "classification": "Every compared region exact except eight established opaque character clears"
-    },
-    "ds_to_steam": {
-      "source": "m15-d4-death-peak-restocked-ready",
-      "output": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-from-ds.bin",
-        "sha256": "8792e7c236487afbe9c0402c9e2be5fd0f4f128b8ecd4a57d8cb410a9d8c8592"
-      },
-      "consumer": "Same first Death Peak helper; event7C 03 -> 07, counterD4 retained",
-      "consumer_screenshot": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-after-white.png",
-        "sha256": "4ba9fe8517b2e69150733c957afb5909149df5e8594d90b85cbbc1c1d86be315"
-      },
-      "snapshot": {
-        "path": "local-data/runtime-probe/pending-20261025/steam-late2/snapshots/d4-helper-steam-saved.tar.gz",
-        "sha256": "7667a501a274ad12d648907abc1c2d84152b9cf51eceec439b22192581dae40c"
-      },
-      "saved_counter": "D4",
-      "saved_map": "1F2",
-      "fresh_screenshots": [
-        {
-          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-list.png",
-          "sha256": "17827bc902bc4a947a6e679de082ab33640a6cfd52f0fdc7ebfdba91f1491788"
-        },
-        {
-          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-confirm.png",
-          "sha256": "13272c1696d2a8c7e28c8094bcc9993535ef64a1fa7083d441ef57dd93c94771"
-        },
-        {
-          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-world.png",
-          "sha256": "a5e72197fd01f76b3ea6682891ff50f8532f02aae0470dd484c7c02067bda7db"
-        },
-        {
-          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-identity.png",
-          "sha256": "fd182ea6bda3c1dc9c221861f901ba600261979169b12c7301a0c60396dd9bce"
-        }
-      ],
-      "fresh_pid": 949461,
-      "explicit_manual_slot": 1
-    },
     "played_returns": [
       {
         "direction": "ds-to-steam",
-        "original_sha256": "a5ba5670ff510b76853960f96a96a22a207268b275900f1e2c4fd2b43d787a7b",
-        "played_sha256": "c8eb3500063d85f879da94fafc34ffe24fde6e6be018e659b9a32a4ca2d26d46",
-        "output_sha256": "736d7c80d4169d703f1afa85f9711c05f3fbe22ad21b215f399460aa6fe89d4c",
+        "original_sha256": "95ed70475e7a1e98665e4a51bbbd35247d3054e1cc156a977879b4ce90802610",
+        "played_sha256": "5752328fd411358e3cde0a4b299e7ae95036206a75367d78de602a167ee0b23f",
+        "output_sha256": "ee47fa20cdde54f4ea1e27698ca4cf6a8da9068df19947d32b55b49057fb7061",
         "comparison": {
-          "exact_counterpart": 1601
+          "exact_counterpart": 1601,
+          "script_regenerated_local_word": 5
         },
         "overrides": []
       },
       {
         "direction": "steam-to-ds",
-        "original_sha256": "45749872a50bc01dc0cf072bcb19c6ed94f25594f5c38bfe2516e191cdb53427",
-        "played_sha256": "70843d6fceba441df1bf37d0c70ae8a1d7e151aa8f4e096dbb33871fb47d9047",
-        "output_sha256": "56f300aca93af65d8e8d19766a81f26ff9356b07be3dd89fbf6873e807588fe8",
+        "original_sha256": "07cf49536ec709b0f3502c003eee68f080b88a5debe8862c498f1e20fbfb3dc2",
+        "played_sha256": "1d65e1ecae5a0a7e361c2ad2da2ef5367d07603cb6b73be27874827154422157",
+        "output_sha256": "5bc7c7f7e2ed0cad78678ebc61de18fe73e25c55573a19487dd37fe61fd74c7b",
         "comparison": {
-          "exact_counterpart": 1601
+          "exact_counterpart": 1601,
+          "script_regenerated_local_word": 5
         },
         "overrides": []
       }
-    ]
+    ],
+    "reproduction": "Final production conversion reproduces both frozen native-tested exports exactly. No counter overrides, inventory edits or local-bank edits in native runs.",
+    "native_limit": "One chest/owner and four gear pieces per direction; other two chests and complete escape were not played. Abandoned input/route attempts retained; route auto-settle waited for recorded arrival22,4 after cell script moved party22,7, so controller was interrupted and ordinary navigation completed."
   }
 }

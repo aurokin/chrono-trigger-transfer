@@ -116,7 +116,7 @@ refusals, report details and recovery after an interrupted write.
   shipped. The browser page continues to support SNES/DS only.
   Steam admission covers first-cycle story counters `03–21` and sampled
   `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, world-map counters `5D–C2`, `C4–CE`, `D0–D6`,
-  the Ocean Palace point `C3`, a bounded
+  the Ocean Palace point `C3`, the idle Blackbird cell point `CF` with live confiscation, a bounded
   New Game+ start from a completed save, and saved Arena training (its consumables
   travel as reported losses and return through the sidecar), subject to save-kind,
   local-state, vehicle, item, stat, roster and name gates on **both** saves. This

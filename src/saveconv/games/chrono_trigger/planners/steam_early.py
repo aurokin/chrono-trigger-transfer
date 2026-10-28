@@ -29,7 +29,12 @@ from saveconv.games.chrono_trigger.steam_cycle import (
     ending_write,
     require_supported_cycle,
 )
-from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, OWNERSHIP, SteamField
+from saveconv.games.chrono_trigger.steam_layout import (
+    FORMAT_ID,
+    NORMAL_ROSTER_OFFSET,
+    OWNERSHIP,
+    SteamField,
+)
 from saveconv.games.chrono_trigger.steam_masks import merge_mask, require_port_state
 from saveconv.games.chrono_trigger.steam_story import (
     LOAD_FIELDS,
@@ -76,6 +81,11 @@ def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
     world = (
         counter in WORLD_COUNTERS and map_id in WORLD_MAP_IDS and not data[events + 0x1CF] & 0x80
     )
+    blackbird = counter == 0xCF and map_id == 0x173 and bool(data[events + 0x1CF] & 0x80)
+    if blackbird:
+        steam_field.require_blackbird_idle(
+            data, format_id, roster - NORMAL_ROSTER_OFFSET if format_id == FORMAT_ID else 0
+        )
     c3 = counter == 0xC3 and map_id == 0x194
     completed = (
         counter == 0xD6
@@ -84,7 +94,7 @@ def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
         and data[events + 0x1FB] & 0x45 == 0x45
         and ending_count(data, format_id, roster) > 0
     )
-    if counter not in SUPPORTED_COUNTERS and not (world or c3 or completed):
+    if counter not in SUPPORTED_COUNTERS and not (world or blackbird or c3 or completed):
         raise ValueError("Steam experiment requires early first-cycle or sampled campaign state")
 
 
@@ -128,8 +138,10 @@ def _coupled_gate(slot: bytes, template: SteamPayload) -> None:
     start = 0x1E66 + template.delta
     if any(template.data[start + 11 : start + 14]) or template.data[start + 14] & 0x7F:
         raise ValueError("Steam Arena/unknown script state is not owned")
+    if slot[0x228] == 0xCF and set(active) != set(slot[0x2EF:0x2F2]):
+        raise ValueError("Blackbird active party differs from its confiscation owners")
     _require_stash(slot)
-    steam_field.require_matching_locals(slot, template.data)
+    steam_field.require_matching_locals(slot, template.data, template.delta)
 
 
 def _require_stash(slot: bytes) -> None:

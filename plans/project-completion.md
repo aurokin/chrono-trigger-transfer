@@ -362,7 +362,7 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     and NG+ still refused ([validation](../docs/implementation/steam-m38e-validation.md)).
     Remaining: native loads of played returns, vehicle and NG+ native controls, late
     coverage, paired T1 (M39).
-  - [ ] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
+  - [x] **M39 Steam corpus and T1.** Native Steam saves paired with SNES/DS points.
     *Part A done (Oct 27):* a natural first-cycle Steam game on herb through End of Time `4C`:
     21 world/save-point saves across 14 counters, each freshly reloaded and paired with a DS
     control; 34,062 comparisons classified (258 unknown); both directions planned or refused
@@ -385,14 +385,24 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
     ([validation](../docs/implementation/steam-integration-validation.md)). Native checks next.
   - [ ] **M40 Steam T2/T3 on herb.** Load, play, save, reload after conversion; Steam Cloud
     import procedure.
-  - [ ] **M41 Steam review and release surface.** Independent review, CLI/browser support.
+    *Status (Oct 28):* T2/T3 on herb done across the admitted scope (offline mode); the Cloud
+    import procedure is researched ([procedure](../docs/research/steam-cloud-import.md)).
+    Remaining: an online Cloud import/conflict check and a Windows or Steam Deck import, which
+    need the owner's approval or hands. M39 closed on natural (to `5D`) plus archive-derived
+    pairs across every range (Steam gate acceptance).
+  - [x] **M41 Steam review and release surface.** Independent review, CLI/browser support.
     *Progress (Oct 28):* `ds-to-steam`/`steam-to-ds` in the CLI (not the browser: Steam needs
     the user's executable); gates open under the acceptance criteria below for counters 03–21,
     sampled 27–6C, world saves 5D–C2, C4–CE, D0–D6, the Ocean Palace `C3` and idle Blackbird
     cell `CF` points, bounded NG+ and Arena training
     ([world](../docs/implementation/steam-world-validation.md),
     [late](../docs/implementation/steam-late2-validation.md),
-    [CLI](../docs/implementation/steam-cli-validation.md)). Remaining: independent review.
+    [CLI](../docs/implementation/steam-cli-validation.md)).
+    *Done (Oct 28):* independent review fixed four P2 findings (output-root guard, original
+    template admission, symmetric name limits, dry-run sidecar collisions) with regression tests;
+    107 of 108 historical pairs reproduce exactly, one now correctly refuses an out-of-scope D6
+    field template ([review](../docs/implementation/steam-review-validation.md)). Browser support
+    is out of scope by design: Steam needs the user's executable.
   - **Steam gate acceptance (lead decision, Oct 27).** An experimental Steam gate (a story range,
     vehicles, NG+, Arena) opens when, for its scope: (1) T1: every available natural or archive
     Steam save and DS corpus save in scope converts both ways offline with every residual

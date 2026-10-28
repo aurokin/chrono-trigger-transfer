@@ -53,7 +53,8 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
    Oct 27: gate criteria set (project-completion M41); C3, bounded NG+ and Arena opened
    (`steam-gates-validation.md`); `ds-to-steam`/`steam-to-ds` in the CLI (`steam-cli-validation.md`,
    unreleased; not in the browser). Story 03–D6 open (world saves; C3/CF points; NG+, Arena;
-   `steam-late2-validation.md`). Next: M41 review, M40 online Cloud check (needs owner OK).
+   `steam-late2-validation.md`). M38, M39, M41 closed (review fixed 4 P2s). Open: M40 online
+   Cloud/Windows/Deck import (owner's call); a 1.1.0 release with Steam (owner's call).
 3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.

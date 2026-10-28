@@ -12,7 +12,8 @@ your computer.
 
 ## Install
 
-Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.
+Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save. The experimental Steam commands
+also require your own pinned `Chrono Trigger.exe` (build 11890051).
 Supply your own battery saves; saves, ROMs and emulator states are not distributed.
 Version **1.0.0** (October 26, 2026). Download the wheel attached to the `v1.0.0`
 GitHub release (or build it from a checkout, below) and install it:
@@ -98,7 +99,7 @@ refusals, report details and recovery after an interrupted write.
   may also be DeSmuME `.dsv`; reverse input must be extracted raw bytes using the
   [`.dsv` return recipe](docs/implementation/operator-guide.md#return-from-a-dsv-save).
   Emulator states are not supported.
-- Campaign continuation covers world-map and save-point saves through `D6` (the
+- SNES/DS campaign continuation covers world-map and save-point saves through `D6` (the
   final battle), including New Game+ playthrough state. The target file's title
   screen New Game+ unlock stays the template's unless you opt into
   `--unlock-new-game-plus` with source completion proof ([guide](docs/implementation/operator-guide.md#optional-title-new-game-unlock)).
@@ -107,16 +108,67 @@ refusals, report details and recovery after an interrupted write.
 - To keep the destination's story and move player state instead, choose
   `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
   Automatic template selection needs a separate local save catalog.
-- Steam support is experimental research and is not supported by the CLI or
-  browser. The [internal DS ↔ Steam experiment](docs/implementation/steam-m38d-validation.md)
-  covers selected first-cycle checkpoints and exact unchanged-export recovery;
-  no Steam conversion profile is registered.
+- **Steam (PC), build 11890051:** bounded experimental **CLI** commands
+  `ds-to-steam` and `steam-to-ds` are available from a current source checkout;
+  they are not in the published 1.0.0 wheel. Supply your own `Chrono Trigger.exe`
+  with SHA-256 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`;
+  any other executable is refused. Cipher material is derived in memory and never
+  shipped. The browser page continues to support SNES/DS only.
+  Steam admission covers first-cycle story counters `03–21` and sampled
+  `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, subject to save-kind, local-state,
+  vehicle, item, stat, roster and name gates on **both** saves. This is a planner
+  boundary, not native qualification of every counter or route. Names must fit
+  the existing individual UTF-8 byte lengths and the admitted ASCII mapping.
+  Unsampled/late states, NG+, unsupported vehicle transitions, active Arena,
+  Arena consumables and unknown local/script state are refused. Arena/history
+  sidecar storage has offline evidence; native Arena return qualification is open.
+  [Steam evidence](docs/implementation/steam-cli-validation.md) records limits.
 
 All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes
 native paired saves, automated load/save/reload and targeted play, including the
 ending and DS-only return trips. The [release notes](docs/release-notes-1.0.0.md)
 state the evidence and remaining gaps; the [project status](docs/overview/project-status.md)
 and [documentation index](docs/INDEX.md) link the detailed records.
+
+## Experimental Steam CLI
+
+Build and install the current checkout (`uv build`, then install its wheel) or
+run `uv run ct-convert` directly. Work from **backups outside the live Steam save
+folder**, with the game closed. Choose an already populated manual slot; use
+slots 1 or 2 for the natively established import procedure.
+
+```sh
+ct-convert ds-to-steam \
+  --ds source.sav --ds-slot 1 \
+  --steam-template steam-folder-backup --steam-slot 2 \
+  --steam-exe "/path/to/Chrono Trigger.exe" \
+  --dry-run --json-report forward.report.json
+
+ct-convert steam-to-ds \
+  --steam steam-folder-backup --steam-slot 2 \
+  --ds-template my-ds-save.sav --ds-slot 1 \
+  --steam-exe "/path/to/Chrono Trigger.exe" \
+  --dry-run --json-report return.report.json
+```
+
+Replace `--dry-run` with `--out new-steam-folder` for the first command, or
+`--out continued.sav` for the second, and use a fresh report path too. A Steam
+argument can instead name the selected `save_NN.bin`; forward output is then a
+single encrypted slot file. Manual slot 4 maps to `save_20.bin`; `save_03.bin`
+is Resume and cannot be selected. `meta.bin`/`common.bin` and every other file in a
+folder template are copied unchanged; default/Continue selection stays unchanged.
+The command writes a return sidecar beside the output file or folder, outside
+that folder. Retain it and pass `--sidecar-in PATH` after copying or playing the
+save under another path. Refusals return exit 2 and report the gate reason.
+
+Follow the [Steam operator procedure](docs/implementation/operator-guide.md#experimental-steam-cli)
+for Windows/Linux/Steam Deck installation, Cloud handling, explicit slot loading,
+backups and recovery. The CLI creates outputs; it does not install them or control
+Steam Cloud. Online reconciliation and native Windows/Deck acceptance remain
+unverified. SNES ↔ Steam uses **two steps through a real DS template** with the
+existing SNES ↔ DS commands; there is no direct command or fabricated DS template.
+Keep each hop's sidecar; returning shared state does not establish restoration of
+all losses across three platforms.
 
 ## Development
 

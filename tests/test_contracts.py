@@ -736,7 +736,9 @@ def test_direction_registry_contains_both_scaffolded_directions() -> None:
 
     assert registry.list_ids() == (
         "chrono_trigger.ds_to_snes",
+        "chrono_trigger.ds_to_steam",
         "chrono_trigger.snes_to_ds",
+        "chrono_trigger.steam_to_ds",
     )
     assert registry.get("chrono_trigger.snes_to_ds").default_target_profile == (
         "chrono_trigger.ds.campaign"

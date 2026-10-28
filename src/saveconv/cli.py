@@ -25,6 +25,7 @@ from saveconv.cli_sidecar import (
     locate_sidecars,
     sidecar_file,
 )
+from saveconv.cli_steam import run_steam
 from saveconv.core.errors import SaveconvError
 from saveconv.core.fixtures import (
     index_fixture_corpus,
@@ -149,6 +150,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     return _build_parser(
         {
+            "run_steam": run_steam,
             "run_snes_to_ds": run_snes_to_ds,
             "run_ds_to_snes": run_ds_to_snes,
             "run_ds_to_snes_report": run_ds_to_snes_report,

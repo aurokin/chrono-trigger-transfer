@@ -77,7 +77,8 @@ def _owned_fields(payload: SteamPayload, plan: ConversionPlan) -> dict[str, Stea
         fields[generation.path] = generation
     if steam_field.OWNERSHIP in plan.owned_field_groups:
         fields.update(
-            (item.path, item) for item in steam_field.local_fields(FORMAT_ID, (7, 8, 9, 10, 11))
+            (item.path, item)
+            for item in steam_field.local_fields(FORMAT_ID, steam_field.WRITABLE_WORDS)
         )
     if PORT_OWNERSHIP in plan.owned_field_groups:
         fields.update((item.path, item) for item in port_return_fields(payload.delta))

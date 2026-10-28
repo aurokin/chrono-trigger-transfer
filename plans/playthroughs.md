@@ -784,3 +784,10 @@ C6 follow-up: the converted DS output uses the Zeal/Ocean Palace teleporter; its
 bound Steam return may consume Palace map191/script0D9 object9 at(39,33), whose
 post-BB dialogue71 says Ocean Palace is complete, then save/fresh-reload on the
 world. Paired startup/talk spans and counter>=BB selection must be proved first.
+Result: worlds `5D–C2`, `C4–CE` and `D6` qualify; `CF`, `D0–D3` and
+`D4–D5` remain closed with explicit reachability/inventory/consumer gaps.
+Both C6 ports selected post-BB dialogue `71`; extra DS save `86→87` fresh-loads.
+D6 Gaspar `E0`, world saves/fresh reloads and actual bound returns pass both ways.
+Algetty prepared consumers pass at the bounded point only. All owned sessions stop;
+herb's full prefix restores hash-exactly with Steam still OFFLINE and Cloud ON.
+See `data/steam_world.json` and `docs/implementation/steam-world-validation.md`.

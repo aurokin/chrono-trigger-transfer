@@ -254,7 +254,7 @@ def test_refusal_is_reported_and_writes_no_save(
     args = inputs.command()
     slot = bytearray(inputs.ds.read_bytes()[ds.SLOT_BASE : ds.SLOT_BASE + ds.SLOT_SIZE])
     if reason == "counter":
-        slot[0x228] = 0xD6
+        slot[0x228] = 0xD0
     elif reason == "cycle":
         slot[0x423] = 0x45
     elif reason == "locals":

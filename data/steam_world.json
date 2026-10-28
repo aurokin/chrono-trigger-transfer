@@ -2,8 +2,8 @@
   "schema_version": 1,
   "task": "STEAM-WORLD",
   "date": "2026-10-28",
-  "completed_at_utc": null,
-  "status": "Partial checkpoint: world admission through C2 qualified; later native checks and mandatory herb restoration still in progress",
+  "completed_at_utc": "2026-10-28T09:32:33.759335+00:00",
+  "status": "Complete qualification decision: worlds 5D..C2, C4..CE and D6 open; CF and D0..D5 remain closed; herb restored",
   "base_commit": "729818c57264aa9463c9495595533b0ae14b98c7",
   "branch": "t3/implement-steam-world-probe",
   "acceptance": "plans/project-completion.md M41 gate criteria1..3; world saves only; archive-derived sources count and chained lineage is explicit; no final-boss/second-ending requirement.",
@@ -40,14 +40,14 @@
       "id": "ocean-aftermath",
       "counters": "C4..CE",
       "save_kind": "world",
-      "decision": "closed",
+      "decision": "open",
       "stock_summary": {
-        "refused": 1
+        "pass": 1
       },
       "counter_only_summary": {
         "pass": 1
       },
-      "reason": "C6 native world/T1 passes; converted save/fresh/return consumer pending."
+      "reason": "C6 passes all available world inputs; both converted Zeal Palace post-BB dialogue71 consumers, ordinary world save/fresh reload and bound played returns pass. Reverse native leg is explicitly chained from the archive-derived Steam source."
     },
     {
       "id": "blackbird",
@@ -90,14 +90,14 @@
       "id": "final",
       "counters": "D6..D6",
       "save_kind": "world",
-      "decision": "closed",
+      "decision": "open",
       "stock_summary": {
-        "refused": 1
+        "pass": 1
       },
       "counter_only_summary": {
         "pass": 1
       },
-      "reason": "DS world Gaspar/save/fresh and bound return pass; Steam return consumer/save/fresh pending."
+      "reason": "D6 passes all available world inputs; both converted Gaspar E0 consumers, ordinary Medina world saves/fresh reloads and bound played returns pass. Reverse native leg is explicitly chained from the archive-derived Steam source."
     }
   ],
   "native_world_points": [
@@ -268,8 +268,8 @@
     "ds_inputs": 105,
     "world_source_directions": 39,
     "summary": {
-      "pass": 26,
-      "refused": 13
+      "pass": 28,
+      "refused": 11
     },
     "method": "Keep source state intact; try real counterpart templates. Compare every mapped shared encoded value, classify proven coordinate rebases/Arena policy, assert template-unowned and other-slot preservation and exact whole-slot bound-sidecar return. Repeat with one second of simulated elapsed time in both DS mirrors. Native independent histories are source variance, not identical-play evidence. Refusals remain failures, never successful conversions.",
     "rows": [
@@ -961,12 +961,23 @@
           "dactyl.flags": 128,
           "epoch.location": 4304
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 105,
-        "refusal_counts": {
-          "Steam experiment requires early first-cycle or sampled campaign state": 105
-        }
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "4c42a7ec15b1c7cc3ce14e37d8727934675ade4fb4e078c3c82c7b321f580af9",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 841,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
       },
       {
         "direction": "steam-to-ds",
@@ -1000,12 +1011,23 @@
           "dactyl.flags": 128,
           "epoch.location": 500
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 105,
-        "refusal_counts": {
-          "Steam experiment requires early first-cycle or sampled campaign state": 105
-        }
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "532b635d67897e0417903dac3ff9b04b22c15b15061decb32a77dbfad5c8a390",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 1034,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1,
+        "refusal_counts": {}
       },
       {
         "direction": "ds-to-steam",
@@ -4171,7 +4193,52 @@
         "world counter only"
       ]
     },
-    "steam_return": "pending"
+    "steam_return": {
+      "consumer_screens": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-steam-e0-page1.png",
+          "sha256": "66571173fd2799ccca9f61217852ef609319fc233ffd55dc20381cdfde9bd091"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-steam-e0-page2.png",
+          "sha256": "ebc7724ad6833c49d878c9ef4dd5dd44b7f6990f5a307d5fc3d96f0f72075539"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-steam-e0-page3.png",
+          "sha256": "7772ba58f9f5e7088e8b6402a90eeb4c6009f21f24b2eb95a3870dc02e8b3134"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-steam-e0-page4.png",
+          "sha256": "f84db47cb13b68058e292a5bf3a3e7ccd5eab37812a6a327dc3eb5c28d18c7b0"
+        }
+      ],
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/d6-gaspar-steam-saved.tar.gz",
+        "sha256": "3d09f3eada642397a8e6ab64939c935fc66419e4ecac05dc444e10f98837a2ec"
+      },
+      "saved_file": "save_00.bin",
+      "counter": "D6",
+      "map": "1F0",
+      "fresh_screens": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-resume-load-confirm.png",
+          "sha256": "38b64d4dada0b94ce3eddd0a8a4b53418f6b4fe4167b53ba2d8aa22ce9ae9366"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-resume-fresh-field.png",
+          "sha256": "390ecc0d0500ae90ad00fc547201fd3405588cfc7218540699afae2d556f659d"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/d6-resume-fresh-identity.png",
+          "sha256": "1031c323ea9cdc4f617dee3e5d98b53e960ee5e4e8a7ffb1776823aeb5573c80"
+        }
+      ],
+      "resume_first_screen": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/resume-first-screen.png",
+        "sha256": "a315bb153c71a8ac999954ec10f3afded3720285162f99e8c8b3dc5f9f59e2cd"
+      },
+      "note": "Resumed from pending overwrite No; explicitly selected Yes, confirmed rewritten native save before fresh process."
+    }
   },
   "validation": {
     "date": "2026-10-28",
@@ -4187,37 +4254,375 @@
       },
       "pytest_private": {
         "exit": 0,
-        "passed": 4568,
+        "passed": 4583,
         "skipped": 5,
         "coverage_percent": 100,
-        "log": "checks/resume-checkpoint-private.log"
+        "log": "checks/resume-final-private-v2.log"
       },
       "pytest_absent": {
         "exit": 0,
-        "passed": 3259,
+        "passed": 3274,
         "skipped": 1314,
         "coverage_percent": 100,
-        "log": "checks/resume-checkpoint-absent.log"
+        "log": "checks/resume-final-absent.log"
       },
       "release": {
         "exit": 0,
         "passed": true,
         "complete": true,
         "cases_passed": 1040,
-        "log": "checks/resume-checkpoint-release-complete.json"
+        "log": "checks/resume-final-release.json"
       }
     },
-    "note": "Resumed full T0 at world admission 5D..C2; checkpoint retains in-progress later ranges and cleanup explicitly."
+    "note": "Software checks verify their recorded invariants; native scope is established separately by retained consumers and saves."
   },
-  "cleanup": {},
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png",
+    "herb_evidence_local_copy": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-world/herb-evidence-final-20261028.tar.gz",
+      "sha256": "6e84a659da51873f0c2d3311cedb8b1636ed6f57e8ae891b01fce9157e9d13c6"
+    },
+    "herb_evidence_remote_archive": "~/workspace/ct-m37/world-evidence-final-20261028.tar.gz",
+    "local_remote_archive_sha256_equal": true,
+    "post_test_user_tree_retained": "~/workspace/ct-m37/world-20261027/retired/final-prefix-user",
+    "all_test_saves_removed_from_live_folder": true,
+    "cloud_on_offline_screenshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-world/cleanup-final.png",
+      "sha256": "bf0b2debbabdec5714b9a5c05c86cdf18fd1f465647213883b5fe6d9113eb257"
+    },
+    "no_steam_restart_signout_online_or_settings_change": true,
+    "no_signin_update_online_prompt_seen": true,
+    "owned_ds_sessions_stopped": [
+      {
+        "session": "ab-ds",
+        "stopped": true,
+        "port": 55960
+      },
+      {
+        "session": "ab-ds-fresh",
+        "stopped": true,
+        "port": 55960
+      },
+      {
+        "session": "algetty-ds-fresh",
+        "stopped": true,
+        "port": 55960
+      },
+      {
+        "session": "c6-npc-ds-fresh",
+        "stopped": true,
+        "port": 55961
+      },
+      {
+        "session": "d6-ds",
+        "stopped": true,
+        "port": 55960
+      },
+      {
+        "session": "c6-npc-ds",
+        "stopped": true,
+        "port": 55961
+      },
+      {
+        "session": "d6-ds-fresh",
+        "stopped": true,
+        "port": 55960
+      },
+      {
+        "session": "c6-ds",
+        "stopped": true,
+        "port": 55961
+      },
+      {
+        "session": "c6-ds-fresh",
+        "stopped": true,
+        "port": 55961
+      },
+      {
+        "session": "algetty-ds",
+        "stopped": true,
+        "port": 55960
+      }
+    ],
+    "owned_ds_all_stopped": true
+  },
   "not_verified": [
-    "Full CF escape/battles, Death Peak helper, new completed Last Village consumer",
-    "Independent natural DS C6/D6 world histories; current late outputs use explicit chained return lineage",
+    "CF ordinary same-counter world (normal Blackbird escape changes counter to D2); broader D0..D5 admission (all-input inventory failures and missing new Last Village/Death Peak consumers)",
+    "Independent natural DS C6/D6 world histories; late native reverse outputs use explicit chained return lineage",
     "Broad field locals, unbounded vehicle transitions/Dactyl, other cycle tuples",
     "Whole-payload Steam RAM parity, online Cloud reconciliation, Windows/Deck, second ending/final boss completion"
   ],
   "publication": {
     "no_push_tag_publish_deploy": true,
     "tracked_material": "Derived findings, offsets, hashes, provenance, code and synthetic tests only; no game bytes, key material or raw saves."
+  },
+  "checkpoint_commit": "79b4aa5",
+  "c6_native": {
+    "scope": "Archive-derived Steam world -> converted DS; reverse leg is a bound return from played DS, not independent natural DS C6 history",
+    "script_proof": {
+      "map": "191",
+      "script": "0D9",
+      "question": "C6 Zeal Palace post-BB Ocean Palace completion NPC; static paired proof only",
+      "npc": {
+        "object": 9,
+        "tile": [
+          39,
+          33
+        ],
+        "approach": [
+          39,
+          34
+        ],
+        "dialogue_post_bb": "71"
+      },
+      "counter_rule": "startup sets local8=FF; counter>=BB clears local8 to0; NPC9 talk uses local8==0 message71 instead of18",
+      "functions": [
+        {
+          "object": 9,
+          "function": 0,
+          "identical_commands": true,
+          "ports": {
+            "ds": {
+              "start": "0x52f",
+              "end": "0x536",
+              "span_sha256": "b6ae47de99fd938c678a885c12424e3cdf4ee4816958b6c9fa23a3f03a209e3b"
+            },
+            "steam": {
+              "start": "0x52f",
+              "end": "0x536",
+              "span_sha256": "b6ae47de99fd938c678a885c12424e3cdf4ee4816958b6c9fa23a3f03a209e3b"
+            }
+          }
+        },
+        {
+          "object": 9,
+          "function": 1,
+          "identical_commands": true,
+          "ports": {
+            "ds": {
+              "start": "0x536",
+              "end": "0x546",
+              "span_sha256": "540afbfac222c58b5aa6eef10231d04260abb2967ef9ce99735a051ca47c3161"
+            },
+            "steam": {
+              "start": "0x536",
+              "end": "0x546",
+              "span_sha256": "540afbfac222c58b5aa6eef10231d04260abb2967ef9ce99735a051ca47c3161"
+            }
+          }
+        }
+      ],
+      "script_sha256": {
+        "ds": "9594ca0b3cbe1ff113cab07c8e930d30eaac17d1ede6840aca79361b4b019d59",
+        "steam": "9594ca0b3cbe1ff113cab07c8e930d30eaac17d1ede6840aca79361b4b019d59"
+      },
+      "limits": [
+        "Counter-specific dialogue; no counter, event or item writer in the selected talk. Paired span hashes/offsets only; no game bytes published.",
+        "Runtime interaction/save/fresh reload is separately required."
+      ]
+    },
+    "steam_to_ds": {
+      "teleporter_session": "c6-ds",
+      "teleporter_frozen": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-ds/frozen/c6-palace-teleporter-world.sav",
+        "sha256": "a40d34c60bf914ad5b79f0be15a8b857efcadf2b67bf3d527e78093eedce3f0e"
+      },
+      "teleporter_fresh_session": "c6-ds-fresh",
+      "additional_npc_session": "c6-npc-ds",
+      "npc_frozen": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-npc-ds/frozen/c6-palace-npc-world.sav",
+        "sha256": "99d9e823e4acd50810c543a41a50ac505e5a605843cf46725b2ab2fffa486c46"
+      },
+      "npc_save_count_before": 86,
+      "npc_save_count_after": 87,
+      "npc_fresh_session": "c6-npc-ds-fresh",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-npc-ds/screenshots/0001-game-261028-032044.png",
+        "sha256": "75b5ada8c41f3d222fbc5886cc61474ee6793b970c8f1bf9070866411bce3137"
+      },
+      "fresh_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-npc-ds-fresh/screenshots/0000-game-261028-032652.png",
+        "sha256": "f24a02d97a42d896064072b5e2972cddd8eadc086413de8bb176d6be7f9286d7"
+      }
+    },
+    "ds_to_steam": {
+      "preparation": {
+        "lineage": "archive Steam C6 world -> converted DS -> native Zeal/Ocean Palace teleporter/world save -> bound played return to Steam",
+        "source": "archive-c6-zeal-world",
+        "original_sha256": "9bbc69b7e5ca1befc610e6766e40fe46284e752a278cffb0570886aea767c8e6",
+        "played_ds_sha256": "6aa8e0aeaed2cf8d41d667c443fac34dd06285dbe09e49eb18b29c65247efaa0",
+        "output_sha256": "a42b1c55347ca7cc3ff067cc7b37652c40c95c9d6f19fc5b92e30018c6d65cd2",
+        "logical_sha256": "e9a4190f903e515b234c069a77347b5342b57a85de7cd6e91928c388126d5b4b",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": [
+          "world counter only"
+        ]
+      },
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-npc-facing-right-full.png",
+        "sha256": "dee14dfb27371107c5cd160015d8d2ca73047a97f989e703ab5630742329e53c"
+      },
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-world/snapshots/c6-consumer-steam-saved.tar.gz",
+        "sha256": "d0cc6b62557e3a8a0e3c640381cea7a64364289a03a18e6b9d7bf4c41986a9cf"
+      },
+      "saved_file": "save_00.bin",
+      "counter": "C6",
+      "map": "1F5",
+      "fresh_screens": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-consumer-fresh-load-confirm.png",
+          "sha256": "3eb75fe5d5f022bfd536d8844db576bb42b75f85c4a4ca08fce15ff48a1aca8b"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-consumer-fresh-world.png",
+          "sha256": "865e923f29cdc80bf84a1f22dfa447eb4f6c827fdd42c26613b335bd1f419761"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-world/c6-consumer-fresh-identity.png",
+          "sha256": "213152462e2ed4bc2ab84403b0d4c3c8a7a8501ccaf7be7d46e4f8540670e132"
+        }
+      ]
+    },
+    "consumer": "Zeal Palace map191/script0D9 object9 reads local8 set by counter>=BB and selects dialogue71: Ocean Palace complete; story counter remains C6.",
+    "loader_residuals": "Eight established opaque character clears; other mapped regions exact. Failed menu-save attempt retained; only the later confirmed save count86->87 qualifies."
+  },
+  "late_played_returns": [
+    {
+      "id": "d6",
+      "lineage": "Archive Steam world -> converted DS native consumer/save/fresh reload -> bound Steam return native consumer/save/fresh reload -> bound DS return",
+      "steam_saved_sha256": "7ce3ea0a57aed5fe2a52130f8593f3b6d26e05fa48123abc1a3ac9936ab1448b",
+      "ds_return_sha256": "57f07ef852098b6a03df7ddcfe0546c7c2ad3e713b653c6e1e1727ebcee1d583",
+      "exact_reverse_sidecar_roundtrip": true,
+      "counterpart_comparisons": {
+        "exact_counterpart": 1601
+      },
+      "writes": 1723,
+      "overrides": [
+        "world counter only"
+      ],
+      "independent_natural_ds_history": false
+    },
+    {
+      "id": "c6",
+      "lineage": "Archive Steam world -> converted DS native consumer/save/fresh reload -> bound Steam return native consumer/save/fresh reload -> bound DS return",
+      "steam_saved_sha256": "59b1178477d83be3e215e7418051fff40f8f64b1e5c4ec5a9a58360ecb761b55",
+      "ds_return_sha256": "b892844d3293594a92114bba63db0ca7618589a95af93f6291506cc167614dc0",
+      "exact_reverse_sidecar_roundtrip": true,
+      "counterpart_comparisons": {
+        "exact_counterpart": 1601
+      },
+      "writes": 1722,
+      "overrides": [
+        "world counter only"
+      ],
+      "independent_natural_ds_history": false
+    }
+  ],
+  "late_fresh_reload_classifications": [
+    {
+      "session": "c6-npc-ds-fresh",
+      "comparison_path": "local-data/runtime-probe/pending-20261025/steam-world/c6-npc-ds-fresh/comparisons/boot-1-vs-99d9e823e4ac-slot1.json",
+      "comparison_sha256": "df69a61ed8a4e1c375cd8b87abe20388af89348eac5f2e6e094f02a2ae0aa764",
+      "passed_raw": false,
+      "classification": "Eight established opaque character clears; all other mapped regions exact",
+      "character_residual_offsets": [
+        7,
+        26,
+        27,
+        94,
+        95,
+        103,
+        122,
+        123
+      ]
+    },
+    {
+      "session": "c6-ds-fresh",
+      "comparison_path": "local-data/runtime-probe/pending-20261025/steam-world/c6-ds-fresh/comparisons/boot-1-vs-a40d34c60bf9-slot1.json",
+      "comparison_sha256": "85b8a069d10f03d4157612c524b1539a2432edcd29db93acd6995ddcb40b2acc",
+      "passed_raw": false,
+      "classification": "Eight established opaque character clears; all other mapped regions exact",
+      "character_residual_offsets": [
+        7,
+        26,
+        27,
+        94,
+        95,
+        103,
+        122,
+        123
+      ]
+    },
+    {
+      "session": "d6-ds-fresh",
+      "comparison_path": "local-data/runtime-probe/pending-20261025/steam-world/d6-ds-fresh/comparisons/boot-1-vs-62fe858ed283-slot1.json",
+      "comparison_sha256": "00b8d80e2d16b6e150c83d4f8d8e9e7f3a1f6969fd1f40835d95b72942498129",
+      "passed_raw": false,
+      "classification": "Eight established opaque character clears; all other mapped regions exact",
+      "character_residual_offsets": [
+        7,
+        26,
+        27,
+        94,
+        95,
+        103,
+        122,
+        123
+      ]
+    }
+  ],
+  "stock_native_reproduction": [
+    {
+      "id": "c6",
+      "no_overrides": true,
+      "stock_forward_matches_native_tested_export": true,
+      "stock_bound_reverse_matches_native_tested_export": true,
+      "forward_comparison": {
+        "exact_counterpart": 1601
+      },
+      "reverse_comparison": {
+        "exact_counterpart": 1601
+      },
+      "additional_npc_ds_played_return_comparison": {
+        "exact_counterpart": 1601
+      },
+      "additional_npc_ds_played_return_sha256": "3b931734b576574da94dfd33a79eb94864617a064e3482c9c41d373ac4d9f708"
+    },
+    {
+      "id": "d6",
+      "no_overrides": true,
+      "stock_forward_matches_native_tested_export": true,
+      "stock_bound_reverse_matches_native_tested_export": true,
+      "forward_comparison": {
+        "exact_counterpart": 1601
+      },
+      "reverse_comparison": {
+        "exact_counterpart": 1601
+      }
+    }
+  ],
+  "artifact_verification": {
+    "checked_local_artifacts": 44,
+    "failures": [],
+    "note": "Remote save-folder manifest filenames are verified by cleanup-verification.json, not resolved relative to the local repository."
   }
 }

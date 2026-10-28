@@ -2,7 +2,7 @@
 
 The gate admits sampled fields, qualified worlds, C3 and cycle tuples while retaining
 independent vehicle, locals, item and exclusive-content checks.
-No production profile, CLI command or release scenario enables this planner.
+The experimental Steam CLI uses this planner; the browser does not.
 """
 
 from __future__ import annotations
@@ -62,10 +62,10 @@ SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {
     0x6C,
 }
 # World saves do not restore a field-local bank. The complete available world
-# corpus and the two-direction Tata and Ioka consumers qualify this separate boundary;
+# corpus and the Tata, Ioka, Zeal Palace and Gaspar consumers qualify this boundary;
 # field saves still need the sampled counters above and matching/proven locals.
 # See data/steam_world.json for the range decisions and native evidence.
-WORLD_COUNTERS = frozenset(range(0x5D, 0xC3))
+WORLD_COUNTERS = frozenset((*range(0x5D, 0xC3), *range(0xC4, 0xCF), 0xD6))
 
 
 def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
@@ -74,9 +74,7 @@ def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
     counter = data[events]
     map_id = int.from_bytes(data[location : location + 2], "little")
     world = (
-        counter in WORLD_COUNTERS
-        and map_id in WORLD_MAP_IDS
-        and not data[events + 0x1CF] & 0x80
+        counter in WORLD_COUNTERS and map_id in WORLD_MAP_IDS and not data[events + 0x1CF] & 0x80
     )
     c3 = counter == 0xC3 and map_id == 0x194
     completed = (
@@ -348,7 +346,7 @@ def plan_ds_to_steam(
         losses=_arena_losses(slot),
         warnings=(
             "Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only",
-            "Completed D6 admission qualifies title NG+ startup, not final-encounter continuation",
+            "Completed D6 field admission qualifies title NG+ startup; world D6 is separate",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
             "Save lineage, histories, unknown locals and clear-save generation stay template-owned",
         ),

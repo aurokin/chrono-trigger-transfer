@@ -126,9 +126,11 @@ def test_c3_admission_requires_the_qualified_field_map(map_id: int, field: bool)
         convert_ds_to_steam(source(slot), template())
 
 
-def test_completed_d6_requires_the_qualified_title_source_map() -> None:
+def test_completed_d6_field_requires_the_qualified_title_source_map() -> None:
     slot = source_slot()
     slot[0x228], slot[0x423], slot[0xD54] = 0xD6, 0x45, 1
+    slot[0x3F7] = 0x80
+    slot[0x428:0x42A] = b"\xDB\x01"
     with pytest.raises(ValueError, match="sampled"):
         convert_ds_to_steam(source(slot), template())
 

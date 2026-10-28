@@ -57,7 +57,9 @@ and dated evidence have separate homes.
 - [Hardening round](implementation/hardening-validation.md): M19–M23 fixes, cleanup, polish and play.
 - [Optional title New Game+ unlock](implementation/title-unlock-validation.md) — opt-in ownership, source proofs and native/runtime checks.
 - [Release readiness](implementation/release-readiness-validation.md): M24–M29 and the 1.0.0 release.
-- [RC audit](implementation/rc-audit-validation.md): isolated wheel installation, artifact contents, metadata and documentation checks.
+- [1.1.0 release notes](release-notes-1.1.0.md): bounded Steam CLI scope, evidence and remaining limits.
+- [1.1.0 RC audit](implementation/rc-audit-1.1.0-validation.md): installed artifact checks, Steam conversion replay and release qualification.
+- [1.0.0 RC audit](implementation/rc-audit-validation.md): isolated wheel installation, artifact contents, metadata and documentation checks.
 - [Browser QA](implementation/web-page-qa-validation.md): Firefox/WebKit, emulated mobile profiles, drag/drop and accessibility checks; physical devices and spoken output untested.
 - [European DS and French names](implementation/european-ds-validation.md): M32 ROM equivalence, codec, native corpus and continuation evidence.
 - [Japanese SFC](implementation/japanese-sfc-validation.md): M36 explicit version selection, kana codec, native corpus and continuation.
@@ -81,6 +83,8 @@ and dated evidence have separate homes.
 - [Steam late continuation](implementation/steam-late2-validation.md): Last Village world admission, symmetric Arena losses, the complete counter matrix and remaining Blackbird/Death Peak qualification.
 - [Independent Steam review](implementation/steam-review-validation.md): output-root guards, original-template admission, symmetric names, dry-run sidecar checks and recorded-output replay.
 - [Steam CLI](implementation/steam-cli-validation.md): bounded commands, paths, reports and restoration files.
+- [Installed Steam CLI acceptance](implementation/steam-e2e-validation.md): native round trips and the original Arena/sidecar findings.
+- [Steam acceptance fixes](implementation/steam-e2e-fix-validation.md): fixed Arena played returns, unchanged-path SNES hops and bounded completed-source New Game+.
 - [Steam integration](implementation/steam-integration-validation.md): serializer, IDs, stats, masked ownership and sidecar policy.
 - [Steam M39A corpus](implementation/steam-m39a-validation.md): natural opening through End of Time and paired residuals.
 - [Steam M39B corpus](implementation/steam-m39b-validation.md): natural magic/Medina checkpoints and paired residuals.

@@ -10,9 +10,8 @@ Validated: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Tr
 and **Chrono Trigger (Japan) (En,Ja)** for DS, with hashes in
 [declared versions](../../data/declared_versions.json).
 Other regions, re-releases, revisions and ROM hacks are unverified.
-The published 1.0.0 artifacts cover SNES/DS. The current checkout also provides
-bounded experimental Steam CLI commands using build **11890051** and the owner's
-executable; see [Steam below](#experimental-steam-cli). Steam is unavailable in
+The 1.1.0 candidate adds bounded Steam CLI commands using build **11890051** and
+the owner's executable; see [Steam below](#experimental-steam-cli). Steam is unavailable in
 the browser.
 
 A `Version check:` warning names the selected source or destination slot and the
@@ -40,16 +39,17 @@ well as settings (`+0x2C`). Conversion preserves the DS template's language; set
 it in game before making the template. JP native name entry has five positions.
 See [Japanese DS validation](japanese-ds-validation.md).
 
-## Experimental Steam CLI
+<a id="experimental-steam-cli"></a>
+## Steam CLI
 
-Install the current checkout as described in the README, or prefix commands with
+Install the 1.1.0 candidate as described in the README, or prefix commands with
 `uv run`. Steam needs `--steam-exe PATH` on **every** conversion, including dry
 runs and returns. Only `Chrono Trigger.exe` SHA-256
 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`
 (build 11890051) is admitted. Unknown/updated executables are refused; cipher
 material stays in memory. No executable or key ships with the package.
 
-These commands retain the experimental planners' gates: first-cycle counters
+These commands retain the bounded planners' gates: first-cycle counters
 `03–21`, plus sampled `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, world-map counters
 `5D–C2`, `C4–CE`, `D0–D6`, the Ocean Palace `C3` point and the idle Blackbird
 cell `CF` point with live confiscation. Bounded NG+ startup/continuation and saved
@@ -282,7 +282,7 @@ Research and development (after the operating instructions):
 - [Developer quality gate](#developer-quality-gate)
 
 For the evidence behind a claim, see [project status](../overview/project-status.md)
-and the [release notes](../release-notes-1.0.0.md).
+and the [release notes](../release-notes-1.1.0.md).
 
 ## Continue a playthrough on the other platform
 

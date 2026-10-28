@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "saveconv"
-version = "1.0.0"
-description = "Continue a Chrono Trigger playthrough between SNES and Nintendo DS saves."
+version = "1.1.0"
+description = "Continue Chrono Trigger between SNES, Nintendo DS and bounded Steam saves."
 readme = "README.md"
 requires-python = ">=3.13"
 license = { file = "LICENSE" }

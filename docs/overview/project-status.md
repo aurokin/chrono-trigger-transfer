@@ -1,6 +1,6 @@
 # Project status
 
-Updated October 26, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
+Updated October 28, 2026. [Documentation index](../INDEX.md) · [Next priorities](roadmap.md) ·
 [Milestones](../../plans/project-completion.md)
 
 **Campaign transport is the default and passes the paired differential and load smoke
@@ -150,7 +150,9 @@ campaign profiles (`test_campaign_legacy_cases.py`); the records stand as histor
 ## What remains
 
 All [M1–M36 milestones](../../plans/project-completion.md) are checked; the
-experimental Steam track M37–M41 remains in progress. M12–M14 played
+Steam milestones M37–M39 and M41 are closed. M40 remains open for online Cloud
+reconciliation and native Windows or Steam Deck import. The 1.1.0 CLI candidate
+is prepared for the owner's release decision. M12–M14 played
 story continuation, the ending and New Game+, and DS-only content after a round
 trip. M15 supplies twelve native first-cycle DS late-game pairs through `D6`;
 M17's review findings are fixed; M18 smokes the late pairs and plays ten converted
@@ -176,15 +178,40 @@ frozen byte comparisons, static traces settle byte meanings, and played routes
 establish observed behavior. The [evidence guide](../implementation/evidence-guide.md)
 leads to the detailed records.
 
-## Experimental Steam research (M37/M38A, October 25)
+## Steam CLI in the 1.1.0 candidate
 
-The experimental outer container derives its tables from the owner's pinned Steam
-executable at runtime and round-trips all 46 archived files exactly. Strict
-slot/meta framing is validated; common's transform remains unverified. M38A adds
-a provisional plaintext payload reader and bounded experimental writer, with
-no registered profile or CLI/browser conversion. Steam remains unsupported in
-1.0.0; native acceptance is unverified. Native controls await the lead
-releasing herb for Steam use; no game started. Chrono Trigger's Cloud setting
-remains off after the refused probe and needs restoration when UI work is permitted.
-See [container validation](../implementation/steam-container-validation.md) and
-[payload validation](../implementation/steam-adapter-validation.md).
+`ds-to-steam` and `steam-to-ds` require the user's own build **11890051**
+`Chrono Trigger.exe`, SHA-256
+`8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`.
+The cipher tables are derived in memory; none ship. Unknown executables refuse.
+Steam is CLI-only; SNES ↔ Steam uses two conversions through a real DS template.
+The browser remains SNES/DS-only, and its deployed 1.0.0 version is unchanged by
+this candidate. [Release notes](../release-notes-1.1.0.md) define the full scope.
+
+Admission includes first-cycle `03–21` and sampled
+`27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, worlds `5D–C2`, `C4–CE`, `D0–D6`,
+the qualified Ocean Palace `C3` point, the idle Blackbird `CF` cell with live
+confiscation, bounded New Game+ and saved Arena training. Both saves must satisfy
+story, cycle, local-state and vehicle gates; source names, roster, items and stats
+must be representable. Arena consumables are reported losses with bound return
+restoration. A listed counter does not qualify every save or route.
+[World](../implementation/steam-world-validation.md) and
+[late](../implementation/steam-late2-validation.md) evidence supersede the older
+gate matrix's closed world/CF ranges. Persistent experimental profile IDs remain
+for sidecar/report compatibility.
+
+Offline native acceptance on Linux/Proton includes explicit loading, continuation,
+ordinary saves, fresh-process reloads and played returns. The
+[independent review](../implementation/steam-review-validation.md) fixed output-root,
+original-template, name and dry-run checks. The installed
+[E2E run](../implementation/steam-e2e-validation.md) found Arena sidecar capture and
+cross-pair discovery defects; the [follow-up](../implementation/steam-e2e-fix-validation.md)
+fixes both and records fresh native Arena, unchanged-path SNES-hop and completed-source
+New Game+ evidence. Earlier refusals remain in their historical records.
+
+The CLI writes fresh outputs and preserves unselected files, meta/common, Resume,
+default-slot selection and Cloud metadata. It does not install saves or control
+Cloud. Steam remained offline in the native runs, with Cloud enabled; online
+reconciliation, native Windows/Deck import, every story route and whole-payload
+Steam RAM parity remain unverified. Follow the
+[operator procedure](../implementation/operator-guide.md#steam-cli).

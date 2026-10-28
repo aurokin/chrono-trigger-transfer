@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — October 2026
 
-- Add bounded experimental `ds-to-steam` and `steam-to-ds` CLI commands using the
+- Add bounded `ds-to-steam` and `steam-to-ds` CLI commands using the
   owner's hash-pinned build 11890051 executable to derive the cipher in memory.
   Admit bounded early/sampled saves, qualified worlds through D6, Ocean Palace C3,
   the idle Blackbird CF cell, NG+ and Arena training under the documented gates. No Steam
-  support is added to the browser or published 1.0.0 artifacts.
+  support is added to the browser; 1.0.0 artifacts retain their original scope.
 - Create fresh encrypted slot files or template-folder copies, preserving
   `meta.bin`, `common.bin`, Resume and other slots. Add dry runs, JSON gate reports,
   guarded return sidecars, and Windows/Proton/Steam Deck import/recovery guidance.
@@ -15,6 +15,17 @@
   mode; check prospective sidecar collisions on dry runs. Check the original DS
   template's story/vehicle admission before reverse writes and require printable
   ASCII names of at most six characters in both directions.
+
+- Preserve restored Arena consumables when capturing the next played-return
+  sidecar, and ignore automatically discovered SNES/DS sidecars on the Steam hop.
+  Explicit wrong-pair sidecars still refuse; all other binding checks remain.
+- Qualify offline Linux/Proton continuation, save/fresh reload and played returns,
+  including bounded completed-source New Game+ and the two-step SNES route.
+  Online Cloud reconciliation and native Windows/Steam Deck import remain unverified.
+- Simplify Steam internals with unchanged recorded outputs and retain persistent
+  experimental profile IDs for report/sidecar compatibility.
+- The DeSmuME truncated-payload fix, Windows test portability fixes and browser QA
+  fixes preceded `v1.0.0` and are retained here, rather than new 1.1.0 changes.
 
 ## 1.0.0 — October 26, 2026
 

@@ -139,7 +139,7 @@ def test_reverse_refuses_invalid_slot_identity(source_index: int, target_index: 
         (0x436, 255, "HP/MP"),
         (0xB0F, 2, "party"),
         (0xAA9, 8, "Tech counts"),
-        (0x9A1, 0x14, "exclusive inventory"),
+        (0x9A1, 0x2A, "inventory/equipment"),
     ],
 )
 def test_reverse_refuses_unsupported_steam_state(offset: int, value: int, message: str) -> None:
@@ -198,7 +198,7 @@ def test_prison_and_console_history_uses_each_source_without_normalizing(
     assert ds.DsSaveAdapter().parse(output).slots[0].data[0x228 + event] == steam_value
 
 
-@pytest.mark.parametrize("counter", [0x22, 0x28, 0x35, 0x4F, 0x5C, 0xD0])
+@pytest.mark.parametrize("counter", [0x22, 0x28, 0x35, 0x4F, 0x5C, 0xD7])
 def test_script_evidence_does_not_enable_unsampled_counters(counter: int) -> None:
     slot = source_slot()
     slot[0x228] = counter

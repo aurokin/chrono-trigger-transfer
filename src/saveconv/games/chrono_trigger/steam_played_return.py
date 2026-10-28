@@ -36,7 +36,7 @@ from saveconv.games.chrono_trigger.steam_cycle import (
     require_supported_cycle,
 )
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
-from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
+from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values, steam_arena_writes
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
 from saveconv.games.chrono_trigger.steam_masks import PORT_OWNERSHIP, merge_mask
 from saveconv.games.chrono_trigger.steam_sidecar import (
@@ -336,6 +336,12 @@ def _port_latch(write: PatchWrite, captured: int) -> int:
 def _steam_values(
     plan: ConversionPlan, original: bytes, exported: bytes, returning: bytes, template: bytes
 ) -> tuple[ConversionPlan, bytes]:
+    plan = replace(
+        plan,
+        writes=steam_arena_writes(
+            plan.writes, original, SteamPayloadWriter().apply_plan(template, plan)
+        ),
+    )
     original_payload = SteamPayloadAdapter().parse(original)
     target = SteamPayloadAdapter().parse(template)
     fields = {field.path: field for field in target.fields}

@@ -1,11 +1,11 @@
 """Internal reverse transport, subject to the same gates as the forward experiment."""
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanLoss, PlanMeta
 from saveconv.games.chrono_trigger import steam_field
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayload
 from saveconv.games.chrono_trigger.steam_cycle import CYCLE_OWNERSHIP, ending_count, ending_write
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
-from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
+from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, INVENTORY
 from saveconv.games.chrono_trigger.steam_masks import merge_mask
 from saveconv.games.chrono_trigger.steam_story import story_fields
 from saveconv.games.chrono_trigger.steam_tables import ARENA_ITEMS
@@ -30,12 +30,7 @@ def plan_steam_to_ds(
     ):
         raise ValueError("Only nonempty printable ASCII Steam names of at most six characters")
     values = _source_values(source)
-    if any(
-        value in ARENA_ITEMS
-        for path, value in values.items()
-        if path.startswith("native.inventory.") and path.endswith(".item_id")
-    ):
-        raise ValueError("Steam Arena-exclusive inventory is not owned")
+    losses = _omit_arena(values, source.data)
     normalized = steam_field.normalized_values(
         source.data, FORMAT_ID, "ds-raw", source.roster_offset
     )
@@ -65,11 +60,42 @@ def plan_steam_to_ds(
             *writes,
             ending_write(ending_count(source.data, FORMAT_ID, source.roster_offset), "ds-raw"),
         ),
+        losses=losses,
         warnings=(
             "Experimental Steam/DS correspondence; bounded story, cycle and vehicle admission",
             "DS histories, save lineage, opaque flags and unknown locals remain template-owned",
         ),
     )
+
+
+def _omit_arena(values: dict[str, int | str], data: bytes) -> tuple[PlanLoss, ...]:
+    """Validate before omission so an exclusive entry cannot hide malformed counts."""
+    losses: list[PlanLoss] = []
+    for category, start, count in INVENTORY:
+        seen: set[int] = set()
+        for index in range(count):
+            offset = start + 3 * index
+            item = int.from_bytes(data[offset : offset + 2], "little")
+            quantity = data[offset + 2]
+            if item in seen and (item or quantity):
+                raise ValueError("Duplicate Steam inventory entry")
+            seen.add(item)
+            if item not in ARENA_ITEMS:
+                continue
+            if category != "consumable" or not 1 <= quantity <= 99:
+                raise ValueError("Malformed Steam Arena inventory entry")
+            prefix = f"native.inventory.{category}.{index}"
+            values[prefix + ".item_id"] = values[prefix + ".quantity"] = 0
+            losses.append(
+                PlanLoss(
+                    f"native.inventory.arena.{item:04X}",
+                    "lossy",
+                    "Arena consumable omitted from DS; retain the bound Steam return sidecar",
+                    quantity,
+                    0,
+                )
+            )
+    return tuple(losses)
 
 
 def _source_values(source: SteamPayload) -> dict[str, int | str]:

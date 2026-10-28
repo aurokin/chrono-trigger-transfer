@@ -265,7 +265,8 @@ def test_refusal_is_reported_and_writes_no_save(
         slot[0x2129] = 0x80
         slot[0x28] = 1
     elif reason == "item":
-        slot[0xB08:0xB0C] = b"\x14\x40\x01\x00"
+        # A placeholder row stays unowned; Arena consumables now travel as reported losses.
+        slot[0xB08:0xB0C] = b"\x15\x50\x01\x00"
     elif reason == "bad-sidecar":
         sidecar_path_for(inputs.ds).write_text("{}")
     else:

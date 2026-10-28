@@ -115,13 +115,15 @@ refusals, report details and recovery after an interrupted write.
   any other executable is refused. Cipher material is derived in memory and never
   shipped. The browser page continues to support SNES/DS only.
   Steam admission covers first-cycle story counters `03–21` and sampled
-  `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, subject to save-kind, local-state,
-  vehicle, item, stat, roster and name gates on **both** saves. This is a planner
-  boundary, not native qualification of every counter or route. Names must fit
-  the existing individual UTF-8 byte lengths and the admitted ASCII mapping.
-  Unsampled/late states, NG+, unsupported vehicle transitions, active Arena,
-  Arena consumables and unknown local/script state are refused. Arena/history
-  sidecar storage has offline evidence; native Arena return qualification is open.
+  `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, the Ocean Palace point `C3`, a bounded
+  New Game+ start from a completed save, and saved Arena training (its consumables
+  travel as reported losses and return through the sidecar), subject to save-kind,
+  local-state, vehicle, item, stat, roster and name gates on **both** saves. This
+  is a planner boundary, not native qualification of every counter or route. Names
+  must fit the existing individual UTF-8 byte lengths and the admitted ASCII
+  mapping. Other mid/late states, unsupported vehicle transitions, active Arena
+  locations and unknown local/script state are refused; see the
+  [gate matrix](docs/implementation/steam-gates-validation.md).
   [Steam evidence](docs/implementation/steam-cli-validation.md) records limits.
 
 All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "task": "STEAM-LATE2",
   "date": "2026-10-28",
-  "updated_at_utc": "2026-10-28T10:34:55.165544+00:00",
+  "updated_at_utc": "2026-10-28T10:53:49.627256+00:00",
   "checkpoint_commit": "1282a11",
-  "status": "D0-D3 world qualification complete; D4-D5 and CF native work in progress",
+  "status": "D0-D5 world qualification complete; CF native recovery in progress",
   "input_manifest": {
     "archive_hashes_verified": 44,
     "natural_steam_hashes_verified": 36,
@@ -1272,13 +1272,13 @@
     },
     {
       "counter": "D4",
-      "ordinary_world": "closed",
+      "ordinary_world": "admitted subject to all independent guards",
       "field": "closed",
       "native_every_counter": false
     },
     {
       "counter": "D5",
-      "ordinary_world": "closed",
+      "ordinary_world": "admitted subject to all independent guards",
       "field": "closed",
       "native_every_counter": false
     },
@@ -1305,7 +1305,13 @@
     {
       "range": "D4-D5",
       "kind": "ordinary world",
-      "decision": "closed pending native completion"
+      "decision": "open",
+      "criteria": {
+        "all_valid_available_inputs": true,
+        "native_consumer_each_direction": true,
+        "save_fresh_reload_each_direction": true,
+        "exact_and_played_bound_returns": true
+      }
     },
     {
       "range": "CF",
@@ -1884,9 +1890,22 @@
           "dactyl.flags": 128,
           "epoch.location": 496
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 105
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "0d713a8ec21030d463e2d9bed404f8ff8ab51a8e51762647308f4c8a13071295",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 625,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
       },
       {
         "direction": "steam-to-ds",
@@ -1920,9 +1939,23 @@
           "dactyl.flags": 128,
           "epoch.location": 496
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 105
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1599,
+          "arena_omitted_bound_sidecar": 2
+        },
+        "output_sha256": "01ff65ec5b2b91b25b9f16c7e3a8aa067cca3437171ec49dc8a96799a22fbb5f",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 904,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
       },
       {
         "direction": "steam-to-ds",
@@ -1956,9 +1989,22 @@
           "dactyl.flags": 128,
           "epoch.location": 497
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 105
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "40560bd77569a0ba5509eae4d775fd5fc9b168c0ec3d34285f2123f8fffa4a00",
+        "writes": 1602,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 625,
+          "unowned_preserved": 8030,
+          "unclassified": 0
+        },
+        "attempts": 1
       },
       {
         "direction": "steam-to-ds",
@@ -2176,9 +2222,22 @@
           "dactyl.flags": 128,
           "epoch.location": 496
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 80
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "300627e71cc9cc0cc24fb4c528e78575f88cea8baa994f16c6914e84b2fd9e4f",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 573,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
       },
       {
         "direction": "ds-to-steam",
@@ -2212,9 +2271,22 @@
           "dactyl.flags": 128,
           "epoch.location": 502
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 80
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "bb4baa69449aa1524a68311e7a7ebe05dcc6cd1195c517e973b15614cc804586",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 571,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
       },
       {
         "direction": "ds-to-steam",
@@ -2248,9 +2320,22 @@
           "dactyl.flags": 128,
           "epoch.location": 502
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 80
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "9852262679a1abff1c5f3af3d778a2ad535db33d9b5cea70b63b64e47bbb2afe",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 573,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
       },
       {
         "direction": "ds-to-steam",
@@ -2284,9 +2369,22 @@
           "dactyl.flags": 128,
           "epoch.location": 502
         },
-        "status": "refused",
-        "reason": "Steam experiment requires early first-cycle or sampled campaign state",
-        "attempts": 80
+        "status": "pass",
+        "counterpart_comparisons": {
+          "exact_counterpart": 1601
+        },
+        "output_sha256": "db34cd0fc149bf165e2042a9fe1e10b01a5f6880e3eb4161238933df07562f25",
+        "writes": 1603,
+        "exact_sidecar_roundtrip": true,
+        "synthetic_elapsed_played_return": true,
+        "unowned_exact": true,
+        "selected_slot_only": true,
+        "classified_residuals": {
+          "source_owned_transported": 547,
+          "unowned_preserved": 5760,
+          "unclassified": 0
+        },
+        "attempts": 1
       }
     ],
     "archives_hash_verified": 44,
@@ -2620,6 +2718,24 @@
       "release_cases_passed": 1040,
       "release_passed": true,
       "release_complete": true
+    },
+    "d4_checkpoint": {
+      "checks": {
+        "ruff": 0,
+        "types": 0,
+        "complexity": 0,
+        "private": 0,
+        "absent": 0,
+        "release": 0
+      },
+      "private_passed": 4589,
+      "private_skipped": 5,
+      "absent_passed": 3280,
+      "absent_skipped": 1314,
+      "coverage_percent": 100,
+      "release_cases_passed": 1040,
+      "release_passed": true,
+      "release_complete": true
     }
   },
   "cleanup": {
@@ -2630,9 +2746,92 @@
     "cloud_on": true
   },
   "not_verified": [
-    "CF both-direction recovery/native gate; D4/D5 both-direction helper/save/fresh reload not yet finished",
+    "CF both-direction recovery/native gate not yet finished",
     "Every individual counter/route, broad field locals, unknown vehicle transitions",
     "Independent natural Steam late campaign, Windows/Deck, online Cloud reconciliation"
   ],
-  "publication": "Derived code, tests, offsets, hashes and provenance only. No game bytes, raw saves or cipher material tracked; no push/tag/publish/deploy."
+  "publication": "Derived code, tests, offsets, hashes and provenance only. No game bytes, raw saves or cipher material tracked; no push/tag/publish/deploy.",
+  "d4_d5_native": {
+    "steam_to_ds": {
+      "source": "28_thefatedhour.bin",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-from-steam.sav",
+        "sha256": "6c1ac69dd1338561d206b780dd7bfe4a83ff3622cdec2e9aa130ac7e4d014a62"
+      },
+      "consumer": "First Death Peak helper transforms to shelter tree; event7C 0A -> 0E, counterD5 retained",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds/screenshots/0034-game-261028-044921.png",
+        "sha256": "2a93fe4df7b4dc8c72e1c6cd502758d14c8f4232f50d5736c7ddcc2a240a11ed"
+      },
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds/frozen/death-peak-tree-world.sav",
+        "sha256": "a775e24c23ec7d7c91abb8995dcb3f21ba0b6d2b56e08a3e5bd0f9142f0d37e2"
+      },
+      "fresh_comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-ds-fresh/comparisons/boot-1-vs-a775e24c23ec-slot1.json",
+        "sha256": "f3538c429fd45eee481b6fd3e1f13a83906be82bd671e37a70a16110a5d94a3d"
+      },
+      "classification": "Every compared region exact except eight established opaque character clears"
+    },
+    "ds_to_steam": {
+      "source": "m15-d4-death-peak-restocked-ready",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-from-ds.bin",
+        "sha256": "8792e7c236487afbe9c0402c9e2be5fd0f4f128b8ecd4a57d8cb410a9d8c8592"
+      },
+      "consumer": "Same first Death Peak helper; event7C 03 -> 07, counterD4 retained",
+      "consumer_screenshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-after-white.png",
+        "sha256": "4ba9fe8517b2e69150733c957afb5909149df5e8594d90b85cbbc1c1d86be315"
+      },
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-late2/snapshots/d4-helper-steam-saved.tar.gz",
+        "sha256": "7667a501a274ad12d648907abc1c2d84152b9cf51eceec439b22192581dae40c"
+      },
+      "saved_counter": "D4",
+      "saved_map": "1F2",
+      "fresh_screenshots": [
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-list.png",
+          "sha256": "17827bc902bc4a947a6e679de082ab33640a6cfd52f0fdc7ebfdba91f1491788"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-confirm.png",
+          "sha256": "13272c1696d2a8c7e28c8094bcc9993535ef64a1fa7083d441ef57dd93c94771"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-world.png",
+          "sha256": "a5e72197fd01f76b3ea6682891ff50f8532f02aae0470dd484c7c02067bda7db"
+        },
+        {
+          "path": "local-data/runtime-probe/pending-20261025/steam-late2/d4-fresh-identity.png",
+          "sha256": "fd182ea6bda3c1dc9c221861f901ba600261979169b12c7301a0c60396dd9bce"
+        }
+      ],
+      "fresh_pid": 949461,
+      "explicit_manual_slot": 1
+    },
+    "played_returns": [
+      {
+        "direction": "ds-to-steam",
+        "original_sha256": "a5ba5670ff510b76853960f96a96a22a207268b275900f1e2c4fd2b43d787a7b",
+        "played_sha256": "c8eb3500063d85f879da94fafc34ffe24fde6e6be018e659b9a32a4ca2d26d46",
+        "output_sha256": "736d7c80d4169d703f1afa85f9711c05f3fbe22ad21b215f399460aa6fe89d4c",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": []
+      },
+      {
+        "direction": "steam-to-ds",
+        "original_sha256": "45749872a50bc01dc0cf072bcb19c6ed94f25594f5c38bfe2516e191cdb53427",
+        "played_sha256": "70843d6fceba441df1bf37d0c70ae8a1d7e151aa8f4e096dbb33871fb47d9047",
+        "output_sha256": "56f300aca93af65d8e8d19766a81f26ff9356b07be3dd89fbf6873e807588fe8",
+        "comparison": {
+          "exact_counterpart": 1601
+        },
+        "overrides": []
+      }
+    ]
+  }
 }

@@ -41,6 +41,8 @@ from saveconv.games.chrono_trigger.steam_vehicles import VEHICLE_FIELDS
         0xD1,
         0xD2,
         0xD3,
+        0xD4,
+        0xD5,
         0xD6,
     ],
 )
@@ -103,7 +105,7 @@ def test_mid_world_keeps_unsupported_vehicle_transitions_refused() -> None:
         convert_ds_to_steam(source(slot), template())
 
 
-@pytest.mark.parametrize("counter", [0xC3, 0xCF, 0xD4, 0xD5, 0xD7])
+@pytest.mark.parametrize("counter", [0xC3, 0xCF, 0xD7])
 def test_unqualified_world_sources_and_steam_templates_refuse(counter: int) -> None:
     slot = source_slot()
     slot[0x228] = counter

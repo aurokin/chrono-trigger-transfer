@@ -113,7 +113,7 @@ def _add_steam_commands(
     handlers: Mapping[str, Callable[[argparse.Namespace], int]],
 ) -> None:
     for command in ("ds-to-steam", "steam-to-ds"):
-        parser = add_parser(command, help="Bounded experimental DS/Steam conversion.")
+        parser = add_parser(command, help="Bounded DS/Steam conversion.")
         to_steam = command == "ds-to-steam"
         parser.add_argument("--ds" if to_steam else "--ds-template", required=True)
         parser.add_argument("--ds-slot", type=int, choices=(1, 2, 3), required=True)

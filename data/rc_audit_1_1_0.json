@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "task": "RCA2",
+  "date": "2026-10-28",
+  "base_commit": "29ba86967606bdbc399252632c3658583c9358b7",
+  "branch": "t3/review-runtime-probe-rca2",
+  "release_version": "1.1.0",
+  "status": "Local release candidate prepared and audited; no blocker found in scope; owner release decision pending.",
+  "release_blockers": [],
+  "changes": [
+    "Package version/lock, CLI help, browser engine defaults and declared release version; package __version__ and CLI --version continue to read installed metadata.",
+    "CHANGELOG 1.1.0, release notes, README, operator guide, INDEX and project status updated to bounded Steam CLI scope and explicit M40 limits.",
+    "No converter admission, ownership or sidecar behavior changed. No tests added for metadata/prose/help edits. No designer-owned assets or lead-owned plans edited."
+  ],
+  "findings": [
+    {
+      "id": "RCA2-1",
+      "severity": "P3",
+      "status": "fixed",
+      "summary": "Version/scope drift in current release documentation; Steam native/CLI evidence supersedes pre-M38A status.",
+      "evidence": [
+        "pyproject.toml",
+        "uv.lock",
+        "README.md",
+        "docs/overview/project-status.md",
+        "docs/release-notes-1.1.0.md"
+      ]
+    },
+    {
+      "id": "RCA2-2",
+      "severity": "P3",
+      "status": "designer_followup",
+      "summary": "Reserved browser static/mock version declarations remain 1.0.0; engine defaults and generated manifest are 1.1.0.",
+      "locations": [
+        "web/index.html:264",
+        "web/help.html:191",
+        "web/mock-engine.js:229"
+      ],
+      "reason": "Brief explicitly forbids edits to designer-owned files; coordinate before any browser 1.1.0 deployment. CLI artifact unaffected."
+    },
+    {
+      "id": "RCA2-3",
+      "severity": "P3",
+      "status": "unresolved_external_availability",
+      "summary": "Historical Steam guide HEAD 404; 19 access/server refusals and 4 network failures remain unverified. Private CI URL unauthenticated 404 is explained by authenticated success.",
+      "evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/http-results.json"
+    }
+  ],
+  "history_qualification": {
+    "retained_not_new_in_1_1_0": [
+      "DeSmuME truncated-payload fix",
+      "Windows test portability fixes",
+      "Browser QA fixes"
+    ],
+    "basis": "All relevant fixes precede v1.0.0 (9ff9a70); git log and cleanup3/browser QA/release-readiness records reviewed."
+  },
+  "install_audit": {
+    "identity": {
+      "module_path": "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/lib/python3.13/site-packages/saveconv/__init__.py",
+      "version": "1.1.0",
+      "dependencies": null
+    },
+    "venv": "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u",
+    "working_directory": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final",
+    "commands": [
+      {
+        "name": "venv",
+        "argv": [
+          "uv",
+          "venv",
+          "--python",
+          "3.13",
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "install",
+        "argv": [
+          "uv",
+          "pip",
+          "install",
+          "--python",
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/python",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/dist/saveconv-1.1.0-py3-none-any.whl"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "version",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "--version"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "help",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "ds-to-steam-help",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "steam-to-ds-help",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "steam-to-ds",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "snes-to-ds-help",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "snes-to-ds",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "ds-to-snes-help",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-snes",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "auto-snes-to-ds-help",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "auto-snes-to-ds",
+          "--help"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "identity",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/python",
+          "-I",
+          "-c",
+          "import saveconv,importlib.metadata,json;print(json.dumps(dict(module_path=saveconv.__file__,version=saveconv.__version__,dependencies=importlib.metadata.requires('saveconv'))))"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "snes-to-ds",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "snes-to-ds",
+          "--snes",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/forward.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/snes-to-ds.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "ds-to-snes",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-snes",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "--ds-slot",
+          "1",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/reverse.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/ds-to-snes.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "native-dry",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/save_01.bin",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--dry-run",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/dry.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "native-forward",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/save_01.bin",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/export/save_01.bin",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/forward.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "native-ds-return",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "steam-to-ds",
+          "--steam",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/export/save_01.bin",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/returned.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/ds-return.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "native-reverse",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "steam-to-ds",
+          "--steam",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/save_01.bin",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/reverse.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/reverse.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "native-steam-return",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/reverse.sav",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/save_01.bin",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/steam-return.bin",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/steam-return.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "archive-dry",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/save_01.bin",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--dry-run",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/dry.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "archive-forward",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/save_01.bin",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/export/save_01.bin",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/forward.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "archive-ds-return",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "steam-to-ds",
+          "--steam",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/export/save_01.bin",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/returned.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/ds-return.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "archive-reverse",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "steam-to-ds",
+          "--steam",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/save_01.bin",
+          "--ds-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/reverse.sav",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/reverse.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "archive-steam-return",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/reverse.sav",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/save_01.bin",
+          "--ds-slot",
+          "1",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/steam-return.bin",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/archive/steam-return.report.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "unknown-executable",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/ct-convert",
+          "ds-to-steam",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav",
+          "--ds-slot",
+          "1",
+          "--steam-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/native/save_01.bin",
+          "--steam-slot",
+          "2",
+          "--steam-exe",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/unknown.exe",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/refused.bin",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/unknown.report.json"
+        ],
+        "exit_code": 2,
+        "expected_exit_code": 2
+      },
+      {
+        "name": "release",
+        "argv": [
+          "/private/var/folders/6s/7g8ss_cx083cc87prf83z2yw0000gn/T/ct-rca2-20261028-venv-wpd5050u/bin/python",
+          "-I",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--data",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/sdist/saveconv-1.1.0/data",
+          "--local-data",
+          "/Users/auro/code/chrono_trigger_transfer/local-data",
+          "--output",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install-final/installed-release.json"
+        ],
+        "exit_code": 0,
+        "expected_exit_code": 0
+      }
+    ],
+    "inputs": {
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/roms/chrono-trigger/steam-pc/Chrono Trigger.exe": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/ds-runtime/post-organ-game-saved.sav": "723e04e62d862559b8591d9aa6d0338bc9364f62ad9a55a071912a45a9be6650",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/steam-m38d/steam-source.bin": "6542d9789335528827c75276573ce2c2f298e1c15c1396b73ed35418bd69dc74",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/agent-ingest/claude-findings/saves/steam/04_homecoming.bin": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a"
+    },
+    "inputs_unchanged": true,
+    "steam_roundtrips": [
+      {
+        "kind": "native",
+        "ds_file_exact": true,
+        "encrypted_steam_file_exact": true,
+        "source_sha256": "6542d9789335528827c75276573ce2c2f298e1c15c1396b73ed35418bd69dc74"
+      },
+      {
+        "kind": "archive",
+        "ds_file_exact": true,
+        "encrypted_steam_file_exact": true,
+        "source_sha256": "15a5f96e14269e0d0ab62741b924c1cb215e09dcdf3910a1d44e8c1dcf91c85a"
+      }
+    ],
+    "unknown_executable_refuses_without_output": true,
+    "release": {
+      "passed": true,
+      "complete": true,
+      "totals": {
+        "manifests": {
+          "pass": 58,
+          "fail": 0,
+          "unavailable": 0
+        },
+        "cases": {
+          "pass": 1040,
+          "fail": 0,
+          "unavailable": 0
+        }
+      }
+    }
+  },
+  "output_invariants": [
+    {
+      "output": "forward.sav",
+      "checksum_valid": true,
+      "unselected_slots_exact": true,
+      "size_unchanged": true
+    },
+    {
+      "output": "reverse.srm",
+      "checksum_valid": true,
+      "unselected_slots_exact": true,
+      "size_unchanged": true
+    },
+    {
+      "output": "native/export/save_01.bin",
+      "unowned_payload_bytes_exact": true,
+      "header_and_padding_exact": true,
+      "changed_bytes": 8,
+      "explicit_write_bytes": 2122
+    },
+    {
+      "output": "native/reverse.sav",
+      "checksum_valid": true,
+      "unselected_slots_exact": true,
+      "unowned_payload_bytes_exact": true,
+      "changed_bytes": 86,
+      "explicit_write_bytes_including_checksum": 2214
+    },
+    {
+      "output": "archive/export/save_01.bin",
+      "unowned_payload_bytes_exact": true,
+      "header_and_padding_exact": true,
+      "changed_bytes": 201,
+      "explicit_write_bytes": 2122
+    },
+    {
+      "output": "archive/reverse.sav",
+      "checksum_valid": true,
+      "unselected_slots_exact": true,
+      "unowned_payload_bytes_exact": true,
+      "changed_bytes": 279,
+      "explicit_write_bytes_including_checksum": 2214
+    }
+  ],
+  "packaging": {
+    "build_command": "uv build --out-dir /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/dist",
+    "wheel": {
+      "filename": "saveconv-1.1.0-py3-none-any.whl",
+      "sha256": "b0d4e1636bc75828d4078eef44cf3384b2f5171ce4b0fa90aadc076b1c222d30",
+      "size_bytes": 402607,
+      "file_count": 157,
+      "all_contents_utf8": true,
+      "prohibited_members": [],
+      "account_identifier_hits": 0,
+      "private_cipher_material_hits": 0,
+      "checkout_contents_match": true
+    },
+    "sdist": {
+      "filename": "saveconv-1.1.0.tar.gz",
+      "hash_and_inventory": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/artifact-results.json",
+      "note": "Final archive includes this record; hash retained privately to avoid self-reference."
+    },
+    "metadata": {
+      "version": "1.1.0",
+      "python_requirement": ">=3.13",
+      "license": "MIT",
+      "runtime_dependencies": []
+    },
+    "browser_manifest": {
+      "wheel": "saveconv-1.1.0-py3-none-any.whl",
+      "sha256": "b0d4e1636bc75828d4078eef44cf3384b2f5171ce4b0fa90aadc076b1c222d30"
+    },
+    "cipher_review": "Hash-pinned caller executable supplies P/S/seed/mask in memory; no bundled key/table constants or executable resource. All artifact members scanned for those materials as bytes, hex and escaped byte text without recording material.",
+    "inspection": [
+      "All regular members UTF-8 source/text/JSON/metadata; no prohibited extensions, binary executable magic, archive symlinks or local-data members.",
+      "Runtime wheel members and sdist files match the checkout; MIT license, Python >=3.13, entry point and zero runtime dependencies verified.",
+      "Known executable-derived P/S/seed/mask scanned as raw bytes, hex and escaped byte text; zero hits, no material printed or recorded.",
+      "No numeric Steam userdata account paths; all data JSON scanned for long hex/byte arrays, zero candidates; curated script findings/maps distinguished from private decoded dumps.",
+      "Full script/assets/disassembly remain private; checked larger curated Steam early/extras/late/tables records, whose contents are derived offsets, masks, hashes, comparisons and formulas."
+    ]
+  },
+  "verification": {
+    "ruff": {
+      "command": "uv run ruff check src tests docs",
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/ruff.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "basedpyright": {
+      "command": "uv run basedpyright",
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/basedpyright.log",
+      "log_sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+    },
+    "xenon": {
+      "command": "uv run xenon --max-absolute C --max-modules B --max-average A src tests",
+      "exit_code": 0,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/xenon.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "private_pytest": {
+      "command": "SAVECONV_LOCAL_DATA=/Users/auro/code/chrono_trigger_transfer/local-data uv run pytest -q",
+      "exit_code": 0,
+      "passed": 4631,
+      "skipped": 5,
+      "statement_and_branch_coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/pytest-private.log",
+      "log_sha256": "e32e7e1ca493ccace30e72edda5c4f41298abc4174ab6056693c1058ef22d549"
+    },
+    "no_private_pytest": {
+      "command": "SAVECONV_LOCAL_DATA=/nonexistent uv run pytest -q",
+      "exit_code": 0,
+      "passed": 3322,
+      "skipped": 1314,
+      "statement_and_branch_coverage_percent": 100,
+      "log": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/pytest-no-private.log",
+      "log_sha256": "1cac12c61733f9a55f3d069b61ebba4a4ba5d5125c8900122e50e5acedb38371"
+    }
+  },
+  "release_check_scope": "Frozen SNES/DS catalog only; Steam separately established by private installed replay and cited prior native acceptance.",
+  "links": {
+    "source_documents": 192,
+    "relative_links_checked": 1898,
+    "broken_local_links": 0,
+    "private_target_links": 2,
+    "external_unique_urls": 120,
+    "external_head_counts": {
+      "access_or_method_refused": 19,
+      "local preview example; not requested": 1,
+      "not_found": 2,
+      "reachable": 94,
+      "unverified_network_error": 4
+    },
+    "method": "Markdown inline/reference/autolinks, existing local paths and GitHub-style ATX heading/explicit HTML anchors; archives excluded as source documents, retained as targets; fenced code ignored. Ignored local-data targets resolved against the main checkout private-data root.",
+    "external_method": "HEAD only, no response bodies, authentication or downloads; HTTP status only, external fragments not checked.",
+    "details": [
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/link-results.json",
+      "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/http-results.json"
+    ]
+  },
+  "historical_ci_read_only": {
+    "conclusion": "success",
+    "head_sha": "f8c1db8b775f147bbd7fa9329a93425681cae291",
+    "id": 40270190399,
+    "status": "completed"
+  },
+  "prior_native_evidence": [
+    "docs/implementation/steam-review-validation.md",
+    "docs/implementation/steam-world-validation.md",
+    "docs/implementation/steam-late2-validation.md",
+    "docs/implementation/steam-e2e-validation.md",
+    "docs/implementation/steam-e2e-fix-validation.md",
+    "docs/implementation/cleanup4-validation.md"
+  ],
+  "lead_followups": [
+    "Review/reconcile the 1.1.0 candidate and make the release decision; no tag, push or publication performed.",
+    "Coordinate designer-owned static/mock browser version labels before any 1.1.0 browser deployment; deployed 1.0.0 site was not changed.",
+    "Update plans/handoff.md and plans/project-completion.md (lead-owned); retain M40 online Cloud and Windows/Deck limits."
+  ],
+  "not_verified": [
+    "Fresh native gameplay, emulator load/play/save/reload or new Steam native acceptance",
+    "Online Steam Cloud reconciliation/conflicts and native Windows or Steam Deck import",
+    "New cross-platform CI for this candidate",
+    "Browser runtime/live-site parity, physical devices, Safari app and spoken screen-reader output",
+    "Every story route/counter, whole-Steam-RAM parity and complete loss restoration across three platforms",
+    "External URL content/fragments and inaccessible/network-failed sources",
+    "Publication, pushing, tagging or deployment"
+  ],
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2",
+  "audit_scripts": [
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/install_final.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/artifact_checks.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/verify_outputs.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/link_check.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/http_links.py",
+    "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/pending-20261025/rca2/write_record.py"
+  ]
+}

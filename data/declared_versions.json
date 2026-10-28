@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "date": "2026-10-27",
-  "scope": "Game and emulator versions covered by release evidence (M10, M32, M33 and M36). The converter reads saves and, for the bounded experimental Steam CLI commands, the user's own pinned Chrono Trigger.exe for in-memory save cipher derivation (process.md, Inputs) and cannot authenticate a ROM region. SNES encoding must be chosen explicitly; omission assumes USA with a warning. Other revisions and ROM hacks remain unverified.",
+  "date": "2026-10-28",
+  "scope": "Game and emulator versions covered by release evidence (M10, M32, M33, M36 and bounded Steam M37–M41 evidence). The converter reads saves and, for the bounded Steam CLI commands, the user's own pinned Chrono Trigger.exe for in-memory save cipher derivation (process.md, Inputs) and cannot authenticate a ROM region. SNES encoding must be chosen explicitly; omission assumes USA with a warning. Other revisions and ROM hacks remain unverified.",
   "games": [
     {
       "platform": "snes",
@@ -49,7 +49,7 @@
       "build_id": "11890051",
       "sha256": "8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7",
       "selection": "--steam-exe PATH (required; other executable hashes refused)",
-      "scope": "Experimental CLI only: existing manual slots; counters 03..21 and sampled 27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C; worlds 5D..C2, C4..CE and D0..D6; bounded C3 Ocean Palace and CF Blackbird cell points, NG+ and Arena training, subject to all planner gates. Native acceptance is bounded by the cited evidence; no browser or Cloud installer.",
+      "scope": "1.1.0 CLI only: existing manual slots; counters 03..21 and sampled 27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C; worlds 5D..C2, C4..CE and D0..D6; bounded C3 Ocean Palace and CF Blackbird cell points, NG+ and Arena training, subject to all planner gates. Native acceptance is bounded by the cited evidence; no browser or Cloud installer.",
       "evidence": "data/steam_review.json (current scope; links CLI, gates, world and late evidence)"
     }
   ],
@@ -87,5 +87,6 @@
     "data/ds_japan_validation.json (M33 relocated ROM evidence, bilingual native corpus, differential, load and Japanese-name gameplay)",
     "data/snes_japan_validation.json (M36 Japanese SFC codec, explicit version policy, ROM spans/tables, native corpus and continuation)",
     "data/steam_cli.json (M41 bounded CLI wiring and generated/private offline replay; no new native or Cloud qualification)"
-  ]
+  ],
+  "release_version": "1.1.0"
 }

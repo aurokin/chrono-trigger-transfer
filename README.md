@@ -1,7 +1,8 @@
 # Chrono Trigger Save Transport
 
 Continue a Chrono Trigger playthrough between SNES and Nintendo DS, in either
-direction. The default campaign profiles transfer the source's story, location,
+direction, or between DS and the pinned Steam PC build through the bounded CLI.
+The default campaign profiles transfer the source's story, location,
 party, characters, techniques, equipment and shared inventory into **one slot** of
 an existing destination save. Other slots and unowned bytes stay unchanged.
 Keep your originals; the inputs are never modified.
@@ -12,23 +13,23 @@ your computer.
 
 ## Install
 
-Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save. The experimental Steam commands
-also require your own pinned `Chrono Trigger.exe` (build 11890051).
+Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.
+The Steam commands also require your own pinned `Chrono Trigger.exe` (build 11890051).
 Supply your own battery saves; saves, ROMs and emulator states are not distributed.
-Version **1.0.0** (October 26, 2026). Download the wheel attached to the `v1.0.0`
-GitHub release (or build it from a checkout, below) and install it:
+Version **1.1.0 release candidate** (October 2026), prepared for local review;
+publication is pending the owner's decision. Build a wheel with `uv build` and install it:
 
 ```sh
 python3.13 -m venv .venv
 . .venv/bin/activate
-python -m pip install /path/to/saveconv-1.0.0-py3-none-any.whl
+python -m pip install /path/to/saveconv-1.1.0-py3-none-any.whl
 ct-convert --version
 ```
 
 On Windows, create the environment with `py -3.13 -m venv .venv` and activate it
 with `.venv\Scripts\Activate.ps1` in PowerShell. To build from a checkout instead,
 install `uv`, run `uv build`, then install the wheel from `dist/`. For an isolated
-CLI install with `uv`, use `uv tool install /path/to/saveconv-1.0.0-py3-none-any.whl`.
+CLI install with `uv`, use `uv tool install /path/to/saveconv-1.1.0-py3-none-any.whl`.
 
 ## Convert a save
 
@@ -108,9 +109,9 @@ refusals, report details and recovery after an interrupted write.
 - To keep the destination's story and move player state instead, choose
   `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
   Automatic template selection needs a separate local save catalog.
-- **Steam (PC), build 11890051:** bounded experimental **CLI** commands
-  `ds-to-steam` and `steam-to-ds` are available from a current source checkout;
-  they are not in the published 1.0.0 wheel. Supply your own `Chrono Trigger.exe`
+- **Steam (PC), build 11890051:** bounded **CLI** commands
+  `ds-to-steam` and `steam-to-ds` are included in the 1.1.0 candidate.
+  Supply your own `Chrono Trigger.exe`
   with SHA-256 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`;
   any other executable is refused. Cipher material is derived in memory and never
   shipped. The browser page continues to support SNES/DS only.
@@ -133,13 +134,14 @@ refusals, report details and recovery after an interrupted write.
 
 All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes
 native paired saves, automated load/save/reload and targeted play, including the
-ending and DS-only return trips. The [release notes](docs/release-notes-1.0.0.md)
+ending and DS-only return trips. The [1.1.0 release notes](docs/release-notes-1.1.0.md)
 state the evidence and remaining gaps; the [project status](docs/overview/project-status.md)
 and [documentation index](docs/INDEX.md) link the detailed records.
 
-## Experimental Steam CLI
+<a id="experimental-steam-cli"></a>
+## Steam CLI
 
-Build and install the current checkout (`uv build`, then install its wheel) or
+Install the 1.1.0 wheel built from this checkout (`uv build`) or
 run `uv run ct-convert` directly. Work from **backups outside the live Steam save
 folder**, with the game closed. Choose an already populated manual slot; use
 slots 1 or 2 for the natively established import procedure.

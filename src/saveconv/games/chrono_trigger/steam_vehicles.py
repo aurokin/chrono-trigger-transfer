@@ -1,8 +1,9 @@
 """Serializer-backed packed vehicle correspondence with bounded Epoch admission.
 
 DS alignment differs: Steam 1E1F is the selector, 1E20 is Epoch X. Storage and
-sampled engine consumers are established (data/steam_extras.json); converted
-native acceptance and all transition/Dactyl consumers remain unverified.
+sampled engine consumers are established (data/steam_extras.json). Bounded D5
+Epoch consumers passed natively (data/steam_archive_native.json); transitions
+and active Dactyl consumers remain unverified.
 """
 
 # name -> (DS slot offset, unshifted Steam offset, width)
@@ -38,9 +39,16 @@ def require_supported(values: dict[str, int], map_id: int) -> None:
     Only present/wings/aboard/member-count flags and shared location IDs qualify.
     """
     if values["state"] not in (0, 2) or values["previous_state"] not in (0, 2):
-        raise ValueError("Vehicle transition or Dactyl state is not owned")
+        raise ValueError(
+            "Vehicle transition or Dactyl state is not owned "
+            f"(state {values['state']}; previous {values['previous_state']})"
+        )
     if values["selector"] not in (0, 2) or values["epoch.flags"] & ~0xE3:
-        raise ValueError("Vehicle selector or Epoch transition flags are not owned")
+        raise ValueError(
+            "Vehicle selector or Epoch transition flags are not owned "
+            f"(selector {values['selector']}; flags {values['epoch.flags']:02X}; "
+            f"unowned mask {values['epoch.flags'] & ~0xE3:02X})"
+        )
     if values["dactyl.flags"] not in (0, 0x80) or values["unused.flags"]:
         raise ValueError("Vehicle Dactyl/unused flags are not owned")
     if values["unused.x"] or values["unused.y"]:

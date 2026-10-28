@@ -51,6 +51,12 @@ def _paths(args: argparse.Namespace) -> _Paths:
     steam = Path(args.steam_template if to_steam else args.steam)
     filename = slot_filename(args.steam_slot - 1)
     slot = steam / filename if steam.is_dir() else steam
+    if slot.name == "save_03.bin":
+        raise SaveconvError(
+            "save_03.bin is the Resume slot and cannot be selected. "
+            "Choose a populated manual slot: "
+            "1/2 use save_00.bin/save_01.bin; manual slot 4 uses save_20.bin"
+        )
     if slot.name != filename:
         raise SaveconvError(f"--steam-slot {args.steam_slot} requires {filename}, not {slot.name}")
     output = None if args.out is None else Path(args.out)
@@ -144,7 +150,8 @@ def _attempt(
     paths: _Paths,
     ds_raw: bytes,
     steam_raw: bytes,
-) -> tuple[ConversionPlan, SteamExecution | None, bytes | None]:
+) -> tuple[ConversionPlan, SteamExecution | None, bytes | None, str | None]:
+    ignored = None
     try:
         cipher = SteamCipher.from_executable(paths.executable)
         sidecar = (
@@ -152,10 +159,22 @@ def _attempt(
             if paths.sidecars.input_path is None
             else parse_sidecar_document(read_json(paths.sidecars.input_path))
         )
+        if sidecar is not None and paths.sidecars.input_origin == "discovered":
+            formats = {sidecar.export.source_format, sidecar.export.target_format}
+            if formats != {"ds-raw", FORMAT_ID}:
+                ignored = (
+                    "Sidecar belongs to a different platform pair; ignored for this DS/Steam hop"
+                )
+                sidecar = None
         execution, output = _convert(args, paths, cipher, ds_raw, steam_raw, sidecar)
-        return execution.plan, execution, output
+        if ignored is not None:
+            execution = replace(
+                execution,
+                plan=replace(execution.plan, warnings=(*execution.plan.warnings, ignored)),
+            )
+        return execution.plan, execution, output, ignored
     except (OSError, ValueError, SaveconvError) as exc:
-        return _blocked(args, paths, str(exc)), None, None
+        return _blocked(args, paths, str(exc)), None, None, ignored
 
 
 def _report(
@@ -168,6 +187,7 @@ def _report(
     steam_raw: bytes,
     *,
     folder_output: bool,
+    sidecar_ignored: str | None,
 ) -> ConversionReport:
     source_path, template_path = (
         (paths.ds, paths.slot) if paths.to_steam else (paths.slot, paths.ds)
@@ -187,8 +207,11 @@ def _report(
             sidecar_input={
                 "path": str(paths.sidecars.input_path),
                 "origin": paths.sidecars.input_origin,
-                "status": "applied" if execution is not None else "ignored",
-                "reason": None if execution is not None else plan.issues[0].message,
+                "status": "applied"
+                if execution is not None and sidecar_ignored is None
+                else "ignored",
+                "reason": sidecar_ignored
+                or (None if execution is not None else plan.issues[0].message),
             },
         )
     if not args.dry_run and output is not None:
@@ -249,9 +272,17 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
     """Validate the complete prospective output, including sidecar, on dry runs."""
     members = folder_snapshot(paths.steam) if paths.to_steam and paths.steam.is_dir() else None
     ds_raw, steam_raw = paths.ds.read_bytes(), paths.slot.read_bytes()
-    plan, execution, output = _attempt(args, paths, ds_raw, steam_raw)
+    plan, execution, output, ignored = _attempt(args, paths, ds_raw, steam_raw)
     report = _report(
-        args, paths, plan, execution, output, ds_raw, steam_raw, folder_output=members is not None
+        args,
+        paths,
+        plan,
+        execution,
+        output,
+        ds_raw,
+        steam_raw,
+        folder_output=members is not None,
+        sidecar_ignored=ignored,
     )
     _write(args, paths, report, execution, output, members)
     if output is None:

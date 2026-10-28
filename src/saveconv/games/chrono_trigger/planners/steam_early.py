@@ -369,7 +369,8 @@ def plan_ds_to_steam(
         writes=(*_writes(fields, values), ending_write(endings, FORMAT_ID, template.roster_offset)),
         losses=_arena_losses(slot),
         warnings=(
-            "Experimental DS/Steam: sampled fields, qualified worlds, C3 and NG+ only",
+            "Experimental DS/Steam: sampled fields, qualified worlds, C3, bounded CF cell, "
+            "NG+ and saved Arena training; all independent admission guards still apply",
             "Completed D6 field admission qualifies title NG+ startup; world D6 is separate",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
             "Save lineage, histories, unknown locals and clear-save generation stay template-owned",

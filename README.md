@@ -174,8 +174,11 @@ backups and recovery. The CLI creates outputs; it does not install them or contr
 Steam Cloud. Online reconciliation and native Windows/Deck acceptance remain
 unverified. SNES ↔ Steam uses **two steps through a real DS template** with the
 existing SNES ↔ DS commands; there is no direct command or fabricated DS template.
-Keep each hop's sidecar; returning shared state does not establish restoration of
-all losses across three platforms.
+Keep each hop's sidecar. The Steam hop ignores an automatically discovered
+SNES/DS sidecar and reports why, so the intermediate DS save can stay at its
+original path. An explicit `--sidecar-in` must belong to the DS/Steam pair;
+passing a SNES/DS sidecar refuses. Returning shared state does not establish
+restoration of all losses across three platforms.
 
 ## Development
 

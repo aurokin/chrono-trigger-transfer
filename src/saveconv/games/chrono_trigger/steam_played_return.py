@@ -29,7 +29,7 @@ from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_t
 from saveconv.games.chrono_trigger.ds_names import decode_name
 from saveconv.games.chrono_trigger.steam_cycle import require_supported_cycle
 from saveconv.games.chrono_trigger.steam_ds_layout import ds_fields
-from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
+from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, INVENTORY
 from saveconv.games.chrono_trigger.steam_return_values import (
     GROUP,
     restore_ds_values,
@@ -41,6 +41,7 @@ from saveconv.games.chrono_trigger.steam_sidecar import (
     validate_return_identity,
     validate_slot,
 )
+from saveconv.games.chrono_trigger.steam_tables import ARENA_ITEMS
 
 _ANCESTOR = "native.steam_played_return.exported_slot_v1"
 _REASON = "Exported logical slot baseline for guarded played-return restoration"
@@ -98,7 +99,10 @@ def _shared_projection(slot: bytes, format_id: str) -> tuple[bytes, tuple[str, .
 
     DS glyph width/padding and Steam's independent repeated names are the very
     losses this policy restores. They cannot invalidate a later export baseline;
-    DS primary name meaning must still agree, and all other owned bytes must match.
+    DS primary name meaning must still agree. Arena consumables are also losses:
+    a restored export can contain them while the ordinary replay omits them.
+    Compare their portable projection on capture and snapshot validation alike;
+    the actual snapshots retain the counts for guarded restoration.
     """
     projected = bytearray(slot)
     names: tuple[str, ...] = ()
@@ -113,7 +117,19 @@ def _shared_projection(slot: bytes, format_id: str) -> tuple[bytes, tuple[str, .
         for field in SteamPayloadAdapter().parse(slot).fields:
             if field.path.startswith("native.repeated_names."):
                 projected[field.offset : field.offset + field.length] = bytes(field.length)
+    _omit_arena_items(projected, format_id)
     return bytes(projected), names
+
+
+def _omit_arena_items(projected: bytearray, format_id: str) -> None:
+    if format_id == "ds-raw":
+        start, count, stride = 0xB08, 43, 4
+    else:
+        _, start, count = next(row for row in INVENTORY if row[0] == "consumable")
+        stride = 3
+    for offset in range(start, start + count * stride, stride):
+        if int.from_bytes(projected[offset : offset + 2], "little") in ARENA_ITEMS:
+            projected[offset : offset + stride] = bytes(stride)
 
 
 def capture_played_return(

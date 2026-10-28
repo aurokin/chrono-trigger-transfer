@@ -714,3 +714,34 @@ converted-output play resulted. Prefix restored hash-exactly; owned runtimes
 stopped; original Steam remains OFFLINE/Cloud ON. Exact resume and evidence are
 in [the validation record](../data/steam_m39d_validation.json). The later campaign
 and vehicle question remains open.
+
+## STEAM-VAL — native qualification of STEAM-FIX (October 27)
+
+Question: do C3/D6 diagnostic conversions in both directions survive the next
+consumer, ordinary save and fresh reload; do completed/NG+ conversions offer and
+start New Game+ with independent latch/count state retained; can a persisted
+first-cycle EOT Arena training record return through native Steam play and a
+bound sidecar onto a different monster template; and does the unchanged B4
+Steam→DS output save at its actual `(34,27)` point?
+Sources: STEAM-FIX `late-matched-matrix.json`, archive `29_dreamsend` and X-series,
+and native DS saves identified there. Keep diagnostic guard overrides explicit;
+never bypass unknown locals/items to manufacture Arena eligibility. Pass each
+gate only after its native consumers, saved bytes and fresh process reloads
+succeed. Evidence: ignored `pending-20261025/steam-val/` and herb
+`~/workspace/ct-m37/val-20261027/`; DS ports55960–55969. Back up herb prefix first,
+keep Steam OFFLINE/Cloud ON, stop on account/update prompts, retain every save,
+and restore the pre-test prefix hash-exactly. No release, push or deployment.
+
+Answer STEAM-VAL: **partial qualification; all three gates remain closed**.
+C3 teleporter/save/fresh-reload passes both directions; D6 corridor movement and
+point save/fresh-reload pass, but its next boss/ending consumer is unverified.
+Completed Steam→DS and native NG+ DS→Steam start title New Game+, reach ordinary
+world saves and fresh-load with independent latch/ending/generation values;
+Steam X01→DS also saves/fresh-loads without the earlier count/latch loss. Complete
+reset and second-ending checks remain. First-cycle EOT Arena training persists
+and fresh-loads, but unknown locals and seven Arena consumables block stock
+export; no sidecar return was manufactured. B4 saves `96→97` at actual `(34,27)`.
+No code gate changed. All owned runtimes stopped, herb prefix hash-exactly
+restored and original Steam OFFLINE/Cloud ON. See
+[validation](../docs/implementation/steam-val-validation.md) and
+[derived evidence](../data/steam_val.json).

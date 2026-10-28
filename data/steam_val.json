@@ -1,0 +1,1838 @@
+{
+  "schema_version": 1,
+  "task": "STEAM-VAL",
+  "date": "2026-10-27",
+  "base_commit": "eb5a203aef3f7f99abcdae9490ed6c8e94f2d243",
+  "branch": "t3/steam-val-test-subagent",
+  "status": "Partial native qualification; no experimental admission widened",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-val",
+  "herb_root": "~/workspace/ct-m37/val-20261027",
+  "production_changes": false,
+  "conversion_code_changes": false,
+  "gate_decisions": [
+    {
+      "gate": "late C3/D6",
+      "qualification": "fail",
+      "opened": false,
+      "bounded_passes": [
+        "C3 native teleporter out/back, ordinary save and fresh process reload, both directions",
+        "D6 native point save, corridor movement, resave and fresh process reload, both directions"
+      ],
+      "missing": [
+        "D6 next boss/ending consumer was not played",
+        "Arbitrary late histories and C6/CF/D4 locals remain unqualified",
+        "Counter/cycle/port guards were diagnostic overrides; no admission proof for those families",
+        "Played field-local values remain context dependent; no additional ownership established"
+      ]
+    },
+    {
+      "gate": "NG+",
+      "qualification": "fail",
+      "opened": false,
+      "bounded_passes": [
+        "Completed Steam29 -> DS: native title New Game+, opening, first world save, fresh reload",
+        "SteamX01 -> DS: world movement, ordinary save, fresh reload retains ending count2 and latch1",
+        "Native DS NG+ -> Steam: ordinary save/fresh reload, title New Game+, opening, world save/fresh reload",
+        "Steam generation2 and ending count1 stay independent in unbound DS export"
+      ],
+      "missing": [
+        "Completed native DS clear-data reverse conversion still refuses unowned locals",
+        "Ending exit, cancel/accept clear-data saving and independent second-ending increments/cap99",
+        "Complete reset, equipment, roster, history and magic qualification",
+        "Production file-global installation remains absent; test used pure common preview on an already-unlocked common.bin, so locked-to-unlocked native acceptance is unverified"
+      ]
+    },
+    {
+      "gate": "Arena",
+      "qualification": "fail",
+      "opened": false,
+      "bounded_passes": [
+        "Actual first-cycle EOT entrance, acquisition, training dispatch, return to adventure, ordinary save",
+        "Nonzero saved monster/training record; fresh reload and Arena shop displays same monster HP/wins"
+      ],
+      "missing": [
+        "Eligible DS -> Steam export: unchanged locals and Arena-exclusive inventory guards refuse",
+        "Bound sidecar, native Steam play/save, return onto different monster template, remaining-time consumer and final DS save/reload"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "overrides": [
+      "SUPPORTED_COUNTERS widened process-locally",
+      "require_first_cycle mocked process-locally",
+      "require_port_state mocked process-locally"
+    ],
+    "retained": [
+      "unowned field-local validation",
+      "item representability",
+      "vehicle bounds",
+      "player coherence",
+      "selected-slot write ownership"
+    ],
+    "source": "data/steam_fix.json",
+    "late_preparation": {
+      "conversions": [
+        {
+          "source": "23_theguruofwoe.bin",
+          "source_sha256": "347d016ffc26db3b381cf9b1031e8a519e6c3088c98531dcda7ca4ac3b1e4a15",
+          "ds": "local-data/runtime-probe/m15-native-ds/s30/frozen/m15-b4-mtwo-first-save.sav",
+          "ds_sha256": "95b4a36caa0a9650fc00564e1a417637ceada0d9d4eab45aaf02da88220a2542",
+          "direction": "steam-to-ds",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ],
+          "locals_guard_retained": true,
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/23_theguruofwoe-steam-to-ds.sav",
+          "sha256": "6e889226f746be27e221d1849e20dfb38e800cd79a3e49612b5f04ae68b6062c",
+          "writes": 1602
+        },
+        {
+          "source": "23_theguruofwoe.bin",
+          "source_sha256": "347d016ffc26db3b381cf9b1031e8a519e6c3088c98531dcda7ca4ac3b1e4a15",
+          "ds": "local-data/runtime-probe/m15-native-ds/s30/frozen/m15-b4-mtwo-first-save.sav",
+          "ds_sha256": "95b4a36caa0a9650fc00564e1a417637ceada0d9d4eab45aaf02da88220a2542",
+          "direction": "ds-to-steam",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ],
+          "locals_guard_retained": true,
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/23_theguruofwoe-ds-to-steam.bin",
+          "sha256": "fb3100500a62b62377d59340b2d42bf1aaf2d0d979c0d47f3feb7b347b4ac65f",
+          "writes": 1603
+        },
+        {
+          "source": "25_lavosbeckons.bin",
+          "source_sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099",
+          "ds": "local-data/runtime-probe/m15-native-ds/s32/frozen/m15-c3-ocean-palace-opening.sav",
+          "ds_sha256": "6cf919daa3ad028af08f9f99ef7eb3506747c8dcb15bc8638da69c7edf8cb94a",
+          "direction": "steam-to-ds",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ],
+          "locals_guard_retained": true,
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/25_lavosbeckons-steam-to-ds.sav",
+          "sha256": "6207b5aa5dcc51c0577fa1b45b1ca4d37d9e80391aa1a173a969ae7aea15612b",
+          "writes": 1604
+        },
+        {
+          "source": "25_lavosbeckons.bin",
+          "source_sha256": "418e9a8956a34ebbdc7f36ebc14f5b0b97188398cf818cf6da9d63a6cad22099",
+          "ds": "local-data/runtime-probe/m15-native-ds/s32/frozen/m15-c3-ocean-palace-opening.sav",
+          "ds_sha256": "6cf919daa3ad028af08f9f99ef7eb3506747c8dcb15bc8638da69c7edf8cb94a",
+          "direction": "ds-to-steam",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ],
+          "locals_guard_retained": true,
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/25_lavosbeckons-ds-to-steam.bin",
+          "sha256": "3d944c6c474a8a08e8568ef78f7c991d3d2375b945dfd720490f3621e475f796",
+          "writes": 1605
+        },
+        {
+          "source": "29_dreamsend.bin",
+          "source_sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "ds": "local-data/runtime-probe/m15-native-ds/s67/frozen/m15-d6-lavos-savepoint-native.sav",
+          "ds_sha256": "a33e82483fb0e4af3d009629c54db0dc4a942f827aff1fa12427a8272141b158",
+          "direction": "steam-to-ds",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ],
+          "locals_guard_retained": true,
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/29_dreamsend-steam-to-ds.sav",
+          "sha256": "a7b99dc6194b9c02ad4e52bbe9b9bbd9170978f01231475b1f6f53660ab2959d",
+          "writes": 1608
+        },
+        {
+          "source": "29_dreamsend.bin",
+          "source_sha256": "9e7d2191ad35b77ee49ceaa64a4c8db233c96f36554cd0bd6ab6b47e4a008728",
+          "ds": "local-data/runtime-probe/m15-native-ds/s67/frozen/m15-d6-lavos-savepoint-native.sav",
+          "ds_sha256": "a33e82483fb0e4af3d009629c54db0dc4a942f827aff1fa12427a8272141b158",
+          "direction": "ds-to-steam",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ],
+          "locals_guard_retained": true,
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/29_dreamsend-ds-to-steam.bin",
+          "sha256": "e562f2d22ee070240f88b116562717ee248e82d9d1b74fd2dd31cecf43e2d1d8",
+          "writes": 1608
+        }
+      ],
+      "manual_indices": [
+        {
+          "index": 0,
+          "source": "23_theguruofwoe.bin"
+        },
+        {
+          "index": 1,
+          "source": "25_lavosbeckons.bin"
+        },
+        {
+          "index": 2,
+          "source": "29_dreamsend.bin"
+        }
+      ]
+    },
+    "ng_preparation": {
+      "rows": [
+        {
+          "direction": "steam-to-ds",
+          "source": "local-data/agent-ingest/claude-findings/saves/steam/29_dreamsend.bin",
+          "template": "local-data/runtime-probe/m15-native-ds/s67/frozen/m15-d6-lavos-savepoint-native.sav",
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/29_dreamsend-ng-to-ds.sav",
+          "sha256": "a7b99dc6194b9c02ad4e52bbe9b9bbd9170978f01231475b1f6f53660ab2959d",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ]
+        },
+        {
+          "direction": "steam-to-ds",
+          "source": "local-data/agent-ingest/claude-findings/saves/steam/X01_thedreamproject.bin",
+          "template": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+          "output": "local-data/runtime-probe/pending-20261025/steam-val/X01_thedreamproject-ng-to-ds.sav",
+          "sha256": "b86038a7ae94aad920c95270406041feaba066aac40a02f07196bec2803ea4fe",
+          "overrides": [
+            "counter",
+            "cycle",
+            "port_state"
+          ]
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "local-data/runtime-probe/ngplus-unlock-20261025/work/ds-newcycle-reload/frozen/ngplus-world.sav",
+          "status": "refused",
+          "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+        },
+        {
+          "direction": "ds-to-steam",
+          "source": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds2/frozen/clear-data.sav",
+          "status": "refused",
+          "reason": "Field-save locals differ; their transport is not owned"
+        }
+      ],
+      "title_preview_installed_for_test": true,
+      "manuals": {
+        "0": "D6 DS-derived",
+        "1": "native29 completed"
+      }
+    },
+    "ds_ng_search": [
+      {
+        "source": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds2/frozen/clear-data.sav",
+        "counter": 214,
+        "ending_count": 1,
+        "status": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "source": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds3/frozen/ngplus-world.sav",
+        "counter": 3,
+        "ending_count": 1,
+        "status": "diagnostic planned",
+        "output": "local-data/runtime-probe/pending-20261025/steam-val/c1-ds3-ngplus-world.bin"
+      },
+      {
+        "source": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/clear-data.sav",
+        "counter": 214,
+        "ending_count": 3,
+        "status": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "source": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/ngplus-world.sav",
+        "counter": 3,
+        "ending_count": 3,
+        "status": "refused",
+        "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+      },
+      {
+        "source": "local-data/runtime-probe/t3-story-20261017/m13/c3-ds/frozen/pre-lavos.sav",
+        "counter": 214,
+        "ending_count": 2,
+        "status": "refused",
+        "reason": "Field-save locals differ; their transport is not owned"
+      },
+      {
+        "source": "local-data/runtime-probe/t3-story-20261017/m13/c2-back-ds-early/frozen/ngplus-resaved.sav",
+        "counter": 3,
+        "ending_count": 0,
+        "status": "refused",
+        "reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned"
+      }
+    ],
+    "global_test": "map_ds_title pure preview installed only in private test folder. Original archive common.bin was already unlocked, so this is no locked-to-unlocked native proof; no importer or global writer added."
+  },
+  "b4": {
+    "result": "pass: unchanged original output saves at actual34,27; previous off-point allegation not reproduced",
+    "source_output": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-val/23_theguruofwoe-steam-to-ds.sav",
+      "sha256": "6e889226f746be27e221d1849e20dfb38e800cd79a3e49612b5f04ae68b6062c"
+    },
+    "saved": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-val/b4/frozen/b4-correct-point.sav",
+      "sha256": "167069e10cb3022ae2666b3747a5040635522a931c22eb16149233b5eab16984",
+      "counter": "B4",
+      "events_1cf_1fb": [
+        "80",
+        "00"
+      ],
+      "extended0": 128,
+      "ending_count": 0,
+      "ordinary_save_count": 97,
+      "map": "188",
+      "tile": [
+        34,
+        27
+      ]
+    },
+    "save_count_transition": [
+      96,
+      97
+    ],
+    "fresh_session": "b4-fresh",
+    "fresh_result": "Ten mapped regions exact; eight known opaque character clears only"
+  },
+  "late_native": [
+    {
+      "counter": "C3",
+      "direction": "steam-to-ds",
+      "source_tile": [
+        9,
+        23
+      ],
+      "target_tile": [
+        10,
+        23
+      ],
+      "consumer": "Native teleporter194->14E->194, return to actual point and ordinary save",
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/c3/frozen/c3-teleporter-saved.sav",
+        "sha256": "7a39a86cd34b4554a8409fba1b8dcda1456a20469ff5cc487c76ff5ccd84969e",
+        "counter": "C3",
+        "events_1cf_1fb": [
+          "80",
+          "00"
+        ],
+        "extended0": 128,
+        "ending_count": 0,
+        "ordinary_save_count": 99,
+        "map": "194",
+        "tile": [
+          10,
+          23
+        ]
+      },
+      "fresh_session": "c3-fresh"
+    },
+    {
+      "counter": "C3",
+      "direction": "ds-to-steam",
+      "target_tile": [
+        9,
+        23
+      ],
+      "consumer": "Native teleporter194->14E->194, return and ordinary save",
+      "saved": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/c3-post-consumer.tar.gz",
+        "name": "./save_02.bin",
+        "sha256": "3504d120022556f696ca53d091f20a8f2f2615a75e9bc0e7c4435b9cd80a400b",
+        "payload_sha256": "a76d0e596189f706796f064d3c020d9ead3c169b7de7a4d9764e68d37830b275",
+        "counter": "C3",
+        "events": [
+          "80",
+          "00"
+        ],
+        "extended0": 0,
+        "generation": 0,
+        "ending_count": 0,
+        "locals": {
+          "6": 244,
+          "7": 0,
+          "8": 23,
+          "9": 9,
+          "10": 9,
+          "11": 23,
+          "13": 0,
+          "255": 0
+        },
+        "map": "194",
+        "tile": [
+          9,
+          23
+        ]
+      },
+      "fresh": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/c3-fresh-reloaded.tar.gz",
+        "name": "./save_02.bin",
+        "sha256": "3504d120022556f696ca53d091f20a8f2f2615a75e9bc0e7c4435b9cd80a400b",
+        "payload_sha256": "a76d0e596189f706796f064d3c020d9ead3c169b7de7a4d9764e68d37830b275",
+        "counter": "C3",
+        "events": [
+          "80",
+          "00"
+        ],
+        "extended0": 0,
+        "generation": 0,
+        "ending_count": 0,
+        "locals": {
+          "6": 244,
+          "7": 0,
+          "8": 23,
+          "9": 9,
+          "10": 9,
+          "11": 23,
+          "13": 0,
+          "255": 0
+        },
+        "map": "194",
+        "tile": [
+          9,
+          23
+        ]
+      },
+      "fresh_screenshot": "local-data/runtime-probe/pending-20261025/steam-val/c3-fresh-proof.png",
+      "slot_note": "Initial save manual1; post-consumer ordinary save manual2. Cached chapter header excluded; decoded save counterC3 and loaded field establish identity."
+    },
+    {
+      "counter": "D6",
+      "direction": "steam-to-ds",
+      "source_tile": [
+        11,
+        59
+      ],
+      "target_tile": [
+        11,
+        60
+      ],
+      "consumer": "Corridor north to11,53 and return; field movement only, next boss not played",
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/d6/frozen/d6-post-walk-exact-point.sav",
+        "sha256": "9d5fe4c3c916524e81436a16e7b31ae7d1e7bd0fb67aa13b922cf752aa5fb5c5",
+        "counter": "D6",
+        "events_1cf_1fb": [
+          "C0",
+          "4F"
+        ],
+        "extended0": 128,
+        "ending_count": 1,
+        "ordinary_save_count": 99,
+        "map": "1DA",
+        "tile": [
+          11,
+          60
+        ]
+      },
+      "fresh_session": "d6-fresh",
+      "placement_note": "Navigation stops near y60.12 outside active save point; normal fine input to x11.5/y60.996 permits save."
+    },
+    {
+      "counter": "D6",
+      "direction": "ds-to-steam",
+      "target_tile": [
+        11,
+        59
+      ],
+      "consumer": "Corridor north to about11,55 and return; no final boss/ending",
+      "saved": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/d6-post-walk.tar.gz",
+        "name": "./save_00.bin",
+        "sha256": "25650d45755c7ba15f3e837454effdeda77551f65b17585429894d27c08930da",
+        "payload_sha256": "f6500fc74499cbb28215cb886afcaf0f56f77e264acacfac40e8e2adb53eef78",
+        "counter": "D6",
+        "events": [
+          "C0",
+          "0A"
+        ],
+        "extended0": 0,
+        "generation": 1,
+        "ending_count": 0,
+        "locals": {
+          "6": 0,
+          "7": 4,
+          "8": 0,
+          "9": 3,
+          "10": 11,
+          "11": 59,
+          "13": 1,
+          "255": 0
+        },
+        "map": "1DA",
+        "tile": [
+          11,
+          59
+        ]
+      },
+      "fresh": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/d6-fresh-reloaded.tar.gz",
+        "name": "./save_00.bin",
+        "sha256": "25650d45755c7ba15f3e837454effdeda77551f65b17585429894d27c08930da",
+        "payload_sha256": "f6500fc74499cbb28215cb886afcaf0f56f77e264acacfac40e8e2adb53eef78",
+        "counter": "D6",
+        "events": [
+          "C0",
+          "0A"
+        ],
+        "extended0": 0,
+        "generation": 1,
+        "ending_count": 0,
+        "locals": {
+          "6": 0,
+          "7": 4,
+          "8": 0,
+          "9": 3,
+          "10": 11,
+          "11": 59,
+          "13": 1,
+          "255": 0
+        },
+        "map": "1DA",
+        "tile": [
+          11,
+          59
+        ]
+      },
+      "fresh_screenshot": "local-data/runtime-probe/pending-20261025/steam-val/d6-fresh-proof2.png"
+    }
+  ],
+  "ng_native": [
+    {
+      "direction": "steam-to-ds",
+      "source": "29_dreamsend.bin completed",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/29_dreamsend-ng-to-ds.sav",
+        "sha256": "a7b99dc6194b9c02ad4e52bbe9b9bbd9170978f01231475b1f6f53660ab2959d"
+      },
+      "session": "ng-title2",
+      "title_screenshot": "local-data/runtime-probe/pending-20261025/steam-val/ng-title2/screenshots/0001-game-261027-203204.png",
+      "consumer": "Title New Game+ -> converted file -> settings/names -> Mother -> leave home -> ordinary world save",
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/ng-title2/frozen/ng-from-steam29-world.sav",
+        "sha256": "90f54bc709e918faa379411d4b8c0de87c7e3d3e1b322901857969b333685ea7",
+        "counter": "03",
+        "events_1cf_1fb": [
+          "10",
+          "45"
+        ],
+        "extended0": 1,
+        "ending_count": 1,
+        "ordinary_save_count": 99,
+        "map": "1F0",
+        "tile": [
+          55,
+          35
+        ]
+      },
+      "fresh_session": "ng29-fresh",
+      "observed_player": {
+        "active_party": [
+          "Crono"
+        ],
+        "gold": 400,
+        "crono_level": 61,
+        "hp": 999,
+        "mp": 99
+      }
+    },
+    {
+      "direction": "steam-to-ds",
+      "source": "X01_thedreamproject.bin NG+",
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/X01_thedreamproject-ng-to-ds.sav",
+        "sha256": "b86038a7ae94aad920c95270406041feaba066aac40a02f07196bec2803ea4fe"
+      },
+      "consumer": "World movement and ordinary save",
+      "saved": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/ng-x01/frozen/ng-x01-world.sav",
+        "sha256": "6e8cf10719dec20f217cebb80371edae0ff76a2f7327e6a441c7bfe95e6912f5",
+        "counter": "08",
+        "events_1cf_1fb": [
+          "10",
+          "45"
+        ],
+        "extended0": 1,
+        "ending_count": 2,
+        "ordinary_save_count": 25,
+        "map": "1F0",
+        "tile": [
+          54,
+          29
+        ]
+      },
+      "fresh_session": "ng-x01-fresh"
+    },
+    {
+      "direction": "ds-to-steam",
+      "source": {
+        "path": "local-data/runtime-probe/t3-story-20261017/m13/c1-ds3/frozen/ngplus-world.sav",
+        "sha256": "5689d32934d00c4ab222cdb80b0e4d874f775b0ddbbca4718ec92ad8bdb87167"
+      },
+      "template": {
+        "path": "local-data/agent-ingest/claude-findings/saves/steam/X01_thedreamproject.bin",
+        "sha256": "9086f9ecafebeaf5ea4c034658ac46c6ba7b9c5c6c049d91f0e29f729065bbe8"
+      },
+      "output": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-val/c1-ds3-ngplus-world.bin",
+        "sha256": "b5d3df6e64d5d1bd63c956d3f9997d0336061c56d49fda60be1da94d0c26178b"
+      },
+      "ordinary_saved": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/ds-ng-played.tar.gz",
+        "name": "./save_00.bin",
+        "sha256": "c23d65c3b713bb902292ace8f07660de5cdb20e58986642a3bbb05446be2d575",
+        "payload_sha256": "47b31825bf004a63a63d7bccbc0bcf85564e34d6fecfb7c8f0392771edeb82fd",
+        "counter": "03",
+        "events": [
+          "10",
+          "45"
+        ],
+        "extended0": 1,
+        "generation": 2,
+        "ending_count": 1,
+        "locals": {
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "13": 42,
+          "255": 0
+        },
+        "map": "1F0",
+        "tile": [
+          56,
+          35
+        ]
+      },
+      "ordinary_fresh": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/ds-ng-fresh-reloaded.tar.gz",
+        "name": "./save_00.bin",
+        "sha256": "c23d65c3b713bb902292ace8f07660de5cdb20e58986642a3bbb05446be2d575",
+        "payload_sha256": "47b31825bf004a63a63d7bccbc0bcf85564e34d6fecfb7c8f0392771edeb82fd",
+        "counter": "03",
+        "events": [
+          "10",
+          "45"
+        ],
+        "extended0": 1,
+        "generation": 2,
+        "ending_count": 1,
+        "locals": {
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "13": 42,
+          "255": 0
+        },
+        "map": "1F0",
+        "tile": [
+          56,
+          35
+        ]
+      },
+      "consumer": "Native title New Game+ -> converted manual0 -> opening/names -> leave home -> ordinary world save",
+      "title_screenshot": "local-data/runtime-probe/pending-20261025/steam-val/cycle-steam-after-esc-ng.png",
+      "newcycle_saved": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/ds-ng-newcycle-world.tar.gz",
+        "name": "./save_00.bin",
+        "sha256": "936475d535817f7f8d15e3f8412e80042017e8cd56c45385bdf0b87af8a2c3fc",
+        "payload_sha256": "56ccb31acf2109f013ca5c215f7ccad0498da0b3d3d1a9a4d37ce3e2eb4d1895",
+        "counter": "03",
+        "events": [
+          "10",
+          "45"
+        ],
+        "extended0": 1,
+        "generation": 2,
+        "ending_count": 1,
+        "locals": {
+          "6": 1,
+          "7": 0,
+          "8": 0,
+          "9": 12,
+          "10": 7,
+          "11": 2,
+          "13": 0,
+          "255": 0
+        },
+        "map": "1F0",
+        "tile": [
+          55,
+          35
+        ]
+      },
+      "newcycle_fresh": {
+        "snapshot": "local-data/runtime-probe/pending-20261025/steam-val/snapshots/ds-ng-newcycle-fresh.tar.gz",
+        "name": "./save_00.bin",
+        "sha256": "936475d535817f7f8d15e3f8412e80042017e8cd56c45385bdf0b87af8a2c3fc",
+        "payload_sha256": "56ccb31acf2109f013ca5c215f7ccad0498da0b3d3d1a9a4d37ce3e2eb4d1895",
+        "counter": "03",
+        "events": [
+          "10",
+          "45"
+        ],
+        "extended0": 1,
+        "generation": 2,
+        "ending_count": 1,
+        "locals": {
+          "6": 1,
+          "7": 0,
+          "8": 0,
+          "9": 12,
+          "10": 7,
+          "11": 2,
+          "13": 0,
+          "255": 0
+        },
+        "map": "1F0",
+        "tile": [
+          55,
+          35
+        ]
+      },
+      "fresh_field_screenshot": "local-data/runtime-probe/pending-20261025/steam-val/ds-ng-newcycle-fresh-field.png",
+      "observed_player": {
+        "active_party": [
+          "Crono"
+        ],
+        "gold": 400,
+        "crono_level": 53,
+        "hp": 969,
+        "mp": 93
+      },
+      "counter_interpretation": "Unbound conversion retains Steam template generation2 and transports DS ending count1; native New Game+ startup does not synthesize or increment either count."
+    }
+  ],
+  "arena": {
+    "source": "local-data/runtime-probe/pending-20261025/steam-val/arena-eot/frozen/arena-trained-exact-point.sav",
+    "sha256": "11ae4b2101baef869cb473d522c3c48315df988b98d8710c17c0825859b07148",
+    "counter": 77,
+    "events_1fb": 0,
+    "map_id": 464,
+    "nonzero_record_byte_count": 38,
+    "training_start": 16044,
+    "training_end": 16644,
+    "play_seconds": 16121,
+    "template": "local-data/runtime-probe/pending-20261025/steam-chk/eot4d-magic-save_00.bin",
+    "stock_export": "refused",
+    "reason": "Field-save locals differ; their transport is not owned",
+    "inventory_gate": "refused",
+    "inventory_reason": "Unmapped, dummy or Arena-exclusive inventory/equipment is not owned",
+    "template_artifact": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-chk/eot4d-magic-save_00.bin",
+      "sha256": "836b9fc7705387f0c3998efcb3d61eea74f69239859d81a94a10d679c5e0f3a5"
+    },
+    "source_native": {
+      "path": "local-data/runtime-probe/campaign-denadoro-20260930/ds-agent/d13/frozen/eot-magic.sav",
+      "sha256": "e0717478410f6d2d843f13df1cecf2f70149259e803cf07257ea2afd91bea6cb"
+    },
+    "entry": "Actual EOT gate27,16 with extended0F=07, not title/outside entry",
+    "record": "Flame Smidge, HP1500, strength23, speed20, accuracy20, magic18, stamina23, evade20, magic defense20, trust15, wins0",
+    "training": "Middle Ages using Slops; native departure dialogue confirmed",
+    "remaining_seconds_at_save": 523,
+    "ordinary_save_count_transition": [
+      24,
+      25
+    ],
+    "inventory": "Native gift kit has8 exclusive consumables; training uses Slops4014; seven4015..401B remain",
+    "fresh_session": "arena-fresh",
+    "fresh_screenshot": "local-data/runtime-probe/pending-20261025/steam-val/arena-fresh/screenshots/0010-game-261027-212143.png",
+    "fresh_observation": "Freshly loaded adventure save re-enters Arena; shop displays Flame Smidge HP1500, wins0. Training remaining-time UI was not inspected.",
+    "export_overrides": [],
+    "sidecar_created": false,
+    "native_steam_leg": false,
+    "different_monster_return": false
+  },
+  "ds_loader_reviews": [
+    {
+      "session": "b4",
+      "capture": "boot-1",
+      "input_sha256": "6e889226f746be27e221d1849e20dfb38e800cd79a3e49612b5f04ae68b6062c",
+      "exact_regions": [
+        "events",
+        "location_primary",
+        "location_secondary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "locals": [
+          {
+            "region_byte_offset": "1FE",
+            "saved": 3,
+            "loaded": 0
+          }
+        ],
+        "location_tertiary": [
+          {
+            "region_byte_offset": "002",
+            "saved": 21,
+            "loaded": 34
+          },
+          {
+            "region_byte_offset": "003",
+            "saved": 52,
+            "loaded": 27
+          },
+          {
+            "region_byte_offset": "004",
+            "saved": 8,
+            "loaded": 3
+          }
+        ],
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "b4-fresh",
+      "capture": "boot-1",
+      "input_sha256": "167069e10cb3022ae2666b3747a5040635522a931c22eb16149233b5eab16984",
+      "exact_regions": [
+        "events",
+        "locals",
+        "location_primary",
+        "location_secondary",
+        "location_tertiary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "c3",
+      "capture": "boot-1",
+      "input_sha256": "6207b5aa5dcc51c0577fa1b45b1ca4d37d9e80391aa1a173a969ae7aea15612b",
+      "exact_regions": [
+        "events",
+        "location_primary",
+        "location_secondary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "locals": [
+          {
+            "region_byte_offset": "00C",
+            "saved": 159,
+            "loaded": 0
+          }
+        ],
+        "location_tertiary": [
+          {
+            "region_byte_offset": "002",
+            "saved": 8,
+            "loaded": 10
+          },
+          {
+            "region_byte_offset": "003",
+            "saved": 27,
+            "loaded": 23
+          },
+          {
+            "region_byte_offset": "004",
+            "saved": 5,
+            "loaded": 3
+          }
+        ],
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "c3-fresh",
+      "capture": "boot-1",
+      "input_sha256": "7a39a86cd34b4554a8409fba1b8dcda1456a20469ff5cc487c76ff5ccd84969e",
+      "exact_regions": [
+        "events",
+        "location_primary",
+        "location_secondary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "locals": [
+          {
+            "region_byte_offset": "00C",
+            "saved": 244,
+            "loaded": 0
+          }
+        ],
+        "location_tertiary": [
+          {
+            "region_byte_offset": "002",
+            "saved": 8,
+            "loaded": 10
+          },
+          {
+            "region_byte_offset": "003",
+            "saved": 11,
+            "loaded": 23
+          }
+        ],
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "d6",
+      "capture": "boot-1",
+      "input_sha256": "a7b99dc6194b9c02ad4e52bbe9b9bbd9170978f01231475b1f6f53660ab2959d",
+      "exact_regions": [
+        "events",
+        "location_primary",
+        "location_secondary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "locals": [
+          {
+            "region_byte_offset": "01A",
+            "saved": 1,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "1FE",
+            "saved": 3,
+            "loaded": 0
+          }
+        ],
+        "location_tertiary": [
+          {
+            "region_byte_offset": "002",
+            "saved": 7,
+            "loaded": 11
+          },
+          {
+            "region_byte_offset": "003",
+            "saved": 58,
+            "loaded": 60
+          },
+          {
+            "region_byte_offset": "004",
+            "saved": 0,
+            "loaded": 3
+          }
+        ],
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "d6-fresh",
+      "capture": "boot-1",
+      "input_sha256": "9d5fe4c3c916524e81436a16e7b31ae7d1e7bd0fb67aa13b922cf752aa5fb5c5",
+      "exact_regions": [
+        "events",
+        "location_primary",
+        "location_secondary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "locals": [
+          {
+            "region_byte_offset": "01A",
+            "saved": 1,
+            "loaded": 0
+          }
+        ],
+        "location_tertiary": [
+          {
+            "region_byte_offset": "004",
+            "saved": 3,
+            "loaded": 1
+          }
+        ],
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "ng-x01",
+      "capture": "boot-0",
+      "input_sha256": "b86038a7ae94aad920c95270406041feaba066aac40a02f07196bec2803ea4fe",
+      "exact_regions": [
+        "events",
+        "locals",
+        "location_primary",
+        "location_secondary",
+        "location_tertiary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "ng-x01-fresh",
+      "capture": "boot-0",
+      "input_sha256": "6e8cf10719dec20f217cebb80371edae0ff76a2f7327e6a441c7bfe95e6912f5",
+      "exact_regions": [
+        "events",
+        "locals",
+        "location_primary",
+        "location_secondary",
+        "location_tertiary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "ng29-fresh",
+      "capture": "boot-1",
+      "input_sha256": "90f54bc709e918faa379411d4b8c0de87c7e3d3e1b322901857969b333685ea7",
+      "exact_regions": [
+        "events",
+        "locals",
+        "location_primary",
+        "location_secondary",
+        "location_tertiary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    },
+    {
+      "session": "arena-fresh",
+      "capture": "boot-0",
+      "input_sha256": "11ae4b2101baef869cb473d522c3c48315df988b98d8710c17c0825859b07148",
+      "exact_regions": [
+        "events",
+        "location_primary",
+        "location_secondary",
+        "roster_joined",
+        "inventory",
+        "gold",
+        "names",
+        "techs"
+      ],
+      "changes": {
+        "locals": [
+          {
+            "region_byte_offset": "018",
+            "saved": 27,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 16,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01C",
+            "saved": 6,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "1FE",
+            "saved": 3,
+            "loaded": 0
+          }
+        ],
+        "location_tertiary": [
+          {
+            "region_byte_offset": "002",
+            "saved": 27,
+            "loaded": 24
+          },
+          {
+            "region_byte_offset": "003",
+            "saved": 16,
+            "loaded": 22
+          },
+          {
+            "region_byte_offset": "004",
+            "saved": 1,
+            "loaded": 2
+          }
+        ],
+        "characters": [
+          {
+            "region_byte_offset": "007",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01A",
+            "saved": 153,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "01B",
+            "saved": 119,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05E",
+            "saved": 104,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "05F",
+            "saved": 85,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "067",
+            "saved": 134,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07A",
+            "saved": 146,
+            "loaded": 0
+          },
+          {
+            "region_byte_offset": "07B",
+            "saved": 23,
+            "loaded": 0
+          }
+        ]
+      }
+    }
+  ],
+  "loader_interpretation": [
+    "Boot captures before actual file load are excluded. boot-1 is used after explicit selection where needed; ng-x01 and arena-fresh boot-0 already contain the selected file.",
+    "All reviewed sessions have the same eight known opaque character-byte clears; no character planner change justified.",
+    "C3 word6 changes9F/F4->0 on DS load; native Steam teleport save holdsF4. D6 word13 changes1->0 on DS load but stays1 in Steam save; initial word255 clears3->0 on DS.",
+    "Primary/events and player data match saves after actual selected-file load; native tertiary refresh/facing changes are retained separately.",
+    "Arena fresh EOT loader changes are recorded without treating unknown field locals as transport-owned."
+  ],
+  "excluded_attempts": [
+    "C3 saves attempted off-point/during teleport scripts, D6 near-point save attempts: subsequent exact-point saves used.",
+    "ng-title initial run stopped at valid NG+ settings after operator misread flow; successful repeat is ng-title2.",
+    "Two DS route controllers waiting during Mother dialogue were interrupted by exact controller PID; runtime evidence retained, no emulator killed.",
+    "Native Steam idle attract/movie input and Lucca text-editor focus attempts are operator/UI issues; Escape and Enter commit resolved them, no name or save memory edits.",
+    "Arena nav reports29B as9B through existing mask; where correctly reports29B. Manual input used in Arena.",
+    "Redundant ds-ng-newcycle-fresh-verified snapshot ran after prefix restore and contains only original cloud metadata; excluded. Earlier fresh snapshot plus fresh field screenshot are evidence."
+  ],
+  "cleanup": {
+    "prefix_manifest_equal": true,
+    "prefix_regular_file_count": 27,
+    "backup_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "restored_archive_sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f",
+    "game_process_absent": true,
+    "input_daemon_absent": true,
+    "original_steam_pid": 98468,
+    "original_steam_pid_alive": true,
+    "save_folder_files": [
+      {
+        "path": "steam_autocloud.vdf",
+        "size": 51,
+        "sha256": "b559332ed115d7033a67b9dbe87df8d3ca16a5020c439ddfe19a0efac25f97b3"
+      }
+    ],
+    "userdata_app_directories": [],
+    "cloud_on_offline_evidence": "cleanup-final.png",
+    "all_13_ds_sessions_stopped": true,
+    "ds_sessions": [
+      {
+        "session": "arena-eot",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "arena-fresh",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "b4",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "b4-fresh",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "c3",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "c3-fresh",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "d6",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "d6-fresh",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "ng-title",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "ng-title2",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "ng-x01",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "ng-x01-fresh",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      },
+      {
+        "session": "ng29-fresh",
+        "exit_code": 0,
+        "status": {
+          "running": false,
+          "record": null,
+          "port_free": true
+        }
+      }
+    ],
+    "herb_evidence_local_copy": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-val/herb-evidence.tar.gz",
+      "sha256": "55d6647cac86c17342f1e4d2b20a41bd812861db63a7665f65d1cec6858beeba"
+    },
+    "herb_evidence_remote_sha256": "55d6647cac86c17342f1e4d2b20a41bd812861db63a7665f65d1cec6858beeba",
+    "archive_hashes_equal": true,
+    "retained": "Full final prefix and every replaced test save moved into own evidence; remote archive copied and extracted locally",
+    "steam_offline": true,
+    "cloud_on": true,
+    "sign_in_update_online_prompts_seen": false
+  },
+  "validation": {
+    "checks": [
+      {
+        "name": "ruff",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check",
+          "src",
+          "tests",
+          "docs"
+        ],
+        "local_data": null,
+        "exit_code": 0,
+        "seconds": 0.06831216812133789,
+        "log": "local-data/runtime-probe/pending-20261025/steam-val/ruff.log"
+      },
+      {
+        "name": "types",
+        "command": [
+          "uv",
+          "run",
+          "basedpyright"
+        ],
+        "local_data": null,
+        "exit_code": 0,
+        "seconds": 3.3372621536254883,
+        "log": "local-data/runtime-probe/pending-20261025/steam-val/types.log"
+      },
+      {
+        "name": "complexity",
+        "command": [
+          "uv",
+          "run",
+          "xenon",
+          "--max-absolute",
+          "C",
+          "--max-modules",
+          "B",
+          "--max-average",
+          "A",
+          "src",
+          "tests"
+        ],
+        "local_data": null,
+        "exit_code": 0,
+        "seconds": 0.5613589286804199,
+        "log": "local-data/runtime-probe/pending-20261025/steam-val/complexity.log"
+      },
+      {
+        "name": "private",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "local-data",
+        "exit_code": 0,
+        "seconds": 109.345938205719,
+        "log": "local-data/runtime-probe/pending-20261025/steam-val/private.log"
+      },
+      {
+        "name": "absent",
+        "command": [
+          "uv",
+          "run",
+          "pytest",
+          "-q"
+        ],
+        "local_data": "/nonexistent",
+        "exit_code": 0,
+        "seconds": 63.50010108947754,
+        "log": "local-data/runtime-probe/pending-20261025/steam-val/absent.log"
+      },
+      {
+        "name": "release",
+        "command": [
+          "uv",
+          "run",
+          "python",
+          "-m",
+          "saveconv.games.chrono_trigger.release_check",
+          "--local-data",
+          "local-data",
+          "--output",
+          "local-data/runtime-probe/pending-20261025/steam-val/release-check.json"
+        ],
+        "local_data": "local-data",
+        "exit_code": 0,
+        "seconds": 3.8411529064178467,
+        "log": "local-data/runtime-probe/pending-20261025/steam-val/release.log"
+      }
+    ],
+    "private": {
+      "passed": 4449,
+      "skipped": 5,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100,
+      "statements": 12735,
+      "missing_statements": 0,
+      "branches": 3798,
+      "partial_branches": 0
+    },
+    "absent": {
+      "passed": 3142,
+      "skipped": 1312,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100,
+      "statements": 12735,
+      "missing_statements": 0,
+      "branches": 3798,
+      "partial_branches": 0
+    },
+    "release": {
+      "scope": "offline byte comparisons of frozen manifests; no emulator or gameplay validation",
+      "passed": true,
+      "complete": true,
+      "totals": {
+        "manifests": {
+          "pass": 58,
+          "fail": 0,
+          "unavailable": 0
+        },
+        "cases": {
+          "pass": 1040,
+          "fail": 0,
+          "unavailable": 0
+        }
+      }
+    },
+    "new_regression_tests": "None: documentation/evidence only; no code or admission change to test"
+  },
+  "reproduction": {
+    "private_helpers": [
+      "prepare.py",
+      "prepare_ng.py",
+      "probe_ds_ng.py",
+      "prepare_ng_reverse.py",
+      "ds_rt.py",
+      "ui.py",
+      "inspect_snapshots.py",
+      "loader_review.py",
+      "run_checks.py"
+    ],
+    "preparation": "uv run python <evidence-root>/prepare.py; uv run python <evidence-root>/prepare_ng.py; uv run python <evidence-root>/probe_ds_ng.py; uv run python <evidence-root>/prepare_ng_reverse.py",
+    "ds_load": "uv run python -m saveconv.games.chrono_trigger.runtime_cli launch <session>; uv run python -m saveconv.games.chrono_trigger.runtime_cli boot <session>",
+    "ds_save": "uv run python scripts/play.py save <session> <unique-label>",
+    "fresh_load": "uv run python -m saveconv.games.chrono_trigger.runtime_cli reload <session> <frozen-label> <new-session>",
+    "native_herb": "ui.py normal key input and unique snapshot/shot actions; exact sequence retained in actions.jsonl. Game processes freshly relaunched; original Steam process never restarted.",
+    "restore": "cleanup_herb.py then verify_cleanup.py; scripts retained under ignored evidence root",
+    "actions": "Per-session actions.jsonl and command-logs retain successful and refused attempts"
+  },
+  "not_verified": [
+    "D6 next final-boss/ending consumer",
+    "Second ending, clear-save cancel/accept, independent counter increments and cap99",
+    "Full NG+ reset/gear/roster/history matrix",
+    "Completed native DS reverse with unowned locals",
+    "Native Arena sidecar round trip or different monster return",
+    "Arbitrary late locals/port-specific state",
+    "Native locked-to-unlocked common.bin transition",
+    "Online Cloud, importer/CLI/browser/release deployment"
+  ]
+}

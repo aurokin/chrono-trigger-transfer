@@ -80,9 +80,8 @@ def test_unrepresentable_ending_counts_refuse(fmt: str, value: int) -> None:
 
 
 @pytest.mark.parametrize("marker", [0x45, 0x4F])
-def test_ng_mapping_prepares_slot_and_file_latches_but_direction_stays_closed(
+def test_ng_mapping_and_native_qualified_direction_preserve_slot_and_file_latches(
     marker: int,
-    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     _, baseline = convert_ds_to_steam(source(), template())
     steam = bytearray(baseline)
@@ -103,16 +102,8 @@ def test_ng_mapping_prepares_slot_and_file_latches_but_direction_stays_closed(
         *range(ds.SETTINGS_RECORD_OFFSET, ds.SETTINGS_RECORD_OFFSET + 4),
     }
     assert all(a == b for i, (a, b) in enumerate(zip(target, out, strict=True)) if i not in allowed)
-    with pytest.raises(ValueError, match="first-cycle"):
-        convert_steam_to_ds(bytes(steam), target)
-    with pytest.raises(ValueError, match="first-cycle"):
-        convert_ds_to_steam(out, template())
-
-    # Diagnostic only: inspect the dormant reverse mapping without authorizing NG+.
-    def diagnostic_cycle(data: bytes, format_id: str, delta: int = 0) -> None:
-        pass
-
-    monkeypatch.setattr(steam_early, "require_first_cycle", diagnostic_cycle)
+    _, admitted = convert_steam_to_ds(bytes(steam), target)
+    assert admitted == out
     _, returned = convert_ds_to_steam(out, template())
     assert returned[0x1E66] == 1 and returned[0xB21] == 3
     assert returned[0xB1D] == 0  # Unbound DS history cannot invent a generation.
@@ -165,8 +156,9 @@ def test_proven_late_points_and_regenerated_locals_roundtrip_without_widening_co
     target[0x401:0x406] = map_id.to_bytes(2, "little") + bytes((sx, sy, 2))
     for i in steam_field.LOCAL_WORDS[map_id]:
         target[1 + 2 * i : 3 + 2 * i] = (99).to_bytes(2, "little")
-    with pytest.raises(ValueError, match="sampled"):
-        convert_ds_to_steam(source(original), bytes(target))
+    if counter == 0xD6:
+        with pytest.raises(ValueError, match="sampled"):
+            convert_ds_to_steam(source(original), bytes(target))
     monkeypatch.setattr(
         steam_early, "SUPPORTED_COUNTERS", steam_early.SUPPORTED_COUNTERS | {counter}
     )

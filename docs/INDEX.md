@@ -74,6 +74,7 @@ and dated evidence have separate homes.
 - [Steam archive native checks](implementation/steam-archive-native-validation.md): bounded D5 Epoch round trips, late field-save and NG+ gaps, Arena controls and explicit gate decisions.
 - [Steam implementation fixes](implementation/steam-fix-validation.md): ending/latch mappings, bounded late field normalization, B4 save/reload correction and offline Arena sidecar checks.
 - [Steam native qualification](implementation/steam-val-validation.md): both-direction C3/D6 saving, converted NG+ startup, persisted first-cycle Arena training and the remaining closed gates.
+- [Steam gate acceptance](implementation/steam-gates-validation.md): bounded C3/NG+/Arena admission, complete available offline sweep, sidecar policy and explicit remaining gates.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

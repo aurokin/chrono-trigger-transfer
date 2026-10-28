@@ -134,7 +134,7 @@ def test_reverse_refuses_invalid_slot_identity(source_index: int, target_index: 
     "offset,value,message",
     [
         (0x201, 0x22, "first-cycle"),
-        (0x3D0, 0x10, "first-cycle"),
+        (0x3D0, 0x10, "cycle marker"),
         (0x1E24, 0x80, "Vehicle"),
         (0x436, 255, "HP/MP"),
         (0xB0F, 2, "party"),

@@ -60,8 +60,17 @@ def merge_mask(source: int, target: int, mask: int) -> int:
 
 
 def require_port_state(ds_slot: bytes, steam: bytes, delta: int) -> None:
-    """FD05/06/07 values lack a portable policy; FD0A/B/C bits stay Steam-owned."""
-    if any(ds_slot[0x212B:0x212F]) or any(steam[0x1E68 + delta : 0x1E6B + delta]):
+    """Preserve observed FD05 boolean locally; FD06/07 remain unqualified.
+
+    C3 native conversions in steam_val.json use FD05=1 in both directions.
+    It has no DS counterpart: no shared write owns it, and the bound Steam
+    return retains its captured value under unchanged completion counters.
+    """
+    if (
+        any(ds_slot[0x212B:0x212F])
+        or steam[0x1E68 + delta] not in (0, 1)
+        or any(steam[0x1E69 + delta : 0x1E6B + delta])
+    ):
         raise ValueError("Unqualified port-specific extended bytes 2..5")
     if steam[0x1E6B + delta] & ~STEAM_LATE_MASK:
         raise ValueError("Unknown Steam late port-state bits")

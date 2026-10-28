@@ -745,3 +745,20 @@ No code gate changed. All owned runtimes stopped, herb prefix hash-exactly
 restored and original Steam OFFLINE/Cloud ON. See
 [validation](../docs/implementation/steam-val-validation.md) and
 [derived evidence](../data/steam_val.json).
+
+## STEAM-GATE — bounded gate acceptance (October 27, 2026)
+
+Question: which experimental scopes meet the lead's three M41 acceptance criteria,
+using existing native evidence plus the complete available offline corpus sweep?
+Reuse STEAM-VAL's C3 and NG+ title/start/save/fresh-reload evidence. For missing
+native consumers, start from labelled archive-derived D6, CF and D4/D5 outputs
+and their native controls; play the next final-encounter, Blackbird or Death Peak
+consumer, then save and fresh-load per direction where the current evidence-backed
+planner can produce an output. Do not bypass unowned locals to claim admission.
+For Arena, continue STEAM-VAL's saved first-cycle training record, leave EOT to a
+world save if that avoids unqualified field locals, export with a bound sidecar,
+play/save on offline herb, return onto a different DS monster template, inspect the
+record/countdown, save and fresh-reload. Pass requires all three criteria within
+an explicitly bounded scope; record refusals and missing consumers as closed.
+DS ports 55960–55969; retain every runtime session and restore herb's prefix backup.
+Results: `data/steam_gates.json`, `docs/implementation/steam-gates-validation.md`.

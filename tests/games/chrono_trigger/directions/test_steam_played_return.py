@@ -187,9 +187,9 @@ def test_repeated_name_restoration_refuses_an_unrepresentable_individual_length(
         (0x201, 8, "counter regressed"),
         (0xB1D, 1, "upper bytes changed"),
         (0xB21, 1, "upper bytes changed"),
-        (0x3D0, 0x10, "first-cycle"),
-        (0x3FC, 0x45, "first-cycle"),
-        (0x1E66, 1, "first-cycle"),
+        (0x3D0, 0x10, "cycle marker"),
+        (0x3FC, 0x45, "cycle marker"),
+        (0x1E66, 1, "cycle marker"),
         (0x1E1F, 2, "Vehicle"),
         (0x201, 0x22, "sampled"),
         (0x436, 71, "HP/MP"),
@@ -231,13 +231,13 @@ def test_every_exp_and_ds_count_are_lineage_guards() -> None:
 
 
 @pytest.mark.parametrize("offset,value", [(0x3F7, 0x10), (0x423, 0x45), (0x2129, 1)])
-def test_new_game_plus_ds_templates_and_played_ds_returns_are_refused(
+def test_inconsistent_ds_cycle_templates_and_played_returns_refuse(
     offset: int, value: int
 ) -> None:
     sidecar, _, exported = steam_capture()
     target = bytearray(exported)
     target[offset] = value
-    with pytest.raises(ValueError, match="first-cycle"):
+    with pytest.raises((ValueError, SidecarError), match=r"cycle marker|new-cycle"):
         restore_played_return(
             sidecar,
             ds_slot(source(target)),
@@ -246,8 +246,13 @@ def test_new_game_plus_ds_templates_and_played_ds_returns_are_refused(
             target_slot=5,
         )
     _, steam = convert_ds_to_steam(source(), template())
-    with pytest.raises(ValueError, match="first-cycle"):
-        convert_steam_to_ds(steam, source(target))
+    if offset == 0x423:
+        # A completed target is a valid template; incoming source cycle state wins.
+        _, output = convert_steam_to_ds(steam, source(target))
+        assert ds_slot(output)[0x423] == 0
+    else:
+        with pytest.raises(ValueError, match="cycle marker"):
+            convert_steam_to_ds(steam, source(target))
 
 
 def test_legacy_and_malformed_sidecars_never_enable_played_snapshot_recovery() -> None:

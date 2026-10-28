@@ -1,6 +1,7 @@
 """Internal DS -> Steam experiment with reviewed DS/Steam item identity.
 
-The narrow gate prevents unsampled story, NG+, vehicle and exclusive-content guesses.
+The gate admits sampled story, C3 and qualified cycle tuples while retaining
+independent vehicle, locals, item and exclusive-content checks.
 No production profile, CLI command or release scenario enables this planner.
 """
 
@@ -10,7 +11,7 @@ import unicodedata
 from collections.abc import Mapping
 from typing import cast
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanMeta
+from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanLoss, PlanMeta
 from saveconv.games.chrono_trigger import steam_field
 from saveconv.games.chrono_trigger.adapters.ds import (
     DsSaveAdapter,
@@ -26,7 +27,7 @@ from saveconv.games.chrono_trigger.steam_cycle import (
     CYCLE_OWNERSHIP,
     ending_count,
     ending_write,
-    require_first_cycle,
+    require_supported_cycle,
 )
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID, OWNERSHIP, SteamField
 from saveconv.games.chrono_trigger.steam_masks import merge_mask, require_port_state
@@ -36,7 +37,7 @@ from saveconv.games.chrono_trigger.steam_story import (
     STORY_PROFILE,
     story_fields,
 )
-from saveconv.games.chrono_trigger.steam_tables import require_item
+from saveconv.games.chrono_trigger.steam_tables import ARENA_ITEMS, require_item
 from saveconv.games.chrono_trigger.steam_vehicles import (
     VEHICLE_FIELDS,
     observations,
@@ -62,6 +63,23 @@ SUPPORTED_COUNTERS = frozenset(range(3, 0x22)) | {
 }
 
 
+def _require_story_scope(data: bytes, format_id: str, roster: int = 0) -> None:
+    """Keep the played C3 point and completed NG+ sources separate from late play."""
+    events, location = (0x228, 0x428) if format_id == "ds-raw" else (0x201, 0x401)
+    counter = data[events]
+    map_id = int.from_bytes(data[location : location + 2], "little")
+    c3 = counter == 0xC3 and map_id == 0x194
+    completed = (
+        counter == 0xD6
+        and map_id == 0x1DA
+        and not data[events + 0x1CF] & 0x10
+        and data[events + 0x1FB] & 0x45 == 0x45
+        and ending_count(data, format_id, roster) > 0
+    )
+    if counter not in SUPPORTED_COUNTERS and not (c3 or completed):
+        raise ValueError("Steam experiment requires early first-cycle or sampled campaign state")
+
+
 def _early_gate(slot: bytes, template: SteamPayload) -> None:
     record = extract_story_record(slot, "ds-raw")
     if record.locations[0].map_id == 0x29B:
@@ -69,13 +87,10 @@ def _early_gate(slot: bytes, template: SteamPayload) -> None:
     problems = save_kind_problems(record)
     if problems:
         raise ValueError("Unsupported DS save kind: " + "; ".join(problems))
-    require_first_cycle(slot, "ds-raw")
-    require_first_cycle(template.data, FORMAT_ID, template.delta)
-    for events in (slot[0x228:0x428], template.data[0x201:0x401]):
-        if events[0] not in SUPPORTED_COUNTERS:
-            raise ValueError(
-                "Steam experiment requires early first-cycle or sampled campaign state"
-            )
+    require_supported_cycle(slot, "ds-raw")
+    require_supported_cycle(template.data, FORMAT_ID, template.delta)
+    _require_story_scope(slot, "ds-raw")
+    _require_story_scope(template.data, FORMAT_ID, template.roster_offset)
     ds_vehicles = {
         name: int.from_bytes(slot[offset : offset + size], "little")
         for name, (offset, _, size) in VEHICLE_FIELDS.items()
@@ -172,16 +187,34 @@ def _inventory_values(slot: bytes) -> dict[str, int]:
             item = int.from_bytes(slot[start : start + 2], "little")
             quantity = slot[start + 2]
             if item or quantity:
-                require_item(item, category)
+                if category != "consumable" or item not in ARENA_ITEMS:
+                    require_item(item, category)
                 if not 1 <= quantity <= 99 or item in seen:
                     raise ValueError("Ambiguous or exclusive inventory is not owned")
                 seen.add(item)
             if slot[start + 3]:
                 raise ValueError("DS inventory flags have no established Steam home")
+            if item in ARENA_ITEMS:
+                item, quantity = 0, 0
             prefix = f"native.inventory.{category}.{i}"
             values[prefix + ".item_id"] = item
             values[prefix + ".quantity"] = quantity
     return values
+
+
+def _arena_losses(slot: bytes) -> tuple[PlanLoss, ...]:
+    """Removed Arena consumables travel only in the captured DS sidecar."""
+    return tuple(
+        PlanLoss(
+            f"native.inventory.arena.{item:04X}",
+            "lossy",
+            "Arena consumable omitted from Steam; retain the bound DS return sidecar",
+            slot[start + 2],
+            0,
+        )
+        for start in range(0xB08, 0xBB4, 4)
+        if (item := int.from_bytes(slot[start : start + 2], "little")) in ARENA_ITEMS
+    )
 
 
 def _name_values(source: DsSaveFile, source_slot: int) -> dict[str, str]:
@@ -302,8 +335,10 @@ def plan_ds_to_steam(
         PlanMeta("chrono-trigger", "ds-raw", FORMAT_ID, STORY_PROFILE, source_slot, target_slot),
         owned_field_groups=(OWNERSHIP, STORY_OWNERSHIP, CYCLE_OWNERSHIP, steam_field.OWNERSHIP),
         writes=(*_writes(fields, values), ending_write(endings, FORMAT_ID, template.roster_offset)),
+        losses=_arena_losses(slot),
         warnings=(
-            "Experimental DS/Steam correspondence; first-cycle 03..21 and sampled checkpoints only",
+            "Experimental DS/Steam correspondence; sampled checkpoints, C3 and qualified NG+ only",
+            "Completed D6 admission qualifies title NG+ startup, not final-encounter continuation",
             "DS glyph width normalized to ASCII; individual UTF-8 byte lengths must match",
             "Save lineage, histories, unknown locals and clear-save generation stay template-owned",
         ),

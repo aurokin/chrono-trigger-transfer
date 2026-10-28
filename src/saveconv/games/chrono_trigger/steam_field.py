@@ -1,9 +1,9 @@
-"""Script-proven late field normalization, without opening late counter gates.
+"""Script-proven field normalization with independent story/cycle admission.
 
 Only Ocean Palace entrance and Lavos save-point locals have complete rules here.
 Their coordinate getters overwrite these words before the save-point consumers;
 Lavos also refreshes its three active-party IDs. Other differing locals refuse.
-See data/steam_fix.json for the paired script sites and native prerequisites.
+See data/steam_fix.json for paired script sites and data/steam_gates.json for admission.
 """
 
 from saveconv.games.chrono_trigger.steam_layout import SteamField
@@ -12,6 +12,9 @@ OWNERSHIP = "steam_field_experimental"
 # DS and Steam position the same save-point object on different tiles.
 POINTS = {0x194: ((10, 23), (9, 23)), 0x1DA: ((11, 60), (11, 59))}
 LOCAL_WORDS = {0x194: (9, 10), 0x1DA: (7, 8, 9, 10, 11)}
+# STEAM-VAL's C3 teleporter and fresh reload clear DS word 6 (9F/F4 -> 0)
+# while Steam retains it. Its value stays destination-local; no write owns it.
+PORT_LOCAL_WORDS = {0x194: (6,)}
 
 
 def local_fields(format_id: str, indices: tuple[int, ...]) -> tuple[SteamField, ...]:
@@ -37,7 +40,7 @@ def require_matching_locals(slot: bytes, steam: bytes) -> None:
         return
     mapped = field_map(slot, "ds-raw")
     indices = (
-        LOCAL_WORDS.get(mapped, ())
+        LOCAL_WORDS.get(mapped, ()) + PORT_LOCAL_WORDS.get(mapped, ())
         if mapped is not None and mapped == field_map(steam, "steam")
         else ()
     )

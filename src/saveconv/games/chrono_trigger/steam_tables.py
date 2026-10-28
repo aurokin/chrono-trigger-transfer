@@ -1,7 +1,8 @@
 """Reviewed DS/Steam ID identity; table presence is separate from admission.
 
 Evidence: data/steam_tables.json (347 item rows, 124 tech descriptors, seven IDs).
-Arena consumables retain identity but are refused pending native feature controls.
+Arena consumables retain identity but stay out of Steam inventory; DS exports
+omit them with reported losses and the bound sidecar restores them on return.
 """
 
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES

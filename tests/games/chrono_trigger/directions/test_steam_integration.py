@@ -19,7 +19,7 @@ from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import co
 from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
 from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.steam_common import SteamCommon, decode_common, slot_filename
-from saveconv.games.chrono_trigger.steam_cycle import initial_ng_plus_candidate, require_first_cycle
+from saveconv.games.chrono_trigger.steam_cycle import require_supported_cycle
 from saveconv.games.chrono_trigger.steam_exclusive import ds_exclusive_values
 from saveconv.games.chrono_trigger.steam_masks import EXTENDED_MASKS
 from saveconv.games.chrono_trigger.steam_played_return import (
@@ -151,7 +151,7 @@ def test_reviewed_extension_item_families_roundtrip(
     assert selected(returned)[ds_offset : ds_offset + 4] == slot[ds_offset : ds_offset + 4]
 
 
-@pytest.mark.parametrize("item", [0x0065, 0x4014, 0x3024, 0x5000, 0xFFFF])
+@pytest.mark.parametrize("item", [0x0065, 0x3024, 0x5000, 0xFFFF])
 def test_table_presence_does_not_admit_dummy_arena_placeholder_or_wrong_category(item: int) -> None:
     slot = source_slot()
     slot[0xB08:0xB0C] = item.to_bytes(2, "little") + b"\x01\0"
@@ -210,7 +210,7 @@ def test_ds_port_specific_bytes_stay_refused(offset: int, value: int) -> None:
 @pytest.mark.parametrize(
     "offset,value,message",
     [
-        (0x1E68, 1, "port-specific"),
+        (0x1E68, 2, "port-specific"),
         (0x1E69, 1, "port-specific"),
         (0x1E6A, 1, "port-specific"),
         (0x1E6B, 8, "late port-state"),
@@ -359,25 +359,15 @@ def test_vehicle_transition_unused_and_location_refusals(
 
 @pytest.mark.parametrize(
     "offset,value",
-    [
-        (0x3D0, 0),
-        (0x3FC, 0x4F),
-        (0x1E66, 3),
-        (0x1E6B, 1),
-        (0xB1D, 0),
-        (0xB1D, 100),
-        (0xB21, 0),
-        (0xB21, 100),
-    ],
+    [(0x3D0, 0), (0x3FC, 0x80), (0x1E66, 0), (0xB21, 0), (0xB21, 100)],
 )
-def test_prepared_ng_plus_rule_never_bypasses_the_refusal(offset: int, value: int) -> None:
+def test_ng_plus_inconsistent_or_unknown_cycle_state_refuses(offset: int, value: int) -> None:
     raw = bytearray(template())
     raw[0x3D0], raw[0x3FC], raw[0x1E66], raw[0xB1D], raw[0xB21] = 0x10, 0x45, 1, 1, 2
-    assert initial_ng_plus_candidate(bytes(raw), 0xB0F)
-    with pytest.raises(ValueError, match="first-cycle"):
-        require_first_cycle(bytes(raw), ADAPTER.format_id)
+    require_supported_cycle(bytes(raw), ADAPTER.format_id)
     raw[offset] = value
-    assert not initial_ng_plus_candidate(bytes(raw), 0xB0F)
+    with pytest.raises(ValueError, match=r"cycle marker|completion count"):
+        require_supported_cycle(bytes(raw), ADAPTER.format_id)
 
 
 def test_base_stat_domain_and_duplicate_inventory_refusals() -> None:

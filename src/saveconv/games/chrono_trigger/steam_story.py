@@ -99,5 +99,5 @@ def port_return_fields(delta: int) -> tuple[SteamField, ...]:
             STORY_EVIDENCE,
             mask=mask,
         )
-        for index, mask in ((0, 0x04), (5, 0x07))
+        for index, mask in ((0, 0x04), (2, 0x01), (5, 0x07))
     )

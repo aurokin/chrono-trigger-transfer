@@ -101,8 +101,8 @@ def test_save_point_field_keeps_field_loader_and_script_latch() -> None:
     "offset,value,message",
     [
         (0x228, 0x22, "early first-cycle"),
-        (0x3F7, 0x10, "first-cycle"),
-        (0x423, 0x45, "first-cycle"),
+        (0x3F7, 0x10, "cycle marker"),
+        (0x423, 0x45, "cycle marker"),
         (0x204C, 2, "Vehicle"),
         (0x2064, 0x80, "Vehicle"),
         (0x475, 100, "level"),
@@ -112,7 +112,6 @@ def test_save_point_field_keeps_field_loader_and_script_latch() -> None:
         (0x6FE, 100, "inventory"),
         (0x6FF, 1, "inventory"),
         (0xBB7, 1, "flags"),
-        (0xB08, 0x14, "exclusive inventory"),
     ],
 )
 def test_refuses_unowned_or_incoherent_source(offset: int, value: int, message: str) -> None:

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "milestone": "M39D",
+  "date": "2026-10-27",
+  "status": "Partial checkpoint; native Denadoro field5D freshly loaded. Runtime continues.",
+  "question": "STEAM-M39D in plans/playthroughs.md",
+  "branch": "t3/steam-m39d-test",
+  "evidence_root": "local-data/runtime-probe/pending-20261025/steam-m39d",
+  "remote_evidence_root": "herb:~/workspace/ct-m37/m39d-20261027/",
+  "source": {
+    "milestone": "M39C",
+    "snapshot": "local-data/runtime-probe/pending-20261025/steam-m39c/snapshots/tata5d-world-final.tar.gz",
+    "container_sha256": "d2173ef23ff55741b81e236d8ea2afc7fa34cac38111e401f6eba9c859a5912b"
+  },
+  "coverage": {
+    "qualified_point_ids": [
+      "denadoro5d-savepoint"
+    ],
+    "semantic_comparisons": 1600,
+    "classification_counts": {
+      "matched state": 1478,
+      "player variance": 92,
+      "DS-only": 0,
+      "unknown": 30
+    },
+    "experimental_attempts": 2,
+    "refusals": 1,
+    "native_converted_outputs_played": 0,
+    "new_DS_runtime_sessions": 0
+  },
+  "run": {
+    "pretest_backup": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/pretest-prefix-user.tar.gz",
+      "sha256": "5378581ebc60124c9d8b8d5af157260efb7bf88b9adbdc3e110a5b19fef7ff2f"
+    },
+    "pretest_offline_cloud_on": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/pretest-steam.png",
+      "sha256": "bc153714224b1cb010e3cd1e47ef9ca3edb1fa360f49c66a54fc81a4f5b3e4d6"
+    },
+    "actions": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/actions.jsonl",
+      "sha256": "6dc73b3d96e36c76512e100d59994e47d37d6a2796882bde535f5b53e9e933f2"
+    },
+    "method": "Natural first-cycle continuation; ordinary keyboard input. Read-only executable-derived actor positions and owned SNES collision map guide navigation; no save or memory writes.",
+    "mistakes": "Lower river detour, stale actor-base candidate, inventory swaps, disabled Fire Whirl selections and target/menu timing mistakes retained. Six entrance/climb encounters won without observed KO. Field object at summit ladder passed along upper edge, not fought."
+  },
+  "points": [
+    {
+      "id": "denadoro5d-savepoint",
+      "snapshot": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/snapshots/denadoro5d-savepoint.tar.gz",
+        "sha256": "de5428c2e70ec8129c458786e143d61581d15101d03355afbbddba45888659ef"
+      },
+      "container_sha256": "0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce",
+      "saved_state": {
+        "active_party": [
+          "Crono",
+          "Marle",
+          "Lucca"
+        ],
+        "characters": {
+          "Crono": {
+            "level": 13,
+            "current_hp": 232,
+            "max_hp": 232,
+            "current_mp": 26,
+            "max_mp": 32
+          },
+          "Marle": {
+            "level": 13,
+            "current_hp": 200,
+            "max_hp": 200,
+            "current_mp": 32,
+            "max_mp": 36
+          },
+          "Lucca": {
+            "level": 12,
+            "current_hp": 205,
+            "max_hp": 205,
+            "current_mp": 25,
+            "max_mp": 34
+          }
+        },
+        "gold": 8286,
+        "ui_time_hhmm": "14:14",
+        "timer_seconds": 51294,
+        "map_id": "0x95",
+        "position": {
+          "x": 59,
+          "y": 10
+        }
+      },
+      "reload": {
+        "status": "Application close, new game process, Load Game manual slot1 Yes; field/menu inspected. No whole-payload RAM parity claim.",
+        "evidence": [
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39d/denadoro5d-fresh-field.png",
+            "sha256": "ffbfe4a789951aaa094dc87f43f968b606ef665600f30a76609840731593e5fc"
+          },
+          {
+            "path": "local-data/runtime-probe/pending-20261025/steam-m39d/denadoro5d-fresh-menu.png",
+            "sha256": "940d4e4e20db73a5e52d43ac372a13eda9e305dfe637f35b5970a210a9a1c977"
+          }
+        ],
+        "action_log": "local-data/runtime-probe/pending-20261025/steam-m39d/actions.jsonl"
+      },
+      "comparison": {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/denadoro5d-savepoint-comparison.json",
+        "sha256": "d55be20b505ce0c982ace63588afaea9ae6a8651f046e6d4f0e3f73bfb5d9125"
+      }
+    }
+  ],
+  "resume": {
+    "last_qualified_point": "denadoro5d-savepoint",
+    "snapshot": {
+      "path": "local-data/runtime-probe/pending-20261025/steam-m39d/snapshots/denadoro5d-savepoint.tar.gz",
+      "sha256": "de5428c2e70ec8129c458786e143d61581d15101d03355afbbddba45888659ef"
+    },
+    "container_sha256": "0bf9eb894323a7a64a70769403664e5a50aff6a279b8e213901fdcb0ce7265ce",
+    "steps": [
+      "Verify existing Steam OFFLINE, Cloud ON; stop on sign-in/update/online prompt. Make a fresh whole prefix-user backup and verify original5378581e...ef7ff2f before installing any snapshot.",
+      "Restore the whole recorded snapshot folder, launch through existing offline client, Load Game > manual slot1 > Yes; never Resume.",
+      "Current qualified save: map95(59,10), C/M/L13/13/12, full232/200/205HP,26/32/25MP,8286G,14:14. Six Denadoro encounters won; Masamune not yet fought.",
+      "Continue southwest through map95 exit(63,29) to map8F(1,4), then cave entrance(16,3) to map97. Higher route completed:91 north exit11,1 >8E >92 >8F east >93 >96 >90 >94 >95. River shortcut via91 north exit19 is lower and cannot climb to main route.",
+      "Steam game currently running from the recorded fresh reload. Prefix not yet restored; do not run another owner session. Complete cleanup with retained scripts and original baseline when done."
+    ]
+  },
+  "cleanup": {
+    "status": "Runtime ongoing; full prefix-user baseline retained. Steam remains OFFLINE, Cloud ON."
+  },
+  "validation": {
+    "status": "All required T0 checks exit0;100% coverage with and without private data",
+    "conversion_code_changed": false,
+    "exit_codes": {
+      "ruff": 0,
+      "basedpyright": 0,
+      "xenon": 0,
+      "pytest-private": 0,
+      "pytest-without-private": 0
+    },
+    "pytest_private": {
+      "passed": 4422,
+      "skipped": 5,
+      "line_branch_coverage_percent": 100
+    },
+    "pytest_without_private": {
+      "passed": 3115,
+      "skipped": 1312,
+      "line_branch_coverage_percent": 100
+    },
+    "logs": [
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/basedpyright.log",
+        "sha256": "56882e01cb80173ef053c4096e4ee43e3123a15f5c0a06715f96988d48fbd91c"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/pytest-private.log",
+        "sha256": "39ccfeceb868790320bd905b9f06fdec20a88310152260f736d6d5f4eb977b25"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/pytest-without-private.log",
+        "sha256": "d2f316f00f0983319ae451088bd86d7771402ceca3ee1a24c4bbe0367109134e"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/ruff.log",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "local-data/runtime-probe/pending-20261025/steam-m39d/checks-20261027-final/xenon.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "release_check": "Not run; no conversion-code changes."
+  },
+  "not_verified": [
+    "Later Masamune/Frog/Magus/prehistory/Epoch and V1/V2",
+    "Native converted-output play in either direction in M39D",
+    "New DS reference reloads",
+    "Opaque bytes, unowned locals, globals, NG+, Cloud sync and haste"
+  ]
+}

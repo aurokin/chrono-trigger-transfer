@@ -5,8 +5,8 @@ from dataclasses import dataclass, replace
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.sidecars.document import SidecarDocument
 from saveconv.games.chrono_trigger.adapters import ds
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
-from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.planners.steam_to_ds import PROFILE as DS_PROFILE
 from saveconv.games.chrono_trigger.steam_played_return import (
     capture_played_return,
@@ -35,7 +35,7 @@ def execute(
 ) -> SteamExecution:
     """Convert logical Steam/raw DS bytes; only the selected DS record is replaced.
 
-    Experimental functions remain the authority for admission. Restoration uses
+    The bounded direction planners remain the authority for admission. Restoration uses
     their existing snapshot/played-value contracts rather than the SNES policy.
     """
     if not 0 <= ds_slot < 3 or not 0 <= steam_slot < 20:

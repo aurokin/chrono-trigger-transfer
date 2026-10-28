@@ -1,4 +1,4 @@
-"""Internal reverse transport, subject to the same gates as the forward experiment."""
+"""Bounded Steam -> DS planner; the direction enforces the shared admission gates."""
 
 from saveconv.core.plans.conversion_plan import ConversionPlan, PatchWrite, PlanLoss, PlanMeta
 from saveconv.games.chrono_trigger import steam_field

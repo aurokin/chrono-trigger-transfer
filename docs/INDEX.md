@@ -47,6 +47,7 @@ and dated evidence have separate homes.
 - [Task board](../plans/task-board.yaml): per-task decision record (CT-xxx); milestones own status.
 - [Story transport design](research/story-transport-design.md) and [DS-only state](research/ds-only-state.md): the inputs to the campaign planner.
 - [Evidence guide](implementation/evidence-guide.md): every validation record, current and historical.
+- [Steam cleanup](implementation/cleanup4-validation.md): behavior-preserving refactor, output fingerprints and documentation checks.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
 - [M18 native replay](implementation/m18-native-replay-validation.md): identical-input segments for #5, #6, #7 and #9; full-route replay remains unverified.
@@ -63,8 +64,8 @@ and dated evidence have separate homes.
 - [Japanese DS](implementation/japanese-ds-validation.md): M33 relocated ROM evidence, bilingual native corpus and exact Japanese-name returns.
 - [Other versions evaluation](research/other-versions-evaluation.md): effort and viability of other Chrono Trigger versions.
 - [Steam save format, step 1](research/steam-save-format-step1.md): payload map, container and owner decisions.
-- [Steam outer container](implementation/steam-container-validation.md): experimental M37 executable-derived transform, strict framing and pending native controls; unsupported by CLI/browser.
-- [Steam payload adapter](implementation/steam-adapter-validation.md): experimental M38A provisional IR and bounded writer; no registered conversion profile.
+- [Steam outer container](implementation/steam-container-validation.md): M37 executable-derived transform and strict framing; historical pre-CLI controls.
+- [Steam payload adapter](implementation/steam-adapter-validation.md): M38A provisional IR and bounded writer; historical pre-direction scope.
 - [Steam native controls](implementation/steam-native-validation.md): offline native saves, resource control, existing-slot no-op and one bounded HP load/save/fresh-reload case; broader acceptance remains open.
 - [Steam M38B controls](implementation/steam-m38b-validation.md): native resource encodings, additional bounded writer cases, stat recomputation and remaining corpus work.
 - [Steam M38C continuation](implementation/steam-m38c-validation.md): provisional story/item correspondence and one internal early DS → Steam Cathedral continuation, saved and fresh-loaded on herb.
@@ -79,6 +80,29 @@ and dated evidence have separate homes.
 - [Steam world continuation](implementation/steam-world-validation.md): archive-derived world saves, scoped admission, converted consumers, bound returns and herb restoration.
 - [Steam late continuation](implementation/steam-late2-validation.md): Last Village world admission, symmetric Arena losses, the complete counter matrix and remaining Blackbird/Death Peak qualification.
 - [Independent Steam review](implementation/steam-review-validation.md): output-root guards, original-template admission, symmetric names, dry-run sidecar checks and recorded-output replay.
+- [Steam CLI](implementation/steam-cli-validation.md): bounded commands, paths, reports and restoration files.
+- [Steam integration](implementation/steam-integration-validation.md): serializer, IDs, stats, masked ownership and sidecar policy.
+- [Steam M39A corpus](implementation/steam-m39a-validation.md): natural opening through End of Time and paired residuals.
+- [Steam M39B corpus](implementation/steam-m39b-validation.md): natural magic/Medina checkpoints and paired residuals.
+- [Steam M39C corpus](implementation/steam-m39c-validation.md): natural Tata checkpoint and paired controls.
+- [Steam M39D corpus](implementation/steam-m39d-validation.md): natural Denadoro save point, mixed pair and incomplete continuation.
+- [Steam native conversions](implementation/steam-native-conversions-validation.md): converted early consumers and source-platform returns.
+- [Steam prison residuals](implementation/steam-prison-validation.md): initial script-state investigation.
+- [Steam prison/Factory scripts](implementation/steam-prison2-validation.md): remaining residual classifications and sampled admission.
+- [Steam unknowns](implementation/steam-unknowns-validation.md): native defaults, provisional correspondences and guarded residuals.
+- [DS/Steam gate alignment](research/ds-steam-gate-alignment.md): historical roster-mask correlation, superseded by later evidence.
+- [Steam Cloud import research](research/steam-cloud-import.md): installation, conflict handling and unverified platforms.
+- [Steam early scripts](research/steam-early.md): shared quest consumers and ownership evidence.
+- [Steam extras](research/steam-extras.md): Arena, cycles, completion counters and packed vehicles.
+- [Steam late scripts](research/steam-late-story.md): campaign consumers and masked script families.
+- [Steam serializer](research/steam-save-serializer.md): executable-backed logical storage map.
+- [Steam tables](research/steam-tables.md): item, tech and character identity evidence.
+- [Historical Steam decryption summary](research/steam-save-decryption/README.md): initial research and later implementation boundary.
+- [Historical Steam decryption protocol](research/steam-save-decryption/plan.md): retained restart instructions.
+- [Historical Steam decryption blockers](research/steam-save-decryption/blocker-ledger.md): rejected hypotheses and resolved questions.
+- [Historical Steam candidate structures](research/steam-save-decryption/candidate-structure-notes.md): initial byte observations.
+- [Historical Steam field map](research/steam-save-decryption/initial-field-map.md): provisional container and payload candidates.
+- [Historical Steam record tables](research/steam-save-decryption/record-table-notes.md): pre-serializer evidence.
 - [M15 late native pairs](../data/m15_corpus_pairs_validation.json): twelve first-cycle
   DS targets through `D6`, paired with SNES saves; the [M18 record](../data/m18_late_play_validation.json)
   covers their subsequent converted smoke and play.

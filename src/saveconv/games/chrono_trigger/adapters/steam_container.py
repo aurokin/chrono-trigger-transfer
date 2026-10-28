@@ -89,8 +89,8 @@ class SteamCipher:
     def decrypt_unframed(self, raw: bytes) -> bytes:
         """Transform full blocks and preserve an incomplete tail verbatim.
 
-        This reproduces the reference transform, including common.bin, whose
-        plaintext/framing is unverified. Use decrypt() for validated framing.
+        This reproduces the reference transform without checking framing. Use
+        decrypt() for slots/meta, or decode_common() for versioned common.bin.
         """
         if len(raw) < 8:
             raise ValueError("Steam container needs an eight-byte header")

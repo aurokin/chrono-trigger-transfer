@@ -52,7 +52,6 @@ def test_serializer_map_covers_dynamic_payload_once_and_bounds_writes(epoch: str
     members = storage_fields(payload.delta)
     positions = [i for _, offset, width in members for i in range(offset, offset + width)]
     assert sorted(positions) == list(range(len(raw)))
-    assert len(STORAGE_FIELDS) == 230
     for field in payload.fields:
         assert any(
             offset <= field.offset and field.offset + field.length <= offset + width

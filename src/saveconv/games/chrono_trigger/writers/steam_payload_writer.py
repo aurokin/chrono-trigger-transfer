@@ -93,7 +93,7 @@ class SteamPayloadWriter:
 
     This low-level research writer checks byte ownership, not cross-field game
     semantics. The experimental CLI reaches it through the gated direction planner.
-    Only the separate early-story marker grants the M38C story boundaries.
+    The separate story ownership marker grants the reviewed story boundaries.
     """
 
     format_id = FORMAT_ID

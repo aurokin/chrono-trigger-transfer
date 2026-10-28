@@ -41,9 +41,9 @@ It does not use new controlled fixtures or runtime memory probing.
 - `local-data/agent-ingest/claude-findings/ct-011-mp-candidate-hunt.md`
 - `local-data/agent-ingest/claude-findings/ds-stat-block-analysis.md`
 - `local-data/agent-ingest/claude-findings/ct-011-ct-012-corpus-matrix.md`
-- [SaveData.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs)
-- [Character.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs)
-- [ViewModel.cs](../../local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/ViewModel.cs)
+- `local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/SaveData.cs` (ignored local provenance)
+- `local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/Character.cs` (ignored local provenance)
+- `local-data/references/turtle-insect-ChronoTrigger/ChronoTrigger/ViewModel.cs` (ignored local provenance)
 
 ## Archive-Only Findings
 

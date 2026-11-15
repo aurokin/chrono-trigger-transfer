@@ -109,7 +109,11 @@ def main() -> int:
     bad = False
     for outer_path, outer_data in entries:
         for path, data in expanded(outer_path, outer_data):
-            for rule in sorted(rules(path, data)):
+            found = rules(path, data)
+            if path == outer_path and path.endswith(('.whl', '.tar.gz', '.tgz')):
+                # A build archive is compressed by nature; its members are scanned instead.
+                found -= {'non-text', 'high-entropy-binary', 'size'}
+            for rule in sorted(found):
                 print(f'{path}: {rule}')
                 bad = True
     return int(bad)

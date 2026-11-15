@@ -457,8 +457,12 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   default source slot and output name; a readable summary instead of plan JSON; refusals lead
   with the cause and the fix; research commands leave the main help. Page follow-up by the
   designer (version preselect, the USA/Europe DS question, loss wording).
-- [ ] **M45 Repo cleanup.** Stale release statements corrected; T0 and leak-scan scripts in
+- [x] **M45 Repo cleanup.** Stale release statements corrected; T0 and leak-scan scripts in
   the repo; `*.exe` and similar ignored; a release checklist; dead registry scaffold removed.
+  *Done (Nov 15):* merged `fc52bb8` (Terra): `make check`, `scripts/leak_scan.py` (tree, commit
+  range or built artifacts), [release checklist](../docs/implementation/release-checklist.md),
+  `plans/` out of the sdist, unused registry/contracts and Steam shims deleted, pre-commit
+  config removed (never installed; T0 is the gate).
 
 ## Later: more versions
 

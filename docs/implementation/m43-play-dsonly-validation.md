@@ -1,73 +1,64 @@
 # M43 DSONLY-1: DS-only gameplay validation
 
-**Incomplete.** November 15, 2026. [Evidence JSON](../../data/m43_play_dsonly_validation.json).
-PLAY-DSONLY-2 base `d1e3a15`, branch `t3/play-ds-runtime-audit`; predecessor
-base `8e33727`, evidence commit `9affe5b`. No conversion code changed.
-Paths below use ignored `local-data/runtime-probe/audit-20261115/play-dsonly2/`;
-predecessor evidence remains under `play-dsonly/`.
+**Incomplete overall; gear-return matrix complete.** November 15, 2026.
+[Evidence JSON](../../data/m43_play_dsonly_validation.json) retains all three runners'
+results. PLAY-DSONLY-3 tests base `6c822a2`, branch
+`t3/in-game-gear-return-check`. No converter code changed. Current evidence is under
+ignored `local-data/runtime-probe/audit-20261115/play-dsonly3/`; earlier directories
+remain read-only evidence.
 
-**Fresh-template Sanctum access fails; native same-counter control enters.**
-The SNES-origin D5 party landed at 600 A.D. (115,28), but walking north met
-mountain terrain, with no Lost Sanctum label. Its native exit record 74 is
-`390d5b8e02001100` (disabled); both Prehistory records are disabled too.
-Native D5 `m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav` has the same
-600 A.D. record enabled (`B9` first byte). The same flight/landing/walk reaches
-“Lost Sanctum”; A enters map `28E`, then `249`, where the first-visit dialogue
-plays and the Reptites reject the party as monsters. Screens:
-`fresh-01/screenshots/0023*`, `native-d5/screenshots/0006*` and `0007*`.
-The native control is first-cycle: clear count and title unlock both zero.
-Its event `1FB=0A`, versus converted `00`, is a candidate cause; the exact
-unlock predicate is **not traced**. Gaspar gave ordinary late-game guidance;
-the converted 600 A.D. exit remained disabled afterward. Later post-Gaspar
-flight attempts were misnavigated and are not another matched-position control.
-Reconversion at the current base produces bytes identical to the predecessor's
-fresh output (`17537e2c…`), so this is not merely stale conversion evidence.
+**Post-Sanctum export now succeeds.** Default DS → SNES conversion of
+`play-dsonly2/crown-reload/frozen/crown-outside-final.sav` exits 0, superseding
+PLAY-DSONLY-2's return-tuple refusal. `export.report.json` reports the Crown,
+DS-only inventory, history, Arena and Sanctum/Vortex losses; `export.srm.saveconv.sidecar.json`
+is retained. SNES boot matches all ten mapped regions. Crono's helmet slot is empty;
+menu defense is 153 (78 stamina + 75 armor). The displayed attack is 162.
+Equipping Aeon Helm raises defense to 186 (adding 33). The party flies to Truce
+Canyon, defeats three imps, leaves and saves on world `1F1`: count 52 → 53,
+EXP 172706 → 172715, gold 92656 → 92720. The frozen save
+`snes-01/frozen/aeon-after-battle.srm` (`90d0a5e8…`) fresh-reloads with every
+mapped region exact. An initial save-helper attempt did not save; freeze refused
+it. Manual menu confirmation then produced the validated checkpoint.
 
-**The used-template party enters and saves in the Sanctum.** It travels from
-the inherited Arena through the Epoch to 600 A.D., enters `28E → 249`, and
-moves through the village without the native first-visit rejection scene.
-At village save point (30,5), saving file 1 advances count 49→50:
-`used-01/frozen/sanctum-village-saved.sav` (`306bb3a5…`). Fresh-process reload
-matches events, locals, primary/secondary locations, roster, inventory, gold,
-names and techs. Tertiary location and characters differ: full acceptance is
-not claimed. Quest continuation and complete inherited-state coherence remain open.
+**Restoration matrix.** All conversions use the default campaign/policy and
+explicit `--sidecar-in export.srm.saveconv.sidecar.json`. Destinations are the
+original DS file, earliest native DS template (`native-pre-fair.sav`), and earlier
+frozen save of this lineage (`used-01/frozen/sanctum-village-saved.sav`). The
+original file's other slots predate this SNES-origin run (count 99 versus 52), so
+the brief's earlier-frozen-save alternative is used. Each return exits 0 and its
+adapter inventory has exactly two Master's Crowns in the bag, the Aeon/Aeonian
+Helm worn (`200A`), and all other 37 DS-only bag counts identical to before the
+trip. The untouched-slot control returns the Crown as worn (`201B`), one in the
+bag, defense 193. `return-matrix.json` retains commands/stats;
+`bag-comparison.json` names every DS-only item and all five counts.
+All three DS equipment menus show Aeonian Helm and defense 186; their helmet
+bags show exactly two Crowns. Six-category bag screenshot sweeps retain all
+38 DS-only counts before and after each return. The control menu shows the
+Crown worn, defense 193 and bag count one; its whole output file is byte-identical
+to the original DS input. Every DS gear boot differs only at the documented
+eight load-zeroed character bytes (7,26,27,94,95,103,122,123); every other
+region is exact. No gear-return defect was found.
 
-**Location refusal works for three interior saves.** Current default exports
-refuse the new village save (`249`, with `28E` return tuple), predecessor Arena
-save (`29B`) and native M14 Nameless Cave save (`298`, with `271` return tuple),
-all exit 2 with a clear leave-area/refresh-return-tuples message. This supersedes
-the predecessor's successful unsafe Vortex export and observed SNES black screen.
-The fresh ordinary-world checkpoint (`1F1`, actual position 76,73 despite its
-`fresh-gate-blocked-world` filename) exports exit 0. Its fresh reload matches
-all mapped regions except characters. **Leaving the Sanctum once is insufficient:** the ordinary-world save
-`crown-reload/frozen/crown-outside-final.sav` (`72d2f57e…`, count52,
-`1F1` at115,28) still refuses (exit2) because return tuples2/3 retain `28E`.
-This fails the requested post-exit acceptance check and the message's suggested
-remedy; whether refreshing through a shared field repairs it is untested.
-Reports and commands are retained in scratch.
+**Earlier findings remain bounded.** PLAY-DSONLY-2 found fresh SNES-origin D5
+Sanctum gates disabled while native same-counter first-cycle DS enters
+`28E → 249`; a separate agent owns that converter gap. The used lineage enters
+and saves in village `249`, equips the Crown and leaves, but no inherited quest
+has been completed. Interior saves in `249`, Arena `29B` and Vortex `298` were
+refused on the predecessor's corrected converter. The predecessor's historical
+unsafe Vortex export/black screen remains documented in the JSON.
+Fresh Arena training completed (HP1500 → 1605; Ambrosia), saved and reloaded;
+its locals/tertiary/character residuals were not fully classified.
 
-**Gear and training remain bounded evidence.** The used DS menu shows two
-Master's Crowns; equipping one on Crono raises displayed defense 186→193.
-`used-sanctum-reload/frozen/crown-equipped.sav` (`8118c94e…`, count 51) has
-helmet `201B`, one remaining bag copy and defense 193; a fresh reload matches
-inventory/equipment, with tertiary/character residuals. This prepares the gear
-return test; no SNES re-equipping, battle or DS return load is claimed.
-The fresh lineage waits 200 seconds, saves count 51, returns to the Arena and
-gets “Your monster should be back from training any moment now.” The completion screen shows HP1500→1605 and obtained Ambrosia
-(`fresh-world-reload/screenshots/0019*`); count52 freezes this in
-`fresh-world-reload/frozen/training-returned.sav` (`ab6cc158…`). The used
-Bestiary opens at 34%; fresh Extras remain unchecked.
+**Fresh Extras menus open.** From the fresh post-training save, title Extras
+loads Theater, Art Gallery, Dojo (54% learned), Item Encyclopedia (5%, Ambrosia),
+Treasure Atlas (Antiquity visible) and Music Box. In-game Bestiary shows 0%.
+Screens are in `fresh-title/` and `fresh-extras/`; movie playback, audible music
+and exhaustive registry checks were not performed. No new save was made.
 
-**Residuals:** the fresh ordinary-world return differs from the original SNES
-events only at `1F2` (`18→04`, unexplained). Earlier `5B`/`CD` changes reset;
-native D5 End of Time also holds `CD=6`. These correlations do not prove the
-consumers. JSON lists the same-counter native event differential; full event
-and player classification remains incomplete. Still required: fresh Sanctum
-quests/battles/rewards, Vortex reachability and saves, used quest continuation,
-all three gear return destinations, fresh Extras and post-training reload qualification.
-
-Validation and session cleanup are recorded in the JSON and scratch report.
-
-T0 exit0: 4,678 passed/5 skipped with private data, 3,369 passed/1,314 skipped
-without, both 100% coverage (`/tmp/play-dsonly2-t0.txt`). Leak scan exit0.
-All eight continuation sessions stopped; status confirms each port free.
+Still required: used Sanctum quest/reward/save/reload, cleared SNES-origin Vortex
+unlock and newly played interior/exit saves, proven consumers for
+events `5B`, `CD`, `1F2`, and full same-counter native event/player classification.
+Fresh Sanctum opening is assigned separately. Passing T0 does not establish these
+unplayed behaviors. T0 exit 0: 4,706 passed/5 skipped with private data, 3,397 passed/1,314 skipped
+without, both 100% coverage (`/tmp/play-dsonly3-t0.txt`). Validation and session
+cleanup are in the JSON and scratch report.

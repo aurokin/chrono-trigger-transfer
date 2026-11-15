@@ -888,6 +888,24 @@
         "Final boss completion, any second ending, arbitrary late histories",
         "Production CLI/browser/Steam installer, locked common.bin native unlock, online Cloud sync/haste"
       ]
+    },
+    {
+      "question": "DSONLY-1",
+      "date": "2026-11-15",
+      "result": "partial; resume required",
+      "record": "data/m43_play_dsonly_validation.json",
+      "played": "SNES-origin D5 on fresh/used DS templates: Arena acquisition and new training (fresh), inherited training status (used), Arena save/fresh reload, reverse export and offline returns.",
+      "passed": false,
+      "not_verified": [
+        "Lost Sanctum gates/quests/battles/gear and interior saving; visited gate vicinity by air only, no defect claimed",
+        "Vortex reachability from a fresh SNES-origin first-cycle or cleared/NG+ save; old native Vortex control is separate evidence",
+        "Used template bag UI, inherited Sanctum quest coherence and quest continuation",
+        "Extras menu",
+        "Arena training completion/battles and post-reload monster UI",
+        "SNES play/save/re-equipping after new Arena exports; gear-loss/duplication reproduction in game",
+        "DS runtime loads of offline round-trip outputs",
+        "Same-counter native DS differential; return differences 0x5B,0xCD and fresh0x1F2 remain UNEXPLAINED"
+      ]
     }
   ]
 }

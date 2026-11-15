@@ -1,0 +1,266 @@
+{
+  "question": "DSONLY-1",
+  "date": "2026-11-15",
+  "status": "partial; resume required",
+  "base_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+  "branch": "t3/play-ds-only",
+  "evidence_root": "local-data/runtime-probe/audit-20261115/play-dsonly",
+  "source": "srm_side_quests2_s1",
+  "fresh_template": "fair_pre:ds-raw",
+  "used_template": "M14 inputs/source-22851.sav (gamefaqs22851_s1, normalized 64 KiB native source)",
+  "conversions": {
+    "forward_exit_codes": {
+      "fresh": 0,
+      "used": 0
+    },
+    "reverse_exit_codes": {
+      "fresh": 0,
+      "used": 0
+    },
+    "profiles": "default campaign",
+    "policy": "default; sidecar auto; explicit sidecar input after play"
+  },
+  "checkpoints": {
+    "fresh": {
+      "path": "local-data/runtime-probe/audit-20261115/play-dsonly/fresh/frozen/arena-trained.sav",
+      "sha256": "d67553388c04ab4bfbe616e973efc2f670febcd25f7456b4e4bb427264902ed3",
+      "map": "0x29b",
+      "counter": "0xd5",
+      "ds_only_bag_entries": 7
+    },
+    "used": {
+      "path": "local-data/runtime-probe/audit-20261115/play-dsonly/used-manual/frozen/arena-inherited.sav",
+      "sha256": "f7f548b55fa8da3d57fa575f6049591ab0adc0aa75c87d66a66442f74b9d0276",
+      "map": "0x29b",
+      "counter": "0xd5",
+      "ds_only_bag_entries": 38
+    }
+  },
+  "played": {
+    "fresh": "Epoch boards, flies, lands and travels between eras and End of Time. Arena first-visit Lucca/Stable Master tutorial; obtained Flame Smidge (HP1500, Str23, Speed20, Evasion20, MDef20, Accuracy20, Magic18, Stamina23, Trust15), eight starter consumables; spent Slops to send it training in Prehistory; saved at Arena point.",
+    "used": "Selected converted slot1 manually after remembered file3 caused two rejected boot attempts; boarded Epoch, traveled to End of Time, entered Arena and opened inherited Light Smidge status: Gone for training, HP1500, Str20, Speed23, Evasion23, MDef20, Accuracy18, Magic20, Stamina20, Trust15, Slops. Saved at Arena point."
+  },
+  "reloads": {
+    "fresh": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly/fresh-reload",
+      "capture": "boot-0",
+      "regions": {
+        "events": "exact",
+        "locals": "unexpected_differences",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "unexpected_differences",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      },
+      "passed": false
+    },
+    "used": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly/used-reload",
+      "capture": "boot-1",
+      "regions": {
+        "events": "exact",
+        "locals": "unexpected_differences",
+        "location_primary": "exact",
+        "location_secondary": "exact",
+        "location_tertiary": "unexpected_differences",
+        "roster_joined": "exact",
+        "inventory": "exact",
+        "gold": "exact",
+        "characters": "unexpected_differences",
+        "names": "exact",
+        "techs": "exact"
+      },
+      "passed": false
+    }
+  },
+  "reload_qualification": "Both fresh-process loads: events, primary/secondary locations, roster, inventory, gold, names and techs exact; locals, tertiary location and characters differ. Full reload acceptance NOT claimed; residual locals/tertiary differences unclassified. Initial source boots differ only at the eight documented load-zeroed character offsets.",
+  "offline_returns": [
+    {
+      "source": "fresh",
+      "destination": "original",
+      "exit_code": 0,
+      "progress_differences": {
+        "arena": [],
+        "ds_areas": []
+      },
+      "bag_counts_exact": true,
+      "qualification": "No intervening SNES play; output DS runtime not loaded."
+    },
+    {
+      "source": "fresh",
+      "destination": "different",
+      "exit_code": 0,
+      "progress_differences": {
+        "arena": [],
+        "ds_areas": []
+      },
+      "bag_counts_exact": true,
+      "qualification": "No intervening SNES play; output DS runtime not loaded."
+    },
+    {
+      "source": "used",
+      "destination": "original",
+      "exit_code": 0,
+      "progress_differences": {
+        "arena": [],
+        "ds_areas": []
+      },
+      "bag_counts_exact": true,
+      "qualification": "No intervening SNES play; output DS runtime not loaded."
+    },
+    {
+      "source": "used",
+      "destination": "different",
+      "exit_code": 0,
+      "progress_differences": {
+        "arena": [],
+        "ds_areas": []
+      },
+      "bag_counts_exact": true,
+      "qualification": "No intervening SNES play; output DS runtime not loaded."
+    }
+  ],
+  "report_findings": [
+    "Both forward reports have empty losses and issues; general campaign warning says DS-only history remains template-owned; preserved_target_features lists only excluded events 14C/1EC/1EE, not inherited Arena/quests.",
+    "Fresh reverse has 7 item losses and 15 sidecar captures; used reverse has 38 item losses and 50 captures. DS history appears in captures, not losses. Slops consumed for fresh training is absent from its bag capture."
+  ],
+  "defect": {
+    "severity": "high",
+    "summary": "DS-only Vortex map 0x298 accepted for SNES, selecting converted slot remains black",
+    "source": {
+      "path": "local-data/runtime-probe/t3-story-20261017/m14/chamber-native/frozen/nameless-cave-saved.sav",
+      "sha256": "4dfb70c0f4723a0da57a6ca81348c8edc4bd04a45e2941859d570454a154b635",
+      "map": "0x298",
+      "counter": "0xd6",
+      "ds_only_bag_entries": 27
+    },
+    "export": "old-vortex-export.srm",
+    "report": "old-vortex-export.report.json",
+    "export_exit_code": 0,
+    "reproduction": "ct-convert ds-to-snes --ds SOURCE --ds-slot 1 --snes-template srm_side_quests2_s1 --snes-slot 1 --snes-version usa --out OUT --json-report REPORT; SNES inputs none:300 start:2 none:120 up:2 none:10 up:2 none:10 a:2 none:180 then none:300",
+    "observed": "Black screen after load through frame928; loaded-slot1 identity compare fails all regions; where reads map0. No successful converted-slot identity asserted.",
+    "expected": "Refuse a map the SNES cannot represent, rather than produce an output that cannot load.",
+    "controls": [
+      "vortex-ds-native: same native DS save visibly loads cave; events, primary/secondary locations, inventory, gold, names, roster and techs exact; tertiary/characters differ.",
+      "snes-native-control: original SNES template, identical slot-selection inputs, boot all ten regions exact, visible world map."
+    ],
+    "screenshots": [
+      "old-vortex-snes-manual/screenshots/0001-game-261115-144753.png",
+      "old-vortex-snes-manual/screenshots/0002-game-261115-144806.png",
+      "snes-native-control/screenshots/0000-game-261115-144835.png",
+      "vortex-ds-native/screenshots/0000-game-261115-144929.png"
+    ]
+  },
+  "not_verified": [
+    "Lost Sanctum gates/quests/battles/gear and interior saving; visited gate vicinity by air only, no defect claimed",
+    "Vortex reachability from a fresh SNES-origin first-cycle or cleared/NG+ save; old native Vortex control is separate evidence",
+    "Used template bag UI, inherited Sanctum quest coherence and quest continuation",
+    "Extras menu",
+    "Arena training completion/battles and post-reload monster UI",
+    "SNES play/save/re-equipping after new Arena exports; gear-loss/duplication reproduction in game",
+    "DS runtime loads of offline round-trip outputs",
+    "Same-counter native DS differential; return differences 0x5B,0xCD and fresh0x1F2 remain UNEXPLAINED"
+  ],
+  "cleanup": {
+    "fresh-reload": {
+      "running": false,
+      "port_free": true
+    },
+    "used-reload": {
+      "running": false,
+      "port_free": true
+    },
+    "old-vortex-snes-manual": {
+      "running": false,
+      "port_free": true
+    },
+    "snes-native-control": {
+      "running": false,
+      "port_free": true
+    },
+    "vortex-ds-native": {
+      "running": false,
+      "port_free": true
+    }
+  },
+  "validation": {
+    "t0_log": "/tmp/play-dsonly-t0.txt",
+    "t0_exit_code": 0,
+    "t0_sha256": "2183ff4507f4e9aed7638f83227bd16303f05c33045aba6dd4bba6f21cffda67",
+    "private_tests": {
+      "passed": 4631,
+      "skipped": 5,
+      "coverage_percent": 100
+    },
+    "without_private_tests": {
+      "passed": 3322,
+      "skipped": 1314,
+      "coverage_percent": 100
+    }
+  },
+  "return_event_differences": {
+    "fresh": [
+      {
+        "offset": "0x5b",
+        "source": 0,
+        "returned": 1,
+        "classification": "UNEXPLAINED"
+      },
+      {
+        "offset": "0xab",
+        "source": 96,
+        "returned": 224,
+        "classification": "player variance: Epoch parked at End of Time"
+      },
+      {
+        "offset": "0xcd",
+        "source": 1,
+        "returned": 6,
+        "classification": "UNEXPLAINED"
+      },
+      {
+        "offset": "0x1cf",
+        "source": 0,
+        "returned": 128,
+        "classification": "known encoding: save-point latch"
+      },
+      {
+        "offset": "0x1f2",
+        "source": 24,
+        "returned": 12,
+        "classification": "UNEXPLAINED"
+      }
+    ],
+    "used": [
+      {
+        "offset": "0x5b",
+        "source": 0,
+        "returned": 1,
+        "classification": "UNEXPLAINED"
+      },
+      {
+        "offset": "0xab",
+        "source": 96,
+        "returned": 224,
+        "classification": "player variance: Epoch parked at End of Time"
+      },
+      {
+        "offset": "0xcd",
+        "source": 1,
+        "returned": 6,
+        "classification": "UNEXPLAINED"
+      },
+      {
+        "offset": "0x1cf",
+        "source": 0,
+        "returned": 128,
+        "classification": "known encoding: save-point latch"
+      }
+    ]
+  }
+}

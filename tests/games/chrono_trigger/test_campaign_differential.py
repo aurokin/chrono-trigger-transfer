@@ -16,7 +16,6 @@ from typing import Literal, cast
 
 import pytest
 
-from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.conversion_plan import ConversionPlan, SidecarCapture
 from saveconv.core.policies.mismatch_policy import compatible_policy
 from saveconv.core.sidecars.document import (
@@ -67,12 +66,6 @@ _RECORDED = {
 _WORLD = [point for point in _CORPUS.points if point.world_pair]
 _FIELD = [point for point in _CORPUS.points if point.snes.kind == point.ds.kind == "field"]
 _UNPAIRED_SNES = [item for item in _CORPUS.unpaired if item[2].platform == "snes-raw"]
-# One public file holds Ayla with eight techs counted but an empty tech mask in two slots,
-# which the tech validator rejects (slot 3 is a New Game+ world save).
-_REFUSED = {
-    "enhasa_finalbattle_s1": "loss-free player transfer",
-    "enhasa_finalbattle_s3": "loss-free player transfer",
-}
 # DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.
 _DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166)
 _MAGIC = 0x1E0
@@ -345,20 +338,17 @@ def test_ds_round_trip_restores_story_bag_and_characters(point: CorpusPoint) -> 
 def test_unpaired_snes_save_converts_inside_the_corpus_range_only(
     unpaired: tuple[str, int, CorpusSave],
 ) -> None:
-    name, counter, save = unpaired
+    _, counter, save = unpaired
     source_raw = _file(save)
     source = extract_story_record(save.slot_bytes(source_raw), "snes-raw")
     early = _template("ds", "earliest")
     problems = save_kind_problems(source)
-    refused = _REFUSED.get(name)
 
-    if counter > SUPPORTED_THROUGH or problems or refused:
+    if counter > SUPPORTED_THROUGH or problems:
         errors = _errors(_snes_to_ds(save, source_raw, early, _file(early)))
         expected = (
             problems[0]
             if problems
-            else refused
-            if refused
             else f"counter 0x{counter:02X} is past the corpus"
         )
         assert any(expected in error for error in errors)
@@ -369,10 +359,6 @@ def test_unpaired_snes_save_converts_inside_the_corpus_range_only(
 
 
 _UNPAIRED_DS = [item for item in _CORPUS.unpaired if item[2].platform == "ds-raw"]
-# Frog with two techs and a full tech mask, which the tech validator rejects.
-_REFUSED_DS = {"gamefaqs18311_s1": "loss-free player transfer"}
-
-
 @pytest.mark.parametrize("unpaired", _UNPAIRED_DS, ids=[name for name, _, _ in _UNPAIRED_DS])
 def test_unpaired_ds_save_carries_its_epoch_to_snes(unpaired: tuple[str, int, CorpusSave]) -> None:
     """The public DS saves (New Game+ past 6C) reach the Epoch and the Dactyls."""
@@ -383,10 +369,6 @@ def test_unpaired_ds_save_carries_its_epoch_to_snes(unpaired: tuple[str, int, Co
     if save_kind_problems(source) or source.inventory_errors:
         pytest.skip(f"{name} is not a campaign source")
     early = _template("snes", "earliest")
-    if name in _REFUSED_DS:
-        with pytest.raises(SaveconvError, match=_REFUSED_DS[name]):
-            _to_snes(save, source_raw, early, _file(early))
-        return
     output = snes.extract_slots(_to_snes(save, source_raw, early, _file(early)))[early.slot - 1]
     _assert_carries(extract_story_record(output.data, "snes-raw"), source)
     _assert_vehicles(output.data, save.slot_bytes(source_raw))

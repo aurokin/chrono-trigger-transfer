@@ -113,7 +113,7 @@
   },
   "techs": {
    "learn": "after battle, per surviving member without +02 bit 0x10: while next tech exists: if it is magic (tech record byte0 bit7) and event flag 0x1E0 bit (1<<char) is clear, stop (TP only added to total); else consume next-TP; on learn set mask bit, count+=1, next = TP[c][count] - surplus. SNES C1F39A/C1F45F/C1F4DF; DS ovl3 0212FA50/0212FBEC/0212FD18.",
-   "count_mask": "mask = top `count` bits (MSB-first).",
+   "count_mask": "Ordinary learned progression sets the top count bits (MSB-first). The count indexes learning and combo requirements; the mask independently selects available single techniques. Unusual bounded pairs persist in native saves (M42) and are carried with a warning.",
    "combo_learn": "dual/triple bits set when the participants are in the battle party and each knows the listed single techs (CC2778/CC27FA vs ovl0 02114528/021145C4).",
    "rock_triples": "groups 10..14 of the triple masks are cleared and recomputed on menu exit/tech screen: set if ANY roster record wears the rock (SNES 0xAE..0xB2, DS 0x301A..0x301E) and the 3 participants are in the party and know the required singles (SNES C282E1 + FFF958, DS 02044880). Rock order: Black, Blue, Silver, White, Gold.",
    "mp": "tech MP cost table identical (CC253B vs 02060EF4 indexed by tech id)."

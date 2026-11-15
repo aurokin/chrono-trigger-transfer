@@ -899,3 +899,13 @@ Pass: source speed/message speed, mode and cursor preferences appear on the targ
 options screen; frozen in-game saves return the owned masks exactly. Preserve
 platform-only preferences and verify byte ownership. Evidence and explicit limits:
 `docs/implementation/m46-options-validation.md`, `data/m46_options_validation.json`.
+
+### M42 TECH-VALIDITY-3 (FIX-CORE-3)
+
+Extend TECH-VALIDITY-2 to the converted platforms: Enhasa final-battle slots 1
+and 3 SNES -> DS, Frog GameFAQs 18311 slot 1 DS -> SNES, and native GameFAQs
+18394 bag menus. Do the unusual count/mask bytes survive menu, one battle,
+save, fresh reload and return conversion? Pass only the stages actually observed;
+keep failed saves/transitions and report gaps. Existing TECH-VALIDITY-2 supplied
+the source/native question for the initial menu controls in this continuation.
+Scratch `audit-20261115/fix-core3/`; ports 56040–56049. No save/RAM edits.

@@ -1,61 +1,65 @@
-# M42 core correction checkpoint
+# M42 core corrections and native validation
 
-Status: partial; M42 is not complete. Detail and earlier findings:
-[data/m42_validation.json](../../data/m42_validation.json). FIX-CORE-2 extends the
-merged FIX-CORE checkpoint, without changing technique or map admission.
+Status: fixes validated; two timeboxed research questions remain open below.
+Machine evidence, hashes and prior findings:
+[data/m42_validation.json](../../data/m42_validation.json). No release freezes changed.
 
 The earlier fixes return re-equipped DS-only gear to the bag (or report capacity
-loss), replace another template's exclusive inventory on a bound return, reject
-nonshared maps in all three tuples, support all eight missing USA keyboard symbols,
-and report the actual refusal cause. ROM font/keyboard and clock findings remain
-in the JSON. Native DS time caps at 99:59:00, below SNES 99:59:59.
+loss), replace a different template's exclusive set on a bound return, support the
+USA naming symbols `/ ( ) = - + % #`, group history losses and capture the DS
+clear count exactly, including zero. History baselines came from five native
+counter-03 saves. Native DS time caps at 99:59:00, below SNES 99:59:59.
+Empty legacy sidecars supply no lineage evidence.
 
-## Reporting and clear count
+## Technique admission
 
-`owner_ds_s1` → `owner_snes_s1` formerly produced nine history losses, including an
-Arena loss without a monster. It now produces one record-keeping loss, listing only
-families with bits beyond fresh-game initialization; no Arena or DS-area loss.
-Technical region sizes and all captures remain in the report. Each grouped loss
-names every required capture; a missing member fails required-sidecar resolution.
-SNES → DS unbound notes name the destination records actually inherited. Arena
-notes distinguish a monster and training in progress. DS-area progress still has
-one combined label: individual Sanctum versus Vortex bytes remain undecoded.
+Counts 0–8 and learned-mask bytes transfer independently. Unusual pairs get
+“[character]'s technique data is unusual in this save; it is carried as it is”.
+Counts beyond eight refuse. An unusual completed count also needs the confirmed
+maxed-tech flag: SNES skips learning via this flag; both Enhasa sources carry
+`90`. Warnings survive the campaign magic-access re-plan without preservation
+errors. Regression tests exercise both writers and unsafe/unconfirmed stop flags.
 
-Baselines came from corpus counter-03 slots `fair_pre`, `eu_fair_pre`,
-`eu_french03`, `jp_fair_pre`, `jp_kana03`, not zero-filled assumptions. All agree on
-area-list, starter-item and Crono Extras bits and Arena `21DB=02`; the independent
-Japanese naming control additionally records music `20B3&08`. These initialized
-bits are not discoveries. The JSON records values and source hashes.
+SNES menu FFF86D and battle C1C9A9 read masks; learning C1F45F indexes by count,
+C1F4DF ORs the next bit, C1F51D increments count and sets the maxed flag. C1F23E
+skips maxed characters. DS ARM9 02044A34 expands eight mask bits; overlay 3
+021263F0 builds battle entries over eight bits; 0212FC08 bounds learning below
+eight; 0212FD18 ORs the bit and advances the count. This establishes bounded
+consumers, not natural provenance for every unusual pair.
 
-DS adventure clear count `D54..D55` now travels in history captures and replaces
-the destination count exactly on return, including captured zero. It is persistent
-lineage state, separate from the file-level title unlock; it is not OR-merged and
-is not cleared by the existing cycle guard. Regression tests cover 3 replacing 4
-and 0 replacing 4, plus initialization suppression and grouped capture coverage.
+Enhasa slot 1's prior native SNES menu/save/reload retained Ayla 8/00. On DS her
+menu opens, a Spekkio practice battle ends, and a normal save/fresh reload/return
+retains 8/00. Slot 3 completes Gato, saves on the world map, fresh-reloads and
+returns 8/00; Ayla is not joined in this opening New Game+ slot. Native DS Frog's
+menu/save/fresh reload retain 2/FF at capped save count 99; changed slot bytes
+prove that save. Converted SNES Frog opens its menu and saves 2/FF. Spekkio then
+grants magic and advances the count to 3, retaining FF; the post-battle save,
+fresh reload and DS return retain played 3/FF. Some full reload comparisons flag
+character/event/location differences not fully classified here; only the technique
+regions are qualified, with exact matches. Checks use
+USA ROMs. Failed attempts and every runtime session remain preserved.
 
-## Native technique control and remaining gaps
+GameFAQs 18394 slot 1's native bag shows no spare weapons, helmets or armor.
+All three slots have byte-identical bags, each with 173 malformed-entry errors.
+All still refuse; wording explains missing item numbers or quantities outside 1–99.
 
-Enhasa final-battle slot 1 loaded natively on SNES. The technique menu showed only
-a dimmed Kiss for Ayla. A normal save retained every technique byte, including
-count 8/mask 00; fresh reload passed all ten identity regions. Frozen save SHA-256:
-`895b1400a9b4eb6ae1a80e254d43dea59bbcee8efe51b38b1c2251535aa7e9bc`.
-The first attempt loaded the wrong slot; retained, stopped, excluded from evidence.
-This establishes native tolerance and persistence, not native producibility.
-Admission remains strict pending completion of the requested static audit.
+## Location and order
 
-GameFAQs 18311 loaded its exact technique bytes and opened the native tech menu;
-Frog's menu was not successfully inspected. The save helper failed to freeze at
-the already capped save count 99. No fresh-reload qualification is claimed.
-All owned emulator sessions are stopped; ports 56040/56041 are free.
+Only the primary tuple selects the loaded map. SNES C00B86 refreshes secondary;
+tertiary consumers C00CB4/C03B85 follow C03AC8/C03B58/C03BB5 transition writers.
+Stale secondary/tertiary DS-only maps no longer block shared-map saves. Regressions
+cover world and save-point saves. The refusal names Arena of the Ages, Lost
+Sanctum and Dimensional Vortex and tells the player to leave and save elsewhere.
 
-Still open: finish count/mask menu, battle, learning, NG+/magic-gate writer tracing
-and admission decisions; native validity of malformed GameFAQs 18394 inventories;
-secondary/tertiary location consumers and stale-map safety; exact Sanctum/Vortex
-labels; Arena `2137&02` producer/meaning; DS-only bag-order reproduction/restoration.
-PLAY-DSONLY's report and inside-Arena/Vortex saves exist, but no post-exit samples
-were available in that report and no new all-slot DS-progress census was run.
-Empty legacy sidecars require no new rule: without entries or story they supply no
-restorable lineage evidence; modern story-bearing sidecars already bind empty sets.
+Census: all DS corpus slots plus available play-agent freezes; each result and
+all three map IDs are in JSON. The native post-Sanctum Crown world save with
+`1F1 / 28E / 28E` converts and boots on SNES with every compared region exact.
+Inside Arena/Sanctum saves refuse; a separate native Vortex `298` control refuses.
+A post-exit Vortex native sample was not supplied.
 
-Validation and exact test counts are recorded in the JSON. No frozen release cases
-changed. No new converted-output gameplay has been qualified in this checkpoint.
+Public late New Game+ `gamefaqs22851_s1` reproduces 28 changed bag bytes on
+DS → SNES → original DS, with identical items/counts. This remains a cosmetic
+known difference: safe restoration needs a full category-order capture and merge,
+beyond current per-item quantity captures. Timeboxed open questions: `2137&02`
+writer/meaning and separate Sanctum/Vortex loss labels; no speculative capture or
+label was added. T0: exit 0, both data modes 100% coverage. Release: 1,040/1,040.

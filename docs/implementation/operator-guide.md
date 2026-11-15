@@ -1318,9 +1318,10 @@ If there is no room, the report lists the piece as a loss. Without a bound file,
 the destination's exclusive set stays instead. A different or older DS template
 therefore cannot supply extra copies on a bound return.
 
-DS-only area saves are refused by campaign conversion. Save outside the area
-first; if the report identifies a secondary/tertiary return location, leave the
-area and save again after refreshing those locations. Player-only profiles keep
+Saves inside the Arena of the Ages, Lost Sanctum or Dimensional Vortex are
+refused by campaign conversion. Leave the area, save on the world map or at
+another save point, and convert that save. Stale return-location tuples do not
+block a save made outside the area. Player-only profiles keep
 the template location. The native DS clock caps at `99:59:00`, below SNES's
 `99:59:59` limit. Campaign conversion refuses DS time above the SNES limit as
 non-native; player-only profiles retain their reported clamp and sidecar return. The USA SNES naming symbols `/ ( ) = - + % #` now decode and encode;
@@ -1342,6 +1343,11 @@ source. Check the options screen on first load. Button assignments, battle-gauge
 layout and platform-only settings stay with the destination and are listed in the
 JSON plan/report. Keep custom controls set as you prefer on each platform.
 Restoration files do not override the destination's current platform-only choices.
-The compact CLI summary's blanket “game settings” phrase is pending correction;
-the detailed plan/report distinguishes these fields.
 [Validation and limits](m46-options-validation.md).
+
+
+Unusual technique data within the game's eight-tech bounds is carried as saved,
+with a warning naming the character. DS bag ordering may change on a return trip;
+item membership and quantities are preserved by the restoration file.
+
+Technique data that could make the game read past its technique list is refused.

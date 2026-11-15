@@ -69,8 +69,7 @@ wording), M42 parts 1–2 (gear return, DS-only area refusal, name symbols, grou
 count). Running: FIX-CORE-3 (tech admission, area guard scope, item order), OPTIONS (M46), and
 play relays (each runner does a few checkpoints, then the lead relaunches from stop-note.md in
 the same worktree): PLAY-LONG-DS and PLAY-LONG-SNES (6C → ending; at 6F), PLAY-OWNER-1/2 (owner
-saves; menus match, story steps pending), PLAY-DSONLY-2. Then: Opus 5.5 design round for the
-page (new engine signals), release 1.1.1 per `docs/implementation/release-checklist.md`.
+saves; menus match), PLAY-DSONLY-2. Then: Opus 5.5 page design round, release 1.1.1 (checklist).
 
 ## Known gaps to watch
 

@@ -1,0 +1,2342 @@
+{
+  "status": "incomplete",
+  "question": "M43 OWNER-2",
+  "branch": "t3/play-converted-game",
+  "base_commit": "c1f5a18",
+  "merged_predecessor": "a21e509c74c994c58088a01b37dae0b21d9465d3",
+  "harness_commit": "045acd67c4c6d75deaf2dc2a8f7f44515744cf90",
+  "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+  "private_root": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2",
+  "menu_rows": [
+    {
+      "field": "party.active",
+      "source": [
+        "Crono",
+        "Frog",
+        "Lucca"
+      ],
+      "shown": [
+        "Crono",
+        "Frog",
+        "Lucca"
+      ],
+      "match": true,
+      "screenshot": "primary/0001..0003; secondary/0000..0002"
+    },
+    {
+      "field": "characters.Crono.level",
+      "source": 3,
+      "shown": 3,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_hp",
+      "source": 23,
+      "shown": 23,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.max_hp",
+      "source": 96,
+      "shown": 96,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_mp",
+      "source": 2,
+      "shown": 2,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.max_mp",
+      "source": 12,
+      "shown": 12,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.exp",
+      "source": 83,
+      "shown": 83,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.next_level_exp",
+      "source": 47,
+      "shown": 47,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_power",
+      "source": 7,
+      "shown": 7,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_stamina",
+      "source": 11,
+      "shown": 11,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_speed",
+      "source": 13,
+      "shown": 13,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_magic",
+      "source": 5,
+      "shown": 5,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_hit",
+      "source": 8,
+      "shown": 8,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_evade",
+      "source": 8,
+      "shown": 8,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_magdef",
+      "source": 5,
+      "shown": 5,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_attack",
+      "source": 11,
+      "shown": 11,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.current_defense",
+      "source": 19,
+      "shown": 19,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.equipment.weapon",
+      "source": {
+        "ds_id": 1,
+        "name": "Wood Sword"
+      },
+      "shown": "Wood Sword",
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.equipment.armor",
+      "source": {
+        "ds_id": 4097,
+        "name": "Hide Tunic"
+      },
+      "shown": "Hide Tunic",
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.equipment.helmet",
+      "source": {
+        "ds_id": 8193,
+        "name": "Hide Cap"
+      },
+      "shown": "Hide Cap",
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Crono.equipment.accessory",
+      "source": {
+        "ds_id": 12289,
+        "name": "Bandana"
+      },
+      "shown": "Bandana",
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "characters.Frog.level",
+      "source": 5,
+      "shown": 5,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_hp",
+      "source": 128,
+      "shown": 128,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.max_hp",
+      "source": 128,
+      "shown": 128,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_mp",
+      "source": 17,
+      "shown": 17,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.max_mp",
+      "source": 17,
+      "shown": 17,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.exp",
+      "source": 240,
+      "shown": 240,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.next_level_exp",
+      "source": 160,
+      "shown": 160,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_power",
+      "source": 11,
+      "shown": 11,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_stamina",
+      "source": 14,
+      "shown": 14,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_speed",
+      "source": 11,
+      "shown": 11,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_magic",
+      "source": 8,
+      "shown": 8,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_hit",
+      "source": 9,
+      "shown": 9,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_evade",
+      "source": 9,
+      "shown": 9,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_magdef",
+      "source": 9,
+      "shown": 9,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_attack",
+      "source": 18,
+      "shown": 18,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.current_defense",
+      "source": 38,
+      "shown": 38,
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.equipment.weapon",
+      "source": {
+        "ds_id": 59,
+        "name": "BronzeEdge"
+      },
+      "shown": "BronzeEdge",
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.equipment.armor",
+      "source": {
+        "ds_id": 4099,
+        "name": "BronzeMail"
+      },
+      "shown": "BronzeMail",
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.equipment.helmet",
+      "source": {
+        "ds_id": 8194,
+        "name": "BronzeHelm"
+      },
+      "shown": "BronzeHelm",
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Frog.equipment.accessory",
+      "source": {
+        "ds_id": 12291,
+        "name": "PowerGlove"
+      },
+      "shown": "PowerGlove",
+      "match": true,
+      "screenshot": "primary/0002"
+    },
+    {
+      "field": "characters.Lucca.level",
+      "source": 3,
+      "shown": 3,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_hp",
+      "source": 30,
+      "shown": 30,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.max_hp",
+      "source": 88,
+      "shown": 88,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_mp",
+      "source": 14,
+      "shown": 14,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.max_mp",
+      "source": 16,
+      "shown": 16,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.exp",
+      "source": 61,
+      "shown": 61,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.next_level_exp",
+      "source": 69,
+      "shown": 69,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_power",
+      "source": 2,
+      "shown": 2,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_stamina",
+      "source": 7,
+      "shown": 7,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_speed",
+      "source": 6,
+      "shown": 6,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_magic",
+      "source": 10,
+      "shown": 10,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_hit",
+      "source": 8,
+      "shown": 8,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_evade",
+      "source": 7,
+      "shown": 7,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_magdef",
+      "source": 10,
+      "shown": 10,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_attack",
+      "source": 8,
+      "shown": 8,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.current_defense",
+      "source": 20,
+      "shown": 20,
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.equipment.weapon",
+      "source": {
+        "ds_id": 31,
+        "name": "Air Gun"
+      },
+      "shown": "Air Gun",
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.equipment.armor",
+      "source": {
+        "ds_id": 4098,
+        "name": "Karate Gi"
+      },
+      "shown": "Karate Gi",
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.equipment.helmet",
+      "source": {
+        "ds_id": 8193,
+        "name": "Hide Cap"
+      },
+      "shown": "Hide Cap",
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "characters.Lucca.equipment.accessory",
+      "source": {
+        "ds_id": 12304,
+        "name": "SightScope"
+      },
+      "shown": "SightScope",
+      "match": true,
+      "screenshot": "primary/0003"
+    },
+    {
+      "field": "resources.gold",
+      "source": 1035,
+      "shown": 1035,
+      "match": true,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "progress.timer.seconds",
+      "source": 3476,
+      "shown": "00:58 (minute display after boot/menu time)",
+      "match": null,
+      "screenshot": "primary/0001"
+    },
+    {
+      "field": "inventory.Tonic",
+      "source": 1,
+      "shown": 1,
+      "match": true,
+      "screenshot": "primary/0004; secondary/0003"
+    },
+    {
+      "field": "inventory.Heal",
+      "source": 1,
+      "shown": 1,
+      "match": true,
+      "screenshot": "primary/0004; secondary/0003"
+    },
+    {
+      "field": "inventory.Pendant",
+      "source": 1,
+      "shown": 1,
+      "match": true,
+      "screenshot": "primary/0004; secondary/0003"
+    },
+    {
+      "field": "inventory.PowerGlove",
+      "source": 1,
+      "shown": 1,
+      "match": true,
+      "screenshot": "primary/0004; secondary/0003"
+    },
+    {
+      "field": "techs.Crono.learned",
+      "source": [
+        "Cyclone"
+      ],
+      "shown": [
+        "Cyclone"
+      ],
+      "match": true,
+      "screenshot": "primary/0006,0007; secondary/0004"
+    },
+    {
+      "field": "techs.Frog.learned",
+      "source": [
+        "Slurp"
+      ],
+      "shown": [
+        "Slurp"
+      ],
+      "match": true,
+      "screenshot": "primary/0008,0009; secondary/0005"
+    },
+    {
+      "field": "techs.Lucca.learned",
+      "source": [],
+      "shown": [],
+      "match": true,
+      "screenshot": "primary/0010; secondary/0006"
+    },
+    {
+      "field": "techs.Cyclone.mp_cost",
+      "source": "not exposed by adapter",
+      "shown": 2,
+      "match": null,
+      "screenshot": "primary/0007; played battle 12->10"
+    },
+    {
+      "field": "techs.Slurp.mp_cost",
+      "source": "not exposed by adapter",
+      "shown": 1,
+      "match": null,
+      "screenshot": "primary/0009"
+    },
+    {
+      "field": "settings.battle_speed",
+      "source": "5 (native DS screenshot 0005)",
+      "shown": 1,
+      "match": false,
+      "screenshot": "primary/0011"
+    },
+    {
+      "field": "settings.battle_mode",
+      "source": "Active (native DS screenshot 0005)",
+      "shown": "not determined from SNES screen",
+      "match": null,
+      "screenshot": "primary/0011"
+    },
+    {
+      "field": "settings.message_speed",
+      "source": "5 (native DS screenshot 0005)",
+      "shown": 1,
+      "match": false,
+      "screenshot": "primary/0011"
+    },
+    {
+      "field": "characters.Marle",
+      "source": {
+        "level": 3,
+        "exp": 63,
+        "next_level_exp": 70,
+        "total_tp": 1,
+        "next_tech_tp": 9,
+        "tech_flags": 128,
+        "current_hp": 76,
+        "max_hp": 87,
+        "base_max_hp": 87,
+        "current_mp": 14,
+        "max_mp": 16,
+        "stats": {
+          "baseline_power": 2,
+          "baseline_stamina": 6,
+          "baseline_hit": 8,
+          "baseline_evade": 6,
+          "baseline_magic": 8,
+          "baseline_magdef": 8,
+          "base_power": 2,
+          "base_stamina": 7,
+          "base_speed": 8,
+          "base_magic": 9,
+          "base_hit": 8,
+          "base_evade": 6,
+          "base_magdef": 11,
+          "current_power": 2,
+          "current_stamina": 7,
+          "current_speed": 8,
+          "current_magic": 9,
+          "current_hit": 10,
+          "current_evade": 6,
+          "current_magdef": 11,
+          "current_attack": 8,
+          "current_defense": 15
+        },
+        "equipment": {
+          "weapon": 17,
+          "armor": 4097,
+          "helmet": 8193,
+          "accessory": 12290
+        }
+      },
+      "shown": "not accessible at this story point",
+      "match": null,
+      "screenshot": "native-control/0003 party screen"
+    },
+    {
+      "field": "characters.Robo",
+      "source": {
+        "level": 10,
+        "exp": 1840,
+        "next_level_exp": 650,
+        "total_tp": 0,
+        "next_tech_tp": 5,
+        "tech_flags": 128,
+        "current_hp": 235,
+        "max_hp": 235,
+        "base_max_hp": 235,
+        "current_mp": 24,
+        "max_mp": 24,
+        "stats": {
+          "baseline_power": 7,
+          "baseline_stamina": 10,
+          "baseline_hit": 7,
+          "baseline_evade": 7,
+          "baseline_magic": 3,
+          "baseline_magdef": 1,
+          "base_power": 21,
+          "base_stamina": 26,
+          "base_speed": 6,
+          "base_magic": 7,
+          "base_hit": 9,
+          "base_evade": 8,
+          "base_magdef": 12,
+          "current_power": 21,
+          "current_stamina": 28,
+          "current_speed": 6,
+          "current_magic": 7,
+          "current_hit": 9,
+          "current_evade": 8,
+          "current_magdef": 12,
+          "current_attack": 39,
+          "current_defense": 74
+        },
+        "equipment": {
+          "weapon": 46,
+          "armor": 4102,
+          "helmet": 8195,
+          "accessory": 12292
+        }
+      },
+      "shown": "not accessible at this story point",
+      "match": null,
+      "screenshot": "native-control/0003 party screen"
+    },
+    {
+      "field": "characters.Ayla",
+      "source": {
+        "level": 18,
+        "exp": 11520,
+        "next_level_exp": 2050,
+        "total_tp": 0,
+        "next_tech_tp": 10,
+        "tech_flags": 128,
+        "current_hp": 335,
+        "max_hp": 335,
+        "base_max_hp": 335,
+        "current_mp": 38,
+        "max_mp": 38,
+        "stats": {
+          "baseline_power": 10,
+          "baseline_stamina": 9,
+          "baseline_hit": 10,
+          "baseline_evade": 12,
+          "baseline_magic": 3,
+          "baseline_magdef": 1,
+          "base_power": 35,
+          "base_stamina": 38,
+          "base_speed": 13,
+          "base_magic": 8,
+          "base_hit": 22,
+          "base_evade": 25,
+          "base_magdef": 26,
+          "current_power": 39,
+          "current_stamina": 38,
+          "current_speed": 13,
+          "current_magic": 8,
+          "current_hit": 22,
+          "current_evade": 25,
+          "current_magdef": 26,
+          "current_attack": 76,
+          "current_defense": 103
+        },
+        "equipment": {
+          "weapon": 68,
+          "armor": 4104,
+          "helmet": 8198,
+          "accessory": 12312
+        }
+      },
+      "shown": "not accessible at this story point",
+      "match": null,
+      "screenshot": "native-control/0003 party screen"
+    },
+    {
+      "field": "characters.Magus",
+      "source": {
+        "level": 37,
+        "exp": 97780,
+        "next_level_exp": 9200,
+        "total_tp": 400,
+        "next_tech_tp": 400,
+        "tech_flags": 128,
+        "current_hp": 650,
+        "max_hp": 650,
+        "base_max_hp": 650,
+        "current_mp": 84,
+        "max_mp": 84,
+        "stats": {
+          "baseline_power": 8,
+          "baseline_stamina": 7,
+          "baseline_hit": 12,
+          "baseline_evade": 10,
+          "baseline_magic": 10,
+          "baseline_magdef": 9,
+          "base_power": 51,
+          "base_stamina": 43,
+          "base_speed": 12,
+          "base_magic": 50,
+          "base_hit": 20,
+          "base_evade": 33,
+          "base_magdef": 72,
+          "current_power": 51,
+          "current_stamina": 43,
+          "current_speed": 12,
+          "current_magic": 50,
+          "current_hit": 20,
+          "current_evade": 33,
+          "current_magdef": 72,
+          "current_attack": 134,
+          "current_defense": 148
+        },
+        "equipment": {
+          "weapon": 75,
+          "armor": 4117,
+          "helmet": 8204,
+          "accessory": 12294
+        }
+      },
+      "shown": "not accessible at this story point",
+      "match": null,
+      "screenshot": "native-control/0003 party screen"
+    }
+  ],
+  "checkpoints": [
+    {
+      "variant": "owner",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary",
+      "label": "hq-prebattle-frozen",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary/frozen/hq-prebattle-frozen.srm",
+      "sha256": "c66251a1153739bfca7f7325df6665525392734ec73549708a559b0445ea013a",
+      "counter": "15",
+      "reload": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload",
+      "reload_exit": 2,
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-return.sav",
+      "return_sha256": "ba1ba2e6c228d8ba1e797e24d2f82350b0f7a22b710376cfb246f1471d0ab9c0",
+      "return_exit": 0,
+      "losses": [],
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-owner-checkpoint-return.sav",
+      "diff": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-return.diff.json",
+      "byte_diff_count": 37,
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-owner.srm.saveconv.sidecar.json",
+      "native_same_counter": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+        "events": [
+          {
+            "offset": 4,
+            "native": 0,
+            "played": 24,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 82,
+            "native": 5,
+            "played": 15,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 84,
+            "native": 13,
+            "played": 8,
+            "classification": "player variance: owner fair history"
+          },
+          {
+            "offset": 85,
+            "native": 132,
+            "played": 179,
+            "classification": "player variance: owner fair history"
+          },
+          {
+            "offset": 169,
+            "native": 0,
+            "played": 32,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 324,
+            "native": 0,
+            "played": 40,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 358,
+            "native": 0,
+            "played": 117,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 360,
+            "native": 0,
+            "played": 39,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 362,
+            "native": 0,
+            "played": 12,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 364,
+            "native": 0,
+            "played": 1,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 463,
+            "native": 0,
+            "played": 128,
+            "classification": "UNEXPLAINED"
+          }
+        ],
+        "player_differences": [
+          {
+            "field": ".characters.Crono.current_hp",
+            "before": 41,
+            "after": 96,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.current_mp",
+            "before": 8,
+            "after": 12,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.exp",
+            "before": 70,
+            "after": 83,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.next_level_exp",
+            "before": 60,
+            "after": 47,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.next_tech_tp",
+            "before": 77,
+            "after": 71,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.total_tp",
+            "before": 16,
+            "after": 22,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.current_hp",
+            "before": 49,
+            "after": 88,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.current_mp",
+            "before": 14,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.base_max_hp",
+            "before": 76,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.current_hp",
+            "before": 28,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.current_mp",
+            "before": 12,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.exp",
+            "before": 53,
+            "after": 63,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.level",
+            "before": 2,
+            "after": 3,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.max_hp",
+            "before": 76,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.max_mp",
+            "before": 14,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.next_level_exp",
+            "before": 10,
+            "after": 70,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magdef",
+            "before": 9,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magic",
+            "before": 8,
+            "after": 9,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_stamina",
+            "before": 6,
+            "after": 7,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_defense",
+            "before": 14,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magdef",
+            "before": 9,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magic",
+            "before": 8,
+            "after": 9,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_stamina",
+            "before": 6,
+            "after": 7,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".inventory.native_items",
+            "before": [
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 12
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "after": [
+              {
+                "snes_id": 189,
+                "count": 68
+              },
+              {
+                "snes_id": 198,
+                "count": 1
+              },
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 151,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Crono",
+            "before": "",
+            "after": "MEOW",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Frog",
+            "before": "Frog",
+            "after": "FALK",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Lucca",
+            "before": "   ca",
+            "after": "MIX",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Marle",
+            "before": "Marle",
+            "after": "DENO",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".party.active",
+            "before": [
+              "Crono",
+              "Lucca",
+              "Frog"
+            ],
+            "after": [
+              "Crono",
+              "Frog",
+              "Lucca"
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.position.x",
+            "before": 25,
+            "after": 17,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.position.y",
+            "before": 35,
+            "after": 41,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.timer.seconds",
+            "before": 2789,
+            "after": 3709,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.world.map_id",
+            "before": 497,
+            "after": 131,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.gold",
+            "before": 350,
+            "after": 5,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.save_count",
+            "before": 8,
+            "after": 5,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.silver_points",
+            "before": 5,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          }
+        ]
+      },
+      "reload_differences": [
+        {
+          "region": "location",
+          "differences": [
+            {
+              "offset": 12,
+              "saved": 22,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 44,
+              "runtime": 41
+            },
+            {
+              "offset": 14,
+              "saved": 4,
+              "runtime": 1
+            }
+          ]
+        }
+      ],
+      "other_source_slots_equal": [
+        true,
+        true
+      ],
+      "save_count": 5,
+      "reload_classification": "known field tertiary entrance tuple vs save-point tuple; exact offsets retained"
+    },
+    {
+      "variant": "owner",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload",
+      "label": "postbattle",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload/frozen/postbattle.srm",
+      "sha256": "d6a3bf616744b7595ae42c31ce24281d6f9926bab57d47c7da3e005d16e22824",
+      "counter": "15",
+      "reload": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload-postbattle-reload",
+      "reload_exit": 0,
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload-postbattle-return.sav",
+      "return_sha256": "29a63f7227b4ab96eeb72641c65fe3e8cc3e3c94587513eccfe6a1fcadf84298",
+      "return_exit": 0,
+      "losses": [],
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-return.sav",
+      "diff": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload-postbattle-return.diff.json",
+      "byte_diff_count": 37,
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-owner.srm.saveconv.sidecar.json",
+      "native_same_counter": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+        "events": [
+          {
+            "offset": 4,
+            "native": 0,
+            "played": 24,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 82,
+            "native": 5,
+            "played": 15,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 84,
+            "native": 13,
+            "played": 8,
+            "classification": "player variance: owner fair history"
+          },
+          {
+            "offset": 85,
+            "native": 132,
+            "played": 179,
+            "classification": "player variance: owner fair history"
+          },
+          {
+            "offset": 169,
+            "native": 0,
+            "played": 32,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 254,
+            "native": 0,
+            "played": 8,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 255,
+            "native": 16,
+            "played": 18,
+            "classification": "player variance: optional east skull"
+          },
+          {
+            "offset": 324,
+            "native": 0,
+            "played": 40,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 358,
+            "native": 0,
+            "played": 117,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 360,
+            "native": 0,
+            "played": 39,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 362,
+            "native": 0,
+            "played": 12,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 364,
+            "native": 0,
+            "played": 1,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 463,
+            "native": 0,
+            "played": 128,
+            "classification": "UNEXPLAINED"
+          }
+        ],
+        "player_differences": [
+          {
+            "field": ".characters.Crono.current_hp",
+            "before": 41,
+            "after": 76,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.current_mp",
+            "before": 8,
+            "after": 10,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.exp",
+            "before": 70,
+            "after": 109,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.next_level_exp",
+            "before": 60,
+            "after": 21,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.next_tech_tp",
+            "before": 77,
+            "after": 68,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.total_tp",
+            "before": 16,
+            "after": 25,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.current_hp",
+            "before": 128,
+            "after": 114,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.exp",
+            "before": 240,
+            "after": 266,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.next_level_exp",
+            "before": 160,
+            "after": 134,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.next_tech_tp",
+            "before": 15,
+            "after": 12,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.total_tp",
+            "before": 12,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.current_hp",
+            "before": 49,
+            "after": 79,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.current_mp",
+            "before": 14,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.exp",
+            "before": 61,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.next_level_exp",
+            "before": 69,
+            "after": 43,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.next_tech_tp",
+            "before": 3,
+            "after": 57,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.total_tp",
+            "before": 7,
+            "after": 10,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.base_max_hp",
+            "before": 76,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.current_hp",
+            "before": 28,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.current_mp",
+            "before": 12,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.exp",
+            "before": 53,
+            "after": 82,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.level",
+            "before": 2,
+            "after": 3,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.max_hp",
+            "before": 76,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.max_mp",
+            "before": 14,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.next_level_exp",
+            "before": 10,
+            "after": 51,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magdef",
+            "before": 9,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magic",
+            "before": 8,
+            "after": 9,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_stamina",
+            "before": 6,
+            "after": 7,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_defense",
+            "before": 14,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magdef",
+            "before": 9,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magic",
+            "before": 8,
+            "after": 9,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_stamina",
+            "before": 6,
+            "after": 7,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".inventory.native_items",
+            "before": [
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 12
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "after": [
+              {
+                "snes_id": 189,
+                "count": 68
+              },
+              {
+                "snes_id": 198,
+                "count": 1
+              },
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 151,
+                "count": 1
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Crono",
+            "before": "",
+            "after": "MEOW",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Frog",
+            "before": "Frog",
+            "after": "FALK",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Lucca",
+            "before": "   ca",
+            "after": "MIX",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Marle",
+            "before": "Marle",
+            "after": "DENO",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".party.active",
+            "before": [
+              "Crono",
+              "Lucca",
+              "Frog"
+            ],
+            "after": [
+              "Crono",
+              "Frog",
+              "Lucca"
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.position.x",
+            "before": 25,
+            "after": 17,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.position.y",
+            "before": 35,
+            "after": 41,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.timer.seconds",
+            "before": 2789,
+            "after": 3937,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.world.map_id",
+            "before": 497,
+            "after": 131,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.gold",
+            "before": 350,
+            "after": 200,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.save_count",
+            "before": 8,
+            "after": 6,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.silver_points",
+            "before": 5,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".techs.counts",
+            "before": [
+              1,
+              0,
+              0,
+              2,
+              1,
+              0,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              1,
+              2,
+              1,
+              0,
+              3
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".techs.dual_masks",
+            "before": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              128,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".techs.single_masks",
+            "before": [
+              128,
+              0,
+              0,
+              192,
+              128,
+              0,
+              224
+            ],
+            "after": [
+              128,
+              0,
+              128,
+              192,
+              128,
+              0,
+              224
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          }
+        ]
+      },
+      "reload_differences": [],
+      "other_source_slots_equal": [
+        true,
+        true
+      ],
+      "save_count": 6,
+      "reload_classification": "exact"
+    },
+    {
+      "variant": "early",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary",
+      "label": "postbattle",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary/frozen/postbattle.srm",
+      "sha256": "67cad74874db14ae9e80d3242cdc8fef808ac20db87616a5b9ff2e413b398eac",
+      "counter": "15",
+      "reload": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary-postbattle-reload",
+      "reload_exit": 2,
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary-postbattle-return.sav",
+      "return_sha256": "80332919a23b9568fd7fc61c7ed48a635b5200398df17f77580d836d0170902a",
+      "return_exit": 0,
+      "losses": [],
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-early-checkpoint-return.sav",
+      "diff": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary-postbattle-return.diff.json",
+      "byte_diff_count": 54,
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/ds-to-snes-early.srm.saveconv.sidecar.json",
+      "native_same_counter": {
+        "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/early-arc-20260928/snes-runtime/post-organ.srm",
+        "events": [
+          {
+            "offset": 4,
+            "native": 0,
+            "played": 24,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 82,
+            "native": 5,
+            "played": 15,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 84,
+            "native": 13,
+            "played": 8,
+            "classification": "player variance: owner fair history"
+          },
+          {
+            "offset": 85,
+            "native": 132,
+            "played": 179,
+            "classification": "player variance: owner fair history"
+          },
+          {
+            "offset": 169,
+            "native": 0,
+            "played": 32,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 254,
+            "native": 0,
+            "played": 8,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 255,
+            "native": 16,
+            "played": 18,
+            "classification": "player variance: optional east skull"
+          },
+          {
+            "offset": 324,
+            "native": 0,
+            "played": 40,
+            "classification": "UNEXPLAINED"
+          },
+          {
+            "offset": 358,
+            "native": 0,
+            "played": 117,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 360,
+            "native": 0,
+            "played": 39,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 362,
+            "native": 0,
+            "played": 12,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 364,
+            "native": 0,
+            "played": 1,
+            "classification": "player variance: inn"
+          },
+          {
+            "offset": 463,
+            "native": 0,
+            "played": 128,
+            "classification": "UNEXPLAINED"
+          }
+        ],
+        "player_differences": [
+          {
+            "field": ".characters.Crono.current_hp",
+            "before": 41,
+            "after": 66,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.current_mp",
+            "before": 8,
+            "after": 12,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.equipment.weapon",
+            "before": 2,
+            "after": 1,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.exp",
+            "before": 70,
+            "after": 126,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.next_level_exp",
+            "before": 60,
+            "after": 4,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.next_tech_tp",
+            "before": 77,
+            "after": 66,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.stats.current_attack",
+            "before": 13,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Crono.total_tp",
+            "before": 16,
+            "after": 27,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.current_hp",
+            "before": 128,
+            "after": 116,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.exp",
+            "before": 240,
+            "after": 283,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.next_level_exp",
+            "before": 160,
+            "after": 117,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.next_tech_tp",
+            "before": 15,
+            "after": 10,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Frog.total_tp",
+            "before": 12,
+            "after": 17,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.current_hp",
+            "before": 49,
+            "after": 79,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.current_mp",
+            "before": 14,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.exp",
+            "before": 61,
+            "after": 104,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.next_level_exp",
+            "before": 69,
+            "after": 26,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.next_tech_tp",
+            "before": 3,
+            "after": 55,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Lucca.total_tp",
+            "before": 7,
+            "after": 12,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.base_max_hp",
+            "before": 76,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.current_hp",
+            "before": 28,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.current_mp",
+            "before": 12,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.exp",
+            "before": 53,
+            "after": 94,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.level",
+            "before": 2,
+            "after": 3,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.max_hp",
+            "before": 76,
+            "after": 87,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.max_mp",
+            "before": 14,
+            "after": 16,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.next_level_exp",
+            "before": 10,
+            "after": 39,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magdef",
+            "before": 9,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_magic",
+            "before": 8,
+            "after": 9,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.base_stamina",
+            "before": 6,
+            "after": 7,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_defense",
+            "before": 14,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magdef",
+            "before": 9,
+            "after": 11,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_magic",
+            "before": 8,
+            "after": 9,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".characters.Marle.stats.current_stamina",
+            "before": 6,
+            "after": 7,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".inventory.native_items",
+            "before": [
+              {
+                "snes_id": 214,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 12
+              },
+              {
+                "snes_id": 1,
+                "count": 1
+              }
+            ],
+            "after": [
+              {
+                "snes_id": 151,
+                "count": 1
+              },
+              {
+                "snes_id": 189,
+                "count": 1
+              },
+              {
+                "snes_id": 198,
+                "count": 1
+              },
+              {
+                "snes_id": 214,
+                "count": 1
+              }
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Crono",
+            "before": "",
+            "after": "MEOW",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Frog",
+            "before": "Frog",
+            "after": "FALK",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Lucca",
+            "before": "   ca",
+            "after": "MIX",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".names.characters.Marle",
+            "before": "Marle",
+            "after": "DENO",
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".party.active",
+            "before": [
+              "Crono",
+              "Lucca",
+              "Frog"
+            ],
+            "after": [
+              "Crono",
+              "Frog",
+              "Lucca"
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.position.x",
+            "before": 25,
+            "after": 17,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.position.y",
+            "before": 35,
+            "after": 41,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.timer.seconds",
+            "before": 2789,
+            "after": 3905,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".progress.world.map_id",
+            "before": 497,
+            "after": 131,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.gold",
+            "before": 350,
+            "after": 1430,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.save_count",
+            "before": 8,
+            "after": 5,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".resources.silver_points",
+            "before": 5,
+            "after": 15,
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".techs.counts",
+            "before": [
+              1,
+              0,
+              0,
+              2,
+              1,
+              0,
+              3
+            ],
+            "after": [
+              1,
+              0,
+              1,
+              2,
+              1,
+              0,
+              3
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".techs.dual_masks",
+            "before": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "after": [
+              0,
+              128,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          },
+          {
+            "field": ".techs.single_masks",
+            "before": [
+              128,
+              0,
+              0,
+              192,
+              128,
+              0,
+              224
+            ],
+            "after": [
+              128,
+              0,
+              128,
+              192,
+              128,
+              0,
+              224
+            ],
+            "classification": "UNEXPLAINED (independent lineage; not a matched-action control)"
+          }
+        ]
+      },
+      "reload_differences": [
+        {
+          "region": "location",
+          "differences": [
+            {
+              "offset": 12,
+              "saved": 22,
+              "runtime": 17
+            },
+            {
+              "offset": 13,
+              "saved": 44,
+              "runtime": 41
+            },
+            {
+              "offset": 14,
+              "saved": 4,
+              "runtime": 1
+            }
+          ]
+        }
+      ],
+      "other_source_slots_equal": [
+        true,
+        true
+      ],
+      "save_count": 5,
+      "reload_classification": "known field tertiary entrance tuple vs save-point tuple; exact offsets retained"
+    }
+  ],
+  "sessions": [
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary-postbattle-reload",
+      "platform": "snes",
+      "port": 56003,
+      "input_save_sha256": "67cad74874db14ae9e80d3242cdc8fef808ac20db87616a5b9ff2e413b398eac"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload-postbattle-reload",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "d6a3bf616744b7595ae42c31ce24281d6f9926bab57d47c7da3e005d16e22824"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/native-control",
+      "platform": "ds",
+      "port": 56005,
+      "input_save_sha256": "34f303b5caa215467ff3c1773934a4a8a77dbe12bd92811dd46fda9ba5f75a57"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "36a3e884b8090ca3aaf83b63c6754a7632b89dbb8860ec8073d5ae3571be5ed3"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/primary-hq-prebattle-frozen-reload",
+      "platform": "snes",
+      "port": 56002,
+      "input_save_sha256": "c66251a1153739bfca7f7325df6665525392734ec73549708a559b0445ea013a"
+    },
+    {
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/secondary",
+      "platform": "snes",
+      "port": 56003,
+      "input_save_sha256": "9fbb6ca36c628881c32515f34e0c2b1aa53ae4fce62ae61bd6e8345663b39922"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "validation_gap",
+      "summary": "Rescue/trial route incomplete; no story counter change from 15; three story-change checkpoints not earned."
+    },
+    {
+      "severity": "observation",
+      "summary": "SNES battle/message speeds 1 differ from native owner DS settings 5. Not established as a converter defect; full options ownership not decoded."
+    },
+    {
+      "severity": "harness_navigation",
+      "summary": "HQ stair routing repeatedly stuck; own route CLI interrupted once during read-only path search. No emulator or save memory patched."
+    }
+  ],
+  "not_verified": [
+    "Yakra, Queen rescue, Marle recovery, return to 1000 AD, trial and prison 2D",
+    "three story-counter checkpoints",
+    "inaccessible characters/reserve stats, full dual/triple list, independent native MP-cost comparison",
+    "full options comparison and settings ownership",
+    "boots of returned DS checkpoint saves",
+    "matched-action native dungeon/battle replay",
+    "all player-state differences against native corpus explained"
+  ],
+  "t0": {
+    "exit": 0,
+    "log": "/tmp/play-owner2-t0.txt",
+    "conversion_code_changed": false,
+    "private_passed": 4627,
+    "private_skipped": 5,
+    "public_passed": 3318,
+    "public_skipped": 1314,
+    "coverage_private_percent": 100,
+    "coverage_public_percent": 100
+  },
+  "original_source": {
+    "path": "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/owner-saves/Chrono Trigger (USA) (En,Fr).sav",
+    "sha256": "34f303b5caa215467ff3c1773934a4a8a77dbe12bd92811dd46fda9ba5f75a57"
+  },
+  "gameplay": {
+    "primary": {
+      "counter_start": "15",
+      "counter_end": "15",
+      "inn_gold": 10,
+      "purchases": {
+        "Iron Blade": 1,
+        "Tonic": 67
+      },
+      "purchase_input_error": "quantity up increments ten; purchased67 instead of intended10",
+      "equipped": "Iron Blade",
+      "won_battles": 1,
+      "tech_used": {
+        "Cyclone": {
+          "mp_before": 12,
+          "mp_after": 10
+        }
+      },
+      "story_actions": [
+        "organ FF00->10",
+        "east skull FF10->12"
+      ],
+      "optional_encounters": "escaped with L+R"
+    },
+    "secondary": {
+      "counter_start": "15",
+      "counter_end": "15",
+      "inn_gold": 10,
+      "won_battles": 2,
+      "story_actions": [
+        "organ FF00->10",
+        "east skull FF10->12"
+      ],
+      "optional_encounters": "escaped with L+R"
+    }
+  },
+  "native_control": {
+    "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/native-control",
+    "platform": "ds",
+    "source": "original owner DS file",
+    "boot_exit": 2,
+    "boot_differences": "characters offsets7,26,27,94,95,103,122,123 -> zero; other regions exact",
+    "played": [
+      "Cathedral organ FF00->10",
+      "entered dungeon82"
+    ],
+    "not_verified": "matched-action battles"
+  },
+  "cleanup": {
+    "artifact": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner2/final-statuses.json",
+    "all_sessions_running": false,
+    "all_ports_free": true,
+    "note": "stop exit1 on already-stopped parents; status confirms stopped/free"
+  },
+  "unresolved_runtime_observations": [
+    {
+      "summary": "Primary organ initially ignored movement while animation settled; eventually movement resumed and save reload passed. Native DS organ passed. No converter defect established.",
+      "capture": "primary/captures/organ-unresponsive",
+      "screenshot": "primary/screenshots/0047-game-261115-150514.png"
+    },
+    {
+      "summary": "HQ routing repeatedly stuck below stairs; direct inner lane worked. Controller inputs and escapes retained.",
+      "working_route": "from west lane7,34.5: down160 right64 up176 right176 ->22,33.5"
+    }
+  ]
+}

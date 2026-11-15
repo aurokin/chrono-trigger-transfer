@@ -152,3 +152,5 @@ they cannot be mistaken for live results.
 - [Third Eye dodge validation](implementation/third-eye-dodge-validation.md).
 
 - [Release checklist](implementation/release-checklist.md).
+
+- [M43 owner DS to SNES gameplay continuation](implementation/m43-owner2-validation.md): incomplete Cathedral play, menu observations and checkpoint returns.

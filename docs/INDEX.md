@@ -156,4 +156,5 @@ they cannot be mistaken for live results.
 - [Release checklist](implementation/release-checklist.md).
 
 - [M42 core correction checkpoint](implementation/m42-validation.md): DS-only return
-  inventory, map admission, naming symbols, report corrections and remaining audit work.
+  inventory, map admission, naming symbols, grouped losses, clear-count restoration,
+  native technique controls and remaining audit work.

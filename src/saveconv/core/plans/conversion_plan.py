@@ -108,12 +108,18 @@ class PlanLoss:
     written_value: object = None
     # A loss drops or changes source state, so it warns unless its planner says otherwise.
     severity: str | None = "warning"
+    # Grouped losses require every named capture, rather than one representative field.
+    capture_fields: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, object]:
         """Serialize using the schema's ``class`` field name."""
 
         payload = asdict(self)
         payload["class"] = payload.pop("class_")
+        if self.capture_fields:
+            payload["capture_fields"] = list(self.capture_fields)
+        else:
+            payload.pop("capture_fields")
         return payload
 
 

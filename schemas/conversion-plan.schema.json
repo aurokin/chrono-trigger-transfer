@@ -297,6 +297,13 @@
           "written_value": {},
           "severity": {
             "type": "string"
+          },
+          "capture_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
           }
         },
         "additionalProperties": true

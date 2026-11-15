@@ -872,3 +872,19 @@ Common pass rule applies. Each agent records sessions under
 | LONG-DS | SNES native `6C` (`hilt69` lineage) | SNES → DS | One continuous DS playthrough of the converted save from `6C` to the final battle and the ending, main story only, saving at each corpus counter; every save converts back | No stall, wrong branch, missing item/key, repeated scene or soft lock anywhere; each save's return has no new loss |
 | LONG-SNES | DS native `mel6C` | DS → SNES | The same, on SNES | Same |
 | DSONLY-1 | `srm_side_quests2_s1` (`D5`) | SNES → DS onto a DS template with no DS-only progress, and onto one with Arena/Sanctum/Vortex progress | Open the Lost Sanctum, play its first quests; enter a Dimensional Vortex if reachable; visit the Arena; save, reload, convert back and forth | DS-only content starts cleanly on the fresh template and continues the template's on the used one, with no corruption; what the report says is kept from the template is what the game shows |
+
+### M42 TECH-VALIDITY-2 (FIX-CORE-2)
+
+Question: do native Enhasa final-battle SNES slot 1 (Ayla count 8/mask 00)
+and GameFAQs 18311 DS slot 1 (Frog count 2/mask FF) load, show techniques in
+the menu, and retain these values after a normal in-game save and fresh reload?
+Use their corpus paths, no conversion or memory edits. Inspect the relevant menu,
+return to the save point and save once. Pass establishes tolerance, not native
+producibility; ROM learning/menu/battle consumers must separately explain it.
+Evidence: `local-data/runtime-probe/audit-20261115/fix-core2/`; ports 56040–56049.
+
+Answer/checkpoint: Enhasa slot 1 retained count8/mask00 through native menu/save;
+fresh reload matched all ten regions. Ayla displayed dimmed Kiss only. GameFAQs
+18311 boot technique bytes matched; Frog inspection and fresh reload incomplete,
+freeze rejected at capped save count99. Strict admission unchanged pending static
+writer/consumer audit. See `docs/implementation/m42-validation.md` and JSON.

@@ -1322,7 +1322,7 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
     }
     assert "template_file" not in report["meta"]
     assert "output_file" not in report["meta"]
-    assert report["sidecar_recommendation"] is None
+    assert report["sidecar_recommendation"] is not None
     assert any(
         issue["field_group"] == "characters" and issue["classification"] == "blocked"
         for issue in report["issues"]

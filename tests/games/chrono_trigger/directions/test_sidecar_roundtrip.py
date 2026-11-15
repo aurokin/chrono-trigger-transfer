@@ -162,6 +162,7 @@ def test_ds_snes_ds_restores_full_width_name_and_saturated_values() -> None:
         "canonical.resources.gold",
         "canonical.resources.save_count",
         "canonical.progress.timer",
+        "canonical.ds_history.clear_count",
     }
 
     returned = _return_to_ds(snes_bytes, entries)
@@ -175,7 +176,9 @@ def test_ds_snes_ds_restores_full_width_name_and_saturated_values() -> None:
     slot = _ds_slot(returned.output_bytes, 2)
     for offset in (TIMER_OFFSET, TIMER_MIRROR_OFFSET):
         assert int.from_bytes(slot[offset : offset + 4], "little") == 400_000
-    assert {item.status for item in returned.report.sidecar_restorations} == {"restored"}
+    assert {item.status for item in returned.report.sidecar_restorations} == {
+        "restored", "not_written",
+    }
 
 
 def test_played_change_keeps_played_value_per_field() -> None:
@@ -300,7 +303,9 @@ def test_restored_field_is_not_recaptured_with_a_contradictory_export() -> None:
     frog = NAME_AREA_OFFSET + 4 * NAME_ENTRY_SIZE
     assert reverse.output_bytes[frog : frog + NAME_ENTRY_SIZE] == bytes.fromhex("F1F1F1F10000")
     assert reverse.report.sidecar_restorations[0].status == "restored"
-    assert reverse.report.sidecar_captures == ()
+    assert [entry.field for entry in reverse.report.sidecar_captures] == [
+        "canonical.ds_history.clear_count",
+    ]
     assert not any(item.field.endswith("Frog") for item in reverse.report.assumptions)
 
 

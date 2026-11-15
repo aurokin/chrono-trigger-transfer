@@ -166,8 +166,8 @@ def test_build_report_from_bytes_marks_losses_and_blocked_groups(tmp_path: Path)
         "resolution_status": "resolved",
         "continuation_status": "unknown",
     }
-    # A party loss is not restorable, so no sidecar is recommended.
-    assert execution.report.sidecar_recommendation is None
+    # The clear count is captured independently of the unrestorable party loss.
+    assert execution.report.sidecar_recommendation is not None
 
 
 def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path) -> None:

@@ -149,7 +149,9 @@ def resolve_conversion_plan(
         raise PlanResolutionError("lossy conversion rejected by active policy")
     if policy.sidecar is SidecarMode.REQUIRED:
         captured = {capture.field for capture in plan.sidecar_captures}
-        uncaptured = [loss.field for loss in plan.losses if loss.field not in captured]
+        uncaptured = [field for loss in plan.losses
+                      for field in (loss.capture_fields or (loss.field,))
+                      if field not in captured]
         if uncaptured:
             raise PlanResolutionError(
                 "lossy conversion requires sidecar support for: " + ", ".join(uncaptured)

@@ -346,6 +346,14 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
 
 def explain_failure(message: str) -> str:
     """Lead known conversion refusals with the action the player can take."""
+    area = re.search(r"This save was made inside a DS-only area [^.]*\.[^.]*\.", message)
+    if area:
+        return area[0]
+    message = re.sub(
+        r"cannot apply conversion plan with error-level issues: (canonical\.[\w.\[\]]+: )?",
+        "",
+        message,
+    )
     if "checksum" in message.lower():
         detail = message.replace("target", "destination")
         return f"{detail}. Save again in the game, then retry with that save."

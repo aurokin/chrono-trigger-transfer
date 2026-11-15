@@ -51,3 +51,21 @@ def test_destination_line_names_ds_content_only_when_it_is_inherited() -> None:
     assert "DS-only content" not in kept(forward, True)
     assert "DS-only content" not in kept(_report([], "snes-raw", "x.campaign"), False)
     assert "story, location" in kept(_report([], "snes-raw", "chrono_trigger.snes.default"), False)
+
+
+def test_refusal_inside_a_ds_only_area_is_only_the_player_instruction() -> None:
+    message = (
+        "cannot apply conversion plan with error-level issues: canonical.progress.story_state: "
+        "This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or "
+        "Dimensional Vortex). Leave the area, save on the world map or at another save point, "
+        "and convert that save. (to keep the template's story and move player state only, use "
+        "--target-profile chrono_trigger.snes.default)"
+    )
+
+    explained = cli_player.explain_failure(message)
+
+    assert explained.startswith("This save was made inside a DS-only area")
+    assert explained.endswith("and convert that save.")
+    assert cli_player.explain_failure(
+        "cannot apply conversion plan with error-level issues: canonical.x.y: plain cause"
+    ) == "plain cause"

@@ -1406,6 +1406,7 @@ def test_main_ds_to_snes_writes_output_and_report(
         "party",
         "inventory",
         "progress",
+        "options",
     ]
     reparsed = SnesSaveAdapter().extract_ir(SnesSaveAdapter().parse(out_path.read_bytes()), 1)
     assert reparsed.canonical["resources"]["gold"] == 12345

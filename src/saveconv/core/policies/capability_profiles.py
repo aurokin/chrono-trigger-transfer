@@ -63,6 +63,7 @@ CHRONO_TRIGGER_DS_DEFAULT = CapabilityProfile(
             "inventory",
             "progress",
             "ds_history",
+            "options",
         }
     ),
     description=(
@@ -98,6 +99,7 @@ CHRONO_TRIGGER_SNES_DEFAULT = CapabilityProfile(
             "resources",
             "party",
             "progress",
+            "options",
             "inventory",
             "characters",
         }

@@ -293,6 +293,7 @@ class DsSaveAdapter:
         format_specific: FormatSpecificDict = {
             "header_marker": save_file.header_marker,
             "slot_offset": slot.offset,
+            "options_bytes": list(slot.data[0xD7E : 0xD7E + 12]),
             "party_ids": list(party.raw_ids),
             "unknown_party_ids": list(party.unknown_ids),
             "character_status_blocks": build_status_block_report(slot.data),

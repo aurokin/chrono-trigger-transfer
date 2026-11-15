@@ -1,6 +1,6 @@
 # Handoff
 
-Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
+Updated November 15, 2026. Overwrite each session; keep under 80 lines. Older: [archive/](archive/).
 
 ## State
 
@@ -62,12 +62,13 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.
 
-Oct 25–26 Sol round (briefs `local-data/runtime-probe/pending-20261025/`): CLEAN3, QA-WEB
-(fixes via Opus design round 6), M38A, M18R, EGG, TE, M18R2, DIV, RCA, all merged. M18
-late routes have matched-party replay checkpoints, no full route; every divergence found
-(Time Egg, `0B6`, shop) traced to native-control history, not the converter. Third Eye
-dodge 93–94/100 in all four groups. Future identical-input replays must match parties and
-pre-confiscation history; the user accepted leaving full-route replay open.
+**1.1.1 round (opened Nov 15, in flight)**: post-release audit found five defects and two
+validation gaps (project-completion "1.1.1 round", M42–M45). Agents (T3 `delegate_task`,
+worktrees; briefs `local-data/runtime-probe/audit-20261115/`): FIX-CORE (M42 planner fixes),
+CLI-UX (M44), PLAY-OWNER, PLAY-LONG-DS, PLAY-LONG-SNES, PLAY-DSONLY (M43, ports 56000–56039),
+CLEAN5 (M45, Terra). Play agents: Sol 6.1 high (user). After merge: Opus 5.5 design round for
+the page (version preselect, USA/Europe DS question, loss wording), then 1.1.1 release per
+`docs/implementation/release-checklist.md` (CLEAN5 writes it). T0 is `scripts/check.sh`.
 
 ## Known gaps to watch
 

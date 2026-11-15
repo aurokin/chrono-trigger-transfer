@@ -923,6 +923,21 @@
         "Full same-counter event/player classification; 5B/CD/1F2 meanings not proven",
         "Fresh Extras; Arena post-training status UI after reload and residual reload qualification"
       ]
+    },
+    {
+      "question": "DSONLY-1",
+      "agent": "PLAY-DSONLY-3",
+      "date": "2026-11-15",
+      "result": "incomplete overall; gear matrix complete",
+      "passed": false,
+      "record": "data/m43_play_dsonly_validation.json",
+      "played": "DS crown export; SNES Aeon Helm equip, Truce Canyon battle, save/freeze/fresh reload; all three DS return menus/full bags and untouched-slot control; fresh title Extras six menus and in-game Bestiary.",
+      "not_verified": [
+        "Used Sanctum quest completion/reward/save/reload",
+        "Cleared SNES-origin Vortex unlock/entry/interior and exit saves",
+        "Proven consumers of events5B/CD/1F2; full same-counter native player/event classification",
+        "Extras movie playback, audible music and every registry entry; menu access only tested"
+      ]
     }
   ]
 }

@@ -2,8 +2,8 @@
   "version": 1,
   "date": "2026-11-15",
   "milestone": "M42",
-  "status": "partial_checkpoint",
-  "no_emulator_used": true,
+  "status": "partial_checkpoint_fix_core2",
+  "no_emulator_used": false,
   "items": [
     {
       "item": "1",
@@ -177,7 +177,18 @@
       "remaining": "Identify producer/meaning; decide capture (likely appropriate DS-only state, not yet confirmed)."
     }
   ],
-  "validation": {
+  "unverified_in_game": "Converted outputs for reporting/clear-count changes; most requested native/static follow-ups remain open (see fix_core2).",
+  "roms": {
+    "snes_usa_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_usa_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "sfc_japan_sha256": "0938ff33f5bab359e383bb5499f4fcc2a488fe49747026db355c2d3d5c7c2fdb"
+  },
+  "private_reproductions": [
+    "local-data/runtime-probe/audit-20261115/fix-core/public_probe.py",
+    "local-data/runtime-probe/audit-20261115/fix-core/font_reader.py",
+    "local-data/runtime-probe/audit-20261115/fix-core/clock_routine.py"
+  ],
+  "previous_validation": {
     "t0": {
       "exit_code": 0,
       "with_private_data": {
@@ -199,15 +210,154 @@
       "frozen_cases_changed": []
     }
   },
-  "unverified_in_game": "All new behavior in this checkpoint; no gameplay or native reload performed.",
-  "roms": {
-    "snes_usa_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
-    "ds_usa_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
-    "sfc_japan_sha256": "0938ff33f5bab359e383bb5499f4fcc2a488fe49747026db355c2d3d5c7c2fdb"
+  "fix_core2": {
+    "reporting": {
+      "status": "fixed_grouping_remaining_area_identity_gap",
+      "reproduction": "owner_ds_s1 onto owner_snes_s1: nine history losses before, one records loss after; no Arena or area loss",
+      "required_sidecar": "PlanLoss.capture_fields requires every capture of a grouped loss; region sizes retained in source_value",
+      "remaining": "ds_areas byte meanings still not separated into Lost Sanctum versus Vortex"
+    },
+    "fresh_baselines": {
+      "source_slots": [
+        {
+          "id": "fair_pre",
+          "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+          "slot": 1,
+          "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+          "save_kind": "world"
+        },
+        {
+          "id": "eu_fair_pre",
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-native-fair_pre/frozen/smoke-save.sav",
+          "slot": 1,
+          "sha256": "15317d94e4f6a2ed9233e2863774bb7838e10ca57f45c5e2f321e44ea550d88a",
+          "save_kind": "world",
+          "version": "Europe YQUP revision 0",
+          "ancestry": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+            "slot": 1,
+            "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+            "save_kind": "world"
+          }
+        },
+        {
+          "id": "eu_french03",
+          "path": "local-data/runtime-probe/versions-20261025/m32/eu-french-resave/frozen/native-french.sav",
+          "slot": 1,
+          "sha256": "6a142b04e9952099975aa26b81a7be37d7a13af484da8b0d6b22a352c598f657",
+          "version": "Europe YQUP revision 0",
+          "save_kind": "world"
+        },
+        {
+          "id": "jp_fair_pre",
+          "path": "local-data/runtime-probe/versions-20261025/m33/jp-qualified-fair_pre/frozen/smoke-save.sav",
+          "slot": 1,
+          "sha256": "2ca88398f9637a6f0cc563b9fdbfa5109f3d76e272c48206f3448145b655dd08",
+          "save_kind": "world",
+          "version": "Japan YQUJ revision 0",
+          "ancestry": {
+            "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+            "slot": 1,
+            "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+            "save_kind": "world"
+          }
+        },
+        {
+          "id": "jp_kana03",
+          "path": "local-data/runtime-probe/versions-20261025/m33/jp-kana-resave/frozen/native-kana.sav",
+          "slot": 1,
+          "sha256": "93e51fc80270686e3578ca415dcec3f47d104e8158b148644794d1dc2925bd96",
+          "save_kind": "world",
+          "version": "Japan YQUJ revision 0",
+          "ancestry": "Erased cartridge -> native Japanese new game, native keyboard and opening, first populated save, count-checked resave and fresh reload; no USA save ancestor."
+        }
+      ],
+      "initialized_nonzero_bits": {
+        "0x209C": 1,
+        "0x209E": 32,
+        "0x20A1": 16,
+        "0x20A3": 128,
+        "0x20A5": 8,
+        "0x20A6": 4,
+        "0x20A7": 8,
+        "0x20B2": 13,
+        "0x20B3": 8,
+        "0x20CA": 2,
+        "0x20D8": 1,
+        "0x20DE": 4,
+        "0x20E3": 2,
+        "0x20AE": 1,
+        "0x21DB": 2
+      },
+      "variation": "20B3&08 only in independent jp_kana03 naming control"
+    },
+    "clear_count": {
+      "status": "fixed",
+      "field": "canonical.ds_history.clear_count",
+      "offset": "0xD54",
+      "width": 2,
+      "policy": "Always capture including zero; exact persistent replacement on bound return; title gate unchanged"
+    },
+    "native_tech": {
+      "enhasa_s1": {
+        "status": "tolerance_confirmed_admission_not_changed",
+        "source_sha256": "346cce14de951da21e62fc438de00b0cf8be8ff60e9ed16b79625c83767fa0be",
+        "resaved_sha256": "895b1400a9b4eb6ae1a80e254d43dea59bbcee8efe51b38b1c2251535aa7e9bc",
+        "observed": "Ayla count8/mask00 remains after native menu, save and fresh reload; zero changed technique bytes; reload ten regions exact",
+        "menu": "dimmed Kiss only",
+        "session": "local-data/runtime-probe/audit-20261115/fix-core2/enhasa-native2",
+        "reload": "local-data/runtime-probe/audit-20261115/fix-core2/enhasa-reload"
+      },
+      "gamefaqs18311": {
+        "status": "incomplete",
+        "observed": "Native technique bytes exact on boot; menu opened, Frog inspection incomplete; freeze failed at capped save count99",
+        "session": "local-data/runtime-probe/audit-20261115/fix-core2/frog-native"
+      },
+      "remaining": "Static reader/writer audit, NG+/magic gating, DS native re-save/reload, final admission decisions and malformed inventory controls"
+    },
+    "map_guard": {
+      "status": "unchanged_unresolved",
+      "partial_static_evidence": [
+        "SNES C00B86 copies current field tuple into 010A secondary on field initialization",
+        "SNES C00CB4 copies 0112 tertiary into primary on field return transition"
+      ],
+      "remaining": "Complete world-engine consumers/refresh proof; stale tuples still conservatively refused; no all-progress census",
+      "play_dsonly": "Read report.md and stop-note.md: inside Arena/Vortex saves exist, post-exit saves not reported"
+    },
+    "empty_legacy_sidecars": "No change: no entries/story means no restorable lineage evidence; modern story-bearing sidecars already bind empty sets",
+    "remaining": [
+      "Separate Sanctum/Vortex progress labels",
+      "Technique admission after native/static audit",
+      "GameFAQs18394 inventory native validity",
+      "Stale secondary/tertiary map admission and requested refusal wording",
+      "All DS-only-progress corpus-slot conversion census",
+      "Arena2137&02 writer/meaning and capture decision",
+      "DS-only item-order reproduction and restoration"
+    ],
+    "emulators": "All owned sessions stopped; assigned ports56040/56041 free; failed first Enhasa attempt retained",
+    "scratch": "local-data/runtime-probe/audit-20261115/fix-core2"
   },
-  "private_reproductions": [
-    "local-data/runtime-probe/audit-20261115/fix-core/public_probe.py",
-    "local-data/runtime-probe/audit-20261115/fix-core/font_reader.py",
-    "local-data/runtime-probe/audit-20261115/fix-core/clock_routine.py"
-  ]
+  "validation": {
+    "t0": {
+      "exit_code": 0,
+      "with_private_data": {
+        "passed": 4652,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private_data": {
+        "passed": 3343,
+        "skipped": 1314,
+        "coverage_percent": 100
+      },
+      "log": "/tmp/fix-core2-t0.txt"
+    },
+    "release_check": {
+      "passed": true,
+      "complete": true,
+      "cases": 1040,
+      "frozen_cases_changed": [],
+      "scratch": "local-data/runtime-probe/audit-20261115/fix-core2/release.json"
+    }
+  }
 }

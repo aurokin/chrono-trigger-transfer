@@ -1497,3 +1497,16 @@ def test_sidecar_recommendation_follows_captures_not_unrestorable_losses() -> No
         "filename_suffix": ".saveconv.sidecar.json",
         "payload_keys": ["entries"],
     }
+
+
+def test_grouped_loss_requires_all_named_captures() -> None:
+    loss = PlanLoss("records", "lossy", "record keeping", capture_fields=("map", "music"))
+    policy = replace(compatible_policy(), sidecar=SidecarMode.REQUIRED)
+    partial = replace(_make_plan(losses=(loss,)),
+                      sidecar_captures=(SidecarCapture("map", "01", "", "r"),))
+    with pytest.raises(PlanResolutionError, match="music"):
+        resolve_conversion_plan(partial, policy=policy)
+    full = replace(partial, sidecar_captures=(*partial.sidecar_captures,
+                                           SidecarCapture("music", "02", "", "r")))
+    assert resolve_conversion_plan(full, policy=policy).losses == (loss,)
+    assert loss.to_dict()["capture_fields"] == ["map", "music"]

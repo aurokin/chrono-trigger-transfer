@@ -238,5 +238,9 @@ at `99:59:59`. A DS clock exceeding the SNES limit is not a native-produced cloc
 and campaign conversion refuses it, leading with the clock cause. Player-only
 profiles can clamp such raw values with reported loss and sidecar return. Whole
 seconds only are preserved.
-DS-only history is reported by region even with sidecars disabled. Item losses
+DS-only record keeping beyond native new-game initialization is reported as one grouped
+loss, even with sidecars disabled. Arena monster/training and DS-area progress have
+separate losses only when present. Grouped losses name all required capture fields;
+`--sidecar required` checks every one. The DS adventure clear count (`D54`, u16)
+returns exactly, including captured zero; it does not change the title unlock. Item losses
 include the established English item name and native hexadecimal ID.

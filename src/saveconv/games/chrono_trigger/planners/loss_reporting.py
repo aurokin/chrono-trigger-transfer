@@ -9,7 +9,12 @@ from functools import cache
 from importlib.resources import files
 from typing import cast
 
-from saveconv.core.plans.conversion_plan import ConversionPlan, PlanLoss, PreservedTargetFeature
+from saveconv.core.plans.conversion_plan import (
+    ConversionPlan,
+    PlanLoss,
+    PreservedTargetFeature,
+    SidecarCapture,
+)
 from saveconv.games.chrono_trigger.inventory_state import InventoryState, ds_exclusive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
 from saveconv.games.chrono_trigger.planners import ds_history
@@ -38,41 +43,76 @@ def named_losses(plan: ConversionPlan) -> ConversionPlan:
     return replace(plan, losses=tuple(losses))
 
 
-def _region_label(field: str) -> str:
-    name = field.removeprefix(ds_history.FIELD_PREFIX)
-    return {"arena": "Arena monster and training",
-            "ds_areas": "Lost Sanctum/Vortex progress"}.get(name, name.replace("_", " "))
+# Native fair-pre slots (USA/EU/JP) initialize these bits before any discovery.
+# The independent JP naming control also records one additional music bit.
+_FRESH_BITS = {
+    0x209C: 1, 0x209E: 32, 0x20A1: 16, 0x20A3: 128, 0x20A5: 8,
+    0x20A6: 4, 0x20A7: 8, 0x20B2: 13, 0x20B3: 8,
+    0x20CA: 2, 0x20D8: 1, 0x20DE: 4, 0x20E3: 2, 0x20AE: 1, 0x21DB: 2,
+}
+_RECORD_LABELS = {
+    "minimap": "explored maps", "area_registry": "area list", "music_history": "music list",
+    "tech_registry": "technique list", "item_registry": "item list", "bestiary": "bestiary",
+    "extras_unlocks": "Extras unlocks", "extras_endings": "endings log",
+    "ds_only_events": "DS event records", "clear_count": "clear count",
+}
+
+
+def _history_groups(source: bytes) -> tuple[tuple[str, str, dict[str, int]], ...]:
+    """Player summaries with capture sizes retained as technical report detail."""
+    masks = ds_history.capture_masks()
+    changed = {
+        name: len(region) for name, region in masks.items()
+        if any(source[offset] & mask & ~_FRESH_BITS.get(offset, 0)
+               for offset, mask in region.items())
+    }
+    groups: list[tuple[str, str, dict[str, int]]] = []
+    records = {name: changed[name] for name in _RECORD_LABELS if name in changed}
+    if records:
+        groups.append(("records", "DS records: " + ", ".join(
+            _RECORD_LABELS[name] for name in records
+        ), records))
+    if source[0x217C] or any(source[0x21E0:0x21E8]):
+        details = ["monster present"] if source[0x217C] else ["training state"]
+        if int.from_bytes(source[0x21E4:0x21E8], "little") > int.from_bytes(
+            source[0xD4C:0xD50], "little"
+        ):
+            details.append("training in progress")
+        groups.append(("arena", "Arena: " + ", ".join(details), {"arena": len(masks["arena"])}))
+    if "ds_areas" in changed:
+        groups.append(("ds_areas", "Lost Sanctum / Dimensional Vortex progress",
+                       {"ds_areas": changed["ds_areas"]}))
+    return tuple(groups)
 
 
 def history_loss(plan: ConversionPlan, source: bytes) -> ConversionPlan:
-    """Leaving DS history is a loss on this hop even when a sidecar can restore it."""
-    entries = ds_history.capture(source)
-    regions = [entry for entry in entries if isinstance(entry.original_value, str)]
-    if not regions:
-        return plan
+    """Report progress beyond native initialization, retaining full region captures."""
     losses = tuple(PlanLoss(
-        entry.field, "lossy",
-        f"{_region_label(entry.field)} unavailable on SNES; "
-        "keep the restoration file for the return to DS",
-        source_value={"region": entry.field.removeprefix(ds_history.FIELD_PREFIX),
-                      "bytes": len(str(entry.original_value)) // 2},
-    ) for entry in regions)
+        f"{ds_history.FIELD_PREFIX}{name}", "lossy",
+        f"{label} unavailable on SNES; keep the restoration file for the return to DS",
+        source_value={"regions": regions},
+        capture_fields=tuple(f"{ds_history.FIELD_PREFIX}{region}" for region in regions),
+    ) for name, label, regions in _history_groups(source))
+    captures = ds_history.capture(source)
+    # Zero is lineage evidence too: returning onto a cleared template must not inherit it.
+    if not any(entry.field == f"{ds_history.FIELD_PREFIX}clear_count" for entry in captures):
+        captures += (SidecarCapture(f"{ds_history.FIELD_PREFIX}clear_count", "0000", "",
+                                   ds_history.REASON),)
     return replace(plan, losses=(*plan.losses, *losses),
-                   sidecar_captures=(*plan.sidecar_captures, *entries))
+                   sidecar_captures=(*plan.sidecar_captures, *captures))
 
 
 def inherited_history(plan: ConversionPlan, template: bytes) -> ConversionPlan:
-    """Describe inherited target history by region and byte count, without a byte dump."""
-    regions = {entry.field.removeprefix(ds_history.FIELD_PREFIX):
-               len(str(entry.original_value)) // 2 for entry in ds_history.capture(template)
-               if isinstance(entry.original_value, str)}
-    if not regions:
+    """Say which destination features supply state when no DS lineage is bound."""
+    groups = _history_groups(template)
+    if not groups:
         return plan
     note = PreservedTargetFeature(
         "canonical.ds_history", "preserve_target",
-        "No bound DS return history: inherited template Arena monster/training, "
-        "Lost Sanctum/Vortex progress, discovery, bestiary and Extras where present",
-        target_value_preview=regions,
+        "The output inherits from the destination save: " + "; ".join(
+            label for _, label, _ in groups
+        ),
+        target_value_preview={name: regions for name, _, regions in groups},
     )
     return replace(plan, preserved_target_features=(*plan.preserved_target_features, note))
 

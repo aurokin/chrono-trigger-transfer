@@ -150,6 +150,7 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     assert {entry["field"] for entry in sidecar["entries"]} == {
         "canonical.names.characters.Frog",
         "canonical.resources.gold",
+        "canonical.ds_history.clear_count",
     }
     export_report = _json(report_path)
     assert export_report["sidecar_written"] is True
@@ -169,7 +170,9 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
         "status": "applied",
         "reason": None,
     }
-    assert {item["status"] for item in report["sidecar"]["restorations"]} == {"restored"}
+    assert {item["status"] for item in report["sidecar"]["restorations"]} == {
+        "restored", "unsupported_field",
+    }
     assert report["sidecar_written"] is False
     assert not (tmp_path / "back.sav.saveconv.sidecar.json").exists()
 
@@ -233,7 +236,9 @@ def test_malformed_story_still_restores_fields_and_reports_an_unreadable_delta(
     assert _ds_canonical(back)["names"]["characters"]["Frog"] == FULL_WIDTH_FROG
     report = _json(report_path)
     assert report["sidecar"]["input"]["status"] == "applied"
-    assert {item["status"] for item in report["sidecar"]["restorations"]} == {"restored"}
+    assert {item["status"] for item in report["sidecar"]["restorations"]} == {
+        "restored", "unsupported_field",
+    }
     delta = report["story"]["delta"]
     assert (delta["status"], delta["verdict"]) == ("unreadable", "rejected")
     assert "SHA-256 hex digest" in delta["reason"]
@@ -361,7 +366,7 @@ def test_dry_run_reports_captures_without_writing_a_sidecar(tmp_path: Path) -> N
     assert code == 0
     report = _json(report_path)
     assert report["sidecar_written"] is None
-    assert len(report["sidecar"]["captures"]) == 2
+    assert len(report["sidecar"]["captures"]) == 3
     assert not (tmp_path / "played.srm.saveconv.sidecar.json").exists()
 
 

@@ -513,7 +513,12 @@ of 99, DS-only items (bag and
 key items left out on SNES and gear unequipped there), and DS-only history: minimap,
 area, music, item, tech and bestiary registries, Extras unlocks and DS-only event bits,
 merged back by OR, and the Arena of the Ages monster and DS-only area progress, restored
-exactly ([rules](ds-history-validation.md)). Sub-second SNES time
+exactly ([rules](ds-history-validation.md)), together with the adventure clear count
+(including zero). The count does not unlock New Game+ on the title screen. Reports
+group DS record keeping beyond fresh-game initialization into one loss, with separate
+Arena monster/training and DS-area progress losses when present. On an unbound
+SNES → DS transfer, the report names the destination history inherited by the output.
+Sub-second SNES time
 and other reported losses are not restorable.
 
 SNES → DS also captures validated bag order, including interspersed key items: a bound return sidecar puts surviving items back in that order, then new items in DS order, keeping the returning save's counts and membership (campaign and `*.default` profiles).

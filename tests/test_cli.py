@@ -1372,7 +1372,7 @@ def test_main_ds_to_snes_report_prints_plan_and_writes_report(
     }
     assert "template_file" not in report["meta"]
     assert "output_file" not in report["meta"]
-    assert report["sidecar_recommendation"] is None
+    assert report["sidecar_recommendation"] is not None
     assert any(
         issue["field_group"] == "characters" and issue["classification"] == "blocked"
         for issue in report["issues"]
@@ -1594,7 +1594,7 @@ def test_main_ds_to_snes_skips_outcome_summary_when_helper_returns_none(
 
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
-    assert captured.err == ""
+    assert "restoration sidecar:" in captured.err
 
 
 def test_main_ds_to_snes_returns_error_when_finalize_fails(

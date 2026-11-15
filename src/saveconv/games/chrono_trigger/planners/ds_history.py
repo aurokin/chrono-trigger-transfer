@@ -41,6 +41,7 @@ REASON: Final[str] = "DS-only history the SNES save cannot hold; merged back on 
 # Slot offset and length of each history bitset (data/ds_only_state_findings.json).
 _REGIONS: Final[dict[str, tuple[int, int]]] = {
     **HISTORY_REGIONS,
+    "clear_count": (0xD54, 2),
     "music_history": (0x20B2, 0x9),
     "tech_registry": (0x20BB, 0xF),
     "item_registry": (0x20CA, 0x2C),
@@ -58,7 +59,7 @@ _ARENA_TRAINING: Final[tuple[int, ...]] = (0x21E0, 0x21E4)
 _NEW_GAME_PLUS_LATCH: Final[tuple[int, int]] = (0x1CF, 0x10)
 
 
-def _masks() -> dict[str, dict[int, int]]:
+def capture_masks() -> dict[str, dict[int, int]]:
     """Every history byte by slot offset, with the bits that belong to the history."""
 
     regions = {
@@ -75,7 +76,7 @@ def _masks() -> dict[str, dict[int, int]]:
 def capture_sizes() -> dict[str, int]:
     """Exact byte lengths of serialized history/progress captures, excluding the clock."""
 
-    return {f"{FIELD_PREFIX}{name}": len(masks) for name, masks in _masks().items()}
+    return {f"{FIELD_PREFIX}{name}": len(masks) for name, masks in capture_masks().items()}
 
 def _u32(data: bytes | bytearray, offset: int) -> int:
     return int.from_bytes(data[offset : offset + 4], "little")
@@ -86,7 +87,7 @@ def capture(source_slot: bytes) -> tuple[SidecarCapture, ...]:
 
     held = {
         name: bytes(source_slot[offset] & mask for offset, mask in masks.items())
-        for name, masks in _masks().items()
+        for name, masks in capture_masks().items()
     }
     # A region the source never used captures nothing, so a DS destination keeps its own,
     # as it keeps its own DS-only items. The event region holds the cycle marker 0x1FB,
@@ -112,7 +113,7 @@ def merge(
     """Put each bound capture into the output, OR-merging history and replacing progress:
     into the plan's own u8 write of a byte where there is one, otherwise as a new write."""
 
-    masks = _masks()
+    masks = capture_masks()
     writes = list(plan.writes)
     by_offset = {write.offset: i for i, write in enumerate(writes) if write.length == 1}
     restorations: list[SidecarRestoration] = []
@@ -132,7 +133,8 @@ def merge(
             _shift_training(captured, list(masks[name]), clock)
         added = _merge_region(
             writes, by_offset, template_slot, entry, masks[name], captured,
-            replace_region=name in _PROGRESS or (name in _CLEARED_PER_CYCLE and not same_cycle),
+            replace_region=(name in _PROGRESS or name == "clear_count"
+                            or (name in _CLEARED_PER_CYCLE and not same_cycle)),
             own_marker=marker is not None,
         )
         restoration = _restoration(entry, added, None)
@@ -261,7 +263,7 @@ def _cycle_offset() -> int:
 def captured_marker(entries: tuple[SidecarCapture, ...]) -> int | None:
     """The bound source's full event 0x1FB, or None for an older/absent event capture."""
 
-    masks = _masks()
+    masks = capture_masks()
 
     for entry in entries:
         if entry.field == f"{FIELD_PREFIX}{_EVENTS}":

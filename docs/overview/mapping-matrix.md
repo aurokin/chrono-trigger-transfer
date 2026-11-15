@@ -447,3 +447,11 @@ The [milestones](../../plans/project-completion.md) order current work. The
 eleven behavior families, closed by M9. [Open questions](../implementation/open-questions-and-experiments.md)
 track unresolved semantics; the [mismatch policy](../implementation/mismatch-policy.md)
 defines exact, derived, preserved, lost, ambiguous and blocked outcomes.
+
+M42 correction: a bound DS return owns the captured DS-only bag/equipment set;
+re-equipped source slots keep the played gear and return captured pieces to the
+bag, with capacity losses reported. No-sidecar conversions keep the template's
+exclusive set. Campaign location admission checks all three tuples against the
+shared `000–1F7` range; non-native DS timer overflow refuses campaign transfer (player-only profiles clamp). USA naming
+keyboard symbols `/ ( ) = - + % #` are supported. See
+[M42 validation](../implementation/m42-validation.md) for evidence and open work.

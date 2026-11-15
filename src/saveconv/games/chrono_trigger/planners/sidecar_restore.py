@@ -18,6 +18,7 @@ from typing import cast
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
     PatchWrite,
+    PlanLoss,
     SidecarCapture,
     SidecarRestoration,
     SidecarRestorationStatus,
@@ -170,8 +171,14 @@ def _restore_gear(
     character = cast(CharacterCanonicalDict, source.canonical["characters"][name])
     returning = character.get("equipment", {}).get(slot)
     if returning != entry.exported_value:
-        return plan.writes, "played_value_kept", returning, (
-            "the slot was re-equipped on the other platform; the played value wins"
+        writes, placement = place(plan.writes, cast(int, entry.original_value), 1, stack=True)
+        if placement in ("placed", "stacked"):
+            return writes, "restored", returning, (
+                "the slot was re-equipped; played gear kept and captured DS-only "
+                "piece returned to bag"
+            )
+        return plan.writes, "unrepresentable", returning, (
+            "the slot was re-equipped; no DS bag capacity for the captured DS-only piece"
         )
     prefix = f"canonical.characters.{name}."
     values = {
@@ -359,7 +366,10 @@ def apply_sidecar_restoration(
         key_template = None
     restorations: list[SidecarRestoration] = []
     # A full capture takes precedence if a document also carries the older projection.
-    for entry in sorted(entries, key=lambda item: item.field == FULL_ORDER_FIELD):
+    ordered = sorted(entries, key=lambda item: (
+        not item.field.startswith(_DS_ONLY_PREFIX), item.field == FULL_ORDER_FIELD
+    ))
+    for entry in ordered:
         writes, restoration = _restore_entry(
             plan, source, entry, key_template, exported_stash_flags
         )
@@ -369,6 +379,10 @@ def apply_sidecar_restoration(
     return replace(
         plan,
         sidecar_restorations=plan.sidecar_restorations + tuple(restorations),
+        losses=plan.losses + tuple(
+            PlanLoss(item.field, "lossy", item.reason, item.original_value)
+            for item in restorations if item.status == "unrepresentable"
+        ),
         sidecar_captures=tuple(
             item for item in plan.sidecar_captures if item.field not in restored
         ),

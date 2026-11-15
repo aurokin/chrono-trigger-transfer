@@ -37,7 +37,6 @@ from saveconv.games.chrono_trigger.adapters.snes import (
     validate_slot_index as validate_snes_slot_index,
 )
 from saveconv.games.chrono_trigger.ir import ChronoTriggerIr
-from saveconv.games.chrono_trigger.planners import ds_history
 from saveconv.games.chrono_trigger.planners.campaign_story import (
     CAMPAIGN_GROUP,
     apply_campaign_story,
@@ -45,6 +44,7 @@ from saveconv.games.chrono_trigger.planners.campaign_story import (
 from saveconv.games.chrono_trigger.planners.ds_to_snes import (
     build_ds_to_snes_plan,
 )
+from saveconv.games.chrono_trigger.planners.loss_reporting import history_loss, named_losses
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
 from saveconv.games.chrono_trigger.sidecar_lineage import lineage_markers
@@ -243,10 +243,8 @@ class DsToSnesDirection:
         if template_slot_bytes is not None:
             plan = _guard_destination_names(plan, template_slot_bytes, self._snes_adapter.version)
         if source_slot_bytes is not None:
-            plan = replace(
-                plan, sidecar_captures=plan.sidecar_captures + ds_history.capture(source_slot_bytes)
-            )
-        return plan
+            plan = history_loss(plan, source_slot_bytes)
+        return named_losses(plan)
 
     def _load_template(
         self, target_bytes: bytes, target_slot: int

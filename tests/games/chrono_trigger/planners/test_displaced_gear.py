@@ -93,3 +93,22 @@ def test_place_leaves_a_held_item_alone_unless_stacking() -> None:
     writes = _entry(0, 0x1021, 1)
 
     assert place(writes, 0x1021, 1, stack=False) == (writes, "held")
+
+
+def test_inherited_template_items_are_counted_without_a_byte_dump() -> None:
+    from typing import cast
+
+    from saveconv.games.chrono_trigger.inventory_state import InventoryState
+    from saveconv.games.chrono_trigger.planners.loss_reporting import inherited_items
+
+    plan = _plan()
+    assert inherited_items(plan, _template(0x1005)) == plan
+    template = _template(0x1021)
+    state = cast(
+        InventoryState, template.native["source"]["format_specific"]["inventory_validation"]
+    )
+    state["ds_only"] = [{"item_id": 0x1021, "count": 3, "index": 0}]
+    summary = inherited_items(plan, template).preserved_target_features[0]
+    assert summary.target_value_preview == {
+        "bag_item_types": 1, "bag_pieces": 3, "equipped_pieces": 1,
+    }

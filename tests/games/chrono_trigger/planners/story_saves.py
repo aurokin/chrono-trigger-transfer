@@ -97,6 +97,10 @@ def _slot_data(
     data[layout.story : layout.story + 512] = bytes(512)
     for index, value in (_COUNTER | events).items():
         data[layout.story + index] = value
+    from saveconv.games.chrono_trigger.story_state import LOCATION_OFFSETS
+
+    for offset in LOCATION_OFFSETS[fmt]:
+        data[offset : offset + 2] = bytes(2)
     data[layout.map_id : layout.map_id + 4] = bytes((map_id & 0xFF, map_id >> 8, 35, 26))
     data[layout.roster : layout.roster + 9] = roster
     data[layout.joined] = joined

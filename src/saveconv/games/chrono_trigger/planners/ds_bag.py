@@ -113,3 +113,35 @@ def place_preserved_key(
         *(changes.pop(write.field, write) for write in writes),
         *changes.values(),
     ), status
+
+
+def without_template_exclusives(
+    writes: tuple[PatchWrite, ...], template_slot: bytes | None
+) -> tuple[PatchWrite, ...]:
+    """A bound returning lineage owns its DS-only bag, including an empty captured set.
+
+    Remove template-only entries before adding captures. Campaign key lists may otherwise
+    be preserved, so explicitly clear only their DS-only ID/count bytes.
+    """
+    from saveconv.games.chrono_trigger.inventory_state import ds_exclusive
+
+    values: dict[str, int] = {}
+    for category in DS_CATEGORIES:
+        for pair in _pairs(writes, category).values():
+            item = pair["ds_id"].value_preview
+            if isinstance(item, int) and ds_exclusive(item, category):
+                values.update({write.field: 0 for write in pair.values()})
+    cleared = tuple(replace(w, value_preview=values.get(w.field, w.value_preview)) for w in writes)
+    if template_slot is None or _pairs(writes, "key_item"):
+        return cleared
+    extra: list[PatchWrite] = []
+    for index in range(KEY_ITEMS_MAX):
+        offset = KEY_ITEMS_OFFSET + index * INVENTORY_ENTRY_SIZE
+        item = int.from_bytes(template_slot[offset : offset + 2], "little")
+        if ds_exclusive(item, "key_item"):
+            for part, delta, length, encoding in (("ds_id", 0, 2, "u16le"), ("count", 2, 1, "u8")):
+                extra.append(PatchWrite(
+                    "slot", f"canonical.inventory.key_item[{index}].{part}",
+                    offset + delta, length, encoding, "campaign_story", 0,
+                ))
+    return (*cleared, *extra)

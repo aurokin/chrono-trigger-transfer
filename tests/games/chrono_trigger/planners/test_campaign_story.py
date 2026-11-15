@@ -989,3 +989,52 @@ def test_campaign_name_exception_requires_matching_capture_and_preservation(faul
         )
         ordinary = replace(ordinary, sidecar_captures=captures)
     assert "loss-free player transfer" in _error(_plan(source, template, ordinary=ordinary))
+
+
+@pytest.mark.parametrize("tuple_index", [0, 1, 2])
+def test_ds_only_location_cannot_reach_snes(tuple_index: int) -> None:
+    from saveconv.games.chrono_trigger.story_state import LOCATION_OFFSETS
+
+    source, template = _pair("snes-raw")
+    offset = LOCATION_OFFSETS["ds-raw"][tuple_index]
+    source = patch(source, {offset: 0x14, offset + 1: 0x02, 0x228 + 0x1CF: 0x80})
+    assert "save outside the DS-only area" in _error(_plan(source, template))
+
+
+def test_bound_return_replaces_another_templates_exclusive_item_set() -> None:
+    source, template = _pair("ds-raw")
+    # A template bag with seven copies, plus an unrelated exclusive key.
+    template = patch(template, {0x8B8: 0x21, 0x8B9: 0x10, 0x8BA: 7,
+                                0xBB8: 0x20, 0xBB9: 0x50, 0xBBA: 1})
+    returning = SnesToDsDirection().execute_conversion(
+        source_bytes=source.raw, source_slot=SOURCE_SLOT,
+        target_bytes=template.raw, target_slot=TEMPLATE_SLOT,
+        profile=_CAMPAIGN["ds-raw"], policy=compatible_policy(),
+        sidecar_entries=(SidecarCapture("canonical.inventory.ds_only[0x1021]", 3, 0, "DS-only"),),
+    )
+    assert returning.output_bytes is not None
+    output = ds.extract_slots(returning.output_bytes)[TEMPLATE_SLOT].data
+    assert output[0x8B8:0x8BB] == bytes((0x21, 0x10, 3))
+    assert output[0xBB8:0xBBB] == bytes(3)
+
+
+def test_campaign_clock_refusal_reports_the_actual_limit() -> None:
+    source, template = _pair("snes-raw")
+    seconds = 400_000
+    changes = {offset + i: value for offset in (ds.TIMER_OFFSET, ds.TIMER_MIRROR_OFFSET)
+               for i, value in enumerate(seconds.to_bytes(4, "little"))}
+    source = patch(source, changes)
+    assert _error(_plan(source, template)).startswith("SNES timer stores at most 99:59:59")
+
+
+def test_player_only_ir_plan_does_not_require_native_template_for_displaced_gear() -> None:
+    from saveconv.core.policies.capability_profiles import CHRONO_TRIGGER_DS_DEFAULT
+
+    source, template = _pair("ds-raw")
+    plan = SnesToDsDirection().build_plan(
+        source=source.ir, source_slot=SOURCE_SLOT, target=template.ir,
+        target_slot=TEMPLATE_SLOT, profile=CHRONO_TRIGGER_DS_DEFAULT,
+        policy=compatible_policy(),
+    )
+    assert plan.writes
+    assert not any(issue.severity == "error" for issue in plan.issues)

@@ -522,7 +522,7 @@ def test_name_encoder_reserves_terminator_in_shorter_fields() -> None:
 
 def test_encode_snes_name_rejects_unsupported_or_long_values() -> None:
     with pytest.raises(SnesAdapterError, match="unsupported SNES name character"):
-        encode_snes_name("-")
+        encode_snes_name("☃")
     with pytest.raises(SnesAdapterError, match="SNES name exceeds glyph capacity"):
         encode_snes_name("TooLong7")
     with pytest.raises(SnesAdapterError, match="invalid SNES name field length"):
@@ -736,3 +736,14 @@ def test_adapter_reads_confirmed_fair_resources_as_single_bytes() -> None:
     for field, offset in (("silver_points", SILVER_POINTS_OFFSET), ("cat_food", CAT_FOOD_OFFSET)):
         assert ir.native["source"]["offsets"][field] == [SLOT_SIZE + offset]
         assert ir.confidence[f"canonical.resources.{field}"] == "confirmed"
+
+
+@pytest.mark.parametrize(("code", "glyph"), [
+    (0xE0, "/"), (0xE5, "("), (0xE6, ")"), (0xEA, "="),
+    (0xEB, "-"), (0xEC, "+"), (0xED, "%"), (0xF3, "#"),
+])
+def test_native_keyboard_symbols_roundtrip(code: int, glyph: str) -> None:
+    from saveconv.games.chrono_trigger.adapters.snes import decode_snes_name
+
+    assert decode_snes_name(bytes((code, 0, 0, 0, 0, 0))) == glyph
+    assert encode_snes_name(glyph)[0] == code

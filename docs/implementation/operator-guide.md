@@ -507,7 +507,8 @@ instead of clamping or dropping them; their contract is described below.
 `snes-to-ds`, `auto-snes-to-ds` and `ds-to-snes` keep values the destination
 cannot hold, so the return trip can put them back. Restorable values are
 character and Epoch names (unrepresentable names, and DS full-width text narrowed
-for SNES), DS gold and time above the SNES limits, SNES save counts above the DS cap
+for SNES), DS gold above the SNES limit, over-limit raw DS time under player-only
+profiles, SNES save counts above the DS cap
 of 99, DS-only items (bag and
 key items left out on SNES and gear unequipped there), and DS-only history: minimap,
 area, music, item, tech and bestiary registries, Extras unlocks and DS-only event bits,
@@ -1309,3 +1310,28 @@ uv run pytest --no-cov tests/core/test_resolution.py -k continuation
 
 `--no-cov` avoids the repo-wide `100%` coverage gate during targeted iterations.
 Run `uv run pytest -q` before closing work.
+
+### Unusual DS return trips (M42)
+
+Keep the restoration file when continuing on SNES. On a bound return to DS, its
+captured DS-only item set replaces the destination template's set. Captured gear
+you replaced during SNES play goes into the DS bag; your played loadout stays.
+If there is no room, the report lists the piece as a loss. Without a bound file,
+the destination's exclusive set stays instead. A different or older DS template
+therefore cannot supply extra copies on a bound return.
+
+DS-only area saves are refused by campaign conversion. Save outside the area
+first; if the report identifies a secondary/tertiary return location, leave the
+area and save again after refreshing those locations. Player-only profiles keep
+the template location. The native DS clock caps at `99:59:00`, below SNES's
+`99:59:59` limit. Campaign conversion refuses DS time above the SNES limit as
+non-native; player-only profiles retain their reported clamp and sidecar return. The USA SNES naming symbols `/ ( ) = - + % #` now decode and encode;
+choose the actual SNES region because these codes overlap Japanese kana.
+
+History losses are grouped by region, with byte counts rather than raw history.
+Without a bound return file, preserved-target notes count the inherited template
+bag item types/pieces and equipped pieces; capacity losses appear separately.
+The existing `sidecar.input` reports a considered file's binding outcome and
+`sidecar.restorations` lists per-value outcomes. A renamed save still requires
+`--sidecar-in` when the companion filename no longer matches; an absent input
+must not be read as proof that no restoration file is needed.

@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "date": "2026-11-15",
+  "milestone": "M42",
+  "status": "partial_checkpoint",
+  "no_emulator_used": true,
+  "items": [
+    {
+      "item": "1",
+      "status": "fixed",
+      "reproduction": "New test_re_equipped_slot_returns_captured_piece_to_bag failed before the fix: DS ID stayed zero; capacity case returned played_value_kept and no loss.",
+      "cause": "_restore_gear discarded captured gear when returning slot differed.",
+      "fix": "Keep played gear; stack one captured piece into DS bag, or report loss/unrepresentable.",
+      "tests": [
+        "test_re_equipped_slot_returns_captured_piece_to_bag",
+        "test_re_equipped_slot_without_bag_capacity_reports_loss"
+      ]
+    },
+    {
+      "item": "2",
+      "status": "fixed_with_remaining_edge_review",
+      "reproduction": "Return regression uses a DS template with seven armor copies and another exclusive key; bound capture has three armor copies.",
+      "cause": "Template exclusives and displaced gear were combined with captured set.",
+      "fix": "Clear template-exclusive planned entries and preserved exclusive key ID/counts before captures; do not add displaced template gear on bound returns.",
+      "tests": [
+        "test_bound_return_replaces_another_templates_exclusive_item_set",
+        "test_bound_bag_drops_template_only_set_before_adding_captures"
+      ],
+      "remaining": "An empty legacy sidecar with neither entries nor story cannot signal a bound empty set to the direction API.",
+      "pre_restore_capacity_census": {
+        "weapon": [
+          85,
+          111
+        ],
+        "armor": [
+          39,
+          50
+        ],
+        "helmet": [
+          28,
+          39
+        ],
+        "accessory": [
+          48,
+          59
+        ],
+        "consumable": [
+          42,
+          43
+        ]
+      },
+      "capacity_census_meaning": "All valid shared plus exclusive item types versus category capacity. Strict unique valid native inventories cannot trigger template-only early overflow."
+    },
+    {
+      "item": "3",
+      "status": "conservative_guard_fixed",
+      "reproduction": "Edited each source location tuple to map 0x214; no map guard existed.",
+      "cause": "Campaign copied map IDs verbatim.",
+      "fix": "Require each source tuple in shared 000..1F7 range. DS world copies hold coordinates/modes only.",
+      "tests": [
+        "test_ds_only_location_cannot_reach_snes"
+      ],
+      "remaining": "Trace exact Lost Sanctum entrance/exit script IDs and runtime reload; no new area is admitted meanwhile.",
+      "rom_evidence": [
+        "SNES C00066 dispatch",
+        "SNES C2274D eight descriptor pointers C6FD00..C6FD0F",
+        "DS ROM eight WorldMap Map/Event files"
+      ]
+    },
+    {
+      "item": "4",
+      "status": "static_codec_font_keyboard_confirmed",
+      "reproduction": "Pre-change NAME_DECODE_TABLE omitted all eight USA native keyboard bytes.",
+      "cause": "Incomplete Latin symbol alphabet.",
+      "fix": "E0=/ E5=( E6=) EA== EB=- EC=+ ED=% F3=# in both decode and encode.",
+      "tests": [
+        "test_native_keyboard_symbols_roundtrip"
+      ],
+      "rom_evidence": [
+        "USA keyboard FFC9AC 80 bytes; font FF2060 + code*24",
+        "Japanese pages FFC7D6/FFC836 each 96 bytes: zero codes missing from Japanese decoder",
+        "DS ARM9 0203D4C8 ASCII map at font+0C, 0203D49C glyph table at font+10C; msg/big/msgcmn.fnt",
+        "DS system.msg keyboard row5 offers slash/parentheses/hyphen; equals/plus/percent/hash have native font glyphs but are absent from that keyboard row."
+      ],
+      "remaining": "No emulator name-display qualification; static font/keyboard evidence only.",
+      "ds_font_glyphs": {
+        "/": "0x48",
+        "(": "0x47",
+        ")": "0x46",
+        "=": "0x71",
+        "-": "0x1E",
+        "+": "0x55",
+        "%": "0x60",
+        "#": "0x85"
+      }
+    },
+    {
+      "item": "5",
+      "status": "native_limits_established_guide_corrected",
+      "reproduction": "DS 400000 seconds produced loss-free-player refusal despite existing clamping planner/capture.",
+      "cause": "Guide overgeneralized ordinary-profile clamping to campaign conversion.",
+      "fix": "Keep campaign refusal for non-native over-limit DS clock; lead with clock cause and qualify operator guide.",
+      "tests": [
+        "test_campaign_clock_refusal_reports_the_actual_limit"
+      ],
+      "rom_evidence": [
+        "SNES C285AE cascades six counters past99h",
+        "DS ARM9 0202C95C increments 64-bit game+117C, clamps at0x57E04; getter0202CA08 same cap"
+      ],
+      "remaining": "No emulator limit demonstration; static producer/getter evidence only."
+    },
+    {
+      "item": "6a",
+      "status": "fixed",
+      "reproduction": "DS history was captured without any PlanLoss.",
+      "cause": "Direction appended captures only.",
+      "fix": "One readable loss per captured history family, matching capture field for required-sidecar policy.",
+      "tests": [
+        "test_history_is_reported_as_loss_and_inherited_target_summary"
+      ]
+    },
+    {
+      "item": "6b",
+      "status": "fixed",
+      "reproduction": "Item losses carried only IDs.",
+      "fix": "Append established English table name and hexadecimal ID to loss reason after guards.",
+      "tests": [
+        "test_item_losses_include_names_and_native_ids"
+      ],
+      "source": "data/steam_tables.json items DS/Steam established identities; derived names only copied into package data."
+    },
+    {
+      "item": "6c",
+      "status": "fixed",
+      "fix": "Preserved-target notes count template DS-only bag types/pieces and worn pieces, plus history region sizes; capacity losses listed separately.",
+      "tests": [
+        "test_inherited_template_items_are_counted_without_a_byte_dump"
+      ]
+    },
+    {
+      "item": "6d",
+      "status": "cause_reporting_fixed_native_validity_partial",
+      "fix": "Error or loss/preservation cause leads generic campaign guard text.",
+      "reproduction": "public_probe.py in ignored scratch against fair_pre destination templates.",
+      "public_slots": {
+        "enhasa_finalbattle_s1": "Ayla count8/mask00; native producibility unknown; strict refusal retained.",
+        "enhasa_finalbattle_s3": "Same Ayla mismatch.",
+        "gamefaqs18311_s1": "Frog count2/maskFF; native producibility unknown; strict refusal retained.",
+        "gamefaqs18394_s1": "Many out-of-range counts and half-empty bag entries; inventory refusal consistent with ROM count cap99.",
+        "gamefaqs18394_s2": "Same malformed inventory class.",
+        "gamefaqs18394_s3": "Same malformed inventory class."
+      },
+      "remaining": "Native/control checks needed before deciding whether count/mask rules are too strict."
+    },
+    {
+      "item": "7",
+      "status": "cli_ux_dependency",
+      "finding": "Core report already carries sidecar.input path/origin/status and per-entry restoration outcomes.",
+      "remaining": "CLI-UX must report absent discovery, binding and restored-value count; core cannot discover a missing filename."
+    },
+    {
+      "item": "extra_order",
+      "status": "bounded_reproduction_no_difference",
+      "remaining": "The reported 28-byte case needs its precise destination template to reproduce. Existing within-category ordering can append exclusives after shared items on other templates.",
+      "reproduction": "owner_ds_s1 -> fair_pre SNES template -> original owner_ds_s1 DS template with bound captures: zero bag bytes changed; ordinary/keys/DS-only membership and counts exact."
+    },
+    {
+      "item": "extra_clear_count",
+      "status": "open",
+      "finding": "D54..D55 is u16 adventure clear count, distinct from global title gate; documented in ds-history-validation.md. Not currently captured.",
+      "remaining": "Review exact sidecar capture/restore policy, including captured zero."
+    },
+    {
+      "item": "extra_2137_02",
+      "status": "open",
+      "finding": "Arena script667 on map29B tests ext0E bit02 at A54/B49; capture mask currently 0C excludes it.",
+      "remaining": "Identify producer/meaning; decide capture (likely appropriate DS-only state, not yet confirmed)."
+    }
+  ],
+  "validation": {
+    "t0": {
+      "exit_code": 0,
+      "with_private_data": {
+        "passed": 4652,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private_data": {
+        "passed": 3343,
+        "skipped": 1314,
+        "coverage_percent": 100
+      },
+      "log": "/tmp/fix-core-t0.txt"
+    },
+    "release_check": {
+      "passed": true,
+      "complete": true,
+      "cases": 1040,
+      "frozen_cases_changed": []
+    }
+  },
+  "unverified_in_game": "All new behavior in this checkpoint; no gameplay or native reload performed.",
+  "roms": {
+    "snes_usa_sha256": "06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",
+    "ds_usa_sha256": "46df8e729e5f0d67ad382ff208d803efd88154a16b39e820d318bb1a1e7549d5",
+    "sfc_japan_sha256": "0938ff33f5bab359e383bb5499f4fcc2a488fe49747026db355c2d3d5c7c2fdb"
+  },
+  "private_reproductions": [
+    "local-data/runtime-probe/audit-20261115/fix-core/public_probe.py",
+    "local-data/runtime-probe/audit-20261115/fix-core/font_reader.py",
+    "local-data/runtime-probe/audit-20261115/fix-core/clock_routine.py"
+  ]
+}

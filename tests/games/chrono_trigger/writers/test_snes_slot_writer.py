@@ -563,7 +563,7 @@ def test_snes_slot_writer_rejects_bad_write_shapes_and_values() -> None:
                         length=NAME_ENTRY_SIZE,
                         encoding="snes_text",
                         planner="names",
-                        value_preview="-bad-",
+                        value_preview="☃bad☃",
                     ),
                 ),
             ),

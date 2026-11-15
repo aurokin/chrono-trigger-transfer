@@ -42,6 +42,12 @@ from saveconv.games.chrono_trigger.planners.campaign_story import (
 )
 from saveconv.games.chrono_trigger.planners.confiscation_stash import FLAG_EVENT
 from saveconv.games.chrono_trigger.planners.displaced_gear import keep_displaced_gear
+from saveconv.games.chrono_trigger.planners.ds_bag import without_template_exclusives
+from saveconv.games.chrono_trigger.planners.loss_reporting import (
+    inherited_history,
+    inherited_items,
+    named_losses,
+)
 from saveconv.games.chrono_trigger.planners.profiled import build_profiled_plan
 from saveconv.games.chrono_trigger.planners.sidecar_restore import apply_sidecar_restoration
 from saveconv.games.chrono_trigger.planners.title_unlock import apply_title_unlock
@@ -290,6 +296,11 @@ def _with_return_trip(
     Move displaced DS-only gear last, after captured loadouts have returned.
     """
 
+    bound_return = bool(sidecar_entries) or isinstance(sidecar_story, SidecarStory)
+    if bound_return:
+        plan = replace(plan, writes=without_template_exclusives(
+            plan.writes, template_slot if "campaign_story" in plan.owned_field_groups else None
+        ))
     history = tuple(entry for entry in sidecar_entries if ds_history.is_history(entry))
     restore_history = bool(history) and profile.can_write(ds_history.HISTORY_GROUP)
     if restore_history:
@@ -306,7 +317,11 @@ def _with_return_trip(
         )
     if restore_history:
         plan = ds_history.merge(plan, cast(bytes, template_slot), history)
-    return keep_displaced_gear(plan, target_ir)
+    if not bound_return:
+        plan = inherited_items(keep_displaced_gear(plan, target_ir), target_ir)
+        if template_slot is not None:
+            plan = inherited_history(plan, template_slot)
+    return named_losses(plan)
 
 
 def _exported_stash_flags(story: SidecarStory | UnreadableSidecarStory | None) -> int | None:

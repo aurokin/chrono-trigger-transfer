@@ -291,6 +291,13 @@ def _input_failures(
             "campaign story cannot be combined with checkpoint, cat/candy, Silver Points or "
             "household transfer"
         )
+    for number, location in enumerate(source.locations):
+        if location.map_id >= 0x1F8:
+            reasons.append(
+                f"campaign source location {number + 1} map 0x{location.map_id:03X} "
+                "has no shared SNES/DS map; save outside the DS-only area first "
+                "(also leave it once so return-location tuples are refreshed)"
+            )
     reasons.extend(f"campaign source: {problem}" for problem in save_kind_problems(source))
     if source.events[_COUNTER] > SUPPORTED_THROUGH:
         reasons.append(

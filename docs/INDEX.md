@@ -147,3 +147,6 @@ Move records of retired features to an archive and label superseded research. Do
 repeat an experiment narrative in the README or architecture guide. Preserve stable
 evidence paths and immutable snapshots; date test counts and historical claims so
 they cannot be mistaken for live results.
+
+- [M42 core correction checkpoint](implementation/m42-validation.md): DS-only return
+  inventory, map admission, naming symbols, report corrections and remaining audit work.

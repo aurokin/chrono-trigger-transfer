@@ -235,7 +235,7 @@ def test_ds_only_gear_is_re_equipped_with_ds_stats_when_the_slot_stayed_empty() 
 @pytest.mark.parametrize(
     ("armor", "writes", "status"),
     [
-        (0x5B, _character_writes(), "played_value_kept"),
+        (0x5B, _character_writes(), "unrepresentable"),
         (0x5A, _character_writes()[1:], "not_written"),
     ],
 )
@@ -387,3 +387,46 @@ def test_captured_ds_only_stack_replaces_a_different_template_count(
     assert plan.writes[1].value_preview == captured
     assert plan.sidecar_restorations[0].status == "restored"
     assert "count replaced" in plan.sidecar_restorations[0].reason
+
+
+def test_re_equipped_slot_returns_captured_piece_to_bag() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*_character_writes(), *_entry_pair("armor", 0, 0, 0)),
+        source=_gear_source(0x5B), entries=(_ARMOR,),
+    )
+    assert _values(plan)["canonical.inventory.armor[0].ds_id"] == 0x1021
+    assert _values(plan)[f"{_CRONO}equipment.armor"] == 0x1000
+    assert plan.sidecar_restorations[0].status == "restored"
+
+
+def test_re_equipped_slot_without_bag_capacity_reports_loss() -> None:
+    plan = apply_sidecar_restoration(
+        _plan(*_character_writes()), source=_gear_source(0x5B), entries=(_ARMOR,),
+    )
+    assert plan.sidecar_restorations[0].status == "unrepresentable"
+    assert plan.losses[0].source_value == 0x1021
+
+
+def test_bound_bag_drops_template_only_set_before_adding_captures() -> None:
+    from saveconv.games.chrono_trigger.planners.ds_bag import without_template_exclusives
+
+    writes = (*_entry_pair("armor", 0, 0x1021, 7), *_entry_pair("armor", 1, 0x1001, 2))
+    cleared = without_template_exclusives(writes, None)
+    plan = apply_sidecar_restoration(
+        _plan(*cleared), source=_gear_source(0x5B),
+        entries=(_ARMOR, _ds_only(0x1021, 3)),
+    )
+    assert _values(plan)["canonical.inventory.armor[0].count"] == 4
+    assert _values(plan)["canonical.inventory.armor[1].count"] == 2
+
+
+def test_bound_return_clears_only_exclusive_key_ids_and_counts() -> None:
+    from saveconv.games.chrono_trigger.inventory_layout import KEY_ITEMS_OFFSET
+    from saveconv.games.chrono_trigger.planners.ds_bag import without_template_exclusives
+
+    raw = bytearray(0x2800)
+    raw[KEY_ITEMS_OFFSET:KEY_ITEMS_OFFSET + 4] = bytes((0x20, 0x50, 4, 0x80))
+    writes = without_template_exclusives((), bytes(raw))
+    assert [write.value_preview for write in writes] == [0, 0]
+    assert [write.offset for write in writes] == [KEY_ITEMS_OFFSET, KEY_ITEMS_OFFSET + 2]
+    assert without_template_exclusives(writes, bytes(raw)) == writes

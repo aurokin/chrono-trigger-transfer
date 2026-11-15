@@ -130,7 +130,7 @@ def test_japanese_names_flagged_even_when_active_party_looks_latin() -> None:
     check = cast(dict[str, object], wrong["versionCheck"])
     assert check["ok"] is False
     assert "choose Japan" in str(check["problems"])
-    assert "Epoch" in str(check["detail"]) and "Marle" in str(check["detail"])
+    assert "Epoch" in str(check["detail"]) and "Lucca" in str(check["detail"])
     correct = cast(
         list[dict[str, object]], web.inspect(source, "jp.srm", snesVersion="japan")["slots"]
     )[0]

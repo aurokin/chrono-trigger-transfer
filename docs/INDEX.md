@@ -40,7 +40,7 @@ and dated evidence have separate homes.
 
 ## Planning and evidence
 
-- [M43 DS-only Arena checkpoints and unsafe Vortex export](implementation/m43-play-dsonly-validation.md) (partial; DSONLY-1 open).
+- [M43 DS-only Sanctum access, interior saves and location refusals](implementation/m43-play-dsonly-validation.md) (partial; DSONLY-1 open).
 
 - [Working process](../plans/process.md): evidence tiers, gameplay, hygiene and definition of done. Binding.
 - [Completion milestones](../plans/project-completion.md): the checklist that defines done.

@@ -690,7 +690,7 @@
       },
       "template": "jp_fair_pre:ds-raw, then native Japanese-language setting/save",
       "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2",
-      "played": "Converted End of Time: native English→Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
+      "played": "Converted End of Time: native English\u2192Japanese switch, Robo dialogue and party UI; Japanese title-menu Arena introduction and room tour, walked to far-right save point, saved, and freshly loaded ordinary Adventure. Japanese names additionally survive native SNES and JP DS movement/save/reload and a separate full-name-record fresh reload.",
       "result_save": {
         "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/versions-20261025/m33/jp-t3-arena-v2/frozen/japanese-arena.sav",
         "sha256": "035405ae4e2665a25e8929d51d8bffbd3346e055af1cad0411eb5a01ee394a40",
@@ -709,7 +709,7 @@
       ]
     },
     {
-      "question": "M36 — Japanese Super Famicom qualification",
+      "question": "M36 \u2014 Japanese Super Famicom qualification",
       "date": "2026-10-25",
       "source": {
         "path": "local-data/runtime-probe/versions-20261025/m36/converted-usa/snes-return/frozen/smoke-save.srm",
@@ -905,6 +905,23 @@
         "SNES play/save/re-equipping after new Arena exports; gear-loss/duplication reproduction in game",
         "DS runtime loads of offline round-trip outputs",
         "Same-counter native DS differential; return differences 0x5B,0xCD and fresh0x1F2 remain UNEXPLAINED"
+      ]
+    },
+    {
+      "question": "DSONLY-1",
+      "agent": "PLAY-DSONLY-2",
+      "date": "2026-11-15",
+      "result": "incomplete",
+      "passed": false,
+      "record": "data/m43_play_dsonly_validation.json",
+      "played": "Fresh Arena continuation and ordinary-world saves; native D5 Sanctum entry/first-visit scene; used SNES-origin Sanctum village entry/save/reload and Master\u2019s Crown equip/save/reload. Fresh monster returned from training (HP1500->1605, Ambrosia), saved and reloaded. Sanctum exit/world save/reload valid DS identity but export refused on stale28E return tuples.",
+      "not_verified": [
+        "Fresh Sanctum opening, first quests, battles, DS-only quest reward and quest gear; fresh entrance currently inaccessible",
+        "First-cycle or cleared SNES-origin Vortex access and newly played Vortex interior/exit saves",
+        "Used Sanctum quest continuation and full inherited quest/bag coherence",
+        "SNES re-equipping, battle/save, and all three DS return destinations; crown-equipped DS save is preparation only",
+        "Full same-counter event/player classification; 5B/CD/1F2 meanings not proven",
+        "Fresh Extras; Arena post-training status UI after reload and residual reload qualification"
       ]
     }
   ]

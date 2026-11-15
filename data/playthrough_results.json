@@ -888,6 +888,34 @@
         "Final boss completion, any second ending, arbitrary late histories",
         "Production CLI/browser/Steam installer, locked common.bin native unlock, online Cloud sync/haste"
       ]
+    },
+    {
+      "question": "M43 LONG-SNES",
+      "date": "2026-11-15",
+      "source": {
+        "corpus": "mel6C:ds-raw",
+        "counter": "0x6C"
+      },
+      "direction": "ds-to-snes",
+      "template": "fair_pre:snes-raw",
+      "profile": "chrono_trigger.snes.campaign",
+      "record": "data/m43_play_long_snes_validation.json",
+      "played": "Melchior world 6C -> Medina wardrobe gate -> End of Time prehistoric pillar (12,12) -> Mystic Mountain: two Reptite battles, Ayla introduction/name confirmation, story 6F; defeated first descent Runner battle, escaped three later optional encounters; world 1F3 (49,89). No re-export/substitution of the played SNES lineage.",
+      "result_save": "local-data/runtime-probe/audit-20261115/play-long-snes/s01/frozen/checkpoint-6f.srm",
+      "checks": {
+        "boot": "all ten regions exact",
+        "checkpoint": "6F game save, freeze and fresh reload all ten regions exact",
+        "return": "exit 0, no losses, explicit original sidecar applied",
+        "native_diff": "eight inherited event differences plus known 1EE scratch; roster, joined and all three locations exact; player/battle differences classified"
+      },
+      "passed": false,
+      "status": "incomplete; first checkpoint only",
+      "not_verified": [
+        "78, 7B, 7E, 88, 9F, AB, BD, CF, D3, D5, D6",
+        "Lavos victory, ending through credits, New Game+ first world save",
+        "Native control with identical controller inputs; reference is the independent native corpus run",
+        "Long play after the return DS conversion"
+      ]
     }
   ]
 }

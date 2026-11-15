@@ -43,6 +43,7 @@ and dated evidence have separate homes.
 - [Working process](../plans/process.md): evidence tiers, gameplay, hygiene and definition of done. Binding.
 - [Completion milestones](../plans/project-completion.md): the checklist that defines done.
 - [Playthrough questions](../plans/playthroughs.md) and [results](../data/playthrough_results.json): the reliability phase.
+- [M43 continuous SNES play](implementation/m43-play-long-snes-validation.md): first `6F` checkpoint; full campaign remains incomplete.
 - [Handoff](../plans/handoff.md): current state for the next session; dated handoffs live in [plans/archive](../plans/archive/).
 - [Task board](../plans/task-board.yaml): per-task decision record (CT-xxx); milestones own status.
 - [Story transport design](research/story-transport-design.md) and [DS-only state](research/ds-only-state.md): the inputs to the campaign planner.

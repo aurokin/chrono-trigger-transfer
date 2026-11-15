@@ -1,0 +1,1158 @@
+{
+  "version": 1,
+  "question": "M43 LONG-SNES",
+  "date": "2026-11-15",
+  "status": "incomplete; resumable at first checkpoint 6F",
+  "passed": false,
+  "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+  "branch": "t3/play-long-snes",
+  "source": {
+    "path": "local-data/runtime-probe/native-denadoro-summit-20261008/ds-native-hilt69-world33-reload-20261015T0815-v1/frozen/native-hilt6C-world34.sav",
+    "slot": 1,
+    "sha256": "400a35ee6bd92062a1502bb551eeef3d65fbee1fe95eb4edfc7ca1dcbbf8bf8a",
+    "save_kind": "world"
+  },
+  "template": {
+    "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+    "slot": 1,
+    "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+    "save_kind": "world"
+  },
+  "direction": "ds-to-snes",
+  "profile": "chrono_trigger.snes.campaign",
+  "policy": "default",
+  "sidecar": "auto",
+  "scratch": "local-data/runtime-probe/audit-20261115/play-long-snes",
+  "sessions": [
+    "s01",
+    "s02"
+  ],
+  "port": 56020,
+  "played": "Melchior world 6C -> Medina wardrobe gate -> End of Time prehistoric pillar (12,12) -> Mystic Mountain: two Reptite battles, Ayla introduction/name confirmation, story 6F; defeated first descent Runner battle, escaped three later optional encounters; world 1F3 (49,89). No re-export/substitution of the played SNES lineage.",
+  "operator_notes": [
+    "Ayla naming A pulses temporarily entered AAAAA; corrected to Ayla with controller before Start confirmation. Names match initial export.",
+    "Ordinary attacks were slow. Aura, Lightning, Fire, Fire Whirl, Cyclone, Aura Whirl and Ice used; one Ether consumed. KO characters naturally returned with 1 HP after battles.",
+    "Escape required a sustained L+R:600 then settling; an earlier L+R:120 attempt did not complete."
+  ],
+  "checkpoint": {
+    "counter": "0x6F",
+    "map": "0x1F3",
+    "xy": [
+      49,
+      89
+    ],
+    "save_count": 35,
+    "save_sha256": "33520e1976dc3d478533992d7cde10174c5b3cf0db7f70695b9002fc22896f9a",
+    "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s01/frozen/checkpoint-6f.srm",
+    "fresh_reload": {
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s02",
+      "capture": "boot-0",
+      "regions": {
+        "location": "exact",
+        "inventory": "exact",
+        "characters": "exact",
+        "roster": "exact",
+        "joined": "exact",
+        "events": "exact",
+        "gold": "exact",
+        "names": "exact",
+        "techs": "exact",
+        "save_count": "exact"
+      },
+      "passed": true
+    },
+    "return_exit_code": 0,
+    "return_losses": [],
+    "return_sidecar_input_status": "applied",
+    "return_sha256": "3f21622ffdf52fb91264021283ab778e2c4047794084fa124f127049874b9ccb",
+    "previous_return_diff": {
+      "events": [
+        {
+          "offset": "0x000",
+          "previous": 108,
+          "returned": 111
+        }
+      ],
+      "changed_slot_byte_count": 97,
+      "names_equal": true,
+      "character_changes": [
+        {
+          "field": "Crono.current_hp",
+          "played": 116,
+          "reference": 132
+        },
+        {
+          "field": "Crono.current_mp",
+          "played": 8,
+          "reference": 16
+        },
+        {
+          "field": "Crono.exp",
+          "played": 7992,
+          "reference": 7152
+        },
+        {
+          "field": "Crono.next_level_exp",
+          "played": 48,
+          "reference": 888
+        },
+        {
+          "field": "Crono.next_tech_tp",
+          "played": 12,
+          "reference": 38
+        },
+        {
+          "field": "Crono.total_tp",
+          "played": 334,
+          "reference": 308
+        },
+        {
+          "field": "Frog.exp",
+          "played": 6509,
+          "reference": 5879
+        },
+        {
+          "field": "Frog.next_level_exp",
+          "played": 373,
+          "reference": 1003
+        },
+        {
+          "field": "Lucca.base_max_hp",
+          "played": 250,
+          "reference": 235
+        },
+        {
+          "field": "Lucca.current_hp",
+          "played": 1,
+          "reference": 153
+        },
+        {
+          "field": "Lucca.current_mp",
+          "played": 29,
+          "reference": 32
+        },
+        {
+          "field": "Lucca.exp",
+          "played": 7404,
+          "reference": 6756
+        },
+        {
+          "field": "Lucca.level",
+          "played": 15,
+          "reference": 14
+        },
+        {
+          "field": "Lucca.max_hp",
+          "played": 250,
+          "reference": 235
+        },
+        {
+          "field": "Lucca.max_mp",
+          "played": 40,
+          "reference": 38
+        },
+        {
+          "field": "Lucca.next_level_exp",
+          "played": 928,
+          "reference": 126
+        },
+        {
+          "field": "Lucca.next_tech_tp",
+          "played": 10,
+          "reference": 28
+        },
+        {
+          "field": "Lucca.stats.base_magdef",
+          "played": 30,
+          "reference": 28
+        },
+        {
+          "field": "Lucca.stats.base_magic",
+          "played": 22,
+          "reference": 21
+        },
+        {
+          "field": "Lucca.stats.base_stamina",
+          "played": 17,
+          "reference": 16
+        },
+        {
+          "field": "Lucca.stats.current_defense",
+          "played": 63,
+          "reference": 62
+        },
+        {
+          "field": "Lucca.stats.current_magdef",
+          "played": 30,
+          "reference": 28
+        },
+        {
+          "field": "Lucca.stats.current_magic",
+          "played": 22,
+          "reference": 21
+        },
+        {
+          "field": "Lucca.stats.current_stamina",
+          "played": 17,
+          "reference": 16
+        },
+        {
+          "field": "Lucca.total_tp",
+          "played": 237,
+          "reference": 219
+        },
+        {
+          "field": "Marle.current_hp",
+          "played": 80,
+          "reference": 137
+        },
+        {
+          "field": "Marle.current_mp",
+          "played": 5,
+          "reference": 12
+        },
+        {
+          "field": "Marle.exp",
+          "played": 7942,
+          "reference": 7390
+        },
+        {
+          "field": "Marle.next_level_exp",
+          "played": 129,
+          "reference": 681
+        },
+        {
+          "field": "Marle.next_tech_tp",
+          "played": 242,
+          "reference": 18
+        },
+        {
+          "field": "Marle.total_tp",
+          "played": 277,
+          "reference": 259
+        },
+        {
+          "field": "Robo.exp",
+          "played": 7697,
+          "reference": 7067
+        },
+        {
+          "field": "Robo.next_level_exp",
+          "played": 417,
+          "reference": 1047
+        }
+      ],
+      "classification": "played story, battles, item consumption, locations, timer/save count/checksum; full offset diff retained privately in return-6f-previous-diff.json",
+      "inventory_changes": [
+        {
+          "item": "consumable:0x4004",
+          "previous": 3,
+          "returned": 2,
+          "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
+        },
+        {
+          "item": "key_item:0x5001",
+          "previous": 0,
+          "returned": 2,
+          "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
+        },
+        {
+          "item": "key_item:0x5003",
+          "previous": 0,
+          "returned": 1,
+          "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
+        }
+      ],
+      "additional_changes": {
+        "known_encoding": [
+          "checksum, save count and elapsed time with mirror",
+          "DS world entrance coordinates derived from played world position",
+          "Marle learned Cure: single-tech count/mask and DS tech registry",
+          "DS naming mask derives Ayla introduction/name confirmation",
+          "DS prehistory movie and visited-era bits derive transported story/era"
+        ],
+        "unexplained": []
+      }
+    },
+    "native_reference": {
+      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+      "slot": 1,
+      "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
+      "save_kind": "world"
+    },
+    "native_events": [
+      {
+        "offset": "0x004",
+        "played": 129,
+        "native": 1,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 129,
+        "native_start": 1
+      },
+      {
+        "offset": "0x011",
+        "played": 7,
+        "native": 0,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 7,
+        "native_start": 0
+      },
+      {
+        "offset": "0x013",
+        "played": 24,
+        "native": 0,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 24,
+        "native_start": 0
+      },
+      {
+        "offset": "0x051",
+        "played": 3,
+        "native": 1,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 3,
+        "native_start": 1
+      },
+      {
+        "offset": "0x054",
+        "played": 14,
+        "native": 13,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 14,
+        "native_start": 13
+      },
+      {
+        "offset": "0x055",
+        "played": 180,
+        "native": 132,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 180,
+        "native_start": 132
+      },
+      {
+        "offset": "0x058",
+        "played": 37,
+        "native": 5,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 37,
+        "native_start": 5
+      },
+      {
+        "offset": "0x0A4",
+        "played": 65,
+        "native": 97,
+        "classification": "inherited independent-playthrough variance",
+        "converted_start": 65,
+        "native_start": 97
+      },
+      {
+        "offset": "0x1EE",
+        "played": 0,
+        "native": 15,
+        "classification": "known battle-result scratch; template-owned at conversion and rewritten by battles/escape",
+        "converted_start": 0,
+        "native_start": 33
+      }
+    ],
+    "native_story": {
+      "roster": null,
+      "joined": null,
+      "keys": {
+        "played": [
+          [
+            20481,
+            2
+          ],
+          [
+            20483,
+            1
+          ],
+          [
+            20486,
+            1
+          ],
+          [
+            20487,
+            1
+          ],
+          [
+            20488,
+            1
+          ]
+        ],
+        "native": [
+          [
+            20481,
+            4
+          ],
+          [
+            20483,
+            2
+          ],
+          [
+            20486,
+            1
+          ],
+          [
+            20487,
+            1
+          ],
+          [
+            20488,
+            1
+          ]
+        ]
+      },
+      "locations": null
+    },
+    "native_player_differences": {
+      "characters": [
+        {
+          "field": "Crono.base_max_hp",
+          "played": 262,
+          "reference": 292,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.current_hp",
+          "played": 116,
+          "reference": 131,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.equipment.helmet",
+          "played": 128,
+          "reference": 126,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Crono.equipment.weapon",
+          "played": 15,
+          "reference": 4,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Crono.exp",
+          "played": 7992,
+          "reference": 10213,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.level",
+          "played": 15,
+          "reference": 17,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.max_hp",
+          "played": 262,
+          "reference": 292,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.max_mp",
+          "played": 36,
+          "reference": 40,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.next_level_exp",
+          "played": 48,
+          "reference": 1307,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.next_tech_tp",
+          "played": 12,
+          "reference": 436,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.base_evade",
+          "played": 13,
+          "reference": 14,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.base_magdef",
+          "played": 24,
+          "reference": 27,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.base_magic",
+          "played": 10,
+          "reference": 11,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Crono.stats.base_power",
+          "played": 24,
+          "reference": 27,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.base_stamina",
+          "played": 31,
+          "reference": 34,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.current_attack",
+          "played": 45,
+          "reference": 47,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.current_defense",
+          "played": 81,
+          "reference": 80,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.current_evade",
+          "played": 13,
+          "reference": 14,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.current_magdef",
+          "played": 24,
+          "reference": 27,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.current_magic",
+          "played": 10,
+          "reference": 11,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Crono.stats.current_power",
+          "played": 24,
+          "reference": 27,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.stats.current_stamina",
+          "played": 31,
+          "reference": 34,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Crono.total_tp",
+          "played": 334,
+          "reference": 428,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Frog.current_hp",
+          "played": 216,
+          "reference": 244,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Frog.current_mp",
+          "played": 31,
+          "reference": 35,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Frog.exp",
+          "played": 6509,
+          "reference": 7904,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Frog.next_level_exp",
+          "played": 373,
+          "reference": 2,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Frog.total_tp",
+          "played": 44,
+          "reference": 52,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Lucca.base_max_hp",
+          "played": 250,
+          "reference": 280,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.current_hp",
+          "played": 1,
+          "reference": 131,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.current_mp",
+          "played": 29,
+          "reference": 38,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.equipment.armor",
+          "played": 96,
+          "reference": 92,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Lucca.exp",
+          "played": 7404,
+          "reference": 10201,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.level",
+          "played": 15,
+          "reference": 17,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.max_hp",
+          "played": 250,
+          "reference": 280,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.max_mp",
+          "played": 40,
+          "reference": 44,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.next_level_exp",
+          "played": 928,
+          "reference": 1319,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.next_tech_tp",
+          "played": 10,
+          "reference": 186,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.base_evade",
+          "played": 11,
+          "reference": 12,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.base_hit",
+          "played": 13,
+          "reference": 14,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Lucca.stats.base_magdef",
+          "played": 30,
+          "reference": 33,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.base_magic",
+          "played": 22,
+          "reference": 24,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.base_power",
+          "played": 5,
+          "reference": 6,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Lucca.stats.base_stamina",
+          "played": 17,
+          "reference": 18,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.current_defense",
+          "played": 63,
+          "reference": 42,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.current_evade",
+          "played": 11,
+          "reference": 12,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.current_hit",
+          "played": 13,
+          "reference": 14,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Lucca.stats.current_magdef",
+          "played": 30,
+          "reference": 33,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.current_magic",
+          "played": 22,
+          "reference": 24,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.stats.current_power",
+          "played": 5,
+          "reference": 6,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Lucca.stats.current_stamina",
+          "played": 17,
+          "reference": 18,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Lucca.total_tp",
+          "played": 237,
+          "reference": 416,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.base_max_hp",
+          "played": 228,
+          "reference": 242,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.current_hp",
+          "played": 80,
+          "reference": 142,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.current_mp",
+          "played": 5,
+          "reference": 35,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.equipment.armor",
+          "played": 96,
+          "reference": 95,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Marle.equipment.weapon",
+          "played": 17,
+          "reference": 19,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Marle.exp",
+          "played": 7942,
+          "reference": 9181,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.level",
+          "played": 15,
+          "reference": 16,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.max_hp",
+          "played": 228,
+          "reference": 242,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.max_mp",
+          "played": 40,
+          "reference": 42,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.next_level_exp",
+          "played": 129,
+          "reference": 711,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.next_tech_tp",
+          "played": 242,
+          "reference": 177,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.base_magdef",
+          "played": 32,
+          "reference": 33,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.base_magic",
+          "played": 20,
+          "reference": 21,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.base_stamina",
+          "played": 15,
+          "reference": 16,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.current_attack",
+          "played": 11,
+          "reference": 22,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Marle.stats.current_defense",
+          "played": 61,
+          "reference": 55,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.current_magdef",
+          "played": 32,
+          "reference": 33,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.current_magic",
+          "played": 20,
+          "reference": 21,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.stats.current_stamina",
+          "played": 15,
+          "reference": 16,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Marle.total_tp",
+          "played": 277,
+          "reference": 273,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.base_max_hp",
+          "played": 310,
+          "reference": 325,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.current_hp",
+          "played": 280,
+          "reference": 310,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.current_mp",
+          "played": 30,
+          "reference": 34,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.exp",
+          "played": 7697,
+          "reference": 8993,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.level",
+          "played": 15,
+          "reference": 16,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.max_hp",
+          "played": 310,
+          "reference": 325,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.max_mp",
+          "played": 34,
+          "reference": 36,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.next_level_exp",
+          "played": 417,
+          "reference": 1019,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.next_tech_tp",
+          "played": 68,
+          "reference": 79,
+          "classification": "player variance inherited from independent source histories"
+        },
+        {
+          "field": "Robo.stats.base_hit",
+          "played": 12,
+          "reference": 13,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.base_magdef",
+          "played": 19,
+          "reference": 20,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.base_power",
+          "played": 29,
+          "reference": 31,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.base_stamina",
+          "played": 34,
+          "reference": 36,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.current_attack",
+          "played": 52,
+          "reference": 55,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.current_defense",
+          "played": 82,
+          "reference": 84,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.current_hit",
+          "played": 12,
+          "reference": 13,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.current_magdef",
+          "played": 19,
+          "reference": 20,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.current_power",
+          "played": 29,
+          "reference": 31,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.stats.current_stamina",
+          "played": 36,
+          "reference": 38,
+          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+        },
+        {
+          "field": "Robo.total_tp",
+          "played": 86,
+          "reference": 75,
+          "classification": "player variance inherited from independent source histories"
+        }
+      ],
+      "inventory_counts": [
+        {
+          "field": "126",
+          "played": 1,
+          "reference": null,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "128",
+          "played": null,
+          "reference": 1,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "17",
+          "played": null,
+          "reference": 1,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "189",
+          "played": 4,
+          "reference": 20,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "19",
+          "played": 1,
+          "reference": null,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "190",
+          "played": 7,
+          "reference": 39,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "192",
+          "played": 2,
+          "reference": 4,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "198",
+          "played": 7,
+          "reference": 4,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "200",
+          "played": null,
+          "reference": 3,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "208",
+          "played": 2,
+          "reference": 4,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "210",
+          "played": 1,
+          "reference": 2,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "4",
+          "played": 1,
+          "reference": null,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "92",
+          "played": 1,
+          "reference": null,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        },
+        {
+          "field": "95",
+          "played": 2,
+          "reference": 1,
+          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+        }
+      ],
+      "bag_order": "known encoding/order: DS source order retained in exported SNES; item counts compared by ID",
+      "gold": {
+        "played": 11182,
+        "native": 7810,
+        "classification": "inherited player variance; unchanged from respective 6C inputs"
+      },
+      "names": {
+        "difference": {
+          "played": [
+            "Crono",
+            "Marle",
+            "Lucca",
+            "Robo",
+            "Frog",
+            "Ayla",
+            "Magus",
+            "Epoch"
+          ],
+          "native": [
+            "",
+            "Marle",
+            "   ca",
+            "Robo",
+            "Frog",
+            "Ayla",
+            "Magus",
+            "Epoch"
+          ]
+        },
+        "classification": "inherited player variance: native SNES source already has blank Crono and shortened Lucca; played names equal export"
+      },
+      "barter_keys": {
+        "difference": {
+          "played": [
+            [
+              20481,
+              2
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ],
+          "native": [
+            [
+              20481,
+              4
+            ],
+            [
+              20483,
+              2
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ]
+          ]
+        },
+        "classification": "player variance: Petal (5001) 2 versus 4; Horn (5003) 1 versus 2 from different battles/drops; campaign keys equal"
+      }
+    },
+    "unexplained_differences": []
+  },
+  "defects": [],
+  "not_verified": [
+    "78, 7B, 7E, 88, 9F, AB, BD, CF, D3, D5, D6",
+    "Lavos victory, ending through credits, New Game+ first world save",
+    "Native control with identical controller inputs; reference is the independent native corpus run",
+    "Long play after the return DS conversion"
+  ],
+  "cleanup": {
+    "s01": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "s02": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    }
+  },
+  "next": "Resume frozen SNES checkpoint through rt reload; heal with Shelter before further battles. Follow Ioka festival route to 78, then Kino forest scene to 7B. Keep original converted sidecar and DS source for every checkpoint return.",
+  "diagnostic_note": {
+    "path": "return-6f.report.json:story.delta",
+    "verdict": "rejected",
+    "reason": "0x000&FF value 0x6F was never observed natively",
+    "scope": "Old admission-table diagnostic; CLI exit 0 and campaign writes carry 6F successfully. This is not a conversion refusal or demonstrated gameplay defect."
+  }
+}

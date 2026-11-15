@@ -457,6 +457,9 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   default source slot and output name; a readable summary instead of plan JSON; refusals lead
   with the cause and the fix; research commands leave the main help. Page follow-up by the
   designer (version preselect, the USA/Europe DS question, loss wording).
+- [ ] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
+  the destination's options (battle and message speed, cursor memory), silently. Map the
+  options on both platforms and carry the shared ones; report what stays the destination's.
 - [x] **M45 Repo cleanup.** Stale release statements corrected; T0 and leak-scan scripts in
   the repo; `*.exe` and similar ignored; a release checklist; dead registry scaffold removed.
   *Done (Nov 15):* merged `fc52bb8` (Terra): `make check`, `scripts/leak_scan.py` (tree, commit

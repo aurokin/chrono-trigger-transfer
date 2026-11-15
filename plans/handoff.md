@@ -62,13 +62,15 @@ Updated November 15, 2026. Overwrite each session; keep under 80 lines. Older: [
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.
 
-**1.1.1 round (opened Nov 15, in flight)**: post-release audit found five defects and two
-validation gaps (project-completion "1.1.1 round", M42–M45). Agents (T3 `delegate_task`,
-worktrees; briefs `local-data/runtime-probe/audit-20261115/`): FIX-CORE (M42 planner fixes),
-CLI-UX (M44), PLAY-OWNER, PLAY-LONG-DS, PLAY-LONG-SNES, PLAY-DSONLY (M43, ports 56000–56039),
-CLEAN5 (M45, Terra). Play agents: Sol 6.1 high (user). After merge: Opus 5.5 design round for
-the page (version preselect, USA/Europe DS question, loss wording), then 1.1.1 release per
-`docs/implementation/release-checklist.md` (CLEAN5 writes it). T0 is `scripts/check.sh`.
+**1.1.1 round (opened Nov 15, in flight)**: project-completion "1.1.1 round", M42–M46. Briefs,
+reports and stop notes: `local-data/runtime-probe/audit-20261115/` (T3 `delegate_task`; Sol 6.1
+high for play and fixes, Terra for simple work). Merged: M45 (CLEAN5), M44 CLI (CLI-UX plus lead
+wording), M42 parts 1–2 (gear return, DS-only area refusal, name symbols, grouped losses, clear
+count). Running: FIX-CORE-3 (tech admission, area guard scope, item order), OPTIONS (M46), and
+play relays (each runner does a few checkpoints, then the lead relaunches from stop-note.md in
+the same worktree): PLAY-LONG-DS and PLAY-LONG-SNES (6C → ending; at 6F), PLAY-OWNER-1/2 (owner
+saves; menus match, story steps pending), PLAY-DSONLY-2. Then: Opus 5.5 design round for the
+page (new engine signals), release 1.1.1 per `docs/implementation/release-checklist.md`.
 
 ## Known gaps to watch
 

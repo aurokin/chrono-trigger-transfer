@@ -132,16 +132,16 @@ refusals, report details and recovery after an interrupted write.
   [Steam evidence](docs/implementation/steam-cli-validation.md) and the
   [independent review](docs/implementation/steam-review-validation.md) record limits.
 
-All [M1–M36 milestones](plans/project-completion.md) are closed. Validation includes
+[M1–M39 and M41](plans/project-completion.md) are closed; M40 remains open. Validation includes
 native paired saves, automated load/save/reload and targeted play, including the
 ending and DS-only return trips. The [1.1.0 release notes](docs/release-notes-1.1.0.md)
 state the evidence and remaining gaps; the [project status](docs/overview/project-status.md)
 and [documentation index](docs/INDEX.md) link the detailed records.
 
-<a id="experimental-steam-cli"></a>
+<a id="steam-cli"></a>
 ## Steam CLI
 
-Install the 1.1.0 wheel built from this checkout (`uv build`) or
+Install the 1.1.0 release wheel, build one from this checkout (`uv build`), or
 run `uv run ct-convert` directly. Work from **backups outside the live Steam save
 folder**, with the game closed. Choose an already populated manual slot; use
 slots 1 or 2 for the natively established import procedure.
@@ -170,7 +170,7 @@ The command writes a return sidecar beside the output file or folder, outside
 that folder. Retain it and pass `--sidecar-in PATH` after copying or playing the
 save under another path. Refusals return exit 2 and report the gate reason.
 
-Follow the [Steam operator procedure](docs/implementation/operator-guide.md#experimental-steam-cli)
+Follow the [Steam operator procedure](docs/implementation/operator-guide.md#steam-cli)
 for Windows/Linux/Steam Deck installation, Cloud handling, explicit slot loading,
 backups and recovery. The CLI creates outputs; it does not install them or control
 Steam Cloud. Online reconciliation and native Windows/Deck acceptance remain
@@ -208,7 +208,7 @@ offline release check is
 `src/saveconv/core/` holds plans, policies and reports; the game-specific adapters,
 planners and writers live in `src/saveconv/games/chrono_trigger/`. Schemas and
 curated evidence live in `schemas/` and `data/`; packaged runtime JSON lives in
-`src/saveconv/data/`. The [task board](plans/task-board.yaml) tracks completion.
+`src/saveconv/data/`. The [milestones](plans/project-completion.md) track completion.
 
 Raw saves, ROMs, emulator states, extracted binaries, tools and reference clones
 stay under ignored `local-data/`. Commit only curated

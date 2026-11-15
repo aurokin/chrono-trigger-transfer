@@ -75,6 +75,7 @@ ignored `local-data/`; commit only derived findings, offsets, hashes and provena
 
 ## Hygiene
 
+- Run `make check` (or `scripts/check.sh`) for T0 and `python scripts/leak_scan.py` for publication hygiene.
 - Run the T0 checks before every commit (see [AGENTS.md](../AGENTS.md)).
 - Long runtime sessions commit or write a stop note every few hours, so a lost
   session costs little.

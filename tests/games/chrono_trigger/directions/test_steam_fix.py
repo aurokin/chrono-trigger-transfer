@@ -16,8 +16,8 @@ from saveconv.games.chrono_trigger import steam_field
 from saveconv.games.chrono_trigger.adapters import ds, ds_settings
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
 from saveconv.games.chrono_trigger.adapters.steam_container import SteamContainer
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
-from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.planners import steam_early
 from saveconv.games.chrono_trigger.planners.steam_to_ds import plan_steam_to_ds
 from saveconv.games.chrono_trigger.steam_common import SteamCommon

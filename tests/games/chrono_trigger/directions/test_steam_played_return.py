@@ -17,8 +17,8 @@ from saveconv.core.plans.conversion_plan import DecisionRequest, PlanIssue
 from saveconv.core.sidecars.document import SidecarDocument, SidecarError, parse_sidecar_document
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
-from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.ds_names import decode_name, encode_name
 from saveconv.games.chrono_trigger.steam_played_return import (
     capture_played_return,

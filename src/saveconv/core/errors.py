@@ -13,9 +13,5 @@ class PlanResolutionError(SaveconvError):
     """Raised when a conversion plan cannot be resolved under the active policy."""
 
 
-class RegistryError(SaveconvError):
-    """Raised when a direction registry lookup or registration fails."""
-
-
 class FixtureManifestError(SaveconvError):
     """Raised when fixture provenance data is malformed or mismatched."""

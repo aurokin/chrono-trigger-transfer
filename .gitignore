@@ -42,6 +42,12 @@
 *.gba
 *.nes
 *.bin
+*.exe
+*.dll
+*.iso
+*.img
+*.cue
+*.zip
 *.duc
 *.dst
 *.ds1

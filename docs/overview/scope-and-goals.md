@@ -2,7 +2,7 @@
 
 Transport a Chrono Trigger playthrough between SNES and DS, including the state
 needed to continue playing. The package provides a CLI and Python conversion
-pipeline in both directions. [Current support](project-status.md) is partial;
+pipeline in both directions. [Current support](project-status.md) has documented limits;
 the [mapping matrix](mapping-matrix.md) records the exact boundary and the
 [roadmap](roadmap.md) defines completion gates.
 
@@ -17,9 +17,7 @@ agree with the source or have an explicit, accepted loss. The
 [process](../../plans/process.md) defines how that is validated; the
 [milestones](../../plans/project-completion.md) record status.
 
-The current scope is the US SNES and US DS releases. Other versions of the game
-(Japanese SNES, Japanese and European DS, PC and mobile) are later work, each once its
-save layout is confirmed. Out of scope: other games, savestate conversion, blank-save
+The shipped scope includes US and Japanese SNES, US, European and Japanese DS, and a bounded Steam CLI. Other versions remain unverified. Out of scope: other games, savestate conversion, blank-save
 synthesis, and invented values for unknown fields. See
 [deferred extensions](../future/phases-and-architecture.md) for the retained
 architecture boundary.

@@ -35,9 +35,8 @@ Evidence comes from four sources, chosen by which answers a question best:
    native first-cycle DS run of the late game so that T1 covers `6C`–`D6`.
 3. **Done (M17–M18).** Independent review findings fixed; all twelve late pairs
    smoke both ways and ten converted late saves pass play and return checks.
-   Publishing a release is the user's call.
-4. **Later: more game versions** (Japanese SNES, Japanese and European DS, PC and
-   mobile), working from battery saves only.
+   Version 1.0.0 was released October 26, 2026.
+4. **Done:** Japanese SNES, European and Japanese DS, and the bounded Steam CLI shipped.
 
 <a id="what-trustworthy-and-complete-means"></a>
 
@@ -47,7 +46,7 @@ Evidence comes from four sources, chosen by which answers a question best:
 |---|---|
 | M1–M11 | Campaign transport at any world or save-point save through `D6`, T1/T2-verified on the sampled corpus; Epoch flight played after conversion |
 | M12–M15 complete | Story consumers, the ending and New Game+, and DS-only content play correctly after a conversion |
-| M17 complete | An independent review's findings are fixed; publishing a release is the user's call |
+| M17 complete | An independent review's findings are fixed |
 | M18 complete | Native late pairs through `D6` pass T2 both ways; ten late conversions pass played continuation and return checks |
 
 Other games, savestate conversion, a GUI and a generalized plugin architecture are

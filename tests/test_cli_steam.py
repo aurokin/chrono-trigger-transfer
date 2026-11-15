@@ -22,7 +22,7 @@ from saveconv.core.sidecars.document import (
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
 from saveconv.games.chrono_trigger.adapters.steam_container import SteamCipher, SteamContainer
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
 from saveconv.games.chrono_trigger.directions.steam import execute
 from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_sidecar import capture_exact_return

@@ -500,7 +500,7 @@
     }
   },
   "herb": {
-    "host": "auro@herb.home.arpa",
+    "host": "herb",
     "prefix": "/home/auro/.local/share/Steam/steamapps/compatdata/613830/pfx",
     "native_save_folder": null,
     "original_user_tree_regular_files": 0,

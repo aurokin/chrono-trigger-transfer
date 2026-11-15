@@ -4,7 +4,7 @@ This is the historical archive investigation, retained for provenance. The later
 [container validation](../../implementation/steam-container-validation.md) and
 [CLI validation](../../implementation/steam-cli-validation.md) supersede its
 unresolved container questions and deferred-track status. Current admission and
-remaining platform limits are in the [operator guide](../../implementation/operator-guide.md#experimental-steam-cli).
+remaining platform limits are in the [operator guide](../../implementation/operator-guide.md#steam-cli).
 
 At the time of this pass, Steam served as a supporting research corpus and was
 not a supported conversion format. The observations below describe that earlier

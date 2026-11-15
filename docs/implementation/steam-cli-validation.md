@@ -46,7 +46,7 @@ commands and refuses an unknown executable with a structured report.
 T0 and release results are recorded in the JSON. The frozen release checker
 remains **1,040 cases**, excluding Steam; its completeness describes only that
 existing catalog. No Steam cases were added to imply native qualification.
-The [operator guide](operator-guide.md#experimental-steam-cli) carries backups,
+The [operator guide](operator-guide.md#steam-cli) carries backups,
 Windows/Proton/Deck paths, existing-slot import, explicit loading and recovery,
 following [Cloud research](../research/steam-cloud-import.md). Online sync,
 new-slot creation, native Windows/Deck, gameplay and Cloud conflict/recovery

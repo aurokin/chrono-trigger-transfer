@@ -15,8 +15,8 @@ from games.chrono_trigger.directions.test_ds_to_steam_experimental import (
 from saveconv.core.sidecars.document import SidecarError
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.steam_container import SteamCipher, SteamContainer
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
-from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.steam_common import SteamCommon, decode_common, slot_filename
 from saveconv.games.chrono_trigger.steam_cycle import require_supported_cycle

@@ -1,7 +1,7 @@
 {
   "question": "DSONLY-1",
   "date": "2026-11-15",
-  "status": "partial; resume required",
+  "status": "incomplete; continuation includes Sanctum save and fresh-access failure",
   "base_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-ds-only",
   "evidence_root": "local-data/runtime-probe/audit-20261115/play-dsonly",
@@ -262,5 +262,1432 @@
         "classification": "known encoding: save-point latch"
       }
     ]
+  },
+  "continuation_play_dsonly2": {
+    "agent": "PLAY-DSONLY-2",
+    "base_commit": "d1e3a15612a3897bc5eb840d6361170075c32486",
+    "branch": "t3/play-ds-runtime-audit",
+    "evidence_root": "local-data/runtime-probe/audit-20261115/play-dsonly2",
+    "current_forward_identical_to_predecessor": true,
+    "checkpoints": {
+      "fresh-01/frozen/fresh-gate-blocked-world.sav": {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-01/frozen/fresh-gate-blocked-world.sav",
+        "sha256": "43ffae39ce2a8fd6c299e07854575e6e90ab25da1a8340bd17433df2e5286a12",
+        "counter": "0xd5",
+        "locations": [
+          [
+            497,
+            76,
+            73,
+            1
+          ],
+          [
+            473,
+            7,
+            9,
+            0
+          ],
+          [
+            473,
+            7,
+            8,
+            1
+          ]
+        ],
+        "save_count": 50,
+        "masters_crown_bag": [],
+        "crono": {
+          "name": "Crono",
+          "block_index": 0,
+          "local_offset": 1116,
+          "char_id": 0,
+          "current_hp": 835,
+          "max_hp": 835,
+          "level": 44,
+          "current_mp": 84,
+          "max_mp": 84,
+          "base_max_hp": 835,
+          "exp": 172706,
+          "next_level_exp": 3803,
+          "stats": {
+            "baseline_power": 10,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 7,
+            "baseline_magdef": 2,
+            "base_power": 70,
+            "base_stamina": 78,
+            "base_speed": 14,
+            "base_magic": 25,
+            "base_hit": 20,
+            "base_evade": 24,
+            "base_magdef": 70,
+            "current_power": 70,
+            "current_stamina": 78,
+            "current_speed": 14,
+            "current_magic": 25,
+            "current_hit": 20,
+            "current_evade": 24,
+            "current_magdef": 80,
+            "current_attack": 162,
+            "current_defense": 186
+          },
+          "equipment": {
+            "weapon": 11,
+            "armor": 4111,
+            "helmet": 8202,
+            "accessory": 12299
+          }
+        }
+      },
+      "fresh-world-reload/frozen/training-clock-elapsed.sav": {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-clock-elapsed.sav",
+        "sha256": "c78278a838ed468ca5beda8307356c282287c7462ff66752998534d0b8f8cc15",
+        "counter": "0xd5",
+        "locations": [
+          [
+            497,
+            76,
+            73,
+            1
+          ],
+          [
+            473,
+            7,
+            9,
+            0
+          ],
+          [
+            473,
+            7,
+            8,
+            1
+          ]
+        ],
+        "save_count": 51,
+        "masters_crown_bag": [],
+        "crono": {
+          "name": "Crono",
+          "block_index": 0,
+          "local_offset": 1116,
+          "char_id": 0,
+          "current_hp": 835,
+          "max_hp": 835,
+          "level": 44,
+          "current_mp": 84,
+          "max_mp": 84,
+          "base_max_hp": 835,
+          "exp": 172706,
+          "next_level_exp": 3803,
+          "stats": {
+            "baseline_power": 10,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 7,
+            "baseline_magdef": 2,
+            "base_power": 70,
+            "base_stamina": 78,
+            "base_speed": 14,
+            "base_magic": 25,
+            "base_hit": 20,
+            "base_evade": 24,
+            "base_magdef": 70,
+            "current_power": 70,
+            "current_stamina": 78,
+            "current_speed": 14,
+            "current_magic": 25,
+            "current_hit": 20,
+            "current_evade": 24,
+            "current_magdef": 80,
+            "current_attack": 162,
+            "current_defense": 186
+          },
+          "equipment": {
+            "weapon": 11,
+            "armor": 4111,
+            "helmet": 8202,
+            "accessory": 12299
+          }
+        }
+      },
+      "fresh-world-reload/frozen/training-returned.sav": {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-reload/frozen/training-returned.sav",
+        "sha256": "ab6cc1584316a98b82315995ea34dccd43694218d1c520215ba7c8078ef984b5",
+        "counter": "0xd5",
+        "locations": [
+          [
+            667,
+            30,
+            15,
+            3
+          ],
+          [
+            473,
+            7,
+            234,
+            0
+          ],
+          [
+            667,
+            2,
+            13,
+            1
+          ]
+        ],
+        "save_count": 52,
+        "masters_crown_bag": [],
+        "crono": {
+          "name": "Crono",
+          "block_index": 0,
+          "local_offset": 1116,
+          "char_id": 0,
+          "current_hp": 835,
+          "max_hp": 835,
+          "level": 44,
+          "current_mp": 84,
+          "max_mp": 84,
+          "base_max_hp": 835,
+          "exp": 172706,
+          "next_level_exp": 3803,
+          "stats": {
+            "baseline_power": 10,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 7,
+            "baseline_magdef": 2,
+            "base_power": 70,
+            "base_stamina": 78,
+            "base_speed": 14,
+            "base_magic": 25,
+            "base_hit": 20,
+            "base_evade": 24,
+            "base_magdef": 70,
+            "current_power": 70,
+            "current_stamina": 78,
+            "current_speed": 14,
+            "current_magic": 25,
+            "current_hit": 20,
+            "current_evade": 24,
+            "current_magdef": 80,
+            "current_attack": 162,
+            "current_defense": 186
+          },
+          "equipment": {
+            "weapon": 11,
+            "armor": 4111,
+            "helmet": 8202,
+            "accessory": 12299
+          }
+        }
+      },
+      "used-01/frozen/sanctum-village-saved.sav": {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-01/frozen/sanctum-village-saved.sav",
+        "sha256": "306bb3a533223c70898920bad7bd642b297c9a29cf18b1d12d83693d0a581c74",
+        "counter": "0xd5",
+        "locations": [
+          [
+            585,
+            30,
+            5,
+            0
+          ],
+          [
+            654,
+            8,
+            15,
+            0
+          ],
+          [
+            585,
+            6,
+            7,
+            1
+          ]
+        ],
+        "save_count": 50,
+        "masters_crown_bag": [
+          2
+        ],
+        "crono": {
+          "name": "Crono",
+          "block_index": 0,
+          "local_offset": 1116,
+          "char_id": 0,
+          "current_hp": 835,
+          "max_hp": 835,
+          "level": 44,
+          "current_mp": 84,
+          "max_mp": 84,
+          "base_max_hp": 835,
+          "exp": 172706,
+          "next_level_exp": 3803,
+          "stats": {
+            "baseline_power": 10,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 7,
+            "baseline_magdef": 2,
+            "base_power": 70,
+            "base_stamina": 78,
+            "base_speed": 14,
+            "base_magic": 25,
+            "base_hit": 20,
+            "base_evade": 24,
+            "base_magdef": 70,
+            "current_power": 70,
+            "current_stamina": 78,
+            "current_speed": 14,
+            "current_magic": 25,
+            "current_hit": 20,
+            "current_evade": 24,
+            "current_magdef": 80,
+            "current_attack": 162,
+            "current_defense": 186
+          },
+          "equipment": {
+            "weapon": 11,
+            "armor": 4111,
+            "helmet": 8202,
+            "accessory": 12299
+          }
+        }
+      },
+      "used-sanctum-reload/frozen/crown-equipped.sav": {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/used-sanctum-reload/frozen/crown-equipped.sav",
+        "sha256": "8118c94e76908c48bc54a07a998ee132fb2c7545f4734d6be4b025dc5d0f34db",
+        "counter": "0xd5",
+        "locations": [
+          [
+            585,
+            30,
+            5,
+            1
+          ],
+          [
+            654,
+            8,
+            15,
+            0
+          ],
+          [
+            585,
+            30,
+            5,
+            0
+          ]
+        ],
+        "save_count": 51,
+        "masters_crown_bag": [
+          1
+        ],
+        "crono": {
+          "name": "Crono",
+          "block_index": 0,
+          "local_offset": 1116,
+          "char_id": 0,
+          "current_hp": 835,
+          "max_hp": 835,
+          "level": 44,
+          "current_mp": 84,
+          "max_mp": 84,
+          "base_max_hp": 835,
+          "exp": 172706,
+          "next_level_exp": 3803,
+          "stats": {
+            "baseline_power": 10,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 7,
+            "baseline_magdef": 2,
+            "base_power": 70,
+            "base_stamina": 78,
+            "base_speed": 14,
+            "base_magic": 25,
+            "base_hit": 20,
+            "base_evade": 24,
+            "base_magdef": 70,
+            "current_power": 70,
+            "current_stamina": 78,
+            "current_speed": 14,
+            "current_magic": 25,
+            "current_hit": 20,
+            "current_evade": 24,
+            "current_magdef": 80,
+            "current_attack": 162,
+            "current_defense": 193
+          },
+          "equipment": {
+            "weapon": 11,
+            "armor": 4111,
+            "helmet": 8219,
+            "accessory": 12299
+          }
+        }
+      },
+      "crown-reload/frozen/crown-outside-final.sav": {
+        "path": "local-data/runtime-probe/audit-20261115/play-dsonly2/crown-reload/frozen/crown-outside-final.sav",
+        "sha256": "72d2f57ec961e16b1bf5b70484574ca93bf2f68d2913bfd5472bba760e0f7c7d",
+        "counter": "0xd5",
+        "locations": [
+          [
+            497,
+            117,
+            28,
+            1
+          ],
+          [
+            654,
+            8,
+            0,
+            1
+          ],
+          [
+            654,
+            7,
+            14,
+            0
+          ]
+        ],
+        "save_count": 52,
+        "masters_crown_bag": [
+          1
+        ],
+        "crono": {
+          "name": "Crono",
+          "block_index": 0,
+          "local_offset": 1116,
+          "char_id": 0,
+          "current_hp": 835,
+          "max_hp": 835,
+          "level": 44,
+          "current_mp": 84,
+          "max_mp": 84,
+          "base_max_hp": 835,
+          "exp": 172706,
+          "next_level_exp": 3803,
+          "stats": {
+            "baseline_power": 10,
+            "baseline_stamina": 8,
+            "baseline_hit": 8,
+            "baseline_evade": 8,
+            "baseline_magic": 7,
+            "baseline_magdef": 2,
+            "base_power": 70,
+            "base_stamina": 78,
+            "base_speed": 14,
+            "base_magic": 25,
+            "base_hit": 20,
+            "base_evade": 24,
+            "base_magdef": 70,
+            "current_power": 70,
+            "current_stamina": 78,
+            "current_speed": 14,
+            "current_magic": 25,
+            "current_hit": 20,
+            "current_evade": 24,
+            "current_magdef": 80,
+            "current_attack": 162,
+            "current_defense": 193
+          },
+          "equipment": {
+            "weapon": 11,
+            "armor": 4111,
+            "helmet": 8219,
+            "accessory": 12299
+          }
+        }
+      }
+    },
+    "exports": [
+      {
+        "name": "fresh-world",
+        "command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "ds-to-snes",
+          "--ds-slot",
+          "1",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave13-side_quests2/chrono_trigger.srm",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-01/frozen/fresh-gate-blocked-world.sav",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-export.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-world-export.report.json",
+          "--sidecar-in",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly/fresh.sav.saveconv.sidecar.json"
+        ],
+        "exit_code": 0,
+        "message": "S-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. Shield Cloak (0x401A): DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. Feral Wrath (0x401B): DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: A value was adjusted to fit the destination game; see the report for details. area registry unavailable on SNES; keep the restoration file for the return to DS\nLoss: A value was adjusted to fit the destination game; see the report for details. music history unavailable on SNES; keep the restoration file for the return to DS\nLoss: A value was adjusted to fit the destination game; see the report for details. tech registry unavailable on SNES; keep the restoration file for the return to DS\nLoss: A value was adjusted to fit the destination game; see the report for details. item registry unavailable on SNES; keep the restoration file for the return to DS\nLoss: A value was adjusted to fit the destination game; see the report for details. extras unlocks unavailable on SNES; keep the restoration file for the return to DS\nLoss: A value was adjusted to fit the destination game; see the report for details. Arena monster and training unavailable on SNES; keep the restoration file for the return to DS\nLoss: DS-only items cannot be used on SNES; keep the restoration file. ds only events unavailable on SNES; keep the restoration file for the return to DS\nRestoration file used: /Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly/fresh.sav.saveconv.sidecar.json; 1 values restored.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+      },
+      {
+        "name": "old-vortex",
+        "command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "ds-to-snes",
+          "--ds-slot",
+          "1",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave13-side_quests2/chrono_trigger.srm",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/t3-story-20261017/m14/chamber-native/frozen/nameless-cave-saved.sav",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/old-vortex-export.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/old-vortex-export.report.json"
+        ],
+        "exit_code": 2,
+        "message": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: campaign source location 1 map 0x298 has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed); campaign source location 2 map 0x271 has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed); campaign source location 3 map 0x298 has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed) (to keep the template's story and move player state only, use --target-profile chrono_trigger.snes.default)\nNew Game+ title unlock was not carried. Add --unlock-new-game-plus to carry the completed game's unlock.\n"
+      },
+      {
+        "name": "fresh-arena",
+        "command": [
+          "uv",
+          "run",
+          "ct-convert",
+          "ds-to-snes",
+          "--ds-slot",
+          "1",
+          "--snes-slot",
+          "1",
+          "--snes-version",
+          "usa",
+          "--snes-template",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/corpus/incoming/fantasyanime-srm/files/ctsave13-side_quests2/chrono_trigger.srm",
+          "--ds",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly/fresh/frozen/arena-trained.sav",
+          "--out",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-arena-export.srm",
+          "--json-report",
+          "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-dsonly2/fresh-arena-export.report.json"
+        ],
+        "exit_code": 2,
+        "message": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: campaign source location 1 map 0x29B has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed); campaign source location 3 map 0x29B has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed) (to keep the template's story and move player state only, use --target-profile chrono_trigger.snes.default)\n"
+      }
+    ],
+    "sanctum_export_exit_code": 2,
+    "fresh_access": {
+      "status": "failed access on converted lineage; native same-counter control enters",
+      "fresh_template": "fair_pre",
+      "source": "srm_side_quests2_s1",
+      "fresh_600_exit_record": "390d5b8e02001100",
+      "fresh_prehistory_exit_records": [
+        "420d5b8d02001800",
+        "420d5b8d02001800"
+      ],
+      "native_600_exit_record": "b90d5b8e02001100",
+      "native_prehistory_exit_records": [
+        "420d5b8d02001800",
+        "c20d5b8d02001800"
+      ],
+      "native_source": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+      "native_first_cycle": true,
+      "native_clear_count": 0,
+      "native_title_unlock": 0,
+      "fresh_event_1fb": "00",
+      "native_event_1fb": "0A",
+      "candidate_cause": "Missing DS-only unlock flags; exact predicate untraced. Event1FB is a candidate, not proven causal.",
+      "native_entrance_screenshot": "native-d5/screenshots/0007-game-261115-152328.png",
+      "fresh_gate_screenshot": "fresh-01/screenshots/0023-game-261115-151624.png",
+      "gaspar": "Ordinary late-game guidance; after interaction the 600 AD record remained disabled. Later post-Gaspar flight attempts were misnavigated and are not an additional same-position control."
+    },
+    "reloads": {
+      "fresh-world-reload": {
+        "capture": "fresh-world-reload/captures/boot-0",
+        "full_acceptance": false
+      },
+      "used-sanctum-reload": {
+        "capture": "used-sanctum-reload/captures/boot-1",
+        "full_acceptance": false
+      },
+      "crown-reload": {
+        "capture": "crown-reload/captures/boot-1",
+        "full_acceptance": false
+      },
+      "training-reload": {
+        "capture": "training-reload/captures/boot-0",
+        "full_acceptance": false
+      },
+      "crown-world-reload": {
+        "capture": "crown-world-reload/captures/boot-1",
+        "full_acceptance": false,
+        "exact_except": [
+          "characters"
+        ]
+      }
+    },
+    "not_verified": [
+      "Fresh Sanctum opening, first quests, battles, DS-only quest reward and quest gear; fresh entrance currently inaccessible",
+      "First-cycle or cleared SNES-origin Vortex access and newly played Vortex interior/exit saves",
+      "Used Sanctum quest continuation and full inherited quest/bag coherence",
+      "SNES re-equipping, battle/save, and all three DS return destinations; crown-equipped DS save is preparation only",
+      "Full same-counter event/player classification; 5B/CD/1F2 meanings not proven",
+      "Fresh Extras; Arena post-training status UI after reload and residual reload qualification"
+    ],
+    "validation": {
+      "t0_exit_code": 0,
+      "t0_log": "/tmp/play-dsonly2-t0.txt",
+      "t0_sha256": "3e0b615e32abe5fb774bff4e7d63d1723eed8e6cc0668e8cf55d3a85a5c2390c",
+      "private_tests": {
+        "passed": 4678,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private_tests": {
+        "passed": 3369,
+        "skipped": 1314,
+        "coverage_percent": 100
+      },
+      "leak_scan_exit_code": 0,
+      "leak_scan_log": "/tmp/play-dsonly2-leak.txt",
+      "release_check": "Not run: no conversion-code changes."
+    },
+    "cleanup": {
+      "crown-reload": {
+        "running": false,
+        "port_free": true
+      },
+      "crown-world-reload": {
+        "running": false,
+        "port_free": true
+      },
+      "fresh-01": {
+        "running": false,
+        "port_free": true
+      },
+      "fresh-world-reload": {
+        "running": false,
+        "port_free": true
+      },
+      "native-d5": {
+        "running": false,
+        "port_free": true
+      },
+      "training-reload": {
+        "running": false,
+        "port_free": true
+      },
+      "used-01": {
+        "running": false,
+        "port_free": true
+      },
+      "used-sanctum-reload": {
+        "running": false,
+        "port_free": true
+      }
+    },
+    "fresh_world_return_event_differences": [
+      {
+        "offset": "0x1f2",
+        "source": 24,
+        "returned": 4,
+        "classification": "UNEXPLAINED"
+      }
+    ],
+    "native_same_counter_differential": {
+      "native": "local-data/runtime-probe/m15-native-ds/s41/frozen/m15-d5-end-of-time-resaved.sav",
+      "played": "fresh-01/frozen/fresh-gate-blocked-world.sav",
+      "events": [
+        {
+          "offset": "0x1",
+          "native": 0,
+          "played": 12,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x2",
+          "native": 2,
+          "played": 190,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x3",
+          "native": 0,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x4",
+          "native": 149,
+          "played": 93,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x5",
+          "native": 0,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x6",
+          "native": 0,
+          "played": 95,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x7",
+          "native": 0,
+          "played": 249,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x8",
+          "native": 0,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x9",
+          "native": 0,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xa",
+          "native": 224,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xb",
+          "native": 8,
+          "played": 30,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xc",
+          "native": 0,
+          "played": 3,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd",
+          "native": 0,
+          "played": 254,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xe",
+          "native": 224,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xf",
+          "native": 128,
+          "played": 131,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x10",
+          "native": 14,
+          "played": 15,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x11",
+          "native": 7,
+          "played": 248,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x12",
+          "native": 0,
+          "played": 6,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x13",
+          "native": 56,
+          "played": 224,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x14",
+          "native": 0,
+          "played": 225,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x15",
+          "native": 0,
+          "played": 70,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x16",
+          "native": 0,
+          "played": 224,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x17",
+          "native": 78,
+          "played": 67,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x18",
+          "native": 0,
+          "played": 9,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1b",
+          "native": 1,
+          "played": 127,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1c",
+          "native": 0,
+          "played": 127,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1d",
+          "native": 65,
+          "played": 95,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1e",
+          "native": 0,
+          "played": 248,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1f",
+          "native": 66,
+          "played": 67,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x50",
+          "native": 0,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x51",
+          "native": 3,
+          "played": 2,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x52",
+          "native": 0,
+          "played": 131,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x54",
+          "native": 14,
+          "played": 10,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x55",
+          "native": 180,
+          "played": 132,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x58",
+          "native": 165,
+          "played": 133,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x5a",
+          "native": 0,
+          "played": 100,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x64",
+          "native": 60,
+          "played": 120,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x67",
+          "native": 4,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x68",
+          "native": 5,
+          "played": 2,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x6a",
+          "native": 33,
+          "played": 49,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x6b",
+          "native": 0,
+          "played": 12,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x6c",
+          "native": 0,
+          "played": 13,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x6d",
+          "native": 0,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x70",
+          "native": 36,
+          "played": 47,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x71",
+          "native": 41,
+          "played": 46,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x7a",
+          "native": 0,
+          "played": 7,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x7c",
+          "native": 6,
+          "played": 150,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xa6",
+          "native": 5,
+          "played": 7,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xaa",
+          "native": 0,
+          "played": 3,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xab",
+          "native": 224,
+          "played": 96,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xac",
+          "native": 126,
+          "played": 127,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xad",
+          "native": 209,
+          "played": 33,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xae",
+          "native": 45,
+          "played": 172,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xba",
+          "native": 134,
+          "played": 142,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xbd",
+          "native": 10,
+          "played": 14,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xbf",
+          "native": 6,
+          "played": 10,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xc1",
+          "native": 8,
+          "played": 10,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xc3",
+          "native": 3,
+          "played": 19,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xc5",
+          "native": 6,
+          "played": 11,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xc8",
+          "native": 5,
+          "played": 2,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xc9",
+          "native": 2,
+          "played": 3,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xca",
+          "native": 177,
+          "played": 74,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xcd",
+          "native": 6,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xce",
+          "native": 3,
+          "played": 2,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xcf",
+          "native": 0,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd0",
+          "native": 6,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd1",
+          "native": 149,
+          "played": 144,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd3",
+          "native": 204,
+          "played": 220,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd4",
+          "native": 141,
+          "played": 191,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd5",
+          "native": 1,
+          "played": 5,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd6",
+          "native": 64,
+          "played": 80,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd7",
+          "native": 4,
+          "played": 3,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xd8",
+          "native": 7,
+          "played": 31,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xdd",
+          "native": 0,
+          "played": 4,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xec",
+          "native": 237,
+          "played": 239,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xf4",
+          "native": 144,
+          "played": 212,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xf6",
+          "native": 0,
+          "played": 16,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xf7",
+          "native": 0,
+          "played": 2,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xf8",
+          "native": 17,
+          "played": 3,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xfe",
+          "native": 8,
+          "played": 150,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0xff",
+          "native": 150,
+          "played": 159,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x142",
+          "native": 64,
+          "played": 65,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x14a",
+          "native": 0,
+          "played": 176,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x160",
+          "native": 19,
+          "played": 83,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x163",
+          "native": 15,
+          "played": 23,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x166",
+          "native": 117,
+          "played": 12,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x168",
+          "native": 39,
+          "played": 56,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x16a",
+          "native": 12,
+          "played": 8,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x190",
+          "native": 119,
+          "played": 71,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x191",
+          "native": 205,
+          "played": 200,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x192",
+          "native": 24,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x197",
+          "native": 0,
+          "played": 1,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x198",
+          "native": 31,
+          "played": 173,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x199",
+          "native": 174,
+          "played": 190,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x19a",
+          "native": 71,
+          "played": 199,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x19b",
+          "native": 128,
+          "played": 200,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x19c",
+          "native": 40,
+          "played": 44,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x19e",
+          "native": 0,
+          "played": 7,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1a0",
+          "native": 72,
+          "played": 201,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1a1",
+          "native": 0,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1a2",
+          "native": 1,
+          "played": 33,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1a3",
+          "native": 2,
+          "played": 7,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1a4",
+          "native": 0,
+          "played": 23,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1a5",
+          "native": 1,
+          "played": 31,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1ad",
+          "native": 0,
+          "played": 127,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1ae",
+          "native": 183,
+          "played": 255,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1cf",
+          "native": 192,
+          "played": 0,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1d0",
+          "native": 3,
+          "played": 19,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1d1",
+          "native": 16,
+          "played": 192,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1d2",
+          "native": 0,
+          "played": 4,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1d3",
+          "native": 0,
+          "played": 53,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1ed",
+          "native": 1,
+          "played": 0,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1f0",
+          "native": 1,
+          "played": 3,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1f1",
+          "native": 0,
+          "played": 128,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1f2",
+          "native": 0,
+          "played": 4,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1f3",
+          "native": 16,
+          "played": 0,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1f4",
+          "native": 0,
+          "played": 32,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        },
+        {
+          "offset": "0x1fb",
+          "native": 10,
+          "played": 0,
+          "classification": "UNEXPLAINED: independent route; no consumer proof"
+        }
+      ],
+      "player": "Different native route/levels/inventory; no matched-player control, not fully classified."
+    },
+    "residual_observations": {
+      "5B": "Arena1 -> shared-world0 and Sanctum0; prior research calls gate-arrival5B transient. Exact Arena consumer untraced.",
+      "CD": "Arena6 equals native D5 End of Time6; shared-world and Sanctum1. Field-route correlation, exact consumer untraced.",
+      "1F2": "SNES source18; Arena0C; shared-world04; remains UNEXPLAINED."
+    },
+    "training_completion": {
+      "status": "observed, saved and fresh-loaded; full reload acceptance false",
+      "screen": "fresh-world-reload/screenshots/0019-game-261115-154830.png",
+      "monster": "Flame Smidge",
+      "hp_before": 1500,
+      "hp_after": 1605,
+      "reward": "Ambrosia",
+      "stats_before_after": {
+        "strength": [
+          23,
+          26
+        ],
+        "speed": [
+          20,
+          30
+        ],
+        "evasion": [
+          20,
+          23
+        ],
+        "magic_defense": [
+          20,
+          11
+        ],
+        "accuracy": [
+          20,
+          18
+        ],
+        "magic": [
+          18,
+          18
+        ],
+        "stamina": [
+          23,
+          29
+        ],
+        "trust": [
+          15,
+          15
+        ]
+      },
+      "checkpoint": "fresh-world-reload/frozen/training-returned.sav",
+      "reverse_export_exit_code": 2,
+      "reload": "training-reload",
+      "residuals": [
+        "locals",
+        "location_tertiary",
+        "characters"
+      ]
+    },
+    "outside_sanctum_refusal": {
+      "status": "requested post-exit acceptance failed",
+      "save": "crown-reload/frozen/crown-outside-final.sav",
+      "primary": "0x1F1 (115,28)",
+      "return_maps": [
+        "0x28E",
+        "0x28E"
+      ],
+      "exit_code": 2,
+      "report": "crown-world-export.report.json",
+      "message": "error: cannot apply conversion plan with error-level issues: canonical.progress.story_state: campaign source location 2 map 0x28E has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed); campaign source location 3 map 0x28E has no shared SNES/DS map; save outside the DS-only area first (also leave it once so return-location tuples are refreshed) (to keep the template's story and move player state only, use --target-profile chrono_trigger.snes.default)\nNew Game+ title unlock was not carried. Add --unlock-new-game-plus to carry the completed game's unlock.\n",
+      "reload": "crown-world-reload",
+      "reload_exact_except": [
+        "characters"
+      ],
+      "qualification": "No unsafe export workaround used; native SNES load cannot be tested while default converter refuses. Refreshing through a shared field remains untested."
+    },
+    "used_quest_coherence": "Village accessible and no first-visit rejection scene; no actual quest advanced. Not a full coherence pass."
   }
 }

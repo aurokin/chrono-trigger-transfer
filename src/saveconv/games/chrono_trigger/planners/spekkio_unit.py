@@ -43,15 +43,15 @@ def story_magic_tech_plan(
     codes = [f.code for f in plan.preserved_target_features if isinstance(f, TechPreservedFeature)]
     if codes != ["magic_access"]:
         return plan, []
-    writes, kept = _re_emitted_writes(plan, source_ir, target)
+    writes, kept, warnings = _re_emitted_writes(plan, source_ir, target)
     if kept:
         return plan, [f"{_UNIT}the tech plan still keeps the target's techs: {r}" for r in kept]
-    return apply_tech_registry(_with_writes(plan, writes), target=target), []
+    return apply_tech_registry(_with_writes(plan, writes, warnings), target=target), []
 
 
 def _re_emitted_writes(
     plan: ConversionPlan, source_ir: ChronoTriggerIr, target: ChronoTriggerIr
-) -> tuple[list[PatchWrite], list[str]]:
+) -> tuple[list[PatchWrite], list[str], list[PlanIssue]]:
     """The tech unit's writes with the magic-access check disabled, and why the re-emit still
     keeps the target's techs (empty when it writes the unit)."""
 
@@ -71,12 +71,14 @@ def _re_emitted_writes(
         preserved=preserved,
         magic_follows_story=True,
     )
-    if issues or losses or preserved:
-        return writes, [issue.message for issue in issues] or ["the re-plan reported a loss"]
-    return writes, []
+    if losses or preserved:
+        return writes, [issue.message for issue in issues] or ["the re-plan reported a loss"], []
+    return writes, [], issues
 
 
-def _with_writes(plan: ConversionPlan, writes: list[PatchWrite]) -> ConversionPlan:
+def _with_writes(
+    plan: ConversionPlan, writes: list[PatchWrite], warnings: list[PlanIssue]
+) -> ConversionPlan:
     """The plan with the re-emitted unit and without the magic-access preservation."""
 
     reason = TECH_PRESERVATION_REASONS["magic_access"]
@@ -84,11 +86,11 @@ def _with_writes(plan: ConversionPlan, writes: list[PatchWrite]) -> ConversionPl
         plan,
         writes=(*plan.writes, *writes),
         losses=tuple(loss for loss in plan.losses if loss.reason != reason),
-        issues=tuple(
+        issues=(*warnings, *tuple(
             issue
             for issue in plan.issues
             if (issue.field, issue.message) != ("canonical.techs", reason)
-        ),
+        )),
         preserved_target_features=tuple(
             f for f in plan.preserved_target_features if not isinstance(f, TechPreservedFeature)
         ),

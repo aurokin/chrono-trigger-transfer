@@ -73,7 +73,10 @@ def _inspect_entry(
         return
     label = f"{format_id} inventory {category or 'unknown'}[{index}] ID 0x{item_id:X}"
     if item_id == 0 or not 1 <= count <= 99:
-        state["errors"].append(f"{label}: requires a nonzero ID and count 1..99")
+        state["errors"].append(
+            "This save's bag has an item with a missing item number or a quantity outside "
+            f"1-99 ({label}: requires a nonzero ID and count 1..99)"
+        )
         return
     shared = (
         snes_to_ds_item(item_id) if format_id == "snes-raw" else ds_to_snes_shared_item(item_id)

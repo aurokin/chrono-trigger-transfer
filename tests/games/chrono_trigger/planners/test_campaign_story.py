@@ -991,14 +991,13 @@ def test_campaign_name_exception_requires_matching_capture_and_preservation(faul
     assert "loss-free player transfer" in _error(_plan(source, template, ordinary=ordinary))
 
 
-@pytest.mark.parametrize("tuple_index", [0, 1, 2])
-def test_ds_only_location_cannot_reach_snes(tuple_index: int) -> None:
+def test_ds_only_location_cannot_reach_snes() -> None:
     from saveconv.games.chrono_trigger.story_state import LOCATION_OFFSETS
 
     source, template = _pair("snes-raw")
-    offset = LOCATION_OFFSETS["ds-raw"][tuple_index]
+    offset = LOCATION_OFFSETS["ds-raw"][0]
     source = patch(source, {offset: 0x14, offset + 1: 0x02, 0x228 + 0x1CF: 0x80})
-    assert "save outside the DS-only area" in _error(_plan(source, template))
+    assert "Arena of the Ages, Lost Sanctum" in _error(_plan(source, template))
 
 
 def test_bound_return_replaces_another_templates_exclusive_item_set() -> None:
@@ -1038,3 +1037,17 @@ def test_player_only_ir_plan_does_not_require_native_template_for_displaced_gear
     )
     assert plan.writes
     assert not any(issue.severity == "error" for issue in plan.issues)
+
+
+@pytest.mark.parametrize("tuple_index", [1, 2])
+@pytest.mark.parametrize("map_id", [0x1F1, 0x031], ids=["world", "save-point"])
+def test_stale_ds_only_return_tuple_does_not_refuse_shared_save(
+    tuple_index: int, map_id: int
+) -> None:
+    from saveconv.games.chrono_trigger.story_state import LOCATION_OFFSETS
+
+    source, template = _pair("snes-raw", map_id=map_id)
+    offset = LOCATION_OFFSETS["ds-raw"][tuple_index]
+    source = patch(source, {offset: 0x8E, offset + 1: 0x02,
+                            0x228 + 0x1CF: 0x80 if map_id < 0x1F0 else 0})
+    assert not any(issue.severity == "error" for issue in _plan(source, template).issues)

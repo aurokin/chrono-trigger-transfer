@@ -453,7 +453,20 @@ defines exact, derived, preserved, lost, ambiguous and blocked outcomes.
 M42 correction: a bound DS return owns the captured DS-only bag/equipment set;
 re-equipped source slots keep the played gear and return captured pieces to the
 bag, with capacity losses reported. No-sidecar conversions keep the template's
-exclusive set. Campaign location admission checks all three tuples against the
-shared `000–1F7` range; non-native DS timer overflow refuses campaign transfer (player-only profiles clamp). USA naming
+exclusive set. Campaign location admission checks the primary tuple against the
+shared `000–1F7` range; stale secondary/tertiary tuples are refreshed before use; non-native DS timer overflow refuses campaign transfer (player-only profiles clamp). USA naming
 keyboard symbols `/ ( ) = - + % #` are supported. See
 [M42 validation](../implementation/m42-validation.md) for evidence and open work.
+
+
+M42 technique admission carries counts 0–8 independently of single-tech mask
+bytes, warning on unusual pairs. Menu/battle mask consumers and learning count
+consumers remain independent; no technique data is normalized on export.
+DS bag order can change on return even onto the original template: the public
+`gamefaqs22851_s1` reproduction changes 28 bag bytes with identical item quantities.
+This is a cosmetic known difference; sidecars preserve DS-only quantities, not
+full per-category ordering.
+
+An unusual completed count of eight also requires the confirmed native maxed-tech
+flag: SNES skips learning through this flag. Both Enhasa slots carry it; a missing,
+clear or unconfirmed flag refuses technique transport rather than indexing a next tech.

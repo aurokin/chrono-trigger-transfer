@@ -291,13 +291,15 @@ def _input_failures(
             "campaign story cannot be combined with checkpoint, cat/candy, Silver Points or "
             "household transfer"
         )
-    for number, location in enumerate(source.locations):
-        if location.map_id >= 0x1F8:
-            reasons.append(
-                f"campaign source location {number + 1} map 0x{location.map_id:03X} "
-                "has no shared SNES/DS map; save outside the DS-only area first "
-                "(also leave it once so return-location tuples are refreshed)"
-            )
+    # Field init refreshes the secondary tuple (C00B86). Tertiary consumers
+    # C00CB4/C03B85 follow transition writers C03AC8/C03B58/C03BB5; saved
+    # tertiary residue cannot select a map. Only the primary tuple is loaded.
+    if source.locations[0].map_id >= 0x1F8:
+        reasons.append(
+            "This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum "
+            "or Dimensional Vortex). Leave the area, save on the world map or at "
+            "another save point, and convert that save."
+        )
     reasons.extend(f"campaign source: {problem}" for problem in save_kind_problems(source))
     if source.events[_COUNTER] > SUPPORTED_THROUGH:
         reasons.append(

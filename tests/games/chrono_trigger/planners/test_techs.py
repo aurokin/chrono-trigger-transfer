@@ -279,7 +279,7 @@ def test_tech_preservation_does_not_duplicate_whole_character_losses() -> None:
     assert losses[0] is existing
 
 
-@pytest.mark.parametrize("fault", ["counter", "mask", "tp", "confidence", "missing"])
+@pytest.mark.parametrize("fault", ["counter", "tp", "confidence", "missing"])
 def test_incomplete_or_inconsistent_tech_state_is_preserved(fault: str) -> None:
     _, source = _fixture("ds-raw", source=True)
     _, target = _fixture("snes-raw", source=False)
@@ -287,8 +287,6 @@ def test_incomplete_or_inconsistent_tech_state_is_preserved(fault: str) -> None:
     assert techs is not None
     if fault == "counter":
         techs["counts"][0] = 9
-    elif fault == "mask":
-        techs["single_masks"][0] = 0x40
     elif fault == "tp":
         source.canonical["characters"]["Crono"]["total_tp"] = 10_000_000
     elif fault == "confidence":
@@ -374,7 +372,7 @@ def test_invalid_target_flags_prevent_opaque_bit_merging() -> None:
     _, target = _fixture("snes-raw", source=False)
     techs = target.canonical.get("techs")
     assert techs is not None
-    techs["single_masks"][0] = 0x80
+    techs["single_masks"][0] = 256
     plan = _plan(source, target)
     assert not plan.writes
     assert "invalid or inconsistent" in plan.issues[0].message
@@ -423,3 +421,56 @@ def test_the_all_singles_flag_follows_the_techs_unless_unconfirmed() -> None:
 
     assert flags["canonical.characters.Magus.tech_flags"] == 0x90
     assert unconfirmed == []
+
+
+@pytest.mark.parametrize(
+    "source_format,target_format", [("snes-raw", "ds-raw"), ("ds-raw", "snes-raw")]
+)
+@pytest.mark.parametrize(
+    "name,index,count,mask",
+    [("Ayla", 5, 8, 0), ("Frog", 4, 2, 255)],
+    ids=["enhasa", "gamefaqs18311"],
+)
+def test_native_unusual_techniques_are_carried_with_a_player_warning(
+    source_format: str, target_format: str, name: str, index: int, count: int, mask: int
+) -> None:
+    _, source = _fixture(source_format, source=True)
+    template, target = _fixture(target_format, source=False)
+    techs = source.canonical.get("techs")
+    assert techs is not None
+    techs["counts"][index], techs["single_masks"][index] = count, mask
+    source.canonical["characters"][name]["tech_flags"] = 0x90 if count == 8 else 0x80
+    plan = _plan(source, target)
+    assert not plan.preserved_target_features
+    assert len(plan.issues) == 1
+    assert (
+        plan.issues[0].message
+        == f"{name}'s technique data is unusual in this save; it is carried as it is"
+    )
+    if target_format == "ds-raw":
+        reader = ds.DsSaveAdapter()
+        result = reader.extract_ir(reader.parse(DsSlotWriter().apply_plan(template, plan)), 0)
+    else:
+        snes_reader = snes.SnesSaveAdapter()
+        result = snes_reader.extract_ir(
+            snes_reader.parse(SnesSlotWriter().apply_plan(template, plan)), 0
+        )
+    result_techs = result.canonical.get("techs")
+    assert result_techs is not None
+    assert result_techs["counts"][index] == count
+    assert result_techs["single_masks"][index] == mask
+
+
+@pytest.mark.parametrize("flags,confirmed", [(None, True), (0x80, True), (0x90, False)])
+def test_unusual_completed_tech_count_requires_the_native_learning_stop_flag(
+    flags: int | None, confirmed: bool,
+) -> None:
+    _, source = _fixture("ds-raw", source=True)
+    _, target = _fixture("snes-raw", source=False)
+    techs = source.canonical.get("techs")
+    assert techs is not None
+    techs["counts"][5], techs["single_masks"][5] = 8, 0
+    source.canonical["characters"]["Ayla"]["tech_flags"] = flags
+    if not confirmed:
+        source.confidence["canonical.characters.Ayla.tech_flags"] = "unknown"
+    assert not _plan(source, target).writes

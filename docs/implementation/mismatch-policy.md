@@ -228,9 +228,10 @@ confiscation/return rule. With no bound restoration file, the DS template's bag
 set stays and displaced exclusive gear moves to the bag, with overflow reported.
 This policy concerns item membership/counts; DS-only entry order is not restored.
 
-Campaign transfer refuses any of the three saved location tuples outside the
-shared range `000–1F7`; save outside the DS-only area first and refresh stale
-return locations. The DS world copies contain coordinates/modes, not another map
+Campaign transfer refuses a primary location outside the shared range `000–1F7`.
+Leave the Arena of the Ages, Lost Sanctum or Dimensional Vortex and save on the
+world map or at another save point. Stale secondary/tertiary tuples do not refuse
+a shared-map save: SNES refreshes them before acting on them. The DS world copies contain coordinates/modes, not another map
 ID. Ordinary player-only profiles retain the template location.
 
 Native DS time caps at `99:59:00` (ARM9 `0202C95C`, `0202CA08`); SNES caps
@@ -244,3 +245,14 @@ separate losses only when present. Grouped losses name all required capture fiel
 `--sidecar required` checks every one. The DS adventure clear count (`D54`, u16)
 returns exactly, including captured zero; it does not change the title unlock. Item losses
 include the established English item name and native hexadecimal ID.
+
+
+Technique counts from 0 through 8 and byte-sized learned masks are independent
+saved state. A nonmatching pair is carried unchanged with a character-specific
+warning, rather than normalized to a different set of techniques. Counts above
+eight still refuse complete campaign transfer because they exceed the learning
+sequence. This does not establish that every admitted pair is naturally produced.
+
+An unusual completed count of eight also requires the confirmed native maxed-tech
+flag: SNES skips learning through this flag. Both Enhasa slots carry it; a missing,
+clear or unconfirmed flag refuses technique transport rather than indexing a next tech.

@@ -58,9 +58,9 @@ _RULES = json.loads((_REPO / "data/character_rules.json").read_text(encoding="ut
 _XP: list[int] = _RULES["xp_to_next_by_level"]
 _ALL_SINGLES = 0x10
 _TECH_FIELDS = frozenset({"total_tp", "next_tech_tp", "tech_flags"})
-# Invalid native data: a tech mask that is not the top `count` bits (Ayla with eight techs
-# and an empty mask; Frog with two techs and a full mask).
-_INVALID = frozenset({"enhasa_finalbattle_s1", "gamefaqs18311_s1"})
+# Unusual native data, tolerated independently by the menu and learning readers:
+# Ayla with eight techs and an empty mask; Frog with two techs and a full mask.
+_UNUSUAL = frozenset({"enhasa_finalbattle_s1", "gamefaqs18311_s1"})
 # True state the game reads and never recomputes; equipment compares as DS IDs.
 _STATE = (
     "level",
@@ -294,7 +294,7 @@ def test_converted_characters_hold_the_source_state_and_obey_the_native_rules(
 
     converted, joined, techs = _convert(source, raw)
 
-    if name not in _INVALID:
+    if name not in _UNUSUAL:
         assert _violations(native, platform, native_joined) == []
         assert _violations(converted, target, joined) == []
     assert _state(converted, target, techs=techs) == _state(native, platform, techs=techs)

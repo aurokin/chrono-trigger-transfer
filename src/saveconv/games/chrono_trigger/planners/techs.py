@@ -103,6 +103,7 @@ def emit_tech_state(
         return
 
     assert source_techs is not None and target_techs is not None and tp_values is not None
+    issues.extend(_unusual_tech_issues(source_techs))
     if target_format == "ds-raw":
         adapter = ds
         char_base, stride, tp_width = ds.STATUS_BLOCK_OFFSET, ds.STATUS_BLOCK_SIZE, 4
@@ -152,6 +153,29 @@ def emit_tech_state(
                     flags,
                 )
             )
+
+
+
+def _unusual_tech_issues(techs: TechsCanonicalDict) -> list[PlanIssue]:
+    issues: list[PlanIssue] = []
+    for name, count, mask in zip(
+        snes.CHARACTER_NAMES, techs["counts"], techs["single_masks"], strict=True
+    ):
+        if mask != ((0xFF << (8 - count)) & 0xFF):
+            issues.append(
+                PlanIssue(
+                    field_group="characters",
+                    field=f"canonical.characters.{name}.techs",
+                    classification="exact",
+                    severity="warning",
+                    message=(
+                        f"{name}'s technique data is unusual in this save; "
+                        "it is carried as it is"
+                    ),
+                    default_action="write",
+                )
+            )
+    return issues
 
 
 def _preservation_losses(
@@ -246,11 +270,34 @@ def _preservation(
         code = "target_missing"
     elif target.confidence.get("canonical.techs") != "confirmed":
         code = "target_unconfirmed"
-    elif not _valid_techs(source_techs) or not _valid_techs(target_techs):
+    elif (
+        not _valid_techs(source_techs)
+        or not _valid_techs(target_techs)
+        or _unusual_learning_unsafe(source)
+    ):
         code = "invalid"
     elif not magic_follows_story and _magic_access(source_techs) != _magic_access(target_techs):
         code = "magic_access"
     return code
+
+
+
+def _unusual_learning_unsafe(source: ChronoTriggerIr) -> bool:
+    # SNES skips TP awards via the maxed flag, before indexing the next tech.
+    # A completed count with missing mask bits is safe only with that guard.
+    techs = source.canonical.get("techs")
+    assert techs is not None
+    for name, count, mask in zip(
+        snes.CHARACTER_NAMES, techs["counts"], techs["single_masks"], strict=True
+    ):
+        if count == 8 and mask != 0xFF:
+            character = cast(CharacterCanonicalDict, source.canonical["characters"][name])
+            flags = character.get("tech_flags")
+            if not field_is_confirmed(source, name, "tech_flags") or not (
+                isinstance(flags, int) and flags & 0x10
+            ):
+                return True
+    return False
 
 
 def _magic_access(techs: TechsCanonicalDict | None) -> int | None:
@@ -273,10 +320,9 @@ def _valid_techs(techs: TechsCanonicalDict | None) -> bool:
     magic = techs.get("magic_access_mask")
     if type(magic) is not int or not 0 <= magic <= 255:
         return False
-    return all(
-        0 <= count <= 8 and mask == ((0xFF << (8 - count)) & 0xFF)
-        for count, mask in zip(techs["counts"], techs["single_masks"], strict=True)
-    )
+    # Counts index the eight-entry learning sequence; masks independently select
+    # available singles. Native saves can retain different values (M42).
+    return all(count <= 8 for count in techs["counts"])
 
 
 def _tp_values(source: ChronoTriggerIr) -> list[tuple[str, int, int]] | None:

@@ -197,6 +197,13 @@ def test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed(
     (tmp_path / "bad.saveconv.sidecar.json").write_text("{}", encoding="utf-8")
     assert load().report is not None
     assert "discovered by content" in capsys.readouterr().err
+    # A played or unrelated, more advanced save also "has not gone backwards": name the
+    # file for the player instead of applying it.
+    exported_lineage = dict(lineage)
+    lineage = {key: value + 1 for key, value in exported_lineage.items()}
+    assert load().report is None
+    assert "may belong to this save" in capsys.readouterr().err
+    lineage = exported_lineage
     (tmp_path / "second.saveconv.sidecar.json").write_bytes(renamed.read_bytes())
     assert load().report is None
     assert "Multiple restoration files match" in capsys.readouterr().err

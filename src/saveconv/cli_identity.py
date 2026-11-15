@@ -43,8 +43,8 @@ def selected_identity_warnings(
     if fmt == "snes-raw" and snes_version is None:
         assumption = (
             f"{VERSION_WARNING_PREFIX} {role} slot {slot + 1}: "
-            "SNES name encoding defaults to USA; region cannot be detected reliably. "
-            "Choose --snes-version usa or --snes-version japan explicitly."
+            "SNES name encoding defaults to USA, because a save file does not record its "
+            "region. For a Japanese Super Famicom save, add --snes-version japan."
         )
         return (*warnings, assumption)
     return warnings

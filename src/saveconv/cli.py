@@ -276,7 +276,7 @@ def _print_conversion_warnings(report: ConversionReport) -> None:
 def _print_version_assumptions(report: ConversionReport) -> None:
     for warning in report.warnings:
         if "SNES name encoding defaults to USA" in warning:
-            print(f"warning: {warning}", file=sys.stderr)
+            print(f"note: {warning}", file=sys.stderr)
 
 
 def _finalize_execution_output(

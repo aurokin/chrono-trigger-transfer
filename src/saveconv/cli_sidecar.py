@@ -123,9 +123,17 @@ def _discover_bound(
     source_slot: int,
     lineage: Mapping[str, int],
 ) -> Path | None:
+    """Find a renamed restoration file in the source's folder.
+
+    Progress markers that merely have not gone backwards also fit unrelated, more advanced
+    saves, so only a file whose markers all equal the source's (the unplayed output) is
+    used. Other fitting files are named for the player to confirm with ``--sidecar-in``.
+    """
+
     if paths.search_folder is None:
         return None
-    matches: list[Path] = []
+    exact: list[Path] = []
+    possible: list[Path] = []
     for candidate in sorted(paths.search_folder.glob("*.saveconv.sidecar.json")):
         try:
             document = _read_document(candidate)
@@ -142,13 +150,21 @@ def _discover_bound(
             )
             is None
         ):
-            matches.append(candidate)
-    if len(matches) != 1:
-        if matches:
-            print("Multiple restoration files match; choose --sidecar-in PATH.", file=sys.stderr)
-        return None
-    print(f"Restoration file discovered by content: {matches[0]}", file=sys.stderr)
-    return matches[0]
+            same = all(lineage.get(key) == value for key, value in document.lineage.items())
+            (exact if same else possible).append(candidate)
+    if len(exact) == 1:
+        print(f"Restoration file discovered by content: {exact[0]}", file=sys.stderr)
+        return exact[0]
+    if exact:
+        print("Multiple restoration files match; choose --sidecar-in PATH.", file=sys.stderr)
+    elif possible:
+        names = ", ".join(str(path) for path in possible)
+        print(
+            f"A restoration file in this folder may belong to this save: {names}. "
+            "If it does, convert again with --sidecar-in PATH.",
+            file=sys.stderr,
+        )
+    return None
 
 
 def load_sidecar_input(

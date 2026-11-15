@@ -314,6 +314,11 @@ def _artifact(path: Path) -> Artifact:
 
 def plain_loss(field: str) -> str:
     for key, message in (
+        (
+            "ds_history",
+            "DS-only records and progress stay behind on SNES; the restoration file "
+            "brings them back on the return to DS.",
+        ),
         ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
         ("equipment", "Some equipment cannot be used on the destination platform."),
         ("names", "Names that cannot be represented were kept from the destination."),

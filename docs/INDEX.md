@@ -49,6 +49,7 @@ and dated evidence have separate homes.
 - [Evidence guide](implementation/evidence-guide.md): every validation record, current and historical.
 - [Steam cleanup](implementation/cleanup4-validation.md): behavior-preserving refactor, output fingerprints and documentation checks.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
+- [M43 LONG-DS](implementation/m43-play-long-ds-validation.md): continuous converted DS lineage, first stretch and explicit remaining checks.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
 - [M18 native replay](implementation/m18-native-replay-validation.md): identical-input segments for #5, #6, #7 and #9; full-route replay remains unverified.
 - [M18 matched-party full replay](implementation/m18-full-replay-validation.md): all four routes remain incomplete; retained checkpoints, synchronization and unresolved differences.

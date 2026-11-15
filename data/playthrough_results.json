@@ -888,6 +888,121 @@
         "Final boss completion, any second ending, arbitrary late histories",
         "Production CLI/browser/Steam installer, locked common.bin native unlock, online Cloud sync/haste"
       ]
+    },
+    {
+      "question": "M43 LONG-DS",
+      "date": "2026-11-15",
+      "source": {
+        "corpus": "mel6C:snes-raw",
+        "counter": "0x6C",
+        "sha256": "591dc1b87d4e27122ce2f193b691521852041342764a6a5d697276f986b819fa"
+      },
+      "direction": "snes-to-ds",
+      "template": "fair_pre:ds-raw",
+      "profile": "chrono_trigger.ds.campaign",
+      "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+      "session": "local-data/runtime-probe/audit-20261115/play-long-ds/s01",
+      "status": "incomplete",
+      "played": "One converted lineage: Medina wardrobe -> End of Time -> Mystic Mountains; both scripted Reptite encounters, Ayla movie and naming, ordinary descent encounters; world save at 6F. No reconversion used to advance play.",
+      "checks": {
+        "forward_exit_code": 0,
+        "forward_losses": [],
+        "initial_return_exit_code": 0,
+        "initial_return_losses": [],
+        "initial_return_story": "exact source story record",
+        "initial_return_file_differences": [
+          "0x5E3 (16 -> 0)",
+          "0x1FF1 checksum (252 -> 236)"
+        ],
+        "boot_exit_code": 2,
+        "boot_character_clear_offsets": [
+          7,
+          26,
+          27,
+          94,
+          95,
+          103,
+          122,
+          123
+        ],
+        "boot_other_mapped_regions": "exact",
+        "jit": "disabled",
+        "port": 56010,
+        "source_names": "Blank Crono and spaced Lucca inherited exactly from native SNES source; offline source control only.",
+        "native_baseline": "Full raw event/player difference list retained in baseline-native-diff.json; unknown differences explicitly UNEXPLAINED.",
+        "t0": {
+          "exit_code": 0,
+          "private": {
+            "passed": 4631,
+            "skipped": 5,
+            "coverage": "100.00%"
+          },
+          "public": {
+            "passed": 3322,
+            "skipped": 1314,
+            "coverage": "100.00%"
+          },
+          "log": "local-data/runtime-probe/audit-20261115/play-long-ds/t0.txt"
+        },
+        "operator_variance": [
+          "Two letters accidentally typed on Ayla naming screen; deleted using B and visually confirmed Ayla before Start acceptance.",
+          "Generic fight helper interrupted at descent Item cursor; possible item consumption must remain operator variance. Menu-aware basic-attack helper substituted.",
+          "One Mid-Potion targeted Lucca instead of Marle; Marle KO, then verified Athenian Water revival.",
+          "Multiple ordinary encounters, extra potion use and MP consumption; final party alive but needs healing/MP recovery."
+        ],
+        "checkpoint_return_exit_code": 0,
+        "checkpoint_return_losses": [],
+        "checkpoint_return_story": "events, all locations, roster, joined mask and keys equal played DS save",
+        "return_vs_previous_checkpoint_changed_slot_bytes": 104,
+        "fresh_reload_exit_code": 2,
+        "fresh_reload": "Every mapped region exact except documented eight character clears; exact offsets checked.",
+        "native_6f": {
+          "event_differences": 8,
+          "all_already_present_at_6c": true,
+          "player_variance_event_offsets": [
+            "0x004",
+            "0x051",
+            "0x054",
+            "0x055",
+            "0x058"
+          ],
+          "unexplained_event_offsets": [
+            "0x011",
+            "0x013",
+            "0x0A4"
+          ],
+          "canonical_player_differences": 83,
+          "player_classification": "Independent existing stats/gear/names/history, battles, healing and operator inputs; full field/value list retained privately.",
+          "roster_joined_keys_secondary_tertiary": "exact",
+          "primary_location": "saved50,90 vs native49,89: world movement during failed automatic save attempt; DS world working coordinates follow each location."
+        },
+        "owned_sessions_stopped": true,
+        "port_free": 56010,
+        "failed_save_attempt": "Save count34 instead of35; manually saved and freeze accepted35.",
+        "helper_interruption": "One subsequent input rejected for5 vs4 frames; stable paused status checked before resuming; logs retained."
+      },
+      "evidence": "docs/implementation/m43-play-long-ds-validation.md",
+      "private_evidence": "local-data/runtime-probe/audit-20261115/play-long-ds/",
+      "not_verified": [
+        "Continuous route beyond6F through ending and New Game+",
+        "Checkpoints78,7B,7E,88,9F,AB,BD,CF,D3,D5,D6 and NG+",
+        "DS extras and later party/story/vehicle/key-item consumers",
+        "Native runtime name control",
+        "Meanings of event offsets011,013,A4 (pre-existing source/native differences)"
+      ],
+      "result_save": {
+        "path": "local-data/runtime-probe/audit-20261115/play-long-ds/s01/frozen/checkpoint-6f.sav",
+        "sha256": "55ca84fea7a6fc5dac30db5727eef4886256bd5c9208987c6b3675ae1deda102",
+        "counter": "0x6F",
+        "map": "0x1F3",
+        "xy": [
+          50,
+          90
+        ],
+        "save_count": 35
+      },
+      "reload_session": "local-data/runtime-probe/audit-20261115/play-long-ds/s02",
+      "wall_time_minutes": 39
     }
   ]
 }

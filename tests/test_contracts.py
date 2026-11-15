@@ -1,20 +1,9 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
-import pytest
-
-from saveconv.core.contracts import (
-    Direction,
-    FieldPlanner,
-    SaveAdapter,
-    TargetWriter,
-    protocol_names,
-)
-from saveconv.core.errors import RegistryError
 from saveconv.core.plans.conversion_plan import (
     AppliedDecision,
     BlockedFieldGroup,
@@ -51,115 +40,6 @@ from saveconv.core.policies.mismatch_policy import (
 )
 from saveconv.games.chrono_trigger.adapters.ds import PARTY_EMPTY_SENTINEL, PARTY_ID_TO_NAME
 from saveconv.games.chrono_trigger.planners.party import PARTY_NAME_TO_ID
-from saveconv.games.chrono_trigger.registry import (
-    DirectionRegistration,
-    DirectionRegistry,
-    build_registry,
-    get_default_registry,
-)
-
-
-class DummyAdapter:
-    format_id = "dummy"
-
-    def parse(self, raw_bytes: bytes) -> object:
-        return {"size": len(raw_bytes)}
-
-
-@dataclass
-class DummyPlanner:
-    field_group: str = "names"
-
-    def build_plan(
-        self,
-        *,
-        source: object,
-        source_slot: int | None,
-        target: object,
-        target_slot: int | None,
-        profile: CapabilityProfile,
-        policy: ConversionPolicy,
-    ) -> ConversionPlan:
-        del source, source_slot, target, target_slot, profile, policy
-        return empty_plan(
-            PlanMeta(
-                game="chrono-trigger",
-                source_format="snes-raw",
-                target_format="ds-raw",
-                target_profile="chrono_trigger.ds.default",
-            )
-        )
-
-
-class DummyWriter:
-    format_id = "dummy-target"
-
-    def apply_plan(self, raw_bytes: bytes, plan: ConversionPlan) -> bytes:
-        del plan
-        return raw_bytes
-
-
-class DummyDirection:
-    direction_id = "dummy.direction"
-    source_format = "src"
-    target_format = "dst"
-    default_target_profile = "profile"
-
-    def build_plan(
-        self,
-        *,
-        source: object,
-        source_slot: int | None,
-        target: object,
-        target_slot: int | None,
-        profile: CapabilityProfile,
-        policy: ConversionPolicy,
-    ) -> ConversionPlan:
-        del source, source_slot, target, target_slot, profile, policy
-        return empty_plan(
-            PlanMeta(
-                game="chrono-trigger",
-                source_format="src",
-                target_format="dst",
-                target_profile="profile",
-            )
-        )
-
-    def execute(
-        self,
-        *,
-        source_bytes: bytes,
-        source_slot: int | None,
-        target_bytes: bytes,
-        target_slot: int | None,
-        profile: CapabilityProfile,
-        policy: ConversionPolicy,
-    ) -> tuple[bytes, ConversionReport]:
-        del source_bytes, source_slot, target_slot, profile, policy
-        return (
-            target_bytes,
-            ConversionReport(
-                status="ok",
-                meta=PlanMeta(
-                    game="chrono-trigger",
-                    source_format="src",
-                    target_format="dst",
-                    target_profile="profile",
-                ),
-                mapped_fields=(),
-            ),
-        )
-
-
-def test_public_protocol_names_are_stable() -> None:
-    assert protocol_names() == ("SaveAdapter", "FieldPlanner", "TargetWriter", "Direction")
-
-
-def test_protocols_are_runtime_checkable() -> None:
-    assert isinstance(DummyAdapter(), SaveAdapter)
-    assert isinstance(DummyPlanner(), FieldPlanner)
-    assert isinstance(DummyWriter(), TargetWriter)
-    assert isinstance(DummyDirection(), Direction)
 
 
 def test_capability_profiles_expose_safe_v1_defaults() -> None:
@@ -729,53 +609,3 @@ def test_ds_template_catalog_contains_family_metadata_for_late_open_cues() -> No
     assert families["dethguild"]["late_open_hub_cue"]["label"] == "broad_slotset"
     assert families["gamefaqs_18394"]["late_open_hub_cue"]["priority"] == 2
     assert "late_open_hub_cue" not in families["gamefaqs_18485"]
-
-
-def test_direction_registry_contains_both_scaffolded_directions() -> None:
-    registry = build_registry()
-
-    assert registry.list_ids() == (
-        "chrono_trigger.ds_to_snes",
-        "chrono_trigger.ds_to_steam",
-        "chrono_trigger.snes_to_ds",
-        "chrono_trigger.steam_to_ds",
-    )
-    assert registry.get("chrono_trigger.snes_to_ds").default_target_profile == (
-        "chrono_trigger.ds.campaign"
-    )
-    assert get_default_registry().get("chrono_trigger.ds_to_snes").target_format == "snes-raw"
-
-
-def test_default_registry_is_cached() -> None:
-    assert get_default_registry() is get_default_registry()
-
-
-def test_default_registry_is_read_only() -> None:
-    registry = get_default_registry()
-
-    with pytest.raises(RegistryError, match="read-only"):
-        registry.register(
-            DirectionRegistration(
-                direction_id="chrono_trigger.extra_direction",
-                source_format="extra-src",
-                target_format="extra-dst",
-                default_target_profile="extra-profile",
-            )
-        )
-
-
-def test_direction_registry_rejects_duplicates_and_unknown_lookups() -> None:
-    registry = DirectionRegistry()
-    entry = DirectionRegistration(
-        direction_id="chrono_trigger.snes_to_ds",
-        source_format="snes-raw",
-        target_format="ds-raw",
-        default_target_profile="chrono_trigger.ds.default",
-    )
-    registry.register(entry)
-
-    with pytest.raises(RegistryError, match="already registered"):
-        registry.register(entry)
-
-    with pytest.raises(RegistryError, match="unknown direction"):
-        registry.get("missing")

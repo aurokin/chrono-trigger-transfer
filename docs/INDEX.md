@@ -71,7 +71,7 @@ and dated evidence have separate homes.
 - [Steam native controls](implementation/steam-native-validation.md): offline native saves, resource control, existing-slot no-op and one bounded HP load/save/fresh-reload case; broader acceptance remains open.
 - [Steam M38B controls](implementation/steam-m38b-validation.md): native resource encodings, additional bounded writer cases, stat recomputation and remaining corpus work.
 - [Steam M38C continuation](implementation/steam-m38c-validation.md): provisional story/item correspondence and one internal early DS → Steam Cathedral continuation, saved and fresh-loaded on herb.
-- [Steam M38D return and scope](implementation/steam-m38d-validation.md): internal reverse transport, sampled mid-game controls and conservative exact-export sidecars; M38 remains open.
+- [Steam M38D return and scope](implementation/steam-m38d-validation.md): internal reverse transport, sampled mid-game controls and conservative exact-export sidecars; M38 is closed.
 - [Steam M38E played returns](implementation/steam-m38e-validation.md): guarded names/history recovery after play, packed vehicle observations and retained NG+ gates; offline only.
 - [Steam integrated native checks](implementation/steam-native-checks-validation.md): returned baselines, two-direction 4D continuation, serializer controls, a manual-default fix and explicit remaining native prerequisites; no gates widened.
 - [Steam archive native checks](implementation/steam-archive-native-validation.md): bounded D5 Epoch round trips, late field-save and NG+ gaps, Arena controls and explicit gate decisions.
@@ -147,3 +147,7 @@ Move records of retired features to an archive and label superseded research. Do
 repeat an experiment narrative in the README or architecture guide. Preserve stable
 evidence paths and immutable snapshots; date test counts and historical claims so
 they cannot be mistaken for live results.
+
+- [Third Eye dodge validation](implementation/third-eye-dodge-validation.md).
+
+- [Release checklist](implementation/release-checklist.md).

@@ -8,3 +8,7 @@ test:
 
 test-fast:
 	$(PYTEST) --no-cov $(PYTEST_ARGS)
+
+.PHONY: check
+check:
+	scripts/check.sh

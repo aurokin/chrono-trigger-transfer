@@ -16,8 +16,8 @@ from games.chrono_trigger.directions.test_ds_to_steam_experimental import (
 from saveconv.core.sidecars.document import SidecarError, parse_sidecar_document
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.steam import SteamPayloadAdapter
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
-from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.equipment_stats import derive
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict
 from saveconv.games.chrono_trigger.steam_sidecar import capture_exact_return, restore_exact_return

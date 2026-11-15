@@ -151,12 +151,11 @@ campaign profiles (`test_campaign_legacy_cases.py`); the records stand as histor
 
 All [M1–M36 milestones](../../plans/project-completion.md) are checked; the
 Steam milestones M37–M39 and M41 are closed. M40 remains open for online Cloud
-reconciliation and native Windows or Steam Deck import. The 1.1.0 CLI candidate
-is prepared for the owner's release decision. M12–M14 played
+reconciliation and native Windows or Steam Deck import. The 1.1.0 CLI was released October 28, 2026. M12–M14 played
 story continuation, the ending and New Game+, and DS-only content after a round
 trip. M15 supplies twelve native first-cycle DS late-game pairs through `D6`;
 M17's review findings are fixed; M18 smokes the late pairs and plays ten converted
-late saves through continuation and return. Publishing a release is the user's call.
+late saves through continuation and return.
 The evidence records retain scenario-specific limits and unverified behavior.
 M18 routes #5, #6, #7 and #9 have matched-party replay checkpoints, but no complete
 native replay with identical inputs. The two replay differences were traced to

@@ -1,8 +1,7 @@
 # Release scenario catalog
 
 Updated October 17, 2026 (story scenarios retired). This catalog lists the advertised
-scope. An independent session reproduced it from the docs alone (M10, CT-024); publishing
-a release is the user's call.
+scope. An independent session reproduced it from the docs alone (M10, CT-024). Version 1.0.0 was released October 26, 2026.
 
 This catalog restates existing evidence: it gathers each scenario's profile,
 admitted saves, ownership, losses and evidence in one place. It adds no support.

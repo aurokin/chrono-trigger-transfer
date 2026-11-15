@@ -10,8 +10,8 @@ Validated: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Tr
 and **Chrono Trigger (Japan) (En,Ja)** for DS, with hashes in
 [declared versions](../../data/declared_versions.json).
 Other regions, re-releases, revisions and ROM hacks are unverified.
-The 1.1.0 candidate adds bounded Steam CLI commands using build **11890051** and
-the owner's executable; see [Steam below](#experimental-steam-cli). Steam is unavailable in
+The 1.1.0 release adds bounded Steam CLI commands using build **11890051** and
+the owner's executable; see [Steam below](#steam-cli). Steam is unavailable in
 the browser.
 
 A `Version check:` warning names the selected source or destination slot and the
@@ -39,10 +39,10 @@ well as settings (`+0x2C`). Conversion preserves the DS template's language; set
 it in game before making the template. JP native name entry has five positions.
 See [Japanese DS validation](japanese-ds-validation.md).
 
-<a id="experimental-steam-cli"></a>
+<a id="steam-cli"></a>
 ## Steam CLI
 
-Install the 1.1.0 candidate as described in the README, or prefix commands with
+Install the 1.1.0 release as described in the README, or prefix commands with
 `uv run`. Steam needs `--steam-exe PATH` on **every** conversion, including dry
 runs and returns. Only `Chrono Trigger.exe` SHA-256
 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`

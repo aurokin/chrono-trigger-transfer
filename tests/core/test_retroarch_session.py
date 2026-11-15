@@ -185,7 +185,7 @@ def harness_source(tmp_path: Path) -> Path:
             "-c",
             "user.name=Runtime Test",
             "-c",
-            "user.email=runtime@example.invalid",
+            "user.email=noreply@example.invalid",
             "-c",
             "commit.gpgsign=false",
             "commit",

@@ -9,8 +9,8 @@ from games.chrono_trigger.directions.test_ds_to_steam_experimental import (
 )
 from games.chrono_trigger.directions.test_steam_fix import selected
 from saveconv.games.chrono_trigger import steam_field
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
-from saveconv.games.chrono_trigger.directions.steam_to_ds_experimental import convert_steam_to_ds
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.steam_to_ds import convert_steam_to_ds
 from saveconv.games.chrono_trigger.planners import steam_early
 from saveconv.games.chrono_trigger.steam_played_return import (
     capture_played_return,

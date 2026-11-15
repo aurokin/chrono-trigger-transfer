@@ -9,7 +9,7 @@ from games.chrono_trigger.synthetic import ds_slot
 from saveconv.core.plans.conversion_plan import PatchWrite
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
-from saveconv.games.chrono_trigger.directions.ds_to_steam_experimental import convert_ds_to_steam
+from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_steam
 from saveconv.games.chrono_trigger.ds_names import encode_name
 from saveconv.games.chrono_trigger.planners.steam_early import plan_ds_to_steam
 from saveconv.games.chrono_trigger.steam_story import STORY_PROFILE

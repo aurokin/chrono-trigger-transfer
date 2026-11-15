@@ -98,7 +98,7 @@ def test_cli_and_browser_warn_on_selected_input(
     other: StoryFormat = "ds-raw" if fmt == "snes-raw" else "snes-raw"
     source_fmt, target_fmt = (fmt, other) if role == "source" else (other, fmt)
     source, target = save(source_fmt, 0), save(target_fmt, 2)
-    value = b"\x81" if fmt == "ds-raw" else b"\x80"
+    value = b"\x81" if fmt == "ds-raw" else b"\x01"
     if role == "source":
         source = _name(source, value)
     else:
@@ -146,7 +146,7 @@ def test_cli_and_browser_warn_on_selected_input(
     assert entry["platform"] == fmt.removesuffix("-raw")
     assert bytes(cast(web.Artifact, result["output"])["bytes"]) == output_path.read_bytes()
     # Dry-run emits the same warning and report without requiring an output path.
-    assert main([*args[:-2], "--dry-run"]) == 0
+    assert main([*args[:-2], "--dry-run", "--force"]) == 0
     assert warnings[0] in capsys.readouterr().err
 
 
@@ -221,14 +221,15 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
         f"--{dst}-slot",
         "1",
     ]
+    args += ["--snes-version", "usa"]
     assert main([*args, "--out", str(output)]) == 2
     stderr = capsys.readouterr().err
-    assert "warning: Version check: source slot 1:" in stderr
-    assert "History transport requires" in stderr or "Campaign story requires" in stderr
+    assert "Choose --snes-version japan" in stderr
+    assert "--target-profile" not in stderr
     assert not output.exists()
     report = tmp_path / "report.json"
     assert main([*args, "--dry-run", "--json-report", str(report)]) == 2
-    assert "Version check:" in report.read_text(encoding="utf-8")
+    assert not report.exists()
 
 
 @pytest.mark.parametrize(

@@ -43,6 +43,7 @@ class SidecarPaths:
     input_path: Path | None = None
     input_origin: SidecarOrigin = "discovered"
     output_path: Path | None = None
+    search_folder: Path | None = None
 
     def collision_paths(self) -> list[tuple[str, Path]]:
         """Return labelled paths for the shared input/output alias guard."""
@@ -90,6 +91,7 @@ def locate_sidecars(
     return SidecarPaths(
         mode=mode,
         input_path=discovered if discovered.exists() else None,
+        search_folder=source_path.parent,
         output_path=written,
     )
 
@@ -109,10 +111,45 @@ def _input_record(
     return {"path": str(path), "origin": paths.input_origin, "status": status, "reason": reason}
 
 
-
 def _ignored_input(paths: SidecarPaths, path: Path, reason: str) -> SidecarInput:
-    print(f"warning: sidecar {path} ignored: {reason}", file=sys.stderr)
+    print(f"Restoration file {path} found but ignored: {reason}", file=sys.stderr)
     return SidecarInput(report=_input_record(paths, path, "ignored", reason))
+
+
+def _discover_bound(
+    paths: SidecarPaths,
+    source_format: str,
+    target_format: str,
+    source_slot: int,
+    lineage: Mapping[str, int],
+) -> Path | None:
+    if paths.search_folder is None:
+        return None
+    matches: list[Path] = []
+    for candidate in sorted(paths.search_folder.glob("*.saveconv.sidecar.json")):
+        try:
+            document = _read_document(candidate)
+        except SidecarError:
+            continue
+        if (
+            sidecar_binding_problem(
+                document,
+                game="chrono-trigger",
+                source_format=source_format,
+                target_format=target_format,
+                source_slot=source_slot,
+                source_lineage=lineage,
+            )
+            is None
+        ):
+            matches.append(candidate)
+    if len(matches) != 1:
+        if matches:
+            print("Multiple restoration files match; choose --sidecar-in PATH.", file=sys.stderr)
+        return None
+    print(f"Restoration file discovered by content: {matches[0]}", file=sys.stderr)
+    return matches[0]
+
 
 def load_sidecar_input(
     paths: SidecarPaths,
@@ -131,14 +168,24 @@ def load_sidecar_input(
     """
 
     path = paths.input_path
+    if path is None and paths.mode is not SidecarMode.OFF:
+        path = _discover_bound(paths, source_format, target_format, source_slot, source_lineage())
     if path is None:
         return SidecarInput()
+    if paths.output_path is not None and path.resolve() == paths.output_path.resolve():
+        raise SaveconvError(
+            "The output restoration file would replace the input restoration file; "
+            "choose another --out path."
+        )
     explicit = paths.input_origin == "explicit"
     try:
         document = _read_document(path)
     except SidecarError as exc:
         if explicit or paths.mode is SidecarMode.REQUIRED:
-            raise SaveconvError(f"sidecar {path} cannot be used: {exc}") from exc
+            raise SaveconvError(
+                f"Restoration file {path} cannot be used: {exc}; "
+                "choose --sidecar-in PATH for this source slot"
+            ) from exc
         return _ignored_input(paths, path, str(exc))
     problem = sidecar_binding_problem(
         document,
@@ -150,7 +197,10 @@ def load_sidecar_input(
     )
     if problem is not None:
         if explicit:
-            raise SaveconvError(f"sidecar {path} cannot be used: {problem}")
+            raise SaveconvError(
+                f"Restoration file {path} cannot be used: {problem}; "
+                "choose --sidecar-in PATH for this source slot"
+            )
         return _ignored_input(paths, path, problem)
     return SidecarInput(
         entries=document.entries,

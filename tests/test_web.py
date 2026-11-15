@@ -53,7 +53,7 @@ def test_inspect_saved_custom_names_and_independent_title_gate(fmt: StoryFormat)
     assert slots[0]["finishedGame"] is True
     assert slots[0]["campaignSource"] == {"ok": True, "problems": []}
     assert slots[0]["keepStorySource"] == {"ok": True, "problems": []}
-    assert slots[0]["versionCheck"] == {"ok": True, "problems": [], "detail": None, "signals": []}
+    assert cast(dict[str, object], slots[0]["versionCheck"])["ok"] is True
     json.dumps(result)
 
 
@@ -134,7 +134,7 @@ def test_japanese_names_flagged_even_when_active_party_looks_latin() -> None:
     correct = cast(
         list[dict[str, object]], web.inspect(source, "jp.srm", snesVersion="japan")["slots"]
     )[0]
-    assert correct["versionCheck"] == {"ok": True, "problems": [], "detail": None, "signals": []}
+    assert cast(dict[str, object], correct["versionCheck"])["suggestedVersion"] == "japan"
     usa = patch(save("snes-raw", 0), {snes.NAME_AREA_OFFSET: 0x13})
     wrong_japan = cast(
         list[dict[str, object]], web.inspect(usa.raw, "usa.srm", snesVersion="japan")["slots"]
@@ -163,12 +163,8 @@ def test_inspect_whole_corpus_has_no_version_problems(
         assert result["ok"] is True, record.path
         slot = cast(list[dict[str, object]], result["slots"])[record.slot - 1]
         assert slot["state"] == "saved", (record.path, record.slot)
-        assert slot["versionCheck"] == {
-            "ok": True,
-            "problems": [],
-            "detail": None,
-            "signals": [],
-        }, (record.path, record.slot, slot["versionCheck"])
+        check = cast(dict[str, object], slot["versionCheck"])
+        assert check["ok"] is True and check["signals"] == [], (record.path, check)
         checked += 1
     if not checked:
         pytest.skip("private native corpus unavailable")
@@ -199,11 +195,12 @@ def test_name_refusals_have_actionable_message_and_separate_detail(reverse: bool
             "The names in this save look like they are from the Japanese Super Famicom "
             "version. Choose 'Japan · Super Famicom' for this file and try again."
         )
-        assert "SNES names contain bytes outside the USA name table" in str(result["detail"])
+        assert "Choose --snes-version japan" in str(result["detail"])
         source["version"] = "japan"
         assert web.convert(source, _selected(save("ds-raw", 0).raw, "ds-raw"))["ok"] is True
-    assert "Version check:" in str(result["detail"])
-    assert "canonical.progress.story_state" in str(result["detail"])
+    assert "names" in str(result["detail"])
+    if reverse:
+        assert "Some source names cannot be read" in str(result["detail"])
 
 
 def test_empty_party_and_capped_timer() -> None:
@@ -399,7 +396,7 @@ def test_conversion_reports_losses_and_name_normalization() -> None:
     [
         ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
         ("equipment", "Some equipment cannot be used on the destination platform."),
-        ("names", "A name was adjusted to fit the destination game's text format."),
+        ("names", "Names that cannot be represented were kept from the destination."),
         ("gold", "Gold was limited to the destination game's maximum."),
         ("save_count", "The save count was limited to the destination game's maximum."),
         ("timer", "Play time was limited to the destination game's maximum."),
@@ -848,3 +845,19 @@ def test_wrong_japanese_destination_choice_suggests_usa() -> None:
     assert result["chosenVersion"] == "japan" and result["suggestedVersion"] == "usa"
     assert "Choose 'USA · SNES'" in str(result["error"])
     assert "Choose --snes-version usa" in str(result["detail"])
+
+
+def test_tech_refusal_has_specific_player_cause(monkeypatch: pytest.MonkeyPatch) -> None:
+    import sys
+
+    def refuse(args: object) -> int:
+        print("Campaign story: inconsistent tech data", file=sys.stderr)
+        return 2
+
+    monkeypatch.setattr(web, "main", refuse)
+    result = web.convert(
+        _selected(save("snes-raw", 0).raw, "snes-raw"), _selected(save("ds-raw", 0).raw, "ds-raw")
+    )
+    assert result["error"] == (
+        "The technique data is inconsistent. Save again in the source game and retry."
+    )

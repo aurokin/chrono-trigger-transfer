@@ -36,6 +36,7 @@ def _conversion_inputs(tmp_path: Path) -> tuple[Path, Path]:
 def _conversion_args(source: Path, template: Path, output: Path, report: Path) -> list[str]:
     return [
         "snes-to-ds",
+        "--force",
         "--target-profile",
         "chrono_trigger.ds.safe_v1",
         "--snes",
@@ -372,7 +373,7 @@ def test_conversion_refuses_a_directory_in_place_of_an_output_file(
 
     assert cli.main(_conversion_args(source, template, output, report)) == 2
 
-    assert capsys.readouterr().err == f"error: output path is a directory: {directory}\n"
+    assert f"error: output path is a directory: {directory}\n" in capsys.readouterr().err
     assert (directory / "keep.txt").read_bytes() == b"kept"
     assert sorted(path.name for path in tmp_path.iterdir()) == sorted(
         ["source.srm", "template.sav", directory.name]

@@ -1134,56 +1134,6 @@ def test_report_outcome_summary_returns_none_for_bad_preservation_posture_shape(
     )
 
 
-def test_main_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    out_path = tmp_path / "result.sav"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-
-    def _mock_execute_conversion(self: SnesToDsDirection, **_: object) -> SnesToDsExecution:
-        del self
-        return _mock_execution(output_bytes=b"abc")
-
-    def _no_outcome_summary(execution: object) -> None:
-        del execution
-        return None
-
-    monkeypatch.setattr(SnesToDsDirection, "execute_conversion", _mock_execute_conversion)
-    monkeypatch.setattr("saveconv.cli._report_outcome_summary", _no_outcome_summary)
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--snes-version",
-                "usa",
-                "--target-profile",
-                "chrono_trigger.ds.safe_v1",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--out",
-                str(out_path),
-            ]
-        )
-        == 0
-    )
-
-    captured = capsys.readouterr()
-    assert captured.out.strip() == str(out_path)
-    assert captured.err == ""
-
-
 def test_main_auto_snes_to_ds_skips_outcome_summary_when_helper_returns_none(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
@@ -1448,7 +1398,7 @@ def test_main_ds_to_snes_writes_output_and_report(
 
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
-    assert "outcome: transferred names, resources, party, inventory, progress" in captured.err
+    assert "Moved: names, gold and save counts, party, inventory, play time" in captured.err
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["outcome_summary"]["transferred"] == [
         "names",
@@ -1495,6 +1445,7 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
                 "--snes-slot",
                 "1",
                 "--dry-run",
+                "--print-plan",
                 "--decisions-file",
                 str(decisions_path),
                 "--json-report",
@@ -1524,9 +1475,9 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
                 "1",
             ]
         )
-        == 2
+        == 0
     )
-    assert "--out is required unless --dry-run is used" in capsys.readouterr().err
+    assert "template-continued.srm" in capsys.readouterr().err
 
     assert (
         main(
@@ -1545,56 +1496,12 @@ def test_main_ds_to_snes_dry_run_and_error_cases(
                 "--snes-slot",
                 "1",
                 "--dry-run",
+                "--print-plan",
             ]
         )
         == 2
     )
     assert "error:" in capsys.readouterr().err
-
-
-def test_main_ds_to_snes_skips_outcome_summary_when_helper_returns_none(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    raw_path = tmp_path / "fixture.sav"
-    template_path = tmp_path / "template.srm"
-    out_path = tmp_path / "out.srm"
-    _write_ds_raw_fixture(raw_path)
-    _write_snes_fixture(template_path)
-
-    def _no_outcome_summary(execution: object) -> None:
-        del execution
-        return None
-
-    monkeypatch.setattr("saveconv.cli._report_outcome_summary", _no_outcome_summary)
-
-    assert (
-        main(
-            [
-                "ds-to-snes",
-                "--snes-version",
-                "usa",
-                "--target-profile",
-                "chrono_trigger.snes.default",
-                "--ds",
-                str(raw_path),
-                "--ds-slot",
-                "1",
-                "--snes-template",
-                str(template_path),
-                "--snes-slot",
-                "1",
-                "--out",
-                str(out_path),
-            ]
-        )
-        == 0
-    )
-
-    captured = capsys.readouterr()
-    assert captured.out.strip() == str(out_path)
-    assert captured.err == ""
 
 
 def test_main_ds_to_snes_returns_error_when_finalize_fails(
@@ -2677,11 +2584,18 @@ def test_empty_slot_refusal_names_role_slot_and_recovery(
     out_path, report_path = tmp_path / "out.save", tmp_path / "report.json"
     args = [
         "ds-to-snes" if reverse else "snes-to-ds",
-        source_flag, str(ds_path if reverse else snes_path),
-        template_flag, str(snes_path if reverse else ds_path),
-        "--ds-slot", str(slot_number if platform == "DS" else 1),
-        "--snes-slot", str(slot_number if platform == "SNES" else 1),
-        "--out", str(out_path), "--json-report", str(report_path),
+        source_flag,
+        str(ds_path if reverse else snes_path),
+        template_flag,
+        str(snes_path if reverse else ds_path),
+        "--ds-slot",
+        str(slot_number if platform == "DS" else 1),
+        "--snes-slot",
+        str(slot_number if platform == "SNES" else 1),
+        "--out",
+        str(out_path),
+        "--json-report",
+        str(report_path),
     ]
     assert main(args + (["--dry-run"] if dry_run else [])) == 2
     captured = capsys.readouterr()
@@ -2719,21 +2633,32 @@ def test_conversion_report_identifies_exact_input_and_output_artifacts(
     source_bytes, template_bytes = source_path.read_bytes(), template_path.read_bytes()
     args = [
         "ds-to-snes" if reverse else "snes-to-ds",
-        "--ds" if reverse else "--snes", str(source_path),
-        "--snes-template" if reverse else "--ds-template", str(template_path),
-        "--ds-slot", "1", "--snes-slot", "1",
-        "--target-profile", f"chrono_trigger.{'snes' if reverse else 'ds'}.default",
-        "--out", "output.save", "--json-report", "report.json",
+        "--ds" if reverse else "--snes",
+        str(source_path),
+        "--snes-template" if reverse else "--ds-template",
+        str(template_path),
+        "--ds-slot",
+        "1",
+        "--snes-slot",
+        "1",
+        "--target-profile",
+        f"chrono_trigger.{'snes' if reverse else 'ds'}.default",
+        "--out",
+        "output.save",
+        "--json-report",
+        "report.json",
     ]
     assert main(args + (["--dry-run"] if dry_run else [])) == 0
     capsys.readouterr()
     report = json.loads(Path("report.json").read_text(encoding="utf-8"))
     jsonschema.validate(report, schema)
     assert report["meta"]["source_file"] == {
-        "path": str(source_path.resolve()), "sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "path": str(source_path.resolve()),
+        "sha256": hashlib.sha256(source_bytes).hexdigest(),
     }
     assert report["meta"]["template_file"] == {
-        "path": str(template_path.resolve()), "sha256": hashlib.sha256(template_bytes).hexdigest(),
+        "path": str(template_path.resolve()),
+        "sha256": hashlib.sha256(template_bytes).hexdigest(),
     }
     if dry_run:
         assert "output_file" not in report["meta"]
@@ -2755,18 +2680,23 @@ def test_output_provenance_names_replaced_symlink_not_its_old_target(
     output = tmp_path / "output.save"
     output.symlink_to(previous)
     report_path = tmp_path / "report.json"
-    assert _finalize_execution_output(
-        _mock_execution(output_bytes=b"new save"),
-        output_path=output,
-        report_path=report_path,
-        dry_run=False,
-        sidecar_paths=SidecarPaths(mode=SidecarMode.OFF),
-        sidecar_input=SidecarInput(),
-    ) == 0
+    assert (
+        _finalize_execution_output(
+            _mock_execution(output_bytes=b"new save"),
+            output_path=output,
+            report_path=report_path,
+            dry_run=False,
+            sidecar_paths=SidecarPaths(mode=SidecarMode.OFF),
+            sidecar_input=SidecarInput(),
+            force=True,
+        )
+        == 0
+    )
     capsys.readouterr()
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["meta"]["output_file"] == {
-        "path": str(output), "sha256": hashlib.sha256(b"new save").hexdigest(),
+        "path": str(output),
+        "sha256": hashlib.sha256(b"new save").hexdigest(),
     }
     assert output.read_bytes() == b"new save"
     assert previous.read_bytes() == b"old save"

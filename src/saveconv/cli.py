@@ -4,19 +4,30 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import sys
 import tempfile
 from collections.abc import Sequence
-from contextlib import suppress
+from contextlib import redirect_stderr, suppress
 from dataclasses import dataclass, replace
+from functools import partial
 from pathlib import Path
 from typing import Any, Literal, cast
 
 from saveconv.cli_identity import report_input_identity, selected_identity_warnings
 from saveconv.cli_parser import add_resolution_args as add_resolution_args
 from saveconv.cli_parser import build_parser as _build_parser
+from saveconv.cli_player import (
+    PLAYER_COMMANDS,
+    explain_failure,
+    player_summary,
+    prepare,
+    print_output_kind,
+    refusal_cause,
+    require_fresh,
+)
 from saveconv.cli_sidecar import (
     SidecarInput,
     SidecarPaths,
@@ -151,6 +162,7 @@ def build_parser() -> argparse.ArgumentParser:
     return _build_parser(
         {
             "run_steam": run_steam,
+            "run_convert": run_snes_to_ds,
             "run_snes_to_ds": run_snes_to_ds,
             "run_ds_to_snes": run_ds_to_snes,
             "run_ds_to_snes_report": run_ds_to_snes_report,
@@ -275,22 +287,32 @@ def _finalize_execution_output(
     dry_run: bool,
     sidecar_paths: SidecarPaths,
     sidecar_input: SidecarInput,
+    force: bool = False,
+    print_plan: bool = True,
 ) -> int:
     dynamic_execution = cast(Any, execution)
     plan = cast(ConversionPlan, dynamic_execution.plan)
     report = cast(ConversionReport, dynamic_execution.report)
     output_bytes = cast(bytes | None, dynamic_execution.output_bytes)
     _print_conversion_warnings(report)
+    require_fresh(
+        [output_path if not dry_run else None, sidecar_paths.output_path, report_path], force
+    )
     if dry_run:
         report = annotate_report(report, sidecar_input=sidecar_input, written=None, dry_run=True)
         if report_path is not None:
             pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
             _commit_staged_writes(pending_writes)
-        print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
+        if print_plan:
+            print(json.dumps(plan.to_dict(), ensure_ascii=False, indent=2))
         errors = error_summary(plan)
         if errors is not None:
             # The real write would refuse; say why here too, with the same exit status.
-            print(f"error: a real write would refuse: {errors}", file=sys.stderr)
+            cause = refusal_cause(report) or explain_failure(errors)
+            print(
+                f"error: a real write would refuse: {cause}",
+                file=sys.stderr,
+            )
             return 2
         _print_version_assumptions(report)
         return 0
@@ -316,8 +338,9 @@ def _finalize_execution_output(
     pending_writes = _stage_pending_writes(staged_items)
     _commit_staged_writes(pending_writes)
     print(str(output_path))
+    print_output_kind(report, output_bytes, output_path)
     if sidecar is not None:
-        print(f"restoration sidecar: {sidecar[0]} (keep it with the output)", file=sys.stderr)
+        print(f"Restoration file written: {sidecar[0]} (keep it with the output)", file=sys.stderr)
     _print_version_assumptions(report)
     return 0
 
@@ -439,12 +462,9 @@ def _commit_staged_writes(pending_writes: Sequence[_PendingFileWrite]) -> None:
 def run_snes_to_ds(args: argparse.Namespace) -> int:
     """Convert one SNES source slot into one DS template slot."""
 
-    if not args.dry_run and args.out is None:
-        print("error: --out is required unless --dry-run is used", file=sys.stderr)
-        return 2
     snes_path = Path(args.snes)
     template_path = Path(args.ds_template)
-    output_path = Path(args.out) if args.out is not None else None
+    output_path = Path(args.out)
     report_path = Path(args.json_report) if args.json_report is not None else None
     decisions_path = (
         Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
@@ -468,8 +488,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
         ]
         if decisions_path is not None:
             collision_paths.append(("--decisions-file", decisions_path))
-        if output_path is not None:
-            collision_paths.append(("--out", output_path))
+        collision_paths.append(("--out", output_path))
         if report_path is not None:
             collision_paths.append(("--json-report", report_path))
         _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
@@ -488,7 +507,8 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             source_bytes, "snes-raw", args.snes_slot - 1, "source", args.snes_version
         )
         _print_input_identity(template_bytes, "ds-raw", args.ds_slot - 1, "destination")
-        execution = direction.execute_conversion(
+        execute = partial(
+            direction.execute_conversion,
             source_bytes=source_bytes,
             source_slot=args.snes_slot - 1,
             target_bytes=template_bytes,
@@ -498,12 +518,16 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             supplied_decisions=file_decisions,
             cli_overrides=cli_decisions,
             output_wrapper=_selected_output_wrapper(args),
-            dry_run=args.dry_run,
             input_wrapper_hint=_selected_input_wrapper_hint(args),
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
             unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
         )
+        preview = execute(dry_run=True)
+        cause = refusal_cause(preview.report)
+        if not args.dry_run and error_summary(preview.plan) is not None and cause is not None:
+            raise SaveconvError(cause)
+        execution = preview if args.dry_run else execute(dry_run=False)
         execution = replace(
             execution,
             report=replace(
@@ -518,7 +542,7 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             ),
         )
     except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
     try:
         result = _finalize_execution_output(
@@ -528,25 +552,26 @@ def run_snes_to_ds(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_paths=sidecar_paths,
             sidecar_input=sidecar_input,
+            force=getattr(args, "force", False),
+            print_plan=getattr(args, "print_plan", False),
         )
-        summary = _report_outcome_summary(execution)
-        if result == 0 and summary is not None:
+        summary = player_summary(
+            execution.report, sidecar_input, args.dry_run, policy.sidecar is not SidecarMode.OFF
+        )
+        if result == 0:
             print(summary, file=sys.stderr)
         return result
     except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
 
 
 def run_ds_to_snes(args: argparse.Namespace) -> int:
     """Convert one DS source slot into one SNES template slot."""
 
-    if not args.dry_run and args.out is None:
-        print("error: --out is required unless --dry-run is used", file=sys.stderr)
-        return 2
     ds_path = Path(args.ds)
     template_path = Path(args.snes_template)
-    output_path = Path(args.out) if args.out is not None else None
+    output_path = Path(args.out)
     report_path = Path(args.json_report) if args.json_report is not None else None
     decisions_path = (
         Path(args.decisions_file) if getattr(args, "decisions_file", None) is not None else None
@@ -567,8 +592,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         ]
         if decisions_path is not None:
             collision_paths.append(("--decisions-file", decisions_path))
-        if output_path is not None:
-            collision_paths.append(("--out", output_path))
+        collision_paths.append(("--out", output_path))
         if report_path is not None:
             collision_paths.append(("--json-report", report_path))
         _validate_distinct_paths(collision_paths + sidecar_paths.collision_paths())
@@ -587,7 +611,8 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
         _print_input_identity(
             template_bytes, "snes-raw", args.snes_slot - 1, "destination", args.snes_version
         )
-        execution = direction.execute_conversion(
+        execute = partial(
+            direction.execute_conversion,
             source_bytes=source_bytes,
             source_slot=args.ds_slot - 1,
             target_bytes=template_bytes,
@@ -596,11 +621,15 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             policy=policy,
             supplied_decisions=file_decisions,
             cli_overrides=cli_decisions,
-            dry_run=args.dry_run,
             sidecar_entries=sidecar_input.entries,
             sidecar_story=sidecar_input.story,
             unlock_new_game_plus=getattr(args, "unlock_new_game_plus", False),
         )
+        preview = execute(dry_run=True)
+        cause = refusal_cause(preview.report)
+        if not args.dry_run and error_summary(preview.plan) is not None and cause is not None:
+            raise SaveconvError(cause)
+        execution = preview if args.dry_run else execute(dry_run=False)
         execution = replace(
             execution,
             report=replace(
@@ -615,7 +644,7 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             ),
         )
     except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
     try:
         result = _finalize_execution_output(
@@ -625,13 +654,17 @@ def run_ds_to_snes(args: argparse.Namespace) -> int:
             dry_run=args.dry_run,
             sidecar_paths=sidecar_paths,
             sidecar_input=sidecar_input,
+            force=getattr(args, "force", False),
+            print_plan=getattr(args, "print_plan", False),
         )
-        summary = _report_outcome_summary(execution)
-        if result == 0 and summary is not None:
+        summary = player_summary(
+            execution.report, sidecar_input, args.dry_run, policy.sidecar is not SidecarMode.OFF
+        )
+        if result == 0:
             print(summary, file=sys.stderr)
         return result
     except (OSError, SaveconvError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(f"error: {explain_failure(str(exc))}", file=sys.stderr)
         return 2
 
 
@@ -1049,12 +1082,10 @@ def run_ds_to_snes_report(args: argparse.Namespace) -> int:
         )
         report = replace(
             report_input_identity(execution.report, source_bytes),
-            source_file=_file_provenance(input_path, source_bytes)
+            source_file=_file_provenance(input_path, source_bytes),
         )
         if report_path is not None:
-            pending_writes = _stage_pending_writes(
-                ((report_path, _json_bytes(report.to_dict())),)
-            )
+            pending_writes = _stage_pending_writes(((report_path, _json_bytes(report.to_dict())),))
             _commit_staged_writes(pending_writes)
     except (OSError, SaveconvError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -1208,12 +1239,32 @@ def _use_utf8_stdout() -> None:
         reconfigure(encoding="utf-8", errors=sys.stdout.errors)
 
 
+def _run_player_command(args: argparse.Namespace) -> int:
+    """Keep a refusal's root cause ahead of optional default/version announcements."""
+    messages = io.StringIO()
+    with redirect_stderr(messages):
+        try:
+            prepare(args)
+            handler = run_snes_to_ds if args.command == "snes-to-ds" else run_ds_to_snes
+            result = handler(args)
+        except (OSError, SaveconvError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            result = 2
+    lines = messages.getvalue().splitlines(keepends=True)
+    if result:
+        lines.sort(key=lambda line: not line.startswith("error:"))
+    print("".join(lines), end="", file=sys.stderr)
+    return result
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return an exit code."""
 
     _use_utf8_stdout()
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
+    if args.command in PLAYER_COMMANDS:
+        return _run_player_command(args)
     handler = getattr(args, "handler", None)
     if handler is None:
         parser.print_help(sys.stderr)

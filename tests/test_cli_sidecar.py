@@ -101,11 +101,19 @@ def _export(tmp_path: Path, *extra: str) -> tuple[int, Path]:
     code = main(
         [
             "ds-to-snes",
+            "--force",
             "--target-profile",
             "chrono_trigger.snes.default",
-            "--ds", str(source), "--ds-slot", "1",
-            "--snes-template", str(template), "--snes-slot", "2",
-            "--out", str(out),
+            "--ds",
+            str(source),
+            "--ds-slot",
+            "1",
+            "--snes-template",
+            str(template),
+            "--snes-slot",
+            "2",
+            "--out",
+            str(out),
             *extra,
         ]
     )
@@ -119,11 +127,21 @@ def _return(tmp_path: Path, snes: Path, snes_slot: str, *extra: str) -> tuple[in
     code = main(
         [
             "snes-to-ds",
+            "--force",
             "--target-profile",
             "chrono_trigger.ds.safe_v1",
-            "--snes", str(snes), "--snes-slot", snes_slot,
-            "--ds-template", str(template), "--ds-slot", "1",
-            "--out", str(out), "--json-report", str(report),
+            "--snes",
+            str(snes),
+            "--snes-slot",
+            snes_slot,
+            "--ds-template",
+            str(template),
+            "--ds-slot",
+            "1",
+            "--out",
+            str(out),
+            "--json-report",
+            str(report),
             *extra,
         ]
     )
@@ -445,9 +463,15 @@ def test_auto_snes_to_ds_restores_from_a_discovered_sidecar(
             "auto-snes-to-ds",
             "--target-profile",
             "chrono_trigger.ds.default",
-            "--snes", str(played), "--snes-slot", "2",
+            "--snes",
+            str(played),
+            "--snes-slot",
+            "2",
             "--allow-untrusted-template",
-            "--out", str(out), "--json-report", str(report_path),
+            "--out",
+            str(out),
+            "--json-report",
+            str(report_path),
         ]
     )
 
@@ -467,9 +491,16 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
             "snes-to-ds",
             "--target-profile",
             "chrono_trigger.ds.safe_v1",
-            "--snes", str(source), "--snes-slot", "1",
-            "--ds-template", str(dsv_template), "--ds-slot", "1",
-            "--out", str(exported),
+            "--snes",
+            str(source),
+            "--snes-slot",
+            "1",
+            "--ds-template",
+            str(dsv_template),
+            "--ds-slot",
+            "1",
+            "--out",
+            str(exported),
         ]
     )
     assert code == 0
@@ -485,11 +516,18 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
             "ds-to-snes",
             "--target-profile",
             "chrono_trigger.snes.default",
-            "--ds", str(raw), "--ds-slot", "1",
-            "--snes-template", str(_snes_save(tmp_path / "snes-template.srm")),
-            "--snes-slot", "3",
-            "--sidecar-in", str(sidecar),
-            "--out", str(back),
+            "--ds",
+            str(raw),
+            "--ds-slot",
+            "1",
+            "--snes-template",
+            str(_snes_save(tmp_path / "snes-template.srm")),
+            "--snes-slot",
+            "3",
+            "--sidecar-in",
+            str(sidecar),
+            "--out",
+            str(back),
         ]
     )
 
@@ -504,10 +542,22 @@ def test_abrupt_exit_keeps_previous_artifacts_and_allows_fresh_recovery(tmp_path
 
     def arguments(output: Path) -> list[str]:
         return [
-            "ds-to-snes", "--target-profile", "chrono_trigger.snes.default",
-            "--ds", str(source), "--ds-slot", "1",
-            "--snes-template", str(template), "--snes-slot", "2",
-            "--out", str(output), "--json-report", str(output.with_suffix(".report.json")),
+            "ds-to-snes",
+            "--force",
+            "--target-profile",
+            "chrono_trigger.snes.default",
+            "--ds",
+            str(source),
+            "--ds-slot",
+            "1",
+            "--snes-template",
+            str(template),
+            "--snes-slot",
+            "2",
+            "--out",
+            str(output),
+            "--json-report",
+            str(output.with_suffix(".report.json")),
         ]
 
     interrupted = tmp_path / "interrupted.srm"
@@ -549,7 +599,8 @@ raise SystemExit(cli.main(sys.argv[2:]))
     assert not previous_paths[2].exists()
     for path, payload in previous.items():
         backups = tuple(
-            backup for backup in tmp_path.glob(f".{path.name}.*.bak")
+            backup
+            for backup in tmp_path.glob(f".{path.name}.*.bak")
             if backup.read_bytes() == payload
         )
         assert len(backups) == 1
@@ -569,26 +620,45 @@ raise SystemExit(cli.main(sys.argv[2:]))
 
 
 @pytest.mark.parametrize("required", [False, True])
-@pytest.mark.parametrize(("mutation", "message"), [
-    ("count", "1..99"), ("lineage-surrogate", "valid Unicode"),
-    ("unknown-lineage", "unknown marker"), ("name-nul", "not representable"),
-    ("story-surrogate", "valid Unicode"),
-])
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        ("count", "1..99"),
+        ("lineage-surrogate", "valid Unicode"),
+        ("unknown-lineage", "unknown marker"),
+        ("name-nul", "not representable"),
+        ("story-surrogate", "valid Unicode"),
+    ],
+)
 def test_malformed_discovered_payload_warns_or_refuses_by_mode(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str], required: bool,
-    mutation: str, message: str,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    required: bool,
+    mutation: str,
+    message: str,
 ) -> None:
     code, played = _export(tmp_path)
     assert code == 0
     sidecar = played.with_name(played.name + ".saveconv.sidecar.json")
     payload = _json(sidecar)
     if mutation == "count":
-        payload["entries"] = [{"field": "canonical.inventory.ds_only[0x4020]",
-                               "original_value": 100, "exported_value": 0, "reason": "test"}]
+        payload["entries"] = [
+            {
+                "field": "canonical.inventory.ds_only[0x4020]",
+                "original_value": 100,
+                "exported_value": 0,
+                "reason": "test",
+            }
+        ]
     elif mutation == "name-nul":
-        payload["entries"] = [{"field": "canonical.names.characters.Crono",
-                               "original_value": "A\x00B", "exported_value": "Crono",
-                               "reason": "test"}]
+        payload["entries"] = [
+            {
+                "field": "canonical.names.characters.Crono",
+                "original_value": "A\x00B",
+                "exported_value": "Crono",
+                "reason": "test",
+            }
+        ]
     elif mutation == "story-surrogate":
         payload["story"]["ancestor"] = {"\ud800": "00"}
     else:

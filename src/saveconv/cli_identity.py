@@ -16,13 +16,23 @@ def selected_identity_warnings(
         return ()
     if fmt == "snes-raw":
         adapter = snes.SnesSaveAdapter(version=snes_version or "usa")
-        ir = adapter.extract_ir(adapter.parse(raw), slot)
+        save = adapter.parse(raw)
+        if snes.is_empty_slot(save.slots[slot].data):
+            return ()
+        ir = adapter.extract_ir(save, slot)
     else:
         # Match forward-template normalization, including raw cookie false positives.
         if classify_dsv_candidate(raw) == "valid_dsv":
             raw = DsDsvAdapter().unwrap(raw)
         ds_adapter = ds.DsSaveAdapter()
-        ir = ds_adapter.extract_ir(ds_adapter.parse(raw), slot)
+        save = ds_adapter.parse(raw)
+        data = save.slots[slot].data
+        if (
+            not any(data)
+            or data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET] == ds.UNUSED_SLOT_MARKER_BYTES
+        ):
+            return ()
+        ir = ds_adapter.extract_ir(save, slot)
     warnings = tuple(
         warning.replace(
             VERSION_WARNING_PREFIX, f"{VERSION_WARNING_PREFIX} {role} slot {slot + 1}:", 1

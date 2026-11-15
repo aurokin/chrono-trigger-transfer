@@ -253,7 +253,7 @@ def _check_cli_result(
 ) -> None:
     if mode == "dry-run":
         assert not out.exists()
-        assert '"space": "file"' in stdout
+        assert "Preview:" in stderr and not stdout
         assert "file_writes" in payload
         return
     if mode == "no-proof":
@@ -261,11 +261,17 @@ def _check_cli_result(
         assert "no completed game" in str(payload["warnings"])
     gate = ds_settings.TITLE_GATE_OFFSET if target_fmt == "ds-raw" else SNES_TITLE_GATE
     expected = {
-        "already": 7, "off": 0, "no-proof": 0, "proof": 1 if target_fmt == "ds-raw" else 0xFF
+        "already": 7,
+        "off": 0,
+        "no-proof": 0,
+        "proof": 1 if target_fmt == "ds-raw" else 0xFF,
     }
     assert out.read_bytes()[gate] == expected[mode]
     messages = {
-        "already": "already unlocked", "proof": "0x1CF", "off": "outcome:", "no-proof": "outcome:"
+        "already": "already unlocked",
+        "proof": "0x1CF",
+        "off": "Moved:",
+        "no-proof": "Moved:",
     }
     assert messages[mode] in stderr
     assert ("file_writes" in payload) is (mode == "proof")
@@ -494,6 +500,7 @@ def test_no_proof_still_converts_without_the_unlock(tmp_path: Path) -> None:
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--snes",
                 str(src),
                 "--snes-slot",

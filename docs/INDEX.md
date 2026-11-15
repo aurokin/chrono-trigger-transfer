@@ -60,6 +60,7 @@ and dated evidence have separate homes.
 - [1.1.0 release notes](release-notes-1.1.0.md): bounded Steam CLI scope, evidence and remaining limits.
 - [1.1.0 RC audit](implementation/rc-audit-1.1.0-validation.md): installed artifact checks, Steam conversion replay and release qualification.
 - [1.0.0 RC audit](implementation/rc-audit-validation.md): isolated wheel installation, artifact contents, metadata and documentation checks.
+- [Player CLI and engine signals](implementation/m44-validation.md): detected direction, safe outputs, restoration discovery and corpus messages.
 - [Browser QA](implementation/web-page-qa-validation.md): Firefox/WebKit, emulated mobile profiles, drag/drop and accessibility checks; physical devices and spoken output untested.
 - [European DS and French names](implementation/european-ds-validation.md): M32 ROM equivalence, codec, native corpus and continuation evidence.
 - [Japanese SFC](implementation/japanese-sfc-validation.md): M36 explicit version selection, kana codec, native corpus and continuation.

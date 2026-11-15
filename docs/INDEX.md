@@ -161,3 +161,5 @@ they cannot be mistaken for live results.
 
 - [M46 player preferences](implementation/m46-options-validation.md): masked shared
   settings transfer, native controls, retained platform preferences and reviewed freeze changes.
+
+- [M42 DS gates](implementation/m42-dsgates-validation.md): Black Omen gate derivation, native controls, release freeze changes and remaining static research.

@@ -909,3 +909,11 @@ save, fresh reload and return conversion? Pass only the stages actually observed
 keep failed saves/transitions and report gaps. Existing TECH-VALIDITY-2 supplied
 the source/native question for the initial menu controls in this continuation.
 Scratch `audit-20261115/fix-core3/`; ports 56040–56049. No save/RAM edits.
+
+### M42 DS gate repair (FIX-DSGATES, November 15, 2026)
+
+Convert `srm_side_quests2_s1` (D5) onto `fair_pre` DS with no incoming
+restoration file; fly to 600 A.D. (115,28), enter the Lost Sanctum,
+observe the native first-visit scene, leave, save outside and fresh-reload.
+Control: convert `enhasa_thetimeegg_s1` (D3), whose paired native DS marker
+is zero, and check that the same gate remains closed. Ports 56060–56069.

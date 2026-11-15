@@ -3020,7 +3020,7 @@
     "203": 4,
     "204": 2
    },
-   "expected_output_sha256": "340699fbe1b624080ea028e3963afb61d1603ae3ecab0528bb5f2a7828be2a6b"
+   "expected_output_sha256": "9e1a5171ae8aff606bacd37097a3c29aadee65df0211921c3f1ea87588389f47"
   },
   {
    "id": "campaign-ds-to-snes-srm_side_quests1_s2",
@@ -3175,7 +3175,7 @@
     "203": 18,
     "204": 18
    },
-   "expected_output_sha256": "30829edb02b9d7b0ff175e7702e4563cee3fec4c08f4c373d6d260cf72a2f8ec"
+   "expected_output_sha256": "5ff7b782f2fb9836ecfbcbdbbd6a8fefb9ef18b3c8dfc046e28cc7d5a890783e"
   },
   {
    "id": "campaign-ds-to-snes-srm_lavos_s1",

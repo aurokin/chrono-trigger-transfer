@@ -1,0 +1,2655 @@
+{
+  "version": 1,
+  "date": "2026-11-15",
+  "agent": "PLAY-OWNER-1",
+  "status": "incomplete",
+  "branch": "t3/play-conversion-game",
+  "harness_and_return_commit": "db671e8a176009faae7b278344182f659f12a5f4",
+  "initial_conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+  "predecessor_evidence_commit": "a21e509c74c994c58088a01b37dae0b21d9465d3",
+  "scratch": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1",
+  "ports": [
+    56000,
+    56001,
+    56004
+  ],
+  "sessions": [
+    {
+      "name": "primary",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary",
+      "platform": "ds",
+      "port": 56000,
+      "input_sha256": "0074b0bd657256b642f9f9a015fb303bc56f77b9ecb5f3a474d587fc824c0ccd",
+      "boot_raw_passed": false,
+      "boot_differences": [
+        {
+          "name": "location_tertiary",
+          "actual_differences": [
+            {
+              "offset": 4,
+              "saved": 2,
+              "runtime": 3
+            }
+          ]
+        },
+        {
+          "name": "characters",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "jit_disabled": true,
+      "stopped": true
+    },
+    {
+      "name": "primary-retry",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary-retry",
+      "platform": "ds",
+      "port": 56000,
+      "input_sha256": "0074b0bd657256b642f9f9a015fb303bc56f77b9ecb5f3a474d587fc824c0ccd",
+      "boot_raw_passed": false,
+      "boot_differences": [
+        {
+          "name": "location_tertiary",
+          "actual_differences": [
+            {
+              "offset": 4,
+              "saved": 2,
+              "runtime": 3
+            }
+          ]
+        },
+        {
+          "name": "characters",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "jit_disabled": true,
+      "stopped": true
+    },
+    {
+      "name": "secondary",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/secondary",
+      "platform": "ds",
+      "port": 56001,
+      "input_sha256": "6eacb8b9fe69fbf3fc60add9f2c2ea534c09e215381218f3d50e45dd7c3cae2d",
+      "boot_raw_passed": false,
+      "boot_differences": [
+        {
+          "name": "location_tertiary",
+          "actual_differences": [
+            {
+              "offset": 4,
+              "saved": 2,
+              "runtime": 0
+            }
+          ]
+        },
+        {
+          "name": "characters",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "jit_disabled": true,
+      "stopped": true
+    },
+    {
+      "name": "primary-reload",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary-reload",
+      "platform": "ds",
+      "port": 56000,
+      "input_sha256": "758e97caaf3050c12de254ac47110447b91d1e0c2c0e04e0b3eb743f3ebfdeac",
+      "boot_raw_passed": false,
+      "boot_differences": [
+        {
+          "name": "characters",
+          "actual_differences": [
+            {
+              "offset": 7,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 26,
+              "saved": 153,
+              "runtime": 0
+            },
+            {
+              "offset": 27,
+              "saved": 119,
+              "runtime": 0
+            },
+            {
+              "offset": 94,
+              "saved": 104,
+              "runtime": 0
+            },
+            {
+              "offset": 95,
+              "saved": 85,
+              "runtime": 0
+            },
+            {
+              "offset": 103,
+              "saved": 134,
+              "runtime": 0
+            },
+            {
+              "offset": 122,
+              "saved": 146,
+              "runtime": 0
+            },
+            {
+              "offset": 123,
+              "saved": 23,
+              "runtime": 0
+            }
+          ]
+        }
+      ],
+      "jit_disabled": true,
+      "stopped": true
+    },
+    {
+      "name": "native-source",
+      "path": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/native-source",
+      "platform": "snes",
+      "port": 56004,
+      "input_sha256": "bc320e6097b079b0696a29b5574744b5626fba282d275741551b0e347a86bcb2",
+      "boot_raw_passed": false,
+      "boot_differences": [
+        {
+          "name": "location",
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 8,
+              "runtime": 3
+            },
+            {
+              "offset": 13,
+              "saved": 15,
+              "runtime": 9
+            },
+            {
+              "offset": 14,
+              "saved": 4,
+              "runtime": 2
+            }
+          ]
+        }
+      ],
+      "jit_disabled": false,
+      "stopped": true
+    }
+  ],
+  "menu_audit": {
+    "status": "partial",
+    "rows": [
+      {
+        "field": "party.active",
+        "source": [
+          "Marle",
+          "Frog",
+          "Ayla"
+        ],
+        "shown": [
+          "Marle",
+          "Frog",
+          "Ayla"
+        ],
+        "match": true,
+        "screenshots": [
+          0
+        ]
+      },
+      {
+        "field": "gold",
+        "source": 79996,
+        "shown": 79996,
+        "match": true,
+        "screenshots": [
+          0
+        ]
+      },
+      {
+        "field": "timer minutes",
+        "source": "18:08:49 (before elapsed play)",
+        "shown": "18:09",
+        "match": "elapsed time; minute display only",
+        "screenshots": [
+          0
+        ]
+      },
+      {
+        "field": "characters.Marle.level",
+        "source": 44,
+        "shown": 44,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.current_hp",
+        "source": 718,
+        "shown": 718,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.max_hp",
+        "source": 718,
+        "shown": 718,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.current_mp",
+        "source": 87,
+        "shown": 87,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.max_mp",
+        "source": 87,
+        "shown": 87,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.exp",
+        "source": 176674,
+        "shown": 176674,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.next_level_exp",
+        "source": 425,
+        "shown": 425,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_power",
+        "source": 14,
+        "shown": 14,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_stamina",
+        "source": 36,
+        "shown": 36,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_speed",
+        "source": 8,
+        "shown": 8,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_magic",
+        "source": 48,
+        "shown": 48,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_hit",
+        "source": 20,
+        "shown": 20,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_evade",
+        "source": 21,
+        "shown": 21,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_magdef",
+        "source": 91,
+        "shown": 91,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_attack",
+        "source": 80,
+        "shown": 80,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.stats.current_defense",
+        "source": 151,
+        "shown": 151,
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Marle.equipment",
+        "source": {
+          "weapon": 24,
+          "helmet": 145,
+          "armor": 106,
+          "accessory": 154
+        },
+        "shown": {
+          "weapon": "Sonic Bow",
+          "helmet": "Haste Helm",
+          "armor": "Zodiac Cape",
+          "accessory": "Schala\u2019s Amulet"
+        },
+        "match": true,
+        "screenshots": [
+          12
+        ]
+      },
+      {
+        "field": "characters.Frog.level",
+        "source": 44,
+        "shown": 44,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.current_hp",
+        "source": 992,
+        "shown": 992,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.max_hp",
+        "source": 992,
+        "shown": 992,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.current_mp",
+        "source": 82,
+        "shown": 82,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.max_mp",
+        "source": 82,
+        "shown": 82,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.exp",
+        "source": 166306,
+        "shown": 166306,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.next_level_exp",
+        "source": 8462,
+        "shown": 8462,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_power",
+        "source": 59,
+        "shown": 59,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_stamina",
+        "source": 76,
+        "shown": 76,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_speed",
+        "source": 11,
+        "shown": 11,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_magic",
+        "source": 32,
+        "shown": 32,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_hit",
+        "source": 21,
+        "shown": 21,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_evade",
+        "source": 26,
+        "shown": 26,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_magdef",
+        "source": 73,
+        "shown": 73,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_attack",
+        "source": 145,
+        "shown": 145,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.stats.current_defense",
+        "source": 188,
+        "shown": 188,
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Frog.equipment",
+        "source": {
+          "weapon": 64,
+          "helmet": 141,
+          "armor": 107,
+          "accessory": 160
+        },
+        "shown": {
+          "weapon": "Rune Blade",
+          "helmet": "Memory Cap",
+          "armor": "Nova Armor",
+          "accessory": "Silver Earring"
+        },
+        "match": true,
+        "screenshots": [
+          13
+        ]
+      },
+      {
+        "field": "characters.Ayla.level",
+        "source": 43,
+        "shown": 43,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.current_hp",
+        "source": 854,
+        "shown": 854,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.max_hp",
+        "source": 854,
+        "shown": 854,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.current_mp",
+        "source": 79,
+        "shown": 79,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.max_mp",
+        "source": 79,
+        "shown": 79,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.exp",
+        "source": 157251,
+        "shown": 157251,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.next_level_exp",
+        "source": 10244,
+        "shown": 10244,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_power",
+        "source": 73,
+        "shown": 73,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_stamina",
+        "source": 81,
+        "shown": 81,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_speed",
+        "source": 16,
+        "shown": 16,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_magic",
+        "source": 15,
+        "shown": 15,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_hit",
+        "source": 40,
+        "shown": 40,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_evade",
+        "source": 45,
+        "shown": 45,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_magdef",
+        "source": 64,
+        "shown": 64,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_attack",
+        "source": 170,
+        "shown": 170,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.stats.current_defense",
+        "source": 192,
+        "shown": 192,
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Ayla.equipment",
+        "source": {
+          "weapon": 69,
+          "helmet": 143,
+          "armor": 105,
+          "accessory": 155
+        },
+        "shown": {
+          "weapon": "Fist",
+          "helmet": "Vigilant\u2019s Hat",
+          "armor": "Aeonian Suit",
+          "accessory": "Speed Ring"
+        },
+        "match": true,
+        "screenshots": [
+          14
+        ]
+      },
+      {
+        "field": "characters.Lucca.level",
+        "source": 41,
+        "shown": 41,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.current_hp",
+        "source": 585,
+        "shown": 585,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.max_hp",
+        "source": 675,
+        "shown": 675,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.current_mp",
+        "source": 82,
+        "shown": 82,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.max_mp",
+        "source": 87,
+        "shown": 87,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.exp",
+        "source": 143315,
+        "shown": 143315,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.next_level_exp",
+        "source": 9640,
+        "shown": 9640,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_power",
+        "source": 13,
+        "shown": 13,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_stamina",
+        "source": 38,
+        "shown": 38,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_speed",
+        "source": 6,
+        "shown": 6,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_magic",
+        "source": 49,
+        "shown": 49,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_hit",
+        "source": 24,
+        "shown": 24,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_evade",
+        "source": 19,
+        "shown": 19,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_magdef",
+        "source": 74,
+        "shown": 74,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_attack",
+        "source": 89,
+        "shown": 89,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.stats.current_defense",
+        "source": 146,
+        "shown": 146,
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Lucca.equipment",
+        "source": {
+          "weapon": 39,
+          "helmet": 133,
+          "armor": 105,
+          "accessory": 164
+        },
+        "shown": {
+          "weapon": "Shockwave",
+          "helmet": "Aeonian Helm",
+          "armor": "Aeonian Suit",
+          "accessory": "Sight Scope"
+        },
+        "match": true,
+        "screenshots": [
+          15
+        ]
+      },
+      {
+        "field": "characters.Robo.level",
+        "source": 40,
+        "shown": 40,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.current_hp",
+        "source": 705,
+        "shown": 705,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.max_hp",
+        "source": 805,
+        "shown": 805,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.current_mp",
+        "source": 67,
+        "shown": 67,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.max_mp",
+        "source": 72,
+        "shown": 72,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.exp",
+        "source": 136531,
+        "shown": 136531,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.next_level_exp",
+        "source": 6200,
+        "shown": 6200,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_power",
+        "source": 69,
+        "shown": 69,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_stamina",
+        "source": 81,
+        "shown": 81,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_speed",
+        "source": 6,
+        "shown": 6,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_magic",
+        "source": 23,
+        "shown": 23,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_hit",
+        "source": 23,
+        "shown": 23,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_evade",
+        "source": 18,
+        "shown": 18,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_magdef",
+        "source": 51,
+        "shown": 51,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_attack",
+        "source": 158,
+        "shown": 158,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.stats.current_defense",
+        "source": 189,
+        "shown": 189,
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "characters.Robo.equipment",
+        "source": {
+          "weapon": 54,
+          "helmet": 133,
+          "armor": 105,
+          "accessory": 152
+        },
+        "shown": {
+          "weapon": "Kaiser Arm",
+          "helmet": "Aeonian Helm",
+          "armor": "Aeonian Suit",
+          "accessory": "Guardian Bangle"
+        },
+        "match": true,
+        "screenshots": [
+          16
+        ]
+      },
+      {
+        "field": "inventory.189",
+        "source": {
+          "snes_id": 189,
+          "count": 10
+        },
+        "shown": {
+          "label": "Potion",
+          "count": 10
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.190",
+        "source": {
+          "snes_id": 190,
+          "count": 32
+        },
+        "shown": {
+          "label": "Mid-Potion",
+          "count": 32
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.191",
+        "source": {
+          "snes_id": 191,
+          "count": 1
+        },
+        "shown": {
+          "label": "Hi-Potion",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.193",
+        "source": {
+          "snes_id": 193,
+          "count": 27
+        },
+        "shown": {
+          "label": "Mid-Ether",
+          "count": 27
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.194",
+        "source": {
+          "snes_id": 194,
+          "count": 10
+        },
+        "shown": {
+          "label": "Hi-Ether",
+          "count": 10
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.195",
+        "source": {
+          "snes_id": 195,
+          "count": 9
+        },
+        "shown": {
+          "label": "Elixir",
+          "count": 9
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.196",
+        "source": {
+          "snes_id": 196,
+          "count": 9
+        },
+        "shown": {
+          "label": "Turbo Ether",
+          "count": 9
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.197",
+        "source": {
+          "snes_id": 197,
+          "count": 5
+        },
+        "shown": {
+          "label": "Megalixir",
+          "count": 5
+        },
+        "match": true,
+        "screenshots": [
+          1
+        ]
+      },
+      {
+        "field": "inventory.198",
+        "source": {
+          "snes_id": 198,
+          "count": 20
+        },
+        "shown": {
+          "label": "Panacea",
+          "count": 20
+        },
+        "match": true,
+        "screenshots": [
+          2
+        ]
+      },
+      {
+        "field": "inventory.199",
+        "source": {
+          "snes_id": 199,
+          "count": 3
+        },
+        "shown": {
+          "label": "Athenian Water",
+          "count": 3
+        },
+        "match": true,
+        "screenshots": [
+          2
+        ]
+      },
+      {
+        "field": "inventory.200",
+        "source": {
+          "snes_id": 200,
+          "count": 14
+        },
+        "shown": {
+          "label": "Shelter",
+          "count": 14
+        },
+        "match": true,
+        "screenshots": [
+          2
+        ]
+      },
+      {
+        "field": "inventory.202",
+        "source": {
+          "snes_id": 202,
+          "count": 19
+        },
+        "shown": {
+          "label": "Lapis",
+          "count": 19
+        },
+        "match": true,
+        "screenshots": [
+          2
+        ]
+      },
+      {
+        "field": "inventory.203",
+        "source": {
+          "snes_id": 203,
+          "count": 6
+        },
+        "shown": {
+          "label": "Barrier Sphere",
+          "count": 6
+        },
+        "match": true,
+        "screenshots": [
+          9
+        ]
+      },
+      {
+        "field": "inventory.204",
+        "source": {
+          "snes_id": 204,
+          "count": 3
+        },
+        "shown": {
+          "label": "Shield Sphere",
+          "count": 3
+        },
+        "match": true,
+        "screenshots": [
+          9
+        ]
+      },
+      {
+        "field": "inventory.207",
+        "source": {
+          "snes_id": 207,
+          "count": 4
+        },
+        "shown": {
+          "label": "Speed Capsule",
+          "count": 4
+        },
+        "match": true,
+        "screenshots": [
+          9
+        ]
+      },
+      {
+        "field": "inventory.16",
+        "source": {
+          "snes_id": 16,
+          "count": 1
+        },
+        "shown": {
+          "label": "Slasher",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          3
+        ]
+      },
+      {
+        "field": "inventory.61",
+        "source": {
+          "snes_id": 61,
+          "count": 1
+        },
+        "shown": {
+          "label": "Masamune",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          3
+        ]
+      },
+      {
+        "field": "inventory.133",
+        "source": {
+          "snes_id": 133,
+          "count": 4
+        },
+        "shown": {
+          "label": "Aeonian Helm",
+          "count": 4
+        },
+        "match": true,
+        "screenshots": [
+          4
+        ]
+      },
+      {
+        "field": "inventory.140",
+        "source": {
+          "snes_id": 140,
+          "count": 1
+        },
+        "shown": {
+          "label": "Clarity Cap",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          4
+        ]
+      },
+      {
+        "field": "inventory.105",
+        "source": {
+          "snes_id": 105,
+          "count": 2
+        },
+        "shown": {
+          "label": "Aeonian Suit",
+          "count": 2
+        },
+        "match": true,
+        "screenshots": [
+          5
+        ]
+      },
+      {
+        "field": "inventory.177",
+        "source": {
+          "snes_id": 177,
+          "count": 1
+        },
+        "shown": {
+          "label": "White Gemstone",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.149",
+        "source": {
+          "snes_id": 149,
+          "count": 1
+        },
+        "shown": {
+          "label": "Headband",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.150",
+        "source": {
+          "snes_id": 150,
+          "count": 1
+        },
+        "shown": {
+          "label": "Ribbon",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.151",
+        "source": {
+          "snes_id": 151,
+          "count": 1
+        },
+        "shown": {
+          "label": "Power Glove",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.153",
+        "source": {
+          "snes_id": 153,
+          "count": 3
+        },
+        "shown": {
+          "label": "Magic Scarf",
+          "count": 3
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.166",
+        "source": {
+          "snes_id": 166,
+          "count": 1
+        },
+        "shown": {
+          "label": "Rage Band",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.171",
+        "source": {
+          "snes_id": 171,
+          "count": 1
+        },
+        "shown": {
+          "label": "Berserker Ring",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.172",
+        "source": {
+          "snes_id": 172,
+          "count": 1
+        },
+        "shown": {
+          "label": "Power Scarf",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          6
+        ]
+      },
+      {
+        "field": "inventory.173",
+        "source": {
+          "snes_id": 173,
+          "count": 1
+        },
+        "shown": {
+          "label": "Speed Belt",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          11
+        ]
+      },
+      {
+        "field": "inventory.179",
+        "source": {
+          "snes_id": 179,
+          "count": 1
+        },
+        "shown": {
+          "label": "Hero's Badge",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          11
+        ]
+      },
+      {
+        "field": "inventory.180",
+        "source": {
+          "snes_id": 180,
+          "count": 1
+        },
+        "shown": {
+          "label": "Muscle Ring",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          11
+        ]
+      },
+      {
+        "field": "inventory.182",
+        "source": {
+          "snes_id": 182,
+          "count": 1
+        },
+        "shown": {
+          "label": "Magic Crest",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          11
+        ]
+      },
+      {
+        "field": "inventory.183",
+        "source": {
+          "snes_id": 183,
+          "count": 1
+        },
+        "shown": {
+          "label": "Power Crest",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          11
+        ]
+      },
+      {
+        "field": "keys.208",
+        "source": {
+          "snes_id": 208,
+          "count": 8
+        },
+        "shown": {
+          "label": "Petal",
+          "count": 8
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.209",
+        "source": {
+          "snes_id": 209,
+          "count": 8
+        },
+        "shown": {
+          "label": "Fang",
+          "count": 8
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.210",
+        "source": {
+          "snes_id": 210,
+          "count": 3
+        },
+        "shown": {
+          "label": "Horn",
+          "count": 3
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.211",
+        "source": {
+          "snes_id": 211,
+          "count": 8
+        },
+        "shown": {
+          "label": "Feather",
+          "count": 8
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.213",
+        "source": {
+          "snes_id": 213,
+          "count": 1
+        },
+        "shown": {
+          "label": "Jetbike Key",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.214",
+        "source": {
+          "snes_id": 214,
+          "count": 1
+        },
+        "shown": {
+          "label": "Pendant",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.215",
+        "source": {
+          "snes_id": 215,
+          "count": 1
+        },
+        "shown": {
+          "label": "Gate Key",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.217",
+        "source": {
+          "snes_id": 217,
+          "count": 1
+        },
+        "shown": {
+          "label": "Chrono Trigger",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          7
+        ]
+      },
+      {
+        "field": "keys.221",
+        "source": {
+          "snes_id": 221,
+          "count": 1
+        },
+        "shown": {
+          "label": "Race Recorder",
+          "count": 1
+        },
+        "match": true,
+        "screenshots": [
+          10
+        ]
+      }
+    ],
+    "not_verified": [
+      "Crono and Magus unavailable in menus",
+      "all learned techs and MP costs",
+      "native source config compared with DS config",
+      "reserve ordering against raw roster decoded beyond visible members"
+    ],
+    "settings_shown": {
+      "game_mode": "DS",
+      "battle_mode": "ACTIVE",
+      "battle_speed": 5,
+      "battle_message_speed": 5,
+      "battle_cursor_memory": "ACTIONS",
+      "status_bars": "OFF",
+      "control_scheme": "DEFAULT",
+      "movement": "RUN",
+      "shortcut_assignments": "DEFAULT",
+      "menu_cursor_memory": "OFF",
+      "movies": "ON",
+      "window_design": 1
+    },
+    "settings_screenshot": 25,
+    "settings_comparison": [
+      {
+        "field": "battle_mode",
+        "source": "Active",
+        "shown": "Active",
+        "match": true,
+        "native_screenshot": 5,
+        "converted_screenshot": 25
+      },
+      {
+        "field": "battle_speed",
+        "source": 1,
+        "shown": 5,
+        "match": false,
+        "native_screenshot": 4,
+        "converted_screenshot": 25
+      },
+      {
+        "field": "battle_message_speed",
+        "source": 1,
+        "shown": 5,
+        "match": false,
+        "native_screenshot": 4,
+        "converted_screenshot": 25
+      },
+      {
+        "field": "menu_cursor_memory",
+        "source": "Save Menu Cursor on",
+        "shown": "Menu Cursor Memory off",
+        "match": false,
+        "native_screenshot": 6,
+        "converted_screenshot": 25
+      }
+    ]
+  },
+  "route": {
+    "primary": "D4 throughout. Left 1C2 save room, won lift battle with Cat Attack and Ice Water, traversed lower lift/teleports; original attempt KO in 13F. Retry reproduced lift win, escaped later encounters, reached two Nus 13B, bought Mid-Potion and sold Potion, took Nu Escape to 1C1, boarded Epoch, warped 12000 BC to 1000 AD, flew to (53,34), landed and saved.",
+    "secondary": "Booted earliest-template lineage; replayed menu/battle inputs; battle diverged, Frog and Ayla KO, then party wipe. No new save, shop/inn or story step. Menu screenshots during replay were not retained, so secondary audit is unverified.",
+    "primary_win_evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary-retry/screenshots/0027-game-261115-151904.png",
+    "shop": {
+      "before_gold": 81596,
+      "bought": {
+        "item": "Mid-Potion",
+        "before": 32,
+        "after": 33,
+        "cost": 100
+      },
+      "sold": {
+        "item": "Potion",
+        "before": 10,
+        "after": 9,
+        "gain": 5
+      },
+      "after_gold": 81501
+    },
+    "single_tech_observed": "Cat Attack, MP 79 to 76",
+    "dual_tech_observed": "Ice Water, Marle 87 to 85 and Frog 82 to 80"
+  },
+  "checkpoints": [
+    {
+      "label": "omen-exit-d4",
+      "frozen": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary-retry/frozen/omen-exit-d4.sav",
+      "sha256": "758e97caaf3050c12de254ac47110447b91d1e0c2c0e04e0b3eb743f3ebfdeac",
+      "return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/omen-exit-d4-return.srm",
+      "return_sha256": "1fbfa341148ea2c27190a5143b016dc4447e4acaae8c0d3f9417872f3a6c9e87",
+      "return_exit": 0,
+      "losses": [],
+      "sidecar_in": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/snes-to-ds-owner.sav.saveconv.sidecar.json",
+      "previous_return": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner/snes-to-ds-owner-checkpoint-return.srm",
+      "byte_differences": 78,
+      "canonical_differences": [
+        {
+          "field": ".characters.Ayla.current_hp",
+          "before": 854,
+          "after": 214,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Ayla.current_mp",
+          "before": 79,
+          "after": 69,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Ayla.exp",
+          "before": 157251,
+          "after": 158939,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Ayla.next_level_exp",
+          "before": 10244,
+          "after": 8556,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Ayla.next_tech_tp",
+          "before": 595,
+          "after": 523,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Ayla.total_tp",
+          "before": 2354,
+          "after": 2426,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Crono.exp",
+          "before": 161548,
+          "after": 162814,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Crono.next_level_exp",
+          "before": 4213,
+          "after": 2947,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Frog.current_mp",
+          "before": 82,
+          "after": 80,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Frog.exp",
+          "before": 166306,
+          "after": 167994,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Frog.next_level_exp",
+          "before": 8462,
+          "after": 6774,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Lucca.exp",
+          "before": 143315,
+          "after": 144581,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Lucca.next_level_exp",
+          "before": 9640,
+          "after": 8374,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.base_max_hp",
+          "before": 718,
+          "after": 736,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.current_hp",
+          "before": 718,
+          "after": 359,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.current_mp",
+          "before": 87,
+          "after": 66,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.exp",
+          "before": 176674,
+          "after": 178362,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.level",
+          "before": 44,
+          "after": 45,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.max_hp",
+          "before": 718,
+          "after": 736,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.max_mp",
+          "before": 87,
+          "after": 88,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.next_level_exp",
+          "before": 425,
+          "after": 10237,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.base_hit",
+          "before": 20,
+          "after": 21,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.base_magdef",
+          "before": 81,
+          "after": 83,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.base_magic",
+          "before": 48,
+          "after": 49,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.base_power",
+          "before": 14,
+          "after": 15,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.current_hit",
+          "before": 20,
+          "after": 21,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.current_magdef",
+          "before": 91,
+          "after": 93,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.current_magic",
+          "before": 48,
+          "after": 49,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Marle.stats.current_power",
+          "before": 14,
+          "after": 15,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Robo.exp",
+          "before": 136531,
+          "after": 137797,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".characters.Robo.next_level_exp",
+          "before": 6200,
+          "after": 4934,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".inventory.native_items",
+          "before": [
+            {
+              "snes_id": 189,
+              "count": 10
+            },
+            {
+              "snes_id": 190,
+              "count": 32
+            },
+            {
+              "snes_id": 191,
+              "count": 1
+            },
+            {
+              "snes_id": 193,
+              "count": 27
+            },
+            {
+              "snes_id": 194,
+              "count": 10
+            },
+            {
+              "snes_id": 195,
+              "count": 9
+            },
+            {
+              "snes_id": 196,
+              "count": 9
+            },
+            {
+              "snes_id": 197,
+              "count": 5
+            },
+            {
+              "snes_id": 198,
+              "count": 20
+            },
+            {
+              "snes_id": 199,
+              "count": 3
+            },
+            {
+              "snes_id": 200,
+              "count": 14
+            },
+            {
+              "snes_id": 202,
+              "count": 19
+            },
+            {
+              "snes_id": 203,
+              "count": 6
+            },
+            {
+              "snes_id": 204,
+              "count": 3
+            },
+            {
+              "snes_id": 208,
+              "count": 8
+            },
+            {
+              "snes_id": 209,
+              "count": 8
+            },
+            {
+              "snes_id": 210,
+              "count": 3
+            },
+            {
+              "snes_id": 211,
+              "count": 8
+            },
+            {
+              "snes_id": 213,
+              "count": 1
+            },
+            {
+              "snes_id": 214,
+              "count": 1
+            },
+            {
+              "snes_id": 215,
+              "count": 1
+            },
+            {
+              "snes_id": 217,
+              "count": 1
+            },
+            {
+              "snes_id": 221,
+              "count": 1
+            },
+            {
+              "snes_id": 16,
+              "count": 1
+            },
+            {
+              "snes_id": 61,
+              "count": 1
+            },
+            {
+              "snes_id": 105,
+              "count": 2
+            },
+            {
+              "snes_id": 133,
+              "count": 4
+            },
+            {
+              "snes_id": 140,
+              "count": 1
+            },
+            {
+              "snes_id": 177,
+              "count": 1
+            },
+            {
+              "snes_id": 149,
+              "count": 1
+            },
+            {
+              "snes_id": 150,
+              "count": 1
+            },
+            {
+              "snes_id": 151,
+              "count": 1
+            },
+            {
+              "snes_id": 153,
+              "count": 3
+            },
+            {
+              "snes_id": 166,
+              "count": 1
+            },
+            {
+              "snes_id": 171,
+              "count": 1
+            },
+            {
+              "snes_id": 172,
+              "count": 1
+            },
+            {
+              "snes_id": 173,
+              "count": 1
+            },
+            {
+              "snes_id": 179,
+              "count": 1
+            },
+            {
+              "snes_id": 180,
+              "count": 1
+            },
+            {
+              "snes_id": 182,
+              "count": 1
+            },
+            {
+              "snes_id": 183,
+              "count": 1
+            },
+            {
+              "snes_id": 207,
+              "count": 4
+            }
+          ],
+          "after": [
+            {
+              "snes_id": 189,
+              "count": 9
+            },
+            {
+              "snes_id": 190,
+              "count": 33
+            },
+            {
+              "snes_id": 191,
+              "count": 1
+            },
+            {
+              "snes_id": 193,
+              "count": 27
+            },
+            {
+              "snes_id": 194,
+              "count": 10
+            },
+            {
+              "snes_id": 195,
+              "count": 9
+            },
+            {
+              "snes_id": 196,
+              "count": 9
+            },
+            {
+              "snes_id": 197,
+              "count": 5
+            },
+            {
+              "snes_id": 198,
+              "count": 20
+            },
+            {
+              "snes_id": 199,
+              "count": 3
+            },
+            {
+              "snes_id": 200,
+              "count": 14
+            },
+            {
+              "snes_id": 202,
+              "count": 19
+            },
+            {
+              "snes_id": 203,
+              "count": 6
+            },
+            {
+              "snes_id": 204,
+              "count": 3
+            },
+            {
+              "snes_id": 208,
+              "count": 8
+            },
+            {
+              "snes_id": 209,
+              "count": 8
+            },
+            {
+              "snes_id": 210,
+              "count": 3
+            },
+            {
+              "snes_id": 211,
+              "count": 8
+            },
+            {
+              "snes_id": 213,
+              "count": 1
+            },
+            {
+              "snes_id": 214,
+              "count": 1
+            },
+            {
+              "snes_id": 215,
+              "count": 1
+            },
+            {
+              "snes_id": 217,
+              "count": 1
+            },
+            {
+              "snes_id": 221,
+              "count": 1
+            },
+            {
+              "snes_id": 16,
+              "count": 1
+            },
+            {
+              "snes_id": 61,
+              "count": 1
+            },
+            {
+              "snes_id": 105,
+              "count": 2
+            },
+            {
+              "snes_id": 133,
+              "count": 4
+            },
+            {
+              "snes_id": 140,
+              "count": 1
+            },
+            {
+              "snes_id": 177,
+              "count": 1
+            },
+            {
+              "snes_id": 149,
+              "count": 1
+            },
+            {
+              "snes_id": 150,
+              "count": 1
+            },
+            {
+              "snes_id": 151,
+              "count": 1
+            },
+            {
+              "snes_id": 153,
+              "count": 3
+            },
+            {
+              "snes_id": 166,
+              "count": 1
+            },
+            {
+              "snes_id": 171,
+              "count": 1
+            },
+            {
+              "snes_id": 172,
+              "count": 1
+            },
+            {
+              "snes_id": 173,
+              "count": 1
+            },
+            {
+              "snes_id": 179,
+              "count": 1
+            },
+            {
+              "snes_id": 180,
+              "count": 1
+            },
+            {
+              "snes_id": 182,
+              "count": 1
+            },
+            {
+              "snes_id": 183,
+              "count": 1
+            },
+            {
+              "snes_id": 207,
+              "count": 4
+            }
+          ],
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".progress.position.x",
+          "before": 3,
+          "after": 53,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".progress.position.y",
+          "before": 9,
+          "after": 34,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".progress.timer.seconds",
+          "before": 65367,
+          "after": 65873,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".progress.world.map_id",
+          "before": 450,
+          "after": 496,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        },
+        {
+          "field": ".resources.gold",
+          "before": 79996,
+          "after": 81501,
+          "classification": "player variance: observed battles, level gain, damage/MP use, shop, movement and elapsed time; identical-input native continuation not verified"
+        }
+      ],
+      "native_same_counter": "owner_snes_s1",
+      "native_events_diff": [
+        {
+          "offset": 115,
+          "source": 16,
+          "played": 17,
+          "classification": "UNEXPLAINED"
+        },
+        {
+          "offset": 423,
+          "source": 0,
+          "played": 4,
+          "classification": "UNEXPLAINED"
+        },
+        {
+          "offset": 463,
+          "source": 128,
+          "played": 0,
+          "classification": "UNEXPLAINED"
+        }
+      ],
+      "counter": "0xd4",
+      "other_slots_unchanged": [
+        true,
+        true
+      ],
+      "byte_diff_evidence": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/omen-exit-d4-byte-diff.json",
+      "differing_offsets": [
+        256,
+        257,
+        531,
+        532,
+        555,
+        556,
+        595,
+        596,
+        597,
+        599,
+        601,
+        603,
+        606,
+        607,
+        609,
+        610,
+        611,
+        612,
+        635,
+        636,
+        646,
+        649,
+        650,
+        652,
+        655,
+        691,
+        692,
+        715,
+        716,
+        771,
+        772,
+        795,
+        796,
+        839,
+        851,
+        852,
+        875,
+        876,
+        915,
+        916,
+        919,
+        931,
+        932,
+        934,
+        955,
+        956,
+        957,
+        1504,
+        1505,
+        1508,
+        1509,
+        1510,
+        1523,
+        1525,
+        1526,
+        1527,
+        1528,
+        1529,
+        1530,
+        1531,
+        1532,
+        1533,
+        1535,
+        1536,
+        1537,
+        1654,
+        1962,
+        2002,
+        2051,
+        2052,
+        2053,
+        2054,
+        2055,
+        2056,
+        2057,
+        2068,
+        8176,
+        8177
+      ]
+    }
+  ],
+  "fresh_reload": {
+    "session": "primary-reload",
+    "raw_passed": false,
+    "qualification": "All regions exact except eight documented load-zeroed character offsets 7,26,27,94,95,103,122,123; field screenshot inspected.",
+    "comparison": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary-reload/comparisons/boot-0-vs-758e97caaf30-slot1.json"
+  },
+  "findings": [
+    {
+      "id": "owner1-events-unclassified",
+      "severity": "validation gap",
+      "status": "unexplained; no converter defect established",
+      "description": "Three event-byte changes after play versus native owner_snes_s1 remain unclassified. Native matched-action control and ROM writers were not checked.",
+      "differences": [
+        {
+          "offset": 115,
+          "source": 16,
+          "played": 17,
+          "classification": "UNEXPLAINED"
+        },
+        {
+          "offset": 423,
+          "source": 0,
+          "played": 4,
+          "classification": "UNEXPLAINED"
+        },
+        {
+          "offset": 463,
+          "source": 128,
+          "played": 0,
+          "classification": "UNEXPLAINED"
+        }
+      ]
+    },
+    {
+      "id": "owner1-fight-over-is-not-win",
+      "severity": "test harness limitation",
+      "description": "scripts/play.py fight returned result over after a party wipe. It checks battle flag clear, not victory. Reproduction: primary actions from frame 16867; fight --max-presses 250 returned over/133 presses; screenshots 0061 show KO and 0062 show title. Secondary also returned over after KO. No converter code changed.",
+      "evidence": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary/screenshots/0061-game-261115-150050.png",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary/screenshots/0062-game-261115-150135.png"
+      ]
+    },
+    {
+      "id": "owner1-config-diff",
+      "severity": "observed menu mismatch",
+      "description": "Original SNES speed/message speed 1 and menu cursor saved; owner-template DS speed/message speed 5 and menu cursor off. Active mode matches. Config transport was not qualified; this is not established as a converter defect.",
+      "evidence": [
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/native-source/screenshots/0004-game-261115-150718.png",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/native-source/screenshots/0006-game-261115-150753.png",
+        "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-owner1/primary/screenshots/0025-game-261115-144649.png"
+      ]
+    }
+  ],
+  "not_verified": [
+    "Crono revival D5",
+    "one side quest to reward",
+    "triple tech use",
+    "inn",
+    "Spekkio and Gaspar",
+    "all learned techs and MP costs",
+    "complete config audit",
+    "secondary gear/tech/bag/key screenshots, shop/inn, story step and checkpoint",
+    "at least three primary checkpoints and each story-counter change",
+    "matched-action native battle/route control",
+    "SNES boot of played return",
+    "classification of three event residuals"
+  ],
+  "checks": {
+    "t0_exit": 0,
+    "private": "4627 passed, 5 skipped, 100% coverage",
+    "public": "3318 passed, 1314 skipped, 100% coverage",
+    "log": "/tmp/play-owner1-t0-final.txt",
+    "release_check": "not required; no converter code changed"
+  },
+  "final_statuses": {
+    "primary": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "primary-retry": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "secondary": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "native-source": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "primary-reload": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    }
+  }
+}

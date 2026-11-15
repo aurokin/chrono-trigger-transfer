@@ -51,6 +51,7 @@ and dated evidence have separate homes.
 - [M17 review fixes](implementation/m17-review-fixes.md): confirmed findings, regressions and reproduction outcomes.
 - [M18 late play](implementation/m18-late-play-validation.md): the late pairs smoked and played after conversion.
 - [M43 owner saves](implementation/m43-owner-validation.md): initial load/save/reload and round trips; story routes remain open.
+- [M43 OWNER-1 continuation](implementation/m43-owner1-validation.md): inspected menus, Black Omen escape and played D4 checkpoint; revival/side quest incomplete.
 - [M18 native replay](implementation/m18-native-replay-validation.md): identical-input segments for #5, #6, #7 and #9; full-route replay remains unverified.
 - [M18 matched-party full replay](implementation/m18-full-replay-validation.md): all four routes remain incomplete; retained checkpoints, synchronization and unresolved differences.
 - [Time Egg divergence](implementation/time-egg-divergence-validation.md): party-controlled Gaspar replay, award predicates, native recovery and both conversion directions.

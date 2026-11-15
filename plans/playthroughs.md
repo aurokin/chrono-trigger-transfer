@@ -859,3 +859,16 @@ the original native DS completed locals13/15/255 still refuse. No gate widened.
 All76 prefix members and userdata state restored; owned processes/sessions stopped,
 Steam still OFFLINE/Cloud ON. Stage limits, commands and proofs:
 `data/steam_e2e_fix.json`, `docs/implementation/steam-e2e-fix-validation.md`.
+
+## M43 Real saves and continuous play (November 15, 2026)
+
+Common pass rule applies. Each agent records sessions under
+`local-data/runtime-probe/audit-20261115/<name>/` and results in `data/playthrough_results.json`.
+
+| # | Source | Direction | Play | Pass |
+|---|---|---|---|---|
+| OWNER-1 | `owner_snes_s1` (`D4`) | SNES → DS, onto `owner_ds_s1`'s file and onto the earliest DS template | Load, check party, gear, techs, bag and keys in the menus against the source, fight battles, advance the story at least through Crono's revival (`D5`) and one side quest, save, fresh-reload, convert back | Menus match the source; story continues natively; the return differs from a native SNES continuation only in classified residuals |
+| OWNER-2 | `owner_ds_s1` (`15`) | DS → SNES, onto `owner_snes_s1`'s file and onto the earliest SNES template | Same checks; play through the Cathedral and the Queen's rescue to the trial (`2D`), save, fresh-reload, convert back | Same |
+| LONG-DS | SNES native `6C` (`hilt69` lineage) | SNES → DS | One continuous DS playthrough of the converted save from `6C` to the final battle and the ending, main story only, saving at each corpus counter; every save converts back | No stall, wrong branch, missing item/key, repeated scene or soft lock anywhere; each save's return has no new loss |
+| LONG-SNES | DS native `mel6C` | DS → SNES | The same, on SNES | Same |
+| DSONLY-1 | `srm_side_quests2_s1` (`D5`) | SNES → DS onto a DS template with no DS-only progress, and onto one with Arena/Sanctum/Vortex progress | Open the Lost Sanctum, play its first quests; enter a Dimensional Vortex if reachable; visit the Arena; save, reload, convert back and forth | DS-only content starts cleanly on the fresh template and continues the template's on the used one, with no corruption; what the report says is kept from the template is what the game shows |

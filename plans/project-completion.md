@@ -1,6 +1,6 @@
 # Completion milestones
 
-Updated October 26, 2026. [Process](process.md) · [Handoff](handoff.md) ·
+Updated November 15, 2026. [Process](process.md) · [Handoff](handoff.md) ·
 [Status](../docs/overview/project-status.md) · [Task board](task-board.yaml)
 
 The target is ordinary SNES ↔ DS continuation of the shared campaign, from the
@@ -435,6 +435,30 @@ Briefs: `local-data/runtime-probe/versions-20261025/brief-*.md`. Owner-provided 
   Converted Japanese dialogue/200G, a forest battle (+6 EXP/+2 TP), native save
   and fresh reload pass with exact names and captured state; recorded in
   [M36 validation](../docs/implementation/japanese-sfc-validation.md).
+
+## 1.1.1 round (opened November 15, 2026)
+
+A whole-project audit after 1.1.0 (four independent reads, serious claims checked in code)
+found five defects and two validation gaps. Briefs: `local-data/runtime-probe/audit-20261115/`.
+
+- [ ] **M42 DS-only state on unusual returns.** (a) DS-only gear unequipped for SNES is lost
+  when the slot is re-equipped on SNES and the return goes onto a DS save that does not wear
+  it; (b) it duplicates when the return goes onto another save of the same playthrough;
+  (c) a DS save located on a DS-only map converts to SNES without complaint; (d) eight USA
+  naming-screen symbols are missing from the SNES name table; (e) DS play time above the SNES
+  limit refuses although the guide says it clamps; (f) DS-only history is missing from
+  `losses`, items are named by ID, and refusals hide the root cause.
+- [ ] **M43 Real saves and continuous play.** The owner's two saves load and play after
+  conversion in both directions; one converted save per direction plays continuously from
+  `6C` to the ending; DS-only content opens from a SNES-origin `D5` save on a fresh and on a
+  used DS template. Questions in [playthroughs.md](playthroughs.md).
+- [ ] **M44 CLI parity with the page.** Existing outputs are refused without `--force`; the
+  CLI says whether a restoration file was used or not found; a detected-direction command,
+  default source slot and output name; a readable summary instead of plan JSON; refusals lead
+  with the cause and the fix; research commands leave the main help. Page follow-up by the
+  designer (version preselect, the USA/Europe DS question, loss wording).
+- [ ] **M45 Repo cleanup.** Stale release statements corrected; T0 and leak-scan scripts in
+  the repo; `*.exe` and similar ignored; a release checklist; dead registry scaffold removed.
 
 ## Later: more versions
 

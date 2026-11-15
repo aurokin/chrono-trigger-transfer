@@ -24,7 +24,7 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
   the JP build restores language per slot (`0x2208`, template-owned).
 - **Browser page** (M31, `web/`, design by Claude Opus 5.5 high, engine by GPT-6.1-Sol):
   live at <https://chrono-trigger-save-transport.vercel.app> (public, user OK), redeployed
-  Oct 25 with M32/M34/M35 (live check: Chromium and Firefox match CLI bytes). Redeploy steps
+  Nov 15 with 1.1.0 (live check: Chromium and Firefox match CLI bytes). Redeploy steps
   in `docs/implementation/web-page.md`; deploy folder `~/workspace/chrono-trigger-save-transport-deploy`
   (outside git; keep the Vercel project disconnected from Git).
 - Owner assets: European DS, Japanese DS, Japanese SFC (and sample ROM), PlayStation FF
@@ -56,8 +56,9 @@ Updated October 27, 2026. Overwrite each session; keep under 80 lines. Older: [a
    `steam-late2-validation.md`). M38, M39, M41 closed. Open: M40 online Cloud/Windows/Deck
    import (after the owner's Control work). **1.1.0 released Oct 28**: tag `v1.1.0` on
    `e8bcdbb` (CI 40722714690 green on `7b2969f`; later commits docs only), GitHub release with
-   wheel/sdist. Page redeploy pending a `secrets-bootstrap` (stale Proton Pass session).
-3. Browser page: design rounds 1–6 and engine rounds 1–4 live (wheel sha256 3ec2ab08…).
+   wheel/sdist. Page redeployed Nov 15 with 1.1.0 (wheel f0663de5…; footer 1.1.0); live checks
+   pass (forward/reverse and Japanese SFC flows match CLI bytes).
+3. Browser page: design rounds 1–7 and engine rounds 1–4 live.
    Structured version signals; a DS → SNES destination with names unreadable in the chosen
    `--snes-version` is refused in CLI and browser. Redeploy after any change to src/ or web/.
 

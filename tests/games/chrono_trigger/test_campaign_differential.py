@@ -73,8 +73,8 @@ _REFUSED = {
     "enhasa_finalbattle_s1": "loss-free player transfer",
     "enhasa_finalbattle_s3": "loss-free player transfer",
 }
-# DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166) bytes the planner derives.
-_DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166)
+# DS join (0xD5A, 0xD5B, 0x20AE, 0x20AC) and era (0x2138, 0x2166, 0x423) bytes the planner derives.
+_DS_DERIVED = (0xD5A, 0xD5B, 0x20AE, 0x20AC, 0x2138, 0x2166, 0x423)
 _MAGIC = 0x1E0
 _DS_KEYS = slice(0xBB4, 0xBB4 + 45 * 4)  # key list: ID u16, count, flags
 type _Template = Literal["earliest", "latest"]
@@ -579,3 +579,11 @@ def test_third_eye_evade_follows_each_platforms_cap() -> None:
     ayla_block = snes.CHARACTER_BLOCK_OFFSET + index * snes.CHARACTER_BLOCK_SIZE
     assert snes_slot[ayla_block + _SNES_CURRENT + 5] == 102
 
+
+
+@pytest.mark.parametrize(("name", "save"), _NATIVE_DS, ids=[name for name, _ in _NATIVE_DS])
+def test_ds_gate_rule_matches_every_native_corpus_save(name: str, save: CorpusSave) -> None:
+    native = save.slot_bytes(_file(save))
+    source = extract_story_record(native, "ds-raw")
+    derived = ds_derived_bytes(source, bytes(len(native)))
+    assert derived[0x423] & 0x0A == native[0x423] & 0x0A, name

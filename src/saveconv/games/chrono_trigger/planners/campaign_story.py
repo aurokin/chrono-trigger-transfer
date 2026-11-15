@@ -26,6 +26,7 @@ from saveconv.core.plans.conversion_plan import (
     BlockedFieldGroup,
     ConversionPlan,
     PatchWrite,
+    PlanAssumption,
     PlanIssue,
     PlanLoss,
     PreservedTargetFeature,
@@ -143,6 +144,8 @@ _BLACKBIRD_WINDOW: Final[range] = range(0xCF, 0xD2)
 # bits 0x1FA&09. No SNES script reads or writes them. They stay the template's in both
 # directions, except that a proven New Game+ source initializes a first-cycle DS target's
 # 0x1FB and cycle regions (ds_cycle), before bound sidecar history is restored.
+# Without captured history, bits 0A are derived from the Black Omen emergence flag
+# (event 0CC&02); native saves and a played D3 transition qualify it (M42).
 DS_ONLY_EVENT_BITS: Final[dict[int, int]] = {
     **dict.fromkeys(range(0x021, 0x02C), 0xFF),
     0x1FA: 0x09,
@@ -179,7 +182,8 @@ RULE: Final[str] = (
     "Campaign story transport: the events, locations, roster, joined mask and "
     "key items of the source world or save-point save replace the template's; excluded "
     "events and DS-only history stay template-owned except qualified New Game+ cycle "
-    "initialization; DS join, era, world and tech-registry bytes are derived."
+    "initialization and the Black Omen event 0CC&02 -> 1FB&0A unlock derivation; DS join, era, "
+    "world and tech-registry bytes are derived."
 )
 
 
@@ -252,6 +256,15 @@ def apply_campaign_story(
     planned = _with_story(
         carried, writes, (source_slot, template_slot), template_format, source.locations[0].map_id
     )
+    if template_format == "ds-raw" and ds_cycle_marker is None:
+        planned = replace(planned, assumptions=(*planned.assumptions, PlanAssumption(
+            field=f"{_STORY}.events[0x1FB]&0A",
+            class_="derived",
+            reason="DS unlock rule: event 1FB&0A = 0A when shared Black Omen event 0CC&02 is set, "
+            "00 otherwise; other marker bits and DS-only quest/chest progress preserved. "
+            "Qualified against every native corpus save and a played D3 emergence (M42).",
+            chosen_value=0x0A if source.events[0x0CC] & 0x02 else 0,
+        )))
     planned = _with_dropped_stash(planned, stash)
     planned = apply_tech_registry(planned, target=target)
     reasons = output_failures(planned, expected, template_slot, template_format)
@@ -497,6 +510,12 @@ def ds_derived_bytes(
     if cycle_marker is not None:
         # Bound source evidence wins over M13's derivation from the SNES latch.
         values[EVENTS_OFFSET["ds-raw"] + marker] = cycle_marker
+    else:
+        # Black Omen emergence is shared (0CC&02); the DS adds gate flags
+        # during that scene. Do not infer quest progress or change other bits.
+        offset = EVENTS_OFFSET["ds-raw"] + marker
+        current = values.get(offset, template_slot[offset])
+        values[offset] = (current & ~0x0A) | (0x0A if source.events[0x0CC] & 0x02 else 0)
     return values
 
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "date": "2026-10-16",
+  "date": "2026-11-15",
   "milestone": "M8 (plans/project-completion.md)",
   "method": "Every event-memory opcode in all 489 SNES and 645 DS event scripts (decoders from the earlier household and stage-2 static audits), both treasure tables (DS overlay 4 file offset 0x1FE9C; the 0x200 shared locations match SNES exactly) and DS ARM9/overlay stores through the event pointer 0x020708D4, cross-checked against the sample corpus and public DS saves. Absence from SNES means no script, chest or long-address access was found; computed engine access cannot be ruled out statically.",
   "ds_only": [
@@ -74,7 +74,7 @@
       "index": "0x1FB",
       "mask": "0xFF",
       "confidence": "high",
-      "evidence": "DS engine writes the whole byte = 0x45: ARM9 0x02029D68 (new-game init that clears the event buffer, used for the cleared-game/NG+ start) and overlay 6 (ending/clear) 0x021234EC; DS-modified script 0x128 (map 0x1DD, Black Omen emergence) tests &08 at 0x423. Bits &02/&08 appear by counter 0xD5; their setter was not located. No SNES script access, no 7F01FB long operand in the SNES ROM, SNES NG+ save (counter 0x08) holds 0x00. Observed DS values 0x45, 0x4F."
+      "evidence": "DS engine writes the whole byte = 0x45: ARM9 0x02029D68 (new-game init that clears the event buffer, used for the cleared-game/NG+ start) and overlay 6 (ending/clear) 0x021234EC; DS-modified script 0x128 (map 0x1DD, Black Omen emergence) tests &08 at 0x423. Bits &02/&08 appear by counter 0xD5; their setter was not located. No SNES script access, no 7F01FB long operand in the SNES ROM, SNES NG+ save (counter 0x08) holds 0x00. Observed DS values 0x45, 0x4F. M42 runtime: a converted D3 source changes 00 to 0A during Black Omen emergence, with shared event 0CC becoming03 and no counter advance. All 82 native DS corpus observations match 1FB&0A iff 0CC&02. Campaign derives those two bits without bound history; exact engine setter sites remain unlocated. See data/m42_dsgates_validation.json."
     },
     {
       "index": "0x1FA",

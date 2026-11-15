@@ -888,3 +888,11 @@ fresh reload matched all ten regions. Ayla displayed dimmed Kiss only. GameFAQs
 18311 boot technique bytes matched; Frog inspection and fresh reload incomplete,
 freeze rejected at capped save count99. Strict admission unchanged pending static
 writer/consumer audit. See `docs/implementation/m42-validation.md` and JSON.
+
+### M42 DS gate repair (FIX-DSGATES, November 15, 2026)
+
+Convert `srm_side_quests2_s1` (D5) onto `fair_pre` DS with no incoming
+restoration file; fly to 600 A.D. (115,28), enter the Lost Sanctum,
+observe the native first-visit scene, leave, save outside and fresh-reload.
+Control: convert `enhasa_thetimeegg_s1` (D3), whose paired native DS marker
+is zero, and check that the same gate remains closed. Ports 56060–56069.

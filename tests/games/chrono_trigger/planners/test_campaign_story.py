@@ -149,7 +149,7 @@ def test_new_game_plus_initializes_only_a_first_cycle_ds_target(
     plan = _plan(source, template)
     slot = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
 
-    assert slot[0x423] == (0x45 if reset else template_marker)
+    assert slot[0x423] == (0x45 if reset else template_marker & ~0x0A)
     assert slot[0x2129] & 1 == source_ngplus
     if reset:
         _assert_cycle_start(slot)
@@ -1038,3 +1038,23 @@ def test_player_only_ir_plan_does_not_require_native_template_for_displaced_gear
     )
     assert plan.writes
     assert not any(issue.severity == "error" for issue in plan.issues)
+
+
+@pytest.mark.parametrize("counter", [0x6C, 0xD3, 0xD5, 0xD6])
+@pytest.mark.parametrize("omen_seen", [False, True])
+@pytest.mark.parametrize("captured", [None, 0x45])
+def test_ds_gate_derivation_keeps_bound_history_and_unowned_progress(
+    counter: int, captured: int | None, omen_seen: bool,
+) -> None:
+    source, template = _pair("ds-raw")
+    source = patch(source, {0x603: counter, 0x603 + 0x0CC: 0x02 if omen_seen else 0})
+    template = patch(template, {0x423: 0xF5, 0x249: 0xA5, 0x422: 0x09})
+    plan = _plan(source, template)
+    output = ds.extract_slots(write_checked(plan, template))[TEMPLATE_SLOT].data
+    assert output[0x423] == 0xF5 | (0x0A if omen_seen else 0)
+    assert output[0x249] == 0xA5  # DS-only chest history
+    assert output[0x422] & 0x09 == 0x09
+    assert any(a.class_ == "derived" and "1FB" in a.field for a in plan.assumptions)
+    derived = ds_derived_bytes(extract_story_record(source.slot, "snes-raw"), template.slot,
+                               captured)
+    assert derived[0x423] == (captured if captured is not None else output[0x423])

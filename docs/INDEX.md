@@ -158,3 +158,5 @@ they cannot be mistaken for live results.
 - [M42 core correction checkpoint](implementation/m42-validation.md): DS-only return
   inventory, map admission, naming symbols, grouped losses, clear-count restoration,
   native technique controls and remaining audit work.
+
+- [M42 DS gates](implementation/m42-dsgates-validation.md): Black Omen gate derivation, native controls, release freeze changes and remaining static research.

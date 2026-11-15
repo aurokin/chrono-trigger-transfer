@@ -85,7 +85,7 @@ latch appears only with the cycle bits `45`.
 Without a captured marker (sidecars written before October 24), the conservative guard
 still compares the inferred zero cycle with the planned/template marker before merging
 events. Without a bound sidecar, the template and M13 rule below retain their existing
-ownership.
+ownership except the M42 automatic unlock bits described below.
 
 Empirical check: in 332 parent → child pairs from emulator sessions (the slot a session
 loaded and the slot the game wrote back), no region lost a bit; every region except the
@@ -98,8 +98,9 @@ holds `0x1CF&10` and the DS template does not hold all bits of `0x45` in event `
 cycle-reset region:
 minimap all zero; area registry `01002000001000800008040800000000`; Arena and DS-area
 owned bytes zero except Arena `0x21DB=02`. Unowned bits and the timer mirror stay under
-their existing owners. A marked template keeps its marker and receives no cycle reset.
-Without the source bit, existing template ownership remains: its absence proves nothing
+their existing owners. A marked template keeps its cycle bits and receives no cycle reset; M42 derives
+its automatic unlock bits separately. Without the source bit, other marker bits
+retain template ownership: its absence proves nothing
 (`gamefaqs22851_s1` has `1FB=4F` but `1CF&10` clear). When a bound sidecar captures
 the marker, its value wins and suppresses this cycle-start derivation, including the
 reset-region initialization. Captured state then restores under the cycle rule above.
@@ -215,3 +216,15 @@ later gameplay effects were not tested. Listings are under the private output di
   SNES leg. The original DS sidecar correctly refused that leg after SNES New Game+
   reset the timer. Later converted New Game+ progression remains unplayed.
   Evidence: `local-data/runtime-probe/t3-story-20261017/m13/result.json`.
+
+## M42 first-trip gate derivation (November 15, 2026)
+
+Without a bound marker capture, campaign SNES → DS sets `1FB&0A` to `0A`
+when the source holds shared Black Omen emergence flag `0CC&02`, otherwise zero.
+Other marker bits retain the template/M13 rule; a bound capture still wins exactly.
+This changes automatic gate availability, not DS chest or quest completion.
+The native corpus agrees at every point. A played converted D3 control changes
+`1FB:00→0A` during the emergence scene without advancing the story counter,
+which rules out a counter-D5 threshold. See [M42 evidence](m42-dsgates-validation.md).
+The exact DS engine setter sites remain unlocated; this is runtime and corpus
+qualification, not a completed static classification of every DS-only bit.

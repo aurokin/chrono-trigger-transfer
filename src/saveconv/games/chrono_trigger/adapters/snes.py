@@ -268,6 +268,7 @@ class SnesSaveAdapter:
         }
         format_specific: FormatSpecificDict = {
             "slot_offset": slot.offset,
+            "options_bytes": list(slot.data[0x590 : 0x590 + 12]),
             "last_save_marker": save_file.last_save_marker,
             "is_empty_slot": empty_slot,
             "party_ids": list(party.raw_ids),

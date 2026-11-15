@@ -23,7 +23,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "45b68bb68ac9c443d8d8890531b5c59ad5e99e5158c986af203b77100cfde333"
+      "expected_output_sha256": "5d4b327c278a74d39a63fa47564428438ada8c774bb243d09a28198c60c80386"
     },
     {
       "id": "snes-to-ds-cathedral_experimental-earned-items",
@@ -47,7 +47,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "0dc67ddbb5dcf02dbf74a3b4c0baa351873dedf8a88df628cb3b1f917deba981"
+      "expected_output_sha256": "1f0e82fcedec29b3d62b72bb6e2702c477d429deafcc967ba58e3db2edb2520b"
     },
     {
       "id": "ds-to-snes-source_inventory-earned-items",
@@ -71,7 +71,7 @@
         "198": 7,
         "199": 1
       },
-      "expected_output_sha256": "740d9fb296d85806b792267dacd1ad69fabc156570c2a5c20f3f970105d96784"
+      "expected_output_sha256": "620013d98f123e7b81b01021e7f30430248067d65c5ee60c6aec41681b61dd22"
     },
     {
       "id": "ds-to-snes-cathedral_experimental-native-post-organ",
@@ -92,7 +92,7 @@
         "189": 18,
         "200": 2
       },
-      "expected_output_sha256": "8e2b21c194efbebbaecbfa32b2356721d6757c50b376dc27970591d74d96ab7c"
+      "expected_output_sha256": "cedfebe6830e58ba6c7a3dd8c26a28b78f3bdbbd5f57f406122af2c5faa9cbee"
     },
     {
       "id": "ds-to-snes-source_inventory-purchased-shelter",
@@ -117,7 +117,7 @@
         "199": 2,
         "200": 1
       },
-      "expected_output_sha256": "9b6902d853c822ff11a4d370c7e031201d776d6f5771dd19e6757224ab4a67d9"
+      "expected_output_sha256": "8d46c787fdb1a6ecd0fb750b526fd4a677cceb78d5c5012f04e420a8a5817327"
     },
     {
       "id": "ds-to-snes-source_inventory-consumed-shelter",
@@ -141,7 +141,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "0cdee5a93010b16cf24104dede2eb368e0b0a9671cf4652a6a7c4daf7713259b"
+      "expected_output_sha256": "2774da2f8dbcb628c26db42323634e55890789ad16fd403a33a224b01cef03c5"
     },
     {
       "id": "snes-to-ds-source_inventory-consumed-shelter",
@@ -165,7 +165,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "b6ce7905fbbae2ef7222213e12f680dd4d906805c8efd82e17e7c0d743e28138"
+      "expected_output_sha256": "108ba8483eb1d10284c6101e997f8c8d06914f18e24668e219568dca6e2017d2"
     },
     {
       "id": "ds-to-snes-cathedral_experimental-corrected-treasure-return",
@@ -189,7 +189,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "ca7fc3f3f0ac2581309f456905549c98496b6c563b5d1145d9af562c7cfef9dc"
+      "expected_output_sha256": "2cfbe7bf7ced3802fe8c8f8f75906131a5753077985e9ff48997fbd8a6434586"
     },
     {
       "id": "snes-to-ds-rescue_experimental-post-farewell",
@@ -213,7 +213,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "7207924200d8f7d0b5fa42bd9a92ac0278a645fa3ca226e47e481a393035a835"
+      "expected_output_sha256": "b35128e3685fdb74bea5fe6bbcc2f83feaca0108478286f919255d051c754bab"
     },
     {
       "id": "ds-to-snes-rescue_experimental-native-post-farewell",
@@ -235,7 +235,7 @@
         "199": 2,
         "200": 1
       },
-      "expected_output_sha256": "ae6be12e40f24eaf054e820e8110449370fef4cdfd331a5250af909e17800679"
+      "expected_output_sha256": "308fa5d20342341460b20e58c9e84ea7c6c6aa4ccfbbf13f8878561ad48f8c90"
     },
     {
       "id": "ds-to-snes-rescue_experimental-converted-return",
@@ -259,7 +259,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "63d0fc8aec6e65e4f313384e13e2611953b9891fc43f5333efcab044891c1e23"
+      "expected_output_sha256": "dd199aeba4bbafdc137632dfe44948a1f7c7d08e9240d80ef0323e2d82d492d0"
     }
   ],
   "output_revisions": [

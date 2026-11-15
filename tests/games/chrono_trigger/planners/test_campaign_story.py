@@ -927,7 +927,8 @@ def test_every_campaign_preservation_names_bytes_that_stay_the_templates(
     extract = ds.extract_slots if fmt == "ds-raw" else snes.extract_slots
     slot = extract(output)[TEMPLATE_SLOT].data
 
-    preserved = {feature.field for feature in plan.preserved_target_features}
+    preserved = {feature.field for feature in plan.preserved_target_features
+                 if not feature.field.startswith("canonical.options.")}
     prefix = "canonical.progress.story_state.events["
     assert preserved == {f"{prefix}0x{index:03X}]" for index in EXCLUDED_EVENTS}
     for field in preserved:

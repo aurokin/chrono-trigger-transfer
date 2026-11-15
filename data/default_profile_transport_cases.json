@@ -20,7 +20,7 @@
         "92": 1,
         "189": 6
       },
-      "expected_output_sha256": "6325c5ad3c25b357eeab987e6af004e6811d0e67ca5173fcb33d81dda47b2b4d"
+      "expected_output_sha256": "485f2440ea0f085a4e47604eed58d6807cfb7c60a6cf7302911d5119fe74f8d9"
     },
     {
       "id": "default-ds-to-snes-lucca-native",
@@ -41,7 +41,7 @@
         "92": 1,
         "189": 24
       },
-      "expected_output_sha256": "22277d11a462fbe3de54bf98789053554be3d87a4dca019352617415cfa03fd8"
+      "expected_output_sha256": "cdd82e5ba5c31cbde1e756cc59196f90ebfefd57024e9d82ce7694c03d6d28e5"
     },
     {
       "id": "default-snes-to-ds-post-marle-native",
@@ -63,7 +63,7 @@
         "199": 3,
         "200": 1
       },
-      "expected_output_sha256": "4efa5f8e286300ee9b0baa784adcdb89dbcdc39b3faabbaf8ce3098f99bfcd92"
+      "expected_output_sha256": "dba3081efb939ba2357134e3af5b39752683c84fb0148fba0fc7a1aac92d9964"
     },
     {
       "id": "default-ds-to-snes-post-marle-native",
@@ -84,7 +84,7 @@
         "189": 4,
         "199": 3
       },
-      "expected_output_sha256": "6fc4fea196c396343c5fef9d264ecdb9fda7914dc1c63a33d9209b872c1e9895"
+      "expected_output_sha256": "af1d8265ee47e39461029ca9825d3875bc78525ee92af208eaabab4e32eaba5b"
     },
     {
       "id": "default-snes-to-ds-rescue-onto-pre-frog",
@@ -108,7 +108,7 @@
         "198": 7,
         "199": 2
       },
-      "expected_output_sha256": "13de08dc851acf9f60f89db35f80ae2952a1d5e66e42ae90f7ba8fd68572e256"
+      "expected_output_sha256": "438d918a54e93ede0d0ac59e2cb34f868fa140b378f18c4beaca16683e852588"
     },
     {
       "id": "default-ds-to-snes-rescue-onto-pre-frog",
@@ -130,7 +130,7 @@
         "199": 2,
         "200": 1
       },
-      "expected_output_sha256": "65e0ae2ca3a1e0cf26e72186d8acd04adcdd8934950b1fd644566671e3307616"
+      "expected_output_sha256": "bcbb40abe0eb56e2ca09c41cbba8d0036f8108e009188ff94334a0f8c1cc6950"
     }
   ],
   "output_revisions": [

@@ -255,3 +255,26 @@ writer; the all-slot checksum helper is not permission to repair other slots.
 - any field not explicitly listed in this file
 - story flags unless and until a dedicated mapping is added
 - higher-level semantics derived from undocumented bits
+
+## Player preferences (M46)
+
+Slot `590–59B` is the saved preference/control record. Native unpack/pack code:
+USA ROM `C292F4–C293A7`; config row-to-variable table `C2C4F9`.
+
+| Slot field | Encoding | Transfer |
+|---|---|---|
+| `590 & 07` | Battle speed index 0–7, displayed 1–8 | Exact |
+| `590 & 40` | Active=1, Wait=0 | Invert for DS |
+| `590 & 20` | Menu cursor memory on=1 | Invert for DS |
+| `591 & 38` | Message-speed index 0–7, shifted 3, displayed 1–8 | Exact |
+| `591 & 07` | Window background 0–7 | Exact |
+| `591 & 40`, `591 & 80` | Save Battle / Save Skill cursor flags, on=1 | Invert each for DS; synchronize DS selector |
+| `592 & 03` | Battle gauge: Off/1/2 | Retain destination; visual equivalence to DS layouts unproved |
+| `590 & 08` | Sound: stereo=0, mono=1 | Retain destination; no DS menu counterpart established |
+| `590 & 10` | Custom control selection | Retain destination |
+| `593–59B` | Native control record, action set differs from DS | Retain destination |
+| `590 & 80` | Extra Battle Speed toggle | Retain destination; cross-platform meaning unconfirmed |
+
+Only masks `590:67` and `591:FF` are write-owned by the options planner. Other
+flags, control bindings and the entire `592` byte stay the destination's.
+[Evidence and qualifications](../implementation/m46-options-validation.md).

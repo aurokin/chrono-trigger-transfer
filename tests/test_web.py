@@ -784,7 +784,14 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
     output = bytes(_artifact(corrected, "output")["bytes"])
     original = bytes(destination["bytes"])
     assert output[: 2 * snes.SLOT_SIZE] == original[: 2 * snes.SLOT_SIZE]
-    assert output[3 * snes.SLOT_SIZE :] == original[3 * snes.SLOT_SIZE :]
+    assert output[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE] == (
+        original[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE]
+    )
+    # The selected slot checksum changes along with its mapped preferences.
+    assert output[snes.CHECKSUM_BASE:snes.CHECKSUM_BASE + 4] == (
+        original[snes.CHECKSUM_BASE:snes.CHECKSUM_BASE + 4]
+    )
+    assert output[snes.CHECKSUM_BASE + 6:] == original[snes.CHECKSUM_BASE + 6:]
     cli_source, cli_target, cli_output = (tmp_path / name for name in ("ds", "snes", "out"))
     cli_source.write_bytes(bytes(source["bytes"]))
     cli_target.write_bytes(original)

@@ -888,3 +888,14 @@ fresh reload matched all ten regions. Ayla displayed dimmed Kiss only. GameFAQs
 18311 boot technique bytes matched; Frog inspection and fresh reload incomplete,
 freeze rejected at capped save count99. Strict admission unchanged pending static
 writer/consumer audit. See `docs/implementation/m42-validation.md` and JSON.
+
+## M46 player preferences (OPTIONS)
+
+Question: do the owner's native SNES/DS options follow a conversion in both
+profiles, and survive a normal save, fresh process and return conversion?
+Sources: corpus `owner_snes_s1`, `owner_ds_s1`; native changed preference reference
+from the SNES owner session (speed 1, Wait, menu memory on). Ports 56050–56059.
+Pass: source speed/message speed, mode and cursor preferences appear on the target
+options screen; frozen in-game saves return the owned masks exactly. Preserve
+platform-only preferences and verify byte ownership. Evidence and explicit limits:
+`docs/implementation/m46-options-validation.md`, `data/m46_options_validation.json`.

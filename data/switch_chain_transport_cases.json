@@ -38,7 +38,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "d68170a37f1e2ad22b8a715e15daf8ba1d12d86aa65db1598a91638edf89e5fd"
+      "expected_output_sha256": "ebc55bbcdc603aaaf5a1ff25ac6c39b0c0ad47cb5681c8e48bfd61e123ada10a"
     },
     {
       "id": "switch-chain-leg2-ds-to-snes",
@@ -77,7 +77,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "b6d88bfe8e68afde255699e8cf6f7844efde9837725a38f56ffd4c7de3b5e804",
+      "expected_output_sha256": "44d743352710670361898ce1a23b77199ea21e37fdb09587d9d9309b0a7d8257",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg1-snes-to-ds",
@@ -122,7 +122,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "4f3b7627e728405da4f4267ebdebdc2dcb91b66306df9a6f05e9a04ce4fbb4a5",
+      "expected_output_sha256": "70c79e240f77858b451d2f6418fa6f75cb9747efeb650b0acf424d2d257cb7ac",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg2-ds-to-snes",
@@ -167,7 +167,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "bf078c594e3dea5f643c1afd2b3e62e6615b61604dcbc5a79f768e044588c9a1",
+      "expected_output_sha256": "ccf4c18a518ab12060e5a467db81ac296780f70245783a027203988d41af7f37",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg3-snes-to-ds",
@@ -212,7 +212,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "d6ed186ebc571ba952498ee67bdce45882481344b0dded7fe5802b6a026b9cce",
+      "expected_output_sha256": "fbb495dc04f466f08b5149cf8c85d9b50608b57e5780746df44bd083627e6657",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg4-ds-to-snes",
@@ -257,7 +257,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "934b5d9bcc37400e0bc32ef0f446b1607ed0f021a0a8df151ba9eb554dfe663c",
+      "expected_output_sha256": "f96c77546aabe4cfd858b02e501e2277c3b835aa66793da0879b4704b5061136",
       "ancestry": {
         "kind": "actual-game-written-chain-leg",
         "direct_case": "switch-chain-leg5-snes-to-ds",

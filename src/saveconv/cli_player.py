@@ -208,7 +208,7 @@ def _loss_lines(report: ConversionReport) -> list[str]:
 
 def _kept_line(report: ConversionReport, restored: bool) -> str:
     """What the destination save keeps, in the words the page uses."""
-    kept = ["its game settings", "its other save slots"]
+    kept = ["its button layout and platform-only settings", "its other save slots"]
     if report.meta.target_format == "ds-raw" and not restored:
         kept.insert(0, "its DS-only content (Arena, Lost Sanctum, Extras)")
     if report.meta.target_profile.endswith(".default"):
@@ -231,6 +231,7 @@ def player_summary(
         "progress": "play time",
         "techs": "techniques",
         "campaign_story": "story and location",
+        "options": "battle and message settings",
     }
     groups = cast(list[str], outcome["transferred"])
     if any("names" in loss.field for loss in report.losses):

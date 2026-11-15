@@ -457,3 +457,13 @@ exclusive set. Campaign location admission checks all three tuples against the
 shared `000–1F7` range; non-native DS timer overflow refuses campaign transfer (player-only profiles clamp). USA naming
 keyboard symbols `/ ( ) = - + % #` are supported. See
 [M42 validation](../implementation/m42-validation.md) for evidence and open work.
+
+## Shared player preferences (M46)
+
+Campaign and `*.default` both own SNES `590:67,591:FF` / DS
+`D7E:67,D7F:FF,D80:03`: speeds, Active/Wait, cursor memories and window background.
+Mode and memory enums invert; DS battle-memory selector is derived from its two
+negative flags. Button assignments, gauge presentation, SNES sound/extra speed
+flag, DS-only preferences and menu state stay destination-owned and are named
+in the plan/report. No sidecar overwrites current destination-only preferences.
+[Evidence and exclusions](../implementation/m46-options-validation.md).

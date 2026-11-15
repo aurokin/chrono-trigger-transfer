@@ -45,7 +45,7 @@
         "source_item_quantity": 1,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "f08656e498524bd769a5c4b12047bdbd25c62b158a926b2f65579049ca5e554a"
+      "expected_output_sha256": "44ee3c157f44cda211788ddcd8127ae2913d36c30bb523643129cc71a0adc791"
     },
     {
       "id": "stat-item-native-ds-to-snes",
@@ -90,7 +90,7 @@
         "source_item_quantity": 1,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "e1bf45e10d63ac0ec831ca64dbee970ea46357ef30e8aea7a0bf934f0e8bd665"
+      "expected_output_sha256": "fd1ca83c5bd12654b72516d7f9a68135e2c2c95ef5bd51fca4f5731e2f0ceb5b"
     },
     {
       "id": "stat-item-played-ds-return-to-snes",
@@ -135,7 +135,7 @@
         "source_item_quantity": 0,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "903c2df4c31e01cc5f87e9d56bbe384b4720f056c516e8988900e903c20544d5",
+      "expected_output_sha256": "7c1be9a9b118907b0e6a941eb27480c50d14d6dfd4bd39491afc40746f1e5328",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "stat-item-native-snes-to-ds",
@@ -185,7 +185,7 @@
         "source_item_quantity": 0,
         "template_item_quantity": 1
       },
-      "expected_output_sha256": "8cf4781a452a17e2696f5521a409318271809f010505395dc88343772623dd57",
+      "expected_output_sha256": "9f3bd69b810172632e578438c28931884e5d0e198e9cc7f6e265b69fecd97ee3",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "stat-item-native-ds-to-snes",

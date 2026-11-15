@@ -457,9 +457,15 @@ found five defects and two validation gaps. Briefs: `local-data/runtime-probe/au
   default source slot and output name; a readable summary instead of plan JSON; refusals lead
   with the cause and the fix; research commands leave the main help. Page follow-up by the
   designer (version preselect, the USA/Europe DS question, loss wording).
-- [ ] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
+- [x] **M46 Game settings.** Played on the owner's saves (Nov 15): a converted save runs with
   the destination's options (battle and message speed, cursor memory), silently. Map the
   options on both platforms and carry the shared ones; report what stays the destination's.
+  *Done (Nov 15):* merged `ae1617b`. Battle and message speed, Active/Wait, menu and battle
+  cursor memory and window background travel both ways (DS record at slot `D7E`, SNES
+  `590–592`; mode and memory flags are inverted between platforms); checked in both options
+  screens, through save, fresh reload and return. Button layout, gauge layout, sound and DS-only
+  settings stay the destination's and are reported. 141 frozen cases changed in the option
+  bytes and checksum only ([record](../docs/implementation/m46-options-validation.md)).
 - [x] **M45 Repo cleanup.** Stale release statements corrected; T0 and leak-scan scripts in
   the repo; `*.exe` and similar ignored; a release checklist; dead registry scaffold removed.
   *Done (Nov 15):* merged `fc52bb8` (Terra): `make check`, `scripts/leak_scan.py` (tree, commit

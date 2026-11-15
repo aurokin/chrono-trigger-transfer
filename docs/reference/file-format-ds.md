@@ -348,3 +348,34 @@ Story, map/era/position, party availability, and unmapped bytes remain preserved
 The campaign profiles, the defaults since October 17, 2026, also carry the source's
 event buffer, location tuples, roster, joined mask, key items and Epoch state, and
 derive the DS join and era bytes. See the [mapping matrix](../overview/mapping-matrix.md) for the full boundary.
+
+## Player preferences (M46)
+
+The settings-screen preferences are slot `D7E–D89`, **not** `D5C–D7D` (menu state).
+USA serializer `0202CDC8–0202CDD4` calls `0202CFFC` to copy 12 bytes from game
+object `+880`; pointer `020708D0` exposes that record. Overlay 12 getters/setters
+at `02138248–02138760` establish the masks below.
+
+| Slot field | Encoding | Transfer |
+|---|---|---|
+| `D7E & 07` | Battle speed index 0–7, displayed 1–8 | Exact |
+| `D7E & 40` | Active=0, Wait=1 | Invert for SNES |
+| `D7E & 20` | Menu memory on=0, off=1 | Invert for SNES |
+| `D7F & 38` | Battle-message speed index 0–7, shifted 3 | Exact |
+| `D7F & 07` | Window background 0–7 (displayed design 1–8) | Exact |
+| `D7F & C0` | Two negative battle/tech memory flags | Invert each for SNES |
+| `D80 & 03` | Battle memory selector, 0 off / 1 actions / 2 commands / 3 all | Derived as `(~(D7F >> 6)) & 3` on SNES import |
+| `D80 & 04` | Status bars: on=0/off=1 | Destination-owned |
+| `D80 & 18` | Gauge style index, shifted 3 | Destination-owned; SNES equivalence unproved |
+| `D80 & 80` | DS/classic screen mode | Destination-owned |
+| `D7E & 80` | Control-scheme choice | Destination-owned |
+| `D82–D89` | Button bindings; movement is derived from bindings | Destination-owned; differing action sets |
+| `D80 & 60` | Shortcut assignment selector, shifted 5 | Destination-owned |
+| `D81` | Help-message selection | Destination-owned |
+| `2208` | Per-slot language; existing region-specific semantics | Destination-owned |
+
+The Movies option getter (`02138424`) reads a separate setting through
+`02073888 + 18C`; its complete slot storage is not confirmed here. It is not
+write-owned. Unused bits and all menu-state bytes also remain untouched.
+Only `D7E:67`, `D7F:FF`, `D80:03` are owned. Current DS-only preferences are not
+replaced from restoration files. [Evidence](../implementation/m46-options-validation.md).

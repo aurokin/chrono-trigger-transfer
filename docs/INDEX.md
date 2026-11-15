@@ -158,3 +158,6 @@ they cannot be mistaken for live results.
 - [M42 core correction checkpoint](implementation/m42-validation.md): DS-only return
   inventory, map admission, naming symbols, grouped losses, clear-count restoration,
   native technique controls and remaining audit work.
+
+- [M46 player preferences](implementation/m46-options-validation.md): masked shared
+  settings transfer, native controls, retained platform preferences and reviewed freeze changes.

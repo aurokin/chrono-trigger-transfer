@@ -35,7 +35,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "1100055913418876eea56016a0d620b4c14b6254d7015c96c626d7798c8a3523"
+      "expected_output_sha256": "f7262dd851a9be5fac99348bec555f8ef2fe60c9bdf415677038f217916aad4b"
     },
     {
       "id": "ko-growth-native-ds-to-snes",
@@ -71,7 +71,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "855610aa244593a3e41629275a42a6fc9f53ac2634818638ce21be7b8fcfab4e"
+      "expected_output_sha256": "ed66e630e0d2bc3050cc884015987c36b1b55b9e4954fcdd47f476323b33cb9b"
     },
     {
       "id": "ko-growth-played-ds-return-to-snes",
@@ -107,7 +107,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "a1fe713df1387d4e87a284da7f5cb66d47a9c90ef98fdd4ed69d2a3aa66ff3c8",
+      "expected_output_sha256": "db112243ce85895e665f7058506388c45f939a9c7fa8c73e50fb876a31389975",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "ko-growth-native-snes-to-ds",
@@ -149,7 +149,7 @@
         }
       ],
       "expected_dual_group0": 128,
-      "expected_output_sha256": "bfad35546c2bfa55513afc50288a2b929e953e097c208965567cb99e982b21f3",
+      "expected_output_sha256": "f178c8300dd944b2df3ba8c314bcb78c4884bf6d1161a41fc4df3c725b61f143",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "ko-growth-native-ds-to-snes",

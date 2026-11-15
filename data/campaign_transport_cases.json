@@ -17,7 +17,7 @@
    },
    "profile": "chrono_trigger.ds.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "3c8ebdbb72f87c0829e2b85105a9e3922b929b9149664b9905892bc2b8787e32"
+   "expected_output_sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db"
   },
   {
    "id": "campaign-ds-to-snes-fair_pre",
@@ -34,7 +34,7 @@
    },
    "profile": "chrono_trigger.snes.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "9108b864eff8a7be55c12af80ca5778f575c9c17cbf7481c7d1f56e0bc9092a3"
+   "expected_output_sha256": "c4cac7ef829c0416d677dd6a91f2f685c49ab68a5c5bd83fc03483561a34dfc3"
   },
   {
    "id": "campaign-snes-to-ds-fair_check_first",
@@ -51,7 +51,7 @@
    },
    "profile": "chrono_trigger.ds.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "b9a9179d0606380a1f28c3b0f617e80c074c1989b1759a7dede9c5a45f49e16f"
+   "expected_output_sha256": "c222ebbc6381c8f310f2c11141adf20e38cd9ef286f5f005bb5bb4ffc13ffb9b"
   },
   {
    "id": "campaign-ds-to-snes-fair_check_first",
@@ -68,7 +68,7 @@
    },
    "profile": "chrono_trigger.snes.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "a5a1d6f7a99c784ab6ebbd9f19e97199afbfc24a32041dc363d3324693c66a7b"
+   "expected_output_sha256": "72f7912384bc8afc2d21b370369c26df563ffdabe06ce44019b53ce2711de79c"
   },
   {
    "id": "campaign-snes-to-ds-fair_silver_cap",
@@ -85,7 +85,7 @@
    },
    "profile": "chrono_trigger.ds.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "f3829cff7f624bc12d9c21ecd229ded5a00a3e021a21485f3de2a9ebbf43b12d"
+   "expected_output_sha256": "c76f01aa420f8adc8f1d0e90729bd853287070f1d3b9230a03c67e09618c113a"
   },
   {
    "id": "campaign-ds-to-snes-fair_silver_cap",
@@ -102,7 +102,7 @@
    },
    "profile": "chrono_trigger.snes.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "cb6603789d917dc2f72ae5eb79fe4612c005406f950b92f1f36eecab1546e0c0"
+   "expected_output_sha256": "c51084299bf7e5bed44c0d38d7e9914b903eeaaade9d234a426b6b7894b85ce5"
   },
   {
    "id": "campaign-snes-to-ds-fair_silver_spent",
@@ -119,7 +119,7 @@
    },
    "profile": "chrono_trigger.ds.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "04c8c74ddb5d7598b017cf40831eb6c1a7388c21b850710110e6f7f53fab3b9d"
+   "expected_output_sha256": "1e14a6257df9e6da508560cdf9b87517b4438b753bcf7a448b2975fbab78b15f"
   },
   {
    "id": "campaign-ds-to-snes-fair_silver_spent",
@@ -136,7 +136,7 @@
    },
    "profile": "chrono_trigger.snes.campaign",
    "expected_ordinary_counts": {},
-   "expected_output_sha256": "3b217f9a7d6ec8f75b17ba7fc0ca46eeb18ee7f862f8d9d79bd077aa1129083f"
+   "expected_output_sha256": "7367b98f6ea62ed47f48f69cbca766b59a0c696f2fcfeaf1c10fe4bbeed6cfbb"
   },
   {
    "id": "campaign-snes-to-ds-fair_household_entry",
@@ -155,7 +155,7 @@
    "expected_ordinary_counts": {
     "1": 1
    },
-   "expected_output_sha256": "99d1722c64d483cbfce3ecee59ae75a0321d52b7f196cdaeb4cf327a33f7bdec"
+   "expected_output_sha256": "68b9e1e54ffe8df6ac644537c9462dc779ac89298ce14fc8354c26bf43b19911"
   },
   {
    "id": "campaign-ds-to-snes-fair_household_entry",
@@ -174,7 +174,7 @@
    "expected_ordinary_counts": {
     "1": 1
    },
-   "expected_output_sha256": "f46f70c33e1a565b3abf42f1a68bbdbbdef535a549e05b23ca8c241b27628a73"
+   "expected_output_sha256": "e69ca0f736b02f7806539be1eaff47ec58a88204c10f045ff5cefc7e0c3423ba"
   },
   {
    "id": "campaign-snes-to-ds-pre_frog_templates",
@@ -196,7 +196,7 @@
     "189": 21,
     "198": 7
    },
-   "expected_output_sha256": "70d3e8fec61283e660b5ce01a4a40462a8e6d3ea4dca130b1aa7ddac3d52878e"
+   "expected_output_sha256": "c71686c8e72387abf29933d09ebffd96f518d6263b1141993b577247a8b3d95c"
   },
   {
    "id": "campaign-ds-to-snes-pre_frog_templates",
@@ -216,7 +216,7 @@
     "151": 1,
     "189": 2
    },
-   "expected_output_sha256": "3aad0827e69642d7555670e3caca0d80cfb6533471f9d7342c6317ea00c2d5e8"
+   "expected_output_sha256": "45c8647d81ad193c3ce3385ef3a05ead4ab6ddc40e0bf800baf5c831272d463b"
   },
   {
    "id": "campaign-snes-to-ds-post_lucca",
@@ -236,7 +236,7 @@
     "1": 1,
     "189": 1
    },
-   "expected_output_sha256": "78dc7af117a976b20925591fd3ac31726ff6d71bb5f391b48d9260eb9f327dd5"
+   "expected_output_sha256": "4668e150c6f69153c3a7b8a52b9c093ab13874066347b21d9b7d88e637cf41d0"
   },
   {
    "id": "campaign-ds-to-snes-post_lucca",
@@ -255,7 +255,7 @@
    "expected_ordinary_counts": {
     "189": 18
    },
-   "expected_output_sha256": "fec387b8985f8797dc8bdc55c6c0658b3fd1126b1d734c426c5eceee8189ac8c"
+   "expected_output_sha256": "f1276e74a3a4b231ed1f8c8afa35ad6bb68489186f0f11ecf966991b54c3a725"
   },
   {
    "id": "campaign-snes-to-ds-lucca_l4",
@@ -275,7 +275,7 @@
     "1": 1,
     "189": 6
    },
-   "expected_output_sha256": "e73a028ae3b57cf808041d728466b0144b2d44135275a8931ab755a2f8867a6f"
+   "expected_output_sha256": "45e04229bfd555a09cde45ebd89475511d5e86aa4ed5c6b37df96e22423b9eb2"
   },
   {
    "id": "campaign-ds-to-snes-lucca_l4",
@@ -295,7 +295,7 @@
     "1": 1,
     "189": 24
    },
-   "expected_output_sha256": "63d97600032f21f9154b0e5f0d9f28df7d618a963db49ff26b18de0794af8748"
+   "expected_output_sha256": "1ad703fd7697130eaf7052151a520667e27e4afa077aae2e69fab42e7fc360c0"
   },
   {
    "id": "campaign-snes-to-ds-post_organ",
@@ -315,7 +315,7 @@
     "1": 1,
     "189": 12
    },
-   "expected_output_sha256": "1e554c3bbccde3b4a4104c84359b734363dbf4a9fd71256feec282ca69e24d33"
+   "expected_output_sha256": "9770a845c4955699f47dd703969d3445e7e8742f5d99d760e11467b97da9284a"
   },
   {
    "id": "campaign-ds-to-snes-post_organ",
@@ -335,7 +335,7 @@
     "1": 1,
     "189": 18
    },
-   "expected_output_sha256": "c88a5fd3ebfcb84f046d048dccb038d4e3524797e34de75209ed81c4888108c1"
+   "expected_output_sha256": "9b4cd45cb43a634b42d20c3df4bb3d9b5f0e75367ee75154f0a92106308098d7"
   },
   {
    "id": "campaign-snes-to-ds-post_organ_older",
@@ -357,7 +357,7 @@
     "189": 21,
     "198": 7
    },
-   "expected_output_sha256": "9ba3938c59a0727e15e3cf7511613983b7a36dfe68bde4c60d6451aabeba8d51"
+   "expected_output_sha256": "25b51a27299390ca1889e854b33904c0880241438de737f5928e78b71816e3c1"
   },
   {
    "id": "campaign-ds-to-snes-post_organ_older",
@@ -378,7 +378,7 @@
     "189": 18,
     "200": 2
    },
-   "expected_output_sha256": "f05fecf31acef9c806c56189abc7693d729bfbd509b893337a913add7744887a"
+   "expected_output_sha256": "aab720ad2df1228da9039b74d7a40b23362b8a3d8b8e11ed203eae0b6931f856"
   },
   {
    "id": "campaign-snes-to-ds-post_rescue",
@@ -400,7 +400,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "18931fe2945781746dcef50c0b24b01b1ecf1db57bbb9d77a1e73502cdde262d"
+   "expected_output_sha256": "437514526543af206fd05578253b58fdcf5710a1e3c13752598f43398a356052"
   },
   {
    "id": "campaign-ds-to-snes-post_rescue",
@@ -421,7 +421,7 @@
     "189": 4,
     "199": 3
    },
-   "expected_output_sha256": "9d5883bf2db6ed62502369920ba6a2bc0f208563dbc8e89dd9121d6962233b4a"
+   "expected_output_sha256": "e20702f454d6d9a50935125d064af84e697a158197527069de73ec98edc271a0"
   },
   {
    "id": "campaign-snes-to-ds-post_rescue_older",
@@ -445,7 +445,7 @@
     "198": 7,
     "199": 2
    },
-   "expected_output_sha256": "d230047d3b16249795160700a980dda4a1ffb6d9fd0f75333700c40cc748e926"
+   "expected_output_sha256": "c7b263e4c5f77c140f31b0fcfa3dbce583f3736026a1f04dbfa6dbfe81c9ac1d"
   },
   {
    "id": "campaign-ds-to-snes-post_rescue_older",
@@ -467,7 +467,7 @@
     "199": 2,
     "200": 1
    },
-   "expected_output_sha256": "0329e56006b4b6d616e84fb4f2a30757c3904024e5c902b82c99eadc4930fc28"
+   "expected_output_sha256": "97eeef75a4516be1dab46fe20498838d4f54e9b5fb78920d4f6f410eea3c43c6"
   },
   {
    "id": "campaign-snes-to-ds-post_marle",
@@ -489,7 +489,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "f11f94aae024e0d195cd930d1ea94c29cde2e4a54ace9742255a85e915d3a13e"
+   "expected_output_sha256": "73d7271e8ae24c5d051f0245b3eb1470892033c44dbf3cf885551a59736bd49f"
   },
   {
    "id": "campaign-ds-to-snes-post_marle",
@@ -510,7 +510,7 @@
     "189": 4,
     "199": 3
    },
-   "expected_output_sha256": "0bd3a7a18be839a966d1d32cb9ec9e1ffd51a4546238bb928c676861a3db45e5"
+   "expected_output_sha256": "589956f9b129c42e86830a1e7c1598eaa39e1c7458db8f8a5115f0b7dbd77bc2"
   },
   {
    "id": "campaign-snes-to-ds-ko_growth_start",
@@ -531,7 +531,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "992bd89584c084f14df255b3a90422e37797a212412f0b562b74a0ee135a6be6"
+   "expected_output_sha256": "42ad5980ee96ed3520eac2610ab9a76a891237139ac98cfd76edecb92d8ccdaf"
   },
   {
    "id": "campaign-ds-to-snes-ko_growth_start",
@@ -552,7 +552,7 @@
     "189": 1,
     "199": 3
    },
-   "expected_output_sha256": "2ea70ad38c2c72399916a124b9b76a89468d1c4a8544b05ab0cb77cc5ab8e6be"
+   "expected_output_sha256": "77b280d29ead0979de3d3045553f9d785bc65972c82f778537ba39d2fec9f89f"
   },
   {
    "id": "campaign-snes-to-ds-return_1000",
@@ -574,7 +574,7 @@
     "192": 1,
     "199": 3
    },
-   "expected_output_sha256": "36805f7a95096f934a67deb140862454ef52a191422132d7d2c60d5092c48259"
+   "expected_output_sha256": "df19d9dc30bfebb26c840f11566d3aae074be4eee4b589dd363a7b7752aa8540"
   },
   {
    "id": "campaign-ds-to-snes-return_1000",
@@ -595,7 +595,7 @@
     "189": 4,
     "199": 3
    },
-   "expected_output_sha256": "07a38d65df8e944fffb96fc68e6c8f4d5fc62dad9d0c4d04b2e14e8a893ef6c1"
+   "expected_output_sha256": "e1fc8896bdeba0693e054e7d1322b7431b4864d8a4e043f1577c920562d68c53"
   },
   {
    "id": "campaign-snes-to-ds-prison_before_parcel",
@@ -617,7 +617,7 @@
     "192": 1,
     "199": 3
    },
-   "expected_output_sha256": "dcaa60632862c51f8610f2e06cb8c517b4a55c439133e5bbe1f3726eb110e0ff"
+   "expected_output_sha256": "26fbe516eca842000a8c002d4b324e3c387642a182f9196e5a284d56e6148bbc"
   },
   {
    "id": "campaign-ds-to-snes-prison_before_parcel",
@@ -638,7 +638,7 @@
     "189": 4,
     "199": 3
    },
-   "expected_output_sha256": "3be454571b04627f1261072647b3d137a6339f42f5b27359a47ffa9123895cb0"
+   "expected_output_sha256": "2c396af82634c43c0b76dfdbf7022db625192cc0b183f6bc7f094042ac103f11"
   },
   {
    "id": "campaign-snes-to-ds-prison_after_parcel",
@@ -660,7 +660,7 @@
     "192": 4,
     "199": 3
    },
-   "expected_output_sha256": "c3d1e5463d41ef8ecc59503650fb3d3ae548a639823efe67ab42d3bff6c1828f"
+   "expected_output_sha256": "5670c39ed34fa2efef24ac95507c162f5848944f1b6ea30fc2ebc6c48c387c46"
   },
   {
    "id": "campaign-ds-to-snes-prison_after_parcel",
@@ -682,7 +682,7 @@
     "192": 1,
     "199": 3
    },
-   "expected_output_sha256": "7ba1e301e9eb029a78148e7778ad41e72a5cdfccd626b020fe8c987a542a7598"
+   "expected_output_sha256": "db83eb4890505f8820d5fb4dc43d3db61f7edbd8a90b12ccf1d2f71399e7c1b5"
   },
   {
    "id": "campaign-snes-to-ds-office_l5_l6",
@@ -705,7 +705,7 @@
     "192": 4,
     "199": 3
    },
-   "expected_output_sha256": "a98bfe7e501e0188acc395b1a0568aec04917904b5de37df555a659bcad69eac"
+   "expected_output_sha256": "597326f3342e1f6dfc127202e1630ce866fed604165cf6ce88ddbed3b5fc243b"
   },
   {
    "id": "campaign-ds-to-snes-office_l5_l6",
@@ -729,7 +729,7 @@
     "192": 1,
     "199": 3
    },
-   "expected_output_sha256": "c565888029e157bd03c221f8e251ecca88b7750a6910dc3ea23ee2db6eed3304"
+   "expected_output_sha256": "81a71867538886bd2d263400771b720c0757ac0927c36c1557b8fb694fa8b245"
   },
   {
    "id": "campaign-snes-to-ds-office_l7_l6",
@@ -753,7 +753,7 @@
     "192": 5,
     "199": 2
    },
-   "expected_output_sha256": "e64fcbb922da762ccbf20d78fc75eafcf1d8f98e8e556cf98cda43b97067d8e7"
+   "expected_output_sha256": "e257eb2dc5996330927f8b9ed591e8a1eb0eb24ac92fbfe2edd099f874dff143"
   },
   {
    "id": "campaign-ds-to-snes-office_l7_l6",
@@ -777,7 +777,7 @@
     "192": 2,
     "199": 3
    },
-   "expected_output_sha256": "09df00958dd42b0a9131ec46ef7b3a66004ea441025a0dd147b67722ce47cbe2"
+   "expected_output_sha256": "cf02e41103c41fff1ce1ef5d6cbd7ca45d55c3ed62342a52796b8f373489e195"
   },
   {
    "id": "campaign-snes-to-ds-future_arrival",
@@ -801,7 +801,7 @@
     "199": 2,
     "200": 1
    },
-   "expected_output_sha256": "fa9dce251fc111e8128803581f0f6e28303981f46476568d80bba24f94d7c6b6"
+   "expected_output_sha256": "bbb6b5856cff978a0a110f44b8466d0c157083f789d59efc21efa5bc97570471"
   },
   {
    "id": "campaign-ds-to-snes-future_arrival",
@@ -825,7 +825,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "a9043df2f245fa48513c2fdd6b2253b43371b988f55c50773c62af1cdce58f8f"
+   "expected_output_sha256": "88838d658d2439996fa57090dd9a6544d6d33a3b2385580110374823673d1984"
   },
   {
    "id": "campaign-snes-to-ds-arris_pre_guardian",
@@ -854,7 +854,7 @@
     "199": 2,
     "200": 2
    },
-   "expected_output_sha256": "f9eac94290d61e3f1680126a54c1efeb200728d536a22a8345c1cd9fca305a26"
+   "expected_output_sha256": "b245cbfe1c76280f17a4414483868ebfbde2fe02aef5b80ae78c3b06aff379aa"
   },
   {
    "id": "campaign-ds-to-snes-arris_pre_guardian",
@@ -883,7 +883,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "6104962724a17ad4d1d6fd1070cba6ad2c6b9ce4c966d8b2d7d30c87e3ac892b"
+   "expected_output_sha256": "d92fe5719ed177a147975e5c7ff5497bb6d48af84ceb2cd4b4d15fd091f9e7b1"
   },
   {
    "id": "campaign-snes-to-ds-arris_pre_guardian_ds2",
@@ -912,7 +912,7 @@
     "199": 2,
     "200": 2
    },
-   "expected_output_sha256": "f9eac94290d61e3f1680126a54c1efeb200728d536a22a8345c1cd9fca305a26"
+   "expected_output_sha256": "b245cbfe1c76280f17a4414483868ebfbde2fe02aef5b80ae78c3b06aff379aa"
   },
   {
    "id": "campaign-ds-to-snes-arris_pre_guardian_ds2",
@@ -941,7 +941,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "7bf3e3d23ba079bae3272f98181733a117e2c0ccf019582390835587831fce30"
+   "expected_output_sha256": "18fe166ec09229729eb7c7e4e3ee973b894ece18b58387e0792e2067a35274e3"
   },
   {
    "id": "campaign-snes-to-ds-robo",
@@ -971,7 +971,7 @@
     "198": 2,
     "200": 3
    },
-   "expected_output_sha256": "f2d7316c7bc9aeebf04bd6b7c7c977e6ef0f7c8c6c6a0c41907b1d2231acfaf7"
+   "expected_output_sha256": "26748891a5a0c6856ada139568bad3a33020ff3628af12181461be9574b172a9"
   },
   {
    "id": "campaign-ds-to-snes-robo",
@@ -1001,7 +1001,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "09c352f816ca48ebe82b12e0d5c5690964aedb91d43f75a6924d36fc88f2c40a"
+   "expected_output_sha256": "6a73a640a14a5771a2b7b770d45c05fae67f437861e043d0dfd351803763f7d2"
   },
   {
    "id": "campaign-snes-to-ds-factory_b1",
@@ -1033,7 +1033,7 @@
     "198": 2,
     "200": 3
    },
-   "expected_output_sha256": "d917eaaaa3987183082a82688d8184d917dd068fe69e6295a72d990b660bd4a4"
+   "expected_output_sha256": "f4f15eb24b3a3526960f3262c0452de54b92aa67acc92ae167cdf60a2b7af053"
   },
   {
    "id": "campaign-ds-to-snes-factory_b1",
@@ -1063,7 +1063,7 @@
     "199": 3,
     "200": 1
    },
-   "expected_output_sha256": "15621b5fff8a01489ca053cecff02c1f69eb4267cc12b4a837dd487f4fbc64f9"
+   "expected_output_sha256": "5372e8641d0683e3c3bd664ed2b16fee63ed8ce8fe5527c600c1a3baee076181"
   },
   {
    "id": "campaign-snes-to-ds-factory_grind",
@@ -1095,7 +1095,7 @@
     "198": 2,
     "200": 2
    },
-   "expected_output_sha256": "b22664a8e620d6e5ebf58b3c07496e1d0c1d5c57f3337d37d9f6638d4cd6ca7a"
+   "expected_output_sha256": "c73995e28d6227af4b771800ed2c336774e33bb081b0c146115ce6f402fe023a"
   },
   {
    "id": "campaign-ds-to-snes-factory_grind",
@@ -1128,7 +1128,7 @@
     "199": 3,
     "200": 2
    },
-   "expected_output_sha256": "b6d576adc35e42128c86ff68fe8be643d15b2452878f2a5f5f25b005235eb51d"
+   "expected_output_sha256": "7927f3e70dbe388ce36733ea8bbc12709a3a2e6cf3068e3945f6d566318622ca"
   },
   {
    "id": "campaign-snes-to-ds-eot_magic",
@@ -1160,7 +1160,7 @@
     "198": 2,
     "200": 2
    },
-   "expected_output_sha256": "d5742a4167f76cbf859379692f3de48502bfe4b25eca83ece0724e6bf0ca43cf"
+   "expected_output_sha256": "64cdd29e36747fabe3d1166f1006189860ee743c642d10cefd7e632d659c4ce9"
   },
   {
    "id": "campaign-ds-to-snes-eot_magic",
@@ -1193,7 +1193,7 @@
     "199": 3,
     "200": 2
    },
-   "expected_output_sha256": "c13373b8812f8249bf4c4f1cb6392c89e8a2b05acd5afe1b33b9912287695c81"
+   "expected_output_sha256": "154adab6956c57a2b0c75e914ed5045e643f0e55a972e5d2bf9b1c7da72c02c5"
   },
   {
    "id": "campaign-snes-to-ds-heckran_pre",
@@ -1226,7 +1226,7 @@
     "198": 2,
     "200": 3
    },
-   "expected_output_sha256": "9f2533bc6221d059f805a15c239fb610f03f719e9edc8e4e1381cd808bfc3213"
+   "expected_output_sha256": "c37e84ec2235a81c3812e9e54d6993820ff77de14492c010f827f7a8bbd9e163"
   },
   {
    "id": "campaign-ds-to-snes-heckran_pre",
@@ -1262,7 +1262,7 @@
     "199": 3,
     "200": 3
    },
-   "expected_output_sha256": "f480704dd84592132099d64dc4ab4fdc3615b410c2402d8705ceb75fec278929"
+   "expected_output_sha256": "2c651b81236c2b8e24f84c9272b04d562906cb019f89a0d91c73dec0be45b05d"
   },
   {
    "id": "campaign-snes-to-ds-heckran",
@@ -1294,7 +1294,7 @@
     "198": 2,
     "200": 3
    },
-   "expected_output_sha256": "62d0330c95f97ad1d62b82d5c7b63ef5b867e3cfc0b668c5603664d17cf0dde5"
+   "expected_output_sha256": "7aa62bd3724388f6606feadb3a36d5e31b0ae846a72a5d63123c1141e573b296"
   },
   {
    "id": "campaign-ds-to-snes-heckran",
@@ -1330,7 +1330,7 @@
     "199": 3,
     "200": 3
    },
-   "expected_output_sha256": "8a5d56965b6a3623bacf8e56564082cc58e1ba1ff580cb99be1a8586d4dbb192"
+   "expected_output_sha256": "d4fccdf07cc0fdfcc12706592c2ccbd16f2f9219cd5b94505f7a3dc5e97bec55"
   },
   {
    "id": "campaign-snes-to-ds-zenan_pre",
@@ -1365,7 +1365,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "b6b87d0c14849567448dd8d690772f66cbe60b97355b38c5d31346ec0b44d0b4"
+   "expected_output_sha256": "e9357d7c347656fd6a4b3af6e00c589c8e7825af63eb85c528d78e077e4e7759"
   },
   {
    "id": "campaign-ds-to-snes-zenan_pre",
@@ -1403,7 +1403,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "f16352e81c642ab62e0bfb7c4e9673411daba4cc1f631d89a8ff6c98568260ed"
+   "expected_output_sha256": "9edfbf3f6d638fc94c3f3feac0a00e710617caedb2be7d6b39d2140db73531c7"
   },
   {
    "id": "campaign-snes-to-ds-zombor",
@@ -1439,7 +1439,7 @@
     "200": 5,
     "205": 1
    },
-   "expected_output_sha256": "5af9ae2fff4ec02a4ea55b4624ed02817dab2a32a683b57c841a841e350e963a"
+   "expected_output_sha256": "5cf534526a9de0465a4fc7e642206e2a05a5f06bb288ee89782183b4b6431a91"
   },
   {
    "id": "campaign-ds-to-snes-zombor",
@@ -1477,7 +1477,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "54c1c7dd66edfb084846607f46ca8b716b6d18365e17b02426c8a711248250f3"
+   "expected_output_sha256": "2f00e8b4896ec31c47029131c6c856e3ec41986e2aa37de5b3dc9ff40042c98c"
   },
   {
    "id": "campaign-snes-to-ds-tata5D",
@@ -1513,7 +1513,7 @@
     "200": 5,
     "205": 1
    },
-   "expected_output_sha256": "6e10009921716a4aa91992a153ff0fb890692e212520efc8e4e2bf4e63b7256d"
+   "expected_output_sha256": "6b173e7b8b81cecb3c6c5b016449948b0fd73caa1daa19bd6cc278a37a588337"
   },
   {
    "id": "campaign-ds-to-snes-tata5D",
@@ -1551,7 +1551,7 @@
     "200": 2,
     "205": 1
    },
-   "expected_output_sha256": "31fc64ceb1b5bb494cd2d7e26afbccf6203f6d823c827685b07e6c9b95dfd6f1"
+   "expected_output_sha256": "f722d67ae22622189ef05ccafe5d434ed2e0fa0347af0c65885bf613a9358d6e"
   },
   {
    "id": "campaign-snes-to-ds-summit60",
@@ -1588,7 +1588,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "32d3f3ea576b8bcdbc1fda5236ea90db4847ecc59e1725a7fb08a97c77564e69"
+   "expected_output_sha256": "191e405a4997b62e67cc93a2d80a75957ca0830d371396c1247bc1ee85d74d87"
   },
   {
    "id": "campaign-ds-to-snes-summit60",
@@ -1626,7 +1626,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "c72111ce2768a4ea7e4c78874c43a3a2e53c89b46c192b6f332d8ad87a2d4219"
+   "expected_output_sha256": "b1b0f1221cf3615c2607908efd47649c1323b0139a5d2aa3d8d305ca7d263fb9"
   },
   {
    "id": "campaign-snes-to-ds-medal66",
@@ -1664,7 +1664,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "9cc3336b5c6bf8ba9e32e2bad67b22a80ddf1b563a080d0ac21f9ba0cdebba87"
+   "expected_output_sha256": "2115e45a4e76b194a6b07242eb75900def87b3b0223febddb36845ea5595d9e4"
   },
   {
    "id": "campaign-ds-to-snes-medal66",
@@ -1703,7 +1703,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "f5d3dfb65c894d62220e128724b43f482b81d3c2f4c80595bc73c9976261a1b6"
+   "expected_output_sha256": "0d5b15c3fa150b489ea70764d73870755854885f299aad6f7ff4750d244cf1ae"
   },
   {
    "id": "campaign-snes-to-ds-hilt69",
@@ -1742,7 +1742,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "7045b4dee677730d89100155a6e5a67ae1af2edaf4fb51f96b0bf30229f8e3a3"
+   "expected_output_sha256": "4ff7a974f984b6d340162ffba308fb5c6b27e12bb000791e1db89bc097ea001e"
   },
   {
    "id": "campaign-ds-to-snes-hilt69",
@@ -1782,7 +1782,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "0313d963a63a964865ae751b3063496f5b6413499254cda92fe72e46d5effb74"
+   "expected_output_sha256": "6eb6c4d869966c4bbc7e7f09b79bdf6d40532e3c95aca21580e8309cd4167965"
   },
   {
    "id": "campaign-snes-to-ds-hilt69b",
@@ -1821,7 +1821,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "5edfc267d91a39cfbf56cdac17718268e4a658d5020aa881f27437adf7979e8c"
+   "expected_output_sha256": "7d78cbdef43d2df14eb78f9ac1171debd8b988c7143c8d5c256d5a6a433cc74c"
   },
   {
    "id": "campaign-ds-to-snes-hilt69b",
@@ -1861,7 +1861,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "e52c880ccbff09d2250bc62585047248323d99f1a616737236e6f9113a36fab4"
+   "expected_output_sha256": "5c930b84f6d0cb5eb764a0786637762476f366aa57eaa74bd4d79cbf02af5266"
   },
   {
    "id": "campaign-snes-to-ds-mel6C",
@@ -1900,7 +1900,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "948cf07198e3cda2db1a08d296f4178cf8b9c169a6f8a1a2a7a3aa3baaeb0f0f"
+   "expected_output_sha256": "3cf629cdd316aed0193771f4f85581a2b6884d4ccbb6f335782376a8f5ce48d9"
   },
   {
    "id": "campaign-ds-to-snes-mel6C",
@@ -1940,7 +1940,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "481e43be9352273302adf10af253aa542460371229499a94bc50c3d4d3a7eb9f"
+   "expected_output_sha256": "66de52a9fff2e5452819a6fa135ac66c1d08ced09d4cd7bf21a17497b8201b57"
   },
   {
    "id": "campaign-snes-to-ds-mel6Cpost",
@@ -1979,7 +1979,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "3a97cf843af0db9e72da4000d8e9d3382203945791d61dad14ce894161afd54a"
+   "expected_output_sha256": "f0b8b5e380286251029828c26dbd93ec0305663f316cc463ec58a3d24dbd97cd"
   },
   {
    "id": "campaign-ds-to-snes-mel6Cpost",
@@ -2019,7 +2019,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "8b927f0f1c88031d399bde9c2cc5ad15ded46b6f2ed2908175ec10cb533a156e"
+   "expected_output_sha256": "58c331ce8d377c8936eb09b57c3a2359c07690d840fd7cf21438013099434885"
   },
   {
    "id": "campaign-snes-to-ds-snes_save37_prehistory",
@@ -2058,7 +2058,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "a090eacf2221282621a4455af45bcb9bdb51adac1ad6d93434293d4c660101c6"
+   "expected_output_sha256": "dc95c458e6b26d4bca910ee09bb08747f188d8547d1ce4a19c73147ab09db091"
   },
   {
    "id": "campaign-ds-to-snes-snes_save37_prehistory",
@@ -2098,7 +2098,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "79d84e853c7af5cd5886505d34948dd72607e553776bd0a426f73eac3a9f69ea"
+   "expected_output_sha256": "44abae6619b1d4474b5e8a99a4aa018033c83e31dba896b9f96fdf8833501b8d"
   },
   {
    "id": "campaign-snes-to-ds-snes_save38_ayla",
@@ -2137,7 +2137,7 @@
     "200": 3,
     "205": 1
    },
-   "expected_output_sha256": "0258f476b55c25dad994bf505c8e2fb2c747f3c9b61d67242a11644268f43685"
+   "expected_output_sha256": "d1ba31616eed55feb7939de494172336c22bc21ed759968f04fbcfa710d1b6b6"
   },
   {
    "id": "campaign-ds-to-snes-snes_save38_ayla",
@@ -2177,7 +2177,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "0ddc48a63d33ccca137ad8da254d2cae388b070344c641aaad3c649cdd205e06"
+   "expected_output_sha256": "49f43b8c0c09ceb2e38eadd3970d8b99185c8590fde499b16aefff5e10997db9"
   },
   {
    "id": "campaign-snes-to-ds-snes_save39_kino",
@@ -2216,7 +2216,7 @@
     "200": 2,
     "205": 1
    },
-   "expected_output_sha256": "7d6fa941c7daeff0c26abf3e45e8673b9833d6eee86471863673fe8f0ca89307"
+   "expected_output_sha256": "7e557e74d8a95ec5d0887b09ad2bfd19b5873566d3204c0a16ccb2b1e9558e57"
   },
   {
    "id": "campaign-ds-to-snes-snes_save39_kino",
@@ -2256,7 +2256,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "2bd6589c6c30150a019df29f1bc60c87bed93d70d33b7ddea188f27bc46bb38c"
+   "expected_output_sha256": "743ce6e2aa08d1cdead0dbab9232c8dad724ea833e47670299108addbf749b17"
   },
   {
    "id": "campaign-snes-to-ds-srm_prehistoric_s3",
@@ -2302,7 +2302,7 @@
     "199": 5,
     "200": 9
    },
-   "expected_output_sha256": "4650f8230b3a33c76161ba7474d0483d56b3eba215ab4d590370e278b7642681"
+   "expected_output_sha256": "02094bd1294640f565dded2352b9d694a2e8fa7a414f029662dafd85c3e9934c"
   },
   {
    "id": "campaign-ds-to-snes-srm_prehistoric_s3",
@@ -2344,7 +2344,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "1b793c03c2893972c51834bb12d37ebd2ef6eb5421c0ed678bd390124c4249dd"
+   "expected_output_sha256": "e336cb05031979214e390d7d4f77a7ea12ce585688bc655b99e5adde525ed89e"
   },
   {
    "id": "campaign-snes-to-ds-enhasa_maguscastle_s1",
@@ -2381,7 +2381,7 @@
     "199": 99,
     "200": 99
    },
-   "expected_output_sha256": "766919535855888a41ff94b904c7d746fe6368c6c35051e75d5b9e0e8790aac1"
+   "expected_output_sha256": "4691362db7a51eabdad4efcd47ec12fc7955c8a4b8bfc5f37c9274857db7c493"
   },
   {
    "id": "campaign-ds-to-snes-enhasa_maguscastle_s1",
@@ -2422,7 +2422,7 @@
     "199": 3,
     "205": 1
    },
-   "expected_output_sha256": "3a482efe52728df7559fb08b467c311d387a1b70639943ad3b1937360193e0c0"
+   "expected_output_sha256": "50b2933fe7a439dec82323ca512c8b70e1299578a86427b5555c0353a972f387"
   },
   {
    "id": "campaign-snes-to-ds-enhasa_magickingdom_s1",
@@ -2465,7 +2465,7 @@
     "202": 1,
     "203": 2
    },
-   "expected_output_sha256": "6832a904ac1ed1192d385d125047f81eff1d7eef7fcd2de494f7a37766ac3332"
+   "expected_output_sha256": "576fd24709bb00a87737f406e62622b51460bbe615cbafde0b2b332d36eb7102"
   },
   {
    "id": "campaign-ds-to-snes-enhasa_magickingdom_s1",
@@ -2511,7 +2511,7 @@
     "205": 1,
     "206": 1
    },
-   "expected_output_sha256": "a1934d3b0343db8a6d5a1c0a9c8f9224d17de0ddd741b6d315c56a352e1df46b"
+   "expected_output_sha256": "35d88d6dc40a0bd56182fd82b8748f773d75e4548f6dd76b87d5b076b05545d0"
   },
   {
    "id": "campaign-snes-to-ds-enhasa_breaktheseal_s1",
@@ -2560,7 +2560,7 @@
     "202": 1,
     "203": 2
    },
-   "expected_output_sha256": "84923204ad45a67c88810b969bcfd8177c11334053f188c4ffd57e75bb31a704"
+   "expected_output_sha256": "7fb4e00aa05e8e6f493e2ea8c3f0b4c28d814248a0bad27a42124285fd15b0a3"
   },
   {
    "id": "campaign-ds-to-snes-enhasa_breaktheseal_s1",
@@ -2606,7 +2606,7 @@
     "205": 1,
     "206": 1
    },
-   "expected_output_sha256": "c416a7741dde652fa648f6e1ee8b520925a19833cd27e91d7f93bb3b4858ff38"
+   "expected_output_sha256": "17c3670e0e9973bd59e6b1918652d7456a1dc40f11a47346fd793077139f1bfb"
   },
   {
    "id": "campaign-snes-to-ds-srm_ocean_palace_s1",
@@ -2669,7 +2669,7 @@
     "203": 4,
     "204": 2
    },
-   "expected_output_sha256": "a635671348cf24cc0aeff628fd6e7e8ca0e203b9070aaa02028f1ff7bfea4491"
+   "expected_output_sha256": "730e15af50bb27aea9016647b34d12d3fb0d05c455927a5d642f80684f1e119f"
   },
   {
    "id": "campaign-ds-to-snes-srm_ocean_palace_s1",
@@ -2719,7 +2719,7 @@
     "205": 1,
     "206": 1
    },
-   "expected_output_sha256": "7e5f5f8da040939059e0ef4abba03b7ac76be037e8ac75ce8be0f9a0fdc4370c"
+   "expected_output_sha256": "09ee40d612dc7b39027512bc99bc3b1bb30092af86756b65456303d681576ce8"
   },
   {
    "id": "campaign-snes-to-ds-srm_crono_gone_s1",
@@ -2788,7 +2788,7 @@
     "204": 2,
     "206": 1
    },
-   "expected_output_sha256": "ddd9229df4432d0240c2bb4e2af0eab3f17d8a50093368bc6c9854fe2a468437"
+   "expected_output_sha256": "907e53fd1ccfdfd514477bc6e3e7f048f98a01243b4770ff4dc4dbe320c6d1e6"
   },
   {
    "id": "campaign-ds-to-snes-srm_crono_gone_s1",
@@ -2839,7 +2839,7 @@
     "205": 1,
     "206": 1
    },
-   "expected_output_sha256": "7b344823357412682e9504cf5c6147b303b6e3ff33fcd46ecda52c45a749b836"
+   "expected_output_sha256": "e02c34b188e67cc0e6c679ac8ed048303192bea1810369967507ed458fe8a765"
   },
   {
    "id": "campaign-snes-to-ds-enhasa_thetimeegg_s1",
@@ -2893,7 +2893,7 @@
     "204": 2,
     "206": 1
    },
-   "expected_output_sha256": "d35eb349e1b8e86960001a29a933c74dced329515325d637d53370a649450453"
+   "expected_output_sha256": "124f74f25ae2ebfd193cbe62151cbeed82b62bdd70b4ef7fce7aca8d2c68bc99"
   },
   {
    "id": "campaign-ds-to-snes-enhasa_thetimeegg_s1",
@@ -2944,7 +2944,7 @@
     "205": 1,
     "206": 1
    },
-   "expected_output_sha256": "54129a44e594610e22614c51611189acb25cd061c7aa214287fa8dcfc58e115e"
+   "expected_output_sha256": "9841330a5db75e5682f7ad0fbc2cb65019aa7df210e59b72e004bb0b5aa36335"
   },
   {
    "id": "campaign-snes-to-ds-srm_side_quests1_s2",
@@ -3020,7 +3020,7 @@
     "203": 4,
     "204": 2
    },
-   "expected_output_sha256": "d873ee4d170a68cc583cde8fbf8c8869b749490d398be7373bf405dc9ff6f99a"
+   "expected_output_sha256": "340699fbe1b624080ea028e3963afb61d1603ae3ecab0528bb5f2a7828be2a6b"
   },
   {
    "id": "campaign-ds-to-snes-srm_side_quests1_s2",
@@ -3074,7 +3074,7 @@
     "205": 1,
     "206": 1
    },
-   "expected_output_sha256": "b45cf52972277f0609e665ec214d3e4ae803c1d9cd6ac2f14191ea81524418b8"
+   "expected_output_sha256": "3fe524990a5fb719b548c1b443bf78e19c4200b71b48b9fe275fcf319cfcbc52"
   },
   {
    "id": "campaign-snes-to-ds-srm_lavos_s1",
@@ -3175,7 +3175,7 @@
     "203": 18,
     "204": 18
    },
-   "expected_output_sha256": "07f71f1ff72683918bb3798c82d5b784a09a97e299d44600fd1087906f93d908"
+   "expected_output_sha256": "30829edb02b9d7b0ff175e7702e4563cee3fec4c08f4c373d6d260cf72a2f8ec"
   },
   {
    "id": "campaign-ds-to-snes-srm_lavos_s1",
@@ -3220,7 +3220,7 @@
     "199": 22,
     "200": 2
    },
-   "expected_output_sha256": "fa307978762cf7c67e16d5ea1f31adc9f3e3bfc873b2c9b5f2eb8f2d3a104d44"
+   "expected_output_sha256": "164eaff057fef53ad1f380dd434c95763e77489c55336c84a1e0707612e1e3b7"
   }
  ]
 }

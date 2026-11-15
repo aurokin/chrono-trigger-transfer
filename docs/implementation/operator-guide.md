@@ -1333,3 +1333,15 @@ The existing `sidecar.input` reports a considered file's binding outcome and
 `sidecar.restorations` lists per-value outcomes. A renamed save still requires
 `--sidecar-in` when the companion filename no longer matches; an absent input
 must not be read as proof that no restoration file is needed.
+
+## Player preferences
+
+The campaign and keep-destination-story profiles carry battle/message speed,
+Active/Wait, menu and battle cursor memory, and window background from the
+source. Check the options screen on first load. Button assignments, battle-gauge
+layout and platform-only settings stay with the destination and are listed in the
+JSON plan/report. Keep custom controls set as you prefer on each platform.
+Restoration files do not override the destination's current platform-only choices.
+The compact CLI summary's blanket “game settings” phrase is pending correction;
+the detailed plan/report distinguishes these fields.
+[Validation and limits](m46-options-validation.md).

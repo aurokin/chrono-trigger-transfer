@@ -36,7 +36,7 @@
         "200": 4,
         "205": 1
       },
-      "expected_output_sha256": "7fdd53938f3ced618900e6216fbd24dae31ac35b95c4e4a99d4244c5772c2611"
+      "expected_output_sha256": "48ab56c2c50829d6b9dd5c445d751f27362c07d7a61bdfd3ad433b5048e2c612"
     },
     {
       "id": "hp-accessory-native-snes-restored-to-ds",
@@ -73,7 +73,7 @@
         "200": 3,
         "205": 1
       },
-      "expected_output_sha256": "d49ee89216029476ca83409e55b3a7708d1e4c340783f6c295f4082bd00b424c"
+      "expected_output_sha256": "9f9befc90f69159d141dabb99122ef135ea5efc5ddc9ae681fe1396cc564d435"
     },
     {
       "id": "hp-accessory-native-ds-equip-to-snes",
@@ -113,7 +113,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "4847f28397b82356f7b62fa79f524a2cf6a571de72c9ec16ec1ebbae1012a9f4"
+      "expected_output_sha256": "63042135d87d9766915d4e6b179a40ee88d055326234ee56ed3b52960e98cdad"
     },
     {
       "id": "hp-accessory-native-ds-restored-to-snes",
@@ -153,7 +153,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "60d20137b4ba59d85795d5d093eca36efb5bf72e1f4d01336c8c5dcaa4683d9f"
+      "expected_output_sha256": "13f379d490f69f7c31cea4a70d80772bdfceb1d4163dbd2a95747e75c4f1282f"
     },
     {
       "id": "hp-accessory-played-ds-return-to-snes",
@@ -191,7 +191,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "de7e86289a2d71d6d5e78e8bac3cfe341fda3f532f876545b98b2328f79c1b87",
+      "expected_output_sha256": "fcfee0a3146789a172054d73862ae3771c61e1336d2bf2ec58a0dde15a30e47b",
       "ancestry": {
         "kind": "actual-game-written-return",
         "direct_case": "hp-accessory-native-snes-equip-to-ds",
@@ -237,7 +237,7 @@
         "201": 1,
         "205": 1
       },
-      "expected_output_sha256": "fd5e0a891f72b89439a0089c4ed45c579fab0b4b8bf81bdd150f79cdd2fe9a77",
+      "expected_output_sha256": "993ec1a05d507db5296dc52d24be3620584ea46cc1e00f6484da1a590eba0fe6",
       "sidecar": {
         "path": "local-data/runtime-probe/hp-accessory-20261001/conversions/direct-ds-to-snes-equip.srm.saveconv.sidecar.json",
         "sha256": "bf1a7fdd2e67aef48769ffd2e1a18ba7eeeec0745d761087711fcc1604f250c4"

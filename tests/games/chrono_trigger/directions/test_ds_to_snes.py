@@ -209,14 +209,16 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
             "characters",
             "inventory",
             "progress",
+            "options",
             "techs",
         ],
-        "preserved": ["resources", "inventory"],
+        "preserved": ["resources", "inventory", "options"],
         "blocked": [],
         "preservation_posture": {
             "source_absent": [],
             "unresolved_mapping": [
                 "canonical.inventory.key_items_and_unknown_ids",
+                *(f"canonical.options.preserved_{i}" for i in range(4)),
             ],
             "archive_exhausted": [],
             "blocked_on_new_evidence": [

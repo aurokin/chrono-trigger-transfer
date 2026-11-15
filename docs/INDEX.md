@@ -151,3 +151,6 @@ they cannot be mistaken for live results.
 - [Third Eye dodge validation](implementation/third-eye-dodge-validation.md).
 
 - [Release checklist](implementation/release-checklist.md).
+
+- [M42 core correction checkpoint](implementation/m42-validation.md): DS-only return
+  inventory, map admission, naming symbols, report corrections and remaining audit work.

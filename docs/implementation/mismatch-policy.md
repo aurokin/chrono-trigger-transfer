@@ -214,3 +214,29 @@ Keep original saves for the full source state.
 - Prefer preserving target bytes over invention.
 - Prefer deterministic reporting over silent convenience.
 - Prefer blocking an unsafe field over guessing.
+
+### Bound DS item lineage (M42)
+
+On a bound DS → SNES → DS return, the restoration file is authoritative for the
+DS-only inventory and equipped item set. Template-only DS bag entries are cleared
+before captures are restored; displaced template gear is not added to that set.
+Captured bag counts return exactly. Captured equipment returns to an unchanged
+empty slot, with DS stats recomputed. If SNES play re-equipped the slot, that played
+loadout stays and the captured DS piece goes to the bag. A full bag produces an
+explicit loss and restoration failure. Blackbird stash history keeps its existing
+confiscation/return rule. With no bound restoration file, the DS template's bag
+set stays and displaced exclusive gear moves to the bag, with overflow reported.
+This policy concerns item membership/counts; DS-only entry order is not restored.
+
+Campaign transfer refuses any of the three saved location tuples outside the
+shared range `000–1F7`; save outside the DS-only area first and refresh stale
+return locations. The DS world copies contain coordinates/modes, not another map
+ID. Ordinary player-only profiles retain the template location.
+
+Native DS time caps at `99:59:00` (ARM9 `0202C95C`, `0202CA08`); SNES caps
+at `99:59:59`. A DS clock exceeding the SNES limit is not a native-produced clock
+and campaign conversion refuses it, leading with the clock cause. Player-only
+profiles can clamp such raw values with reported loss and sidecar return. Whole
+seconds only are preserved.
+DS-only history is reported by region even with sidecars disabled. Item losses
+include the established English item name and native hexadecimal ID.

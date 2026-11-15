@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Final, cast
 
-from saveconv.core.plans.conversion_plan import ConversionPlan
+from saveconv.core.plans.conversion_plan import ConversionPlan, error_summary
 from saveconv.core.policies.capability_profiles import CapabilityProfile
 from saveconv.games.chrono_trigger.adapters.snes import CHARACTER_NAMES
 from saveconv.games.chrono_trigger.inventory_layout import INVENTORY_LAYOUT
@@ -70,14 +70,17 @@ def player_transfer_failure(
     """Require complete player state; campaigns may retain exactly captured DS names."""
 
     if plan.blocked_field_groups or any(issue.severity == "error" for issue in plan.issues):
-        return f"{capability} requires a successful ordinary player-state plan"
+        cause = error_summary(plan) or plan.blocked_field_groups[0].reason
+        return f"{cause}; {capability} requires a successful ordinary player-state plan"
     preserved_names: frozenset[str] = (
         _captured_name_fallbacks(plan) if allow_captured_names else frozenset()
     )
     if any(loss.field not in preserved_names for loss in plan.losses) or not any(
         write.field == "canonical.progress.timer" for write in plan.writes
     ):
-        return f"{capability} requires loss-free player transfer, including play time"
+        cause = next((loss.reason for loss in plan.losses if loss.field not in preserved_names),
+                     "source play time is unreadable or absent")
+        return f"{cause}; {capability} requires loss-free player transfer, including play time"
     return inventory_guard_failure(plan, target, profile) or coupled_state_guard_failure(
         plan, preserved_names=preserved_names
     )
@@ -88,8 +91,9 @@ def coupled_state_guard_failure(
 ) -> str | None:
     fields = {write.field for write in plan.writes}
     if not (_required_coupled_fields() - preserved_names).issubset(fields):
+        cause = _missing_write_cause(plan, _required_coupled_fields() - preserved_names - fields)
         return (
-            "History transport requires complete character, equipment, name, tech, "
+            f"{cause}; History transport requires complete character, equipment, name, tech, "
             "gold and save-count writes"
         )
     if any(loss.field.startswith(_COUPLED_PREFIXES) and loss.field not in preserved_names
@@ -102,6 +106,14 @@ def coupled_state_guard_failure(
             "without preservation or loss"
         )
     return None
+
+
+def _missing_write_cause(plan: ConversionPlan, fields: set[str]) -> str:
+    missing = min(fields)
+    for feature in plan.preserved_target_features:
+        if missing.startswith(feature.field):
+            return feature.reason
+    return f"missing write for {missing}"
 
 
 def _captured_name_fallbacks(plan: ConversionPlan) -> frozenset[str]:

@@ -39,28 +39,31 @@ Create a normal in-game save in an unused destination slot before using it as a
 template. Its chapter does not need to match: the campaign profiles replace its
 story and location with the source's. Its platform-only history remains available.
 
-Preview either direction with your own paths:
+Preview a conversion with your own paths; direction is detected automatically:
 
 ```sh
-ct-convert snes-to-ds \
-  --snes source.srm --snes-slot 1 --snes-version usa \
-  --ds-template my-ds-save.sav --ds-slot 1 \
-  --dry-run --json-report forward.report.json
-
-ct-convert ds-to-snes \
-  --ds source.sav --ds-slot 1 \
-  --snes-template my-snes-save.srm --snes-slot 1 --snes-version usa \
-  --dry-run --json-report reverse.report.json
+ct-convert convert source.srm my-ds-save.sav --dry-run
+ct-convert convert source.dsv my-snes-save.srm --dry-run
 ```
 
-Review the report's `status`, `issues`, `losses` and `sidecar` fields. Replace
-`--dry-run` with `--out continued.sav` for SNES → DS, or `--out continued.srm` for
-DS → SNES, keeping the other arguments. Use a fresh output path. If the command
-writes `continued.sav.saveconv.sidecar.json` (or the `.srm` equivalent), keep it
-with that save: it holds values the other platform cannot represent, including
-DS-only items and history, for restoration on a return trip. If you rename the
-save or return from a different filename after playing, pass the original
-sidecar explicitly with `--sidecar-in PATH`. A report is separate from a sidecar.
+When exactly one valid slot is populated, it is selected and announced. Otherwise
+add `--source-slot N` and `--destination-slot N` (1–3). Remove `--dry-run` to
+write `<destination-stem>-continued.<ext>` beside the save to continue on, or choose
+`--out PATH`. The existing `snes-to-ds` and `ds-to-snes` commands and their flags
+also work. Use `--keep-destination-story` to move player state while keeping the
+destination's story.
+
+The summary shows what moved, what was kept and any losses. Use `--json-report PATH`
+for a machine-readable report, or `--dry-run --print-plan` for detailed plan JSON.
+Existing output saves, restoration files and reports are refused unless you add
+`--force`; inputs are always protected from output aliases.
+
+Keep any `<output>.saveconv.sidecar.json` **restoration file** beside the output:
+it holds values the other platform cannot represent, for restoration on a return
+trip. The converter announces whether one was used. It checks the source's normal
+filename first, then uses a restoration file from the same folder only if exactly
+one matches the platform, slot and play history. For files kept elsewhere, or
+multiple matching files, use `--sidecar-in PATH`. A JSON report is separate.
 
 Load the selected output slot in the destination game. Check the chapter and
 location, party, equipment, inventory and relevant story interactions; make a
@@ -75,8 +78,8 @@ refusals, report details and recovery after an interrupted write.
   (En,Fr)** and **Chrono Trigger (Japan) (En,Ja)** for DS. Other regions, re-releases, revisions and ROM hacks are unverified; exact game hashes and tested emulator versions are in
   [declared versions](data/declared_versions.json).
   Choose `--snes-version usa` or `--snes-version japan` for the SNES source or
-  destination. Omission assumes USA and warns; names and checksums cannot identify
-  region reliably. A `Version check:` warning can also indicate name bytes outside
+  destination. When exactly one name encoding reads fully, omission selects it and announces
+  the choice. Otherwise USA remains the fallback; names cannot prove cartridge region. A `Version check:` warning can also indicate name bytes outside
   the selected text format. It appears on stderr, in the JSON
   report and in the browser summary. It does not identify a cartridge region. On a
   source save it never blocks conversion; on a DS → SNES destination it does,
@@ -96,9 +99,8 @@ refusals, report details and recovery after an interrupted write.
   cannot hold keeps the destination name, reports the loss, and travels in the restoration file for an exact return. See the
   [EU evidence](docs/implementation/european-ds-validation.md) and
   [Japanese DS evidence](docs/implementation/japanese-ds-validation.md).
-- Raw SNES `.srm` and DS `.sav` battery saves are supported. Forward DS templates
-  may also be DeSmuME `.dsv`; reverse input must be extracted raw bytes using the
-  [`.dsv` return recipe](docs/implementation/operator-guide.md#return-from-a-dsv-save).
+- Raw SNES `.srm` and DS `.sav` battery saves are supported. DeSmuME `.dsv`
+  works as a DS source or destination; malformed wrappers refuse.
   Emulator states are not supported.
 - SNES/DS campaign continuation covers world-map and save-point saves through `D6` (the
   final battle), including New Game+ playthrough state. The target file's title
@@ -106,8 +108,8 @@ refusals, report details and recovery after an interrupted write.
   `--unlock-new-game-plus` with source completion proof ([guide](docs/implementation/operator-guide.md#optional-title-new-game-unlock)).
 - DS-only items cannot be used on SNES. Losses and clamps are reported; a sidecar
   restores only supported values under its binding and played-value rules.
-- To keep the destination's story and move player state instead, choose
-  `--target-profile chrono_trigger.ds.default` or `chrono_trigger.snes.default`.
+- To keep the destination's story and move player state instead, use
+  `--keep-destination-story` (the corresponding `*.default` profile).
   Automatic template selection needs a separate local save catalog.
 - **Steam (PC), build 11890051:** bounded **CLI** commands
   `ds-to-steam` and `steam-to-ds` are included in 1.1.0.

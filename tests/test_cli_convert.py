@@ -544,7 +544,8 @@ def test_main_auto_snes_to_ds_selects_template_and_writes_report(
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 0)
     for role, path in (("source", snes_path), ("template", ds_template_path), ("output", out_path)):
         assert report["meta"][f"{role}_file"] == {
-            "path": str(path.resolve()), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "path": str(path.resolve()),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         }
     assert report["template_selection"]["template_id"] == "temp_catalog_slot1"
     assert report["template_selection"]["family_id"] == "temp_catalog"
@@ -1834,6 +1835,7 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
                 "--ds-slot",
                 "2",
                 "--dry-run",
+                "--print-plan",
             ]
         )
         == 0
@@ -1850,10 +1852,7 @@ def test_main_snes_to_ds_dry_run_prints_plan_json(
     )
     assert not any(write["field"] == "canonical.progress.timer" for write in payload["writes"])
     assert any(write["field"] == "canonical.party.active[2]" for write in payload["writes"])
-    assert (
-        "outcome: transferred names, resources, party; preserved resources; "
-        "blocked characters, inventory, progress; resolution resolved; continuation" in captured.err
-    )
+    assert "Preview: names, gold and save counts, party." in captured.err
 
 
 def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
@@ -1883,6 +1882,7 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
                 "--target-profile",
                 "chrono_trigger.ds.safe_v2",
                 "--dry-run",
+                "--print-plan",
                 "--json-report",
                 str(report_path),
             ]
@@ -1906,10 +1906,7 @@ def test_main_snes_to_ds_dry_run_supports_safe_v2_target_profile(
         feature["field"] == "canonical.inventory.key_item"
         for feature in report["preserved_target_features"]
     )
-    assert (
-        "outcome: transferred names, resources, party, characters, inventory, progress"
-        in captured.err
-    )
+    assert "Preview: names, gold and save counts, party, character stats" in captured.err
 
 
 def test_main_snes_to_ds_dry_run_can_write_report_file(
@@ -1937,6 +1934,7 @@ def test_main_snes_to_ds_dry_run_can_write_report_file(
                 "--ds-slot",
                 "2",
                 "--dry-run",
+                "--print-plan",
                 "--json-report",
                 str(report_path),
             ]
@@ -1981,6 +1979,7 @@ def test_main_snes_to_ds_dry_run_report_tracks_forced_dsv_output_format(
                 "--ds-slot",
                 "2",
                 "--dry-run",
+                "--print-plan",
                 "--output-dsv",
                 "--json-report",
                 str(report_path),
@@ -1995,7 +1994,7 @@ def test_main_snes_to_ds_dry_run_report_tracks_forced_dsv_output_format(
     assert report["meta"]["target_format"] == "ds-dsv"
 
 
-def test_main_snes_to_ds_requires_out_without_dry_run(
+def test_main_snes_to_ds_defaults_output_path(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -2020,9 +2019,10 @@ def test_main_snes_to_ds_requires_out_without_dry_run(
                 "2",
             ]
         )
-        == 2
+        == 0
     )
-    assert "--out is required" in capsys.readouterr().err
+    assert "template-continued.sav" in capsys.readouterr().err
+    assert (tmp_path / "template-continued.sav").exists()
 
 
 def test_main_snes_to_ds_can_force_raw_output_from_dsv_template(
@@ -2125,10 +2125,8 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
         for feature in report["preserved_target_features"]
     )
     assert (
-        "preservation source-absent 1" in captured.err
-        and "outcome: transferred names, resources, party, characters, inventory, "
-        "progress, techs; preserved"
-        in captured.err
+        "Kept from the destination:" in captured.err
+        and "Moved: names, gold and save counts, party, character stats" in captured.err
     )
 
 
@@ -2858,6 +2856,7 @@ def test_main_snes_to_ds_rolls_back_output_when_report_commit_fails(
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -2915,6 +2914,7 @@ def test_main_snes_to_ds_cleans_up_temp_files_after_internal_stage_failure(
                 "--ds-slot",
                 "2",
                 "--dry-run",
+                "--print-plan",
                 "--json-report",
                 str(report_path),
             ]
@@ -3016,6 +3016,7 @@ def test_main_snes_to_ds_restores_remaining_backups_when_one_backup_is_missing(
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3068,6 +3069,7 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_fails(
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3129,6 +3131,7 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_allocation
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3195,6 +3198,7 @@ def test_main_snes_to_ds_preserves_backup_files_when_restore_fails(
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3258,6 +3262,7 @@ def test_main_snes_to_ds_reports_output_unlink_failure_during_rollback(
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3322,6 +3327,7 @@ def test_main_snes_to_ds_ignores_output_unlink_failure_when_backup_restore_succe
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3381,6 +3387,7 @@ def test_main_snes_to_ds_preserves_backup_files_when_backup_rollback_fails(
         main(
             [
                 "snes-to-ds",
+                "--force",
                 "--target-profile",
                 "chrono_trigger.ds.safe_v1",
                 "--snes",
@@ -3439,6 +3446,7 @@ def test_main_snes_to_ds_dry_run_report_failure_emits_no_stdout(
                 "--ds-slot",
                 "2",
                 "--dry-run",
+                "--print-plan",
                 "--json-report",
                 str(report_path),
             ]
@@ -3478,6 +3486,7 @@ def test_main_snes_to_ds_dry_run_returns_error_for_invalid_template(
                 "--ds-slot",
                 "2",
                 "--dry-run",
+                "--print-plan",
             ]
         )
         == 2

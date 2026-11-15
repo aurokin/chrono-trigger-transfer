@@ -17,8 +17,9 @@ the browser.
 A `Version check:` warning names the selected source or destination slot and the
 name fields that look different: bytes outside the selected SNES name table, invalid
 DS name codes. The CLI prints it on stderr and puts it in the JSON report's `warnings`; the browser shows it in the summary. It is
-an encoding clue, not a region identification. It does not refuse a conversion,
-with one exception: DS → SNES refuses when the destination SNES names cannot be
+an encoding clue, not a region identification. The CLI refuses an explicit SNES
+source encoding when all names read only with the other choice. DS → SNES also
+refuses when the destination SNES names cannot be
 read in the chosen `--snes-version`, because names written with the wrong version
 display as unrelated letters in the game. The refusal names the other version when
 all eight names read correctly there. Unsupported custom names or edited data can also trigger it. Native French
@@ -204,14 +205,19 @@ sync already replaced a file; server-history recovery is unverified.
 
 Use `--snes-version usa` for USA SNES and `--snes-version japan` for retail
 Japanese Super Famicom, in either direction. It chooses the SNES source decoder
-or destination encoder. Omitting it assumes USA and reports that assumption;
-there is no automatic region detection. The two ROMs share their slot layout,
+or destination encoder. When exactly one codec reads all names, the CLI selects
+and announces it on omission. An explicit incompatible choice names the other
+`--snes-version` as the fix. Otherwise USA remains the fallback; this is a name
+encoding clue, not automatic region identification. The two ROMs share their slot layout,
 checksum and file markers, and many name bytes are valid in both codecs with
 different meanings. Explicit selection does not authenticate a ROM or hack.
 
 For Japanese SFC → Japanese DS, also choose `--ds-version japan` to transfer
-kana/kanji names that both games can hold. The forward DS version defaults to
-`usa` (`europe` uses the same name policy). Non-ASCII Japanese names going to
+kana/kanji names that both games can hold. The destination slot's Japanese
+language setting selects the Japanese name policy when the flag is omitted.
+English and French settings do not identify a region; USA and Europe share the
+same policy. Only incoming kana requires an explicit choice when the destination
+is ambiguous. Non-ASCII Japanese names going to
 USA/EU DS retain the destination spelling, report each loss and capture the
 original for an exact return. Shared blank/digit/punctuation names transfer.
 USA/EU DS Latin names going to Japanese SFC retain the destination where the
@@ -370,10 +376,15 @@ ending or exact clear count. [Native evidence](../../data/ngplus_title_evidence.
 Install the CLI as described above. All paths
 below are placeholders and all slot numbers are **1-based, from 1 through 3**.
 Use raw SNES `.srm` and DS `.sav` saves. The forward command also accepts a
-DeSmuME `.dsv` template and preserves its wrapper by default. The reverse command
-expects a raw DS save. It does not detect or validate a `.dsv` wrapper; it reads
-the raw image at the start of the file. See the
-[`.dsv` return recipe](#return-from-a-dsv-save) to extract raw bytes safely.
+DeSmuME `.dsv` template and preserves its wrapper by default. The reverse command also accepts valid DeSmuME `.dsv` sources directly.
+Malformed recognizable wrappers refuse; no extraction recipe is needed.
+
+The shorter `ct-convert convert SOURCE DESTINATION` detects direction. Omit slots
+only when exactly one is usable per file; otherwise pass `--source-slot N` and
+`--destination-slot N`. The directional commands use `--snes-slot` and `--ds-slot`.
+Omitting `--out` writes `<destination-stem>-continued.<ext>` beside the destination.
+A dry run prints a short summary; add `--print-plan` for the full plan JSON.
+`--keep-destination-story` selects the platform's `*.default` profile.
 
 Choose populated, checksum-valid source and destination slots. Without
 `--target-profile`, the campaign profiles continue the source story and location.
@@ -426,34 +437,16 @@ recognizable `.dsv` is rejected instead of silently treated as raw data.
 
 ### Return from a `.dsv` save
 
-There is no standalone unwrap CLI subcommand. Use the installed package's
-wrapper adapter to validate the footer and extract the raw payload into a new
-file. After saving normally in the DS game and closing the emulator, keep the
-`.dsv` and its conversion sidecar, then run:
+After saving in the DS game and closing the emulator, pass the `.dsv` directly:
 
 ```sh
-python - <<'PY'
-from pathlib import Path
-from saveconv.games.chrono_trigger.adapters.ds_dsv import unwrap_dsv
-
-raw = unwrap_dsv(Path("continued.dsv").read_bytes())
-with Path("returned-raw.sav").open("xb") as output:
-    output.write(raw)
-PY
-
-ct-convert ds-to-snes \
-  --ds returned-raw.sav --ds-slot 1 \
-  --snes-template my-snes-save.srm --snes-slot 1 \
-  --sidecar-in continued.dsv.saveconv.sidecar.json \
-  --dry-run --json-report return.report.json
+ct-convert convert continued.dsv my-snes-save.srm --dry-run
 ```
 
-`xb` refuses to overwrite an existing raw file. Review the report, then replace
-`--dry-run` with `--out returned.srm`. Use the sidecar from the conversion that
-produced this DS playthrough; omit `--sidecar-in` if that conversion emitted none.
-The extracted bytes have a new filename, so sidecar discovery cannot find the
-original `.dsv` sidecar automatically. `--output-raw` on `snes-to-ds` performs a
-new conversion; it is not an extraction command.
+The restoration file beside `continued.dsv` is found automatically. Use
+`--sidecar-in PATH` if you keep it elsewhere. Remove `--dry-run` after reviewing
+the summary. The output defaults to `my-snes-save-continued.srm`; existing saves,
+restoration files and reports require `--force` to replace.
 
 ## Reverse DS → SNES details
 
@@ -521,14 +514,14 @@ SNES → DS also captures validated bag order, including interspersed key items:
 - A real write with such values also writes `<--out name>.saveconv.sidecar.json`,
   e.g. `result.srm.saveconv.sidecar.json`
   ([schema](../../schemas/conversion-sidecar.schema.json)). If that file already
-  exists, it is always replaced, even with an empty sidecar, so it cannot describe
-  an older output. Dry runs write no sidecar. Sidecars are written as schema
+  exists, replacement requires `--force`; an empty restoration file supersedes
+  the older one so it cannot describe an older output. Dry runs write no sidecar. Sidecars are written as schema
   version 2, which adds the [story baseline](#story-transport-report-stage-0);
   version 1 sidecars still load and restore unchanged.
 - A return trip reads `--sidecar-in PATH`, or else
-  `<source name>.saveconv.sidecar.json` when present. A `.dsv` export's sidecar
-  describes the raw save inside it; pass it with `--sidecar-in` when the
-  reverse command reads extracted raw bytes under another name.
+  `<source name>.saveconv.sidecar.json` when present, otherwise exactly one matching
+  restoration file in the source folder. A `.dsv` restoration file binds to the
+  save inside the wrapper, including when that wrapper is used directly.
 - The sidecar binds only when it names the same game, the source platform as
   its export target, the destination platform as its export source, and the
   source slot as its exported slot. Its `lineage` records play time, save count

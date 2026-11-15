@@ -65,7 +65,7 @@ def add_resolution_args(parser: argparse.ArgumentParser) -> argparse.ArgumentPar
     parser.add_argument(
         "--interactive",
         action="store_true",
-        help="Leave unresolved prompts available for future interactive resolution.",
+        help=argparse.SUPPRESS,
         default=argparse.SUPPRESS,
     )
     parser.add_argument(
@@ -93,7 +93,7 @@ def _add_snes_version_arg(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--snes-version",
         choices=("usa", "japan"),
-        help="SNES source/destination name encoding. Omission assumes USA with a warning; "
+        help="SNES source/destination name encoding. Unique readable name encoding is selected; "
         "SRAM bytes cannot reliably identify region.",
     )
 
@@ -176,7 +176,6 @@ def build_parser(
     snes_to_ds.add_argument("--snes", required=True, help="Path to a raw Chrono Trigger SNES save.")
     snes_to_ds.add_argument(
         "--snes-slot",
-        required=True,
         type=int,
         choices=(1, 2, 3),
         help="1-based SNES source slot number.",
@@ -188,7 +187,6 @@ def build_parser(
     )
     snes_to_ds.add_argument(
         "--ds-slot",
-        required=True,
         type=int,
         choices=(1, 2, 3),
         help="1-based DS target slot number.",
@@ -206,12 +204,12 @@ def build_parser(
     )
     snes_to_ds.add_argument(
         "--out",
-        help="Output path for the converted DS save. Required unless --dry-run is used.",
+        help="Output path; defaults to <destination-stem>-continued.<ext>.",
     )
     snes_to_ds.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the resolved conversion plan JSON instead of writing an output save.",
+        help="Preview the conversion without writing a save.",
     )
     snes_to_ds.add_argument(
         "--json-report",
@@ -247,8 +245,7 @@ def build_parser(
     snes_to_ds.add_argument(
         "--ds-version",
         choices=("usa", "europe", "japan"),
-        default="usa",
-        help="DS destination; Japan permits kana names.",
+        help="DS destination; Japan permits kana names. Needed only for ambiguous kana.",
     )
     _add_snes_version_arg(snes_to_ds)
     _add_sidecar_in_arg(snes_to_ds)
@@ -266,7 +263,6 @@ def build_parser(
     )
     ds_to_snes.add_argument(
         "--ds-slot",
-        required=True,
         type=int,
         choices=(1, 2, 3),
         help="1-based DS source slot number.",
@@ -278,7 +274,6 @@ def build_parser(
     )
     ds_to_snes.add_argument(
         "--snes-slot",
-        required=True,
         type=int,
         choices=(1, 2, 3),
         help="1-based SNES target slot number.",
@@ -299,12 +294,12 @@ def build_parser(
     )
     ds_to_snes.add_argument(
         "--out",
-        help="Output path for the converted SNES save. Required unless --dry-run is used.",
+        help="Output path; defaults to <destination-stem>-continued.<ext>.",
     )
     ds_to_snes.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the resolved reverse conversion plan JSON instead of writing output bytes.",
+        help="Preview the conversion without writing a save.",
     )
     ds_to_snes.add_argument(
         "--json-report",
@@ -497,7 +492,7 @@ def build_parser(
     auto_snes_to_ds.add_argument(
         "--dry-run",
         action="store_true",
-        help="Print the resolved conversion plan JSON instead of writing an output save.",
+        help="Preview the conversion without writing a save.",
     )
     auto_snes_to_ds.add_argument(
         "--json-report",
@@ -631,4 +626,41 @@ def build_parser(
     )
     validate_fixture.add_argument("path", help="Path to one fixture manifest JSON file.")
     validate_fixture.set_defaults(handler=handlers["run_validate_fixture_manifest"])
+    for player in (snes_to_ds, ds_to_snes):
+        player.add_argument("--force", action="store_true", help="Replace existing outputs.")
+        player.add_argument(
+            "--print-plan", action="store_true", help="Print plan JSON on a dry run."
+        )
+        player.add_argument(
+            "--keep-destination-story",
+            action="store_true",
+            help="Keep the destination's story and move player state only.",
+        )
+    convert = subparsers.add_parser(
+        "convert", help="Detect direction and continue on another save."
+    )
+    convert.add_argument("source", help="The save containing your playthrough.")
+    convert.add_argument("destination", help="The save to continue on.")
+    convert.add_argument("--source-slot", type=int, choices=(1, 2, 3))
+    convert.add_argument("--destination-slot", type=int, choices=(1, 2, 3))
+    # Reuse the established flags, defaults and help without duplicating their grammar.
+    for action in snes_to_ds._actions:
+        if action.option_strings and action.dest not in {
+            "help",
+            "snes",
+            "snes_slot",
+            "ds_template",
+            "ds_slot",
+        }:
+            convert._add_action(action)
+    convert.set_defaults(handler=handlers["run_convert"])
+    for player in (snes_to_ds, ds_to_snes):
+        player._actions.sort(key=lambda action: not action.required)
+        player._optionals._group_actions.sort(key=lambda action: not action.required)
+    visible = ("convert", "snes-to-ds", "ds-to-snes", "ds-to-steam", "steam-to-ds")
+    subparsers.metavar = "{" + ",".join(visible) + "}"
+    subparsers._choices_actions[:] = sorted(
+        [action for action in subparsers._choices_actions if action.dest in visible],
+        key=lambda action: visible.index(action.dest),
+    )
     return parser

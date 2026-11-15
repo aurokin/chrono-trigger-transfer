@@ -1,0 +1,557 @@
+{
+  "milestone": "M44",
+  "date": "2026-11-15",
+  "baseline_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
+  "inputs": {
+    "native_pair": {
+      "id": "fair_pre",
+      "counter": "0x03",
+      "provenance": "census pair (data/story_transport_census*.json)",
+      "snes": {
+        "path": "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "slot": 1,
+        "sha256": "51031c4553551c0536d20b2bdbbf63cd2ff1fe1405f99f54a007db6ffa11355f",
+        "save_kind": "world"
+      },
+      "ds": {
+        "path": "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "slot": 1,
+        "sha256": "da7b9617a580e799931dcc3a72423e21e739a73bcbe0a2d46d3eb7f4fd107576",
+        "save_kind": "world"
+      }
+    },
+    "japanese_source": "local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm",
+    "completed_source": "local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav"
+  },
+  "derived_inputs": {
+    "wrapper": "Valid DeSmuME wrapper generated around the native DS corpus payload; malformed copy truncates its cookie.",
+    "empty": "Zero selected source slot and recompute checksum; destination empty slot is native.",
+    "checksum": "Flip one payload byte without resealing.",
+    "off_point": "SNES map=1 at 0x5F3 and event 0x1CF bit 0x80 clear, resealed.",
+    "tech": "SNES learned-tech count at 0x430=9, resealed.",
+    "name": "SNES first name six 0x01 bytes, resealed.",
+    "title": "Clear SNES file title byte 0x1FE2 to model a locked destination."
+  },
+  "scenarios": [
+    {
+      "scenario": "dry-summary",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 8549,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\",\n    \"campaign_story\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 3224,\n      \"length\": 16,\n      \"enc",
+      "stderr": "warning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "explicit-plan",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run --print-plan",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "usage: ct-convert [-h] [--version]\n                  {ds-to-steam,steam-to-ds,snes-to-ds,ds-to-snes,ds-to-snes-report,rank-ds-templates,validate-ds-template-catalog,batch-auto-snes-to-ds,summarize-batch-auto-snes-to-ds,auto-snes-to-ds,inspect-ds-raw,snapshot-ds-raw,compare-ds-raw,validate-ds-runtime-crosswalk,summarize-ds-compare-reports,summarize-ds-inspection-reports,inspect-snes-raw,snapshot-snes-raw,probe-fixture,index-fixture-corpus,validate-fixture-manifest} ...\nct-convert: error: unrecognized arguments: --print-plan\n"
+    },
+    {
+      "scenario": "detected-defaults",
+      "version": "before",
+      "command": "ct-convert convert <scratch>/before-qualified/source.srm <scratch>/before-qualified/destination.sav --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "usage: ct-convert [-h] [--version]\n                  {ds-to-steam,steam-to-ds,snes-to-ds,ds-to-snes,ds-to-snes-report,rank-ds-templates,validate-ds-template-catalog,batch-auto-snes-to-ds,summarize-batch-auto-snes-to-ds,auto-snes-to-ds,inspect-ds-raw,snapshot-ds-raw,compare-ds-raw,validate-ds-runtime-crosswalk,summarize-ds-compare-reports,summarize-ds-inspection-reports,inspect-snes-raw,snapshot-snes-raw,probe-fixture,index-fixture-corpus,validate-fixture-manifest} ...\nct-convert: error: argument command: invalid choice: 'convert' (choose from ds-to-steam, steam-to-ds, snes-to-ds, ds-to-snes, ds-to-snes-report, rank-ds-templates, validate-ds-template-catalog, batch-auto-snes-to-ds, summarize-batch-auto-snes-to-ds, auto-snes-to-ds, inspect-ds-raw, snapshot-ds-raw, compare-ds-raw, validate-ds-runtime-crosswalk, summarize-ds-compare-reports, summarize-ds-inspection-reports, inspect-snes-raw, snapshot-snes-raw, probe-fixture, index-fixture-corpus, validate-fixture-manifest)\n"
+    },
+    {
+      "scenario": "default-output",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: --out is required unless --dry-run is used\n"
+    },
+    {
+      "scenario": "existing-output",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --out <scratch>/before-qualified/existing.sav",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/before-qualified/existing.sav\n",
+      "stderr": "restoration sidecar: <scratch>/before-qualified/existing.sav.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "force-output",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --out <scratch>/before-qualified/existing.sav --force",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "usage: ct-convert [-h] [--version]\n                  {ds-to-steam,steam-to-ds,snes-to-ds,ds-to-snes,ds-to-snes-report,rank-ds-templates,validate-ds-template-catalog,batch-auto-snes-to-ds,summarize-batch-auto-snes-to-ds,auto-snes-to-ds,inspect-ds-raw,snapshot-ds-raw,compare-ds-raw,validate-ds-runtime-crosswalk,summarize-ds-compare-reports,summarize-ds-inspection-reports,inspect-snes-raw,snapshot-snes-raw,probe-fixture,index-fixture-corpus,validate-fixture-manifest} ...\nct-convert: error: unrecognized arguments: --force\n"
+    },
+    {
+      "scenario": "existing-report",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run --json-report <scratch>/before-qualified/existing-report.json",
+      "exit_code": 0,
+      "stdout_lines": 8549,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\",\n    \"campaign_story\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 3224,\n      \"length\": 16,\n      \"enc",
+      "stderr": "warning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "wrapped-template-name",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.dsv --ds-slot 1 --out <scratch>/before-qualified/wrapped-looking-raw.sav",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/before-qualified/wrapped-looking-raw.sav\n",
+      "stderr": "restoration sidecar: <scratch>/before-qualified/wrapped-looking-raw.sav.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "wrapped-source",
+      "version": "before",
+      "command": "ct-convert ds-to-snes --ds <scratch>/before-qualified/destination.dsv --ds-slot 1 --snes-template <scratch>/before-qualified/source.srm --snes-slot 1 --out <scratch>/before-qualified/returned.srm",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/before-qualified/returned.srm\n",
+      "stderr": "restoration sidecar: <scratch>/before-qualified/returned.srm.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "malformed-wrapper",
+      "version": "before",
+      "command": "ct-convert ds-to-snes --ds <scratch>/before-qualified/malformed.dsv --ds-slot 1 --snes-template <scratch>/before-qualified/source.srm --snes-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 7852,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"ds-raw\",\n    \"target_format\": \"snes-raw\",\n    \"target_profile\": \"chrono_trigger.snes.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"progress\",\n    \"characters\",\n    \"inventory\",\n    \"campaign_story\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 1456,\n      \"length\": 6,\n      \"en",
+      "stderr": "warning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "wrong-source-role",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/destination.sav --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: --ds-template must not reuse the same path as --snes\n"
+    },
+    {
+      "scenario": "empty-source",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/empty.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected SNES source slot 1 is empty/unused; choose a populated slot, or create a save in that slot in the game first\n"
+    },
+    {
+      "scenario": "bad-source-checksum",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/bad-checksum.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected SNES source slot checksum is invalid\n"
+    },
+    {
+      "scenario": "bad-destination-checksum",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/bad-checksum.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected DS target slot must be checksum-valid\n"
+    },
+    {
+      "scenario": "off-save-point",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/off-point.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 8435,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 3224,\n      \"length\": 16,\n      \"encoding\": \"ds_name\",\n   ",
+      "stderr": "error: a real write would refuse: canonical.progress.story_state: campaign source: field save off a save point (0x1CF&80 is clear) (to keep the template's story and move player state only, use --target-profile chrono_trigger.ds.default)\n"
+    },
+    {
+      "scenario": "wrong-snes-version",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --snes-version usa --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 8377,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.resources.gold\",\n      \"offset\": 3396,\n      \"length\": 4,\n      \"encoding\": \"u32le\",\n      \"planner\": \"resources",
+      "stderr": "warning: Version check: source slot 1: SNES names contain bytes outside the USA name table (Marle, Lucca, Robo, Frog, Magus, Epoch). Validated games: Chrono Trigger (USA/Japan) SNES/Super Famicom; (USA/Europe) (En,Fr) and (Japan) (En,Ja) DS. Save region is unconfirmed.\nerror: a real write would refuse: canonical.progress.story_state: History transport requires complete character, equipment, name, tech, gold and save-count writes (to keep the template's story and move player state only, use --target-profile chrono_trigger.ds.default)\n"
+    },
+    {
+      "scenario": "detected-snes-version",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --ds-version japan --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 8377,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.resources.gold\",\n      \"offset\": 3396,\n      \"length\": 4,\n      \"encoding\": \"u32le\",\n      \"planner\": \"resources",
+      "stderr": "warning: Version check: source slot 1: SNES names contain bytes outside the USA name table (Marle, Lucca, Robo, Frog, Magus, Epoch). Validated games: Chrono Trigger (USA/Japan) SNES/Super Famicom; (USA/Europe) (En,Fr) and (Japan) (En,Ja) DS. Save region is unconfirmed.\nerror: a real write would refuse: canonical.progress.story_state: History transport requires complete character, equipment, name, tech, gold and save-count writes (to keep the template's story and move player state only, use --target-profile chrono_trigger.ds.default)\n"
+    },
+    {
+      "scenario": "keep-destination-story",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --keep-destination-story --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "usage: ct-convert [-h] [--version]\n                  {ds-to-steam,steam-to-ds,snes-to-ds,ds-to-snes,ds-to-snes-report,rank-ds-templates,validate-ds-template-catalog,batch-auto-snes-to-ds,summarize-batch-auto-snes-to-ds,auto-snes-to-ds,inspect-ds-raw,snapshot-ds-raw,compare-ds-raw,validate-ds-runtime-crosswalk,summarize-ds-compare-reports,summarize-ds-inspection-reports,inspect-snes-raw,snapshot-snes-raw,probe-fixture,index-fixture-corpus,validate-fixture-manifest} ...\nct-convert: error: unrecognized arguments: --keep-destination-story\n"
+    },
+    {
+      "scenario": "player-help",
+      "version": "before",
+      "command": "ct-convert --help",
+      "exit_code": 0,
+      "stdout_lines": 60,
+      "stdout": "usage: ct-convert [-h] [--version]\n                  {ds-to-steam,steam-to-ds,snes-to-ds,ds-to-snes,ds-to-snes-report,rank-ds-templates,validate-ds-template-catalog,batch-auto-snes-to-ds,summarize-batch-auto-snes-to-ds,auto-snes-to-ds,inspect-ds-raw,snapshot-ds-raw,compare-ds-raw,validate-ds-runtime-crosswalk,summarize-ds-compare-reports,summarize-ds-inspection-reports,inspect-snes-raw,snapshot-snes-raw,probe-fixture,index-fixture-corpus,validate-fixture-manifest} ...\n\nChrono Trigger save conver",
+      "stderr": ""
+    },
+    {
+      "scenario": "completed-game-not-carried",
+      "version": "before",
+      "command": "ct-convert ds-to-snes --ds local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav --ds-slot 1 --snes-template <scratch>/before-qualified/locked.srm --snes-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 8351,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"ds-raw\",\n    \"target_format\": \"snes-raw\",\n    \"target_profile\": \"chrono_trigger.snes.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"progress\",\n    \"characters\",\n    \"inventory\",\n    \"campaign_story\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 1456,\n      \"length\": 6,\n      \"en",
+      "stderr": "warning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "wrong-restoration",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run --sidecar-in <scratch>/before-qualified/wrong-restoration.json",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: sidecar <scratch>/before-qualified/wrong-restoration.json cannot be used: sidecar schema must be 'saveconv.restoration-sidecar'\n"
+    },
+    {
+      "scenario": "inconsistent-tech",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/bad-tech.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 7882,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 3224,\n      \"length\": 16,\n      \"encoding\": \"ds_name\",\n   ",
+      "stderr": "error: a real write would refuse: canonical.progress.story_state: Campaign story requires loss-free player transfer, including play time (to keep the template's story and move player state only, use --target-profile chrono_trigger.ds.default)\n"
+    },
+    {
+      "scenario": "unreadable-names",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/unreadable.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 8377,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.resources.gold\",\n      \"offset\": 3396,\n      \"length\": 4,\n      \"encoding\": \"u32le\",\n      \"planner\": \"resources",
+      "stderr": "warning: Version check: source slot 1: SNES names contain bytes outside the USA name table (Crono). Validated games: Chrono Trigger (USA/Japan) SNES/Super Famicom; (USA/Europe) (En,Fr) and (Japan) (En,Ja) DS. Save region is unconfirmed.\nerror: a real write would refuse: canonical.progress.story_state: History transport requires complete character, equipment, name, tech, gold and save-count writes (to keep the template's story and move player state only, use --target-profile chrono_trigger.ds.default)\n"
+    },
+    {
+      "scenario": "empty-destination",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 2 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected DS destination slot 2 is empty/unused; choose a populated slot, or create a save in that slot in the game first\n"
+    },
+    {
+      "scenario": "existing-restoration",
+      "version": "before",
+      "command": "ct-convert snes-to-ds --snes <scratch>/before-qualified/source.srm --snes-slot 1 --ds-template <scratch>/before-qualified/destination.sav --ds-slot 1 --out <scratch>/before-qualified/existing-restore.sav",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/before-qualified/existing-restore.sav\n",
+      "stderr": "restoration sidecar: <scratch>/before-qualified/existing-restore.sav.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "restoration-by-content",
+      "version": "before",
+      "command": "ct-convert ds-to-snes --ds <scratch>/before-qualified/content-discovery/original.sav --ds-slot 1 --snes-template <scratch>/before-qualified/source.srm --snes-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 7748,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"ds-raw\",\n    \"target_format\": \"snes-raw\",\n    \"target_profile\": \"chrono_trigger.snes.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"progress\",\n    \"characters\",\n    \"inventory\",\n    \"campaign_story\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 1456,\n      \"length\": 6,\n      \"en",
+      "stderr": "warning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\noutcome: transferred names, resources, party, characters, inventory, progress, techs; preserved progress; blocked none; resolution resolved; continuation unknown; preservation unresolved 3\n"
+    },
+    {
+      "scenario": "dry-summary",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "DS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "explicit-plan",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run --print-plan",
+      "exit_code": 0,
+      "stdout_lines": 8549,
+      "stdout": "{\n  \"meta\": {\n    \"game\": \"chrono-trigger\",\n    \"source_format\": \"snes-raw\",\n    \"target_format\": \"ds-raw\",\n    \"target_profile\": \"chrono_trigger.ds.campaign\",\n    \"source_slot\": 0,\n    \"target_slot\": 0\n  },\n  \"owned_field_groups\": [\n    \"names\",\n    \"resources\",\n    \"party\",\n    \"characters\",\n    \"inventory\",\n    \"progress\",\n    \"campaign_story\"\n  ],\n  \"writes\": [\n    {\n      \"space\": \"slot\",\n      \"field\": \"canonical.names.characters.Crono\",\n      \"offset\": 3224,\n      \"length\": 16,\n      \"enc",
+      "stderr": "DS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "detected-defaults",
+      "version": "after",
+      "command": "ct-convert convert <scratch>/after-qualified/source.srm <scratch>/after-qualified/destination.sav --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\nDetected direction: snes-to-ds.\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "default-output",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/after-qualified/destination-continued.sav\n",
+      "stderr": "DS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\nWrote a raw DS save to <scratch>/after-qualified/destination-continued.sav.\nRestoration file written: <scratch>/after-qualified/destination-continued.sav.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nMoved: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "existing-output",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --out <scratch>/after-qualified/existing.sav",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: <scratch>/after-qualified/existing.sav. Use --force to replace it.\nDS destination language: English; USA and Europe share the same name rules.\n"
+    },
+    {
+      "scenario": "force-output",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --out <scratch>/after-qualified/existing.sav --force",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/after-qualified/existing.sav\n",
+      "stderr": "DS destination language: English; USA and Europe share the same name rules.\nWrote a raw DS save to <scratch>/after-qualified/existing.sav.\nRestoration file written: <scratch>/after-qualified/existing.sav.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nMoved: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "existing-report",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run --json-report <scratch>/after-qualified/existing-report.json",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: <scratch>/after-qualified/existing-report.json. Use --force to replace it.\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "wrapped-template-name",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.dsv --ds-slot 1 --out <scratch>/after-qualified/wrapped-looking-raw.sav",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/after-qualified/wrapped-looking-raw.sav\n",
+      "stderr": "DS destination language: English; USA and Europe share the same name rules.\nRestoration file written: <scratch>/after-qualified/wrapped-looking-raw.sav.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nMoved: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "wrapped-source",
+      "version": "after",
+      "command": "ct-convert ds-to-snes --ds <scratch>/after-qualified/destination.dsv --ds-slot 1 --snes-template <scratch>/after-qualified/source.srm --snes-slot 1 --out <scratch>/after-qualified/returned.srm",
+      "exit_code": 0,
+      "stdout_lines": 1,
+      "stdout": "<scratch>/after-qualified/returned.srm\n",
+      "stderr": "Multiple restoration files match; choose --sidecar-in PATH.\nRestoration file written: <scratch>/after-qualified/returned.srm.saveconv.sidecar.json (keep it with the output)\nwarning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nMoved: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "malformed-wrapper",
+      "version": "after",
+      "command": "ct-convert ds-to-snes --ds <scratch>/after-qualified/malformed.dsv --ds-slot 1 --snes-template <scratch>/after-qualified/source.srm --snes-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: The DeSmuME wrapper is malformed. Export a raw save first.\n"
+    },
+    {
+      "scenario": "wrong-source-role",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/destination.sav --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: This looks like a DS save; use ds-to-snes.\n"
+    },
+    {
+      "scenario": "empty-source",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/empty.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected SNES source slot 1 is empty/unused; choose a populated slot, or create a save in that slot in the game first\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "bad-source-checksum",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/bad-checksum.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected SNES source slot checksum is invalid. Save again in the game, then retry with that save.\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "bad-destination-checksum",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/bad-checksum.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected DS destination slot must be checksum-valid. Save again in the game, then retry with that save.\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/bad-checksum-continued.sav\n"
+    },
+    {
+      "scenario": "off-save-point",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/off-point.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: a real write would refuse: Save on the world map or at an in-game save point, then retry. canonical.progress.story_state: campaign source: field save off a save point (0x1CF&80 is clear) (to keep the template's story and move player state only, use --target-profile chrono_trigger.ds.default)\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "wrong-snes-version",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --snes-version usa --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: The source names cannot be read using usa. Choose --snes-version japan.\n"
+    },
+    {
+      "scenario": "detected-snes-version",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes local-data/runtime-probe/versions-20261025/m36/jp-independent/frozen/kana-opening.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --ds-version japan --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "SNES names read fully only using japan; using --snes-version japan.\nOutput: <scratch>/after-qualified/destination-continued.sav\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "keep-destination-story",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --keep-destination-story --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "DS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\nwarning: Version check: source slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques.\nKept from the destination: gold and save counts, inventory, play time, story and available party.\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "player-help",
+      "version": "after",
+      "command": "ct-convert --help",
+      "exit_code": 0,
+      "stdout_lines": 20,
+      "stdout": "usage: ct-convert [-h] [--version]\n                  {convert,snes-to-ds,ds-to-snes,ds-to-steam,steam-to-ds} ...\n\nChrono Trigger save conversion tooling. Use snes-to-ds or ds-to-snes with your\nown destination template; auto-snes-to-ds also needs the curated catalog's\nsave files, which are not distributed.\n\npositional arguments:\n  {convert,snes-to-ds,ds-to-snes,ds-to-steam,steam-to-ds}\n    convert             Detect direction and continue on another save.\n    snes-to-ds          Convert one SNES ",
+      "stderr": ""
+    },
+    {
+      "scenario": "completed-game-not-carried",
+      "version": "after",
+      "command": "ct-convert ds-to-snes --ds local-data/runtime-probe/versions-20261025/m32/eu-native-native_ngplus/frozen/smoke-save.sav --ds-slot 1 --snes-template <scratch>/after-qualified/locked.srm --snes-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "New Game+ title unlock was not carried. Add --unlock-new-game-plus to carry the completed game's unlock.\nOutput: <scratch>/after-qualified/locked-continued.srm\nwarning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nLoss: DS-only items cannot be used on SNES; keep the restoration file. DS-only item has no SNES equivalent; kept in the restoration sidecar\nNo restoration file was found or used. For a return trip, use --sidecar-in PATH if you kept it elsewhere.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "scenario": "wrong-restoration",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run --sidecar-in <scratch>/after-qualified/wrong-restoration.json",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: Restoration file <scratch>/after-qualified/wrong-restoration.json cannot be used: sidecar schema must be 'saveconv.restoration-sidecar'; choose --sidecar-in PATH for this source slot\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "inconsistent-tech",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/bad-tech.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: a real write would refuse: Technique data is inconsistent. Save again in the source game, then retry.\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "unreadable-names",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/unreadable.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: a real write would refuse: Some source names cannot be read. Check --snes-version usa or japan, then save again in the source game and retry.\nDS destination language: English; USA and Europe share the same name rules.\nOutput: <scratch>/after-qualified/destination-continued.sav\nwarning: Version check: source slot 1: SNES names contain bytes outside the USA name table (Crono). Validated games: Chrono Trigger (USA/Japan) SNES/Super Famicom; (USA/Europe) (En,Fr) and (Japan) (En,Ja) DS. Save region is unconfirmed.\n"
+    },
+    {
+      "scenario": "empty-destination",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 2 --dry-run",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: selected DS destination slot 2 is empty/unused; choose a populated slot, or create a save in that slot in the game first\nOutput: <scratch>/after-qualified/destination-continued.sav\n"
+    },
+    {
+      "scenario": "existing-restoration",
+      "version": "after",
+      "command": "ct-convert snes-to-ds --snes <scratch>/after-qualified/source.srm --snes-slot 1 --ds-template <scratch>/after-qualified/destination.sav --ds-slot 1 --out <scratch>/after-qualified/existing-restore.sav",
+      "exit_code": 2,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: <scratch>/after-qualified/existing-restore.sav.saveconv.sidecar.json. Use --force to replace it.\nDS destination language: English; USA and Europe share the same name rules.\n"
+    },
+    {
+      "scenario": "restoration-by-content",
+      "version": "after",
+      "command": "ct-convert ds-to-snes --ds <scratch>/after-qualified/content-discovery/original.sav --ds-slot 1 --snes-template <scratch>/after-qualified/source.srm --snes-slot 1 --dry-run",
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stdout": "",
+      "stderr": "Output: <scratch>/after-qualified/source-continued.srm\nRestoration file discovered by content: <scratch>/after-qualified/content-discovery/renamed.saveconv.sidecar.json\nwarning: Version check: destination slot 1: SNES name encoding defaults to USA; region cannot be detected reliably. Choose --snes-version usa or --snes-version japan explicitly.\nPreview: names, gold and save counts, party, character stats, inventory, play time, techniques, story and location.\nKept from the destination: play time.\nRestoration file used: <scratch>/after-qualified/content-discovery/renamed.saveconv.sidecar.json; 1 values restored.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    }
+  ],
+  "browser": {
+    "local_build": "scripts/build_web.py",
+    "script": "copy of pending-20261025/lead-live/tools/e2e.mjs",
+    "a_matches_cli": true,
+    "b_matches_cli": true,
+    "errors": [],
+    "non_get_requests": []
+  },
+  "release_check": {
+    "passed": true,
+    "complete": true,
+    "totals": {
+      "manifests": {
+        "pass": 58,
+        "fail": 0,
+        "unavailable": 0
+      },
+      "cases": {
+        "pass": 1040,
+        "fail": 0,
+        "unavailable": 0
+      }
+    },
+    "frozen_cases_changed": []
+  },
+  "limitations": [
+    "No new in-game play/save/reload evidence.",
+    "No new Windows or physical-device execution.",
+    "Browser design files were not edited; new engine signals still need designer wiring."
+  ],
+  "t0": {
+    "status": "passed",
+    "exit_code": 0,
+    "log": "/tmp/cli-ux-t0.txt",
+    "private": {
+      "passed": 4661,
+      "skipped": 5,
+      "coverage_percent": 100
+    },
+    "without_private": {
+      "passed": 3352,
+      "skipped": 1314,
+      "coverage_percent": 100
+    },
+    "checks": [
+      "ruff",
+      "basedpyright",
+      "xenon",
+      "pytest with private data",
+      "pytest without private data"
+    ]
+  }
+}

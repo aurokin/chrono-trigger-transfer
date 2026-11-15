@@ -16,11 +16,13 @@ from typing import Literal, NotRequired, TypedDict, cast
 
 from saveconv.cli import main
 from saveconv.cli_identity import selected_identity_warnings
+from saveconv.cli_player import completion_hint
 from saveconv.core.errors import SaveconvError
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter, classify_dsv_candidate
 from saveconv.games.chrono_trigger.adapters.identity import VERSION_WARNING_PREFIX
 from saveconv.games.chrono_trigger.ir import CharacterCanonicalDict, ChronoTriggerIr
+from saveconv.games.chrono_trigger.planners.title_unlock import completion_proofs
 from saveconv.games.chrono_trigger.slot_summary import story_summary
 from saveconv.games.chrono_trigger.story_state import StoryFormat
 
@@ -134,6 +136,14 @@ def _version_check(
 
     details = [w for w in ir.meta["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     suggested = _suggest_name_version(data, version) if details and fmt == "snes-raw" else None
+    readable = []
+    if fmt == "snes-raw":
+        readable = [
+            v
+            for v in ("usa", "japan")
+            if not snes.names_have_unknown_bytes(snes.decode_slot_names(data, version=v))
+        ]
+    language = int.from_bytes(data[0x2208:0x220C], "little") if fmt == "ds-raw" else None
     signals = (
         [
             _version_signal(
@@ -149,6 +159,12 @@ def _version_check(
         else []
     )
     return {
+        "suggestedVersion": readable[0] if len(readable) == 1 else suggested,
+        "readableVersions": readable,
+        "dsLanguage": {0: "japanese", 1: "english", 3: "french"}.get(language)
+        if language is not None
+        else None,
+        "dsVersionRequiredForKana": fmt == "ds-raw" and language != 0,
         "signals": signals,
         "ok": not details,
         "problems": [_plain_name_problem(detail) for detail in details],
@@ -242,6 +258,7 @@ def _slot(
             # A New Game+ cycle proves a prior clear; the title gate is file-level only.
             "finishedGame": bool(story["new_game_plus"])
             or (fmt == "ds-raw" and int.from_bytes(data[0xD54:0xD56], "little") > 0),
+            "completionProven": bool(completion_proofs(save.raw_bytes, data, fmt)),
             "campaignSource": {
                 "ok": story["campaign_source"],
                 "problems": story["campaign_problems"],
@@ -295,19 +312,24 @@ def _artifact(path: Path) -> Artifact:
     return {"bytes": list(path.read_bytes()), "filename": path.name}
 
 
-def _plain_loss(field: str) -> str:
+def plain_loss(field: str) -> str:
     for key, message in (
         ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
         ("equipment", "Some equipment cannot be used on the destination platform."),
-        ("names", "A name was adjusted to fit the destination game's text format."),
+        ("names", "Names that cannot be represented were kept from the destination."),
         ("gold", "Gold was limited to the destination game's maximum."),
         ("save_count", "The save count was limited to the destination game's maximum."),
         ("timer", "Play time was limited to the destination game's maximum."),
+        ("bag_order", "SNES bag order is retained in the restoration file."),
+        ("party", "The destination's party was kept with its story."),
         ("inventory", "Some inventory values were adjusted for the destination game."),
     ):
         if key in field:
             return message
     return "A value was adjusted to fit the destination game; see the report for details."
+
+
+_plain_loss = plain_loss
 
 
 def _plain_warning(warning: str) -> str:
@@ -364,6 +386,7 @@ def _capture_label(field: str) -> str:
     if field.startswith("canonical.progress.blackbird_stash["):
         return "DS-only gear in the Blackbird equipment stash"
     for prefix, label in (
+        ("canonical.inventory.snes_", "SNES bag order"),
         ("canonical.names.", "Original names before text conversion"),
         ("canonical.resources.save_count", "The save count above the destination's maximum"),
         ("canonical.resources.gold", "Gold above the destination's maximum"),
@@ -423,10 +446,16 @@ def _summary(
     meta = cast(dict[str, str], report["meta"])
     if meta["target_profile"].endswith(".campaign"):
         transferred.append("story")
+    kept_names = any("names" in str(loss["field"]) for loss in losses)
+    if kept_names:
+        transferred = [group for group in transferred if group != "names"]
     return {
+        "keptNames": kept_names,
+        "keptDestinationStory": meta["target_profile"].endswith(".default"),
+        "restorationNote": "No restoration file was used." if used is None else None,
         "transferred": transferred,
         "losses": [
-            {"what": _plain_loss(str(loss["field"])), "detail": loss["reason"]} for loss in losses
+            {"what": plain_loss(str(loss["field"])), "detail": loss["reason"]} for loss in losses
         ],
         "warnings": [
             {
@@ -490,7 +519,7 @@ def _arguments(
     sidecar: InputFile | None,
 ) -> tuple[list[str], Path, Path, str]:
     source_bytes, target_bytes = bytes(source["bytes"]), bytes(destination["bytes"])
-    source_bytes, source_format, _ = _load(source_bytes, source["filename"])
+    _, source_format, _ = _load(source_bytes, source["filename"])
     _, target_format, _ = _load(target_bytes, destination["filename"])
     if source_format == target_format:
         raise SaveconvError("Choose a source and destination from different platforms.")
@@ -534,6 +563,10 @@ def _arguments(
 
 
 def _refusal(detail: str) -> str | None:
+    if "sidecar" in detail or "restoration file" in detail.lower():
+        return "The restoration file could not be used: " + detail.removeprefix("error: ")
+    if "tech" in detail.lower() and ("inconsistent" in detail or "invalid" in detail):
+        return "The technique data is inconsistent. Save again in the source game and retry."
     for key, message in (
         ("different platforms", "Choose a SNES save and a DS save."),
         ("slot from", "Choose a save slot from 1 to 3."),
@@ -680,13 +713,24 @@ def convert(
                 raise SaveconvError(stderr.getvalue().strip())
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
             restoration = output.with_name(output.name + ".saveconv.sidecar.json")
+            summary = _summary(report, unlockNewGamePlus, version_warnings)
+            summary["newGamePlusNotCarried"] = (
+                None
+                if unlockNewGamePlus
+                else completion_hint(
+                    Path(args[2]),
+                    source["slot"],
+                    Path(args[6]),
+                    (source if direction == "snes-to-ds" else destination).get("version", "usa"),
+                )
+            )
             return {
                 "ok": True,
                 "direction": direction,
                 "output": _artifact(output),
                 "sidecar": _artifact(restoration) if restoration.exists() else None,
                 "report": _artifact(report_path),
-                "summary": _summary(report, unlockNewGamePlus, version_warnings),
+                "summary": summary,
                 "versionSignals": list(version_warnings.values()),
             }
     except VersionChoiceError as exc:

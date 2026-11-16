@@ -56,7 +56,7 @@ Updated November 16, 2026. Overwrite each session; keep under 80 lines. Older: [
      (Slash, Flea defeated).
    - SNES: worktree `~/.t3/worktrees/chrono_trigger_transfer/t3-eb735395-8f51252124f3128e`,
      branch `t3/play-long-snes`, ports 56020–56029, scratch `audit-20261115/play-long-snes/`,
-     relay brief `brief-play-long-snes-relay.md`. At `89` (Slash, Flea, Ozzie defeated).
+     relay brief `brief-play-long-snes-relay.md`. At `BD` (head `2457116`; next `CF` onward).
    No converter defect found by either so far. These worktrees keep the old command names.
    Owner saves, DS-only return matrix, Sanctum and Vortex play are done and merged.
 3. **Release 1.2.0** after M49: `docs/implementation/release-checklist.md` (version bump in

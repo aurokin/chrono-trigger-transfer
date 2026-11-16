@@ -335,6 +335,8 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
   font-size: 0.9rem; padding: 0.45rem 0.65rem; border-radius: 6px;
   background: var(--warn-bg); border-left: 3px solid var(--brass);
 }
+/* A stated assumption in place of a question that would change nothing (the DS version). */
+.version-quiet { font-size: 0.9rem; color: var(--muted); }
 /* The file a shown version refusal is about: its name note turns to the refusal's colour. */
 .panel.is-refused { border-color: var(--danger); }
 .panel.is-refused .version-note, .panel.is-refused .names-note { background: var(--danger-bg); border-left-color: var(--danger); }
@@ -453,6 +455,13 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 }
 
 /* ---------- Options ---------- */
+
+/* The title-screen New Game+ choice, shown beside Convert when it would take effect. */
+.ngplus-offer {
+  margin-top: 1rem; padding: 0.9rem 1rem;
+  border: 1.5px solid var(--brass); border-radius: var(--radius); background: var(--warn-bg);
+}
+.ngplus-offer .option-help { color: var(--text); }
 
 .options {
   margin-top: 1rem;
@@ -575,7 +584,8 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .download-name { grid-column: 1 / -1; }
 .download-name { font-size: 0.88rem; color: var(--muted); overflow-wrap: anywhere; }
 .sidecar-callout { background: var(--warn-bg); border: 1.5px solid var(--brass); box-shadow: none; }
-.holds-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
+.holds { display: grid; gap: 0.3rem; }
+.holds .sub-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
 
 .result-block {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -589,6 +599,13 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); max-width: 18ch; }
 .chip-list li::before { content: "✓ "; color: var(--success); font-weight: 700; }
 .detail-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
 .detail-list .detail { display: block; color: var(--muted); font-size: 0.9rem; }
+.detail-list .sub-list { margin: 0.2rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.15rem; font-size: 0.9rem; }
+.loss-items { display: block; font-size: 0.9rem; }
+.more { font-size: 0.9rem; }
+.more summary { cursor: pointer; color: var(--link); width: fit-content; min-height: 24px; }
+.more[open] summary { margin-bottom: 0.15rem; }
+.stayed-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; font-size: 0.93rem; }
+.moved-block h3 + .stayed-list, .moved-block .chip-list + h3 { margin-top: 0.35rem; }
 .inline-detail { font-size: 0.88rem; margin-top: 0.2rem; }
 .inline-detail summary { cursor: pointer; color: var(--link); width: fit-content; min-height: 24px; }
 .help-link { font-size: 0.92rem; color: var(--muted); }

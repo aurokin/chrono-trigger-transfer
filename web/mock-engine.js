@@ -15,9 +15,16 @@
 //                                          box, as the real converter does
 //                          "mangled"    -> slot 1's names can't be read in either SNES version
 //                                          (no suggested version); convert refuses in either box
-//   DS name contains       "jp"         -> a Japanese DS save with kana names
+//   DS name contains       "jp"         -> a Japanese DS save with kana names; its slots' game language
+//                                          is Japanese (dsLanguage), so only the Japanese DS fits
 //                          "garbled"    -> slot 1's names can't be read as DS text (versionCheck);
 //                                          as the save to continue from it converts with a warning
+//                          "sanctum"    -> slot 1 was saved inside a DS-only area: inspect admits it
+//                                          (as the real engine does) and convert refuses with the
+//                                          DS-only-area instruction
+//                          "badbag"     -> slot 1's bag is damaged: one admission problem per entry;
+//                                          usable only with "Keep the destination's story"
+//   other DS saves' slots are set to English (dsLanguage), so their version matters only for kana
 //   any save name contains "empty"      -> every slot is empty
 //                          "unreadable" -> inspect fails (not a Chrono Trigger save)
 //   restoration file name  "other"      -> convert refuses (the file belongs to another save)
@@ -46,6 +53,13 @@
     return null;
   };
 
+  const READ_BOTH = ["usa", "japan"];
+  const check = (overrides) => ({
+    ok: true, problems: [], detail: null, signals: [],
+    suggestedVersion: null, readableVersions: [], dsLanguage: null, dsVersionRequiredForKana: false,
+    ...overrides,
+  });
+
   const saved = (overrides) => ({
     state: "saved",
     party: ["Crono", "Marle", "Lucca"],
@@ -58,9 +72,10 @@
     location: "save point",
     newGamePlus: false,
     finishedGame: false,
+    completionProven: false,
     campaignSource: { ok: true, problems: [] },
     keepStorySource: { ok: true, problems: [] },
-    versionCheck: { ok: true, problems: [], detail: null, signals: [] },
+    versionCheck: check({ readableVersions: READ_BOTH }),
     ...overrides,
   });
 
@@ -94,24 +109,28 @@
   const nameSignal = (platform, chosenVersion, suggestedVersion) =>
     ({ kind: "version", platform, chosenVersion, suggestedVersion, reason: "name_encoding" });
 
+  // readableVersions and suggestedVersion don't depend on the version the save is read in.
   const SFC_CHECK = {
-    japan: () => ({ ok: true, problems: [], detail: null, signals: [] }),
-    usa: (names) => ({
+    japan: () => check({ readableVersions: ["japan"], suggestedVersion: "japan" }),
+    usa: (names) => check({
       ok: false,
       problems: ["Some names cannot be read as the USA SNES version. If this save is from the Japanese Super Famicom, choose Japan."],
       detail: `Version check: SNES names contain bytes outside the USA name table (${names}). Save region is unconfirmed. (mock)`,
       signals: [nameSignal("snes", "usa", "japan")],
+      readableVersions: ["japan"],
+      suggestedVersion: "japan",
     }),
   };
 
   // Names neither SNES version can read (a damaged or unsupported save): no version is suggested.
-  const mangledCheck = (snesVersion) => ({
+  const mangledCheck = (snesVersion) => check({
     ok: false,
     problems: [snesVersion === "usa"
       ? "Some names cannot be read as the USA SNES version. If this save is from the Japanese Super Famicom, choose Japan."
       : "Some names cannot be read as the Japanese Super Famicom version. If this save is from the USA SNES version, choose USA."],
     detail: `Version check: SNES names contain bytes outside the ${snesVersion.toUpperCase()} name table (Crono, Lucca, Epoch). Save region is unconfirmed. (mock)`,
     signals: [nameSignal("snes", snesVersion, null)],
+    readableVersions: [],
   });
 
   const sfcSlots = (snesVersion) => [
@@ -169,6 +188,7 @@
           location: "world",
           newGamePlus: true,
           finishedGame: true,
+          completionProven: true,
         })
       : saved({
           party: ["Crono", "Frog", "Robo"],
@@ -202,24 +222,31 @@
   // DS saves store Latin names full-width; v2 engines normalize them for display.
   const dsName = (name) => (v1 ? [...name].map((ch) => String.fromCodePoint(ch.codePointAt(0) + 0xfee0)).join("") : name);
 
-  const GARBLED_DS = {
+  // The DS slot's game language: Japanese exists only on the Japanese DS, which answers the version.
+  const dsCheck = (name, overrides = {}) => {
+    const japanese = name.includes("jp");
+    return check({ dsLanguage: japanese ? "japanese" : "english", dsVersionRequiredForKana: !japanese, ...overrides });
+  };
+
+  const GARBLED_DS = (name) => dsCheck(name, {
     ok: false,
     problems: ["Some names cannot be read as supported DS text. Check that this is an in-game save from a supported DS version."],
     detail: "Version check: DS names contain invalid Shift_JIS bytes (Lucca, Epoch). Save region is unconfirmed. (mock)",
     signals: [nameSignal("ds", null, null)],
-  };
+  });
+
+  // A damaged bag: the engine reports one problem per bad entry, each with technical detail.
+  const BAD_BAG = Array.from({ length: 12 }, (_, i) =>
+    `This save's bag has an item with a missing item number or a quantity outside 1-99 (ds-raw inventory weapon[${i + 4}] ID 0x${(i + 1).toString(16)}: requires a nonzero ID and count 1..99)`);
 
   const dsSlots = (name) => [
     saved({
       party: name.includes("jp") ? ["クロノ", "マール"] : ["Crono", "Marle"].map(dsName),
-      ...(name.includes("garbled") ? { versionCheck: GARBLED_DS } : {}),
-      leaderLevel: 6,
-      playtime: "1:58",
-      saveCount: 7,
-      gold: 1480,
-      counter: "0x1E",
-      chapter: "Guardia Forest",
-      location: "world",
+      versionCheck: name.includes("garbled") ? GARBLED_DS(name) : dsCheck(name),
+      ...(name.includes("badbag") ? { campaignSource: { ok: false, problems: BAD_BAG } } : {}),
+      ...(name.includes("late") || name.includes("sanctum")
+        ? { leaderLevel: 64, playtime: "52:10", saveCount: 99, gold: 640200, counter: "0xD5", chapter: "The Lost Sanctum", location: "save point", newGamePlus: true, finishedGame: true, completionProven: true }
+        : { leaderLevel: 6, playtime: "1:58", saveCount: 7, gold: 1480, counter: "0x1E", chapter: "Guardia Forest", location: "world" }),
     }),
     blank("empty"),
     blank("invalid"),
@@ -262,9 +289,9 @@
       return {
         ok: true,
         ...kind,
-        titleNewGamePlusUnlocked: kind.platform === "snes" && name.includes("finished"),
+        titleNewGamePlusUnlocked: name.includes("finished") || name.includes("late") || name.includes("sanctum"),
         slots: slots.map((slot, i) => {
-          const { keepStorySource, versionCheck, ...v1Slot } = slot;
+          const { keepStorySource, versionCheck, completionProven, ...v1Slot } = slot;
           if (v1) return { index: i + 1, ...v1Slot };
           const signals = versionCheck.signals.map((signal) => ({ ...signal, role, slot: i + 1 }));
           return { index: i + 1, ...slot, versionCheck: { ...versionCheck, signals } };
@@ -293,7 +320,7 @@
         return refusal({
           ok: false,
           error:
-            "The restoration file doesn't belong to this save: it was made for a different or later playthrough. Remove it under “More options”, or add the one saved with this playthrough's earlier conversion.",
+            "The restoration file could not be used: it was made for a different or later playthrough of this slot (lineage play time 23:10 is ahead of the source, 18:42).",
           detail: "SidecarError: --sidecar-in does not bind: lineage play time 23:10 is ahead of the source (18:42).",
         });
       }
@@ -316,60 +343,112 @@
           ...(v1 ? {} : signal),
         });
       }
+      const srcName = source.filename.toLowerCase();
+      if (srcName.includes("sanctum")) {
+        return refusal({
+          ok: false,
+          // The real engine (1.1.x) maps this to its save-point sentence; the mock shows the instruction
+          // the converter itself gives, which the page is designed for.
+          error: "This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save.",
+          detail: "error: This save was made inside a DS-only area (Arena of the Ages, Lost Sanctum or Dimensional Vortex). Leave the area, save on the world map or at another save point, and convert that save. (mock)",
+        });
+      }
       const snesFile = from.platform === "snes" ? source : destination;
-      const sfc = snesFile === source && source.filename.toLowerCase().includes("sfc");
+      const sfc = snesFile === source && srcName.includes("sfc");
       const direction = `${from.platform}-to-${to.platform}`;
       const stem = destination.filename.replace(/\.[^.]+$/, "");
       const ext = destination.filename.slice(destination.filename.lastIndexOf("."));
       const outputName = `${stem}-continued${ext}`;
       const toSnes = to.platform === "snes";
-      const finished = source.filename.toLowerCase().includes("finished");
-      const early = source.filename.toLowerCase().includes("early");
+      const finished = srcName.includes("finished") || srcName.includes("late");
+      const early = srcName.includes("early");
+      const restored = Boolean(sidecar);
 
-      // The real report's groups, in its order; the engine appends "story" for a campaign conversion.
-      const transferred = ["names", "resources", "party", "characters", "inventory", "progress", "techs"];
-      if (sidecar && !toSnes) transferred.push("ds_history");
+      // Kana names reach a DS slot only on the Japanese DS; with a slot not set to Japanese the real
+      // engine needs the version to be chosen and refuses without it.
+      const kanaSource = sfc || (from.platform === "ds" && srcName.includes("jp"));
+      const japaneseSlot = destination.filename.toLowerCase().includes("jp");
+      if (!toSnes && kanaSource && !japaneseSlot && !destination.version) {
+        return refusal({
+          ok: false,
+          error: "The conversion could not be completed. Check the selected slots and use a supported in-game save; see the details for the reason.",
+          detail: "error: These names use kana. Choose --ds-version japan for Japanese DS, or --ds-version usa (also Europe) to keep the destination names. (mock)",
+        });
+      }
+
+      // The real report's groups, in its order; names drop out when they were kept from the destination,
+      // and the engine appends "story" for a campaign conversion.
+      let transferred = ["names", "resources", "party", "characters", "inventory", "progress", "options", "techs"];
+      if (keepDestinationStory) transferred = transferred.filter((key) => key !== "party" && key !== "techs");
+      if (restored && !toSnes) transferred.push("ds_history");
       if (!keepDestinationStory) transferred.push("story");
+
+      const named = (reason) => (name, id) => ({ what: reason[0], detail: `${name} (0x${id}): ${reason[1]}` });
+      const gear = named(["Some equipment cannot be used on the destination platform.", "DS-only gear unequipped on SNES; kept in the restoration sidecar"]);
+      const bagItem = named(["DS-only items cannot be used on SNES; keep the restoration file.", "DS-only item has no SNES equivalent; kept in the restoration sidecar"]);
+      const history = (detail) => ({ what: "DS-only records and progress stay behind on SNES; the restoration file brings them back on the return to DS.", detail });
 
       let losses = [];
       let sidecarHolds = [];
       let warnings = [];
       if (toSnes && early) {
-        sidecarHolds = ["DS map and bestiary progress"];
+        sidecarHolds = ["DS map exploration", "DS bestiary"];
+        losses = [history("DS records: explored maps, bestiary unavailable on SNES; keep the restoration file for the return to DS")];
       } else if (toSnes) {
         losses = [
-          { what: "3 DS-only items left out of the bag", detail: "Kept in the restoration file; they return to the bag on a trip back to DS." },
-          { what: "DS-only gear taken off Lucca", detail: "Her stats were recalculated for the gear she still wears. The gear is kept in the restoration file." },
+          gear("Master's Crown", "201B"), gear("Dreamseeker", "0060"), gear("Master's Crown", "201B"),
+          ...[["Venus Bow", "0061"], ["Dreamreaper", "0064"], ["Apocalypse Arm", "0063"], ["Spellslinger", "0062"], ["Dragon Arm", "005E"],
+            ["Judgment Scythe", "005F"], ["Turboshot", "005C"], ["Stardust Bow", "005B"], ["Dinoblade", "005D"], ["Icewyrm", "005A"],
+            ["Elemental Aegis", "1026"], ["Regal Gown", "1025"]].map(([name, id]) => bagItem(name, id)),
+          history("DS records: explored maps, area list, music list, bestiary, Extras unlocks unavailable on SNES; keep the restoration file for the return to DS"),
+          history("Arena: monster present unavailable on SNES; keep the restoration file for the return to DS"),
+          history("Lost Sanctum / Dimensional Vortex progress unavailable on SNES; keep the restoration file for the return to DS"),
         ];
-        sidecarHolds = ["DS-only items: 3 entries", "DS-only gear unequipped for the SNES: Lucca's helmet", "DS map, Arena and bonus-dungeon progress"];
+        sidecarHolds = [
+          "DS-only items: 12 entries", "DS-only gear unequipped for the SNES: Crono's helmet", "DS-only gear unequipped for the SNES: Crono's weapon",
+          "DS-only gear unequipped for the SNES: Marle's helmet", "DS map exploration", "DS visited areas", "DS music history", "DS bestiary",
+          "DS Extras unlocks", "DS Arena monster and progress", "DS bonus-dungeon progress",
+        ];
+        warnings = [{
+          text: "Frog's technique data is unusual in this save; it is carried as it is.",
+          detail: "canonical.characters.frog.techs: Frog's technique data is unusual in this save; it is carried as it is (mock)",
+        }];
       } else {
         warnings = [{
           text: "This save point has no recorded way out to the world map on DS; the DS keeps the destination's map position copies",
           detail: "campaign: no recorded world entrance for field map 0x0F1 (mock); DS world-position copies preserved from the template",
         }];
+        sidecarHolds = ["SNES bag order"];
         if (finished) {
-          losses = [{ what: "Save count shown as 99 on DS (it was 132)", detail: "The DS counts up to 99. The restoration file keeps the full count." }];
-          sidecarHolds = ["the save count above 99"];
+          losses = [{ what: "The save count was limited to the destination game's maximum.", detail: "DS save count stops at 99 and clamps larger SNES values" }];
+          sidecarHolds = ["The save count above the destination's maximum", "SNES bag order"];
         }
+      }
+      if (keepDestinationStory) {
+        losses = [
+          { what: "The destination's party was kept with its story.", detail: "active party membership differs or contains duplicates; preserve target because reserve roster and joined flags are not owned" },
+          ...Array.from({ length: 5 }, () => ({ what: "A value was adjusted to fit the destination game; see the report for details.", detail: "Tech state retained because magic access differs from the target's story" })),
+          ...losses,
+        ];
       }
 
       // Names: kana reach only a Japanese destination; a Japanese SNES has no Latin letters.
-      const kanaSource = sfc || (from.platform === "ds" && source.filename.toLowerCase().includes("jp"));
       const nameFits = to.platform === "ds"
-        ? !kanaSource || destination.version === "japan"
+        ? !kanaSource || japaneseSlot || destination.version === "japan"
         : kanaSource ? destination.version === "japan" : destination.version !== "japan";
       if (!nameFits) {
         const why = kanaSource
-          ? `name cannot be represented in ${to.platform === "ds" ? "DS" : "SNES"}: kana name retained for an exact return; destination is not Japan; preserving target name (mock)`
+          ? `name cannot be represented in ${to.platform === "ds" ? "DS" : "SNES"}: Japanese SFC name retained for an exact return; ${to.platform === "ds" ? "DS " : ""}destination is not Japan; preserving target name (mock)`
           : "SNES names allow at most five supported glyphs; unsupported SNES name character: 'C'; keeping destination name; original DS name stored in the restoration file (mock)";
-        losses = [...losses, ...Array.from({ length: 8 }, () => ({ what: "A name was adjusted to fit the destination game's text format", detail: why }))];
+        losses = [...losses, ...Array.from({ length: 8 }, () => ({ what: "Names that cannot be represented were kept from the destination.", detail: why }))];
         sidecarHolds = [...sidecarHolds, "Original names before text conversion"];
+        transferred = transferred.filter((key) => key !== "names");
       }
       // The clues that didn't stop the conversion (DS names, an assumed USA reading) are warnings.
       warnings = [...warnings, ...clues.map(({ text, detail, signal }) => ({ text, detail, ...signal }))];
 
-      let sidecarUsed = { status: "none", reason: "No restoration file was added." };
-      if (sidecar) sidecarUsed = { status: "applied", reason: "Restored 4 DS-only items and Lucca's gear from your earlier trip." };
+      let sidecarUsed = { status: "none", reason: "No restoration file was supplied." };
+      if (sidecar) sidecarUsed = { status: "applied", reason: "The restoration file matched this return trip." };
 
       const newGamePlus = {
         requested: unlockNewGamePlus,
@@ -377,15 +456,25 @@
         reason: !unlockNewGamePlus
           ? "Not requested."
           : finished
-            ? "“New Game +” now appears on this file's title screen."
-            : "Not unlocked: the chosen slot has not finished the game.",
+            ? "The game was finished, so this file's title screen now offers New Game +."
+            : "the source shows no completed game; converted without the unlock",
       };
+      // A finished playthrough going to a file whose title screen doesn't offer New Game+ yet.
+      const destinationLocked = !destination.filename.toLowerCase().includes("finished");
+      const newGamePlusNotCarried = !unlockNewGamePlus && finished && destinationLocked
+        ? "New Game+ title unlock was not carried. Add --unlock-new-game-plus to carry the completed game's unlock."
+        : null;
 
       const report = JSON.stringify({ mock: true, direction, keepDestinationStory, transferred, losses }, null, 2);
       const sidecarBytes = toSnes || sidecarHolds.length ? new TextEncoder().encode(JSON.stringify({ mock: true, schema_version: 2 })) : null;
       const summary = v1
-        ? { transferred, losses, warnings: warnings.map(() => "The converter recorded a caution; review the downloaded report."), newGamePlus, sidecarUsed }
-        : { transferred, losses, warnings, sidecarHolds, newGamePlus, sidecarUsed };
+        ? { transferred: transferred.filter((key) => key !== "options"), losses, warnings: warnings.map(() => "The converter recorded a caution; review the downloaded report."), newGamePlus, sidecarUsed }
+        : {
+            keptNames: !nameFits,
+            keptDestinationStory: Boolean(keepDestinationStory),
+            restorationNote: sidecar ? null : "No restoration file was used.",
+            transferred, losses, warnings, sidecarHolds, newGamePlus, sidecarUsed, newGamePlusNotCarried,
+          };
 
       return {
         ok: true,

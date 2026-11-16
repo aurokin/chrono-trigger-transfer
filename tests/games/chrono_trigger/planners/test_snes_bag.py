@@ -143,7 +143,7 @@ def test_round_trip_keeps_order_and_uses_returning_counts_and_membership(
     assert returned.output_bytes is not None
     if not played:
         assert _full_bag(returned.output_bytes) == _full_bag(source.raw)
-    elif profile in ("campaign", "default"):
+    elif profile == "campaign":
         assert _full_bag(returned.output_bytes) == [
             (0xBE, 6),
             (0xD6, 1),
@@ -172,7 +172,8 @@ def test_ordinary_only_sidecars_still_restore_only_the_ordinary_projection(profi
     bag, result = _returned_bag(source, exported, (entry,), profile)
     assert bag == _BAG
     assert result.output_bytes is not None
-    assert _full_bag(result.output_bytes) == [*_BAG, (0xD6, 1)]
+    expected = [*_BAG, (0xD6, 1)] if profile == "campaign" else [*_BAG[:2], (0xD6, 1), *_BAG[2:]]
+    assert _full_bag(result.output_bytes) == expected
 
 
 def test_key_ids_require_the_full_capture() -> None:
@@ -317,7 +318,7 @@ def test_empty_captured_bag_puts_all_acquired_items_in_returning_ds_order() -> N
     exported = patch(exported, {0x6FC: 3, 0x700: 2, 0x702: 8})
     entries = (SidecarCapture(ORDER_FIELD, "", "", "empty export"),)
     bag, _ = _returned_bag(source, exported, entries, "default")
-    assert bag == [(3, 2), (2, 8), (0x5B, 3), (0xBD, 4), (0xBE, 9)]
+    assert bag == [(3, 2), (2, 8), (0x5B, 3), (0xBE, 9), (0xBD, 4)]
 
 
 def test_selling_every_ordinary_item_does_not_restore_captured_membership() -> None:

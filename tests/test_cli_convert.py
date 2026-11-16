@@ -200,7 +200,7 @@ def _write_ds_v2_inventory_fixture(path: Path) -> None:
         target_slot, base_offset=CONSUMABLES_OFFSET, index=0, ds_id=0x4001, count=3
     )
     _set_ds_inventory_entry(
-        target_slot, base_offset=CONSUMABLES_OFFSET, index=1, ds_id=0x4090, count=1
+        target_slot, base_offset=CONSUMABLES_OFFSET, index=1, ds_id=0x4020, count=1
     )
     _set_ds_inventory_entry(
         target_slot, base_offset=KEY_ITEMS_OFFSET, index=0, ds_id=0x5001, count=1
@@ -392,19 +392,11 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["target_profile"] == "chrono_trigger.ds.default"
     assert report["outcome_summary"]["continuation_status"] == "risky"
-    assert (
-        "canonical.inventory.consumable[0x4090]"
-        in report["outcome_summary"]["preservation_posture"]["source_absent"]
-    )
-    assert (
-        "canonical.inventory.consumable[0x4090]"
-        not in report["outcome_summary"]["preservation_posture"]["unresolved_mapping"]
-    )
-    assert converted.canonical["inventory"]["native_items"][:4] == [
-        {"category": "weapon", "ds_id": 0x0005, "count": 2},
+    assert converted.canonical["inventory"]["native_items"] == [
         {"category": "weapon", "ds_id": 0x0001, "count": 1},
         {"category": "consumable", "ds_id": 0x4001, "count": 10},
-        {"category": "consumable", "ds_id": 0x4090, "count": 1},
+        {"category": "consumable", "ds_id": 0x4020, "count": 1},
+        {"category": "key_item", "ds_id": 0x5001, "count": 1},
     ]
     assert any(
         feature["field"] == "canonical.inventory.key_item"

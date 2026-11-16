@@ -1,7 +1,7 @@
 {
   "milestone": "M47",
   "status": "in_progress",
-  "stage": "steam_positional_fold_in",
+  "stage": "keep_story_inventory",
   "old_to_new_surface": {
     "cli_player.player_summary": "player_summary.build_player_summary",
     "web._summary": "report.playerSummary",
@@ -28,7 +28,129 @@
     "CLI input-wrapper override selector",
     "preview report and printed-plan writes"
   ],
-  "changed_freezes": [],
+  "changed_freezes": [
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-ds-to-snes-lucca-native",
+      "profile": "chrono_trigger.snes.default",
+      "before_sha256": "cdd82e5ba5c31cbde1e756cc59196f90ebfefd57024e9d82ce7694c03d6d28e5",
+      "after_sha256": "bbbbff2118612c5f397e0d87bf100f05b2c80229a8989b903a68a6cd9958d98e",
+      "bag_offsets": [
+        0,
+        1,
+        2,
+        3,
+        258,
+        259
+      ],
+      "checksum_offsets": [
+        8176,
+        8177
+      ],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 24
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-snes-to-ds-post-marle-native",
+      "profile": "chrono_trigger.ds.default",
+      "before_sha256": "dba3081efb939ba2357134e3af5b39752683c84fb0148fba0fc7a1aac92d9964",
+      "after_sha256": "b17335f769a383642d3615871cdffa807a137deab94d3abbe3fcc23b2233be57",
+      "bag_offsets": [
+        2868,
+        2870,
+        2872,
+        2874
+      ],
+      "checksum_offsets": [],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 1,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-ds-to-snes-post-marle-native",
+      "profile": "chrono_trigger.snes.default",
+      "before_sha256": "af1d8265ee47e39461029ca9825d3875bc78525ee92af208eaabab4e32eaba5b",
+      "after_sha256": "0337d0f6ff8f549229baaee9acf5e604556bcf4f96eedc942a63c37b25d6e993",
+      "bag_offsets": [
+        0,
+        1,
+        2,
+        3,
+        257,
+        258,
+        259
+      ],
+      "checksum_offsets": [
+        8176,
+        8177
+      ],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-snes-to-ds-rescue-onto-pre-frog",
+      "profile": "chrono_trigger.ds.default",
+      "before_sha256": "438d918a54e93ede0d0ac59e2cb34f868fa140b378f18c4beaca16683e852588",
+      "after_sha256": "f150532f2bb7a26404b0f2b226585b4a085f6eb746d50025cd0129b7af0b6b58",
+      "bag_offsets": [
+        2628,
+        2632
+      ],
+      "checksum_offsets": [],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-ds-to-snes-rescue-onto-pre-frog",
+      "profile": "chrono_trigger.snes.default",
+      "before_sha256": "bcbb40abe0eb56e2ca09c41cbba8d0036f8108e009188ff94334a0f8c1cc6950",
+      "after_sha256": "7b2353c854b20ac112ba804a9b0760e1c49dfe0233174cd599cd5054c97aa775",
+      "bag_offsets": [
+        2561,
+        2562,
+        2563,
+        2564,
+        2817,
+        2818,
+        2819,
+        2820
+      ],
+      "checksum_offsets": [
+        8178,
+        8179
+      ],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "151": 1,
+        "189": 2,
+        "199": 2,
+        "200": 1
+      }
+    }
+  ],
   "transcripts": [
     {
       "arguments": [
@@ -452,6 +574,34 @@
       "private_passed": 4261,
       "private_skipped": 5,
       "no_private_passed": 2868,
+      "no_private_skipped": 1398,
+      "coverage_percent": 100
+    }
+  },
+  "d": {
+    "changed_cases": 5,
+    "proof": "All transport outputs captured before profile changes; full-file byte comparison; only selected bag entries and checksum differ. SNES key IDs/counts unchanged; key positions now remain at destination positions. DS key entries and padding unchanged. Shared ordinary counts equal source exactly.",
+    "release": {
+      "passed": true,
+      "complete": true,
+      "cases": 944
+    },
+    "known_malformed_corpus": "gamefaqs18394 slots 1-3 now refuse in keep-story mode as in campaign mode; character-only tests exclude inventory ownership for those sources.",
+    "sweep": {
+      "identical_to_baseline": true,
+      "rows": 212,
+      "conversions": 209,
+      "malformed_bag_refusals": 3,
+      "return_differences": []
+    },
+    "frozen_count_changes": [],
+    "freeze_note": "The five frozen outputs change bag order only (and checksums where different); their ordinary count expectations already equal the source and remain unchanged. Repeated-transfer tests cover lower counts and consumed/missing items.",
+    "t0": {
+      "exit": 0,
+      "log": "/tmp/shape-t0-d-stable.txt",
+      "private_passed": 4265,
+      "private_skipped": 5,
+      "no_private_passed": 2872,
       "no_private_skipped": 1398,
       "coverage_percent": 100
     }

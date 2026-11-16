@@ -8,7 +8,9 @@ from games.chrono_trigger.synthetic import initialize_save
 from saveconv.core.plans.conversion_plan import ConversionPlan
 from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_DS_CAMPAIGN,
+    CHRONO_TRIGGER_DS_DEFAULT,
     CHRONO_TRIGGER_SNES_CAMPAIGN,
+    CHRONO_TRIGGER_SNES_DEFAULT,
     CapabilityProfile,
 )
 from saveconv.core.policies.mismatch_policy import compatible_policy
@@ -153,21 +155,26 @@ def test_source_exact_inventory_replaces_bag_preserving_template_keys_and_every_
 
 
 @pytest.mark.parametrize("fmt", ["ds-raw", "snes-raw"])
+@pytest.mark.parametrize("keep_story", [False, True], ids=["campaign", "keep-story"])
 def test_source_inventory_profiles_route_full_conversion_through_exact_bag_planner(
-    fmt: str,
+    fmt: str, keep_story: bool,
 ) -> None:
     _, source = _fixture("snes-raw" if fmt == "ds-raw" else "ds-raw", source=True)
     _, target = _fixture(fmt, source=False)
     build = build_profiled_plan if fmt == "ds-raw" else build_ds_to_snes_plan
+    profile = (
+        (CHRONO_TRIGGER_DS_DEFAULT if fmt == "ds-raw" else CHRONO_TRIGGER_SNES_DEFAULT)
+        if keep_story else _profile(fmt)
+    )
     plan = build(
         source=source,
         source_slot=0,
         target=target,
         target_slot=2,
-        profile=_profile(fmt),
+        profile=profile,
         policy=compatible_policy(),
     )
-    expected = _plan(source, target, _profile(fmt))
+    expected = _plan(source, target, profile)
     assert tuple(write for write in plan.writes if write.planner == "inventory") == expected.writes
 
 

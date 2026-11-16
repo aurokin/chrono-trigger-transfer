@@ -27,13 +27,13 @@ def _fixtures(tmp_path: Path) -> tuple[validation.Fixture, validation.Fixture]:
     for index in range(3):
         s = index * snes.SLOT_SIZE
         snes_raw[s + snes.PARTY_OFFSET : s + snes.PARTY_OFFSET + 3] = bytes((0, 1, 2))
-        snes_raw[s + snes.ITEM_TYPE_OFFSET : s + snes.ITEM_TYPE_OFFSET + 3] = bytes((189, 213, 255))
-        snes_raw[s + snes.ITEM_COUNT_OFFSET : s + snes.ITEM_COUNT_OFFSET + 3] = bytes((7, 1, 2))
+        snes_raw[s + snes.ITEM_TYPE_OFFSET : s + snes.ITEM_TYPE_OFFSET + 3] = bytes((189, 213, 0))
+        snes_raw[s + snes.ITEM_COUNT_OFFSET : s + snes.ITEM_COUNT_OFFSET + 3] = bytes((7, 1, 0))
         d = ds.ds_abs(index, 0)
         ds_raw[d + ds.PARTY_OFFSET : d + ds.PARTY_OFFSET + 3] = bytes((0, 1, 2))
         ds_raw[d + ds.CONSUMABLES_OFFSET : d + ds.CONSUMABLES_OFFSET + 4] = b"\x01\x40\x07\x00"
         ds_raw[d + ds.KEY_ITEMS_OFFSET : d + ds.KEY_ITEMS_OFFSET + 4] = b"\x01\x50\x01\x00"
-        ds_raw[d + ds.WEAPONS_OFFSET : d + ds.WEAPONS_OFFSET + 4] = b"\x56\x00\x03\x00"
+        ds_raw[d + ds.WEAPONS_OFFSET : d + ds.WEAPONS_OFFSET + 4] = bytes(4)
     snes_bytes = snes.write_snes_checksums(bytes(snes_raw))
     ds_bytes = bytes(ds_raw)
     for index in range(3):

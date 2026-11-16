@@ -137,7 +137,7 @@ def test_execute_conversion_writes_one_snes_slot_and_diff_summary(tmp_path: Path
         "preservation_posture": {
             "source_absent": [],
             "unresolved_mapping": [
-                "canonical.inventory.key_items_and_unknown_ids",
+                "canonical.inventory.key_item",
                 *(f"canonical.options.preserved_{i}" for i in range(4)),
             ],
             "archive_exhausted": [],

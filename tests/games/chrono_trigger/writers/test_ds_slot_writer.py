@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from games.chrono_trigger.synthetic import ds_slot
@@ -1134,7 +1136,7 @@ def test_v2_end_to_end_writes_confirmed_fields_and_preserves_blocked_ones() -> N
         source_slot=0,
         target=target_ir,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        profile=replace(CHRONO_TRIGGER_DS_DEFAULT, inventory_policy="direction_default"),
         policy=compatible_policy(),
     )
 

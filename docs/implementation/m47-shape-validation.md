@@ -180,3 +180,45 @@ keep-story, title-unlock and wrapper overrides refuse for this pair.
 Final stage (c) T0: real exit 0 (`/tmp/shape-t0-c-final-stable.txt`),
 4,261 passed / five skipped with private data; 2,868 passed / 1,398 skipped
 without it, both 100% coverage. Leak scan and diff checks pass.
+
+
+Stage (d) routes both keep-destination-story profiles through the existing validated
+source-exact bag planner. Ordinary shared counts replace the destination's counts;
+consumed or sold stacks disappear. Destination key items and DS-only items remain.
+The campaign profiles and their outputs are unchanged.
+
+Captured every transport output before the change and compared entire files after
+it. Exactly five frozen cases change, all in `default_profile_transport_cases.json`:
+
+- `default-ds-to-snes-lucca-native`
+- `default-snes-to-ds-post-marle-native`
+- `default-ds-to-snes-post-marle-native`
+- `default-snes-to-ds-rescue-onto-pre-frog`
+- `default-ds-to-snes-rescue-onto-pre-frog`
+
+The machine record lists each old/new hash and every changed absolute file offset.
+Every changed byte is a selected-slot bag entry or its checksum. DS key entries,
+entry padding and every other byte are unchanged. SNES destination key IDs/counts
+are unchanged; the old reverse planner packed keys after ordinary items, whereas
+the new one retains their original destination positions. Ordinary counts match
+the source exactly in each case. Only these five freezes were regenerated.
+Release check: passed/complete true, 944 cases, no unavailable cases.
+
+Keep-story now rejects the three malformed `gamefaqs18394` bags, as campaign mode
+already did. Character-invariant tests isolate character state by excluding bag
+ownership in their fallback profiles. Synthetic round-trip fixtures now use valid
+bags; opaque-merge unit tests use an explicit custom profile. This retains tests
+of the legacy low-level planner without representing it as shipping behavior.
+
+The five frozen cases already had source-equal ordinary counts: their count
+expectations stay unchanged. Their output hashes change because of bag ordering.
+Repeated-transfer tests exercise the behavioral difference with higher-count and
+extra-item destination bags, in both directions and under both shipping modes.
+The 212-row campaign sweep remains exactly equal to the pre-change baseline:
+209 conversions, three malformed bags refused, no return-state differences.
+
+Stage (d) final T0: real exit 0 (`/tmp/shape-t0-d-stable.txt`), 4,265 passed /
+five skipped with private data; 2,872 passed / 1,398 skipped without it, both
+100% coverage. Leak scan and diff checks pass. Polish (all seven lead findings,
+version wording and transcripts) and final documentation/Pyodide proofs remain
+unimplemented. No page design files, gameplay or deployment were touched.

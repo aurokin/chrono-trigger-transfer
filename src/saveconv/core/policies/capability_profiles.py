@@ -53,10 +53,12 @@ CHRONO_TRIGGER_DS_DEFAULT = CapabilityProfile(
             "options",
         }
     ),
+    inventory_policy="source_shared",
     description=(
         "Default SNES->DS migration profile for names, resources, party, confirmed "
-        "character stats and equipment, timer mirroring, and template-aware inventory "
-        "merge writes. World/map work remains behind preservation boundaries."
+        "character stats and equipment, timer mirroring, and source-exact ordinary "
+        "inventory. Template key items stay with its story. World/map work remains "
+        "behind preservation boundaries."
     ),
 )
 
@@ -76,6 +78,7 @@ CHRONO_TRIGGER_SNES_DEFAULT = CapabilityProfile(
             "characters",
         }
     ),
+    inventory_policy="source_shared",
     description=(
         "DS->SNES write profile for names, resources, party, verified character fields, "
         "shared ordinary inventory, and play time; template key items and story are preserved."

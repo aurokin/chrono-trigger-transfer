@@ -184,14 +184,20 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
 
 def _loss_lines(report: ConversionReport) -> list[str]:
     """One line per kind of loss; item losses list the item names the report carries."""
-    from saveconv.web import plain_loss
+    from saveconv.web import kept_description, kept_loss, plain_loss
 
     grouped: dict[str, list[str]] = {}
     for loss in report.losses:
+        if kept_loss({"field": loss.field, "reason": loss.reason}):
+            grouped.setdefault(kept_description(loss.field), [])
+            continue
         what = loss.reason if "ds_history" in loss.field else plain_loss(loss.field)
         grouped.setdefault(what, []).append(loss.reason)
     lines: list[str] = []
     for what, reasons in grouped.items():
+        if not reasons:
+            lines.append(f"Kept: {what}")
+            continue
         names = [match[1] for reason in reasons if (match := _ITEM_NAME.match(reason))]
         if names and len(names) == len(reasons):
             shown = ", ".join(names[:_NAMES_SHOWN])
@@ -263,7 +269,18 @@ def player_summary(
         f"Load slot {(report.meta.target_slot or 0) + 1}; "
         "check your party and inventory, then save and reload in game."
     )
+    lines.extend(_issue_notes(report))
     return "\n".join(lines)
+
+
+def _issue_notes(report: ConversionReport) -> list[str]:
+    return [
+        f"Note: {issue.message}"
+        for issue in report.issues
+        if issue.severity == "warning"
+        and issue.classification != "lossy"
+        and issue.field_group != "title_unlock"
+    ]
 
 
 def _validate_ds_source(source: Path) -> None:
@@ -344,11 +361,52 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
         )
 
 
+def area_refusal(message: str) -> str | None:
+    """Keep the actionable DS-only-area instruction ahead of save-point hints."""
+    area = re.search(r"This save was made inside a DS-only area [^.]*\.[^.]*\.", message)
+    return area[0] if area else None
+
+
+def damaged_bag_count(message: str) -> int:
+    # Planner errors can repeat an entry in admission and inventory diagnostics.
+    return len(set(re.findall(r"([^()]+ inventory [^()]+): requires a nonzero ID", message)))
+
+
+def damaged_bag_message(count: int) -> str:
+    return (
+        f"The item bag in this save is damaged: {count} entries have a missing item "
+        "or a quantity outside 1-99. The game itself does not produce this."
+    )
+
+
+def restoration_reason(detail: str) -> str:
+    """Explain binding failures without paths, schema names or CLI instructions."""
+    if "sidecar describes a " in detail or "sidecar restores " in detail:
+        return "It belongs to the other conversion direction."
+    if any(
+        key in detail
+        for key in (
+            "exported slot",
+            "continuation of the export",
+            "written for game",
+        )
+    ):
+        return "It belongs to a different save or slot."
+    if "lineage" in detail:
+        return "Its play history could not be matched to this save."
+    return "It is not a readable restoration file from this converter."
+
+
 def explain_failure(message: str) -> str:
     """Lead known conversion refusals with the action the player can take."""
-    area = re.search(r"This save was made inside a DS-only area [^.]*\.[^.]*\.", message)
+    area = area_refusal(message)
     if area:
-        return area[0]
+        return area
+    count = damaged_bag_count(message)
+    if count:
+        return damaged_bag_message(count) + " " + message
+    if "Restoration file " in message and "cannot be used:" in message:
+        return restoration_reason(message) + " " + message
     message = re.sub(
         r"cannot apply conversion plan with error-level issues: (canonical\.[\w.\[\]]+: )?",
         "",
@@ -376,6 +434,9 @@ def refusal_cause(report: ConversionReport) -> str | None:
     """Use the underlying planner finding rather than its campaign admission fallback."""
     if any("destination names cannot be read" in issue.message for issue in report.issues):
         return None
+    bag_detail = "\n".join(issue.message for issue in report.issues)
+    if count := damaged_bag_count(bag_detail):
+        return damaged_bag_message(count) + "\n" + bag_detail
     for issue in report.issues:
         if issue.field == "canonical.techs" and "invalid or inconsistent" in issue.message:
             return "Technique data is inconsistent. Save again in the source game, then retry."

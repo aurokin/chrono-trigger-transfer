@@ -900,18 +900,19 @@
       "template": "fair_pre:snes-raw",
       "profile": "chrono_trigger.snes.campaign",
       "record": "data/m43_play_long_snes_validation.json",
-      "played": "Melchior world 6C -> Medina wardrobe gate -> End of Time prehistoric pillar (12,12) -> Mystic Mountain: two Reptite battles, Ayla introduction/name confirmation, story 6F; defeated first descent Runner battle, escaped three later optional encounters; world 1F3 (49,89). No re-export/substitution of the played SNES lineage.",
-      "result_save": "local-data/runtime-probe/audit-20261115/play-long-snes/s01/frozen/checkpoint-6f.srm",
+      "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
+      "result_save": "local-data/runtime-probe/audit-20261115/play-long-snes/s05/frozen/checkpoint-7e.srm",
       "checks": {
         "boot": "all ten regions exact",
-        "checkpoint": "6F game save, freeze and fresh reload all ten regions exact",
+        "checkpoint": "78/7B raw reload all10 exact; 7E raw false for exactly native-qualified tertiary12,12->24,22, other9 exact",
         "return": "exit 0, no losses, explicit original sidecar applied",
-        "native_diff": "eight inherited event differences plus known 1EE scratch; roster, joined and all three locations exact; player/battle differences classified"
+        "native_diff": "78/7B inherited event variance unchanged; 7E public history classified, native DS residuals only known1D1 and1EE",
+        "unselected_slots": "SNES and returned DS slots2/3 exact at all relay2 checkpoints"
       },
       "passed": false,
-      "status": "incomplete; first checkpoint only",
+      "status": "incomplete; resumable at 7E",
       "not_verified": [
-        "78, 7B, 7E, 88, 9F, AB, BD, CF, D3, D5, D6",
+        "88, 9F, AB, BD, CF, D3, D5, D6",
         "Lavos victory, ending through credits, New Game+ first world save",
         "Native control with identical controller inputs; reference is the independent native corpus run",
         "Long play after the return DS conversion"

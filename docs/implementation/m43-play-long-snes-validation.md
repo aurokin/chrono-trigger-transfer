@@ -1,50 +1,64 @@
-# M43 LONG-SNES: first continuous checkpoint
+# M43 LONG-SNES: continuous play through `7E`
 
-November 15, 2026. **Incomplete: reached `6F`; the ending and New Game+ remain open.**
-[Question](../../plans/playthroughs.md#m43-real-saves-and-continuous-play-november-15-2026),
-[results](../../data/m43_play_long_snes_validation.json),
-[playthrough index](../../data/playthrough_results.json).
+November 15, 2026. **Incomplete: reached `7E`; ending and New Game+ remain open.**
+[Question](../../plans/playthroughs.md#m43-real-saves-and-continuous-play-november-15-2026) ·
+[Evidence](../../data/m43_play_long_snes_validation.json) ·
+[Playthrough index](../../data/playthrough_results.json).
 
-At `8e33727aaea6939a7a8f6455a621fe34f6e33090`, released-default CLI behavior converted
-native DS `mel6C`, slot 1, onto earliest SNES `fair_pre`, slot 1. Campaign profile,
-default policy, sidecar auto; no converter changes. The original export and sidecar,
-reports, controller logs, captures and every session remain under ignored
+At `8e33727aaea6939a7a8f6455a621fe34f6e33090`, the default campaign CLI converted
+native DS `mel6C` slot1 onto earliest SNES `fair_pre` slot1, default policy and
+sidecar auto. The SNES lineage was exported **once**. Every later session reloads
+its own played save; returned DS files never advance the lineage. Reports, saves,
+controller logs, captures and sessions remain under ignored
 `local-data/runtime-probe/audit-20261115/play-long-snes/`.
 
-One SNES lineage played Medina's wardrobe gate, the End of Time prehistoric pillar,
-Mystic Mountain's two Reptite battles and Ayla introduction, then the descent to
-world `1F3 (49,89)`. The first descent Runner encounter was defeated; three later
-optional encounters were escaped. Aura, elemental magic and combined techniques
-worked; one Ether was consumed. KO characters returned with 1 HP after battle.
-Dialogue pulses temporarily entered `AAAAA` on Ayla's naming screen; controller
-input restored `Ayla` before confirmation. No RAM/save edits or emulator states.
+## Played and checked
 
-## Checkpoint evidence
+The first runner reached `6F`. Relay2 continued Ioka's festival and soup contest,
+Dreamstone acquisition, Gate Key theft, Ayla recruitment (`78`), Kino's forest
+scene (`7B`), one forest battle and six cave encounters, Nizbel, Gate Key
+recovery, Chief's Hut farewell (`7D`), three escaped mountain encounters and the
+Mystic Mountain jump to End of Time (`7E`). Ayla left and Crono/Marle/Lucca returned.
+The End of Time healing sparkle restored the party before saving. No RAM/save
+edits, emulator states, repeated scenes, wrong joins, KOs or Revives in relay2.
 
-- Initial boot and fresh-process `6F` reload: **all ten SNES regions exact**.
-- Ordinary slot-1 save count **35**, frozen SHA-256
-  `33520e1976dc3d478533992d7cde10174c5b3cf0db7f70695b9002fc22896f9a`.
-- Return onto original DS source with original export sidecar: **exit 0, no losses**,
-  sidecar applied, names exact. Against the original DS source (the first return's
-  baseline), 97 slot bytes change. The only event change is `000:6C→6F`; player,
-  inventory, location, timer/checksum and derived DS progression changes are recorded
-  in JSON. Marle learned Cure, and Lucca reached level 15.
-- Against native SNES `snes_save37_prehistory`: all three locations, roster and joined
-  mask exact. Events differ at `004/011/013/051/054/055/058/0A4`, unchanged from the
-  independent inputs, plus known battle scratch `1EE` (`00` versus `0F`). Character,
-  gear, names, bag and gold differences are inherited or battle/healing variance;
-  barter drops are Petal 2 versus 4 and Horn 1 versus 2. Campaign keys match.
-- No unexplained residual or demonstrated converter defect in this stretch.
-  The return report's old `story.delta` diagnostic says `6F` was never observed
-  natively and labels that diagnostic rejected, although the campaign conversion
-  succeeds. Retained as a diagnostic limitation, not a refusal or gameplay defect.
+| Counter | Save | SHA-256 | Fresh reload | Return to original DS |
+|---|---:|---|---|---|
+| `6F` (prior runner) | 35 | `33520e1976dc3d478533992d7cde10174c5b3cf0db7f70695b9002fc22896f9a` | Ten regions exact | Exit0, losses[] |
+| `78` | 36 | `57fe6001b391e85668cec43b80d731d47556cd8bbe6b124b22089fc4633eaf27` | Ten regions exact | Exit0, losses[] |
+| `7B` | 37 | `84e5ec090c3faa5e108af86b90b11f42515937fbfdb05bb4e4374c766b4ea2c2` | Ten regions exact | Exit0, losses[] |
+| `7E` | 38 | `6204af09409c637dc1274214614227d3f2fa9c30207555f48d36c865aeb23657` | Nine exact; native-qualified location update | Exit0, losses[] |
 
-## Resume and limits
+Every return explicitly used the original export sidecar and original DS `mel6C`
+template. Names and unselected slots remain exact. The `7B→7E` returned event
+changes are `000:7B→7E`, `158:00→01` and the field-save latch `1CF:00→80`.
 
-Owned sessions `s01` and fresh reload `s02` are stopped; UDP **56020** is free.
-Resume from `s01/frozen/checkpoint-6f.srm`, keeping the original sidecar and DS source;
-exact commands and route lessons are in scratch `stop-note.md`. Heal before further
-battles: active HP is **116/80/1**, MP **8/5/29**. Next: Ioka festival to `78`, Kino to
-`7B`, then every remaining brief checkpoint. No identical-input native replay,
-return-DS gameplay, later campaign, Lavos victory, ending/credits or New Game+ was
-verified. This record does not close LONG-SNES or M43.
+## Classified differences and limitations
+
+- `78/7B`: eight event residuals and battle scratch `1EE` are unchanged since `6F`.
+  Roster/joined match. The `7B` secondary entrance mode differs by ordinary exit
+  movement; primary world location is exact.
+- `7E`: all 50 residual events against the independent public SNES reference are
+  unchanged from the initial export, except the native-verified Ayla recruitment
+  low bits at `160`. Barter drops, Jerky absent since the source, names, gear,
+  levels and healing reflect independent play. Secondary mountain exit x7 versus
+  x5 is the same path residue classified by [M18](m18-late-play-validation.md).
+- Raw `7E` reload **remains false**: tertiary x/y `12,12→24,22`. These are exactly
+  the two differences in the retained M18 native SNES `7E` control; all nine other
+  regions are exact. The qualified result passes, without changing the raw report.
+- Against first-cycle native DS `7E`, returned events differ only at documented
+  route residue `1D1` (semantics unconfirmed; source preserved) and template-owned
+  scratch `1EE` (unchanged from original DS). No unexplained residual or demonstrated
+  converter defect. The old report's admission-table diagnostic remains a limitation,
+  not a CLI refusal; each campaign return exits0 with no losses.
+- Ordinary play used one Mid Tonic before the festival, Chief's Hut rest, one Mid
+  Ether and one Mid Tonic before Nizbel, two Ethers and three Mid Tonics in the boss.
+  The controller helper's lightning cadence/MP reserve were adjusted during combat;
+  a post-victory heal check reported `tech-not-executed` after boss HP reached zero.
+
+Owned sessions are stopped and UDP56020 is free. Resume from `s05/frozen/checkpoint-7e.srm`;
+exact commands and next route are in scratch `stop-note.md`. Later requested counters,
+Lavos, ending/credits, New Game+, identical-input native replay and returned-DS
+play remain unverified. This does not close LONG-SNES or M43.
+
+T0 exit0: 4,631 tests with private data and 3,322 without; both coverage runs100%.

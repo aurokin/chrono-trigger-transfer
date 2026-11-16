@@ -2,7 +2,7 @@
   "version": 1,
   "question": "M43 LONG-SNES",
   "date": "2026-11-15",
-  "status": "incomplete; resumable at first checkpoint 6F",
+  "status": "incomplete; resumable at 7E",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -25,30 +25,32 @@
   "scratch": "local-data/runtime-probe/audit-20261115/play-long-snes",
   "sessions": [
     "s01",
-    "s02"
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06"
   ],
   "port": 56020,
-  "played": "Melchior world 6C -> Medina wardrobe gate -> End of Time prehistoric pillar (12,12) -> Mystic Mountain: two Reptite battles, Ayla introduction/name confirmation, story 6F; defeated first descent Runner battle, escaped three later optional encounters; world 1F3 (49,89). No re-export/substitution of the played SNES lineage.",
+  "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
   "operator_notes": [
     "Ayla naming A pulses temporarily entered AAAAA; corrected to Ayla with controller before Start confirmation. Names match initial export.",
     "Ordinary attacks were slow. Aura, Lightning, Fire, Fire Whirl, Cyclone, Aura Whirl and Ice used; one Ether consumed. KO characters naturally returned with 1 HP after battles.",
-    "Escape required a sustained L+R:600 then settling; an earlier L+R:120 attempt did not complete."
+    "Escape required a sustained L+R:600 then settling; an earlier L+R:120 attempt did not complete.",
+    "Relay2: handoff called Revives Shelters; one Mid Tonic used on Crono before festival (frozen stock7\u21926). Chief Hut free rest restored active HP/MP after7B. Wait mode selected and battle speed8.",
+    "Relay2: Nizbel controller policy adjusted to periodic lightning and MP reserve10. One post-victory heal attempt stopped tech-not-executed with Nizbel HP0; victory/level-up then verified. No KO or Revive.",
+    "Relay2 supplies: one MidTonic before festival; one MidEther and one MidTonic before Nizbel; two Ethers and three MidTonics in Nizbel. Chief rest and EOT healing used."
   ],
   "checkpoint": {
-    "counter": "0x6F",
-    "map": "0x1F3",
-    "xy": [
-      49,
-      89
-    ],
-    "save_count": 35,
-    "save_sha256": "33520e1976dc3d478533992d7cde10174c5b3cf0db7f70695b9002fc22896f9a",
-    "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s01/frozen/checkpoint-6f.srm",
+    "counter": "0x7E",
+    "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s05/frozen/checkpoint-7e.srm",
+    "save_count": 38,
+    "save_sha256": "6204af09409c637dc1274214614227d3f2fa9c30207555f48d36c865aeb23657",
     "fresh_reload": {
-      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s02",
+      "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s06",
       "capture": "boot-0",
       "regions": {
-        "location": "exact",
+        "location": "unexpected_differences",
         "inventory": "exact",
         "characters": "exact",
         "roster": "exact",
@@ -59,241 +61,115 @@
         "techs": "exact",
         "save_count": "exact"
       },
-      "passed": true
+      "passed": false
     },
     "return_exit_code": 0,
     "return_losses": [],
-    "return_sidecar_input_status": "applied",
-    "return_sha256": "3f21622ffdf52fb91264021283ab778e2c4047794084fa124f127049874b9ccb",
-    "previous_return_diff": {
-      "events": [
-        {
-          "offset": "0x000",
-          "previous": 108,
-          "returned": 111
-        }
-      ],
-      "changed_slot_byte_count": 97,
-      "names_equal": true,
-      "character_changes": [
-        {
-          "field": "Crono.current_hp",
-          "played": 116,
-          "reference": 132
-        },
-        {
-          "field": "Crono.current_mp",
-          "played": 8,
-          "reference": 16
-        },
-        {
-          "field": "Crono.exp",
-          "played": 7992,
-          "reference": 7152
-        },
-        {
-          "field": "Crono.next_level_exp",
-          "played": 48,
-          "reference": 888
-        },
-        {
-          "field": "Crono.next_tech_tp",
-          "played": 12,
-          "reference": 38
-        },
-        {
-          "field": "Crono.total_tp",
-          "played": 334,
-          "reference": 308
-        },
-        {
-          "field": "Frog.exp",
-          "played": 6509,
-          "reference": 5879
-        },
-        {
-          "field": "Frog.next_level_exp",
-          "played": 373,
-          "reference": 1003
-        },
-        {
-          "field": "Lucca.base_max_hp",
-          "played": 250,
-          "reference": 235
-        },
-        {
-          "field": "Lucca.current_hp",
-          "played": 1,
-          "reference": 153
-        },
-        {
-          "field": "Lucca.current_mp",
-          "played": 29,
-          "reference": 32
-        },
-        {
-          "field": "Lucca.exp",
-          "played": 7404,
-          "reference": 6756
-        },
-        {
-          "field": "Lucca.level",
-          "played": 15,
-          "reference": 14
-        },
-        {
-          "field": "Lucca.max_hp",
-          "played": 250,
-          "reference": 235
-        },
-        {
-          "field": "Lucca.max_mp",
-          "played": 40,
-          "reference": 38
-        },
-        {
-          "field": "Lucca.next_level_exp",
-          "played": 928,
-          "reference": 126
-        },
-        {
-          "field": "Lucca.next_tech_tp",
-          "played": 10,
-          "reference": 28
-        },
-        {
-          "field": "Lucca.stats.base_magdef",
-          "played": 30,
-          "reference": 28
-        },
-        {
-          "field": "Lucca.stats.base_magic",
-          "played": 22,
-          "reference": 21
-        },
-        {
-          "field": "Lucca.stats.base_stamina",
-          "played": 17,
-          "reference": 16
-        },
-        {
-          "field": "Lucca.stats.current_defense",
-          "played": 63,
-          "reference": 62
-        },
-        {
-          "field": "Lucca.stats.current_magdef",
-          "played": 30,
-          "reference": 28
-        },
-        {
-          "field": "Lucca.stats.current_magic",
-          "played": 22,
-          "reference": 21
-        },
-        {
-          "field": "Lucca.stats.current_stamina",
-          "played": 17,
-          "reference": 16
-        },
-        {
-          "field": "Lucca.total_tp",
-          "played": 237,
-          "reference": 219
-        },
-        {
-          "field": "Marle.current_hp",
-          "played": 80,
-          "reference": 137
-        },
-        {
-          "field": "Marle.current_mp",
-          "played": 5,
-          "reference": 12
-        },
-        {
-          "field": "Marle.exp",
-          "played": 7942,
-          "reference": 7390
-        },
-        {
-          "field": "Marle.next_level_exp",
-          "played": 129,
-          "reference": 681
-        },
-        {
-          "field": "Marle.next_tech_tp",
-          "played": 242,
-          "reference": 18
-        },
-        {
-          "field": "Marle.total_tp",
-          "played": 277,
-          "reference": 259
-        },
-        {
-          "field": "Robo.exp",
-          "played": 7697,
-          "reference": 7067
-        },
-        {
-          "field": "Robo.next_level_exp",
-          "played": 417,
-          "reference": 1047
-        }
-      ],
-      "classification": "played story, battles, item consumption, locations, timer/save count/checksum; full offset diff retained privately in return-6f-previous-diff.json",
-      "inventory_changes": [
-        {
-          "item": "consumable:0x4004",
-          "previous": 3,
-          "returned": 2,
-          "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
-        },
-        {
-          "item": "key_item:0x5001",
-          "previous": 0,
-          "returned": 2,
-          "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
-        },
-        {
-          "item": "key_item:0x5003",
-          "previous": 0,
-          "returned": 1,
-          "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
-        }
-      ],
-      "additional_changes": {
-        "known_encoding": [
-          "checksum, save count and elapsed time with mirror",
-          "DS world entrance coordinates derived from played world position",
-          "Marle learned Cure: single-tech count/mask and DS tech registry",
-          "DS naming mask derives Ayla introduction/name confirmation",
-          "DS prehistory movie and visited-era bits derive transported story/era"
-        ],
-        "unexplained": []
+    "return_events": [
+      {
+        "offset": "0x000",
+        "previous": 123,
+        "current": 126
+      },
+      {
+        "offset": "0x158",
+        "previous": 0,
+        "current": 1
+      },
+      {
+        "offset": "0x1CF",
+        "previous": 0,
+        "current": 128
       }
-    },
-    "native_reference": {
-      "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
-      "slot": 1,
-      "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
-      "save_kind": "world"
-    },
+    ],
+    "return_changed_bytes": 201,
+    "native_reference": "srm_prehistoric_s3",
     "native_events": [
+      {
+        "offset": "0x002",
+        "played": 2,
+        "native": 186,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 2,
+        "native_start": 2
+      },
+      {
+        "offset": "0x003",
+        "played": 0,
+        "native": 255,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
       {
         "offset": "0x004",
         "played": 129,
-        "native": 1,
-        "classification": "inherited independent-playthrough variance",
+        "native": 89,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 129,
         "native_start": 1
       },
       {
+        "offset": "0x005",
+        "played": 0,
+        "native": 254,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x006",
+        "played": 0,
+        "native": 95,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x007",
+        "played": 0,
+        "native": 249,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x008",
+        "played": 0,
+        "native": 255,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x00D",
+        "played": 0,
+        "native": 254,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x00F",
+        "played": 128,
+        "native": 131,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 128,
+        "native_start": 128
+      },
+      {
+        "offset": "0x010",
+        "played": 14,
+        "native": 15,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 14,
+        "native_start": 14
+      },
+      {
         "offset": "0x011",
         "played": 7,
-        "native": 0,
-        "classification": "inherited independent-playthrough variance",
+        "native": 8,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 7,
         "native_start": 0
       },
@@ -301,23 +177,71 @@
         "offset": "0x013",
         "played": 24,
         "native": 0,
-        "classification": "inherited independent-playthrough variance",
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 24,
+        "native_start": 0
+      },
+      {
+        "offset": "0x014",
+        "played": 0,
+        "native": 224,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x015",
+        "played": 0,
+        "native": 70,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x016",
+        "played": 0,
+        "native": 96,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x01E",
+        "played": 0,
+        "native": 8,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x050",
+        "played": 0,
+        "native": 1,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
         "native_start": 0
       },
       {
         "offset": "0x051",
         "played": 3,
-        "native": 1,
-        "classification": "inherited independent-playthrough variance",
+        "native": 2,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 3,
         "native_start": 1
       },
       {
+        "offset": "0x052",
+        "played": 5,
+        "native": 6,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 5,
+        "native_start": 5
+      },
+      {
         "offset": "0x054",
         "played": 14,
-        "native": 13,
-        "classification": "inherited independent-playthrough variance",
+        "native": 10,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 14,
         "native_start": 13
       },
@@ -325,7 +249,7 @@
         "offset": "0x055",
         "played": 180,
         "native": 132,
-        "classification": "inherited independent-playthrough variance",
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 180,
         "native_start": 132
       },
@@ -333,25 +257,233 @@
         "offset": "0x058",
         "played": 37,
         "native": 5,
-        "classification": "inherited independent-playthrough variance",
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 37,
         "native_start": 5
       },
       {
-        "offset": "0x0A4",
-        "played": 65,
-        "native": 97,
-        "classification": "inherited independent-playthrough variance",
-        "converted_start": 65,
-        "native_start": 97
+        "offset": "0x05A",
+        "played": 0,
+        "native": 4,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x064",
+        "played": 0,
+        "native": 64,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x070",
+        "played": 0,
+        "native": 1,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x07A",
+        "played": 0,
+        "native": 1,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x0D8",
+        "played": 0,
+        "native": 16,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x0F6",
+        "played": 0,
+        "native": 16,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x0FE",
+        "played": 8,
+        "native": 150,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 8,
+        "native_start": 8
+      },
+      {
+        "offset": "0x0FF",
+        "played": 150,
+        "native": 159,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 150,
+        "native_start": 150
+      },
+      {
+        "offset": "0x142",
+        "played": 64,
+        "native": 65,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 64,
+        "native_start": 64
+      },
+      {
+        "offset": "0x160",
+        "played": 3,
+        "native": 67,
+        "classification": "Ayla recruitment low bits00->03; public reference carries additional history40; matches M18 played7E",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x166",
+        "played": 117,
+        "native": 12,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 117,
+        "native_start": 117
+      },
+      {
+        "offset": "0x168",
+        "played": 39,
+        "native": 56,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 39,
+        "native_start": 39
+      },
+      {
+        "offset": "0x16A",
+        "played": 12,
+        "native": 8,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 12,
+        "native_start": 12
+      },
+      {
+        "offset": "0x190",
+        "played": 119,
+        "native": 71,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 119,
+        "native_start": 119
+      },
+      {
+        "offset": "0x191",
+        "played": 205,
+        "native": 200,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 205,
+        "native_start": 205
+      },
+      {
+        "offset": "0x192",
+        "played": 24,
+        "native": 255,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 24,
+        "native_start": 24
+      },
+      {
+        "offset": "0x197",
+        "played": 0,
+        "native": 1,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x198",
+        "played": 31,
+        "native": 173,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 31,
+        "native_start": 31
+      },
+      {
+        "offset": "0x199",
+        "played": 174,
+        "native": 190,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 174,
+        "native_start": 174
+      },
+      {
+        "offset": "0x19A",
+        "played": 71,
+        "native": 199,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 71,
+        "native_start": 71
+      },
+      {
+        "offset": "0x19B",
+        "played": 128,
+        "native": 200,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 128,
+        "native_start": 128
+      },
+      {
+        "offset": "0x1A4",
+        "played": 0,
+        "native": 6,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x1AE",
+        "played": 183,
+        "native": 255,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 183,
+        "native_start": 183
+      },
+      {
+        "offset": "0x1D0",
+        "played": 3,
+        "native": 19,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 3,
+        "native_start": 3
+      },
+      {
+        "offset": "0x1D2",
+        "played": 0,
+        "native": 4,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
+      },
+      {
+        "offset": "0x1D3",
+        "played": 0,
+        "native": 5,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 0,
+        "native_start": 0
       },
       {
         "offset": "0x1EE",
         "played": 0,
         "native": 15,
-        "classification": "known battle-result scratch; template-owned at conversion and rewritten by battles/escape",
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
         "converted_start": 0,
         "native_start": 33
+      },
+      {
+        "offset": "0x1F3",
+        "played": 16,
+        "native": 0,
+        "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+        "converted_start": 16,
+        "native_start": 16
       }
     ],
     "native_story": {
@@ -361,11 +493,19 @@
         "played": [
           [
             20481,
-            2
+            6
+          ],
+          [
+            20482,
+            4
           ],
           [
             20483,
             1
+          ],
+          [
+            20484,
+            2
           ],
           [
             20486,
@@ -377,17 +517,29 @@
           ],
           [
             20488,
+            1
+          ],
+          [
+            20493,
             1
           ]
         ],
         "native": [
           [
             20481,
-            4
+            18
+          ],
+          [
+            20482,
+            38
           ],
           [
             20483,
-            2
+            30
+          ],
+          [
+            20484,
+            34
           ],
           [
             20486,
@@ -400,685 +552,474 @@
           [
             20488,
             1
+          ],
+          [
+            20493,
+            1
+          ],
+          [
+            20494,
+            1
           ]
         ]
       },
-      "locations": null
-    },
-    "native_player_differences": {
-      "characters": [
-        {
-          "field": "Crono.base_max_hp",
-          "played": 262,
-          "reference": 292,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.current_hp",
-          "played": 116,
-          "reference": 131,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.equipment.helmet",
-          "played": 128,
-          "reference": 126,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Crono.equipment.weapon",
-          "played": 15,
-          "reference": 4,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Crono.exp",
-          "played": 7992,
-          "reference": 10213,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.level",
-          "played": 15,
-          "reference": 17,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.max_hp",
-          "played": 262,
-          "reference": 292,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.max_mp",
-          "played": 36,
-          "reference": 40,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.next_level_exp",
-          "played": 48,
-          "reference": 1307,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.next_tech_tp",
-          "played": 12,
-          "reference": 436,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.base_evade",
-          "played": 13,
-          "reference": 14,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.base_magdef",
-          "played": 24,
-          "reference": 27,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.base_magic",
-          "played": 10,
-          "reference": 11,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Crono.stats.base_power",
-          "played": 24,
-          "reference": 27,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.base_stamina",
-          "played": 31,
-          "reference": 34,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.current_attack",
-          "played": 45,
-          "reference": 47,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.current_defense",
-          "played": 81,
-          "reference": 80,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.current_evade",
-          "played": 13,
-          "reference": 14,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.current_magdef",
-          "played": 24,
-          "reference": 27,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.current_magic",
-          "played": 10,
-          "reference": 11,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Crono.stats.current_power",
-          "played": 24,
-          "reference": 27,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.stats.current_stamina",
-          "played": 31,
-          "reference": 34,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Crono.total_tp",
-          "played": 334,
-          "reference": 428,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Frog.current_hp",
-          "played": 216,
-          "reference": 244,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Frog.current_mp",
-          "played": 31,
-          "reference": 35,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Frog.exp",
-          "played": 6509,
-          "reference": 7904,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Frog.next_level_exp",
-          "played": 373,
-          "reference": 2,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Frog.total_tp",
-          "played": 44,
-          "reference": 52,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Lucca.base_max_hp",
-          "played": 250,
-          "reference": 280,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.current_hp",
-          "played": 1,
-          "reference": 131,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.current_mp",
-          "played": 29,
-          "reference": 38,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.equipment.armor",
-          "played": 96,
-          "reference": 92,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Lucca.exp",
-          "played": 7404,
-          "reference": 10201,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.level",
-          "played": 15,
-          "reference": 17,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.max_hp",
-          "played": 250,
-          "reference": 280,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.max_mp",
-          "played": 40,
-          "reference": 44,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.next_level_exp",
-          "played": 928,
-          "reference": 1319,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.next_tech_tp",
-          "played": 10,
-          "reference": 186,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.base_evade",
-          "played": 11,
-          "reference": 12,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.base_hit",
-          "played": 13,
-          "reference": 14,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Lucca.stats.base_magdef",
-          "played": 30,
-          "reference": 33,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.base_magic",
-          "played": 22,
-          "reference": 24,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.base_power",
-          "played": 5,
-          "reference": 6,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Lucca.stats.base_stamina",
-          "played": 17,
-          "reference": 18,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.current_defense",
-          "played": 63,
-          "reference": 42,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.current_evade",
-          "played": 11,
-          "reference": 12,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.current_hit",
-          "played": 13,
-          "reference": 14,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Lucca.stats.current_magdef",
-          "played": 30,
-          "reference": 33,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.current_magic",
-          "played": 22,
-          "reference": 24,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.stats.current_power",
-          "played": 5,
-          "reference": 6,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Lucca.stats.current_stamina",
-          "played": 17,
-          "reference": 18,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Lucca.total_tp",
-          "played": 237,
-          "reference": 416,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.base_max_hp",
-          "played": 228,
-          "reference": 242,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.current_hp",
-          "played": 80,
-          "reference": 142,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.current_mp",
-          "played": 5,
-          "reference": 35,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.equipment.armor",
-          "played": 96,
-          "reference": 95,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Marle.equipment.weapon",
-          "played": 17,
-          "reference": 19,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Marle.exp",
-          "played": 7942,
-          "reference": 9181,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.level",
-          "played": 15,
-          "reference": 16,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.max_hp",
-          "played": 228,
-          "reference": 242,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.max_mp",
-          "played": 40,
-          "reference": 42,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.next_level_exp",
-          "played": 129,
-          "reference": 711,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.next_tech_tp",
-          "played": 242,
-          "reference": 177,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.base_magdef",
-          "played": 32,
-          "reference": 33,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.base_magic",
-          "played": 20,
-          "reference": 21,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.base_stamina",
-          "played": 15,
-          "reference": 16,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.current_attack",
-          "played": 11,
-          "reference": 22,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Marle.stats.current_defense",
-          "played": 61,
-          "reference": 55,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.current_magdef",
-          "played": 32,
-          "reference": 33,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.current_magic",
-          "played": 20,
-          "reference": 21,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.stats.current_stamina",
-          "played": 15,
-          "reference": 16,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Marle.total_tp",
-          "played": 277,
-          "reference": 273,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.base_max_hp",
-          "played": 310,
-          "reference": 325,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.current_hp",
-          "played": 280,
-          "reference": 310,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.current_mp",
-          "played": 30,
-          "reference": 34,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.exp",
-          "played": 7697,
-          "reference": 8993,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.level",
-          "played": 15,
-          "reference": 16,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.max_hp",
-          "played": 310,
-          "reference": 325,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.max_mp",
-          "played": 34,
-          "reference": 36,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.next_level_exp",
-          "played": 417,
-          "reference": 1019,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.next_tech_tp",
-          "played": 68,
-          "reference": 79,
-          "classification": "player variance inherited from independent source histories"
-        },
-        {
-          "field": "Robo.stats.base_hit",
-          "played": 12,
-          "reference": 13,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.base_magdef",
-          "played": 19,
-          "reference": 20,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.base_power",
-          "played": 29,
-          "reference": 31,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.base_stamina",
-          "played": 34,
-          "reference": 36,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.current_attack",
-          "played": 52,
-          "reference": 55,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.current_defense",
-          "played": 82,
-          "reference": 84,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.current_hit",
-          "played": 12,
-          "reference": 13,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.current_magdef",
-          "played": 19,
-          "reference": 20,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.current_power",
-          "played": 29,
-          "reference": 31,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.stats.current_stamina",
-          "played": 36,
-          "reference": 38,
-          "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
-        },
-        {
-          "field": "Robo.total_tp",
-          "played": 86,
-          "reference": 75,
-          "classification": "player variance inherited from independent source histories"
-        }
-      ],
-      "inventory_counts": [
-        {
-          "field": "126",
-          "played": 1,
-          "reference": null,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "128",
-          "played": null,
-          "reference": 1,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "17",
-          "played": null,
-          "reference": 1,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "189",
-          "played": 4,
-          "reference": 20,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "19",
-          "played": 1,
-          "reference": null,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "190",
-          "played": 7,
-          "reference": 39,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "192",
-          "played": 2,
-          "reference": 4,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "198",
-          "played": 7,
-          "reference": 4,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "200",
-          "played": null,
-          "reference": 3,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "208",
-          "played": 2,
-          "reference": 4,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "210",
-          "played": 1,
-          "reference": 2,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "4",
-          "played": 1,
-          "reference": null,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "92",
-          "played": 1,
-          "reference": null,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        },
-        {
-          "field": "95",
-          "played": 2,
-          "reference": 1,
-          "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
-        }
-      ],
-      "bag_order": "known encoding/order: DS source order retained in exported SNES; item counts compared by ID",
-      "gold": {
-        "played": 11182,
-        "native": 7810,
-        "classification": "inherited player variance; unchanged from respective 6C inputs"
-      },
-      "names": {
-        "difference": {
-          "played": [
-            "Crono",
-            "Marle",
-            "Lucca",
-            "Robo",
-            "Frog",
-            "Ayla",
-            "Magus",
-            "Epoch"
+      "locations": {
+        "played": [
+          [
+            464,
+            24,
+            22,
+            1
           ],
-          "native": [
-            "",
-            "Marle",
-            "   ca",
-            "Robo",
-            "Frog",
-            "Ayla",
-            "Magus",
-            "Epoch"
+          [
+            273,
+            7,
+            1,
+            1
+          ],
+          [
+            464,
+            12,
+            12,
+            1
           ]
-        },
-        "classification": "inherited player variance: native SNES source already has blank Crono and shortened Lucca; played names equal export"
+        ],
+        "native": [
+          [
+            464,
+            24,
+            22,
+            1
+          ],
+          [
+            273,
+            5,
+            1,
+            1
+          ],
+          [
+            464,
+            12,
+            12,
+            1
+          ]
+        ]
+      }
+    },
+    "native_player_classification": "Independent public histories: all event residuals preserved from export except native-verified recruitment bits160; Jerky absent in source; barter/battles/gear/EXP/healing are player variance. Full raw player comparisons in private audit-7e.json.",
+    "unexplained_differences": [],
+    "reload_qualification": {
+      "raw_passed": false,
+      "qualified_passed": true,
+      "native_control": "local-data/runtime-probe/t3-late-20261023/a/q01/native-snes-control/comparisons/boot-0-vs-8e67192fc647-slot1.json",
+      "differences_identical_to_native": true,
+      "differences": {
+        "location": [
+          {
+            "offset": 12,
+            "saved": 12,
+            "runtime": 24
+          },
+          {
+            "offset": 13,
+            "saved": 12,
+            "runtime": 22
+          }
+        ]
+      }
+    },
+    "native_ds_event_differences": [
+      {
+        "offset": "0x1D1",
+        "played_return": 0,
+        "native_ds": 16,
+        "classification": "M18 documented native route variance; source value preserved; semantics unconfirmed"
       },
-      "barter_keys": {
-        "difference": {
+      {
+        "offset": "0x1EE",
+        "played_return": 33,
+        "native_ds": 15,
+        "classification": "Known template-owned battle scratch retained from original DS source, unchanged since6C"
+      }
+    ],
+    "native_location_classification": "Primary24,22 exact. Secondary exitx7 versus5 is path choice, identical residual in M18. Tertiary12,12 becomes24,22 on load, exactly the native SNES7E control.",
+    "native_key_classification": "Barter drops differ by fights; Gate Key recovered and Dreamstone retained. Public Jerky500E already absent at6C, as documented M18.",
+    "unselected_slots_exact": {
+      "snes": true,
+      "ds_return": true
+    }
+  },
+  "defects": [],
+  "not_verified": [
+    "88, 9F, AB, BD, CF, D3, D5, D6",
+    "Lavos victory, ending through credits, New Game+ first world save",
+    "Native control with identical controller inputs; reference is the independent native corpus run",
+    "Long play after the return DS conversion"
+  ],
+  "cleanup": {
+    "s01": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "s02": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "s03": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "s04": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "s05": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    },
+    "s06": {
+      "running": false,
+      "record": null,
+      "port_free": true
+    }
+  },
+  "next": "Reload s05 checkpoint-7e to a new session (s07), allow known native tertiary location normalization. Medina/Melchior repair -> Frog/Masamune/Spekkio -> Magic Cave88; follow stop-note.md.",
+  "diagnostic_note": {
+    "path": "return-6f.report.json:story.delta",
+    "verdict": "rejected",
+    "reason": "0x000&FF value 0x6F was never observed natively",
+    "scope": "Old admission-table diagnostic; CLI exit 0 and campaign writes carry 6F successfully. This is not a conversion refusal or demonstrated gameplay defect."
+  },
+  "checkpoints": [
+    {
+      "counter": "0x6F",
+      "map": "0x1F3",
+      "xy": [
+        49,
+        89
+      ],
+      "save_count": 35,
+      "save_sha256": "33520e1976dc3d478533992d7cde10174c5b3cf0db7f70695b9002fc22896f9a",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s01/frozen/checkpoint-6f.srm",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s02",
+        "capture": "boot-0",
+        "regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": true
+      },
+      "return_exit_code": 0,
+      "return_losses": [],
+      "return_sidecar_input_status": "applied",
+      "return_sha256": "3f21622ffdf52fb91264021283ab778e2c4047794084fa124f127049874b9ccb",
+      "previous_return_diff": {
+        "events": [
+          {
+            "offset": "0x000",
+            "previous": 108,
+            "returned": 111
+          }
+        ],
+        "changed_slot_byte_count": 97,
+        "names_equal": true,
+        "character_changes": [
+          {
+            "field": "Crono.current_hp",
+            "played": 116,
+            "reference": 132
+          },
+          {
+            "field": "Crono.current_mp",
+            "played": 8,
+            "reference": 16
+          },
+          {
+            "field": "Crono.exp",
+            "played": 7992,
+            "reference": 7152
+          },
+          {
+            "field": "Crono.next_level_exp",
+            "played": 48,
+            "reference": 888
+          },
+          {
+            "field": "Crono.next_tech_tp",
+            "played": 12,
+            "reference": 38
+          },
+          {
+            "field": "Crono.total_tp",
+            "played": 334,
+            "reference": 308
+          },
+          {
+            "field": "Frog.exp",
+            "played": 6509,
+            "reference": 5879
+          },
+          {
+            "field": "Frog.next_level_exp",
+            "played": 373,
+            "reference": 1003
+          },
+          {
+            "field": "Lucca.base_max_hp",
+            "played": 250,
+            "reference": 235
+          },
+          {
+            "field": "Lucca.current_hp",
+            "played": 1,
+            "reference": 153
+          },
+          {
+            "field": "Lucca.current_mp",
+            "played": 29,
+            "reference": 32
+          },
+          {
+            "field": "Lucca.exp",
+            "played": 7404,
+            "reference": 6756
+          },
+          {
+            "field": "Lucca.level",
+            "played": 15,
+            "reference": 14
+          },
+          {
+            "field": "Lucca.max_hp",
+            "played": 250,
+            "reference": 235
+          },
+          {
+            "field": "Lucca.max_mp",
+            "played": 40,
+            "reference": 38
+          },
+          {
+            "field": "Lucca.next_level_exp",
+            "played": 928,
+            "reference": 126
+          },
+          {
+            "field": "Lucca.next_tech_tp",
+            "played": 10,
+            "reference": 28
+          },
+          {
+            "field": "Lucca.stats.base_magdef",
+            "played": 30,
+            "reference": 28
+          },
+          {
+            "field": "Lucca.stats.base_magic",
+            "played": 22,
+            "reference": 21
+          },
+          {
+            "field": "Lucca.stats.base_stamina",
+            "played": 17,
+            "reference": 16
+          },
+          {
+            "field": "Lucca.stats.current_defense",
+            "played": 63,
+            "reference": 62
+          },
+          {
+            "field": "Lucca.stats.current_magdef",
+            "played": 30,
+            "reference": 28
+          },
+          {
+            "field": "Lucca.stats.current_magic",
+            "played": 22,
+            "reference": 21
+          },
+          {
+            "field": "Lucca.stats.current_stamina",
+            "played": 17,
+            "reference": 16
+          },
+          {
+            "field": "Lucca.total_tp",
+            "played": 237,
+            "reference": 219
+          },
+          {
+            "field": "Marle.current_hp",
+            "played": 80,
+            "reference": 137
+          },
+          {
+            "field": "Marle.current_mp",
+            "played": 5,
+            "reference": 12
+          },
+          {
+            "field": "Marle.exp",
+            "played": 7942,
+            "reference": 7390
+          },
+          {
+            "field": "Marle.next_level_exp",
+            "played": 129,
+            "reference": 681
+          },
+          {
+            "field": "Marle.next_tech_tp",
+            "played": 242,
+            "reference": 18
+          },
+          {
+            "field": "Marle.total_tp",
+            "played": 277,
+            "reference": 259
+          },
+          {
+            "field": "Robo.exp",
+            "played": 7697,
+            "reference": 7067
+          },
+          {
+            "field": "Robo.next_level_exp",
+            "played": 417,
+            "reference": 1047
+          }
+        ],
+        "classification": "played story, battles, item consumption, locations, timer/save count/checksum; full offset diff retained privately in return-6f-previous-diff.json",
+        "inventory_changes": [
+          {
+            "item": "consumable:0x4004",
+            "previous": 3,
+            "returned": 2,
+            "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
+          },
+          {
+            "item": "key_item:0x5001",
+            "previous": 0,
+            "returned": 2,
+            "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
+          },
+          {
+            "item": "key_item:0x5003",
+            "previous": 0,
+            "returned": 1,
+            "classification": "ordinary gameplay: Ether consumption or Petal/Horn battle reward"
+          }
+        ],
+        "additional_changes": {
+          "known_encoding": [
+            "checksum, save count and elapsed time with mirror",
+            "DS world entrance coordinates derived from played world position",
+            "Marle learned Cure: single-tech count/mask and DS tech registry",
+            "DS naming mask derives Ayla introduction/name confirmation",
+            "DS prehistory movie and visited-era bits derive transported story/era"
+          ],
+          "unexplained": []
+        }
+      },
+      "native_reference": {
+        "path": "local-data/runtime-probe/native-melchior-exam-20261011/snes-native-exam6c-eot-save36-reload-01/frozen/native-prehistory-world-Save37-v1.srm",
+        "slot": 1,
+        "sha256": "397b0a5f4791faeaf92b24739fd3a142f375ab266c113d41aa36223d87ede265",
+        "save_kind": "world"
+      },
+      "native_events": [
+        {
+          "offset": "0x004",
+          "played": 129,
+          "native": 1,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 129,
+          "native_start": 1
+        },
+        {
+          "offset": "0x011",
+          "played": 7,
+          "native": 0,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 7,
+          "native_start": 0
+        },
+        {
+          "offset": "0x013",
+          "played": 24,
+          "native": 0,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 24,
+          "native_start": 0
+        },
+        {
+          "offset": "0x051",
+          "played": 3,
+          "native": 1,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 3,
+          "native_start": 1
+        },
+        {
+          "offset": "0x054",
+          "played": 14,
+          "native": 13,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 14,
+          "native_start": 13
+        },
+        {
+          "offset": "0x055",
+          "played": 180,
+          "native": 132,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 180,
+          "native_start": 132
+        },
+        {
+          "offset": "0x058",
+          "played": 37,
+          "native": 5,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 37,
+          "native_start": 5
+        },
+        {
+          "offset": "0x0A4",
+          "played": 65,
+          "native": 97,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 65,
+          "native_start": 97
+        },
+        {
+          "offset": "0x1EE",
+          "played": 0,
+          "native": 15,
+          "classification": "known battle-result scratch; template-owned at conversion and rewritten by battles/escape",
+          "converted_start": 0,
+          "native_start": 33
+        }
+      ],
+      "native_story": {
+        "roster": null,
+        "joined": null,
+        "keys": {
           "played": [
             [
               20481,
@@ -1124,35 +1065,1737 @@
             ]
           ]
         },
-        "classification": "player variance: Petal (5001) 2 versus 4; Horn (5003) 1 versus 2 from different battles/drops; campaign keys equal"
+        "locations": null
+      },
+      "native_player_differences": {
+        "characters": [
+          {
+            "field": "Crono.base_max_hp",
+            "played": 262,
+            "reference": 292,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.current_hp",
+            "played": 116,
+            "reference": 131,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.equipment.helmet",
+            "played": 128,
+            "reference": 126,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Crono.equipment.weapon",
+            "played": 15,
+            "reference": 4,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Crono.exp",
+            "played": 7992,
+            "reference": 10213,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.level",
+            "played": 15,
+            "reference": 17,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.max_hp",
+            "played": 262,
+            "reference": 292,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.max_mp",
+            "played": 36,
+            "reference": 40,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.next_level_exp",
+            "played": 48,
+            "reference": 1307,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.next_tech_tp",
+            "played": 12,
+            "reference": 436,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.base_evade",
+            "played": 13,
+            "reference": 14,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.base_magdef",
+            "played": 24,
+            "reference": 27,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.base_magic",
+            "played": 10,
+            "reference": 11,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Crono.stats.base_power",
+            "played": 24,
+            "reference": 27,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.base_stamina",
+            "played": 31,
+            "reference": 34,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.current_attack",
+            "played": 45,
+            "reference": 47,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.current_defense",
+            "played": 81,
+            "reference": 80,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.current_evade",
+            "played": 13,
+            "reference": 14,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.current_magdef",
+            "played": 24,
+            "reference": 27,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.current_magic",
+            "played": 10,
+            "reference": 11,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Crono.stats.current_power",
+            "played": 24,
+            "reference": 27,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.stats.current_stamina",
+            "played": 31,
+            "reference": 34,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Crono.total_tp",
+            "played": 334,
+            "reference": 428,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Frog.current_hp",
+            "played": 216,
+            "reference": 244,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Frog.current_mp",
+            "played": 31,
+            "reference": 35,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Frog.exp",
+            "played": 6509,
+            "reference": 7904,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Frog.next_level_exp",
+            "played": 373,
+            "reference": 2,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Frog.total_tp",
+            "played": 44,
+            "reference": 52,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Lucca.base_max_hp",
+            "played": 250,
+            "reference": 280,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.current_hp",
+            "played": 1,
+            "reference": 131,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.current_mp",
+            "played": 29,
+            "reference": 38,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.equipment.armor",
+            "played": 96,
+            "reference": 92,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Lucca.exp",
+            "played": 7404,
+            "reference": 10201,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.level",
+            "played": 15,
+            "reference": 17,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.max_hp",
+            "played": 250,
+            "reference": 280,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.max_mp",
+            "played": 40,
+            "reference": 44,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.next_level_exp",
+            "played": 928,
+            "reference": 1319,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.next_tech_tp",
+            "played": 10,
+            "reference": 186,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.base_evade",
+            "played": 11,
+            "reference": 12,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.base_hit",
+            "played": 13,
+            "reference": 14,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Lucca.stats.base_magdef",
+            "played": 30,
+            "reference": 33,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.base_magic",
+            "played": 22,
+            "reference": 24,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.base_power",
+            "played": 5,
+            "reference": 6,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Lucca.stats.base_stamina",
+            "played": 17,
+            "reference": 18,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.current_defense",
+            "played": 63,
+            "reference": 42,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.current_evade",
+            "played": 11,
+            "reference": 12,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.current_hit",
+            "played": 13,
+            "reference": 14,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Lucca.stats.current_magdef",
+            "played": 30,
+            "reference": 33,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.current_magic",
+            "played": 22,
+            "reference": 24,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.stats.current_power",
+            "played": 5,
+            "reference": 6,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Lucca.stats.current_stamina",
+            "played": 17,
+            "reference": 18,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Lucca.total_tp",
+            "played": 237,
+            "reference": 416,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.base_max_hp",
+            "played": 228,
+            "reference": 242,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.current_hp",
+            "played": 80,
+            "reference": 142,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.current_mp",
+            "played": 5,
+            "reference": 35,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.equipment.armor",
+            "played": 96,
+            "reference": 95,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Marle.equipment.weapon",
+            "played": 17,
+            "reference": 19,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Marle.exp",
+            "played": 7942,
+            "reference": 9181,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.level",
+            "played": 15,
+            "reference": 16,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.max_hp",
+            "played": 228,
+            "reference": 242,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.max_mp",
+            "played": 40,
+            "reference": 42,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.next_level_exp",
+            "played": 129,
+            "reference": 711,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.next_tech_tp",
+            "played": 242,
+            "reference": 177,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.base_magdef",
+            "played": 32,
+            "reference": 33,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.base_magic",
+            "played": 20,
+            "reference": 21,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.base_stamina",
+            "played": 15,
+            "reference": 16,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.current_attack",
+            "played": 11,
+            "reference": 22,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Marle.stats.current_defense",
+            "played": 61,
+            "reference": 55,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.current_magdef",
+            "played": 32,
+            "reference": 33,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.current_magic",
+            "played": 20,
+            "reference": 21,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.stats.current_stamina",
+            "played": 15,
+            "reference": 16,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Marle.total_tp",
+            "played": 277,
+            "reference": 273,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.base_max_hp",
+            "played": 310,
+            "reference": 325,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.current_hp",
+            "played": 280,
+            "reference": 310,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.current_mp",
+            "played": 30,
+            "reference": 34,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.exp",
+            "played": 7697,
+            "reference": 8993,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.level",
+            "played": 15,
+            "reference": 16,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.max_hp",
+            "played": 310,
+            "reference": 325,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.max_mp",
+            "played": 34,
+            "reference": 36,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.next_level_exp",
+            "played": 417,
+            "reference": 1019,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.next_tech_tp",
+            "played": 68,
+            "reference": 79,
+            "classification": "player variance inherited from independent source histories"
+          },
+          {
+            "field": "Robo.stats.base_hit",
+            "played": 12,
+            "reference": 13,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.base_magdef",
+            "played": 19,
+            "reference": 20,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.base_power",
+            "played": 29,
+            "reference": 31,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.base_stamina",
+            "played": 34,
+            "reference": 36,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.current_attack",
+            "played": 52,
+            "reference": 55,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.current_defense",
+            "played": 82,
+            "reference": 84,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.current_hit",
+            "played": 12,
+            "reference": 13,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.current_magdef",
+            "played": 19,
+            "reference": 20,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.current_power",
+            "played": 29,
+            "reference": 31,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.stats.current_stamina",
+            "played": 36,
+            "reference": 38,
+            "classification": "player variance: different battle EXP/TP, level growth, HP/MP and healing history"
+          },
+          {
+            "field": "Robo.total_tp",
+            "played": 86,
+            "reference": 75,
+            "classification": "player variance inherited from independent source histories"
+          }
+        ],
+        "inventory_counts": [
+          {
+            "field": "126",
+            "played": 1,
+            "reference": null,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "128",
+            "played": null,
+            "reference": 1,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "17",
+            "played": null,
+            "reference": 1,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "189",
+            "played": 4,
+            "reference": 20,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "19",
+            "played": 1,
+            "reference": null,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "190",
+            "played": 7,
+            "reference": 39,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "192",
+            "played": 2,
+            "reference": 4,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "198",
+            "played": 7,
+            "reference": 4,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "200",
+            "played": null,
+            "reference": 3,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "208",
+            "played": 2,
+            "reference": 4,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "210",
+            "played": 1,
+            "reference": 2,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "4",
+            "played": 1,
+            "reference": null,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "92",
+            "played": 1,
+            "reference": null,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          },
+          {
+            "field": "95",
+            "played": 2,
+            "reference": 1,
+            "classification": "player variance: starting inventory/gear and battle drops; played leg consumed one Ether (0xC0)"
+          }
+        ],
+        "bag_order": "known encoding/order: DS source order retained in exported SNES; item counts compared by ID",
+        "gold": {
+          "played": 11182,
+          "native": 7810,
+          "classification": "inherited player variance; unchanged from respective 6C inputs"
+        },
+        "names": {
+          "difference": {
+            "played": [
+              "Crono",
+              "Marle",
+              "Lucca",
+              "Robo",
+              "Frog",
+              "Ayla",
+              "Magus",
+              "Epoch"
+            ],
+            "native": [
+              "",
+              "Marle",
+              "   ca",
+              "Robo",
+              "Frog",
+              "Ayla",
+              "Magus",
+              "Epoch"
+            ]
+          },
+          "classification": "inherited player variance: native SNES source already has blank Crono and shortened Lucca; played names equal export"
+        },
+        "barter_keys": {
+          "difference": {
+            "played": [
+              [
+                20481,
+                2
+              ],
+              [
+                20483,
+                1
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ]
+            ],
+            "native": [
+              [
+                20481,
+                4
+              ],
+              [
+                20483,
+                2
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ]
+            ]
+          },
+          "classification": "player variance: Petal (5001) 2 versus 4; Horn (5003) 1 versus 2 from different battles/drops; campaign keys equal"
+        }
+      },
+      "unexplained_differences": []
+    },
+    {
+      "counter": "0x78",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s03/frozen/checkpoint-78.srm",
+      "save_count": 36,
+      "save_sha256": "57fe6001b391e85668cec43b80d731d47556cd8bbe6b124b22089fc4633eaf27",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s04",
+        "capture": "boot-0",
+        "regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": true
+      },
+      "return_exit_code": 0,
+      "return_losses": [],
+      "return_events": [
+        {
+          "offset": "0x000",
+          "previous": 111,
+          "current": 120
+        },
+        {
+          "offset": "0x160",
+          "previous": 0,
+          "current": 3
+        },
+        {
+          "offset": "0x1DF",
+          "previous": 128,
+          "current": 132
+        }
+      ],
+      "return_changed_bytes": 30,
+      "native_reference": "snes_save38_ayla",
+      "native_events": [
+        {
+          "offset": "0x004",
+          "played": 129,
+          "native": 1,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 129,
+          "native_start": 1
+        },
+        {
+          "offset": "0x011",
+          "played": 7,
+          "native": 0,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 7,
+          "native_start": 0
+        },
+        {
+          "offset": "0x013",
+          "played": 24,
+          "native": 0,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 24,
+          "native_start": 0
+        },
+        {
+          "offset": "0x051",
+          "played": 3,
+          "native": 1,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 3,
+          "native_start": 1
+        },
+        {
+          "offset": "0x054",
+          "played": 14,
+          "native": 13,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 14,
+          "native_start": 13
+        },
+        {
+          "offset": "0x055",
+          "played": 180,
+          "native": 132,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 180,
+          "native_start": 132
+        },
+        {
+          "offset": "0x058",
+          "played": 37,
+          "native": 5,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 37,
+          "native_start": 5
+        },
+        {
+          "offset": "0x0A4",
+          "played": 65,
+          "native": 97,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 65,
+          "native_start": 97
+        },
+        {
+          "offset": "0x1EE",
+          "played": 0,
+          "native": 15,
+          "classification": "known battle scratch; unchanged category since 6F",
+          "converted_start": 0,
+          "native_start": 33
+        }
+      ],
+      "native_story": {
+        "roster": null,
+        "joined": null,
+        "keys": {
+          "played": [
+            [
+              20481,
+              2
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20493,
+              1
+            ]
+          ],
+          "native": [
+            [
+              20481,
+              4
+            ],
+            [
+              20483,
+              2
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20493,
+              1
+            ]
+          ]
+        },
+        "locations": null
+      },
+      "native_player_classification": "Inherited independent source-pair variance unchanged since 6F; item use/HP/MP, EXP/TP and battle rewards are player variance. Full player diff retained privately in audit-78.json. Petal/Horn differences unchanged; campaign keys match.",
+      "unexplained_differences": [],
+      "unselected_slots_exact": {
+        "snes": true,
+        "ds_return": true
       }
     },
-    "unexplained_differences": []
-  },
-  "defects": [],
-  "not_verified": [
-    "78, 7B, 7E, 88, 9F, AB, BD, CF, D3, D5, D6",
-    "Lavos victory, ending through credits, New Game+ first world save",
-    "Native control with identical controller inputs; reference is the independent native corpus run",
-    "Long play after the return DS conversion"
-  ],
-  "cleanup": {
-    "s01": {
-      "running": false,
-      "record": null,
-      "port_free": true
+    {
+      "counter": "0x7B",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s04/frozen/checkpoint-7b.srm",
+      "save_count": 37,
+      "save_sha256": "84e5ec090c3faa5e108af86b90b11f42515937fbfdb05bb4e4374c766b4ea2c2",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s05",
+        "capture": "boot-0",
+        "regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": true
+      },
+      "return_exit_code": 0,
+      "return_losses": [],
+      "return_events": [
+        {
+          "offset": "0x000",
+          "previous": 120,
+          "current": 123
+        }
+      ],
+      "return_changed_bytes": 20,
+      "native_reference": "snes_save39_kino",
+      "native_events": [
+        {
+          "offset": "0x004",
+          "played": 129,
+          "native": 1,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 129,
+          "native_start": 1
+        },
+        {
+          "offset": "0x011",
+          "played": 7,
+          "native": 0,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 7,
+          "native_start": 0
+        },
+        {
+          "offset": "0x013",
+          "played": 24,
+          "native": 0,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 24,
+          "native_start": 0
+        },
+        {
+          "offset": "0x051",
+          "played": 3,
+          "native": 1,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 3,
+          "native_start": 1
+        },
+        {
+          "offset": "0x054",
+          "played": 14,
+          "native": 13,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 14,
+          "native_start": 13
+        },
+        {
+          "offset": "0x055",
+          "played": 180,
+          "native": 132,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 180,
+          "native_start": 132
+        },
+        {
+          "offset": "0x058",
+          "played": 37,
+          "native": 5,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 37,
+          "native_start": 5
+        },
+        {
+          "offset": "0x0A4",
+          "played": 65,
+          "native": 97,
+          "classification": "inherited independent-playthrough variance",
+          "converted_start": 65,
+          "native_start": 97
+        },
+        {
+          "offset": "0x1EE",
+          "played": 0,
+          "native": 15,
+          "classification": "known battle scratch; unchanged category since 6F",
+          "converted_start": 0,
+          "native_start": 33
+        }
+      ],
+      "native_story": {
+        "roster": null,
+        "joined": null,
+        "keys": {
+          "played": [
+            [
+              20481,
+              2
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20493,
+              1
+            ]
+          ],
+          "native": [
+            [
+              20481,
+              4
+            ],
+            [
+              20483,
+              2
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20493,
+              1
+            ]
+          ]
+        },
+        "locations": {
+          "played": [
+            [
+              499,
+              68,
+              88,
+              4
+            ],
+            [
+              282,
+              9,
+              1,
+              1
+            ],
+            [
+              282,
+              9,
+              2,
+              5
+            ]
+          ],
+          "native": [
+            [
+              499,
+              68,
+              88,
+              4
+            ],
+            [
+              282,
+              9,
+              1,
+              2
+            ],
+            [
+              282,
+              9,
+              2,
+              5
+            ]
+          ]
+        }
+      },
+      "native_player_classification": "Inherited independent source-pair variance unchanged since 6F; item use/HP/MP, EXP/TP and battle rewards are player variance. Full player diff retained privately in audit-7b.json. Petal/Horn differences unchanged; campaign keys match.",
+      "unexplained_differences": [],
+      "native_location_classification": "Primary world tuple exact. Secondary entrance mode1 versus2 is route residue from the ordinary north exit; documented location-mode policy in campaign-differential-validation.md.",
+      "unselected_slots_exact": {
+        "snes": true,
+        "ds_return": true
+      }
     },
-    "s02": {
-      "running": false,
-      "record": null,
-      "port_free": true
+    {
+      "counter": "0x7E",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s05/frozen/checkpoint-7e.srm",
+      "save_count": 38,
+      "save_sha256": "6204af09409c637dc1274214614227d3f2fa9c30207555f48d36c865aeb23657",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s06",
+        "capture": "boot-0",
+        "regions": {
+          "location": "unexpected_differences",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": false
+      },
+      "return_exit_code": 0,
+      "return_losses": [],
+      "return_events": [
+        {
+          "offset": "0x000",
+          "previous": 123,
+          "current": 126
+        },
+        {
+          "offset": "0x158",
+          "previous": 0,
+          "current": 1
+        },
+        {
+          "offset": "0x1CF",
+          "previous": 0,
+          "current": 128
+        }
+      ],
+      "return_changed_bytes": 201,
+      "native_reference": "srm_prehistoric_s3",
+      "native_events": [
+        {
+          "offset": "0x002",
+          "played": 2,
+          "native": 186,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 2,
+          "native_start": 2
+        },
+        {
+          "offset": "0x003",
+          "played": 0,
+          "native": 255,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x004",
+          "played": 129,
+          "native": 89,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 129,
+          "native_start": 1
+        },
+        {
+          "offset": "0x005",
+          "played": 0,
+          "native": 254,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x006",
+          "played": 0,
+          "native": 95,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x007",
+          "played": 0,
+          "native": 249,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x008",
+          "played": 0,
+          "native": 255,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x00D",
+          "played": 0,
+          "native": 254,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x00F",
+          "played": 128,
+          "native": 131,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 128,
+          "native_start": 128
+        },
+        {
+          "offset": "0x010",
+          "played": 14,
+          "native": 15,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 14,
+          "native_start": 14
+        },
+        {
+          "offset": "0x011",
+          "played": 7,
+          "native": 8,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 7,
+          "native_start": 0
+        },
+        {
+          "offset": "0x013",
+          "played": 24,
+          "native": 0,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 24,
+          "native_start": 0
+        },
+        {
+          "offset": "0x014",
+          "played": 0,
+          "native": 224,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x015",
+          "played": 0,
+          "native": 70,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x016",
+          "played": 0,
+          "native": 96,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x01E",
+          "played": 0,
+          "native": 8,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x050",
+          "played": 0,
+          "native": 1,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x051",
+          "played": 3,
+          "native": 2,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 3,
+          "native_start": 1
+        },
+        {
+          "offset": "0x052",
+          "played": 5,
+          "native": 6,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 5,
+          "native_start": 5
+        },
+        {
+          "offset": "0x054",
+          "played": 14,
+          "native": 10,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 14,
+          "native_start": 13
+        },
+        {
+          "offset": "0x055",
+          "played": 180,
+          "native": 132,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 180,
+          "native_start": 132
+        },
+        {
+          "offset": "0x058",
+          "played": 37,
+          "native": 5,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 37,
+          "native_start": 5
+        },
+        {
+          "offset": "0x05A",
+          "played": 0,
+          "native": 4,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x064",
+          "played": 0,
+          "native": 64,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x070",
+          "played": 0,
+          "native": 1,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x07A",
+          "played": 0,
+          "native": 1,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x0D8",
+          "played": 0,
+          "native": 16,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x0F6",
+          "played": 0,
+          "native": 16,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x0FE",
+          "played": 8,
+          "native": 150,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 8,
+          "native_start": 8
+        },
+        {
+          "offset": "0x0FF",
+          "played": 150,
+          "native": 159,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 150,
+          "native_start": 150
+        },
+        {
+          "offset": "0x142",
+          "played": 64,
+          "native": 65,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 64,
+          "native_start": 64
+        },
+        {
+          "offset": "0x160",
+          "played": 3,
+          "native": 67,
+          "classification": "Ayla recruitment low bits00->03; public reference carries additional history40; matches M18 played7E",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x166",
+          "played": 117,
+          "native": 12,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 117,
+          "native_start": 117
+        },
+        {
+          "offset": "0x168",
+          "played": 39,
+          "native": 56,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 39,
+          "native_start": 39
+        },
+        {
+          "offset": "0x16A",
+          "played": 12,
+          "native": 8,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 12,
+          "native_start": 12
+        },
+        {
+          "offset": "0x190",
+          "played": 119,
+          "native": 71,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 119,
+          "native_start": 119
+        },
+        {
+          "offset": "0x191",
+          "played": 205,
+          "native": 200,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 205,
+          "native_start": 205
+        },
+        {
+          "offset": "0x192",
+          "played": 24,
+          "native": 255,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 24,
+          "native_start": 24
+        },
+        {
+          "offset": "0x197",
+          "played": 0,
+          "native": 1,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x198",
+          "played": 31,
+          "native": 173,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 31,
+          "native_start": 31
+        },
+        {
+          "offset": "0x199",
+          "played": 174,
+          "native": 190,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 174,
+          "native_start": 174
+        },
+        {
+          "offset": "0x19A",
+          "played": 71,
+          "native": 199,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 71,
+          "native_start": 71
+        },
+        {
+          "offset": "0x19B",
+          "played": 128,
+          "native": 200,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 128,
+          "native_start": 128
+        },
+        {
+          "offset": "0x1A4",
+          "played": 0,
+          "native": 6,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x1AE",
+          "played": 183,
+          "native": 255,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 183,
+          "native_start": 183
+        },
+        {
+          "offset": "0x1D0",
+          "played": 3,
+          "native": 19,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 3,
+          "native_start": 3
+        },
+        {
+          "offset": "0x1D2",
+          "played": 0,
+          "native": 4,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x1D3",
+          "played": 0,
+          "native": 5,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 0
+        },
+        {
+          "offset": "0x1EE",
+          "played": 0,
+          "native": 15,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 0,
+          "native_start": 33
+        },
+        {
+          "offset": "0x1F3",
+          "played": 16,
+          "native": 0,
+          "classification": "unchanged from initial6C export; independent public-save history (M18 classifies this family)",
+          "converted_start": 16,
+          "native_start": 16
+        }
+      ],
+      "native_story": {
+        "roster": null,
+        "joined": null,
+        "keys": {
+          "played": [
+            [
+              20481,
+              6
+            ],
+            [
+              20482,
+              4
+            ],
+            [
+              20483,
+              1
+            ],
+            [
+              20484,
+              2
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20493,
+              1
+            ]
+          ],
+          "native": [
+            [
+              20481,
+              18
+            ],
+            [
+              20482,
+              38
+            ],
+            [
+              20483,
+              30
+            ],
+            [
+              20484,
+              34
+            ],
+            [
+              20486,
+              1
+            ],
+            [
+              20487,
+              1
+            ],
+            [
+              20488,
+              1
+            ],
+            [
+              20493,
+              1
+            ],
+            [
+              20494,
+              1
+            ]
+          ]
+        },
+        "locations": {
+          "played": [
+            [
+              464,
+              24,
+              22,
+              1
+            ],
+            [
+              273,
+              7,
+              1,
+              1
+            ],
+            [
+              464,
+              12,
+              12,
+              1
+            ]
+          ],
+          "native": [
+            [
+              464,
+              24,
+              22,
+              1
+            ],
+            [
+              273,
+              5,
+              1,
+              1
+            ],
+            [
+              464,
+              12,
+              12,
+              1
+            ]
+          ]
+        }
+      },
+      "native_player_classification": "Independent public histories: all event residuals preserved from export except native-verified recruitment bits160; Jerky absent in source; barter/battles/gear/EXP/healing are player variance. Full raw player comparisons in private audit-7e.json.",
+      "unexplained_differences": [],
+      "reload_qualification": {
+        "raw_passed": false,
+        "qualified_passed": true,
+        "native_control": "local-data/runtime-probe/t3-late-20261023/a/q01/native-snes-control/comparisons/boot-0-vs-8e67192fc647-slot1.json",
+        "differences_identical_to_native": true,
+        "differences": {
+          "location": [
+            {
+              "offset": 12,
+              "saved": 12,
+              "runtime": 24
+            },
+            {
+              "offset": 13,
+              "saved": 12,
+              "runtime": 22
+            }
+          ]
+        }
+      },
+      "native_ds_event_differences": [
+        {
+          "offset": "0x1D1",
+          "played_return": 0,
+          "native_ds": 16,
+          "classification": "M18 documented native route variance; source value preserved; semantics unconfirmed"
+        },
+        {
+          "offset": "0x1EE",
+          "played_return": 33,
+          "native_ds": 15,
+          "classification": "Known template-owned battle scratch retained from original DS source, unchanged since6C"
+        }
+      ],
+      "native_location_classification": "Primary24,22 exact. Secondary exitx7 versus5 is path choice, identical residual in M18. Tertiary12,12 becomes24,22 on load, exactly the native SNES7E control.",
+      "native_key_classification": "Barter drops differ by fights; Gate Key recovered and Dreamstone retained. Public Jerky500E already absent at6C, as documented M18.",
+      "unselected_slots_exact": {
+        "snes": true,
+        "ds_return": true
+      }
     }
-  },
-  "next": "Resume frozen SNES checkpoint through rt reload; heal with Shelter before further battles. Follow Ioka festival route to 78, then Kino forest scene to 7B. Keep original converted sidecar and DS source for every checkpoint return.",
-  "diagnostic_note": {
-    "path": "return-6f.report.json:story.delta",
-    "verdict": "rejected",
-    "reason": "0x000&FF value 0x6F was never observed natively",
-    "scope": "Old admission-table diagnostic; CLI exit 0 and campaign writes carry 6F successfully. This is not a conversion refusal or demonstrated gameplay defect."
+  ],
+  "relay2_checkpoints": [
+    "0x78",
+    "0x7B",
+    "0x7E"
+  ],
+  "relay2_verification": {
+    "t0_exit": 0,
+    "private_tests_passed": 4631,
+    "private_tests_skipped": 5,
+    "without_private_tests_passed": 3322,
+    "without_private_tests_skipped": 1314,
+    "coverage_percent_both_runs": 100,
+    "log": "local-data/runtime-probe/audit-20261115/play-long-snes/t0-relay2.log",
+    "converter_code_changed": false,
+    "runtime_sessions_stopped": true
   }
 }

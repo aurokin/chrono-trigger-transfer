@@ -196,6 +196,8 @@ def _finalize_execution_output(
             facts,
         )
         payload = _preview_result(payload, plan, report)
+        if report_path is not None:
+            report_path.write_bytes(_json_bytes(payload))
         errors = error_summary(plan)
         if errors is not None:
             # The real write would refuse; say why here too, with the same exit status.

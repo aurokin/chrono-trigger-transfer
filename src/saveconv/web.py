@@ -12,9 +12,10 @@ import tempfile
 import unicodedata
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from typing import Literal, NotRequired, TypedDict, cast
+from typing import Literal, NotRequired, TypedDict, Unpack, cast
 
-from saveconv.cli import main
+from saveconv.cli import _run_player_command, main  # pyright: ignore[reportPrivateUsage]
+from saveconv.cli_continue import build_parser
 from saveconv.cli_identity import selected_identity_warnings
 from saveconv.cli_player import (
     area_refusal,
@@ -50,6 +51,13 @@ class SelectedFile(InputFile):
     version: NotRequired[str]
 
 
+class BrowserOptions(TypedDict, total=False):
+    sidecar: InputFile | None
+    keepDestinationStory: bool
+    unlockNewGamePlus: bool
+    preview: bool
+
+
 Role = Literal["source", "destination"]
 
 
@@ -83,7 +91,10 @@ def _load(raw: bytes, filename: str) -> tuple[bytes, StoryFormat, str]:
     if wrapper == "raw" and len(raw) == snes.FILE_SIZE:
         return raw, "snes-raw", "raw"
     # A valid footer says nothing about the inner payload's size or DS header.
-    ds.DsSaveAdapter().parse(raw)
+    try:
+        ds.DsSaveAdapter().parse(raw)
+    except SaveconvError as exc:
+        raise SaveconvError("This is not a supported Chrono Trigger battery save.") from exc
     return raw, "ds-raw", wrapper
 
 
@@ -101,6 +112,8 @@ def _blank_slot(index: int, state: str, problems: list[str]) -> dict[str, object
         "location": None,
         "newGamePlus": False,
         "finishedGame": False,
+        "destination": {"ok": False, "problems": problems},
+        "completionProven": False,
         "campaignSource": {"ok": False, "problems": problems},
         "keepStorySource": {"ok": False, "problems": problems},
         "versionCheck": {"ok": None, "problems": [], "detail": None, "signals": []},
@@ -259,6 +272,7 @@ def _slot(
     result.update(_player_summary(ir))
     result.update(
         {
+            "destination": {"ok": True, "problems": []},
             "counter": story["counter"],
             "location": (
                 "world"
@@ -337,10 +351,12 @@ def inspect(
             "titleNewGamePlusUnlocked": bool(normalized[title_offset]),
             "slots": [_slot(save, index, snesVersion, role) for index in range(3)],
         }
-    except SaveconvError:
+    except SaveconvError as exc:
         return {
             "ok": False,
-            "error": "This is not a supported Chrono Trigger battery save. "
+            "error": classify_refusal(str(exc))["message"]
+            if "wrapper" in str(exc)
+            else "This is not a supported Chrono Trigger battery save. "
             "Choose an 8 KiB SNES save or a complete DS save (raw or DeSmuME).",
         }
 
@@ -425,7 +441,8 @@ def _arguments(
     if keep_story:
         args += ["--keep-destination-story"]
     if sidecar is not None:
-        sidecar_path = root / "restoration.json"
+        sidecar_path = root / "restoration" / _name(sidecar["filename"])
+        sidecar_path.parent.mkdir()
         sidecar_path.write_bytes(bytes(sidecar["bytes"]))
         args += ["--restoration-file", str(sidecar_path)]
     return args, output, report, direction
@@ -463,7 +480,7 @@ def _conversion_version_warnings(
                 "name_encoding",
                 suggested,
             )
-        if assumed:
+        if assumed and details:
             warnings[details[-1]] = _version_signal(
                 "snes", "usa", selected["slot"], role, "assumed_version"
             )
@@ -531,6 +548,7 @@ def convert(
     sidecar: InputFile | None = None,
     keepDestinationStory: bool = False,
     unlockNewGamePlus: bool = False,
+    preview: bool = False,
 ) -> dict[str, object]:
     """Run the normal CLI conversion in an isolated directory and return downloads.
 
@@ -550,17 +568,22 @@ def convert(
                 sidecar,
             )
             version_warnings = _conversion_version_warnings(source, destination)
+            args += ["--preview"] if preview else []
             if unlockNewGamePlus:
                 args.append("--unlock-new-game-plus")
             with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
-                code = main(args)
+                code = (
+                    _run_player_command(build_parser().parse_args(args))
+                    if preview
+                    else main(args)
+                )
             if code:
                 if report_path.exists():
                     refused = cast(dict[str, object], json.loads(report_path.read_bytes()))
                     raise SaveconvError(
                         str(cast(dict[str, object], refused["technical"])["detail"])
                     )
-                raise SaveconvError(stderr.getvalue().strip())
+                raise SaveconvError(stderr.getvalue().strip().removeprefix("error: "))
             report = cast(dict[str, object], json.loads(report_path.read_bytes()))
             restoration = output.with_name(output.name + ".restoration.json")
             summary = cast(
@@ -580,7 +603,7 @@ def convert(
                 **report,
                 "ok": True,
                 "direction": direction,
-                "outputArtifact": _artifact(output),
+                "outputArtifact": None if preview else _artifact(output),
                 "sidecar": _artifact(restoration) if restoration.exists() else None,
                 "report": _artifact(report_path),
                 "summary": summary,
@@ -619,3 +642,24 @@ def convert(
         elif count := damaged_bag_count(detail):
             failure.update(kind="damaged_bag", count=count)
         return failure
+
+
+def browser_convert(
+    source: SelectedFile,
+    destination: SelectedFile,
+    snesVersion: str | None = None,
+    dsVersion: str | None = None,
+    **options: Unpack[BrowserOptions],
+) -> dict[str, object]:
+    """Assign page version options by detected platform, never by filename."""
+    try:
+        _, fmt, _ = _load(bytes(source["bytes"]), source["filename"])
+    except SaveconvError:
+        # The normal conversion boundary supplies the shared refusal payload.
+        return convert(source, destination, **options)
+    source, destination = source.copy(), destination.copy()
+    if snesVersion is not None:
+        (source if fmt == "snes-raw" else destination)["version"] = snesVersion
+    if dsVersion is not None and fmt == "snes-raw":
+        destination["version"] = dsVersion
+    return convert(source, destination, **options)

@@ -339,6 +339,18 @@
     }
     if (placed.length && state.directionReason !== "chosen") state.direction = null;
     afterFilesChanged();
+    focusNextStep();
+  }
+
+  /* The control that was used to choose a file is replaced once the file is read; move focus to
+     what comes next so keyboard users keep their place. */
+  function focusNextStep() {
+    if (document.activeElement && document.activeElement !== document.body) return;
+    const missing = PLATFORMS.find(p => !state.files[p]);
+    const target = missing
+      ? document.querySelector(`[data-key="pick-${missing}"]`)
+      : document.querySelector('[data-key="ask-snes"]') ?? $("direction");
+    target?.focus();
   }
 
   function inspectOptions(p = "snes") {
@@ -960,7 +972,7 @@
     }
     const s = src();
     const d = dst();
-    const kids = [h("h2", { class: "direction", id: "direction" }, ph === "done" ? COPY.continued(s, d) : COPY.continuing(s, d))];
+    const kids = [h("h2", { class: "direction", id: "direction", tabindex: "-1", "data-key": "direction" }, ph === "done" ? COPY.continued(s, d) : COPY.continuing(s, d))];
     if (ph === "preview") {
       if (COPY.reason[state.directionReason]) kids.push(h("p", { class: "hint" }, COPY.reason[state.directionReason](s)));
       kids.push(button(COPY.reverse, () => chooseDirection(state.direction === "snes-to-ds" ? "ds-to-snes" : "snes-to-ds", "chosen"),

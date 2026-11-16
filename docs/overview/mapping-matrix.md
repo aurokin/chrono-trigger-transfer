@@ -21,24 +21,23 @@ Super Famicom is qualified by [M36](../implementation/japanese-sfc-validation.md
 other revisions and ROM hacks remain unverified. The DS template
 owns language: slot `0x2208` (restored by JP on load) and settings `+0x2C`.
 
-SNES encoding is explicit (`--snes-version usa|japan`); omission assumes USA with
-a warning. Japanese SFC non-ASCII names keep USA/EU DS target names with reported
+SNES encoding uses `--snes-version usa` or `japan`; omission selects the sole
+readable name encoding, otherwise announces a USA assumption. Japanese SFC non-ASCII names keep USA/EU DS target names with reported
 loss and sidecar restoration. `--ds-version japan` enables same-language transfer.
 Both name writers retain equal fallback spellings byte-for-byte and permit bound
 sidecar originals to return into a different template. No new save offsets are owned.
 
-## Experimental Steam boundary
+## Bounded Steam boundary
 
-Steam remains outside the registered CLI/browser profiles. The internal
-[M38C early DS → Steam experiment](../implementation/steam-m38c-validation.md)
-owns enumerated player/story/loader fields under a separate marker, only at
-first-cycle counters `03..21`, with shared items, coherent gear/stats and bounded
-names. Save-point inputs additionally require identical unowned locals; native
-acceptance covers one world-save Cathedral continuation only. Local variables,
-excluded event scratch, Arena script bytes, gaps and resource upper bytes remain
-template-owned. Other slots and meta/common are never written by the direction.
-General story/item identities, vehicles, late/NG+, reverse transport and Steam
-sidecars remain provisional or unimplemented; the JSON record gives each limit.
+The same positional player command handles DS ↔ Steam with `--steam-exe`.
+Steam remains CLI-only with separate internal profiles and admission gates on
+both saves. It is no longer just the original forward experiment: reverse,
+restoration files and bounded late/NG+/Arena cases now ship. See the
+[gate matrix](../implementation/steam-gates-validation.md),
+[world saves](../implementation/steam-world-validation.md) and
+[late scope](../implementation/steam-late2-validation.md) for exact boundaries.
+Other slots and folder companions remain unchanged. Online Cloud reconciliation
+and native Windows/Deck imports remain unverified.
 
 ## Legend
 
@@ -72,11 +71,11 @@ sidecars remain provisional or unimplemented; the JSON record gives each limit.
 | EXP to next level | `+0x2B` (u16le) | `+0x3A` (u16le) | Implemented | Remaining countdown transferred with total EXP and level |
 | Character current MP | `+0x07` (u16le) | `+0x0E` (u16le) | Implemented | Corrected from the old level-copy interpretation |
 | Character max MP | `+0x09` (u16le) | `+0x0C` (u16le) | Implemented | Corrected from the old level interpretation |
-| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Implemented | Identity crosswalk; template-aware merge implemented in the default migration profile |
-| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
-| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
-| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Implemented | Crosswalk confirmed; template-aware merge implemented in the default migration profile |
-| Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Default merge; opt-in exact source ordinary counts |
+| Weapons inventory | `0x000 + 0x100` flat arrays | `0x06FC`, 111 × 4B | Implemented | Identity crosswalk; source-exact ordinary counts in both shipping modes |
+| Armor inventory | same flat arrays | `0x08B8`, 50 × 4B | Implemented | Crosswalk confirmed; source-exact ordinary counts in both shipping modes |
+| Helmet inventory | same flat arrays | `0x0980`, 39 × 4B | Implemented | Crosswalk confirmed; source-exact ordinary counts in both shipping modes |
+| Accessories inventory | same flat arrays | `0x0A1C`, 59 × 4B | Implemented | Crosswalk confirmed; source-exact ordinary counts in both shipping modes |
+| Consumable items | IDs `0xBD..0xCF` in flat arrays | `0x0B08`, 43 × 4B; shared IDs `0x4001..0x4013` | Implemented | Source-exact ordinary counts in both shipping modes |
 | Key items | IDs `0xD0..0xE7` in flat arrays | `0x0BB4`, 45 × 4B; shared IDs `0x5001..0x5018` | Implemented preservation | Includes barter materials; Pendant `D6` maps to `5007`; target key bytes preserved, except under the campaign profiles, which carry the source's key items; an equivalent ordered DS list keeps its holes and flags |
 | Play time | `0x5E3` (6 clock counters + overflow flag) | `0x0D4C` (u32le seconds) | Implemented | DS mirror at `0x21E8`; sub-second precision lost; SNES caps at `99:59:59` |
 | Map ID | `0x5F3` (u16le) | `0x0428` (u16le) | Campaign transfer; `*.default` preservation | The campaign profiles copy all three location tuples of a world or save-point source ([campaign story](#campaign-story-default)) |
@@ -117,9 +116,9 @@ game-written returns. Its 32 normal-save/fresh-reload pairs cover both control
 states and converted routes; boosted checkpoints retain the measured effect.
 It adds no field or progression write ownership.
 
-Default forward ordinary inventory merging retains items absent from the source;
-the campaign profiles use exact source ordinary
-counts in both directions. These profiles retain template key items; the campaign profiles carry the source's. Tech state transfers as one coupled unit
+Both shipping modes use exact source ordinary counts in both directions, including
+removing consumed items. Keep-destination-story retains template key items; the
+campaign profiles carry the source's. Tech state transfers as one coupled unit
 only with confirmed valid counts/masks/TP and representable character loadouts.
 Opaque flag bits remain unchanged. Default active-party writes require the same unique
 members in source and target; membership changes preserve the target with loss.
@@ -141,17 +140,15 @@ The player-state profile `chrono_trigger.ds.default` owns:
 - target slot Epoch-name buffer
 - target slot active-party positions, only reordering the same unique members and preserving inactive bytes
 - target slot character status fields for level, EXP/next-level distance, HP/MP, growth baselines, base/current stats, and equipment
-- target slot ordinary inventory arrays through template-aware merge; key items and each entry's opaque fourth byte remain preserved
+- target slot ordinary inventory arrays through source-exact replacement; key items and each entry's opaque fourth byte remain preserved
 - coupled learned-tech counts/masks, TP totals/countdowns, and magic access when all character loadouts are representable
 - target slot timer + mirror
 
-Operator-facing reports should summarize that owned surface through
-`outcome_summary.transferred`. The lower-level `mapped_fields` array is still
-useful for debugging exact planner output, but it is no longer the first
-surface users should read.
-
-Compatibility profile IDs (the forward command defaults to the campaign profile):
-
+The public report root uses `moved`, `kept`, `losses`, `warnings` and `notes`.
+The `technical` object retains planner diagnostics, including `outcome_summary`
+and `mapped_fields`, for debugging. CLI slot numbers and public report slots are
+one-based; technical planner indices can remain zero-based. Internal profile IDs
+are ownership contracts, not player-selectable command options.
 
 Default preservation boundaries:
 - target slot current-map word (read mapping is confirmed; general travel/event coupling is unowned)
@@ -174,10 +171,8 @@ campaign profiles own several of them ([campaign story](#campaign-story-default)
 - unknown tail bytes
 - `.dsv` footer metadata except what must change to reflect new raw payload size/wrapping
 
-Operator-facing reports should surface this through
-`outcome_summary.preserved` and `outcome_summary.blocked`, then let diagnostics
-drill into `preserved_target_features` and `blocked_field_groups` only when
-needed.
+Player reports expose this through root `kept` and `losses`; `technical`
+retains `preserved_target_features` and `blocked_field_groups` for diagnosis.
 
 ## Retired experiments
 
@@ -287,3 +282,162 @@ full per-category ordering.
 An unusual completed count of eight also requires the confirmed native maxed-tech
 flag: SNES skips learning through this flag. Both Enhasa slots carry it; a missing,
 clear or unconfirmed flag refuses technique transport rather than indexing a next tech.
+
+
+## Story diagnostics and restoration ancestry
+
+
+This section retains the stage-0 diagnostics contract for interpreting older evidence.
+These diagnostics do not authorize campaign writes.
+
+The internal report under `technical` has a `story` object. With the campaign profiles (the CLI defaults),
+`stage` is `campaign` and `writes` lists every campaign-story write that changes a
+byte: event, location, roster, joined-mask, DS key-list and DS-derived bytes.
+Under `chrono_trigger.ds.default` and `chrono_trigger.snes.default`, story, keys,
+roster and location come from the template. Their `story` object is stage 0 of the
+[story-transport design](../research/story-transport-design.md#stages): its checks
+are report-only, `writes` is `none (stage 0)` and it adds no plan writes. The story
+report section does not change those profiles' output bytes.
+
+For campaign story writes, each entry has `field`, slot
+`offset`, event `index` (`null` for writes that are not event bytes), and the `template`
+and `written` values. Reports written before October 17, 2026 by the
+profiles name stages `1a` through `3b`. The checks below are unchanged.
+
+- `world_save`: the per-platform world-save test for source and template. It
+  requires a primary map in `0x1F0..0x1FF` and events `0x1CF`, `0x1ED` and
+  `0x197` at 0; DS also needs `0x204A=5`, `0x2050=0`, `0x2129` equal to `0x00`
+  or `0x01` (the values observed at world saves; field saves set bit 7) and
+  `0x2052..0x2055` equal to the primary X×8, Y×8. `problems` names each failed
+  condition. The join and the delta's record check apply the same test.
+- `join`: whether source and template are story-equivalent (first hop). The
+  `verdict` follows the design. The two saves must have equal events outside
+  *admitted* history and pickup entries. They also need equal roster, joined
+  mask, keys and primary tuple, and both must pass the world-save test. The
+  template must hold no pickup bit the source lacks. A differing history byte that
+  is only nominated therefore makes the pair `not_equivalent` at stage 0.
+  `equivalent_modulo_nominated_history` repeats the check with nominated history
+  set aside. It is informational only and never authorizes a write. `history`
+  lists the differing history bytes a join would carry, each with its admission
+  verdict.
+- `delta`: computed when a bound sidecar carries a story ancestor
+  (`governing_check: delta`).
+  - `fork_check` compares the template's settled-slot hash with the recorded
+    origin.
+  - `story_counter` checks that event `0x000` did not fall.
+  - `events` lists each index that differs from the ancestor, with its bits and
+    admission verdict.
+  - `fields_changed` names roster, keys or location fields that moved.
+  - `verdict` is `no_change`, `admissible` or `rejected`, with `reasons`. As
+    `verdict_rule` states, it applies the design's general return rule under the
+    packaged admission table and no profile or stage scope. Under table version 10
+    a stage-2a to 3b change (counter, Arris Dome, Proto Dome, Factory, End of
+    Time arrival, Truce Canyon pillar, Jerky chain, Zenan Bridge, Heckran Cave,
+    vortex, Spekkio or Medina arrival bits) can read `admissible` even when the
+    active profile does not write it. The plan's writes and issues are
+    authoritative for what is written.
+  - `stage_1_scope` flags what the narrower stage 1 would forbid: a changed
+    counter, roster, joined mask, keys or primary map, and non-history events.
+    `within_scope` is true when none applies.
+
+  Without an ancestor, `status` is `no_ancestor`. A sidecar story that is
+  missing, malformed or undecodable gives `unreadable` and `rejected`; field
+  restoration from that sidecar still proceeds.
+- A bag the decoder cannot fully read leaves the key multiset unknown, so the
+  join and delta report `keys are unknown` instead of comparing keys. This
+  covers DS-only, duplicate or out-of-range items.
+
+Admission verdicts come from the
+[admission table](../../src/saveconv/data/story_admission_table.json): `admitted`,
+`nominated` (census or static evidence only), `value_not_observed`, `held` (the
+inferred prison bytes `0x190`, `0x191`, `0x199`), `scene` (never written) or
+`unlisted`. Table version 10 has one pickup entry per chest record. It admits the
+stage 1a bits (chests 9, 24, 28, 30, 109, 110, 111, 208, 235 and 246 and the
+Truce Inn flags `0x144&04/08/10/20`), chest 119 (change S1 of the stage 2b
+plan), the stage
+2a entries `0x0A4&01`, `0x0A4&20`, `0x0A4&40` and
+`0x0EC&01/20/40`, the stage 2b entries `0x148&0F`, `0x150&03`, `0x154&0F`
+(values) and `0x150&04`, `0x150&08` (bitfields), the stage 2c bitfields
+`0x0A6&01`, `0x0A9&1E`, `0x19A&01` and `0x19A&06`, the stage 2d story bitfields
+`0x19A&40` (Melchior's hut), `0x1A3&02` (Heckran Cave entered),
+`0x1AE&01/02/04/10/20/80` (Heckran Cave ambushes) and `0x1F0&01` (the vortex
+after Heckran), the stage 3a entries
+`0x0E1&02` (Spekkio's grant done, a story bitfield) and `0x1E0&7F` (magic
+access, a story value observed at `00` and `47`, which only the tech plan
+writes), the stage 2e story bitfields `0x199&80`, `0x19C&20` and `0x1A2&01`
+(the Medina arrival), the stage 3b Factory and End of Time arrival entries
+`0x058&05` (a story value: Factory entered `04`, Robo's console `01`),
+`0x05C&20` (the B1 hatch), `0x0A8&40` (Gaspar's first talk) and `0x1D0&01/02`
+(the password and the Power Core), and the story counter `0x000` as a value
+entry observed at `0x33`, `0x34`, `0x37`, `0x3C`, `0x4C`, `0x4D`, `0x4E`,
+`0x51`, `0x57` and `0x5A`. `0x0A4&04` and `0x0EC&04` are held; chest 31
+(`0x004&80`), the Factory Crane Room console `0x058&20`, the inn tuple
+`0x166..0x16C` and the two ambush bits no native save holds, `0x1AE&08` and
+`0x1AE&40`, and Robo's Spekkio talk `0x0E2&01` stay nominated, as do the Factory
+chests, which only the retired stage 3b arrive hop carried (change S3). The Factory
+map-init toggles `0x058&18` and Crane Room toggles `0x05C&0F` are scene bytes,
+never written, and a crane code `0x058&40` is unlisted. Events `0x1EC` (last battle lost) and `0x1EE`
+(battle-result scratch) are not part of the story record: they are read as 0,
+never compared and never written. Since change S2
+([stage 2d plan](../research/story-stage2d-plan.md#event-0x14c-the-proto-dome-portal-counter))
+the same holds for `0x14C`, the Proto Dome Portal touch counter: the template
+keeps its own count, which only changes how many more touches its one-time
+Power Tab needs.
+The verdicts only describe what the retired story profiles would have accepted;
+the campaign profiles do not consult the table, and the `delta` verdict applies no
+stage scope, so an Arris Dome change reads `admissible`.
+
+The SNES/DS writer writes a restoration file only when the conversion captures restorable values
+or replaces an older sidecar. Its version 2 `story` object holds the output's story
+record (the ancestor), the source's full record (the origin), the origin's
+settled-slot hash and the writing `profile_id`. The hash covers the whole slot
+except save count and timer, plus SNES `0x5AD` and the DS in-slot checksum, timer
+mirror and battle RNG index `0xD57`.
+
+Known limitation for all profiles: ancestor sidecars are not emitted on every
+write. A conversion with no restorable captures writes no sidecar, so it leaves no
+ancestor. Its return trip then reports only the join, and the delta stays
+`no_ancestor`.
+
+
+
+## Maintainer tools and removed guide material
+
+The player guide no longer lists evidence-tool subcommands. `saveconv.research_cli`
+retains inspection, snapshots, comparisons, crosswalks and fixture manifests;
+its help is the executable inventory. Inspection exposes story counter, map,
+world/field kind, New Game+, joined/active/reserve party, campaign admission and
+ordinary/key/DS-only bag entries. Shared inventory uses SNES IDs for comparison.
+Empty/invalid slots have null story/inventory. `exploration` and candidate windows
+are heuristic triage, not write ownership or semantic proof.
+
+`transport_validation` is an importable module for version-1 manifests with a
+nonempty cases list. Cases specify id, direction, profile, source/template
+(path, lowercase SHA-256, one-based slot), and expected ordinary counts indexed
+by decimal SNES ID strings. Optional first-two-character tech expectations,
+dual-group mask, strength contract and restoration file binding are checked;
+ancestry is provenance, not gameplay proof. Paths resolve from the working
+folder and raw fixtures remain private. See the actual
+[manifest](../../data/default_profile_transport_cases.json),
+[round-trip invariants](../implementation/roundtrip-invariants.md) and
+[runtime reload validation](../implementation/runtime-reload-validation.md).
+The September 30 tech-registry repins remain in their manifests' output revisions.
+
+The release module aggregates transport and reload manifests. A missing payload
+is unavailable; `complete` requires every case to pass. Exit status is nonzero
+on failure, so exit 0 alone is insufficient. `unchecked_case_fields` and
+`provenance_case_fields` distinguish unused fields from merely link-checked
+ancestry. The [release scenario catalog](../implementation/release-scenarios.md)
+records each manifest's claim; M48 removed retired freezes, not legacy inputs.
+
+Expected byte diffs are selected-slot owned writes plus required checksums;
+unselected slots remain exact. DS wrapper/footer remains unchanged unless
+explicitly changing format. The optional title unlock owns SNES file `0x1FE2`
+or DS `0x7859` plus the DS settings checksum at `0x7828`; other settings remain
+unchanged. Native completion proof and settings-record guards are in
+[title-unlock evidence](../implementation/title-unlock-validation.md).
+Restoration per-entry statuses are `restored`, `played_value_kept`, `not_written`,
+`unrepresentable`, or `unsupported_field`. See the
+[restoration schema](../../schemas/conversion-sidecar.schema.json),
+[DS history rules](../implementation/ds-history-validation.md) and
+[partial round-trip rules](../implementation/roundtrip-invariants.md).

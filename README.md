@@ -1,218 +1,146 @@
 # Chrono Trigger Save Transport
 
-Continue a Chrono Trigger playthrough between SNES and Nintendo DS, in either
-direction, or between DS and the pinned Steam PC build through the bounded CLI.
-The default campaign profiles transfer the source's story, location,
-party, characters, techniques, equipment and shared inventory into **one slot** of
-an existing destination save. Other slots and unowned bytes stay unchanged.
-Keep your originals; the inputs are never modified.
-
-Prefer not to install anything? The same converter runs as a static browser page
-(`web/`, see [the web page guide](docs/implementation/web-page.md)); files stay on
-your computer.
+Continue your Chrono Trigger playthrough between SNES and Nintendo DS in either direction.
+The converter copies your story, location, party and player state into one selected slot
+of an existing save for the other version, leaving your original files untouched.
+It also supports bounded DS ↔ Steam transfers with your own game executable.
 
 ## Install
 
-Requires **Python 3.13 or newer**. No ROM or emulator is needed to convert a save.
-The Steam commands also require your own pinned `Chrono Trigger.exe` (build 11890051).
-Supply your own battery saves; saves, ROMs and emulator states are not distributed.
-Version **1.1.0** (October 28, 2026). Download the wheel attached to the `v1.1.0`
-GitHub release (or build it from a checkout with `uv build`) and install it:
+Requires Python 3.13+ and, for this checkout, [uv](https://docs.astral.sh/uv/).
+From the checkout:
 
 ```sh
-python3.13 -m venv .venv
-. .venv/bin/activate
-python -m pip install /path/to/saveconv-1.1.0-py3-none-any.whl
-ct-convert --version
+uv sync
+uv run ct-convert --version
 ```
 
-On Windows, create the environment with `py -3.13 -m venv .venv` and activate it
-with `.venv\Scripts\Activate.ps1` in PowerShell. To build from a checkout instead,
-install `uv`, run `uv build`, then install the wheel from `dist/`. For an isolated
-CLI install with `uv`, use `uv tool install /path/to/saveconv-1.1.0-py3-none-any.whl`.
+The examples below use `ct-convert`; prefix it with `uv run` from the checkout.
+A release wheel can instead be installed in a Python 3.13+ virtual environment
+with pip. **1.1.0 is the published release; these instructions describe the next
+1.2.0 command**, currently on master. No ROM or emulator is needed for SNES/DS
+conversion. Supply your own normal battery saves, not emulator states.
 
-## Convert a save
+## Continue on the other version
 
-Save on the **world map or a save point** first, then close the emulator. Choose
-populated, checksum-valid source and destination slots; slot numbers are **1–3**.
-Create a normal in-game save in an unused destination slot before using it as a
-template. Its chapter does not need to match: the campaign profiles replace its
-story and location with the source's. Its platform-only history remains available.
+Save on the world map or at a save point, close the game/emulator, and back up
+both files. The **first file** contains your playthrough; the **second file** is
+an existing save to continue on. Create a normal in-game save in its chosen slot
+first; its chapter need not match.
 
-Preview a conversion with your own paths; direction is detected automatically:
+These examples were run on real corpus saves copied to the illustrated filenames:
 
 ```sh
-ct-convert convert source.srm my-ds-save.sav --dry-run
-ct-convert convert source.dsv my-snes-save.srm --dry-run
+ct-convert snes.srm ds.sav
+ct-convert ds.sav snes.srm
 ```
 
-When exactly one valid slot is populated, it is selected and announced. Otherwise
-add `--source-slot N` and `--destination-slot N` (1–3). Remove `--dry-run` to
-write `<destination-stem>-continued.<ext>` beside the save to continue on, or choose
-`--out PATH`. The existing `snes-to-ds` and `ds-to-snes` commands and their flags
-also work. Use `--keep-destination-story` to move player state while keeping the
-destination's story.
+The first prints, among its summary lines:
 
-The summary shows what moved, what was kept and any losses. Use `--json-report PATH`
-for a machine-readable report, or `--dry-run --print-plan` for detailed plan JSON.
-Existing output saves, restoration files and reports are refused unless you add
-`--force`; inputs are always protected from output aliases.
+```text
+Continuing your SNES save on DS.
+Source slot 1 was chosen automatically.
+Destination slot 1 was chosen automatically.
+Wrote ds-continued.sav (raw DS save).
+Load slot 1; check your party and inventory, then save and reload in game.
+```
 
-Keep any `<output>.saveconv.sidecar.json` **restoration file** beside the output:
-it holds values the other platform cannot represent, for restoration on a return
-trip. The converter announces whether one was used. It checks the source's normal
-filename first, then uses a restoration file from the same folder only if exactly
-one matches the platform, slot and play history. For files kept elsewhere, or
-multiple matching files, use `--sidecar-in PATH`. A JSON report is separate.
+The second prints `Continuing your DS save on SNES.` and
+`Wrote snes-continued.srm (SNES save).` The full summary names moved state,
+what the destination kept, losses, version assumptions and restoration files.
+With multiple usable slots, choose `--source-slot N` and `--destination-slot N`
+(1–3 for SNES/DS). Choose `--out PATH` for another output name.
+Use `--preview` to see the summary without writing any files; `--report PATH`
+writes JSON during a real conversion. Existing outputs require `--force`.
 
-Load the selected output slot in the destination game. Check the chapter and
-location, party, equipment, inventory and relevant story interactions; make a
-normal in-game save and reload it before continuing. File checks alone do not
-establish that every route plays correctly. See the
-[operator guide](docs/implementation/operator-guide.md) for return trips,
-refusals, report details and recovery after an interrupted write.
-
-## Supported scope and limits
-
-- Validated games: **Chrono Trigger (USA/Japan)** for SNES/Super Famicom and **Chrono Trigger (USA/Europe)
-  (En,Fr)** and **Chrono Trigger (Japan) (En,Ja)** for DS. Other regions, re-releases, revisions and ROM hacks are unverified; exact game hashes and tested emulator versions are in
-  [declared versions](data/declared_versions.json).
-  Choose `--snes-version usa` or `--snes-version japan` for the SNES source or
-  destination. When exactly one name encoding reads fully, omission selects it and announces
-  the choice. Otherwise USA remains the fallback; names cannot prove cartridge region. A `Version check:` warning can also indicate name bytes outside
-  the selected text format. It appears on stderr, in the JSON
-  report and in the browser summary. It does not identify a cartridge region. On a
-  source save it never blocks conversion; on a DS → SNES destination it does,
-  because writing names with the wrong version garbles them in the game, and the
-  refusal names the other `--snes-version` when the names read correctly there.
-  An unsupported custom name can also trigger it. A run without
-  warnings does **not** establish that a save comes from a supported version:
-  other versions can write identical-looking saves.
-- Japanese SFC kana names map to Japanese DS with `--snes-version japan` and
-  `--ds-version japan` on SNES → DS. A USA/EU DS destination keeps its own names
-  with a reported loss and exact sidecar return. Shared blank/digit names transfer
-  directly. See [Japanese SFC evidence](docs/implementation/japanese-sfc-validation.md).
-  On the browser page, choose the version under each file (USA or Japan for SNES;
-  USA, Europe or Japan for the DS save you continue on).
-- English, French and Japanese DS names are supported, including native French accents
-  and six-letter USA/EU names. Japanese DS entry has five positions. A name SNES
-  cannot hold keeps the destination name, reports the loss, and travels in the restoration file for an exact return. See the
-  [EU evidence](docs/implementation/european-ds-validation.md) and
-  [Japanese DS evidence](docs/implementation/japanese-ds-validation.md).
-- Raw SNES `.srm` and DS `.sav` battery saves are supported. DeSmuME `.dsv`
-  works as a DS source or destination; malformed wrappers refuse.
-  Emulator states are not supported.
-- SNES/DS campaign continuation covers world-map and save-point saves through `D6` (the
-  final battle), including New Game+ playthrough state. The target file's title
-  screen New Game+ unlock stays the template's unless you opt into
-  `--unlock-new-game-plus` with source completion proof ([guide](docs/implementation/operator-guide.md#optional-title-new-game-unlock)).
-- DS-only items cannot be used on SNES. Losses and clamps are reported; a sidecar
-  restores only supported values under its binding and played-value rules.
-- To keep the destination's story and move player state instead, use
-  `--keep-destination-story` (the corresponding `*.default` profile).
-
-- **Steam (PC), build 11890051:** bounded **CLI** commands
-  `ds-to-steam` and `steam-to-ds` are included in 1.1.0.
-  Supply your own `Chrono Trigger.exe`
-  with SHA-256 `8fe9d75e4cdc279645c5bc932fc163fd67147255fc0c673ac45bbf0a6d2e00d7`;
-  any other executable is refused. Cipher material is derived in memory and never
-  shipped. The browser page continues to support SNES/DS only.
-  Steam admission covers first-cycle story counters `03–21` and sampled
-  `27/2D/2E/33/34/37/3C/4C/4D/4E/5D/6C`, world-map counters `5D–C2`, `C4–CE`, `D0–D6`,
-  the Ocean Palace point `C3`, the idle Blackbird cell point `CF` with live confiscation, a bounded
-  New Game+ start from a completed save, and saved Arena training (its consumables
-  travel as reported losses and return through the sidecar), subject to story,
-  cycle, local-state and vehicle gates on **both** saves, plus source save-kind,
-  item, stat, roster and name checks. This
-  is a planner boundary, not native qualification of every counter or route. Names
-  must fit the existing individual UTF-8 byte lengths and the admitted ASCII
-  mapping. Other mid/late states, unsupported vehicle transitions, active Arena
-  locations and unknown local/script state are refused; see the
-  [gate matrix](docs/implementation/steam-gates-validation.md) and
-  [world-save evidence](docs/implementation/steam-world-validation.md) and
-  [late-scope evidence](docs/implementation/steam-late2-validation.md).
-  [Steam evidence](docs/implementation/steam-cli-validation.md) and the
-  [independent review](docs/implementation/steam-review-validation.md) record limits.
-
-[M1–M39 and M41](plans/project-completion.md) are closed; M40 remains open. Validation includes
-native paired saves, automated load/save/reload and targeted play, including the
-ending and DS-only return trips. The [1.1.0 release notes](docs/release-notes-1.1.0.md)
-state the evidence and remaining gaps; the [project status](docs/overview/project-status.md)
-and [documentation index](docs/INDEX.md) link the detailed records.
-
-<a id="steam-cli"></a>
-## Steam CLI
-
-Install the 1.1.0 release wheel, build one from this checkout (`uv build`), or
-run `uv run ct-convert` directly. Work from **backups outside the live Steam save
-folder**, with the game closed. Choose an already populated manual slot; use
-slots 1 or 2 for the natively established import procedure.
+Keep **`<output>.restoration.json`** beside the save. After playing and saving
+on DS, return using the latest DS save and your SNES save:
 
 ```sh
-ct-convert ds-to-steam \
-  --ds source.sav --ds-slot 1 \
-  --steam-template steam-folder-backup --steam-slot 2 \
-  --steam-exe "/path/to/Chrono Trigger.exe" \
-  --dry-run --json-report forward.report.json
-
-ct-convert steam-to-ds \
-  --steam steam-folder-backup --steam-slot 2 \
-  --ds-template my-ds-save.sav --ds-slot 1 \
-  --steam-exe "/path/to/Chrono Trigger.exe" \
-  --dry-run --json-report return.report.json
+ct-convert ds-continued.sav snes.srm --out returned.srm
 ```
 
-Replace `--dry-run` with `--out new-steam-folder` for the first command, or
-`--out continued.sav` for the second, and use a fresh report path too. A Steam
-argument can instead name the selected `save_NN.bin`; forward output is then a
-single encrypted slot file. Manual slot 4 maps to `save_20.bin`; `save_03.bin`
-is Resume and cannot be selected. `meta.bin`/`common.bin` and every other file in a
-folder template are copied unchanged; default/Continue selection stays unchanged.
-The command writes a return sidecar beside the output file or folder, outside
-that folder. Retain it and pass `--sidecar-in PATH` after copying or playing the
-save under another path. Refusals return exit 2 and report the gate reason.
+The converter announces the restoration file it used. If you rename or move a
+save, keep its restoration file too; use `--restoration-file PATH` if automatic
+discovery cannot identify it. A restoration file only brings back supported
+captured values; played changes take precedence. See the [player guide](docs/implementation/operator-guide.md).
 
-Follow the [Steam operator procedure](docs/implementation/operator-guide.md#steam-cli)
-for Windows/Linux/Steam Deck installation, Cloud handling, explicit slot loading,
-backups and recovery. The CLI creates outputs; it does not install them or control
-Steam Cloud. Online reconciliation and native Windows/Deck acceptance remain
-unverified. SNES ↔ Steam uses **two steps through a real DS template** with the
-existing SNES ↔ DS commands; there is no direct command or fabricated DS template.
-Keep each hop's sidecar. The Steam hop ignores an automatically discovered
-SNES/DS sidecar and reports why, so the intermediate DS save can stay at its
-original path. An explicit `--sidecar-in` must belong to the DS/Steam pair;
-passing a SNES/DS sidecar refuses. Returning shared state does not establish
-restoration of all losses across three platforms.
+## What travels
+
+The default carries the whole shared playthrough through the final battle:
+story, location, keys, available party, characters, techniques, ordinary inventory,
+gold, play time, names, and battle/message settings. Ordinary items replace the
+destination's counts, including items consumed to zero. Button layout,
+platform-only settings, unowned bytes and other save slots stay the destination's.
+To move player state while keeping the destination's story, location, keys and
+party availability, add `--keep-destination-story`.
+
+DS-only gear/items cannot be used on SNES; gear is removed and stats recomputed.
+The restoration file carries supported DS-only items, history, Arena training,
+DS-area progress and names or capped values the other game cannot hold.
+Equipment changed during play stays changed; displaced captured gear can return
+to the bag when there is room. Sub-second SNES time is lost. Review every loss.
+DS-only content opens according to the carried SNES progress; saves made **inside**
+DS-only areas are refused. Leave the area and save elsewhere before converting.
+
+Supported versions are USA SNES, Japanese Super Famicom, and USA/Europe/Japan DS
+(the revisions in [declared versions](data/declared_versions.json)). Choose
+`--snes-version usa` or `japan` to match your game. Omission selects the only
+readable name encoding, or announces a USA assumption when both work; saves do
+not prove region. Incoming kana may require `--ds-version japan` or `usa`
+(`europe` uses USA rules). Unrepresentable names keep the destination spelling
+and return through the restoration file. Raw DS `.sav` and DeSmuME `.dsv` work
+in both directions. New Game+ playthrough state travels normally; add
+`--unlock-new-game-plus` to carry a proven completed game's title-screen unlock.
+
+## Steam
+
+Use backups outside the live Steam save folder, with the game closed. Supply your
+own build **11890051** `Chrono Trigger.exe`; other executable hashes are refused.
+For example, with a populated manual slot 2 saved as `save_01.bin` and an existing
+`to-steam` output directory:
+
+```sh
+ct-convert steam-ds.sav save_01.bin --source-slot 1 --destination-slot 2 --steam-exe "Chrono Trigger.exe" --out to-steam/save_01.bin
+ct-convert to-steam/save_01.bin steam-ds.sav --source-slot 2 --destination-slot 1 --steam-exe "Chrono Trigger.exe" --out from-steam.sav
+```
+
+A Steam argument may also be a backed-up save folder. Admission is bounded by
+story, local state, vehicles, names and other guards on both saves; see the
+[gate matrix](docs/implementation/steam-gates-validation.md) and
+[late scope](docs/implementation/steam-late2-validation.md).
+SNES ↔ Steam requires **two steps through a real DS save**, retaining each hop's
+restoration file. Three-platform loss restoration is not guaranteed. Follow the
+[Steam import and Cloud procedure](docs/implementation/operator-guide.md#steam-cli)
+before installing anything; conversion does not manage Steam or Cloud.
+
+## Evidence and limits
+
+Validation includes native paired saves, automated load/save/reload, targeted play
+through story consumers, endings and DS-only returns, and the owner's real SNES
+and DS saves. The [M47 check](docs/implementation/m47-shape-validation.md)
+reproduces **944 frozen cases** and the full corpus return sweep. These checks
+do not prove every route plays correctly. Long continuous playthroughs remain
+in progress (M43); online Steam Cloud reconciliation and native Windows/Deck
+imports remain open (M40). Windows evidence is CI only. Real hardware and
+emulators other than the declared test cores have not been verified.
+
+The [browser page](https://chrono-trigger-save-transport.vercel.app) converts
+SNES/DS locally without uploading saves. It still runs released 1.1.0; the new
+page for this command/API is pending M49. See the [web guide](docs/implementation/web-page.md),
+[project status](docs/overview/project-status.md) and [documentation index](docs/INDEX.md).
 
 ## Development
 
-Start with the [conversion strategy](docs/overview/conversion-strategy.md),
-[field ownership matrix](docs/overview/mapping-matrix.md) and
-[implementation contracts](docs/implementation/implementation-plan.md).
-
 ```sh
-uv run ruff check src tests docs
-uv run basedpyright
-uv run xenon --max-absolute C --max-modules B --max-average A src tests
-uv run pytest -q
+scripts/check.sh
+uv run python -m saveconv.research_cli --help
 ```
 
-These run locally before every commit; the GitHub workflow is manual-only.
-
-Tests that need the private saves (the sample corpus and recorded conversions) read them
-from `local-data/`, or from the directory in `SAVECONV_LOCAL_DATA`, and skip when they are
-absent. From another checkout, point it at the main one, e.g.
-`SAVECONV_LOCAL_DATA=/path/to/chrono_trigger_transfer/local-data uv run pytest -q`. The
-offline release check is
-`uv run python -m saveconv.games.chrono_trigger.release_check --output report.json`; read
-`passed` and `complete` in the JSON.
-
-`src/saveconv/core/` holds plans, policies and reports; the game-specific adapters,
-planners and writers live in `src/saveconv/games/chrono_trigger/`. Schemas and
-curated evidence live in `schemas/` and `data/`; packaged runtime JSON lives in
-`src/saveconv/data/`. The [milestones](plans/project-completion.md) track completion.
-
-Raw saves, ROMs, emulator states, extracted binaries, tools and reference clones
-stay under ignored `local-data/`. Commit only curated
-findings and provenance. Other games and additional shipping platforms are out
-of scope.
+T0 runs lint, types, complexity and tests with and without private saves.
+Set `SAVECONV_LOCAL_DATA` to your private corpus root in another checkout.
+The [release checklist](docs/implementation/release-checklist.md) covers the
+944-case qualification and packaging. Start architecture work with the
+[mapping matrix](docs/overview/mapping-matrix.md) and [process](plans/process.md).
+Raw saves, ROMs, executable bytes, emulator states and tools stay in ignored
+`local-data/`; only curated findings and provenance are committed.

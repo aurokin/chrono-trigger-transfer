@@ -23,7 +23,7 @@ def _file(report: ConversionReport, source: bool) -> dict[str, object]:
     slot = report.meta.source_slot if source else report.meta.target_slot
     return {
         "file": None if provenance is None else provenance.path,
-        "platform": fmt.removesuffix("-raw"),
+        "platform": ("steam" if fmt.startswith("steam") else fmt.removesuffix("-raw")),
         "version": None,
         "slot": None if slot is None else slot + 1,
     }
@@ -78,16 +78,19 @@ def build_result(
     restored = sum(item.status == "restored" for item in report.sidecar_restorations)
     captures = {item.field for item in report.sidecar_captures}
     losses = [
-        {**loss, "restorable": loss["field"] in captures}
+        {**loss, "restorable": loss["field"] in captures or (
+            str(loss["field"]).startswith("native.inventory.arena.")
+            and "native.steam_exact_return.slot_v1" in captures
+        )}
         for loss in cast(list[dict[str, object]], summary["losses"])
     ]
     unlock = cast(dict[str, object], summary["newGamePlus"])
     return {
         "tool": {"name": "ct-convert", "version": __version__},
         "status": "preview" if preview else "converted",
-        "direction": report.meta.source_format.removesuffix("-raw")
+        "direction": str(_file(report, True)["platform"])
         + "-to-"
-        + report.meta.target_format.removesuffix("-raw"),
+        + str(_file(report, False)["platform"]),
         "source": {**_file(report, True), "version": facts.get("sourceVersion")},
         "destination": {**_file(report, False), "version": facts.get("destinationVersion")},
         "output": {

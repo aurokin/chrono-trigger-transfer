@@ -143,3 +143,40 @@ JSON equals the baseline (212 rows, 209 conversions, three malformed bag refusal
 
 Stage (b3) T0: real exit 0 (`/tmp/shape-t0-b3-final.txt`), 100% coverage
 with and without private data. Leak scan and diff checks pass.
+
+Stage (c) folds DS/Steam into the positional command and removes the Steam
+subcommands/legacy grammar. `--steam-exe` is required. Manual slot numbers retain
+the native filename mapping (manual 4 is `save_20.bin`; Resume is excluded). A
+single available manual file/slot and DS slot are defaulted and announced.
+SNES/Steam refuses with the two-step instruction through a real DS save.
+Steam uses the shared summary envelope and refusal classifier. Preview writes no
+files; restoration uses the new suffix while legacy files remain readable.
+
+The executable pin, all admission gates, companion bytes and snapshot return
+policies are unchanged. Four real-output comparisons (native and archive input,
+each direction) against the b3 CLI are byte-identical; hashes are in the machine
+record. Private native/archive CLI round trips also pass. The 944-case release
+check passes and is complete, with no freeze changes. Force retains the existing
+output-root/alias protections and backs up replaced artifacts for rollback; tests
+cover publishing and backup failures and identify retained originals if rollback
+fails. Strict refuses Arena losses when restoration is disabled; captured Arena
+losses remain restorable under the existing snapshot policy.
+
+Default file output is placed outside a recognizable Steam save-folder root.
+This is a safety-driven deviation from placing it directly beside the template;
+the default name is unchanged and its path is announced. File inputs retain the
+manual `save_NN.bin` naming guard, so install/copy a file output under its manual
+filename before offering it as a source. Folder outputs can be used directly.
+Final player/API documentation, inventory replacement and Pyodide checks remain.
+
+The stable stage (c) private-data T0 pass has 4,261 tests and 100% coverage.
+Unreachable validations removed after the fold-in: Steam's missing-output check
+(default preparation owns it), duplicate ambiguous-wrapper refusal (inspection owns
+it), legacy restoration output suffix branch and explicit-input/off conflict
+(the new parser makes those choices exclusive). No tests were added to exercise
+those unreachable branches. Steam retains its bounded story and wrapper behavior;
+keep-story, title-unlock and wrapper overrides refuse for this pair.
+
+Final stage (c) T0: real exit 0 (`/tmp/shape-t0-c-final-stable.txt`),
+4,261 passed / five skipped with private data; 2,868 passed / 1,398 skipped
+without it, both 100% coverage. Leak scan and diff checks pass.

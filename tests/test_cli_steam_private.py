@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 
 from saveconv.cli import main
-from saveconv.core.sidecars.document import sidecar_path_for
 
 _LOCAL = Path(
     os.environ.get("SAVECONV_LOCAL_DATA", Path(__file__).resolve().parents[1] / "local-data")
@@ -36,18 +35,16 @@ def private_inputs(kind: str) -> tuple[Path, Path, Path, Path]:
 def test_private_steam_cli_exact_roundtrips(kind: str) -> None:
     executable, ds_path, slot, root = private_inputs(kind)
     original = slot.read_bytes()
-    shared = ["--ds-slot", "1", "--steam-slot", "2", "--steam-exe", str(executable)]
+    shared = ["--steam-exe", str(executable)]
     forward_dir = root / "forward"
     forward_dir.mkdir()
     forward = forward_dir / "save_01.bin"
     assert (
         main(
             [
-                "ds-to-steam",
-                "--ds",
                 str(ds_path),
-                "--steam-template",
                 str(slot),
+                "--source-slot", "1", "--destination-slot", "2",
                 *shared,
                 "--out",
                 str(forward),
@@ -59,11 +56,9 @@ def test_private_steam_cli_exact_roundtrips(kind: str) -> None:
     assert (
         main(
             [
-                "steam-to-ds",
-                "--steam",
                 str(forward),
-                "--ds-template",
                 str(ds_path),
+                "--source-slot", "2", "--destination-slot", "1",
                 *shared,
                 "--out",
                 str(returned),
@@ -76,11 +71,9 @@ def test_private_steam_cli_exact_roundtrips(kind: str) -> None:
     assert (
         main(
             [
-                "steam-to-ds",
-                "--steam",
                 str(slot),
-                "--ds-template",
                 str(ds_path),
+                "--source-slot", "2", "--destination-slot", "1",
                 *shared,
                 "--out",
                 str(reverse),
@@ -92,11 +85,9 @@ def test_private_steam_cli_exact_roundtrips(kind: str) -> None:
     assert (
         main(
             [
-                "ds-to-steam",
-                "--ds",
                 str(reverse),
-                "--steam-template",
                 str(slot),
+                "--source-slot", "1", "--destination-slot", "2",
                 *shared,
                 "--out",
                 str(steam_return),
@@ -105,4 +96,4 @@ def test_private_steam_cli_exact_roundtrips(kind: str) -> None:
         == 0
     )
     assert steam_return.read_bytes() == original
-    assert sidecar_path_for(steam_return).is_file()
+    assert Path(f"{steam_return}.restoration.json").is_file()

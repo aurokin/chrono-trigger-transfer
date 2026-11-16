@@ -14,9 +14,9 @@ from saveconv import __version__
 from saveconv.cli import (
     _finalize_execution_output,
     _json_bytes,
-    build_parser,
     main,
 )
+from saveconv.cli_continue import build_parser
 from saveconv.cli_sidecar import SidecarInput, SidecarPaths
 from saveconv.core.errors import SaveconvError
 from saveconv.core.paths import _raise_for_existing_alias

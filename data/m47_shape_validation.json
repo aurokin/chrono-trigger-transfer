@@ -1,7 +1,7 @@
 {
   "milestone": "M47",
   "status": "in_progress",
-  "stage": "core_decisions_removed_research_separated",
+  "stage": "steam_positional_fold_in",
   "old_to_new_surface": {
     "cli_player.player_summary": "player_summary.build_player_summary",
     "web._summary": "report.playerSummary",
@@ -384,6 +384,75 @@
       "log": "/tmp/shape-t0-b3-final.txt",
       "private_passed": 4246,
       "no_private_passed": 2853,
+      "coverage_percent": 100
+    }
+  },
+  "c": {
+    "removed": [
+      "ds-to-steam and steam-to-ds subcommands",
+      "legacy Steam --ds/--ds-template/--steam/--steam-template/--ds-slot/--steam-slot flags",
+      "legacy --dry-run/--json-report/--sidecar/--sidecar-in grammar",
+      "cli_parser module"
+    ],
+    "kept": [
+      "Steam admission gates and executable pin",
+      "manual-slot filename mapping and Resume exclusion",
+      "flat-folder companion preservation and original output-root guards",
+      "exact and played-return snapshot policies"
+    ],
+    "byte_parity": [
+      {
+        "case": "native",
+        "reverse": false,
+        "identical": true,
+        "sha256": "503908de000df11b8efd65cdc7a94b7a82427dd2d2fc1645d32c552b81e50102"
+      },
+      {
+        "case": "native",
+        "reverse": true,
+        "identical": true,
+        "sha256": "79305039da5d84145b2a4a66e4ed7272c12fbc034ea071352284118d566f64e3"
+      },
+      {
+        "case": "archive",
+        "reverse": false,
+        "identical": true,
+        "sha256": "76374c084dfc21581323226d65cbc941d5b4e7797cbbc4054fb4550541174343"
+      },
+      {
+        "case": "archive",
+        "reverse": true,
+        "identical": true,
+        "sha256": "e23cfa34f278248ea5e465d8402882a18a451a1642c2072c7cdd478cafaeedd2"
+      }
+    ],
+    "release": {
+      "cases": 944,
+      "passed": true,
+      "complete": true,
+      "freeze_changes": []
+    },
+    "deviations": [
+      "Steam file default output is placed outside a recognizable save-folder root, preserving the existing safety guard."
+    ],
+    "limitations": [
+      "Existing page still requires its separately owned rebuild; no design files edited.",
+      "No gameplay or Cloud/Windows/Deck acceptance in this stage."
+    ],
+    "removed_unreachable_paths": [
+      "Steam output None validation: positional preparation always announces a default",
+      "Steam duplicate ambiguous-wrapper validation: positional DS inspection refuses first",
+      "locate_sidecars legacy output-name branch: all player conversions now use the positional surface",
+      "locate_sidecars explicit-input/off conflict: mutually exclusive player grammar owns this refusal"
+    ],
+    "flag_scope": "Steam retains bounded story/template wrapper behavior; keep-destination-story, title-unlock and output-wrapper overrides refuse for this pair.",
+    "t0": {
+      "exit": 0,
+      "log": "/tmp/shape-t0-c-final-stable.txt",
+      "private_passed": 4261,
+      "private_skipped": 5,
+      "no_private_passed": 2868,
+      "no_private_skipped": 1398,
       "coverage_percent": 100
     }
   }

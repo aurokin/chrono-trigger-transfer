@@ -18,10 +18,9 @@ from typing import Any, Literal, cast
 
 from saveconv.cli_continue import build_parser as build_continue_parser
 from saveconv.cli_identity import report_input_identity, selected_identity_warnings
-from saveconv.cli_parser import build_parser as _build_parser
 from saveconv.cli_player import (
-    PLAYER_COMMANDS,
     explain_failure,
+    is_steam,
     prepare,
     print_output_kind,
     refusal_cause,
@@ -77,11 +76,6 @@ def build_policy_from_args(args: argparse.Namespace) -> ConversionPolicy:
         if args.strict and args.no_restoration_file
         else LossyBehavior.WARN,
     )
-
-
-def build_parser() -> argparse.ArgumentParser:
-    """Temporary Steam grammar until the positional Steam fold-in."""
-    return _build_parser({"run_steam": run_steam})
 
 
 def _selected_output_wrapper(args: argparse.Namespace) -> Literal["match_input", "raw", "dsv"]:
@@ -615,6 +609,10 @@ def _write_refusal_report(args: argparse.Namespace, detail: str) -> None:
     _validate_distinct_paths(
         [("input", item) for item in dict.fromkeys(inputs)] + [("report", path)]
     )
+    if is_steam(Path(args.source)) or is_steam(Path(args.destination)):
+        from saveconv.cli_steam_io import validate_paths
+
+        validate_paths(inputs, [path])
     require_fresh([path], False)
     _commit_staged_writes(_stage_pending_writes(((path, _json_bytes(refused_result(detail))),)))
 
@@ -626,7 +624,7 @@ def _run_player_command(args: argparse.Namespace) -> int:
         try:
             prepare(args)
             handler = run_snes_to_ds if args.command == "snes-to-ds" else run_ds_to_snes
-            result = handler(args)
+            result = run_steam(args) if "steam" in args.command else handler(args)
         except (OSError, SaveconvError) as exc:
             print(f"error: {exc}", file=sys.stderr)
             result = 2
@@ -649,24 +647,14 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     use_utf8_stdout()
     arguments = list(argv) if argv is not None else sys.argv[1:]
-    legacy = bool(
-        arguments
-        and arguments[0]
-        in {
-            "ds-to-steam",
-            "steam-to-ds",
-        }
-    )
-    parser = build_parser() if legacy else build_continue_parser()
+    parser = build_continue_parser()
     if not arguments:
         parser.print_help(sys.stderr)
         return 2
     args = parser.parse_args(arguments)
     if getattr(args, "positional_surface", False) and args.dry_run:
         args.json_report = None
-    if args.command in PLAYER_COMMANDS:
-        return _run_player_command(args)
-    return args.handler(args)
+    return _run_player_command(args)
 
 
 if __name__ == "__main__":  # pragma: no cover

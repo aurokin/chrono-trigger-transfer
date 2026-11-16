@@ -8,7 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import cast
 
-from saveconv.cli_sidecar import SidecarPaths, locate_sidecars
+from saveconv.cli_sidecar import SidecarInput, SidecarPaths, locate_sidecars
 from saveconv.cli_steam_io import folder_snapshot, validate_paths, write_fresh
 from saveconv.core.errors import SaveconvError
 from saveconv.core.json_input import read_json
@@ -31,6 +31,9 @@ from saveconv.games.chrono_trigger.planners.steam_to_ds import PROFILE as DS_PRO
 from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_layout import FORMAT_ID
 from saveconv.games.chrono_trigger.steam_story import STORY_PROFILE
+from saveconv.player_refusals import classify_refusal
+from saveconv.player_result import build_result
+from saveconv.player_summary import build_player_summary
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,7 +42,7 @@ class _Paths:
     steam: Path
     slot: Path
     executable: Path
-    output: Path | None
+    output: Path
     report: Path | None
     sidecars: SidecarPaths
     to_steam: bool
@@ -58,10 +61,10 @@ def _paths(args: argparse.Namespace) -> _Paths:
             "1/2 use save_00.bin/save_01.bin; manual slot 4 uses save_20.bin"
         )
     if slot.name != filename:
-        raise SaveconvError(f"--steam-slot {args.steam_slot} requires {filename}, not {slot.name}")
-    output = None if args.out is None else Path(args.out)
-    if output is None and not args.dry_run:
-        raise SaveconvError("--out is required unless --dry-run is used")
+        raise SaveconvError(
+            f"Steam manual slot {args.steam_slot} requires {filename}, not {slot.name}"
+        )
+    output = Path(args.out)
     sidecars = locate_sidecars(
         args,
         mode=SidecarMode(args.sidecar),
@@ -75,9 +78,9 @@ def _paths(args: argparse.Namespace) -> _Paths:
     if sidecars.input_path is not None:
         inputs.append(sidecars.input_path)
     outputs = [path for path in (output, report, sidecars.output_path) if path is not None]
-    if args.dry_run and output is not None:
-        outputs.append(sidecar_path_for(output))
-    validate_paths(inputs, outputs)
+    if args.dry_run:
+        outputs.extend((sidecar_path_for(output), Path(f"{output}.restoration.json")))
+    validate_paths(inputs, outputs, force=args.force)
     return paths
 
 
@@ -101,8 +104,6 @@ def _convert(
     wrapper = None
     if not paths.to_steam:
         kind = classify_dsv_candidate(ds_raw)
-        if kind == "ambiguous_dsv_candidate":
-            raise SaveconvError("Ambiguous DS template wrapper; extract a raw .sav first")
         if kind == "valid_dsv":
             wrapper = DsDsvAdapter().parse(ds_raw)
             ds_raw = wrapper.raw_bytes
@@ -163,7 +164,8 @@ def _attempt(
             formats = {sidecar.export.source_format, sidecar.export.target_format}
             if formats != {"ds-raw", FORMAT_ID}:
                 ignored = (
-                    "Sidecar belongs to a different platform pair; ignored for this DS/Steam hop"
+                    "Restoration file belongs to a different platform pair; "
+                    "ignored for this DS/Steam hop"
                 )
                 sidecar = None
         execution, output = _convert(args, paths, cipher, ds_raw, steam_raw, sidecar)
@@ -172,9 +174,14 @@ def _attempt(
                 execution,
                 plan=replace(execution.plan, warnings=(*execution.plan.warnings, ignored)),
             )
+        if args.strict and execution.plan.losses and execution.sidecar is None:
+            raise SaveconvError("Steam losses require a restoration file under --strict.")
         return execution.plan, execution, output, ignored
     except (OSError, ValueError, SaveconvError) as exc:
-        return _blocked(args, paths, str(exc)), None, None, ignored
+        reason = (
+            str(exc).replace("sidecar", "restoration file").replace("Sidecar", "Restoration file")
+        )
+        return _blocked(args, paths, f"Steam conversion: {reason}"), None, None, ignored
 
 
 def _report(
@@ -234,25 +241,33 @@ def _write(
     execution: SteamExecution | None,
     output: bytes | None,
     members: dict[str, bytes] | None,
-) -> None:
-    payload = report.to_dict()
-    cast(dict[str, object], payload["meta"])["steam"] = {
+) -> dict[str, object]:
+    summary = build_player_summary(
+        report, SidecarInput(report=report.sidecar_input), args.dry_run, args.sidecar != "off"
+    )
+    payload = build_result(
+        report, summary, args.dry_run, str(paths.output),
+        "steam-folder" if members is not None else "steam" if paths.to_steam else (
+            "dsv" if classify_dsv_candidate(output or b"") == "valid_dsv" else "raw"
+        ),
+    )
+    if output is None:
+        payload.update(status="refused", refusal=classify_refusal(report.issues[0].message))
+    technical = cast(dict[str, object], payload["technical"])
+    cast(dict[str, object], technical["meta"])["steam"] = {
         "build_id": STEAM_BUILD_ID,
         "required_executable_sha256": EXECUTABLE_SHA256,
         "manual_slot": args.steam_slot,
         "slot_file": paths.slot.name,
         "companions": "preserved unchanged" if members is not None else "not written",
-        "preserved_file_sha256": {}
-        if members is None
-        else {
-            name: sha256(raw).hexdigest()
-            for name, raw in members.items()
+        "preserved_file_sha256": {} if members is None else {
+            name: sha256(raw).hexdigest() for name, raw in members.items()
             if name != paths.slot.name
         },
         "default_slot": "unchanged; explicitly select the imported manual slot through Load",
     }
     files: list[tuple[Path, bytes]] = []
-    if paths.report is not None:
+    if paths.report is not None and not args.dry_run:
         files.append((paths.report, _json_bytes(payload)))
     folder = None
     if output is not None and not args.dry_run:
@@ -265,7 +280,8 @@ def _write(
         else:
             members[paths.slot.name] = output
             folder = paths.output
-    write_fresh(files, folder=folder, members=members)
+    write_fresh(files, folder=folder, members=members, force=args.force)
+    return summary
 
 
 def _run(args: argparse.Namespace, paths: _Paths) -> int:
@@ -273,6 +289,11 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
     members = folder_snapshot(paths.steam) if paths.to_steam and paths.steam.is_dir() else None
     ds_raw, steam_raw = paths.ds.read_bytes(), paths.slot.read_bytes()
     plan, execution, output, ignored = _attempt(args, paths, ds_raw, steam_raw)
+    if args.sidecar == "off" and any(
+        path.exists() for path in (sidecar_path_for(paths.output),
+                                   Path(f"{paths.output}.restoration.json"))
+    ):
+        raise SaveconvError("Remove the stale restoration file before replacing this Steam output.")
     report = _report(
         args,
         paths,
@@ -284,17 +305,16 @@ def _run(args: argparse.Namespace, paths: _Paths) -> int:
         folder_output=members is not None,
         sidecar_ignored=ignored,
     )
-    _write(args, paths, report, execution, output, members)
+    summary = _write(args, paths, report, execution, output, members)
     if output is None:
         print(f"error: {plan.issues[0].message}", file=sys.stderr)
         return 2
-    if args.dry_run:
-        print(json.dumps(plan.to_dict(), ensure_ascii=True, indent=2))
-    else:
+    print(summary["text"], file=sys.stderr)
+    if not args.dry_run:
         print(str(paths.output))
         if report.sidecar_output_path is not None:
             print(
-                f"restoration sidecar: {report.sidecar_output_path} "
+                f"Restoration file written: {report.sidecar_output_path} "
                 "(keep outside the Steam save folder)",
                 file=sys.stderr,
             )

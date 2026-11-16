@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Literal, cast
@@ -25,8 +26,6 @@ from saveconv.player_refusals import (
     restoration_reason as restoration_reason,
 )
 from saveconv.player_summary import player_summary as player_summary
-
-PLAYER_COMMANDS = {"convert", "snes-to-ds", "ds-to-snes"}
 
 
 def _inspect(path: Path, version: str, role: str) -> dict[str, object]:
@@ -57,6 +56,8 @@ def _slot(info: dict[str, object], chosen: int | None, role: str, flag: str) -> 
             else f"Destination slot {chosen} is replaced in the new copy."
         )
         print(message, file=sys.stderr)
+    if not 1 <= chosen <= len(slots):
+        raise SaveconvError(f"Choose {flag} 1, 2 or 3 for the DS/SNES {role}.")
     selected = slots[chosen - 1]
     if selected["state"] != "saved":
         reason = (
@@ -98,6 +99,9 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
 def prepare(args: argparse.Namespace) -> None:
     """Resolve direction, valid-slot defaults, output name and readable SNES encoding."""
     source, destination = Path(args.source), Path(args.destination)
+    if is_steam(source) or is_steam(destination):
+        _prepare_steam(args)
+        return
     forward = len(source.read_bytes()) == 0x2000
     command = "snes-to-ds" if forward else "ds-to-snes"
     source_slot, destination_slot = _resolve_slots(args, source, destination)
@@ -250,3 +254,70 @@ def refusal_cause(report: ConversionReport) -> str | None:
                 "then save again in the source game and retry."
             )
     return None
+
+
+def is_steam(path: Path) -> bool:
+    """Steam accepts a folder or a named manual/resume save file."""
+    return path.is_dir() or re.fullmatch(r"save_\d\d\.bin", path.name) is not None
+
+
+def _steam_manual_slot(path: Path, chosen: int | None, role: str) -> int:
+    from saveconv.games.chrono_trigger.steam_common import slot_filename
+
+    available = [
+        index + 1 for index in range(20)
+        if (path / slot_filename(index)).is_file()
+    ] if path.is_dir() else [
+        index + 1 for index in range(20) if path.name == slot_filename(index)
+    ]
+    if chosen is None:
+        if len(available) != 1:
+            raise SaveconvError(
+                f"Choose --{role}-slot N: Steam {role} has {len(available)} manual slots. "
+                "Resume save_03.bin cannot be selected."
+            )
+        chosen = available[0]
+        print(f"Steam {role} manual slot {chosen} was chosen automatically.", file=sys.stderr)
+    return chosen
+
+
+def _prepare_steam(args: argparse.Namespace) -> None:
+    """Resolve positional inputs without widening any Steam admission gate."""
+    source, destination = Path(args.source), Path(args.destination)
+    to_steam = is_steam(destination)
+    if is_steam(source) and to_steam:
+        raise SaveconvError("Choose saves from different platforms; both are Steam saves.")
+    ds = source if to_steam else destination
+    if len(ds.read_bytes()) == 0x2000:
+        raise SaveconvError(
+            "SNES <-> Steam requires two steps through a real DS save: "
+            "convert SNES <-> DS first, then DS <-> Steam with --steam-exe PATH."
+        )
+    if args.steam_exe is None:
+        raise SaveconvError("DS <-> Steam requires --steam-exe PATH to your own pinned executable.")
+    if args.keep_destination_story or args.unlock_new_game_plus or args.out_format:
+        raise SaveconvError(
+            "Steam uses its bounded story conversion; keep-destination-story, title unlock "
+            "and wrapper overrides are unavailable for this pair."
+        )
+    role = "source" if to_steam else "destination"
+    args.ds_slot = _slot(_inspect(ds, "usa", role),
+                         args.source_slot if to_steam else args.destination_slot,
+                         role, f"--{role}-slot")
+    steam = destination if to_steam else source
+    role = "destination" if to_steam else "source"
+    args.steam_slot = _steam_manual_slot(steam,
+                                 args.destination_slot if to_steam else args.source_slot, role)
+    args.ds, args.ds_template = str(ds), str(ds)
+    args.steam, args.steam_template = str(steam), str(steam)
+    args.command = "ds-to-steam" if to_steam else "steam-to-ds"
+    args.sidecar = "off" if args.no_restoration_file else "auto"
+    if args.out is None:
+        output = destination.with_name(f"{destination.stem}-continued{destination.suffix}")
+        # File-mode Steam templates still belong to a protected save-folder tree.
+        for parent in destination.parents:
+            if all((parent / name).exists() for name in ("meta.bin", "common.bin")):
+                output = parent.parent / output.name
+        args.out = str(output)
+        print(f"Output: {args.out}", file=sys.stderr)
+    print(f"Detected direction: {args.command}.", file=sys.stderr)

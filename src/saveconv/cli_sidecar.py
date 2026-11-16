@@ -79,14 +79,8 @@ def locate_sidecars(
     """Resolve sidecar paths without reading them; ``off`` reads nothing."""
 
     explicit = getattr(args, "sidecar_in", None)
-    written = None if dry_run or output_path is None else sidecar_path_for(output_path)
-    if getattr(args, "positional_surface", False):
-        written = (
-            None if dry_run or output_path is None else Path(f"{output_path}.restoration.json")
-        )
+    written = None if dry_run or output_path is None else Path(f"{output_path}.restoration.json")
     if mode is SidecarMode.OFF:
-        if explicit is not None:
-            raise SaveconvError("--sidecar-in cannot be combined with --sidecar off")
         return SidecarPaths(mode=mode, output_path=written)
     if explicit is not None:
         return SidecarPaths(

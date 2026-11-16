@@ -1,6 +1,7 @@
 """Fresh-output transactions for Steam CLI files and flat save-folder snapshots."""
 
 import os
+import shutil
 import tempfile
 import unicodedata
 from collections.abc import Sequence
@@ -22,13 +23,15 @@ def _require_outside_steam_folders(path: Path) -> None:
             raise SaveconvError(f"Output paths must be outside Steam save folders: {path}")
 
 
-def validate_paths(inputs: Sequence[Path], outputs: Sequence[Path]) -> None:
+def validate_paths(
+    inputs: Sequence[Path], outputs: Sequence[Path], *, force: bool = False
+) -> None:
     """Reject aliases, existing outputs, and writes within input/output folders."""
     validate_distinct_paths(
         [("input", path) for path in inputs] + [("output", path) for path in outputs]
     )
     for path in outputs:
-        if path.exists() or path.is_symlink():
+        if not force and (path.exists() or path.is_symlink()):
             raise SaveconvError(f"Use a fresh output path; already exists: {path}")
         _require_outside_steam_folders(path)
         for other in (*inputs, *outputs):
@@ -73,7 +76,7 @@ def _rollback(paths: Sequence[Path], folder: Path | None) -> None:
         )
 
 
-def write_fresh(
+def _write_fresh(
     files: Sequence[tuple[Path, bytes]],
     *,
     folder: Path | None = None,
@@ -110,3 +113,53 @@ def write_fresh(
                 temporary_path.unlink()
         if not succeeded:
             _rollback(committed, folder if created_folder else None)
+
+
+def write_fresh(
+    files: Sequence[tuple[Path, bytes]],
+    *,
+    folder: Path | None = None,
+    members: dict[str, bytes] | None = None,
+    force: bool = False,
+) -> None:
+    """Replace authorized artifacts with rollback; reserve fresh artifacts exclusively."""
+    if not force:
+        _write_fresh(files, folder=folder, members=members)
+        return
+    paths = [path for path, _ in files] + ([] if folder is None else [folder])
+    backups: list[tuple[Path, Path]] = []
+    try:
+        for path in paths:
+            if path.exists() or path.is_symlink():
+                backup = Path(tempfile.mkdtemp(prefix=f".{path.name}.backup-", dir=path.parent))
+                backups.append((path, backup))
+                os.replace(path, backup / "original")
+        _write_fresh(files, folder=folder, members=members)
+    except BaseException:
+        _restore_replaced(backups)
+        raise
+    else:
+        for _, backup in backups:
+            shutil.rmtree(backup)
+        backups.clear()
+    finally:
+        for _, backup in backups:
+            # A failed restore leaves the only surviving original here.
+            original = backup / "original"
+            if not original.exists() and not original.is_symlink():
+                shutil.rmtree(backup)
+
+
+def _restore_replaced(backups: Sequence[tuple[Path, Path]]) -> None:
+    """Restore originals; leave failed backups at the named recovery paths."""
+    failures: list[str] = []
+    for path, backup in reversed(backups):
+        original = backup / "original"
+        if original.exists() or original.is_symlink():
+            try:
+                os.replace(original, path)
+            except OSError:
+                failures.append(str(original))
+    if failures:
+        raise SaveconvError("Steam replacement rollback failed; originals retained at: "
+                           + ", ".join(failures))

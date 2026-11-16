@@ -293,6 +293,10 @@ body.dragging .drop-veil {
   .route[data-arrow="up"] .route-line::after { top: -10px; border-top: 0; border-bottom: 13px solid var(--wire); }
   .route[data-arrow="down"] { flex-direction: column; }
   .route[data-arrow="up"] { flex-direction: column-reverse; }
+  .route[data-arrow="down"] .route-line { margin-bottom: .75rem; }
+  .route[data-arrow="up"] .route-line { margin-top: .75rem; }
+  .dl { grid-template-columns: minmax(0, 1fr); }
+  .dl .btn { justify-self: start; }
   .route.broken .route-line { background: linear-gradient(180deg, var(--stay) 0 32%, transparent 32% 68%, var(--stay) 68%); }
   .route.broken .route-line::after { display: none; }
   .route.broken .route-text { color: var(--stay); }

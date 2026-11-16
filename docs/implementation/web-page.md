@@ -3,7 +3,7 @@
 This is the contract for rebuilding the page. It requires no Python knowledge.
 The browser engine supports **SNES ↔ DS only**, including Japanese Super Famicom,
 USA/Japan/Europe DS, raw DS saves and DeSmuME `.dsv`. Steam remains a CLI workflow.
-The old page and mock engine use a retired interface and must be rebuilt.
+The page under `web/` (M49) is built on this interface; its design notes are in `web/DESIGN.md`.
 
 ## Include and initialize
 
@@ -1342,7 +1342,9 @@ See [engine validation](browser-engine-api-validation.md) and
 [its machine-readable evidence](../../data/browser_engine_api_validation.json)
 for measured load size/time, exact byte comparisons and replay instructions.
 Tests cover the Python adapter; the headless proof loads the built wheel in
-Chromium and calls this API directly, independent of the old page UI. That proof
-checks runtime transport and bytes; it does not establish gameplay continuation
-or page accessibility. Firefox, Safari, mobile devices and screen readers were
-not verified for this API revision.
+Chromium and calls this API directly, independent of any page. That proof
+checks runtime transport and bytes; it does not establish gameplay continuation.
+The page itself was checked through this API in Chromium, Firefox and WebKit
+(byte parity with the CLI, refusals, keyboard and WCAG checks): see
+[page validation](m49-page-validation.md). Real phones, Safari proper and screen
+readers were not verified.

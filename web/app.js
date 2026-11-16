@@ -30,7 +30,6 @@
     wrapper: { raw: "battery save", dsv: "DeSmuME .dsv" },
     savedGames: n => (n === 1 ? "1 saved game" : `${n} saved games`),
     titleUnlocked: "New Game+ on the title screen",
-    reading: "Reading…",
     dropHint: "Or drop both files anywhere on this page. Each goes to its own side.",
     wrongSide: (name, p) => `${name} is a ${COPY.short[p]} save, so it is on the ${COPY.short[p]} side.`,
     unreadableHeading: "This file can't be read",
@@ -41,7 +40,7 @@
     continued: (src, dst) => `Your ${COPY.short[src]} game now continues on the ${COPY.short[dst]}.`,
     reason: {
       only: p => `This page chose the direction: only the ${COPY.short[p]} file has a saved game.`,
-      playtime: p => `This page chose the direction: the ${COPY.short[p]} file has the longest play time.`,
+      playtime: p => `This page chose the direction: the ${COPY.short[p]} file has the longer play time.`,
     },
     reverse: "Reverse",
     reverseName: (src, dst) => `Reverse: continue the ${COPY.short[dst]} game on the ${COPY.short[src]} instead`,

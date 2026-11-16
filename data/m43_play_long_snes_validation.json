@@ -1,8 +1,8 @@
 {
   "version": 1,
   "question": "M43 LONG-SNES",
-  "date": "2026-11-15",
-  "status": "incomplete: reached89; Flea and Ozzie defeated; Magus onward unverified",
+  "date": "2026-11-16",
+  "status": "incomplete: reached BD; relay6 qualified9F/AB/BD; ending and NG+ remain open",
   "passed": false,
   "conversion_commit": "8e33727aaea6939a7a8f6455a621fe34f6e33090",
   "branch": "t3/play-long-snes",
@@ -39,7 +39,11 @@
     "s13",
     "s14",
     "s15",
-    "s16"
+    "s16",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s17",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s18",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s19",
+    "local-data/runtime-probe/audit-20261115/play-long-snes/s20"
   ],
   "port": 56020,
   "played": "One continuous export from DS6C: Medina/EOT/Mystic6F (prior runner), festival/Dreamstone/theft/Ayla78, Kino7B, one forest and six cave fights, Nizbel defeated without KO or Revive, GateKey recovered, Chief farewell7D/Ayla leaves/Lucca returns, three mountain encounters escaped, gate jump7E, EOT heal/save. Returned DS never advances lineage.",
@@ -805,13 +809,24 @@
   },
   "defects": [],
   "not_verified": [
-    "Magus and subsequent story",
-    "9F, AB, BD, CF, D3, D5, D6",
+    "CF/D3/D5/D6 and later campaign consumers",
     "Lavos, ending/credits and New Game+ world save",
-    "Returned-DS play and identical-input native full-route replay"
+    "Native gameplay of returned DS files",
+    "Identical-input native replay of the entire lineage",
+    "Real hardware or other emulators"
   ],
-  "cleanup": "s14/s15/s16 stopped; all status records running false and port_free true",
-  "next": "Resume s15/frozen/checkpoint-89-ozzie.srm in a new session s17; Magus then9F/AB/BD and later targets. Inspect equipment and healing stock before Magus; no Mid Tonics. Never reconvert lineage.",
+  "cleanup": {
+    "sessions_stopped": [
+      "s17",
+      "s18",
+      "s19",
+      "s20"
+    ],
+    "port": 56020,
+    "port_free": true,
+    "log": "local-data/runtime-probe/audit-20261115/play-long-snes/r6-cleanup.json"
+  },
+  "next": "Resume s19/frozen/checkpoint-bd.srm into unused s21 on56020; continue Ocean Palace towardCF, thenD3/D5/D6/ending/NG+. Never reconvert to advance.",
   "diagnostic_note": {
     "path": "return-6f.report.json:story.delta",
     "verdict": "rejected",
@@ -3684,6 +3699,102 @@
       "audit": "local-data/runtime-probe/audit-20261115/play-long-snes/audit-88-slasher.json",
       "native_reference": "local-data/runtime-probe/m15-native-ds/s23/frozen/m15-88-slasher.sav",
       "classification": "004 source history unchanged since6C;14C/1EE template-owned;1D1 known route residue. Pre-pickup88-slash additionally lacks AE bit08, corrected in88-slasher."
+    },
+    {
+      "counter": "0x9F",
+      "label": "9f",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-9f.srm",
+      "save_count": 52,
+      "save_sha256": "d94f07fea9f7201fcd3269e0ec19f17d02a39d3da95bbf1a7258510d0bb83855",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s18",
+        "capture": "boot-0",
+        "regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": true
+      },
+      "fresh_reload_qualified": true,
+      "return_exit": 0,
+      "losses": [],
+      "qualification": "local-data/runtime-probe/audit-20261115/play-long-snes/r6-9f-qualification.json",
+      "unselected_slots_exact": {
+        "snes": true,
+        "ds_return": true
+      }
+    },
+    {
+      "counter": "0xAB",
+      "label": "ab",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s18/frozen/checkpoint-ab.srm",
+      "save_count": 53,
+      "save_sha256": "f03d9605d1e40acc193cf54f516a32bb28080280eb47d9443966f1cade90ff20",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s19",
+        "capture": "boot-0",
+        "regions": {
+          "location": "exact",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": true
+      },
+      "fresh_reload_qualified": true,
+      "return_exit": 0,
+      "losses": [],
+      "qualification": "local-data/runtime-probe/audit-20261115/play-long-snes/r6-ab-qualification.json",
+      "unselected_slots_exact": {
+        "snes": true,
+        "ds_return": true
+      }
+    },
+    {
+      "counter": "0xBD",
+      "label": "bd",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-bd.srm",
+      "save_count": 59,
+      "save_sha256": "f5a74bb24e134250d69bfa9834ba9f502e7e5116452595db2af0a0b1b5fdf0f3",
+      "fresh_reload": {
+        "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s20",
+        "capture": "boot-0",
+        "regions": {
+          "location": "unexpected_differences",
+          "inventory": "exact",
+          "characters": "exact",
+          "roster": "exact",
+          "joined": "exact",
+          "events": "exact",
+          "gold": "exact",
+          "names": "exact",
+          "techs": "exact",
+          "save_count": "exact"
+        },
+        "passed": false
+      },
+      "fresh_reload_qualified": true,
+      "return_exit": 0,
+      "losses": [],
+      "qualification": "local-data/runtime-probe/audit-20261115/play-long-snes/r6-bd-qualification.json",
+      "unselected_slots_exact": {
+        "snes": true,
+        "ds_return": true
+      }
     }
   ],
   "relay2_checkpoints": [
@@ -3715,7 +3826,7 @@
     "sessions_stopped": true,
     "four_checkpoint_aim_met": false
   },
-  "checkpoint": "89",
+  "checkpoint": "BD",
   "played_relay4": "Relay4: resumed frozen88, learned Frog Water from Spekkio, healed at EOT, won two outward canyon encounters; escaped one return encounter and won the other after failed escape attempts. Bought41 Tonics/11 Heals/11 Revives/12 Shelters. Visited both castle wings, completed Ozzie introduction, won hall/corridor/room formations and both Slash forms, collected Slasher, used one Shelter, saved43. No reconversion advanced the lineage. Flea and later story remain unplayed.",
   "relay4_validation": {
     "story_checkpoints_this_run": [],
@@ -3794,5 +3905,3088 @@
     "with_private_passed": 4631,
     "without_private_passed": 3322,
     "coverage_both": "100%"
+  },
+  "played_relay6": "Relay6 resumed Ozzie89 save45 without reconversion. Defeated Magus, completed Laruba/Dactyl recruitment, NizbelII and Azala/BlackTyranno, then qualified9F. Played Zeal pendant charging, the expected nonfatal Golem plot loss and exile, then qualifiedAB. Defeated Krawlie, obtained the Epoch and verified its restored default name, restocked/rested in Algetty, cleared Nest Ogres and Mud Beasts (Imp escaped), all seven MtWoe formations and Gaia. Played Melchior rescue, collapse, Schala abduction and RubyKnifeBB; saved57, restocked/rested and returned through Zeal. Defeated Dalton with no KOs/items, entered Ocean PalaceBD, used one Shelter, saved59 and qualified it. Every boss has a native safety save/freeze at the first available safe point. No GameOver, reload retry, RAM/save edit or emulator state advanced this relay.",
+  "relay6_validation": {
+    "story_checkpoints_this_run": [
+      "0x9F",
+      "0xAB",
+      "0xBD"
+    ],
+    "requested_three_checkpoint_aim_met": true,
+    "additional_saves": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    "checkpoint_records": [
+      {
+        "checkpoint": "9F",
+        "save_count": 52,
+        "sha256": "d94f07fea9f7201fcd3269e0ec19f17d02a39d3da95bbf1a7258510d0bb83855",
+        "fresh_reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s18",
+          "capture": "boot-0",
+          "regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "passed": true
+        },
+        "return_exit": 0,
+        "losses": [],
+        "return_changed_bytes": 234,
+        "return_event_changes": [
+          {
+            "offset": "0x000",
+            "previous": 137,
+            "current": 159
+          },
+          {
+            "offset": "0x017",
+            "previous": 0,
+            "current": 78
+          },
+          {
+            "offset": "0x057",
+            "previous": 0,
+            "current": 24
+          },
+          {
+            "offset": "0x05C",
+            "previous": 32,
+            "current": 48
+          },
+          {
+            "offset": "0x063",
+            "previous": 0,
+            "current": 174
+          },
+          {
+            "offset": "0x064",
+            "previous": 0,
+            "current": 4
+          },
+          {
+            "offset": "0x071",
+            "previous": 0,
+            "current": 41
+          },
+          {
+            "offset": "0x0A6",
+            "previous": 1,
+            "current": 5
+          },
+          {
+            "offset": "0x0EC",
+            "previous": 97,
+            "current": 225
+          },
+          {
+            "offset": "0x0ED",
+            "previous": 0,
+            "current": 192
+          },
+          {
+            "offset": "0x0EE",
+            "previous": 0,
+            "current": 9
+          },
+          {
+            "offset": "0x160",
+            "previous": 3,
+            "current": 19
+          },
+          {
+            "offset": "0x19C",
+            "previous": 32,
+            "current": 40
+          },
+          {
+            "offset": "0x1CF",
+            "previous": 128,
+            "current": 0
+          },
+          {
+            "offset": "0x1DF",
+            "previous": 140,
+            "current": 128
+          }
+        ],
+        "public_event_count": 80,
+        "public_events": [
+          {
+            "offset": "0x001",
+            "played": 0,
+            "native": 12,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x002",
+            "played": 2,
+            "native": 250,
+            "classification": "UNEXPLAINED",
+            "converted_start": 2,
+            "native_start": 2,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x003",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x004",
+            "played": 129,
+            "native": 253,
+            "classification": "UNEXPLAINED",
+            "converted_start": 129,
+            "native_start": 1,
+            "qualification": "unchanged source/native optional history category"
+          },
+          {
+            "offset": "0x005",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x006",
+            "played": 0,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x007",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x008",
+            "played": 0,
+            "native": 223,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x00A",
+            "played": 0,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "0x00B",
+            "played": 0,
+            "native": 14,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "0x00D",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x00F",
+            "played": 128,
+            "native": 195,
+            "classification": "UNEXPLAINED",
+            "converted_start": 128,
+            "native_start": 128,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x010",
+            "played": 14,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 14,
+            "native_start": 14,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x011",
+            "played": 7,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 7,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x014",
+            "played": 0,
+            "native": 224,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x015",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x016",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x017",
+            "played": 78,
+            "native": 111,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x018",
+            "played": 0,
+            "native": 15,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x01E",
+            "played": 192,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0x01F",
+            "played": 67,
+            "native": 71,
+            "classification": "UNEXPLAINED",
+            "converted_start": 64,
+            "native_start": 64,
+            "qualification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0x051",
+            "played": 3,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 3,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x052",
+            "played": 5,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 5,
+            "native_start": 5,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x054",
+            "played": 14,
+            "native": 9,
+            "classification": "UNEXPLAINED",
+            "converted_start": 14,
+            "native_start": 13,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x055",
+            "played": 180,
+            "native": 132,
+            "classification": "inherited independent-playthrough variance",
+            "converted_start": 180,
+            "native_start": 132,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x058",
+            "played": 37,
+            "native": 101,
+            "classification": "UNEXPLAINED",
+            "converted_start": 37,
+            "native_start": 5,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x05A",
+            "played": 0,
+            "native": 4,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x05D",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x05E",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x063",
+            "played": 174,
+            "native": 238,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x064",
+            "played": 4,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x070",
+            "played": 0,
+            "native": 33,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x071",
+            "played": 41,
+            "native": 110,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0A0",
+            "played": 32,
+            "native": 60,
+            "classification": "UNEXPLAINED",
+            "converted_start": 32,
+            "native_start": 32,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0A1",
+            "played": 35,
+            "native": 51,
+            "classification": "UNEXPLAINED",
+            "converted_start": 35,
+            "native_start": 35,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0A3",
+            "played": 126,
+            "native": 254,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0A4",
+            "played": 65,
+            "native": 193,
+            "classification": "UNEXPLAINED",
+            "converted_start": 65,
+            "native_start": 97,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0A6",
+            "played": 5,
+            "native": 7,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0A9",
+            "played": 30,
+            "native": 126,
+            "classification": "UNEXPLAINED",
+            "converted_start": 30,
+            "native_start": 30,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0AC",
+            "played": 126,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0AD",
+            "played": 1,
+            "native": 221,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0AE",
+            "played": 44,
+            "native": 237,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0D0",
+            "played": 1,
+            "native": 6,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0D5",
+            "played": 1,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0D8",
+            "played": 0,
+            "native": 16,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0E1",
+            "played": 2,
+            "native": 98,
+            "classification": "UNEXPLAINED",
+            "converted_start": 2,
+            "native_start": 2,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0E2",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0EC",
+            "played": 225,
+            "native": 227,
+            "classification": "UNEXPLAINED",
+            "converted_start": 97,
+            "native_start": 97,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0ED",
+            "played": 192,
+            "native": 223,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0EE",
+            "played": 9,
+            "native": 13,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0F2",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0F3",
+            "played": 240,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 48,
+            "native_start": 48,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0F6",
+            "played": 0,
+            "native": 16,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0FE",
+            "played": 8,
+            "native": 246,
+            "classification": "UNEXPLAINED",
+            "converted_start": 8,
+            "native_start": 8,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x0FF",
+            "played": 150,
+            "native": 151,
+            "classification": "UNEXPLAINED",
+            "converted_start": 150,
+            "native_start": 150,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x130",
+            "played": 0,
+            "native": 216,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x131",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x136",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x140",
+            "played": 1,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x142",
+            "played": 64,
+            "native": 81,
+            "classification": "UNEXPLAINED",
+            "converted_start": 64,
+            "native_start": 64,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x144",
+            "played": 0,
+            "native": 56,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x14C",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged template-owned field"
+          },
+          {
+            "offset": "0x166",
+            "played": 117,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 117,
+            "native_start": 117,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x168",
+            "played": 39,
+            "native": 9,
+            "classification": "UNEXPLAINED",
+            "converted_start": 39,
+            "native_start": 39,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x16A",
+            "played": 12,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 12,
+            "native_start": 12,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x16C",
+            "played": 1,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x190",
+            "played": 119,
+            "native": 71,
+            "classification": "UNEXPLAINED",
+            "converted_start": 119,
+            "native_start": 119,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x191",
+            "played": 205,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 205,
+            "native_start": 205,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x192",
+            "played": 24,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 24,
+            "native_start": 24,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x198",
+            "played": 31,
+            "native": 159,
+            "classification": "UNEXPLAINED",
+            "converted_start": 31,
+            "native_start": 31,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x199",
+            "played": 174,
+            "native": 190,
+            "classification": "UNEXPLAINED",
+            "converted_start": 174,
+            "native_start": 174,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x19A",
+            "played": 71,
+            "native": 70,
+            "classification": "UNEXPLAINED",
+            "converted_start": 71,
+            "native_start": 71,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x19B",
+            "played": 128,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 128,
+            "native_start": 128,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x19C",
+            "played": 40,
+            "native": 43,
+            "classification": "UNEXPLAINED",
+            "converted_start": 32,
+            "native_start": 32,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x1A2",
+            "played": 1,
+            "native": 53,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x1A4",
+            "played": 0,
+            "native": 6,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x1AE",
+            "played": 183,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 183,
+            "native_start": 183,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x1D1",
+            "played": 0,
+            "native": 24,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged known route residue"
+          },
+          {
+            "offset": "0x1D3",
+            "played": 0,
+            "native": 13,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          },
+          {
+            "offset": "0x1F3",
+            "played": 16,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 16,
+            "native_start": 16,
+            "qualification": "independent public all-secrets history; played byte matches retained native DS9F"
+          }
+        ],
+        "matched_native_events": [
+          {
+            "offset": "004",
+            "played": 129,
+            "native": 149,
+            "classification": "unchanged source/native optional history category"
+          },
+          {
+            "offset": "00A",
+            "played": 0,
+            "native": 224,
+            "classification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "00B",
+            "played": 0,
+            "native": 8,
+            "classification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "01E",
+            "played": 192,
+            "native": 0,
+            "classification": "unchanged prison pickups"
+          },
+          {
+            "offset": "01F",
+            "played": 67,
+            "native": 66,
+            "classification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0AD",
+            "played": 1,
+            "native": 209,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0AE",
+            "played": 44,
+            "native": 45,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0D0",
+            "played": 1,
+            "native": 6,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "14C",
+            "played": 0,
+            "native": 1,
+            "classification": "unchanged template-owned field"
+          },
+          {
+            "offset": "1D1",
+            "played": 0,
+            "native": 16,
+            "classification": "unchanged known route residue"
+          }
+        ],
+        "native_shared_story": "All other event bytes, all three locations, roster and joined match M15 native DS9F. Trade tokens/levels/gear/items/gold are ordinary independent play; no token trade performed in this relay.",
+        "return_scratch": "Returned DS1EE=33 is unchanged from prior return; native DS9F=17 is native battle scratch.",
+        "unselected_slots_exact": {
+          "snes": true,
+          "ds_return": true
+        },
+        "unexplained": [],
+        "passed": true
+      },
+      {
+        "checkpoint": "AB",
+        "save_count": 53,
+        "sha256": "f03d9605d1e40acc193cf54f516a32bb28080280eb47d9443966f1cade90ff20",
+        "fresh_reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s19",
+          "capture": "boot-0",
+          "regions": {
+            "location": "exact",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "passed": true
+        },
+        "return_exit": 0,
+        "losses": [],
+        "return_changed_bytes": 25,
+        "return_event_changes": [
+          {
+            "offset": "0x000",
+            "previous": 159,
+            "current": 171
+          },
+          {
+            "offset": "0x057",
+            "previous": 24,
+            "current": 152
+          },
+          {
+            "offset": "0x0A6",
+            "previous": 5,
+            "current": 1
+          },
+          {
+            "offset": "0x0F4",
+            "previous": 0,
+            "current": 144
+          }
+        ],
+        "public_event_count": 92,
+        "public_events": [
+          {
+            "offset": "0x001",
+            "played": 0,
+            "native": 12,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x002",
+            "played": 2,
+            "native": 254,
+            "classification": "UNEXPLAINED",
+            "converted_start": 2,
+            "native_start": 2,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x003",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x004",
+            "played": 129,
+            "native": 253,
+            "classification": "UNEXPLAINED",
+            "converted_start": 129,
+            "native_start": 1,
+            "qualification": "unchanged source/native optional history category"
+          },
+          {
+            "offset": "0x005",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x006",
+            "played": 0,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x007",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x008",
+            "played": 0,
+            "native": 223,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x00A",
+            "played": 0,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "0x00B",
+            "played": 0,
+            "native": 14,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "0x00D",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x00E",
+            "played": 224,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 224,
+            "native_start": 224,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x00F",
+            "played": 128,
+            "native": 195,
+            "classification": "UNEXPLAINED",
+            "converted_start": 128,
+            "native_start": 128,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x010",
+            "played": 14,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 14,
+            "native_start": 14,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x011",
+            "played": 7,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 7,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x014",
+            "played": 0,
+            "native": 224,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x015",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x016",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x017",
+            "played": 78,
+            "native": 111,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x018",
+            "played": 0,
+            "native": 15,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x01E",
+            "played": 192,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0x01F",
+            "played": 67,
+            "native": 71,
+            "classification": "UNEXPLAINED",
+            "converted_start": 64,
+            "native_start": 64,
+            "qualification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0x051",
+            "played": 3,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 3,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x052",
+            "played": 5,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 5,
+            "native_start": 5,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x054",
+            "played": 14,
+            "native": 9,
+            "classification": "UNEXPLAINED",
+            "converted_start": 14,
+            "native_start": 13,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x055",
+            "played": 180,
+            "native": 132,
+            "classification": "inherited independent-playthrough variance",
+            "converted_start": 180,
+            "native_start": 132,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x058",
+            "played": 37,
+            "native": 101,
+            "classification": "UNEXPLAINED",
+            "converted_start": 37,
+            "native_start": 5,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x05A",
+            "played": 0,
+            "native": 4,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x05D",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x05E",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x063",
+            "played": 174,
+            "native": 238,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x064",
+            "played": 4,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x070",
+            "played": 0,
+            "native": 33,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x071",
+            "played": 41,
+            "native": 110,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x07A",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0A0",
+            "played": 32,
+            "native": 60,
+            "classification": "UNEXPLAINED",
+            "converted_start": 32,
+            "native_start": 32,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0A1",
+            "played": 35,
+            "native": 51,
+            "classification": "UNEXPLAINED",
+            "converted_start": 35,
+            "native_start": 35,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0A3",
+            "played": 126,
+            "native": 254,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0A4",
+            "played": 65,
+            "native": 193,
+            "classification": "UNEXPLAINED",
+            "converted_start": 65,
+            "native_start": 97,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0A6",
+            "played": 1,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0A9",
+            "played": 30,
+            "native": 126,
+            "classification": "UNEXPLAINED",
+            "converted_start": 30,
+            "native_start": 30,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0AC",
+            "played": 126,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0AD",
+            "played": 1,
+            "native": 221,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0AE",
+            "played": 44,
+            "native": 237,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0D0",
+            "played": 1,
+            "native": 6,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0D1",
+            "played": 0,
+            "native": 64,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0D5",
+            "played": 1,
+            "native": 7,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0D8",
+            "played": 0,
+            "native": 16,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0D9",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0E1",
+            "played": 2,
+            "native": 98,
+            "classification": "UNEXPLAINED",
+            "converted_start": 2,
+            "native_start": 2,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0E2",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0EC",
+            "played": 225,
+            "native": 227,
+            "classification": "UNEXPLAINED",
+            "converted_start": 97,
+            "native_start": 97,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0ED",
+            "played": 192,
+            "native": 223,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0EE",
+            "played": 9,
+            "native": 13,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0F2",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0F3",
+            "played": 240,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 48,
+            "native_start": 48,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0F4",
+            "played": 144,
+            "native": 188,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0F5",
+            "played": 0,
+            "native": 8,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0F6",
+            "played": 0,
+            "native": 24,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0F7",
+            "played": 0,
+            "native": 2,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0FE",
+            "played": 8,
+            "native": 246,
+            "classification": "UNEXPLAINED",
+            "converted_start": 8,
+            "native_start": 8,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x0FF",
+            "played": 150,
+            "native": 151,
+            "classification": "UNEXPLAINED",
+            "converted_start": 150,
+            "native_start": 150,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x130",
+            "played": 0,
+            "native": 216,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x131",
+            "played": 0,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x136",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x140",
+            "played": 1,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x142",
+            "played": 64,
+            "native": 81,
+            "classification": "UNEXPLAINED",
+            "converted_start": 64,
+            "native_start": 64,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x144",
+            "played": 0,
+            "native": 56,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x14A",
+            "played": 0,
+            "native": 96,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x14C",
+            "played": 0,
+            "native": 5,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged template-owned field"
+          },
+          {
+            "offset": "0x166",
+            "played": 117,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 117,
+            "native_start": 117,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x168",
+            "played": 39,
+            "native": 9,
+            "classification": "UNEXPLAINED",
+            "converted_start": 39,
+            "native_start": 39,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x16A",
+            "played": 12,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 12,
+            "native_start": 12,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x16C",
+            "played": 1,
+            "native": 3,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x190",
+            "played": 119,
+            "native": 71,
+            "classification": "UNEXPLAINED",
+            "converted_start": 119,
+            "native_start": 119,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x191",
+            "played": 205,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 205,
+            "native_start": 205,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x192",
+            "played": 24,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 24,
+            "native_start": 24,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x198",
+            "played": 31,
+            "native": 159,
+            "classification": "UNEXPLAINED",
+            "converted_start": 31,
+            "native_start": 31,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x199",
+            "played": 174,
+            "native": 190,
+            "classification": "UNEXPLAINED",
+            "converted_start": 174,
+            "native_start": 174,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x19A",
+            "played": 71,
+            "native": 70,
+            "classification": "UNEXPLAINED",
+            "converted_start": 71,
+            "native_start": 71,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x19B",
+            "played": 128,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 128,
+            "native_start": 128,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x19C",
+            "played": 40,
+            "native": 47,
+            "classification": "UNEXPLAINED",
+            "converted_start": 32,
+            "native_start": 32,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1A0",
+            "played": 0,
+            "native": 5,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1A2",
+            "played": 1,
+            "native": 53,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1A4",
+            "played": 0,
+            "native": 6,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1AE",
+            "played": 183,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 183,
+            "native_start": 183,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1D1",
+            "played": 0,
+            "native": 216,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged known route residue"
+          },
+          {
+            "offset": "0x1D2",
+            "played": 0,
+            "native": 131,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1D3",
+            "played": 0,
+            "native": 13,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1EC",
+            "played": 1,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1EE",
+            "played": 0,
+            "native": 15,
+            "classification": "known battle scratch; unchanged category since 6F",
+            "converted_start": 0,
+            "native_start": 33,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          },
+          {
+            "offset": "0x1F3",
+            "played": 16,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 16,
+            "native_start": 16,
+            "qualification": "independent public all-secrets history; played byte matches retained native DSAB"
+          }
+        ],
+        "matched_native_events": [
+          {
+            "offset": "004",
+            "played": 129,
+            "native": 149,
+            "classification": "unchanged source/native optional history category"
+          },
+          {
+            "offset": "00A",
+            "played": 0,
+            "native": 224,
+            "classification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "00B",
+            "played": 0,
+            "native": 8,
+            "classification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "01E",
+            "played": 192,
+            "native": 0,
+            "classification": "unchanged prison pickups"
+          },
+          {
+            "offset": "01F",
+            "played": 67,
+            "native": 66,
+            "classification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0AD",
+            "played": 1,
+            "native": 209,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0AE",
+            "played": 44,
+            "native": 45,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0D0",
+            "played": 1,
+            "native": 6,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "14C",
+            "played": 0,
+            "native": 1,
+            "classification": "unchanged template-owned field"
+          },
+          {
+            "offset": "1D1",
+            "played": 0,
+            "native": 16,
+            "classification": "unchanged known route residue"
+          }
+        ],
+        "native_shared_story": "All other event bytes, all three locations, roster and joined match M15 native DSAB. Trade tokens/levels/gear/items/gold remain ordinary independent play. Golem loss gave no rewards or item use and set party HP1, as native.",
+        "return_scratch": {
+          "returned_1EE": 33,
+          "native_1EE": 0,
+          "classification": "template-owned battle scratch, unchanged category"
+        },
+        "unselected_slots_exact": {
+          "snes": true,
+          "ds_return": true
+        },
+        "unexplained": [],
+        "passed": true
+      },
+      {
+        "checkpoint": "BD",
+        "save_count": 59,
+        "sha256": "f5a74bb24e134250d69bfa9834ba9f502e7e5116452595db2af0a0b1b5fdf0f3",
+        "fresh_reload": {
+          "session": "/Users/auro/code/chrono_trigger_transfer/local-data/runtime-probe/audit-20261115/play-long-snes/s20",
+          "capture": "boot-0",
+          "regions": {
+            "location": "unexpected_differences",
+            "inventory": "exact",
+            "characters": "exact",
+            "roster": "exact",
+            "joined": "exact",
+            "events": "exact",
+            "gold": "exact",
+            "names": "exact",
+            "techs": "exact",
+            "save_count": "exact"
+          },
+          "passed": false
+        },
+        "fresh_reload_qualified": true,
+        "fresh_reload_native_exception": {
+          "actual_differences": [
+            {
+              "offset": 12,
+              "saved": 8,
+              "runtime": 10
+            },
+            {
+              "offset": 13,
+              "saved": 11,
+              "runtime": 23
+            }
+          ],
+          "native_control": "local-data/runtime-probe/t3-late-20261023/b/q04/end-qualified-reload.json",
+          "classification": "Native SNES field entry rewrites saved tertiary XY8,11 to primary10,23. Every other mapped region exact.",
+          "raw_report_retained_false": true
+        },
+        "return_exit": 0,
+        "losses": [],
+        "return_changed_bytes": 241,
+        "return_event_changes": [
+          {
+            "offset": "0x000",
+            "previous": 171,
+            "current": 189
+          },
+          {
+            "offset": "0x057",
+            "previous": 152,
+            "current": 24
+          },
+          {
+            "offset": "0x070",
+            "previous": 0,
+            "current": 32
+          },
+          {
+            "offset": "0x0A6",
+            "previous": 1,
+            "current": 5
+          },
+          {
+            "offset": "0x0CD",
+            "previous": 0,
+            "current": 9
+          },
+          {
+            "offset": "0x0EC",
+            "previous": 225,
+            "current": 237
+          },
+          {
+            "offset": "0x0ED",
+            "previous": 192,
+            "current": 223
+          },
+          {
+            "offset": "0x0EE",
+            "previous": 9,
+            "current": 139
+          },
+          {
+            "offset": "0x0EF",
+            "previous": 0,
+            "current": 16
+          },
+          {
+            "offset": "0x1A0",
+            "previous": 0,
+            "current": 72
+          },
+          {
+            "offset": "0x1CF",
+            "previous": 0,
+            "current": 128
+          }
+        ],
+        "return_events_match_native_ab_to_bd": true,
+        "return_outcome_summary": {
+          "transferred": [
+            "names",
+            "resources",
+            "party",
+            "characters",
+            "inventory",
+            "progress",
+            "techs"
+          ],
+          "preserved": [
+            "progress"
+          ],
+          "blocked": [],
+          "preservation_posture": {
+            "source_absent": [],
+            "unresolved_mapping": [
+              "canonical.progress.story_state.events[0x14C]",
+              "canonical.progress.story_state.events[0x1EC]",
+              "canonical.progress.story_state.events[0x1EE]"
+            ],
+            "archive_exhausted": [],
+            "blocked_on_new_evidence": []
+          },
+          "resolution_status": "resolved",
+          "continuation_status": "unknown"
+        },
+        "return_preservation_posture_unchanged_from_ab": true,
+        "public_event_count": 66,
+        "public_events": [
+          {
+            "offset": "0x002",
+            "played": 2,
+            "native": 186,
+            "classification": "UNEXPLAINED",
+            "converted_start": 2,
+            "native_start": 2,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x003",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x004",
+            "played": 129,
+            "native": 93,
+            "classification": "UNEXPLAINED",
+            "converted_start": 129,
+            "native_start": 1,
+            "qualification": "unchanged source/native optional history category"
+          },
+          {
+            "offset": "0x005",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x006",
+            "played": 0,
+            "native": 95,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x007",
+            "played": 0,
+            "native": 249,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x008",
+            "played": 0,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x00A",
+            "played": 0,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "0x00B",
+            "played": 0,
+            "native": 14,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "0x00D",
+            "played": 0,
+            "native": 254,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x00E",
+            "played": 224,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 224,
+            "native_start": 224,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x00F",
+            "played": 128,
+            "native": 131,
+            "classification": "UNEXPLAINED",
+            "converted_start": 128,
+            "native_start": 128,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x010",
+            "played": 14,
+            "native": 15,
+            "classification": "UNEXPLAINED",
+            "converted_start": 14,
+            "native_start": 14,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x011",
+            "played": 7,
+            "native": 120,
+            "classification": "UNEXPLAINED",
+            "converted_start": 7,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x013",
+            "played": 24,
+            "native": 0,
+            "classification": "inherited independent-playthrough variance",
+            "converted_start": 24,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x014",
+            "played": 0,
+            "native": 224,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x015",
+            "played": 0,
+            "native": 70,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x016",
+            "played": 0,
+            "native": 224,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x017",
+            "played": 78,
+            "native": 67,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x018",
+            "played": 0,
+            "native": 9,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x01B",
+            "played": 1,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x01C",
+            "played": 0,
+            "native": 63,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x01E",
+            "played": 192,
+            "native": 248,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged prison pickups"
+          },
+          {
+            "offset": "0x050",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x051",
+            "played": 3,
+            "native": 2,
+            "classification": "UNEXPLAINED",
+            "converted_start": 3,
+            "native_start": 1,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x052",
+            "played": 5,
+            "native": 6,
+            "classification": "UNEXPLAINED",
+            "converted_start": 5,
+            "native_start": 5,
+            "qualification": "Optional native fair silver-point/doll detour omitted; same retained M18 route variance (5 versus0)."
+          },
+          {
+            "offset": "0x054",
+            "played": 14,
+            "native": 10,
+            "classification": "UNEXPLAINED",
+            "converted_start": 14,
+            "native_start": 13,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x055",
+            "played": 180,
+            "native": 132,
+            "classification": "inherited independent-playthrough variance",
+            "converted_start": 180,
+            "native_start": 132,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x058",
+            "played": 37,
+            "native": 5,
+            "classification": "inherited independent-playthrough variance",
+            "converted_start": 37,
+            "native_start": 5,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x05A",
+            "played": 0,
+            "native": 4,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x064",
+            "played": 4,
+            "native": 64,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x070",
+            "played": 32,
+            "native": 33,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x071",
+            "played": 41,
+            "native": 46,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x07A",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0A6",
+            "played": 5,
+            "native": 7,
+            "classification": "UNEXPLAINED",
+            "converted_start": 1,
+            "native_start": 1,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0AC",
+            "played": 126,
+            "native": 127,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0AD",
+            "played": 1,
+            "native": 33,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0AE",
+            "played": 44,
+            "native": 172,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0x0D5",
+            "played": 1,
+            "native": 5,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0D8",
+            "played": 0,
+            "native": 16,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0EC",
+            "played": 237,
+            "native": 239,
+            "classification": "UNEXPLAINED",
+            "converted_start": 97,
+            "native_start": 97,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0F4",
+            "played": 144,
+            "native": 212,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0F6",
+            "played": 0,
+            "native": 16,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0FE",
+            "played": 8,
+            "native": 150,
+            "classification": "UNEXPLAINED",
+            "converted_start": 8,
+            "native_start": 8,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x0FF",
+            "played": 150,
+            "native": 159,
+            "classification": "UNEXPLAINED",
+            "converted_start": 150,
+            "native_start": 150,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x142",
+            "played": 64,
+            "native": 65,
+            "classification": "UNEXPLAINED",
+            "converted_start": 64,
+            "native_start": 64,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x14C",
+            "played": 1,
+            "native": 6,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Native SNES portal-touch count1 versus DS2, exactly retained M18 BD; excluded from transport, original DS6C byte retained."
+          },
+          {
+            "offset": "0x160",
+            "played": 19,
+            "native": 83,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x166",
+            "played": 117,
+            "native": 12,
+            "classification": "UNEXPLAINED",
+            "converted_start": 117,
+            "native_start": 117,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x168",
+            "played": 39,
+            "native": 56,
+            "classification": "UNEXPLAINED",
+            "converted_start": 39,
+            "native_start": 39,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x16A",
+            "played": 12,
+            "native": 8,
+            "classification": "UNEXPLAINED",
+            "converted_start": 12,
+            "native_start": 12,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x190",
+            "played": 119,
+            "native": 71,
+            "classification": "UNEXPLAINED",
+            "converted_start": 119,
+            "native_start": 119,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x191",
+            "played": 205,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 205,
+            "native_start": 205,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x192",
+            "played": 24,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 24,
+            "native_start": 24,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x197",
+            "played": 0,
+            "native": 1,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x198",
+            "played": 31,
+            "native": 173,
+            "classification": "UNEXPLAINED",
+            "converted_start": 31,
+            "native_start": 31,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x199",
+            "played": 174,
+            "native": 190,
+            "classification": "UNEXPLAINED",
+            "converted_start": 174,
+            "native_start": 174,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x19A",
+            "played": 71,
+            "native": 199,
+            "classification": "UNEXPLAINED",
+            "converted_start": 71,
+            "native_start": 71,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x19B",
+            "played": 128,
+            "native": 200,
+            "classification": "UNEXPLAINED",
+            "converted_start": 128,
+            "native_start": 128,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x1A4",
+            "played": 0,
+            "native": 22,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x1A5",
+            "played": 0,
+            "native": 31,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Extra native DS initial Rubble encounter omitted; retained native SNES control and played SNES0 versus DS1; precise meaning inferred, not decoded."
+          },
+          {
+            "offset": "0x1AE",
+            "played": 183,
+            "native": 255,
+            "classification": "UNEXPLAINED",
+            "converted_start": 183,
+            "native_start": 183,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x1D0",
+            "played": 3,
+            "native": 19,
+            "classification": "UNEXPLAINED",
+            "converted_start": 3,
+            "native_start": 3,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x1D2",
+            "played": 0,
+            "native": 4,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x1D3",
+            "played": 0,
+            "native": 5,
+            "classification": "UNEXPLAINED",
+            "converted_start": 0,
+            "native_start": 0,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          },
+          {
+            "offset": "0x1F3",
+            "played": 16,
+            "native": 0,
+            "classification": "UNEXPLAINED",
+            "converted_start": 16,
+            "native_start": 16,
+            "qualification": "Independent public all-secrets history; played byte matches closer native DSBD."
+          }
+        ],
+        "matched_native_events": [
+          {
+            "offset": "004",
+            "played": 129,
+            "native": 149,
+            "classification": "unchanged source/native optional history category"
+          },
+          {
+            "offset": "00A",
+            "played": 0,
+            "native": 224,
+            "classification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "00B",
+            "played": 0,
+            "native": 8,
+            "classification": "unchanged optional castle chests"
+          },
+          {
+            "offset": "01E",
+            "played": 192,
+            "native": 0,
+            "classification": "unchanged prison pickups"
+          },
+          {
+            "offset": "01F",
+            "played": 67,
+            "native": 66,
+            "classification": "unchanged prison pickups"
+          },
+          {
+            "offset": "052",
+            "played": 5,
+            "native": 0,
+            "classification": "Optional native fair silver-point/doll detour omitted; same retained M18 route variance (5 versus0)."
+          },
+          {
+            "offset": "05E",
+            "played": 0,
+            "native": 1,
+            "classification": "Optional native fair silver-point/doll detour omitted; same retained M18 route variance (0 versus1)."
+          },
+          {
+            "offset": "0AD",
+            "played": 1,
+            "native": 209,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0AE",
+            "played": 44,
+            "native": 45,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "0D0",
+            "played": 1,
+            "native": 6,
+            "classification": "unchanged castle trap route"
+          },
+          {
+            "offset": "14C",
+            "played": 1,
+            "native": 2,
+            "classification": "Native SNES portal-touch count1 versus DS2, exactly retained M18 BD; excluded from transport, original DS6C byte retained."
+          },
+          {
+            "offset": "1A5",
+            "played": 0,
+            "native": 1,
+            "classification": "Extra native DS initial Rubble encounter omitted; retained native SNES control and played SNES0 versus DS1; precise meaning inferred, not decoded."
+          },
+          {
+            "offset": "1D1",
+            "played": 0,
+            "native": 16,
+            "classification": "unchanged known route residue"
+          }
+        ],
+        "native_shared_story": {
+          "locations": {
+            "played": [
+              [
+                404,
+                10,
+                23,
+                1
+              ],
+              [
+                256,
+                90,
+                42,
+                0
+              ],
+              [
+                404,
+                8,
+                11,
+                1
+              ]
+            ],
+            "native": [
+              [
+                404,
+                10,
+                23,
+                1
+              ],
+              [
+                256,
+                153,
+                255,
+                0
+              ],
+              [
+                404,
+                8,
+                11,
+                1
+              ]
+            ]
+          },
+          "location_qualification": "Primary/tertiary exact; secondary100(90,42,0) native SNES portal arithmetic versus DS100(153,255,0), exactly retained M18 BD control.",
+          "roster": {
+            "played": "000105818504030280",
+            "native": "000105818504020380"
+          },
+          "roster_qualification": "Active0,1,5 and availability membership exact; bench Lucca/Robo order is ordinary party preparation variance.",
+          "joined": {
+            "played": 252,
+            "native": 252
+          },
+          "keys": {
+            "played": [
+              [
+                20481,
+                7
+              ],
+              [
+                20482,
+                6
+              ],
+              [
+                20483,
+                2
+              ],
+              [
+                20484,
+                5
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20497,
+                1
+              ]
+            ],
+            "native": [
+              [
+                20481,
+                16
+              ],
+              [
+                20482,
+                6
+              ],
+              [
+                20483,
+                1
+              ],
+              [
+                20484,
+                5
+              ],
+              [
+                20486,
+                1
+              ],
+              [
+                20487,
+                1
+              ],
+              [
+                20488,
+                1
+              ],
+              [
+                20497,
+                1
+              ]
+            ]
+          },
+          "key_qualification": "Shared keys returned exactly, including RubyKnife1. Barter tokens7Petals/2Horns versus native16/1 are independent battle-drop history."
+        },
+        "return_scratch": [
+          {
+            "offset": "14C",
+            "original_ds6c": 0,
+            "returned": 0,
+            "native_bd": 2,
+            "classification": "Excluded/template-owned; retained original DS6C byte."
+          },
+          {
+            "offset": "1EC",
+            "original_ds6c": 0,
+            "returned": 0,
+            "native_bd": 0,
+            "classification": "Excluded/template-owned; retained original DS6C byte."
+          },
+          {
+            "offset": "1EE",
+            "original_ds6c": 33,
+            "returned": 33,
+            "native_bd": 1,
+            "classification": "Excluded/template-owned; retained original DS6C byte."
+          }
+        ],
+        "shared_character_names_nfkc_equal": true,
+        "unselected_slots_exact": {
+          "snes": true,
+          "ds_return": true
+        },
+        "unexplained": [],
+        "passed": true
+      }
+    ],
+    "latest_safety": {
+      "save": 56,
+      "counter": "B4",
+      "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-b4-pre-gaia.srm",
+      "sha256": "d30af0411381dee4f178a33200e47a7421ac057ce6c437dabd73437f7bc4ff37"
+    },
+    "operator_variance": "Magus3Revives; Mud fight LuccaKO/oneRevive; first MtWoe Gargoyle fight Crono+AylaKOs due screenshot parser choosing bottom instead of actual top window. No GameOver/reload retries. Multiple bounded controller pauses/tech-index corrections retained. Epoch default name restored through ordinary controller; names_exact true. No RAM/save edits or emulator states.",
+    "native_classification": "9F/AB residuals against same-counter nativeDS:004 source history;00A/00B optional castle chests;01E/01F prison pickups;AD/AE/D0 trap route;14C template-owned;1D1 known route residue. All ten residual values unchanged9F toAB. Public-reference additional event differences match same-counter nativeDS. AB return four progression bytes match retainedM18. No unexplained residuals.",
+    "golem": "Expected nonfatal plot loss; no item/reward/EXP/tech/roster delta; allHP1; rescue/exile naturally reachesAB.",
+    "converter_code_changed": false,
+    "sessions_stopped": true,
+    "t0_exit": 0,
+    "safety_and_checkpoint_saves": [
+      {
+        "counter": "8D",
+        "save_count": 46,
+        "label": "checkpoint-8d-magus",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-8d-magus.srm",
+        "sha256": "a03380439918a36cb2e3c601d1db455d36db5f3c1a5c04e5fc9f83b70761590b"
+      },
+      {
+        "counter": "8E",
+        "save_count": 47,
+        "label": "checkpoint-8e-laruba",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-8e-laruba.srm",
+        "sha256": "677b4dc154d23c7d2f8c2a6ae1b45cc0d1b978b785be1ff0d14bdff031053ab8"
+      },
+      {
+        "counter": "93",
+        "save_count": 48,
+        "label": "checkpoint-93-dactyl",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-93-dactyl.srm",
+        "sha256": "4710889447b09223a7ab6b5f47b5df4c2441f2e1e3d776a03c06e17ec40ac77d"
+      },
+      {
+        "counter": "98",
+        "save_count": 49,
+        "label": "checkpoint-98-pre-nizbel",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-98-pre-nizbel.srm",
+        "sha256": "48a4a1541394187889016d0214415b95e5ce6fbed736b7344a904ac7e843a682"
+      },
+      {
+        "counter": "98",
+        "save_count": 50,
+        "label": "checkpoint-98-nizbel2",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-98-nizbel2.srm",
+        "sha256": "315de3d62ebcaddb27f38f782a58cdcbf19e8d600b0acf39c052df4eb29bf3b5"
+      },
+      {
+        "counter": "99",
+        "save_count": 51,
+        "label": "checkpoint-99-blacktyranno",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-99-blacktyranno.srm",
+        "sha256": "110ffe3bc2543e635656bfc155e13c9478af38f8847c6c7675e33ed305b9f254"
+      },
+      {
+        "counter": "9F",
+        "save_count": 52,
+        "label": "checkpoint-9f",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s17/frozen/checkpoint-9f.srm",
+        "sha256": "d94f07fea9f7201fcd3269e0ec19f17d02a39d3da95bbf1a7258510d0bb83855"
+      },
+      {
+        "counter": "AB",
+        "save_count": 53,
+        "label": "checkpoint-ab",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s18/frozen/checkpoint-ab.srm",
+        "sha256": "f03d9605d1e40acc193cf54f516a32bb28080280eb47d9443966f1cade90ff20"
+      },
+      {
+        "counter": "AB",
+        "save_count": 54,
+        "label": "checkpoint-ab-krawlie",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-ab-krawlie.srm",
+        "sha256": "4cfaf73de5726c4fa9bc10bf4cde1158aa6cb87b4e9074136fdf8cf47f8637c9"
+      },
+      {
+        "counter": "B4",
+        "save_count": 55,
+        "label": "checkpoint-b4-mudimp",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-b4-mudimp.srm",
+        "sha256": "1a04fbb263fa6adaa782fd7c7e3e27a29c4df85f7135a99871b205da06ea7d4f"
+      },
+      {
+        "counter": "B4",
+        "save_count": 56,
+        "label": "checkpoint-b4-pre-gaia",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-b4-pre-gaia.srm",
+        "sha256": "d30af0411381dee4f178a33200e47a7421ac057ce6c437dabd73437f7bc4ff37"
+      },
+      {
+        "counter": "BB",
+        "save_count": 57,
+        "label": "checkpoint-bb-gaia",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-bb-gaia.srm",
+        "sha256": "3db4c046da8f7921e6f9c329ce02a73308a8f3c02eb675c31aefea6d316eadf2"
+      },
+      {
+        "counter": "BB",
+        "save_count": 58,
+        "label": "checkpoint-bb-pre-dalton",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-bb-pre-dalton.srm",
+        "sha256": "d1a57cc74e90d40e7aa84c87a49608365224da878b748d8bce14237500030cde"
+      },
+      {
+        "counter": "BD",
+        "save_count": 59,
+        "label": "checkpoint-bd",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-bd.srm",
+        "sha256": "f5a74bb24e134250d69bfa9834ba9f502e7e5116452595db2af0a0b1b5fdf0f3"
+      }
+    ],
+    "gaia": {
+      "result": "won in one live attempt; aftermath/save in progress",
+      "session": "s19",
+      "head_max_hp": 9500,
+      "arms_max_hp_each": 2000,
+      "party_end_levels": [
+        27,
+        27,
+        27
+      ],
+      "party_end_hp": [
+        337,
+        210,
+        158
+      ],
+      "party_end_mp": [
+        2,
+        12,
+        0
+      ],
+      "consumption": {
+        "mid_tonic": 14,
+        "ether": 7,
+        "revive": 4
+      },
+      "kos": {
+        "Crono": 1,
+        "Ayla": 3
+      },
+      "gameovers": 0,
+      "reload_retries": 0,
+      "rewards": {
+        "experience": 3000,
+        "tech_points": 30,
+        "gold": 3000
+      },
+      "controller_variance": "Retained dual-tech waiting and excessive healing priorities delayed attacks. Switched to verified LightningII/Cat/SpinCut singles; revived/healed within the same attempt, applied Haste to all three, and finished the head after the final arm regeneration. All bounded/interrupt logs retained.",
+      "post_state": "local-data/runtime-probe/audit-20261115/play-long-snes/r6-gaia-post-state.json",
+      "safety_save": {
+        "counter": "BB",
+        "save_count": 57,
+        "sha256": "3db4c046da8f7921e6f9c329ce02a73308a8f3c02eb675c31aefea6d316eadf2",
+        "path": "local-data/runtime-probe/audit-20261115/play-long-snes/s19/frozen/checkpoint-bb-gaia.srm"
+      }
+    },
+    "post_gaia_preparation": {
+      "bought": {
+        "ether": 10,
+        "shelter": 3,
+        "revive": 5
+      },
+      "gold_spent": 9450,
+      "gold_remaining": 6134,
+      "stock": {
+        "ether": 17,
+        "mid_tonic": 56,
+        "revive": 10,
+        "shelter": 10
+      },
+      "inn_active_full_hp_mp": true,
+      "active_levels": [
+        27,
+        27,
+        27
+      ]
+    },
+    "unselected_slots_exact": {
+      "snes": true,
+      "ds_return": true
+    },
+    "unexplained_differences": [],
+    "final_party": [
+      {
+        "id": 0,
+        "level": 27,
+        "hp": 478,
+        "max_hp": 478,
+        "mp": 60,
+        "max_mp": 60,
+        "single_count": 5,
+        "next_tp": 75
+      },
+      {
+        "id": 1,
+        "level": 27,
+        "hp": 412,
+        "max_hp": 412,
+        "mp": 64,
+        "max_mp": 64,
+        "single_count": 6,
+        "next_tp": 402
+      },
+      {
+        "id": 5,
+        "level": 27,
+        "hp": 486,
+        "max_hp": 486,
+        "mp": 56,
+        "max_mp": 56,
+        "single_count": 4,
+        "next_tp": 238
+      }
+    ],
+    "final_inventory": {
+      "0xbd": 29,
+      "0xbe": 56,
+      "0xbf": 0,
+      "0xc0": 17,
+      "0xc1": 0,
+      "0xc2": 0,
+      "0xc6": 87,
+      "0xc7": 10,
+      "0xc8": 9
+    },
+    "final_gold": 8634,
+    "battle_variance": "Magus used3Revives. Mud Beasts: one Lucca KO/revival. First MtWoe Gargoyles: Crono/Ayla KOs during wrong-window pixel detection; rested at the next point. Gaia: Crono1/Ayla3 KOs,4Revives,14MidTonics/7Ethers; all revived and alive at victory in the same attempt. Dalton: no KOs/items. Golem is an expected nonfatal plot loss, not a GameOver.",
+    "controller_limitations": "Initialization/late-wave helper messages were checked against live battle state. Bright-map menu detection needed the observed top window. Incorrect tech selections were cancelled by ID guards. Gaia dual-ready waiting and excessive healing delayed attacks; verified singles and a head-finishing policy completed it. RubyKnife alignment and one Algetty dash route needed retained ordinary-walking fallbacks. Interrupted-step transients/logs retained; no RAM/save edits.",
+    "native_comparison": "At9F/AB, ten raw native-DS residuals share unchanged source/castle/history/template/route categories. BD adds only the retained optional native fair detour052/05E and omitted Rubble1A5; 0x14C raw portal count uses the known platform/template category. All eleven AB-to-BD transported changes match native progression. BD secondary100 coordinates match native SNES rather than native DS. Bench order and barter drops are ordinary player variance. BD raw reload stays false for native-proven tertiary8,11->10,23 only; nine other regions exact. CLI continuation remains unknown and its three template-owned preservation obligations14C/1EC/1EE are unchanged fromAB.",
+    "dalton": {
+      "single_live_attempt": true,
+      "kos": 0,
+      "items_used": 0,
+      "cure_casts": 11,
+      "haste_casts": 2,
+      "falcon_hits": 7,
+      "experience_reward": 1000,
+      "tech_points_reward": 30,
+      "gold_reward": 2500,
+      "after_boss_shelter": 1
+    },
+    "t0_log": "local-data/runtime-probe/audit-20261115/play-long-snes/t0-relay6.log",
+    "with_private_passed": 4631,
+    "with_private_skipped": 5,
+    "without_private_passed": 3322,
+    "without_private_skipped": 1314,
+    "coverage_both": "100%",
+    "scoped_leak_scan_exit": 0,
+    "scoped_leak_scan": "Current read-only scanner against copies of the three evidence files; old worktree has no scripts/leak_scan.py.",
+    "payload_ignore_verified": true
   }
 }

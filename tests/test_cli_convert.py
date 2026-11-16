@@ -2,14 +2,13 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
-from contextlib import suppress
 from pathlib import Path
 
 import pytest
 
 import saveconv.cli as cli_module
 from games.chrono_trigger.synthetic import ds_slot, initialize_save, snes_slot
-from saveconv.cli import build_parser, main
+from saveconv.cli import main
 from saveconv.games.chrono_trigger.adapters.ds import (
     CONSUMABLES_OFFSET,
     EPOCH_NAME_OFFSET,
@@ -201,7 +200,7 @@ def _write_ds_v2_inventory_fixture(path: Path) -> None:
         target_slot, base_offset=CONSUMABLES_OFFSET, index=0, ds_id=0x4001, count=3
     )
     _set_ds_inventory_entry(
-        target_slot, base_offset=CONSUMABLES_OFFSET, index=1, ds_id=0x4090, count=1
+        target_slot, base_offset=CONSUMABLES_OFFSET, index=1, ds_id=0x4020, count=1
     )
     _set_ds_inventory_entry(
         target_slot, base_offset=KEY_ITEMS_OFFSET, index=0, ds_id=0x5001, count=1
@@ -211,23 +210,6 @@ def _write_ds_v2_inventory_fixture(path: Path) -> None:
     for slot_index in range(3):
         out = write_ds_slot_checksum(out, slot_index)
     path.write_bytes(out)
-
-
-def test_snes_to_ds_help_advertises_resolution_flags(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    parser = build_parser()
-
-    with suppress(SystemExit):
-        parser.parse_args(["snes-to-ds", "--help"])
-
-    help_text = capsys.readouterr().out
-    assert "--policy" in help_text
-    assert "--decision" in help_text
-    assert "--decisions-file" in help_text
-    assert "--target-profile" in help_text
-    assert "--template-raw" in help_text
-    assert "--template-dsv" in help_text
 
 
 def test_main_snes_to_ds_converts_raw_template_and_writes_report(
@@ -244,20 +226,16 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -266,7 +244,7 @@ def test_main_snes_to_ds_converts_raw_template_and_writes_report(
 
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
     assert report["meta"]["source_slot"] == 0
     assert report["meta"]["target_slot"] == 1
@@ -295,16 +273,12 @@ def test_main_snes_to_ds_defaults_to_dsv_output_for_dsv_template(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -319,192 +293,6 @@ def test_main_snes_to_ds_defaults_to_dsv_output_for_dsv_template(
     assert converted.canonical["resources"]["gold"] == 654321
 
 
-def test_main_snes_to_ds_dry_run_prints_plan_json(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--dry-run",
-                "--print-plan",
-            ]
-        )
-        == 0
-    )
-
-    captured = capsys.readouterr()
-    payload = json.loads(captured.out)
-    assert payload["meta"]["source_slot"] == 0
-    assert payload["meta"]["target_slot"] == 1
-    assert payload["meta"]["target_profile"] == "chrono_trigger.ds.default"
-    assert set(payload["owned_field_groups"]) == {
-        "names", "party", "resources", "characters", "inventory", "options", "progress"
-    }
-    assert any(
-        write["field"] == "canonical.characters.Crono.level" for write in payload["writes"]
-    )
-    assert any(write["field"] == "canonical.progress.timer" for write in payload["writes"])
-    assert any(write["field"] == "canonical.party.active[2]" for write in payload["writes"])
-    assert (
-        "Preview: names, gold and save counts, party, character stats, inventory, "
-        "play time, battle and message settings, techniques."
-    ) in captured.err
-
-
-def test_main_snes_to_ds_dry_run_supports_player_state_profile(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    report_path = tmp_path / "report.json"
-    _write_snes_v2_inventory_fixture(snes_path)
-    _write_ds_v2_inventory_fixture(ds_template_path)
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--dry-run",
-                "--print-plan",
-                "--json-report",
-                str(report_path),
-            ]
-        )
-        == 0
-    )
-
-    captured = capsys.readouterr()
-    payload = json.loads(captured.out)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
-    assert payload["meta"]["target_profile"] == "chrono_trigger.ds.default"
-    assert "inventory" in payload["owned_field_groups"]
-    assert report["template_compatibility"]["classification"] == "risky"
-    assert report["template_band_validation"] is None
-    assert report["outcome_summary"]["continuation_status"] == "risky"
-    assert any(
-        write["field"] == "canonical.inventory.consumable[0].count" for write in payload["writes"]
-    )
-    assert not any(".key_item[" in write["field"] for write in payload["writes"])
-    assert any(
-        feature["field"] == "canonical.inventory.key_item"
-        for feature in report["preserved_target_features"]
-    )
-    assert "Preview: names, gold and save counts, party, character stats" in captured.err
-
-
-def test_main_snes_to_ds_dry_run_can_write_report_file(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    report_path = tmp_path / "report.json"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--dry-run",
-                "--print-plan",
-                "--json-report",
-                str(report_path),
-            ]
-        )
-        == 0
-    )
-
-    payload = json.loads(capsys.readouterr().out)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
-    assert payload["meta"]["target_slot"] == 1
-    assert report["meta"]["target_slot"] == 1
-    assert report["meta"]["target_format"] == "ds-raw"
-    assert report["outcome_summary"]["transferred"] == [
-        "names", "resources", "party", "characters", "inventory", "progress", "options", "techs",
-    ]
-
-
-def test_main_snes_to_ds_dry_run_report_tracks_forced_dsv_output_format(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    report_path = tmp_path / "report.json"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--dry-run",
-                "--print-plan",
-                "--output-dsv",
-                "--json-report",
-                str(report_path),
-            ]
-        )
-        == 0
-    )
-
-    payload = json.loads(capsys.readouterr().out)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
-    assert payload["meta"]["target_format"] == "ds-raw"
-    assert report["meta"]["target_format"] == "ds-dsv"
-
-
 def test_main_snes_to_ds_defaults_output_path(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
@@ -517,16 +305,12 @@ def test_main_snes_to_ds_defaults_output_path(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
             ]
         )
@@ -551,20 +335,17 @@ def test_main_snes_to_ds_can_force_raw_output_from_dsv_template(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--output-raw",
+                "--out-format",
+                "raw",
             ]
         )
         == 0
@@ -588,22 +369,17 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
-                "--target-profile",
-                "chrono_trigger.ds.default",
+                "--keep-destination-story",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -613,23 +389,14 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     captured = capsys.readouterr()
     assert captured.out.strip() == str(out_path)
     converted = DsSaveAdapter().extract_ir(DsSaveAdapter().parse(out_path.read_bytes()), 1)
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["target_profile"] == "chrono_trigger.ds.default"
-    assert report["outcome_summary"]["resolution_status"] == "resolved"
     assert report["outcome_summary"]["continuation_status"] == "risky"
-    assert (
-        "canonical.inventory.consumable[0x4090]"
-        in report["outcome_summary"]["preservation_posture"]["source_absent"]
-    )
-    assert (
-        "canonical.inventory.consumable[0x4090]"
-        not in report["outcome_summary"]["preservation_posture"]["unresolved_mapping"]
-    )
-    assert converted.canonical["inventory"]["native_items"][:4] == [
-        {"category": "weapon", "ds_id": 0x0005, "count": 2},
+    assert converted.canonical["inventory"]["native_items"] == [
         {"category": "weapon", "ds_id": 0x0001, "count": 1},
         {"category": "consumable", "ds_id": 0x4001, "count": 10},
-        {"category": "consumable", "ds_id": 0x4090, "count": 1},
+        {"category": "consumable", "ds_id": 0x4020, "count": 1},
+        {"category": "key_item", "ds_id": 0x5001, "count": 1},
     ]
     assert any(
         feature["field"] == "canonical.inventory.key_item"
@@ -637,7 +404,7 @@ def test_main_snes_to_ds_default_profile_writes_inventory(
     )
     assert (
         "Kept from the destination:" in captured.err
-        and "Moved: names, gold and save counts, party, character stats" in captured.err
+        and "Moved: names, gold and save counts, character stats" in captured.err
     )
 
 
@@ -655,21 +422,18 @@ def test_main_snes_to_ds_can_force_dsv_output_from_raw_template(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--output-dsv",
-                "--json-report",
+                "--out-format",
+                "dsv",
+                "--report",
                 str(report_path),
             ]
         )
@@ -678,7 +442,7 @@ def test_main_snes_to_ds_can_force_dsv_output_from_raw_template(
 
     assert capsys.readouterr().out.strip() == str(out_path)
     assert out_path.read_bytes().endswith(b"|-DESMUME SAVE-|")
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     assert report["meta"]["target_format"] == "ds-dsv"
     assert report["byte_diff_summary"]["comparison_space"] == "artifact"
     assert report["byte_diff_summary"]["before_size"] == MIN_FILE_SIZE
@@ -710,16 +474,12 @@ def test_main_snes_to_ds_rejects_structured_invalid_footer_tail_for_sav_path(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -727,87 +487,7 @@ def test_main_snes_to_ds_rejects_structured_invalid_footer_tail_for_sav_path(
         )
         == 2
     )
-    assert "ambiguous DS template" in capsys.readouterr().err
-
-
-def test_main_snes_to_ds_rejects_invalid_dsv_cookie_tail_with_dsv_hint(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    out_path = tmp_path / "result.sav"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-    ds_template_path.write_bytes(ds_template_path.read_bytes() + b"\xaa|-DESMUME SAVE-|")
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--template-dsv",
-                "--out",
-                str(out_path),
-            ]
-        )
-        == 2
-    )
-    assert "malformed DeSmuME .dsv template" in capsys.readouterr().err
-
-
-def test_main_snes_to_ds_treats_structured_invalid_footer_tail_as_raw_with_hint(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    out_path = tmp_path / "result.sav"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-    ds_template_path.write_bytes(
-        ds_template_path.read_bytes()
-        + build_dsv_footer_bytes(
-            actually_written_size=MIN_FILE_SIZE,
-            padded_size=0xFFFFFFFF,
-            save_type=7,
-            address_size=2,
-            save_size=65536,
-            version_number=0,
-        )
-    )
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--template-raw",
-                "--out",
-                str(out_path),
-            ]
-        )
-        == 0
-    )
-    assert capsys.readouterr().out.strip() == str(out_path)
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path(
@@ -828,16 +508,12 @@ def test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -845,7 +521,7 @@ def test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path(
         )
         == 2
     )
-    assert "ambiguous DS template" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_zero_padded_size_dsv_for_dsv_path(
@@ -866,16 +542,12 @@ def test_main_snes_to_ds_rejects_zero_padded_size_dsv_for_dsv_path(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -883,46 +555,7 @@ def test_main_snes_to_ds_rejects_zero_padded_size_dsv_for_dsv_path(
         )
         == 2
     )
-    assert "ambiguous DS template" in capsys.readouterr().err
-
-
-def test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path_with_hint(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.dsv"
-    out_path = tmp_path / "result.dsv"
-    _write_snes_fixture(snes_path)
-    raw_template = tmp_path / "template.sav"
-    _write_ds_raw_fixture(raw_template)
-    ds_template_path.write_bytes(DsDsvAdapter().wrap(raw_template.read_bytes()))
-    malformed = bytearray(ds_template_path.read_bytes())
-    malformed[-36:-32] = (0xFFFFFFFF).to_bytes(4, "little")
-    ds_template_path.write_bytes(bytes(malformed))
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--template-dsv",
-                "--out",
-                str(out_path),
-            ]
-        )
-        == 2
-    )
-    assert "malformed DeSmuME .dsv template" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_malformed_dsv_renamed_to_sav_path(
@@ -943,16 +576,12 @@ def test_main_snes_to_ds_rejects_malformed_dsv_renamed_to_sav_path(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -960,7 +589,7 @@ def test_main_snes_to_ds_rejects_malformed_dsv_renamed_to_sav_path(
         )
         == 2
     )
-    assert "ambiguous DS template" in capsys.readouterr().err
+    assert "does not contain a recognized Chrono Trigger save record" in capsys.readouterr().err
 
 
 def test_main_snes_to_ds_rejects_output_and_report_path_collisions(
@@ -976,20 +605,16 @@ def test_main_snes_to_ds_rejects_output_and_report_path_collisions(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(shared_path),
-                "--json-report",
+                "--report",
                 str(shared_path),
             ]
         )
@@ -1011,60 +636,17 @@ def test_main_snes_to_ds_rejects_report_path_that_matches_input(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(ds_template_path),
-            ]
-        )
-        == 2
-    )
-    assert "must not reuse the same path" in capsys.readouterr().err
-
-
-def test_main_snes_to_ds_rejects_decisions_file_path_collision(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    decisions_path = tmp_path / "decisions.json"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-    decisions_path.write_text(
-        json.dumps({"applied_decisions": []}) + "\n",
-        encoding="utf-8",
-    )
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--out",
-                str(decisions_path),
-                "--decisions-file",
-                str(decisions_path),
             ]
         )
         == 2
@@ -1086,16 +668,12 @@ def test_main_snes_to_ds_rejects_hard_link_alias_collision(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(snes_alias_path),
@@ -1125,16 +703,12 @@ def test_main_snes_to_ds_ignores_samefile_oserror_during_collision_check(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -1156,16 +730,12 @@ def test_main_snes_to_ds_returns_error_for_invalid_input(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(tmp_path / "missing.srm"),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -1189,16 +759,12 @@ def test_main_snes_to_ds_returns_error_for_output_write_failure(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
@@ -1239,21 +805,17 @@ def test_main_snes_to_ds_rolls_back_output_when_report_commit_fails(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1286,20 +848,16 @@ def test_main_snes_to_ds_cleans_up_temp_files_after_internal_stage_failure(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
-                "--dry-run",
-                "--print-plan",
-                "--json-report",
+                "--out",
+                str(tmp_path / "out.sav"),
+                "--report",
                 str(report_path),
             ]
         )
@@ -1340,20 +898,16 @@ def test_main_snes_to_ds_cleans_up_partial_temp_files_when_second_stage_fails(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1399,21 +953,17 @@ def test_main_snes_to_ds_restores_remaining_backups_when_one_backup_is_missing(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1452,21 +1002,17 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_fails(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1514,21 +1060,17 @@ def test_main_snes_to_ds_restores_existing_targets_when_second_backup_allocation
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1581,21 +1123,17 @@ def test_main_snes_to_ds_preserves_backup_files_when_restore_fails(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1645,21 +1183,17 @@ def test_main_snes_to_ds_reports_output_unlink_failure_during_rollback(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1710,21 +1244,17 @@ def test_main_snes_to_ds_ignores_output_unlink_failure_when_backup_restore_succe
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1770,21 +1300,17 @@ def test_main_snes_to_ds_preserves_backup_files_when_backup_rollback_fails(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--force",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--force",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
                 "--out",
                 str(out_path),
-                "--json-report",
+                "--report",
                 str(report_path),
             ]
         )
@@ -1796,51 +1322,6 @@ def test_main_snes_to_ds_preserves_backup_files_when_backup_rollback_fails(
     assert not out_path.exists()
     backup_files = tuple(path for path in tmp_path.iterdir() if path.name.endswith(".bak"))
     assert backup_files
-
-
-def test_main_snes_to_ds_dry_run_report_failure_emits_no_stdout(
-    tmp_path: Path,
-    capsys: pytest.CaptureFixture[str],
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    snes_path = tmp_path / "source.srm"
-    ds_template_path = tmp_path / "template.sav"
-    report_path = tmp_path / "report.json"
-    _write_snes_fixture(snes_path)
-    _write_ds_raw_fixture(ds_template_path)
-
-    def broken_fdopen(file_descriptor: int, mode: str):  # type: ignore[no-untyped-def]
-        cli_module.os.close(file_descriptor)
-        raise OSError("simulated dry-run report failure")
-
-    monkeypatch.setattr("saveconv.cli.os.fdopen", broken_fdopen)
-
-    assert (
-        main(
-            [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
-                str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
-                str(ds_template_path),
-                "--ds-slot",
-                "2",
-                "--dry-run",
-                "--print-plan",
-                "--json-report",
-                str(report_path),
-            ]
-        )
-        == 2
-    )
-
-    captured = capsys.readouterr()
-    assert captured.out == ""
-    assert "simulated dry-run report failure" in captured.err
 
 
 def test_main_snes_to_ds_dry_run_returns_error_for_invalid_template(
@@ -1858,19 +1339,14 @@ def test_main_snes_to_ds_dry_run_returns_error_for_invalid_template(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--target-profile",
-                "chrono_trigger.ds.default",
-                "--snes",
                 str(snes_path),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(ds_template_path),
-                "--ds-slot",
+                "--keep-destination-story",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "2",
-                "--dry-run",
-                "--print-plan",
+                "--preview",
             ]
         )
         == 2

@@ -102,35 +102,31 @@ def test_cli_and_browser_warn_on_selected_input(
         source = _name(source, value)
     else:
         target = _name(target, value)
-    src, dst = source_fmt.removesuffix("-raw"), target_fmt.removesuffix("-raw")
     source_path, target_path = tmp_path / "source", tmp_path / "target"
     source_path.write_bytes(source.raw)
     target_path.write_bytes(target.raw)
     report_path, output_path = tmp_path / "report.json", tmp_path / "continued"
     args = [
-        f"{src}-to-{dst}",
-        f"--{src}",
         str(source_path),
-        f"--{src}-slot",
-        "1",
-        f"--{dst}-template",
         str(target_path),
-        f"--{dst}-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
-        "--target-profile",
-        f"chrono_trigger.{dst}.default",
+        "--keep-destination-story",
         "--snes-version",
         "usa",
-        "--json-report",
+        "--report",
         str(report_path),
         "--out",
         str(output_path),
     ]
     assert main(args) == 0
-    assert f"{role} slot {1 if role == 'source' else 3}:" in capsys.readouterr().err
-    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert "names outside the validated text formats" in capsys.readouterr().err
+    report = json.loads(report_path.read_text(encoding="utf-8"))["technical"]
     warnings = [w for w in report["warnings"] if w.startswith(VERSION_WARNING_PREFIX)]
     assert len(warnings) == 1
+    assert f"{role} slot {1 if role == 'source' else 3}:" in warnings[0]
     result = web.convert(
         {"bytes": source.raw, "filename": "source", "slot": 1, "version": "usa"},
         {"bytes": target.raw, "filename": "target", "slot": 3, "version": "usa"},
@@ -143,10 +139,10 @@ def test_cli_and_browser_warn_on_selected_input(
     assert "USA" in entry["text"] and role in entry["detail"]
     assert entry["kind"] == "version" and entry["role"] == role
     assert entry["platform"] == fmt.removesuffix("-raw")
-    assert bytes(cast(web.Artifact, result["output"])["bytes"]) == output_path.read_bytes()
-    # Dry-run emits the same warning and report without requiring an output path.
-    assert main([*args[:-2], "--dry-run", "--force"]) == 0
-    assert warnings[0] in capsys.readouterr().err
+    assert bytes(cast(web.Artifact, result["outputArtifact"])["bytes"]) == output_path.read_bytes()
+    # Preview emits the same warning without writing files.
+    assert main([*args[:-2], "--preview", "--force"]) == 0
+    assert "names outside the validated text formats" in capsys.readouterr().err
 
 
 def test_corpus_has_no_version_warning() -> None:
@@ -174,19 +170,15 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     fmt, other = "snes-raw", "ds-raw"
     source = _name(save(fmt, 0), b"\x80")
     target = save(other, 0)
-    src, dst = fmt.removesuffix("-raw"), other.removesuffix("-raw")
     source_path, target_path, output = tmp_path / "source", tmp_path / "target", tmp_path / "out"
     source_path.write_bytes(source.raw)
     target_path.write_bytes(target.raw)
     args = [
-        f"{src}-to-{dst}",
-        f"--{src}",
         str(source_path),
-        f"--{src}-slot",
-        "1",
-        f"--{dst}-template",
         str(target_path),
-        f"--{dst}-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "1",
     ]
     args += ["--snes-version", "usa"]
@@ -196,7 +188,7 @@ def test_existing_campaign_refusal_keeps_the_version_clue(
     assert "--target-profile" not in stderr
     assert not output.exists()
     report = tmp_path / "report.json"
-    assert main([*args, "--dry-run", "--json-report", str(report)]) == 2
+    assert main([*args, "--preview", "--report", str(report)]) == 2
     assert not report.exists()
 
 
@@ -221,23 +213,22 @@ def test_wrong_destination_version_cli_refuses_without_output_and_reports_dry_ru
     target_path.write_bytes(target.raw)
     output, report = tmp_path / "out", tmp_path / "report.json"
     args = [
-        "ds-to-snes",
-        "--ds",
         str(source_path),
-        "--ds-slot",
-        "1",
-        "--snes-template",
         str(target_path),
-        "--snes-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
         "--snes-version",
         "usa",
-        "--json-report",
+        "--report",
         str(report),
     ]
     assert main([*args, "--out", str(output)]) == 2
     assert "Choose --snes-version japan" in capsys.readouterr().err
     assert not output.exists()
-    assert main([*args, "--dry-run"]) == 2
-    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "error"
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
+    report.unlink()
+    assert main([*args, "--preview"]) == 2
+    assert not report.exists()
     assert target_path.read_bytes() == target.raw

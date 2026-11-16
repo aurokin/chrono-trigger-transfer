@@ -3,8 +3,12 @@
 from types import SimpleNamespace
 from typing import cast
 
-from saveconv import cli_player
+import pytest
+
+from saveconv import cli_player, player_summary
 from saveconv.core.plans.report import ConversionReport
+from saveconv.player_refusals import classify_refusal
+from saveconv.player_result import refused_result
 
 
 def _report(losses: list[tuple[str, str]], target_format: str, profile: str) -> ConversionReport:
@@ -34,17 +38,17 @@ def test_item_losses_are_one_line_with_names_and_history_reads_as_written() -> N
         "chrono_trigger.snes.campaign",
     )
 
-    lines = cli_player._loss_lines(report)  # pyright: ignore[reportPrivateUsage]
+    lines = player_summary.loss_lines(report)  # pyright: ignore[reportPrivateUsage]
 
     assert len(lines) == 4
     assert lines[0].endswith("Items: " + ", ".join(f"Item {n}" for n in range(12)) + " and 2 more.")
-    assert lines[1] == "Loss: DS records: bestiary unavailable on SNES."
-    assert lines[2].endswith("(DS save count stops at 99)")
-    assert lines[3].endswith("(2 values; details are in the report)")
+    assert lines[1] == "Loss: DS records stay on DS; the restoration file brings them back."
+    assert lines[2] == "Loss: The save count was limited to the destination game's maximum."
+    assert lines[3] == "Loss: Names that cannot be represented were kept from the destination."
 
 
 def test_destination_line_names_ds_content_only_when_it_is_inherited() -> None:
-    kept = cli_player._kept_line  # pyright: ignore[reportPrivateUsage]
+    kept = player_summary.kept_line  # pyright: ignore[reportPrivateUsage]
     forward = _report([], "ds-raw", "chrono_trigger.ds.campaign")
 
     assert "DS-only content" in kept(forward, False)
@@ -83,9 +87,39 @@ def test_deliberately_kept_techniques_and_keys_are_not_cli_losses() -> None:
                 "key items follow preserved DS template story state",
             ),
             ("canonical.party.active", "party membership retained"),
+            (
+                "canonical.inventory.key_item[0x5002]",
+                "key items follow preserved SNES template story state",
+            ),
         ],
         "ds-raw",
         "chrono_trigger.ds.default",
     )
-    lines = cli_player._loss_lines(report)  # pyright: ignore[reportPrivateUsage]
-    assert len(lines) == 3 and all(line.startswith("Kept:") for line in lines)
+    lines = player_summary.loss_lines(report)  # pyright: ignore[reportPrivateUsage]
+    assert lines == []
+
+
+@pytest.mark.parametrize(
+    ("detail", "kind"),
+    [
+        ("selected SNES source slot 1 is empty/unused", "empty_slot"),
+        ("checksum mismatch", "invalid_slot"),
+        ("The item bag in this save is damaged: 9 entries", "damaged_bag"),
+        ("save point required", "save_point"),
+        ("unsupported story counter", "story_position"),
+        ("invalid marker", "save_record"),
+        ("malformed wrapper", "wrapper"),
+        ("Choose different platforms", "same_platform"),
+        ("output already exists", "output_exists"),
+        ("Steam gate refused", "steam_gate"),
+        ("inconsistent tech data", "techniques"),
+        ("source names cannot be read", "version"),
+    ],
+)
+def test_refusal_protocol_keeps_action_and_diagnostics(detail: str, kind: str) -> None:
+    result = refused_result(detail)
+    assert result["status"] == "refused"
+    assert result["refusal"] == classify_refusal(detail)
+    assert classify_refusal(detail)["kind"] == kind
+    assert classify_refusal(detail)["nextStep"]
+    assert result["technical"] == {"detail": detail}

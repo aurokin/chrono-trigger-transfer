@@ -6,8 +6,8 @@ from dataclasses import dataclass, field, replace
 from typing import Literal, cast
 
 from saveconv.core.byte_diff import build_changed_ranges
-from saveconv.core.errors import PlanResolutionError, SaveconvError
-from saveconv.core.plans.conversion_plan import AppliedDecision, ConversionPlan, SidecarCapture
+from saveconv.core.errors import SaveconvError
+from saveconv.core.plans.conversion_plan import ConversionPlan, SidecarCapture
 from saveconv.core.plans.report import (
     ConversionReport,
     TargetTemplateCompatibilityBand,
@@ -16,7 +16,6 @@ from saveconv.core.plans.report import (
 )
 from saveconv.core.plans.resolve import resolve_conversion_plan
 from saveconv.core.policies.capability_profiles import CapabilityProfile, default_profiles
-from saveconv.core.policies.decisions import DecisionOverride
 from saveconv.core.policies.mismatch_policy import ConversionPolicy
 from saveconv.core.sidecars.document import SidecarStory, UnreadableSidecarStory
 from saveconv.games.chrono_trigger.adapters.ds import DsSaveAdapter, DsSaveFile
@@ -499,8 +498,6 @@ class SnesToDsDirection:
         target_slot: int,
         profile: CapabilityProfile,
         policy: ConversionPolicy,
-        supplied_decisions: tuple[AppliedDecision, ...] = (),
-        cli_overrides: tuple[DecisionOverride, ...] = (),
         output_wrapper: OutputWrapperMode = "match_input",
         dry_run: bool = False,
         unlock_new_game_plus: bool = False,
@@ -546,8 +543,8 @@ class SnesToDsDirection:
         resolved = resolve_conversion_plan(
             plan,
             policy=policy,
-            supplied_decisions=supplied_decisions,
-            cli_overrides=cli_overrides,
+
+
         )
         story = build_story_report(
             source_slot=source_slot_bytes,
@@ -572,11 +569,6 @@ class SnesToDsDirection:
                 ),
                 output_bytes=None,
                 output_format=output_format,
-            )
-        if resolved.decision_requests:
-            unresolved_ids = ", ".join(item.decision_id for item in resolved.decision_requests)
-            raise PlanResolutionError(
-                f"cannot execute unresolved conversion plan: {unresolved_ids}"
             )
         output_raw = self._writer.apply_plan(template.raw_bytes, resolved)
         if output_format == "ds-dsv":

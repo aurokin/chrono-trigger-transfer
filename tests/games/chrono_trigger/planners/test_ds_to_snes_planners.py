@@ -377,6 +377,7 @@ def test_reverse_inventory_replaces_shared_bag_preserves_keys_and_reports_losses
         {"category": "weapon", "ds_id": 0x0060, "count": 2},
         {"category": "key_item", "ds_id": 0x5001, "count": 1},
         {"category": "key_item", "ds_id": 0x5007, "count": 1},
+        {"category": "weapon", "ds_id": 0x00FF, "count": 1},
     ]
     target.canonical["inventory"]["native_items"] = [
         {"snes_id": 0x03, "count": 8},
@@ -390,7 +391,7 @@ def test_reverse_inventory_replaces_shared_bag_preserves_keys_and_reports_losses
     assert [values[i] for i in range(5)] == [0x02, 0xBD, 0xD6, 0xF0, 0]
     assert [values[0x100 + i] for i in range(5)] == [3, 99, 1, 5, 0]
     assert values[0xFF] == values[0x1FF] == 0
-    assert len(plan.losses) == 3
+    assert len(plan.losses) == 4
     # A DS-only weapon is reported and captured for the return trip.
     assert (plan.losses[0].field, plan.losses[0].source_value) == (
         "canonical.inventory.ds_only[0x0060]",
@@ -400,9 +401,11 @@ def test_reverse_inventory_replaces_shared_bag_preserves_keys_and_reports_losses
         ("canonical.inventory.ds_only[0x0060]", 2)
     ]
     assert plan.losses[1].written_value == 0
-    assert plan.losses[2].source_value == 110
-    assert plan.losses[2].written_value == 99
-    assert len(plan.issues) == 3
+    # An unknown ID has no confirmed restoration mapping, unlike the DS-only weapon.
+    assert "no confirmed SNES equivalent" in plan.losses[2].reason
+    assert plan.losses[3].source_value == 110
+    assert plan.losses[3].written_value == 99
+    assert len(plan.issues) == 4
     assert plan.preserved_target_features
 
 

@@ -327,3 +327,8 @@ and only modification times changed. User configuration, saves, cores and remaps
 were not touched. Earlier customization of a bundled file, if any, cannot be
 ruled out. The harness now sets `bundle_assets_extract_enable = "false"`. The
 harness-configured runs wrote nothing under that directory.
+
+Evidence inspection tools: `uv run python -m saveconv.research_cli --help`
+(inspection, snapshots, comparisons and fixture manifests). These are separate
+from the player conversion command. Runtime sessions continue to use
+`uv run python -m saveconv.games.chrono_trigger.runtime_cli`.

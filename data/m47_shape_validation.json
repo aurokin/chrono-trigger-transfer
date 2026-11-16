@@ -1,0 +1,932 @@
+{
+  "milestone": "M47",
+  "status": "in_progress",
+  "stage": "keep_story_inventory",
+  "old_to_new_surface": {
+    "cli_player.player_summary": "player_summary.build_player_summary",
+    "web._summary": "report.playerSummary",
+    "report.playerSummary": "report.technical.playerSummary; public fields at root",
+    "web.output bytes": "web.outputArtifact; web.output is metadata",
+    "web._refusal / cli_player.explain_failure": "player_refusals.classify_refusal",
+    "ct-convert convert SOURCE DESTINATION": "ct-convert SOURCE DESTINATION",
+    "--dry-run": "--preview (no files written)",
+    "--json-report": "--report",
+    "--sidecar-in": "--restoration-file",
+    "--sidecar off": "--no-restoration-file",
+    "*.saveconv.sidecar.json": "*.restoration.json (old names still read)",
+    "ct-convert snes-to-ds / ds-to-snes": "ct-convert SOURCE DESTINATION (detected direction)",
+    "--target-profile *.default": "--keep-destination-story",
+    "--sidecar required": "--strict",
+    "--output-raw / --output-dsv": "--out-format raw / dsv",
+    "--template-raw / --template-dsv": "removed; automatic wrapper detection"
+  },
+  "removed_machinery": [
+    "browser summary reconstruction",
+    "duplicate browser refusal classification",
+    "legacy SNES/DS command grammar and resolution flags",
+    "CLI policy name and decision input loaders",
+    "CLI input-wrapper override selector",
+    "preview report and printed-plan writes"
+  ],
+  "changed_freezes": [
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-ds-to-snes-lucca-native",
+      "profile": "chrono_trigger.snes.default",
+      "before_sha256": "cdd82e5ba5c31cbde1e756cc59196f90ebfefd57024e9d82ce7694c03d6d28e5",
+      "after_sha256": "bbbbff2118612c5f397e0d87bf100f05b2c80229a8989b903a68a6cd9958d98e",
+      "bag_offsets": [
+        0,
+        1,
+        2,
+        3,
+        258,
+        259
+      ],
+      "checksum_offsets": [
+        8176,
+        8177
+      ],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "1": 1,
+        "92": 1,
+        "189": 24
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-snes-to-ds-post-marle-native",
+      "profile": "chrono_trigger.ds.default",
+      "before_sha256": "dba3081efb939ba2357134e3af5b39752683c84fb0148fba0fc7a1aac92d9964",
+      "after_sha256": "b17335f769a383642d3615871cdffa807a137deab94d3abbe3fcc23b2233be57",
+      "bag_offsets": [
+        2868,
+        2870,
+        2872,
+        2874
+      ],
+      "checksum_offsets": [],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 1,
+        "199": 3,
+        "200": 1
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-ds-to-snes-post-marle-native",
+      "profile": "chrono_trigger.snes.default",
+      "before_sha256": "af1d8265ee47e39461029ca9825d3875bc78525ee92af208eaabab4e32eaba5b",
+      "after_sha256": "0337d0f6ff8f549229baaee9acf5e604556bcf4f96eedc942a63c37b25d6e993",
+      "bag_offsets": [
+        0,
+        1,
+        2,
+        3,
+        257,
+        258,
+        259
+      ],
+      "checksum_offsets": [
+        8176,
+        8177
+      ],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "1": 1,
+        "189": 4,
+        "199": 3
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-snes-to-ds-rescue-onto-pre-frog",
+      "profile": "chrono_trigger.ds.default",
+      "before_sha256": "438d918a54e93ede0d0ac59e2cb34f868fa140b378f18c4beaca16683e852588",
+      "after_sha256": "f150532f2bb7a26404b0f2b226585b4a085f6eb746d50025cd0129b7af0b6b58",
+      "bag_offsets": [
+        2628,
+        2632
+      ],
+      "checksum_offsets": [],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "31": 1,
+        "149": 1,
+        "151": 1,
+        "189": 7,
+        "198": 7,
+        "199": 2
+      }
+    },
+    {
+      "manifest": "default_profile_transport_cases.json",
+      "id": "default-ds-to-snes-rescue-onto-pre-frog",
+      "profile": "chrono_trigger.snes.default",
+      "before_sha256": "bcbb40abe0eb56e2ca09c41cbba8d0036f8108e009188ff94334a0f8c1cc6950",
+      "after_sha256": "7b2353c854b20ac112ba804a9b0760e1c49dfe0233174cd599cd5054c97aa775",
+      "bag_offsets": [
+        2561,
+        2562,
+        2563,
+        2564,
+        2817,
+        2818,
+        2819,
+        2820
+      ],
+      "checksum_offsets": [
+        8178,
+        8179
+      ],
+      "outside_bag_and_checksum": [],
+      "expected_ordinary_counts": {
+        "151": 1,
+        "189": 2,
+        "199": 2,
+        "200": 1
+      }
+    }
+  ],
+  "transcripts": [
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav",
+        "--preview"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nWrote a raw DS save to local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.restoration.json (keep it with the output)\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav. Use --force to replace it. The output already exists. Choose a fresh output path or use --force to replace it.\nSource slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav",
+        "--force"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nWrote a raw DS save to local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.restoration.json (keep it with the output)\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its DS-only content (Arena, Lost Sanctum, Extras), its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.srm"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.srm\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-return.srm.restoration.json (keep it with the output)\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nRestoration file used: local-data/runtime-probe/audit-20261115/shape/cli-b1-forward.sav.restoration.json; 1 values restored.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm",
+        "--preview"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nPreview: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm.restoration.json (keep it with the output)\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "error: Use a fresh output path; already exists: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm. Use --force to replace it. The output already exists. Choose a fresh output path or use --force to replace it.\nSource slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "local-data/runtime-probe/fair-history-20260927/snes-runtime/baseline.srm",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm",
+        "--force"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDetected direction: ds-to-snes.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm.restoration.json (keep it with the output)\nnote: Version check: destination slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nNo restoration file from an earlier conversion was found beside the source, so this is treated as a first trip. If this save came from the other version before, convert again with --restoration-file PATH.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    },
+    {
+      "arguments": [
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm",
+        "local-data/runtime-probe/fair-history-20260927/ds-runtime/native-pre-fair.sav",
+        "--out",
+        "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav"
+      ],
+      "exit": 0,
+      "stdout": "local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav\n",
+      "stderr": "Source slot 1 was chosen automatically.\nDestination slot 1 is replaced in the new copy.\nDS destination language: English; USA and Europe share the same name rules.\nDetected direction: snes-to-ds.\nWrote a raw DS save to local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav.\nRestoration file written: local-data/runtime-probe/audit-20261115/shape/cli-b1-return.sav.restoration.json (keep it with the output)\nnote: Version check: source slot 1: SNES name encoding defaults to USA, because a save file does not record its region. For a Japanese Super Famicom save, add --snes-version japan.\nMoved: names, gold and save counts, party, character stats, inventory, play time, battle and message settings, techniques, story and location.\nKept from the destination: its button layout and platform-only settings, its other save slots.\nRestoration file used: local-data/runtime-probe/audit-20261115/shape/cli-b1-reverse.srm.restoration.json; 8 values restored.\nLoad slot 1; check your party and inventory, then save and reload in game.\n"
+    }
+  ],
+  "release_check": {
+    "passed": true,
+    "complete": true,
+    "cases": 944,
+    "failed": 0,
+    "unavailable": 0,
+    "rerun": "shape/release-b1.json"
+  },
+  "sweep_comparison": {
+    "baseline": "shape/sweep-before.json",
+    "identical": true,
+    "entries": 212,
+    "converted": 209,
+    "refused": 3,
+    "return_state_mismatches": 0,
+    "rerun": "shape/sweep-b1.json"
+  },
+  "unverified": [
+    "old command/flag removal",
+    "Steam fold-in",
+    "keep-story exact inventory",
+    "remaining real-save command transcripts (versions, refusals, Steam)",
+    "Pyodide browser execution"
+  ],
+  "checks": {
+    "t0_log": "/tmp/shape-t0-b1-final-safe.txt",
+    "status": "passed",
+    "bridge_syntax": "node --check web/engine.js passed",
+    "t0_exit_code": 0,
+    "private_passed": 4316,
+    "private_skipped": 5,
+    "without_private_passed": 2923,
+    "without_private_skipped": 1398,
+    "coverage_percent": 100,
+    "focused_new_surface_tests_passed": 10
+  },
+  "wrapper_detection": {
+    "ds_unique_files": 70,
+    "not_dsv": 70,
+    "ambiguous": 0,
+    "wrapped_examples": "Synthetic wrapped saves exercise both directions and raw/dsv output overrides."
+  },
+  "transcript_path_basis": "Paths are shown relative to the main checkout; actual runs used absolute paths from the SHAPE worktree.",
+  "b2": {
+    "test_migration": {
+      "unit": "test function definitions; helper-dependent tests count as migrated",
+      "counts": {
+        "migrated": 79,
+        "deleted": 19,
+        "kept": 1262,
+        "new": 0
+      },
+      "migrated": [
+        "tests/games/chrono_trigger/test_snes_japanese.py::test_cli_and_browser_use_selected_slot_and_explicit_versions",
+        "tests/games/chrono_trigger/test_snes_japanese.py::test_omitted_version_warns_without_claiming_detection",
+        "tests/games/chrono_trigger/test_title_unlock.py::test_cli_unlock_paths",
+        "tests/games/chrono_trigger/test_title_unlock.py::test_cli_rejects_bad_destination_settings_without_output",
+        "tests/games/chrono_trigger/test_title_unlock.py::test_no_proof_still_converts_without_the_unlock",
+        "tests/test_cli.py::test_main_ds_to_snes_writes_output_and_report",
+        "tests/test_cli.py::test_main_ds_to_snes_dry_run_and_error_cases",
+        "tests/test_cli.py::test_main_ds_to_snes_returns_error_when_finalize_fails",
+        "tests/test_cli.py::test_empty_slot_refusal_names_role_slot_and_recovery",
+        "tests/test_cli.py::test_conversion_report_identifies_exact_input_and_output_artifacts",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_converts_raw_template_and_writes_report",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_defaults_to_dsv_output_for_dsv_template",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_defaults_output_path",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_can_force_raw_output_from_dsv_template",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_default_profile_writes_inventory",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_can_force_dsv_output_from_raw_template",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_structured_invalid_footer_tail_for_sav_path",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_zero_padded_size_dsv_for_dsv_path",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_malformed_dsv_renamed_to_sav_path",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_output_and_report_path_collisions",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_report_path_that_matches_input",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_hard_link_alias_collision",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_ignores_samefile_oserror_during_collision_check",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_returns_error_for_invalid_input",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_returns_error_for_output_write_failure",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rolls_back_output_when_report_commit_fails",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_cleans_up_temp_files_after_internal_stage_failure",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_cleans_up_partial_temp_files_when_second_stage_fails",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_restores_remaining_backups_when_one_backup_is_missing",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_restores_existing_targets_when_second_backup_fails",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_restores_existing_targets_when_second_backup_allocation_fails",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_preserves_backup_files_when_restore_fails",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_reports_output_unlink_failure_during_rollback",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_ignores_output_unlink_failure_when_backup_restore_succeeds",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_preserves_backup_files_when_backup_rollback_fails",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_dry_run_returns_error_for_invalid_template",
+        "tests/test_cli_player.py::test_detected_conversion_defaults_and_short_preview",
+        "tests/test_cli_player.py::test_existing_artifacts_are_preserved_until_force",
+        "tests/test_cli_player.py::test_defaults_require_unique_usable_slots_and_explicit_slots_still_work",
+        "tests/test_cli_player.py::test_selected_unusable_slot_gets_actionable_refusal",
+        "tests/test_cli_player.py::test_detected_command_rejects_unrecognized_files",
+        "tests/test_cli_player.py::test_same_platform_refuses",
+        "tests/test_cli_player.py::test_renamed_restoration_discovered_by_binding_and_ambiguity_is_not_guessed",
+        "tests/test_cli_player.py::test_omitted_japanese_encoding_is_selected_and_wrong_explicit_choice_refuses",
+        "tests/test_cli_player.py::test_explicit_reverse_rejects_malformed_dsv",
+        "tests/test_cli_player.py::test_ambiguous_ds_language_only_asks_for_version_when_kana_must_move",
+        "tests/test_cli_player.py::test_completed_source_announces_optional_title_unlock",
+        "tests/test_cli_player.py::test_field_save_off_a_save_point_names_the_next_step",
+        "tests/test_cli_player.py::test_campaign_refusal_reports_the_underlying_player_state_cause",
+        "tests/test_cli_sidecar.py::test_round_trip_writes_discovers_and_restores_sidecar",
+        "tests/test_cli_sidecar.py::test_written_sidecar_carries_the_story_baseline_and_the_return_reports_a_delta",
+        "tests/test_cli_sidecar.py::test_version_1_sidecar_restores_exactly_as_a_version_2_sidecar",
+        "tests/test_cli_sidecar.py::test_malformed_story_still_restores_fields_and_reports_an_unreadable_delta",
+        "tests/test_cli_sidecar.py::test_stale_sidecar_beside_an_overwritten_source_is_not_restored",
+        "tests/test_cli_sidecar.py::test_discovered_sidecar_for_another_slot_is_ignored_in_every_mode",
+        "tests/test_cli_sidecar.py::test_explicit_mismatched_sidecar_is_rejected",
+        "tests/test_cli_sidecar.py::test_unreadable_discovered_sidecar_is_ignored_unless_required",
+        "tests/test_cli_sidecar.py::test_off_mode_never_reads_or_writes_and_refuses_only_a_pairing_sidecar",
+        "tests/test_cli_sidecar.py::test_lossless_rewrite_supersedes_a_stale_output_sidecar",
+        "tests/test_cli_sidecar.py::test_report_may_not_alias_the_output_sidecar",
+        "tests/test_cli_sidecar.py::test_dsv_export_sidecar_restores_through_its_raw_contents",
+        "tests/test_cli_sidecar.py::test_abrupt_exit_keeps_previous_artifacts_and_allows_fresh_recovery",
+        "tests/test_cli_sidecar.py::test_malformed_discovered_payload_warns_or_refuses_by_mode",
+        "tests/test_corrupted_inputs.py::test_inspect_reports_or_refuses_damaged_saves",
+        "tests/test_corrupted_inputs.py::test_cli_refuses_truncated_or_oversized_inputs_without_a_traceback",
+        "tests/test_corrupted_inputs.py::test_cli_refuses_malformed_dsv_templates_without_a_traceback",
+        "tests/test_corrupted_inputs.py::test_cli_refuses_unreadable_json_inputs_without_a_traceback",
+        "tests/test_output_safety.py::test_conversion_rejects_aliases_between_absent_outputs",
+        "tests/test_output_safety.py::test_interrupted_conversion_restores_existing_output_and_report",
+        "tests/test_output_safety.py::test_interrupt_after_first_new_output_commit_removes_partial_outputs",
+        "tests/test_output_safety.py::test_second_interrupt_during_rollback_preserves_original_backups",
+        "tests/test_output_safety.py::test_conversion_refuses_a_directory_in_place_of_an_output_file",
+        "tests/test_version_identity.py::test_cli_and_browser_warn_on_selected_input",
+        "tests/test_version_identity.py::test_existing_campaign_refusal_keeps_the_version_clue",
+        "tests/test_version_identity.py::test_wrong_destination_version_cli_refuses_without_output_and_reports_dry_run",
+        "tests/test_web.py::test_convert_matches_cli_and_return_sidecar",
+        "tests/test_web.py::test_title_unlock_report_and_cli_parity",
+        "tests/test_web.py::test_wrong_destination_version_refuses_and_correct_choice_converts"
+      ],
+      "deleted": [
+        "tests/test_cli_convert.py::test_snes_to_ds_help_advertises_resolution_flags",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_dry_run_prints_plan_json",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_dry_run_supports_player_state_profile",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_dry_run_can_write_report_file",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_dry_run_report_tracks_forced_dsv_output_format",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_invalid_dsv_cookie_tail_with_dsv_hint",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_treats_structured_invalid_footer_tail_as_raw_with_hint",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_malformed_dsv_for_dsv_path_with_hint",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_rejects_decisions_file_path_collision",
+        "tests/test_cli_convert.py::test_main_snes_to_ds_dry_run_report_failure_emits_no_stdout",
+        "tests/test_cli_player.py::test_keep_story_alias_and_explicit_plan_json",
+        "tests/test_cli_player.py::test_old_command_wrong_role_names_the_right_command",
+        "tests/test_cli_policy.py::test_cli_resolution_helpers_parse_policy_and_decisions",
+        "tests/test_cli_policy.py::test_cli_resolution_helpers_use_permissive_and_default_paths",
+        "tests/test_cli_policy.py::test_build_parser_accepts_resolution_flags_on_real_cli_surface",
+        "tests/test_cli_policy.py::test_root_help_does_not_advertise_resolution_flags",
+        "tests/test_cli_policy.py::test_inspect_ds_raw_help_does_not_advertise_resolution_flags",
+        "tests/test_cli_policy.py::test_main_rejects_future_resolution_flags_on_current_cli_surface",
+        "tests/test_cli_sidecar.py::test_dry_run_reports_captures_without_writing_a_sidecar"
+      ]
+    },
+    "release": {
+      "passed": true,
+      "complete": true,
+      "cases": 944,
+      "changed_freezes": [],
+      "evidence": "shape/release-b2-final.json"
+    },
+    "corpus_sweep": {
+      "identical_json_to": "sweep-before.json",
+      "cases": 212,
+      "conversions": 209,
+      "malformed_bag_refusals": 3,
+      "return_differences": []
+    },
+    "retained_for_next_stage": [
+      "Steam subcommands and their existing flags",
+      "research/evidence CLI commands",
+      "core policy/decision/ambiguity machinery and direction API inputs",
+      "core/policies/decisions.py CLI parsing/bundle loaders no longer have a production CLI caller",
+      "core/plans/resolve.py override matching and interactive/ambiguity resolution remain reachable only through direction APIs or direct tests; audit in b3"
+    ],
+    "unverified": [
+      "built-wheel Pyodide execution",
+      "gameplay",
+      "new Steam integration",
+      "keep-story exact inventory change"
+    ],
+    "coverage_cleanup": [
+      "cli_player._version: empty/checksum exits superseded by selected-slot inspection",
+      "cli_player._validate_ds_source: duplicate wrapper validation superseded by inspection",
+      "cli_player.completion_hint: inspection-error fallback after both callers validate inputs",
+      "cli_player._ds_version: empty-slot defaults after validated slot selection",
+      "cli_identity.selected_identity_warnings: DS empty-slot bypass after input admission",
+      "cli_sidecar.sidecar_file: legacy-output-only branch; this writer now serves positional SNES/DS only"
+    ],
+    "t0": {
+      "exit_code": 0,
+      "log": "/tmp/shape-t0-b2-final.txt",
+      "private": {
+        "passed": 4279,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "no_private": {
+        "passed": 2886,
+        "skipped": 1398,
+        "coverage_percent": 100
+      }
+    }
+  },
+  "b3": {
+    "removed": [
+      "decision requests/applied decisions and report resolution status",
+      "CLI/file/policy overrides, interactive and fallback resolution",
+      "unused policy modes and assumption/clamp/truncate switches",
+      "decision bundle, resolution input and unused policy schemas",
+      "evidence dispatch from player command"
+    ],
+    "kept": {
+      "ConversionPolicy.on_lossy": "strict with restoration disabled refuses losses",
+      "ConversionPolicy.sidecar": "strict requires every lost field captured; off disables restoration IO",
+      "resolve_conversion_plan": "enforces those two loss checks before writes",
+      "capability profiles": "planner field ownership and conversion boundaries",
+      "issues/assumptions/losses/preserved features": "planner diagnostics, ownership and player summaries",
+      "wrapper/inventory ambiguity guards": "concrete format and bag safety checks, not policy decisions"
+    },
+    "research_entrypoint": "uv run python -m saveconv.research_cli",
+    "release": {
+      "cases": 944,
+      "passed": true,
+      "complete": true,
+      "freeze_changes": []
+    },
+    "sweep": {
+      "identical_to_baseline": true,
+      "rows": 212,
+      "conversions": 209,
+      "malformed_bag_refusals": 3
+    },
+    "t0": {
+      "exit": 0,
+      "log": "/tmp/shape-t0-b3-final.txt",
+      "private_passed": 4246,
+      "no_private_passed": 2853,
+      "coverage_percent": 100
+    }
+  },
+  "c": {
+    "removed": [
+      "ds-to-steam and steam-to-ds subcommands",
+      "legacy Steam --ds/--ds-template/--steam/--steam-template/--ds-slot/--steam-slot flags",
+      "legacy --dry-run/--json-report/--sidecar/--sidecar-in grammar",
+      "cli_parser module"
+    ],
+    "kept": [
+      "Steam admission gates and executable pin",
+      "manual-slot filename mapping and Resume exclusion",
+      "flat-folder companion preservation and original output-root guards",
+      "exact and played-return snapshot policies"
+    ],
+    "byte_parity": [
+      {
+        "case": "native",
+        "reverse": false,
+        "identical": true,
+        "sha256": "503908de000df11b8efd65cdc7a94b7a82427dd2d2fc1645d32c552b81e50102"
+      },
+      {
+        "case": "native",
+        "reverse": true,
+        "identical": true,
+        "sha256": "79305039da5d84145b2a4a66e4ed7272c12fbc034ea071352284118d566f64e3"
+      },
+      {
+        "case": "archive",
+        "reverse": false,
+        "identical": true,
+        "sha256": "76374c084dfc21581323226d65cbc941d5b4e7797cbbc4054fb4550541174343"
+      },
+      {
+        "case": "archive",
+        "reverse": true,
+        "identical": true,
+        "sha256": "e23cfa34f278248ea5e465d8402882a18a451a1642c2072c7cdd478cafaeedd2"
+      }
+    ],
+    "release": {
+      "cases": 944,
+      "passed": true,
+      "complete": true,
+      "freeze_changes": []
+    },
+    "deviations": [
+      "Steam file default output is placed outside a recognizable save-folder root, preserving the existing safety guard."
+    ],
+    "limitations": [
+      "Existing page still requires its separately owned rebuild; no design files edited.",
+      "No gameplay or Cloud/Windows/Deck acceptance in this stage."
+    ],
+    "removed_unreachable_paths": [
+      "Steam output None validation: positional preparation always announces a default",
+      "Steam duplicate ambiguous-wrapper validation: positional DS inspection refuses first",
+      "locate_sidecars legacy output-name branch: all player conversions now use the positional surface",
+      "locate_sidecars explicit-input/off conflict: mutually exclusive player grammar owns this refusal"
+    ],
+    "flag_scope": "Steam retains bounded story/template wrapper behavior; keep-destination-story, title-unlock and output-wrapper overrides refuse for this pair.",
+    "t0": {
+      "exit": 0,
+      "log": "/tmp/shape-t0-c-final-stable.txt",
+      "private_passed": 4261,
+      "private_skipped": 5,
+      "no_private_passed": 2868,
+      "no_private_skipped": 1398,
+      "coverage_percent": 100
+    }
+  },
+  "d": {
+    "changed_cases": 5,
+    "proof": "All transport outputs captured before profile changes; full-file byte comparison; only selected bag entries and checksum differ. SNES key IDs/counts unchanged; key positions now remain at destination positions. DS key entries and padding unchanged. Shared ordinary counts equal source exactly.",
+    "release": {
+      "passed": true,
+      "complete": true,
+      "cases": 944
+    },
+    "known_malformed_corpus": "gamefaqs18394 slots 1-3 now refuse in keep-story mode as in campaign mode; character-only tests exclude inventory ownership for those sources.",
+    "sweep": {
+      "identical_to_baseline": true,
+      "rows": 212,
+      "conversions": 209,
+      "malformed_bag_refusals": 3,
+      "return_differences": []
+    },
+    "frozen_count_changes": [],
+    "freeze_note": "The five frozen outputs change bag order only (and checksums where different); their ordinary count expectations already equal the source and remain unchanged. Repeated-transfer tests cover lower counts and consumed/missing items.",
+    "t0": {
+      "exit": 0,
+      "log": "/tmp/shape-t0-d-stable.txt",
+      "private_passed": 4265,
+      "private_skipped": 5,
+      "no_private_passed": 2872,
+      "no_private_skipped": 1398,
+      "coverage_percent": 100
+    }
+  },
+  "stage_p": {
+    "scope": "player wording and structured report polish",
+    "transcripts": {
+      "before": {
+        "path": "local-data/runtime-probe/audit-20261115/shape/transcripts-before.txt",
+        "sha256": "0fac98fbbf352a231870114e1889cfd6496c1eea8e1505c05ff50c33e2427769"
+      },
+      "after": {
+        "path": "local-data/runtime-probe/audit-20261115/shape/transcripts-after.txt",
+        "sha256": "cef755a121d8899f36e479ee0e6f75230c81671b9bf41c7ad7d80ec74542b671"
+      }
+    },
+    "report_shape": {
+      "checked": [
+        {
+          "name": "forward",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "reverse",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "existing",
+          "status": "refused",
+          "kind": "output_exists"
+        },
+        {
+          "name": "force",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "return-found",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "return-missing",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "return-candidate",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "keep-story",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "strict",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "ds-only",
+          "status": "refused",
+          "kind": "ds_only_area"
+        },
+        {
+          "name": "damaged",
+          "status": "refused",
+          "kind": "damaged_bag"
+        },
+        {
+          "name": "wrong-restoration",
+          "status": "refused",
+          "kind": "restoration_file"
+        },
+        {
+          "name": "empty",
+          "status": "refused",
+          "kind": "invalid_slot"
+        },
+        {
+          "name": "same-platform",
+          "status": "refused",
+          "kind": "same_platform"
+        },
+        {
+          "name": "not-save",
+          "status": "refused",
+          "kind": "save_record"
+        },
+        {
+          "name": "japanese",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "kana-choice",
+          "status": "refused",
+          "kind": "version"
+        },
+        {
+          "name": "unreadable-version",
+          "status": "refused",
+          "kind": "version"
+        },
+        {
+          "name": "kana-non-jp",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "empty-native",
+          "status": "refused",
+          "kind": "empty_slot"
+        },
+        {
+          "name": "strict-refusal",
+          "status": "refused",
+          "kind": "strict_loss"
+        },
+        {
+          "name": "ng-offer",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "ng-taken",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "snes-steam",
+          "status": "refused",
+          "kind": "steam_gate"
+        },
+        {
+          "name": "steam-snes",
+          "status": "refused",
+          "kind": "steam_gate"
+        },
+        {
+          "name": "ds-steam",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "steam-ds",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "default-forward",
+          "status": "converted",
+          "kind": null
+        },
+        {
+          "name": "default-reverse",
+          "status": "converted",
+          "kind": null
+        }
+      ],
+      "report_count": 29,
+      "no_report": [
+        "preview (writes no files)",
+        "unreadable (no naturally unreadable corpus names; real Japan/USA version refusal exercised)",
+        "not-savepoint (none in complete corpus; all usable except 3 damaged bags)"
+      ],
+      "kind_values": [
+        "names",
+        "resources",
+        "party",
+        "characters",
+        "inventory",
+        "progress",
+        "techs",
+        "options",
+        "story",
+        "campaign_story",
+        "native",
+        "arena",
+        "ds_areas",
+        "ds_records",
+        "ds_only_item",
+        "equipment",
+        "name_kept",
+        "save_count",
+        "play_time",
+        "gold",
+        "bag_order",
+        "party_kept",
+        "story_kept",
+        "settings_kept",
+        "other",
+        "input_warning",
+        "ds_gates",
+        "ds_only_area",
+        "damaged_bag",
+        "restoration_file",
+        "same_platform",
+        "output_exists",
+        "empty_slot",
+        "invalid_slot",
+        "save_point",
+        "story_position",
+        "save_record",
+        "wrapper",
+        "steam_gate",
+        "techniques",
+        "version",
+        "conversion",
+        "output_conflict",
+        "strict_loss",
+        "save_slots_kept"
+      ],
+      "transcripts": {
+        "before": "0fac98fbbf352a231870114e1889cfd6496c1eea8e1505c05ff50c33e2427769",
+        "after": "cef755a121d8899f36e479ee0e6f75230c81671b9bf41c7ad7d80ec74542b671"
+      }
+    },
+    "byte_parity": [
+      {
+        "case": "forward",
+        "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+        "identical": true
+      },
+      {
+        "case": "reverse",
+        "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+        "identical": true
+      },
+      {
+        "case": "force",
+        "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+        "identical": true
+      },
+      {
+        "case": "return-found",
+        "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924",
+        "identical": true
+      },
+      {
+        "case": "return-missing",
+        "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924",
+        "identical": true
+      },
+      {
+        "case": "return-candidate",
+        "sha256": "24fa755d28f4fb0290b2fbfcae5f4fb6b70e0d38b6582f064754c4f2d6979924",
+        "identical": true
+      },
+      {
+        "case": "keep-story",
+        "sha256": "3c5f8c454aa6e6be641b909fc75f400a9ed85b92602e5960b4737cf8df18951f",
+        "identical": true
+      },
+      {
+        "case": "strict",
+        "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+        "identical": true
+      },
+      {
+        "case": "japanese",
+        "sha256": "6b1c03e9c32163c7d7db1a7b5a579455977490d15264dfe820da2582c5ac18aa",
+        "identical": true
+      },
+      {
+        "case": "kana-non-jp",
+        "sha256": "5c4142afe8b0e0655de3666a28871f664de6c748e1163ceb5f2bdd8c0156e03a",
+        "identical": true
+      },
+      {
+        "case": "ng-offer",
+        "sha256": "6ca0a0737aebe0cbb323ffa91af3668fe210543908acc8286bfcfd8bae7b36e6",
+        "identical": true
+      },
+      {
+        "case": "ng-taken",
+        "sha256": "1b1989fa29640076ae2b1e40595a456dddfbf94105f8a7404e066891c07a60be",
+        "identical": true
+      },
+      {
+        "case": "ds-steam",
+        "sha256": "503908de000df11b8efd65cdc7a94b7a82427dd2d2fc1645d32c552b81e50102",
+        "identical": true
+      },
+      {
+        "case": "steam-ds",
+        "sha256": "79305039da5d84145b2a4a66e4ed7272c12fbc034ea071352284118d566f64e3",
+        "identical": true
+      },
+      {
+        "case": "default-forward",
+        "sha256": "15fb801071a055b368eee17f83495cd352960573157ea9bf43cfe2ce6c0115db",
+        "identical": true
+      },
+      {
+        "case": "default-reverse",
+        "sha256": "75537f6718149abe00093f3bfd669213267aa86a045415d388beb014ac739211",
+        "identical": true
+      }
+    ],
+    "release": {
+      "passed": true,
+      "complete": true,
+      "cases": 944,
+      "identical_to_stage_d": true,
+      "changed_freezes": []
+    },
+    "remaining": "Stage e documentation, final evidence, sweep and built-engine Pyodide CLI parity; no gameplay in stage p.",
+    "t0": {
+      "exit_code": 0,
+      "log": "/tmp/shape-t0-p-stable.txt",
+      "with_private": {
+        "passed": 4268,
+        "skipped": 5,
+        "coverage_percent": 100
+      },
+      "without_private": {
+        "passed": 2875,
+        "skipped": 1398,
+        "coverage_percent": 100
+      }
+    }
+  }
+}

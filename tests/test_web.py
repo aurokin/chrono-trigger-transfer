@@ -12,7 +12,7 @@ import pytest
 from games.chrono_trigger.planners.story_saves import patch, save, slot_base
 from games.chrono_trigger.test_snes_japanese import japanese_save
 from games.chrono_trigger.test_title_unlock import fixture as title_fixture
-from saveconv import web
+from saveconv import player_summary, web
 from saveconv.cli import main
 from saveconv.games.chrono_trigger.adapters import ds, snes
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
@@ -30,7 +30,7 @@ def _selected(raw: bytes, fmt: StoryFormat, slot: int = 1) -> web.SelectedFile:
 
 
 def _artifact(result: dict[str, object], key: str) -> web.Artifact:
-    return cast(web.Artifact, result[key])
+    return cast(web.Artifact, result["outputArtifact" if key == "output" else key])
 
 
 @pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
@@ -200,7 +200,7 @@ def test_name_refusals_have_actionable_message_and_separate_detail(reverse: bool
         assert web.convert(source, _selected(save("ds-raw", 0).raw, "ds-raw"))["ok"] is True
     assert "names" in str(result["detail"])
     if reverse:
-        assert "Some source names cannot be read" in str(result["detail"])
+        assert "The names in this DS save could not be read" in str(result["detail"])
 
 
 def test_empty_party_and_capped_timer() -> None:
@@ -239,7 +239,15 @@ def test_dsv_footer_does_not_admit_an_invalid_ds_payload(payload: bytes) -> None
         {"bytes": wrapped, "filename": "invalid.dsv", "slot": 1},
     )
     assert result["ok"] is False
-    assert "output" not in result
+    assert result["output"] is None
+
+
+def _assert_public_result(result: dict[str, object]) -> None:
+    assert result["status"] == "converted" and result["refusal"] is None
+    assert cast(dict[str, object], result["output"])["loadSlot"] == 3
+    assert cast(dict[str, object], result["source"])["slot"] == 1
+    assert cast(dict[str, object], result["destination"])["slot"] == 3
+    assert cast(dict[str, object], result["restorationFile"])["written"] is True
 
 
 @pytest.mark.parametrize("reverse", [False, True])
@@ -256,30 +264,36 @@ def test_convert_matches_cli_and_return_sidecar(
     before = bytes(target["bytes"])
     result = web.convert(source, target, keepDestinationStory=keep_story)
     assert result["ok"] is True, result
-    src_platform, dst_platform = src.removesuffix("-raw"), dst.removesuffix("-raw")
+    _assert_public_result(result)
     source_path, target_path = tmp_path / "source", tmp_path / "destination"
     source_path.write_bytes(bytes(source["bytes"]))
     target_path.write_bytes(bytes(target["bytes"]))
     output = tmp_path / "continued"
+    report_path = tmp_path / "report.json"
     args = [
-        f"{src_platform}-to-{dst_platform}",
-        f"--{src_platform}",
         str(source_path),
-        f"--{src_platform}-slot",
-        "1",
-        f"--{dst_platform}-template",
         str(target_path),
-        f"--{dst_platform}-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
         "--out",
         str(output),
+        "--report",
+        str(report_path),
     ]
+    args += ["--snes-version", "usa"]
     if keep_story:
-        args += ["--target-profile", f"chrono_trigger.{dst_platform}.default"]
+        args += ["--keep-destination-story"]
     assert main(args) == 0
     assert bytes(_artifact(result, "output")["bytes"]) == output.read_bytes()
     assert target["bytes"] == before
     summary = cast(dict[str, object], result["summary"])
+    cli_summary = json.loads(report_path.read_text(encoding="utf-8"))["technical"]["playerSummary"]
+    browser_report = json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
+    assert summary["text"] == cli_summary["text"]
+    assert summary["text"] == browser_report["playerSummary"]["text"]
+    assert summary["sidecarHolds"] == cli_summary["sidecarHolds"]
     assert summary["newGamePlus"] == {
         "requested": False,
         "applied": False,
@@ -304,22 +318,19 @@ def test_convert_matches_cli_and_return_sidecar(
         sidecar_path.write_bytes(bytes(sidecar["bytes"]))
         back_path = tmp_path / "returned"
         back_args = [
-            f"{dst_platform}-to-{src_platform}",
-            f"--{dst_platform}",
             str(played_path),
-            f"--{dst_platform}-slot",
-            "3",
-            f"--{src_platform}-template",
             str(source_path),
-            f"--{src_platform}-slot",
+            "--source-slot",
+            "3",
+            "--destination-slot",
             "1",
             "--out",
             str(back_path),
-            "--sidecar-in",
+            "--restoration-file",
             str(sidecar_path),
         ]
         if keep_story:
-            back_args += ["--target-profile", f"chrono_trigger.{src_platform}.default"]
+            back_args += ["--keep-destination-story"]
         assert main(back_args) == 0
         assert bytes(_artifact(back, "output")["bytes"]) == back_path.read_bytes()
     transferred = cast(list[str], summary["transferred"])
@@ -394,7 +405,7 @@ def test_conversion_reports_losses_and_name_normalization() -> None:
 @pytest.mark.parametrize(
     ("field", "message"),
     [
-        ("ds_only", "DS-only items cannot be used on SNES; keep the restoration file."),
+        ("ds_only", "DS-only items stay on DS."),
         ("equipment", "Some equipment cannot be used on the destination platform."),
         ("names", "Names that cannot be represented were kept from the destination."),
         ("gold", "Gold was limited to the destination game's maximum."),
@@ -405,7 +416,7 @@ def test_conversion_reports_losses_and_name_normalization() -> None:
     ],
 )
 def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) -> None:
-    summary = web._summary(  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(  # pyright: ignore[reportPrivateUsage]
         {
             "outcome_summary": {"transferred": ["party"]},
             "meta": {"target_profile": "chrono_trigger.ds.default"},
@@ -418,9 +429,7 @@ def test_loss_summary_keeps_technical_detail_separate(field: str, message: str) 
     loss = cast(list[dict[str, object]], summary["losses"])[0]
     assert loss["what"] == message and loss["detail"] == "technical cause"
     assert loss["field"] == field and loss["kind"]
-    assert summary["warnings"] == [
-        {"text": "technical caution", "detail": "technical caution"}
-    ]
+    assert summary["warnings"] == []
     assert summary["sidecarHolds"] == []
     assert summary["sidecarUsed"] == {"status": "ignored", "reason": "different slot"}
 
@@ -530,9 +539,11 @@ def test_restoration_description_comes_from_actual_captures(entries: int) -> Non
     )
     assert "The save count above the destination's maximum" in cast(list[str], held)
     assert "DS map exploration" in cast(list[str], held)
-    report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
+    report = cast(
+        dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
+    )
     sidecar = cast(dict[str, object], report["sidecar"])
-    assert held == web._sidecar_holds(sidecar)  # pyright: ignore[reportPrivateUsage]
+    assert held == player_summary.restoration_contents(sidecar)  # pyright: ignore[reportPrivateUsage]
     assert cast(dict[str, object], result["summary"])["warnings"] == []
 
 
@@ -557,7 +568,7 @@ def test_restoration_description_comes_from_actual_captures(entries: int) -> Non
     ],
 )
 def test_capture_descriptions(field: str, expected: str) -> None:
-    assert web._capture_label(field) == expected  # pyright: ignore[reportPrivateUsage]
+    assert player_summary.capture_label(field) == expected  # pyright: ignore[reportPrivateUsage]
 
 
 @pytest.mark.parametrize(
@@ -575,7 +586,7 @@ def test_capture_descriptions(field: str, expected: str) -> None:
     ],
 )
 def test_known_warning_descriptions_preserve_details(warning: str) -> None:
-    summary = web._summary(  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(  # pyright: ignore[reportPrivateUsage]
         {
             "outcome_summary": {"transferred": []},
             "meta": {"target_profile": "chrono_trigger.ds.default"},
@@ -586,8 +597,13 @@ def test_known_warning_descriptions_preserve_details(warning: str) -> None:
         False,
     )
     warnings = cast(list[dict[str, str]], summary["warnings"])
-    assert warnings[0]["detail"] == warning
-    assert warnings[0]["text"] != "The converter noted something unusual."
+    if warning.startswith(
+        ("No recorded world entrance", "active party membership", "Tech state retained")
+    ):
+        assert warnings == []
+    else:
+        assert warnings[0]["detail"] == warning
+        assert warnings[0]["text"] != "The converter noted something unusual."
 
 
 @pytest.mark.parametrize("fmt", ["snes-raw", "ds-raw"])
@@ -604,23 +620,21 @@ def test_title_unlock_report_and_cli_parity(tmp_path: Path, fmt: StoryFormat, mo
     unlock = cast(dict[str, object], summary["newGamePlus"])
     assert unlock["requested"] is True
     assert unlock["applied"] is (mode == "proof")
-    report = cast(dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"])))
+    report = cast(
+        dict[str, object], json.loads(bytes(_artifact(result, "report")["bytes"]))["technical"]
+    )
     _assert_title_outcome(mode, report, unlock, summary)
-    src, dst = fmt.removesuffix("-raw"), target_format.removesuffix("-raw")
     source_path, target_path, output = (tmp_path / name for name in ("source", "target", "output"))
     source_path.write_bytes(bytes(source["bytes"]))
     target_path.write_bytes(bytes(target["bytes"]))
     assert (
         main(
             [
-                f"{src}-to-{dst}",
-                f"--{src}",
                 str(source_path),
-                f"--{src}-slot",
-                "1",
-                f"--{dst}-template",
                 str(target_path),
-                f"--{dst}-slot",
+                "--source-slot",
+                "1",
+                "--destination-slot",
                 "1",
                 "--out",
                 str(output),
@@ -761,7 +775,7 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
     result = web.convert(source, destination, keepDestinationStory=keep_story)
     assert result["ok"] is False, result
     assert {
-        key: result[key]
+        key: result["outputArtifact" if key == "output" else key]
         for key in (
             "kind",
             "role",
@@ -788,26 +802,25 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
     output = bytes(_artifact(corrected, "output")["bytes"])
     original = bytes(destination["bytes"])
     assert output[: 2 * snes.SLOT_SIZE] == original[: 2 * snes.SLOT_SIZE]
-    assert output[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE] == (
-        original[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE]
+    assert (
+        output[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE]
+        == (original[3 * snes.SLOT_SIZE : snes.CHECKSUM_BASE])
     )
     # The selected slot checksum changes along with its mapped preferences.
-    assert output[snes.CHECKSUM_BASE:snes.CHECKSUM_BASE + 4] == (
-        original[snes.CHECKSUM_BASE:snes.CHECKSUM_BASE + 4]
+    assert (
+        output[snes.CHECKSUM_BASE : snes.CHECKSUM_BASE + 4]
+        == (original[snes.CHECKSUM_BASE : snes.CHECKSUM_BASE + 4])
     )
-    assert output[snes.CHECKSUM_BASE + 6:] == original[snes.CHECKSUM_BASE + 6:]
+    assert output[snes.CHECKSUM_BASE + 6 :] == original[snes.CHECKSUM_BASE + 6 :]
     cli_source, cli_target, cli_output = (tmp_path / name for name in ("ds", "snes", "out"))
     cli_source.write_bytes(bytes(source["bytes"]))
     cli_target.write_bytes(original)
     args = [
-        "ds-to-snes",
-        "--ds",
         str(cli_source),
-        "--ds-slot",
-        "1",
-        "--snes-template",
         str(cli_target),
-        "--snes-slot",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "3",
         "--snes-version",
         "japan",
@@ -815,7 +828,7 @@ def test_wrong_destination_version_refuses_and_correct_choice_converts(
         str(cli_output),
     ]
     if keep_story:
-        args += ["--target-profile", "chrono_trigger.snes.default"]
+        args += ["--keep-destination-story"]
     assert main(args) == 0
     assert cli_output.read_bytes() == output
 
@@ -840,7 +853,7 @@ def test_version_clues_do_not_override_checksum_refusal() -> None:
         _selected(save("ds-raw", 0).raw, "ds-raw"), _selected(bytes(target), "snes-raw")
     )
     assert result["ok"] is False
-    assert "No usable save" in str(result["error"])
+    assert "invalid checksum" in str(result["error"])
     assert "kind" not in result
     assert result["versionSignals"]
 
@@ -870,5 +883,5 @@ def test_tech_refusal_has_specific_player_cause(monkeypatch: pytest.MonkeyPatch)
         _selected(save("snes-raw", 0).raw, "snes-raw"), _selected(save("ds-raw", 0).raw, "ds-raw")
     )
     assert result["error"] == (
-        "The technique data is inconsistent. Save again in the source game and retry."
+        "Technique data is inconsistent. Save again in the source game, then retry."
     )

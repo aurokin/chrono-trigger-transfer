@@ -1,8 +1,8 @@
 """Restoration-sidecar file handling for conversion commands.
 
-Discovery rule: without ``--sidecar-in``, a return trip looks for
-``<source file name>.saveconv.sidecar.json`` beside its source save. A real
-write pairs ``<--out file name>.saveconv.sidecar.json`` with its output.
+Discovery reads ``<source>.restoration.json`` beside the source, with the legacy
+``<source>.saveconv.sidecar.json`` as a fallback. Positional conversions write
+``<output>.restoration.json``; the transitional Steam commands keep the legacy name.
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ class SidecarPaths:
 
         paths: list[tuple[str, Path]] = []
         if self.input_path is not None:
-            label = "--sidecar-in" if self.input_origin == "explicit" else "discovered sidecar"
+            label = "restoration file" if self.input_origin == "explicit" else "discovered sidecar"
             paths.append((label, self.input_path))
         if self.output_path is not None:
             paths.append(("output sidecar", self.output_path))
@@ -62,6 +62,7 @@ class SidecarInput:
     """Entries and story records from a sidecar bound to this return trip, plus its report."""
 
     entries: tuple[SidecarCapture, ...] = ()
+    candidates: tuple[str, ...] = ()
     report: SidecarInputPayload | None = None
     # Story ancestor/origin (schema version 2): the story report's delta reads it.
     story: SidecarStory | UnreadableSidecarStory | None = None
@@ -78,16 +79,16 @@ def locate_sidecars(
     """Resolve sidecar paths without reading them; ``off`` reads nothing."""
 
     explicit = getattr(args, "sidecar_in", None)
-    written = None if dry_run or output_path is None else sidecar_path_for(output_path)
+    written = None if dry_run or output_path is None else Path(f"{output_path}.restoration.json")
     if mode is SidecarMode.OFF:
-        if explicit is not None:
-            raise SaveconvError("--sidecar-in cannot be combined with --sidecar off")
         return SidecarPaths(mode=mode, output_path=written)
     if explicit is not None:
         return SidecarPaths(
             mode=mode, input_path=Path(explicit), input_origin="explicit", output_path=written
         )
-    discovered = sidecar_path_for(source_path)
+    discovered = Path(f"{source_path}.restoration.json")
+    if not discovered.exists():
+        discovered = sidecar_path_for(source_path)
     return SidecarPaths(
         mode=mode,
         input_path=discovered if discovered.exists() else None,
@@ -122,19 +123,24 @@ def _discover_bound(
     target_format: str,
     source_slot: int,
     lineage: Mapping[str, int],
-) -> Path | None:
+) -> tuple[Path | None, tuple[str, ...]]:
     """Find a renamed restoration file in the source's folder.
 
     Progress markers that merely have not gone backwards also fit unrelated, more advanced
     saves, so only a file whose markers all equal the source's (the unplayed output) is
-    used. Other fitting files are named for the player to confirm with ``--sidecar-in``.
+    used. Other fitting files are named for the player to confirm with ``--restoration-file``.
     """
 
     if paths.search_folder is None:
-        return None
+        return None, ()
     exact: list[Path] = []
     possible: list[Path] = []
-    for candidate in sorted(paths.search_folder.glob("*.saveconv.sidecar.json")):
+    for candidate in sorted(
+        {
+            *paths.search_folder.glob("*.saveconv.sidecar.json"),
+            *paths.search_folder.glob("*.restoration.json"),
+        }
+    ):
         try:
             document = _read_document(candidate)
         except SidecarError:
@@ -154,17 +160,8 @@ def _discover_bound(
             (exact if same else possible).append(candidate)
     if len(exact) == 1:
         print(f"Restoration file discovered by content: {exact[0]}", file=sys.stderr)
-        return exact[0]
-    if exact:
-        print("Multiple restoration files match; choose --sidecar-in PATH.", file=sys.stderr)
-    elif possible:
-        names = ", ".join(str(path) for path in possible)
-        print(
-            f"A restoration file in this folder may belong to this save: {names}. "
-            "If it does, convert again with --sidecar-in PATH.",
-            file=sys.stderr,
-        )
-    return None
+        return exact[0], ()
+    return None, tuple(str(path) for path in (exact or possible))
 
 
 def load_sidecar_input(
@@ -184,10 +181,13 @@ def load_sidecar_input(
     """
 
     path = paths.input_path
+    candidates: tuple[str, ...] = ()
     if path is None and paths.mode is not SidecarMode.OFF:
-        path = _discover_bound(paths, source_format, target_format, source_slot, source_lineage())
+        path, candidates = _discover_bound(
+            paths, source_format, target_format, source_slot, source_lineage()
+        )
     if path is None:
-        return SidecarInput()
+        return SidecarInput(candidates=candidates)
     if paths.output_path is not None and path.resolve() == paths.output_path.resolve():
         raise SaveconvError(
             "The output restoration file would replace the input restoration file; "
@@ -200,7 +200,7 @@ def load_sidecar_input(
         if explicit or paths.mode is SidecarMode.REQUIRED:
             raise SaveconvError(
                 f"Restoration file {path} cannot be used: {exc}; "
-                "choose --sidecar-in PATH for this source slot"
+                "choose --restoration-file PATH for this source slot"
             ) from exc
         return _ignored_input(paths, path, str(exc))
     problem = sidecar_binding_problem(
@@ -215,7 +215,7 @@ def load_sidecar_input(
         if explicit:
             raise SaveconvError(
                 f"Restoration file {path} cannot be used: {problem}; "
-                "choose --sidecar-in PATH for this source slot"
+                "choose --restoration-file PATH for this source slot"
             )
         return _ignored_input(paths, path, problem)
     return SidecarInput(
@@ -251,7 +251,7 @@ def _refuse_stale_pairing(path: Path, meta: PlanMeta, lineage: Mapping[str, int]
     if problem is None:
         raise SaveconvError(
             f"existing sidecar {path} would pair with the new --out; "
-            "remove it or rerun without --sidecar off"
+            "remove it or enable restoration files"
         )
 
 
@@ -273,6 +273,11 @@ def sidecar_file(
         return None
     if paths.mode is SidecarMode.OFF:
         _refuse_stale_pairing(path, report.meta, lineage)
+        # Only positional SNES/DS writes use this transaction; also protect legacy artifacts.
+        legacy = path.with_name(
+            path.name.removesuffix(".restoration.json") + ".saveconv.sidecar.json"
+        )
+        _refuse_stale_pairing(legacy, report.meta, lineage)
         return None
     document = build_sidecar_document(report.meta, report.sidecar_captures, lineage, story)
     payload = json.dumps(document.to_dict(), ensure_ascii=False, indent=2) + "\n"

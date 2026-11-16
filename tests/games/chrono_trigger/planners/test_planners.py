@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import cast
 
 import pytest
@@ -1225,7 +1226,7 @@ def test_v2_profiled_plan_owns_all_field_groups() -> None:
         source_slot=0,
         target=_make_target_inventory_ir(),
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        profile=replace(CHRONO_TRIGGER_DS_DEFAULT, inventory_policy="direction_default"),
         policy=compatible_policy(),
     )
 
@@ -1257,7 +1258,7 @@ def test_v2_characters_planner_emits_stat_writes(field: str, value: int, encodin
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        profile=replace(CHRONO_TRIGGER_DS_DEFAULT, inventory_policy="direction_default"),
         policy=compatible_policy(),
     )
 
@@ -1277,7 +1278,7 @@ def test_v2_inventory_planner_still_blocks_without_target_template() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        profile=replace(CHRONO_TRIGGER_DS_DEFAULT, inventory_policy="direction_default"),
         policy=compatible_policy(),
     )
 
@@ -1296,7 +1297,7 @@ def test_v2_inventory_planner_emits_owned_inventory_writes_with_target_template(
         source_slot=0,
         target=target,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        profile=replace(CHRONO_TRIGGER_DS_DEFAULT, inventory_policy="direction_default"),
         policy=compatible_policy(),
     )
 
@@ -1312,7 +1313,7 @@ def test_v2_progress_planner_emits_timer_and_preserves_world_state() -> None:
         source_slot=0,
         target=None,
         target_slot=1,
-        profile=CHRONO_TRIGGER_DS_DEFAULT,
+        profile=replace(CHRONO_TRIGGER_DS_DEFAULT, inventory_policy="direction_default"),
         policy=compatible_policy(),
     )
 

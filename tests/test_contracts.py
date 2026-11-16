@@ -5,10 +5,8 @@ from pathlib import Path
 from typing import Any, cast
 
 from saveconv.core.plans.conversion_plan import (
-    AppliedDecision,
     BlockedFieldGroup,
     ConversionPlan,
-    DecisionRequest,
     PatchWrite,
     PlanAssumption,
     PlanIssue,
@@ -25,16 +23,6 @@ from saveconv.core.policies.capability_profiles import (
     CHRONO_TRIGGER_SNES_DEFAULT,
     CapabilityProfile,
     default_profiles,
-)
-from saveconv.core.policies.mismatch_policy import (
-    AmbiguousBehavior,
-    ConversionPolicy,
-    LossyBehavior,
-    PolicyMode,
-    SidecarMode,
-    compatible_policy,
-    permissive_policy,
-    strict_policy,
 )
 from saveconv.games.chrono_trigger.adapters.ds import PARTY_EMPTY_SENTINEL, PARTY_ID_TO_NAME
 from saveconv.games.chrono_trigger.planners.party import PARTY_NAME_TO_ID
@@ -71,42 +59,6 @@ def test_capability_profile_serialization_is_sorted() -> None:
         "write_enabled_field_groups": ["names", "resources"],
         "description": "example profile",
         "inventory_policy": "direction_default",
-    }
-
-
-def test_policy_factories_match_expected_behaviors() -> None:
-    assert compatible_policy().to_dict()["mode"] == PolicyMode.COMPATIBLE.value
-    assert strict_policy().to_dict()["on_ambiguous"] == AmbiguousBehavior.FAIL.value
-    assert permissive_policy().to_dict()["on_lossy"] == LossyBehavior.WARN.value
-
-
-def test_policy_serialization_includes_all_schema_fields() -> None:
-    policy = ConversionPolicy(
-        mode=PolicyMode.COMPATIBLE,
-        allow_documented_assumptions=True,
-        allow_downgrades=True,
-        allow_clamp=True,
-        allow_truncate=False,
-        preserve_target_only_features=True,
-        on_ambiguous=AmbiguousBehavior.ASK,
-        on_lossy=LossyBehavior.WARN,
-        sidecar=SidecarMode.AUTO,
-        interactive=True,
-        decision_overrides={"party": "off"},
-    )
-
-    assert policy.to_dict() == {
-        "mode": "compatible",
-        "allow_documented_assumptions": True,
-        "allow_downgrades": True,
-        "allow_clamp": True,
-        "allow_truncate": False,
-        "preserve_target_only_features": True,
-        "on_ambiguous": "ask",
-        "on_lossy": "warn",
-        "sidecar": "auto",
-        "interactive": True,
-        "decision_overrides": {"party": "off"},
     }
 
 
@@ -172,24 +124,8 @@ def test_conversion_plan_serializes_schema_shape() -> None:
             ),
         ),
         losses=(PlanLoss(field="names.crono", class_="lossy", reason="truncated"),),
-        decision_requests=(
-            DecisionRequest(
-                decision_id="inventory.policy",
-                field="inventory.native_items",
-                field_group="inventory",
-                reason="crosswalk pending",
-                options=({"id": "skip"},),
-                fallback_behavior="skip",
-            ),
-        ),
-        applied_decisions=(
-            AppliedDecision(
-                decision_id="inventory.policy",
-                field="inventory.native_items",
-                resolution="skip",
-                source="policy_default",
-            ),
-        ),
+
+
         preserved_target_features=(
             PreservedTargetFeature(
                 field="extras.lost_sanctum",
@@ -205,7 +141,6 @@ def test_conversion_plan_serializes_schema_shape() -> None:
     payload = plan.to_dict()
     assumptions = cast(list[dict[str, Any]], payload["assumptions"])
     losses = cast(list[dict[str, Any]], payload["losses"])
-    applied_decisions = cast(list[dict[str, Any]], payload["applied_decisions"])
     preserved_target_features = cast(list[dict[str, Any]], payload["preserved_target_features"])
     sidecar = cast(dict[str, Any], payload["sidecar"])
     meta = cast(dict[str, Any], payload["meta"])
@@ -217,19 +152,8 @@ def test_conversion_plan_serializes_schema_shape() -> None:
     assert issues[0]["classification"] == "blocked"
     assert assumptions[0]["class"] == "derived"
     assert losses[0]["class"] == "lossy"
-    assert applied_decisions[0]["source"] == "policy_default"
     assert preserved_target_features[0]["class"] == "preserve_target"
     assert sidecar["filename_suffix"] == ".sidecar.json"
-
-
-def test_conversion_plan_schema_requires_nonempty_option_ids() -> None:
-    schema = json.loads(Path("schemas/conversion-plan.schema.json").read_text(encoding="utf-8"))
-    decision_request = schema["properties"]["decision_requests"]["items"]
-    options = decision_request["properties"]["options"]
-    option_item = options["items"]
-
-    assert options["minItems"] == 1
-    assert "id" in option_item["required"]
 
 
 def test_fixture_manifest_schema_requires_hash_origin_and_usage() -> None:
@@ -341,24 +265,8 @@ def test_conversion_report_serializes_schema_shape() -> None:
             PlanAssumption(field="resources.gold", class_="defaulted", reason="template"),
         ),
         losses=(PlanLoss(field="names.crono", class_="lossy", reason="truncated"),),
-        unresolved_decision_requests=(
-            DecisionRequest(
-                decision_id="inventory.policy",
-                field="inventory.native_items",
-                field_group="inventory",
-                reason="crosswalk pending",
-                options=({"id": "skip"},),
-                fallback_behavior="skip",
-            ),
-        ),
-        applied_decisions=(
-            AppliedDecision(
-                decision_id="inventory.policy",
-                field="inventory.native_items",
-                resolution="skip",
-                source="interactive",
-            ),
-        ),
+
+
         preserved_target_features=(
             PreservedTargetFeature(
                 field="extras.arena",
@@ -427,9 +335,6 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assumptions = cast(list[dict[str, Any]], payload["assumptions"])
     losses = cast(list[dict[str, Any]], payload["losses"])
     preserved_target_features = cast(list[dict[str, Any]], payload["preserved_target_features"])
-    unresolved_decision_requests = cast(
-        list[dict[str, Any]], payload["unresolved_decision_requests"]
-    )
 
     assert payload["status"] == "warning"
     assert list(payload.keys())[:3] == ["status", "meta", "outcome_summary"]
@@ -437,7 +342,6 @@ def test_conversion_report_serializes_schema_shape() -> None:
     assert assumptions[0]["class"] == "defaulted"
     assert losses[0]["class"] == "lossy"
     assert preserved_target_features[0]["class"] == "preserve_target"
-    assert unresolved_decision_requests[0]["decision_id"] == "inventory.policy"
     assert payload["preserved_regions"] == ["header", "slot0"]
     assert payload["outcome_summary"] == {
         "transferred": ["names", "resources", "party"],
@@ -449,7 +353,7 @@ def test_conversion_report_serializes_schema_shape() -> None:
             "archive_exhausted": [],
             "blocked_on_new_evidence": [],
         },
-        "resolution_status": "needs_decision",
+
         "continuation_status": "risky",
     }
     _assert_report_template_metadata(payload)

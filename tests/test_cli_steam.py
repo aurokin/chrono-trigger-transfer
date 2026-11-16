@@ -17,7 +17,6 @@ from saveconv.core.plans.conversion_plan import PlanMeta
 from saveconv.core.sidecars.document import (
     build_sidecar_document,
     parse_sidecar_document,
-    sidecar_path_for,
 )
 from saveconv.games.chrono_trigger.adapters import ds
 from saveconv.games.chrono_trigger.adapters.ds_dsv import DsDsvAdapter
@@ -26,6 +25,10 @@ from saveconv.games.chrono_trigger.directions.ds_to_steam import convert_ds_to_s
 from saveconv.games.chrono_trigger.directions.steam import execute
 from saveconv.games.chrono_trigger.steam_common import slot_filename
 from saveconv.games.chrono_trigger.steam_sidecar import capture_exact_return
+
+
+def sidecar_path_for(path: Path) -> Path:
+    return Path(f"{path}.restoration.json")
 
 
 @dataclass(frozen=True)
@@ -39,17 +42,11 @@ class Inputs:
     def command(self, *, reverse: bool = False, folder: bool = True, slot: int = 1) -> list[str]:
         steam_path = self.steam if folder else self.steam / slot_filename(slot - 1)
         return [
-            "steam-to-ds" if reverse else "ds-to-steam",
-            "--ds-template" if reverse else "--ds",
-            str(self.ds),
-            "--ds-slot",
-            "1",
-            "--steam" if reverse else "--steam-template",
-            str(steam_path),
-            "--steam-slot",
-            str(slot),
-            "--steam-exe",
-            str(self.exe),
+            str(steam_path if reverse else self.ds),
+            str(self.ds if reverse else steam_path),
+            "--source-slot", str(slot if reverse else 1),
+            "--destination-slot", str(1 if reverse else slot),
+            "--steam-exe", str(self.exe),
         ]
 
     def logical(self, name: str = "save_00.bin") -> bytes:
@@ -95,7 +92,7 @@ def test_folder_output_changes_only_selected_file_and_keeps_companions(
     output = inputs.root / "converted"
     report = inputs.root / "report.json"
     assert (
-        main([*inputs.command(slot=slot), "--out", str(output), "--json-report", str(report)]) == 0
+        main([*inputs.command(slot=slot), "--out", str(output), "--report", str(report)]) == 0
     )
     assert folder_snapshot(inputs.steam) == before
     after = folder_snapshot(output)
@@ -110,10 +107,12 @@ def test_folder_output_changes_only_selected_file_and_keeps_companions(
         ds_slot=0,
         steam_slot=slot - 1,
     ).output
-    assert inputs.cipher.decrypt(after[selected]).payload == expected
+    assert after[selected] == inputs.cipher.encrypt(
+        replace(inputs.cipher.decrypt(before[selected]), payload=expected)
+    )
     sidecar = parse_sidecar_document(json.loads(sidecar_path_for(output).read_text()))
     assert sidecar.export.target_slot == slot - 1
-    payload = json.loads(report.read_text())
+    payload = json.loads(report.read_text(encoding="utf-8"))["technical"]
     assert payload["meta"]["steam"]["slot_file"] == selected
     assert payload["meta"]["steam"]["build_id"] == "11890051"
     jsonschema.validate(
@@ -126,24 +125,23 @@ def test_folder_output_changes_only_selected_file_and_keeps_companions(
     )
     assert payload["meta"]["output_file"]["sha256"]
     assert "testmask" not in report.read_text()
-    assert "restoration sidecar:" in capsys.readouterr().err
+    assert "Restoration file written:" in capsys.readouterr().err
 
 
 @pytest.mark.parametrize("reverse", [False, True])
-@pytest.mark.parametrize("mode", ["auto", "required", "off"])
+@pytest.mark.parametrize("mode", ["auto", "off"])
 def test_file_output_and_dry_run(inputs: Inputs, reverse: bool, mode: str) -> None:
     output = inputs.root / ("return.sav" if reverse else "converted.bin")
     report = inputs.root / "dry.json"
     command = [
         *inputs.command(reverse=reverse, folder=False),
-        "--sidecar",
-        mode,
+        *(["--no-restoration-file"] if mode == "off" else []),
         "--out",
         str(output),
     ]
-    assert main([*command, "--dry-run", "--json-report", str(report)]) == 0
+    assert main([*command, "--preview", "--report", str(report)]) == 0
     assert not output.exists() and not sidecar_path_for(output).exists()
-    assert json.loads(report.read_text())["sidecar_written"] is None
+    assert not report.exists()
     assert main(command) == 0
     assert output.is_file()
     assert sidecar_path_for(output).exists() == (mode != "off")
@@ -176,16 +174,16 @@ def test_discovered_and_explicit_sidecars_restore_exact_original(inputs: Inputs)
         main(
             [
                 *command,
-                "--sidecar-in",
+                "--restoration-file",
                 str(sidecar_path_for(exported)),
-                "--dry-run",
-                "--json-report",
+                "--preview",
+                "--report",
                 str(report),
             ]
         )
         == 0
     )
-    assert json.loads(report.read_text())["sidecar"]["input"]["origin"] == "explicit"
+    assert not report.exists()
 
 
 def _seed_arena(inputs: Inputs, reverse: bool) -> None:
@@ -269,11 +267,9 @@ def test_played_returns_keep_shared_changes_and_emit_next_sidecar(
         _check_following_arena_hop(inputs, reverse, output)
 
 
-@pytest.mark.parametrize("mode", ["auto", "required"])
 @pytest.mark.parametrize("explicit", [False, True])
 def test_other_platform_pair_is_ignored_only_when_discovered(
     inputs: Inputs,
-    mode: str,
     explicit: bool,
 ) -> None:
     document = build_sidecar_document(
@@ -286,17 +282,15 @@ def test_other_platform_pair_is_ignored_only_when_discovered(
     report, output = inputs.root / "report.json", inputs.root / "export"
     command = [
         *inputs.command(),
-        "--sidecar",
-        mode,
         "--out",
         str(output),
-        "--json-report",
+        "--report",
         str(report),
     ]
     if explicit:
-        command += ["--sidecar-in", str(adjacent)]
+        command += ["--restoration-file", str(adjacent)]
     assert main(command) == (2 if explicit else 0)
-    payload = json.loads(report.read_text())
+    payload = json.loads(report.read_text(encoding="utf-8"))["technical"]
     assert payload["sidecar"]["input"]["status"] == "ignored"
     assert output.exists() is not explicit
     if not explicit:
@@ -308,9 +302,9 @@ def test_scope_warning_names_bounded_cf_and_saved_arena(
     inputs: Inputs,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert main([*inputs.command(), "--dry-run"]) == 0
+    assert main([*inputs.command(), "--preview"]) == 0
     warning = capsys.readouterr().err
-    assert "bounded CF cell" in warning and "saved Arena training" in warning
+    assert "limited to tested saves" in warning and "unsupported locations are refused" in warning
 
 
 def test_resume_refusal_identifies_the_slot_and_manual_alternatives(
@@ -319,7 +313,7 @@ def test_resume_refusal_identifies_the_slot_and_manual_alternatives(
 ) -> None:
     command = inputs.command(folder=False)
     command[command.index(str(inputs.steam / "save_00.bin"))] = str(inputs.steam / "save_03.bin")
-    assert main([*command, "--dry-run"]) == 2
+    assert main([*command, "--preview"]) == 2
     error = capsys.readouterr().err
     assert "save_03.bin is the Resume slot" in error
     assert "1/2 use save_00.bin/save_01.bin" in error and "slot 4 uses save_20.bin" in error
@@ -383,10 +377,10 @@ def test_refusal_is_reported_and_writes_no_save(
         monkeypatch.setattr(SteamCipher, "from_executable", staticmethod(refuse))
     inputs.ds.write_bytes(source(slot))
     output, report = inputs.root / "out", inputs.root / "refusal.json"
-    assert main([*args, "--out", str(output), "--json-report", str(report)]) == 2
+    assert main([*args, "--out", str(output), "--report", str(report)]) == 2
     assert not output.exists() and not sidecar_path_for(output).exists()
-    payload = json.loads(report.read_text())
-    assert payload["status"] == "error"
+    payload = json.loads(report.read_text(encoding="utf-8"))["technical"]
+    assert json.loads(report.read_text(encoding="utf-8"))["status"] == "refused"
     assert payload["issues"][0]["severity"] == "error"
     assert "error:" in capsys.readouterr().err
 
@@ -399,10 +393,8 @@ def test_refusal_is_reported_and_writes_no_save(
         "report",
         "inside",
         "alias",
-        "missing-out",
         "missing-source",
-        "off-input",
-    ],
+            ],
 )
 def test_rejects_unsafe_paths_and_missing_inputs(
     inputs: Inputs,
@@ -422,11 +414,8 @@ def test_rejects_unsafe_paths_and_missing_inputs(
         output = inputs.ds
     elif problem == "missing-source":
         inputs.ds.unlink()
-    elif problem == "off-input":
-        command += ["--sidecar", "off", "--sidecar-in", str(inputs.root / "sidecar.json")]
-    if problem != "missing-out":
-        command += ["--out", str(output)]
-    assert main([*command, "--json-report", str(report)]) == 2
+    command += ["--out", str(output)]
+    assert main([*command, "--report", str(report)]) == 2
     assert not sidecar_path_for(output).exists() or problem == "sidecar"
 
 
@@ -444,7 +433,7 @@ def test_ambiguous_dsv_template_is_refused(inputs: Inputs) -> None:
     raw = bytearray(adapter.wrap(inputs.ds.read_bytes()))
     raw[-36:-32] = (len(raw) * 2).to_bytes(4, "little")
     inputs.ds.write_bytes(raw)
-    assert main([*inputs.command(reverse=True), "--dry-run"]) == 2
+    assert main([*inputs.command(reverse=True), "--preview"]) == 2
 
 
 @pytest.mark.parametrize("kind", ["nested", "symlink", "missing-common", "missing-meta"])
@@ -533,7 +522,7 @@ def test_single_file_mode_refuses_artifacts_inside_steam_save_root(
                 *inputs.command(reverse=reverse, folder=False),
                 "--out",
                 str(output),
-                "--json-report",
+                "--report",
                 str(report),
             ]
         )
@@ -558,21 +547,26 @@ def test_output_guard_recognizes_nested_and_symlinked_unrelated_steam_folders(
             validate_paths([], [output])
 
 
-@pytest.mark.parametrize("mode", ["auto", "required", "off"])
+@pytest.mark.parametrize("mode", ["auto", "off"])
 def test_dry_run_checks_the_prospective_sidecar_path(inputs: Inputs, mode: str) -> None:
     output = inputs.root / "new-output"
     sidecar_path_for(output).write_bytes(b"existing sidecar")
-    command = [*inputs.command(), "--out", str(output), "--sidecar", mode]
-    assert main([*command, "--dry-run"]) == 2
+    command = [
+        *inputs.command(), "--out", str(output),
+        *(["--no-restoration-file"] if mode == "off" else []),
+    ]
+    assert main([*command, "--preview"]) == 2
     assert main(command) == 2
     assert not output.exists()
+    if mode == "off":
+        assert main([*command, "--force"]) == 2
     assert sidecar_path_for(output).read_bytes() == b"existing sidecar"
 
 
 def test_wrong_manual_file_is_refused(inputs: Inputs) -> None:
     command = inputs.command(folder=False)
-    command[command.index("--steam-slot") + 1] = "4"
-    assert main([*command, "--dry-run"]) == 2
+    command[command.index("--destination-slot") + 1] = "4"
+    assert main([*command, "--preview"]) == 2
 
 
 def test_missing_executable_is_reported(inputs: Inputs, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -580,7 +574,7 @@ def test_missing_executable_is_reported(inputs: Inputs, monkeypatch: pytest.Monk
         raise FileNotFoundError(path)
 
     monkeypatch.setattr(SteamCipher, "from_executable", staticmethod(missing))
-    assert main([*inputs.command(), "--dry-run"]) == 2
+    assert main([*inputs.command(), "--preview"]) == 2
 
 
 @pytest.mark.parametrize("ds_slot,steam_slot", [(-1, 0), (3, 0), (0, -1), (0, 20)])
@@ -597,10 +591,10 @@ def test_selected_third_ds_slot_roundtrip_preserves_all_other_bytes(inputs: Inpu
     inputs.ds.write_bytes(ds.write_ds_slot_checksum(bytes(before), 2))
     exported = inputs.root / "export"
     command = inputs.command(slot=4)
-    command[command.index("--ds-slot") + 1] = "3"
+    command[command.index("--source-slot") + 1] = "3"
     assert main([*command, "--out", str(exported)]) == 0
     command = inputs.command(reverse=True, slot=4)
-    command[command.index("--ds-slot") + 1] = "3"
+    command[command.index("--destination-slot") + 1] = "3"
     command[command.index(str(inputs.steam))] = str(exported)
     output = inputs.root / "returned.sav"
     assert main([*command, "--out", str(output)]) == 0
@@ -612,7 +606,7 @@ def test_return_sidecar_refuses_other_slot_even_when_source_bytes_match(inputs: 
     assert main([*inputs.command(), "--out", str(exported)]) == 0
     command = inputs.command(reverse=True, slot=2)
     command[command.index(str(inputs.steam))] = str(exported)
-    assert main([*command, "--dry-run"]) == 2
+    assert main([*command, "--preview"]) == 2
 
 
 @pytest.mark.parametrize("folder_output", [False, True])
@@ -663,3 +657,121 @@ def test_rollback_retains_an_output_folder_if_another_writer_added_content(
     with pytest.raises(SaveconvError, match=r"partial outputs retained at:.*out"):
         write_fresh([], folder=output, members={"save_00.bin": b"save"})
     assert list(output.iterdir()) == [output / "other-writer"]
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_positional_defaults_and_public_summary(inputs: Inputs, reverse: bool) -> None:
+    command = inputs.command(reverse=reverse, folder=False, slot=4)
+    del command[2:6]  # Both endpoints contain exactly one usable slot.
+    destination = Path(command[1])
+    output = inputs.root / f"{destination.stem}-continued{destination.suffix}"
+    report = inputs.root / "summary.json"
+    assert main([*command, "--report", str(report)]) == 0
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    assert payload["status"] == "converted"
+    assert payload["source"]["platform"] == ("steam" if reverse else "ds")
+    assert payload["destination"]["platform"] == ("ds" if reverse else "steam")
+    assert payload["output"]["loadSlot"] == (1 if reverse else 4)
+    assert output.is_file() and payload["restorationFile"]["written"]
+
+
+@pytest.mark.parametrize("problem", ["snes-source", "snes-destination", "both-steam",
+                                        "missing-exe", "ambiguous-slots", "resume",
+                                        "ds-slot", "keep-story", "unlock", "wrapper"])
+def test_positional_steam_selection_refusals(inputs: Inputs, problem: str,
+                                             capsys: pytest.CaptureFixture[str]) -> None:
+    command = inputs.command(folder=False)
+    if problem.startswith("snes-"):
+        snes = inputs.root / "source.srm"
+        snes.write_bytes(bytes(0x2000))
+        command[0 if problem == "snes-source" else 1] = str(snes)
+        if problem == "snes-destination":
+            command[0] = str(inputs.steam / "save_00.bin")
+    elif problem == "both-steam":
+        command[0] = str(inputs.steam)
+    elif problem == "missing-exe":
+        del command[-2:]
+    elif problem == "ambiguous-slots":
+        command = inputs.command()
+        del command[4:6]
+    elif problem == "resume":
+        command[1] = str(inputs.steam / "save_03.bin")
+        del command[4:6]
+    elif problem == "ds-slot":
+        command[3] = "4"
+    else:
+        command += {"keep-story": ["--keep-destination-story"],
+                    "unlock": ["--unlock-new-game-plus"],
+                    "wrapper": ["--out-format", "raw"]}[problem]
+    assert main([*command, "--preview"]) == 2
+    if problem.startswith("snes-"):
+        assert "two steps through a real DS save" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("folder", [False, True])
+@pytest.mark.parametrize("existing", [False, True])
+def test_force_replaces_output_and_preserves_bytes(
+    inputs: Inputs, folder: bool, existing: bool
+) -> None:
+    command = [*inputs.command(folder=folder), "--out", str(inputs.root / "out")]
+    assert main(command if existing else [*command, "--force"]) == 0
+    output = inputs.root / "out"
+    before = folder_snapshot(output) if folder else output.read_bytes()
+    assert main(command) == 2
+    assert main([*command, "--force"]) == 0
+    assert (folder_snapshot(output) if folder else output.read_bytes()) == before
+
+
+@pytest.mark.parametrize("failure", ["backup", "publish", "restore"])
+def test_force_failure_restores_or_identifies_originals(tmp_path: Path,
+                                                        monkeypatch: pytest.MonkeyPatch,
+                                                        failure: str) -> None:
+    output = tmp_path / "out"
+    output.write_bytes(b"original")
+    original_replace, original_link = os.replace, os.link
+
+    def replace(source: str | Path, destination: str | Path) -> None:
+        if failure == "backup" or (failure == "restore" and str(source).endswith("original")):
+            raise OSError("injected replacement failure")
+        original_replace(source, destination)
+
+    def link(source: str | Path, destination: str | Path) -> None:
+        raise OSError("injected publish failure")
+
+    monkeypatch.setattr(os, "replace", replace)
+    monkeypatch.setattr(os, "link", link if failure != "backup" else original_link)
+    if failure == "restore":
+        with pytest.raises(SaveconvError, match="originals retained at"):
+            write_fresh([(output, b"new")], force=True)
+        backups = list(tmp_path.glob(".out.backup-*/original"))
+        assert len(backups) == 1 and backups[0].read_bytes() == b"original"
+    else:
+        with pytest.raises(OSError, match="injected"):
+            write_fresh([(output, b"new")], force=True)
+        assert output.read_bytes() == b"original"
+        assert not list(tmp_path.glob(".out.backup-*"))
+
+
+@pytest.mark.parametrize("enabled", [False, True])
+def test_strict_steam_losses_require_restoration(inputs: Inputs, enabled: bool) -> None:
+    _seed_arena(inputs, False)
+    output, report = inputs.root / "export", inputs.root / "strict.json"
+    command = [*inputs.command(), "--strict", "--out", str(output), "--report", str(report)]
+    if not enabled:
+        command.append("--no-restoration-file")
+    assert main(command) == (0 if enabled else 2)
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    assert payload["status"] == ("converted" if enabled else "refused")
+    if enabled:
+        assert payload["losses"] and all(loss["restorable"] for loss in payload["losses"])
+
+
+def test_single_manual_slot_folder_defaults(inputs: Inputs) -> None:
+    for index in range(1, 20):
+        (inputs.steam / slot_filename(index)).unlink()
+    command = inputs.command()
+    del command[2:6]
+    assert main(command) == 0
+    output = inputs.root / "steam-continued"
+    assert output.is_dir()
+    assert (output / "common.bin").read_bytes() == (inputs.steam / "common.bin").read_bytes()

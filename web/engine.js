@@ -194,7 +194,7 @@ from saveconv.web import inspect, convert
           entries.map(([key, value]) => [key, value ?? null]),
         ),
       });
-      for (const key of ["output", "sidecar", "report"]) {
+      for (const key of ["outputArtifact", "sidecar", "report"]) {
         if (result[key]) result[key].bytes = Uint8Array.from(result[key].bytes);
       }
       return result;
@@ -217,7 +217,7 @@ from saveconv.web import inspect, convert
       } else {
         throw new Error("Unknown converter operation.");
       }
-      const transfers = ["output", "sidecar", "report"]
+      const transfers = ["outputArtifact", "sidecar", "report"]
         .filter(key => result[key]).map(key => result[key].bytes.buffer);
       self.postMessage({ id, result }, transfers);
     } catch (error) {

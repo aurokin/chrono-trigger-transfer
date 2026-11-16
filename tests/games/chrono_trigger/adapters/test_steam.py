@@ -12,7 +12,6 @@ import pytest
 
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
-    DecisionRequest,
     PatchWrite,
     PlanIssue,
     PlanMeta,
@@ -295,7 +294,6 @@ def test_plan_scope_resolution_and_preservation_guards() -> None:
         (replace(base, meta=replace(base.meta, target_profile="supported")), "target/profile"),
         (replace(base, meta=replace(base.meta, target_slot=None)), "target slot"),
         (replace(base, meta=replace(base.meta, target_slot=21)), "target slot"),
-        (replace(base, decision_requests=(DecisionRequest("x", "x", "x", ()),)), "unresolved"),
         (replace(base, issues=(PlanIssue("x", "blocked", "error", "stop"),)), "unresolved"),
         (replace(base, owned_field_groups=()), "ownership"),
         (replace(base, writes=(hp_write(), hp_write())), "Overlapping"),

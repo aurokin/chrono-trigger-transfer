@@ -16,7 +16,7 @@ and promote what they prove into docs, tests, and manifests.
 Fingerprint one local fixture:
 
 ```bash
-uv run ct-convert probe-fixture local-data/saves/chrono-trigger-snes/example.srm
+uv run python -m saveconv.research_cli probe-fixture local-data/saves/chrono-trigger-snes/example.srm
 ```
 
 For DS candidates, this command is conservative: ambiguous cookie-terminated inputs are rejected
@@ -25,14 +25,14 @@ instead of being guessed as raw or wrapped.
 Validate one fixture manifest against local files:
 
 ```bash
-uv run ct-convert validate-fixture-manifest local-data/saves/chrono-trigger-snes/fixtures.manifest.json
+uv run python -m saveconv.research_cli validate-fixture-manifest local-data/saves/chrono-trigger-snes/fixtures.manifest.json
 ```
 
 Inspect one raw SNES fixture directly:
 
 ```bash
-uv run ct-convert inspect-snes-raw local-data/saves/chrono-trigger-snes/example.srm
-uv run ct-convert snapshot-snes-raw local-data/saves/chrono-trigger-snes/example.srm
+uv run python -m saveconv.research_cli inspect-snes-raw local-data/saves/chrono-trigger-snes/example.srm
+uv run python -m saveconv.research_cli snapshot-snes-raw local-data/saves/chrono-trigger-snes/example.srm
 ```
 
 ## Manifest Shape

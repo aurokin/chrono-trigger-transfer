@@ -88,8 +88,6 @@ class SnesSlotWriter:
             )
         if plan.meta.target_slot is None:
             raise SnesSlotWriterError("SNES slot writer requires plan.meta.target_slot")
-        if plan.decision_requests:
-            raise SnesSlotWriterError("cannot apply unresolved conversion plan")
         errors = error_summary(plan)
         if errors is not None:
             message = f"cannot apply conversion plan with error-level issues: {errors}"

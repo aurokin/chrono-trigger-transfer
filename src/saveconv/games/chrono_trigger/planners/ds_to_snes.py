@@ -589,7 +589,7 @@ def build_ds_to_snes_plan(
         ReverseCharactersPlanner(),
         (
             SourceInventoryPlanner()
-            if profile.inventory_policy == "source_shared"
+            if profile.inventory_policy == "source_shared" and profile.can_write("inventory")
             else ReverseInventoryPlanner()
         ),
     )

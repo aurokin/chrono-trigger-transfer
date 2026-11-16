@@ -34,21 +34,17 @@ def _conversion_inputs(tmp_path: Path) -> tuple[Path, Path]:
 
 def _conversion_args(source: Path, template: Path, output: Path, report: Path) -> list[str]:
     return [
-        "snes-to-ds",
-        "--force",
-        "--target-profile",
-        "chrono_trigger.ds.default",
-        "--snes",
         str(source),
-        "--snes-slot",
-        "1",
-        "--ds-template",
         str(template),
-        "--ds-slot",
+        "--force",
+        "--keep-destination-story",
+        "--source-slot",
+        "1",
+        "--destination-slot",
         "1",
         "--out",
         str(output),
-        "--json-report",
+        "--report",
         str(report),
     ]
 
@@ -201,7 +197,8 @@ def _transport_manifest(path: Path, source: Path, template: Path) -> None:
                     }
                 ],
             }
-        ), encoding="utf-8"
+        ),
+        encoding="utf-8",
     )
 
 

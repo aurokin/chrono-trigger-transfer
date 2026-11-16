@@ -64,3 +64,8 @@
 - Test: `uv run pytest -q` (private-save tests read `local-data/` or `SAVECONV_LOCAL_DATA`; check coverage with `SAVECONV_LOCAL_DATA=/nonexistent` too)
 - GitHub CI is manual-only; these checks run locally.
 - Runtime sessions: `uv run python -m saveconv.games.chrono_trigger.runtime_cli --help`; see `docs/implementation/runtime-harness.md`
+
+Evidence inspection tools: `uv run python -m saveconv.research_cli --help`
+(inspection, snapshots, comparisons and fixture manifests). These are separate
+from the player conversion command. Runtime sessions continue to use
+`uv run python -m saveconv.games.chrono_trigger.runtime_cli`.

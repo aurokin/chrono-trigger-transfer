@@ -7,10 +7,8 @@ from dataclasses import asdict, dataclass, replace
 from typing import Literal, TypedDict, cast
 
 from saveconv.core.plans.conversion_plan import (
-    AppliedDecision,
     BlockedFieldGroup,
     ConversionPlan,
-    DecisionRequest,
     PatchWrite,
     PlanAssumption,
     PlanIssue,
@@ -45,7 +43,6 @@ TemplateBandConfidence = Literal["strong", "moderate", "weak", "unknown"]
 TemplateClassification = Literal["compatible", "risky", "incompatible", "unknown"]
 TemplateBandClassification = Literal["matches_template", "shifted", "unknown"]
 ContinuationStatus = Literal["trusted", "risky", "blocked", "unknown"]
-ResolutionStatus = Literal["resolved", "needs_decision"]
 PreservationPostureKey = Literal[
     "source_absent",
     "unresolved_mapping",
@@ -100,7 +97,6 @@ class OutcomeSummaryPayload(TypedDict):
     preserved: list[str]
     blocked: list[str]
     preservation_posture: PreservationPosturePayload
-    resolution_status: ResolutionStatus
     continuation_status: ContinuationStatus
 
 
@@ -148,8 +144,6 @@ class ConversionReport:
     issues: tuple[PlanIssue, ...] = ()
     assumptions: tuple[PlanAssumption, ...] = ()
     losses: tuple[PlanLoss, ...] = ()
-    unresolved_decision_requests: tuple[DecisionRequest, ...] = ()
-    applied_decisions: tuple[AppliedDecision, ...] = ()
     preserved_target_features: tuple[PreservedTargetFeature, ...] = ()
     blocked_field_groups: tuple[BlockedFieldGroup, ...] = ()
     warnings: tuple[str, ...] = ()
@@ -179,7 +173,7 @@ class ConversionReport:
         if outcome_summary is None:
             outcome_summary = _build_outcome_summary(
                 mapped_fields=self.mapped_fields,
-                unresolved_decision_requests=self.unresolved_decision_requests,
+
                 preserved_target_features=self.preserved_target_features,
                 blocked_field_groups=self.blocked_field_groups,
                 template_compatibility=self.template_compatibility,
@@ -206,10 +200,8 @@ class ConversionReport:
             "issues": [asdict(item) for item in self.issues],
             "assumptions": [item.to_dict() for item in self.assumptions],
             "losses": [item.to_dict() for item in self.losses],
-            "unresolved_decision_requests": [
-                asdict(item) for item in self.unresolved_decision_requests
-            ],
-            "applied_decisions": [asdict(item) for item in self.applied_decisions],
+
+
             "preserved_target_features": [
                 item.to_dict() for item in self.preserved_target_features
             ],
@@ -260,7 +252,6 @@ def derive_report_status(plan: ConversionPlan) -> ReportStatus:
         or plan.losses
         or plan.blocked_field_groups
         or plan.warnings
-        or plan.decision_requests
         or plan.preserved_target_features
     ):
         return "warning"
@@ -392,7 +383,6 @@ def _build_preservation_posture(
 def _build_outcome_summary(
     *,
     mapped_fields: tuple[str, ...],
-    unresolved_decision_requests: tuple[DecisionRequest, ...],
     preserved_target_features: tuple[PreservedTargetFeature, ...],
     blocked_field_groups: tuple[BlockedFieldGroup, ...],
     template_compatibility: TemplateCompatibilityPayload | None,
@@ -416,7 +406,6 @@ def _build_outcome_summary(
         "preserved": _sorted_group_list(preserved_groups),
         "blocked": _sorted_group_list(blocked_groups),
         "preservation_posture": _build_preservation_posture(preserved_target_features),
-        "resolution_status": ("needs_decision" if unresolved_decision_requests else "resolved"),
         "continuation_status": _derive_continuation_status(
             template_compatibility=template_compatibility,
             template_band_validation=template_band_validation,
@@ -591,8 +580,8 @@ def build_conversion_report(
         issues=plan.issues,
         assumptions=plan.assumptions,
         losses=plan.losses,
-        unresolved_decision_requests=plan.decision_requests,
-        applied_decisions=plan.applied_decisions,
+
+
         preserved_target_features=plan.preserved_target_features,
         blocked_field_groups=plan.blocked_field_groups,
         warnings=plan.warnings,
@@ -613,7 +602,7 @@ def build_conversion_report(
         story=story,
         outcome_summary=_build_outcome_summary(
             mapped_fields=plan.mapped_fields(),
-            unresolved_decision_requests=plan.decision_requests,
+
             preserved_target_features=plan.preserved_target_features,
             blocked_field_groups=plan.blocked_field_groups,
             template_compatibility=normalized_template_compatibility,

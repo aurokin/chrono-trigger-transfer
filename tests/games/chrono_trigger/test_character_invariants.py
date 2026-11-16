@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
 from pathlib import Path
 from typing import Literal, cast
 
@@ -128,12 +129,18 @@ def _execute(source: CorpusSave, raw: bytes, profile: str) -> tuple[bytes, Conve
         assert execution.output_bytes is not None
         return execution.output_bytes, execution.plan
     template = _EARLIEST.snes
+    target_profile = get_write_target_profile(f"chrono_trigger.snes.{profile}")
+    if profile == "default":
+        target_profile = replace(
+            target_profile,
+            write_enabled_field_groups=target_profile.write_enabled_field_groups - {"inventory"},
+        )
     reverse = DsToSnesDirection().execute_conversion(
         source_bytes=raw,
         source_slot=source.slot - 1,
         target_bytes=_all_slots(_file(template), template.slot - 1),
         target_slot=template.slot - 1,
-        profile=get_write_target_profile(f"chrono_trigger.snes.{profile}"),
+        profile=target_profile,
         policy=compatible_policy(),
     )
     assert reverse.output_bytes is not None
@@ -142,7 +149,8 @@ def _execute(source: CorpusSave, raw: bytes, profile: str) -> tuple[bytes, Conve
 
 def _convert(source: CorpusSave, raw: bytes) -> tuple[ChronoTriggerIr, int, bool]:
     """The converted slot under the campaign profile, or the default profile for saves the
-    campaign does not admit; its joined mask; and whether the tech unit transferred."""
+    campaign does not admit (inventory excluded to isolate character invariants
+    in malformed community bags); its joined mask; and whether the tech unit transferred."""
 
     try:
         output, plan = _execute(source, raw, "campaign")

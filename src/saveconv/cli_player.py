@@ -8,14 +8,25 @@ import sys
 from pathlib import Path
 from typing import Literal, cast
 
-from saveconv.cli_sidecar import SidecarInput
 from saveconv.core.errors import SaveconvError
 from saveconv.core.plans.report import ConversionReport
-
-PLAYER_COMMANDS = {"convert", "snes-to-ds", "ds-to-snes"}
-# Item losses lead with "Name (0xID): "; list a readable number of names per line.
-_ITEM_NAME = re.compile(r"(.+?) \(0x[0-9A-Fa-f]{4}\): ")
-_NAMES_SHOWN = 12
+from saveconv.player_refusals import (
+    area_refusal as area_refusal,
+)
+from saveconv.player_refusals import (
+    classify_refusal,
+    same_platform_message,
+)
+from saveconv.player_refusals import (
+    damaged_bag_count as damaged_bag_count,
+)
+from saveconv.player_refusals import (
+    damaged_bag_message as damaged_bag_message,
+)
+from saveconv.player_refusals import (
+    restoration_reason as restoration_reason,
+)
+from saveconv.player_summary import player_summary as player_summary
 
 
 def _inspect(path: Path, version: str, role: str) -> dict[str, object]:
@@ -43,9 +54,11 @@ def _slot(info: dict[str, object], chosen: int | None, role: str, flag: str) -> 
         message = (
             f"Source slot {chosen} was chosen automatically."
             if role == "source"
-            else f"Destination slot {chosen} is replaced in the new copy."
+            else f"Destination slot {chosen} was chosen automatically."
         )
         print(message, file=sys.stderr)
+    if not 1 <= chosen <= len(slots):
+        raise SaveconvError(f"Choose {flag} 1, 2 or 3 for the DS/SNES {role}.")
     selected = slots[chosen - 1]
     if selected["state"] != "saved":
         reason = (
@@ -61,11 +74,7 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
     from saveconv.games.chrono_trigger.adapters import snes
 
     save = snes.SnesSaveAdapter().parse(path.read_bytes())
-    if save.checksum_status.expected[slot - 1] != save.checksum_status.actual[slot - 1]:
-        return
     data = save.slots[slot - 1].data
-    if snes.is_empty_slot(data):
-        return
     readable = [
         v
         for v in ("usa", "japan")
@@ -90,22 +99,13 @@ def _version(args: argparse.Namespace, path: Path, slot: int, role: str) -> None
 
 def prepare(args: argparse.Namespace) -> None:
     """Resolve direction, valid-slot defaults, output name and readable SNES encoding."""
-    auto = args.command == "convert"
-    if auto:
-        source, destination = Path(args.source), Path(args.destination)
-    elif args.command == "snes-to-ds":
-        source, destination = Path(args.snes), Path(args.ds_template)
-    else:
-        source, destination = Path(args.ds), Path(args.snes_template)
+    source, destination = Path(args.source), Path(args.destination)
+    if is_steam(source) or is_steam(destination):
+        _prepare_steam(args)
+        return
     forward = len(source.read_bytes()) == 0x2000
     command = "snes-to-ds" if forward else "ds-to-snes"
-    if not auto and args.command != command:
-        _inspect(source, args.snes_version or "usa", "source")
-        platform = "SNES" if forward else "DS"
-        raise SaveconvError(f"This looks like a {platform} save; use {command}.")
-    source_slot, destination_slot = _resolve_slots(args, source, destination, forward, auto)
-    if not forward:
-        _validate_ds_source(source)
+    source_slot, destination_slot = _resolve_slots(args, source, destination)
     args.snes_slot, args.ds_slot = (
         (source_slot, destination_slot) if forward else (destination_slot, source_slot)
     )
@@ -118,37 +118,27 @@ def prepare(args: argparse.Namespace) -> None:
         "source" if forward else "destination",
     )
     _finish_defaults(args, source, destination, source_slot, forward)
-    if auto:
-        args.command = command
-        print(f"Detected direction: {command}.", file=sys.stderr)
+    args.command = command
 
 
 def _resolve_slots(
     args: argparse.Namespace,
     source: Path,
     destination: Path,
-    forward: bool,
-    auto: bool,
 ) -> tuple[int, int]:
-    source_flag, destination_flag = (
-        ("--snes-slot", "--ds-slot") if forward else ("--ds-slot", "--snes-slot")
+    source_info = _inspect(source, args.snes_version or "usa", "source")
+    destination_info = _inspect(destination, args.snes_version or "usa", "destination")
+    if source_info["platform"] == destination_info["platform"]:
+        raise SaveconvError(same_platform_message(str(source_info["platform"])))
+    print(
+        f"Continuing your {str(source_info['platform']).upper()} save "
+        f"on {str(destination_info['platform']).upper()}.",
+        file=sys.stderr,
     )
-    source_slot = args.source_slot if auto else getattr(args, source_flag[2:].replace("-", "_"))
-    destination_slot = (
-        args.destination_slot if auto else getattr(args, destination_flag[2:].replace("-", "_"))
+    return (
+        _slot(source_info, args.source_slot, "source", "--source-slot"),
+        _slot(destination_info, args.destination_slot, "destination", "--destination-slot"),
     )
-    if auto:
-        source_flag, destination_flag = "--source-slot", "--destination-slot"
-    if auto or source_slot is None or destination_slot is None:
-        source_info = _inspect(source, args.snes_version or "usa", "source")
-        destination_info = _inspect(destination, args.snes_version or "usa", "destination")
-        if source_info["platform"] == destination_info["platform"]:
-            raise SaveconvError("Choose a SNES save and a DS save to continue on.")
-        source_slot = _slot(source_info, source_slot, "source", source_flag)
-        destination_slot = _slot(
-            destination_info, destination_slot, "destination", destination_flag
-        )
-    return source_slot, destination_slot
 
 
 def _finish_defaults(
@@ -158,17 +148,14 @@ def _finish_defaults(
     source_slot: int,
     forward: bool,
 ) -> None:
+    if not forward and getattr(args, "out_format", None) is not None:
+        raise SaveconvError("--out-format applies only to a DS destination.")
     if forward:
         _ds_version(args, source, destination)
-    if not getattr(args, "unlock_new_game_plus", False):
-        hint = completion_hint(source, source_slot, destination, args.snes_version or "usa")
-        if hint:
-            print(hint, file=sys.stderr)
     if args.keep_destination_story:
         args.target_profile = f"chrono_trigger.{'ds' if forward else 'snes'}.default"
     if args.out is None:
         args.out = str(destination.with_name(f"{destination.stem}-continued{destination.suffix}"))
-        print(f"Output: {args.out}", file=sys.stderr)
 
 
 def require_fresh(paths: list[Path | None], force: bool) -> None:
@@ -180,145 +167,6 @@ def require_fresh(paths: list[Path | None], force: bool) -> None:
             raise SaveconvError(
                 f"Use a fresh output path; already exists: {path}. Use --force to replace it."
             )
-
-
-def _loss_lines(report: ConversionReport) -> list[str]:
-    """One line per kind of loss; item losses list the item names the report carries."""
-    from saveconv.web import kept_description, kept_loss, plain_loss
-
-    grouped: dict[str, list[str]] = {}
-    for loss in report.losses:
-        if kept_loss({"field": loss.field, "reason": loss.reason}):
-            grouped.setdefault(kept_description(loss.field), [])
-            continue
-        what = loss.reason if "ds_history" in loss.field else plain_loss(loss.field)
-        grouped.setdefault(what, []).append(loss.reason)
-    lines: list[str] = []
-    for what, reasons in grouped.items():
-        if not reasons:
-            lines.append(f"Kept: {what}")
-            continue
-        names = [match[1] for reason in reasons if (match := _ITEM_NAME.match(reason))]
-        if names and len(names) == len(reasons):
-            shown = ", ".join(names[:_NAMES_SHOWN])
-            more = f" and {len(names) - _NAMES_SHOWN} more" if len(names) > _NAMES_SHOWN else ""
-            lines.append(f"Loss: {what} Items: {shown}{more}.")
-        elif reasons == [what]:
-            lines.append(f"Loss: {what}.")
-        elif len(reasons) == 1:
-            lines.append(f"Loss: {what} ({reasons[0]})")
-        else:
-            lines.append(f"Loss: {what} ({len(reasons)} values; details are in the report)")
-    return lines
-
-
-def _kept_line(report: ConversionReport, restored: bool) -> str:
-    """What the destination save keeps, in the words the page uses."""
-    kept = ["its button layout and platform-only settings", "its other save slots"]
-    if report.meta.target_format == "ds-raw" and not restored:
-        kept.insert(0, "its DS-only content (Arena, Lost Sanctum, Extras)")
-    if report.meta.target_profile.endswith(".default"):
-        kept.insert(0, "its story, location and available party")
-    return f"Kept from the destination: {', '.join(kept)}."
-
-
-def player_summary(
-    report: ConversionReport,
-    restoration: SidecarInput,
-    dry_run: bool,
-    enabled: bool = True,
-) -> str:
-    """Explain the report's actual moves, losses and destination preservation."""
-    outcome = report.to_dict()["outcome_summary"]
-    assert isinstance(outcome, dict)
-    labels = {
-        "resources": "gold and save counts",
-        "characters": "character stats",
-        "progress": "play time",
-        "techs": "techniques",
-        "campaign_story": "story and location",
-        "options": "battle and message settings",
-    }
-    groups = cast(list[str], outcome["transferred"])
-    if any("names" in loss.field for loss in report.losses):
-        groups = [group for group in groups if group != "names"]
-    moved = ", ".join(labels.get(group, group) for group in groups) or "no values"
-    if report.meta.target_profile.endswith(".campaign"):
-        moved += ", story and location"
-    used = restoration.report
-    applied = enabled and used is not None and used["status"] == "applied"
-    lines = [
-        f"{'Preview' if dry_run else 'Moved'}: {moved}.",
-        _kept_line(report, applied),
-        *_loss_lines(report),
-    ]
-    if not enabled:
-        lines.append("Restoration files were ignored (--sidecar off).")
-    elif used is None:
-        lines.append(
-            "No restoration file from an earlier conversion was found beside the source, so "
-            "this is treated as a first trip. If this save came from the other version "
-            "before, convert again with --sidecar-in PATH."
-        )
-    elif applied:
-        restored = sum(item.status == "restored" for item in report.sidecar_restorations)
-        lines.append(f"Restoration file used: {used['path']}; {restored} values restored.")
-    else:
-        lines.append(f"Restoration file found but ignored: {used['reason']}")
-    lines.append(
-        f"Load slot {(report.meta.target_slot or 0) + 1}; "
-        "check your party and inventory, then save and reload in game."
-    )
-    lines.extend(_issue_notes(report))
-    return "\n".join(lines)
-
-
-def _issue_notes(report: ConversionReport) -> list[str]:
-    return [
-        f"Note: {issue.message}"
-        for issue in report.issues
-        if issue.severity == "warning"
-        and issue.classification != "lossy"
-        and issue.field_group != "title_unlock"
-    ]
-
-
-def _validate_ds_source(source: Path) -> None:
-    from saveconv.games.chrono_trigger.adapters.ds_dsv import (
-        DsDsvAdapter,
-        classify_dsv_candidate,
-    )
-
-    raw = source.read_bytes()
-    candidate = classify_dsv_candidate(raw)
-    if candidate == "valid_dsv":
-        DsDsvAdapter().unwrap(raw)
-    elif candidate == "ambiguous_dsv_candidate" or source.suffix.lower() == ".dsv":
-        raise SaveconvError("The DeSmuME wrapper is malformed. Export a raw save first.")
-
-
-def print_output_kind(report: ConversionReport, output: bytes, path: Path) -> None:
-    if report.meta.target_format != "ds-raw" or len(output) < 0x8000:
-        return
-    from saveconv.games.chrono_trigger.adapters.ds_dsv import classify_dsv_candidate
-
-    kind = "DeSmuME .dsv wrapped" if classify_dsv_candidate(output) == "valid_dsv" else "raw DS"
-    print(f"Wrote a {kind} save to {path}.", file=sys.stderr)
-
-
-def completion_hint(source: Path, slot: int, destination: Path, version: str) -> str | None:
-    try:
-        source_info = _inspect(source, version, "source")
-        destination_info = _inspect(destination, version, "destination")
-    except SaveconvError:
-        return None
-    selected = cast(list[dict[str, object]], source_info["slots"])[slot - 1]
-    if selected.get("completionProven") and not destination_info["titleNewGamePlusUnlocked"]:
-        return (
-            "New Game+ title unlock was not carried. Add --unlock-new-game-plus "
-            "to carry the completed game's unlock."
-        )
-    return None
 
 
 def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> None:
@@ -335,13 +183,6 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
     source_data = (
         snes.SnesSaveAdapter().parse(source.read_bytes()).slots[cast(int, args.snes_slot) - 1].data
     )
-    if (
-        snes.is_empty_slot(source_data)
-        or not any(data)
-        or (data[ds.SLOT_MARKER_OFFSET : ds.RECORD_LENGTH_OFFSET] == ds.UNUSED_SLOT_MARKER_BYTES)
-    ):
-        args.ds_version = "usa"
-        return
     names = snes.decode_slot_names(source_data, version=args.snes_version or "usa")
     if (
         language != 0
@@ -353,81 +194,20 @@ def _ds_version(args: argparse.Namespace, source: Path, destination: Path) -> No
             "or --ds-version usa (also Europe) to keep the destination names."
         )
     args.ds_version = "japan" if language == 0 else "usa"
-    label = {0: "Japanese", 1: "English", 3: "French"}.get(language, "unknown")
-    if language in {0, 1, 3}:
-        print(
-            f"DS destination language: {label}; USA and Europe share the same name rules.",
-            file=sys.stderr,
-        )
-
-
-def area_refusal(message: str) -> str | None:
-    """Keep the actionable DS-only-area instruction ahead of save-point hints."""
-    area = re.search(r"This save was made inside a DS-only area [^.]*\.[^.]*\.", message)
-    return area[0] if area else None
-
-
-def damaged_bag_count(message: str) -> int:
-    # Planner errors can repeat an entry in admission and inventory diagnostics.
-    return len(set(re.findall(r"([^()]+ inventory [^()]+): requires a nonzero ID", message)))
-
-
-def damaged_bag_message(count: int) -> str:
-    return (
-        f"The item bag in this save is damaged: {count} entries have a missing item "
-        "or a quantity outside 1-99. The game itself does not produce this."
-    )
-
-
-def restoration_reason(detail: str) -> str:
-    """Explain binding failures without paths, schema names or CLI instructions."""
-    if "sidecar describes a " in detail or "sidecar restores " in detail:
-        return "It belongs to the other conversion direction."
-    if any(
-        key in detail
-        for key in (
-            "exported slot",
-            "continuation of the export",
-            "written for game",
-        )
-    ):
-        return "It belongs to a different save or slot."
-    if "lineage" in detail:
-        return "Its play history could not be matched to this save."
-    return "It is not a readable restoration file from this converter."
 
 
 def explain_failure(message: str) -> str:
     """Lead known conversion refusals with the action the player can take."""
-    area = area_refusal(message)
-    if area:
-        return area
-    count = damaged_bag_count(message)
-    if count:
-        return damaged_bag_message(count) + " " + message
-    if "Restoration file " in message and "cannot be used:" in message:
-        return restoration_reason(message) + " " + message
-    message = re.sub(
-        r"cannot apply conversion plan with error-level issues: (canonical\.[\w.\[\]]+: )?",
-        "",
-        message,
-    )
-    if "checksum" in message.lower():
-        detail = message.replace("target", "destination")
-        return f"{detail}. Save again in the game, then retry with that save."
-    if "tech" in message.lower() and ("inconsistent" in message or "invalid" in message):
-        return (
-            "Technique data is inconsistent. Save again in the source game, then retry. "
-            + re.sub(r" \(to keep the template's story[^)]*\)", "", message)
-        )
-    if "save point" in message.lower():
-        return "Save on the world map or at an in-game save point, then retry. " + message
-    if "name" in message.lower() and "Campaign story" in message:
-        return (
-            "Some names cannot be read. Check --snes-version usa or japan and use a supported "
-            "in-game save. " + re.sub(r" \(to keep the template's story[^)]*\)", "", message)
-        )
-    return message
+    refusal = classify_refusal(message)
+    if refusal["kind"] == "ds_only_area":
+        return refusal["message"]
+    if refusal["kind"] == "conversion":
+        return refusal["message"]
+    if refusal["kind"] == "version":
+        return refusal["message"]
+    if refusal["kind"] in {"empty_slot", "invalid_slot", "steam_gate", "same_platform"}:
+        return refusal["message"]
+    return refusal["message"] + " " + refusal["nextStep"]
 
 
 def refusal_cause(report: ConversionReport) -> str | None:
@@ -441,8 +221,87 @@ def refusal_cause(report: ConversionReport) -> str | None:
         if issue.field == "canonical.techs" and "invalid or inconsistent" in issue.message:
             return "Technique data is inconsistent. Save again in the source game, then retry."
         if issue.field_group == "names" and "source names are not confirmed" in issue.message:
+            if report.meta.source_format == "ds-raw":
+                return (
+                    "The names in this DS save could not be read. "
+                    "Save again in a supported DS game, then retry."
+                )
             return (
                 "Some source names cannot be read. Check --snes-version usa or japan, "
                 "then save again in the source game and retry."
             )
     return None
+
+
+def is_steam(path: Path) -> bool:
+    """Steam accepts a folder or a named manual/resume save file."""
+    return path.is_dir() or re.fullmatch(r"save_\d\d\.bin", path.name) is not None
+
+
+def _steam_manual_slot(path: Path, chosen: int | None, role: str) -> int:
+    from saveconv.games.chrono_trigger.steam_common import slot_filename
+
+    available = (
+        [index + 1 for index in range(20) if (path / slot_filename(index)).is_file()]
+        if path.is_dir()
+        else [index + 1 for index in range(20) if path.name == slot_filename(index)]
+    )
+    if chosen is None:
+        if len(available) != 1:
+            raise SaveconvError(
+                f"Choose --{role}-slot N: Steam {role} has {len(available)} manual slots. "
+                "Resume save_03.bin cannot be selected."
+            )
+        chosen = available[0]
+        print(f"Steam {role} manual slot {chosen} was chosen automatically.", file=sys.stderr)
+    return chosen
+
+
+def _prepare_steam(args: argparse.Namespace) -> None:
+    """Resolve positional inputs without widening any Steam admission gate."""
+    source, destination = Path(args.source), Path(args.destination)
+    to_steam = is_steam(destination)
+    if is_steam(source) and to_steam:
+        raise SaveconvError("Choose saves from different platforms; both are Steam saves.")
+    ds = source if to_steam else destination
+    if len(ds.read_bytes()) == 0x2000:
+        raise SaveconvError(
+            "SNES <-> Steam requires two steps through a real DS save: "
+            "convert SNES <-> DS first, then DS <-> Steam with --steam-exe PATH."
+        )
+    if args.steam_exe is None:
+        raise SaveconvError("DS <-> Steam requires --steam-exe PATH to your own pinned executable.")
+    if args.keep_destination_story or args.unlock_new_game_plus or args.out_format:
+        raise SaveconvError(
+            "Steam uses its bounded story conversion; keep-destination-story, title unlock "
+            "and wrapper overrides are unavailable for this pair."
+        )
+    role = "source" if to_steam else "destination"
+    args.ds_slot = _slot(
+        _inspect(ds, "usa", role),
+        args.source_slot if to_steam else args.destination_slot,
+        role,
+        f"--{role}-slot",
+    )
+    steam = destination if to_steam else source
+    role = "destination" if to_steam else "source"
+    args.steam_slot = _steam_manual_slot(
+        steam, args.destination_slot if to_steam else args.source_slot, role
+    )
+    args.ds, args.ds_template = str(ds), str(ds)
+    args.steam, args.steam_template = str(steam), str(steam)
+    args.command = "ds-to-steam" if to_steam else "steam-to-ds"
+    args.sidecar = "off" if args.no_restoration_file else "auto"
+    if args.out is None:
+        output = destination.with_name(f"{destination.stem}-continued{destination.suffix}")
+        # File-mode Steam templates still belong to a protected save-folder tree.
+        for parent in destination.parents:
+            if all((parent / name).exists() for name in ("meta.bin", "common.bin")):
+                output = parent.parent / output.name
+        args.out = str(output)
+    _announce_steam(to_steam)
+
+
+def _announce_steam(to_steam: bool) -> None:
+    source, destination = ("DS", "Steam") if to_steam else ("Steam", "DS")
+    print(f"Continuing your {source} save on {destination}.", file=sys.stderr)

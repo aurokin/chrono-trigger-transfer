@@ -11,7 +11,7 @@ import pytest
 
 from games.chrono_trigger.planners.story_saves import patch, save
 from games.chrono_trigger.test_snes_japanese import japanese_save
-from saveconv import cli_player, web
+from saveconv import cli_player, player_summary, web
 from saveconv.games.chrono_trigger.adapters import snes
 from test_web import _selected  # pyright: ignore[reportPrivateUsage]
 
@@ -88,7 +88,7 @@ def test_keep_story_routes_deliberate_tech_key_and_party_preservation_to_kept() 
     summary = _summary(result)
     losses = cast(list[dict[str, object]], summary["losses"])
     kept = cast(list[dict[str, object]], summary["kept"])
-    assert any("options" in str(entry["field"]) for entry in kept)
+    assert len(kept) == 1 and "settings" in str(kept[0]["what"])
     assert all("retained because" not in str(entry["detail"]) for entry in losses)
 
 
@@ -138,7 +138,7 @@ def test_completion_signal_is_boolean_with_browser_text() -> None:
         web.convert(_selected(source.raw, "ds-raw"), _selected(bytes(target), "snes-raw"))
     )
     assert summary["newGamePlusNotCarried"] is True
-    assert "--" not in str(summary["newGamePlusNotCarriedText"])
+    assert "--unlock-new-game-plus" in str(summary["newGamePlusNotCarriedText"])
 
 
 @pytest.mark.parametrize(
@@ -182,7 +182,7 @@ def test_structured_losses_preserve_item_quantities_without_parsing_reasons() ->
     # Text is deliberately unstructured: the native field/value are authoritative.
     report: dict[str, object] = {
         "outcome_summary": {"transferred": []},
-        "meta": {"target_profile": "chrono_trigger.snes.default"},
+        "meta": {"target_profile": "chrono_trigger.snes.campaign"},
         "sidecar": {"input": None},
         "warnings": [],
         "losses": [
@@ -223,12 +223,11 @@ def test_structured_losses_preserve_item_quantities_without_parsing_reasons() ->
             {"severity": "info", "message": "other"},
         ],
     }
-    summary = web._summary(report, False)  # pyright: ignore[reportPrivateUsage]
+    summary = player_summary.summarize(report, False)  # pyright: ignore[reportPrivateUsage]
     losses = cast(list[dict[str, object]], summary["losses"])
     assert losses[0]["items"] == [{"id": 8219, "name": "Master's Crown", "count": 2}]
     assert losses[1]["items"] == [{"id": 96, "name": "Dreamseeker", "count": 1}]
     assert len(cast(list[object], summary["warnings"])) == 1
     assert "Frog" in str(summary["warnings"])
     assert "Black Omen" in str(summary["notes"])
-    assert "key items with its story" in str(summary["kept"])
-    assert "party was kept" in str(summary["kept"])
+    assert "DS-only bag items stay" in str(summary["kept"])

@@ -6,7 +6,6 @@ import pytest
 
 from saveconv.core.plans.conversion_plan import (
     ConversionPlan,
-    DecisionRequest,
     PatchWrite,
     PlanIssue,
     PlanMeta,
@@ -232,26 +231,6 @@ def test_snes_slot_writer_rejects_invalid_templates_and_plans() -> None:
     )
     with pytest.raises(SnesSlotWriterError, match="target format"):
         writer.apply_plan(_make_raw_file(), wrong_format)
-
-    unresolved = ConversionPlan(
-        meta=PlanMeta(
-            game="chrono-trigger",
-            source_format="ds-raw",
-            target_format="snes-raw",
-            target_profile="bad",
-            target_slot=1,
-        ),
-        decision_requests=(
-            DecisionRequest(
-                decision_id="x",
-                field="canonical.names.characters.Crono",
-                reason="x",
-                options=(),
-            ),
-        ),
-    )
-    with pytest.raises(SnesSlotWriterError, match="unresolved"):
-        writer.apply_plan(_make_raw_file(), unresolved)
 
     error_issue = ConversionPlan(
         meta=PlanMeta(

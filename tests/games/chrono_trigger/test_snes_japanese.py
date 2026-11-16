@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import unicodedata
 from pathlib import Path
 from typing import Literal, cast
@@ -151,14 +150,11 @@ def test_cli_and_browser_use_selected_slot_and_explicit_versions(
     source.write_bytes(raw)
     template.write_bytes(target)
     args = [
-        "snes-to-ds",
-        "--snes",
         str(source),
-        "--snes-slot",
-        "3",
-        "--ds-template",
         str(template),
-        "--ds-slot",
+        "--source-slot",
+        "3",
+        "--destination-slot",
         "2",
         "--snes-version",
         "japan",
@@ -172,7 +168,7 @@ def test_cli_and_browser_use_selected_slot_and_explicit_versions(
         {"bytes": target, "filename": "jp.sav", "slot": 2, "version": "japan"},
     )
     assert result["ok"] is True, result
-    assert bytes(cast(web.Artifact, result["output"])["bytes"]) == out.read_bytes()
+    assert bytes(cast(web.Artifact, result["outputArtifact"])["bytes"]) == out.read_bytes()
     inspected = web.inspect(raw, "jp.srm", snesVersion="japan")
     assert cast(list[dict[str, object]], inspected["slots"])[2]["party"] == [
         unicodedata.normalize("NFKC", text) for text in (names(raw, slot=2)[0], "ルッカ", "マール")
@@ -182,7 +178,7 @@ def test_cli_and_browser_use_selected_slot_and_explicit_versions(
         {"bytes": raw, "filename": "jp.srm", "slot": 3, "version": "japan"},
     )
     assert returned["ok"] is True, returned
-    assert names(bytes(cast(web.Artifact, returned["output"])["bytes"]), slot=2) == names(
+    assert names(bytes(cast(web.Artifact, returned["outputArtifact"])["bytes"]), slot=2) == names(
         raw, slot=2
     )
 
@@ -205,32 +201,28 @@ def test_omitted_version_warns_without_claiming_detection(
     assert (
         main(
             [
-                "snes-to-ds",
-                "--snes",
                 str(source),
-                "--snes-slot",
-                "1",
-                "--ds-template",
                 str(template),
-                "--ds-slot",
+                "--source-slot",
                 "1",
-                "--dry-run",
-                "--json-report",
+                "--destination-slot",
+                "1",
+                "--preview",
+                "--report",
                 str(report),
             ]
         )
         == 0
     )
-    assert "defaults to USA" in capsys.readouterr().err
-    payload = json.loads(report.read_text(encoding="utf-8"))
-    assert any("defaults to USA" in warning for warning in payload["warnings"])
+    assert "USA SNES is assumed" in capsys.readouterr().err
+    assert not report.exists()
     result = web.convert(
         {"bytes": source.read_bytes(), "filename": "source", "slot": 1},
         {"bytes": template.read_bytes(), "filename": "template", "slot": 1},
     )
     assert result["ok"] is True
     warnings = cast(list[dict[str, str]], cast(dict[str, object], result["summary"])["warnings"])
-    assert any("Choose the SNES" in warning["text"] for warning in warnings)
+    assert any("USA SNES is assumed" in warning["text"] for warning in warnings)
 
 
 def test_ds_origin_names_return_into_a_different_template_and_retained_bytes_stay_exact() -> None:
@@ -371,8 +363,10 @@ def test_unknown_japanese_target_name_refuses_before_writing() -> None:
     assert "Check --snes-version usa or --snes-version japan" in result.report.issues[-1].message
     with pytest.raises(SaveconvError, match="destination names cannot be read"):
         direction.execute_conversion(
-            source_bytes=save("ds-raw", 0).raw, source_slot=0,
-            target_bytes=target, target_slot=0,
+            source_bytes=save("ds-raw", 0).raw,
+            source_slot=0,
+            target_bytes=target,
+            target_slot=0,
             profile=get_write_target_profile("chrono_trigger.snes.default"),
             policy=compatible_policy(),
         )

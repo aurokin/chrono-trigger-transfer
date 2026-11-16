@@ -12,8 +12,6 @@
     "issues",
     "assumptions",
     "losses",
-    "unresolved_decision_requests",
-    "applied_decisions",
     "preserved_target_features",
     "blocked_field_groups",
     "warnings",
@@ -84,7 +82,6 @@
         "preserved",
         "blocked",
         "preservation_posture",
-        "resolution_status",
         "continuation_status"
       ],
       "properties": {
@@ -146,14 +143,6 @@
           },
           "additionalProperties": false
         },
-        "resolution_status": {
-          "description": "Whether the plan is fully resolved for execution or still needs operator decisions.",
-          "type": "string",
-          "enum": [
-            "resolved",
-            "needs_decision"
-          ]
-        },
         "continuation_status": {
           "description": "High-level continuation posture after template selection and output validation.",
           "type": "string",
@@ -187,18 +176,6 @@
       }
     },
     "losses": {
-      "type": "array",
-      "items": {
-        "type": "object"
-      }
-    },
-    "unresolved_decision_requests": {
-      "type": "array",
-      "items": {
-        "type": "object"
-      }
-    },
-    "applied_decisions": {
       "type": "array",
       "items": {
         "type": "object"
@@ -989,6 +966,10 @@
         },
         "additionalProperties": false
       }
+    },
+    "playerSummary": {
+      "type": "object",
+      "description": "Shared player-facing summary, also returned by the browser engine."
     }
   },
   "additionalProperties": false,

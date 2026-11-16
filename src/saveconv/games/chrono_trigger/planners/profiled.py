@@ -40,7 +40,11 @@ def build_profiled_plan(
 
     planners = tuple(
         SourceInventoryPlanner()
-        if planner.field_group == "inventory" and profile.inventory_policy == "source_shared"
+        if (
+            planner.field_group == "inventory"
+            and profile.inventory_policy == "source_shared"
+            and profile.can_write("inventory")
+        )
         else planner
         for planner in DEFAULT_PLANNERS
     )

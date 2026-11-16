@@ -39,8 +39,8 @@ def merge_plans(meta: PlanMeta, *plans: ConversionPlan) -> ConversionPlan:
         issues=_concat(plans, lambda p: p.issues),
         assumptions=_concat(plans, lambda p: p.assumptions),
         losses=_concat(plans, lambda p: p.losses),
-        decision_requests=_concat(plans, lambda p: p.decision_requests),
-        applied_decisions=_concat(plans, lambda p: p.applied_decisions),
+
+
         preserved_target_features=_concat(plans, lambda p: p.preserved_target_features),
         sidecar=_merge_sidecar(plans),
         sidecar_captures=_concat(plans, lambda p: p.sidecar_captures),

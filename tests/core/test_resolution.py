@@ -1,18 +1,14 @@
 from __future__ import annotations
 
-import json
 from dataclasses import replace
-from pathlib import Path
 from typing import ClassVar, cast
 
 import pytest
 
-from saveconv.core.errors import DecisionInputError, PlanResolutionError
+from saveconv.core.errors import PlanResolutionError
 from saveconv.core.plans.conversion_plan import (
-    AppliedDecision,
     BlockedFieldGroup,
     ConversionPlan,
-    DecisionRequest,
     PatchWrite,
     PlanIssue,
     PlanLoss,
@@ -24,16 +20,10 @@ from saveconv.core.plans.conversion_plan import (
 )
 from saveconv.core.plans.report import build_conversion_report
 from saveconv.core.plans.resolve import resolve_conversion_plan
-from saveconv.core.policies.decisions import (
-    DecisionOverride,
-    load_decision_bundle,
-    parse_cli_decision,
-)
 from saveconv.core.policies.mismatch_policy import (
+    LossyBehavior,
     SidecarMode,
     compatible_policy,
-    permissive_policy,
-    strict_policy,
 )
 from saveconv.core.sidecars.manifest import derive_sidecar_recommendation
 
@@ -103,7 +93,6 @@ def _outcome_summary_payload(
     preserved: list[str] | None = None,
     blocked: list[str] | None = None,
     preservation_posture: dict[str, list[str]] | None = None,
-    resolution_status: str = "resolved",
     continuation_status: str = "risky",
 ) -> dict[str, object]:
     return {
@@ -120,15 +109,13 @@ def _outcome_summary_payload(
             if preservation_posture is None
             else preservation_posture
         ),
-        "resolution_status": resolution_status,
+
         "continuation_status": continuation_status,
     }
 
 
 def _make_plan(
     *,
-    decision_requests: tuple[DecisionRequest, ...] = (),
-    applied_decisions: tuple[AppliedDecision, ...] = (),
     losses: tuple[PlanLoss, ...] = (),
     warnings: tuple[str, ...] = (),
     preserve_regions: tuple[PreserveRegion, ...] = (),
@@ -158,8 +145,8 @@ def _make_plan(
                 value_preview="Epoch",
             ),
         ),
-        decision_requests=decision_requests,
-        applied_decisions=applied_decisions,
+
+
         losses=losses,
         warnings=warnings,
         preserve_regions=preserve_regions,
@@ -168,384 +155,6 @@ def _make_plan(
         blocked_field_groups=blocked_field_groups,
         sidecar=sidecar,
     )
-
-
-def test_parse_cli_decision_supports_plain_and_json_values() -> None:
-    assert parse_cli_decision("party.toggle=skip") == DecisionOverride(
-        key="party.toggle",
-        resolution="skip",
-    )
-    assert parse_cli_decision("resources.gold=42").resolution == 42
-    assert parse_cli_decision("names.enabled=true").resolution is True
-    assert parse_cli_decision("resources.bundle=[1,2]").resolution == [1, 2]
-
-
-def test_parse_cli_decision_rejects_invalid_syntax() -> None:
-    with pytest.raises(DecisionInputError, match="KEY=VALUE"):
-        parse_cli_decision("party.toggle")
-
-    with pytest.raises(DecisionInputError, match="must not be empty"):
-        parse_cli_decision("=skip")
-
-
-def test_load_decision_bundle_reads_valid_bundle(tmp_path: Path) -> None:
-    path = tmp_path / "decisions.json"
-    path.write_text(
-        json.dumps(
-            {
-                "game": "chrono-trigger",
-                "decisions": [
-                    {
-                        "decision_id": "party.toggle",
-                        "field": "canonical.party.active",
-                        "resolution": "skip",
-                    }
-                ],
-            }
-        ),
-        encoding="utf-8",
-    )
-
-    decisions = load_decision_bundle(path)
-
-    assert decisions == (
-        AppliedDecision(
-            decision_id="party.toggle",
-            field="canonical.party.active",
-            resolution="skip",
-            source="decision_file",
-        ),
-    )
-
-
-@pytest.mark.parametrize(
-    ("payload", "message"),
-    [
-        ("[]", "top-level object"),
-        ('{"game":"other","decisions":[]}', "game=chrono-trigger"),
-        ('{"game":"chrono-trigger","decisions":{}}', "decisions array"),
-        ('{"game":"chrono-trigger","decisions":["bad"]}', "must be an object"),
-        (
-            '{"game":"chrono-trigger","decisions":[{"field":"canonical.party.active","resolution":"skip"}]}',
-            "decision_id",
-        ),
-        (
-            '{"game":"chrono-trigger","decisions":[{"decision_id":"party.toggle","resolution":"skip"}]}',
-            "non-empty field",
-        ),
-        (
-            '{"game":"chrono-trigger","decisions":[{"decision_id":"party.toggle","field":"canonical.party.active"}]}',
-            "needs a resolution",
-        ),
-        (
-            '{"game":"chrono-trigger","decisions":[{"decision_id":"party.toggle","field":"canonical.party.active","resolution":"skip"},{"decision_id":"party.toggle","field":"canonical.party.active","resolution":"keep"}]}',
-            "duplicate decision_id",
-        ),
-        (
-            '{"game":"chrono-trigger","decisions":[{"decision_id":"party.toggle","field":"canonical.party.active","resolution":"skip"},{"decision_id":"party.keep","field":"canonical.party.active","resolution":"keep"}]}',
-            "duplicate field",
-        ),
-    ],
-)
-def test_load_decision_bundle_rejects_invalid_shapes(
-    tmp_path: Path,
-    payload: str,
-    message: str,
-) -> None:
-    path = tmp_path / "invalid-decisions.json"
-    path.write_text(payload, encoding="utf-8")
-
-    with pytest.raises(DecisionInputError, match=message):
-        load_decision_bundle(path)
-
-
-def test_load_decision_bundle_rejects_invalid_json(tmp_path: Path) -> None:
-    path = tmp_path / "invalid.json"
-    path.write_text("{", encoding="utf-8")
-
-    with pytest.raises(DecisionInputError, match="invalid decisions file JSON"):
-        load_decision_bundle(path)
-
-
-def test_resolve_conversion_plan_prefers_cli_then_file_then_policy() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=({"id": "skip"},),
-                fallback_behavior="skip",
-            ),
-        )
-    )
-    policy = replace(compatible_policy(), decision_overrides={"canonical.party.active": "keep"})
-
-    resolved = resolve_conversion_plan(
-        plan,
-        policy=policy,
-        supplied_decisions=(
-            AppliedDecision(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                resolution="skip",
-                source="decision_file",
-            ),
-        ),
-        cli_overrides=(DecisionOverride(key="party.toggle", resolution="skip"),),
-    )
-
-    assert resolved.decision_requests == ()
-    assert resolved.applied_decisions[-1].resolution == "skip"
-    assert resolved.applied_decisions[-1].source == "cli_override"
-
-
-def test_resolve_conversion_plan_matches_file_and_policy_by_field() -> None:
-    request = DecisionRequest(
-        decision_id="party.toggle",
-        field="canonical.party.active",
-        field_group="party",
-        reason="fixture pending",
-        options=({"id": "skip"},),
-    )
-    plan = _make_plan(decision_requests=(request,))
-
-    from_file = resolve_conversion_plan(
-        plan,
-        policy=compatible_policy(),
-        supplied_decisions=(
-            AppliedDecision(
-                decision_id="other.id",
-                field="canonical.party.active",
-                resolution="skip",
-                source="decision_file",
-            ),
-        ),
-    )
-    from_policy = resolve_conversion_plan(
-        plan,
-        policy=replace(
-            compatible_policy(),
-            decision_overrides={"canonical.party.active": "skip"},
-        ),
-    )
-
-    assert from_file.applied_decisions[-1].resolution == "skip"
-    assert from_policy.applied_decisions[-1].resolution == "skip"
-    assert from_policy.applied_decisions[-1].source == "policy_default"
-
-
-def test_resolve_conversion_plan_matches_cli_by_field_and_file_policy_by_id() -> None:
-    request = DecisionRequest(
-        decision_id="party.toggle",
-        field="canonical.party.active",
-        field_group="party",
-        reason="fixture pending",
-        options=({"id": "skip"},),
-    )
-    plan = _make_plan(decision_requests=(request,))
-
-    from_cli = resolve_conversion_plan(
-        plan,
-        policy=compatible_policy(),
-        cli_overrides=(DecisionOverride(key="canonical.party.active", resolution="skip"),),
-    )
-    from_file = resolve_conversion_plan(
-        plan,
-        policy=compatible_policy(),
-        supplied_decisions=(
-            AppliedDecision(
-                decision_id="party.toggle",
-                field="other.field",
-                resolution="skip",
-                source="decision_file",
-            ),
-        ),
-    )
-    from_policy = resolve_conversion_plan(
-        plan, policy=replace(compatible_policy(), decision_overrides={"party.toggle": "skip"})
-    )
-
-    assert from_cli.applied_decisions[-1].resolution == "skip"
-    assert from_file.applied_decisions[-1].resolution == "skip"
-    assert from_policy.applied_decisions[-1].resolution == "skip"
-
-
-def test_resolve_conversion_plan_uses_fallback_in_default_mode() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="names.truncate",
-                field="canonical.names.characters.Crono",
-                field_group="names",
-                reason="fixed-width output",
-                options=({"id": "truncate"}, {"id": "fail"}),
-                fallback_behavior="truncate",
-            ),
-        )
-    )
-
-    resolved = resolve_conversion_plan(plan, policy=permissive_policy())
-
-    assert resolved.decision_requests == ()
-    assert resolved.applied_decisions[-1].resolution == "truncate"
-    assert resolved.applied_decisions[-1].source == "policy_default"
-
-
-def test_resolve_conversion_plan_rejects_invalid_override_resolution() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=({"id": "skip"}, {"id": "keep"}),
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="invalid resolution"):
-        resolve_conversion_plan(
-            plan,
-            policy=compatible_policy(),
-            cli_overrides=(DecisionOverride(key="party.toggle", resolution="bogus"),),
-        )
-
-
-def test_resolve_conversion_plan_rejects_malformed_option_ids() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=({"label": "skip"},),
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="missing id"):
-        resolve_conversion_plan(
-            plan,
-            policy=compatible_policy(),
-            cli_overrides=(DecisionOverride(key="party.toggle", resolution="skip"),),
-        )
-
-
-def test_resolve_conversion_plan_rejects_malformed_option_ids_in_interactive_mode() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=({"label": "skip"},),
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="missing id"):
-        resolve_conversion_plan(
-            plan,
-            policy=replace(compatible_policy(), interactive=True),
-        )
-
-
-def test_resolve_conversion_plan_rejects_empty_option_sets() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=(),
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="must not be empty"):
-        resolve_conversion_plan(
-            plan,
-            policy=replace(compatible_policy(), interactive=True),
-        )
-
-
-def test_resolve_conversion_plan_accepts_structured_option_ids() -> None:
-    structured_id = {"mode": "skip"}
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                field_group="party",
-                reason="fixture pending",
-                options=({"id": structured_id},),
-            ),
-        )
-    )
-
-    resolved = resolve_conversion_plan(
-        plan,
-        policy=compatible_policy(),
-        cli_overrides=(DecisionOverride(key="party.toggle", resolution={"mode": "skip"}),),
-    )
-
-    assert resolved.applied_decisions[-1].resolution == structured_id
-
-
-def test_resolve_conversion_plan_rejects_invalid_policy_fallback_resolution() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="names.truncate",
-                field="canonical.names.characters.Crono",
-                field_group="names",
-                reason="fixed-width output",
-                options=({"id": "truncate"}, {"id": "fail"}),
-                fallback_behavior="bogus",
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="invalid resolution"):
-        resolve_conversion_plan(plan, policy=permissive_policy())
-
-
-def test_resolve_conversion_plan_rejects_unattended_compatible_ambiguity() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                reason="fixture pending",
-                options=({"id": "skip"}, {"id": "keep"}),
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="unresolved decision requests"):
-        resolve_conversion_plan(plan, policy=compatible_policy())
-
-
-def test_resolve_conversion_plan_rejects_strict_unresolved_ambiguity() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="names.truncate",
-                field="canonical.names.characters.Crono",
-                reason="fixed-width output",
-                options=({"id": "truncate"},),
-            ),
-        )
-    )
-
-    with pytest.raises(PlanResolutionError, match="unresolved decision requests"):
-        resolve_conversion_plan(plan, policy=strict_policy())
 
 
 def test_resolve_conversion_plan_rejects_lossy_fail_and_required_sidecar() -> None:
@@ -560,67 +169,13 @@ def test_resolve_conversion_plan_rejects_lossy_fail_and_required_sidecar() -> No
     )
 
     with pytest.raises(PlanResolutionError, match="lossy conversion rejected"):
-        resolve_conversion_plan(lossy_plan, policy=strict_policy())
+        resolve_conversion_plan(
+            lossy_plan, policy=replace(compatible_policy(), on_lossy=LossyBehavior.FAIL)
+        )
 
     required_sidecar_policy = replace(compatible_policy(), sidecar=SidecarMode.REQUIRED)
     with pytest.raises(PlanResolutionError, match="requires sidecar support"):
         resolve_conversion_plan(lossy_plan, policy=required_sidecar_policy)
-
-
-def test_resolve_conversion_plan_deduplicates_unresolved_warning() -> None:
-    warning = "1 unresolved decision request(s) remain after policy resolution"
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                reason="fixture pending",
-                options=({"id": "skip"},),
-            ),
-        ),
-        warnings=(warning,),
-    )
-
-    resolved = resolve_conversion_plan(
-        plan,
-        policy=replace(compatible_policy(), interactive=True),
-    )
-
-    assert resolved.warnings == (warning,)
-
-
-def test_resolve_conversion_plan_ignores_nonmatching_overrides() -> None:
-    plan = _make_plan(
-        decision_requests=(
-            DecisionRequest(
-                decision_id="party.toggle",
-                field="canonical.party.active",
-                reason="fixture pending",
-                options=({"id": "skip"},),
-            ),
-        )
-    )
-
-    resolved = resolve_conversion_plan(
-        plan,
-        policy=replace(
-            compatible_policy(),
-            interactive=True,
-            decision_overrides={"other.key": "policy-ignore"},
-        ),
-        supplied_decisions=(
-            AppliedDecision(
-                decision_id="other.id",
-                field="other.field",
-                resolution="file-ignore",
-                source="decision_file",
-            ),
-        ),
-        cli_overrides=(DecisionOverride(key="other.cli", resolution="cli-ignore"),),
-    )
-
-    assert resolved.decision_requests[0].decision_id == "party.toggle"
-    assert resolved.applied_decisions == ()
 
 
 def test_build_conversion_report_derives_ok_error_and_manual_statuses() -> None:
@@ -1201,15 +756,7 @@ def test_grouped_loss_requires_all_named_captures() -> None:
 def test_build_conversion_report_uses_resolved_plan_shape() -> None:
     resolved = resolve_conversion_plan(
         _make_plan(
-            decision_requests=(
-                DecisionRequest(
-                    decision_id="party.toggle",
-                    field="canonical.party.active",
-                    field_group="party",
-                    reason="fixture pending",
-                    options=({"id": "skip"},),
-                ),
-            ),
+
             warnings=("planner kept party blocked",),
             preserve_regions=(PreserveRegion(space="slot", start=0, end=0x27FF),),
             preserved_target_features=(
@@ -1221,7 +768,7 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
             ),
             blocked_field_groups=(BlockedFieldGroup(group="party", reason="fixture pending"),),
         ),
-        policy=replace(compatible_policy(), interactive=True),
+        policy=compatible_policy(),
     )
 
     report = build_conversion_report(
@@ -1234,7 +781,6 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
 
     assert report.status == "warning"
     assert report.mapped_fields == ("canonical.names.epoch",)
-    assert report.unresolved_decision_requests[0].decision_id == "party.toggle"
     assert report.preserved_regions == ("slot:0x0000-0x27FF",)
     assert report.byte_diff_summary == {"changed_ranges": []}
     assert report.template_compatibility == _template_compatibility_payload()
@@ -1247,5 +793,5 @@ def test_build_conversion_report_uses_resolved_plan_shape() -> None:
             "archive_exhausted": [],
             "blocked_on_new_evidence": [],
         },
-        resolution_status="needs_decision",
+
     )

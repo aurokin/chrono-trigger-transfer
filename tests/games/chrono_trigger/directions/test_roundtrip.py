@@ -55,6 +55,7 @@ def test_shared_fields_roundtrip_preserves_unowned_return_template_bytes(return_
     template = bytearray([0xA5]) * 0x2000
     for slot in range(3):
         base = slot * 0xA00
+        template[base:base + 0x200] = bytes(0x200)
         template[base + 0x430 : base + 0x43E] = bytes(14)
         template[base + 0x580 : base + 0x583] = bytes((0, 2, 0x80))
         # Same magic grant as the source; the opaque high bit stays the template's.
@@ -225,7 +226,10 @@ def _decoded_inventory_counts(raw: bytes, *, ds_format: bool) -> dict[int, int]:
 
 
 @pytest.mark.parametrize("start_ds", [False, True])
-def test_source_exact_inventory_survives_repeated_bidirectional_transfer(start_ds: bool) -> None:
+@pytest.mark.parametrize("keep_story", [False, True], ids=["campaign", "keep-story"])
+def test_source_exact_inventory_survives_repeated_bidirectional_transfer(
+    start_ds: bool, keep_story: bool
+) -> None:
     """Every shared ordinary quantity survives four hops against higher-count templates."""
     counts = {
         item_id: item_id % 99 + 1
@@ -244,9 +248,10 @@ def test_source_exact_inventory_survives_repeated_bidirectional_transfer(start_d
     for _ in range(4):
         target_ds = not current_ds
         profile = replace(
-            CHRONO_TRIGGER_DS_CAMPAIGN
-            if target_ds
-            else CHRONO_TRIGGER_SNES_CAMPAIGN,
+            (CHRONO_TRIGGER_DS_DEFAULT if target_ds else CHRONO_TRIGGER_SNES_DEFAULT)
+            if keep_story else (
+                CHRONO_TRIGGER_DS_CAMPAIGN if target_ds else CHRONO_TRIGGER_SNES_CAMPAIGN
+            ),
             write_enabled_field_groups=frozenset({"inventory"}),
         )
         direction = SnesToDsDirection() if target_ds else DsToSnesDirection()

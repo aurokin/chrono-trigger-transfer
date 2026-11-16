@@ -88,17 +88,13 @@ def _export(tmp_path: Path, *extra: str) -> tuple[int, Path]:
     out = tmp_path / "played.srm"
     code = main(
         [
-            "ds-to-snes",
-            "--force",
-            "--target-profile",
-            "chrono_trigger.snes.default",
-            "--ds",
             str(source),
-            "--ds-slot",
-            "1",
-            "--snes-template",
             str(template),
-            "--snes-slot",
+            "--force",
+            "--keep-destination-story",
+            "--source-slot",
+            "1",
+            "--destination-slot",
             "2",
             "--out",
             str(out),
@@ -114,21 +110,17 @@ def _return(tmp_path: Path, snes: Path, snes_slot: str, *extra: str) -> tuple[in
     report = tmp_path / "back.report.json"
     code = main(
         [
-            "snes-to-ds",
-            "--force",
-            "--target-profile",
-            "chrono_trigger.ds.default",
-            "--snes",
             str(snes),
-            "--snes-slot",
-            snes_slot,
-            "--ds-template",
             str(template),
-            "--ds-slot",
+            "--force",
+            "--keep-destination-story",
+            "--source-slot",
+            snes_slot,
+            "--destination-slot",
             "1",
             "--out",
             str(out),
-            "--json-report",
+            "--report",
             str(report),
             *extra,
         ]
@@ -142,14 +134,15 @@ def _ds_canonical(path: Path) -> Any:
 
 
 def _json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return document.get("technical", document)
 
 
 def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> None:
     report_path = tmp_path / "export.report.json"
-    code, played = _export(tmp_path, "--json-report", str(report_path))
+    code, played = _export(tmp_path, "--report", str(report_path))
     assert code == 0
-    sidecar_path = tmp_path / "played.srm.saveconv.sidecar.json"
+    sidecar_path = tmp_path / "played.srm.restoration.json"
     sidecar = _json(sidecar_path)
     assert sidecar["export"]["target_slot"] == 1
     assert sidecar["lineage"]["canonical.progress.timer"] == 7200
@@ -160,7 +153,7 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     }
     export_report = _json(report_path)
     assert export_report["sidecar_written"] is True
-    assert export_report["sidecar"]["output_path"] == str(sidecar_path)
+    assert export_report["sidecar"]["output_path"] == sidecar_path.name
     assert export_report["sidecar_recommendation"]["payload_keys"] == ["entries"]
 
     code, back, back_report = _return(tmp_path, played, "2")
@@ -171,24 +164,25 @@ def test_round_trip_writes_discovers_and_restores_sidecar(tmp_path: Path) -> Non
     assert canonical["resources"]["gold"] == 20_000_000
     report = _json(back_report)
     assert report["sidecar"]["input"] == {
-        "path": str(sidecar_path),
+        "path": sidecar_path.name,
         "origin": "discovered",
         "status": "applied",
         "reason": None,
     }
     assert {item["status"] for item in report["sidecar"]["restorations"]} == {
-        "restored", "not_written",
+        "restored",
+        "not_written",
     }
     assert report["sidecar_written"] is True
-    assert (tmp_path / "back.sav.saveconv.sidecar.json").exists()
+    assert (tmp_path / "back.sav.restoration.json").exists()
 
 
 def test_written_sidecar_carries_the_story_baseline_and_the_return_reports_a_delta(
     tmp_path: Path,
 ) -> None:
     export_report_path = tmp_path / "export.report.json"
-    _, played = _export(tmp_path, "--json-report", str(export_report_path))
-    sidecar = _json(tmp_path / "played.srm.saveconv.sidecar.json")
+    _, played = _export(tmp_path, "--report", str(export_report_path))
+    sidecar = _json(tmp_path / "played.srm.restoration.json")
     assert sidecar["schema_version"] == 2
     assert set(sidecar["story"]["ancestor"]) == {"events", "locations", "roster", "joined", "keys"}
     assert "ds_world" in sidecar["story"]["origin"]
@@ -209,7 +203,7 @@ def test_written_sidecar_carries_the_story_baseline_and_the_return_reports_a_del
 
 def test_version_1_sidecar_restores_exactly_as_a_version_2_sidecar(tmp_path: Path) -> None:
     _, played = _export(tmp_path)
-    sidecar_path = tmp_path / "played.srm.saveconv.sidecar.json"
+    sidecar_path = tmp_path / "played.srm.restoration.json"
     _, back, report_path = _return(tmp_path, played, "2")
     with_story = (back.read_bytes(), _json(report_path))
     version_1 = _json(sidecar_path)
@@ -231,19 +225,20 @@ def test_malformed_story_still_restores_fields_and_reports_an_unreadable_delta(
     tmp_path: Path,
 ) -> None:
     _, played = _export(tmp_path)
-    sidecar_path = tmp_path / "played.srm.saveconv.sidecar.json"
+    sidecar_path = tmp_path / "played.srm.restoration.json"
     document = _json(sidecar_path)
     document["story"]["origin_settled_sha256"] = "not-a-digest"
     sidecar_path.write_text(json.dumps(document), encoding="utf-8")
 
-    code, back, report_path = _return(tmp_path, played, "2", "--sidecar", "required")
+    code, back, report_path = _return(tmp_path, played, "2", "--strict")
 
     assert code == 0
     assert _ds_canonical(back)["names"]["characters"]["Frog"] == FULL_WIDTH_FROG
     report = _json(report_path)
     assert report["sidecar"]["input"]["status"] == "applied"
     assert {item["status"] for item in report["sidecar"]["restorations"]} == {
-        "restored", "not_written",
+        "restored",
+        "not_written",
     }
     delta = report["story"]["delta"]
     assert (delta["status"], delta["verdict"]) == ("unreadable", "rejected")
@@ -258,7 +253,7 @@ def test_stale_sidecar_beside_an_overwritten_source_is_not_restored(
     # value, but its play time is lower than the exported lineage allows.
     _snes_save(played, frog="Frog")
 
-    code, back, report_path = _return(tmp_path, played, "2", "--sidecar", "required")
+    code, back, report_path = _return(tmp_path, played, "2", "--strict")
 
     assert code == 0
     assert _ds_canonical(back)["names"]["characters"]["Frog"] == "Frog"
@@ -277,7 +272,9 @@ def test_discovered_sidecar_for_another_slot_is_ignored_in_every_mode(
 ) -> None:
     _, played = _export(tmp_path)
 
-    code, back, report_path = _return(tmp_path, played, "1", "--sidecar", mode)
+    code, back, report_path = _return(
+        tmp_path, played, "1", *(["--strict"] if mode == "required" else [])
+    )
 
     assert code == 0
     assert _ds_canonical(back)["names"]["characters"]["Frog"] == "Toad"
@@ -290,12 +287,12 @@ def test_explicit_mismatched_sidecar_is_rejected(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     _, played = _export(tmp_path)
-    explicit = tmp_path / "played.srm.saveconv.sidecar.json"
+    explicit = tmp_path / "played.srm.restoration.json"
 
-    code, back, _ = _return(tmp_path, played, "1", "--sidecar-in", str(explicit))
+    code, back, _ = _return(tmp_path, played, "1", "--restoration-file", str(explicit))
 
     assert code == 2
-    assert "cannot be used" in capsys.readouterr().err
+    assert "could not be used" in capsys.readouterr().err
     assert not back.exists()
 
 
@@ -303,11 +300,11 @@ def test_unreadable_discovered_sidecar_is_ignored_unless_required(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     played = _snes_save(tmp_path / "played.srm")
-    (tmp_path / "played.srm.saveconv.sidecar.json").write_text("{", encoding="utf-8")
+    (tmp_path / "played.srm.restoration.json").write_text("{", encoding="utf-8")
 
-    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "required")
+    code, back, _ = _return(tmp_path, played, "2", "--strict")
     assert code == 2
-    assert "cannot be used" in capsys.readouterr().err
+    assert "could not be used" in capsys.readouterr().err
     assert not back.exists()
 
     code, back, report_path = _return(tmp_path, played, "2")
@@ -325,29 +322,25 @@ def test_off_mode_never_reads_or_writes_and_refuses_only_a_pairing_sidecar(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     report_path = tmp_path / "export.report.json"
-    code, played = _export(tmp_path, "--sidecar", "off", "--json-report", str(report_path))
+    code, played = _export(tmp_path, "--no-restoration-file", "--report", str(report_path))
     assert code == 0
-    assert not (tmp_path / "played.srm.saveconv.sidecar.json").exists()
+    assert not (tmp_path / "played.srm.restoration.json").exists()
     assert _json(report_path)["sidecar_written"] is False
 
-    code, _, _ = _return(tmp_path, played, "2", "--sidecar", "off", "--sidecar-in", "x.json")
-    assert code == 2
-    assert "cannot be combined with --sidecar off" in capsys.readouterr().err
-
-    existing = tmp_path / "back.sav.saveconv.sidecar.json"
+    existing = tmp_path / "back.sav.restoration.json"
     existing.write_text("{}", encoding="utf-8")
-    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "off")
+    code, back, _ = _return(tmp_path, played, "2", "--no-restoration-file")
     assert code == 0
     assert existing.read_text(encoding="utf-8") == "{}"
 
     back.unlink()
     _pairing_sidecar(existing, exported_slot=2)
-    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "off")
+    code, back, _ = _return(tmp_path, played, "2", "--no-restoration-file")
     assert code == 0
 
     back.unlink()
     _pairing_sidecar(existing)
-    code, back, _ = _return(tmp_path, played, "2", "--sidecar", "off")
+    code, back, _ = _return(tmp_path, played, "2", "--no-restoration-file")
     assert code == 2
     assert "would pair with the new --out" in capsys.readouterr().err
     assert not back.exists()
@@ -355,7 +348,7 @@ def test_off_mode_never_reads_or_writes_and_refuses_only_a_pairing_sidecar(
 
 def test_lossless_rewrite_supersedes_a_stale_output_sidecar(tmp_path: Path) -> None:
     played = _snes_save(tmp_path / "played.srm")
-    stale = tmp_path / "back.sav.saveconv.sidecar.json"
+    stale = tmp_path / "back.sav.restoration.json"
     stale.write_text("stale", encoding="utf-8")
 
     code, _, report_path = _return(tmp_path, played, "2")
@@ -364,24 +357,13 @@ def test_lossless_rewrite_supersedes_a_stale_output_sidecar(tmp_path: Path) -> N
     assert [entry["field"] for entry in _json(stale)["entries"]] == [
         "canonical.inventory.snes_full_bag_order"
     ]
-    assert _json(report_path)["sidecar"]["output_path"] == str(stale)
-
-
-def test_dry_run_reports_captures_without_writing_a_sidecar(tmp_path: Path) -> None:
-    report_path = tmp_path / "dry.report.json"
-    code, _ = _export(tmp_path, "--dry-run", "--json-report", str(report_path))
-
-    assert code == 0
-    report = _json(report_path)
-    assert report["sidecar_written"] is None
-    assert len(report["sidecar"]["captures"]) == 3
-    assert not (tmp_path / "played.srm.saveconv.sidecar.json").exists()
+    assert _json(report_path)["sidecar"]["output_path"] == stale.name
 
 
 def test_report_may_not_alias_the_output_sidecar(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    code, _ = _export(tmp_path, "--json-report", str(tmp_path / "played.srm.saveconv.sidecar.json"))
+    code, _ = _export(tmp_path, "--report", str(tmp_path / "played.srm.restoration.json"))
 
     assert code == 2
     assert "must not reuse the same path" in capsys.readouterr().err
@@ -395,23 +377,19 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
     exported = tmp_path / "played.dsv"
     code = main(
         [
-            "snes-to-ds",
-            "--target-profile",
-            "chrono_trigger.ds.default",
-            "--snes",
             str(source),
-            "--snes-slot",
-            "1",
-            "--ds-template",
             str(dsv_template),
-            "--ds-slot",
+            "--keep-destination-story",
+            "--source-slot",
+            "1",
+            "--destination-slot",
             "1",
             "--out",
             str(exported),
         ]
     )
     assert code == 0
-    sidecar = tmp_path / "played.dsv.saveconv.sidecar.json"
+    sidecar = tmp_path / "played.dsv.restoration.json"
     assert _json(sidecar)["export"]["target_format"] == "ds-dsv"
     # The reverse command needs raw DS bytes, so the sidecar is named explicitly.
     raw = tmp_path / "played-raw.sav"
@@ -420,18 +398,14 @@ def test_dsv_export_sidecar_restores_through_its_raw_contents(tmp_path: Path) ->
 
     code = main(
         [
-            "ds-to-snes",
-            "--target-profile",
-            "chrono_trigger.snes.default",
-            "--ds",
             str(raw),
-            "--ds-slot",
-            "1",
-            "--snes-template",
             str(_snes_save(tmp_path / "snes-template.srm")),
-            "--snes-slot",
+            "--keep-destination-story",
+            "--source-slot",
+            "1",
+            "--destination-slot",
             "3",
-            "--sidecar-in",
+            "--restoration-file",
             str(sidecar),
             "--out",
             str(back),
@@ -449,21 +423,17 @@ def test_abrupt_exit_keeps_previous_artifacts_and_allows_fresh_recovery(tmp_path
 
     def arguments(output: Path) -> list[str]:
         return [
-            "ds-to-snes",
-            "--force",
-            "--target-profile",
-            "chrono_trigger.snes.default",
-            "--ds",
             str(source),
-            "--ds-slot",
-            "1",
-            "--snes-template",
             str(template),
-            "--snes-slot",
+            "--force",
+            "--keep-destination-story",
+            "--source-slot",
+            "1",
+            "--destination-slot",
             "2",
             "--out",
             str(output),
-            "--json-report",
+            "--report",
             str(output.with_suffix(".report.json")),
         ]
 
@@ -471,7 +441,7 @@ def test_abrupt_exit_keeps_previous_artifacts_and_allows_fresh_recovery(tmp_path
     assert main(arguments(interrupted)) == 0
     previous_paths = (
         interrupted,
-        interrupted.with_name(interrupted.name + ".saveconv.sidecar.json"),
+        interrupted.with_name(interrupted.name + ".restoration.json"),
         interrupted.with_suffix(".report.json"),
     )
     previous = {path: path.read_bytes() for path in previous_paths}
@@ -515,12 +485,12 @@ raise SystemExit(cli.main(sys.argv[2:]))
     recovered = tmp_path / "recovered.srm"
     assert main(arguments(recovered)) == 0
     assert recovered.read_bytes() == expected.read_bytes()
-    recovered_sidecar = recovered.with_name(recovered.name + ".saveconv.sidecar.json")
-    expected_sidecar = expected.with_name(expected.name + ".saveconv.sidecar.json")
+    recovered_sidecar = recovered.with_name(recovered.name + ".restoration.json")
+    expected_sidecar = expected.with_name(expected.name + ".restoration.json")
     assert recovered_sidecar.read_bytes() == expected_sidecar.read_bytes()
     report = _json(recovered.with_suffix(".report.json"))
     assert report["sidecar_written"] is True
-    assert report["sidecar"]["output_path"] == str(recovered_sidecar)
+    assert report["sidecar"]["output_path"] == recovered_sidecar.name
     expected_report = _json(expected.with_suffix(".report.json"))
     assert report["sidecar"]["captures"] == expected_report["sidecar"]["captures"]
     assert all(path.read_bytes() == payload for path, payload in inputs.items())
@@ -546,7 +516,7 @@ def test_malformed_discovered_payload_warns_or_refuses_by_mode(
 ) -> None:
     code, played = _export(tmp_path)
     assert code == 0
-    sidecar = played.with_name(played.name + ".saveconv.sidecar.json")
+    sidecar = played.with_name(played.name + ".restoration.json")
     payload = _json(sidecar)
     if mutation == "count":
         payload["entries"] = [
@@ -573,17 +543,15 @@ def test_malformed_discovered_payload_warns_or_refuses_by_mode(
     sidecar.write_text(json.dumps(payload), encoding="utf-8")
     capsys.readouterr()
 
-    code, back, report_path = _return(
-        tmp_path, played, "2", "--sidecar", "required" if required else "auto"
-    )
+    code, back, report_path = _return(tmp_path, played, "2", *(["--strict"] if required else []))
 
     assert code == (2 if required else 0)
     assert back.exists() is not required
     stderr = capsys.readouterr().err
-    assert message in stderr
+    assert ("could not be used" if required else message) in stderr
     assert "Traceback" not in stderr
     if required:
-        assert "cannot be used" in stderr
+        assert "could not be used" in stderr
     else:
         assert "ignored" in stderr
         assert _json(report_path)["sidecar"]["input"]["status"] == "ignored"
